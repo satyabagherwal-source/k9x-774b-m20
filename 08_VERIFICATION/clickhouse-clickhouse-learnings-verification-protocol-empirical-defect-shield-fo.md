@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T21:54:11.873Z",
+  "timestamp": "2026-12-05T21:50:43.917Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-clickhouse-clickhouse-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [clickhouse-clickhouse-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T21:54:11.873Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T21:50:43.917Z`  
 > **Learning ID**: `LEARN-EVO-clickhouse-clickhouse-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source**: github ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
-> **Source Version**: `8390a3a5`  
+> **Source Version**: `ea67c861`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T21:54:02.476Z  
+> **Timestamp**: 2026-12-05T21:50:35.723Z  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T21:54:02.469Z  
+> **Harvest Timestamp**: 2026-12-05T21:50:35.718Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51338 stars
+- **Stars / Engagement**: 51383 stars
 
 ---
 
@@ -1047,6 +1047,9 @@ namespace Util
     /// is up to the actual subclass implementation of AbstractConfiguration.
     /// Keys are case sensitive.
     ///
+    /// A value is never expanded: `${...}` in a value is plain text and not a reference to another property
+    /// or to an environment variable.
+    ///
     /// All public methods are synchronized, so the class is safe for multithreaded use.
     /// AbstractConfiguration implements reference counting based garbage collection.
     ///
@@ -1117,24 +1120,10 @@ namespace Util
         std::string getString(const std::string & key) const;
         /// Returns the string value of the property with the given name.
         /// Throws a NotFoundException if the key does not exist.
-        /// If the value contains references to other properties (${<property>}), these
-        /// are expanded.
 
         std::string getString(const std::string & key, const std::string & defaultValue) const;
         /// If a property with the given key exists, returns the property's string value,
         /// otherwise returns the given default value.
-        /// If the value contains references to other properties (${<property>}), these
-        /// are expanded.
-
-        std::string getRawString(const std::string & key) const;
-        /// Returns the raw string value of the property with the given name.
-        /// Throws a NotFoundException if the key does not exist.
-        /// References to other properties are not expanded.
-
-        std::string getRawString(const std::string & key, const std::string & defaultValue) const;
-        /// If a property with the given key exists, returns the property's raw string value,
-        /// otherwise returns the given default value.
-        /// References to other properties are not expanded.
 
         int getInt(const std::string & key) const;
         /// Returns the int value of the property with the given name.
@@ -1142,8 +1131,6 @@ namespace Util
         /// Throws a SyntaxException if the property can not be converted
         /// to an int.
         /// Numbers starting with 0x are treated as hexadecimal.
-        /// If the value contains references to other properties (${<property>}), these
-        /// are expanded.
 
         unsigned int getUInt(const std::string & key) const;
         /// Returns the unsigned int value of the property with the given name.
@@ -1151,8 +1138,6 @@ namespace Util
         /// Throws a SyntaxException if the property can not be converted
         /// to an unsigned int.
         /// Numbers starting with 0x are treated as hexadecimal.
-        /// If the value contains references to other properties (${<property>}), these
-        /// are expanded.
 
         int getInt(const std::string & key, int defaultValue) const;
         /// If a property with the given key exists, returns the property's int value,
@@ -1160,8 +1145,6 @@ namespace Util
         /// Throws a SyntaxException if the property can not be converted
         /// to an int.
         /// Numbers starting with 0x are treated as hexadecimal.
-        /// If the value contains references to other properties (${<property>}), these
-        /// are expanded.
 
         unsigned int getUInt(const std::string & key, unsigned int defaultValue) const;
         /// If a property with the given key exists, returns the property's unsigned int
@@ -1169,8 +1152,6 @@ namespace Util
         /// Throws a SyntaxException if the property can not be converted
         /// to an unsigned int.
         /// Numbers starting with 0x are treated as hexadecimal.
-        /// If the value contains references to other properties (${<property>}), these
-        /// are expanded.
 
 
         Int64 getInt64(const std::string & key) const;
@@ -1179,8 +1160,6 @@ namespace Util
         /// Throws a SyntaxException if the property can not be converted
         /// to an Int64.
         /// Numbers starting with 0x are treated as hexadecimal.
-        /// If the value contains references to other properties (${<property>}), these
-        /// are expanded.
 
         UInt64 getUInt64(const std::string & key) const;
         /// Returns the UInt64 value of the property with the given name.
@@ -1188,8 +1167,6 @@ namespace Util
         /// Throws a SyntaxException if the property can not be converted
         /// to an UInt64.
         /// Numbers starting with 0x are treated as hexadecimal.
-        /// If the value contains references to other properties (${<property>}), these
-        /// are expanded.
 
         Int64 getInt64(const std::string & key, Int64 defaultValue) const;
         /// If a property with the given key exists, returns the property's Int64 value,
@@ -1197,8 +1174,6 @@ namespace Util
         /// Throws a SyntaxException if the property can not be converted
         /// to an Int64.
         /// Numbers starting with 0x are treated as hexadecimal.
-        /// If the value contains references to other properties (${<property>}), these
-        /// are expanded.
 
         UInt64 getUInt64(const std::string & key, UInt64 defaultValue) const;
         /// If a property with the given key exists, returns the property's UInt64
@@ -1206,8 +1181,6 @@ namespace Util
         /// Throws a SyntaxException if the property can not be converted
         /// to an UInt64.
         /// Numbers starting with 0x are treated as hexadecimal.
-        /// If the value contains references to other properties (${<property>}), these
-        /// are expanded.
 
 
         double getDouble(const std::string & key) const;
@@ -1215,26 +1188,54 @@ namespace Util
         /// Throws a NotFoundException if the key does not exist.
         /// Throws a SyntaxException if the property can not be converted
         /// to a double.
-        /// If the value contains references to other properties (${<property>}), these
-        /// are expanded.
 
         double getDouble(const std::string & key, double defaultValue) const;
         /// If a property with the given key exists, returns the property's double value,
         /// otherwise returns the given default value.
         /// Throws a SyntaxException if the property can not be converted
         /// to an double.
-        /// If the value contains references to other properties (${<property>}), these
-        /// are expanded.
 
         bool getBool(const std::string & key) const;
         /// Returns the boolean value of the property with the given name.
         /// Throws a NotFoundException if the key does not exist.
         /// Throws a SyntaxException if the property can not be converted
         /// to a boolean.
-        /// If the value contains references to other properties (${<property>}), these
-        /// are expanded.
 
-        bool getBool(const std::string & key, bool defaultV
+        bool getBool(const std::string & key, bool defaultValue) const;
+        /// If a property with the given key exists, returns the property's boolean value,
+        /// otherwise returns the given default value.
+        /// Throws a SyntaxException if the property can not be converted
+        /// to a boolean.
+        /// The following string values can be converted into a boolean:
+        ///   - numerical values: non zero becomes true, zero becomes false
+        ///   - strings: true, yes, on become true, false, no, off become false
+        /// Case does not matter.
+
+        std::string getHost(const std::string & key) const;
+        /// Returns the string value of the host property with the given name.
+        /// Throws a NotFoundException if the key does not exist.
+        /// Throws a SyntaxException if the property is not a valid host (IP address or domain).
+
+        std::string getHost(const std::string & key, const std::string & defaultValue) const;
+        /// If a property with the given key exists, returns the host property's string value,
+        /// otherwise returns the given default value.
+        /// Throws a SyntaxException if the property is not a valid host (IP address or domain).
+
+        virtual void setString(const std::string & key, const std::string & value);
+        /// Sets the property with the given key to the given value.
+        /// An already existing value for the key is overwritten.
+
+        virtual void setInt(const std::string & key, int value);
+        /// Sets the property with the given key to the given value.
+        /// An already existing value for the key is overwritten.
+
+        virtual void setUInt(const std::string & key, unsigned int value);
+        /// Sets the property with the given key to the given value.
+        /// An already existing value for the key is overwritten.
+
+
+        virtual void setInt64(const std::string & key, Int64 value);
+        /// Sets the property with th
 ```
 
 ### Core Architecture Module: `base/poco/Util/include/Poco/Util/Application.h`
@@ -1304,7 +1305,6 @@ namespace Util
     /// via the config() member function) consisting of:
     ///   - a MapConfiguration (priority -100) storing application-specific
     ///     properties, as well as properties from bound command line arguments.
-    ///   - a SystemConfiguration (priority 100)
     ///   - the configurations loaded with loadConfiguration().
     ///
     /// The Application class sets a few default properties in
@@ -1354,8 +1354,7 @@ namespace Util
         enum ConfigPriority
         {
             PRIO_APPLICATION = -100,
-            PRIO_DEFAULT = 0,
-            PRIO_SYSTEM = 100
+            PRIO_DEFAULT = 0
         };
 
         Application();
@@ -1480,7 +1479,8 @@ namespace Util
         /// connected to a ConsoleChannel.
         ///
         /// After the logging subsystem has been initialized, which
-   
+        /// usually happens as the first action in Application::initialize(),
+     
 ```
 
 ### Core Architecture Module: `base/poco/Util/include/Poco/Util/ConfigurationView.h`
@@ -1534,12 +1534,7 @@ namespace Util
     /// A ConfigurationView is most useful in combination with a
     /// LayeredConfiguration.
     ///
-    /// If a property is not found in the view, it is searched in
-    /// the original configuration. Given the above example configuration,
-    /// the property named "config.value1" will still be found in the view.
-    ///
-    /// The main reason for this is that placeholder expansion (${property})
-    /// still works as expected given a ConfigurationView.
+    /// Only the properties under the prefix are visible through the view.
     {
     public:
         ConfigurationView(const std::string & prefix, AbstractConfiguration * pConfig);
@@ -1579,11 +1574,11 @@ namespace Util
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #136625** (2026-12-02): **Analyzer: `s.*` in a CTE resolves to an outer lambda alias `s`: `Bad cast from type DB::LambdaNode to DB::ColumnNode`**
-  *Symptoms*: ### Describe what's wrong  With the analyzer, a qualified asterisk `s.*` inside a CTE, where `s` is a table alias in that CTE, is resolved against the outer query's projection alias `s` when that alias names a lambda-containing expression. The query fails with a `LOGICAL_ERROR` cast. With `join_use_nulls = 0` the same query fails with a different, also wrong, error.  Renaming the outer alias (for example `s` to `r`) makes the query run and return `[(1)]`. The old planner (`allow_experimental_analyzer = 0` on 26.8) also runs it.  ### How to reproduce  No tables are needed:  ```sql WITH j AS (SELECT s.*, c.b FROM (SELECT 1 a) s LEFT JOIN (SELECT 1 a, 2 b) c ON s.a = c.a), g AS (SELECT a, sum(b) b FROM j GROUP BY a) SELECT arraySort(x -> x.1, groupArray(tuple(a))) s FROM g SETTINGS join_use_nulls = 1; ```  ``` Code: 49. DB::Exception: Bad cast from type DB::LambdaNode to DB::ColumnNode. (LOGICAL_ERROR) ```  With `SETTINGS join_use_nulls = 0`:  ``` Code: 215. DB::Exception: Column 'c.b' is not under aggregate function and not in GROUP BY keys. In query  j. (NOT_AN_AGGREGATE) ```  ### Versions  | Build | Analyzer | Result | |---|---|---| | 26.12.1.1370 (master) | on | Code 49 (`join_use_nulls = 1`), Code 215 (`join_use_nulls = 0`) | | 26.10.2.664 | on | same | | 26.8.1.2745 | on | Code 49 | | 26.8.1.2745 | off | `[(1)]` |  ### Impact  On 26.10, `allow_experimental_analyzer = 0` no longer selects the old planner, so a query that works on 26.8 or earlier with the analyzer off starts
+- **Issue #137911** (2026-12-05): **Temporary `Log` tables recreated with the same UUID read stale mmap data**
+  *Symptoms*: Recreating a temporary `Log` table with the same UUID returns the previous table's rows when `use_reader_executor = 1` and mmap reads are enabled. Disabling mmap reads returns the new rows.  Run the following in one client session (`clickhouse client --multiquery`). It needs `mmap_cache_size > 0` and permission to create arbitrary temporary tables:  ```sql CREATE TEMPORARY TABLE t UUID '58d85da8-549e-4cef-81df-673746ab0001' (a UInt64 CODEC(NONE)) ENGINE=Log; INSERT INTO t SELECT number+100 FROM numbers(100); SELECT count() FROM t WHERE a<50 SETTINGS use_reader_executor=1, local_filesystem_read_method='mmap', min_bytes_to_use_mmap_io=1; DROP TEMPORARY TABLE t; CREATE TEMPORARY TABLE t UUID '58d85da8-549e-4cef-81df-673746ab0001' (a UInt64 CODEC(NONE)) ENGINE=Log; INSERT INTO t SELECT number FROM numbers(100); SELECT count() FROM t WHERE a<50 SETTINGS use_reader_executor=1, local_filesystem_read_method='mmap', min_bytes_to_use_mmap_io=1; SELECT count() FROM t WHERE a<50 SETTINGS use_reader_executor=0, local_filesystem_read_method='read'; DROP TEMPORARY TABLE t;  ```  Expected query results: `0`, `50`, `50`. Actual results: `0`, `0`, `50`.  Reproduced with both the `Fast test` binary of `a35762bcf02b2cf6653076ef5204848cdf8bf061` and the master `Build (arm_release)` binary of `a8b2febb9e9b252c29b1598ca694bc350194a1ca` (`26.12.1.1788`), which does not contain the related PR. No released binaries were tested.  `TemporaryTableHolder` creates the on-disk table under a name derived fro
 
-- **Issue #135673** (2026-12-01): **timeSeriesSamples treats a one-string qualified table name as a table name in the current database**
-  *Symptoms*: ### Describe what's wrong  On ClickHouse 26.11.1.2508, `timeSeriesSamples('db.table')` does not resolve the qualified name as `db.table`. It instead looks for a table whose name contains the dot in the current database and raises `UNKNOWN_TABLE`. The equivalent identifier and two-string forms read the intended table successfully.  ### Does it reproduce on the most recent release?  No  ### How to reproduce  Run the following as the default user:  ```sql SET allow_experimental_time_series_table = 1;  CREATE DATABASE db2; CREATE TABLE default.ts ENGINE = TimeSeries; CREATE TABLE db2.ts ENGINE = TimeSeries;  INSERT INTO default.ts (metric_name, tags, samples) VALUES ('default_series', map(), [(toDateTime64(1, 3), 11.)]);  INSERT INTO db2.ts (metric_name, tags, samples) VALUES ('qualified_series', map(), [(toDateTime64(1, 3), 22.)]);  SELECT 'identifier', sum(arraySum(x -> x.2, samples)) FROM timeSeriesSamples(db2.ts); -- identifier  22  SELECT 'two_strings', sum(arraySum(x -> x.2, samples)) FROM timeSeriesSamples('db2', 'ts'); -- two_strings  22  SELECT 'one_qualified_string', sum(arraySum(x -> x.2, samples)) FROM timeSeriesSamples('db2.ts'); -- UNKNOWN_TABLE for default.`db2.ts` ```  ### Expected behavior  The identifier, one-string qualified, and two-string qualified forms should all read `db2.ts` and return `22`.  ### Error message and/or stacktrace  ```text Code: 60. DB::Exception: Table default.`db2.ts` does not exist. (UNKNOWN_TABLE) ```   <!-- ch-version-info:start --> ###
+- **Issue #137860** (2026-12-05): **REST catalog tables on a native GCS disk can terminate the server in the S3 disk configuration**
+  *Symptoms*: A `DataLakeCatalog` database using an allowed native GCS disk can terminate the server with `SIGSEGV` while loading an Iceberg table from an Iceberg REST catalog. The table can be empty and have valid metadata; no malformed files are needed.  Reproduced on master `b9728f2d25d9843a1bc7f75b0156725296d84322`, using its `Build (arm_release)` binary (`26.12.1.1762`). A local mock implementing the REST catalog protocol returned a normal Iceberg table and namespace location. The create request succeeded and the subsequent table load terminated the process.  With an allowed native GCS disk `review_gcs` rooted at `gs://review-bucket/root/`, and a REST catalog whose namespace `ns` has location `gs://review-bucket/root/ns`:  ```sql SET allow_database_iceberg = 1; CREATE DATABASE d ENGINE = DataLakeCatalog('<REST catalog URL>', 'unused-key', 'unused-secret') SETTINGS catalog_type = 'rest', warehouse = 'demo', disk = 'review_gcs';  CREATE TABLE d.`ns.t` (x Int32) ENGINE = IcebergS3; -- Expected: a usable empty table. -- Actual: the catalog publishes the table, then the process receives SIGSEGV. ```  The positional key pair lets the generic storage-credential resolution proceed; a native GCS disk supplies its own credentials.  The stack reaches `S3StorageParsedArguments::fromDisk`, `S3ObjectStorage::getS3Settings`, and an invalid settings copy through `StorageS3Configuration::fromDisk`, called by `DatabaseDataLake::tryGetTableImpl`.  `tryGetTableImpl` passes `table_metadata.getTableFormat(
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1600,261 +1595,67 @@ namespace Util
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2fdd0803` (2026-12-03)
-**Commit Message**: Merge pull request #136997 from groeneai/fix-flaky-parquet-wide-rows-insert-memory
+### Incident Patch 1: `7189decd` (2026-12-05)
+**Commit Message**: Merge pull request #137919 from ClickHouse/fix-flaky-04656-pin-max-threads
 
-Fix flaky test `test_parquet_wide_rows_insert_memory`
+Pin `max_threads` in the flaky test `04656_group_by_top_k_in_order_removes_synthetic_sort`
 
-**File**: `tests/integration/test_storage_s3/test.py` (modified, +3/-2)
+**File**: `tests/queries/0_stateless/04656_group_by_top_k_in_order_removes_synthetic_sort.sql` (modified, +4/-0)
 ```diff
-@@ -1647,9 +1647,10 @@ def _write_wide_parquet(instance, started_cluster, shape):
- # Limits sit above what the reader needs on a healthy build and below the peaks
- # these shapes used to reach. Measured on 26.2.19.43 from system.query_log:
- # reads 1.25 GiB from one row group and 257-337 MiB from many, inserts 1.25 GiB
--# and 871 MiB.
-+# and 871 MiB. On master the inserts vary from run to run, up to 946 MiB and
-+# 727 MiB, with how many of the writer's 16 MiB buffers are alive at once.
- READ_MEMORY_LIMIT = {"one_row_group": "1Gi", "many_row_groups": "512Mi"}
--INSERT_MEMORY_LIMIT = {"one_row_group": "1Gi", "many_row_groups": "720Mi"}
-+INSERT_MEMORY_LIMIT = {"one_row_group": "1152Mi", "many_row_groups": "800Mi"}
+@@ -8,6 +8,10 @@
+ SET serialize_query_plan = 0;
  
- # Empty in tree: master has one Parquet reader, and
- # `input_format_parquet_use_native_reader_v3` no longer selects between two.
+ SET max_rows_to_group_by = 0;
++-- With `max_threads = auto`, every statement is planned with the fair share of CPU slots at that moment
++-- (`use_concurrency_control_for_max_threads`). The number of streams decides whether the read in order is split
++-- into layers (`Skip merging: 1`), so the two plans that are compared below could differ. Pin it.
++SET max_threads = 4;
+ -- CI randomizes query_plan_max_limit_for_top_k_optimization (can be tiny); pin it.
+ SET query_plan_max_limit_for_top_k_optimization = 1000;
+ SET enable_group_by_top_k_optimization = 1;
 ```
 
 ---
 
-### Incident Patch 2: `634ada0e` (2026-12-03)
-**Commit Message**: Merge pull request #132834 from groeneai/fix-stale-normal-projection-after-lightweight-delete
+### Incident Patch 2: `f6e178ad` (2026-12-05)
+**Commit Message**: Merge pull request #137881 from groeneai/fix-01814-in-order-block-bytes-clamp
 
-Fix lightweight-deleted rows returned by normal projection parts written by older versions
+Fix flaky test `01814_distributed_push_down_limit`
 
-**File**: `src/Storages/MergeTree/Compaction/PartProperties.cpp` (modified, +2/-1)
+**File**: `tests/queries/0_stateless/01814_distributed_push_down_limit.sh` (modified, +1/-0)
 ```diff
-@@ -68,8 +68,9 @@ std::set<std::string> getCalculatedProjectionNames(const MergeTreeDataPartPtr &
- {
-     std::set<std::string> projection_names;
+@@ -1,5 +1,6 @@
+ #!/usr/bin/env bash
+ # Tags: distributed
++# Random settings limits: aggregation_in_order_max_block_bytes=(1048576, None)
  
-+    /// A broken projection that may hold lightweight-deleted rows still counts: its part has `_row_exists`, so a merge rebuilds or drops it.
-     for (auto && [name, projection_part] : part->getProjectionParts())
--        if (!projection_part->is_broken)
-+        if (!projection_part->is_broken || !part->getProjectionPartDeletedRowsReason(*projection_part).empty())
-             projection_names.insert(name);
+ # shellcheck disable=SC2206
  
-     return projection_names;
-```
-
-**File**: `src/Storages/MergeTree/IMergeTreeDataPart.cpp` (modified, +29/-0)
-```diff
-@@ -159,6 +159,7 @@ namespace ErrorCodes
-     extern const int NOT_IMPLEMENTED;
-     extern const int NO_SUCH_COLUMN_IN_TABLE;
-     extern const int NUMBER_OF_COLUMNS_DOESNT_MATCH;
-+    extern const int BROKEN_PROJECTION;
- }
- 
- namespace FailPoints
-@@ -2025,7 +2026,15 @@ void IMergeTreeDataPart::loadProjections(
-                         part->loadChecksums(require_columns_checksums);
-                     }
-                     else
-+                    {
-                         part->loadColumnsChecksumsIndexes(require_columns_checksums, check_consistency);
-+                        if (String reason = getProjectionPartDeletedRowsReason(*part); !reason.empty())
-+                        {
-+                            LOG_WARNING(storage.log, "Will consider projection broken. Reason: {}", reason);
-+                            has_broken_projection = true;
-+                            part->setBrokenReason(reason, ErrorCodes::BROKEN_PROJECTION);
-+                        }
-+                    }
-                 }
-                 catch (...)
-                 {
-@@ -4211,6 +4220,26 @@ bool IMergeTreeDataPart::hasBrokenProjection(const String & projection_name) con
-     return it->second->is_broken;
- }
- 
-+String IMergeTreeDataPart::getProjectionPartDeletedRowsReason(const IMergeTreeDataPart & projection_part) const
-+{
-+    /// A normal projection part without `WHERE` has one row per visible row of its parent, so one not smaller than a parent
-+    /// with `_row_exists` holds deleted rows, unless the mask has no zero.
-+    if (projection_part.rows_count < rows_count || !hasLightweightDelete())
-+        return {};
-+
-+    const auto metadata_snapshot = storage.getInMemoryMetadataPtr(storage.getContext(), false);
-+    const auto & projections = metadata_snapshot->getProjections();
-+    if (!projections.has(projection_part.name))
-+        return {};
-+    const auto & projection = projections.get(projection_part.name);
-+    if (projection.type != ProjectionDescription::Type::Normal || projection.where_clause_ast)
-+        return {};
-+
-+    return fmt::format(
-+        "Projection {} of part {} may contain lightweight-deleted rows written by an older version: it has as many rows as the part ({})",
-+        projection_part.name, name, projection_part.rows_count);
-+}
-+
- bool IMergeTreeDataPart::hasUnloadedProjection(const String & projection_name) const
- {
-     return !hasProjection(projection_name) && checksums.has(projection_name + ".proj");
-```
-
-**File**: `src/Storages/MergeTree/IMergeTreeDataPart.h` (modified, +3/-0)
-```diff
-@@ -658,6 +658,9 @@ class IMergeTreeDataPart : public std::enable_shared_from_this<IMergeTreeDataPar
- 
-     bool hasBrokenProjection(const String & projection_name) const;
- 
-+    /// Returns why the projection part `projection_part` of this part may hold lightweight-deleted rows, or an empty string.
-+    String getProjectionPartDeletedRowsReason(const IMergeTreeDataPart & projection_part) const;
-+
-     /// Listed in checksums but not loaded by loadProjections, e.g. because the part was loaded with table metadata that did not have it yet.
-     bool hasUnloadedProjection(const String & projection_name) const;
- 
-```
-
-**File**: `src/Storages/MergeTree/checkDataPart.cpp` (modified, +3/-0)
-```diff
-@@ -504,6 +504,9 @@ static IMergeTreeDataPart::Checksums checkDataPart(
-                 projection_columns, projection->getType(),
-                 projection->getFileNamesWithoutChecksums(),
-                 read_settings, require_checksums, is_cancelled, noop, /* throw_on_broken_projection */false);
-+
-+            if (String reason = data_part->getProjectionPartDeletedRowsReason(*projection); !reason.empty())
-+                throw Exception(ErrorCodes::BROKEN_PROJECTION, "{}", reason);
-         }
-         catch (...)
-         {
-```
-
-**File**: `tests/integration/test_backward_compatibility/test_lightweight_delete_normal_projection_upgrade.py` (added, +81/-0)
-```diff
-@@ -0,0 +1,81 @@
-+import pytest
-+
-+from helpers.cluster import ClickHouseCluster
-+
-+cluster = ClickHouseCluster(__file__)
-+
-+# 26.2 rebuilds a normal projection after a lightweight DELETE without dropping the deleted rows.
-+node = cluster.add_instance(
-+    "node",
-+    image="clickhouse/clickhouse-server",
-+    tag="26.2",
-+    with_installed_binary=True,
-+    stay_alive=True,
-+)
-+
-+
-+@pytest.fixture(scope="module")
-+def started_cluster():
-+    try:
-+        cluster.start()
-+        yield cluster
-+    finally:
-+        cluster.shutdown()
-+
-+
-+def projection_rows_per_partition():
-+    return node.query(
-+        "SELECT partition_id, sum(rows) FROM system.projection_parts "
-+        "WHERE table = 't' AND active GROUP BY partition_id ORDER BY partition_id"
-+    )
-+
-+
-+def projection_parts():
-+    return node.query(
-+        "SELECT partition_id, rows, is_broken, exception_code, exception LIKE '%may contain lightweight-deleted rows%' "
-+        "FROM system.projection_parts WHERE table = 't' AND active ORDER BY partition_id, rows"
-+    )
-+
-+
-+def test_normal_projection_with_deleted_rows_after_upgrade(started_cluster):
-+    node.query(
-+        "CREATE TABLE t (k UInt64, g UInt8, v UInt64, PROJECTION p (SELECT * ORDER BY v)) "
-+        "ENGINE = MergeTree PARTITION BY intDiv(k, 10000) ORDER BY k "
-+        "SETTINGS lightweight_mutation_projection_mode = 'rebuild', index_granularity = 128"
-+    )
-+    node.query(
-+        "INSERT INTO t SELECT number, number % 4, number % 10000 FROM numbers(20000)"
-+    )
-+    node.query("DELETE FROM t WHERE g <= 1")
-+    assert projection_rows_per_partition() == "0\t10000\n1\t10000\n"
-+    assert node.query("SELECT count() FROM t") == "10000\n"
-+
-+    node.restart_with_latest_version()
-+
-+    node.query("SYSTEM STOP MERGES t")
-+    node.query("INSERT INTO t SELECT number, 2, number FROM numbers(1000)")
-+    assert (
-+        projection_parts()
-+        == "0\t1000\t0\t0\t0\n0\t10000\t1\t713\t1\n1\t10000\t1\t713\t1\n"
-+    )
-+
-+    query = "SELECT count() FROM t WHERE v < 1000"
-+    assert node.query(query, settings={"optimize_use_projections": 0}) == "2000\n"
-+    assert node.query(query, settings={"force_optimize_projection": 1}) == "2000\n"
-+    assert (
-+        node.query("CHECK TABLE t SETTINGS check_query_single_value_result = 1")
-+        == "0\n"
-+    )
-+
-+    node.query("SYSTEM START MERGES t")
-+    node.query("OPTIMIZE TABLE t PARTITION 0 FINAL SETTINGS optimize_throw_if_noop = 1")
-+    assert projection_parts() == "0\t6000\t0\t0\t0\n1\t10000\t1\t713\t1\n"
-+    assert node.query(query, settings={"force_optimize_projection": 1}) == "2000\n"
-+
-+    node.query("ALTER TABLE t MATERIALIZE PROJECTION p SETTINGS mutations_sync = 2")
-+    assert projection_parts() == "0\t6000\t0\t0\t0\n1\t5000\t0\t0\t0\n"
-+    assert node.query(query, settings={"force_optimize_projection": 1}) == "2000\n"
-+    assert (
-+        node.query("CHECK TABLE t SETTINGS check_query_single_value_result = 1")
-+        == "1\n"
-+    )
 ```
 
 ---
 
-### Incident Patch 3: `d8d81502` (2026-12-03)
-**Commit Message**: Merge pull request #136400 from groeneai/split-debug-symbols-without-dwarf
+### Incident Patch 3: `fab5594b` (2026-12-05)
+**Commit Message**: Merge pull request #137884 from groeneai/fix-04537-in-order-block-bytes-clamp
 
-Strip debug symbols at link time in PR `amd_release` builds without ThinLTO
+Fix flaky test `04537_aggregation_in_order_serialized_keys`
 
-**File**: `CMakeLists.txt` (modified, +2/-1)
+**File**: `tests/queries/0_stateless/04537_aggregation_in_order_serialized_keys.sql` (modified, +1/-0)
 ```diff
-@@ -204,7 +204,8 @@ if (OS_LINUX)
- 
-     # In Release builds, strip residual debug sections that may come from contrib
-     # libraries or Rust crates compiled with debug info by their own build systems.
--    if (CMAKE_BUILD_TYPE_UC STREQUAL "RELEASE" AND NOT SPLIT_DEBUG_SYMBOLS)
-+    option (STRIP_DEBUG_SYMBOLS_AT_LINK "Strip debug symbols at link time, without changing the compile commands" OFF)
-+    if ((CMAKE_BUILD_TYPE_UC STREQUAL "RELEASE" AND NOT SPLIT_DEBUG_SYMBOLS) OR STRIP_DEBUG_SYMBOLS_AT_LINK)
-         set (CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,--strip-debug")
-     endif ()
- endif ()
-```
-
-**File**: `ci/jobs/build_clickhouse.py` (modified, +3/-0)
-```diff
-@@ -498,6 +498,9 @@ def main():
-         print("NOTE: no AMD performance comparison in this PR - build without ThinLTO, PGO and BOLT")
-         assert "-DENABLE_THINLTO=1" in cmake_cmd
-         cmake_cmd = cmake_cmd.replace("-DENABLE_THINLTO=1", "-DENABLE_THINLTO=0")
-+        # Only official builds need debug info. `-DDISABLE_ALL_DEBUG_SYMBOLS=1` would change the
-+        # compile commands and miss the compiler cache of `amd_binary`, so strip it at link time.
-+        cmake_cmd += " -DSTRIP_DEBUG_SYMBOLS_AT_LINK=1"
- 
-     cmake_cmd += flavor_cmake_options(
-         cmake_cmd,
+@@ -1,3 +1,4 @@
++-- Random settings limits: aggregation_in_order_max_block_bytes=(1048576, None)
+ -- Regression test for a quadratic blowup in aggregation in order that showed up as a
+ -- "Hung check failed, possible deadlock found" in the server-side AST fuzzer stress test.
+ --
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #137134** (2026-12-03): Backport #136515 to 26.8: Fix connections to MySQL-compatible servers which reject `SET sql_mode` with an expression (@robot-ch-test-poll)
-- **PR #137128** (2026-12-03): Reduce the code size of `NumericIndexedVector`: compile the bit-sliced operations once per index type (@alexey-milovidov)
-- **PR #137113** (2026-12-03): Backport #136515 to 26.11: Fix connections to MySQL-compatible servers which reject `SET sql_mode` with an expression (@robot-ch-test-poll4)
-- **PR #137112** (2026-12-03): Cherry pick #136515 to 26.10: Fix connections to MySQL-compatible servers which reject `SET sql_mode` with an expression (@robot-ch-test-poll4)
-- **PR #137110** (2026-12-03): Cherry pick #136515 to 26.9: Fix connections to MySQL-compatible servers which reject `SET sql_mode` with an expression (@robot-ch-test-poll4)
-- **PR #137109** (2026-12-03): Cherry pick #136515 to 26.8: Fix connections to MySQL-compatible servers which reject `SET sql_mode` with an expression (@robot-ch-test-poll4)
+- **PR #137940** (2026-12-05): Do not use `MD5` in the test of all attribute types of hashed dictionaries (@alexey-milovidov)
+- **PR #137929** (closed): Do not merge identical functions in the aarch64 release build: lld crashes, `Build (arm_release)` fails on master (@alexey-milovidov)
+- **PR #137919** (2026-12-05): Pin `max_threads` in the flaky test `04656_group_by_top_k_in_order_removes_synthetic_sort` (@alexey-milovidov)
+- **PR #137914** (2026-12-05): Bring the fish back to the CI report page (@alexey-milovidov)
+- **PR #137907** (2026-12-05): Do not skip PRs with an `UNKNOWN` merge state in `enqueue_reviewed_prs.py` (@alexey-milovidov)
+- **PR #137906** (2026-12-05): Fix wrong results of `rowNumberInAllBlocks` and other stateful functions when an index skips granules below them (@groeneai)
 
 ---
 
@@ -1874,34 +1675,34 @@ Strip debug symbols at link time in PR `amd_release` builds without ThinLTO
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in test.py
+## X. Empirical Invariant Guard in 04656_group_by_top_k_in_order_removes_synthetic_sort.sql
 
 **RULE**:
-When implementing operations in `tests/integration/test_storage_s3/test.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/queries/0_stateless/04656_group_by_top_k_in_order_removes_synthetic_sort.sql`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2fdd0803`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7189decd`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/integration/test_storage_s3/test.py`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/queries/0_stateless/04656_group_by_top_k_in_order_removes_synthetic_sort.sql`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-# and 871 MiB. On master the inserts vary from run to run, up to 946 MiB and
-# 727 MiB, with how many of the writer's 16 MiB buffers are alive at once.
-INSERT_MEMORY_LIMIT = {"one_row_group": "1152Mi", "many_row_groups": "800Mi"}
+-- With `max_threads = auto`, every statement is planned with the fair share of CPU slots at that moment
+-- (`use_concurrency_control_for_max_threads`). The number of streams decides whether the read in order is split
+-- into layers (`Skip merging: 1`), so the two plans that are compared below could differ. Pin it.
+SET max_threads = 4;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-# and 871 MiB.
-INSERT_MEMORY_LIMIT = {"one_row_group": "1Gi", "many_row_groups": "720Mi"}
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2fdd0803` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7189decd` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

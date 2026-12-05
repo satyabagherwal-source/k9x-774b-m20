@@ -16496,3 +16496,6 @@
 | `CYCLE-20261205-RG69` | `2026-12-05T21:39:56.961Z` | `Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md` | Yes (`919ae876...`) |
 | `CYCLE-20261205-RQ2Q` | `2026-12-05T21:40:09.794Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12482` | Yes (`181632f6...`) |
 | `CYCLE-20261205-RS2D` | `2026-12-05T21:40:12.373Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12483` | Yes (`40b0adab...`) |
+| `CYCLE-20261205-4TXE` | `2026-12-05T21:50:21.314Z` | `pablodawson/MiniMax-H3-360-Orbit-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pablodawson-minimax-h3-360-orbit-lora-learnings.md` | Yes (`4d25d6f0...`) |
+| `CYCLE-20261205-4ZZT` | `2026-12-05T21:50:29.177Z` | `wzh4869/AppPorts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12484` | Yes (`1fdabdda...`) |
+| `CYCLE-20261205-567Q` | `2026-12-05T21:50:37.238Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12485` | Yes (`4c97299c...`) |

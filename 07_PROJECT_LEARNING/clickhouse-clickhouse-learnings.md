@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source**: github ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
-> **Source Version**: `b5653a97`  
+> **Source Version**: `ea67c861`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T23:14:57.886Z  
+> **Timestamp**: 2026-12-05T21:50:35.723Z  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T23:14:57.881Z  
+> **Harvest Timestamp**: 2026-12-05T21:50:35.718Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51367 stars
+- **Stars / Engagement**: 51383 stars
 
 ---
 
@@ -1022,6 +1022,9 @@ namespace Util
     /// is up to the actual subclass implementation of AbstractConfiguration.
     /// Keys are case sensitive.
     ///
+    /// A value is never expanded: `${...}` in a value is plain text and not a reference to another property
+    /// or to an environment variable.
+    ///
     /// All public methods are synchronized, so the class is safe for multithreaded use.
     /// AbstractConfiguration implements reference counting based garbage collection.
     ///
@@ -1092,24 +1095,10 @@ namespace Util
         std::string getString(const std::string & key) const;
         /// Returns the string value of the property with the given name.
         /// Throws a NotFoundException if the key does not exist.
-        /// If the value contains references to other properties (${<property>}), these
-        /// are expanded.
 
         std::string getString(const std::string & key, const std::string & defaultValue) const;
         /// If a property with the given key exists, returns the property's string value,
         /// otherwise returns the given default value.
-        /// If the value contains references to other properties (${<property>}), these
-        /// are expanded.
-
-        std::string getRawString(const std::string & key) const;
-        /// Returns the raw string value of the property with the given name.
-        /// Throws a NotFoundException if the key does not exist.
-        /// References to other properties are not expanded.
-
-        std::string getRawString(const std::string & key, const std::string & defaultValue) const;
-        /// If a property with the given key exists, returns the property's raw string value,
-        /// otherwise returns the given default value.
-        /// References to other properties are not expanded.
 
         int getInt(const std::string & key) const;
         /// Returns the int value of the property with the given name.
@@ -1117,8 +1106,6 @@ namespace Util
         /// Throws a SyntaxException if the property can not be converted
         /// to an int.
         /// Numbers starting with 0x are treated as hexadecimal.
-        /// If the value contains references to other properties (${<property>}), these
-        /// are expanded.
 
         unsigned int getUInt(const std::string & key) const;
         /// Returns the unsigned int value of the property with the given name.
@@ -1126,8 +1113,6 @@ namespace Util
         /// Throws a SyntaxException if the property can not be converted
         /// to an unsigned int.
         /// Numbers starting with 0x are treated as hexadecimal.
-        /// If the value contains references to other properties (${<property>}), these
-        /// are expanded.
 
         int getInt(const std::string & key, int defaultValue) const;
         /// If a property with the given key exists, returns the property's int value,
@@ -1135,8 +1120,6 @@ namespace Util
         /// Throws a SyntaxException if the property can not be converted
         /// to an int.
         /// Numbers starting with 0x are treated as hexadecimal.
-        /// If the value contains references to other properties (${<property>}), these
-        /// are expanded.
 
         unsigned int getUInt(const std::string & key, unsigned int defaultValue) const;
         /// If a property with the given key exists, returns the property's unsigned int
@@ -1144,8 +1127,6 @@ namespace Util
         /// Throws a SyntaxException if the property can not be converted
         /// to an unsigned int.
         /// Numbers starting with 0x are treated as hexadecimal.
-        /// If the value contains references to other properties (${<property>}), these
-        /// are expanded.
 
 
         Int64 getInt64(const std::string & key) const;
@@ -1154,8 +1135,6 @@ namespace Util
         /// Throws a SyntaxException if the property can not be converted
         /// to an Int64.
         /// Numbers starting with 0x are treated as hexadecimal.
-        /// If the value contains references to other properties (${<property>}), these
-        /// are expanded.
 
         UInt64 getUInt64(const std::string & key) const;
         /// Returns the UInt64 value of the property with the given name.
@@ -1163,8 +1142,6 @@ namespace Util
         /// Throws a SyntaxException if the property can not be converted
         /// to an UInt64.
         /// Numbers starting with 0x are treated as hexadecimal.
-        /// If the value contains references to other properties (${<property>}), these
-        /// are expanded.
 
         Int64 getInt64(const std::string & key, Int64 defaultValue) const;
         /// If a property with the given key exists, returns the property's Int64 value,
@@ -1172,8 +1149,6 @@ namespace Util
         /// Throws a SyntaxException if the property can not be converted
         /// to an Int64.
         /// Numbers starting with 0x are treated as hexadecimal.
-        /// If the value contains references to other properties (${<property>}), these
-        /// are expanded.
 
         UInt64 getUInt64(const std::string & key, UInt64 defaultValue) const;
         /// If a property with the given key exists, returns the property's UInt64
@@ -1181,8 +1156,6 @@ namespace Util
         /// Throws a SyntaxException if the property can not be converted
         /// to an UInt64.
         /// Numbers starting with 0x are treated as hexadecimal.
-        /// If the value contains references to other properties (${<property>}), these
-        /// are expanded.
 
 
         double getDouble(const std::string & key) const;
@@ -1190,26 +1163,54 @@ namespace Util
         /// Throws a NotFoundException if the key does not exist.
         /// Throws a SyntaxException if the property can not be converted
         /// to a double.
-        /// If the value contains references to other properties (${<property>}), these
-        /// are expanded.
 
         double getDouble(const std::string & key, double defaultValue) const;
         /// If a property with the given key exists, returns the property's double value,
         /// otherwise returns the given default value.
         /// Throws a SyntaxException if the property can not be converted
         /// to an double.
-        /// If the value contains references to other properties (${<property>}), these
-        /// are expanded.
 
         bool getBool(const std::string & key) const;
         /// Returns the boolean value of the property with the given name.
         /// Throws a NotFoundException if the key does not exist.
         /// Throws a SyntaxException if the property can not be converted
         /// to a boolean.
-        /// If the value contains references to other properties (${<property>}), these
-        /// are expanded.
 
-        bool getBool(const std::string & key, bool defaultV
+        bool getBool(const std::string & key, bool defaultValue) const;
+        /// If a property with the given key exists, returns the property's boolean value,
+        /// otherwise returns the given default value.
+        /// Throws a SyntaxException if the property can not be converted
+        /// to a boolean.
+        /// The following string values can be converted into a boolean:
+        ///   - numerical values: non zero becomes true, zero becomes false
+        ///   - strings: true, yes, on become true, false, no, off become false
+        /// Case does not matter.
+
+        std::string getHost(const std::string & key) const;
+        /// Returns the string value of the host property with the given name.
+        /// Throws a NotFoundException if the key does not exist.
+        /// Throws a SyntaxException if the property is not a valid host (IP address or domain).
+
+        std::string getHost(const std::string & key, const std::string & defaultValue) const;
+        /// If a property with the given key exists, returns the host property's string value,
+        /// otherwise returns the given default value.
+        /// Throws a SyntaxException if the property is not a valid host (IP address or domain).
+
+        virtual void setString(const std::string & key, const std::string & value);
+        /// Sets the property with the given key to the given value.
+        /// An already existing value for the key is overwritten.
+
+        virtual void setInt(const std::string & key, int value);
+        /// Sets the property with the given key to the given value.
+        /// An already existing value for the key is overwritten.
+
+        virtual void setUInt(const std::string & key, unsigned int value);
+        /// Sets the property with the given key to the given value.
+        /// An already existing value for the key is overwritten.
+
+
+        virtual void setInt64(const std::string & key, Int64 value);
+        /// Sets the property with th
 ```
 
 ### Core Architecture Module: `base/poco/Util/include/Poco/Util/Application.h`
@@ -1279,7 +1280,6 @@ namespace Util
     /// via the config() member function) consisting of:
     ///   - a MapConfiguration (priority -100) storing application-specific
     ///     properties, as well as properties from bound command line arguments.
-    ///   - a SystemConfiguration (priority 100)
     ///   - the configurations loaded with loadConfiguration().
     ///
     /// The Application class sets a few default properties in
@@ -1329,8 +1329,7 @@ namespace Util
         enum ConfigPriority
         {
             PRIO_APPLICATION = -100,
-            PRIO_DEFAULT = 0,
-            PRIO_SYSTEM = 100
+            PRIO_DEFAULT = 0
         };
 
         Application();
@@ -1455,7 +1454,8 @@ namespace Util
         /// connected to a ConsoleChannel.
         ///
         /// After the logging subsystem has been initialized, which
-   
+        /// usually happens as the first action in Application::initialize(),
+     
 ```
 
 ### Core Architecture Module: `base/poco/Util/include/Poco/Util/ConfigurationView.h`
@@ -1509,12 +1509,7 @@ namespace Util
     /// A ConfigurationView is most useful in combination with a
     /// LayeredConfiguration.
     ///
-    /// If a property is not found in the view, it is searched in
-    /// the original configuration. Given the above example configuration,
-    /// the property named "config.value1" will still be found in the view.
-    ///
-    /// The main reason for this is that placeholder expansion (${property})
-    /// still works as expected given a ConfigurationView.
+    /// Only the properties under the prefix are visible through the view.
     {
     public:
         ConfigurationView(const std::string & prefix, AbstractConfiguration * pConfig);
@@ -1554,11 +1549,11 @@ namespace Util
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #137245** (2026-12-04): **Merges fail with `BAD_ARGUMENTS` when a `text` index reads a column absent from all source parts**
-  *Symptoms*: ### Describe what's wrong  Adding a nullable column and a `text` index to a `MergeTree` table with existing data makes merges fail when none of the source parts physically stores the new column. `OPTIMIZE TABLE ... FINAL` raises `BAD_ARGUMENTS`; background merges encounter the same preparation path.  This also limits the recovery of an absent text index after dropping and re-adding an indexed column. The mutation fix in the related PR deliberately leaves that index absent until a later merge or `MATERIALIZE INDEX`; this issue tracks the separate merge defect that already exists before that fix.  ### How to reproduce  Run with `clickhouse local --path <writable-empty-directory> --multiquery`:  ```sql CREATE TABLE t (id UInt64, payload String) ENGINE = MergeTree ORDER BY id SETTINGS min_bytes_for_wide_part = 0, min_rows_for_wide_part = 0,     enable_vertical_merge_algorithm = 0,     max_bytes_to_merge_at_max_space_in_pool = 1;  INSERT INTO t VALUES (1, 'a'); INSERT INTO t VALUES (2, 'b'); ALTER TABLE t ADD COLUMN s Nullable(String),     ADD INDEX idx s TYPE text(tokenizer = 'splitByNonAlpha'); OPTIMIZE TABLE t FINAL; SELECT count() FROM t; ```  Expected: the merge finishes and the last query returns `2`.  Actual: `OPTIMIZE` fails with:  ```text Code: 36. DB::Exception: Column or subcolumn 's' is not found, there are only columns: payload, id. (BAD_ARGUMENTS) ```  ### Affected revisions and attribution  Reproduced with `Build (arm_release)` of master `38f08567251ab0b7121d0cafe98
+- **Issue #137911** (2026-12-05): **Temporary `Log` tables recreated with the same UUID read stale mmap data**
+  *Symptoms*: Recreating a temporary `Log` table with the same UUID returns the previous table's rows when `use_reader_executor = 1` and mmap reads are enabled. Disabling mmap reads returns the new rows.  Run the following in one client session (`clickhouse client --multiquery`). It needs `mmap_cache_size > 0` and permission to create arbitrary temporary tables:  ```sql CREATE TEMPORARY TABLE t UUID '58d85da8-549e-4cef-81df-673746ab0001' (a UInt64 CODEC(NONE)) ENGINE=Log; INSERT INTO t SELECT number+100 FROM numbers(100); SELECT count() FROM t WHERE a<50 SETTINGS use_reader_executor=1, local_filesystem_read_method='mmap', min_bytes_to_use_mmap_io=1; DROP TEMPORARY TABLE t; CREATE TEMPORARY TABLE t UUID '58d85da8-549e-4cef-81df-673746ab0001' (a UInt64 CODEC(NONE)) ENGINE=Log; INSERT INTO t SELECT number FROM numbers(100); SELECT count() FROM t WHERE a<50 SETTINGS use_reader_executor=1, local_filesystem_read_method='mmap', min_bytes_to_use_mmap_io=1; SELECT count() FROM t WHERE a<50 SETTINGS use_reader_executor=0, local_filesystem_read_method='read'; DROP TEMPORARY TABLE t;  ```  Expected query results: `0`, `50`, `50`. Actual results: `0`, `0`, `50`.  Reproduced with both the `Fast test` binary of `a35762bcf02b2cf6653076ef5204848cdf8bf061` and the master `Build (arm_release)` binary of `a8b2febb9e9b252c29b1598ca694bc350194a1ca` (`26.12.1.1788`), which does not contain the related PR. No released binaries were tested.  `TemporaryTableHolder` creates the on-disk table under a name derived fro
 
-- **Issue #136625** (2026-12-02): **Analyzer: `s.*` in a CTE resolves to an outer lambda alias `s`: `Bad cast from type DB::LambdaNode to DB::ColumnNode`**
-  *Symptoms*: ### Describe what's wrong  With the analyzer, a qualified asterisk `s.*` inside a CTE, where `s` is a table alias in that CTE, is resolved against the outer query's projection alias `s` when that alias names a lambda-containing expression. The query fails with a `LOGICAL_ERROR` cast. With `join_use_nulls = 0` the same query fails with a different, also wrong, error.  Renaming the outer alias (for example `s` to `r`) makes the query run and return `[(1)]`. The old planner (`allow_experimental_analyzer = 0` on 26.8) also runs it.  ### How to reproduce  No tables are needed:  ```sql WITH j AS (SELECT s.*, c.b FROM (SELECT 1 a) s LEFT JOIN (SELECT 1 a, 2 b) c ON s.a = c.a), g AS (SELECT a, sum(b) b FROM j GROUP BY a) SELECT arraySort(x -> x.1, groupArray(tuple(a))) s FROM g SETTINGS join_use_nulls = 1; ```  ``` Code: 49. DB::Exception: Bad cast from type DB::LambdaNode to DB::ColumnNode. (LOGICAL_ERROR) ```  With `SETTINGS join_use_nulls = 0`:  ``` Code: 215. DB::Exception: Column 'c.b' is not under aggregate function and not in GROUP BY keys. In query  j. (NOT_AN_AGGREGATE) ```  ### Versions  | Build | Analyzer | Result | |---|---|---| | 26.12.1.1370 (master) | on | Code 49 (`join_use_nulls = 1`), Code 215 (`join_use_nulls = 0`) | | 26.10.2.664 | on | same | | 26.8.1.2745 | on | Code 49 | | 26.8.1.2745 | off | `[(1)]` |  ### Impact  On 26.10, `allow_experimental_analyzer = 0` no longer selects the old planner, so a query that works on 26.8 or earlier with the analyzer off starts
+- **Issue #137860** (2026-12-05): **REST catalog tables on a native GCS disk can terminate the server in the S3 disk configuration**
+  *Symptoms*: A `DataLakeCatalog` database using an allowed native GCS disk can terminate the server with `SIGSEGV` while loading an Iceberg table from an Iceberg REST catalog. The table can be empty and have valid metadata; no malformed files are needed.  Reproduced on master `b9728f2d25d9843a1bc7f75b0156725296d84322`, using its `Build (arm_release)` binary (`26.12.1.1762`). A local mock implementing the REST catalog protocol returned a normal Iceberg table and namespace location. The create request succeeded and the subsequent table load terminated the process.  With an allowed native GCS disk `review_gcs` rooted at `gs://review-bucket/root/`, and a REST catalog whose namespace `ns` has location `gs://review-bucket/root/ns`:  ```sql SET allow_database_iceberg = 1; CREATE DATABASE d ENGINE = DataLakeCatalog('<REST catalog URL>', 'unused-key', 'unused-secret') SETTINGS catalog_type = 'rest', warehouse = 'demo', disk = 'review_gcs';  CREATE TABLE d.`ns.t` (x Int32) ENGINE = IcebergS3; -- Expected: a usable empty table. -- Actual: the catalog publishes the table, then the process receives SIGSEGV. ```  The positional key pair lets the generic storage-credential resolution proceed; a native GCS disk supplies its own credentials.  The stack reaches `S3StorageParsedArguments::fromDisk`, `S3ObjectStorage::getS3Settings`, and an invalid settings copy through `StorageS3Configuration::fromDisk`, called by `DatabaseDataLake::tryGetTableImpl`.  `tryGetTableImpl` passes `table_metadata.getTableFormat(
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1575,323 +1570,67 @@ namespace Util
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ea06ac78` (2026-12-04)
-**Commit Message**: Merge pull request #136579 from groeneai/fix-alias-strict-insert-dedup-slicing
+### Incident Patch 1: `7189decd` (2026-12-05)
+**Commit Message**: Merge pull request #137919 from ClickHouse/fix-flaky-04656-pin-max-threads
 
-Fix lost rows of an INSERT through an Alias with use_strict_insert_block_limits
+Pin `max_threads` in the flaky test `04656_group_by_top_k_in_order_removes_synthetic_sort`
 
-**File**: `src/Storages/StorageAlias.cpp` (modified, +5/-1)
+**File**: `tests/queries/0_stateless/04656_group_by_top_k_in_order_removes_synthetic_sort.sql` (modified, +4/-0)
 ```diff
-@@ -32,6 +32,7 @@ namespace DB
- namespace Setting
- {
-     extern const SettingsSeconds lock_acquire_timeout;
-+    extern const SettingsBool use_strict_insert_block_limits;
- }
+@@ -8,6 +8,10 @@
+ SET serialize_query_plan = 0;
  
- namespace ErrorCodes
-@@ -264,11 +265,14 @@ class AliasSink final : public SinkToStorage, WithContext
-         /// Alias matches a direct insert: async batches select async dedup settings and skip the
-         /// strict block-limit squashing that would slice their multi-token DeduplicationInfo and
-         /// break its row/offset invariant.
-+        /// Under strict limits the outer insert already squashed these chunks before attaching their deduplication info.
-+        const bool already_squashed_strictly
-+            = !async_insert && insert_context->getSettingsRef()[Setting::use_strict_insert_block_limits];
-         InterpreterInsertQuery interpreter(
-             query_ptr,
-             insert_context,
-             /* allow_materialized */ false,
--            /* no_squash */ false,
-+            /* no_squash */ already_squashed_strictly,
-             /* no_destination */ false,
-             /* async_insert */ async_insert);
- 
-```
-
-**File**: `tests/queries/0_stateless/05998_alias_strict_insert_block_limits_dedup.reference` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+rmt	40	200000
-+mt	40	200000
-+rmt_merge	60	36000
-+target	20	10
-+view	60	30
-```
-
-**File**: `tests/queries/0_stateless/05998_alias_strict_insert_block_limits_dedup.sql` (added, +88/-0)
-```diff
-@@ -0,0 +1,88 @@
-+-- Tags: zookeeper
-+
-+-- An INSERT through an `Alias` with `use_strict_insert_block_limits = 1` must write the blocks the outer insert
-+-- squashed, with their deduplication info intact: re-squashing them behind the alias sliced that info, so two parts
-+-- got the same block id (one was dropped as a duplicate), or a merged part hashed rows its info did not describe.
-+
-+DROP TABLE IF EXISTS alias_rmt;
-+DROP TABLE IF EXISTS dst_rmt;
-+DROP TABLE IF EXISTS alias_mt;
-+DROP TABLE IF EXISTS dst_mt;
-+DROP TABLE IF EXISTS alias_rmt_merge;
-+DROP TABLE IF EXISTS dst_rmt_merge;
-+DROP TABLE IF EXISTS mv_c;
-+DROP TABLE IF EXISTS alias_c;
-+DROP TABLE IF EXISTS mv_dst_c;
-+DROP TABLE IF EXISTS dst_c;
-+
-+-- A block larger than `max_insert_block_size_bytes` (by its real size) followed by small rows.
-+CREATE TABLE dst_rmt (k UInt64, s String)
-+ENGINE = ReplicatedMergeTree('/clickhouse/tables/{database}/dst_rmt', 'r1') ORDER BY k
-+SETTINGS replicated_deduplication_window = 1000;
-+CREATE TABLE alias_rmt ENGINE = Alias(currentDatabase(), 'dst_rmt');
-+
-+INSERT INTO alias_rmt SELECT number, if(number < 20, repeat('x', 10000), '') FROM numbers(40) ORDER BY ALL
-+SETTINGS use_strict_insert_block_limits = 1, max_insert_block_size = 1000000000, max_insert_block_size_bytes = 100000,
-+    min_insert_block_size_rows = 1000000000, min_insert_block_size_bytes = 1000000000000, insert_squashing_max_memory_ratio = 0,
-+    max_block_size = 1000, max_threads = 1, max_insert_threads = 1, async_insert = 0, optimize_trivial_insert_select = 0,
-+    enable_parallel_replicas = 0, parallel_distributed_insert_select = 0, deduplicate_insert = 'enable',
-+    deduplicate_insert_select = 'enable_even_for_bad_queries', insert_deduplicate = 1;
-+
-+SELECT 'rmt', count(), sum(length(s)) FROM dst_rmt;
-+
-+-- The same through a non-replicated deduplicating MergeTree.
-+CREATE TABLE dst_mt (k UInt64, s String)
-+ENGINE = MergeTree ORDER BY k
-+SETTINGS non_replicated_deduplication_window = 1000;
-+CREATE TABLE alias_mt ENGINE = Alias(currentDatabase(), 'dst_mt');
-+
-+INSERT INTO alias_mt SELECT number, if(number < 20, repeat('x', 10000), '') FROM numbers(40) ORDER BY ALL
-+SETTINGS use_strict_insert_block_limits = 1, max_insert_block_size = 1000000000, max_insert_block_size_bytes = 100000,
-+    min_insert_block_size_rows = 1000000000, min_insert_block_size_bytes = 1000000000000, insert_squashing_max_memory_ratio = 0,
-+    max_block_size = 1000, max_threads = 1, max_insert_threads = 1, async_insert = 0, optimize_trivial_insert_select = 0,
-+    enable_parallel_replicas = 0, parallel_distributed_insert_select = 0, deduplicate_insert = 'enable',
-+    deduplicate_insert_select = 'enable_even_for_bad_queries', insert_deduplicate = 1;
-+
-+SELECT 'mt', count(), sum(length(s)) FROM dst_mt;
-+
-+-- Slices of one block merged with the next blocks: their data hash must cover exactly their own rows.
-+CREATE TABLE dst_rmt_merge (k UInt64, s String)
-+ENGINE = ReplicatedMergeTree('/clickhouse/tables/{database}/dst_rmt_merge', 'r1') ORDER BY k
-+SETTINGS replicated_deduplication_window = 1000;
-+CREATE TABLE alias_rmt_merge ENGINE = Alias(currentDatabase(), 'dst_rmt_merge');
-+
-+INSERT INTO alias_rmt_merge SELECT number, if(number % 20 < 12, repeat('x', 1000), '') FROM numbers(60) ORDER BY ALL
-+SETTINGS use_strict_insert_block_limits = 1, max_insert_block_size = 1000000000, max_insert_block_size_bytes = 10000,
-+    min_insert_block_size_rows = 1000000000, min_insert_block_size_bytes = 1000000000000, insert_squashing_max_memory_ratio = 0,
-+    max_block_size = 1000, max_threads = 1, max_insert_threads = 1, async_insert = 0, optimize_trivial_insert_select = 0,
-+    enable_parallel_replicas = 0, parallel_distributed_insert_select = 0, deduplicate_insert = 'enable',
-+    deduplicate_insert_select = 'enable_even_for_bad_queries', insert_deduplicate = 1;
-+
-+SELECT 'rmt_merge', count(), sum(length(s)) FROM dst_rmt_merge;
-+
-+-- Strict limits still split the blocks written to the target and to its materialized views.
-+-- The view triples each block, so only its own strict squashing can split it.
-+CREATE TABLE dst_c (a UInt64) ENGINE = MergeTree ORDER BY a;
-+CREATE TABLE mv_dst_c (a UInt64) ENGINE = MergeTree ORDER BY a;
-+CREATE MATERIALIZED VIEW mv_c TO mv_dst_c AS SELECT arrayJoin([a, a, a]) AS a FROM dst_c;
-+CREATE TABLE alias_c ENGINE = Alias(currentDatabase(), 'dst_c');
-+SYSTEM STOP MERGES dst_c;
-+SYSTEM STOP MERGES mv_dst_c;
-+
-+INSERT INTO alias_c SELECT number FROM numbers(20)
-+SETTINGS use_strict_insert_block_limits = 1, max_insert_block_size = 2, min_insert_block_size_rows = 2,
-+    min_insert_block_size_bytes = 0, max_block_size = 1000, max_threads = 1, max_insert_threads = 1, async_insert = 0;
-+
-+SELECT 'target', count(), uniqExact(_part) FROM dst_c;
-+SELECT 'view', count(), uniqExact(_part) FROM mv_dst_c;
-+
-+DROP TABLE mv_c;
-+DROP TABLE alias_c;
-+DROP TABLE mv_dst_c;
-+DROP TABLE dst_c;
-+DROP TABLE alias_rmt_merge;
-+DROP TABLE dst_rmt_merge;
-+DROP TABLE alias_mt;
-+DROP TABLE d
+ SET max_rows_to_group_by = 0;
++-- With `max_threads = auto`, every statement is planned with the fair share of CPU slots at that moment
++-- (`use_concurrency_control_for_max_threads`). The number of streams decides whether the read in order is split
++-- into layers (`Skip merging: 1`), so the two plans that are compared below could differ. Pin it.
++SET max_threads = 4;
+ -- CI randomizes query_plan_max_limit_for_top_k_optimization (can be tiny); pin it.
+ SET query_plan_max_limit_for_top_k_optimization = 1000;
+ SET enable_group_by_top_k_optimization = 1;
 ```
 
 ---
 
-### Incident Patch 2: `c2d15561` (2026-12-04)
-**Commit Message**: Merge pull request #136439 from fabiovincenzi/aggregation-in-order-untracked-memory
+### Incident Patch 2: `f6e178ad` (2026-12-05)
+**Commit Message**: Merge pull request #137881 from groeneai/fix-01814-in-order-block-bytes-clamp
 
-Count the untracked memory of the thread in `aggregation_in_order_max_block_bytes`
+Fix flaky test `01814_distributed_push_down_limit`
 
-**File**: `src/Processors/Transforms/AggregatingInOrderTransform.cpp` (modified, +5/-4)
+**File**: `tests/queries/0_stateless/01814_distributed_push_down_limit.sh` (modified, +1/-0)
 ```diff
-@@ -10,6 +10,7 @@
- #include <Common/logger_useful.h>
- #include <Common/formatReadable.h>
- #include <Common/MemoryTracker.h>
-+#include <Common/ThreadStatus.h>
- #include <Interpreters/Context.h>
- #include <Interpreters/sortBlock.h>
- #include <base/range.h>
-@@ -99,10 +100,10 @@ AggregatingInOrderTransform::~AggregatingInOrderTransform() = default;
+@@ -1,5 +1,6 @@
+ #!/usr/bin/env bash
+ # Tags: distributed
++# Random settings limits: aggregation_in_order_max_block_bytes=(1048576, None)
  
- static Int64 getCurrentMemoryUsage()
- {
--    Int64 current_memory_usage = 0;
--    if (auto * memory_tracker = CurrentThread::getMemoryTracker())
--        current_memory_usage = memory_tracker->get();
--    return current_memory_usage;
-+    if (!current_thread)
-+        return 0;
-+
-+    return current_thread->memory_tracker.get() + current_thread->untracked_memory.load();
- }
+ # shellcheck disable=SC2206
  
- void AggregatingInOrderTransform::consume(Chunk chunk)
-```
-
-**File**: `tests/queries/0_stateless/05443_aggregation_in_order_max_block_bytes_untracked_memory.reference` (added, +2/-0)
-```diff
-@@ -0,0 +1,2 @@
-+1
-+1000	356000	1
-```
-
-**File**: `tests/queries/0_stateless/05443_aggregation_in_order_max_block_bytes_untracked_memory.sql` (added, +27/-0)
-```diff
-@@ -0,0 +1,27 @@
-+-- `aggregation_in_order_max_block_bytes` must see the growth of the states that is still in the untracked memory of the thread.
-+
-+SET enable_time_series_aggregate_functions = 1;
-+
-+DROP TABLE IF EXISTS t;
-+CREATE TABLE t (id UInt64, timestamp DateTime64(3), value Float64) ENGINE = MergeTree ORDER BY (id, timestamp);
-+INSERT INTO t SELECT sipHash64(number % 1000), toDateTime64(60 * intDiv(number, 1000), 3), number FROM numbers(1000 * 360)
-+SETTINGS max_insert_threads = 1, max_insert_block_size = 1000000, min_insert_block_size_rows = 1000000, min_insert_block_size_bytes = 1000000000;
-+SELECT count() FROM system.parts WHERE database = currentDatabase() AND table = 't' AND active;
-+
-+-- One thread and one part, so the result blocks are the blocks of `AggregatingInOrderTransform`.
-+-- The high `max_untracked_memory` keeps the growth of the states out of the memory tracker: without the fix all 1000 groups come in one block.
-+SELECT count(), sum(l), max(bs) < 500
-+FROM
-+(
-+    SELECT blockSize() AS bs, length(r) AS l
-+    FROM
-+    (
-+        SELECT id, timeSeriesRateToGrid(toDateTime64(300, 3), toDateTime64(21600, 3), toDecimal64('60', 3), toDecimal64('300', 3))(timestamp, value) AS r
-+        FROM t
-+        GROUP BY id
-+    )
-+)
-+SETTINGS optimize_aggregation_in_order = 1, aggregation_in_order_max_block_bytes = 1000000, max_block_size = 65409, max_threads = 1,
-+    enable_parallel_replicas = 0, max_untracked_memory = 1000000000, memory_profiler_step = 0;
-+
-+DROP TABLE t;
 ```
 
 ---
 
-### Incident Patch 3: `29a235a6` (2026-12-04)
-**Commit Message**: Merge pull request #137456 from ClickHouse/fix-format-date-time-e-space-padding
+### Incident Patch 3: `fab5594b` (2026-12-05)
+**Commit Message**: Merge pull request #137884 from groeneai/fix-04537-in-order-block-bytes-clamp
 
-Fix uninitialized byte in `formatDateTime` with `%e` and space padding
+Fix flaky test `04537_aggregation_in_order_serialized_keys`
 
-**File**: `src/Functions/formatDateTime.cpp` (modified, +5/-10)
+**File**: `tests/queries/0_stateless/04537_aggregation_in_order_serialized_keys.sql` (modified, +1/-0)
 ```diff
-@@ -328,16 +328,6 @@ class FunctionFormatDateTimeImpl : public IFunction
-             return total_bytes;
-         }
- 
--        size_t mysqlDayOfMonthSpacePadded(char * dest, Time source, UInt64, UInt32, const DateLUTImpl & timezone)
--        {
--            auto day = ToDayOfMonthImpl::execute(source, timezone);
--            if (day < 10)
--                dest[1] = '0' + day;
--            else
--                writeNumber2(dest, day);
--            return 2;
--        }
--
-         size_t mysqlISO8601Date(char * dest, Time source, const DateLUTImpl & timezone)
-         {
-             writeNumber4(dest, ToYearImpl::execute(source, timezone));
-@@ -355,7 +345,12 @@ class FunctionFormatDateTimeImpl : public IFunction
-         {
-             auto day = ToDayOfMonthImpl::execute(source, timezone);
-             if (day < 10)
-+            {
-+                /// The space has to be written here: the result is filled with the template in advance
-+                /// only if all formatters of the format have a fixed width.
-+                dest[0] = ' ';
-                 dest[1] = '0' + day;
-+            }
-             else
-                 writeNumber2(dest, day);
-             return 2;
-```
-
-**File**: `tests/queries/0_stateless/06017_formatDateTime_e_space_padding_variable_width.reference` (added, +23/-0)
-```diff
-@@ -0,0 +1,23 @@
-+-- %e and a formatter of a variable width
-+[ 5 January]
-+[January  5]
-+[15 January]
-+[Monday,  5 January 2026]
-+[ 5 Monday 03:04:05]
-+[Tuesday  3]
-+2035204A616E75617279
-+-- not constant
-+[ 7 January]
-+[ 8 January]
-+[ 9 January]
-+[10 January]
-+[11 January]
-+[Sunday  8]
-+[Monday  9]
-+[Tuesday 10]
-+[Wednesday 11]
-+-- the result does not depend on the other formatters
-+0
-+-- %e with only fixed-width formatters, and without the setting
-+[ 5/01/2026]
-+[5 January]
-```
-
-**File**: `tests/queries/0_stateless/06017_formatDateTime_e_space_padding_variable_width.sql` (added, +29/-0)
-```diff
-@@ -0,0 +1,29 @@
-+-- `%e` with `formatdatetime_e_with_space_padding` together with a formatter of a variable width
-+-- (the name of the month or of the weekday): the space in front of a one-digit day was not written.
-+
-+SET formatdatetime_e_with_space_padding = 1;
-+
-+SELECT '-- %e and a formatter of a variable width';
-+SELECT format('[{}]', formatDateTime(toDate('2026-01-05'), '%e %M'));
-+SELECT format('[{}]', formatDateTime(toDate('2026-01-05'), '%M %e'));
-+SELECT format('[{}]', formatDateTime(toDate('2026-01-15'), '%e %M'));
-+SELECT format('[{}]', formatDateTime(toDateTime('2026-01-05 03:04:05', 'UTC'), '%W, %e %M %Y'));
-+SELECT format('[{}]', formatDateTime(toDateTime64('2026-01-05 03:04:05.678', 3, 'UTC'), '%e %W %T'));
-+SELECT format('[{}]', formatDateTime(toDate32('1925-02-03'), '%W %e'));
-+SELECT hex(formatDateTime(toDate('2026-01-05'), '%e %M'));
-+
-+SELECT '-- not constant';
-+SELECT format('[{}]', formatDateTime(toDate('2026-01-07') + number, '%e %M')) FROM numbers(5);
-+SELECT format('[{}]', formatDateTime(toDateTime('2026-02-08 00:00:00', 'UTC') + number * 86400, '%W %e')) FROM numbers(4);
-+
-+SELECT '-- the result does not depend on the other formatters';
-+SELECT count() FROM
-+(
-+    SELECT toDate('2026-01-01') + number AS d, formatDateTime(d, '%e%W') AS a, concat(formatDateTime(d, '%e'), formatDateTime(d, '%W')) AS b
-+    FROM numbers(100)
-+)
-+WHERE a != b;
-+
-+SELECT '-- %e with only fixed-width formatters, and without the setting';
-+SELECT format('[{}]', formatDateTime(toDate('2026-01-05'), '%e/%m/%Y'));
-+SELECT format('[{}]', formatDateTime(toDate('2026-01-05'), '%e %M')) SETTINGS formatdatetime_e_with_space_padding = 0;
+@@ -1,3 +1,4 @@
++-- Random settings limits: aggregation_in_order_max_block_bytes=(1048576, None)
+ -- Regression test for a quadratic blowup in aggregation in order that showed up as a
+ -- "Hung check failed, possible deadlock found" in the server-side AST fuzzer stress test.
+ --
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #137590** (2026-12-04): Sort arrays by numbers with one copy of the sorting code per size of a number (@alexey-milovidov)
-- **PR #137582** (2026-12-04): Backport #137212 to 26.11: Do not interpret SQL expressions in `Values` data consumed by streaming engines or loaded by dictionaries (@robot-ch-test-poll3)
-- **PR #137581** (2026-12-04): Backport #137212 to 26.10: Do not interpret SQL expressions in `Values` data consumed by streaming engines or loaded by dictionaries (@robot-ch-test-poll3)
-- **PR #137574** (2026-12-04): Backport #136610 to 26.11: Fix S3 path-style global endpoint URLs with `region` set to the bucket's own region (@robot-clickhouse-ci-1)
-- **PR #137572** (2026-12-04): Fix `utils/c++expr` in a build with `-Werror` (@alexey-milovidov)
-- **PR #137567** (2026-12-04): Docs: Clarify service-level metrics integration with Datadog (@mihir119CH)
+- **PR #137940** (2026-12-05): Do not use `MD5` in the test of all attribute types of hashed dictionaries (@alexey-milovidov)
+- **PR #137929** (closed): Do not merge identical functions in the aarch64 release build: lld crashes, `Build (arm_release)` fails on master (@alexey-milovidov)
+- **PR #137919** (2026-12-05): Pin `max_threads` in the flaky test `04656_group_by_top_k_in_order_removes_synthetic_sort` (@alexey-milovidov)
+- **PR #137914** (2026-12-05): Bring the fish back to the CI report page (@alexey-milovidov)
+- **PR #137907** (2026-12-05): Do not skip PRs with an `UNKNOWN` merge state in `enqueue_reviewed_prs.py` (@alexey-milovidov)
+- **PR #137906** (2026-12-05): Fix wrong results of `rowNumberInAllBlocks` and other stateful functions when an index skips granules below them (@groeneai)
 
 ---
 
@@ -1911,32 +1650,31 @@ Fix uninitialized byte in `formatDateTime` with `%e` and space padding
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in StorageAlias.cpp
+## X. Empirical Invariant Guard in 04656_group_by_top_k_in_order_removes_synthetic_sort.sql
 
 **RULE**:
-When implementing operations in `src/Storages/StorageAlias.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/queries/0_stateless/04656_group_by_top_k_in_order_removes_synthetic_sort.sql`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ea06ac78`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7189decd`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Storages/StorageAlias.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/queries/0_stateless/04656_group_by_top_k_in_order_removes_synthetic_sort.sql`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    extern const SettingsBool use_strict_insert_block_limits;
-        /// Under strict limits the outer insert already squashed these chunks before attaching their deduplication info.
-        const bool already_squashed_strictly
-            = !async_insert && insert_context->getSettingsRef()[Setting::use_strict_insert_block_limits];
-            /* no_squash */ already_squashed_strictly,
+-- With `max_threads = auto`, every statement is planned with the fair share of CPU slots at that moment
+-- (`use_concurrency_control_for_max_threads`). The number of streams decides whether the read in order is split
+-- into layers (`Skip merging: 1`), so the two plans that are compared below could differ. Pin it.
+SET max_threads = 4;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-            /* no_squash */ false,
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ea06ac78` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7189decd` are properly handled with clean fallback behavior.

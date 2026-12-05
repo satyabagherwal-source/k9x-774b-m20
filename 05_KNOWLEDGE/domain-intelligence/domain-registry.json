@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T21:40:18.683Z",
-  "total_records": 3451,
+  "last_updated": "2026-12-05T21:50:44.373Z",
+  "total_records": 3452,
   "domains": {
     "A": {
       "total": 34,
@@ -1502,7 +1502,7 @@
       ]
     },
     "G": {
-      "total": 558,
+      "total": 559,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2061,7 +2061,8 @@
         "domain_intelligence-architecture-intelligence-apple-lensvlm-9b-core-invariants",
         "domain_intelligence-architecture-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-unsloth-qwen3-8-27b-gguf-core-invariants",
-        "domain_intelligence-architecture-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-clickhouse-clickhouse-learnings-core-invariants"
       ]
     },
     "H": {
@@ -15489,8 +15490,8 @@
       "title": "Research & Knowledge Intelligence: pablodawson/MiniMax-H3-360-Orbit-LoRA Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pablodawson-minimax-h3-360-orbit-lora-research-knowledge-intelligence-pabloda.md",
       "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
-      "content_hash": "a23b53cc6e3dcd9f90c9a017ed2fde095bbc6384fd949f8d8623fe7f31a42e11",
-      "created_at": "2026-12-02T00:05:39.952Z"
+      "content_hash": "1b02eeae5eaa519aa2ebb6c856fb93d449be7b2dadd1c1ced19ae8bb6e4f7d13",
+      "created_at": "2026-12-05T21:50:21.653Z"
     },
     "domain_intelligence-architecture-intelligence-matthart1983-netwatch-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-matthart1983-netwatch-core-invariants",
@@ -15618,8 +15619,8 @@
       "title": "Research & Knowledge Intelligence: hf-pablodawson-minimax-h3-360-orbit-lora-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pablodawson-minimax-h3-360-orbit-lora-learnings-research-knowledge-intelligen.md",
       "repository": "hf-pablodawson-minimax-h3-360-orbit-lora-learnings",
-      "content_hash": "36bc9df8f2da2f30afabc4f9c5c92605a640e38f04b1a51bb2e448a25cc63508",
-      "created_at": "2026-12-02T00:05:58.122Z"
+      "content_hash": "edfeeaa2069669869bfcdd910d165eace90f21d15a7ff0104a753ff475dea871",
+      "created_at": "2026-12-05T21:50:41.637Z"
     },
     "DOM-K-2852CE47": {
       "record_id": "DOM-K-2852CE47",
@@ -26309,8 +26310,8 @@
       "title": "Architecture Intelligence: wzh4869/AppPorts Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wzh4869-appports-architecture-intelligence-wzh4869-appports-core-invariants.md",
       "repository": "wzh4869/AppPorts",
-      "content_hash": "0853a38d1a3974a9cba6c56a8d2431941b5211f004b4a97d3989da125914eb37",
-      "created_at": "2026-12-03T07:16:10.477Z"
+      "content_hash": "55a1d03f0d5bab73cef9720ea3ede0957cc75b56c10351555c97848f2f40bd17",
+      "created_at": "2026-12-05T21:50:29.829Z"
     },
     "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-core-invariants",
@@ -26336,8 +26337,8 @@
       "title": "Architecture Intelligence: wzh4869-appports-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wzh4869-appports-learnings-architecture-intelligence-wzh4869-appports-learnings-.md",
       "repository": "wzh4869-appports-learnings",
-      "content_hash": "ecc51b55ff735ab088f0cc2a2f53ed1b30d5a32c1afe5d587879ed5478e6b70a",
-      "created_at": "2026-12-03T07:16:23.032Z"
+      "content_hash": "a8cd84363866730cbf9119fc9b2c8d4f226ab074448cc275b183d91b1f9d8574",
+      "created_at": "2026-12-05T21:50:42.918Z"
     },
     "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-learnings-core-invariants",
@@ -42126,8 +42127,8 @@
       "title": "Architecture Intelligence: ClickHouse/ClickHouse Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-architecture-intelligence-clickhouse-clickhouse-core-invar.md",
       "repository": "ClickHouse/ClickHouse",
-      "content_hash": "25a312e70301be612582338a785fc00a5b74e839c1ee2e22dd65f852269bb0be",
-      "created_at": "2026-11-23T21:14:48.139Z"
+      "content_hash": "2c0f0d5224d15eedeb4b54868bbc9178f8e1822f351ff226ad2801841c0f6761",
+      "created_at": "2026-12-05T21:50:37.922Z"
     },
     "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-core-invariants",
@@ -59780,6 +59781,15 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-05T21:18:51.976Z"
+    },
+    "domain_intelligence-architecture-intelligence-clickhouse-clickhouse-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-clickhouse-clickhouse-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: clickhouse-clickhouse-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-learnings-architecture-intelligence-clickhouse-clickhouse-.md",
+      "repository": "clickhouse-clickhouse-learnings",
+      "content_hash": "273998b43d7df6e9891cbde4ea86509526ae70522be477899be0be263bab9916",
+      "created_at": "2026-12-05T21:50:44.373Z"
     }
   }
 }

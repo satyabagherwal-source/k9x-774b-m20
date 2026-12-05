@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T21:40:18.940Z",
+  "last_updated": "2026-12-05T21:50:44.640Z",
   "total_verified_learnings": 9231,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31112,
+  "total_items": 31118,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112665,10 +112665,10 @@
       "relative_path": "08_VERIFICATION/clickhouse-clickhouse-verification-protocol-empirical-defect-shield-for-clickhou.md",
       "title": "Verification Protocol: Empirical Defect Shield for ClickHouse/ClickHouse",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "b5653a97",
-      "content_hash": "391fbd2b8a01fb04b2d12e251b772f9e31f007021780b2a635720b4729141e07",
+      "source_version": "ea67c861",
+      "content_hash": "efca9055511625458cdc0f9b80f679f724fb5b64587bbd6e45738193c461604f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T23:15:00.095Z"
+      "persisted_at": "2026-12-05T21:50:38.226Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants",
@@ -230705,7 +230705,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA",
       "source_version": "hf-pablodawson-minimax-h3-360-orbit-lora",
-      "content_hash": "2a41b7f4b3d89f623657b335b88586bdba18ab99605e07a60274c0ac863610a4",
+      "content_hash": "4d25d6f0de8098fcf3d451040288d077d6ff97210335fbea8b4b2bfd95afe934",
       "dossier_path": "07_PROJECT_LEARNING/hf-pablodawson-minimax-h3-360-orbit-lora-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-pablodawson-minimax-h3-360-orbit-lora-learnings.md",
       "promoted_rules": [],
@@ -230714,7 +230714,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T00:05:39.204Z",
+      "verified_at": "2026-12-05T21:50:20.903Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230731,9 +230731,9 @@
       "title": "Research & Knowledge Intelligence: pablodawson/MiniMax-H3-360-Orbit-LoRA Core Invariants",
       "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
       "source_version": "hf-pablodawson-minimax-h3-360-orbit-lora",
-      "content_hash": "a23b53cc6e3dcd9f90c9a017ed2fde095bbc6384fd949f8d8623fe7f31a42e11",
+      "content_hash": "1b02eeae5eaa519aa2ebb6c856fb93d449be7b2dadd1c1ced19ae8bb6e4f7d13",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T00:05:39.952Z"
+      "persisted_at": "2026-12-05T21:50:21.653Z"
     },
     "learn-github-matthart1983-netwatch": {
       "learning_id": "learn-github-matthart1983-netwatch",
@@ -231234,9 +231234,9 @@
       "title": "Research & Knowledge Intelligence: hf-pablodawson-minimax-h3-360-orbit-lora-learnings Core Invariants",
       "repository": "hf-pablodawson-minimax-h3-360-orbit-lora-learnings",
       "source_version": "HEAD",
-      "content_hash": "36bc9df8f2da2f30afabc4f9c5c92605a640e38f04b1a51bb2e448a25cc63508",
+      "content_hash": "edfeeaa2069669869bfcdd910d165eace90f21d15a7ff0104a753ff475dea871",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T00:05:58.122Z"
+      "persisted_at": "2026-12-05T21:50:41.637Z"
     },
     "domain_intelligence-quality-verification-intelligence-kgateway-dev-kgateway-learnings-core-invariant": {
       "item_id": "domain_intelligence-quality-verification-intelligence-kgateway-dev-kgateway-learnings-core-invariant",
@@ -246431,8 +246431,8 @@
       "slug": "clickhouse-clickhouse",
       "platform": "github",
       "source_url": "https://github.com/ClickHouse/ClickHouse",
-      "source_version": "b5653a97",
-      "content_hash": "4cd46f0ac89b17e11ce0f375b1df0e50331aa4f55e97965e026cdeb7b1170e5c",
+      "source_version": "ea67c861",
+      "content_hash": "4c97299c0248c0ce1e1b7d1fac27320d905753357a8a0cd8197ffba038e526db",
       "dossier_path": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "promoted_rules": [
@@ -246530,6 +246530,11 @@
           "number": 12316,
           "title": "Empirical Invariant Guard in StorageAlias.cpp",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12485,
+          "title": "Empirical Invariant Guard in 04656_group_by_top_k_in_order_removes_synthetic_sort.sql",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246537,7 +246542,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T23:14:59.013Z",
+      "verified_at": "2026-12-05T21:50:36.857Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246643,9 +246648,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clickhouse-clickhouse-learnings",
       "repository": "clickhouse-clickhouse-learnings",
       "source_version": "HEAD",
-      "content_hash": "6b2ae7cdefca96f5ce73c666affb8730fa9fa2d1d06e1f8612ff0ac6016168db",
+      "content_hash": "beccb0d16e6d9bdc8b08a34eb2c4f6e310c8558580b839a8872ae79ccfc62eea",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T21:54:12.693Z"
+      "persisted_at": "2026-12-05T21:50:44.640Z"
     },
     "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf": {
       "learning_id": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
@@ -274101,8 +274106,8 @@
       "slug": "wzh4869-appports",
       "platform": "github",
       "source_url": "https://github.com/wzh4869/AppPorts",
-      "source_version": "5cfbf022",
-      "content_hash": "836c06c31a590fab66e6dfd1dbf1e5020c83c46e0726a1500c537cbc1e445d20",
+      "source_version": "77590941",
+      "content_hash": "1fdabddac20d4d6e96913611276a6647f7a508fb810907f1e5107f0470fe7a2d",
       "dossier_path": "07_PROJECT_LEARNING/wzh4869-appports-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/wzh4869-appports-learnings.md",
       "promoted_rules": [
@@ -274130,6 +274135,11 @@
           "number": 11935,
           "title": "address PR review on external directory naming",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12484,
+          "title": "修复受保护应用管理员授权卡死、阶段误报与前台重试问题（Build 122）",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -274137,7 +274147,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T07:16:09.481Z",
+      "verified_at": "2026-12-05T21:50:28.861Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -274179,10 +274189,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wzh4869-appports-architecture-intelligence-wzh4869-appports-core-invariants.md",
       "title": "Architecture Intelligence: wzh4869/AppPorts Core Invariants",
       "repository": "wzh4869/AppPorts",
-      "source_version": "5cfbf022",
-      "content_hash": "0853a38d1a3974a9cba6c56a8d2431941b5211f004b4a97d3989da125914eb37",
+      "source_version": "77590941",
+      "content_hash": "55a1d03f0d5bab73cef9720ea3ede0957cc75b56c10351555c97848f2f40bd17",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T07:16:10.477Z"
+      "persisted_at": "2026-12-05T21:50:29.829Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-wzh4869-appports": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-wzh4869-appports",
@@ -274191,10 +274201,10 @@
       "relative_path": "08_VERIFICATION/wzh4869-appports-verification-protocol-empirical-defect-shield-for-wzh4869-apppo.md",
       "title": "Verification Protocol: Empirical Defect Shield for wzh4869/AppPorts",
       "repository": "wzh4869/AppPorts",
-      "source_version": "5cfbf022",
-      "content_hash": "e7ac9e7162d5189c15cc6e437d47b6c6f4393409f57b764bcfc2d6792a5759af",
+      "source_version": "77590941",
+      "content_hash": "7c5d10eab7f9c955eb5700eca17e8be5cb3e6d721b82467d4d4798018a10866f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T07:16:10.744Z"
+      "persisted_at": "2026-12-05T21:50:30.096Z"
     },
     "learn-github-kubeedge-kubeedge": {
       "learning_id": "learn-github-kubeedge-kubeedge",
@@ -274410,9 +274420,9 @@
       "title": "Architecture Intelligence: wzh4869-appports-learnings Core Invariants",
       "repository": "wzh4869-appports-learnings",
       "source_version": "HEAD",
-      "content_hash": "ecc51b55ff735ab088f0cc2a2f53ed1b30d5a32c1afe5d587879ed5478e6b70a",
+      "content_hash": "a8cd84363866730cbf9119fc9b2c8d4f226ab074448cc275b183d91b1f9d8574",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T07:16:23.032Z"
+      "persisted_at": "2026-12-05T21:50:42.918Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-wzh4869-appports-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-wzh4869-appports-learnings",
@@ -274422,9 +274432,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for wzh4869-appports-learnings",
       "repository": "wzh4869-appports-learnings",
       "source_version": "HEAD",
-      "content_hash": "a4c79406092307bdaf9ab61027bcf7524782fb2c0870133400f7d29c436a55bc",
+      "content_hash": "2740cd4c6fd7056ca1a7f0d5889dbd09a02ae9c1438cd4d36e83288a768b4499",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T07:16:23.287Z"
+      "persisted_at": "2026-12-05T21:50:43.183Z"
     },
     "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-learnings-core-invariants",
@@ -341190,10 +341200,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-architecture-intelligence-clickhouse-clickhouse-core-invar.md",
       "title": "Architecture Intelligence: ClickHouse/ClickHouse Core Invariants",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "4a2be30a",
-      "content_hash": "25a312e70301be612582338a785fc00a5b74e839c1ee2e22dd65f852269bb0be",
+      "source_version": "ea67c861",
+      "content_hash": "2c0f0d5224d15eedeb4b54868bbc9178f8e1822f351ff226ad2801841c0f6761",
       "domain_letter": "G",
-      "persisted_at": "2026-11-23T21:14:48.139Z"
+      "persisted_at": "2026-12-05T21:50:37.922Z"
     },
     "candidate_directive-core-report-missing-split-zip-parts-clearly": {
       "item_id": "candidate_directive-core-report-missing-split-zip-parts-clearly",
@@ -431743,6 +431753,82 @@
       "content_hash": "1324178762e7c20d42e6502d0a141c4b9b7f71cb51bde60b5b6b947487d60661",
       "domain_letter": "H",
       "persisted_at": "2026-12-05T21:40:17.062Z"
+    },
+    "rule-12484": {
+      "learning_id": "rule-12484",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12484,
+      "title": "修复受保护应用管理员授权卡死、阶段误报与前台重试问题（Build 122）",
+      "source_url": "https://github.com/wzh4869/AppPorts",
+      "source_version": "77590941",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T21:50:28.861Z"
+    },
+    "candidate_directive-build-122": {
+      "item_id": "candidate_directive-build-122",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-509P-build-122.md",
+      "title": "修复受保护应用管理员授权卡死、阶段误报与前台重试问题（Build 122）",
+      "repository": "wzh4869/AppPorts",
+      "source_version": "77590941",
+      "content_hash": "b9793ac966ae8d502c63a0e6a0c90bb83e6d26357001e58e2634d8a56ec2e6ce",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T21:50:29.540Z"
+    },
+    "rule-12485": {
+      "learning_id": "rule-12485",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12485,
+      "title": "Empirical Invariant Guard in 04656_group_by_top_k_in_order_removes_synthetic_sort.sql",
+      "source_url": "https://github.com/ClickHouse/ClickHouse",
+      "source_version": "ea67c861",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T21:50:36.857Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-04656_group_by_top_k_in_order_removes_synthetic_sor": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-04656_group_by_top_k_in_order_removes_synthetic_sor",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5BHD-empirical-invariant-guard-in-04656_group_by_top_k_in_order_removes_synthetic_sor.md",
+      "title": "Empirical Invariant Guard in 04656_group_by_top_k_in_order_removes_synthetic_sort.sql",
+      "repository": "clickhouse-clickhouse-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2b113bbbae57fa64cdef9a1564ad50b8479840c63346d75ab785bba5b30b3f52",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-05T21:50:44.066Z"
+    },
+    "candidate_directive-transfer-build-122": {
+      "item_id": "candidate_directive-transfer-build-122",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5ACQ-transfer-build-122.md",
+      "title": "transfer): 修复受保护应用管理员授权卡死、阶段误报与前台重试问题（Build 122）",
+      "repository": "wzh4869-appports-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5fd2444a6651e5eac4d212e43a4e476c7e3d43f15f2ea994e26bf5aa6f4312fc",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T21:50:42.608Z"
+    },
+    "domain_intelligence-architecture-intelligence-clickhouse-clickhouse-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-clickhouse-clickhouse-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-learnings-architecture-intelligence-clickhouse-clickhouse-.md",
+      "title": "Architecture Intelligence: clickhouse-clickhouse-learnings Core Invariants",
+      "repository": "clickhouse-clickhouse-learnings",
+      "source_version": "HEAD",
+      "content_hash": "273998b43d7df6e9891cbde4ea86509526ae70522be477899be0be263bab9916",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T21:50:44.373Z"
     }
   },
   "ai-builder-brain": {

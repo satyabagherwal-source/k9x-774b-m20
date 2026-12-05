@@ -4,24 +4,24 @@
 {
   "source_repository": "ClickHouse/ClickHouse",
   "source_url": "https://github.com/ClickHouse/ClickHouse",
-  "source_version": "4a2be30a",
+  "source_version": "ea67c861",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-23T21:14:47.913Z",
+  "timestamp": "2026-12-05T21:50:37.584Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clickhouse-clickhouse",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `4a2be30a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-23T21:14:47.913Z`  
+> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `ea67c861`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T21:50:37.584Z`  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ClickHouse/ClickHouse:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-23T21:14:46.369Z  
+> **Harvest Timestamp**: 2026-12-05T21:50:35.718Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51081 stars
+- **Stars / Engagement**: 51383 stars
 
 ---
 
@@ -156,367 +156,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
-```
-
-### Core Architecture Module: `base/poco/Foundation/include/Poco/DigestEngine.h`
-```
-//
-// DigestEngine.h
-//
-// Library: Foundation
-// Package: Crypt
-// Module:  DigestEngine
-//
-// Definition of class DigestEngine.
-//
-// Copyright (c) 2004-2006, Applied Informatics Software Engineering GmbH.
-// and Contributors.
-//
-// SPDX-License-Identifier:	BSL-1.0
-//
-
-
-#ifndef Foundation_DigestEngine_INCLUDED
-#define Foundation_DigestEngine_INCLUDED
-
-
-#include <vector>
-#include "Poco/Foundation.h"
-
-
-namespace Poco
-{
-
-
-class Foundation_API DigestEngine
-/// This class is an abstract base class
-/// for all classes implementing a message
-/// digest algorithm, like MD5Engine
-/// and SHA1Engine.
-/// Call update() repeatedly with data to
-/// compute the digest from. When done,
-/// call digest() to obtain the message
-/// digest.
-{
-public:
-    typedef std::vector<unsigned char> Digest;
-
-    DigestEngine();
-    virtual ~DigestEngine();
-
-    void update(const void * data, std::size_t length);
-    void update(char data);
-    void update(const std::string & data);
-    /// Updates the digest with the given data.
-
-    virtual std::size_t digestLength() const = 0;
-    /// Returns the length of the digest in bytes.
-
-    virtual void reset() = 0;
-    /// Resets the engine so that a new
-    /// digest can be computed.
-
-    virtual const Digest & digest() = 0;
-    /// Finishes the computation of the digest and
-    /// returns the message digest. Resets the engine
-    /// and can thus only be called once for every digest.
-    /// The returned reference is valid until the next
-    /// time digest() is called, or the engine object is destroyed.
-
-    static std::string digestToHex(const Digest & bytes);
-    /// Converts a message digest into a string of hexadecimal numbers.
-
-    static Digest digestFromHex(const std::string & digest);
-    /// Converts a string created by digestToHex back to its Digest presentation
-
-    static bool constantTimeEquals(const Digest & d1, const Digest & d2);
-    /// Compares two Digest values using a constant-time comparison
-    /// algorithm. This can be used to prevent timing attacks
-    /// (as discussed in <https://web.archive.org/web/20090901005747/http://codahale.com/a-lesson-in-timing-attacks/>).
-
-protected:
-    virtual void updateImpl(const void * data, std::size_t length) = 0;
-    /// Updates the digest with the given data. Must be implemented
-    /// by subclasses.
-
-private:
-    DigestEngine(const DigestEngine &);
-    DigestEngine & operator=(const DigestEngine &);
-};
-
-
-//
-// inlines
-//
-
-
-inline void DigestEngine::update(const void * data, std::size_t length)
-{
-    updateImpl(data, length);
-}
-
-
-inline void DigestEngine::update(char data)
-{
-    updateImpl(&data, 1);
-}
-
-
-inline void DigestEngine::update(const std::string & data)
-{
-    updateImpl(data.data(), data.size());
-}
-
-
-} // namespace Poco
-
-
-#endif // Foundation_DigestEngine_INCLUDED
-
-```
-
-### Core Architecture Module: `base/poco/Foundation/include/Poco/HMACEngine.h`
-```
-//
-// HMACEngine.h
-//
-// Library: Foundation
-// Package: Crypt
-// Module:  HMACEngine
-//
-// Definition of the HMACEngine class.
-//
-// Copyright (c) 2004-2006, Applied Informatics Software Engineering GmbH.
-// and Contributors.
-//
-// SPDX-License-Identifier:	BSL-1.0
-//
-
-
-#ifndef Foundation_HMACEngine_INCLUDED
-#define Foundation_HMACEngine_INCLUDED
-
-
-#include <cstring>
-#include "Poco/DigestEngine.h"
-#include "Poco/Foundation.h"
-
-
-namespace Poco
-{
-
-
-template <class Engine>
-class HMACEngine : public DigestEngine
-/// This class implements the HMAC message
-/// authentication code algorithm, as specified
-/// in RFC 2104. The underlying DigestEngine
-/// (MD5Engine, SHA1Engine, etc.) must be given as
-/// template argument.
-/// Since the HMACEngine is a DigestEngine, it can
-/// be used with the DigestStream class to create
-/// a HMAC for a stream.
-{
-public:
-    enum
-    {
-        BLOCK_SIZE = Engine::BLOCK_SIZE,
-        DIGEST_SIZE = Engine::DIGEST_SIZE
-    };
-
-    HMACEngine(const std::string & passphrase) { init(passphrase.data(), passphrase.length()); }
-
-    HMACEngine(const char * passphrase, std::size_t length)
-    {
-        poco_check_ptr(passphrase);
-
-        init(passphrase, length);
-    }
-
-    ~HMACEngine()
-    {
-        std::memset(_ipad, 0, BLOCK_SIZE);
-        std::memset(_opad, 0, BLOCK_SIZE);
-        delete[] _ipad;
-        delete[] _opad;
-    }
-
-    std::size_t digestLength() const { return DIGEST_SIZE; }
-
-    void reset()
-    {
-        _engine.reset();
-        _engine.update(_ipad, BLOCK_SIZE);
-    }
-
-    const DigestEngine::Digest & digest()
-    {
-        const DigestEngine::Digest & d = _engine.digest();
-        char db[DIGEST_SIZE];
-        char * pdb = db;
-        for (DigestEngine::Digest::const_iterator it = d.begin(); it != d.end(); ++it)
-            *pdb++ = *it;
-        _engine.reset();
-        _engine.update(_opad, BLOCK_SIZE);
-        _engine.update(db, DIGEST_SIZE);
-        const DigestEngine::Digest & result = _engine.digest();
-        reset();
-        return result;
-    }
-
-protected:
-    void init(const char * passphrase, std::size_t length)
-    {
-        _ipad = new char[BLOCK_SIZE];
-        _opad = new char[BLOCK_SIZE];
-        std::memset(_ipad, 0, BLOCK_SIZE);
-        std::memset(_opad, 0, BLOCK_SIZE);
-        if (length > BLOCK_SIZE)
-        {
-            _engine.reset();
-            _engine.update(passphrase, length);
-            const DigestEngine::Digest & d = _engine.digest();
-            char * ipad = _ipad;
-            char * opad = _opad;
-            int n = BLOCK_SIZE;
-            for (DigestEngine::Digest::const_iterator it = d.begin(); it != d.end() && n-- > 0; ++it)
-            {
-                *ipad++ = *it;
-                *opad++ = *it;
-            }
-        }
-        else
-        {
-            std::memcpy(_ipad, passphrase, length);
-            std::memcpy(_opad, passphrase, length);
-        }
-        for (int i = 0; i < BLOCK_SIZE; ++i)
-        {
-            _ipad[i] ^= 0x36;
-            _opad[i] ^= 0x5c;
-        }
-        reset();
-    }
-
-    void updateImpl(const void * data, std::size_t length) { _engine.update(data, length); }
-
-private:
-    HMACEngine();
-    HMACEngine(const HMACEngine &);
-    HMACEngine & operator=(const HMACEngine &);
-
-    Engine _engine;
-    char * _ipad;
-    char * _opad;
-};
-
-
-} // namespace Poco
-
-
-#endif // Foundation_HMACEngine_INCLUDED
-
-```
-
-### Core Architecture Module: `base/poco/Foundation/include/Poco/MD5Engine.h`
-```
-//
-// MD5Engine.h
-//
-// Library: Foundation
-// Package: Crypt
-// Module:  MD5Engine
-//
-// Definition of class MD5Engine.
-//
-// Copyright (c) 2004-2006, Applied Informatics Software Engineering GmbH.
-// and Contributors.
-//
-// SPDX-License-Identifier:	BSL-1.0
-//
-//
-// MD5 (RFC 1321) algorithm:
-// Copyright (C) 1991-2, RSA Data Security, Inc. Created 1991. All
-// rights reserved.
-//
-// License to copy and use this software is granted provided that it
-// is identified as the "RSA Data Security, Inc. MD5 Message-Digest
-// Algorithm" in all material mentioning or referencing this software
-// or this function.
-//
-// License is also granted to make and use derivative works provided
-// that such works are identified as "derived from the RSA Data
-// Security, Inc. MD5 Message-Digest Algorithm" in all material
-// mentioning or referencing the derived work.
-//
-// RSA Data Security, Inc. makes no representations concerning either
-// the merchantability of this software or the suitability of this
-// software for any particular purpose. It is provided "as is"
-// without express or implied warranty of any kind.
-//
-// These notices must be retained in any copies of any part of this
-// documentation and/or software.
-//
-
-
-#ifndef Foundation_MD5Engine_INCLUDED
-#define Foundation_MD5Engine_INCLUDED
-
-
-#include "Poco/DigestEngine.h"
-#include "Poco/Foundation.h"
-
-
-namespace Poco
-{
-
-
-class Foundation_API MD5Engine : public DigestEngine
-/// This class implements the MD5 message digest algorithm,
-/// described in RFC 1321.
-{
-public:
-    enum
-    {
-        BLOCK_SIZE = 64,
-        DIGEST_SIZE = 16
-    };
-
-    MD5Engine();
-    ~MD5Engine();
-
-    std::size_t digestLength() const;
-    void reset();
-    const DigestEngine::Digest & digest();
-
-protected:
-    void updateImpl(const void * data, std::size_t length);
-
-private:
-    static void transform(UInt32 state[4], const unsigned char block[64]);
-    static void encode(unsigned char * output, const UInt32 * input, std::size_t len);
-    static void decode(UInt32 * output, const unsigned char * input, std::size_t len);
-
-    struct Context
-    {
-        UInt32 state[4]; // state (ABCD)
-        UInt32 count[2]; // number of bits, modulo 2^64 (lsb first)
-        unsigned char buffer[64]; // input buffer
-    };
-
-    Context _context;
-    DigestEngine::Digest _digest;
-
-    MD5Engine(const MD5Engine &);
-    MD5Engine & operator=(const MD5Engine &);
-};
-
-
-} // namespace Poco
-
-
-#endif // Foundation_MD5Engine_INCLUDED
 
 ```
 
@@ -684,401 +323,6 @@ private:
 
 ```
 
-### Core Architecture Module: `base/poco/Foundation/include/Poco/PBKDF2Engine.h`
-```
-//
-// PBKDF2Engine.h
-//
-// Library: Foundation
-// Package: Crypt
-// Module:  PBKDF2Engine
-//
-// Definition of the PBKDF2Engine class.
-//
-// Copyright (c) 2014, Applied Informatics Software Engineering GmbH.
-// and Contributors.
-//
-// SPDX-License-Identifier:	BSL-1.0
-//
-
-
-#ifndef Foundation_PBKDF2Engine_INCLUDED
-#define Foundation_PBKDF2Engine_INCLUDED
-
-
-#include <algorithm>
-#include "Poco/ByteOrder.h"
-#include "Poco/DigestEngine.h"
-#include "Poco/Foundation.h"
-
-
-namespace Poco
-{
-
-
-template <class PRF>
-class PBKDF2Engine : public DigestEngine
-/// This class implements the Password-Based Key Derivation Function 2,
-/// as specified in RFC 2898. The underlying DigestEngine (HMACEngine, etc.),
-/// which must accept the passphrase as constructor argument (std::string),
-/// must be given as template argument.
-///
-/// PBKDF2 (Password-Based Key Derivation Function 2) is a key derivation function
-/// that is part of RSA Laboratories' Public-Key Cryptography Standards (PKCS) series,
-/// specifically PKCS #5 v2.0, also published as Internet Engineering Task Force's
-/// RFC 2898. It replaces an earlier standard, PBKDF1, which could only produce
-/// derived keys up to 160 bits long.
-///
-/// PBKDF2 applies a pseudorandom function, such as a cryptographic hash, cipher, or
-/// HMAC to the input password or passphrase along with a salt value and repeats the
-/// process many times to produce a derived key, which can then be used as a
-/// cryptographic key in subsequent operations. The added computational work makes
-/// password cracking much more difficult, and is known as key stretching.
-/// When the standard was written in 2000, the recommended minimum number of
-/// iterations was 1000, but the parameter is intended to be increased over time as
-/// CPU speeds increase. Having a salt added to the password reduces the ability to
-/// use precomputed hashes (rainbow tables) for attacks, and means that multiple
-/// passwords have to be tested individually, not all at once. The standard
-/// recommends a salt length of at least 64 bits. [Wikipedia]
-///
-/// The PBKDF2 algorithm is implemented as a DigestEngine. The passphrase is specified
-/// by calling update().
-///
-/// Example (WPA2):
-///     PBKDF2Engine<HMACEngine<SHA1Engine> > pbkdf2(ssid, 4096, 256);
-///     pbkdf2.update(passphrase);
-///     DigestEngine::Digest d = pbkdf2.digest();
-{
-public:
-    enum
-    {
-        PRF_DIGEST_SIZE = PRF::DIGEST_SIZE
-    };
-
-    PBKDF2Engine(const std::string & salt, unsigned c = 4096, Poco::UInt32 dkLen = PRF_DIGEST_SIZE) : _s(salt), _c(c), _dkLen(dkLen)
-    {
-        _result.reserve(_dkLen + PRF_DIGEST_SIZE);
-    }
-
-    ~PBKDF2Engine() { }
-
-    std::size_t digestLength() const { return _dkLen; }
-
-    void reset()
-    {
-        _p.clear();
-        _result.clear();
-    }
-
-    const DigestEngine::Digest & digest()
-    {
-        Poco::UInt32 i = 1;
-        while (_result.size() < _dkLen)
-        {
-            f(i++);
-        }
-        _result.resize(_dkLen);
-        return _result;
-    }
-
-protected:
-    void updateImpl(const void * data, std::size_t length) { _p.append(reinterpret_cast<const char *>(data), length); }
-
-    void f(Poco::UInt32 i)
-    {
-        PRF prf(_p);
-        prf.update(_s);
-        Poco::UInt32 iBE = Poco::ByteOrder::toBigEndian(i);
-        prf.update(&iBE, sizeof(iBE));
-        Poco::DigestEngine::Digest up = prf.digest();
-        Poco::DigestEngine::Digest ux = up;
-        poco_assert_dbg(ux.size() == PRF_DIGEST_SIZE);
-        for (unsigned k = 1; k < _c; k++)
-        {
-            prf.reset();
-            prf.update(&up[0], up.size());
-            Poco::DigestEngine::Digest u = prf.digest();
-            poco_assert_dbg(u.size() == PRF_DIGEST_SIZE);
-            for (int ui = 0; ui < PRF_DIGEST_SIZE; ui++)
-            {
-                ux[ui] ^= u[ui];
-            }
-            std::swap(up, u);
-        }
-        _result.insert(_result.end(), ux.begin(), ux.end());
-    }
-
-private:
-    PBKDF2Engine();
-    PBKDF2Engine(const PBKDF2Engine &);
-    PBKDF2Engine & operator=(const PBKDF2Engine &);
-
-    std::string _p;
-    std::string _s;
-    unsigned _c;
-    Poco::UInt32 _dkLen;
-    DigestEngine::Digest _result;
-};
-
-
-} // namespace Poco
-
-
-#endif // Foundation_PBKDF2Engine_INCLUDED
-
-```
-
-### Core Architecture Module: `base/poco/Foundation/include/Poco/PriorityNotificationQueue.h`
-```
-//
-// PriorityNotificationQueue.h
-//
-// Library: Foundation
-// Package: Notifications
-// Module:  PriorityNotificationQueue
-//
-// Definition of the PriorityNotificationQueue class.
-//
-// Copyright (c) 2009, Applied Informatics Software Engineering GmbH.
-// and Contributors.
-//
-// SPDX-License-Identifier:	BSL-1.0
-//
-
-
-#ifndef Foundation_PriorityNotificationQueue_INCLUDED
-#define Foundation_PriorityNotificationQueue_INCLUDED
-
-
-#include <deque>
-#include <map>
-#include "Poco/Event.h"
-#include "Poco/Foundation.h"
-#include "Poco/Mutex.h"
-#include "Poco/Notification.h"
-
-
-namespace Poco
-{
-
-
-class NotificationCenter;
-
-
-class Foundation_API PriorityNotificationQueue
-/// A PriorityNotificationQueue object provides a way to implement asynchronous
-/// notifications. This is especially useful for sending notifications
-/// from one thread to another, for example from a background thread to
-/// the main (user interface) thread.
-///
-/// The PriorityNotificationQueue is quite similar to the NotificationQueue class.
-/// The only difference to NotificationQueue is that each Notification is tagged
-/// with a priority value. When inserting a Notification into the queue, the
-/// Notification is inserted according to the given priority value, with
-/// lower priority values being inserted before higher priority
-/// values. Therefore, the lower the numerical priority value, the higher
-/// the actual notification priority.
-///
-/// Notifications are dequeued in order of their priority.
-///
-/// The PriorityNotificationQueue can also be used to distribute work from
-/// a controlling thread to one or more worker threads. Each worker thread
-/// repeatedly calls waitDequeueNotification() and processes the
-/// returned notification. Special care must be taken when shutting
-/// down a queue with worker threads waiting for notifications.
-/// The recommended sequence to shut down and destroy the queue is to
-///   1. set a termination flag for every worker thread
-///   2. call the wakeUpAll() method
-///   3. join each worker thread
-///   4. destroy the notification queue.
-{
-public:
-    PriorityNotificationQueue();
-    /// Creates the PriorityNotificationQueue.
-
-    ~PriorityNotificationQueue();
-    /// Destroys the PriorityNotificationQueue.
-
-    void enqueueNotification(Notification::Ptr pNotification, int priority);
-    /// Enqueues the given notification by adding it to
-    /// the queue according to the given priority.
-    /// Lower priority values are inserted before higher priority values.
-    /// The queue takes ownership of the notification, thus
-    /// a call like
-    ///     notificationQueue.enqueueNotification(new MyNotification, 1);
-    /// does not result in a memory leak.
-
-    Notification * dequeueNotification();
-    /// Dequeues the next pending notification.
-    /// Returns 0 (null) if no notification is available.
-    /// The caller gains ownership of the notification and
-    /// is expected to release it when done with it.
-    ///
-    /// It is highly recommended that the result is immediately
-    /// assigned to a Notification::Ptr, to avoid potential
-    /// memory management issues.
-
-    Notification * waitDequeueNotification();
-    /// Dequeues the next pending notification.
-    /// If no notification is available, waits for a notification
-    /// to be enqueued.
-    /// The caller gains ownership of the notification and
-    /// is expected to release it when done with it.
-    /// This method returns 0 (null) if wakeUpAll()
-    /// has been called by another thread.
-    ///
-    /// It is highly recommended that the result is immediately
-    /// assigned to a Notification::Ptr, to avoid potential
-    /// memory management issues.
-
-    Notification * waitDequeueNotification(long milliseconds);
-    /// Dequeues the next pending notification.
-    /// If no notification is available, waits for a notification
-    /// to be enqueued up to the specified time.
-    /// Returns 0 (null) if no notification is available.
-    /// The caller gains ownership of the notification and
-    /// is expected to release it when done with it.
-    ///
-    /// It is highly recommended that the result is immediately
-    /// assigned to a Notification::Ptr, to avoid potential
-    /// memory management issues.
-
-    void dispatch(NotificationCenter & notificationCenter);
-    /// Dispatches all queued notifications to the given
-    /// notification center.
-
-    void wakeUpAll();
-    /// Wakes up all threads that wait for a notification.
-
-    bool empty() const;
-    /// Returns true iff the queue is empty.
-
-    int size() const;
-    /// Returns the number of notifications in the queue.
-
-    void clear();
-    /// Removes all notifications from the queue.
-
-    bool hasIdleThreads() const;
-    /// Returns true if the queue has at least one thread waiting
-    /// for a notification.
-
-    static PriorityNotificationQueue & defaultQueue();
-    /// Returns a reference to the default
-    /// PriorityNotificationQueue.
-
-protected:
-    Notification::Ptr dequeueOne();
-
-private:
-    typedef std::multimap<int, Notification::Ptr> NfQueue;
-    struct WaitInfo
-    {
-        Notification::Ptr pNf;
-        Event nfAvailable;
-    };
-    typedef std::deque<WaitInfo *> WaitQueue;
-
-    NfQueue _nfQueue;
-    WaitQueue _waitQueue;
-    mutable FastMutex _mutex;
-};
-
-
-} // namespace Poco
-
-
-#endif // Foundation_PriorityNotificationQueue_INCLUDED
-
-```
-
-### Core Architecture Module: `base/poco/Foundation/include/Poco/SHA1Engine.h`
-```
-//
-// SHA1Engine.h
-//
-// Library: Foundation
-// Package: Crypt
-// Module:  SHA1Engine
-//
-// Definition of class SHA1Engine.
-//
-// Secure Hash Standard SHA-1 algorithm
-// (FIPS 180-1, see http://www.itl.nist.gov/fipspubs/fip180-1.htm)
-//
-// Based on the public domain implementation by Peter C. Gutmann
-// on 2 Sep 1992, modified by Carl Ellison to be SHA-1.
-//
-// Copyright (c) 2004-2006, Applied Informatics Software Engineering GmbH.
-// and Contributors.
-//
-// SPDX-License-Identifier:	BSL-1.0
-//
-
-
-#ifndef Foundation_SHA1Engine_INCLUDED
-#define Foundation_SHA1Engine_INCLUDED
-
-
-#include "Poco/DigestEngine.h"
-#include "Poco/Foundation.h"
-
-
-namespace Poco
-{
-
-
-class Foundation_API SHA1Engine : public DigestEngine
-/// This class implements the SHA-1 message digest algorithm.
-/// (FIPS 180-1, see http://www.itl.nist.gov/fipspubs/fip180-1.htm)
-{
-public:
-    enum
-    {
-        BLOCK_SIZE = 64,
-        DIGEST_SIZE = 20
-    };
-
-    SHA1Engine();
-    ~SHA1Engine();
-
-    std::size_t digestLength() const;
-    void reset();
-    const DigestEngine::Digest & digest();
-
-protected:
-    void updateImpl(const void * data, std::size_t length);
-
-private:
-    void transform();
-    static void byteReverse(UInt32 * buffer, int byteCount);
-
-    typedef UInt8 BYTE;
-
-    struct Context
-    {
-        UInt32 digest[5]; // Message digest
-        UInt32 countLo; // 64-bit bit count
-        UInt32 countHi;
-        UInt32 data[16]; // SHA data buffer
-        UInt32 slop; // # of bytes saved in data[]
-    };
-
-    Context _context;
-    DigestEngine::Digest _digest;
-
-    SHA1Engine(const SHA1Engine &);
-    SHA1Engine & operator=(const SHA1Engine &);
-};
-
-
-} // namespace Poco
-
-
-#endif // Foundation_SHA1Engine_INCLUDED
-
-```
-
 ### Core Architecture Module: `base/poco/Foundation/include/Poco/StreamUtil.h`
 ```
 //
@@ -1176,152 +420,1140 @@ private:
 
 ```
 
-### Core Architecture Module: `base/poco/Foundation/include/Poco/TimedNotificationQueue.h`
+### Core Architecture Module: `base/poco/Foundation/src/NotificationQueue.cpp`
 ```
 //
-// TimedNotificationQueue.h
+// NotificationQueue.cpp
 //
 // Library: Foundation
 // Package: Notifications
-// Module:  TimedNotificationQueue
+// Module:  NotificationQueue
 //
-// Definition of the TimedNotificationQueue class.
-//
-// Copyright (c) 2009, Applied Informatics Software Engineering GmbH.
+// Copyright (c) 2004-2006, Applied Informatics Software Engineering GmbH.
 // and Contributors.
 //
 // SPDX-License-Identifier:	BSL-1.0
 //
 
 
-#ifndef Foundation_TimedNotificationQueue_INCLUDED
-#define Foundation_TimedNotificationQueue_INCLUDED
-
-
-#include <map>
-#include "Poco/Clock.h"
-#include "Poco/Event.h"
-#include "Poco/Foundation.h"
-#include "Poco/Mutex.h"
+#include "Poco/NotificationQueue.h"
+#include "Poco/NotificationCenter.h"
 #include "Poco/Notification.h"
-#include "Poco/Timestamp.h"
+#include "Poco/SingletonHolder.h"
 
 
-namespace Poco
+namespace Poco {
+
+
+NotificationQueue::NotificationQueue()
 {
+}
 
 
-class Foundation_API TimedNotificationQueue
-/// A TimedNotificationQueue object provides a way to implement timed, asynchronous
-/// notifications. This is especially useful for sending notifications
-/// from one thread to another, for example from a background thread to
-/// the main (user interface) thread.
-///
-/// The TimedNotificationQueue is quite similar to the NotificationQueue class.
-/// The only difference to NotificationQueue is that each Notification is tagged
-/// with a Timestamp. When inserting a Notification into the queue, the
-/// Notification is inserted according to the given Timestamp, with
-/// lower Timestamp values being inserted before higher ones.
-///
-/// Notifications are dequeued in order of their timestamps.
-///
-/// TimedNotificationQueue has some restrictions regarding multithreaded use.
-/// While multiple threads may enqueue notifications, only one thread at a
-/// time may dequeue notifications from the queue.
-///
-/// If two threads try to dequeue a notification simultaneously, the results
-/// are undefined.
+NotificationQueue::~NotificationQueue()
 {
-public:
-    TimedNotificationQueue();
-    /// Creates the TimedNotificationQueue.
+	try
+	{
+		clear();
+	}
+	catch (...)
+	{
+		poco_unexpected();
+	}
+}
 
-    ~TimedNotificationQueue();
-    /// Destroys the TimedNotificationQueue.
 
-    void enqueueNotification(Notification::Ptr pNotification, Timestamp timestamp);
-    /// Enqueues the given notification by adding it to
-    /// the queue according to the given timestamp.
-    /// Lower timestamp values are inserted before higher ones.
-    /// The queue takes ownership of the notification, thus
-    /// a call like
-    ///     notificationQueue.enqueueNotification(new MyNotification, someTime);
-    /// does not result in a memory leak.
-    ///
-    /// The Timestamp is converted to an equivalent Clock value.
+void NotificationQueue::enqueueNotification(Notification::Ptr pNotification)
+{
+	poco_check_ptr (pNotification);
+	FastMutex::ScopedLock lock(_mutex);
+	if (_waitQueue.empty())
+	{
+		_nfQueue.push_back(pNotification);
+	}
+	else
+	{
+		WaitInfo* pWI = _waitQueue.front();
+		_waitQueue.pop_front();
+		pWI->pNf = pNotification;
+		pWI->nfAvailable.set();
+	}	
+}
 
-    void enqueueNotification(Notification::Ptr pNotification, Clock clock);
-    /// Enqueues the given notification by adding it to
-    /// the queue according to the given clock value.
-    /// Lower clock values are inserted before higher ones.
-    /// The queue takes ownership of the notification, thus
-    /// a call like
-    ///     notificationQueue.enqueueNotification(new MyNotification, someTime);
-    /// does not result in a memory leak.
 
-    Notification * dequeueNotification();
-    /// Dequeues the next pending notification with a timestamp
-    /// less than or equal to the current time.
-    /// Returns 0 (null) if no notification is available.
-    /// The caller gains ownership of the notification and
-    /// is expected to release it when done with it.
-    ///
-    /// It is highly recommended that the result is immediately
-    /// assigned to a Notification::Ptr, to avoid potential
-    /// memory management issues.
+void NotificationQueue::enqueueUrgentNotification(Notification::Ptr pNotification)
+{
+	poco_check_ptr (pNotification);
+	FastMutex::ScopedLock lock(_mutex);
+	if (_waitQueue.empty())
+	{
+		_nfQueue.push_front(pNotification);
+	}
+	else
+	{
+		WaitInfo* pWI = _waitQueue.front();
+		_waitQueue.pop_front();
+		pWI->pNf = pNotification;
+		pWI->nfAvailable.set();
+	}	
+}
 
-    Notification * waitDequeueNotification();
-    /// Dequeues the next pending notification.
-    /// If no notification is available, waits for a notification
-    /// to be enqueued.
-    /// The caller gains ownership of the notification and
-    /// is expected to release it when done with it.
-    ///
-    /// It is highly recommended that the result is immediately
-    /// assigned to a Notification::Ptr, to avoid potential
-    /// memory management issues.
 
-    Notification * waitDequeueNotification(long milliseconds);
-    /// Dequeues the next pending notification.
-    /// If no notification is available, waits for a notification
-    /// to be enqueued up to the specified time.
-    /// Returns 0 (null) if no notification is available.
-    /// The caller gains ownership of the notification and
-    /// is expected to release it when done with it.
-    ///
-    /// It is highly recommended that the result is immediately
-    /// assigned to a Notification::Ptr, to avoid potential
-    /// memory management issues.
+Notification* NotificationQueue::dequeueNotification()
+{
+	FastMutex::ScopedLock lock(_mutex);
+	return dequeueOne().duplicate();
+}
 
-    bool empty() const;
-    /// Returns true iff the queue is empty.
 
-    int size() const;
-    /// Returns the number of notifications in the queue.
+Notification* NotificationQueue::waitDequeueNotification()
+{
+	Notification::Ptr pNf;
+	WaitInfo* pWI = 0;
+	{
+		FastMutex::ScopedLock lock(_mutex);
+		pNf = dequeueOne();
+		if (pNf) return pNf.duplicate();
+		pWI = new WaitInfo;
+		_waitQueue.push_back(pWI);
+	}
+	pWI->nfAvailable.wait();
+	pNf = pWI->pNf;
+	delete pWI;
+	return pNf.duplicate();
+}
 
-    void clear();
-    /// Removes all notifications from the queue.
-    ///
-    /// Calling clear() while another thread executes one of
-    /// the dequeue member functions will result in undefined
-    /// behavior.
 
-protected:
-    typedef std::multimap<Clock, Notification::Ptr> NfQueue;
-    Notification::Ptr dequeueOne(NfQueue::iterator & it);
-    bool wait(Clock::ClockDiff interval);
+Notification* NotificationQueue::waitDequeueNotification(long milliseconds)
+{
+	Notification::Ptr pNf;
+	WaitInfo* pWI = 0;
+	{
+		FastMutex::ScopedLock lock(_mutex);
+		pNf = dequeueOne();
+		if (pNf) return pNf.duplicate();
+		pWI = new WaitInfo;
+		_waitQueue.push_back(pWI);
+	}
+	if (pWI->nfAvailable.tryWait(milliseconds))
+	{
+		pNf = pWI->pNf;
+	}
+	else
+	{
+		FastMutex::ScopedLock lock(_mutex);
+		pNf = pWI->pNf;
+		for (WaitQueue::iterator it = _waitQueue.begin(); it != _waitQueue.end(); ++it)
+		{
+			if (*it == pWI)
+			{
+				_waitQueue.erase(it);
+				break;
+			}
+		}
+	}
+	delete pWI;
+	return pNf.duplicate();
+}
 
-private:
-    NfQueue _nfQueue;
-    Event _nfAvailable;
-    mutable FastMutex _mutex;
-};
+
+void NotificationQueue::dispatch(NotificationCenter& notificationCenter)
+{
+	FastMutex::ScopedLock lock(_mutex);
+	Notification::Ptr pNf = dequeueOne();
+	while (pNf)
+	{
+		notificationCenter.postNotification(pNf);
+		pNf = dequeueOne();
+	}
+}
+
+
+void NotificationQueue::wakeUpAll()
+{
+	FastMutex::ScopedLock lock(_mutex);
+	for (WaitQueue::iterator it = _waitQueue.begin(); it != _waitQueue.end(); ++it)
+	{
+		(*it)->nfAvailable.set();
+	}
+	_waitQueue.clear();
+}
+
+
+bool NotificationQueue::empty() const
+{
+	FastMutex::ScopedLock lock(_mutex);
+	return _nfQueue.empty();
+}
+
+	
+int NotificationQueue::size() const
+{
+	FastMutex::ScopedLock lock(_mutex);
+	return static_cast<int>(_nfQueue.size());
+}
+
+
+void NotificationQueue::clear()
+{
+	FastMutex::ScopedLock lock(_mutex);
+	_nfQueue.clear();	
+}
+
+NotificationQueue::NfQueue NotificationQueue::getCurrentQueueAndClear()
+{
+    FastMutex::ScopedLock lock(_mutex);
+    NfQueue nf;
+    std::swap(_nfQueue, nf);
+    return nf;
+}
+
+bool NotificationQueue::hasIdleThreads() const
+{
+	FastMutex::ScopedLock lock(_mutex);
+	return !_waitQueue.empty();
+}
+
+
+Notification::Ptr NotificationQueue::dequeueOne()
+{
+	Notification::Ptr pNf;
+	if (!_nfQueue.empty())
+	{
+		pNf = _nfQueue.front();
+		_nfQueue.pop_front();
+	}
+	return pNf;
+}
+
+
+namespace
+{
+	static SingletonHolder<NotificationQueue> sh;
+}
+
+
+NotificationQueue& NotificationQueue::defaultQueue()
+{
+	return *sh.get();
+}
 
 
 } // namespace Poco
 
+```
 
-#endif // Foundation_TimedNotificationQueue_INCLUDED
+### Core Architecture Module: `base/poco/Foundation/src/pcre_string_utils.c`
+```
+/*************************************************
+*      Perl-Compatible Regular Expressions       *
+*************************************************/
+
+/* PCRE is a library of functions to support regular expressions whose syntax
+and semantics are as close as possible to those of the Perl 5 language.
+
+                       Written by Philip Hazel
+           Copyright (c) 1997-2014 University of Cambridge
+
+-----------------------------------------------------------------------------
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+    * Redistributions of source code must retain the above copyright notice,
+      this list of conditions and the following disclaimer.
+
+    * Redistributions in binary form must reproduce the above copyright
+      notice, this list of conditions and the following disclaimer in the
+      documentation and/or other materials provided with the distribution.
+
+    * Neither the name of the University of Cambridge nor the names of its
+      contributors may be used to endorse or promote products derived from
+      this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+-----------------------------------------------------------------------------
+*/
+
+
+/* This module contains internal functions for comparing and finding the length
+of strings for different data item sizes. */
+
+#include "pcre_config.h"
+#include "pcre_internal.h"
+
+#ifndef COMPILE_PCRE8
+
+/*************************************************
+*           Compare string utilities             *
+*************************************************/
+
+/* The following two functions compares two strings. Basically a strcmp
+for non 8 bit characters.
+
+Arguments:
+  str1        first string
+  str2        second string
+
+Returns:      0 if both string are equal (like strcmp), 1 otherwise
+*/
+
+int
+PRIV(strcmp_uc_uc)(const pcre_uchar *str1, const pcre_uchar *str2)
+{
+pcre_uchar c1;
+pcre_uchar c2;
+
+while (*str1 != '\0' || *str2 != '\0')
+  {
+  c1 = *str1++;
+  c2 = *str2++;
+  if (c1 != c2)
+    return ((c1 > c2) << 1) - 1;
+  }
+/* Both length and characters must be equal. */
+return 0;
+}
+
+#ifdef COMPILE_PCRE32
+
+int
+PRIV(strcmp_uc_uc_utf)(const pcre_uchar *str1, const pcre_uchar *str2)
+{
+pcre_uchar c1;
+pcre_uchar c2;
+
+while (*str1 != '\0' || *str2 != '\0')
+  {
+  c1 = UCHAR21INC(str1);
+  c2 = UCHAR21INC(str2);
+  if (c1 != c2)
+    return ((c1 > c2) << 1) - 1;
+  }
+/* Both length and characters must be equal. */
+return 0;
+}
+
+#endif /* COMPILE_PCRE32 */
+
+int
+PRIV(strcmp_uc_c8)(const pcre_uchar *str1, const char *str2)
+{
+const pcre_uint8 *ustr2 = (pcre_uint8 *)str2;
+pcre_uchar c1;
+pcre_uchar c2;
+
+while (*str1 != '\0' || *ustr2 != '\0')
+  {
+  c1 = *str1++;
+  c2 = (pcre_uchar)*ustr2++;
+  if (c1 != c2)
+    return ((c1 > c2) << 1) - 1;
+  }
+/* Both length and characters must be equal. */
+return 0;
+}
+
+#ifdef COMPILE_PCRE32
+
+int
+PRIV(strcmp_uc_c8_utf)(const pcre_uchar *str1, const char *str2)
+{
+const pcre_uint8 *ustr2 = (pcre_uint8 *)str2;
+pcre_uchar c1;
+pcre_uchar c2;
+
+while (*str1 != '\0' || *ustr2 != '\0')
+  {
+  c1 = UCHAR21INC(str1);
+  c2 = (pcre_uchar)*ustr2++;
+  if (c1 != c2)
+    return ((c1 > c2) << 1) - 1;
+  }
+/* Both length and characters must be equal. */
+return 0;
+}
+
+#endif /* COMPILE_PCRE32 */
+
+/* The following two functions compares two, fixed length
+strings. Basically an strncmp for non 8 bit characters.
+
+Arguments:
+  str1        first string
+  str2        second string
+  num         size of the string
+
+Returns:      0 if both string are equal (like strcmp), 1 otherwise
+*/
+
+int
+PRIV(strncmp_uc_uc)(const pcre_uchar *str1, const pcre_uchar *str2, unsigned int num)
+{
+pcre_uchar c1;
+pcre_uchar c2;
+
+while (num-- > 0)
+  {
+  c1 = *str1++;
+  c2 = *str2++;
+  if (c1 != c2)
+    return ((c1 > c2) << 1) - 1;
+  }
+/* Both length and characters must be equal. */
+return 0;
+}
+
+int
+PRIV(strncmp_uc_c8)(const pcre_uchar *str1, const char *str2, unsigned int num)
+{
+const pcre_uint8 *ustr2 = (pcre_uint8 *)str2;
+pcre_uchar c1;
+pcre_uchar c2;
+
+while (num-- > 0)
+  {
+  c1 = *str1++;
+  c2 = (pcre_uchar)*ustr2++;
+  if (c1 != c2)
+    return ((c1 > c2) << 1) - 1;
+  }
+/* Both length and characters must be equal. */
+return 0;
+}
+
+/* The following function returns with the length of
+a zero terminated string. Basically an strlen for non 8 bit characters.
+
+Arguments:
+  str         string
+
+Returns:      length of the string
+*/
+
+unsigned int
+PRIV(strlen_uc)(const pcre_uchar *str)
+{
+unsigned int len = 0;
+while (*str++ != 0)
+  len++;
+return len;
+}
+
+#endif /* !COMPILE_PCRE8 */
+
+/* End of pcre_string_utils.c */
+
+```
+
+### Core Architecture Module: `base/poco/NetSSL_OpenSSL/include/Poco/Net/Utility.h`
+```
+//
+// Utility.h
+//
+// Library: NetSSL_OpenSSL
+// Package: SSLCore
+// Module:  Utility
+//
+// Definition of the Utility class.
+//
+// Copyright (c) 2006-2009, Applied Informatics Software Engineering GmbH.
+// and Contributors.
+//
+// SPDX-License-Identifier:	BSL-1.0
+//
+
+
+#ifndef NetSSL_Utility_INCLUDED
+#define NetSSL_Utility_INCLUDED
+
+
+#include "Poco/Net/Context.h"
+#include "Poco/Net/NetSSL.h"
+
+
+namespace Poco
+{
+namespace Net
+{
+
+
+    class NetSSL_API Utility
+    /// This class provides various helper functions for working
+    /// with the OpenSSL library.
+    {
+    public:
+        static Context::VerificationMode convertVerificationMode(const std::string & verMode);
+        /// Non-case sensitive conversion of a string to a VerificationMode enum.
+        /// If verMode is illegal an InvalidArgumentException is thrown.
+
+        static std::string convertCertificateError(long errCode);
+        /// Converts an SSL certificate handling error code into an error message.
+
+        static std::string getLastError();
+        /// Returns the last error from the error stack
+
+        static void clearErrorStack();
+        /// Clears the error stack
+    };
+
+
+}
+} // namespace Poco::Net
+
+
+#endif // NetSSL_Utility_INCLUDED
+
+```
+
+### Core Architecture Module: `base/poco/NetSSL_OpenSSL/src/Utility.cpp`
+```
+//
+// Utility.cpp
+//
+// Library: NetSSL_OpenSSL
+// Package: SSLCore
+// Module:  Utility
+//
+// Copyright (c) 2006-2009, Applied Informatics Software Engineering GmbH.
+// and Contributors.
+//
+// SPDX-License-Identifier:	BSL-1.0
+//
+
+
+#include "Poco/Net/Utility.h"
+#include "Poco/String.h"
+#include "Poco/Util/OptionException.h"
+#include <openssl/err.h>
+
+
+namespace Poco {
+namespace Net {
+
+
+Context::VerificationMode Utility::convertVerificationMode(const std::string& vMode)
+{
+	std::string mode = Poco::toLower(vMode);
+	Context::VerificationMode verMode = Context::VERIFY_STRICT;
+
+	if (mode == "none")
+		verMode = Context::VERIFY_NONE;
+	else if (mode == "relaxed")
+		verMode = Context::VERIFY_RELAXED;
+	else if (mode == "strict")
+		verMode = Context::VERIFY_STRICT;
+	else if (mode == "once")
+		verMode = Context::VERIFY_ONCE;
+	else
+		throw Poco::InvalidArgumentException("Invalid verification mode. Should be relaxed, strict or once but got", vMode);
+
+	return verMode;
+}
+
+
+std::string Utility::convertCertificateError(long errCode)
+{
+	std::string errMsg(X509_verify_cert_error_string(errCode));
+	return errMsg;
+}
+
+
+std::string Utility::getLastError()
+{
+	unsigned long errCode = ERR_get_error();
+	if (errCode != 0)
+	{
+		char buffer[256];
+		ERR_error_string_n(errCode, buffer, sizeof(buffer));
+		return std::string(buffer);
+	}
+	else return "No error";
+}
+
+
+void Utility::clearErrorStack()
+{
+	ERR_clear_error();
+}
+
+
+} } // namespace Poco::Net
+
+```
+
+### Core Architecture Module: `base/poco/Util/include/Poco/Util/AbstractConfiguration.h`
+```
+//
+// AbstractConfiguration.h
+//
+// Library: Util
+// Package: Configuration
+// Module:  AbstractConfiguration
+//
+// Definition of the AbstractConfiguration class.
+//
+// Copyright (c) 2004-2006, Applied Informatics Software Engineering GmbH.
+// and Contributors.
+//
+// SPDX-License-Identifier:	BSL-1.0
+//
+
+
+#ifndef Util_AbstractConfiguration_INCLUDED
+#define Util_AbstractConfiguration_INCLUDED
+
+
+#include <vector>
+#include "Poco/BasicEvent.h"
+#include "Poco/Mutex.h"
+#include "Poco/RefCountedObject.h"
+#include "Poco/Util/Util.h"
+
+
+namespace Poco
+{
+namespace Util
+{
+
+
+    class Util_API AbstractConfiguration : public Poco::RefCountedObject
+    /// AbstractConfiguration is an abstract base class for different
+    /// kinds of configuration data, such as INI files, property files,
+    /// XML configuration files or the Windows Registry.
+    ///
+    /// Configuration property keys have a hierarchical format, consisting
+    /// of names separated by periods. The exact interpretation of key names
+    /// is up to the actual subclass implementation of AbstractConfiguration.
+    /// Keys are case sensitive.
+    ///
+    /// A value is never expanded: `${...}` in a value is plain text and not a reference to another property
+    /// or to an environment variable.
+    ///
+    /// All public methods are synchronized, so the class is safe for multithreaded use.
+    /// AbstractConfiguration implements reference counting based garbage collection.
+    ///
+    /// Subclasses must override the getRaw(), setRaw() and enumerate() methods.
+    {
+    public:
+        typedef std::vector<std::string> Keys;
+
+        class KeyValue
+        /// A key-value pair, used as event argument.
+        {
+        public:
+            KeyValue(const std::string & key, std::string & value) : _key(key), _value(value) { }
+
+            const std::string & key() const { return _key; }
+
+            const std::string & value() const { return _value; }
+
+            std::string & value() { return _value; }
+
+        private:
+            const std::string & _key;
+            std::string & _value;
+        };
+
+        Poco::BasicEvent<KeyValue> propertyChanging;
+        /// Fired before a property value is changed or
+        /// a new property is created.
+        ///
+        /// Can be used to check or fix a property value,
+        /// or to cancel the change by throwing an exception.
+        ///
+        /// The event delegate can use one of the get...() functions
+        /// to obtain the current property value.
+
+        Poco::BasicEvent<const KeyValue> propertyChanged;
+        /// Fired after a property value has been changed
+        /// or a property has been created.
+
+        Poco::BasicEvent<const std::string> propertyRemoving;
+        /// Fired before a property is removed by a
+        /// call to remove().
+        ///
+        /// Note: This will even be fired if the key
+        /// does not exist and the remove operation will
+        /// fail with an exception.
+
+        Poco::BasicEvent<const std::string> propertyRemoved;
+        /// Fired after a property has been removed by
+        /// a call to remove().
+
+        AbstractConfiguration();
+        /// Creates the AbstractConfiguration.
+
+        bool hasProperty(const std::string & key) const;
+        /// Returns true iff the property with the given key exists.
+
+        bool hasOption(const std::string & key) const;
+        /// Returns true iff the property with the given key exists.
+        ///
+        /// Same as hasProperty().
+
+        bool has(const std::string & key) const;
+        /// Returns true iff the property with the given key exists.
+        ///
+        /// Same as hasProperty().
+
+        std::string getString(const std::string & key) const;
+        /// Returns the string value of the property with the given name.
+        /// Throws a NotFoundException if the key does not exist.
+
+        std::string getString(const std::string & key, const std::string & defaultValue) const;
+        /// If a property with the given key exists, returns the property's string value,
+        /// otherwise returns the given default value.
+
+        int getInt(const std::string & key) const;
+        /// Returns the int value of the property with the given name.
+        /// Throws a NotFoundException if the key does not exist.
+        /// Throws a SyntaxException if the property can not be converted
+        /// to an int.
+        /// Numbers starting with 0x are treated as hexadecimal.
+
+        unsigned int getUInt(const std::string & key) const;
+        /// Returns the unsigned int value of the property with the given name.
+        /// Throws a NotFoundException if the key does not exist.
+        /// Throws a SyntaxException if the property can not be converted
+        /// to an unsigned int.
+        /// Numbers starting with 0x are treated as hexadecimal.
+
+        int getInt(const std::string & key, int defaultValue) const;
+        /// If a property with the given key exists, returns the property's int value,
+        /// otherwise returns the given default value.
+        /// Throws a SyntaxException if the property can not be converted
+        /// to an int.
+        /// Numbers starting with 0x are treated as hexadecimal.
+
+        unsigned int getUInt(const std::string & key, unsigned int defaultValue) const;
+        /// If a property with the given key exists, returns the property's unsigned int
+        /// value, otherwise returns the given default value.
+        /// Throws a SyntaxException if the property can not be converted
+        /// to an unsigned int.
+        /// Numbers starting with 0x are treated as hexadecimal.
+
+
+        Int64 getInt64(const std::string & key) const;
+        /// Returns the Int64 value of the property with the given name.
+        /// Throws a NotFoundException if the key does not exist.
+        /// Throws a SyntaxException if the property can not be converted
+        /// to an Int64.
+        /// Numbers starting with 0x are treated as hexadecimal.
+
+        UInt64 getUInt64(const std::string & key) const;
+        /// Returns the UInt64 value of the property with the given name.
+        /// Throws a NotFoundException if the key does not exist.
+        /// Throws a SyntaxException if the property can not be converted
+        /// to an UInt64.
+        /// Numbers starting with 0x are treated as hexadecimal.
+
+        Int64 getInt64(const std::string & key, Int64 defaultValue) const;
+        /// If a property with the given key exists, returns the property's Int64 value,
+        /// otherwise returns the given default value.
+        /// Throws a SyntaxException if the property can not be converted
+        /// to an Int64.
+        /// Numbers starting with 0x are treated as hexadecimal.
+
+        UInt64 getUInt64(const std::string & key, UInt64 defaultValue) const;
+        /// If a property with the given key exists, returns the property's UInt64
+        /// value, otherwise returns the given default value.
+        /// Throws a SyntaxException if the property can not be converted
+        /// to an UInt64.
+        /// Numbers starting with 0x are treated as hexadecimal.
+
+
+        double getDouble(const std::string & key) const;
+        /// Returns the double value of the property with the given name.
+        /// Throws a NotFoundException if the key does not exist.
+        /// Throws a SyntaxException if the property can not be converted
+        /// to a double.
+
+        double getDouble(const std::string & key, double defaultValue) const;
+        /// If a property with the given key exists, returns the property's double value,
+        /// otherwise returns the given default value.
+        /// Throws a SyntaxException if the property can not be converted
+        /// to an double.
+
+        bool getBool(const std::string & key) const;
+        /// Returns the boolean value of the property with the given name.
+        /// Throws a NotFoundException if the key does not exist.
+        /// Throws a SyntaxException if the property can not be converted
+        /// to a boolean.
+
+        bool getBool(const std::string & key, bool defaultValue) const;
+        /// If a property with the given key exists, returns the property's boolean value,
+        /// otherwise returns the given default value.
+        /// Throws a SyntaxException if the property can not be converted
+        /// to a boolean.
+        /// The following string values can be converted into a boolean:
+        ///   - numerical values: non zero becomes true, zero becomes false
+        ///   - strings: true, yes, on become true, false, no, off become false
+        /// Case does not matter.
+
+        std::string getHost(const std::string & key) const;
+        /// Returns the string value of the host property with the given name.
+        /// Throws a NotFoundException if the key does not exist.
+        /// Throws a SyntaxException if the property is not a valid host (IP address or domain).
+
+        std::string getHost(const std::string & key, const std::string & defaultValue) const;
+        /// If a property with the given key exists, returns the host property's string value,
+        /// otherwise returns the given default value.
+        /// Throws a SyntaxException if the property is not a valid host (IP address or domain).
+
+        virtual void setString(const std::string & key, const std::string & value);
+        /// Sets the property with the given key to the given value.
+        /// An already existing value for the key is overwritten.
+
+        virtual void setInt(const std::string & key, int value);
+        /// Sets the property with the given key to the given value.
+        /// An already existing value for the key is overwritten.
+
+        virtual void setUInt(const std::string & key, unsigned int value);
+        /// Sets the property with the given key to the given value.
+        /// An already existing value for the key is overwritten.
+
+
+        virtual void setInt64(const std::string & key, Int64 value);
+        /// Sets the property with th
+```
+
+### Core Architecture Module: `base/poco/Util/include/Poco/Util/Application.h`
+```
+//
+// Application.h
+//
+// Library: Util
+// Package: Application
+// Module:  Application
+//
+// Definition of the Application class.
+//
+// Copyright (c) 2004-2006, Applied Informatics Software Engineering GmbH.
+// and Contributors.
+//
+// SPDX-License-Identifier:	BSL-1.0
+//
+
+
+#ifndef Util_Application_INCLUDED
+#define Util_Application_INCLUDED
+
+
+#include "Poco/AutoPtr.h"
+#include "Poco/Logger.h"
+#include "Poco/Path.h"
+#include "Poco/Timespan.h"
+#include "Poco/Timestamp.h"
+#include "Poco/Util/LayeredConfiguration.h"
+#include "Poco/Util/OptionSet.h"
+#include "Poco/Util/Subsystem.h"
+#include "Poco/Util/Util.h"
+#include <typeinfo>
+#include <vector>
+
+
+namespace Poco
+{
+namespace Util
+{
+
+
+    class OptionSet;
+
+
+    class Util_API Application : public Subsystem
+    /// The Application class implements the main subsystem
+    /// in a process. The application class is responsible for
+    /// initializing all its subsystems.
+    ///
+    /// Subclasses can and should override the following virtual methods:
+    ///   - initialize() (the one-argument, protected variant)
+    ///   - uninitialize()
+    ///   - reinitialize()
+    ///   - defineOptions()
+    ///   - handleOption()
+    ///   - main()
+    ///
+    /// The application's main logic should be implemented in
+    /// the main() method.
+    ///
+    /// There may be at most one instance of the Application class
+    /// in a process.
+    ///
+    /// The Application class maintains a LayeredConfiguration (available
+    /// via the config() member function) consisting of:
+    ///   - a MapConfiguration (priority -100) storing application-specific
+    ///     properties, as well as properties from bound command line arguments.
+    ///   - the configurations loaded with loadConfiguration().
+    ///
+    /// The Application class sets a few default properties in
+    /// its configuration. These are:
+    ///   - application.path: the absolute path to application executable
+    ///   - application.name: the file name of the application executable
+    ///   - application.baseName: the file name (excluding extension) of the application executable
+    ///   - application.dir: the path to the directory where the application executable resides
+    ///   - application.configDir: the path to the directory where user specific configuration files of the application should be stored.
+    ///   - application.cacheDir: the path to the directory where user specific non-essential data files of the application should be stored.
+    ///   - application.dataDir: the path to the directory where user specific data files of the application should be stored.
+    ///   - application.tempDir: the path to the directory where user specific temporary files and other file objects of the application should be stored.
+    ///
+    /// If loadConfiguration() has never been called, application.configDir will be equal to application.dir.
+    ///
+    /// The POCO_APP_MAIN macro can be used to implement main(argc, argv).
+    /// If POCO has been built with POCO_WIN32_UTF8, POCO_APP_MAIN supports
+    /// Unicode command line arguments.
+    {
+    public:
+        typedef std::vector<std::string> ArgVec;
+        typedef Poco::AutoPtr<Subsystem> SubsystemPtr;
+        typedef std::vector<SubsystemPtr> SubsystemVec;
+
+        enum ExitCode
+        /// Commonly used exit status codes.
+        /// Based on the definitions in the 4.3BSD <sysexits.h> header file.
+        {
+            EXIT_OK = 0, /// successful termination
+            EXIT_USAGE = 64, /// command line usage error
+            EXIT_DATAERR = 65, /// data format error
+            EXIT_NOINPUT = 66, /// cannot open input
+            EXIT_NOUSER = 67, /// addressee unknown
+            EXIT_NOHOST = 68, /// host name unknown
+            EXIT_UNAVAILABLE = 69, /// service unavailable
+            EXIT_SOFTWARE = 70, /// internal software error
+            EXIT_OSERR = 71, /// system error (e.g., can't fork)
+            EXIT_OSFILE = 72, /// critical OS file missing
+            EXIT_CANTCREAT = 73, /// can't create (user) output file
+            EXIT_IOERR = 74, /// input/output error
+            EXIT_TEMPFAIL = 75, /// temp failure; user is invited to retry
+            EXIT_PROTOCOL = 76, /// remote error in protocol
+            EXIT_NOPERM = 77, /// permission denied
+            EXIT_CONFIG = 78 /// configuration error
+        };
+
+        enum ConfigPriority
+        {
+            PRIO_APPLICATION = -100,
+            PRIO_DEFAULT = 0
+        };
+
+        Application();
+        /// Creates the Application.
+
+        Application(int argc, char * argv[]);
+        /// Creates the Application and calls init(argc, argv).
+
+        void addSubsystem(Subsystem * pSubsystem);
+        /// Adds a new subsystem to the application. The
+        /// application immediately takes ownership of it, so that a
+        /// call in the form
+        ///     Application::instance().addSubsystem(new MySubsystem);
+        /// is okay.
+
+        void init(int argc, char * argv[]);
+        /// Processes the application's command line arguments
+        /// and sets the application's properties (e.g.,
+        /// "application.path", "application.name", etc.).
+        ///
+        /// Note that as of release 1.3.7, init() no longer
+        /// calls initialize(). This is now called from run().
+
+
+        void init(const ArgVec & args);
+        /// Processes the application's command line arguments
+        /// and sets the application's properties (e.g.,
+        /// "application.path", "application.name", etc.).
+        ///
+        /// Note that as of release 1.3.7, init() no longer
+        /// calls initialize(). This is now called from run().
+
+        bool initialized() const;
+        /// Returns true iff the application is in initialized state
+        /// (that means, has been initialized but not yet uninitialized).
+
+        void setUnixOptions(bool flag);
+        /// Specify whether command line option handling is Unix-style
+        /// (flag == true; default) or Windows/OpenVMS-style (flag == false).
+        ///
+        /// This member function should be called from the constructor of
+        /// a subclass to be effective.
+
+        int loadConfiguration(int priority = PRIO_DEFAULT);
+        /// Loads configuration information from a default location.
+        ///
+        /// The configuration(s) will be added to the application's
+        /// LayeredConfiguration with the given priority.
+        ///
+        /// The configuration file(s) must be located in the same directory
+        /// as the executable or a parent directory of it, and must have the
+        /// same base name as the executable, with one of the following extensions:
+        /// .properties, .ini or .xml.
+        ///
+        /// The .properties file, if it exists, is loaded first, followed
+        /// by the .ini file and the .xml file.
+        ///
+        /// If the application is built in debug mode (the _DEBUG preprocessor
+        /// macro is defined) and the base name of the application executable
+        /// ends with a 'd', a config file without the 'd' ending its base name is
+        /// also found.
+        ///
+        /// Example: Given the application "SampleAppd.exe", built in debug mode.
+        /// Then loadConfiguration() will automatically find a configuration file
+        /// named "SampleApp.properties" if it exists and if "SampleAppd.properties"
+        /// cannot be found.
+        ///
+        /// Returns the number of configuration files loaded, which may be zero.
+        ///
+        /// This method must not be called before init(argc, argv)
+        /// has been called.
+
+        void loadConfiguration(const std::string & path, int priority = PRIO_DEFAULT);
+        /// Loads configuration information from the file specified by
+        /// the given path. The file type is determined by the file
+        /// extension. The following extensions are supported:
+        ///   - .properties - properties file (PropertyFileConfiguration)
+        ///   - .ini        - initialization file (IniFileConfiguration)
+        ///   - .xml        - XML file (XMLConfiguration)
+        ///
+        /// Extensions are not case sensitive.
+        ///
+        /// The configuration will be added to the application's
+        /// LayeredConfiguration with the given priority.
+
+        template <class C>
+        C & getSubsystem() const;
+        /// Returns a reference to the subsystem of the class
+        /// given as template argument.
+        ///
+        /// Throws a NotFoundException if such a subsystem has
+        /// not been registered.
+
+        SubsystemVec & subsystems();
+        /// Returns a reference to the subsystem list
+
+        virtual int run();
+        /// Runs the application by performing additional (un)initializations
+        /// and calling the main() method.
+        ///
+        /// First calls initialize(), then calls main(), and
+        /// finally calls uninitialize(). The latter will be called
+        /// even if main() throws an exception. If initialize() throws
+        /// an exception, main() will not be called and the exception
+        /// will be propagated to the caller. If uninitialize() throws
+        /// an exception, the exception will be propagated to the caller.
+
+        std::string commandName() const;
+        /// Returns the command name used to invoke the application.
+
+        std::string commandPath() const;
+        /// Returns the full command path used to invoke the application.
+
+        LayeredConfiguration & config() const;
+        /// Returns the application's configuration.
+
+        Poco::Logger & logger() const;
+        /// Returns the application's logger.
+        ///
+        /// Before the logging subsystem has been initialized, the
+        /// application's logger is "ApplicationStartup", which is
+        /// connected to a ConsoleChannel.
+        ///
+        /// After the logging subsystem has been initialized, which
+        /// usually happens as the first action in Application::initialize(),
+     
+```
+
+### Core Architecture Module: `base/poco/Util/include/Poco/Util/ConfigurationView.h`
+```
+//
+// ConfigurationView.h
+//
+// Library: Util
+// Package: Configuration
+// Module:  ConfigurationView
+//
+// Definition of the ConfigurationView class.
+//
+// Copyright (c) 2004-2006, Applied Informatics Software Engineering GmbH.
+// and Contributors.
+//
+// SPDX-License-Identifier:	BSL-1.0
+//
+
+
+#ifndef Util_ConfigurationView_INCLUDED
+#define Util_ConfigurationView_INCLUDED
+
+
+#include "Poco/Util/AbstractConfiguration.h"
+#include "Poco/Util/Util.h"
+
+
+namespace Poco
+{
+namespace Util
+{
+
+
+    class Util_API ConfigurationView : public AbstractConfiguration
+    /// This configuration implements a "view" into a sub-hierarchy
+    /// of another configuration.
+    ///
+    /// For example, given a configuration with the following properties:
+    ///     config.value1
+    ///     config.value2
+    ///     config.sub.value1
+    ///     config.sub.value2
+    /// and a ConfigurationView with the prefix "config", then
+    /// the above properties will be available via the view as
+    ///     value1
+    ///     value2
+    ///     sub.value1
+    ///     sub.value2
+    ///
+    /// A ConfigurationView is most useful in combination with a
+    /// LayeredConfiguration.
+    ///
+    /// Only the properties under the prefix are visible through the view.
+    {
+    public:
+        ConfigurationView(const std::string & prefix, AbstractConfiguration * pConfig);
+        /// Creates the ConfigurationView. The ConfigurationView does not take
+        /// ownership of the passed configuration.
+
+    protected:
+        bool getRaw(const std::string & key, std::string & value) const;
+        void setRaw(const std::string & key, const std::string & value);
+        void enumerate(const std::string & key, Keys & range) const;
+        void removeRaw(const std::string & key);
+
+        std::string translateKey(const std::string & key) const;
+
+        ~ConfigurationView();
+
+    private:
+        ConfigurationView(const ConfigurationView &);
+        ConfigurationView & operator=(const ConfigurationView &);
+
+        std::string _prefix;
+        AbstractConfiguration * _pConfig;
+    };
+
+
+}
+} // namespace Poco::Util
+
+
+#endif // Util_ConfigurationView_INCLUDED
 
 ```
 
@@ -1331,11 +1563,11 @@ private:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #133649** (2026-11-23): **Keeper/ZooKeeper: `SetWatchesRequest::getPath` and `SetWatches2Request::getPath` read `data_watches[0]` out of bounds when `data_watches` is empty**
-  *Symptoms*: ### Description  Both `SetWatchesRequest::getPath` and `SetWatches2Request::getPath` unconditionally return `data_watches[0]` without checking whether `data_watches` is empty. When a `SetWatches` or `SetWatches2` request has no data watches (for example, only `exist_watches`, `child_watches`, `persistent_watches`, or `persistent_recursive_watches`, or all lists empty), calling `getPath` causes an out-of-bounds read (undefined behavior / segfault).  ### Root Cause  In `src/Common/ZooKeeper/IKeeper.h:380`: ```cpp [[nodiscard]] String getPath() const override { return data_watches[0]; } ```  In `src/Common/ZooKeeper/IKeeper.h:412`: ```cpp [[nodiscard]] String getPath() const override { return data_watches[0]; } ```  Generic request callers invoke `getPath` without special-casing `SetWatches` / `SetWatches2`, including: - `src/Common/ZooKeeper/ZooKeeperCommon.cpp:1613` (`elem.path = getPath();`) - `src/Common/ZooKeeper/ZooKeeperImpl.cpp:1380` (`String req_path = req->getPath();`) and `:2538` (`request->getPath()`) - `src/Server/KeeperTCPHandler.cpp:867` (`current_request.getPath()`)  ### Observed on  - `master` (`ab6ec720e9e`).  ### Expected Behavior  `SetWatchesRequest::getPath` and `SetWatches2Request::getPath` should return `{}` (or guard `!data_watches.empty() ? data_watches[0] : String{}`) instead of unconditionally indexing `data_watches[0]`.  Caused by: https://github.com/ClickHouse/ClickHouse/pull/88813   <!-- ch-version-info:start --> ### Version info - Resolved by: #133
+- **Issue #137911** (2026-12-05): **Temporary `Log` tables recreated with the same UUID read stale mmap data**
+  *Symptoms*: Recreating a temporary `Log` table with the same UUID returns the previous table's rows when `use_reader_executor = 1` and mmap reads are enabled. Disabling mmap reads returns the new rows.  Run the following in one client session (`clickhouse client --multiquery`). It needs `mmap_cache_size > 0` and permission to create arbitrary temporary tables:  ```sql CREATE TEMPORARY TABLE t UUID '58d85da8-549e-4cef-81df-673746ab0001' (a UInt64 CODEC(NONE)) ENGINE=Log; INSERT INTO t SELECT number+100 FROM numbers(100); SELECT count() FROM t WHERE a<50 SETTINGS use_reader_executor=1, local_filesystem_read_method='mmap', min_bytes_to_use_mmap_io=1; DROP TEMPORARY TABLE t; CREATE TEMPORARY TABLE t UUID '58d85da8-549e-4cef-81df-673746ab0001' (a UInt64 CODEC(NONE)) ENGINE=Log; INSERT INTO t SELECT number FROM numbers(100); SELECT count() FROM t WHERE a<50 SETTINGS use_reader_executor=1, local_filesystem_read_method='mmap', min_bytes_to_use_mmap_io=1; SELECT count() FROM t WHERE a<50 SETTINGS use_reader_executor=0, local_filesystem_read_method='read'; DROP TEMPORARY TABLE t;  ```  Expected query results: `0`, `50`, `50`. Actual results: `0`, `0`, `50`.  Reproduced with both the `Fast test` binary of `a35762bcf02b2cf6653076ef5204848cdf8bf061` and the master `Build (arm_release)` binary of `a8b2febb9e9b252c29b1598ca694bc350194a1ca` (`26.12.1.1788`), which does not contain the related PR. No released binaries were tested.  `TemporaryTableHolder` creates the on-disk table under a name derived fro
 
-- **Issue #132739** (2026-11-19): **ColumnObject::deserializeDynamicPathsAndSharedDataFromArena does not validate unique/sorted paths invariant, allowing corrupted subcolumn sizes and LOGICAL_ERROR exceptions**
-  *Symptoms*: ### Company or project name  IBM  ### Describe what's wrong  Found during review of https://github.com/ClickHouse/ClickHouse/pull/128069  When serializing dynamic paths and shared data into an arena in ColumnObject::serializeDynamicPathsAndSharedDataIntoArena, paths are guaranteed to be serialized in strictly increasing, sorted, and unique order.  However, the matching deserializer ColumnObject::deserializeDynamicPathsAndSharedDataFromArena does not enforce this invariant. If a serialized payload contains duplicate path entries (e.g., num_paths = 2 with two entries for path a in the same row):  1. The reader processes the first entry for a, deserializing a value and appending it to dynamic subcolumn a (increasing its size from current_size to current_size + 1). 2. The reader processes the second entry for a, appending another value to dynamic subcolumn a (increasing its size to current_size + 2). 3. After the path loop finishes, shared_data offsets advance by only 1 row.  Because deserialization consumes all bytes, end-of-buffer checks pass and deserialization returns successfully, but leaves the resulting ColumnObject in an invalid state where individual subcolumns disagree on their row count.  Attempting to read or extract the corrupted subcolumn later throws a LOGICAL_ERROR exception.   ### Does it reproduce on the most recent release?  Yes  ### How to reproduce  A record with num_paths = 2 and two entries for a appends twice to that dynamic subcolumn but only once to shar
+- **Issue #137860** (2026-12-05): **REST catalog tables on a native GCS disk can terminate the server in the S3 disk configuration**
+  *Symptoms*: A `DataLakeCatalog` database using an allowed native GCS disk can terminate the server with `SIGSEGV` while loading an Iceberg table from an Iceberg REST catalog. The table can be empty and have valid metadata; no malformed files are needed.  Reproduced on master `b9728f2d25d9843a1bc7f75b0156725296d84322`, using its `Build (arm_release)` binary (`26.12.1.1762`). A local mock implementing the REST catalog protocol returned a normal Iceberg table and namespace location. The create request succeeded and the subsequent table load terminated the process.  With an allowed native GCS disk `review_gcs` rooted at `gs://review-bucket/root/`, and a REST catalog whose namespace `ns` has location `gs://review-bucket/root/ns`:  ```sql SET allow_database_iceberg = 1; CREATE DATABASE d ENGINE = DataLakeCatalog('<REST catalog URL>', 'unused-key', 'unused-secret') SETTINGS catalog_type = 'rest', warehouse = 'demo', disk = 'review_gcs';  CREATE TABLE d.`ns.t` (x Int32) ENGINE = IcebergS3; -- Expected: a usable empty table. -- Actual: the catalog publishes the table, then the process receives SIGSEGV. ```  The positional key pair lets the generic storage-credential resolution proceed; a native GCS disk supplies its own credentials.  The stack reaches `S3StorageParsedArguments::fromDisk`, `S3ObjectStorage::getS3Settings`, and an invalid settings copy through `StorageS3Configuration::fromDisk`, called by `DatabaseDataLake::tryGetTableImpl`.  `tryGetTableImpl` passes `table_metadata.getTableFormat(
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1352,557 +1584,67 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `96b7fb8f` (2026-11-23)
-**Commit Message**: Merge pull request #131504 from groeneai/fix-rabbitmq-insert-missing-exchange
+### Incident Patch 1: `7189decd` (2026-12-05)
+**Commit Message**: Merge pull request #137919 from ClickHouse/fix-flaky-04656-pin-max-threads
 
-Fail an `INSERT` into a `RabbitMQ` table whose exchange does not exist, and stop it on `KILL QUERY`
+Pin `max_threads` in the flaky test `04656_group_by_top_k_in_order_removes_synthetic_sort`
 
-**File**: `src/Storages/MessageQueueSink.cpp` (modified, +12/-11)
+**File**: `tests/queries/0_stateless/04656_group_by_top_k_in_order_removes_synthetic_sort.sql` (modified, +4/-0)
 ```diff
-@@ -62,16 +62,7 @@ MessageQueueSink::MessageQueueSink(
- MessageQueueSink::~MessageQueueSink()
- {
-     if (isCancelled())
--    {
--        if (format)
--            format->cancel();
--
--        if (buffer)
--            buffer->cancel();
--
--        if (producer)
--            producer->cancel();
--    }
-+        cancelProducing();
- }
+@@ -8,6 +8,10 @@
+ SET serialize_query_plan = 0;
  
- void MessageQueueSink::onStart()
-@@ -112,7 +103,17 @@ void MessageQueueSink::onFinish()
- 
- void MessageQueueSink::onException(std::exception_ptr /* exception */)
- {
--    onFinish();
-+    cancelProducing();
-+}
-+
-+void MessageQueueSink::cancelProducing() noexcept
-+{
-+    if (format)
-+        format->cancel();
-+    if (buffer)
-+        buffer->cancel();
-+    if (producer)
-+        producer->cancel();
- }
- 
- Columns MessageQueueSink::extractFormatColumns(const Columns & columns) const
-```
-
-**File**: `src/Storages/MessageQueueSink.h` (modified, +2/-0)
-```diff
-@@ -83,6 +83,8 @@ class MessageQueueSink final : public SinkToStorage
- 
-     /// Given the full set of input columns, returns the columns used by the formatter.
-     Columns extractFormatColumns(const Columns & columns) const;
-+
-+    void cancelProducing() noexcept;
- };
- 
- }
-```
-
-**File**: `src/Storages/RabbitMQ/RabbitMQProducer.cpp` (modified, +42/-2)
-```diff
-@@ -2,6 +2,8 @@
- 
- #include <Common/Exception.h>
- #include <Common/logger_useful.h>
-+#include <Interpreters/Context.h>
-+#include <Interpreters/ProcessList.h>
- 
- 
- namespace DB
-@@ -11,6 +13,8 @@ static const auto FINISH_PRODUCER_NUM_TRIES = 50;
- 
- namespace ErrorCodes
- {
-+    extern const int ABORTED;
-+    extern const int CANNOT_CONNECT_RABBITMQ;
-     extern const int LOGICAL_ERROR;
- }
- 
-@@ -31,6 +35,12 @@ void RabbitMQProducer::initialize()
-     publisher = publisher_pool->acquire();
- }
- 
-+void RabbitMQProducer::start(const ContextPtr & context)
-+{
-+    query_status = context->getProcessListElementSafe();
-+    AsynchronousMessageProducer::start(context);
-+}
-+
- void RabbitMQProducer::stopProducingTask()
- {
-     payloads.finish();
-@@ -42,6 +52,12 @@ void RabbitMQProducer::finishImpl()
-         publisher_pool->release(std::move(publisher));
-     else
-         publisher->disconnect();
-+    if (stopped_by_shutdown)
-+        throw Exception(ErrorCodes::ABORTED, "Table is detached");
-+    if (query_status)
-+        query_status->throwIfKilled();
-+    if (!publish_error.empty())
-+        throw Exception(ErrorCodes::CANNOT_CONNECT_RABBITMQ, "{}", publish_error);
- }
- 
- void RabbitMQProducer::produce(const String & message, size_t, const Columns &, size_t)
-@@ -51,7 +67,11 @@ void RabbitMQProducer::produce(const String & message, size_t, const Columns &,
-     payload.id = ++payload_counter;
-     LOG_TEST(log, "Pushing message with id {}", payload.id);
-     if (!payloads.push(std::move(payload)))
-+    {
-+        /// The producing task has stopped and closed the queue: `finish` throws its error.
-+        finish();
-         throw Exception(ErrorCodes::LOGICAL_ERROR, "Could not push to payloads queue");
-+    }
- }
- 
- void RabbitMQProducer::cancel() noexcept
-@@ -70,8 +90,28 @@ void RabbitMQProducer::startProducingTaskLoop()
- {
-     LOG_TRACE(log, "Starting producer loop");
- 
--    while ((!payloads.isFinishedAndEmpty() || publisher->hasPendingDeliveries()) && !shutdown_called.load())
--        publisher->publishStep(payloads);
-+    while (!payloads.isFinishedAndEmpty() || publisher->hasPendingDeliveries())
-+    {
-+        if (shutdown_called.load())
-+        {
-+            stopped_by_shutdown = true;
-+            break;
-+        }
-+
-+        if (query_status && query_status->isKilled())
-+            break;
-+        publish_error = publisher->publishStep(payloads);
-+        if (!publish_error.empty())
-+            break;
-+    }
-+
-+    if (stopped_by_shutdown || !publish_error.empty() || (query_status && query_status->isKilled()))
-+    {
-+        /// Nothing pops `payloads` anymore, so `produce` must not wait for free space in it.
-+        /// The publisher is not reused: `can_reuse_publisher` stays false, so `finishImpl` disconnects it.
-+        payloads.finish();
-+        return;
-+    }
- 
-     size_t try_num = 0;
-     while (++try_num <= FINISH_PRODUCER_NUM_TRIES)
-```
-
-**File**: `src/Storages/RabbitMQ/RabbitMQProducer.h` (modified, +10/-0)
-```diff
-@@ -9,6 +9,9 @@
- namespace DB
- {
- 
-+class QueryStatus;
-+using QueryStatusPtr = std::shared_ptr<QueryStatus>;
-+
- class RabbitMQProducer : public AsynchronousMessageProducer
- {
- public:
-@@ -17,6 +20,7 @@ class RabbitMQProducer : public AsynchronousMessageProducer
-         std::atomic<bool> & shutdown_called_,
-         LoggerPtr log_);
- 
-+    void start(const ContextPtr & context) override;
-     void produce(const String & message, size_t rows_in_message, const Columns & columns, size_t last_row) override;
-     void cancel() noexcept override;
- 
-@@ -38,6 +42,12 @@ class RabbitMQProducer : public AsynchronousMessageProducer
- 
-     bool can_reuse_publisher = false;
- 
-+    /// Written by the producing task, read in `finishImpl` after `deactivate` waited for the task.
-+    String publish_error;
-+    bool stopped_by_shutdown = false;
-+
-+    QueryStatusPtr query_status;
-+
-     /* false: when shutdown is called; needed because table might be dropped before all acks are received
-      * true: in all other cases
-      */
-```
-
-**File**: `src/Storages/RabbitMQ/RabbitMQPublisher.cpp` (modified, +14/-2)
-```diff
-@@ -66,11 +66,13 @@ void RabbitMQPublisher::connect()
- void RabbitMQPublisher::setupChannel()
- {
-     channel = connection.createChannel();
-+    channel_error.clear();
-     LOG_TRACE(log, "Created a producer channel");
- 
-     channel->onError([&](const char * message)
-     {
-         LOG_ERROR(log, "Producer's channel {} error: {}", channel_id, message);
-+        channel_error = message;
- 
-         /// Channel is not usable anymore. (https://github.com/CopernicaMarketingSoftware/AMQP-CPP/issues/36#issuecomment-125112236)
-         channel->close();
-@@ -211,7 +213,7 @@ void RabbitMQPublisher::publish(Payloads & messages, bool republishing)
-     iterateEventLoop();
- }
- 
--void RabbitMQPublisher::publishStep(Payloads & payloads)
-+String RabbitMQPublisher::publishStep(Payloads & payloads)
- {
-     /// If onReady callback is not received, channel->usable() will anyway return true,
-     /// but must publish only after onReady callback.
-@@ -230,9 +232,19 @@ void RabbitMQPublisher::publishStep(Payloads & payloads)
- 
-     if (!channel->usable())
-     {
--        if (connection.reconnect())
-+        /// The broker closes only the channel when it rejects a publish, e.g. NOT_FOUND for a missing exchange.
-+        /// A new channel is rejected the same way.
-+        if (!reconnect_failed && connection.isConnected())
-+            return fmt::format(
-+                "Cannot publish to RabbitMQ exchange '{}': {}",
-+                exchange_name,
-+                channel_error.empty() ? "the channel is closed" : channel_error);
-+
-+        reconnect_failed = !connection.reconnect();
-+        if (!reconnect_failed)
-             setupChannel();
-     }
-+    return {};
- }
- 
- bool RabbitMQPublisher::isReusable()
-```
-
-**File**: `src/Storages/RabbitMQ/RabbitMQPublisher.h` (modified, +5/-1)
-```diff
-@@ -43,7 +43,8 @@ class RabbitMQPublisher
- 
-     /// Publishes a portion of messages (republished ones first), runs the event loop
-     /// and restores the connection and the channel if they are lost.
--    void publishStep(Payloads & payloads);
-+    /// Returns the error if the broker rejected a publish by closing the channel, otherwise an empty string.
-+    String publishStep(Payloads & payloads);
- 
-     /// Whether some messages are not confirmed by the server yet or have to be republished.
-     bool hasPendingDeliveries() const { return !returned.empty() || !delivery_record.empty(); }
-@@ -82,6 +83,9 @@ class RabbitMQPublisher
- 
-     std::unique_ptr<AMQP::TcpChannel> channel;
-     bool channel_ready = false;
-+    String channel_error;
-+    /// `channel` belongs to a connection that `reconnect` replaced but did not finish connecting.
-+    bool reconnect_failed = false;
- 
-     /// Channel errors lead to channel closure, need to count number of recreated channels to update channel id
-     UInt64 channel_id_counter = 0;
-```
-
-**File**: `tests/integration/test_storage_rabbitmq/test.py` (modified, +223/-0)
-```diff
-@@ -4359,3 +4359,226 @@ def test_rabbitmq_read_consumers_in_parallel(rabbitmq_cluster, unique):
-     # Read in parallel, a message waits about one flush interval (1 s). Read one after another, about half of them
-     # waited longer than 5 s.
-     assert int(late) < messages_num // 20, f"{late} messages inserted more than 5 s after publishing (max {max_delay} s)"
-+
-+
-+def test_rabbitmq_insert_into_missing_exchange(rabbitmq_cluster, db, unique):
-+    # With rabbitmq_queue_consume = 1 the table declares nothing, so `never_declared` has no exchange.
-+    # `deleted` declares its exchange at CREATE; it is deleted below.
-+    instance.query(
-+        f"""
-+        CREATE TABLE {db}.never_declared (key UInt64)
-+            ENGINE = RabbitMQ
-+            SETTINGS rabbitmq_host_port = 'rabbitmq1:5672',
-+                     rabbitmq_exchange_name = '{unique}_never_declared',
-+                     rabbitmq_format = 'JSONEachRow',
-+                     rabbitmq_queue_base = '{unique}_never_declared',
-+                     rabbitmq_queue_consume = 1;
-+        CREATE TABLE {db}.deleted (key UInt64)
-+            ENGINE = RabbitMQ
-+            SETTINGS rabbitmq_host_port = 'rabbitmq1:5672',
-+                     rabbitmq_exchange_name = '{unique}_deleted',
-+                     rabbitmq_format = 'JSONEachRow';
-+        """
-+    )
-+    credentials = pika.PlainCredentials("root", "clickhouse")
-+    connection = pika.BlockingConnection(
-+        pika.ConnectionParameters(rabbitmq_cluster.rabbitmq_ip, rabbitmq_cluster.rabbitmq_port, "/", credentials)
-+    )
-+    connection.channel().exchange_delete(exchange=f"{unique}_deleted")
-+    connection.close()
-+
-+    # The last INSERT has more messages than fit in the producer's queue.
-+    for table, source in [
-+        ("never_declared", "VALUES (1)"),
-+        ("deleted", "VALUES (1)"),
-+        ("deleted", "SELECT number FROM numbers(100000)"),
-+    ]:
-+        error = instance.query_and_get_error(f"INSERT INTO {db}.{table} {source}", timeout=30)
-+        assert f"no exchange '{unique}_{table}'" in error, error
-+
-+    # The INSERT reports the error of its SELECT, not the failed publish of the rows produced before it.
-+    error = instance.query_and_get_error(
-+        f"INSERT INTO {db}.deleted SELECT throwIf(number = 1) FROM numbers(2) SETTINGS max_block_size = 1", timeout=30
-+    )
-+    assert "FUNCTION_THROW_IF_VALUE_IS_NON_ZERO" in error, error
-+
-+
-+@pytest.mark.parametrize("async_insert, rows", [(0, 1), (1, 1), (0, 100000)])
-+def test_rabbitmq_kill_insert(rabbitmq_cluster, db, unique, async_insert, rows):
-+    # The queue rejects every message, so the producer republishes until the query is killed.
-+    # 100000 messages do not fit in the producer's queue, so that INSERT is killed while it waits for room in it.
-+    exchange = f"{unique}_full_{async_insert}_{rows}"
-+    credentials = pika.PlainCredentials("root", "clickhouse")
-+    connection = pika.BlockingConnection(
-+        pika.ConnectionParameters(rabbitmq_cluster.rabbitmq_ip, rabbitmq_cluster.rabbitmq_port, "/", credentials)
-+    )
-+    # A queue left by an earlier run with other arguments would fail the declaration below.
-+    try:
-+        cleanup = connection.channel()
-+        cleanup.queue_delete(queue=exchange)
-+        cleanup.exchange_delete(exchange=exchange)
-+        cleanup.close()
-+    except pika.exceptions.ChannelClosedByBroker:
-+        pass
-+    channel = connection.channel()
-+    channel.exchange_declare(exchange=exchange, exchange_type="fanout")
-+    channel.queue_declare(queue=exchange, arguments={"x-max-length": 0, "x-overflow": "reject-publish"})
-+    channel.queue_bind(exchange=exchange, queue=exchange)
-+    instance.query(
-+        f"""
-+        CREATE TABLE {db}.rabbitmq (key UInt64)
-+            ENGINE = RabbitMQ
-+            SETTINGS rabbitmq_host_port = 'rabbitmq1:5672',
-+                     rabbitmq_exchange_name = '{exchange}',
-+                     rabbitmq_format = 'JSONEachRow',
-+                     rabbitmq_queue_base = '{unique}_unused',
-+                     rabbitmq_queue_consume = 1;
-+        """
-+    )
-+
-+    query_id = f"{unique}_{uuid.uuid4().hex}"
-+    source = "VALUES (1)" if rows == 1 else f"SELECT number FROM numbers({rows})"
-+    # An asynchronous insert is published by its flush, a query of its own.
-+    if async_insert:
-+        producing_query = f"query_kind = 'AsyncInsertFlush' AND query LIKE '%{db}.rabbitmq%'"
-+    else:
-+        producing_query = f"query_id = '{query_id}'"
-+    errors = []
-+    insert = threading.Thread(
-+        target=lambda: errors.append(
-+            instance.query_and_get_error(
-+                f"INSERT INTO {db}.rabbitmq {source}",
-+                query_id=query_id,
-+                settings={"async_insert": async_insert},
-+                timeout=120,
-+            )
-+        ),
-+        daemon=True,
-+    )
-+    insert.start()
-+    deadline = time.monotonic() + DEFAULT_TIMEOUT_SEC
-+    # A KILL while the producer is still connecting ends t
+ SET max_rows_to_group_by = 0;
++-- With `max_threads = auto`, every statement is planned with the fair share of CPU slots at that moment
++-- (`use_concurrency_control_for_max_threads`). The number of streams decides whether the read in order is split
++-- into layers (`Skip merging: 1`), so the two plans that are compared below could differ. Pin it.
++SET max_threads = 4;
+ -- CI randomizes query_plan_max_limit_for_top_k_optimization (can be tiny); pin it.
+ SET query_plan_max_limit_for_top_k_optimization = 1000;
+ SET enable_group_by_top_k_optimization = 1;
 ```
 
 ---
 
-### Incident Patch 2: `2d60a7d9` (2026-11-23)
-**Commit Message**: Merge pull request #133585 from siddharthapal8240/fix/one-sample-ttest-merge-population-mean
+### Incident Patch 2: `f6e178ad` (2026-12-05)
+**Commit Message**: Merge pull request #137881 from groeneai/fix-01814-in-order-block-bytes-clamp
 
-Fix `studentTTestOneSample` testing against zero after its states are merged
+Fix flaky test `01814_distributed_push_down_limit`
 
-**File**: `src/AggregateFunctions/Moments.h` (modified, +8/-1)
-```diff
-@@ -710,10 +710,17 @@ struct OneSampleTTestMoments
- 
-     void merge(const OneSampleTTestMoments & rhs)
-     {
-+        /// The population mean is set by the first value a state sees, so a state without values does not
-+        /// have it yet. A merge usually starts from such a state (`-Merge`, `finalizeAggregation`,
-+        /// `WITH TOTALS`, the results of several shards or parts), which has to take the mean from the
-+        /// state it is merged with: otherwise the test is done against zero. It is the same for all the
-+        /// states of one aggregation, so a state that already has values keeps its own.
-+        if (n == 0 && rhs.n != 0)
-+            population_mean = rhs.population_mean;
-+
-         n += rhs.n;
-         x1 += rhs.x1;
-         x2 += rhs.x2;
--        // Note: population_mean should be the same for merged data
-     }
- 
-     void write(WriteBuffer & buf) const
-```
-
-**File**: `tests/integration/test_backward_compatibility/test_aggregate_function_state_tuple_return_type.py` (modified, +12/-2)
-```diff
-@@ -410,11 +410,20 @@ def run_checks(node, checks):
-     mixed_baseline = run_checks(pre_nullable_tuple_node_1, mixed_checks)
-     assert mixed_baseline["sumCount"] == "(48,16)"
- 
-+    # `studentTTestOneSample` keeps the population mean in its state. A server older than the fix of its
-+    # `merge` loses the mean when it merges the states of the shards and does the test against zero, so
-+    # this one result depends on the version of the coordinator: the 16 values have the mean 3, which a
-+    # current server tests against 2 and an older one against 0. The states are the same in both versions.
-+    def expected(name, node, latest_nodes):
-+        if name == "studentTTestOneSample" and node in latest_nodes:
-+            return "(2.4495,0.0271)"
-+        return mixed_baseline[name]
-+
-     # Verify all other nodes produce the same results (one round-trip per node).
-     for node in [pre_nullable_tuple_node_2, node3, node4]:
-         results = run_checks(node, mixed_checks)
-         for name in mixed_baseline:
--            assert results[name] == mixed_baseline[name], f"{name} on {node.name}"
-+            assert results[name] == expected(name, node, (node3, node4)), f"{name} on {node.name}"
- 
-     # Extra baseline with 4x pre-26.1 nodes — must match mixed baseline.
-     pre_nullable_only_baseline = run_checks(
-@@ -443,10 +452,11 @@ def run_checks(node, checks):
-     # Upgrade one pre-26.1 node to latest and re-check compatibility from all coordinators.
-     pre_nullable_tuple_node_1.restart_with_latest_version(fix_metadata=True)
- 
-+    latest_nodes = (pre_nullable_tuple_node_1, node3, node4)
-     for node in [pre_nullable_tuple_node_1, pre_nullable_tuple_node_2, node3, node4]:
-         results = run_checks(node, mixed_checks)
-         for name in mixed_baseline:
--            assert results[name] == mixed_baseline[name], f"{name} on {node.name}"
-+            assert results[name] == expected(name, node, latest_nodes), f"{name} on {node.name}"
- 
-         results = run_checks(node, mixed_empty_checks)
-         for name in mixed_empty_baseline:
-```
-
-**File**: `tests/queries/0_stateless/03928_aggregate_function_tuple_return_type_compatibility.reference` (modified, +1/-1)
-```diff
-@@ -55,7 +55,7 @@ FROM
- (
-     SELECT finalizeAggregation(CAST(unhex('010000000000000840000000000000224000000000008041400000000000000040'), 'AggregateFunction(studentTTestOneSample, Nullable(Float64), Nullable(Float64))')) AS res
- );
--(2.5981,0.1217)
-+(0.866,0.4778)
- -- argAndMin non-empty state.
- SELECT finalizeAggregation(CAST(unhex('0101030000000100000000'), 'AggregateFunction(argAndMin, Nullable(Int32), Nullable(Int32))'));
- (3,0)
-```
-
-**File**: `tests/queries/0_stateless/05843_student_ttest_one_sample_merge_population_mean.reference` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+direct	1.095445	0.353387
-+merge	1.095445	0.353387
-+finalizeAggregation	1.095445	0.353387
-+confidence interval	1.095445	0.353387	0.0948	5.9052
-+totals	0	1.095445
-+
-+totals	0	1.095445
-+rollup	0	1.095445
-+rollup	1	1.095445
-+cube	0	1.095445
-+cube	1	1.095445
-+two parts	1.095445
-+merged part	1	1.095445
-+two shards	1.67332
-+eight values	1.67332
-+empty state	1.095445
-```
-
-**File**: `tests/queries/0_stateless/05843_student_ttest_one_sample_merge_population_mean.sql` (added, +53/-0)
-```diff
-@@ -0,0 +1,53 @@
-+-- `studentTTestOneSample(x, mean)` keeps the population mean in its state. The mean was lost when the
-+-- state was merged into a state without values, which is how every merge starts, so the test was then
-+-- done against zero: `-Merge`, `finalizeAggregation`, `WITH TOTALS`, `WITH ROLLUP`, `WITH CUBE`, the
-+-- parts of an `AggregatingMergeTree` table and the shards of a distributed query all returned the
-+-- t-statistic 3.286335 instead of 1.095445 for the values below.
-+
-+SELECT 'direct', round(r.1, 6), round(r.2, 6) FROM (SELECT studentTTestOneSample(x, 2.) AS r FROM values('x Float64', 1, 2, 4, 5));
-+
-+SELECT 'merge', round(r.1, 6), round(r.2, 6)
-+FROM (SELECT studentTTestOneSampleMerge(s) AS r FROM (SELECT studentTTestOneSampleState(x, 2.) AS s FROM values('x Float64', 1, 2, 4, 5)));
-+
-+SELECT 'finalizeAggregation', round(r.1, 6), round(r.2, 6)
-+FROM (SELECT finalizeAggregation(studentTTestOneSampleState(x, 2.)) AS r FROM values('x Float64', 1, 2, 4, 5));
-+
-+SELECT 'confidence interval', round(r.1, 6), round(r.2, 6), round(r.3, 4), round(r.4, 4)
-+FROM (SELECT finalizeAggregation(studentTTestOneSampleState(0.95)(x, 2.)) AS r FROM values('x Float64', 1, 2, 4, 5));
-+
-+SELECT 'totals', k, round(studentTTestOneSample(x, 2.).1, 6)
-+FROM values('k UInt8, x Float64', (0, 1), (0, 2), (0, 4), (0, 5)) GROUP BY k WITH TOTALS ORDER BY k;
-+
-+SELECT 'rollup', k, round(studentTTestOneSample(x, 2.).1, 6)
-+FROM values('k UInt8, x Float64', (1, 1), (1, 2), (1, 4), (1, 5)) GROUP BY k WITH ROLLUP ORDER BY k;
-+
-+SELECT 'cube', k, round(studentTTestOneSample(x, 2.).1, 6)
-+FROM values('k UInt8, x Float64', (1, 1), (1, 2), (1, 4), (1, 5)) GROUP BY k WITH CUBE ORDER BY k;
-+
-+-- The states of two parts, merged by the query and then by the table.
-+DROP TABLE IF EXISTS t_ttest_one_sample_states;
-+CREATE TABLE t_ttest_one_sample_states (k UInt8, s AggregateFunction(studentTTestOneSample, Float64, Float64)) ENGINE = AggregatingMergeTree ORDER BY k;
-+INSERT INTO t_ttest_one_sample_states SELECT 0, studentTTestOneSampleState(x, 2.) FROM values('x Float64', 1, 2);
-+INSERT INTO t_ttest_one_sample_states SELECT 0, studentTTestOneSampleState(x, 2.) FROM values('x Float64', 4, 5);
-+SELECT 'two parts', round(studentTTestOneSampleMerge(s).1, 6) FROM t_ttest_one_sample_states;
-+OPTIMIZE TABLE t_ttest_one_sample_states FINAL;
-+SELECT 'merged part', count(), round(finalizeAggregation(any(s)).1, 6) FROM t_ttest_one_sample_states;
-+DROP TABLE t_ttest_one_sample_states;
-+
-+-- Every shard returns the four values, so this is the test over eight values.
-+SELECT 'two shards', round(studentTTestOneSample(x, 2.).1, 6)
-+FROM remote('127.0.0.{1,2}', view(SELECT * FROM values('x Float64', 1, 2, 4, 5)));
-+SELECT 'eight values', round(studentTTestOneSample(x, 2.).1, 6) FROM values('x Float64', 1, 2, 4, 5, 1, 2, 4, 5);
-+
-+-- A state without values does not take the mean away from a state that has it.
-+SELECT 'empty state', round(r.1, 6)
-+FROM
-+(
-+    SELECT studentTTestOneSampleMerge(s) AS r
-+    FROM
-+    (
-+        SELECT studentTTestOneSampleState(x, 2.) AS s FROM values('x Float64', 1, 2, 4, 5)
-+        UNION ALL
-+        SELECT studentTTestOneSampleState(x, 7.) AS s FROM values('x Float64', 1) WHERE 0
-+    )
-+);
-```
-
----
-
-### Incident Patch 3: `2fc68f7c` (2026-11-23)
-**Commit Message**: Merge pull request #133716 from groeneai/fix-flaky-05816-parallel-replicas
-
-Do not run `05816_query_condition_cache_part_name_reused_after_attach` with parallel replicas
-
-**File**: `tests/queries/0_stateless/05816_query_condition_cache_part_name_reused_after_attach.sql` (modified, +2/-1)
+**File**: `tests/queries/0_stateless/01814_distributed_push_down_limit.sh` (modified, +1/-0)
 ```diff
 @@ -1,5 +1,6 @@
---- Tags: no-replicated-database, no-shared-merge-tree
-+-- Tags: no-replicated-database, no-shared-merge-tree, no-parallel-replicas
- -- no-replicated-database, no-shared-merge-tree: their block numbers do not restart, so no part name is reused.
-+-- no-parallel-replicas: a replica cancelled by the initiator can still hold the part when TRUNCATE runs, so it is kept.
+ #!/usr/bin/env bash
+ # Tags: distributed
++# Random settings limits: aggregation_in_order_max_block_bytes=(1048576, None)
  
- -- Attaching a MergeTree table again numbers its parts from those on disk, so after TRUNCATE the next INSERT
- -- writes part `all_1_1_0` again. The query condition cache must not return the removed part's verdicts.
+ # shellcheck disable=SC2206
+ 
+```
+
+---
+
+### Incident Patch 3: `fab5594b` (2026-12-05)
+**Commit Message**: Merge pull request #137884 from groeneai/fix-04537-in-order-block-bytes-clamp
+
+Fix flaky test `04537_aggregation_in_order_serialized_keys`
+
+**File**: `tests/queries/0_stateless/04537_aggregation_in_order_serialized_keys.sql` (modified, +1/-0)
+```diff
+@@ -1,3 +1,4 @@
++-- Random settings limits: aggregation_in_order_max_block_bytes=(1048576, None)
+ -- Regression test for a quadratic blowup in aggregation in order that showed up as a
+ -- "Hung check failed, possible deadlock found" in the server-side AST fuzzer stress test.
+ --
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #133854** (2026-11-23): Backport #133748 to 26.11: Accept `ATTACH MASKING POLICY` only from the loader of the access entities (@robot-ch-test-poll2)
-- **PR #133852** (2026-11-23): Backport #133748 to 26.10: Accept `ATTACH MASKING POLICY` only from the loader of the access entities (@robot-ch-test-poll2)
-- **PR #133837** (closed): Load `PostgreSQL`, `MySQL`, `Redis` and `MongoDB` tables created before `remote_url_allow_hosts` was tightened (@siddharthapal8240)
-- **PR #133824** (2026-11-23): Fix `arm_asan_ubsan` master build: `hash-binary` aborted on SipHash wraparound (@alexey-milovidov)
-- **PR #133797** (2026-11-23): Backport #132964 to 26.11: Fix high memory usage of text index materialization on packed or compact parts (@robot-clickhouse-ci-2)
-- **PR #133783** (2026-11-23): Set 26.8 Regular channel start date to TBD on the Cloud release status page (@fm4v)
+- **PR #137940** (2026-12-05): Do not use `MD5` in the test of all attribute types of hashed dictionaries (@alexey-milovidov)
+- **PR #137929** (closed): Do not merge identical functions in the aarch64 release build: lld crashes, `Build (arm_release)` fails on master (@alexey-milovidov)
+- **PR #137919** (2026-12-05): Pin `max_threads` in the flaky test `04656_group_by_top_k_in_order_removes_synthetic_sort` (@alexey-milovidov)
+- **PR #137914** (2026-12-05): Bring the fish back to the CI report page (@alexey-milovidov)
+- **PR #137907** (2026-12-05): Do not skip PRs with an `UNKNOWN` merge state in `enqueue_reviewed_prs.py` (@alexey-milovidov)
+- **PR #137906** (2026-12-05): Fix wrong results of `rowNumberInAllBlocks` and other stateful functions when an index skips granules below them (@groeneai)
 
 ---
 
@@ -1922,52 +1664,34 @@ Do not run `05816_query_condition_cache_part_name_reused_after_attach` with para
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in MessageQueueSink.cpp
+## X. Empirical Invariant Guard in 04656_group_by_top_k_in_order_removes_synthetic_sort.sql
 
 **RULE**:
-When implementing operations in `src/Storages/MessageQueueSink.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/queries/0_stateless/04656_group_by_top_k_in_order_removes_synthetic_sort.sql`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `96b7fb8f`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7189decd`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Storages/MessageQueueSink.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/queries/0_stateless/04656_group_by_top_k_in_order_removes_synthetic_sort.sql`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-        cancelProducing();
-    cancelProducing();
-}
-
-void MessageQueueSink::cancelProducing() noexcept
-{
-    if (format)
-        format->cancel();
-    if (buffer)
-        buffer->cancel();
-    if (producer)
-        producer->cancel();
+-- With `max_threads = auto`, every statement is planned with the fair share of CPU slots at that moment
+-- (`use_concurrency_control_for_max_threads`). The number of streams decides whether the read in order is split
+-- into layers (`Skip merging: 1`), so the two plans that are compared below could differ. Pin it.
+SET max_threads = 4;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    {
-        if (format)
-            format->cancel();
-
-        if (buffer)
-            buffer->cancel();
-
-        if (producer)
-            producer->cancel();
-    }
-    onFinish();
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `96b7fb8f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7189decd` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

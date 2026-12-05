@@ -16529,3 +16529,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw` | `https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw` | `hf-infatos` | Multi-dimensional audit evidence | 2026-12-05T21:39:56.967Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `a57bdca7` | Multi-dimensional audit evidence | 2026-12-05T21:40:09.800Z |
 | `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `c3285b74` | Multi-dimensional audit evidence | 2026-12-05T21:40:12.379Z |
+| `learn-huggingface-pablodawson-minimax-h3-360-orbit-lora` | `https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA` | `hf-pabloda` | Multi-dimensional audit evidence | 2026-12-05T21:50:21.319Z |
+| `learn-github-wzh4869-appports` | `https://github.com/wzh4869/AppPorts` | `77590941` | Multi-dimensional audit evidence | 2026-12-05T21:50:29.182Z |
+| `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `ea67c861` | Multi-dimensional audit evidence | 2026-12-05T21:50:37.243Z |

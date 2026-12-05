@@ -1065,8 +1065,8 @@
     "sourceUrl": "https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA",
     "sourceVersion": "hf-pablodawson-minimax-h3-360-orbit-lora",
     "license": "Open-Source",
-    "contentHash": "2a41b7f4b3d89f623657b335b88586bdba18ab99605e07a60274c0ac863610a4",
-    "lastHarvestedAt": "2026-12-02T00:05:39.587Z",
+    "contentHash": "4d25d6f0de8098fcf3d451040288d077d6ff97210335fbea8b4b2bfd95afe934",
+    "lastHarvestedAt": "2026-12-05T21:50:21.319Z",
     "learningId": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora"
   },
   "hf-venastine-research-xing4.0-29b-a4b-gguf": {
@@ -6073,10 +6073,10 @@
     "repository": "ClickHouse/ClickHouse",
     "platform": "github",
     "sourceUrl": "https://github.com/ClickHouse/ClickHouse",
-    "sourceVersion": "b5653a97",
+    "sourceVersion": "ea67c861",
     "license": "Apache-2.0",
-    "contentHash": "4cd46f0ac89b17e11ce0f375b1df0e50331aa4f55e97965e026cdeb7b1170e5c",
-    "lastHarvestedAt": "2026-12-04T23:14:59.315Z",
+    "contentHash": "4c97299c0248c0ce1e1b7d1fac27320d905753357a8a0cd8197ffba038e526db",
+    "lastHarvestedAt": "2026-12-05T21:50:37.243Z",
     "learningId": "learn-github-clickhouse-clickhouse"
   },
   "dockview-dockview": {
@@ -9823,10 +9823,10 @@
     "repository": "wzh4869/AppPorts",
     "platform": "github",
     "sourceUrl": "https://github.com/wzh4869/AppPorts",
-    "sourceVersion": "5cfbf022",
+    "sourceVersion": "77590941",
     "license": "Apache-2.0",
-    "contentHash": "836c06c31a590fab66e6dfd1dbf1e5020c83c46e0726a1500c537cbc1e445d20",
-    "lastHarvestedAt": "2026-12-03T07:16:09.880Z",
+    "contentHash": "1fdabddac20d4d6e96913611276a6647f7a508fb810907f1e5107f0470fe7a2d",
+    "lastHarvestedAt": "2026-12-05T21:50:29.182Z",
     "learningId": "learn-github-wzh4869-appports"
   },
   "andythefactory-newspaper4k": {

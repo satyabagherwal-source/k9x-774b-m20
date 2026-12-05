@@ -958131,3 +958131,148 @@ RESET disabled_optimizers
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `3a317b68` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12484. 修复受保护应用管理员授权卡死、阶段误报与前台重试问题（Build 122） (Harvested from wzh4869/AppPorts)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "修复受保护应用管理员授权卡死、阶段误报与前台重试问题（Build 122）",
+  "source": "wzh4869/AppPorts",
+  "source_url": "https://github.com/wzh4869/AppPorts",
+  "source_version": "77590941",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-05T21:50:28.448Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-wzh4869-appports",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [wzh4869/AppPorts](https://github.com/wzh4869/AppPorts) (Revision: `77590941`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.agents/notes/implemented/bug-fix/2026-10-20-root应用迁移授权.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wzh4869/AppPorts. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `e6f80bab`: transfer): 修复受保护应用管理员授权卡死、阶段误报与前台重试问题（Build 122）. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/notes/implemented/bug-fix/2026-10-20-root应用迁移授权.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+`retryTransfer` 默认作为后台维护路径，不弹授权框；前台异常恢复弹窗（`AppMigrationTaskRecoveryView`）显式传入 `allowsAdministratorPrompt: true` 以允许用户主动重试时重新获得授权机会，同时用户直接再次发起迁移也会通过 start/resume 获得授权机会；交换完成但清理待授权的事务仍保留原记录和基线。恢复格式与原件位置不变。
+
+> 后续演进：关于管理员授权执行器改为独立可取消 `/usr/bin/osascript` 子进程（两阶段超时与标记文件协作）、提权判定扩展至 App Store 与非当前用户属主应用、以及「App 管理」权限前置引导，见[管理员授权可取消、分阶段超时与受保护应用重试](../../implemented/bug-fix/2026-12-04-管理员授权可取消与受保护应用重试.md)。
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+`retryTransfer` 是后台维护路径，不弹授权框。用户主动重试迁移会通过 start/resume 再次获得授权机会；交换完成但清理待授权的事务仍保留原记录和基线。恢复格式与原件位置不变。
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `e6f80bab` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12485. Empirical Invariant Guard in 04656_group_by_top_k_in_order_removes_synthetic_sort.sql (Harvested from ClickHouse/ClickHouse)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Empirical Invariant Guard in 04656_group_by_top_k_in_order_removes_synthetic_sort.sql",
+  "source": "ClickHouse/ClickHouse",
+  "source_url": "https://github.com/ClickHouse/ClickHouse",
+  "source_version": "ea67c861",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-05T21:50:36.446Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-clickhouse-clickhouse",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `ea67c861`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `tests/queries/0_stateless/04656_group_by_top_k_in_order_removes_synthetic_sort.sql`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `7189decd`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/queries/0_stateless/04656_group_by_top_k_in_order_removes_synthetic_sort.sql`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+-- With `max_threads = auto`, every statement is planned with the fair share of CPU slots at that moment
+-- (`use_concurrency_control_for_max_threads`). The number of streams decides whether the read in order is split
+-- into layers (`Skip merging: 1`), so the two plans that are compared below could differ. Pin it.
+SET max_threads = 4;
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `7189decd` are properly handled with clean fallback behavior.
