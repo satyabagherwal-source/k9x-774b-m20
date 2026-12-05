@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/duongductrong-snapzy-learnings.md`  
 > **Source**: github ([https://github.com/duongductrong/Snapzy](https://github.com/duongductrong/Snapzy))  
-> **Source Version**: `4f00fd20`  
+> **Source Version**: `297751f2`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T01:38:05.069Z  
+> **Timestamp**: 2026-12-05T15:26:53.681Z  
 > **Learning ID**: `learn-github-duongductrong-snapzy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/duongductrong-snapzy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/duongductrong/Snapzy](https://github.com/duongductrong/Snapzy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T01:38:05.064Z  
+> **Harvest Timestamp**: 2026-12-05T15:26:53.675Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: An open-source native macOS screenshot and screen recording app. A CleanShot X alternative.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3664 stars
+- **Stars / Engagement**: 3677 stars
 
 ---
 
@@ -1060,11 +1060,11 @@ struct MeasureCommand: AsyncParsableCommand {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #771** (2026-11-21): **fix: stop re-checking app identity before every capture**
-  *Symptoms*: ## What this fixes  Fixes #509 — the brief freeze that happens before the selection overlay appears when using Screenshot & Annotate, reported as happening every single time.  Root cause: before every capture, the app runs its full permission check, and that check re-evaluates the app's own bundle identity. One step of that evaluation is a strict `SecStaticCodeCheckValidity` over the bundle with nested-code validation, which costs around half a second on an installed build — and it ran on the main actor, so the whole UI sat still while it worked. The step is inside `#if !DEBUG`, which is why nobody running from Xcode ever saw it.  ## Changes  **perf: reuse app identity instead of re-checking it before every capture** — the hot path in front of a capture now trusts a cached "granted" status as long as a cheap (~10 ms) system preflight still confirms it, and only falls back to the full check otherwise, so revoked access or a broken bundle is still caught and surfaced. The identity evaluation itself is memoised behind a fingerprint of the executable (path, modification date, size), meaning the bundle gets re-validated when it genuinely changed — a reinstall, a `brew upgrade --cask` — and not on every button press. The places where somebody is explicitly asking the system a fresh question (the permission rows in Preferences and onboarding, and the request-permission path) pass `refresh(force: true)`, so nothing about the real check gets weaker. The evaluation also logs how long i
+- **Issue #838** (2026-12-04): **[Bug]: Area capture freezes for seconds after mouse release when the system has thousands of off-screen windows**
+  *Symptoms*: ### Description  Area capture freezes for several seconds (2–7 s typical, 21.9 s worst case) after the mouse is released. The selection overlay stays on screen until the capture finally returns.  `CursorUIViewService` is a system XPC service in `/System/Library/PrivateFrameworks/TextInputUIMacHelper.framework`.  **Root cause on the affected machine**  1. **Trigger (macOS side):** the system helper `CursorUIViewService` had accumulated **8,145 off-screen windows** (8,130 are 0×0) after 20 days of uptime. The system had 8,376 windows in total, only 14 of them on screen. This looks like a macOS leak. I did not find a public report of it. 2. **Snapzy amplifies it:**    - At trigger time, `prefetchShareableContent` fetches `SCShareableContent.current`, which includes off-screen windows ([`ScreenCaptureManager.swift#L2837-L2842`](https://github.com/duongductrong/Snapzy/blob/v2.3.0-beta.15/Snapzy/Services/Capture/ScreenCaptureManager.swift#L2837-L2842)). With ~8.4k windows this took about 5.3 s in `replayd`, plus about 0.7 s to build the `SCWindow` objects in Snapzy.    - At mouse-up, the frame-lock grab runs **synchronously on the main actor** ([`CaptureViewModel.swift#L1554`](https://github.com/duongductrong/Snapzy/blob/v2.3.0-beta.15/Snapzy/Features/Capture/CaptureViewModel.swift#L1554)). On this macOS version the CG window-list call is proxied through ScreenCaptureKit/`replayd` (`SLSWindowListCreateImageFromArrayProxying`), and it did not complete until the pending content fetch
 
-- **Issue #762** (2026-11-21): **[Bug]: Area capture then application capture not working**
-  *Symptoms*: ### Description  When I press Shift+Command+4, then Space, it captures the whole screen instead of just the app, as it used to.  ### Steps to Reproduce  When I press Shift+Command+4, then Space, it captures the whole screen instead of just the app, as it used to.  ### Expected Behavior  Work as it used to.   ### Actual Behavior  When I press Shift+Command+4, then Space, it captures the whole screen instead of just the app, as it used to.  ### Screenshots / Recordings  _No response_  ### Snapzy Version  2.2.0 (233)  ### macOS Version  macOS 15 (Sequoia)  ### Installation Method  None  ### Additional Context  _No response_
+- **Issue #830** (2026-12-04): **[Bug]: Area screenshot captures the newly focused window when switching windows immediately after mouse release**
+  *Symptoms*: ### Description  When taking an area screenshot, if I immediately switch back to another window (e.g., via ⌘+Tab, a window-switching hotkey, or clicking another app) right after releasing the mouse button, Snapzy captures the content of the newly focused window instead of the screen content that was visible when the selection ended.  It appears there is a brief capture delay / race condition between mouse-up (overlay dismissal) and the actual screen frame capture.  ### Steps to Reproduce  1. Trigger Area Screenshot (e.g., ⇧⌘4) while Window A is in focus. 2. Click and drag to select a region on Window A. 3. Release the mouse button to confirm the capture, and immediately switch to Window B (e.g., via ⌘+Tab or activating another window right away). 4. Check the captured screenshot in Quick Access, clipboard, or the saved file.  ### Expected Behavior  Snapzy should capture the exact content of Window A as it appeared at the moment the mouse button was released, regardless of how quickly the user switches to another window immediately afterward.  ### Actual Behavior  The actual screen frame appears to be grabbed slightly after the selection overlay closes. Because Window B has already come to the foreground during that brief window, Snapzy captures Window B's content within the selected coordinates instead of Window A.  ### Screenshots / Recordings  _No response_  ### Snapzy Version  2.2.0  ### macOS Version  macOS 15 (Sequoia)  ### Installation Method  DMG download  ### Addition
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1081,544 +1081,1035 @@ struct MeasureCommand: AsyncParsableCommand {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4a34bde2` (2026-12-01)
-**Commit Message**: fix: Preserved symlinks when writing config.toml (#828)
+### Incident Patch 1: `436910a9` (2026-12-05)
+**Commit Message**: fix: report OCR engine failures and slow runs instead of "no text found" (#843)
 
-* fix(config): preserve symlinks when writing config.toml
+* fix: report OCR engine failures and slow runs instead of "no text found"
 
-* fix: mark TranslationPromptCompleter closure @MainActor to stop test host SIGBUS
+- Treat CRImageReaderError / E5RT model load errors as an engine failure: retry
+  once, stop the fallback profiles, and say recognition failed.
+- Announce a capture that runs longer than 3 s, whether or not the menu bar icon
+  is visible.
+- Do not overwrite a clipboard that changed during a slow run; hold the result in
+  a prompt. A translation slower than 10 s waits for a click.
+- Bound recovery passes once a usable candidate exists.
+- Keep a toast presented during another toast's fade from being ordered out.
+- Log slow and failed Vision calls with error codes and time since launch/wake.
 
-Translation tests crash the test host with SIGBUS in swift_retain inside the
-TranslationPromptCompleter.endpoint closure, which turns CI red on master.
-Same change as #826 so this PR can go green independently.
+Refs #842
 
----------
+* docs: describe OCR failure, slow-run and late-result behavior
 
-Co-authored-by: duongductrong <[REDACTED_EMAIL]>
+* fix: avoid a macOS 15 runtime import from the OCR recognizer closure type
 
-**File**: `Snapzy/Features/Preferences/Components/PreferencesAdvancedSettingsView.swift` (modified, +18/-1)
+Optimized builds would call swift_getExtendedFunctionTypeMetadata, which is missing on macOS 13/14 (#725). Mark the closure type @concurrent.
+
+**File**: `Snapzy/Features/Annotate/AnnotateState.swift` (modified, +1/-1)
 ```diff
-@@ -356,6 +356,18 @@ struct AdvancedSettingsView: View {
-       }
-     } catch {
-       DiagnosticLogger.shared.logError(.preferences, error, "Open config.toml sync failed")
-+      let fallbackURL = service.resolvedConfigFileURL
-+      let access = service.beginAccessingConfigFile(fallbackURL)
-+      var isDirectory: ObjCBool = false
-+      let canOpenFile = FileManager.default.fileExists(atPath: access.url.path, isDirectory: &isDirectory)
-+        && !isDirectory.boolValue
-+      access.stop()
-+
-+      if canOpenFile {
-+        openConfigFile(at: fallbackURL, syncError: error)
-+      } else {
-+        showNotice(error.localizedDescription, fallback: L10n.PreferencesAdvanced.openConfigUnavailable, style: .error)
-+      }
-     }
-   }
- 
-@@ -379,7 +391,7 @@ struct AdvancedSettingsView: View {
-     }
-   }
- 
--  private func openConfigFile(at url: URL) {
-+  private func openConfigFile(at url: URL, syncError: Error? = nil) {
-     let access = service.beginAccessingConfigFile(url)
-     let configuration = NSWorkspace.OpenConfiguration()
-     configuration.promptsUserIfNeeded = false
-@@ -392,6 +404,11 @@ struct AdvancedSettingsView: View {
-           return
-         }
- 
-+        if let syncError {
-+          self.showNotice(syncError.localizedDescription, fallback: L10n.PreferencesAdvanced.openConfigUnavailable, style: .error)
-+          return
-+        }
-+
-         self.showNotice(L10n.PreferencesAdvanced.openConfigSucceeded, style: .success)
+@@ -2473,7 +2473,7 @@ final class AnnotateState: ObservableObject {
+       } catch {
+         guard let self, self.finishOCRExtraction(operationID: operationID, imageID: imageID) else { return }
+         DiagnosticLogger.shared.logError(.ocr, error, "Annotate OCR failed")
+-        OCRResultNotifier.shared.report(.failed(errorDescription: error.localizedDescription))
++        OCRResultNotifier.shared.report(.failure(for: error))
        }
      }
+   }
 ```
 
-**File**: `Snapzy/Services/Configuration/SnapzyConfigurationFileWriter.swift` (added, +140/-0)
+**File**: `Snapzy/Features/Capture/CaptureViewModel.swift` (modified, +103/-15)
 ```diff
-@@ -0,0 +1,140 @@
+@@ -111,6 +111,8 @@ final class ScreenCaptureViewModel: ObservableObject, KeyboardShortcutDelegate {
+   private var isAreaSelectionActive = false
+   /// True from OCR area selection (mouse-up) until text recognition finishes.
+   private var isOCRProcessing = false
++  /// The running OCR capture's slow notice, so a repeated shortcut reports the same state.
++  private var ocrSlowNotice: OCRSlowRunNotice?
+   private var activeAreaSelectionSessionID: UUID?
+   private var lazyAreaSnapshotTasks: [CGDirectDisplayID: Task<Void, Never>] = [:]
+   private var lazyAreaSnapshotFailedDisplayIDs = Set<CGDirectDisplayID>()
+@@ -2636,7 +2638,7 @@ final class ScreenCaptureViewModel: ObservableObject, KeyboardShortcutDelegate {
+     // instead of silently ignoring the shortcut (which reads as the app hanging).
+     if isOCRProcessing {
+       DiagnosticLogger.shared.log(.debug, .ocr, "captureOCR blocked: previous OCR still processing")
+-      CursorBubbleController.shared.show(L10n.OCR.alreadyRunning)
++      CursorBubbleController.shared.show(ocrSlowNotice?.repeatTriggerMessage ?? L10n.OCR.alreadyRunning)
+       return
+     }
+ 
+@@ -2727,6 +2729,7 @@ final class ScreenCaptureViewModel: ObservableObject, KeyboardShortcutDelegate {
+           // `isOCRProcessing` alone guards against starting a second OCR.
+           self.isAreaSelectionActive = false
+           self.isOCRProcessing = true
++          let clipboardChangeCount = NSPasteboard.general.changeCount
+ 
+           let progressToast = AppStatusBarController.shared.isMenuBarIconVisible
+             ? nil
+@@ -2738,10 +2741,15 @@ final class ScreenCaptureViewModel: ObservableObject, KeyboardShortcutDelegate {
+               iconMode: .spinner
+             )
+ 
++          let slowNotice = OCRSlowRunNotice(progressToast: progressToast)
++          self.ocrSlowNotice = slowNotice
++
+           Task { @MainActor in
+             var progressToastResolved = false
+             defer {
+               self.isOCRProcessing = false
++              self.ocrSlowNotice = nil
++              slowNotice.dismiss()
+               hiddenWindowSession.restore()
+               if let progressToast, !progressToastResolved {
+                 AppToastManager.shared.dismiss(progressToast)
+@@ -2779,9 +2787,13 @@ final class ScreenCaptureViewModel: ObservableObject, KeyboardShortcutDelegate {
+               let captureDurationMs = Self.elapsedMilliseconds(since: captureStartTime)
+ 
+               let processingStartTime = CFAbsoluteTimeGetCurrent()
++              slowNotice.start()
+               async let qrResultTask = self.detectQRCodes(in: image)
+-              async let recognizedTextTask = self.recognizeOCRText(in: image)
+-              let (qrResult, recognizedText) = await (qrResultTask, recognizedTextTask)
++              async let textOutcomeTask = self.recognizeOCRText(in: image)
++              let (qrResult, textOutcome) = await (qrResultTask, textOutcomeTask)
++              slowNotice.stop()
++              let recognizedText = textOutcome.text
++              let processingDuration = CFAbsoluteTimeGetCurrent() - processingStartTime
+               let processingDurationMs = Self.elapsedMilliseconds(since: processingStartTime)
+               let totalDurationMs = Self.elapsedMilliseconds(since: operationStartTime)
+ 
+@@ -2793,6 +2805,22 @@ final class ScreenCaptureViewModel: ObservableObject, KeyboardShortcutDelegate {
+                   "processingMs": processingDurationMs,
+                   "totalMs": totalDurationMs,
+                 ]
++                if let failure = textOutcome.failure {
++                  if let progressToast {
++                    AppToastManager.shared.update(
++                      progressToast,
++                      message: failure.localizedDescription,
++                      style: .error,
++                      duration: 4,
++                      variant: .compact
++                    )
++                    progressToastResolved = true
++                  } else {
++                    AppToastManager.shared.show(message: failure.localizedDescription, style: .error, duration: 4)
++                  }
++                  QuickAccessSound.failed.play()
++                  return
++                }
+                 guard let recognizedText,
+                       !recognizedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                   if let progressToast {
+@@ -2804,6 +2832,8 @@ final class ScreenCaptureViewModel: ObservableObject, KeyboardShortcutDelegate {
+                       variant: .compact
+                     )
+                     progressToastResolved = true
++                  } else {
++                    AppToastManager.shared.show(message: L10n.OCR.noTextFound, style: .warning)
+                   }
+                   DiagnosticLogger.shared.log(
+                     .warning,
+@@ -2817,7 +2847,16 @@ final class ScreenCaptureViewModel: ObservableObject, KeyboardShortcutDelegate {
+                 var context = performanceContext
+       
+```
+
+**File**: `Snapzy/Features/Capture/OCRDelivery.swift` (added, +116/-0)
+```diff
+@@ -0,0 +1,116 @@
 +//
-+//  SnapzyConfigurationFileWriter.swift
++//  OCRDelivery.swift
 +//  Snapzy
 +//
-+//  Atomic TOML configuration writes that preserve file symlinks.
++//  How an OCR capture reports a slow run and hands over a late result.
 +//
 +
-+import Darwin
-+import Foundation
++import AppKit
 +
-+nonisolated enum SnapzyConfigurationFileWriter {
-+  private static let maxSymlinkHops = 32
++/// What text recognition produced for one capture. "Failed" must never be shown as "no text".
++enum OCRTextOutcome {
++  case recognized(String)
++  case noText
++  case failed(Error)
 +
-+  /// Writes `content` atomically to `url`.
-+  ///
-+  /// If `url` is a symbolic link, resolves the link chain and writes atomically
-+  /// to the final target path so the symlink entry itself is preserved.
-+  static func write(_ content: String, to url: URL) throws {
-+    let fileManager = FileManager.default
-+    let (targetURL, wasSymlink) = try resolveTarget(for: url, fileManager: fileManager)
-+    let parentDirectory = targetURL.deletingLastPathComponent()
++  var text: String? {
++    if case .recognized(let text) = self { return text }
++    return nil
++  }
 +
-+    if wasSymlink {
-+      // Do not create missing directory trees outside the symlink's parent.
-+      var isDirectory: ObjCBool = false
-+      guard fileManager.fileExists(atPath: parentDirectory.path, isDirectory: &isDirectory),
-+            isDirectory.boolValue
-+      else {
-+        throw fileError(ENOENT, url: targetURL)
-+      }
++  var failure: Error? {
++    if case .failed(let error) = self { return error }
++    return nil
++  }
++}
++
++/// Rules for results that arrive after the user has likely moved on.
++nonisolated enum OCRDeliveryPolicy {
++  /// Recognition running longer than this is announced as slow.
++  static let slowThreshold: TimeInterval = 3
++  /// Past this, a translation waits for a click instead of popping up.
++  static let unattendedThreshold: TimeInterval = 10
++
++  /// A late result must not replace something the user copied while waiting.
++  /// Quick runs always write: the capture is still what the user is doing.
++  static func shouldHoldClipboard(
++    elapsed: TimeInterval,
++    changeCountAtStart: Int,
++    currentChangeCount: Int
++  ) -> Bool {
++    elapsed >= slowThreshold && currentChangeCount != changeCountAtStart
++  }
++
++  static func shouldHoldTranslation(elapsed: TimeInterval) -> Bool {
++    elapsed >= unattendedThreshold
++  }
++}
++
++/// Tells the user why one OCR capture is taking long, whether or not the menu bar
++/// spinner is visible.
++@MainActor
++final class OCRSlowRunNotice {
++  private let progressToast: AppToastHandle?
++  private var ownToast: AppToastHandle?
++  private var timer: Task<Void, Never>?
++  private var isSlow = false
++  private var usesBuiltInEngine = true
++
++  /// - Parameter progressToast: the capture's existing progress toast, reused when present.
++  init(progressToast: AppToastHandle?) {
++    self.progressToast = progressToast
++  }
++
++  /// Message for a repeated shortcut press, or nil while the run is not slow yet.
++  var repeatTriggerMessage: String? {
++    isSlow && usesBuiltInEngine ? L10n.OCR.stillPreparing : nil
++  }
++
++  func start() {
++    usesBuiltInEngine = OCRModelResolver().resolveStoredSelection().selection == .builtIn
++    timer = Task { [weak self] in
++      try? await Task.sleep(nanoseconds: UInt64(OCRDeliveryPolicy.slowThreshold * 1_000_000_000))
++      guard !Task.isCancelled else { return }
++      self?.announce()
++    }
++  }
++
++  /// Recognition finished: stop waiting, but leave any toast for the result to replace.
++  func stop() {
++    timer?.cancel()
++    timer = nil
++  }
++
++  /// Removes the slow toast unless another toast has already replaced it.
++  func dismiss() {
++    stop()
++    if let ownToast {
++      AppToastManager.shared.dismiss(ownToast)
++      self.ownToast = nil
++    }
++  }
++
++  private func announce() {
++    isSlow = true
++    DiagnosticLogger.shared.log(.info, .ocr, "OCR capture is slow", context: OCRDiagnostics.runtimeContext())
++    let message = usesBuiltInEngine ? L10n.OCR.preparingModel : L10n.OCR.takingLonger
++    if let progressToast {
++      AppToastManager.shared.update(
++        progressToast,
++        message: message,
++        style: .info,
++        duration: nil,
++        variant: .compact,
++        iconMode: .spinner
++      )
 +    } else {
-+      try fileManager.createDirectory(at: parentDirectory, withIntermediateDirectories: true)
++      ownToast = AppToastManager.shared.show(
++        message: message,
++        style: .info,
++        duration: nil,
++        variant: .compact,
++        iconMode: .spinner
++      )
 +    }
-+
-+    var targetIsDirectory: ObjCBool = false
-+    if fileManager.fileExists(atPath: targetURL.path, isDirectory: &targetIsDirectory),
-+       targetIsDirectory.boolValue
-+    {
-+      throw fileError(EISDIR, url: targetURL)
-+    }
-+
-+    let existingPermissions = (try? fileManager.attributesOfItem(atPath: targetURL.path)[.posixPermissions]) as? NSNumber
-+    try content.write(to: targetURL, atomically: true, encoding: .utf8)
-+    if let existingPermissions {
-+      try? fileManager.setAttributes([.posixPermissions: existingPermissions], ofItemAtPath: targetURL.path)
-+    }
-+  }
-+
-+  private static func resolveTarget(
-+    for url: URL,
-+    fileManager: FileManager
-+  ) throws -> (url: URL, wasSymlink: Bool) {
-+    var currentURL = url
-+    var wasSymlink = false
-+
-+    for hop in 0...maxSymlinkHops {
-+      var st = stat()
-+      let statResult: Int32 = currentURL.withUnsafeFileSystemRepresentation { ptr in
-+        guard let ptr else {
-+          errno = EINVAL
-+          return -1
-+        }
-+        return lstat(ptr, &st)
-+      }
-+
-+      if statResult != 0 {
-+        let code = errno
-+        if code == ENOENT {
-+          return (currentURL, wasSymlink)
-+        }
-+        throw fileError(code, url: currentURL)
-+      }
-+
-+      guard (st.st_mode & S_IFMT) == S_IFLNK else {
-+        return (currentURL, wasSymlink)
-+      }
-+
-+      if hop == maxSymlinkHops {
-+        throw fileError(ELOOP, url: url)
-+      }
-+
-+      wasSymlink = true
-+      let destination = try fileManager.destinationOfSymbolicLink(atPath: currentURL.path)
-+      if destination.hasSuffix("/") {
-+        throw fileError(ENOTDIR, url: currentURL)
-+      }
-+      currentURL = resolveDestination(destination, relativeTo: currentURL)
-+    }
-+
-+    preconditionFailure("Unreachable: loop always returns or throws at maxSymlinkHops")
-+  }
-+
-+  private static func resolveDestination(_ destination: String, relativeTo linkURL: URL) -> URL {
-+    let rawPath: String
-+    if destination.hasPrefix("/") {
-+      rawPath = destination
-+    } else {
-+      rawPath = (linkURL.deletingLastPathComponent().path as NSString).appendingPathComponent(destination)
-+    }
-+
-+    let rawNS = rawPath as NSString
-+    let lastComponent = rawNS.lastPathComponent
-+    if lastComponent == "." || lastComponent == ".." {
-+      if let resolved = realPath(for: rawPath) {
-+        return URL(fileURLWithPath: resolved)
-+      }
-+      return URL(fileURLWithPath: rawPath)
-+    }
-+
-+    // Resolve symlinks in the parent directory via the kernel so `..` follows POSIX
-+    // semantics instead of lexically cancelling intermediate symlink components.
-+    let parentPath = rawNS.deletingLastPathComponent
-+    if let resolvedParent = realPath(for: parentPath) {
-+      return URL(fileURLWithPath: resolvedParent, isDirectory: true)
-+        .appendingPathComponent(lastComponent)
-+    }
-+
-+    return URL(fileURLWithPath: rawPath)
-+  }
-+
-+  private static func realPath(for path: String) -> String? {
-+    let url = URL(fileURLWithPath: path)
-+    return url.withUnsafeFileSystemRepresentation { ptr in
-+      guard let ptr, let resolved = realpath(ptr, nil) else { return nil }
-+      defer { free(resolved) }
-+      return String(cString: resolved)
-+    }
-+  }
-+
-+  private static func fileError(_ code: Int32, url: URL) -> NSError {
-+    NSError(
-+      domain: NSPOSIXErrorDomain,
-+      code: Int(code),
-+      userInfo: [
-+        NSFilePathErrorKey: url.path,
-+        NSLocalizedDescriptionKey: "\(String(cString: strerror(code))): \(url.path)",
-+      ]
-+    )
 +  }
 +}
 ```
 
-**File**: `Snapzy/Services/Configuration/SnapzyConfigurationService.swift` (modified, +6/-15)
+**File**: `Snapzy/Features/Capture/OCRPendingResultPrompt.swift` (added, +143/-0)
 ```diff
-@@ -111,9 +111,7 @@ final class SnapzyConfigurationService {
-     let shouldMarkApplied = isSuggestedConfigFile(url)
-     let operationID = shouldMarkApplied ? beginManagedConfigOperation() : nil
-     try Self.managedConfigFileQueue.sync {
--      let directory = url.deletingLastPathComponent()
--      try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
--      try toml.write(to: url, atomically: true, encoding: .utf8)
-+      try SnapzyConfigurationFileWriter.write(toml, to: url)
-     }
- 
-     if shouldMarkApplied, let operationID {
-@@ -247,7 +245,6 @@ final class SnapzyConfigurationService {
- 
-     try Self.managedConfigFileQueue.sync {
-       let fileManager = FileManager.default
--      try fileManager.createDirectory(at: targetURL.deletingLastPathComponent(), withIntermediateDirectories: true)
- 
-       if let expectedFileSignature {
-         guard fileManager.fileExists(atPath: targetURL.path) else {
-@@ -260,7 +257,7 @@ final class SnapzyConfigurationService {
-         }
-       }
- 
--      try source.write(to: targetURL, atomically: true, encoding: .utf8)
-+      try SnapzyConfigurationFileWriter.write(source, to: targetURL)
-     }
- 
-     markCurrentFileAppliedIfLatest(source, operationID: operationID)
-@@ -274,9 +271,7 @@ final class SnapzyConfigurationService {
-     defer { access.stop() }
- 
-     try Self.managedConfigFileQueue.sync {
--      let directory = targetURL.deletingLastPathComponent()
--      try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
--      try source.write(to: targetURL, atomically: true, encoding: .utf8)
-+      try SnapzyConfigurationFileWriter.write(source, to: targetURL)
-     }
-     return targetURL
-   }
-@@ -296,11 +291,9 @@ final class SnapzyConfigurationService {
-     var didCreateFile = false
-     try Self.managedConfigFileQueue.sync {
-       let fileManager = FileManager.default
--      let directory = url.deletingLastPathComponent()
--      try fileManager.createDirectory(at: directory, withIntermediateDirectories: true)
- 
-       if !fileManager.fileExists(atPath: url.path) {
--        try toml.write(to: url, atomically: true, encoding: .utf8)
-+        try SnapzyConfigurationFileWriter.write(toml, to: url)
-         didCreateFile = true
-       }
-     }
-@@ -419,12 +412,10 @@ final class SnapzyConfigurationService {
-     lastAppliedSignature: String?
-   ) throws -> ManagedConfigFileSyncOutcome {
-     let fileManager = FileManager.default
--    let directory = fileURL.deletingLastPathComponent()
--    try fileManager.createDirectory(at: directory, withIntermediateDirectories: true)
- 
-     let currentSignature = SnapzyConfigurationAutoImporter.contentSignature(for: currentSource)
-     guard fileManager.fileExists(atPath: fileURL.path) else {
--      try currentSource.write(to: fileURL, atomically: true, encoding: .utf8)
-+      try SnapzyConfigurationFileWriter.write(currentSource, to: fileURL)
-       return ManagedConfigFileSyncOutcome(
-         result: SnapzyConfigurationSyncResult(
-           status: .synced,
-@@ -451,7 +442,7 @@ final class SnapzyConfigurationService {
-     }
- 
-     if lastAppliedSignature == fileSignature {
--      try currentSource.write(to: fileURL, atomically: true, encoding: .utf8)
-+      try SnapzyConfigurationFileWriter.write(currentSource, to: fileURL)
-       return ManagedConfigFileSyncOutcome(
-         result: SnapzyConfigurationSyncResult(
-           status: .synced,
+@@ -0,0 +1,143 @@
++//
++//  OCRPendingResultPrompt.swift
++//  Snapzy
++//
++//  Floating prompt holding a late OCR result until the user takes it. It stays until
++//  clicked or closed, needs no notification permission, and keeps the text in memory only.
++//
++
++import AppKit
++import SwiftUI
++
++@MainActor
++final class OCRPendingResultPrompt {
++  static let shared = OCRPendingResultPrompt()
++
++  fileprivate static let panelWidth: CGFloat = 380
++  /// Same slot as the OCR link prompt, above the bottom-center toasts.
++  private static let bottomMargin: CGFloat = 100
++
++  private var panel: NSPanel?
++
++  private init() {}
++
++  func showCopy(text: String, onCopy: @escaping () -> Void) {
++    show(
++      message: L10n.OCR.pendingCopyMessage,
++      preview: OCRNotificationContent.preview(text),
++      actionTitle: L10n.OCR.pendingCopyAction,
++      action: onCopy
++    )
++  }
++
++  func showTranslation(sourceText: String, onTranslate: @escaping () -> Void) {
++    show(
++      message: L10n.OCR.pendingTranslateMessage,
++      preview: OCRNotificationContent.preview(sourceText),
++      actionTitle: L10n.OCR.pendingTranslateAction,
++      action: onTranslate
++    )
++  }
++
++  private func show(message: String, preview: String, actionTitle: String, action: @escaping () -> Void) {
++    let mouseLocation = NSEvent.mouseLocation
++    guard let screen = NSScreen.screens.first(where: { $0.frame.contains(mouseLocation) })
++      ?? NSScreen.main ?? NSScreen.screens.first
++    else { return }
++
++    close()
++
++    let view = OCRPendingResultView(
++      message: message,
++      preview: preview,
++      actionTitle: actionTitle,
++      onAction: { [weak self] in
++        self?.close()
++        action()
++      },
++      onClose: { [weak self] in self?.close() }
++    )
++    let hostingView = NSHostingView(rootView: view)
++    let size = CGSize(width: Self.panelWidth, height: hostingView.fittingSize.height)
++    let visibleFrame = screen.visibleFrame
++    let frame = CGRect(
++      x: visibleFrame.midX - size.width / 2,
++      y: visibleFrame.minY + Self.bottomMargin,
++      width: size.width,
++      height: size.height
++    )
++
++    let newPanel = NSPanel(
++      contentRect: frame,
++      styleMask: [.borderless, .nonactivatingPanel],
++      backing: .buffered,
++      defer: false
++    )
++    newPanel.level = .statusBar
++    newPanel.isOpaque = false
++    newPanel.backgroundColor = .clear
++    newPanel.hasShadow = true
++    newPanel.hidesOnDeactivate = false
++    newPanel.isMovableByWindowBackground = true
++    newPanel.becomesKeyOnlyIfNeeded = true
++    newPanel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient]
++    CaptureChromeWindowRegistry.configureAppWindow(newPanel)
++    newPanel.contentView = hostingView
++    newPanel.orderFrontRegardless()
++    panel = newPanel
++    DiagnosticLogger.shared.log(.info, .ocr, "OCR pending result prompt shown")
++  }
++
++  private func close() {
++    panel?.orderOut(nil)
++    panel = nil
++  }
++}
++
++private struct OCRPendingResultView: View {
++  let message: String
++  let preview: String
++  let actionTitle: String
++  let onAction: () -> Void
++  let onClose: () -> Void
++
++  var body: some View {
++    VStack(alignment: .leading, spacing: 8) {
++      HStack(alignment: .top, spacing: 8) {
++        VStack(alignment: .leading, spacing: 2) {
++          Text(L10n.OCR.pendingTitle)
++            .font(.system(size: 13, weight: .semibold))
++          Text(message)
++            .font(.system(size: 11))
++            .foregroundColor(.secondary)
++            .fixedSize(horizontal: false, vertical: true)
++        }
++        Spacer(minLength: 6)
++        Button(action: onClose) {
++          Image(systemName: "xmark")
++            .font(.system(size: 10, weight: .bold))
++            .foregroundColor(.secondary)
++            .frame(width: 20, height: 20)
++            .contentShape(Circle())
++        }
++        .buttonStyle(.plain)
++        .accessibilityLabel(L10n.Common.close)
++      }
++
++      Text(verbatim: preview)
++        .font(.system(size: 12))
++        .lineLimit(2)
++        .frame(maxWidth: .infinity, alignment: .leading)
++
++      HStack {
++        Spacer()
++        Button(actionTitle, action: onAction)
++          .controlSize(.small)
++      }
++    }
++    .padding(12)
++    .frame(width: OCRPendingResultPrompt.panelWidth, alignment: .leading)
++    .background(.regularMaterial, in: Radius.rect(Radius.panel))
++    .overlay(Radius.rect(Radius.panel).strokeBorder(Color.primary.opacity(0.12), lineWidth: 0.5))
++  }
++}
 ```
 
-**File**: `Snapzy/Services/Configuration/SnapzyConfigurationSyncCoordinator.swift` (modified, +13/-1)
+**File**: `Snapzy/Features/Capture/OCRResultNotifier.swift` (modified, +7/-0)
 ```diff
-@@ -144,7 +144,9 @@ final class SnapzyConfigurationSyncCoordinator: ObservableObject {
-     }
- 
-     debounceTask?.cancel()
--    status = .scheduled
-+    if reason != .defaultsChanged || !isFailedStatus {
-+      status = .scheduled
-+    }
-     let delay = UInt64(debounceInterval * 1_000_000_000)
-     debounceTask = Task { @MainActor [weak self] in
-       try? await Task.sleep(nanoseconds: delay)
-@@ -275,6 +277,13 @@ final class SnapzyConfigurationSyncCoordinator: ObservableObject {
-     activeSyncCount > 0
+@@ -71,6 +71,13 @@ final class OCRResultNotifier {
+         style: .warning,
+         position: .bottomCenter
+       )
++    case .engineUnavailable:
++      AppToastManager.shared.show(
++        message: L10n.OCR.engineUnavailable,
++        style: .error,
++        position: .bottomCenter,
++        duration: 4
++      )
+     case .failed(let errorDescription):
+       AppToastManager.shared.show(
+         message: errorDescription,
+```
+
+**File**: `Snapzy/Resources/Localization/Features/Capture.xcstrings` (modified, +639/-0)
+```diff
+@@ -29762,6 +29762,645 @@
+           }
+         }
+       }
++    },
++    "ocr.engine-unavailable": {
++      "extractionState": "manual",
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Die Texterkennung konnte nicht geladen werden. Versuche es erneut oder starte Snapzy neu, falls das Problem bleibt."
++          }
++        },
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Text recognition couldn't load. Try again, or quit and reopen Snapzy if it keeps happening."
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "No se pudo cargar el reconocimiento de texto. Inténtalo de nuevo o cierra y vuelve a abrir Snapzy si persiste."
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Impossible de charger la reconnaissance de texte. Réessayez, ou quittez puis rouvrez Snapzy si le problème persiste."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "לא ניתן היה לטעון את זיהוי הטקסט. נסה שוב, ואם זה חוזר, צא מ-Snapzy ופתח מחדש."
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "テキスト認識を読み込めませんでした。もう一度試すか、繰り返す場合は Snapzy を再起動してください。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "텍스트 인식을 불러올 수 없습니다. 다시 시도하고, 계속되면 Snapzy를 종료 후 다시 실행하세요."
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Не удалось загрузить распознавание текста. Повторите попытку или перезапустите Snapzy, если ошибка повторяется."
++          }
++        },
++        "vi": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Không tải được bộ nhận dạng văn bản. Hãy thử lại; nếu vẫn lỗi, thoát rồi mở lại Snapzy."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "无法加载文字识别。请重试；如果仍然失败，请退出并重新打开 Snapzy。"
++          }
++        },
++        "zh-Hant": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "無法載入文字辨識。請再試一次；若持續發生，請結束並重新開啟 Snapzy。"
++          }
++        }
++      }
++    },
++    "ocr.preparing-model": {
++      "extractionState": "manual",
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Text wird noch gelesen. macOS bereitet möglicherweise das Erkennungsmodell vor, das kann über eine Minute dauern."
++          }
++        },
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Still reading text. macOS may be preparing the recognition model, which can take over a minute."
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Todavía leyendo el texto. Es posible que macOS esté preparando el modelo de reconocimiento, lo que puede tardar más de un minuto."
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Lecture du texte en cours. macOS prépare peut-être le modèle de reconnaissance, ce qui peut prendre plus d’une minute."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "עדיין קורא את הטקסט. ייתכן ש-macOS מכין את מודל הזיהוי, וזה עשוי לקחת יותר מדקה."
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "テキストを読み取り中です。macOS が認識モデルを準備している可能性があり、1分以上かかることがあります。"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "아직 텍스트를 읽는 중입니다. macOS가 인식 모델을 준비 중일 수 있으며 1분 넘게 걸릴 수 있습니다."
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Текст всё ещё читается. Возможно, macOS готовит модель распознавания, это может занять больше минуты."
++          }
++        },
++        "vi": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Vẫn đang đọc văn bản. macOS có thể đang chuẩn bị model nhận dạng, việc này có thể mất hơn một phút."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "仍在读取文字。macOS 可能正在准备识别模型，这可能需要一分钟以上。"
++          }
++        },
++        "zh-Hant": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "仍在讀取文字。macOS 可能正在準備辨識模型，這可能需要一分鐘以上。"
++          }
++        }
++      }
++    },
++    "ocr.taking-longer": {
+```
+
+**File**: `Snapzy/Services/Diagnostics/AppToastManager.swift` (modified, +6/-2)
+```diff
+@@ -358,8 +358,12 @@ final class AppToastManager {
+     NSAnimationContext.runAnimationGroup({ context in
+       context.duration = 0.16
+       panel.animator().alphaValue = 0
+-    }, completionHandler: {
+-      panel.orderOut(nil)
++    }, completionHandler: { [weak self] in
++      // A toast presented during the fade reuses this panel and must stay up.
++      MainActor.assumeIsolated {
++        guard presentationID == self?.activePresentationID else { return }
++        panel.orderOut(nil)
++      }
+     })
    }
  
-+  private var isFailedStatus: Bool {
-+    if case .failed = status {
-+      return true
+```
+
+**File**: `Snapzy/Services/Media/OCR/OCREngineFailure.swift` (added, +66/-0)
+```diff
+@@ -0,0 +1,66 @@
++//
++//  OCREngineFailure.swift
++//  Snapzy
++//
++//  Tells a broken Vision text engine apart from an image with no text, and gathers
++//  the context needed to diagnose slow or failed recognition.
++//
++
++import AppKit
++import Foundation
++
++/// A failure of the Vision text recognition engine itself (model load, Neural Engine
++/// runtime). No other profile or image variant can get past it.
++nonisolated enum OCREngineFailure {
++  private static let maximumUnderlyingDepth = 5
++
++  /// - Parameter imageWasNormalized: false when Vision got the original bitmap. An image
++  ///   reader error may then be about those pixels, which a re-rendered pass can still read.
++  static func matches(_ error: Error, imageWasNormalized: Bool = true) -> Bool {
++    var current: NSError? = error as NSError
++    var depth = 0
++    while let candidate = current, depth < maximumUnderlyingDepth {
++      if imageWasNormalized, candidate.domain.contains("CRImageReaderError") { return true }
++      if "\(candidate.domain) \(candidate.localizedDescription)".lowercased().contains("e5rt") { return true }
++      current = candidate.userInfo[NSUnderlyingErrorKey] as? NSError
++      depth += 1
 +    }
 +    return false
 +  }
++}
 +
-   private func beginSync() -> Int {
-     activeSyncCount += 1
-     nextSyncSequence += 1
-@@ -306,6 +315,9 @@ final class SnapzyConfigurationSyncCoordinator: ObservableObject {
-   private func updateFailureStatus(_ error: Error, sequence: Int) {
-     guard sequence >= latestStatusSequence else { return }
-     latestStatusSequence = sequence
-+    if !needsFollowUpSync {
-+      lastAttemptedSettingsSignature = currentSettingsSignature()
++nonisolated enum OCRDiagnostics {
++  /// A single Vision call slower than this is logged. Warm recognition is well under 1 s.
++  static let slowRecognitionThreshold: TimeInterval = 5
++
++  /// How long ago the app launched and the Mac last woke, to correlate cold model caches.
++  static func runtimeContext(now: Date = Date()) -> [String: String] {
++    var context: [String: String] = [:]
++    if let launchDate = NSRunningApplication.current.launchDate {
++      context["secondsSinceLaunch"] = "\(Int(now.timeIntervalSince(launchDate)))"
 +    }
-     status = .failed(error.localizedDescription)
-   }
- 
++    if let wakeDate = lastWakeDate() {
++      context["secondsSinceWake"] = "\(Int(now.timeIntervalSince(wakeDate)))"
++    }
++    return context
++  }
++
++  static func errorContext(_ error: Error) -> [String: String] {
++    let nsError = error as NSError
++    var context = ["errorDomain": nsError.domain, "errorCode": "\(nsError.code)"]
++    if let underlying = nsError.userInfo[NSUnderlyingErrorKey] as? NSError {
++      context["underlyingErrorDomain"] = underlying.domain
++      context["underlyingErrorCode"] = "\(underlying.code)"
++    }
++    return context
++  }
++
++  private static func lastWakeDate() -> Date? {
++    var wakeTime = timeval()
++    var size = MemoryLayout<timeval>.stride
++    guard sysctlbyname("kern.waketime", &wakeTime, &size, nil, 0) == 0, wakeTime.tv_sec > 0 else {
++      return nil
++    }
++    return Date(timeIntervalSince1970: TimeInterval(wakeTime.tv_sec))
++  }
++}
 ```
 
-**File**: `Snapzy/Services/Media/Translation/RemoteTranslationProvider.swift` (modified, +2/-2)
-```diff
-@@ -10,9 +10,9 @@ import Foundation
- 
- /// Sends one prompt to a remote engine and returns its text reply.
- struct TranslationPromptCompleter {
--  let complete: (String) async throws -> String
-+  let complete: @MainActor (String) async throws -> String
- 
--  init(_ complete: @escaping (String) async throws -> String) {
-+  init(_ complete: @escaping @MainActor (String) async throws -> String) {
-     self.complete = complete
-   }
- 
-```
+---
 
-**File**: `SnapzyTests/Services/Configuration/SnapzyConfigurationServiceTests.swift` (modified, +116/-0)
+### Incident Patch 2: `074af933` (2026-12-04)
+**Commit Message**: fix: stop area capture freezing when the system has thousands of off-screen windows (#839)
+
+Screenshot flows prefetched SCShareableContent.current, which also walks every
+off-screen window of every process. With thousands of them (a leaking
+CursorUIViewService) the fetch took seconds, and the synchronous mouse-up grab
+queued behind it on the main actor.
+
+Fetch on-screen windows only. That content usually omits a menu-bar-only
+Snapzy, so resolve the app's own SCRunningApplication separately to keep
+"exclude own app" working. Before macOS 14.4 there is no cheap way to do that,
+so the standard prefetch there is unchanged.
+
+Also log fetch duration, and the system window count after a slow grab.
+
+Fixes #838
+
+**File**: `Snapzy/Features/Capture/CaptureViewModel.swift` (modified, +22/-1)
 ```diff
-@@ -474,6 +474,122 @@ final class SnapzyConfigurationServiceTests: XCTestCase {
-     XCTAssertEqual(document.value(at: "quick_access", "animation_style")?.stringValue, "scale")
+@@ -1662,18 +1662,39 @@ final class ScreenCaptureViewModel: ObservableObject, KeyboardShortcutDelegate {
+       return snapshot
+     }
+     if !snapshots.isEmpty {
++      let grabMs = Int(Date().timeIntervalSince(grabStartedAt) * 1000)
+       DiagnosticLogger.shared.log(
+         .info, .capture,
+         "Mouse-up fast snapshots grabbed",
+         context: [
+           "displays": "\(snapshots.count)",
+-          "grabMs": "\(Int(Date().timeIntervalSince(grabStartedAt) * 1000))"
++          "grabMs": "\(grabMs)"
+         ]
+       )
++      if grabMs > Self.slowMouseUpGrabThresholdMs {
++        logWindowCountAfterSlowGrab(grabMs: grabMs)
++      }
+     }
+     return snapshots
    }
  
-+  func testConfigWritesPreserveRelativeSymlinkAndPermissions() throws {
-+    try withRestoredLastAppliedSignature {
-+      let root = temporaryHomeDirectory()
-+      defer { try? FileManager.default.removeItem(at: root) }
++  private static let slowMouseUpGrabThresholdMs = 500
 +
-+      let targetURL = root.appendingPathComponent("dotfiles/snapzy/.config/snapzy/config.toml")
-+      let symlinkURL = root.appendingPathComponent("home/.config/snapzy/config.toml")
-+      let relativeDest = "../../../dotfiles/snapzy/.config/snapzy/config.toml"
-+      let staleSource = "schema_version = 1\n"
-+
-+      try FileManager.default.createDirectory(at: targetURL.deletingLastPathComponent(), withIntermediateDirectories: true)
-+      try FileManager.default.createDirectory(at: symlinkURL.deletingLastPathComponent(), withIntermediateDirectories: true)
-+      try staleSource.write(to: targetURL, atomically: true, encoding: .utf8)
-+      try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: targetURL.path)
-+      try FileManager.default.createSymbolicLink(atPath: symlinkURL.path, withDestinationPath: relativeDest)
-+      SnapzyConfigurationAutoImporter.markCurrentFileApplied(staleSource)
-+
-+      let syncResult = try SnapzyConfigurationService.shared.syncManagedConfigIfSafe(at: symlinkURL)
-+      XCTAssertEqual(syncResult.status, .synced)
-+      XCTAssertEqual(syncResult.fileURL.path, symlinkURL.path)
-+      XCTAssertTrue(isSymbolicLink(at: symlinkURL))
-+      XCTAssertEqual(try FileManager.default.destinationOfSymbolicLink(atPath: symlinkURL.path), relativeDest)
-+      XCTAssertNotEqual(try String(contentsOf: targetURL, encoding: .utf8), staleSource)
-+      XCTAssertEqual(
-+        try FileManager.default.attributesOfItem(atPath: targetURL.path)[.posixPermissions] as? Int,
-+        0o600
++  /// A slow grab can mean WindowServer is crowded with another process's off-screen windows
++  /// (issue #838). Counting them is itself slow there, so it runs off the main actor.
++  private func logWindowCountAfterSlowGrab(grabMs: Int) {
++    Task {
++      let windowCount = await Task.detached(priority: .utility) {
++        (CGWindowListCopyWindowInfo(.optionAll, kCGNullWindowID) as? [[String: Any]])?.count ?? 0
++      }.value
++      DiagnosticLogger.shared.log(
++        .warning, .capture,
++        "Slow mouse-up snapshot grab",
++        context: ["grabMs": "\(grabMs)", "systemWindows": "\(windowCount)"]
 +      )
-+
-+      let replacedURL = try SnapzyConfigurationService.shared.replaceManagedConfig(with: staleSource, at: symlinkURL)
-+      XCTAssertEqual(replacedURL.path, symlinkURL.path)
-+      XCTAssertTrue(isSymbolicLink(at: symlinkURL))
-+      XCTAssertEqual(try String(contentsOf: targetURL, encoding: .utf8), staleSource)
 +    }
 +  }
 +
-+  func testFileWriterHandlesDanglingAndCyclicSymlinksWithoutClobbering() throws {
-+    let root = temporaryHomeDirectory()
-+    defer { try? FileManager.default.removeItem(at: root) }
-+    try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
-+
-+    // Dangling symlink with existing parent materializes the target and keeps the link.
-+    let existingDir = root.appendingPathComponent("dotfiles", isDirectory: true)
-+    let materializedTarget = existingDir.appendingPathComponent("config.toml")
-+    let danglingLink = root.appendingPathComponent("dangling-ok.toml")
-+    try FileManager.default.createDirectory(at: existingDir, withIntermediateDirectories: true)
-+    try FileManager.default.createSymbolicLink(at: danglingLink, withDestinationURL: materializedTarget)
-+
-+    let returnedURL = try SnapzyConfigurationService.shared.ensureConfigExists(at: danglingLink)
-+    XCTAssertEqual(returnedURL.path, danglingLink.path)
-+    XCTAssertTrue(isSymbolicLink(at: danglingLink))
-+    XCTAssertTrue(FileManager.default.fileExists(atPath: materializedTarget.path))
-+
-+    // Dangling symlink with missing parent fails without clobbering link or creating dirs.
-+    let missingDir = root.appendingPathComponent("missing/dotfiles", isDirectory: true)
-+    let brokenLink = root.appendingPathComponent("dangling-broken.toml")
-+    try FileManager.default.createSymbolicLink(at: brokenLink, withDestinationURL: missingDir.appendingPathComponent("config.toml"))
-+    XCTAssertThrowsError(try SnapzyConfigurationFileWriter.write("schema_version = 1\n", to: brokenLink)) { error in
-+      XCTAssertEqual((error as? POSIXError)?.code, .ENOENT)
-+    }
-+    XCTAssertTrue(isSymbolicLink(at: brokenLink))
-+    XCTAssertFalse(FileManager.default.fileExists(atPath: missingDir.path))
-+
-+    // Symlink loop throws ELOOP and directory symlink throws EISDIR without clobbering.
-+    let loopA = root.appendingPathComponent("loop-a.toml")
-+    let loopB = root.appendingPathComponent("loop-b.toml")
-+    try FileManager.default.createSymbolicLink(at: loopA, withDestinationURL: loopB)
-+    try FileManager.default.createSymbolicLink(at: loopB, withDestinationURL: loopA)
-+    XCTAssertThrowsError(try SnapzyConfigurationFileWriter.write("schema_version = 1\n", to: loopA)) { error in
-+      XCTAssertEqual((error as? POSIXError)?.code, .ELOOP)
-+    }
-+    XCTAssertTrue(isSymbolicLink(at: loopA))
-+
-+    let dirLink = root.appendingPathComponent("dir-link.toml")
-+    try FileManager.default.createSymbolicLink(at: dirLink, withDestinationURL: existingDir)
-+    XCTAssertThrowsError(try SnapzyConfigurationFileWriter.write("schema_version = 1\n", to: dirLink)) { error in
-+      XCTAssert
+   /// Testable core of `captureLiveMouseUpSnapshots`: fast-path gating plus the
+   /// all-or-nothing per-display gather. Returns `[]` when the requested options can't be
+   /// honored by the CG fast path or when ANY display's grab fails — a partial result would
 ```
 
-**File**: `SnapzyTests/Services/Configuration/SnapzyConfigurationSyncCoordinatorTests.swift` (modified, +84/-0)
+**File**: `Snapzy/Services/Capture/ScreenCaptureManager.swift` (modified, +62/-11)
 ```diff
-@@ -289,6 +289,90 @@ final class SnapzyConfigurationSyncCoordinatorTests: XCTestCase {
-     _ = try await backgroundTask.value
+@@ -492,6 +492,11 @@ final class ScreenCaptureManager: ObservableObject {
+       throw CaptureError.noDisplayFound
+     }
+ 
++    let ownApplications = try await ownApplicationsForFilter(
++      content: content,
++      excludeOwnApplication: excludeOwnApplication
++    )
++
+     var snapshots = try await withThrowingTaskGroup(
+       of: (CGDirectDisplayID, FrozenDisplaySnapshot).self,
+       returning: [CGDirectDisplayID: FrozenDisplaySnapshot].self
+@@ -509,7 +514,8 @@ final class ScreenCaptureManager: ObservableObject {
+           content: content,
+           excludeDesktopIcons: excludeDesktopIcons,
+           excludeDesktopWidgets: excludeDesktopWidgets,
+-          excludeOwnApplication: excludeOwnApplication
++          excludeOwnApplication: excludeOwnApplication,
++          ownApplications: ownApplications
+         )
+         let scaleFactor = displaySnapshotScaleFactor(
+           for: screen,
+@@ -635,7 +641,11 @@ final class ScreenCaptureManager: ObservableObject {
+         content: content,
+         excludeDesktopIcons: excludeDesktopIcons,
+         excludeDesktopWidgets: excludeDesktopWidgets,
+-        excludeOwnApplication: excludeOwnApplication
++        excludeOwnApplication: excludeOwnApplication,
++        ownApplications: try await ownApplicationsForFilter(
++          content: content,
++          excludeOwnApplication: excludeOwnApplication
++        )
+       )
+       // Get the display's backing scale factor dynamically
+       let matchedScreen = NSScreen.screens.first(where: {
+@@ -928,6 +938,16 @@ final class ScreenCaptureManager: ObservableObject {
+       return targets.map { .failure($0.displayID, .noDisplayFound) }
+     }
+ 
++    let ownApplications: [SCRunningApplication]
++    do {
++      ownApplications = try await ownApplicationsForFilter(
++        content: content,
++        excludeOwnApplication: excludeOwnApplication
++      )
++    } catch {
++      return targets.map { .failure($0.displayID, .captureFailed(error.localizedDescription)) }
++    }
++
+     let requests = targets.compactMap {
+       target -> (
+         displayID: CGDirectDisplayID,
+@@ -944,7 +964,8 @@ final class ScreenCaptureManager: ObservableObject {
+         content: content,
+         excludeDesktopIcons: excludeDesktopIcons,
+         excludeDesktopWidgets: excludeDesktopWidgets,
+-        excludeOwnApplication: excludeOwnApplication
++        excludeOwnApplication: excludeOwnApplication,
++        ownApplications: ownApplications
+       )
+       let nativeScaleFactor = displaySnapshotScaleFactor(
+         for: target.screen,
+@@ -2042,7 +2063,11 @@ final class ScreenCaptureManager: ObservableObject {
+       content: content,
+       excludeDesktopIcons: excludeDesktopIcons,
+       excludeDesktopWidgets: excludeDesktopWidgets,
+-      excludeOwnApplication: excludeOwnApplication
++      excludeOwnApplication: excludeOwnApplication,
++      ownApplications: try await ownApplicationsForFilter(
++        content: content,
++        excludeOwnApplication: excludeOwnApplication
++      )
+     )
+     guard let matchingScreen = targetScreen ?? NSScreen.screens.first(where: {
+       Int($0.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? CGDirectDisplayID ?? 0)
+@@ -2835,10 +2860,21 @@ final class ScreenCaptureManager: ObservableObject {
    }
  
-+  func testFailedSyncSkipsUnrelatedDefaultsChangesUntilSettingsChange() async throws {
-+    enum WriteError: Error { case readOnlyTarget }
-+    final class SignatureBox { var value = "v1" }
-+
-+    let notificationCenter = NotificationCenter()
-+    var syncCount = 0
-+    let signature = SignatureBox()
-+    let coordinator = makeCoordinator(
-+      notificationCenter: notificationCenter,
-+      debounceInterval: 0.01,
-+      sync: {
-+        syncCount += 1
-+        throw WriteError.readOnlyTarget
-+      },
-+      currentSettingsSignature: { signature.value }
+   private func fetchShareableContent(includeDesktopWindows: Bool) async throws -> SCShareableContent {
+-    if includeDesktopWindows {
+-      return try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
+-    }
+-    return try await SCShareableContent.current
++    let startedAt = Date()
++    let content = try await ShareableContentQuery.forCapturePrefetch(
++      includeDesktopWindows: includeDesktopWindows
 +    )
-+    defer { coordinator.stop() }
-+
-+    coordinator.start()
-+    XCTAssertThrowsError(try coordinator.syncNow(reason: .manual))
-+    XCTAssertEqual(syncCount, 1)
-+
-+    notificationCenter.post(name: UserDefaults.didChangeNotification, object: nil)
-+    try await Task.sleep(nanoseconds: 80_000_000)
-+    XCTAssertEqual(syncCount, 1)
-+    guard case .failed = coordinator.status else {
-+      XCTFail("Expected failed status to remain visible after unrelated defaults change, got \(coordinator.status)")
-+      return
-+    }
-+
-+    signature.value = "v2"
-+    notificationCenter.post(name: UserDefaults.didChangeNotification, object: nil)
-+    try await Task.sleep(nanoseconds: 80_000_000)
-+    XCTAssertEqual(syncCount, 2)
-+  }
-+
-+  func testFailedBackgroundSyncStillRunsFollowUpWhenSettingsChangeInFlight() async throws {
-+    enum WriteError: Error { case transient }
-+    final class SignatureBox { var value = "v1" }
-+
-+    let fileURL = temporaryConfigURL()
-+    let started = expectation(description: "first sync started")
-+    var resumeFirst: CheckedContinuation<Void, Never>?
-+    var attempts = 0
-+    let signature = SignatureBox()
-+    let coordinator = makeCoordinator(
-+      debounceInterval: 0.01,
-+      backgroundSync: {
-+        attempts += 1
-+        if attempts == 1 {
-+          started.fulfill()
-+          await withCheckedContinuation { resumeFirst = $0 }
-+          throw WriteError.transient
-+        }
-+        return SnapzyConfigurationSyncResult(
-+          status: .synced,
-+          fileURL: fileURL,
-+          exportedSettingsSignature: signature.value
-+        )
-+      },
-+      currentSettingsSignature: { signature.value }
++    DiagnosticLogger.shared.log(
++      .debug,
++      .capture,
++      "Shareable content fetched",
++      context: [
++        "mode": shareableContentCacheMode(includeDesktopWindows: includeDesktopWindows).rawValue,
++        "duration_ms": "\(Int(Date().timeIntervalSince(startedAt) * 1000))",
++        "windows": "\(content.windows.count)",
++      ]
 +    )
-+    defer { coordinator.stop() }
-+
-+    coordinator.start()
-+    let firstTask = Task { @MainActor in
-+      try? await coordinator.syncNowInBackground(reason: .defaultsChanged)
-+    }
-+    await fulfillment(of: [started], timeout: 1.0)
-+
-+    // Settings change while the first write is in flight and about to fail.
-+    signature.value = "v2"
-+    coordinator.scheduleSync(reason: .defaultsChanged)
-+    resumeFirst?.resume()
-+    _ = await firstTask.value
-+
-+    try await Task.sleep(nanoseconds: 80_000_000)
-+    XCTAssertEqual(attempts, 2)
-+    guard case .synced = coordinator.status else {
-+      XCTFail("Expected follow-up sync for v2 to succeed, got \(coordinator.status)")
-+      return
-+    }
-+  }
-+
-   private func makeCoordinator(
-     notificationCenter: NotificationCenter = NotificationCenter(),
-     debounceInterval: TimeInterval = 0.01,
++    return content
+   }
+ 
+   private func makeShareableContentPrefetchTask(includeDesktopWindows: Bool) -> ShareableContentPrefetchTask {
+@@ -2898,6 +2934,20 @@ final class ScreenCaptureManager: ObservableObject {
+     }
+   }
+ 
++  /// Snapzy's entry for `buildFilter`, or empty when the filter has no use for it: own app
++  /// included and no visible capture chrome to leave out. Resolved apart from `buildFilter`
++  /// because `content` usually doesn't list a menu-bar-only Snapzy.
++  private func ownApplicationsForFilter(
++    content: SCShareableContent,
++    excludeOwnApplication: Bool
++  ) async throws -> [SCRunningApplication] {
++    let hasVisibleChrome = !CaptureChromeWindowRegistry.shared
++      .screenshotExcludedWindowIDs(visibleOnly: true)
++      .isEmpty
++    guard excludeOwnApplication || hasVisibleChrome else { return [] }
++    return try await ShareableContentQuery.ownApplicatio
 ```
 
-**File**: `docs/CONFIGURATION.md` (modified, +3/-0)
+**File**: `Snapzy/Services/Capture/ShareableContentQuery.swift` (added, +79/-0)
 ```diff
-@@ -490,6 +490,9 @@ log section.
-   responsive. All managed `config.toml` reads/writes use a shared serial queue
-   so manual actions, Open config.toml, Import/Restore, and background sync do
-   not write the file concurrently.
-+- All `config.toml` writes resolve file symlinks before atomic replacement so
-+  symlinked dotfiles (for example GNU Stow or `ln -s`) stay intact and updates
-+  land in the target file.
- - While an area capture session is presenting, the debounced sync re-arms
-   instead of exporting, so the main-thread TOML export never lands mid-drag
-   during rapid repeated captures; the postponed sync runs once the flow settles
+@@ -0,0 +1,79 @@
++//
++//  ShareableContentQuery.swift
++//  Snapzy
++//
++//  ScreenCaptureKit shareable-content queries used by screenshot flows
++//
++
++import Foundation
++import ScreenCaptureKit
++
++nonisolated enum ShareableContentQuery {
++  /// On-screen windows only, desktop windows included.
++  ///
++  /// Screenshot flows must not use `SCShareableContent.current`: it also walks every
++  /// off-screen window of every process, which takes seconds once WindowServer holds
++  /// thousands of them, and the synchronous mouse-up grab queues behind that fetch
++  /// (issue #838).
++  static func onScreen() async throws -> SCShareableContent {
++    try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
++  }
++
++  /// Content prefetched for a capture. On-screen only, except for standard prefetches
++  /// before macOS 14.4: there `ownApplications(in:)` could only recover Snapzy through a
++  /// full enumeration after the mouse is released, so the full one stays up front.
++  static func forCapturePrefetch(includeDesktopWindows: Bool) async throws -> SCShareableContent {
++    if !includeDesktopWindows, #unavailable(macOS 14.4) {
++      return try await SCShareableContent.current
++    }
++    return try await onScreen()
++  }
++
++  /// Snapzy's own entry for an app-level capture filter.
++  ///
++  /// `onScreen()` lists only apps that own an on-screen window, so a menu-bar-only Snapzy
++  /// is usually missing from it. The filter still needs the entry: excluding the app also
++  /// covers windows it shows after the content was fetched.
++  static func ownApplications(in content: SCShareableContent) async throws -> [SCRunningApplication] {
++    guard let bundleID = Bundle.main.bundleIdentifier else { return [] }
++    return try await matches(
++      in: content.applications,
++      where: { $0.bundleIdentifier == bundleID },
++      otherwiseSearching: { try await contentListingOwnApplication().applications }
++    )
++  }
++
++  /// `listed` entries passing `isIncluded`; only when there are none, the entries passing it
++  /// from `fallback`, which is therefore never queried for an app that is already listed.
++  static func matches<Element>(
++    in listed: [Element],
++    where isIncluded: (Element) -> Bool,
++    otherwiseSearching fallback: () async throws -> [Element]
++  ) async rethrows -> [Element] {
++    let found = listed.filter(isIncluded)
++    guard found.isEmpty else { return found }
++    return try await fallback().filter(isIncluded)
++  }
++
++  /// macOS 14.4+ can list just this process, at a cost independent of how many windows
++  /// other processes own. Earlier releases only offer the full enumeration.
++  private static func contentListingOwnApplication() async throws -> SCShareableContent {
++    if #available(macOS 14.4, *), let content = try? await currentProcessContent() {
++      return content
++    }
++    return try await SCShareableContent.current
++  }
++
++  @available(macOS 14.4, *)
++  private static func currentProcessContent() async throws -> SCShareableContent {
++    try await withCheckedThrowingContinuation { continuation in
++      SCShareableContent.getCurrentProcessShareableContent { content, error in
++        if let content {
++          continuation.resume(returning: content)
++        } else {
++          continuation.resume(throwing: error ?? CocoaError(.featureUnsupported))
++        }
++      }
++    }
++  }
++}
+```
+
+**File**: `Snapzy/Services/Capture/WindowSelectionQueryService.swift` (modified, +2/-2)
+```diff
+@@ -345,7 +345,7 @@ enum WindowSelectionQueryService {
+         )
+       }
+ 
+-      let refreshedContent = try await SCShareableContent.current
++      let refreshedContent = try await ShareableContentQuery.onScreen()
+       return refreshedContent.windows.first { $0.windowID == windowID && $0.isOnScreen }
+     } catch {
+       DiagnosticLogger.shared.logError(
+@@ -389,7 +389,7 @@ enum WindowSelectionQueryService {
+     if let prefetchedContentTask {
+       return try await prefetchedContentTask.value
+     }
+-    return try await SCShareableContent.current
++    return try await ShareableContentQuery.onScreen()
+   }
+ 
+   private static func displayID(for frame: CGRect) -> CGDirectDisplayID? {
+```
+
+**File**: `SnapzyTests/Services/Capture/ShareableContentQueryTests.swift` (added, +64/-0)
+```diff
+@@ -0,0 +1,64 @@
++//
++//  ShareableContentQueryTests.swift
++//  SnapzyTests
++//
++//  Own-application lookup for on-screen-only shareable content (issue #838).
++//  `SCShareableContent` cannot be constructed in tests, so the lookup rule is
++//  covered through its generic core.
++//
++
++@testable import Snapzy
++import XCTest
++
++final class ShareableContentQueryTests: XCTestCase {
++  func testListedMatchDoesNotQueryFallback() async {
++    var fallbackQueries = 0
++
++    let result = await ShareableContentQuery.matches(
++      in: ["finder", "snapzy"],
++      where: { $0 == "snapzy" },
++      otherwiseSearching: {
++        fallbackQueries += 1
++        return []
++      }
++    )
++
++    XCTAssertEqual(result, ["snapzy"])
++    XCTAssertEqual(fallbackQueries, 0)
++  }
++
++  func testUnlistedAppIsTakenFromFallback() async {
++    let result = await ShareableContentQuery.matches(
++      in: ["finder"],
++      where: { $0 == "snapzy" },
++      otherwiseSearching: { ["dock", "snapzy"] }
++    )
++
++    XCTAssertEqual(result, ["snapzy"])
++  }
++
++  func testAppMissingEverywhereYieldsNothing() async {
++    let result = await ShareableContentQuery.matches(
++      in: ["finder"],
++      where: { $0 == "snapzy" },
++      otherwiseSearching: { ["dock"] }
++    )
++
++    XCTAssertEqual(result, [])
++  }
++
++  func testFallbackErrorPropagates() async {
++    struct QueryFailed: Error {}
++
++    do {
++      _ = try await ShareableContentQuery.matches(
++        in: [String](),
++        where: { _ in true },
++        otherwiseSearching: { throw QueryFailed() }
++      )
++      XCTFail("expected the fallback error")
++    } catch {
++      XCTAssertTrue(error is QueryFailed)
++    }
++  }
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #844** (2026-12-05): chore: release v2.3.0-beta.17 (@github-actions[bot])
+- **PR #843** (2026-12-05): fix: report OCR engine failures and slow runs instead of "no text found" (@duongductrong)
+- **PR #840** (2026-12-04): chore: release v2.3.0-beta.16 (@github-actions[bot])
+- **PR #839** (2026-12-04): fix: stop area capture freezing when the system has thousands of off-screen windows (@duongductrong)
 - **PR #831** (2026-12-01): chore: release v2.3.0-beta.15 (@github-actions[bot])
 - **PR #828** (2026-12-01): fix(config): preserve symlinks when writing config.toml (@harshit97)
-- **PR #825** (2026-11-28): chore: release v2.3.0-beta.14 (@github-actions[bot])
-- **PR #824** (2026-11-28): feat: Added agent CLI translation engine and a dedicated Translate settings tab (@duongductrong)
-- **PR #817** (2026-11-26): chore: release v2.3.0-beta.13 (@github-actions[bot])
-- **PR #816** (2026-11-24): chore: release v2.3.0-beta.12 (@github-actions[bot])
 
 ---
 
@@ -1638,45 +2129,28 @@ Co-authored-by: duongductrong <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Preserved symlinks when writing config.toml
+## X. report OCR engine failures and slow runs instead of "no text found"
 
 **RULE**:
-When implementing operations in `Snapzy/Features/Preferences/Components/PreferencesAdvancedSettingsView.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duongductrong/Snapzy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Snapzy/Features/Annotate/AnnotateState.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duongductrong/Snapzy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4a34bde2`: Preserved symlinks when writing config.toml. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `436910a9`: report OCR engine failures and slow runs instead of "no text found". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Snapzy/Features/Preferences/Components/PreferencesAdvancedSettingsView.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Snapzy/Features/Annotate/AnnotateState.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-      let fallbackURL = service.resolvedConfigFileURL
-      let access = service.beginAccessingConfigFile(fallbackURL)
-      var isDirectory: ObjCBool = false
-      let canOpenFile = FileManager.default.fileExists(atPath: access.url.path, isDirectory: &isDirectory)
-        && !isDirectory.boolValue
-      access.stop()
-
-      if canOpenFile {
-        openConfigFile(at: fallbackURL, syncError: error)
-      } else {
-        showNotice(error.localizedDescription, fallback: L10n.PreferencesAdvanced.openConfigUnavailable, style: .error)
-      }
-  private func openConfigFile(at url: URL, syncError: Error? = nil) {
-        if let syncError {
-          self.showNotice(syncError.localizedDescription, fallback: L10n.PreferencesAdvanced.openConfigUnavailable, style: .error)
-          return
-        }
-
+        OCRResultNotifier.shared.report(.failure(for: error))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-  private func openConfigFile(at url: URL) {
+        OCRResultNotifier.shared.report(.failed(errorDescription: error.localizedDescription))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4a34bde2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `436910a9` are properly handled with clean fallback behavior.

@@ -16420,3 +16420,6 @@
 | `CYCLE-20261205-YTOQ` | `2026-12-05T15:13:46.442Z` | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings.md` | Yes (`ad8a95ba...`) |
 | `CYCLE-20261205-Z1FJ` | `2026-12-05T15:13:56.479Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12450` | Yes (`fc0a4c1d...`) |
 | `CYCLE-20261205-Z6J1` | `2026-12-05T15:14:03.085Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12451` | Yes (`6d880f8d...`) |
+| `CYCLE-20261205-FL6W` | `2026-12-05T15:26:48.584Z` | `Amazon-FMR/Ergo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-amazon-fmr-ergo-learnings.md` | Yes (`8f4a855e...`) |
+| `CYCLE-20261205-FML9` | `2026-12-05T15:26:50.397Z` | `NVIDIA/cuda-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12452` | Yes (`ffdf3463...`) |
+| `CYCLE-20261205-FQ9F` | `2026-12-05T15:26:55.155Z` | `duongductrong/Snapzy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12453` | Yes (`9127d18c...`) |

@@ -5773,10 +5773,10 @@
     "repository": "NVIDIA/cuda-rust",
     "platform": "github",
     "sourceUrl": "https://github.com/NVIDIA/cuda-rust",
-    "sourceVersion": "152c3870",
+    "sourceVersion": "03b79fa0",
     "license": "Apache-2.0",
-    "contentHash": "0fabbbdb1373fcec64678186927e39064d3563891dee0aef0b973cf0524e2e9f",
-    "lastHarvestedAt": "2026-12-04T05:45:07.492Z",
+    "contentHash": "ffdf34631b5ad044821696136daf1ee088797d75780fce72236c5bd66b77727d",
+    "lastHarvestedAt": "2026-12-05T15:26:50.403Z",
     "learningId": "learn-github-nvidia-cuda-rust"
   },
   "typestack-routing-controllers": {
@@ -9153,10 +9153,10 @@
     "repository": "duongductrong/Snapzy",
     "platform": "github",
     "sourceUrl": "https://github.com/duongductrong/Snapzy",
-    "sourceVersion": "4f00fd20",
+    "sourceVersion": "297751f2",
     "license": "BSD-3-Clause",
-    "contentHash": "ef3605bf1316df93005678c2e930ca0e82e7e97ac6ef8e3cbd5afc1b2265d6d1",
-    "lastHarvestedAt": "2026-12-03T01:38:06.527Z",
+    "contentHash": "9127d18c5fba51436e3a9f454e09f1f4a94c267fca8f6c5081366857517c8d41",
+    "lastHarvestedAt": "2026-12-05T15:26:55.160Z",
     "learningId": "learn-github-duongductrong-snapzy"
   },
   "scrapy-plugins-scrapy-deltafetch": {
@@ -13855,8 +13855,8 @@
     "sourceUrl": "https://huggingface.co/Amazon-FMR/Ergo",
     "sourceVersion": "hf-amazon-fmr-ergo",
     "license": "Open-Source",
-    "contentHash": "a1183a3e00f4ccc52be12fb4ec01e7e39a47b7c2f8f16007c2b2659c1b6d062b",
-    "lastHarvestedAt": "2026-12-01T18:52:35.599Z",
+    "contentHash": "8f4a855e9946beaadce1bd68b065916d3a0b519aa53d2d972b2221ab9e331c94",
+    "lastHarvestedAt": "2026-12-05T15:26:48.590Z",
     "learningId": "learn-huggingface-amazon-fmr-ergo"
   },
   "gary23w-f-ck_data_brokers": {

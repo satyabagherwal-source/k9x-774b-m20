@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T18:53:26.406Z",
+  "timestamp": "2026-12-05T15:27:01.815Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-amazon-fmr-ergo-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-amazon-fmr-ergo-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T18:53:26.406Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T15:27:01.815Z`  
 > **Learning ID**: `LEARN-EVO-hf-amazon-fmr-ergo-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-amazon-fm`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T18:52:34.935Z  
+> **Timestamp**: 2026-12-05T15:26:47.868Z  
 > **Learning ID**: `learn-huggingface-amazon-fmr-ergo`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-amazon-fmr-ergo-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Amazon-FMR/Ergo](https://huggingface.co/Amazon-FMR/Ergo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T18:52:34.844Z  
+> **Harvest Timestamp**: 2026-12-05T15:26:47.778Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 41 downloads | 121 likes
+- **Stars / Engagement**: 20274 downloads | 2317 likes
 
 ---
 

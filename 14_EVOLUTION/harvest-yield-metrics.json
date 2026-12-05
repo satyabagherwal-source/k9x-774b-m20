@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T15:14:03.096Z",
-  "total_cycles_completed": 15539,
-  "total_learnings_persisted": 15539,
-  "total_rules_promoted": 13487,
+  "last_updated": "2026-12-05T15:26:55.166Z",
+  "total_cycles_completed": 15542,
+  "total_learnings_persisted": 15542,
+  "total_rules_promoted": 13489,
   "history": [
-    {
-      "timestamp": "2026-12-04T23:34:53.203Z",
-      "repository": "tursodatabase/turso",
-      "learningId": "learn-github-tursodatabase-turso",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T23:44:52.077Z",
-      "repository": "strata-engine/Inkling-2-Mini-Strata",
-      "learningId": "learn-huggingface-strata-engine-inkling-2-mini-strata",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T23:44:54.173Z",
-      "repository": "EL4CTEO/fast-anything",
-      "learningId": "learn-github-el4cteo-fast-anything",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T23:45:07.063Z",
       "repository": "Open-Source-Legal/OpenContracts",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-05T15:14:03.096Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T15:26:48.597Z",
+      "repository": "Amazon-FMR/Ergo",
+      "learningId": "learn-huggingface-amazon-fmr-ergo",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T15:26:50.409Z",
+      "repository": "NVIDIA/cuda-rust",
+      "learningId": "learn-github-nvidia-cuda-rust",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T15:26:55.166Z",
+      "repository": "duongductrong/Snapzy",
+      "learningId": "learn-github-duongductrong-snapzy",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

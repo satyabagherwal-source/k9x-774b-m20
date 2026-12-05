@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T15:14:03.100Z",
+  "last_updated": "2026-12-05T15:26:55.170Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8781,14 +8781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nvidia-cuda-rust",
-      "content_hash": "0fabbbdb1373fcec64678186927e39064d3563891dee0aef0b973cf0524e2e9f",
-      "verified_at": "2026-12-04T05:45:07.501Z",
+      "content_hash": "ffdf34631b5ad044821696136daf1ee088797d75780fce72236c5bd66b77727d",
+      "verified_at": "2026-12-05T15:26:50.412Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T05:45:07.501Z"
+      "last_updated": "2026-12-05T15:26:50.412Z"
     },
     "typestack/routing-controllers": {
       "repository": "typestack/routing-controllers",
@@ -13776,14 +13776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-duongductrong-snapzy",
-      "content_hash": "ef3605bf1316df93005678c2e930ca0e82e7e97ac6ef8e3cbd5afc1b2265d6d1",
-      "verified_at": "2026-12-03T01:38:06.535Z",
+      "content_hash": "9127d18c5fba51436e3a9f454e09f1f4a94c267fca8f6c5081366857517c8d41",
+      "verified_at": "2026-12-05T15:26:55.169Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T01:38:06.535Z"
+      "last_updated": "2026-12-05T15:26:55.169Z"
     },
     "scrapy-plugins/scrapy-deltafetch": {
       "repository": "scrapy-plugins/scrapy-deltafetch",
@@ -20946,14 +20946,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-amazon-fmr-ergo",
-      "content_hash": "a1183a3e00f4ccc52be12fb4ec01e7e39a47b7c2f8f16007c2b2659c1b6d062b",
-      "verified_at": "2026-12-01T18:52:35.608Z",
+      "content_hash": "8f4a855e9946beaadce1bd68b065916d3a0b519aa53d2d972b2221ab9e331c94",
+      "verified_at": "2026-12-05T15:26:48.600Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T18:52:35.608Z"
+      "last_updated": "2026-12-05T15:26:48.600Z"
     },
     "gary23w/f-ck_data_brokers": {
       "repository": "gary23w/f-ck_data_brokers",

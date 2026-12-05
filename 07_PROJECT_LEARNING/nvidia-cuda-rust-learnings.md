@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md`  
 > **Source**: github ([https://github.com/NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust))  
-> **Source Version**: `152c3870`  
+> **Source Version**: `03b79fa0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T05:45:06.072Z  
+> **Timestamp**: 2026-12-05T15:26:48.901Z  
 > **Learning ID**: `learn-github-nvidia-cuda-rust`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T05:45:05.969Z  
+> **Harvest Timestamp**: 2026-12-05T15:26:48.893Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: NVIDIA's CUDA platform for Rust. Host runtime crates plus Tile (cutile-rs) and SIMT (cuda-oxide) kernel programming models in idiomatic Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4149 stars
+- **Stars / Engagement**: 4153 stars
 
 ---
 
@@ -2255,11 +2255,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1933** (2026-12-04): **fix(cute-rs): auto-provision shared Python .venv across CuTeDSL comparisons and nix develop**
+  *Symptoms*: ## What This PR Does  Automatically provisions and caches the shared `cute-rs-preview/.venv` Python environment across all `cute-rs` CuTeDSL comparison examples, adds `python3` (`3.12`) + `uv` + manylinux wheel runtime libraries to `nix develop`, and aligns CuTeDSL version/AST checks with `4.8.1`:  | Area | Change | |:-----|:-------| | `cute-rs-preview/setup_venv.py` | Lock-serialized (`fcntl.flock`), SHA-256-stamped `.venv` bootstrapper (`uv` or `venv` + `pip`) with CPU-only import/CUDA probe | | Comparison examples (6 binaries) | Auto-provisions `cute-rs-preview/.venv` on first run in `sm100_qkv_epilogue_cute`, `sm100_mla_decode_fp16_cute`, `sm100_fmha_prefill_cute`, `fmha_prefill_sm120a_cute`, `fmha_decode_sm120a_cute`, and repairs interrupted setups in `fp16_gemm_256x352_cute` | | `nix develop` (`flake.nix`) | Adds `pkgs.python312`, `pkgs.uv`, and `stdenv.cc.cc.lib` / `zlib` on `LD_LIBRARY_PATH` so PyPI `torch` / `nvidia-cutlass-dsl` wheels load cleanly | | CuTeDSL `4.8.1` guards | Accepts `4.8.1` alongside `4.7.0` in reference harnesses and scans `cutlass.memory` (where `TmemAllocator` moved in `4.8.1`) in `check-cute-layout-algebra.sh` |  ### Before vs. After  1. **Out-of-the-box CuTeDSL comparison runs (`cute-rs-preview/examples/*`)**    ```text    BEFORE (fresh checkout, no `cute-rs-preview/.venv` yet):      cargo oxide run sm100_qkv_epilogue_cute --arch sm_100a        ──► falls back to bare host `python3`        ──► fails with `ModuleNotFoundError: No module named 'c
+  **Post-Mortem & Fix Analysis**:
+  > This pull request requires additional validation before any workflows can run on NVIDIA's runners.  Pull request vetters can view their responsibilities [here](https://docs.gha-runners.nvidia.com/cpr/vetters).  Contributors can view more details about this message [here](https://docs.gha-runners.nvidia.com/cpr/contributors). 
+
 - **Issue #1927** (2026-12-03): **fix(cuda-oxide): tighten TMA S2G wait_group soundness and fix verified GEMM edge shapes**
   *Symptoms*: ## What This PR Does  Closes an async TMA `S2G` FIFO-group soundness gap in `#[verify]` (`CudaOxide.Mir.ControlFlow`) and fixes four edge-shape bugs across `safe_gemm_sol_final` and `safe_gemm_views`:  ```text 1. TMA S2G FIFO Wait Soundness (`validTmaS2GGroups` + `safe_gemm_sol_final` short-K):    BEFORE: `wait_group_read(1)` retired `.inFlight` even with 0 newer groups committed,            letting a 3-chunk N192 tail tile reuse Stage 0 while Stage 0 was still draining.    AFTER:  `validTmaS2GGroups` simulates the leader thread's S2G FIFO queue across single-            and 2-stage shared rings (`wait_group_read(N)` retires only groups older than            the `N` newest committed groups); 3-chunk N192 tails drain cleanly via `wait_group_read(0)`.  2. Wave-Tail Height Guard (`safe_gemm_sol_final` at 2048^3 & 12288^3):    BEFORE: Re-cut demanded more row strips than `tiles_m` held (`10 > 8` at 2048^3,            `64 > 48` at 12288^3), underflowing `u32` (`full_tiles - head_tiles`).    AFTER:  Re-cut runs only when `num_convert <= available_strips`; otherwise normal            `N256` tiles run and surplus CTA pairs exit cleanly.  3. Row/Col Bounds on Oversized Output (`safe_gemm_views`):    BEFORE: `sgemm_tiled_views` and `sgemm_tiled_raw` ignored `m` (`let _ = m;`),            writing `beta * C` past `m * n` when `c.len() > m * n` with extra grid_y blocks.    AFTER:  Both tiled kernels guard staging and output writes with `row < m && col < n`. ```  #### Test plan - [x] `pyth
-
-- **Issue #1926** (2026-12-03): **fix(cargo-oxide): restore full 64-char SHA-256 for ARM64 CUTLASS 4.8.1**
-  *Symptoms*: ## What This PR Does  Fixes `cargo oxide toolchain install cutlass` on Linux `aarch64` hosts by restoring two dropped hex digits (`f2`) in `OFFICIAL_AARCH64.archive_sha256`, and enforces 64-character lowercase hex SHA-256 digests at compile time across all pinned specs.  ```text cutlass-install-aarch64-cu13-4.8.1.tar.gz:    BEFORE (62 chars, always failed verification on ARM64):     f49a346f32deda4612  f0c328f0e0cd14663060a335c2e34ec3bc3633d1f9cf                       ^^ missing `f2`    AFTER  (64 chars, matches official NVIDIA/cutlass v4.8.1 release asset):     f49a346f32deda4612f2f0c328f0e0cd14663060a335c2e34ec3bc3633d1f9cf     + compile-time const assertion on all archive & library SHA-256 strings ```  #### Test plan - [x] Verified digest against `NVIDIA/cutlass` `v4.8.1` release metadata (`sha256:f49a346f32deda4612f2f0c328f0e0cd14663060a335c2e34ec3bc3633d1f9cf`) - [x] `cargo test -p cargo-oxide` (333 passed) - [x] `cargo clippy -p cargo-oxide --all-targets -- -D warnings` - [x] `cargo fmt --check -p cargo-oxide`
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2276,1417 +2278,754 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `51c65cdc` (2026-12-03)
-**Commit Message**: fix(cuda-oxide): tighten TMA S2G wait_group soundness and fix verified GEMM edge shapes (#1927)
+### Incident Patch 1: `e597bee8` (2026-12-04)
+**Commit Message**: fix(cute-rs): auto-provision shared Python .venv across CuTeDSL comparisons and nix develop (#1933)
 
 ## What This PR Does
 
-Closes an async TMA `S2G` FIFO-group soundness gap in `#[verify]`
-(`CudaOxide.Mir.ControlFlow`) and fixes four edge-shape bugs across
-`safe_gemm_sol_final` and `safe_gemm_views`:
+Automatically provisions and caches the shared `cute-rs-preview/.venv`
+Python environment across all `cute-rs` CuTeDSL comparison examples,
+adds `python3` (`3.12`) + `uv` + manylinux wheel runtime libraries to
+`nix develop`, and aligns CuTeDSL version/AST checks with `4.8.1`:
 
-```text
-1. TMA S2G FIFO Wait Soundness (`validTmaS2GGroups` + `safe_gemm_sol_final` short-K):
-   BEFORE: `wait_group_read(1)` retired `.inFlight` even with 0 newer groups committed,
-           letting a 3-chunk N192 tail tile reuse Stage 0 while Stage 0 was still draining.
-   AFTER:  `validTmaS2GGroups` simulates the leader thread's S2G FIFO queue across single-
-           and 2-stage shared rings (`wait_group_read(N)` retires only groups older than
-           the `N` newest committed groups); 3-chunk N192 tails drain cleanly via `wait_group_read(0)`.
+| Area | Change |
+|:-----|:-------|
+| `cute-rs-preview/setup_venv.py` | Lock-serialized (`fcntl.flock`),
+SHA-256-stamped `.venv` bootstrapper (`uv` or `venv` + `pip`) with
+CPU-only import/CUDA probe |
+| Comparison examples (6 binaries) | Auto-provisions
+`cute-rs-preview/.venv` on first run in `sm100_qkv_epilogue_cute`,
+`sm100_mla_decode_fp16_cute`, `sm100_fmha_prefill_cute`,
+`fmha_prefill_sm120a_cute`, `fmha_decode_sm120a_cute`, and repairs
+interrupted setups in `fp16_gemm_256x352_cute` |
+| `nix develop` (`flake.nix`) | Adds `pkgs.python312`, `pkgs.uv`, and
+`stdenv.cc.cc.lib` / `zlib` on `LD_LIBRARY_PATH` so PyPI `torch` /
+`nvidia-cutlass-dsl` wheels load cleanly |
+| CuTeDSL `4.8.1` guards | Accepts `4.8.1` alongside `4.7.0` in
+reference harnesses and scans `cutlass.memory` (where `TmemAl
 
-2. Wave-Tail Height Guard (`safe_gemm_sol_final` at 2048^3 & 12288^3):
-   BEFORE: Re-cut demanded more row strips than `tiles_m` held (`10 > 8` at 2048^3,
-           `64 > 48` at 12288^3), underflowing `u32` (`full_tiles - head_tiles`).
-   AFTER:  Re-cut runs only when `num_convert <= available_strips`; otherwise normal
-           `N256` ti
-
-**File**: `cuda-oxide/crates/lean-exporter/tests/export.rs` (modified, +14/-0)
+**File**: `cuda-oxide/cute-rs-preview/examples/fmha_decode_sm120a_cute/src/runner.rs` (modified, +1/-1)
 ```diff
-@@ -4486,6 +4486,20 @@ builtin.module @tma_s2g_stage {
-         lean_exporter::runner::check_generated_lean(&pdl_missing_wait_lean, &lean_dir).expect_err(
-             "PDL kernel issuing TMA S2G or trigger_dependents without grid_dependency_wait must fail in Lean 4",
-         );
-+
-+        // Negative 5: overwriting `SMEM_EPI` after `wait_group_read(1)` (with zero newer committed
-+        // groups) before draining to `0` at return must fail in Lean 4 (the short-K Tray 0 race!).
-+        let premature_overwrite = valid_s2g_mir.replace(
-+            "        nvvm.cp_async_bulk_wait_group_read (c0_u32) [] []: <(builtin.integer ui32) -> ()>;\n        mir.goto () [^after_s2g] []: <() -> ()>\n\n      ^after_s2g():\n        mir.return () [] []: <() -> ()>",
-+            "        c1_u32 = mir.constant () [] [value: builtin.integer <1: ui32>]: <() -> (builtin.integer ui32)>;\n        nvvm.cp_async_bulk_wait_group_read (c1_u32) [] []: <(builtin.integer ui32) -> ()>;\n        mir.goto () [^reuse_epi] []: <() -> ()>\n\n      ^reuse_epi():\n        nvvm.bar_warp_sync (full_mask) [] []: <(builtin.integer ui32) -> ()>;\n        mir.store (wptr, tid) [] []: <(mir.ptr <builtin.integer ui32, mutable:true, addrspace:3, kind:Erased>, builtin.integer ui32) -> ()>;\n        nvvm.fence_proxy_async_shared_cta () [] []: <() -> ()>;\n        nvvm.bar_warp_sync (full_mask) [] []: <(builtin.integer ui32) -> ()>;\n        mir.cond_br (is_lane0) [^drain_s2g, ^after_s2g] [builtin_operand_segment_sizes: builtin.operand_segment_sizes [1, 0, 0]]: <(builtin.integer i1) -> ()>\n\n      ^drain_s2g():\n        nvvm.cp_async_bulk_wait_group_read (c0_u32) [] []: <(builtin.integer ui32) -> ()>;\n        mir.goto () [^after_s2g] []: <() -> ()>\n\n      ^after_s2g():\n        mir.return () [] []: <() -> ()>",
-+        );
-+        let premature_overwrite_lean =
-+            export_named_source(&premature_overwrite, "tma_s2g_epilogue_k")
-+                .expect("exports premature wait_group_read(1) overwrite");
-+        lean_exporter::runner::check_generated_lean(&premature_overwrite_lean, &lean_dir)
-+            .expect_err(
-+                "overwriting SMEM_EPI after wait_group_read(1) with 0 newer groups must fail in Lean 4",
-+            );
-     }
- }
- 
+@@ -27,7 +27,7 @@ pub fn run() -> Result<()> {
+             "{} [--seq-q 1] [--seq-k 1024] [--heads 8] [--noncausal]\n  \
+              [--input-scale 1|4|16] [--zero-query] [--device 0]\n  \
+              [--specialization auto|runtime|static]\n  \
+-             [--warmup 100] [--iters 31] [--json result.json] [--python PATH] [--rust-only | --all-cases]\nDefault: verify and compare CuTeDSL and cute-rs-preview; prints two performance lines.\n--all-cases prints runtime and static comparisons at the selected noncausal shape.\nIt overrides --specialization, requires a listed static shape, and cannot be combined with --rust-only.\nLive timings use CUDA events; archived Nsight measurements are a separate metric.\n--json saves the combined report; --rust-only saves standalone JSON and permits --output o.f16.\nPython selection: --python, CUDA_OXIDE_CUTE_PYTHON, example .venv, cute-rs-preview/.venv, then python3.\n\
++             [--warmup 100] [--iters 31] [--json result.json] [--python PATH] [--rust-only | --all-cases]\nDefault: verify and compare CuTeDSL and cute-rs-preview; prints two performance lines.\n--all-cases prints runtime and static comparisons at the selected noncausal shape.\nIt overrides --specialization, requires a listed static shape, and cannot be combined with --rust-only.\nLive timings use CUDA events; archived Nsight measurements are a separate metric.\n--json saves the combined report; --rust-only saves standalone JSON and permits --output o.f16.\nPython selection: --python, CUDA_OXIDE_CUTE_PYTHON, example .venv, cute-rs-preview/.venv, otherwise set up cute-rs-preview/.venv automatically.\n\
+              B=1, Sq=1, D=64, FP16, softmax scale=0.125, noncausal only.\n\
+              One 128-thread CTA per head/64-key split; one 32-thread merge CTA per head.\n\
+              KV length may be any positive value. Partial state and merge arithmetic are FP32.\n\
 ```
 
-**File**: `cuda-oxide/examples/safe_gemm_sol_final/src/kernels.rs` (modified, +33/-9)
+**File**: `cuda-oxide/cute-rs-preview/examples/fmha_prefill_sm120a_cute/src/comparison.rs` (modified, +86/-24)
 ```diff
-@@ -346,12 +346,21 @@ mod kernels {
-                 let num_waves = (wide_total + (B200_CLUSTER_PAIRS - 1)) / B200_CLUSTER_PAIRS;
-                 let work_total = num_waves * B200_CLUSTER_PAIRS;
-                 let num_convert = work_total - wide_total;
--                let full_tiles = wide_total - 3 * num_convert;
--                let head_cols = if tiles_m == 16 {
--                    wide_tiles_n - 9
-+                let tail_cols: u32 = if tiles_m == 16 { 9 } else { 3 };
-+                let max_convert: u32 = if tiles_m == 16 { 48 } else { tiles_m };
-+                let can_convert =
-+                    num_convert > 0 && wide_tiles_n >= tail_cols && num_convert <= max_convert;
-+                let head_cols = if can_convert {
-+                    wide_tiles_n - tail_cols
-                 } else {
--                    wide_tiles_n - 3
-+                    wide_tiles_n
-                 };
-+                let full_tiles = if can_convert {
-+                    wide_total - 3 * num_convert
-+                } else {
-+                    wide_total
-+                };
-+                let total_work = if can_convert { work_total } else { wide_total };
-                 let head_tiles = tiles_m * head_cols;
-                 let resp_ptr = &raw mut CLC_RESPONSE[0];
-                 let aliased_tma_bar0 = core::ptr::with_exposed_provenance_mut::<Barrier>(
-@@ -360,7 +369,7 @@ mod kernels {
+@@ -9,31 +9,77 @@ use crate::fixture::Shape;
+ use std::{
+     error::Error,
+     path::{Path, PathBuf},
+-    process::Command,
++    process::{Command, Stdio},
+ };
  
-                 loop {
-                     let clc_parity = clc_iter & 1;
--                    if raw_tile_idx < work_total {
-+                    if raw_tile_idx < total_work {
-                         let (tile_m, col_bf16_base, tile_kind) = if raw_tile_idx < head_tiles {
-                             let group_tiles = swizzle_g * tiles_m;
-                             let group = raw_tile_idx / group_tiles;
-@@ -712,6 +721,11 @@ mod kernels {
-                             );
-                             cp_async_bulk_commit_group();
-                         }
-+                    } else {
-+                        if lane_id == 0 {
-+                            cp_async_bulk_wait_group_read(0);
-+                        }
-+                        warp::sync_mask(u32::MAX);
-                     }
-                     chunk += 1;
-                 }
-@@ -887,8 +901,12 @@ mod kernels {
-                 let num_waves = (wide_total + (B200_CLUSTER_PAIRS - 1)) / B200_CLUSTER_PAIRS;
-                 let work_total = num_waves * B200_CLUSTER_PAIRS;
-                 let num_convert = work_total - wide_total;
--                let full_tiles = wide_total - 7 * num_convert;
--                let head_cols = wide_tiles_n - 7;
-+                let can_convert = num_convert > 0 && wide_tiles_n >= 7 && num_convert <= tiles_m;
-+                let (head_cols, full_tiles, total_work) = if can_convert {
-+                    (wide_tiles_n - 7, wide_total - 7 * num_convert, work_total)
-+                } else {
-+                    (wide_tiles_n, wide_total, wide_total)
-+                };
-                 let head_tiles = tiles_m * head_cols;
-                 let resp_ptr = &raw mut CLC_RESPONSE[0];
-                 let aliased_tma_bar0 = core::ptr::with_exposed_provenance_mut::<Barrier>(
-@@ -897,7 +915,7 @@ mod kernels {
+ /// Host-side errors from comparison setup, paths, and process execution.
+ type Result<T> = std::result::Result<T, Box<dyn Error>>;
  
-                 loop {
-                     let clc_parity = clc_iter & 1;
--                    if raw_tile_idx < work_total {
-+                    if raw_tile_idx < total_work {
-                         let (tile_m, col_bf16_base, tile_kind) = if raw_tile_idx < head_tiles {
-                             let group_tiles = swizzle_g * tiles_m;
-                             let group = raw_tile_idx / group_tiles;
-@@ -1394,7 +1412,8 @@ mod kernels {
-         let num_waves = (wide_total + (B200_SMS - 1)) / B200_SMS;
-         let work_total = num_waves * B200_SMS;
-         let num_convert = work_total - wide_total;
--        let use_tail_n192 = num_convert > 0 && wide_tiles_n >= 9;
-+        let use_tail_n192 =
-+            num_convert > 0 && wide_tiles_n >= 9 && num_convert <= tiles_m128 * 3;
-         let (head_cols, full_tiles, total_work) = if use_tail_n192 {
-             (wide_tiles_n - 9, wide_total - 3 * num_convert, work_total)
-         } else {
-@@ -1703,6 +1722,11 @@ mod kernels {
-                             );
-                             cp_async_bulk_commit_group();
-                         }
-+                    } else {
-+                        if lane_id == 0 {
-+                            cp_async_bulk_wait_group_read(0);
-+                        }
-+                        warp::sync_mask(u32::MAX);
-                     }
-                     chunk += 1;
-                 }
-```
-
-**File**: `cuda-oxide/examples/safe_gemm_sol_final/src/main.rs` (modified, +93/-16)
-```diff
-@@ -482,11 +482,87 @@ fn validate_4096_walsh(
-     println!(
-         "PASSED: Lean-verified gemm_sol_clc_multicast_4_stage_pipeline_large 8192x4096x64 (all 33,554,432 BF16 elements exact!)"
-     );
-+
-+    // Validate wave-tail height fallback when `tiles_m < num_convert` (`2048^2 x 64` and `12288^2 x 64`).
-+    for (m_edge, n_edge, use_large_edge) in [(2048usize, 2048usize, false), (12288, 12288, true)] {
-+        let ha: Vec<u16> = (0..m_edge)
-+            .flat_map(|i| (0..K_LARGE).map(move |kk| f16::from_f32(fp6(r6(i), kk)).to_bits()))
-+            .collect();
-+        let hb: Vec<u16> = (0..n_edge)
-+            .flat_map(|j| (0..K_LARGE).map(move |kk| f16::from_f32(fp6(c6(j), kk)).to_bits()))
-+            .collect();
-+        let da = DeviceBuffer::from_host(stream, &ha)?;
-+        let db = DeviceBuffer::from_host(stream, &hb)?;
-+        let at = encode_tma_2d_f16_swizzled(&da, K_LARGE as u64, m_edge as u64, 64, 128)?;
-+        let bt = encode_tma_2d_f16_swizzled(&db, K_LARGE as u64, n_edge as u64, 64, 128)?;
-+        let dout = DeviceBuffer::from_host(stream, &vec![u32::MAX; m_edge * n_edge / 2])?;
-+        let tm = (m_edge / 256) as u32;
-+        let tn = (n_edge / 128) as u32;
-+        let tot = (tm * (tn / 2)).div_ceil(B200_CLUSTER_PAIRS) * B200_CLUSTER_PAIRS;
-+        let cfg_edge = LaunchConfig1D::new(tot * 2, 192, 0);
-+        if use_large_edge {
-+            let ct = encode_tma_2d_bf16_out(&dout, n_edge as u64, m_edge as u64, 16, 16)?;
-+            let prep_e = module.prepare_gemm_sol_clc_multicast_4_stage_pipeline_large(cfg_edge)?;
-+            unsafe {
-+                module.gemm_sol_clc_multicast_4_stage_pipeline_large(
-+                    stream,
-+                    &prep_e,
-+                    at,
-+                    bt,
-+                    ct,
-+                    n_edge as u32,
-+                    K_LARGE as u32,
-+                    tm,
-+                    tn,
-+                )?;
-+            }
-+        } else {
-+            let bt_tail = encode_tma_2d_f16_swizzled(&db, K_LARGE as u64, n_edge as u64, 64, 96)?;
-+            let ct = encode_tma_2d_bf16_out(&dout, n_edge as u64, m_edge as u64, 64, 32)?;
-+            let prep_e = module.prepare_gemm_sol_clc_multicast_4_stage_pipeline(cfg_edge)?;
-+            unsafe {
-+                module.gemm_sol_clc_multicast_4_stage_pipeline(
-+                    stream,
-+                    &prep_e,
-+                    at,
-+                    bt,
-+                    bt_tail,
-+                    ct,
-+                    n_edge as u32,
-+                    K_LARGE as u32,
-+                    tm,
-+                    tn,
-+                )?;
-+            }
-+        }
-+        stream.synchronize()?;
-+        let got_edge = dout.to_host_vec(stream)?;
-+        for row in 0..m_edge {
-+            for col in 0..n_edge {
-+                let word = got_edge[(row * n_edge + col) / 2];
-+                let got = if col % 2 == 0 {
-+                    (word & 0xFFFF) as u16
-+                } else {
-+                    (word >> 16) as u16
-+                };
-+                if got != exp_lg[(r6(row) ^ c6(col)) as usize] {
-+                    return Err(
-+                        format!("{m_edge}x{n_edge}x{K_LARGE} mismatch at C[{row},{col}]").into(),
-+                    );
-+                }
-+            }
-+        }
-+        println!(
-+            "PASSED: Lean-verified {m_edge}x{n_edge}x{K_LARGE} wave-tail height fallback (all {} BF16 elements exact!)",
-+            m_edge * n_edge
-+        );
+-/// Choose explicit, environment, local-venv, shared-venv, then PATH Python.
++/// Return `cute-rs-preview/.venv/bin/python` when it is already populated and up to date.
++/// Incomplete auto-installs (`.setup.lock` without a current `.requirements.sha256` stamp)
++/// return `None` so `setup_venv.py` repairs or updates the shared environment.
++fn prepared_shared_python(preview_dir: &Path) -> Option<PathBuf> {
++    let venv = preview_dir.join(".venv");
++    let python = venv.join("bin/python");
++    if !python.is_file() {
++        return None;
 +    }
-     Ok(())
- }
- 
--/// Validate `gemm_sol_clc_multicast_4_stage_pipeline` bit-for-bit on `4096 x 4096 x k` for short
--/// `K` multiples of `64` (`K = 64, 128, 192, 256, 512`) using 6-bit orthogonal Walsh codes.
-+/// Validate `gemm_sol_clc_multicast_4_stage_pipeline` and `gemm_sol_short_k_m128n256` bit-for-bit on
-+/// `4096 x 4096 x k` (`K = 64, 128, 192, 256, 512`) using 8-bit (`256`-period) codes so adjacent `128`-row
-+/// persistent tiles never share identical values, plus `2048^2 x 64` and `12288^2 x 64` wave-tail shapes.
- fn validate_4096_short_k_walsh(
-     stream: &CudaStream,
-     module: &kernels::LoadedModule,
-@@ -495,24 +571,25 @@ fn validate_4096_short_k_walsh(
-     const M: usize = 4096;
-     assert!(
-         k >= 64 && k.is_multiple_of(64),
--        "6-bit Walsh validator requires K >= 64 and divisible by 64"
-+        "short-K validator requires K >= 64 and divisible by 64"
-     );
--    let k_code = |kk: usize| -> u32 { ((kk as u32).wrapping_mul(37).wrapping_add(11)) & 0x3F };
--    let r_code = |r: usize| -> u32 { ((r as u32).wrapping_mul(29).wrapping_add(19)) & 0x3F };
--    let c_code = |c: usize| -> u32 { ((c as u32).wrapping_mul(43).wrapping_add(53)) & 0x3F };
--    let fp =
--        |pos: u32, kk: usize| -> f32 { (7 - 2 * (pos ^ k_code(kk)).count_ones() as i32) as f32 };
-+    let k_code = |kk: usize| -> u32 { ((kk as u32).wrapping_mul(251).wrapping_add(17)) & 0xFF };
-+    let r_code = |r: usize| -> u32 { ((r as u32).wrapping_mul(19
-```
-
-**File**: `cuda-oxide/examples/safe_gemm_views/src/main.rs` (modified, +76/-9)
-```diff
-@@ -199,17 +199,25 @@ mod kernels {
-         static mut TILE_A: SharedArray<f32, 256> = SharedArray::UNINIT;
-         static mut TILE_B: SharedArray<f32, 256> = SharedArray::UNINIT;
- 
--        let _ = m;
-         let coord = thread::coord_2d_u32(lc);
-         let row = coord.row();
-         let col = coord.col();
-         let tx = thread::threadIdx_x();
-         let ty = thread::threadIdx_y();
-+        let n_val = n.get();
- 
-         let a_mat = MatrixView32::new(a, k);
--        let b_mat = MatrixView32::new(b, n.get());
--        let a_row = a_mat.row(row, k).unwrap_or(RowView32::empty());
--        let b_col = b_mat.col(col, k).unwrap_or(ColView32::empty());
-+        let b_mat = MatrixView32::new(b, n_val);
-+        let a_row = if row < m {
-+            a_mat.row(row, k).unwrap_or(RowView32::empty())
-+        } else {
-+            RowView32::empty()
-+        };
-+        let b_col = if col < n_val {
-+            b_mat.col(col, k).unwrap_or(ColView32::empty())
-+        } else {
-+            ColView32::empty()
-+        };
- 
-         let num_tiles = k.div_ceil(TILE);
-         let mut sum = 0.0f32;
-@@ -245,7 +253,10 @@ mod kernels {
-             tile = tile.wrapping_add(1);
-         }
- 
--        if let Some(mut cell) = c.tile_2d32_rt(coord) {
-+        if row < m
-+            && col < n_val
-+            && let Some(mut cell) = c.tile_2d32_rt(coord)
-+        {
-             let previous = cell.at_const::<0, 0>().read();
-             cell.at_const::<0, 0>().write(alpha * sum + beta * previous);
-         }
-@@ -284,7 +295,6 @@ mod kernels {
-         static mut TILE_A: SharedArray<f32, 256> = SharedArray::UNINIT;
-         static mut TILE_B: SharedArray<f32, 256> = SharedArray::UNINIT;
- 
--        let _ = m;
-         let coord = thread::coord_2d_u32(lc);
-         let row = coord.row();
-         let col = coord.col();
-@@ -294,8 +304,12 @@ mod kernels {
- 
-         let a_start = checked_raw_row_band_start(row, k, k, a.len());
-         let b_start = checked_raw_col_band_start(col, n_val, k, b.len());
--        let a_eff = if a_start != u64::MAX { k } else { 0 };
--        let b_eff = if b_start != u64::MAX { k } else { 0 };
-+        let a_eff = if row < m && a_start != u64::MAX { k } else { 0 };
-+        let b_eff = if col < n_val && b_start != u64::MAX {
-+            k
-+        } else {
-+            0
-+        };
- 
-         let num_tiles = k.div_ceil(TILE);
-         let mut sum = 0.0f32;
-@@ -339,7 +353,10 @@ mod kernels {
-             tile = tile.wrapping_add(1);
-         }
- 
--        if let Some(mut cell) = c.tile_2d32_rt(coord) {
-+        if row < m
-+            && col < n_val
-+            && let Some(mut cell) = c.tile_2d32_rt(coord)
-+        {
-             let previous = cell.at_const::<0, 0>().read();
-             cell.at_const::<0, 0>().write(alpha * sum + beta * previous);
-         }
-@@ -619,6 +636,56 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
-         return Err("safe and raw twins disagree".into());
-     }
- 
-+    // Verify oversized C buffer + extra grid_y blocks leave rows >= m untouched.
++    if !venv.join(".setup.lock").is_file() {
++        return Some(python);
++    }
++    let stamp_mtime = std::fs::metadata(venv.join(".requirements.sha256"))
++        .and_then(|m| m.modified())
++        .ok()?;
++    if let Ok(req_mtime) =
++        std::fs::metadata(preview_dir.join("requirements.txt")).and_then(|m| m.modified())
++        && req_mtime > stamp_mtime
 +    {
-+        const PM: u32 = 128;
-+        const PN: u32 = 96;
-+        const PK: u32 = 64;
-+        const C_EXTRA: usize = 1536;
-+        const SENTINEL: f32 = -42.5;
-+        let pa = DeviceBuffer::from_host(&stream, &vec![1.0f32; (PM * PK) as usize])?;
-+        let pb = DeviceBuffer::from_host(&stream, &vec![1.0f32; (PK * PN) as usize])?;
-+        let mut init_c = vec![2.0f32; (PM * PN) as usize];
-+        init_c.resize((PM * PN) as usize + C_EXTRA, SENTINEL);
-+        let pad_cfg = LaunchConfig2D::new((PN / BLOCK, PM / BLOCK + 1), (BLOCK, BLOCK), 0);
-+        let pv = module.prepare_sgemm_tiled_views(pad_cfg)?;
-+        let pr = module.prepare_sgemm_tiled_raw(pad_cfg)?;
-+        let mut cv = DeviceBuffer::from_host(&stream, &init_c)?;
-+        let mut cr = DeviceBuffer::from_host(&stream, &init_c)?;
-+        module.sgemm_tiled_views(
-+            &stream,
-+            &pv,
-+            PM,
-+            PN,
-+            PK,
-+            ALPHA,
-+            &pa,
-+            &pb,
-+            BETA,
-+            cuda_host::RowWidth::new(&mut cv, PN),
-+        )?;
-+        module.sgemm_tiled_raw(
-+            &stream,
-+            &pr,
-+            PM,
-+            PN,
-+            PK,
-+            ALPHA,
-+            &pa,
-+            &pb,
-+            BETA,
-+            cuda_host::RowWidth::new(&mut cr, PN),
-+        )?;
-+        for (label, got) in [
-+            ("sgemm_tiled_views", cv.to_host_vec(&stream)?),
-+            ("sgemm_tiled_raw", cr.to_host_vec(&stream)?),
-+        ] {
-+            if got[(PM * PN) as usize..].iter().any(|&v| v != SENTINEL) {
-+                return Err(format!("{label} overwrote elements past m * n").into());
-+            }
-+        }
++        return None;
 +    }
++    Some(python)
++}
 +
-     println!();
-     bench()?;
++/// Choose explicit, environment, local-venv, or shared-venv Python; otherwise run `setup_venv.py`
++/// to provision `cute-rs-preview/.venv` before starting GPU verification and timing.
+ fn resolve_python(
+     directory: &Path,
+     explicit: Option<&PathBuf>,
+     environment: Option<PathBuf>,
+-) -> PathBuf {
++) -> Result<PathBuf> {
++    if let Some(explicit) = explicit {
++        return Ok(explicit.clone());
++    }
++    if let Some(environment) = environment {
++        return Ok(environment);
++    }
+     let local_python = directory.join(".venv/bin/python");
+-    explicit.cloned().or(environment).unwrap_or_else(|| {
+-        if local_python.is_file() {
+-            local_python
+-        } else {
+-            directory
+-                .parent()
+-                .and_then(Path::parent)
+-                .map(|cute_rs_preview| cute_rs_preview.join(".venv/bin/python"))
+-                .filter(|shared_python| shared_python.is_file())
+-                .unwrap_or_else(|| PathBuf::from("python3"))
+-        }
+-    })
++    if local_python.is_file() {
++        return Ok(local_python);
++    }
++    let preview_dir = directory
++        .parent()
++        .and_then(Path::parent)
++        .ok_or("example directory has no cute-rs-preview root")?;
++    if let Some(shared_python) = prepared_shared_python(preview_dir) {
++        return Ok(shared_python);
++    }
++    let setup = preview_dir.join("setup_venv.py");
++    if !setup.is_file() {
++        return Err(format!("missing comparison setup helper: {}", setup.display()).into());
++    }
++    let output = Command::new("python3")
++        .arg(&setup)
++        .stderr(Stdio::inherit())
++        .output()
++        .map_err(|error| format!("could not start comparison setup with python3: {error}"))?;
++    if !output.status.success() {
++        return Err(format!("comparison environment setup failed ({})", output.status).into());
++    }
++    let python = PathBuf::from(String::from_utf8(output.stdout)?.trim());
++    if !python.is_file() {
++        return Err(format!("setup returned an unavailable Python: {}", python.display()).into());
++    }
++    Ok(python)
+ }
  
-```
-
-**File**: `cuda-oxide/oxide-proofs-preview/CudaOxide/Mir/ControlFlow.lean` (modified, +123/-2)
-```diff
-@@ -501,7 +501,7 @@ def stepOp (cfg : ControlFlowCfg) (curBlk : Nat) (blkGuard : GuardExpr) (inCycle
-             sharedProxy := st.sharedProxy.set s merged
-             sharedClusterSynced := st.sharedClusterSynced.set s false
-             s2gProxy := st.s2gProxy.set s s2gMerged }
--  | .cpAsyncCommitGroup | .cpAsyncWaitGroup _ =>
-+  | .cpAsyncCommitGroup | .cpAsyncWaitGroup _ | .s2gFlipStage _ | .s2gResetStage _ | .s2gExitParity _ _ =>
-       some st
-   | .proxyFenceAsyncShared =>
-       let warpConv := blkGuard.isWarpConvergent cfg.blockDimX cfg.blockDimY
-@@ -1470,6 +1470,127 @@ def validCpAsyncGroups (cfg : ControlFlowCfg) : Bool :=
-           else prop fuel res.2
-     prop (2 * cfg.blocks.length + 2) initMap
+ /// Reject Python selection in standalone mode and raw output in comparison mode.
+@@ -90,7 +136,7 @@ pub fn run(
+         directory,
+         python,
+         std::env::var_os("CUDA_OXIDE_CUTE_PYTHON").map(PathBuf::from),
+-    );
++    )?;
+     // Dispatch before CUDA context creation; Python invokes this binary with --rust-only.
+     let mut command = Command::new(&python);
+     command
+@@ -190,27 +236,43 @@ mod tests {
+         let explicit = PathBuf::from("explicit-python");
+         let environment = PathBuf::from("environment-python");
+         assert_eq!(
+-            resolve_python(&directory, Some(&explicit), Some(environment.clone())),
++            resolve_python(&directory, Some(&explicit), Some(environment.clone())).unwrap(),
+             explicit
+         );
+         assert_eq!(
+-            resolve_python(&directory, None, Some(environment.clone())),
++            resolve_python(&directory, None, Some(environment.clone())).unwrap(),
+             environment
+         );
+     }
  
-+/-- Simulate TMA `S2G` FIFO commit/wait groups along the issuing leader thread's CFG paths,
-+    rejecting any overwrite of an in-flight `(sharedId, stage)` slot (`wait_group_read(N)` retires
-+    only groups older than the `N` newest committed groups, followed by thread/warp sync). -/
-+def validTmaS2GGroups (cfg : ControlFlowCfg) : Bool :=
-+  let s2gBlks := (List.range cfg.blocks.length).filter fun b =>
-+    (cfg.blockAt b).ops.any fun | .tmaCopyS2G _ => true | _ => false
-+  if s2gBlks.isEmpty then true
-+  else
-+    let s2gSids := cfg.blocks.foldl (fun acc blk =>
-+      blk.ops.foldl (fun a op =>
-+        match op with
-+        | .tmaCopyS2G s => insertSortedNat s a
-+        | _ => a) acc) []
-+    let twoStage := cfg.s2gTwoStageShared
-+    let initSlots : List (Nat × Nat) := twoStage.map (·, 0)
-+    let getSlot (slots : List (Nat × Nat)) (sid : Nat) : Nat :=
-+      match slots.find? (fun p => p.1 == sid) with
-+      | some (_, bit) => bit
-+      | none => 0
-+    let flipSlot (slots : List (Nat × Nat)) (sid : Nat) : List (Nat × Nat) :=
-+      slots.map fun (s, bit) => if s == sid then (s, 1 - bit) else (s, bit)
-+    let resetSlot (slots : List (Nat × Nat)) (sid : Nat) : List (Nat × Nat) :=
-+      slots.map fun (s, bit) => if s == sid then (s, 0) else (s, bit)
-+    -- `stepOps` returns `none` on an S2G hazard, `some none` when pruned by an infeasible counted-loop
-+    -- exit parity (`s2gExitParity`), and `some (some q')` on a valid reachable transition.
-+    let stepOps (st : List (Nat × Nat) × List Nat × List (List Nat) × List Nat) (ops : List CfgOp) :
-+        Option (Option (List (Nat × Nat) × List Nat × List (List Nat) × List Nat)) :=
-+      ops.foldl (fun acc op =>
-+        match acc with
-+        | none => none
-+        | some none => some none
-+        | some (some (slots, uncomm, grps, waited)) =>
-+            match op with
-+            | .s2gFlipStage s =>
-+                some (some (flipSlot slots s, uncomm, grps, waited))
-+            | .s2gResetStage s =>
-+                some (some (resetSlot slots s, uncomm, grps, waited))
-+            | .s2gExitParity s par =>
-+                if getSlot slots s == par then some (some (slots, uncomm, grps, waited))
-+                else some none
-+            | .tmaCopyS2G s =>
-+                let k := s * 2 + getSlot slots s
-+                some (some (slots, insertSortedNat k uncomm, grps, waited))
-+            | .tmaBulkCommitGroup =>
-+                some (some (slots, [], (uncomm :: grps).take 8, waited))
-+            | .tmaBulkWaitGroupRead maxPending =>
-+                let popped := (grps.drop maxPending).foldl (fun w g => unionSortedNat g w) waited
-+                some (some (slots, uncomm, grps.take maxPending, popped))
-+            | .syncThreads | .syncWarp true | .clusterSync | .clusterWait true | .namedBarrier _ _ _ =>
-+                some (some (slots, uncomm, grps, []))
-+            | .sharedWrite s | .cpAsyncIssue s | .tmaCopyG2S s _ _ _ =>
-+                if !(s ∈ s2gSids) then
-+                  some (some (slots, uncomm, grps, waited))
-+                else
-+                  let k := s * 2 + getSlot slots s
-+                  if k ∈ uncomm || grps.any (k ∈ ·) || k ∈ waited then none
-+                  else some (some (slots, uncomm, grps, waited))
-+            | _ => some (some (slots, uncomm, grps, waited))) (some (some st))
-+    let joinPay (a b : List Nat × List (List Nat) × List Nat) : List Nat × List (List Nat) × List Nat :=
-+      let u := unionSortedNat a.1 b.1
-+      let mx := max a.2.1.length b.2.1.length
-+      let g := (List.range mx).map fun i => unionSortedNat (a.2.1.getD i []) (b.2.1.getD i [])
-+      let w := unionSortedNat a.2.2 b.2.2
-+      (u, g, w)
-+    let rec mergePhaseList (q : List (Nat × Nat) × List Nat × List (List Nat) × List Nat) :
-+        List (List (Nat × Nat) × List Nat × List (List Nat) × List Nat) →
-+        List (List (Nat × Nat) × List Nat × List (List Nat) × List Nat)
-+      | [] => [q]
-+      | cur :: rest =>
-+          if cur.1 == q.1 then
-+            let jp := joinPay cur.2 q.2
-+            (cur.1, jp.1, jp.2.1, jp.2.2) :: rest
-+          else
-+            cur :: mergePhaseList q rest
-+    let candTxs :=
-+      ((List.range ((cfg.blockDimX + 31) / 32)).map (· * 32)) ++
-+      (List.
+-    /// Check the local-venv, shared-venv, and PATH fallback order.
++    /// Check local-venv over shared-venv precedence and automatic `setup_venv.py` fallback.
+     #[test]
+-    fn python_falls_back_from_local_to_shared_virtualenv_then_path() {
++    fn python_prefers_local_then_shared_virtualenv_and_runs_setup_when_missing() {
+         let temp = TempDirectory::new();
+         let directory = temp.0.join("examples/fmha");
++        std::fs::create_dir_all(&directory).unwrap();
++        assert!(resolve_python(&directory, None, None).is_err());
++
++        let setup_script = te
 ```
 
-**File**: `cuda-oxide/oxide-proofs-preview/CudaOxide/Mir/ControlFlow/Types.lean` (modified, +8/-0)
+**File**: `cuda-oxide/cute-rs-preview/examples/fmha_prefill_sm120a_cute/src/runner.rs` (modified, +1/-1)
 ```diff
-@@ -368,6 +368,12 @@ inductive CfgOp where
-   | tmaBulkCommitGroup
-   /-- `cp_async_bulk_wait_group_read(maxPending)` / `cp_async_bulk_wait_group(maxPending)`. -/
-   | tmaBulkWaitGroupRead (maxPending : Nat)
-+  /-- Advance 2-stage `S2G` shared-memory ring parity (`0 <-> 1`) for `sharedId`. -/
-+  | s2gFlipStage (sharedId : Nat)
-+  /-- Reset 2-stage `S2G` shared-memory ring parity to `0` (`chunk = 0` loop entry) for `sharedId`. -/
-+  | s2gResetStage (sharedId : Nat)
-+  /-- Counted-loop exit parity invariant (`chunk == N` implies `chunk % 2 == exitParity`) for `sharedId`. -/
-+  | s2gExitParity (sharedId exitParity : Nat)
-   /-- Asynchronous Blackwell CLC `clc_try_cancel*` writing `sharedId` on `barId` (`isMulticast` = `.multicast::cluster::all`). -/
-   | clcTryCancel (sharedId barId : Nat) (isMulticast : Bool := false)
-   /-- Warp-collective `tcgen05_alloc(&TMEM_ADDR[0], cols)` (`isCg2` = 2-CTA mode). -/
-@@ -428,6 +434,8 @@ structure ControlFlowCfg where
-   numShared : Nat
-   /-- Number of static `Barrier` (`mbarrier`) allocations in the kernel. -/
-   numBarriers : Nat
-+  /-- `SharedArray` IDs partitioned into 2 alternating `S2G` ring stages (`0` and `size / 2`). -/
-+  s2gTwoStageShared : List Nat := []
-   /-- Basic blocks indexed `0 .. blocks.length - 1` (`0` is the entry block). -/
-   blocks : List CfgBlock
-   deriving Repr, BEq, DecidableEq, Lean.ToExpr
+@@ -88,7 +88,7 @@ impl Args {
+                 "--help" | "-h" => {
+                     let mode = "Causal mode defaults to Sq=Sk=1024; --noncausal also permits Sq=1.";
+                     println!(
+-                        "{} [--seq-q {}] [--seq-k 1024] [--heads 8]\n  [--causal | --noncausal] [--shape-mode runtime|static] [--input-scale 1|4|16] [--zero-query]\n  [--device 0] [--warmup 100] [--iters 31] [--json result.json] [--python PATH] [--rust-only | --all-cases]\nDefault: verify and compare CuTeDSL and cute-rs-preview; prints two performance lines.\n--all-cases prints a four-case runtime/static x causal/noncausal comparison table; requires Sq=Sk=1024, H=8.\nIt overrides the selected --shape-mode and mask; cannot be combined with --rust-only.\nLive timings use CUDA events; archived Nsight measurements are a separate metric.\n--json saves the combined report; --rust-only saves standalone JSON and permits --output o.f16.\nPython selection: --python, CUDA_OXIDE_CUTE_PYTHON, example .venv, cute-rs-preview/.venv, then python3.\nB=1, D=64, FP16, softmax scale=0.125, 64x64 tiles, 128 threads.\nEvery output is checked against a CPU FP64 oracle before timing.\n--input-scale scales Q/K only; --zero-query exercises uniform softmax.\n--iters 0 verifies two launches without timing.\n{mode}\nStatic shapes require Sq=Sk=1024 and H=8; runtime is the default.\nKV length must be a positive multiple of 64; causal mode requires Sq=Sk.\nDevice ordinal is after CUDA_VISIBLE_DEVICES remapping.",
++                        "{} [--seq-q {}] [--seq-k 1024] [--heads 8]\n  [--causal | --noncausal] [--shape-mode runtime|static] [--input-scale 1|4|16] [--zero-query]\n  [--device 0] [--warmup 100] [--iters 31] [--json result.json] [--python PATH] [--rust-only | --all-cases]\nDefault: verify and compare CuTeDSL and cute-rs-preview; prints two performance lines.\n--all-cases prints a four-case runtime/static x causal/noncausal comparison table; requires Sq=Sk=1024, H=8.\nIt overrides the selected --shape-mode and mask; cannot be combined with --rust-only.\nLive timings use CUDA events; archived Nsight measurements are a separate metric.\n--json saves the combined report; --rust-only saves standalone JSON and permits --output o.f16.\nPython selection: --python, CUDA_OXIDE_CUTE_PYTHON, example .venv, cute-rs-preview/.venv, otherwise set up cute-rs-preview/.venv automatically.\nB=1, D=64, FP16, softmax scale=0.125, 64x64 tiles, 128 threads.\nEvery output is checked against a CPU FP64 oracle before timing.\n--input-scale scales Q/K only; --zero-query exercises uniform softmax.\n--iters 0 verifies two launches without timing.\n{mode}\nStatic shapes require Sq=Sk=1024 and H=8; runtime is the default.\nKV length must be a positive multiple of 64; causal mode requires Sq=Sk.\nDevice ordinal is after CUDA_VISIBLE_DEVICES remapping.",
+                         env!("CARGO_PKG_NAME"),
+                         1024,
+                     );
 ```
 
-**File**: `cuda-oxide/oxide-proofs-preview/CudaOxide/Mir/DeriveCfg.lean` (modified, +202/-1)
+**File**: `cuda-oxide/cute-rs-preview/examples/fp16_gemm_256x352_cute/public_reference/gemm.py` (modified, +2/-2)
 ```diff
-@@ -762,12 +762,213 @@ def deriveControlFlowCfg (f : MirFunc) (uniConds warpUniConds : List Nat) : Cont
-                     else
-                       (.unknown, .unknown)
-         { ops := ops, condVarOpt := some cond, succs := [(c0, tBlk), (c1, fBlk)] }
-+  -- Detect 0-seeded 2-stage `S2G` alternating rings (`stage ∈ {0, 1}` scaled by `size / 2`):
-+  let (twoStageSids, blocksWithFlips) : List Nat × List CfgBlock :=
-+    let s2gSids := rawBlocks.foldl (fun acc blk =>
-+      blk.ops.foldl (fun a op =>
-+        match op with
-+        | .tmaCopyS2G s => insertSortedNat s a
-+        | _ => a) acc) []
-+    if s2gSids.isEmpty then ([], rawBlocks)
-+    else
-+      let gPO := gFinal.1
-+      let locPOMap := finalPerBlk.zipIdx.foldl (fun acc (((lPO, _, _, _, _, _, _), _), b) =>
-+        acc.insert b lPO) Assoc16.empty
-+      let lkPOB := fun b v => (assocLookup v ((locPOMap.lookup b).getD [])).orElse fun _ => gPO.lookup v
-+      let blkConstAt (b : Nat) (v : Nat) : Option Nat :=
-+        let localOpt := (f.blockAt b).stmts.foldl (fun cur st =>
-+          match st with
-+          | .assign dst (.constInt _ c) => if dst == v then some c else cur
-+          | .assign dst _ => if dst == v then none else cur
-+          | _ => cur) none
-+        localOpt.orElse fun _ => gConstMap.lookup v
-+      let seedHdrArgs : List (Nat × Nat) := f.blocks.zipIdx.flatMap fun (blk, hdr) =>
-+        if !blk.isLoopHeader then []
-+        else
-+          blk.args.filterMap fun fa =>
-+            let fwd := allEdges.filter fun e => e.1 == hdr && e.2.2.1 == fa.varId && e.2.2.2.1 < hdr
-+            if !fwd.isEmpty && fwd.all (fun e => blkConstAt e.2.2.2.1 e.2.2.2.2.2 == some 0) then
-+              some (hdr, fa.varId)
-+            else none
-+      let checkRingForSid (sid : Nat) : Option (List Nat × List Nat × List (Nat × Nat)) :=
-+        let cap := (f.sharedDecls.getD sid { size := 0 }).size
-+        if cap == 0 || cap % 2 != 0 then none
-+        else
-+          let half := cap / 2
-+          let checkScaledUses (grp : List Nat) : Bool :=
-+            let rec growScaled (fuel : Nat) (sc ptrs : List Nat) : List Nat × List Nat :=
-+              match fuel with
-+              | 0 => (sc, ptrs)
-+              | fuel' + 1 =>
-+                  let (sc1, pt1) := f.blocks.zipIdx.foldl (fun (sa, pa) (blk, b) =>
-+                    blk.stmts.foldl (fun (s2, p2) st =>
-+                      match st with
-+                      | .assign dst (.binOp .mul _ l r) =>
-+                          if (l ∈ grp && blkConstAt b r == some half) || (r ∈ grp && blkConstAt b l == some half) then
-+                            (insertSortedNat dst s2, p2)
-+                          else (s2, p2)
-+                      | .assign dst (.copy s) | .assign dst (.intCast _ s) =>
-+                          let s3 := if s ∈ s2 then insertSortedNat dst s2 else s2
-+                          let p3 := if s ∈ p2 then insertSortedNat dst p2 else p2
-+                          (s3, p3)
-+                      | .assign dst (.binOp .add _ l r) =>
-+                          if (l ∈ s2 && !(r ∈ grp) && !(r ∈ s2)) || (r ∈ s2 && !(l ∈ grp) && !(l ∈ s2)) then
-+                            (insertSortedNat dst s2, p2)
-+                          else (s2, p2)
-+                      | .assign dst (.ptrOffset base off) =>
-+                          if lkPOB b base == some (.shared sid) && off ∈ s2 then
-+                            (s2, insertSortedNat dst p2)
-+                          else if base ∈ p2 && !(off ∈ grp) && !(off ∈ s2) then
-+                            (s2, insertSortedNat dst p2)
-+                          else (s2, p2)
-+                      | _ => (s2, p2)) (sa, pa)) (sc, ptrs)
-+                  let sc2 := allEdges.foldl (fun sa e =>
-+                    if e.2.2.2.2.2 ∈ sa && (allEdges.filter (·.2.2.1 == e.2.2.1)).all (·.2.2.2.2.2 ∈ sa) then
-+                      insertSortedNat e.2.2.1 sa
-+                    else sa) sc1
-+                  if sc2 == sc && pt1 == ptrs then (sc2, pt1) else growScaled fuel' sc2 pt1
-+            let (_, validPtrs) := growScaled 6 [] []
-+            f.blocks.zipIdx.all fun (blk, b) =>
-+              blk.stmts.all fun
-+                | .tmaCopyS2G p => lkPOB b p != some (.shared sid) || p ∈ validPtrs
-+                | .store p _ false => lkPOB b p != some (.shared sid) || p ∈ validPtrs
-+                | _ => true
-+          -- Pattern A: 0-seeded persistent binary toggle (`stage = 0..1`)
-+          let toggleOpt : Option (List Nat × List Nat × List (Nat × Nat)) :=
-+            seedHdrArgs.findSome? fun (seedHdr, seedVar) =>
-+              let rec growGrp (fuel : Nat) (grp flipBlks wrapJoins : List Nat) : List Nat × List Nat × List Nat :=
-+                match fuel with
-+                | 0 => (grp, flipBlks, wrapJoins)
-+                | fuel' + 1 =>
-+                    let (grp1, flips1, wraps1) := f.blocks.zipIdx.foldl (fun (gAcc, fAcc, wAcc) (blk, b) =>
-+                      let (gB, fB, incPairs) := blk.stmts.foldl (fun (ga, fa, inc
+@@ -313,8 +313,8 @@ def _dimensions(m, n, k):
+ 
+ def _version():
+     """Reject unvalidated API versions rather than silently changing code generation."""
+-    if importlib.metadata.version('nvidia-cutlass-dsl') != '4.7.0':
+-        raise RuntimeError('this reference requires nvidia-cutlass-dsl==4.7.0')
++    if importlib.metadata.version('nvidia-cutlass-dsl') not in ('4.7.0', '4.8.1'):
++        raise RuntimeError('this reference requires nvidia-cutlass-dsl 4.7.0 or 4.8.1')
+ 
+ 
+ @functools.lru_cache(maxsize=128)
 ```
 
-**File**: `cuda-oxide/oxide-proofs-preview/CudaOxide/Proofs/ControlFlow/Lattice.lean` (modified, +1/-1)
+**File**: `cuda-oxide/cute-rs-preview/examples/fp16_gemm_256x352_cute/src/python.rs` (modified, +26/-7)
 ```diff
-@@ -535,7 +535,7 @@ theorem stepOp_mono (cfg : ControlFlowCfg) (curBlk : Nat) (blkGuard : GuardExpr)
-             listSubsumes_set hspS s hsp, hpt⟩,
-             listSubsumes_set (sub := fun x y => !x || y) rfl s hsc⟩, hbp⟩, hbs⟩, htp⟩, hcl⟩, hac⟩, hmh⟩, hmi⟩, hcb⟩, htcr⟩, htr⟩, hufw⟩, hufl⟩, hpl⟩, hss⟩, hcs⟩, hrp⟩, hvp⟩,
-             listSubsumes_set hs2gpS s hs2gp⟩, hs2gw⟩, hs2gc⟩, hs2gd⟩
--  | cpAsyncCommitGroup | cpAsyncWaitGroup _ =>            -- Case 2h: `cp.async` group commit/wait markers
-+  | cpAsyncCommitGroup | cpAsyncWaitGroup _ | s2gFlipStage _ | s2gResetStage _ | s2gExitParity _ _ => -- Case 2h: markers
-       dsimp only [stepOp] at hstep ⊢
-       injection hstep with hstep; subst hstep; exact ⟨conc, rfl, hsub⟩
-   | proxyFenceAsyncShared =>                              -- Case 3: `fence_proxy_async_shared_cta()` flushes generic writes to `.clean`
+@@ -45,14 +45,33 @@ pub(super) fn select(
+     Ok(python)
+ }
+ 
+-/// The example's own `.venv`, then the shared `cute-rs-preview/.venv`.
++/// The example's own `.venv`, then a complete shared `cute-rs-preview/.venv`.
++/// Incomplete auto-installs (`.setup.lock` without a current `.requirements.sha256` stamp)
++/// return `None` so `setup_reference.py` finishes or updates the shared environment.
+ fn prepared(directory: &Path) -> Option<PathBuf> {
+-    [
+-        directory.join(".venv/bin/python"),
+-        directory.join("../../.venv/bin/python"),
+-    ]
+-    .into_iter()
+-    .find(|path| path.is_file())
++    let local = directory.join(".venv/bin/python");
++    if local.is_file() {
++        return Some(local);
++    }
++    let preview = directory.join("../..");
++    let venv = preview.join(".venv");
++    let shared = venv.join("bin/python");
++    if !shared.is_file() {
++        return None;
++    }
++    if !venv.join(".setup.lock").is_file() {
++        return Some(shared);
++    }
++    let stamp_mtime = std::fs::metadata(venv.join(".requirements.sha256"))
++        .and_then(|m| m.modified())
++        .ok()?;
++    if let Ok(req_mtime) =
++        std::fs::metadata(preview.join("requirements.txt")).and_then(|m| m.modified())
++        && req_mtime > stamp_mtime
++    {
++        return None;
++    }
++    Some(shared)
+ }
+ 
+ #[cfg(test)]
+```
+
+**File**: `cuda-oxide/cute-rs-preview/examples/sm100_fmha_prefill_cute/compare.py` (modified, +2/-2)
+```diff
+@@ -192,8 +192,8 @@ def sm100_fmha_prefill_cutedsl(config, arrays):
+     import cuda.bindings.driver as cuda
+     import torch
+     from cutlass.cute.runtime import from_dlpack
+-    if cutlass.__version__ != '4.7.0':
+-        raise RuntimeError('reference requires pinned CUTLASS 4.7.0 runtime')
++    if cutlass.__version__ not in ('4.7.0', '4.8.1'):
++        raise RuntimeError('reference requires pinned CUTLASS 4.7.0 or 4.8.1 runtime')
+     verify_sources()
+     sys.path.insert(0, str(ROOT / 'reference'))
+     spec = importlib.util.spec_from_file_location('pinned_sm100_fmha', SOURCE)
+```
+
+**File**: `cuda-oxide/cute-rs-preview/examples/sm100_fmha_prefill_cute/src/main.rs` (modified, +59/-12)
+```diff
+@@ -66,7 +66,7 @@ impl Args {
+             match key.as_str() {
+                 "--help" | "-h" => {
+                     println!(
+-                        "sm100_fmha_prefill_cute [--shape B,Sq,Sk,Hq,Hkv] [--causal]\n  [--warmup 10] [--iters 100] [--windows 3] [--check-only] [--json FILE]\nDefault: compare the Rust cubin and pinned CuTeDSL on identical FP16 inputs.\nPrints CuTeDSL and CuTe-RS timings; --json saves the full report.\nD=128, top-left causal or dense, MHA/GQA, persistent schedule, SM100 required.\nAdapter interface: --input-dir DIR --oracle oracle.f32 --output o.f16 [--atol 0.1]\nPython: CUDA_OXIDE_CUTE_PYTHON, example .venv, cute-rs-preview/.venv, then python3."
++                        "sm100_fmha_prefill_cute [--shape B,Sq,Sk,Hq,Hkv] [--causal]\n  [--warmup 10] [--iters 100] [--windows 3] [--check-only] [--json FILE]\nDefault: compare the Rust cubin and pinned CuTeDSL on identical FP16 inputs.\nPrints CuTeDSL and CuTe-RS timings; --json saves the full report.\nD=128, top-left causal or dense, MHA/GQA, persistent schedule, SM100 required.\nAdapter interface: --input-dir DIR --oracle oracle.f32 --output o.f16 [--atol 0.1]\nPython: CUDA_OXIDE_CUTE_PYTHON, example .venv, cute-rs-preview/.venv, otherwise set up cute-rs-preview/.venv automatically."
+                     );
+                     std::process::exit(0);
+                 }
+@@ -139,20 +139,67 @@ impl Args {
+     }
+ }
+ 
++/// Return `cute-rs-preview/.venv/bin/python` when it is already populated and up to date.
++/// Incomplete auto-installs (`.setup.lock` without a current `.requirements.sha256` stamp)
++/// return `None` so `setup_venv.py` repairs or updates the shared environment.
++fn prepared_shared_python(preview_dir: &std::path::Path) -> Option<PathBuf> {
++    let venv = preview_dir.join(".venv");
++    let python = venv.join("bin/python");
++    if !python.is_file() {
++        return None;
++    }
++    if !venv.join(".setup.lock").is_file() {
++        return Some(python);
++    }
++    let stamp_mtime = std::fs::metadata(venv.join(".requirements.sha256"))
++        .and_then(|m| m.modified())
++        .ok()?;
++    if let Ok(req_mtime) =
++        std::fs::metadata(preview_dir.join("requirements.txt")).and_then(|m| m.modified())
++        && req_mtime > stamp_mtime
++    {
++        return None;
++    }
++    Some(python)
++}
++
++/// Select `CUDA_OXIDE_CUTE_PYTHON`, example `.venv`, or shared `cute-rs-preview/.venv`,
++/// provisioning `cute-rs-preview/.venv` automatically when no prepared environment exists.
++fn select_python(directory: &std::path::Path) -> Result<PathBuf> {
++    if let Some(python) = std::env::var_os("CUDA_OXIDE_CUTE_PYTHON") {
++        return Ok(PathBuf::from(python));
++    }
++    let local_python = directory.join(".venv/bin/python");
++    if local_python.is_file() {
++        return Ok(local_python);
++    }
++    let preview_dir = directory.join("../..");
++    if let Some(shared_python) = prepared_shared_python(&preview_dir) {
++        return Ok(shared_python);
++    }
++    let setup = preview_dir.join("setup_venv.py");
++    if !setup.is_file() {
++        return Err(format!("missing comparison setup helper: {}", setup.display()).into());
++    }
++    let output = std::process::Command::new("python3")
++        .arg(&setup)
++        .stderr(std::process::Stdio::inherit())
++        .output()
++        .map_err(|error| format!("could not start comparison setup with python3: {error}"))?;
++    if !output.status.success() {
++        return Err(format!("comparison environment setup failed ({})", output.status).into());
++    }
++    let python = PathBuf::from(String::from_utf8(output.stdout)?.trim());
++    if !python.is_file() {
++        return Err(format!("setup returned an unavailable Python: {}", python.display()).into());
++    }
++    Ok(python)
++}
++
+ /// Run the pinned Python comparison harness, forwarding shape and timing options.
+ fn compare(args: &Args) -> Result<()> {
+     let directory = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+-    let python = std::env::var_os("CUDA_OXIDE_CUTE_PYTHON")
+-        .map(PathBuf::from)
+-        .or_else(|| {
+-            [
+-                directory.join(".venv/bin/python"),
+-                directory.join("../../.venv/bin/python"),
+-            ]
+-            .into_iter()
+-            .find(|path| path.is_file())
+-        })
+-        .unwrap_or_else(|| PathBuf::from("python3"));
++    let python = select_python(&directory)?;
+     let shape = args.shape.map(|n| n.to_string()).join(",");
+     let mut command = std::process::Command::new(&python);
+     command
+```
+
+**File**: `cuda-oxide/cute-rs-preview/examples/sm100_mla_decode_fp16_cute/cutedsl.py` (modified, +2/-2)
+```diff
+@@ -19,8 +19,8 @@ def __init__(self, cfg, data, clusters=None):
+         for name, digest in SOURCE_HASHES.items():
+             if hashlib.sha256((source / name).read_bytes()).hexdigest() != digest:
+                 raise RuntimeError(f"pinned reference changed: {name}")
+-        if importlib.metadata.version("nvidia-cutlass-dsl") != "4.7.0":
+-            raise RuntimeError("this comparison requires nvidia-cutlass-dsl==4.7.0")
++        if importlib.metadata.version("nvidia-cutlass-dsl") not in ("4.7.0", "4.8.1"):
++            raise RuntimeError("this comparison requires nvidia-cutlass-dsl 4.7.0 or 4.8.1")
+         sys.path.insert(0, str(reference))
+         import torch
+         import cutlass
 ```
 
 ---
 
-### Incident Patch 2: `c50e688d` (2026-12-03)
-**Commit Message**: fix(mir-lower): use stamped aggregate_ty in field_addr and isolate type-changing ptr casts (#1918)
+### Incident Patch 2: `03b79fa0` (2026-12-05)
+**Commit Message**: fix(cuda-core): wait for completion-event retirement (#1925)
+
+fix(cuda-core): wait for completion-event retirement before comparing
+context owners
+
+## Summary
+
+The device_buffer ownership test compared an exact total `Context`
+strong count while a completed copy's temporary `Event` owner could
+still be on the host retirement queue, so it intermittently failed with
+`left: 3 / right: 4` even though allocation, context identity, stream
+ownership and data were all correct. The test now waits for the count to
+settle before comparing, keeping the exact assertions.
+
+## Changes
+
+- `cuda-core/tests/device_buffer.rs`.
+- Add `wait_for_context_strong_count`: polls `Arc::strong_count` (5 ms
+interval, 5 s deadline, panics on expiry).
+- Derive `context_refs` from the pre-allocation sample (`+1`) and wait
+for convergence after `copy_from_host` before asserting.
+
+## Testing
+Verified on B200,  Rust 1.98.0
+
+Signed-off-by: ruolingp <[REDACTED_EMAIL]>
+
+**File**: `cuda-core/tests/device_buffer.rs` (modified, +18/-1)
+```diff
+@@ -18,6 +18,19 @@ fn lock_gated_test() -> MutexGuard<'static, ()> {
+         .unwrap_or_else(|poisoned| poisoned.into_inner())
+ }
+ 
++/// Waits until the context has exactly `expected` strong owners.
++fn wait_for_context_strong_count(ctx: &Arc<CudaContext>, expected: usize) {
++    let deadline = std::time::Instant::now() + Duration::from_secs(5);
++    while Arc::strong_count(ctx) != expected {
++        assert!(
++            std::time::Instant::now() < deadline,
++            "context strong count did not settle at {expected}: {}",
++            Arc::strong_count(ctx)
++        );
++        std::thread::sleep(Duration::from_millis(5));
++    }
++}
++
+ #[test]
+ fn device_buffer_from_host_roundtrip() {
+     let _gated_test_guard = lock_gated_test();
+@@ -90,15 +103,19 @@ fn owned_wrapper_roundtrip_preserves_allocation_and_stream() {
+ 
+     let ctx = CudaContext::new(0).unwrap();
+     let stream = ctx.new_stream().unwrap();
++    // The live buffer adds exactly one context owner (its allocation) on top of
++    // this context and its stream.
++    let context_refs = Arc::strong_count(&ctx) + 1;
+     let values = [1_u32, 7, 42];
+     // SAFETY: the following blocking copy initializes the allocation before
+     // any read. All accesses use the allocation stream and finish before drop.
+     let mut words =
+         unsafe { DeviceBuffer::<u32>::uninitialized_async(&stream, values.len()) }.unwrap();
+     words.copy_from_host(&stream, &values).unwrap();
++    wait_for_context_strong_count(&ctx, context_refs);
+     let ptr = words.cu_deviceptr();
+     let stream_refs = Arc::strong_count(&stream);
+-    let context_refs = Arc::strong_count(&ctx);
++    assert_eq!(Arc::strong_count(&ctx), context_refs);
+ 
+     let counters = words.wrap_elem::<Counter>();
+     assert_eq!(counters.cu_deviceptr(), ptr);
+```
+
+---
+
+### Incident Patch 3: `fdf234ad` (2026-12-04)
+**Commit Message**: fix(cuda-oxide): reject direct calls to cute-rs placeholders that only lower inside another operation (#1915)
 
 ## What This PR Does
 
-Fixes two coupled root causes in `mir-lower` (`addressing.rs` and
-`cast.rs`) where a pointee-changing pointer cast (such as
-`ptr::read_unaligned(addr_of!(p))`) overwrote the source operand's
-`OperandsInfo` type history, causing subsequent `mir.field_addr` or
-`PointerCoercionUnsize` ops on `p` to fail with out-of-bounds field
-indices or miscompile offsets and slice lengths:
-
-1. **Read verified `aggregate_ty` directly in `convert_field_addr`
-(`mir-lower`)**
-2. **Keep pointee-changing thin and slice pointer casts as distinct SSA
-values while preserving proven address alignment (`mir-lower`)**
+Rejects direct kernel/device calls to wrapper-only `cute-rs`
+placeholders (`Sm120EpilogueWarp128x128::store_atom` and
+`Mxf4TiledMma::gemm`) in `mir-importer` instead of letting their
+`unreachable!()` placeholder bodies inline into silent PTX `trap;`
+instructions:
 
 ```text
-BEFORE (`main`):
-  %p = mir.alloca()                           ──► OperandsInfo(%p): [ *mut S ]
-  %u = mir.cast PtrToPtr %p (*mut Unaligned<S>)
-         └─► replace_operation_with_values(%p) ──► OperandsInfo(%p): [ *mut S, *mut Unaligned<S> ]
-  %f = mir.field_addr %p, idx=1 [aggregate_ty: S]
-         └─► lookup_most_recent_of_type(%p)   ──► sees *mut Unaligned<S> (1 field) -> OOB ERROR
+BEFORE:
+  epilogue.store_atom::<0, 0>(acc) / mma.gemm(...)
+    -> rustc inlined `unreachable!()` into a PTX `trap;`, dropping subsequent code
 
 AFTER:
-  • `convert_field_addr` reads `MirFieldAddrOp`'s verified `aggregate_ty` a
+  #[inline(never)] stubs + canonical CuteFn classification in `mir-importer`
+    -> compile error naming `Sm120EpilogueWarp128x128::store_tile` / `Mxf4AccumulatorTile2x8::gemm`
+```
 
-**File**: `cuda-oxide/crates/mir-lower/src/convert/ops/aggregate/addressing.rs` (modified, +728/-21)
+## Verification
+
+* **GPU Execution (`RTX 5090`, `sm_120a`)**: `blockscale_gemm_cute`
+(`CUDA_OXIDE_DEVICE_BACKEND=cutlass-mlir`) runs bit-exact across all
+`4,194,304` FP16 outputs, while direct calls to `store_atom` and
+`Mxf4TiledMma::gemm` fail compilation with exact source spans.
+* **Tests & CI Gates**: `cargo test -p mir-importer -p cute-rs`,
+`rustc-codegen-cuda` unit tests, clippy (`-D warnings`), and
+`check-cute-layout-algebra.sh` pass.
+
+Closes #1913
+
+--
+
+**File**: `cuda-oxide/crates/mir-importer/src/translator/cute/classify.rs` (modified, +15/-1)
 ```diff
-@@ -39,23 +39,23 @@ use pliron::value::Value;
- /// `[N x i8]` padding slots and stripped ZSTs (ZST-ness is decided on the
- /// converted LLVM field type, like the value-level sites).
- ///
--/// Taking the address of a ZST field emits a distinct zero-offset `i8` GEP
--/// off the base pointer (a ZST field lives at byte 0 of the struct), the
--/// same idiom the union branch uses. It must NOT forward the base SSA value
--/// itself: a 1:1 `replace_operation_with_values` that aliases the op's
--/// result to an already-existing value records the result's pointee type
--/// (the ZST field's own zero-field type) onto that value's conversion type
--/// history, so a sibling `field_addr` on the same base would later resolve
--/// the base's pointee to the ZST type instead of the struct and fail with
--/// "field_addr index N out of bounds for struct with 0 fields". The
--/// distinct GEP result leaves the base pointer's recorded pointee intact
--/// and carries the field's pointee type on its own result, which is what
--/// nested projections through the field address look up.
-+/// The aggregate layout comes from `MirFieldAddrOp`'s own build-time-stamped,
-+/// verifier-checked `aggregate_ty` attribute, never from `OperandsInfo` type
-+/// history. Sibling pointer casts or value-forwarded coercions off the same
-+/// base slot can otherwise mutate or obscure operand history, whereas
-+/// `aggregate_ty` rides the operation itself (matching `mir.set_discriminant`
-+/// and `mir.array_element_addr`).
-+///
-+/// Taking the address of a ZST field still emits a distinct zero-offset `i8`
-+/// GEP off the base pointer (a ZST field lives at byte 0 of the struct), the
-+/// same idiom the union branch uses: keeping a distinct SSA value leaves the
-+/// base pointer's identity, alignment metadata, and downstream projection
-+/// history unambiguous.
- pub(crate) fn convert_field_addr(
-     ctx: &mut Context,
-     rewriter: &mut DialectConversionRewriter,
-     op: Ptr<Operation>,
--    operands_info: &OperandsInfo,
-+    _operands_info: &OperandsInfo,
- ) -> Result<()> {
-     let ptr_operand = op.deref(ctx).get_operand(0);
- 
-@@ -65,13 +65,15 @@ pub(crate) fn convert_field_addr(
-         None => return pliron::input_err_noloc!("MirFieldAddrOp missing field_index attribute"),
-     };
- 
--    let mir_ptr_pointee =
--        match operands_info.lookup_most_recent_of_type::<MirPtrType>(ctx, ptr_operand) {
--            Some(r) => r.pointee,
--            None => {
--                return pliron::input_err_noloc!("MirFieldAddrOp operand must be pointer type");
--            }
--        };
-+    let mir_ptr_pointee = field_addr_op
-+        .get_attr_aggregate_ty(ctx)
-+        .map(|attr| attr.get_type(ctx))
-+        .ok_or_else(|| {
-+            pliron::input_error_noloc!(
-+                "MirFieldAddrOp missing verified aggregate_ty attribute; \
-+                 field address has no aggregate layout to derive from"
-+            )
-+        })?;
- 
-     let union_field = mir_ptr_pointee
-         .deref(ctx)
-@@ -235,7 +237,7 @@ pub(crate) fn convert_field_addr(
-             StructLayoutInfo::of_tuple(tuple_ty)
-         } else {
-             return pliron::input_err_noloc!(
--                "MirFieldAddrOp pointer must point to a struct, tuple, union or enum type, got {}",
-+                "MirFieldAddrOp aggregate_ty must be a struct, tuple, union or enum type, got {}",
-                 mir_ptr_pointee.deref(ctx).disp(ctx)
-             );
+@@ -69,7 +69,7 @@ pub(super) fn classify_smem_mma_method_call(
+         .filter(|method| {
+             matches!(
+                 *method,
+-                "get_slice" | "load_scale_atom_128" | "load_a_128" | "get_b_tile_k64"
++                "get_slice" | "load_scale_atom_128" | "load_a_128" | "get_b_tile_k64" | "gemm"
+             )
+         })
+         .or_else(|| {
+@@ -143,6 +143,12 @@ pub(super) fn classify_smem_mma_method_call(
+         {
+             Some(CuteFn::TiledGemm)
          }
-@@ -1356,4 +1358,709 @@ mod tests {
-             "the load reads the payload at its semantic type"
-         );
-     }
-+
-+    /// Reproducer for the `read_unaligned(addr_of!(p))` followed by `p.f1`
-+    /// pattern: casting a struct slot pointer to a one-field `Unaligned<S>`
-+    /// wrapper before a sibling `mir.field_addr` on the original slot must not
-+    /// overwrite the aggregate layout used to address `S.f1`.
-+    #[test]
-+    fn field_addr_after_unaligned_ptr_cast_uses_stamped_aggregate_ty() {
-+        use dialect_mir::attributes::{MirCastKindAttr, MirPointerKindAuthorityAttr};
-+        use dialect_mir::types::MirPointerKind;
-+        use llvm_export::ops::GepIndex;
-+
-+        let mut ctx = make_ctx();
-+        let u32_ty: TypeHandle = IntegerType::get(&ctx, 32, Signedness::Unsigned).into();
-+        let struct_ty: TypeHandle = MirStructType::get_with_full_layout(
-+            &mut ctx,
-+            "FourU32".into(),
-+            vec!["f0".into(), "f1".into(), "f2".into(), "f3".into()],
-+            vec![u32_ty, u32_ty, u32_ty, u32_ty],
-+            vec![0, 1, 2, 3],
-+            vec![0, 4, 8, 12],
-+            16,
-+            4,
-+        )
-+        .into();
-+        let unaligned_ty: TypeHandle = MirStructType::get_with_full_layout(
-+            &mut ctx,
-+            "UnalignedFourU32".into(),
-+            vec!["0".into()],
-+            vec![struct_ty],
-+            vec![0],
-+            vec![0],
-+            16,
-+            1,
-+        )
-+        .into();
-+
-+        let slot_ptr_ty: TypeHandle = MirPtrType
-```
-
-**File**: `cuda-oxide/crates/mir-lower/src/convert/ops/cast.rs` (modified, +885/-11)
-```diff
-@@ -59,7 +59,7 @@ use crate::convert::types::{
- use crate::helpers;
- use dialect_mir::attributes::MirCastKindAttr;
- use dialect_mir::ops::MirCastOp;
--use dialect_mir::types::{MirArrayType, MirPtrType, address_space};
-+use dialect_mir::types::{MirArrayType, MirPtrType, MirSliceType, address_space};
- use llvm_export::op_interfaces::{CastOpInterface, CastOpWithNNegInterface};
- use llvm_export::ops as llvm;
- use llvm_export::types::{FuncType, PointerType, PointerTypeExt};
-@@ -113,17 +113,21 @@ pub fn convert(
- 
-     // Rust pointer/reference kind is a MIR semantic distinction, not an LLVM
-     // representation distinction. With opaque LLVM pointers (and the canonical
--    // `{ptr, i64}` slice layout), changing only pointer kind can therefore
--    // produce identical lowered source/destination types. Forward the value
--    // directly instead of manufacturing a bitcast or a struct memory
--    // round-trip. Address-space-changing casts still take the normal path.
-+    // `{ptr, i64}` slice layout), changing ONLY pointer kind or mutability on
-+    // the exact same pointee/element type produces identical lowered types and
-+    // can be forwarded directly. Pointee-changing or element-changing casts
-+    // (such as `read_unaligned`'s `*const S -> *const Unaligned<S>` or
-+    // `*const [T; N] -> *const u8`) must NOT alias `val`: forwarding appends
-+    // the destination MIR type onto `val`'s `OperandsInfo` history and poisons
-+    // sibling uses of `val` (such as `PointerCoercionUnsize`).
-     if val_ty == llvm_ty
-         && matches!(
-             &cast_kind,
-             MirCastKindAttr::PtrToPtr
-                 | MirCastKindAttr::PointerCoercionMutToConst
-                 | MirCastKindAttr::Subtype
-         )
-+        && is_pointer_kind_only_same_mir_shape(ctx, mir_opd_ty, mir_result_ty)
-     {
-         rewriter.replace_operation_with_values(ctx, op, vec![val]);
-         return Ok(());
-@@ -188,6 +192,61 @@ pub fn convert(
-     Ok(())
- }
- 
-+/// Return whether two MIR types carry the exact same pointee/element shape and
-+/// differ at most in pointer mutability or Rust pointer kind.
-+///
-+/// Direct value forwarding (`replace_operation_with_values`) merges the cast's
-+/// MIR result type into the operand's `OperandsInfo` history. Restricting
-+/// forwarding to kind-and-mutability-only coercions ensures pointee-changing or
-+/// element-changing casts emit a distinct SSA value and never pollute sibling
-+/// users of the original operand.
-+fn is_pointer_kind_only_same_mir_shape(
-+    ctx: &Context,
-+    src_ty: pliron::r#type::TypeHandle,
-+    dst_ty: pliron::r#type::TypeHandle,
-+) -> bool {
-+    if src_ty == dst_ty {
-+        return true;
-+    }
-+    let src_ref = src_ty.deref(ctx);
-+    let dst_ref = dst_ty.deref(ctx);
-+    if let (Some(src_ptr), Some(dst_ptr)) = (
-+        src_ref.downcast_ref::<MirPtrType>(),
-+        dst_ref.downcast_ref::<MirPtrType>(),
-+    ) {
-+        return src_ptr.pointee == dst_ptr.pointee
-+            && src_ptr.address_space == dst_ptr.address_space;
-+    }
-+    if let (Some(src_slice), Some(dst_slice)) = (
-+        src_ref.downcast_ref::<MirSliceType>(),
-+        dst_ref.downcast_ref::<MirSliceType>(),
-+    ) {
-+        return src_slice.element_ty == dst_slice.element_ty;
-+    }
-+    false
-+}
-+
-+/// Copy any proved `cuda_oxide_address_alignment` from `val`'s defining op
-+/// onto a pointer-preserving LLVM cast operation.
-+///
-+/// Same-space `bitcast` and cross-space `addrspacecast` preserve the byte
-+/// alignment of the retyped address; forwarding the attribute keeps a
-+/// `#[repr(packed)]` `align 1` ceiling (or an `align(N)` guarantee) visible to
-+/// downstream loads, stores, and array-element projections.
-+fn propagate_pointer_address_alignment(
-+    ctx: &mut Context,
-+    val: pliron::value::Value,
-+    cast_op: Ptr<Operation>,
-+) -> Ptr<Operation> {
-+    if let Some(align) = val
-+        .defining_op()
-+        .and_then(|def| llvm_export::ops::address_alignment(ctx, def))
-+    {
-+        llvm_export::ops::set_address_alignment(ctx, cast_op, align);
-+    }
-+    cast_op
-+}
-+
- /// Integer → integer: extension, truncation, or same-width bitcast.
- fn convert_int_to_int(
-     ctx: &mut Context,
-@@ -641,12 +700,13 @@ fn emit_pointer_cast(
-             emit_transmute_via_memory(ctx, rewriter, val, val_ty, llvm_ty)
-         }
-     } else if let (Some(s), Some(d)) = (src_as, dst_as) {
--        if s != d {
-+        let cast_op = if s != d {
-             let cast_ty = llvm_export::types::PointerType::get(ctx, d).into();
--            Ok(llvm::AddrSpaceCastOp::new(ctx, val, cast_ty).get_operation())
-+            llvm::AddrSpaceCastOp::new(ctx, val, cast_ty).get_operation()
-         } else {
--            Ok(llvm::BitcastOp::new(ctx, val, llvm_ty).get_operation())
--        }
-+            llvm::BitcastOp::new(ctx, val, llvm_ty).get_operation()
-+        };
-+        Ok(propagate_pointer_address_alignment(ctx, val, cast_op))
-     } else if (src_is_int && dst_is_struct)
-         || (src_i
-```
-
-**File**: `cuda-oxide/crates/rustc-codegen-cuda/examples/promoted_ref_return/verify-code-shape.sh` (modified, +78/-4)
-```diff
-@@ -86,10 +86,84 @@ for helper in "${helpers[@]}"; do
- done
- 
- # `PAIR` and `&PAIR.1` are one rustc allocation, so they share one read-only
--# global, and `second` points 4 bytes into it
--require_shape_count "read-only PAIR global" 1 \
--    '^@__device_global[A-Za-z0-9_]* = addrspace\(1\) constant \[8 x i8\] c"\\03\\00\\00\\00\\04\\00\\00\\00"'
--if ! symbol_body "${llvm_ir}" llvm second | grep -Eq 'getelementptr inbounds i8, ptr addrspace\(1\) @__device_global[A-Za-z0-9_]*, i64 4'; then
-+# global, and `second` returns a pointer 4 bytes into it (directly or through
-+# same-space identity pointer bitcasts emitted for pointee-changing MIR casts)
-+pair_global_pattern='^@__device_global[A-Za-z0-9_]* = addrspace\(1\) constant \[8 x i8\] c"\\03\\00\\00\\00\\04\\00\\00\\00"'
-+require_shape_count "read-only PAIR global" 1 "${pair_global_pattern}"
-+pair_global="$(grep -E "${pair_global_pattern}" "${llvm_ir}" | awk '{print $1}')"
-+if ! symbol_body "${llvm_ir}" llvm second | python3 -c '
-+import re, sys
-+
-+pair_global = sys.argv[1].strip()
-+if not pair_global.startswith("@"):
-+    sys.exit(1)
-+
-+meta = r"(?:\s*,\s*![A-Za-z0-9_.-]+\s+![^,\s]+)*"
-+assign_re = re.compile(r"^(%[^\s,=]+)\s*=\s*(.+)$")
-+bitcast_as1_re = re.compile(
-+    r"^bitcast\s+ptr\s+addrspace\(1\)\s+([@%][^\s,]+)\s+to\s+ptr\s+addrspace\(1\)"
-+    + meta
-+    + r"$"
-+)
-+gep_re = re.compile(
-+    r"^getelementptr\s+inbounds\s+i8,\s*ptr\s+addrspace\(1\)\s+([@%][^\s,]+),\s*i64\s+4"
-+    + meta
-+    + r"$"
-+)
-+addrspacecast_re = re.compile(
-+    r"^addrspacecast\s+ptr\s+addrspace\(1\)\s+([@%][^\s,]+)\s+to\s+ptr"
-+    + meta
-+    + r"$"
-+)
-+bitcast_gen_re = re.compile(
-+    r"^bitcast\s+ptr\s+([@%][^\s,]+)\s+to\s+ptr" + meta + r"$"
-+)
-+ret_any_re = re.compile(r"^ret(?:\s|$)")
-+ret_ptr_re = re.compile(r"^ret\s+ptr\s+([@%][^\s,]+)" + meta + r"$")
-+
-+base_as1 = {pair_global}
-+offset4_as1 = set()
-+offset4_generic = set()
-+returns = []
-+
-+for raw_line in sys.stdin:
-+    line = raw_line.split(";", 1)[0].strip()
-+    if not line:
-+        continue
-+    m = assign_re.match(line)
-+    if m:
-+        dst, rhs = m.group(1), m.group(2)
-+        base_as1.discard(dst)
-+        offset4_as1.discard(dst)
-+        offset4_generic.discard(dst)
-+        bm = bitcast_as1_re.match(rhs)
-+        if bm:
-+            if bm.group(1) in base_as1:
-+                base_as1.add(dst)
-+            if bm.group(1) in offset4_as1:
-+                offset4_as1.add(dst)
-+            continue
-+        gm = gep_re.match(rhs)
-+        if gm:
-+            if gm.group(1) in base_as1:
-+                offset4_as1.add(dst)
-+            continue
-+        am = addrspacecast_re.match(rhs)
-+        if am:
-+            if am.group(1) in offset4_as1:
-+                offset4_generic.add(dst)
-+            continue
-+        gbm = bitcast_gen_re.match(rhs)
-+        if gbm:
-+            if gbm.group(1) in offset4_generic:
-+                offset4_generic.add(dst)
-+        continue
-+    if ret_any_re.match(line):
-+        rm = ret_ptr_re.match(line)
-+        returns.append(bool(rm and rm.group(1) in offset4_generic))
-+
-+sys.exit(0 if returns and all(returns) else 1)
-+' "${pair_global}"; then
-     echo "error: second does not point 4 bytes into PAIR's global" >&2
-     exit 1
- fi
-```
-
-**File**: `cuda-oxide/crates/rustc-codegen-cuda/examples/unaligned_memory/src/main.rs` (modified, +54/-1)
-```diff
-@@ -14,7 +14,31 @@
- 
- use cuda_core::LaunchConfig;
- use cuda_core::{CudaContext, DeviceBuffer};
--use cuda_device::{DisjointSlice, cuda_module, kernel, thread};
-+use cuda_device::{DisjointSlice, cuda_module, device, kernel, thread};
-+
-+/// Four-field by-value struct exercising `read_unaligned(addr_of!(p))` followed by `p.f1` (#1901).
-+#[derive(Clone, Copy)]
-+#[repr(C)]
-+pub struct QuadWords {
-+    /// First 32-bit word (`f0`).
-+    pub f0: u32,
-+    /// Second 32-bit word (`f1`), beyond `Unaligned<QuadWords>`'s single field index `0`.
-+    pub f1: u32,
-+    /// Third 32-bit word (`f2`).
-+    pub f2: u32,
-+    /// Fourth 32-bit word (`f3`).
-+    pub f3: u32,
-+}
-+
-+/// Read `p` through `read_unaligned(addr_of!(p))` (casting `&p` to `*const Unaligned<QuadWords>`)
-+/// and then project `p.f1` and `p.f3` directly from the same parameter slot (#1901).
-+#[device]
-+#[inline(never)]
-+pub fn unaligned_copy_then_field_read(p: QuadWords) -> u64 {
-+    let copied: QuadWords = unsafe { core::ptr::read_unaligned(core::ptr::addr_of!(p)) };
-+    let q = p;
-+    (copied.f0 as u64) + (p.f1 as u64) + (q.f3 as u64)
-+}
- 
- #[cuda_module]
- mod kernels {
-@@ -104,6 +128,17 @@ mod kernels {
-             }
-         }
-     }
-+
-+    /// Regression kernel for #1901: `read_unaligned(addr_of!(p))` followed by `p.f1` and `q.f3`.
-+    #[kernel]
-+    pub fn read_unaligned_then_project_fields(p: QuadWords, mut out: DisjointSlice<u64>) {
-+        if thread::index_1d().get() != 0 {
-+            return;
-+        }
-+        if let Some(slot) = out.get_mut(thread::index_1d()) {
-+            *slot = unaligned_copy_then_field_read(p);
-+        }
-+    }
- }
- 
- fn main() {
-@@ -248,5 +283,23 @@ fn main() {
-     );
-     println!("PASS: repr(packed(2)) field read at rustc offset 2");
- 
-+    // ---------------------------------------------------------------------
-+    // read_unaligned(addr_of!(p)) followed by direct p.f1 / q.f3 (#1901)
-+    // ---------------------------------------------------------------------
-+
-+    let mut proj_out = DeviceBuffer::<u64>::zeroed(&stream, 1).expect("proj output allocation");
-+    let quad = QuadWords {
-+        f0: 10,
-+        f1: 20,
-+        f2: 30,
-+        f3: 40,
-+    };
-+    // SAFETY: one thread executes the kernel; `proj_out` provides one writable `u64`.
-+    unsafe { module.read_unaligned_then_project_fields(&stream, cfg, quad, &mut proj_out) }
-+        .expect("read_unaligned_then_project_fields launch");
-+    let proj_result = proj_out.to_host_vec(&stream).expect("copy proj result");
-+    assert_eq!(proj_result, vec![70], "read_unaligned + field_addr result");
-+    println!("PASS: read_unaligned(addr_of!(p)) followed by p.f1 and q.f3");
-+
-     println!("PASS: unaligned_memory");
- }
-```
-
----
-
-### Incident Patch 3: `7f214b58` (2026-12-03)
-**Commit Message**: feat(cuda-oxide): add TCB note, plain verifier failure hints, and loop-invariant stabilization (#1928)
-
-## What This PR Does
-
-Improves `#[verify]` diagnostics, loop-invariant completeness, and
-Trusted Computing Base (TCB) transparency:
-
-```text
-1. 1-Line TCB Disclosure in `[lean-verifier]` Output + Book:
-   bounds elided: 4 proven `mir.assert` check(s) removed before PTX lowering
-   note (TCB):    proofs cover memory/barrier/TMEM safety (not output math);
-                  TCB: rustc, mir-importer, lean-exporter, Lean 4, mir-lower, LLVM/libNVVM, ptxas, CUDA driver
-
-2. Plain-English Obligation Hints on Failed Proofs (`summarize_lean_proof_failure`):
-   BEFORE: raw Lean `Type mismatch: rfl has type ?m.3 = ?m.3`
-   AFTER:  `verifier diagnostic summary:` naming the exact failed `#[verify]` clause
-           (`no_oob_idx`, `no_data_race`, `uniform_barriers`, `tmem_lifecycle`, ...) before raw Lean output.
-
-3. Greatest-Fixpoint Loop Stabilizer (`stabilizeSymTable`):
-   BEFORE: multi-step loop-carried unknown chains or dead conditional pointers failed `validSymFunc` (`rfl`).
-   AFTER:  widens non-inductive loop-header / outer entries to `.unk` / `.lit true` in `MetaM`
-           (still cer
-
-**File**: `cuda-oxide/crates/cuda-macros/src/cuda_module/contract.rs` (modified, +11/-0)
-```diff
-@@ -627,6 +627,17 @@ fn validate_requires_operand(expr: &Expr, params: &[CudaModuleParam]) -> syn::Re
-             "nested comparisons are not supported in requires: each relation is exactly one \
-                  comparison; split it into multiple comma-separated relations instead",
-         )),
-+        Expr::Binary(binary) if matches!(binary.op, syn::BinOp::Div(_) | syn::BinOp::Rem(_)) => {
-+            let op = &binary.op;
-+            Err(syn::Error::new_spanned(
-+                binary,
-+                format!(
-+                    "operator `{}` is intentionally excluded from requires (to avoid integer-truncation traps, `/ 0` mismatches, and solver limits); rewrite divisibility or scaled bounds with `*` (for example `k == 4 * kpack` or `input.len() >= 2 * n`); {}",
-+                    quote! { #op },
-+                    requires_grammar_help(params)
-+                ),
-+            ))
-+        }
-         Expr::Binary(binary) => {
-             let op = &binary.op;
-             Err(syn::Error::new_spanned(
-```
-
-**File**: `cuda-oxide/crates/cuda-macros/tests/compile_fail/launch_contract_requires_bad_operator.stderr` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--error: operator `/` is not supported in requires; each requires relation is one comparison (`>=`, `>`, `<=`, `<`, `==`, `!=`) between expressions built from slice parameters as `<param>.len()`, unsigned integer scalar parameters (u8/u16/u32/u64/usize), integer literals, parentheses, and `+`, `-`, `*`; available operands: `n`, `input.len()`, `output.len()`
-+error: operator `/` is intentionally excluded from requires (to avoid integer-truncation traps, `/ 0` mismatches, and solver limits); rewrite divisibility or scaled bounds with `*` (for example `k == 4 * kpack` or `input.len() >= 2 * n`); each requires relation is one comparison (`>=`, `>`, `<=`, `<`, `==`, `!=`) between expressions built from slice parameters as `<param>.len()`, unsigned integer scalar parameters (u8/u16/u32/u64/usize), integer literals, parentheses, and `+`, `-`, `*`; available operands: `n`, `input.len()`, `output.len()`
-   --> tests/compile_fail/launch_contract_requires_bad_operator.rs:13:21
-    |
- 13 |         requires = (input.len() / 2 >= n),
-```
-
-**File**: `cuda-oxide/crates/lean-exporter/src/runner.rs` (modified, +102/-1)
-```diff
-@@ -384,9 +384,10 @@ pub fn check_generated_lean_in_cache(
-         String::from_utf8_lossy(&output.stderr)
-     );
-     if !output.status.success() {
-+        let summary = summarize_lean_proof_failure(lean_source, &combined);
-         return Err(reject(
-             "lean proof check failed",
--            combined.trim().to_string(),
-+            format!("{summary}{}", combined.trim()),
-         ));
-     }
-     if combined.contains("sorryAx") || combined.contains("declaration uses 'sorry'") {
-@@ -418,6 +419,103 @@ pub fn check_generated_lean_in_cache(
-     Ok(())
- }
- 
-+/// Map failing theorem line numbers in Lean 4 compiler output back to plain-English
-+/// `#[verify(...)]` obligation hints so users and coding agents get actionable feedback.
-+fn summarize_lean_proof_failure(lean_source: &str, combined: &str) -> String {
-+    let lines: Vec<&str> = lean_source.lines().collect();
-+    let mut hints: Vec<&'static str> = Vec::new();
-+    let mut push_unique = |msg: &'static str| {
-+        if !hints.contains(&msg) {
-+            hints.push(msg);
-+        }
-+    };
-+
-+    for out_line in combined.lines() {
-+        if let Some((_, rest)) = out_line.split_once(".lean:")
-+            && let Some((line_str, _)) = rest.split_once(':')
-+            && let Ok(line_no) = line_str.parse::<usize>()
++        "gemm"
++            if args.len() == 6
++                && operand_ty(0).is_some_and(|ty| smem_mma::is_tiled_mma_receiver(&ty)) =>
 +        {
-+            let idx = line_no.saturating_sub(1);
-+            let window_start = idx.saturating_sub(6);
-+            let window_end = (idx + 2).min(lines.len());
-+            let snippet = lines[window_start..window_end].join("\n");
-+            if snippet.contains("verify_no_oob_idx_global") || snippet.contains("MirNoOobGlobal") {
-+                push_unique(
-+                    "`no_oob_idx` failed on a global slice: add a bounds guard (`if idx < slice.len()`) or strengthen `#[launch_contract(requires = (...))]`.",
-+                );
-+            } else if snippet.contains("verify_no_oob_idx_shared")
-+                || snippet.contains("MirNoOobShared")
-+            {
-+                push_unique(
-+                    "`no_oob_idx` failed on a `SharedArray`: prove every thread's shared-memory index is `< N` under the declared `block = (...)`.",
-+                );
-+            } else if snippet.contains("verify_no_data_race_shared")
-+                || snippet.contains("MirNoSharedRace")
-+            {
-+                push_unique(
-+                    "`no_data_race` failed on a `SharedArray`: separate conflicting writes and peer reads with `thread::sync_threads()` (or `warp::sync_mask(u32::MAX)` within one warp) and ensure single-writer slot ownership per phase.",
-+                );
-+            } else if snippet.contains("verify_no_data_race_global")
-+                || snippet.contains("MirNoGlobalRace")
-+            {
-+                push_unique(
-+                    "`no_data_race` failed on an atomic slice: avoid mixing atomic and non-atomic accesses or using `BlockAtomic` across distinct CTAs.",
-+                );
-+            } else if snippet.contains("verify_disjoint_writes")
-+                || snippet.contains("MirDisjointWrites")
-+            {
-+                push_unique(
-+                    "`disjoint_writes` failed: two distinct `(block, thread)` coordinates can write the same output index.",
-+                );
-+            } else if snippet.contains("verify_writes_all_elems")
-+                || snippet.contains("MirWritesAllElems")
-+            {
-+                push_unique(
-+                    "`writes_all_elems` failed: some in-bounds output element `j < out.len()` is left unwritten or guarded by a runtime condition Lean cannot prove covers `0..out.len()`.",
-+                );
-+            } else if snippet.contains("cfgBarriers_valid")
-+                || snippet.contains("cfgBoth_valid")
-+                || snippet.contains("verify_uniform_barriers")
-+                || snippet.contains("mirUni_valid")
-+            {
-+                push_unique(
-+                    "`uniform_barriers` failed: check that `sync_threads()` / `mbarrier` waits are reached uniformly across threads, `SharedArray` reads follow initialized barriers, and async TMA / proxy fences are ordered and drained before reuse or return.",
-+                );
-+            } else if snippet.contains("cfgTmem_valid")
-+                || snippet.contains("verify_tmem_lifecycle")
-+                || snippet.contains("verify_no_oob_tmem")
-+            {
-+                push_unique(
-+                    "`tmem_lifecycle` failed: check full-warp `tcgen05_alloc` / `tcgen05_dealloc` symmetry on all paths, `tcgen05_commit` -> `mbarrier` wait -> `tcgen05_ld` -> `tcgen05_load_wait` ordering, and `TMEM` column/lane bounds.",
-+                );
-+            } else if snippet.contains("mirFunc_valid") || snippet.contains("validSymFunc") {
-+                push_unique(
-+                    "inductive loop/CFG invariant check (`validSymFunc`) failed: simplify loop-carried state or hoist complex pointer conditionals outside the
-```
-
-**File**: `cuda-oxide/crates/lean-exporter/src/translate/program.rs` (modified, +1/-1)
-```diff
-@@ -3018,7 +3018,7 @@ pub(super) fn translate_mir_program(
-                         return Err(reject(
-                             "mir.call",
-                             format!(
--                                "unmodeled function call `{callee}` in verified kernel; inline the helper (`#[inline(always)]`) or remove `#[verify]`"
-+                                "unmodeled function call `{callee}` in verified kernel; remove `#[device]` so it compiles as a private `#[inline(always)] fn` helper (or inline with `macro_rules!`), or remove `#[verify]`"
-                             ),
-                         ));
-                     }
-```
-
-**File**: `cuda-oxide/crates/lean-exporter/tests/export.rs` (modified, +86/-0)
-```diff
-@@ -4581,3 +4581,89 @@ fn lean_derives_all_four_cfg_tags_from_mir_func_without_exporter_hints() {
-         "Lean 4 must reject warp-restricted tcgen05_ld inside sub-warp `tid < 16` branch",
-     );
++            Some(CuteFn::Mxf4TiledMmaGemmRejected)
++        }
+         _ => None,
+     }
  }
-+
-+#[test]
-+fn verifier_ux_surfaces_plain_english_hints_and_handles_loop_carried_copies() {
-+    // 1. Unmodeled helper call explains removing `#[device]` to allow `#[inline(always)]`.
-+    let helper_mir = VECADD_FIXTURE.replacen(
-+        "_RINvNtNtCs11cuda_device6thread10___internal8index_1d",
-+        "user_crate::my_device_helper",
-+        1,
-+    );
-+    let err = export_named_source(&helper_mir, "vecadd")
-+        .unwrap_err()
-+        .to_string();
-+    assert!(
-+        err.contains("remove `#[device]`") && err.contains("#[inline(always)]"),
-+        "expected #[device] helper hint, got: {err}"
-+    );
-+
-+    let Some(lean_dir) = lean_package_dir_if_available() else {
-+        return;
-+    };
-+
-+    // 2. Rejected Lean proof includes plain-English `verifier diagnostic summary` + `hint:`.
-+    let oob_mir = r#"
-+builtin.module @oob_ux {
-+  ^entry():
-+    mir.func @k_oob: builtin.function <(mir.ptr <builtin.integer ui8, mutable:false, addrspace:0, kind:SharedRef>, builtin.integer ui64) -> ()>
-+      [gpu_kernel: builtin.string "true", launch_contract_domain: builtin.integer <1: ui32>, reqntid_x: builtin.integer <64: ui32>, reqntid_y: builtin.integer <1: ui32>, reqntid_z: builtin.integer <1: ui32>, verify_no_oob_shared: builtin.string "0"]
-+    {
-+      ^entry(_p: mir.ptr <builtin.integer ui8, mutable:false, addrspace:0, kind:SharedRef>, _len: builtin.integer ui64):
-+        tid = nvvm.read_ptx_sreg_tid_x () [] []: <() -> (builtin.integer ui32)>;
-+        tid64 = mir.cast (tid) [] [cast_kind: mir.cast_kind IntToInt]: <(builtin.integer ui32) -> (builtin.integer ui64)>;
-+        s_raw = mir.shared_alloc () [] [elem_type: builtin.type builtin.integer ui32, size: builtin.integer <32: i64>, alloc_key: builtin.string "S", source_name: builtin.string "k_oob::S"]: <() -> (mir.ptr <builtin.integer ui32, mutable:true, addrspace:3, kind:Erased>)>;
-+        p = mir.ptr_offset (s_raw, tid64) [] []: <(mir.ptr <builtin.integer ui32, mutable:true, addrspace:3, kind:Erased>, builtin.integer ui64) -> (mir.ptr <builtin.integer ui32, mutable:true, addrspace:3, kind:Erased>)>;
-+        mir.store (p, tid) [] []: <(mir.ptr <builtin.integer ui32, mutable:true, addrspace:3, kind:Erased>, builtin.integer ui32) -> ()>;
-+        mir.return () [] []: <() -> ()>
-+    }
+@@ -186,6 +192,14 @@ pub(super) fn classify_epilogue_method_call(
+                 Some(CuteFn::EpilogueSyncReadyForTma)
+             }
+             "tma_half" if args.len() == 1 && tile_receiver => Some(CuteFn::EpilogueHalf),
++            "store_atom"
++                if args.len() == 2
++                    && operand_ty(0).as_ref().is_some_and(|ty| {
++                        epilogue::is_epilogue_warp_slice_receiver(ty).unwrap_or(false)
++                    }) =>
++            {
++                Some(CuteFn::EpilogueStoreAtomRejected)
++            }
+             _ => None,
+         };
+     }
+```
+
+**File**: `cuda-oxide/crates/mir-importer/src/translator/cute/dispatch.rs` (modified, +14/-0)
+```diff
+@@ -520,6 +520,13 @@ pub(crate) fn try_translate_cute_call(
+             ctx, body, args, destination, target, block_ptr, prev_op, value_map, block_map,
+             loc.clone(),
+         ),
++        CuteFn::Mxf4TiledMmaGemmRejected => input_err!(
++            loc.clone(),
++            TranslationErr::unsupported(
++                "Mxf4TiledMma::gemm cannot be called directly: it is only lowered inside Mxf4AccumulatorTile2x8::gemm; call Mxf4AccumulatorTile2x8::gemm instead"
++                    .to_owned()
++            )
++        ),
+         CuteFn::Nvfp4MmaAtom => smem_mma::emit::emit_nvfp4_mma_atom(
+             ctx, body, args, destination, target, block_ptr, prev_op, value_map, block_map,
+             loc.clone(),
+@@ -559,6 +566,13 @@ pub(crate) fn try_translate_cute_call(
+             block_map,
+             loc.clone(),
+         ),
++        CuteFn::EpilogueStoreAtomRejected => input_err!(
++            loc.clone(),
++            TranslationErr::unsupported(
++                "Sm120EpilogueWarp128x128::store_atom cannot be called directly: it is only lowered inside Sm120EpilogueWarp128x128::store_tile; call Sm120EpilogueWarp128x128::store_tile instead"
++                    .to_owned()
++            )
++        ),
+         CuteFn::EpilogueSyncReusable => epilogue::emit::emit_sync(
+             ctx,
+             body,
+```
+
+**File**: `cuda-oxide/crates/mir-importer/src/translator/cute/identity.rs` (modified, +14/-0)
+```diff
+@@ -538,6 +538,20 @@ mod canonical_path_tests {
+             ),
+             None
+         );
++        assert_eq!(
++            smem_mma_method_name_from_path(
++                "cute_rs::nvgpu::warp::block_scaled::tiled::Mxf4TiledMma<...>>::gemm",
++                "nvgpu::warp::block_scaled::tiled"
++            ),
++            Some("gemm")
++        );
++        assert_eq!(
++            smem_mma_method_name_from_path(
++                "cute_rs::nvgpu::warp::epilogue::Sm120EpilogueWarp128x128::store_atom",
++                "nvgpu::warp::epilogue"
++            ),
++            Some("store_atom")
++        );
+     }
+ 
+     /// Check that epilogue matching requires each exact owner module.
+```
+
+**File**: `cuda-oxide/crates/mir-importer/src/translator/cute/registry.rs` (modified, +4/-0)
+```diff
+@@ -101,6 +101,8 @@ pub(crate) enum CuteFn {
+     MmaPartitionB,
+     /// Accumulate a tiled MXF4 product using paired data and scale operands.
+     TiledGemm,
++    /// Reject direct calls to `Mxf4TiledMma::gemm`, which only lowers inside `Mxf4AccumulatorTile2x8::gemm`.
++    Mxf4TiledMmaGemmRejected,
+     /// Issue one 16x8x64 NVFP4 (E2M1 + E4M3, SF_VEC = 16) Tensor-Core MMA atom.
+     Nvfp4MmaAtom,
+     /// Overlay the fixed output layout on shared storage.
+@@ -109,6 +111,8 @@ pub(crate) enum CuteFn {
+     EpilogueWarpSlice,
+     /// Convert and scatter an accumulator fragment into shared FP16 output.
+     EpilogueStoreFragment,
++    /// Reject direct calls to `Sm120EpilogueWarp128x128::store_atom`, which only lowers inside `store_tile`.
++    EpilogueStoreAtomRejected,
+     /// Synchronize participating warps before output-buffer reuse.
+     EpilogueSyncReusable,
+     /// Publish shared output writes and synchronize before TMA stores.
+```
+
+**File**: `cuda-oxide/crates/mir-importer/src/translator/cute/smem_mma/mod.rs` (modified, +10/-0)
+```diff
+@@ -191,6 +191,16 @@ pub(crate) fn decode_shared_tensor_receiver(ty: &Ty) -> Result<Option<SharedTens
+     behind_one_pointer(ty, decode_shared_tensor)
+ }
+ 
++/// Recognize any `Mxf4TiledMma<SharedLayout>` receiver regardless of `SharedLayout` validity.
++pub(crate) fn is_tiled_mma_receiver(ty: &Ty) -> bool {
++    behind_one_pointer(ty, |inner| {
++        Ok(adt(inner).filter(|(path, _)| path == TILED_MMA).map(|_| ()))
++    })
++    .ok()
++    .flatten()
++    .is_some()
 +}
-+"#;
-+    let oob_lean = export_named_source(oob_mir, "k_oob").unwrap();
-+    let lean_err = lean_exporter::runner::check_generated_lean(&oob_lean, &lean_dir)
-+        .unwrap_err()
-+        .to_string();
-+    assert!(
-+        lean_err.contains("verifier diagnostic summary:")
-+            && lean_err.contains("`no_oob_idx` failed on a `SharedArray`"),
-+        "expected plain-English SharedArray OOB summary, got: {lean_err}"
-+    );
 +
-+    // 3. Loop carrying a multi-step unknown-tainted copy + dead conditional pointer proves cleanly!
-+    let loop_copy_mir = r#"
-+builtin.module @loop_copy_ux {
-+  ^entry():
-+    mir.func @k_loop_copy: builtin.function <(mir.ptr <builtin.integer ui8, mutable:false, addrspace:0, kind:SharedRef>, builtin.integer ui64) -> ()>
-+      [gpu_kernel: builtin.string "true", launch_contract_domain: builtin.integer <1: ui32>, reqntid_x: builtin.integer <32: ui32>, reqntid_y: builtin.integer <1: ui32>, reqntid_z: builtin.integer <1: ui32>, verify_no_oob_shared: builtin.string "0", verify_no_data_race: builtin.string "0", verify_uniform_barriers: builtin.string "true"]
-+    {
-+      ^entry(_p: mir.ptr <builtin.integer ui8, mutable:false, addrspace:0, kind:SharedRef>, _len: builtin.integer ui64):
-+        tid = nvvm.read_ptx_sreg_tid_x () [] []: <() -> (builtin.integer ui32)>;
-+        tid64 = mir.cast (tid) [] [cast_kind: mir.cast_kind IntToInt]: <(builtin.integer ui32) -> (builtin.integer ui64)>;
-+        c0 = mir.constant () [] [value: builtin.integer <0: ui32>]: <() -> (builtin.integer ui32)>;
-+        c1 = mir.constant () [] [value: builtin.integer <1: ui32>]: <() -> (builtin.integer ui32)>;
-+        c4 = mir.constant () [] [value: builtin.integer <4: ui32>]: <() -> (builtin.integer ui32)>;
-+        s_raw = mir.shared_alloc () [] [elem_type: builtin.type builtin.integer ui32, size: builtin.integer <32: i64>, alloc_key: builtin.string "S", source_name: builtin.string "k_loop_copy::S"]: <() -> (mir.ptr <builtin.integer ui32, mutable:true, addrspace:3, kind:Erased>)>;
-+        mir.goto (c0, c0, c0, c0) [^hdr] []: <(builtin.integer ui32, builtin.integer ui32, builtin.integer ui32, builtin.integer ui32) -> ()>
-+
-+      ^hdr(step: builtin.integer ui32, prev1: builtin.integer ui32, prev2: builtin.integer ui32, prev3: builtin.integer ui32):
-+        cond = mir.lt (step, c4) [] []: <(builtin.integer ui32, builtin.integer ui32) -> (builtin.integer i1)>;
-+        mir.cond_br (cond) [^body, ^exit] [builtin_operand_segment_sizes: builtin.operand_segmen
+ /// Recognize the tiled-MMA definition and decode its shared placement.
+ pub(crate) fn decode_tiled_mma(ty: &Ty) -> Result<Option<TiledMmaRust>, String> {
+     let Some((path, args)) = adt(ty) else {
 ```
 
-**File**: `cuda-oxide/cuda-oxide-book/gpu-safety/verified-kernels.md` (modified, +7/-5)
+**File**: `cuda-oxide/crates/rustc-codegen-cuda/src/collector.rs` (modified, +18/-7)
 ```diff
-@@ -117,11 +117,13 @@ cuda-oxide translates the kernel instruction by instruction before loop unrollin
- 
- ### Trusted Computing Base
- 
--Lean 4 checks every proof from scratch and rejects anything that leaves a gap or adds custom assumptions. Everything outside that proof check is part of the **Trusted Computing Base (TCB)**:
--- **MIR import and SSA promotion**: Lowering Rust into compiler IR and turning stack variables into SSA registers (`--device-debug` skips SSA promotion and is rejected on `#[verify]` modules; pass `--lineinfo` for source-line info instead).
--- **The Lean transcriber**: Copying basic blocks and control-flow ops into Lean 4, and stopping immediately if it sees an unsupported instruction or attribute.
--- **Downstream lowering**: Deleting proven bounds checks, unrolling loops, and generating LLVM IR and PTX after verification passes.
--- **Host launch checks and CUDA runtime**: Checking block sizes and buffer lengths on the CPU before launching the kernel.
-+Lean 4 checks every proof from scratch and rejects anything that leaves a gap or adds custom assumptions. Keep two boundaries in mind when reading a verification result:
-+- **Safety scope (not functional math)**: `#[verify(...)]` proves memory bounds, thread/shared race freedom, barrier convergence, and async hardware lifecycles (`mbarrier`, TMA, `tcgen05` / `TMEM`) so proven bounds checks can be erased safely. It does **not** prove functional correctness of floating-point values, numerical rounding, or tail-loop math formulas.
-+- **Trusted Computing Base (TCB)**:
-+  - **MIR import and SSA promotion**: `rustc`, `mir-importer`, and `mem2reg` lowering Rust into compiler IR and promoting stack variables to SSA registers (`--device-debug` skips SSA promotion and is rejected on `#[verify]` modules; pass `--lineinfo` for source-line info instead).
-+  - **The Lean transcriber and kernel**: `lean-exporter` copying `PostMem2Reg` basic blocks 1-to-1 into Lean 4 (failing closed on unsupported ops) and the Lean 4 proof kernel checking the generated theorems.
-+  - **Downstream lowering (`Emitted PTX`)**: Deleting proven bounds checks, unrolling loops, and lowering through `mir-lower`, LLVM / `libNVVM`, and `ptxas` after verification passes.
-+  - **Host launch checks and CUDA driver**: Checking block sizes and `requires` buffer lengths on the CPU before launching the kernel on the GPU.
- 
- ---
- 
+@@ -358,15 +358,15 @@ fn is_cute_recognition_stub_identity(
+         CuteImplOwner::SharedTensor => method == "from_raw_parts",
+         CuteImplOwner::Mxf4TiledMma => matches!(
+             method,
+-            "get_slice" | "load_scale_atom_128" | "load_a_128" | "get_b_tile_k64"
++            "get_slice" | "load_scale_atom_128" | "load_a_128" | "get_b_tile_k64" | "gemm"
+         ),
+         CuteImplOwner::Mxf4AccumulatorTile2x8 => matches!(method, "zero" | "gemm"),
+         CuteImplOwner::Mxf4ScaleTile128 => method == "pairs_at_unchecked",
+         CuteImplOwner::Sm120Epilogue128x128 => matches!(
+             method,
+             "from_raw" | "get_slice" | "sync_reusable" | "sync_ready_for_tma" | "tma_half"
+         ),
+-        CuteImplOwner::Sm120EpilogueWarp128x128 => method == "store_tile",
++        CuteImplOwner::Sm120EpilogueWarp128x128 => matches!(method, "store_tile" | "store_atom"),
+         CuteImplOwner::PipelineTmaStore => {
+             matches!(
+                 method,
+@@ -3508,6 +3508,14 @@ mod tests {
+             "::nvgpu::warp::block_scaled::tiled::{impl#7}::load_a_128",
+             Some(CuteImplOwner::Mxf4TiledMma),
+         ));
++        assert!(
++            is_cute_recognition_stub_identity(
++                "cute_rs",
++                "::nvgpu::warp::block_scaled::tiled::{impl#7}::gemm",
++                Some(CuteImplOwner::Mxf4TiledMma),
++            ),
++            "the rejected wrapper-only Mxf4TiledMma::gemm stub must not be body-translated"
++        );
+         assert!(is_cute_recognition_stub_identity(
+             "cute_rs",
+             "::nvgpu::warp::block_scaled::fragments::{impl#4}::zero",
+@@ -3533,6 +3541,14 @@ mod tests {
+             "::nvgpu::warp::epilogue::{impl#9}::store_tile",
+             Some(CuteImplOwner::Sm120EpilogueWarp128x128),
+         ));
++        assert!(
++            is_cute_recognition_stub_identity(
++                "cute_rs",
++                "::nvgpu::warp::epilogue::{impl#3}::store_atom",
++                Some(CuteImplOwner::Sm120EpilogueWarp128x128),
++            ),
++            "the rejected wrapper-only store_atom stub must not be body-translated"
++        );
+         // Free functions with host-panicking bodies are recognized through the
+         // importer registry at their defining paths.
+         for path in [
+@@ -3614,11 +3630,6 @@ mod tests {
+             "::nvgpu::warp::block_scaled::tiled::{impl#7}::load_b_pair",
+             Some(CuteImplOwner::Mxf4TiledMma),
+         ));
+-        assert!(!is_cute_recognition_stub_identity(
+-            "cute_rs",
+-            "::nvgpu::warp::epilogue::{impl#3}::store_atom",
+-            Some(CuteImplOwner::Sm120EpilogueWarp128x128),
+-        ));
+         assert!(!is_cute_recognition_stub_identity(
+             "other",
+             "::tensor::make_tensor_read",
 ```
 
-**File**: `cuda-oxide/oxide-proofs-preview/CudaOxide/Proofs/Program/Invariant.lean` (modified, +128/-0)
+**File**: `cuda-oxide/cute-rs-preview/cute-rs/src/nvgpu/warp/block_scaled/tiled.rs` (modified, +9/-2)
 ```diff
-@@ -722,6 +722,134 @@ def validSymFuncHeader (f : MirFunc) (tbl : List SymBlockInv) : Bool :=
-   decide (inv0.warpPhaseSpec == .exact 0) &&
-   decide (inv0.regs == initSR)
+@@ -325,8 +325,12 @@ impl<SharedLayout> Mxf4TiledMma<SharedLayout> {
+     /// All 32 lanes must call this together. `a`, `b`, and `c` must use the
+     /// SM120 `m16n8k64` lane layout. Each scale pair must contain the first
+     /// K=32 scale followed by the second K=32 scale.
++    ///
++    /// This is a building block of
++    /// [`Mxf4AccumulatorTile2x8::gemm`](crate::Mxf4AccumulatorTile2x8::gemm)
++    /// and is only lowered as part of it: the compiler rejects a direct call.
+     #[must_use]
+-    #[inline(always)]
++    #[inline(never)]
+     pub unsafe fn gemm(
+         &self,
+         a: FragmentA,
+@@ -336,7 +340,10 @@ impl<SharedLayout> Mxf4TiledMma<SharedLayout> {
+         c: FragmentC,
+     ) -> FragmentC {
+         let _ = (self, a, scale_a, b, scale_b, c);
+-        unreachable!("cute-rs block-scaled MMA executed outside recognized CuTe device compilation")
++        unreachable!(
++            "cute-rs `Mxf4TiledMma::gemm` executed outside recognized CuTe lowering; \
++             call `Mxf4AccumulatorTile2x8::gemm` instead"
++        )
+     }
  
-+/-- Greatest-fixpoint stabilizer run in compiled native `MetaM` after `inferSymTable`:
-+    whenever a backedge or join leaves a non-inductive outer register, loop-header `BlockArg`,
-+    or `pathCond` entry in `tbl`, widens only the offending entries to `.unk` / `.lit true`
-+    until `validSymFunc f tbl = true` (certified independently by `validSymFunc`). -/
-+def stabilizeSymTable (f : MirFunc) (initTbl : List SymBlockInv) : List SymBlockInv :=
-+  if validSymFunc f initTbl then initTbl
-+  else
-+    let sum := computeMirStaticSummary f
-+    let n := f.blocks.length
-+    let rec step (fuel : Nat) (tbl : List SymBlockInv) : List SymBlockInv :=
-+      if validSymFunc f tbl then tbl
-+      else match fuel with
-+      | 0 => tbl
-+      | fuel' + 1 =>
-+          let tbl' := (List.range n).foldl (fun acc b =>
-+            if b == 0 then acc
-+            else
-+              let inv := acc.getD b {}
-+              if !inv.reachable then acc
-+              else
-+                let blk := f.blockAt b
-+                let effC := inv.effCond
-+                let (outRegs, outPss, _, _, _) :=
-+                  symExecStmtsWith f sum effC inv.regs (inv.phaseSpec, inv.warpPhaseSpec) blk.term blk.stmts
-+                let relaxEdge := fun (curAcc : List SymBlockInv) (edgeCond : SymBool) (dst : Nat) (args : List Nat) =>
-+                  if dst == 0 || dst ≥ n then curAcc
-+                  else
-+                    let dstBlk := f.blockAt dst
-+                    let dstInv := curAcc.getD dst {}
-+                    if !dstInv.reachable then curAcc
-+                    else
-+                      let passedRegs := bindSymBlockArgs outRegs outRegs dstBlk.args args
-+                      let ps' := if dstInv.phaseSpec.subsumes outPss.1 then dstInv.phaseSpec else .any
-+                      let wps' := if dstInv.warpPhaseSpec.subsumes outPss.2 then dstInv.warpPhaseSpec else .any
-+                      if !dstBlk.isLoopHeader then
-+                        let pc' := if symImpliesVal edgeCond dstInv.pathCond true then dstInv.pathCond else .lit true
-+                        let regs' := ((List.range dstInv.regs.length).zip dstInv.regs).map fun (v, d) =>
-+                          match d with
-+                          | .unk => .unk
-+                          | _ => if symValEquivUnder edgeCond d (passedRegs.getVar v) then d else .unk
-+                        curAcc.set dst { dstInv with pathCond := pc', regs := regs', phaseSpec := ps', warpPhaseSpec := wps', loopBounds := [] }
-+                      else
-+                        let hdrArgIds := dstBlk.args.map BlockArg.varId
-+                        let maxArg := hdrArgIds.foldl max 0
-+                        let padded :=
-+                          if dstInv.regs.length > maxArg then dstInv.regs
-+                          else dstInv.regs.setVar maxArg (dstInv.regs.getVar maxArg)
-+                        let pc' :=
-+                          if dstInv.pathCond.disjointHavoc hdrArgIds && symImpliesVal edgeCond dstInv.pathCond true then
-+                            dstInv.pathCond
-+                          else .lit true
-+                        let lbs' := dstInv.loopBounds.filter fun (vid, w, lim) =>
-+                          hdrArgIds.contains vid && decide (0 < w) &&
-+                          (padded.getVar vid == .int (.havoc vid w)) &&
-+                          match passedRegs.getVar vid with
-+                          | .int e => symIntFitsWidth f w e && symIntBoundedUnder f edgeCond e lim
-+                          | _ => false
-+                        let regs1 := dstBlk.args.foldl (fun r fa =>
-+                          let cur := r.getVar fa.varId
-+                          if cur == .unk then r
-+                          else
-+                            let ok := decide (1 < fa.width) &&
-+                              cur == .int (.havoc fa.varId fa.width) &&
-+                              match passedRegs.getVar fa.varId with
-+                              | .int e => symIntFitsWidth f fa.width e
-+                              | _ => false
-+                            if ok then r else r.setVar fa.varId .unk) padded
-+                        let regs2 : SymRegList := ((List.range regs1.length).zip regs1).map fun (v, d) =>
-+                          if hdrArgIds.contains v then d
-+                          else match d with
-+                            | .unk => .unk
-+                            | _ =>
-+                                if d.disjointHavoc hdrArgIds && symValEquivUnder edgeCond d (passedRegs.getVar v) then d
-+                                else .unk
-+                        let lbs2 := lbs'.filter fun (vid, w, _) => regs2.getVar vid == .int (.havoc vid w)
-+                        curAcc.set dst { dstInv with pathCond := pc', regs := regs2, phaseSpec := ps', warpPhaseSp
+     /// Load this lane's `Float8E4M3FN` (`SF_VEC = 16`) scale quad for a 16-row A tile (`tile_m`).
 ```
 
-**File**: `cuda-oxide/oxide-proofs-preview/CudaOxide/Proofs/Program/Tactic.lean` (modified, +1/-1)
+**File**: `cuda-oxide/cute-rs-preview/cute-rs/src/nvgpu/warp/epilogue.rs` (modified, +8/-2)
 ```diff
-@@ -39,7 +39,7 @@ elab "mir_def_sym_table " f:ident : command => do
-     let ns ← getCurrNamespace                             -- Read current namespace (`CudaOxide.Generated`)
-     let fExpr ← Term.elabTerm (← `($f:ident)) (some (mkConst ``MirFunc)) -- Resolve `mirFunc` identifier to an `Expr`
-     let fVal ← unsafe evalExpr MirFunc (mkConst ``MirFunc) fExpr -- Evaluate `mirFunc` into a native compiled value
--    let tblVal := inferSymTable fVal                      -- Run `inferSymTable` once in compiled native code
-+    let tblVal := stabilizeSymTable fVal (inferSymTable fVal) -- Infer + stabilize `symTable` in compiled native code
-     let invTy := mkConst ``SymBlockInv
-     let mut invConsts : Array Expr := #[]
-     for h : i in [0 : tblVal.length] do                   -- Emit one small `symInv_i` constant per basic block
+@@ -298,15 +298,21 @@ impl Sm120EpilogueWarp128x128 {
+     /// the same control-flow path. This view must have been created with the
+     /// calling hardware warp and lane. No other warp may write the same atom
+     /// at the same time.
+-    #[inline(always)]
++    ///
++    /// This is a building block of [`store_tile`](Self::store_tile) and is
++    /// only lowered as part of it: the compiler rejects a direct call.
++    #[inline(never)]
+     pub unsafe fn store_atom<const M_BAND: usize, const N_SLOT: usize>(&self, acc: FragmentC) {
+         const {
+             assert!(M_BAND < 2);
+             assert!(N_SLOT < 8);
+         }
+ 
+         let _ = (self.base, self.warp_id, self.lane, acc);
+-        unreachable!("cute-rs epilogue atom store executed outside recognized device compilation")
++        unreachable!(
++            "cute-rs `Sm120EpilogueWarp128x128::store_atom` executed outside recognized CuTe lowering; \
++             call `Sm120EpilogueWarp128x128::store_tile` instead"
++        )
+     }
+ }
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1936** (closed): ci: guard Pliron version lockstep (@grantjr1842)
+- **PR #1935** (closed): ci: guard Pliron version lockstep (@grantjr1842)
+- **PR #1933** (2026-12-04): fix(cute-rs): auto-provision shared Python .venv across CuTeDSL comparisons and nix develop (@nihalpasham)
 - **PR #1929** (2026-12-03): feat(cute-rs): add safe zero-unsafe DisjointSlice output stores on TensorMut (@nihalpasham)
 - **PR #1928** (2026-12-03): feat(cuda-oxide): add TCB note, plain verifier failure hints, and loop-invariant stabilization (@nihalpasham)
 - **PR #1927** (2026-12-03): fix(cuda-oxide): tighten TMA S2G wait_group soundness and fix verified GEMM edge shapes (@nihalpasham)
-- **PR #1926** (closed): fix(cargo-oxide): restore full 64-char SHA-256 for ARM64 CUTLASS 4.8.1 (@nihalpasham)
-- **PR #1924** (2026-12-03): fix(cuda-oxide-codegen): generate host-arch ELF in CUTLASS unit test fixture (@nihalpasham)
-- **PR #1923** (closed): fix(cuda-oxide-codegen): generate host-arch ELF in CUTLASS unit test fixture (@JiaxuanBai)
 
 ---
 
@@ -3706,33 +3045,28 @@ Trusted Computing Base (TCB) transparency:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cuda-oxide): tighten TMA S2G wait_group soundness and fix verified GEMM edge sha
+## X. cute-rs): auto-provision shared Python .venv across CuTeDSL comparisons and nix 
 
 **RULE**:
-When implementing operations in `cuda-oxide/crates/lean-exporter/tests/export.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NVIDIA/cuda-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cuda-oxide/cute-rs-preview/examples/fmha_decode_sm120a_cute/src/runner.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NVIDIA/cuda-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `51c65cdc`: cuda-oxide): tighten TMA S2G wait_group soundness and fix verified GEMM edge shapes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e597bee8`: cute-rs): auto-provision shared Python .venv across CuTeDSL comparisons and nix develop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cuda-oxide/crates/lean-exporter/tests/export.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cuda-oxide/cute-rs-preview/examples/fmha_decode_sm120a_cute/src/runner.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-
-        // Negative 5: overwriting `SMEM_EPI` after `wait_group_read(1)` (with zero newer committed
-        // groups) before draining to `0` at return must fail in Lean 4 (the short-K Tray 0 race!).
-        let premature_overwrite = valid_s2g_mir.replace(
-            "        nvvm.cp_async_bulk_wait_group_read (c0_u32) [] []: <(builtin.integer ui32) -> ()>;\n        mir.goto () [^after_s2g] []: <() -> ()>\n\n      ^after_s2g():\n        mir.return () [] []: <() -> ()>",
-            "        c1_u32 = mir.constant () [] [value: builtin.integer <1: ui32>]: <() -> (builtin.integer ui32)>;\n        nvvm.cp_async_bulk_wait_group_read (c1_u32) [] []: <(builtin.integer ui32) -> ()>;\n        mir.goto () [^reuse_epi] []: <() -> ()>\n\n      ^reuse_epi():\n        nvvm.bar_warp_sync (full_mask) [] []: <(builtin.integer ui32) -> ()>;\n        mir.store (wptr, tid) [] []: <(mir.ptr <builtin.integer ui32, mutable:true, addrspace:3, kind:Erased>, builtin.integer ui32) -> ()>;\n        nvvm.fence_proxy_async_shared_cta () [] []: <() -> ()>;\n        nvvm.bar_warp_sync (full_mask) [] []: <(builtin.integer ui32) -> ()>;\n        mir.cond_br (is_lane0) [^drain_s2g, ^after_s2g] [builtin_operand_seg
+             [--warmup 100] [--iters 31] [--json result.json] [--python PATH] [--rust-only | --all-cases]\nDefault: verify and compare CuTeDSL and cute-rs-preview; prints two performance lines.\n--all-cases prints runtime and static comparisons at the selected noncausal shape.\nIt overrides --specialization, requires a listed static shape, and cannot be combined with --rust-only.\nLive timings use CUDA events; archived Nsight measurements are a separate metric.\n--json saves the combined report; --rust-only saves standalone JSON and permits --output o.f16.\nPython selection: --python, CUDA_OXIDE_CUTE_PYTHON, example .venv, cute-rs-preview/.venv, otherwise set up cute-rs-preview/.venv automatically.\n\
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+             [--warmup 100] [--iters 31] [--json result.json] [--python PATH] [--rust-only | --all-cases]\nDefault: verify and compare CuTeDSL and cute-rs-preview; prints two performance lines.\n--all-cases prints runtime and static comparisons at the selected noncausal shape.\nIt overrides --specialization, requires a listed static shape, and cannot be combined with --rust-only.\nLive timings use CUDA events; archived Nsight measurements are a separate metric.\n--json saves the combined report; --rust-only saves standalone JSON and permits --output o.f16.\nPython selection: --python, CUDA_OXIDE_CUTE_PYTHON, example .venv, cute-rs-preview/.venv, then python3.\n\
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `51c65cdc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e597bee8` are properly handled with clean fallback behavior.

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T15:14:06.669Z",
-    "lastVerified": "2026-12-05T15:14:06.669Z",
+    "lastChecked": "2026-12-05T15:27:00.250Z",
+    "lastVerified": "2026-12-05T15:27:00.250Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -222,9 +222,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-05T14:37:17.588Z",
+    "lastChecked": "2026-12-05T15:27:00.241Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-05T14:37:17.588Z"
+    "lastVerified": "2026-12-05T15:27:00.241Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -899,9 +899,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-05T09:11:51.785Z",
+    "lastChecked": "2026-12-05T15:26:55.249Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-05T09:11:51.785Z"
+    "lastVerified": "2026-12-05T15:26:55.249Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -3584,12 +3584,12 @@
     "officialUrl": "https://huggingface.co/Amazon-FMR/Ergo",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T18:52:34.844Z",
-    "lastVerified": "2026-12-01T18:52:34.844Z",
+    "lastChecked": "2026-12-05T15:26:47.778Z",
+    "lastVerified": "2026-12-05T15:26:47.778Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-amazon-fmr-ergo",
-    "contentHash": "a1183a3e00f4ccc52be12fb4ec01e7e39a47b7c2f8f16007c2b2659c1b6d062b",
+    "contentHash": "8f4a855e9946beaadce1bd68b065916d3a0b519aa53d2d972b2221ab9e331c94",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -4953,9 +4953,9 @@
   "tako8ki-gobang": {
     "name": "gobang",
     "officialUrl": "https://github.com/TaKO8Ki/gobang",
-    "lastChecked": "2026-12-04T16:06:33.272Z",
+    "lastChecked": "2026-12-05T15:26:57.872Z",
     "revisionIdentifier": "7b1b5f7e",
-    "lastVerified": "2026-12-04T16:06:33.272Z"
+    "lastVerified": "2026-12-05T15:26:57.872Z"
   },
   "gary23w-f-ck_data_brokers": {
     "name": "gary23w/f-ck_data_brokers",
@@ -5541,14 +5541,14 @@
     "officialUrl": "https://github.com/NVIDIA/cuda-rust",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T05:45:05.969Z",
-    "lastVerified": "2026-12-04T05:45:05.969Z",
+    "lastChecked": "2026-12-05T15:26:48.893Z",
+    "lastVerified": "2026-12-05T15:26:48.893Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nvidia-cuda-rust",
-    "contentHash": "0fabbbdb1373fcec64678186927e39064d3563891dee0aef0b973cf0524e2e9f",
+    "contentHash": "ffdf34631b5ad044821696136daf1ee088797d75780fce72236c5bd66b77727d",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7042,12 +7042,12 @@
     "lastVerified": "2026-12-04T14:18:41.783Z"
   },
   "k3s-io-k3s": {
-    "name": "k3s-io/k3s",
+    "name": "k3s",
     "officialUrl": "https://github.com/k3s-io/k3s",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T17:52:19.925Z",
-    "lastVerified": "2026-12-04T17:52:19.925Z",
+    "lastChecked": "2026-12-05T15:26:52.863Z",
+    "lastVerified": "2026-12-05T15:26:52.863Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-k3s-io-k3s",
@@ -7056,7 +7056,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "85fd9255"
   },
   "clickhouse-clickhouse": {
     "name": "ClickHouse/ClickHouse",
@@ -10567,14 +10568,14 @@
     "officialUrl": "https://github.com/duongductrong/Snapzy",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-03T01:38:05.064Z",
-    "lastVerified": "2026-12-03T01:38:05.064Z",
+    "lastChecked": "2026-12-05T15:26:53.675Z",
+    "lastVerified": "2026-12-05T15:26:53.675Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-duongductrong-snapzy",
-    "contentHash": "ef3605bf1316df93005678c2e930ca0e82e7e97ac6ef8e3cbd5afc1b2265d6d1",
+    "contentHash": "9127d18c5fba51436e3a9f454e09f1f4a94c267fca8f6c5081366857517c8d41",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

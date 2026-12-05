@@ -16453,3 +16453,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2` | `https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-05T15:13:46.448Z |
 | `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `816c7385` | Multi-dimensional audit evidence | 2026-12-05T15:13:56.484Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `6ce05be9` | Multi-dimensional audit evidence | 2026-12-05T15:14:03.090Z |
+| `learn-huggingface-amazon-fmr-ergo` | `https://huggingface.co/Amazon-FMR/Ergo` | `hf-amazon-` | Multi-dimensional audit evidence | 2026-12-05T15:26:48.590Z |
+| `learn-github-nvidia-cuda-rust` | `https://github.com/NVIDIA/cuda-rust` | `03b79fa0` | Multi-dimensional audit evidence | 2026-12-05T15:26:50.403Z |
+| `learn-github-duongductrong-snapzy` | `https://github.com/duongductrong/Snapzy` | `297751f2` | Multi-dimensional audit evidence | 2026-12-05T15:26:55.160Z |

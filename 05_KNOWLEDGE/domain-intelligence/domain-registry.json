@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T15:14:10.371Z",
+  "last_updated": "2026-12-05T15:27:03.042Z",
   "total_records": 3437,
   "domains": {
     "A": {
@@ -12165,8 +12165,8 @@
       "title": "Technical Construction Intelligence: NVIDIA/cuda-rust Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-technical-construction-intelligence-nvidia-cuda-rust-core-invar.md",
       "repository": "NVIDIA/cuda-rust",
-      "content_hash": "0d7d7ec3b1ed38e05dd0f4a9d7e2bfaf06908e1c03fe642aaa78fc1fe29c4dbe",
-      "created_at": "2026-12-04T05:45:08.046Z"
+      "content_hash": "08894d14c4e29916d5ad7f5dc760c9f87fe5780fe9790a701086e33ed04f3b6a",
+      "created_at": "2026-12-05T15:26:50.990Z"
     },
     "domain_intelligence-architecture-intelligence-infinitered-reactotron-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infinitered-reactotron-core-invariants",
@@ -12201,8 +12201,8 @@
       "title": "Technical Construction Intelligence: nvidia-cuda-rust-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-learnings-technical-construction-intelligence-nvidia-cuda-rust-.md",
       "repository": "nvidia-cuda-rust-learnings",
-      "content_hash": "86e0408fb0e47a2a1a90e62dca6dd545c27d51a47104894ee72811769597ccc8",
-      "created_at": "2026-12-04T05:45:23.466Z"
+      "content_hash": "08279a9544528bdad9fc4acdd0b7d02b80bb719279de84250ef88386551592d0",
+      "created_at": "2026-12-05T15:27:01.153Z"
     },
     "DOM-D-86956AB2": {
       "record_id": "DOM-D-86956AB2",
@@ -25217,8 +25217,8 @@
       "title": "Technical Construction Intelligence: duongductrong/Snapzy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-duongductrong-snapzy-technical-construction-intelligence-duongductrong-snapzy-co.md",
       "repository": "duongductrong/Snapzy",
-      "content_hash": "32e7329d2dda0d6f732bbc2616f8c7e9e80d4004f926f16f4421634d3392a415",
-      "created_at": "2026-12-03T01:38:07.045Z"
+      "content_hash": "a38c170f1529e0ddedc4d0b1a06fcf1c4f0089bfd6c298ad8b25f4fe4b6e4df9",
+      "created_at": "2026-12-05T15:26:55.716Z"
     },
     "domain_intelligence-technical-construction-intelligence-duongductrong-snapzy-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-duongductrong-snapzy-learnings-core-invarian",
@@ -25226,8 +25226,8 @@
       "title": "Technical Construction Intelligence: duongductrong-snapzy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-duongductrong-snapzy-learnings-technical-construction-intelligence-duongductrong.md",
       "repository": "duongductrong-snapzy-learnings",
-      "content_hash": "2ee5186562c267891a931ae980395c48090671aa89373300ada85c035fef491a",
-      "created_at": "2026-12-03T01:38:18.902Z"
+      "content_hash": "2f2da0a3552124a9686bea356ce1717d2cb9c8e1a5b5e0a212e78cb419687c55",
+      "created_at": "2026-12-05T15:27:03.042Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ifm-pan2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ifm-pan2-core-invariants",
@@ -53653,8 +53653,8 @@
       "title": "Research & Knowledge Intelligence: Amazon-FMR/Ergo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-amazon-fmr-ergo-research-knowledge-intelligence-amazon-fmr-ergo-core-invarian.md",
       "repository": "Amazon-FMR/Ergo",
-      "content_hash": "a22a01e1a570442bd2c6408db491e697ca3635c235648baed6c88036b0e55719",
-      "created_at": "2026-12-01T18:52:35.866Z"
+      "content_hash": "8c7687daa28c8ee9b9a4f10b82d0c9a6180a7e6bfb1f0a54f2bacb60ee0a58b8",
+      "created_at": "2026-12-05T15:26:48.887Z"
     },
     "DOM-D-FC46EB35": {
       "record_id": "DOM-D-FC46EB35",
@@ -53704,8 +53704,8 @@
       "title": "Research & Knowledge Intelligence: hf-amazon-fmr-ergo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-amazon-fmr-ergo-learnings-research-knowledge-intelligence-hf-amazon-fmr-ergo-.md",
       "repository": "hf-amazon-fmr-ergo-learnings",
-      "content_hash": "52a8e8ec97d63f6b479a69af1662c954d21f9d2fe35c68d965efb7495318b509",
-      "created_at": "2026-12-01T18:53:26.540Z"
+      "content_hash": "fca0d39674e7fc8eb051569c28e665068cb5018b03c8f32f853979110a00cbc1",
+      "created_at": "2026-12-05T15:27:01.959Z"
     },
     "DOM-H-91A47097": {
       "record_id": "DOM-H-91A47097",
