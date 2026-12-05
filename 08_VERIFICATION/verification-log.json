@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-1EAK",
-    "timestamp": "2026-12-03T19:52:22.172Z",
-    "repository": "ytsaurus/ytsaurus",
-    "learningId": "learn-github-ytsaurus-ytsaurus",
-    "contentHash": "5fef0dae5b8fecf3d9b6fb64c3bcddac4a3478ae7191fce87deff62c6b3159fc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-FE3S",
-    "timestamp": "2026-12-03T20:03:15.112Z",
-    "repository": "Nanbeige/Nanbeige4.3-33B",
-    "learningId": "learn-huggingface-nanbeige-nanbeige4-3-33b",
-    "contentHash": "bbf1d5d7aa6c651470d01deaa506deef760537929a92489dea3cea85d9d3ea5c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-FFH7",
-    "timestamp": "2026-12-03T20:03:16.891Z",
-    "repository": "fallow-rs/fallow",
-    "learningId": "learn-github-fallow-rs-fallow",
-    "contentHash": "b2e0c23c0b98151afa259f57843aa0fbb2394cfcc839ee127bc3d6e3d7cad585",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-RW5T",
     "timestamp": "2026-12-03T20:12:58.385Z",
     "repository": "briaai/Fibo-2.0-dev",
@@ -7492,6 +7447,51 @@
     "contentHash": "9048fae6dc458de022651fca2e068e0ed5614d075f64d565c8d832dae5569a1e",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-L58V",
+    "timestamp": "2026-12-05T09:27:12.847Z",
+    "repository": "ShiftHackZ/SDAI-KMP",
+    "learningId": "learn-github-shifthackz-sdai-kmp",
+    "contentHash": "665b2a6e2ea41c17c1b51088e07875a50434d644827295297a75fa4bba715798",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-L9HI",
+    "timestamp": "2026-12-05T09:27:18.342Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "e49d44a53d5fb120f861cbf172b9502dc2f3fd24962fecdd9d5b6b4ab5f01d8e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-LZB3",
+    "timestamp": "2026-12-05T09:27:51.807Z",
+    "repository": "apple/LensVLM-9B",
+    "learningId": "learn-huggingface-apple-lensvlm-9b",
+    "contentHash": "d3b7ad2827bf86ddee6dd51b891a7615bcc7db9407a3f2ecbb032e2648db1b45",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

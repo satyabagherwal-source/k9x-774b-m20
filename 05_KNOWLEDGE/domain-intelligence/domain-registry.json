@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T09:14:11.558Z",
-  "total_records": 3400,
+  "last_updated": "2026-12-05T09:28:42.280Z",
+  "total_records": 3403,
   "domains": {
     "A": {
       "total": 34,
@@ -44,7 +44,7 @@
       ]
     },
     "B": {
-      "total": 38,
+      "total": 39,
       "record_ids": [
         "DOM-B-44DC921B",
         "DOM-B-1CC83E41",
@@ -83,7 +83,8 @@
         "domain_intelligence-product-intelligence-argoproj-argo-workflows-core-invariants",
         "DOM-B-B648300F",
         "domain_intelligence-product-intelligence-biomejs-biome-core-invariants",
-        "domain_intelligence-product-intelligence-biomejs-biome-learnings-core-invariants"
+        "domain_intelligence-product-intelligence-biomejs-biome-learnings-core-invariants",
+        "DOM-B-9019B0B4"
       ]
     },
     "C": {
@@ -1487,7 +1488,7 @@
       ]
     },
     "G": {
-      "total": 554,
+      "total": 556,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2042,7 +2043,9 @@
         "domain_intelligence-architecture-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
         "domain_intelligence-architecture-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-invaria",
         "domain_intelligence-architecture-intelligence-supersoniclabs-julia-1-core-invariants",
-        "domain_intelligence-architecture-intelligence-hf-supersoniclabs-julia-1-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-hf-supersoniclabs-julia-1-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-apple-lensvlm-9b-core-invariants",
+        "domain_intelligence-architecture-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants"
       ]
     },
     "H": {
@@ -16479,8 +16482,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "857c3c61b2beba1acc1d596fa55a30672825be3461df54cfcb664b204037962f",
-      "created_at": "2026-12-04T19:41:20.105Z"
+      "content_hash": "1929eb7c57ecb945c0cd55479aa5ad17527c7fcaced40c2b2d3987a16753910e",
+      "created_at": "2026-12-05T09:27:19.098Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -16929,8 +16932,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "17ea72717c47593d2f61f0d66874f8313b9d9c58eb72e9ac64773df6d3a2f042",
-      "created_at": "2026-12-04T10:40:12.964Z"
+      "content_hash": "afdd0f0d101a6c9c42f5478015c0ab67f2eded3a8a84e62ec7f6b95cc186b085",
+      "created_at": "2026-12-05T09:28:42.280Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -19961,10 +19964,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: ShiftHackZ/SDAI-KMP Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-shifthackz-sdai-kmp-architecture-intelligence-shifthackz-sdai-kmp-core-invariant.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-shifthackz-stable-diffusion-kmp-architecture-intelligence-shifthackz-sdai-kmp-co.md",
       "repository": "ShiftHackZ/SDAI-KMP",
-      "content_hash": "aa4f2d5beef969fcd58c4ca1a765728a18e8ccf1f36b412fcc9ec41562b448d0",
-      "created_at": "2026-11-26T13:55:19.388Z"
+      "content_hash": "a09d05a143345fd9b7e79a19ae1da25ecdeb11e0cbc2e10e09fc6ac3d8681c12",
+      "created_at": "2026-12-05T09:27:13.663Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-v-4-7-35b-a3b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-v-4-7-35b-a3b-core-invariants",
@@ -36485,8 +36488,8 @@
       "title": "Architecture Intelligence: shifthackz-stable-diffusion-kmp-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-shifthackz-stable-diffusion-kmp-learnings-architecture-intelligence-shifthackz-s.md",
       "repository": "shifthackz-stable-diffusion-kmp-learnings",
-      "content_hash": "4fc9cb6ae5a95178acf0500a07e24c1e4d1146bbd253f55f5a3a1e49f87a8cbe",
-      "created_at": "2026-11-25T15:00:49.194Z"
+      "content_hash": "82d140b14b3be5d5b0bdbb8ae1654405f4f98e2e929973d974728c69f9699839",
+      "created_at": "2026-12-05T09:28:39.866Z"
     },
     "domain_intelligence-design-intelligence-simonschubert-kai-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-simonschubert-kai-core-invariants",
@@ -58773,6 +58776,58 @@
       "confidence": 0.66,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-05T09:14:08.915Z"
+    },
+    "domain_intelligence-architecture-intelligence-apple-lensvlm-9b-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-apple-lensvlm-9b-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: apple/LensVLM-9B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-apple-lensvlm-9b-architecture-intelligence-apple-lensvlm-9b-core-invariants.md",
+      "repository": "apple/LensVLM-9B",
+      "content_hash": "58979342ff8397a177b04279a36ccb9bb54b0d0486f7783c63d4b0c9da1dd7fd",
+      "created_at": "2026-12-05T09:27:52.665Z"
+    },
+    "DOM-B-9019B0B4": {
+      "record_id": "DOM-B-9019B0B4",
+      "domain_letter": "B",
+      "domain_id": "product",
+      "domain_name": "Product Intelligence",
+      "secondary_domains": [],
+      "title": "Static Layer Allocation Desynchronization in Hybrid Linear-Attention (BUG-LENS-01)",
+      "content": "Model instantiation loops MUST inspect per-layer specification lists (`layer_types`) rather than assuming homogeneous layer geometry.",
+      "content_hash": "f1592e349cf3eef976127c7974fbcb15f0d0ba908eeeb0991329fcc31e037ba9",
+      "summary": "Desynchronization between canonical Transformer abstraction (which assumes uniform attention blocks) and Qwen3.5 hybrid recurrent-attention  -> Model instantiation loops MUST inspect per-layer specification lists (`layer_types`) rather than assuming homogeneous layer geometry.",
+      "provenance": {
+        "source_uri": "project://hf-apple-lensvlm-9b/hf-apple-lensvlm-9b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T09:27:56.980Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-apple-lensvlm-9b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-apple-lensvlm-9b"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-05T09:28:35.409Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: hf-apple-lensvlm-9b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-apple-lensvlm-9b-learnings-architecture-intelligence-hf-apple-lensvlm-9b-lear.md",
+      "repository": "hf-apple-lensvlm-9b-learnings",
+      "content_hash": "9baf5bdf33e8c69bdecac233b01322ca8840e941d8629bc2945a96ff2ecd2b43",
+      "created_at": "2026-12-05T09:28:37.155Z"
     }
   }
 }

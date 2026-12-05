@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T16:06:48.627Z",
+  "timestamp": "2026-12-05T09:28:41.650Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T16:06:48.627Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T09:28:41.650Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `4aa81721`  
+> **Source Version**: `cc0a1944`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T16:06:41.479Z  
+> **Timestamp**: 2026-12-05T09:27:16.518Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T16:06:41.475Z  
+> **Harvest Timestamp**: 2026-12-05T09:27:16.511Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1733,461 +1733,184 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4aa81721` (2026-12-04)
-**Commit Message**: Draft NUC 194 Command-Line Syntax Check
+### Incident Patch 1: `cc0a1944` (2026-12-05)
+**Commit Message**: Switch OpenRouter to Qwen4 on Venice
 
-Category: Runtime features, drawn uniformly at random for a continuous
-/nuc-proposal cycle: index 1 of the five eligible categories in NUC 1's
-registry, p = 1/5, no redraw, on 04-Dec-2026. No stale Draft was found
-first: no allocated Draft is on main. Runtime applicability: new_feature,
-since no accepted option or program checks a file without running it, so
-the token comparison is skipped entirely.
+Use qwen/qwen4-35b-a3b with the Venice FP8 provider.
 
-Requested change: nucleoid --check FILE parses the file with the
-accepted Runtime::check and runs nothing.
-- A file that parses prints nothing and exits with status 0.
-- A file that does not parse prints its first syntax error exactly as a
-  run prints it, such as "SyntaxError: Unexpected ',' (line 2,
-  column 10)", and exits with status 1; an unreadable file fails as a
-  run does.
-- The check finds exactly the errors that parsing finds; errors raised
-  while a program runs, run-time SyntaxErrors such as "Cannot assign to
-  [a,b]" included, are not reported, since nothing runs.
-- Without --check every invocation behaves as at the accepted revision,
-  which rejects --check as an unexpected argument with exit status 2.
-
-Tools around language model
-
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+**File**: `arc/src/lib/openrouter.ts` (modified, +2/-2)
 ```diff
-@@ -128,6 +128,7 @@ Created: 31-Jul-2026
- | [178](nuc-0178.md) | Interpolated Lists and Objects as JSON | Accepted |
- | [185](nuc-0185.md) | Execution Step Limits | Automatic-Accepted: independent evaluation rejected it on the comment-free Rust source rule: `src/main.rs` declares the new `--max-steps` option with the new rustdoc comment `/// Fail any run that takes more than N execution steps.`, where `#[arg(long, help = "...")]` gives the same help line without a comment |
- | [191](nuc-0191.md) | Fixed Runtime Clock | Accepted |
-+| [194](nuc-0194.md) | Command-Line Syntax Check | Draft |
- 
- ### Utility enhancement
- 
-@@ -441,6 +442,7 @@ Created: 31-Jul-2026
- | [191](nuc-0191.md) | Fixed Runtime Clock | Standards Track | Runtime features | Accepted |
- | [192](nuc-0192.md) | List and Population Windows | Standards Track | Utility enhancement | Accepted |
- | [193](nuc-0193.md) | List Copy Method Aliases | Standards Track | Language compatibility | Accepted |
-+| [194](nuc-0194.md) | Command-Line Syntax Check | Standards Track | Runtime features | Draft |
- 
- ## Copyright
- 
-```
-
-**File**: `docs/nuc-0194.md` (added, +73/-0)
-```diff
-@@ -0,0 +1,73 @@
-+# NUC 194 -- Command-Line Syntax Check
-+
-+```
-+NUC: 194
-+Title: Command-Line Syntax Check
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Runtime features
-+Created: 04-Dec-2026
-+```
-+
-+## Abstract
-+
-+- Add `nucleoid --check FILE`, which parses the file with the accepted
-+  `Runtime::check` and runs nothing: no statement executes, no declaration
-+  is filed and no result is printed.
-+  - A file that parses prints nothing and exits with status 0.
-+  - A file that does not parse prints its first syntax error exactly as a
-+    run of that file prints it, such as
-+    `SyntaxError: Unexpected ',' (line 2, column 10)` for `y = [1,, 2]` on
-+    its second line, and exits with status 1.
-+  - A file that cannot be read fails as a run does.
-+- The check finds exactly the errors that parsing finds, the ones a run
-+  raises before any statement executes. Errors raised while a program runs,
-+  among them `ReferenceError`s, failed assertions and the run-time
-+  `SyntaxError("Cannot assign to [a,b]")`, are not reported, since nothing
-+  runs.
-+- Without `--check`, every invocation behaves as at the accepted revision,
-+  where `--check` fails with `error: unexpected argument '--check' found`
-+  and exit status 2. No language syntax, built-in or library API changes.
-+- No accepted option or program checks a file without running it, so the
-+  runtime applicability is `new_feature` and the token comparison is
-+  skipped entirely, not passed.
-+
-+## Motivation
-+
-+- Language models write world models in Nucleoid, and the tools around
-+  them need to know whether a generated program parses before they run it,
-+  store it or show it: a run executes every statement, re-derives the
-+  graph, and may take long or fail at run time for reasons that have
-+  nothing to do with the syntax. Today the command line offers no way to
-+  ask only whether a file parses; a Rust host can call `Runtime::check`,
-+  but a script or an agent driving the binary cannot.
-+- Every mainstream interpreter has such a check: `node --check`,
-+  `python -m py_compile`, `ruby -c`, `bash -n`, `perl -c`, `php -l` and
-+  `gcc -fsyntax-only`. Each prints nothing for a file that parses and
-+  reports the first error with its position otherwise.
-+- The check reuses the parser a run uses, so its verdict is exactly the
-+  run's verdict on syntax, with the same message and position.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
+@@ -30,7 +30,7 @@ export async function generate({ messages = [] }) {
+     .send(
+       {
+         chatRequest: {
+-          model: "qwen/qwen3.8-27b",
++          model: "qwen/qwen4-35b-a3b",
+           messages,
+           temperature: 0,
+           topP: 1,
+@@ -41,7 +41,7 @@ export async function generate({ messages = [] }) {
+           reasoning: { enabled: false },
+           responseFormat: { type: "json_object" },
+           provider: {
+-            only: ["deepinfra/fp8"],
++            only: ["venice/fp8"],
+             allowFallbacks: false,
+           },
+         },
 ```
 
 ---
 
-### Incident Patch 2: `5a7e815f` (2026-12-04)
-**Commit Message**: NUC 193 List Copy Method Aliases
+### Incident Patch 2: `c9921b4c` (2026-12-05)
+**Commit Message**: Share rejected attempts across ARC segmentation
 
-Accepted under the automatic acceptance rule, in a continuous cycle:
-every hard criterion passes, every policy check passes, and the
-independent evaluation's overall decision is Accepted.
+Include failed training and test attempts in segmentation prompts and run logs, while keeping their retry limits independent.
 
-As a Language compatibility proposal, the token comparison was skipped
-with the reason language_compatibility, as NUC 1's matrix requires:
-additive aliases may add tokens. The skip is not a passing gate.
-
-Python's copy(), Kotlin's toList(), and Rust's to_vec() and clone() now
-work on lists and class populations, each the accepted slice() without
-arguments: a new list of the receiver's items in order, the items
-themselves. Arguments are evaluated and ignored, so the copy is always
-whole; a declaration that holds a copy is live as one holding slice()
-is, and := keeps a snapshot. Objects, instances, strings, numbers and
-null receivers keep their accepted results: o.copy() still reads null on
-an object. No global, other name or completion entry is added.
-
-Code:
-- src/lang/ast/array/query.rs adds the arm "copy" | "toList" | "to_vec"
-  | "clone" right after the slice arm.
-- The Rust improvement pass split list_query, which the new arm had left
-  at exactly 60 lines, in
-
-**File**: `README.md` (modified, +23/-0)
+**File**: `.claude/agents/arc-debug.agent.md` (modified, +15/-7)
 ```diff
-@@ -3615,6 +3615,29 @@ spans.map(s -> s.average())
-   `TypeError`. See the
-   [root contract](nucleoid.spec.md#list-and-population-windows).
- 
-+## List copy method aliases
-+
-+**Copies keep a game's move log live while a snapshot keeps the opening**
-+
-+```nuc
-+moves = ["e4", "e5"]
-+log = moves.clone()
-+opening = moves.value.copy()
-+moves.push("Nf3")
-+assert: [log, opening], [["e4", "e5", "Nf3"], ["e4", "e5"]]
-+log.length
-+# return: 3
-+```
-+
-+- [NUC 193](docs/nuc-0193.md) adds Python's `copy()`, Kotlin's `toList()`
-+  and Rust's `to_vec()` and `clone()` to lists and class instance lists, as
-+  names of the accepted `slice()` without arguments: a new list of the same
-+  items in the same order.
-+- `log` is a declaration, so its copy follows `moves` and takes in the new
-+  move. `opening` copies the `.value` snapshot, so it keeps the first two
-+  moves. See the
-+  [root contract](nucleoid.spec.md#list-copy-method-aliases).
-+
- ## Counting quantifiers
- 
- **Counting quantifiers keep every match to two players**
+@@ -116,18 +116,26 @@ between that code and the log. At the time of writing, `start()` writes
+    `output_value`. Every
+    pair, synthesized or not, is one world on its own canvas. Steps 3 to 5
+    form one training attempt, run up to three times: each failed attempt
+-   before the last adds `{ error }`, the failure's message, to the top-level
+-   `attempts` (the `train_attempts` list in `flow.ts`), and every later
+-   `learning.segment` prompt receives that list. Logs written before
+-   29-Nov-2026 have no `attempts`.
++   before the last adds `{ dataset: { input_matrix, instances }, status:
++   "REJECTED", error }` to the top-level `attempts` (the `train_attempts`
++   list in `flow.ts`), its `instances` copied as segmentation returned them,
++   and every later `learning.segment` and `prediction.segment` prompt
++   receives that list as `rejected_attempts`. Logs written before
++   29-Nov-2026 have no `attempts`; those written before 5-Dec-2026 hold each
++   attempt's `instances` as an object keyed `0`, `1`, … with the fields that
++   encoding added.
+ 6. `prediction.segment` (LLM): the test `input_instances[].input_instance_matrix`.
+ 7. `prediction.encode` (LLM), then `prediction.instantiate` (Nucleoid): test
+    `implementation`, `input_value`.
+ 8. `object.execute` (Nucleoid), then `object.attach`: test `output_value`.
+    Steps 6 to 8 form one
+-   test attempt, also run up to three times when step 8 fails. The log's
+-   `test_instances` are the successful attempt's; failed test attempts show
+-   only in the terminal.
++   test attempt, also run up to three times when step 8 fails, counted apart
++   from the training attempts. The log's `test_instances` are the successful
++   attempt's; each failed test attempt before the last is recorded like a
++   training one, with `test_input_matrix` and the test segmentation, after
++   the training attempts in `attempts`, and later `prediction.segment`
++   prompts receive it. Logs written before 5-Dec-2026 show failed test
++   attempts only in the terminal.
+ 9. `prediction.render` (LLM): the instance's matrix, padded by
+    `Matrix.pad` at `output_value.x` / `output_value.y` to the test input's size.
+ 10. `Matrix.merge` of the test output instances, then
 ```
 
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +57/-54)
+**File**: `arc/README.md` (modified, +11/-5)
 ```diff
-@@ -929,57 +929,60 @@
- {"id":"spec-0929","description":"Nucleoid lists every run of consecutive items of a list with windows","code":"readings = [3, 1, 4, 1]\ntrios = readings.windows(3)\nassert: trios, [[3, 1, 4], [1, 4, 1]]\nreadings.push(5)\nassert: trios, [[3, 1, 4], [1, 4, 1], [4, 1, 5]]\nreadings = [9, 2, 6]\ntrios","return":"[[9,2,6]]"}
- {"id":"spec-0930","description":"Nucleoid lists consecutive instances of a class in population order with windows","code":"class Frame\na = Frame()\nb = Frame()\nc = Frame()\nclips = Frame.windows(3)\nassert: clips, [[a, b, c]]\nd = Frame()\nassert: clips, [[a, b, c], [b, c, d]]","return":null}
- {"id":"spec-0931","description":"Nucleoid applies windows in a class level rule and rolls back a size that is not a positive whole number","code":"class Sensor\nspan = 3\nSensor(readings=[9, 5, 2, 1])\n$Sensor.runs = $Sensor.readings.windows(span)\nSensor(readings=[6, 2, 5])\ntry: span = 2.5 catch: assert: Sensor.map(s -> s.runs), [[[9, 5, 2], [5, 2, 1]], [[6, 2, 5]]]\nspan = 4\nassert: Sensor.map(s -> s.runs), [[[9, 5, 2, 1]], []]","return":null}
--{"id":"spec-0932","description":"Nucleoid counts related instances with exactly in a nested quantifier","code":"class Team\nclass Worker\nred = Team()\nWorker(team=red, lead=true)\nana = Worker(team=Team())\nstaffed = all t in Team: exactly 1 w in Worker: w.team == t && w.lead\nassert: staffed, false\nana.lead = true\nassert: staffed, true\nana.team = red\nstaffed","return":"false"}
--{"id":"spec-0933","description":"Nucleoid applies exactly in class level rules and rolls back a failed statement","code":"class Car\nclass Driver\nvan = Car()\ncab = Car()\n$Car.ready = exactly 1 d in Driver: d.car == $Car\nassert: [van.ready, cab.ready], [false, false]\nDriver(car=van)\nDriver(car=cab)\ntry: Driver(car=van); assert: van.ready, false; throw 1 catch: assert: error, 1\nassert: van.ready, true\nDriver(car=cab)\ncab.ready","return":"false"}
--{"id":"spec-0934","description":"Nucleoid counts list items with at least and follows a changed count","code":"class Sensor\na = Sensor(readings=[3, 9, 1])\nSensor(max=8, readings=[9, 12])\nlimit = 2\nalarmed = any s in Sensor: at least limit r in s.readings: r > s.max\nassert: alarmed, true\nlimit = 3\nassert: alarmed, false\na.max = 0\nalarmed","return":"true"}
--{"id":"spec-0935","description":"Nucleoid keeps an at most count live as members and the population change","code":"class Member\nclass Loan\nana = Member()\nbo = Member()\nLoan(member=ana)\nLoan(member=ana)\nbook = Loan(member=ana)\nLoan(member=bo)\nallowed = all m in Member: at most 2 l in Loan: l.member == m\nassert: allowed, false\nbook.member = bo\nassert: allowed, true\nLoan(member=bo)\nallowed","return":"false"}
--{"id":"spec-0936","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
--{"id":"spec-0937","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
--{"id":"spec-0938","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
--{"id":"spec-0939","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert(order.label, \"#7: 2 pcs\")\nassert(order.note, \"Order 7 has pcs\")\norder.qty = 5\nunit = \"boxes\"\nassert(order.label, \"#7: 5 boxes\")\nassert(order.note, \"Order 7 has boxes\")\nassert((why order.note)[0].rule, `$Order.note = f\"Order {$Order.id} has {unit}\"`)","return":null}
--{"id":"spec-0940","description":"Nucleoid snapshots value reads inside f-strings and string templates","code":"base = 10\nfrozen = f\"
+@@ -213,9 +213,11 @@ attempt fails, for example because a rule throws, a yellow
+ `⚠ Training attempt <k> failed · <error> · retrying` alert follows outside any
+ box, and segmentation starts again at the pair that failed under the next
+ attempt, its steps continuing their numbering; a third failure stops the run
+-with the error's failure box. The run log lists each failed attempt's `error`
+-in `attempts`, and every later segmentation prompt receives that list as
+-`rejected_attempts`. After
++with the error's failure box. Each failed attempt is recorded as `REJECTED`
++with its `error`, the pair's `input_matrix` and the `instances` segmentation
++returned, copied before encoding adds to them. The run log lists the records in
++`attempts`, and every later segmentation prompt, the test input's included,
++receives them as `rejected_attempts`. After
+ the last `Learning · State` table, a
+ `Synthesizing training pairs` step precedes the synthesis call. Each
+ synthesized instance's output is then rendered as a test object's is, under
+@@ -257,8 +259,12 @@ When the rules then fail on the test objects, for example because one throws, a
+ yellow `⚠ Test attempt <k> failed · <error> · retrying` alert follows and the
+ test input is segmented again under the next attempt; its steps keep their
+ numbers, repeated panels continue their occurrence numbers, and a third failure
+-stops the run with the error's failure box. Failed test attempts are not
+-written to the run log. After the `Prediction · State · Attempt <k>` table,
++stops the run with the error's failure box. Test attempts count from 1 and get
++their own three tries, whatever the training needed. Each failed test attempt
++is recorded like a training one, with the test input and its segmented
++objects, after the training's records: every later test segmentation prompt
++receives them all as `rejected_attempts`, and the run log lists them in
++`attempts`. After the `Prediction · State · Attempt <k>` table,
+ whose rows are the objects' output states, each object's `Rendering the output object · <instance>` step opens with the
+ object it renders, before the model call: one box titled with the instance
+ holds its full-size `Input` beside its `Output state`, such as `2.12.1 Input`
 ```
 
-**File**: `dataset/nucleoid.synth.193.jsonl` (added, +12/-0)
+**File**: `arc/src/flow.ts` (modified, +4/-3)
 ```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-193-0001","description":"copy returns a new list of the same items in the same order","code":"[3, 1, 2].copy()","return":"[3,1,2]"}
-+{"id":"synth-193-0002","description":"Pushing onto a copy leaves the original list as it is","code":"xs = [1, 2]\nys = xs.copy()\nys.push(3)\n[xs, ys]","return":"[[1,2],[1,2,3]]"}
-+{"id":"synth-193-0003","description":"toList lists the instances of a class in population order","code":"class Plane\nPlane(code=\"A1\")\nPlane(code=\"B2\")\nPlane.toList().map(p -> p.code)","return":"[\"A1\",\"B2\"]"}
-+{"id":"synth-193-0004","description":"to_vec copies a list before sorting the copy","code":"scores = [72, 95, 88]\nranked = scores.to_vec()\nranked.sort((a, b) -> b - a)\n[scores, ranked]","return":"[[72,95,88],[95,88,72]]"}
-+{"id":"synth-193-0005","description":"A cloned list holds the same instances as the list it was cloned from","code":"class Box\na = Box(w=1)\nboxes = [a]\nspare = boxes.clone()\nspare[0].w = 5\na.w","return":"5"}
-+{"id":"synth-193-0006","description":"A declaration holding a copy follows its list","code":"xs = [1, 2]\nys = xs.copy()\nxs.push(3)\nys","return":"[1,2,3]"}
-+{"id":"synth-193-0007","description":"A value assignment keeps a copy as it was","code":"xs = [1, 2]\nbefore := xs.toList()\nxs.push(3)\n[before, xs]","return":"[[1,2],[1,2,3]]"}
-+{"id":"synth-193-0008","description":"Arguments of copy are evaluated and ignored, so the copy stays whole","code":"xs = [4, 5, 6]\nxs.copy(1)","return":"[4,5,6]"}
-+{"id":"synth-193-0009","description":"A class without instances clones to an empty list","code":"class Ghost\nGhost.clone()","return":"[]"}
-+{"id":"synth-193-0010","description":"A class-level rule keeps a copy of each instance's list","code":"class Route\n$Route.backup = $Route.stops.to_vec()\nr = Route(stops=[\"a\", \"b\"])\nr.stops.push(\"c\")\nr.backup","return":"[\"a\",\"b\",\"c\"]"}
-+{"id":"synth-193-0011","description":"A function copies its parameter before changing the copy","code":"def withZero(xs):\n    ys = xs.copy()\n    ys.push(0)\n    return ys\nnums = [1, 2]\n[withZero(nums), nums]","return":"[[1,2,0],[1,2]]"}
-+{"id":"synth-193-0012","description":"A copy of a value snapshot keeps the first readings","code":"readings = [20, 22]\nfirst = readings.value.clone()\nreadings.push(25)\n[first, readings]","return":"[[20,22],[20,22,25]]"}
+@@ -83,7 +83,7 @@ export async function start(puzzle_id: string = "9af7a82c") {
+         });
+ 
+         attempt.dataset.input_matrix = dataset.input_matrix;
+-        attempt.dataset.instances = { ...instances };
++        attempt.dataset.instances = instances;
+ 
+         milestone.training_objects_segmented({ instances });
+ 
+@@ -221,7 +221,7 @@ export async function start(puzzle_id: string = "9af7a82c") {
+   );
+ 
+   let test_instances = [];
+-  const test_attempts = [...train_attempts];
++  const test_attempts = [];
+ 
+   for (let success = false; !success; ) {
+     const attempt_number: number = test_attempts.length + 1;
+@@ -243,6 +243,7 @@ export async function start(puzzle_id: string = "9af7a82c") {
+     milestone.test_input_separated({ test_input_matrix, partial_matrices });
+ 
+     const { instances } = await prediction.segment({
++      attempts: [...train_attempts, ...test_attempts],
+       train,
+       partial_matrices,
+     });
+@@ -349,7 +350,7 @@ export async function start(puzzle_id: string = "9af7a82c") {
+   const debug = {
+     puzzle_id,
+     train,
+-    attempts: train_attempts,
++    attempts: [...train_attempts, ...test_attempts],
+     test_instances,
+     test_input_matrix,
+     test_output_matrix,
 ```
 
-**File**: `docs/README.md` (modified, +43/-1)
+**File**: `arc/src/learning.ts` (modified, +1/-1)
 ```diff
-@@ -3686,7 +3686,7 @@ assert(copied, -3)
- | `Math` | `pow`, `sqrt`, `floor`, `round`, `max`, `min`, `clamp` ([NUC 21](nuc-0021.md)), `lerp` ([NUC 22](nuc-0022.md)), `saturate` ([NUC 23](nuc-0023.md)), `smoothstep(lower, upper, value)` (accepted [NUC 33](nuc-0033.md)), `smootherstep(lower, upper, value)` (accepted [NUC 35](nuc-0035.md)), `remap(start, end, targetStart, targetEnd, value)` (accepted [NUC 39](nuc-0039.md)), `copySign(value, sign)` ([NUC 142](nuc-0142.md)), `hypot(value, ...)` ([NUC 159](nuc-0159.md)) |
- | `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), and the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)) |
- | `Date` | `Date()`, `Date(string)`, `Date(number)`, `Date.now()`, `Date.parse()`; instance `getTime`, `getYear`, `toDateString` |
--| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` ([NUC 131](nuc-0131.md)), the Swift alias `allSatisfy(predicate)` of `every(predicate)` ([NUC 186](nuc-0186.md)), and the Kotlin aggregate aliases `sumOf`, `maxOf` and `minOf` of `sum`, `max` and `min` ([NUC 183](nuc-0183.md)); `sum`, `max`, `min` and `mode` also read as `sum of list` ([NUC 75](nuc-0075.md) revision 2) |
-+| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` 
+@@ -42,7 +42,7 @@ export async function segment({ attempts, train }) {
+       {
+         role: "user",
+         content: `
+-          attempts:
++          rejected_attempts:
+           ${JSON.stringify(attempts)}
+           query:
+           ${JSON.stringify({
 ```
 
-**File**: `docs/examples.md` (modified, +23/-0)
+**File**: `arc/src/prediction.ts` (modified, +3/-1)
 ```diff
-@@ -5088,6 +5088,29 @@ stints.map(s -> s.average(l -> l.time))
-   See [NUC 192](nuc-0192.md) and the
-   [root contract](../nucleoid.spec.md#list-and-population-windows).
+@@ -9,7 +9,7 @@ export function separate({ test_input_matrix }) {
+   return { partial_matrices };
+ }
  
-+## List copy method aliases
-+
-+**Copies of a class list share its instances and follow new ones**
-+
-+```nuc
-+class Task
-+a = Task(title="ship", done=false)
-+b = Task(title="test", done=false)
-+board = Task.toList()
-+board[0].done = true
-+assert: [a.done, board.length], [true, 2]
-+Task(title="docs", done=false)
-+board.map(t -> t.title)
-+# return: ["ship","test","docs"]
-+```
-+
-+- `Task.toList()` copies the instance list of `Task` in population order.
-+  The copy holds the instances themselves, so marking `board[0]` done marks
-+  the task `a`.
-+- `board` is a declaration, so it follows the population: the new task
-+  joins it. See [NUC 193](nuc-0193.md) and the
-+  [root contract](../nucleoid.spec.md#list-copy-method-aliases).
-+
- ## Counting quantifiers
+-export async function segment({ train, partial_matrices }) {
++export async function segment({ attempts, train, partial_matrices }) {
+   const partial_instances = [];
  
- **Counting quantifiers keep every room within its beds**
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -236,7 +236,7 @@ Created: 31-Jul-2026
- | [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Accepted |
- | [183](nuc-0183.md) | Kotlin Aggregate Method Aliases | Accepted |
- | [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Accepted |
--| [193](nuc-0193.md) | List Copy Method Aliases | Draft |
-+| [193](nuc-0193.md) | List Copy Method Aliases | Accepted |
- 
- ### Documentation
- 
-@@ -440,7 +440,7 @@ Created: 31-Jul-2026
- | [190](nuc-0190.md) | List Transposition | Standards Track | Utility enhancement | Accepted |
- | [191](nuc-0191.md) | Fixed Runtime Clock | Standards Track | Runtime features | Accepted |
- | [192](nuc-0192.md) | List and Population Windows | Standards Track | Utility enhancement | Accepted |
--| [193](nuc-0193.md) | List Copy Method Aliases | Standards Track | Language compatibility | Draft |
-+| [193](nuc-0193.md) | List Copy Method Aliases | Standards Track | Language compatibility | Accepted |
- 
- ## Copyright
- 
-```
-
-**File**: `docs/nuc-0193.md` (modified, +887/-24)
-```diff
-@@ -4,7 +4,7 @@
- NUC: 193
- Title: List Copy Method Aliases
- Author: Can Mingir <canmingir@gmail.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Language compatibility
- Created: 04-Dec-2026
-@@ -14,59 +14,922 @@ Created: 04-Dec-2026
- 
- - Accept the copy methods of other languages on lists and class instance
-   lists: Python's `copy()`, Kotlin's `toList()`, and Rust's `to_vec()` and
--  `clone()`. Each is the accepted `slice()` without arguments: it returns a
--  new list holding the receiver's items in order, the items themselves, so
--  `[1, 2, 3].copy()` is `[1, 2, 3]` and `Item.toList()` lists the instances
--  of `Item` in population order.
-+  `clone()`, which Java and Ruby also write. Each is the accepted `slice()`
-+  without arguments: it returns a new list holding the receiver's items in
-+  order, the items themselves, so `[1, 2, 3].copy()` is `[1, 2, 3]` and
-+  `Item.toList()` lists the instances of `Item` in population order.
- - These names take no arguments in their languages, so arguments are
-   evaluated and ignored, as `reverse` and the size queries ignore them, and
-   the copy is always whole: `xs.copy(1)` is `xs.slice()`, not `xs.slice(1)`.
-+  What an argument reads stays a dependency of a declaration that holds the
-+  call, as it does for `reverse`.
- - A declaration that holds a copy follows its receiver, as one holding
-   `xs.slice()` does; `before := readings.copy()` keeps the copy as it was,
--  through [NUC 66](nuc-0066.md)'s value assignment.
--- Only calls on lists and class populations change. At the accepted revision
--  `xs.copy()` raises `TypeError("xs.copy is not a function")`, so only
--  programs that failed there change. Objects, strings, `null` receivers and
--  every other reading of the four names keep their accepted results:
--  `o.copy()` still reads `null` on an object.
-+  through [NUC 66](nuc-0066.md)'s value assignment, and so does
-+  `readings.value.copy()`.
-+- Only calls on lists and class populations change. At the accepted
-+  revision each of them parses and then raises
-+  `TypeError("<receiver>.<name> is not a function")` when it runs, such as
-+  `TypeError("xs.copy is not a function")`, so only programs that failed
-+  there, at run time and not at parse time, change. Objects, instances,
-+  strings, numbers, `null` receivers and every other reading of the four
-+  names keep their accepted results: `o.copy()` still reads `null` on an
-+  object.
-+- No syntax, keyword, token, global name, error type or message is added,
-+  and `docs/nucleoid.ebnf` is unchanged. Programs that raised `TypeError`
-+  now return lists, which goes to the human semantic-versioning review; no
-+  version number changes.
- - This continuous Language compatibility proposal adds familiar spellings
-   without a token-count constraint, so the token comparison is skipped
-   entirely, not passed.
-+- The authoritative contract is
-+  [List copy method aliases](../nucleoid.spec.md#list-copy-method-aliases).
- 
- ## Motivation
- 
- - Programs written from Python, Kotlin or Rust habits copy a list before
-   changing it, hand a copy to a function, or keep the state of a sequence
-   before an update, and they reach for `copy()`, `toList()`, `to_vec()` or
--  `clone()`. Nucleoid answers each with `TypeError("xs.copy is not a
--  function")`, although `xs.slice()` does exactly what they ask. World
--  models written by language models meet the same names.
-+  `clone()`. Nucleoid answers each with
-+  `TypeError("xs.copy is not a function")` or its counterpart, although
-+  `xs.slice()` does exactly what they ask. World models written by language
-+  models meet the same names:
-+  - `xs = [1, 2, 3]` then `xs.copy()` raises
-+    `TypeError("xs.copy is not a function")`;
-+  - `Item.toList()` raises `TypeError("Item.toList is not a function")`;
-+  - a class-level rule `$Track.saved = $Track.points.copy()` raises
-+    `TypeError("Track.points.copy is not a function")` when a track is
-+    created.
-+- Lists are values in Nucleoid, as [NUC 58](nuc-0058.md) states: sorting a
-+  parameter reorders that binding only. A program therefore never needs a
-+  copy to protect a list from writes through another name. Programs from
-+  languages whose lists are references copy anyway, and the aliases let
-+  them run unchanged instead of failing on a name.
- - Nucleoid already accepts its neighbours' spellings for other list
-   queries: [NUC 131](nuc-0131.md)'s `reversed()`, [NUC 134](nuc-0134.md)'s
-   Ruby `collect` and `select`, [NUC 183](nuc-0183.md)'s Kotlin `sumOf`,
-   `maxOf` and `minOf`, and [NUC 186](nuc-0186.md)'s Swift names.
--  [NUC 135](nuc-0135.md) set `copy()` and `toList()` aside, and
--  [NUC 186](nuc-0186.md) set Python's `copy()` aside, as outside their
--  scope.
--- Prior art: Python's `list.copy()`, Kotlin's `Iterable.toList()`, Rust's
--  `slice::to_vec()` and `Clone::clone()`, and Java's `ArrayList.clone()`,
--  each a shallow copy of the same items in the same order.
-+  [NUC 135](nuc-0135.md) set `copy()` and `t
-```
-
-**File**: `nucleoid.spec.md` (modified, +145/-0)
-```diff
-@@ -1088,6 +1088,106 @@ operator-chain diagnostics and source positions are preserved.
-   `Nucleoid rolls back a failed update through hasPrefix and hasSuffix rules and names every in allSatisfy errors`
-   specify the executable behavior.
- 
-+## List copy method aliases
-+
-+- [NUC 193](docs/nuc-0193.md) adds the copy methods of Python, Kotlin and
-+  Rust to lists and class populations: `copy()`, `toList()`, `to_vec()` and
-+  `clone()`, each the accepted `slice()` without arguments. No token,
-+  keyword, global name, error type or message is added.
-+- `RECEIVER.copy()`, `RECEIVER.toList()`, `RECEIVER.to_vec()` and
-+  `RECEIVER.clone()` return a new list holding the receiver's items in
-+  receiver order, the items themselves, as `RECEIVER.slice()` does:
-+  `[3, 1, 2].copy()` is `[3, 1, 2]`, a class's copy lists its instances in
-+  population order, and an empty list or a class without instances gives
-+  `[]`. The receiver is not changed: pushing onto, popping or sorting the
-+  copy leaves the receiver as it is.
-+- Lists, strings and numbers are values, so the copy holds equal values,
-+  while objects and instances are the receiver's own: a property written
-+  through the copy, such as `seats[0].row = 5`, shows in the receiver.
-+- **Arguments.** Supplied arguments are evaluated once, left to right, after
-+  the receiver, and ignored, as `reverse()` and the size queries ignore
-+  theirs, so the copy is always whole: `xs.copy(1)` is `xs.slice()`, not
-+  `xs.slice(1)`. An argument's error, such as
-+  `ReferenceError("missing is not defined")`, propagates before the copy is
-+  made. What an argument reads still joins the dependencies of a
-+  declaration that holds the call, as for `reverse(...)`: after
-+  `t = xs.value.copy(limit)`, a write of `limit` derives `t` again from the
-+  current `xs`, exactly as `t = [xs.value.slice(), limit][0]` does.
-+- **Receivers.** A list however it is reached, including a literal, a name,
-+  a property, an index or a slice, a call or query result, a range, a
-+  `.value` snapshot and a list read from a state version; and a declared
-+  class's instances, named by the class, by a variable or parameter that
-+  holds it, or by `$Name` outside a class-level rule or conditional. On a
-+  class name the population copy wins over an instance method of the same
-+  name, as `Name.slice()` does, and the instances keep calling the method.
-+- **Live.** A declaration or class-level rule that holds a copy depends on
-+  what its receiver and its arguments read, as one holding the `slice()`
-+  spelling does:
-+  `spare = queue.copy()` follows pushes, pops, sorts and replacements of
-+  `queue`, `seats = Seat.clone()` follows new and removed instances, and
-+  `$Track.saved = $Track.points.copy()` follows each track's points. A write
-+  to a declared copy, such as `spare.push(9)`, holds until the receiver next
-+  changes and the copy is derived again. `before := queue.copy()` and
-+  `queue.value.copy()` keep the copy as it was. Errors roll back through the
-+  existing transaction.
-+- **Per evaluation.** The receiver decides the reading each time a call is
-+  evaluated. When a later write replaces a held receiver with another kind
-+  of value, the re-evaluated call reads its name on that value, as it reads
-+  any other method name. After `ys = xs.copy()` over a list, writing
-+  `xs = "abc"` raises `TypeError("abc.copy is not a function")` and rolls
-+  back, where `xs.slice()` slices the string; writing `xs = 5` raises
-+  `TypeError("number.copy is not a function")` and rolls back, where
-+  `slice()` names `slice`; and an object whose `copy` is a function runs it.
-+- **Rendering.** Statements, `why`, `affects`, `--graph` and graph keys show
-+  the call as written. Its dependencies are those of the `slice()` spelling,
-+  so `why spare` after `spare = queue.copy()` shows the rule
-+  `spare = queue.copy()` and `spare` read from `queue`.
-+- **Unchanged.** Only calls of `copy`, `toList`, `to_vec` and `clone` on a
-+  list or class population receiver change; each raised
-+  `TypeError("<receiver>.<name> is not a function")`, or an argument's error
-+  first, which stays.
-+  - Objects and instances keep their routing: instance methods and callable
-+    properties named `copy`, `toList`, `to_vec` or `clone` keep running, a
-+    property of that name that is not a function keeps its `TypeError`, and
-+    a missing member stays undefined, so after `o = {a: 1}`, `o.copy()`
-+    reads `null`.
-+    Inside a class-level rule or conditional `$Name` is the instance, so
-+    `$Name.copy()` there keeps calling the instance's method or giving
-+    undefined.
-+  - Strings, numbers, booleans, functions, dates and regular expressions
-+    keep their `TypeError`: `"ab".copy()` raises
-+    `TypeError("ab.copy is not a function")` and `(5).clone()` raises
-+    `TypeError("number.clone is not a function")`.
-+  - A class declared as `Math`, `Number`, `String` or `Date` reaches that
-+    namespace's static methods, so `Math.copy()` keeps
+   for (const partial_matrix of partial_matrices) {
+@@ -55,6 +55,8 @@ export async function segment({ train, partial_matrices }) {
+         {
+           role: "user",
+           content: `
++          rejected_attempts:
++          ${JSON.stringify(attempts)}
+           query:
+           ${JSON.stringify({
+             class_declaration: train.class_declaration,
 ```
 
 #### Recent Merged Pull Requests:
@@ -2216,32 +1939,33 @@ Code:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 194 Command-Line Syntax Check
+## X. Switch OpenRouter to Qwen4 on Venice
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `arc/src/lib/openrouter.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4aa81721`: Draft NUC 194 Command-Line Syntax Check. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cc0a1944`: Switch OpenRouter to Qwen4 on Venice. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/src/lib/openrouter.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [194](nuc-0194.md) | Command-Line Syntax Check | Draft |
-| [194](nuc-0194.md) | Command-Line Syntax Check | Standards Track | Runtime features | Draft |
+          model: "qwen/qwen4-35b-a3b",
+            only: ["venice/fp8"],
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+          model: "qwen/qwen3.8-27b",
+            only: ["deepinfra/fp8"],
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4aa81721` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cc0a1944` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

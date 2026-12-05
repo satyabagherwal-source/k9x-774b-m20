@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T08:31:17.527Z",
+  "updated_at": "2026-12-05T09:28:39.010Z",
   "stats": {
-    "total_discovered": 14503,
-    "approved_pending_harvest": 13781,
+    "total_discovered": 14507,
+    "approved_pending_harvest": 13785,
     "harvested_count": 0,
     "rejected_count": 722,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13782,
+      "COMMUNITY_AND_EXPERT": 13786,
       "OFFICIAL_DOCUMENTATION": 415,
       "STANDARDS_AND_SPECIFICATIONS": 189,
       "ENGINEERING_BLOGS": 8,
@@ -314042,6 +314042,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nasiko-labs-nasiko-learnings.md",
         "fileName": "nasiko-labs-nasiko-learnings.md"
+      }
+    },
+    "SRC-1564A44861F1": {
+      "id": "SRC-1564A44861F1",
+      "url": "https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt",
+      "title": "https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T09:28:38.512Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shifthackz-stable-diffusion-kmp-learnings.md",
+        "fileName": "shifthackz-stable-diffusion-kmp-learnings.md"
+      }
+    },
+    "SRC-273913190480": {
+      "id": "SRC-273913190480",
+      "url": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html",
+      "title": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T09:28:38.668Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shifthackz-stable-diffusion-kmp-learnings.md",
+        "fileName": "shifthackz-stable-diffusion-kmp-learnings.md"
+      }
+    },
+    "SRC-7451CFB04CA6": {
+      "id": "SRC-7451CFB04CA6",
+      "url": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html",
+      "title": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T09:28:38.841Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shifthackz-stable-diffusion-kmp-learnings.md",
+        "fileName": "shifthackz-stable-diffusion-kmp-learnings.md"
+      }
+    },
+    "SRC-EE574D7C0DF5": {
+      "id": "SRC-EE574D7C0DF5",
+      "url": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html",
+      "title": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T09:28:39.010Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shifthackz-stable-diffusion-kmp-learnings.md",
+        "fileName": "shifthackz-stable-diffusion-kmp-learnings.md"
       }
     }
   }

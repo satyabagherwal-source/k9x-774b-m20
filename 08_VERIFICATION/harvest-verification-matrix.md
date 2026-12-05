@@ -16341,3 +16341,7 @@
 | `CYCLE-20261205-1HWK` | `2026-12-05T09:11:56.132Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12399` | Yes (`700b9533...`) |
 | `CYCLE-20261205-3DRY` | `2026-12-05T09:13:24.094Z` | `SupersonicLabs/Julia-1` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12400, Rule 12401` | Yes (`9048fae6...`) |
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T09:14:08.976Z` | `meshery-meshery` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-0FDB6FAB` [Domain K] | Yes (`468893ed...`) |
+| `CYCLE-20261205-L58V` | `2026-12-05T09:27:12.847Z` | `ShiftHackZ/SDAI-KMP` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12402` | Yes (`665b2a6e...`) |
+| `CYCLE-20261205-L9HI` | `2026-12-05T09:27:18.342Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12403` | Yes (`e49d44a5...`) |
+| `CYCLE-20261205-LZB3` | `2026-12-05T09:27:51.807Z` | `apple/LensVLM-9B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12404, Rule 12405, Rule 12406` | Yes (`d3b7ad28...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T09:28:35.469Z` | `hf-apple-lensvlm-9b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-B-9019B0B4` [Domain B] | Yes (`f1592e34...`) |

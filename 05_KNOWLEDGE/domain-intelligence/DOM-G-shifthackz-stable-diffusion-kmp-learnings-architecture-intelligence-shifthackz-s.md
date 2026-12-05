@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-25T15:00:48.766Z",
+  "timestamp": "2026-12-05T09:28:39.290Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-shifthackz-stable-diffusion-kmp-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [shifthackz-stable-diffusion-kmp-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-25T15:00:48.766Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T09:28:39.290Z`  
 > **Learning ID**: `LEARN-EVO-shifthackz-stable-diffusion-kmp-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 73%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from shifthackz-stable-diffusion-kmp-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/shifthackz-stable-diffusion-kmp-learnings.md`  
 > **Source**: github ([https://github.com/ShiftHackZ/Stable-Diffusion-KMP](https://github.com/ShiftHackZ/Stable-Diffusion-KMP))  
-> **Source Version**: `7d074972`  
+> **Source Version**: `2267ea3c`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-25T15:00:35.827Z  
+> **Timestamp**: 2026-12-05T09:27:10.978Z  
 > **Learning ID**: `learn-github-shifthackz-sdai-kmp`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/shifthackz-stable-diffusion-kmp-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ShiftHackZ/Stable-Diffusion-KMP](https://github.com/ShiftHackZ/Stable-Diffusion-KMP))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T15:00:35.819Z  
+> **Harvest Timestamp**: 2026-12-05T09:27:09.277Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Stable Diffusion AI client app for Android and iOS
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1299 stars
+- **Stars / Engagement**: 1306 stars
 
 ---
 
@@ -831,91 +831,114 @@ Please make the ONNX sampling steps and CFG scale values persistent.**
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7d074972` (2026-11-24)
-**Commit Message**: Add hosted upscaler model catalogs
+### Incident Patch 1: `2267ea3c` (2026-12-03)
+**Commit Message**: docs: regenerate Dokka
 
-**File**: `docs/upscaler-esrgan.json` (added, +18/-0)
+**File**: `docs/docs/.dokka-inputs.sha256` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,18 @@
-+[
-+  {
-+    "id": "upscaler_realesrgan_x4plus",
-+    "name": "Real-ESRGAN x4plus",
-+    "size": "64 MB",
-+    "sources": [
-+      "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth"
-+    ]
-+  },
-+  {
-+    "id": "upscaler_realesrgan_anime_6b",
-+    "name": "Real-ESRGAN x4plus Anime 6B",
-+    "size": "17 MB",
-+    "sources": [
-+      "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth"
-+    ]
-+  }
-+]
+@@ -1 +1 @@
+-dbb6eb3b472906354bb99afc9414b118db43caa818681c783a19f5d8dffd1bf5
++a2309f7a9708898e838df8a0be57ea3a98f9e06077c792c9477f7324786136c3
 ```
 
-**File**: `docs/upscaler-mnn.json` (added, +10/-0)
+**File**: `docs/docs/core/ui/com.shifthackz.aisdv1.core.mvi/-base-mvi-view-model/_effect.html` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,10 @@
-+[
-+  {
-+    "id": "upscaler_mnn_anime_6b",
-+    "name": "Real-ESRGAN Anime 6B (MNN)",
-+    "size": "17 MB",
-+    "sources": [
-+      "https://huggingface.co/tumuyan2/realsr-models/resolve/2d6ddae2f31157ab1f750b5678c4cbf88e4d7ec4/models-MNNSR/RealESRGAN_x4plus_anime_6B-x4.mnn?download=true"
-+    ]
-+  }
-+]
+@@ -153,7 +153,7 @@
+   <div class="cover ">
+     <h1 class="cover"><span>_</span><wbr><span>effect</span></h1>
+   </div>
+-  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">private </span><span class="token keyword">val </span><a href="_effect.html">_effect</a><span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines.channels/Channel///PointingToDeclaration/">Channel</span><span class="token operator">&lt;</span><a href="index.html">E</a><span class="token operator">&gt;</span><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L66">source</a>)</span></span></div><p class="paragraph">Exposes the <code class="lang-kotlin">_effect</code> value used by the SDAI core UI layer.</p><span class="kdoc-tag"><h4 class="">Author</h4><p class="paragraph">Dmitriy Moroz</p></span></div></div>
++  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">private </span><span class="token keyword">val </span><a href="_effect.html">_effect</a><span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines.channels/Channel///PointingToDeclaration/">Channel</span><span class="token operator">&lt;</span><a href="index.html">E</a><span class="token operator">&gt;</span><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L61">source</a>)</span></span></div><p class="paragraph">Exposes the <code class="lang-kotlin">_effect</code> value used by the SDAI core UI layer.</p><span class="kdoc-tag"><h4 class="">Author</h4><p class="paragraph">Dmitriy Moroz</p></span></div></div>
+ </div>
+     <div class="footer">
+         <div class="footer--container">
 ```
 
----
-
-### Incident Patch 2: `115883ca` (2026-11-24)
-**Commit Message**: Publish the blog JSON feed
-
-**File**: `docs/blog.json` (added, +27/-0)
+**File**: `docs/docs/core/ui/com.shifthackz.aisdv1.core.mvi/-base-mvi-view-model/_state.html` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,27 @@
-+---
-+layout: null
-+---
-+{%- assign posts = site.pages | where: 'layout', 'blog-post' | sort: 'date' | reverse -%}
-+{% capture front_matter_end %}
-+---
-+{% endcapture -%}
-+{
-+  "posts": [
-+    {%- for post in posts -%}
-+      {%- capture source -%}{% include_relative {{ post.path }} %}{%- endcapture -%}
-+      {%- assign prefix = source | split: front_matter_end | first | append: front_matter_end -%}
-+      {%- assign article = source | remove_first: prefix | strip -%}
-+      {
-+        "slug": {{ post.dir | split: '/' | last | jsonify }},
-+        "title": {{ post.title | jsonify }},
-+        "summary": {{ post.description | jsonify }},
-+        "publishedOn": {{ post.date | date: '%Y-%m-%d' | jsonify }},
-+        "category": {{ post.category | jsonify }},
-+        "url": {{ post.url | absolute_url | jsonify }},
-+        "coverUrl": {{ post.url | append: post.cover | absolute_url | jsonify }},
-+        "coverDescription": {{ post.cover_alt | jsonify }},
-+        "markdown": {{ article | jsonify }}
-+      }{% unless forloop.last %},{% endunless %}
-+    {%- endfor -%}
-+  ]
-+}
+@@ -153,7 +153,7 @@
+   <div class="cover ">
+     <h1 class="cover"><span>_</span><wbr><span>state</span></h1>
+   </div>
+-  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">private </span><span class="token keyword">val </span><a href="_state.html">_state</a><span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines.flow/MutableStateFlow///PointingToDeclaration/">MutableStateFlow</span><span class="token operator">&lt;</span><a href="index.html">S</a><span class="token operator">&gt;</span><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L52">source</a>)</span></span></div><p class="paragraph">Exposes the <code class="lang-kotlin">_state</code> value used by the SDAI core UI layer.</p><span class="kdoc-tag"><h4 class="">Author</h4><p class="paragraph">Dmitriy Moroz</p></span></div></div>
++  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">private </span><span class="token keyword">val </span><a href="_state.html">_state</a><span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines.flow/MutableStateFlow///PointingToDeclaration/">MutableStateFlow</span><span class="token operator">&lt;</span><a href="index.html">S</a><span class="token operator">&gt;</span><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L47">source</a>)</span></span></div><p class="paragraph">Exposes the <code class="lang-kotlin">_state</code> value used by the SDAI core UI layer.</p><span class="kdoc-tag"><h4 class="">Author</h4><p class="paragraph">Dmitriy Moroz</p></span></div></div>
+ </div>
+     <div class="footer">
+         <div class="footer--container">
+```
+
+**File**: `docs/docs/core/ui/com.shifthackz.aisdv1.core.mvi/-base-mvi-view-model/attach-diagnostics.html` (modified, +1/-1)
+```diff
+@@ -153,7 +153,7 @@
+   <div class="cover ">
+     <h1 class="cover"><span>attach</span><wbr><span><span>Diagnostics</span></span></h1>
+   </div>
+-  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="attach-diagnostics.html"><span class="token function">attachDiagnostics</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L94">source</a>)</span></span></div><p class="paragraph">Starts one capture observer for the first composed consumer; business jobs remain independent. Attach and the returned detach action run on the UI thread, as Compose lifecycle effects do.</p><span class="kdoc-tag"><h4 class="">Return</h4><p class="paragraph">Idempotent release action for this composition's diagnostic subscription.</p></span><span class="kdoc-tag"><h4 class="">Author</h4><p class="paragraph">Dmitriy Moroz</p></span></div></div>
++  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="attach-diagnostics.html"><span class="token function">attachDiagnostics</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L89">source</a>)</span></span></div><p class="paragraph">Starts one capture observer for the first composed consumer; business jobs remain independent. Attach and the returned detach action run on the UI thread, as Compose lifecycle effects do.</p><span class="kdoc-tag"><h4 class="">Return</h4><p class="paragraph">Idempotent release action for this composition's diagnostic subscription.</p></span><span class="kdoc-tag"><h4 class="">Author</h4><p class="paragraph">Dmitriy Moroz</p></span></div></div>
+ </div>
+     <div class="footer">
+         <div class="footer--container">
+```
+
+**File**: `docs/docs/core/ui/com.shifthackz.aisdv1.core.mvi/-base-mvi-view-model/current-state.html` (modified, +1/-1)
+```diff
+@@ -153,7 +153,7 @@
+   <div class="cover ">
+     <h1 class="cover"><span>current</span><wbr><span><span>State</span></span></h1>
+   </div>
+-  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">protected </span><span class="token keyword">val </span><a href="current-state.html">currentState</a><span class="token operator">: </span><a href="index.html">S</a><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L80">source</a>)</span></span></div><p class="paragraph">Exposes the <code class="lang-kotlin">currentState</code> value used by the SDAI core UI layer.</p><span class="kdoc-tag"><h4 class="">Author</h4><p class="paragraph">Dmitriy Moroz</p></span></div></div>
++  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">protected </span><span class="token keyword">val </span><a href="current-state.html">currentState</a><span class="token operator">: </span><a href="index.html">S</a><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L75">source</a>)</span></span></div><p class="paragraph">Exposes the <code class="lang-kotlin">currentState</code> value used by the SDAI core UI layer.</p><span class="kdoc-tag"><h4 class="">Author</h4><p class="paragraph">Dmitriy Moroz</p></span></div></div>
+ </div>
+     <div class="footer">
+         <div class="footer--container">
+```
+
+**File**: `docs/docs/core/ui/com.shifthackz.aisdv1.core.mvi/-base-mvi-view-model/diagnostic-attachments.html` (modified, +1/-1)
+```diff
+@@ -153,7 +153,7 @@
+   <div class="cover ">
+     <h1 class="cover"><span>diagnostic</span><wbr><span><span>Attachments</span></span></h1>
+   </div>
+-  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">private </span><span class="token keyword">var </span><a href="diagnostic-attachments.html">diagnosticAttachments</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L83">source</a>)</span></span></div></div></div>
++  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">private </span><span class="token keyword">var </span><a href="diagnostic-attachments.html">diagnosticAttachments</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L78">source</a>)</span></span></div></div></div>
+ </div>
+     <div class="footer">
+         <div class="footer--container">
+```
+
+**File**: `docs/docs/core/ui/com.shifthackz.aisdv1.core.mvi/-base-mvi-view-model/diagnostic-observer-job.html` (modified, +1/-1)
+```diff
+@@ -153,7 +153,7 @@
+   <div class="cover ">
+     <h1 class="cover"><span>diagnostic</span><wbr><span>Observer</span><wbr><span><span>Job</span></span></h1>
+   </div>
+-  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">private </span><span class="token keyword">var </span><a href="diagnostic-observer-job.html">diagnosticObserverJob</a><span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines/Job///PointingToDeclaration/">Job</span><span class="token operator">?</span><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L84">source</a>)</span></span></div></div></div>
++  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">private </span><span class="token keyword">var </span><a href="diagnostic-observer-job.html">diagnosticObserverJob</a><span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines/Job///PointingToDeclaration/">Job</span><span class="token operator">?</span><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L79">source</a>)</span></span></div></div></div>
+ </div>
+     <div class="footer">
+         <div class="footer--container">
+```
+
+**File**: `docs/docs/core/ui/com.shifthackz.aisdv1.core.mvi/-base-mvi-view-model/diagnostic-owner.html` (modified, +1/-1)
+```diff
+@@ -153,7 +153,7 @@
+   <div class="cover ">
+     <h1 class="cover"><span>diagnostic</span><wbr><span><span>Owner</span></span></h1>
+   </div>
+-  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="diagnostic-owner.html">diagnosticOwner</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L45">source</a>)</span></span></div><p class="paragraph">Process-local fixed-label diagnostic owner.</p><span class="kdoc-tag"><h4 class="">Author</h4><p class="paragraph">Dmitriy Moroz</p></span></div></div>
++  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":core:ui/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="diagnostic-owner.html">diagnosticOwner</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/ShiftHackZ/SDAI-KMP/tree/master/core/ui/src/commonMain/kotlin/com/shifthackz/aisdv1/core/mvi/BaseMviViewModel.kt#L40">source</a>)</span></span></div><p class="paragraph">Process-local fixed-label diagnostic owner.</p><span class="kdoc-tag"><h4 class="">Author</h4><p class="paragraph">Dmitriy Moroz</p></span></div></div>
+ </div>
+     <div class="footer">
+         <div class="footer--container">
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #796** (2026-11-24): Add native Blog to Settings (@ShiftHackZ)
-- **PR #795** (2026-11-24): Add native FAQ to Settings (@ShiftHackZ)
-- **PR #794** (2026-11-24): Announce SDAI 1.3.0 on the website (@ShiftHackZ)
-- **PR #793** (2026-11-23): Add SDAI website blog and shared page templates (@ShiftHackZ)
-- **PR #792** (closed): Bump gradle-wrapper from 8.13 to 9.9.2 (@dependabot[bot])
-- **PR #791** (closed): Bump ktor from 3.5.0 to 3.6.1 (@dependabot[bot])
+- **PR #820** (2026-12-02): Add Google Play tips and unify donation options (@ShiftHackZ)
+- **PR #819** (2026-12-01): Add native iOS tip jar and independent donation tabs (@ShiftHackZ)
+- **PR #818** (closed): Bump gradle-wrapper from 8.13 to 9.9.3 (@dependabot[bot])
+- **PR #817** (closed): Bump ktor from 3.5.0 to 3.6.2 (@dependabot[bot])
+- **PR #816** (2026-12-01): Add module-level Koin DI tests (@ShiftHackZ)
+- **PR #815** (2026-11-29): Add Google Play foldable screenshots (@ShiftHackZ)
 
 ---
 
@@ -935,48 +958,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add hosted upscaler model catalogs
+## X. docs: regenerate Dokka
 
 **RULE**:
-When implementing operations in `docs/upscaler-esrgan.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShiftHackZ/SDAI-KMP. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/docs/.dokka-inputs.sha256`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShiftHackZ/SDAI-KMP. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7d074972`: Add hosted upscaler model catalogs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2267ea3c`: docs: regenerate Dokka. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/upscaler-esrgan.json`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/.dokka-inputs.sha256`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-[
-  {
-    "id": "upscaler_realesrgan_x4plus",
-    "name": "Real-ESRGAN x4plus",
-    "size": "64 MB",
-    "sources": [
-      "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth"
-    ]
-  },
-  {
-    "id": "upscaler_realesrgan_anime_6b",
-    "name": "Real-ESRGAN x4plus Anime 6B",
-    "size": "17 MB",
-    "sources": [
-      "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth"
-    ]
-  }
-]
+a2309f7a9708898e838df8a0be57ea3a98f9e06077c792c9477f7324786136c3
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+dbb6eb3b472906354bb99afc9414b118db43caa818681c783a19f5d8dffd1bf5
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7d074972` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2267ea3c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

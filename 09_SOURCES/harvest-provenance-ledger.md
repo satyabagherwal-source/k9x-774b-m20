@@ -16374,3 +16374,7 @@ Every entry in this ledger must capture:
 | `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `84205dbb` | Multi-dimensional audit evidence | 2026-12-05T09:11:56.137Z |
 | `learn-huggingface-supersoniclabs-julia-1` | `https://huggingface.co/SupersonicLabs/Julia-1` | `hf-superso` | Multi-dimensional audit evidence | 2026-12-05T09:13:24.099Z |
 | `learn-dom-k-0fdb6fab` | `project://meshery-meshery` | `84205dbb` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshery-meshery-learnings.md` | 2026-12-05T09:14:08.976Z |
+| `learn-github-shifthackz-sdai-kmp` | `https://github.com/ShiftHackZ/Stable-Diffusion-KMP` | `2267ea3c` | Multi-dimensional audit evidence | 2026-12-05T09:27:12.853Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `cc0a1944` | Multi-dimensional audit evidence | 2026-12-05T09:27:18.348Z |
+| `learn-huggingface-apple-lensvlm-9b` | `https://huggingface.co/apple/LensVLM-9B` | `hf-apple-l` | Multi-dimensional audit evidence | 2026-12-05T09:27:51.813Z |
+| `learn-dom-b-9019b0b4` | `project://hf-apple-lensvlm-9b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-apple-lensvlm-9b-learnings.md` | 2026-12-05T09:28:35.469Z |

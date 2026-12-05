@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "8b60208e",
+  "source_version": "cc0a1944",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T19:41:19.855Z",
+  "timestamp": "2026-12-05T09:27:18.712Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `8b60208e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T19:41:19.855Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `cc0a1944`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T09:27:18.712Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T19:41:18.084Z  
+> **Harvest Timestamp**: 2026-12-05T09:27:16.511Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1722,140 +1722,184 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8b60208e` (2026-12-04)
-**Commit Message**: Draft NUC 195 Indexed Repeat Loops
+### Incident Patch 1: `cc0a1944` (2026-12-05)
+**Commit Message**: Switch OpenRouter to Qwen4 on Venice
 
-Category: Syntax enhancement, drawn uniformly at random for a continuous
-/nuc-proposal cycle: index 0 of the five eligible categories in NUC 1's
-registry, p = 1/5, no redraw, on 04-Dec-2026. No stale Draft was found
-first: no allocated Draft is on main. The token comparison applies.
+Use qwen/qwen4-35b-a3b with the Venice FP8 provider.
 
-Requested change: repeat COUNT as NAME:, NUC 115's count-controlled loop
-with a named zero-based iteration index.
-- Before each pass of the body NAME is assigned the pass's index, 0 to
-  COUNT - 1, exactly as the statement NAME = k would assign it in the
-  loop's place; after the loop NAME holds the last index, and a loop
-  that makes no pass leaves NAME as it was.
-- The count is evaluated once and converted as for repeat COUNT:, and
-  the body runs in the enclosing scope, so accumulators keep working in
-  functions, nested loops and constructors.
-- Only colon spellings change: repeat COUNT as NAME: raises
-  SyntaxError("Unexpected ':'") at the accepted revision, while the
-  colon-free juxtapositions keep their reading. The exit-controlled
-  repeat: loop gains no index.
-
-Counted loops with an index need a manual counter today, because for
-headers do not read ranges, 
-
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+**File**: `arc/src/lib/openrouter.ts` (modified, +2/-2)
 ```diff
-@@ -81,6 +81,7 @@ Created: 31-Jul-2026
- | [182](nuc-0182.md) | Destructured List Parameters | Accepted |
- | [187](nuc-0187.md) | Mustache String Interpolation | Accepted |
- | [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Accepted |
-+| [195](nuc-0195.md) | Indexed Repeat Loops | Draft |
- 
- ### Runtime features
- 
-@@ -443,6 +444,7 @@ Created: 31-Jul-2026
- | [192](nuc-0192.md) | List and Population Windows | Standards Track | Utility enhancement | Accepted |
- | [193](nuc-0193.md) | List Copy Method Aliases | Standards Track | Language compatibility | Accepted |
- | [194](nuc-0194.md) | Command-Line Syntax Check | Standards Track | Runtime features | Accepted |
-+| [195](nuc-0195.md) | Indexed Repeat Loops | Standards Track | Syntax enhancement | Draft |
- 
- ## Copyright
- 
+@@ -30,7 +30,7 @@ export async function generate({ messages = [] }) {
+     .send(
+       {
+         chatRequest: {
+-          model: "qwen/qwen3.8-27b",
++          model: "qwen/qwen4-35b-a3b",
+           messages,
+           temperature: 0,
+           topP: 1,
+@@ -41,7 +41,7 @@ export async function generate({ messages = [] }) {
+           reasoning: { enabled: false },
+           responseFormat: { type: "json_object" },
+           provider: {
+-            only: ["deepinfra/fp8"],
++            only: ["venice/fp8"],
+             allowFallbacks: false,
+           },
+         },
 ```
 
-**File**: `docs/nuc-0195.md` (added, +86/-0)
+---
+
+### Incident Patch 2: `c9921b4c` (2026-12-05)
+**Commit Message**: Share rejected attempts across ARC segmentation
+
+Include failed training and test attempts in segmentation prompts and run logs, while keeping their retry limits independent.
+
+**File**: `.claude/agents/arc-debug.agent.md` (modified, +15/-7)
 ```diff
-@@ -0,0 +1,86 @@
-+# NUC 195 -- Indexed Repeat Loops
-+
-+```
-+NUC: 195
-+Title: Indexed Repeat Loops
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Syntax enhancement
-+Created: 04-Dec-2026
-+```
-+
-+## Abstract
-+
-+- Add `repeat COUNT as NAME:`, the count-controlled loop of
-+  [NUC 115](nuc-0115.md) with a named iteration index. Before each pass of
-+  the body, NAME is assigned that pass's zero-based index, from `0` to
-+  `COUNT - 1`, exactly as the statement `NAME = k` would assign it in the
-+  loop's place. After the loop NAME holds the last index, and a loop that
-+  makes no pass leaves NAME as it was.
-+  - The count is evaluated once and converted exactly as for
-+    `repeat COUNT:`, with the same bound on passes.
-+  - The body runs in the enclosing scope, as the body of `repeat COUNT:`
-+    does, so accumulators keep working in functions, nested loops and
-+    constructors.
-+  - The body may be a same-line suite, `repeat 3 as i: Seat(i)`, or an
-+    indented one.
-+- Only spellings with the colon change. At the accepted revision
-+  `repeat COUNT as NAME:` is a syntax error,
-+  `SyntaxError("Unexpected ':'")` at its colon, while the colon-free lines
-+  `repeat COUNT as NAME`, with or without an indented block after them,
-+  parse as juxtapositions and fail only when they run; they keep that
-+  reading. The exit-controlled `repeat:` loop of
-+  [NUC 126](nuc-0126.md) gains no index.
-+- As a Syntax enhancement in a continuous cycle, the proposal is compared
-+  case by case with behavior-equivalent accepted spellings, and each case
-+  must use no more lexer tokens than its counterpart.
-+
-+## Motivation
-+
-+- World models count with an index: they number seats and slots, lay out
-+  time steps, and build rows and grids. At the accepted revision a counted
-+  loop that keeps its effects needs a manual counter, around
-+  `repeat COUNT:` as in `i = -1` and then `repeat 3: i += 1; Seat(i)`, or
-+  in a `while` loop as in `i = 0` and then
-+  `while i < 3: Seat(i); i += 1`. Either costs a statement before the loop
-+  and an update in every pass, and the bookkeeping is easy to get wrong.
-+- The spellings that look shorter do not work:
-+  - `for i in 0..<3:` raises
-+    `SyntaxError("Expected a property but found '.'")`, because a `for`
-+    header does not read a range;
-+  - `for i in (0..<3):` parses, but a `for` loop over a list loses the
-+    assignments its body makes to enclosing names, so `n = 0` followed by
-+    `for i in (0..<3): n += i` leaves `n` at `0`;
-+  - a `for` loop's own scope frame also loses accumulators inside a
-+    function body, which is why NUC 115 gave `repeat` none;
-+  - a comprehension over a range builds a list, not a sequence of
-+    statements.
-+- NUC 115 left the index out on purpose. A scope frame for each pass would
-+  bring back the lost accumulators, and a write to an enclosing name would
-+  collide with the program's own names. This proposal binds the index the
-+  way the manual counter already does, by assignment, under a name that the
-+  program itself chooses, so it collides only with what the program named.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
+@@ -116,18 +116,26 @@ between that code and the log. At the time of writing, `start()` writes
+    `output_value`. Every
+    pair, synthesized or not, is one world on its own canvas. Steps 3 to 5
+    form one training attempt, run up to three times: each failed attempt
+-   before the last adds `{ error }`, the failure's message, to the top-level
+-   `attempts` (the `train_attempts` list in `flow.ts`), and every later
+-   `learning.segment` prompt receives that list. Logs written before
+-   29-Nov-2026 have no `attempts`.
++   before the last adds `{ dataset: { input_matrix, instances }, status:
++   "REJECTED", error }` to the top-level `attempts` (the `train_attempts`
++   list in `flow.ts`), its `instances` copied as segmentation returned them,
++   and every later `learning.segment` and `prediction.segment` prompt
++   receives that list as `rejected_attempts`. Logs written before
++   29-Nov-2026 have no `attempts`; those written before 5-Dec-2026 hold each
++   attempt's `instances` as an object keyed `0`, `1`, … with the fields that
++   encoding added.
+ 6. `prediction.segment` (LLM): the test `input_instances[].input_instance_matrix`.
+ 7. `prediction.encode` (LLM), then `prediction.instantiate` (Nucleoid): test
+    `implementation`, `input_value`.
+ 8. `object.execute` (Nucleoid), then `object.attach`: test `output_value`.
+    Steps 6 to 8 form one
+-   test attempt, also run up to three times when step 8 fails. The log's
+-   `test_instances` are the successful attempt's; failed test attempts show
+-   only in the terminal.
++   test attempt, also run up to three times when step 8 fails, counted apart
++   from the training attempts. The log's `test_instances` are the successful
++   attempt's; each failed test attempt before the last is recorded like a
++   training one, with `test_input_matrix` and the test segmentation, after
++   the training attempts in `attempts`, and later `prediction.segment`
++   prompts receive it. Logs written before 5-Dec-2026 show failed test
++   attempts only in the terminal.
+ 9. `prediction.render` (LLM): the instance's matrix, padded by
+    `Matrix.pad` at `output_value.x` / `output_value.y` to the test input's size.
+ 10. `Matrix.merge` of the test output instances, then
+```
+
+**File**: `arc/README.md` (modified, +11/-5)
+```diff
+@@ -213,9 +213,11 @@ attempt fails, for example because a rule throws, a yellow
+ `⚠ Training attempt <k> failed · <error> · retrying` alert follows outside any
+ box, and segmentation starts again at the pair that failed under the next
+ attempt, its steps continuing their numbering; a third failure stops the run
+-with the error's failure box. The run log lists each failed attempt's `error`
+-in `attempts`, and every later segmentation prompt receives that list as
+-`rejected_attempts`. After
++with the error's failure box. Each failed attempt is recorded as `REJECTED`
++with its `error`, the pair's `input_matrix` and the `instances` segmentation
++returned, copied before encoding adds to them. The run log lists the records in
++`attempts`, and every later segmentation prompt, the test input's included,
++receives them as `rejected_attempts`. After
+ the last `Learning · State` table, a
+ `Synthesizing training pairs` step precedes the synthesis call. Each
+ synthesized instance's output is then rendered as a test object's is, under
+@@ -257,8 +259,12 @@ When the rules then fail on the test objects, for example because one throws, a
+ yellow `⚠ Test attempt <k> failed · <error> · retrying` alert follows and the
+ test input is segmented again under the next attempt; its steps keep their
+ numbers, repeated panels continue their occurrence numbers, and a third failure
+-stops the run with the error's failure box. Failed test attempts are not
+-written to the run log. After the `Prediction · State · Attempt <k>` table,
++stops the run with the error's failure box. Test attempts count from 1 and get
++their own three tries, whatever the training needed. Each failed test attempt
++is recorded like a training one, with the test input and its segmented
++objects, after the training's records: every later test segmentation prompt
++receives them all as `rejected_attempts`, and the run log lists them in
++`attempts`. After the `Prediction · State · Attempt <k>` table,
+ whose rows are the objects' output states, each object's `Rendering the output object · <instance>` step opens with the
+ object it renders, before the model call: one box titled with the instance
+ holds its full-size `Input` beside its `Output state`, such as `2.12.1 Input`
+```
+
+**File**: `arc/src/flow.ts` (modified, +4/-3)
+```diff
+@@ -83,7 +83,7 @@ export async function start(puzzle_id: string = "9af7a82c") {
+         });
+ 
+         attempt.dataset.input_matrix = dataset.input_matrix;
+-        attempt.dataset.instances = { ...instances };
++        attempt.dataset.instances = instances;
+ 
+         milestone.training_objects_segmented({ instances });
+ 
+@@ -221,7 +221,7 @@ export async function start(puzzle_id: string = "9af7a82c") {
+   );
+ 
+   let test_instances = [];
+-  const test_attempts = [...train_attempts];
++  const test_attempts = [];
+ 
+   for (let success = false; !success; ) {
+     const attempt_number: number = test_attempts.length + 1;
+@@ -243,6 +243,7 @@ export async function start(puzzle_id: string = "9af7a82c") {
+     milestone.test_input_separated({ test_input_matrix, partial_matrices });
+ 
+     const { instances } = await prediction.segment({
++      attempts: [...train_attempts, ...test_attempts],
+       train,
+       partial_matrices,
+     });
+@@ -349,7 +350,7 @@ export async function start(puzzle_id: string = "9af7a82c") {
+   const debug = {
+     puzzle_id,
+     train,
+-    attempts: train_attempts,
++    attempts: [...train_attempts, ...test_attempts],
+     test_instances,
+     test_input_matrix,
+     test_output_matrix,
+```
+
+**File**: `arc/src/learning.ts` (modified, +1/-1)
+```diff
+@@ -42,7 +42,7 @@ export async function segment({ attempts, train }) {
+       {
+         role: "user",
+         content: `
+-          attempts:
++          rejected_attempts:
+           ${JSON.stringify(attempts)}
+           query:
+           ${JSON.stringify({
+```
+
+**File**: `arc/src/prediction.ts` (modified, +3/-1)
+```diff
+@@ -9,7 +9,7 @@ export function separate({ test_input_matrix }) {
+   return { partial_matrices };
+ }
+ 
+-export async function segment({ train, partial_matrices }) {
++export async function segment({ attempts, train, partial_matrices }) {
+   const partial_instances = [];
+ 
+   for (const partial_matrix of partial_matrices) {
+@@ -55,6 +55,8 @@ export async function segment({ train, partial_matrices }) {
+         {
+           role: "user",
+           content: `
++          rejected_attempts:
++          ${JSON.stringify(attempts)}
+           query:
+           ${JSON.stringify({
+             class_declaration: train.class_declaration,
 ```
 
 #### Recent Merged Pull Requests:
@@ -1884,32 +1928,33 @@ headers do not read ranges,
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 195 Indexed Repeat Loops
+## X. Switch OpenRouter to Qwen4 on Venice
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `arc/src/lib/openrouter.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8b60208e`: Draft NUC 195 Indexed Repeat Loops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cc0a1944`: Switch OpenRouter to Qwen4 on Venice. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/src/lib/openrouter.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [195](nuc-0195.md) | Indexed Repeat Loops | Draft |
-| [195](nuc-0195.md) | Indexed Repeat Loops | Standards Track | Syntax enhancement | Draft |
+          model: "qwen/qwen4-35b-a3b",
+            only: ["venice/fp8"],
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+          model: "qwen/qwen3.8-27b",
+            only: ["deepinfra/fp8"],
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8b60208e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cc0a1944` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-05T09:14:08.972Z",
+  "updated_at": "2026-12-05T09:28:35.464Z",
   "statistics": {
-    "total_nodes": 746,
+    "total_nodes": 747,
     "total_edges": 292,
     "domain_distribution": {
       "D": 429,
@@ -15,7 +15,7 @@
       "L": 12,
       "G": 1,
       "F": 44,
-      "B": 6,
+      "B": 7,
       "E": 3,
       "I": 17,
       "C": 1,
@@ -16650,6 +16650,28 @@
       ],
       "created_at": "2026-12-05T09:14:08.971Z",
       "updated_at": "2026-12-05T09:14:08.971Z"
+    },
+    "DOM-B-9019B0B4": {
+      "id": "DOM-B-9019B0B4",
+      "domain": "B",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Static Layer Allocation Desynchronization in Hybrid Linear-Attention (BUG-LENS-01)",
+      "summary": "Desynchronization between canonical Transformer abstraction (which assumes uniform attention blocks) and Qwen3.5 hybrid recurrent-attention  -> Model instantiation loops MUST inspect per-layer specification lists (`layer_types`) rather than assuming homogeneous layer geometry.",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-apple-lensvlm-9b/hf-apple-lensvlm-9b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T09:27:56.980Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-apple-lensvlm-9b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "B",
+        "Product Intelligence"
+      ],
+      "created_at": "2026-12-05T09:28:35.464Z",
+      "updated_at": "2026-12-05T09:28:35.464Z"
     }
   },
   "edges": [

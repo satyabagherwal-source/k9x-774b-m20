@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T09:13:24.112Z",
+  "last_updated": "2026-12-05T09:27:51.826Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -485,14 +485,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-apple-lensvlm-9b",
-      "content_hash": "aee7b35447c140c3c4f4f96781a80eccecdc31eb7f81bfb1ddfa008324413b5d",
-      "verified_at": "2026-12-01T14:24:33.987Z",
+      "content_hash": "d3b7ad2827bf86ddee6dd51b891a7615bcc7db9407a3f2ecbb032e2648db1b45",
+      "verified_at": "2026-12-05T09:27:51.825Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T14:24:33.987Z"
+      "last_updated": "2026-12-05T09:27:51.825Z"
     },
     "Altworld/Hemmingway-1": {
       "repository": "Altworld/Hemmingway-1",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "6cf4cdd02e343e9a41547142585a96a90b5a88aea54e1a67e815dda9eeddcccb",
-      "verified_at": "2026-12-04T19:41:19.576Z",
+      "content_hash": "e49d44a53d5fb120f861cbf172b9502dc2f3fd24962fecdd9d5b6b4ab5f01d8e",
+      "verified_at": "2026-12-05T09:27:18.360Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T19:41:19.576Z"
+      "last_updated": "2026-12-05T09:27:18.360Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -18306,14 +18306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-shifthackz-sdai-kmp",
-      "content_hash": "11916833c64286ff7da10b90f3a21c5432fd2a470e2173618bfe1c4917e5ddbf",
-      "verified_at": "2026-12-03T14:19:24.273Z",
+      "content_hash": "665b2a6e2ea41c17c1b51088e07875a50434d644827295297a75fa4bba715798",
+      "verified_at": "2026-12-05T09:27:12.864Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T14:19:24.273Z"
+      "last_updated": "2026-12-05T09:27:12.864Z"
     },
     "qybaihe/bla": {
       "repository": "qybaihe/bla",
