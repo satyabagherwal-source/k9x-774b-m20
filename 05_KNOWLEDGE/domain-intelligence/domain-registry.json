@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T18:09:11.411Z",
+  "last_updated": "2026-12-05T18:19:53.630Z",
   "total_records": 3443,
   "domains": {
     "A": {
@@ -13482,8 +13482,8 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-H3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-research-knowledge-intelligence-minimaxai-minimax-h3-cor.md",
       "repository": "MiniMaxAI/MiniMax-H3",
-      "content_hash": "a47f724477fc134740702b7c3ebeabfa7010b1a803817749102e175ac99f22b5",
-      "created_at": "2026-12-01T21:05:27.353Z"
+      "content_hash": "c6c15eb2e37af47398636d611caf2432fb5edbf388daece6a72f5c4763af0e79",
+      "created_at": "2026-12-05T18:19:30.650Z"
     },
     "domain_intelligence-content-information-intelligence-pingcap-tidb-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pingcap-tidb-core-invariants",
@@ -13551,8 +13551,8 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-h3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-learnings-research-knowledge-intelligence-hf-minimaxai-m.md",
       "repository": "hf-minimaxai-minimax-h3-learnings",
-      "content_hash": "ff9bb2bc1662b27bc7f09aa3a758d1364d36bfd260ae070588c96f4eb4e7d693",
-      "created_at": "2026-12-01T21:05:39.094Z"
+      "content_hash": "0cc59d772de3d2635368df9a67d5ec4ea4f67a85854ddb6829ebd375fc563a8e",
+      "created_at": "2026-12-05T18:19:50.255Z"
     },
     "domain_intelligence-content-information-intelligence-pingcap-tidb-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pingcap-tidb-learnings-core-invariants",
@@ -18004,8 +18004,8 @@
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "repository": "StarRocks/starrocks",
-      "content_hash": "e17510719ce9a71c793cee88b8dfb2b6cc9fafada47f5093c8d8b7c2a658d9a4",
-      "created_at": "2026-12-04T19:08:32.242Z"
+      "content_hash": "6b9482abf4eee93be1985fa3ef4cb6e1a77d7e0b535229fb8be35b661c7da740",
+      "created_at": "2026-12-05T18:19:46.693Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
@@ -18082,8 +18082,8 @@
       "title": "Technical Construction Intelligence: starrocks-starrocks-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-learnings-technical-construction-intelligence-starrocks-star.md",
       "repository": "starrocks-starrocks-learnings",
-      "content_hash": "9deb873215333a07395f08bc2f8a2e4b5e9507557c8f465898d0f84feb516382",
-      "created_at": "2026-12-02T21:30:48.638Z"
+      "content_hash": "64d5d731c5642bfef249710b6eaba36983c7d0d5ea0bed3e29fba3a995c186ad",
+      "created_at": "2026-12-05T18:19:51.733Z"
     },
     "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants",
@@ -24614,8 +24614,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "96ef38fe221438fceb944187f5be26e550265f251c44d3f084b3b04bb61c723d",
-      "created_at": "2026-12-04T18:40:18.914Z"
+      "content_hash": "8d6d9e40745c6df94f6a26132706a4a097dec458d99b3c785542ff7f2901a4dc",
+      "created_at": "2026-12-05T18:19:53.630Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",

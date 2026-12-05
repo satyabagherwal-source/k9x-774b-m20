@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-05T17:33:27.939Z",
+    "lastChecked": "2026-12-05T18:19:41.849Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-05T17:33:27.939Z"
+    "lastVerified": "2026-12-05T18:19:41.849Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T18:09:07.498Z",
-    "lastVerified": "2026-12-05T18:09:07.498Z",
+    "lastChecked": "2026-12-05T18:19:49.705Z",
+    "lastVerified": "2026-12-05T18:19:49.705Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -893,9 +893,9 @@
   "devspace-sh-devspace": {
     "name": "devspace",
     "officialUrl": "https://github.com/devspace-sh/devspace",
-    "lastChecked": "2026-12-04T21:22:25.769Z",
+    "lastChecked": "2026-12-05T18:19:34.389Z",
     "revisionIdentifier": "8ff62607",
-    "lastVerified": "2026-12-04T21:22:25.769Z"
+    "lastVerified": "2026-12-05T18:19:34.389Z"
   },
   "bee-san-ciphey": {
     "name": "Ciphey",
@@ -2003,8 +2003,8 @@
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T12:18:54.405Z",
-    "lastVerified": "2026-12-05T12:18:54.405Z",
+    "lastChecked": "2026-12-05T18:19:36.882Z",
+    "lastVerified": "2026-12-05T18:19:36.882Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
@@ -4364,12 +4364,12 @@
     "officialUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T21:05:26.040Z",
-    "lastVerified": "2026-12-01T21:05:26.040Z",
+    "lastChecked": "2026-12-05T18:19:29.523Z",
+    "lastVerified": "2026-12-05T18:19:29.523Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-minimaxai-minimax-h3",
-    "contentHash": "ed7110e72ab3cbe94ed6ee95f0db546b979721597b4e64dc3dcae7e46a4edd92",
+    "contentHash": "3127f07aeda47258259f73ef2163fc017be0fadc82b690aa784346ab61c1f338",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -5864,14 +5864,14 @@
     "officialUrl": "https://github.com/StarRocks/starrocks",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-04T19:08:30.430Z",
-    "lastVerified": "2026-12-04T19:08:30.430Z",
+    "lastChecked": "2026-12-05T18:19:44.664Z",
+    "lastVerified": "2026-12-05T18:19:44.664Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-starrocks-starrocks",
-    "contentHash": "1032813377526c2ad4c90cbe0c3e76eb6123b7355fd45c72e27aaef9625e4a65",
+    "contentHash": "c6dd346c922a378ce73b56bc28112f98ec6a22eebe1b3ba9ba2c2517e86a77e4",
     "promotedRulesCount": 1,
-    "recentFixesCount": 20,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6570,9 +6570,9 @@
   "sentrux-sentrux": {
     "name": "sentrux",
     "officialUrl": "https://github.com/sentrux/sentrux",
-    "lastChecked": "2026-12-04T09:10:00.158Z",
+    "lastChecked": "2026-12-05T18:19:26.855Z",
     "revisionIdentifier": "6f8ff3c1",
-    "lastVerified": "2026-12-04T09:10:00.158Z"
+    "lastVerified": "2026-12-05T18:19:26.855Z"
   },
   "hf-baai-bge-base-en-v1.5": {
     "name": "BAAI/bge-base-en-v1.5",
@@ -10879,9 +10879,9 @@
   "sparrowcode-alertkit": {
     "name": "AlertKit",
     "officialUrl": "https://github.com/sparrowcode/AlertKit",
-    "lastChecked": "2026-12-03T04:05:51.134Z",
+    "lastChecked": "2026-12-05T18:19:32.006Z",
     "revisionIdentifier": "b8f3dff0",
-    "lastVerified": "2026-12-03T04:05:51.134Z"
+    "lastVerified": "2026-12-05T18:19:32.006Z"
   },
   "wooorm-parse-entities": {
     "name": "parse-entities",

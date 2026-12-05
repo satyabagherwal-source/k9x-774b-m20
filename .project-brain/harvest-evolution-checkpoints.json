@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T18:09:11.943Z",
+  "last_updated": "2026-12-05T18:19:54.332Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-05T15:48:04.087Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-04T18:40:17.368Z",
+      "processed_at": "2026-12-05T18:19:52.262Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -793,7 +793,7 @@
       "staged_for_review": 1
     },
     "starrocks-starrocks-learnings.md": {
-      "processed_at": "2026-12-02T21:30:47.267Z",
+      "processed_at": "2026-12-05T18:19:50.561Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2293,7 +2293,7 @@
       "staged_for_review": 0
     },
     "hf-minimaxai-minimax-h3-learnings.md": {
-      "processed_at": "2026-12-01T21:05:38.696Z",
+      "processed_at": "2026-12-05T18:19:49.889Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4458,7 +4458,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8055,
+  "total_dossiers_evaluated": 8058,
   "total_canonical_promoted": 756,
-  "total_staged_for_review": 6020
+  "total_staged_for_review": 6022
 }

@@ -865,8 +865,8 @@
     "sourceUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
     "sourceVersion": "hf-minimaxai-minimax-h3",
     "license": "Open-Source",
-    "contentHash": "ed7110e72ab3cbe94ed6ee95f0db546b979721597b4e64dc3dcae7e46a4edd92",
-    "lastHarvestedAt": "2026-12-01T21:05:26.995Z",
+    "contentHash": "3127f07aeda47258259f73ef2163fc017be0fadc82b690aa784346ab61c1f338",
+    "lastHarvestedAt": "2026-12-05T18:19:30.359Z",
     "learningId": "learn-huggingface-minimaxai-minimax-h3"
   },
   "hf-qwen-qwen3.8-flash-next": {
@@ -5223,10 +5223,10 @@
     "repository": "StarRocks/starrocks",
     "platform": "github",
     "sourceUrl": "https://github.com/StarRocks/starrocks",
-    "sourceVersion": "aee911d0",
+    "sourceVersion": "e4a9ee7e",
     "license": "Apache-2.0",
-    "contentHash": "1032813377526c2ad4c90cbe0c3e76eb6123b7355fd45c72e27aaef9625e4a65",
-    "lastHarvestedAt": "2026-12-04T19:08:31.733Z",
+    "contentHash": "c6dd346c922a378ce73b56bc28112f98ec6a22eebe1b3ba9ba2c2517e86a77e4",
+    "lastHarvestedAt": "2026-12-05T18:19:46.137Z",
     "learningId": "learn-github-starrocks-starrocks"
   },
   "lobehub-lobe-ui": {

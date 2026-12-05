@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T18:09:03.625Z",
-  "total_cycles_completed": 15574,
-  "total_learnings_persisted": 15574,
-  "total_rules_promoted": 13506,
+  "last_updated": "2026-12-05T18:19:46.143Z",
+  "total_cycles_completed": 15576,
+  "total_learnings_persisted": 15576,
+  "total_rules_promoted": 13507,
   "history": [
-    {
-      "timestamp": "2026-12-05T01:41:38.465Z",
-      "repository": "kgateway-dev/kgateway",
-      "learningId": "learn-github-kgateway-dev-kgateway",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T01:41:40.811Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T01:51:34.938Z",
       "repository": "KRAFTON/Raon-1-mini",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T18:09:03.625Z",
       "repository": "gardener/gardener",
       "learningId": "learn-github-gardener-gardener",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T18:19:30.365Z",
+      "repository": "MiniMaxAI/MiniMax-H3",
+      "learningId": "learn-huggingface-minimaxai-minimax-h3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T18:19:46.143Z",
+      "repository": "StarRocks/starrocks",
+      "learningId": "learn-github-starrocks-starrocks",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

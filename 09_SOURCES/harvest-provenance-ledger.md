@@ -16489,3 +16489,5 @@ Every entry in this ledger must capture:
 | `learn-github-kube-rs-kube` | `https://github.com/kube-rs/kube` | `2edfb04c` | Multi-dimensional audit evidence | 2026-12-05T17:58:50.783Z |
 | `learn-huggingface-black-forest-labs-flux-1-schnell` | `https://huggingface.co/black-forest-labs/FLUX.1-schnell` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-05T18:08:53.737Z |
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `41d66b9c` | Multi-dimensional audit evidence | 2026-12-05T18:09:03.618Z |
+| `learn-huggingface-minimaxai-minimax-h3` | `https://huggingface.co/MiniMaxAI/MiniMax-H3` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-05T18:19:30.359Z |
+| `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `e4a9ee7e` | Multi-dimensional audit evidence | 2026-12-05T18:19:46.137Z |

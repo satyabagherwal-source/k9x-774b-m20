@@ -16456,3 +16456,5 @@
 | `CYCLE-20261205-V3X7` | `2026-12-05T17:58:50.779Z` | `kube-rs/kube` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12467` | Yes (`3c7b0112...`) |
 | `CYCLE-20261205-815W` | `2026-12-05T18:08:53.732Z` | `black-forest-labs/FLUX.1-schnell` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-schnell-learnings.md` | Yes (`176ff7bf...`) |
 | `CYCLE-20261205-88SD` | `2026-12-05T18:09:03.613Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12468` | Yes (`1ded986b...`) |
+| `CYCLE-20261205-LODU` | `2026-12-05T18:19:30.354Z` | `MiniMaxAI/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md` | Yes (`3127f07a...`) |
+| `CYCLE-20261205-M0K3` | `2026-12-05T18:19:46.131Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12469` | Yes (`c6dd346c...`) |

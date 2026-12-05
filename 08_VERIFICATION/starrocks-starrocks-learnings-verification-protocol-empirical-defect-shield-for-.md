@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T21:30:48.157Z",
+  "timestamp": "2026-12-05T18:19:51.313Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-starrocks-starrocks-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [starrocks-starrocks-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T21:30:48.157Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T18:19:51.313Z`  
 > **Learning ID**: `LEARN-EVO-starrocks-starrocks-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source**: github ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
-> **Source Version**: `075c97de`  
+> **Source Version**: `e4a9ee7e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T21:30:40.775Z  
+> **Timestamp**: 2026-12-05T18:19:44.669Z  
 > **Learning ID**: `learn-github-starrocks-starrocks`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T21:30:40.767Z  
+> **Harvest Timestamp**: 2026-12-05T18:19:44.664Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The world's fastest open query engine for sub-second analytics both on and off the data lakehouse. With the flexibility to support nearly any scenario, StarRocks provides best-in-class performance for multi-dimensional analytics, real-time analytics, and ad-hoc queries. A Linux Foundation project.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12307 stars
+- **Stars / Engagement**: 12323 stars
 
 ---
 
@@ -933,6 +933,10 @@ public:
     // Advance the stream by 'num_bits' bits
     bool Advance(int num_bits);
 
+    // Advance the stream by 'num_bits' bits in O(1). Returns false and keeps the position
+    // when fewer than 'num_bits' bits are left.
+    bool SkipBits(int64_t num_bits);
+
     // Seek to a specific bit in the buffer
     bool SeekToBit(uint stream_position);
 
@@ -1009,11 +1013,7 @@ public:
     bool get_lleb_128(UINT_T* v);
 
 private:
-    /// Returns the number of bytes left in the stream.
-    int _bytes_left() { return _buffer_end - _buffer_pos; }
-
-    /// Maximum byte length of a vlq encoded integer of type T.
-    t
+    /// 
 ```
 
 ### Core Architecture Module: `be/src/base/bit/bit_stream_utils.inline.h`
@@ -1271,6 +1271,16 @@ inline bool BitReader::Advance(int num_bits) {
     return true;
 }
 
+inline bool BitReader::SkipBits(int64_t num_bits) {
+    DCHECK_GE(num_bits, 0);
+    const int64_t target = static_cast<int64_t>(byte_offset_) * 8 + bit_offset_ + num_bits;
+    if (PREDICT_FALSE(target > static_cast<int64_t>(max_bytes_) * 8)) return false;
+    byte_offset_ = static_cast<int>(target / 8);
+    bit_offset_ = static_cast<int>(target % 8);
+    BufferValues();
+    return true;
+}
+
 inline bool BitReader::SeekToBit(uint stream_position) {
     DCHECK_LT(stream_position, max_bytes_ * 8);
     int delta = static_cast<int>(stream_position) - position();
@@ -1320,21 +1330,7 @@ inline bool BitReader::GetVlqInt(uint32_t* v) {
     return false;
 }
 
-inline bool BitReader::GetZigZagVlqInt(int32_t* v) {
-    uint32_t u;
-    if (!GetVlqInt(&u)) return false;
-    u = (u >> 1) ^ (~(u & 1) + 1);
-    *v = static_cast<int32_t>(u);
-    return true;
-}
-
-inline bool BitReader::GetVlqInt(uint64_t* v) {
-    uint64_t tmp = 0;
-
-    for (int i = 0; i < MAX_VLQ_BYTE_LEN_INT64; i++) {
-        uint8_t byte = 0;
-        if (PREDICT_FALSE(!GetAligned<uint8_t>(1, &byte))) {
-    
+inline bool BitReade
 ```
 
 ### Core Architecture Module: `be/src/base/bit/bit_util.h`
@@ -1843,855 +1839,301 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `23af3785` (2026-12-02)
-**Commit Message**: [Enhancement] Add the building blocks of the coordinated execution mode for Kafka routine load (#85172)
+### Incident Patch 1: `e4a9ee7e` (2026-12-05)
+**Commit Message**: [BugFix] Keep the filter when a self comparison meets a range on the same column (#84202)
 
-Signed-off-by: meegoo <[REDACTED_EMAIL]>
-Co-authored-by: mervinsr <[REDACTED_EMAIL]>
-Co-authored-by: meegoo <[REDACTED_EMAIL]>
+Signed-off-by: Hyper-FF <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `docs/en/administration/configuration/FE_parameters/user_query_loading.md` (modified, +9/-0)
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/property/RangeExtractor.java` (modified, +6/-0)
 ```diff
-@@ -1495,6 +1495,15 @@ Starting from version 3.3.0, the system defaults to refreshing one partition at
- - Description: Number of daily partitions to keep in the internal `_statistics_.rejected_records` system table. The value is passed to `TableKeeper` (clamped to a minimum of 1) and reconciled into the target table's `partition_live_number` property on every keeper tick. Adjust this value when you need rejected row history beyond the default week (for audit or longer replay windows) or when storage budgets are tight. The value only affects new daily partitions and the keeper's TTL reconciliation; it does not retroactively restore already-dropped partitions.
- - Introduced in: -
- 
-+### `routine_load_max_backoff_interval_second`
-+
-+- Default: 60
-+- Type: Long
-+- Unit: Seconds
-+- Is mutable: Yes
-+- Description: The upper bound of the wait before a Routine Load job in `coordinated` mode retries after consecutive failed rounds. The wait doubles from 1 second with each failure, and is reset when a round succeeds. While the failed rounds all ran out of time, for example while the object storage is slow, the wait is at most 1 second or the job's `max_consume_duration`, whichever is longer, and each such round halves how long the rounds after it consume, until rounds succeed again. The next round starts after this wait or the job's `load_interval`, whichever is longer.
-+- Introduced in: -
-+
- ### `routine_load_task_consume_second`
- 
- - Default: 15
-```
-
-**File**: `docs/en/administration/management/monitoring/metric_details/q-r.md` (modified, +13/-1)
-```diff
-@@ -201,10 +201,22 @@ products: [oss, enterprise, cloud, anywhere]
- - Unit: Count
- - Description: Number of blocks in the result buffer.
- 
-+## `routine_load_round_backoffs`
-+
-+- Unit: Count
-+- Type: Counter
-+- Description: Total number of failed rounds of Routine Load jobs in the `coordinated` execution mode that wait for a backoff before they retry. FE metric.
-+
-+## `routine_load_rounds`
-+
-+- Unit: Count
-+- Type: Counter
-+- Description: Total number of rounds (tasks) of Routine Load jobs that started, by the way they ran. Label `execution_path`: `coordinated` or `classic`. Its rate is the round frequency of the cluster. FE metric.
-+
- ## `routine_load_task_count`
- 
- - Unit: Count
--- Description: Number of currently running Routine Load tasks.
-+- Description: Number of Routine Load tasks that are queued or running on the BE. In the `coordinated` execution mode, each instance of a round on the BE counts as one task until it finishes consuming from Kafka.
- 
- ## `rowset_count_generated_and_in_use`
- 
-```
-
-**File**: `docs/ja/administration/configuration/FE_parameters/user_query_loading.md` (modified, +9/-0)
-```diff
-@@ -1467,6 +1467,15 @@ ADMIN SET FRONTEND CONFIG ("key" = "value");
- - 説明：内部システムテーブル `_statistics_.rejected_records` に保持する日次パーティション数。値は `TableKeeper` に渡され（最小 1 にクランプされます）、各 keeper ティックでターゲットテーブルの `partition_live_number` プロパティに反映されます。拒否された行の履歴をデフォルトの 1 週間より長く保持したい場合（監査または長めの再取り込みウィンドウ用）や、ストレージ予算が厳しい場合にこの値を調整します。この値は新しい日次パーティションと keeper の TTL 調整にのみ影響し、すでに削除されたパーティションを復元することはありません。
- - 導入時期：-
- 
-+### `routine_load_max_backoff_interval_second`
-+
-+- デフォルト：60
-+- タイプ：Long
-+- 単位：Seconds
-+- 変更可能：Yes
-+- 説明：`coordinated` モードのルーチンロードジョブが連続してラウンドに失敗した後、再試行までの待機時間の上限。待機時間は 1 秒から失敗ごとに倍になり、ラウンドが成功するとリセットされます。失敗したラウンドがすべてタイムアウトである間（オブジェクトストレージが遅いときなど）は、待機時間は 1 秒とジョブの `max_consume_duration` のうち長いほう以下になり、タイムアウトしたラウンドごとに以降のラウンドの消費時間が半分になります。これはラウンドが再び成功するまで続きます。次のラウンドは、この待機時間とジョブの `load_interval` のうち長いほうが経過した後に開始されます。
-+- 導入時期：-
-+
- ### `routine_load_task_consume_second`
- 
- - デフォルト：15
-```
-
-**File**: `docs/ja/administration/management/monitoring/metric_details/q-r.md` (modified, +13/-1)
-```diff
-@@ -159,10 +159,22 @@ products: [oss, enterprise, cloud, anywhere]
- - 単位: カウント
- - 説明: 結果バッファ内のブロック数。
- 
-+## `routine_load_round_backoffs`
-+
-+- 単位: カウント
-+- タイプ: Counter
-+- 説明: `coordinated` 実行モードのルーチンロードジョブで、失敗後にバックオフを待ってから再試行したラウンドの累計数。FE メトリクス。
-+
-+## `routine_load_rounds`
-+
-+- 単位: カウント
-+- タイプ: Counter
-+- 説明: 開始したルーチンロードジョブのラウンド（タスク）の累計数。実際の実行方法ごとに集計されます。ラベル `execution_path`: `coordinated` または `classic`。増加率はクラスターのラウンド頻度です。FE メトリクス。
-+
- ## `routine_load_task_count`
- 
- - 単位: カウント
--- 説明: 現在実行中のルーチンロードタスクの数。
-+- 説明: BE 上でキュー待ちまたは実行中のルーチンロードタスクの数。`coordinated` 実行モードでは、BE 上のラウンドの各インスタンスが、Kafka からの消費を終えるまで 1 つのタスクとして数えられます。
- 
- ## `rowset_count_generated_and_in_use`
- 
-```
-
-**File**: `docs/zh/administration/configuration/FE_parameters/user_query_loading.md` (modified, +9/-0)
-```diff
-@@ -1494,6 +1494,15 @@ ADMIN SET FRONTEND CONFIG ("key" = "value");
- - 描述: 内部系统表 `_statistics_.rejected_records` 保留的每日分区数。该值会被传递给 `TableKeeper`（下限为 1），并在每次 keeper 调度时被反写到目标表的 `partition_live_number` 属性。当需要将拒绝行历史保留更久（用于审计或更长时间窗口的回放）或存储预算紧张时，可调整此值。该值只影响新建的每日分区及 keeper 的 TTL 对齐，不会使已被清理的分区恢复。
- - 引入版本: -
- 
-+### `routine_load_max_backoff_interval_second`
-+
-+- 默认值: 60
-+- 类型: Long
-+- 单位: 秒
-+- 是否可变: Yes
-+- 描述: `coordinated` 方式的 Routine Load 作业连续多轮失败后，重试前等待时间的上限。等待时间从 1 秒起随每次失败翻倍，任一轮成功后重新计算。如果失败的轮次都是超时（例如对象存储变慢时），等待时间不超过 1 秒和作业的 `max_consume_duration` 中较长的一个，并且每个超时的轮次会让之后轮次的消费时间减半，直到再有轮次成功。下一轮在这个等待时间和作业的 `load_interval` 中较长的一个过去之后开始。
-+- 引入版本: -
-+
- ### `routine_load_task_consume_second`
- 
- - 默认值: 15
-```
-
-**File**: `docs/zh/administration/management/monitoring/metric_details/q-r.md` (modified, +13/-1)
-```diff
-@@ -201,10 +201,22 @@ products: [oss, enterprise, cloud, anywhere]
- - 单位：计数
- - 描述：结果缓冲区中的块数量。
- 
-+## `routine_load_round_backoffs`
-+
-+- 单位：计数
-+- 类型：Counter
-+- 描述：`coordinated` 执行方式的 Routine Load 作业中，失败后等待退避再重试的轮数累计值。FE 指标。
-+
-+## `routine_load_rounds`
-+
-+- 单位：计数
-+- 类型：Counter
-+- 描述：Routine Load 作业已开始的轮（任务）数累计值，按实际执行方式区分。标签 `execution_path`：`coordinated` 或 `classic`。其增长速率即集群的轮次频率。FE 指标。
-+
- ## `routine_load_task_count`
- 
- - 单位：计数
--- 描述：当前正在运行的Routine Load任务数量。
-+- 描述：BE 上排队或正在运行的 Routine Load 任务数量。`coordinated` 执行方式下，一轮中在该 BE 上的每个实例在完成 Kafka 消费之前计为一个任务。
- 
- ## `rowset_count_generated_and_in_use`
- 
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/common/Config.java` (modified, +10/-0)
-```diff
-@@ -2545,6 +2545,16 @@ public class Config extends ConfigBase {
-     @ConfField(mutable = true)
-     public static long routine_load_task_timeout_second = 60;
- 
-+    /**
-+     * The upper bound of the retry wait of a coordinated routine load job after consecutive failed rounds. The wait
-+     * doubles from 1s with each failure. While the failed rounds all ran out of time, the wait stays within the job's
-+     * max_consume_duration, or 1s if that is shorter. The next round starts after this wait or the job's load_interval,
-+     * whichever is longer.
-+     */
-+    @ConfField(mutable = true, comment = "The upper bound of the retry wait of a coordinated routine load job " +
-+            "after consecutive failed rounds")
-+    public static long routine_load_max_backoff_interval_second = 60;
-+
-     /**
-      * kafka util request timeout
-      */
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/common/util/KafkaUtil.java` (modified, +81/-1)
-```diff
-@@ -42,6 +42,7 @@
- import com.starrocks.common.LoadException;
- import com.starrocks.common.StarRocksException;
- import com.starrocks.common.util.concurrent.lock.BlockingCallValidator;
-+import com.starrocks.proto.PKafkaCommitOffsetProxyRequest;
- import com.starrocks.proto.PKafkaLoadInfo;
- import com.starrocks.proto.PKafkaMetaProxyRequest;
- import com.starrocks.proto.PKafkaOffsetBatchProxyRequest;
-@@ -69,6 +70,7 @@
- import java.util.Map;
- import java.util.concurrent.Future;
- import java.util.concurrent.TimeUnit;
-+import java.util.function.Predicate;
- 
- public class KafkaUtil {
-     private static final Logger LOG = LogManager.getLogger(KafkaUtil.class);
-@@ -101,6 +103,18 @@ public static List<PKafkaOffsetProxyResult> getBatchOffsets(List<PKafkaOffsetPro
-         return PROXY_API.getBatchOffsets(requests);
-     }
- 
-+    /**
-+     * Commits consumer group offsets through the node {@code nodeId}, whose consumer pool most likely holds a
-+     * consumer of the job; another alive node does it when that one is not alive. Only a node whose heartbeat says it
-+     * consumes Kafka scan ranges does it: a node of an older version does not know the request and answers OK without
-+     * committing. {@code offsets} maps a partition to its last consumed offset.
-+     */
-+    public static void commitOffsets(String brokerList, String topic, ImmutableMap<String, String> properties,
-+                                     Map<Integer, Long> offsets, long nodeId, ComputeResource computeResource)
-+            throws StarRocksException {
-+        PROXY_API.commitOffsets(brokerList, topic, properties, offsets, nodeId, computeResource);
-+    }
-+
-     public static PKafkaLoadInfo genPKafkaLoadInfo(String brokerList, String topic,
-                                                    ImmutableMap<String, String> properties,
-                                                    ComputeResource computeResource) {
-@@ -194,7 +208,62 @@ public List<PKafkaOffsetProxyResult> getBatchOffsets(List<PKafkaOffsetProxyReque
-             return result.kafkaOffsetBatchResult.results;
-         }
- 
-+        public void commitOffsets(String brokerList, String topic, ImmutableMap<String, String> properties,
-+                                  Map<Integer, Long> offsets, long nodeId, ComputeResource computeResource)
-+                throws StarRocksException {
-+            PKafkaCommitOffsetProxyRequest commitRequest = new PKafkaCommitOffsetProxyRequest();
-+            commitRequest.kafkaInfo = genPKafkaLoadInfo(brokerList, topic, properties, computeResource);
-+            commitRequest.partitionIds = new ArrayList<>(offsets.keySet());
-+            commitRequest.offsets = new ArrayList<>();
-+            for (int partitionId : commitRequest.partitionIds) {
-+                commitRequest.offsets.add(offsets.get(partitionId));
+@@ -161,6 +161,12 @@ public Void visitBinaryPredicate(BinaryPredicateOperator predicate, Void context
+             if (left.isConstant() || right.isConstant()) {
+                 return null;
+             }
++            // `v > v` says nothing about the range of v. Deriving a bound from v's own range would give v a
++            // second descriptor whose source count includes v's range predicates again, so the conjuncts
++            // look fully covered by the derived range and the caller drops `v > v` and the others.
++            if (left.equals(right)) {
++                return null;
 +            }
-+            PProxyRequest request = new PProxyRequest();
-+            request.kafkaCommitOffsetRequest = commitRequest;
-+
-+            ComputeNode node = GlobalStateMgr.getCurrentState().getNodeMgr().getClusterInfo()
-+                    .getBackendOrComputeNode(nodeId);
-+            if (!canCommitOffsets(node)) {
-+                sendProxyRequest(request, ProxyAPI::canCommitOffsets);
-+                return;
-+            }
-+            BlockingCallValidator.validateNotUnderLock("kafka");
-+            TNetworkAddress address = new TNetworkAddress(node.getHost(), node.getBrpcPort());
-+            long kafkaTimeoutSecond = Config.routine_load_kafka_timeout_second;
-+            try {
-+                request.timeout = kafkaTimeoutSecond;
-+                PProxyResult result = BackendServiceClient.getInstance().getInfo(address, request)
-+                        .get(kafkaTimeoutSecond, TimeUnit.SECONDS);
-+                TStatusCode code = TStatusCode.findByValue(result.status.statusCode);
-+                if (code != TStatusCode.OK) {
-+                    throw new LoadException(String.format("Failed to commit kafka offsets in BE %s, err: %s",
-+                            address, StringUtils.join(result.status.errorMsgs, ",")));
-+                }
-+            } catch (InterruptedException e) {
-+                Thread.currentThread().interrupt();
-+                throw new LoadException("Got interrupted when committing kafka offsets in BE " + address);
-+            } catch (LoadException e) {
-+                throw e;
-+            } catch (Exception e) {
-+                throw new LoadException(String.format("Failed to commit kafka offsets in BE %s, err: %s",
-+                        address, e.getMessage()));
-+            }
-+        }
-+
-+        // whether the node commits consumer group offsets: alive, and of a version that consumes Kafka scan ranges,
-+        // which came with the commit request
-+        private static boolean canCommitOffsets(ComputeNode node) {
-+            return node != null && node.isAlive() && node.isKafkaScanRangeSupported();
-+        }
-+
-         private PProxyResult sendProxyRequest(PProxyReques
+             BinaryType binaryType = predicate.getBinaryType();
+             generateBound(left, binaryType, right);
+             generateBound(right, binaryType.commutative(), left);
 ```
 
----
-
-### Incident Patch 2: `6d3527fb` (2026-12-02)
-**Commit Message**: [BugFix] Make the LoadMgr label lists safe for INSERT registration without the write lock (#85176)
-
-Signed-off-by: meegoo <[REDACTED_EMAIL]>
-Co-authored-by: mervinsr <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Co-authored-by: meegoo <[REDACTED_EMAIL]>
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/load/loadv2/LoadMgr.java` (modified, +40/-30)
+**File**: `fe/fe-core/src/test/java/com/starrocks/sql/optimizer/rewrite/ScalarOperatorRewriterTest.java` (modified, +20/-0)
 ```diff
-@@ -96,6 +96,7 @@
- import java.util.Set;
- import java.util.TreeSet;
- import java.util.concurrent.ConcurrentHashMap;
-+import java.util.concurrent.CopyOnWriteArrayList;
- import java.util.concurrent.locks.ReentrantReadWriteLock;
+@@ -46,6 +46,7 @@
+ 
+ import java.time.LocalDateTime;
+ import java.util.Arrays;
++import java.util.List;
  import java.util.stream.Collectors;
  
-@@ -208,16 +209,25 @@ private void createLoadJob(LoadJob loadJob) {
+ import static org.junit.jupiter.api.Assertions.assertEquals;
+@@ -205,6 +206,25 @@ public void testRangeExtract() {
+         Assertions.assertEquals(expect, actual, actual);
      }
  
-     protected void addLoadJob(LoadJob loadJob) {
--        idToLoadJob.put(loadJob.getId(), loadJob);
--        long dbId = loadJob.getDbId();
--        if (!dbIdToLabelToLoadJobs.containsKey(dbId)) {
--            dbIdToLabelToLoadJobs.put(loadJob.getDbId(), new ConcurrentHashMap<>());
--        }
--        Map<String, List<LoadJob>> labelToLoadJobs = dbIdToLabelToLoadJobs.get(dbId);
--        if (!labelToLoadJobs.containsKey(loadJob.getLabel())) {
--            labelToLoadJobs.put(loadJob.getLabel(), new ArrayList<>());
--        }
--        labelToLoadJobs.get(loadJob.getLabel()).add(loadJob);
-+        addLoadJobs(loadJob.getDbId(), loadJob.getLabel(), List.of(loadJob));
++    // v > v AND v > 1 AND v IS NULL: the self comparison must not let the derived `v > 1` stand in for all three
++    // conjuncts, which dropped `v > v` and `v IS NULL` and kept rows the filter rejects.
++    @Test
++    public void testRangeExtractSelfComparison() {
++        for (BinaryType selfOp : new BinaryType[] {BinaryType.GT, BinaryType.GE, BinaryType.LT}) {
++            ColumnRefOperator v = new ColumnRefOperator(1, IntegerType.INT, "v", false);
++            ScalarOperator self = new BinaryPredicateOperator(selfOp, v, v);
++            ScalarOperator range = new BinaryPredicateOperator(BinaryType.GT, v, ConstantOperator.createInt(1));
++            ScalarOperator isNull = new IsNullPredicateOperator(false, v);
++            ScalarOperator predicate = Utils.compoundAnd(self, range, isNull);
++
++            ScalarOperator result = new ScalarRangePredicateExtractor().rewriteAll(predicate);
++            List<ScalarOperator> conjuncts = Utils.extractConjuncts(result);
++            Assertions.assertTrue(conjuncts.contains(self), result.toString());
++            Assertions.assertTrue(conjuncts.contains(isNull), result.toString());
++            Assertions.assertTrue(conjuncts.contains(range), result.toString());
++        }
 +    }
 +
-+    // Adds jobs that all have this database and label. INSERT registration and journal replay get here without the
-+    // write lock, while readers scan the lists under the read lock. Every change to a database's labels runs inside
-+    // compute on its entry, and the lists are copy-on-write, so a scan works on a snapshot of each list.
-+    private void addLoadJobs(long dbId, String label, List<LoadJob> loadJobs) {
-+        dbIdToLabelToLoadJobs.compute(dbId, (id, labelToLoadJobs) -> {
-+            // The jobs go into idToLoadJob first, inside this compute, so a scan that lists a job under its label also
-+            // finds it by its id. The cleanup finds the jobs to remove in idToLoadJob and removes their label entries
-+            // in a computeIfPresent on this database, which waits for this compute, so no label entry stays behind.
-+            for (LoadJob loadJob : loadJobs) {
-+                idToLoadJob.put(loadJob.getId(), loadJob);
-+            }
-+            Map<String, List<LoadJob>> labels = labelToLoadJobs != null ? labelToLoadJobs : new ConcurrentHashMap<>();
-+            // one copy of the label's list for all the jobs
-+            labels.computeIfAbsent(label, k -> new CopyOnWriteArrayList<>()).addAll(loadJobs);
-+            return labels;
-+        });
-     }
- 
-     public void recordFinishedOrCancelledLoadJob(long jobId, EtlJobType jobType, String failMsg, String trackingUrl)
-@@ -399,20 +409,17 @@ private void unprotectedRemoveJobReleatedMeta(LoadJob job) {
-         // 1. remove from idToLoadJob
-         idToLoadJob.remove(job.getId());
- 
--        // 2. remove from dbIdToLabelToLoadJobs
--        Map<String, List<LoadJob>> labelToLoadJobs = dbIdToLabelToLoadJobs.get(dbId);
--        if (labelToLoadJobs != null) {
-+        // 2. remove from dbIdToLabelToLoadJobs, atomically with addLoadJob on this database's entry
-+        dbIdToLabelToLoadJobs.computeIfPresent(dbId, (id, labelToLoadJobs) -> {
-             List<LoadJob> sameLabelJobs = labelToLoadJobs.get(label);
-             if (sameLabelJobs != null) {
-                 sameLabelJobs.remove(job);
-                 if (sameLabelJobs.isEmpty()) {
-                     labelToLoadJobs.remove(label);
-                 }
-             }
--            if (labelToLoadJobs.isEmpty()) {
--                dbIdToLabelToLoadJobs.remove(dbId);
--            }
--        }
-+            return labelToLoadJobs.isEmpty() ? null : labelToLoadJobs;
-+        });
-         // 3. remove spark launcher log
-         if (job instanceof SparkLoadJob) {
-             ((SparkLoadJob) job).clearSparkLauncherLog();
-@@ -891,15 +898,21 @@ public void updateJobPrgress(Long jobId, TReportExecStatusParams params) {
-     public void loadLoadJobsV2JsonFormat(SRMetaBlockReader reader)
-             throws IOException, SRMetaBlockException, SRMetaBlockEOFException {
-         long now = System.currentTimeMillis();
-+        // Adding a job copies its label's list, so the jobs of each label are collected first, in image order, and go
-+        // into the list together.
-+        Map<Long, Map<String, List<LoadJob>>> dbIdToLabelToImageJobs = new HashMap<>();
-         reader.readCollection(LoadJob.class, loadJob -> {
-             // discard expired job right away
-             if (isJobExpired(loadJob, now)) {
-                 LOG.info("discard expired job: {}", loadJob);
-                 return;
-             }
- 
--            putLoadJob(loadJob);
-+            dbIdToLabelToImageJobs.computeIfAbsent(loadJob.getDbId(), k -> new HashMap<>())
-+                    .computeIfAbsent(loadJob.getLabel(), k -> new ArrayList<>()).add(loadJob);
-         });
-+        dbIdToLabelToImageJobs.forEach((dbId, labelToJobs) -> labelToJobs.forEach(
-+                (label, jobs) -> putLoadJobs(dbId, label, jobs)));
-     }
- 
-     public Map<Long, WarehouseLoadStatusInfo> getWarehouseLoadInfo() {
-@@ -911,18 +924,15 @@ public Map<Long, WarehouseLoadStatusInfo> getWarehouseLoadInfo() {
-         }
-     }
- 
--    pr
+     @Test
+     public void testDictMappingBothSidesInfiniteLoop() {
+         ColumnRefOperator dictColumn1 = new ColumnRefOperator(21, IntegerType.INT, "FIO_MANAGER_DICT", false);
 ```
 
-**File**: `fe/fe-core/src/test/java/com/starrocks/load/loadv2/LoadMgrTest.java` (modified, +422/-0)
+**File**: `test/sql/test_push_down_predicate/R/test_self_compare_range_derive` (added, +39/-0)
 ```diff
-@@ -39,8 +39,10 @@
- import com.starrocks.common.Config;
- import com.starrocks.common.MetaNotFoundException;
- import com.starrocks.common.jmockit.Deencapsulation;
-+import com.starrocks.persist.metablock.SRMetaBlockID;
- import com.starrocks.persist.metablock.SRMetaBlockReader;
- import com.starrocks.persist.metablock.SRMetaBlockReaderV2;
-+import com.starrocks.persist.metablock.SRMetaBlockWriter;
- import com.starrocks.server.GlobalStateMgr;
- import com.starrocks.server.WarehouseManager;
- import com.starrocks.sql.ast.BrokerDesc;
-@@ -52,10 +54,26 @@
- import org.junit.jupiter.api.Test;
- 
- import java.io.File;
-+import java.lang.management.ManagementFactory;
-+import java.lang.management.ThreadInfo;
-+import java.lang.management.ThreadMXBean;
-+import java.util.ArrayList;
-+import java.util.Arrays;
-+import java.util.Collection;
- import java.util.HashMap;
- import java.util.List;
- import java.util.Map;
- import java.util.Set;
-+import java.util.concurrent.ConcurrentHashMap;
-+import java.util.concurrent.CopyOnWriteArrayList;
-+import java.util.concurrent.CyclicBarrier;
-+import java.util.concurrent.ExecutorService;
-+import java.util.concurrent.Executors;
-+import java.util.concurrent.Future;
-+import java.util.concurrent.FutureTask;
-+import java.util.concurrent.TimeUnit;
-+import java.util.concurrent.locks.LockSupport;
-+import java.util.stream.Collectors;
- 
- public class LoadMgrTest {
-     private LoadMgr loadManager;
-@@ -502,4 +520,408 @@ public void testRemoveLoadJobsByDb(@Mocked GlobalStateMgr globalStateMgr,
-         Assertions.assertFalse(dbIdToLabelToLoadJobs.containsKey(dbId2));
-         Assertions.assertEquals(0, dbIdToLabelToLoadJobs.size());
-     }
-+
-+    @Test
-+    public void testGetLoadJobsWhileItsLabelGetsAnotherJob() {
-+        LoadMgr loadMgr = new LoadMgr(null);
-+        loadMgr.addLoadJob(newInsertLoadJob(1L, 100L, "same_label"));
-+
-+        assertScanSurvivesRegistrationToItsLabel(loadMgr, 100L, "same_label");
-+    }
-+
-+    @Test
-+    public void testGetLoadJobsFromImageWhileItsLabelGetsAnotherJob(@Mocked GlobalStateMgr globalStateMgr)
-+            throws Exception {
-+        LoadMgr source = new LoadMgr(new LoadJobScheduler());
-+        LoadJob job = new InsertLoadJob("same_label", 100L, 1L, System.currentTimeMillis(), "", "", null);
-+        job.id = 1L;
-+        // an unfinished job is saved whatever label_keep_max_second is
-+        job.state = JobState.LOADING;
-+        source.addLoadJob(job);
-+
-+        LoadMgr loaded = deserializeFromFile(serializeToFile(source));
-+        // the label's list is the one that loading the image made
-+        assertJobIds(List.of(1L), loaded.getLoadJobsByDb(100L, "same_label", true));
-+
-+        assertScanSurvivesRegistrationToItsLabel(loaded, 100L, "same_label");
-+    }
-+
-+    // Adds a job to the label while getLoadJobs is scanning that label's list, as an INSERT that registers without the
-+    // write lock does. The label has job 1 only. The scan returns what the list held when it reached it.
-+    private static void assertScanSurvivesRegistrationToItsLabel(LoadMgr loadMgr, long dbId, String label) {
-+        LabelReadHookJob scanned = new LabelReadHookJob(1001L, dbId, label);
-+        LoadJob registered = newInsertLoadJob(1002L, dbId, label);
-+        loadMgr.addLoadJob(scanned);
-+        scanned.runAtLabelRead(1, () -> loadMgr.addLoadJob(registered));
-+
-+        assertJobIds(List.of(1L, 1001L), loadMgr.getLoadJobs(label));
-+        Assertions.assertTrue(scanned.ran());
-+        assertJobIds(List.of(1L, 1001L, 1002L), loadMgr.getLoadJobs(label));
-+    }
-+
-+    @Test
-+    public void testAddLoadJobWhileLastJobOfItsDatabaseIsRemovedAtFirstLabelRead() {
-+        // addLoadJob reads the label at least once, so this removal runs
-+        Assertions.assertTrue(addWhileLastOtherJobOfLabelIsRemoved(1));
-+    }
-+
-+    @Test
-+    public void testAddLoadJobWhileLastJobOfItsLabelIsRemovedAtSecondLabelRead() {
-+        // The old addLoadJob read the label again between checking that the label had a list and getting the list, and
-+        // the removal there made it throw NullPointerException. addLoadJob now reads the label once, so the removal does
-+        // not run.
-+        addWhileLastOtherJobOfLabelIsRemoved(2);
-+    }
-+
-+    // Removes the label's only other job at the given read of the label by addLoadJob, which drops the label and the
-+    // database from dbIdToLabelToLoadJobs while the job is being added. Both indexes then hold the added job, and the
-+    // other job only if the removal did not run. Returns whether the removal ran.
-+    private static boolean addWhileLastOtherJobOfLabelIsRemoved(int labelRead) {
-+        LoadMgr loadMgr = new LoadMgr(null);
-+        LoadJob finished = newInsertLoadJob(1L, 100L, "reused_label");
-+        finished.state = JobState.FINISHED;
-+        loadMgr.addLoadJob(finished);
-+
-+        LabelReadHookJob added = new LabelReadHookJob(2L, 100L, "reused_label");
-+        added.runAtLabelRead(labelRead, () -> removeLoadJob(loadMgr, finishe
+@@ -0,0 +1,39 @@
++-- name: test_self_compare_range_derive
++CREATE TABLE t_self_${uuid0} (k INT, v SMALLINT NOT NULL, w SMALLINT NULL)
++DUPLICATE KEY(k) DISTRIBUTED BY HASH(k) BUCKETS 1 PROPERTIES ("replication_num" = "1");
++-- result:
++-- !result
++INSERT INTO t_self_${uuid0} VALUES (1, 0, 0), (2, 5, 5), (3, 7, NULL);
++-- result:
++-- !result
++SELECT k, v FROM t_self_${uuid0} WHERE v > v AND 1 < v AND (v BETWEEN v AND v) IS NULL;
++-- result:
++-- !result
++SELECT k, w FROM t_self_${uuid0} WHERE w > w AND 1 < w AND (w BETWEEN w AND w) IS NULL;
++-- result:
++-- !result
++SELECT count(*) FROM t_self_${uuid0} WHERE v > v AND 1 < v AND v IS NULL;
++-- result:
++0
++-- !result
++SELECT count(*) FROM t_self_${uuid0} WHERE v >= v AND 1 < v AND v IS NULL;
++-- result:
++0
++-- !result
++SELECT count(*) FROM t_self_${uuid0} WHERE w >= w AND 1 < w AND w IS NOT NULL;
++-- result:
++1
++-- !result
++SELECT k FROM t_self_${uuid0} WHERE w <= w AND w < 6 AND w IS NOT NULL ORDER BY k;
++-- result:
++1
++2
++-- !result
++SELECT k FROM t_self_${uuid0} WHERE v > 3 AND 1 < v AND (v BETWEEN v AND v) IS NOT NULL ORDER BY k;
++-- result:
++2
++3
++-- !result
++DROP TABLE t_self_${uuid0};
++-- result:
++-- !result
+\ No newline at end of file
+```
+
+**File**: `test/sql/test_push_down_predicate/T/test_self_compare_range_derive` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++-- name: test_self_compare_range_derive
++-- `v > v` is never true. Range derivation must not let the derived `v > 1` stand in for the whole filter.
++CREATE TABLE t_self_${uuid0} (k INT, v SMALLINT NOT NULL, w SMALLINT NULL)
++DUPLICATE KEY(k) DISTRIBUTED BY HASH(k) BUCKETS 1 PROPERTIES ("replication_num" = "1");
++INSERT INTO t_self_${uuid0} VALUES (1, 0, 0), (2, 5, 5), (3, 7, NULL);
++SELECT k, v FROM t_self_${uuid0} WHERE v > v AND 1 < v AND (v BETWEEN v AND v) IS NULL;
++SELECT k, w FROM t_self_${uuid0} WHERE w > w AND 1 < w AND (w BETWEEN w AND w) IS NULL;
++SELECT count(*) FROM t_self_${uuid0} WHERE v > v AND 1 < v AND v IS NULL;
++SELECT count(*) FROM t_self_${uuid0} WHERE v >= v AND 1 < v AND v IS NULL;
++SELECT count(*) FROM t_self_${uuid0} WHERE w >= w AND 1 < w AND w IS NOT NULL;
++SELECT k FROM t_self_${uuid0} WHERE w <= w AND w < 6 AND w IS NOT NULL ORDER BY k;
++SELECT k FROM t_self_${uuid0} WHERE v > 3 AND 1 < v AND (v BETWEEN v AND v) IS NOT NULL ORDER BY k;
++DROP TABLE t_self_${uuid0};
 ```
 
 ---
 
-### Incident Patch 3: `3d74ea12` (2026-12-02)
-**Commit Message**: [BugFix] Fetch Hive partition column stats in batches and keep cached stats on failure (#85287)
+### Incident Patch 2: `0d8342e8` (2026-12-05)
+**Commit Message**: [UT] Update Iceberg logical metadata trace assertion (#85874)
 
-Signed-off-by: tqqq <[REDACTED_EMAIL]>
+Signed-off-by: stephen <[REDACTED_EMAIL]>
+
+**File**: `test/sql/test_iceberg/R/test_iceberg_logical_metadata_table` (modified, +2/-2)
+```diff
+@@ -42,9 +42,9 @@ set enable_profile=true;
+ set plan_mode=local;
+ -- result:
+ -- !result
+-function: assert_trace_values_contains("select * from iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uuid0} where id=1;", "resultDataFiles=CounterResult{unit=COUNT, value=1}")
++trace values select * from iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uuid0} where id=1;
+ -- result:
+-None
++[REGEX](?m)^.*ICEBERG\.ScanMetrics\..*\.ResultDataFiles: 1$
+ -- !result
+ drop table iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uuid0} force;
+ -- result:
+```
+
+**File**: `test/sql/test_iceberg/T/test_iceberg_logical_metadata_table` (modified, +1/-1)
+```diff
+@@ -22,7 +22,7 @@ select count(1) from iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uui
+ set enable_connector_incremental_scan_ranges=false;
+ set enable_profile=true;
+ set plan_mode=local;
+-function: assert_trace_values_contains("select * from iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uuid0} where id=1;", "resultDataFiles=CounterResult{unit=COUNT, value=1}")
++trace values select * from iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uuid0} where id=1;
+ 
+ drop table iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uuid0} force;
+ drop database iceberg_sql_test_${uuid0}.iceberg_db_${uuid0};
+```
+
+---
+
+### Incident Patch 3: `d2e61593` (2026-12-05)
+**Commit Message**: [BugFix] Keep Iceberg reads working after an external expire or drop-and-recreate (#85870)
+
+Co-authored-by: tqqq <[REDACTED_EMAIL]>
 Co-authored-by: tqqq <[REDACTED_EMAIL]>
 
-**File**: `docs/en/administration/configuration/FE_parameters/shared_lake_other.md` (modified, +18/-0)
+**File**: `fe/fe-core/src/main/java/com/starrocks/connector/iceberg/CachingIcebergCatalog.java` (modified, +9/-9)
 ```diff
-@@ -1380,6 +1380,24 @@ Use `ADMIN SET FRONTEND CONFIG` for dynamic changes; you do not need to edit eac
- - Description: The amount of time after which a connection to a Hive metastore times out.
- - Introduced in: -
+@@ -422,10 +422,10 @@ public View getView(ConnectContext connectContext, String dbName, String viewNam
+         return delegate.getView(connectContext, dbName, viewName);
+     }
  
-+### `hive_partition_stats_rpc_batch_size`
-+
-+- Default: 100
-+- Type: Int
-+- Unit: -
-+- Is mutable: Yes
-+- Description: The maximum number of partitions in one partition column statistics request to the Hive metastore. A request for many partitions can be slow, for example when the metastore is backed by AWS Glue, which serves it one partition at a time, and a request that times out returns nothing. StarRocks therefore fetches the partition column statistics in batches of this size.
-+- Introduced in: -
-+
-+### `hive_partition_stats_rpc_max_split_depth`
-+
-+- Default: 3
-+- Type: Int
-+- Unit: -
-+- Is mutable: Yes
-+- Description: The number of times a batch of the partition column statistics request is split in half and retried after it fails with a transport error, such as a read timeout. Only the failed batch is retried. If the batch still fails, StarRocks stops fetching the remaining batches of the request, and the partitions that were not fetched have no column statistics; a background refresh keeps their cached column statistics. `0` disables the retry.
-+- Introduced in: -
-+
- ### `jdbc_connection_idle_timeout_ms`
+-    private Map<String, Partition> loadPartitions(IcebergTableName key) {
+-        ConnectContext context = new ConnectContext();
+-        context.setOnlyReadIcebergCache(true);
+-        Table nativeTable = getTable(context, key.dbName, key.tableName);
++    // Loads from the caller's table, not from a fresh lookup by name: a background refresh may already have
++    // replaced the cached table with a newer version whose metadata no longer has key's snapshot (expired, or
++    // the table was dropped and re-created), and the planning query would then fail on its own snapshot.
++    private Map<String, Partition> loadPartitions(IcebergTableName key, Table nativeTable) {
+         IcebergTable icebergTable =
+                 IcebergTable.builder()
+                         .setCatalogDBName(key.dbName)
+@@ -477,15 +477,15 @@ private String partitionLock(IcebergTableName table) {
+     }
  
- - Default: 600000
-```
-
-**File**: `docs/ja/administration/configuration/FE_parameters/shared_lake_other.md` (modified, +18/-0)
-```diff
-@@ -1420,6 +1420,24 @@ replication 移行では、`lake_compaction_max_tasks = 0` を維持したまま
- - 説明：Hive メタストアへの接続がタイムアウトするまでの時間。
- - 導入時期：-
- 
-+### `hive_partition_stats_rpc_batch_size`
-+
-+- デフォルト：100
-+- タイプ：Int
-+- 単位：-
-+- 変更可能：Yes
-+- 説明：Hive メタストアにパーティション列統計情報を要求する際、1 回のリクエストに含めるパーティションの最大数。多数のパーティションを含むリクエストは遅くなることがあり（例えば AWS Glue はパーティションを 1 つずつ処理します）、タイムアウトしたリクエストは何も返しません。そのため StarRocks はこのサイズごとにパーティション列統計情報を分割して取得します。
-+- 導入時期：-
-+
-+### `hive_partition_stats_rpc_max_split_depth`
-+
-+- デフォルト：3
-+- タイプ：Int
-+- 単位：-
-+- 変更可能：Yes
-+- 説明：パーティション列統計情報リクエストのバッチが転送エラー（読み取りタイムアウトなど）で失敗した後、そのバッチを半分に分割して再試行する最大回数。再試行されるのは失敗したバッチのみです。それでも失敗した場合、StarRocks はそのリクエストの残りのバッチを取得せず、取得できなかったパーティションには列統計情報がありません。バックグラウンド更新では、それらのパーティションのキャッシュ済み列統計情報が保持されます。`0` を指定すると再試行しません。
-+- 導入時期：-
-+
- ### `jdbc_connection_idle_timeout_ms`
- 
- - デフォルト：600000
-```
-
-**File**: `docs/zh/administration/configuration/FE_parameters/shared_lake_other.md` (modified, +18/-0)
-```diff
-@@ -1416,6 +1416,24 @@ ADMIN SET FRONTEND CONFIG ("key" = "value");
- - 描述: 连接 Hive metastore 的超时时长。
- - 引入版本: -
- 
-+### `hive_partition_stats_rpc_batch_size`
-+
-+- 默认值: 100
-+- 类型: Int
-+- 单位: -
-+- 是否可变: Yes
-+- 描述: 向 Hive metastore 请求分区列统计信息时，单次请求包含的最大分区数。一次请求的分区过多时可能很慢（例如 AWS Glue 会逐个分区处理），而超时的请求不会返回任何结果。因此 StarRocks 按该大小分批获取分区列统计信息。
-+- 引入版本: -
-+
-+### `hive_partition_stats_rpc_max_split_depth`
-+
-+- 默认值: 3
-+- 类型: Int
-+- 单位: -
-+- 是否可变: Yes
-+- 描述: 分区列统计信息请求中的某一批因传输错误（例如读超时）失败后，将其对半拆分并重试的最大次数。只重试失败的那一批。如果仍然失败，StarRocks 不再获取该请求剩余的批次，未获取到的分区没有列统计信息；后台刷新时会保留这些分区已缓存的列统计信息。设置为 `0` 表示不重试。
-+- 引入版本: -
-+
- ### `jdbc_connection_idle_timeout_ms`
- 
- - 默认值: 600000
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/common/Config.java` (modified, +9/-0)
-```diff
-@@ -3654,6 +3654,15 @@ public class Config extends ConfigBase {
-     @ConfField(mutable = true)
-     public static boolean enable_refresh_hive_partitions_statistics = true;
- 
-+    @ConfField(mutable = true, comment = "Max number of partitions in one partition column statistics request " +
-+            "to the hive metastore. A request for many partitions can be slow (e.g. AWS Glue serves it one " +
-+            "partition at a time) and time out as a whole, so the partitions are fetched in batches of this size.")
-+    public static int hive_partition_stats_rpc_batch_size = 100;
-+
-+    @ConfField(mutable = true, comment = "How many times a partition column statistics batch that fails with a " +
-+            "transport error (e.g. a read timeout) is split in half and retried. 0 disables the retry.")
-+    public static int hive_partition_stats_rpc_max_split_depth = 3;
-+
-     /**
-      * Enable reuse spark column statistics.
-      */
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/connector/hive/CachingHiveMetastore.java` (modified, +32/-2)
-```diff
-@@ -649,7 +649,7 @@ private void refreshPartitionStatisticsAsync(DatabaseTableName databaseTableName
-                         i, Math.min(i + Config.max_hive_partitions_per_rpc, presentPartitionStatistics.size()));
-                 Map<HivePartitionName, HivePartitionStats> updatedPartitionStats =
-                         loadPartitionsStatistics(partsToFetch);
--                partitionStatsCache.synchronous().putAll(updatedPartitionStats);
-+                putReloadedPartitionStatistics(updatedPartitionStats);
+     @SuppressWarnings("unchecked")
+-    private Map<String, Partition> getCachedPartitions(IcebergTableName key) {
++    private Map<String, Partition> getCachedPartitions(IcebergTableName key, Table nativeTable) {
+         Object cached = partitionStore.getIfPresent(cacheScope, Kind.PARTITIONS, key);
+         if (cached != null) {
+             return (Map<String, Partition>) cached;
+         }
+         synchronized (partitionLock(key)) {
+             cached = partitionStore.getIfPresent(cacheScope, Kind.PARTITIONS, key);
+             if (cached == null) {
+-                cached = loadPartitions(key);
++                cached = loadPartitions(key, nativeTable);
+                 partitionStore.put(cacheScope, Kind.PARTITIONS, key, cached);
              }
-         }, partitionStatsCacheExecutor).whenComplete((ignored, throwable) -> {
-             refreshingPartitionStatsTables.remove(databaseTableName);
-@@ -659,6 +659,36 @@ private void refreshPartitionStatisticsAsync(DatabaseTableName databaseTableName
-         });
+             return (Map<String, Partition>) cached;
+@@ -508,7 +508,7 @@ public Map<String, Partition> getPartitions(IcebergTable icebergTable, long snap
+                                                 ExecutorService executorService) {
+         IcebergTableName key =
+                 new IcebergTableName(icebergTable.getCatalogDBName(), icebergTable.getCatalogTableName(), snapshotId);
+-        return getCachedPartitions(key);
++        return getCachedPartitions(key, icebergTable.getNativeTable());
      }
  
-+    /**
-+     * Puts reloaded partition statistics into the cache. When the column statistics of a partition could not be
-+     * fetched, its cached column statistics are kept (with the reloaded common statistics), so a failed refresh
-+     * does not replace good statistics with empty ones. The partition is fetched again on the next refresh.
-+     */
-+    private void putReloadedPartitionStatistics(Map<HivePartitionName, HivePartitionStats> reloaded) {
-+        Map<HivePartitionName, HivePartitionStats> toPut = Maps.newHashMapWithExpectedSize(reloaded.size());
-+        int keptCount = 0;
-+        for (Map.Entry<HivePartitionName, HivePartitionStats> entry : reloaded.entrySet()) {
-+            HivePartitionStats stats = entry.getValue();
-+            if (stats.isColumnStatsFetchFailed()) {
-+                CompletableFuture<HivePartitionStats> cachedFuture = partitionStatsCache.getIfPresent(entry.getKey());
-+                // Only look at an entry that is already loaded; never wait for an in-flight load here.
-+                HivePartitionStats cached = cachedFuture == null || cachedFuture.isCompletedExceptionally() ?
-+                        null : cachedFuture.getNow(null);
-+                if (cached != null && !cached.isColumnStatsFetchFailed() && !cached.getColumnStats().isEmpty()) {
-+                    stats = new HivePartitionStats(stats.getCommonStats(), cached.getColumnStats());
-+                    keptCount++;
-+                }
-+            }
-+            toPut.put(entry.getKey(), stats);
-+        }
-+        partitionStatsCache.synchronous().putAll(toPut);
-+        if (keptCount > 0) {
-+            HivePartitionName name = reloaded.keySet().iterator().next();
-+            LOG.warn("Failed to refresh column statistics of {} partitions on [{}.{}], keep the cached ones",
-+                    keptCount, name.getDatabaseName(), name.getTableName());
-+        }
-+    }
-+
-     private <T> List<HivePartitionName> refreshPartitions(List<HivePartitionName> presentInCache,
-                                                           List<String> partitionNamesInHMS,
-                                                           Function<List<HivePartitionName>, Map<HivePartitionName, T>> reload,
-@@ -694,7 +724,7 @@ public synchronized void refreshPartition(List<HivePartitionName> partitionNames
-             partitionCache.putAll(updatedPartitions);
- 
-             Map<HivePartitionName, HivePartitionStats> updatePartitionStats = loadPartitionsStatistics(partitionNames);
--            partitionStatsCache.synchronous().putAll(updatePartitionStats);
-+            putReloadedPartitionStatistics(updatePartitionStats);
- 
-             if (enableListNameCache && !partitionNames.isEmpty()) {
-                 HivePartitionName firstName = partitionNames.get(0);
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/connector/hive/HiveMetaClient.java` (modified, +104/-57)
-```diff
-@@ -16,6 +16,7 @@
- 
- import com.google.common.collect.Lists;
- import com.starrocks.common.Config;
-+import com.starrocks.common.Pair;
- import com.starrocks.common.profile.Timer;
- import com.starrocks.common.profile.Tracers;
- import com.starrocks.common.util.concurrent.lock.BlockingCallValidator;
-@@ -41,10 +42,14 @@
- import org.apache.thrift.transport.TTransportException;
- 
- import java.lang.reflect.Method;
-+import java.util.ArrayDeque;
-+import java.util.Deque;
- import java.util.HashMap;
-+import java.util.HashSet;
- import java.util.LinkedList;
- import java.util.List;
- import java.util.Map;
-+import java.util.Set;
- 
- import static com.starrocks.common.profile.Tracers.Module.EXTERNAL;
- import static com.starrocks.connector.hive.HiveConnector.HIVE_METASTORE_CONNECTION_POOL_SIZE;
-@@ -414,83 +419,125 @@ private List<Partition> getPartitionsWithRetry(String dbName, String tableName,
-         }
-     }
- 
-+    /**
-+     * Fetches the partition column statistics in batches of {@code hive_partition_stats_rpc_batch_size}
-+     * partitions, so that one slow request (e.g. AWS Glue serves it one partition at a time) does not time out
-+     * as a whole. A batch that fails with a transport error is split in half and retried, at most
-+     * {@code hive_partition_stats_rpc_max_split_depth} times; the other batches are not fetched again.
-+     * A client that failed is closed, not returned to the pool, and at most one client is in use at a time.
-+     *
-+     * @throws PartitionColumnStatsException when a batch still fails. The fetch stops there; the exception
-+     *                                       carries the statistics fetched so far and the partitions not fetched.
-+     */
-     public Map<String, List<ColumnStatisticsObj>> getPartitionColumnStats(String dbName, String tblName,
-                                                                           List<String> partitionNames, List<String> columnNames) {
-         int size = partitionNames.size();
--        Map<String, List<ColumnStatisticsObj>> partitionStats;
-         Tracers.record(EXTERNAL, "HMS.PARTITIONS.getPartitionColumnStats." + tblName, size + " partitionStats");
-         try (Timer ignored = Tracers.watchScope(EXTERNAL, "HMS.getPartitionColumnStats")) {
-+            Map<String, List<ColumnStatisticsObj>> partitionStats =
-+                    getPartitionColumnStatsInBatches(dbName, tblName, partitionNames, columnNames);
-+            if (partitionStats.size() != partitionNames.size()) {
-+                LOG.warn("Expect to fetch {} partitionStats on [{}.{}], but actually fetched {} partition",
-+                        partitionNames.size(), dbName, tblName, partitionStats.size());
-+            }
-+            return partitionStats;
-+        }
-+    }
-+
-+    private Map<String, List<ColumnStatisticsObj>> getPartitionColumnStatsInBatches(String dbName,
-+                                                                                   String tableName,
-+                                                                                   List<String> partNames,
-+                                                                                   List<String> columnNames) {
-+        int batchSize = Math.max(1, Config.hive_partition_stats_rpc_batch_size);
-+        int maxSplitDepth = Math.max(0, Config.hive_partition_stats_rpc_max_split_depth);
-+        // Each element is a batch of partition names and the number of times it has been split.
-+        Deque<Pair<List<String>, Integer>> pending = new ArrayDeque<>();
-+        for (List<String> batch : Lists.partition(partNames, batchSize)) {
-+            pending.addLast(Pair.create(batch, 0));
-+        }
-+
-+        Map<String, List<ColumnStatisticsObj>> partitionStats = new HashMap<>();
-+        int splitCount = 0;
-+        while (!pending.isEmpty()) {
-+            Pair<List<String>, Integer> batch = pending.pollFirst();
-+            List<String> parts = batch.first;
-+            int depth = batch.second;
-             RecyclableClient client = null;
--            StarRocksConnectorException connectionException = null;
-+            boolean succeeded = false;
-             try {
-                 client = getClient();
--                partitionStats = client.hiveClient.getPartitionColumnStatistics(dbName, tblName, partitionNames, columnNames);
--                if (partitionStats.size() != partitionNames.size()) {
--                    LOG.warn("Expect to fetch {} partitionStats on [{}.{}], but actually fetched {} partition",
--                            partitionNames.size(), dbName, tblName, partitionStats.size());
--                }
-+                partitionStats.putAll(client.hiveClient.getPartitionColumnStatistics(dbName, tableName, parts, columnNames));
-+                succeeded = true;
-             } catch (TTransportException te) {
--                partitionStats = getPartitionColumnStatsWithRetry(dbName, tblName, partitionNames, columnNames, 1);
-+                if (parts.size() > 1 && depth < maxSplitDepth) {
-+      
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/connector/hive/HiveMetastore.java` (modified, +13/-1)
-```diff
-@@ -16,6 +16,7 @@
- 
- import com.google.common.collect.ImmutableList;
- import com.google.common.collect.ImmutableMap;
-+import com.google.common.collect.ImmutableSet;
- import com.starrocks.catalog.Database;
- import com.starrocks.catalog.HiveTable;
- import com.starrocks.catalog.Table;
-@@ -39,6 +40,7 @@
- import java.util.List;
- import java.util.Map;
- import java.util.Optional;
-+import java.util.Set;
- import java.util.function.Function;
- import java.util.stream.Collectors;
- 
-@@ -326,11 +328,20 @@ public Map<String, HivePartitionStats> getPartitionStatistics(Table table, List<
- 
-         ImmutableMap.Builder<String, HivePartitionStats> resultBuilder = ImmutableMap.builder();
-         Map<String, List<ColumnStatisticsObj>> partitionNameToColumnStatsObj;
-+        // Partitions whose column statistics could not be fetched. They degrade to empty column statistics.
-+        Set<String> columnStatsFetchFailed;
-         try {
-             partitionNameToColumnStatsObj = client.getPartitionColumnStats(dbName, tblName, partitionNames, dataColumns);
-+            columnStatsFetchFailed = ImmutableSet.of();
-+        } catch (HiveMetaClient.PartitionColumnStatsException e) {
-+            LOG.warn("Failed to get column statistics of {} partitions on [{}.{}], degrade them to empty statistics",
-+                    e.getUnfetchedPartitions().size(), dbName, tblName);
-+            partitionNameToColumnStatsObj = e.getFetchedStats();
-+            columnStatsFetchFailed = e.getUnfetchedPartitions();
-         } catch (Exception e) {
-             LOG.warn("Failed to get partition column statistics on [{}.{}], degrade to empty statistics", dbName, tblName, e);
-             partitionNameToColumnStatsObj = ImmutableMap.of();
-+            columnStatsFetchFailed = ImmutableSet.copyOf(partitionNames);
-         }
- 
-         Map<String, Map<String, HiveColumnStats>> partitionColumnStats = HiveMetastoreApiConverter
-@@ -340,7 +351,8 @@ public Map<String, HivePartitionStats> getPartitionStatistics(Table table, List<
-             HiveCommonStats commonStats = partitionCommonStats.get(partitionName);
-             Map<String, HiveColumnStats> columnStatistics = partitionColumnStats
-                     .getOrDefault(partitionName, ImmutableMap.of());
--            resultBuilder.put(partitionName, new HivePartitionStats(commonStats, columnStatistics));
-+            resultBuilder.put(partitionName, new HivePartitionStats(commonStats, columnStatistics,
-+                    columnStatsFetchFailed.contains(partitionName)));
-         }
- 
-         return resultBuilder.build();
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/connector/hive/HivePartitionStats.java` (modified, +13/-0)
-```diff
-@@ -23,6 +23,9 @@ public class HivePartitionStats {
- 
-     private final HiveCommonStats commonStats;
-     private final Map<String, HiveColumnStats> columnStats;
-+    // True when the column statistics could not be fetched from the metastore, as opposed to the partition
-+    // having none. A cache refresh keeps the cached column statistics of such a partition.
-+    private final boolean columnStatsFetchFailed;
- 
-     public static HivePartitionStats empty() {
-         return EMPTY;
-@@ -34,8 +37,14 @@ public static HivePartitionStats fromCommonStats(long rowNums, long totalFileByt
-     }
- 
-     public HivePartitionStats(HiveCommonStats commonStats, Map<String, HiveColumnStats> columnStats) {
-+        this(commonStats, columnStats, false);
-+    }
-+
-+    public HivePartitionStats(HiveCommonStats commonStats, Map<String, HiveColumnStats> columnStats,
-+                              boolean columnStatsFetchFailed) {
-         this.commonStats = commonStats;
-         this.columnStats = columnStats;
-+        this.columnStatsFetchFailed = columnStatsFetchFailed;
-     }
- 
-     public HiveCommonStats getCommonStats() {
-@@ -46,6 +55,10 @@ public Map<String, HiveColumnStats> getColumnStats() {
-         return columnStats;
-     }
- 
-+    public boolean isColumnStatsFetchFailed() {
-+        return columnStatsFetchFailed;
-+    }
-+
      @Override
-     public String toString() {
-         final StringBuffer sb = new StringBuffer("HivePartitionStats{");
+@@ -529,7 +529,7 @@ public List<String> listPartitionNames(IcebergTable icebergTable, ConnectorMetad
+                         try {
+                             backgroundExecutor.submit(() -> {
+                                 try {
+-                                    getCachedPartitions(key);
++                                    getCachedPartitions(key, icebergTable.getNativeTable());
+                                 } catch (Exception e) {
+                                     // nobody reads the future, so report the failure here
+                                     LOG.warn("Failed to load iceberg partitions of {}.{}.{} at snapshot {} in background",
+@@ -674,7 +674,7 @@ private boolean refreshTable(BaseTable currentTable, BaseTable updatedTable,
+         synchronized (partitionLock(baseIcebergTableName)) {
+             partitionStore.invalidate(cacheScope, Kind.PARTITIONS, baseIcebergTableName);
+         }
+-        getCachedPartitions(updatedIcebergTableName);
++        getCachedPartitions(updatedIcebergTableName, updatedTable);
+ 
+         TableMetadata updatedTableMetadata = updatedTable.operations().current();
+         List<ManifestFile> manifestFiles = updatedTable.currentSnapshot().dataManifests(updatedTable.io()).stream()
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/connector/iceberg/CachingIcebergCatalogTest.java` (modified, +36/-0)
+```diff
+@@ -297,6 +297,40 @@ public void testPartitionCacheCountedInEstimateSize(@Mocked IcebergCatalog icebe
+                 "partitionCache must be counted in estimateSize; before=" + before + " after=" + after);
+     }
+ 
++    /**
++     * The partitions of a query's snapshot load from the query's own table. The cache may already hold a newer
++     * version that lost the snapshot (expired, or the table was dropped and re-created), and loading from it
++     * failed the query with "Cannot find snapshot".
++     */
++    @Test
++    public void testPartitionsLoadFromTheCallersTable(@Mocked IcebergCatalog icebergCatalog) {
++        Table queryTable = Mockito.mock(Table.class);
++        Table newerTable = Mockito.mock(Table.class);
++        AtomicReference<Table> loadedFrom = new AtomicReference<>();
++        new Expectations() {
++            {
++                icebergCatalog.getTable((ConnectContext) any, "db", "test");
++                result = newerTable;
++                minTimes = 0;
++                icebergCatalog.getPartitions((IcebergTable) any, 7L, null);
++                result = new Delegate<Map<String, Partition>>() {
++                    Map<String, Partition> getPartitions(IcebergTable table, long snapshotId,
++                                                         ExecutorService executorService) {
++                        loadedFrom.set(table.getNativeTable());
++                        return Map.of("dt=1", new Partition(1L, 1L));
++                    }
++                };
++            }
++        };
++        CachingIcebergCatalog cachingIcebergCatalog = new CachingIcebergCatalog(CATALOG_NAME, icebergCatalog,
++                DEFAULT_CATALOG_PROPERTIES, Executors.newSingleThreadExecutor());
++        IcebergTable table = IcebergTable.builder().setSrTableName("test")
++                .setCatalogDBName("db").setCatalogTableName("test").setNativeTable(queryTable).build();
++
++        Assertions.assertEquals(1, cachingIcebergCatalog.getPartitions(table, 7L, null).size());
++        Assertions.assertSame(queryTable, loadedFrom.get());
++    }
++
+     @Test
+     public void testGetDB(@Mocked IcebergCatalog icebergCatalog, @Mocked Database db) {
+         new Expectations() {
+@@ -1555,8 +1589,10 @@ public void testLoadLargePartitionSetTriggersDiagnosticLog(@Mocked IcebergCatalo
+                 result = true;
+                 props.getIcebergMetaCacheTtlSec();
+                 result = 60L;
++                // Read only by a table lookup; the partitions load from the caller's table.
+                 props.isEnableIcebergTableCache();
+                 result = true;
++                minTimes = 0;
+                 props.getIcebergTableCacheMemoryUsageRatio();
+                 result = 1.0;
+                 props.getIcebergDataFileCacheMemoryUsageRatio();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #85310** (2026-12-02): [BugFix] Compare string literals as unsigned UTF-8 bytes in partition pruning (backport #85288) (@mergify[bot])
-- **PR #85309** (2026-12-02): [BugFix] Compare string literals as unsigned UTF-8 bytes in partition pruning (backport #85288) (@mergify[bot])
-- **PR #85308** (2026-12-02): [BugFix] Compare string literals as unsigned UTF-8 bytes in partition pruning (backport #85288) (@mergify[bot])
-- **PR #85307** (2026-12-02): [BugFix] Fetch Hive partition column stats in batches and keep cached stats on failure (backport #85287) (@mergify[bot])
-- **PR #85306** (2026-12-02): [BugFix] Fetch Hive partition column stats in batches and keep cached stats on failure (backport #85287) (@mergify[bot])
-- **PR #85305** (2026-12-02): [BugFix] Fetch Hive partition column stats in batches and keep cached stats on failure (backport #85287) (@mergify[bot])
+- **PR #85875** (closed): [BugFix] Reset ORC compression state when suppressing PRESENT streams (@starrocks-bot[bot])
+- **PR #85874** (2026-12-05): [UT] Update Iceberg logical metadata trace assertion (@stephen-shelby)
+- **PR #85873** (2026-12-05): [BugFix] Keep Iceberg reads working after an external expire or drop-and-recreate (backport #85870) (@mergify[bot])
+- **PR #85872** (2026-12-05): [BugFix] Keep Iceberg reads working after an external expire or drop-and-recreate (backport #85870) (@mergify[bot])
+- **PR #85871** (2026-12-05): [BugFix] Keep Iceberg reads working after an external expire or drop-and-recreate (backport #85870) (@mergify[bot])
+- **PR #85870** (2026-12-05): [BugFix] Keep Iceberg reads working after an external expire or drop-and-recreate (@starrocks-bot[bot])
 
 ---
 
@@ -2711,29 +2153,26 @@ Co-authored-by: tqqq <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [Enhancement] Add the building blocks of the coordinated execution mode for Kafk
+## X. [BugFix] Keep the filter when a self comparison meets a range on the same column
 
 **RULE**:
-When implementing operations in `docs/en/administration/configuration/FE_parameters/user_query_loading.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/property/RangeExtractor.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `23af3785`: [Enhancement] Add the building blocks of the coordinated execution mode for Kafka routine load. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e4a9ee7e`: [BugFix] Keep the filter when a self comparison meets a range on the same column. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/en/administration/configuration/FE_parameters/user_query_loading.md`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/property/RangeExtractor.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-### `routine_load_max_backoff_interval_second`
-
-- Default: 60
-- Type: Long
-- Unit: Seconds
-- Is mutable: Yes
-- Description: The upper bound of the wait before a Routine Load job in `coordinated` mode retries after consecutive failed rounds. The wait doubles from 1 second with each failure, and is reset when a round succeeds. While the failed rounds all ran out of time, for example while the object storage is slow, the wait is at most 1 second or the job's `max_consume_duration`, whichever is longer, and each such round halves how long the rounds after it consume, until rounds succeed again. The next round starts after this wait or the job's `load_interval`, whichever is longer.
-- Introduced in: -
-
+            // `v > v` says nothing about the range of v. Deriving a bound from v's own range would give v a
+            // second descriptor whose source count includes v's range predicates again, so the conjuncts
+            // look fully covered by the derived range and the caller drops `v > v` and the others.
+            if (left.equals(right)) {
+                return null;
+            }
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2743,7 +2182,7 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `23af3785` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e4a9ee7e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

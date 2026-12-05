@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source**: github ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
-> **Source Version**: `aee911d0`  
+> **Source Version**: `e4a9ee7e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T19:08:30.435Z  
+> **Timestamp**: 2026-12-05T18:19:44.669Z  
 > **Learning ID**: `learn-github-starrocks-starrocks`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T19:08:30.430Z  
+> **Harvest Timestamp**: 2026-12-05T18:19:44.664Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The world's fastest open query engine for sub-second analytics both on and off the data lakehouse. With the flexibility to support nearly any scenario, StarRocks provides best-in-class performance for multi-dimensional analytics, real-time analytics, and ad-hoc queries. A Linux Foundation project.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12320 stars
+- **Stars / Engagement**: 12323 stars
 
 ---
 
@@ -1814,635 +1814,301 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6ec2e9c9` (2026-12-04)
-**Commit Message**: [BugFix] Guard the result statistics of BufferControlBlock and QueryStatistics with their locks (#85414)
+### Incident Patch 1: `e4a9ee7e` (2026-12-05)
+**Commit Message**: [BugFix] Keep the filter when a self comparison meets a range on the same column (#84202)
 
-Co-authored-by: stdpain <[REDACTED_EMAIL]>
-Co-authored-by: Hyper-FF <[REDACTED_EMAIL]>
+Signed-off-by: Hyper-FF <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `be/src/compute_env/result/buffer_control_block.h` (modified, +5/-1)
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/property/RangeExtractor.java` (modified, +6/-0)
 ```diff
-@@ -109,11 +109,15 @@ class BufferControlBlock {
- 
-     const TUniqueId& fragment_id() const { return _fragment_id; }
- 
-+    // _query_statistics is read under _lock by get_batch / close / cancel on RPC and timer threads, so it is
-+    // replaced under the same lock. The previous statistics are released after unlocking.
-     void set_query_statistics(std::shared_ptr<QueryStatistics> statistics) {
--        _query_statistics = std::move(statistics);
-+        std::unique_lock<std::mutex> l(_lock);
-+        _query_statistics.swap(statistics);
-     }
- 
-     void update_num_written_rows(int64_t num_rows) {
-+        std::unique_lock<std::mutex> l(_lock);
-         // _query_statistics may be null when the result sink init failed
-         // or some other failure.
-         // and the number of written rows is only needed when all things go well.
-```
-
-**File**: `be/src/runtime/query_statistics.cpp` (modified, +12/-12)
-```diff
-@@ -124,16 +124,15 @@ void QueryStatistics::to_pb(PQueryStatistics* statistics) {
-         for (const auto& [plan_node_id, counters] : _per_scan_stats_items) {
-             per_scan_counters_to_pb(plan_node_id, counters, statistics->add_per_scan_stats_items());
-         }
--    }
--
--    for (const auto& [node_id, exec_stats_item] : _exec_stats_items) {
--        auto new_exec_stats_item = statistics->add_node_exec_stats_items();
--        new_exec_stats_item->set_node_id(node_id);
--        new_exec_stats_item->set_push_rows(exec_stats_item->push_rows);
--        new_exec_stats_item->set_pull_rows(exec_stats_item->pull_rows);
--        new_exec_stats_item->set_index_filter_rows(exec_stats_item->index_filter_rows);
--        new_exec_stats_item->set_rf_filter_rows(exec_stats_item->rf_filter_rows);
--        new_exec_stats_item->set_pred_filter_rows(exec_stats_item->pred_filter_rows);
-+        for (const auto& [node_id, exec_stats_item] : _exec_stats_items) {
-+            auto new_exec_stats_item = statistics->add_node_exec_stats_items();
-+            new_exec_stats_item->set_node_id(node_id);
-+            new_exec_stats_item->set_push_rows(exec_stats_item->push_rows);
-+            new_exec_stats_item->set_pull_rows(exec_stats_item->pull_rows);
-+            new_exec_stats_item->set_index_filter_rows(exec_stats_item->index_filter_rows);
-+            new_exec_stats_item->set_rf_filter_rows(exec_stats_item->rf_filter_rows);
-+            new_exec_stats_item->set_pred_filter_rows(exec_stats_item->pred_filter_rows);
-+        }
-     }
- }
- 
-@@ -193,10 +192,10 @@ void QueryStatistics::clear() {
-     read_local_cnt = 0;
-     read_remote_cnt = 0;
-     transmitted_bytes = 0;
--    _stats_items.clear();
--    _exec_stats_items.clear();
-     {
-         std::lock_guard l(_lock);
-+        _stats_items.clear();
-+        _exec_stats_items.clear();
-         _ai_statistics.reset();
-         _per_scan_stats_items.clear();
-     }
-@@ -252,6 +251,7 @@ void QueryStatistics::add_stats_item(QueryStatisticsItemPB& stats_item) {
- 
- void QueryStatistics::add_exec_stats_item(uint32_t node_id, int64_t push, int64_t pull, int64_t pred_filter,
-                                           int64_t index_filter, int64_t rf_filter) {
-+    std::lock_guard l(_lock);
-     update_exec_stats_item(node_id, push, pull, pred_filter, index_filter, rf_filter);
- }
- 
-```
-
-**File**: `be/src/runtime/query_statistics.h` (modified, +3/-2)
-```diff
-@@ -89,11 +89,13 @@ class QueryStatistics {
-     void clear();
- 
- private:
-+    // Requires _lock.
-     void update_stats_item(int64_t table_id, int64_t scan_rows, int64_t scan_bytes);
- 
-     // Requires _lock.
-     void update_per_scan_stats_item(int32_t plan_node_id, const ScanAuditCounters& counters);
- 
-+    // Requires _lock.
-     void update_exec_stats_item(uint32_t node_id, int64_t push, int64_t pull, int64_t pred_filter, int64_t index_filter,
-                                 int64_t rf_filter);
- 
-@@ -132,10 +134,9 @@ class QueryStatistics {
-                   rf_filter_rows(rf_filter) {}
-     };
-     SpinLock _lock;
--    // Protected by _lock; no payload is allocated for queries without AI tasks.
-+    // The members below are protected by _lock. No AI payload is allocated for queries without AI tasks.
-     std::unique_ptr<AIExecutionStatistics> _ai_statistics;
-     std::unordered_map<int64_t, std::shared_ptr<ScanStats>> _stats_items;
--    // Protected by _lock.
-     std::unordered_map<int32_t, ScanAuditCounters> _per_scan_stats_items;
-     std::unordered_map<uint32_t, std::shared_ptr<NodeExecStats>> _exec_stats_items;
- };
-```
-
-**File**: `be/test/compute_env/buffer_control_block_test.cpp` (modified, +51/-0)
-```diff
-@@ -18,9 +18,13 @@
- #include <gtest/gtest.h>
- #include <pthread.h>
- 
-+#include <atomic>
- #include <future>
-+#include <thread>
-+#include <vector>
- 
- #include "gen_cpp/InternalService_types.h"
-+#include "runtime/query_statistics.h"
- 
- namespace starrocks {
- 
-@@ -78,6 +82,53 @@ TEST_F(BufferControlBlockTest, get_add_after_cancel) {
-     ASSERT_FALSE(control_block.get_batch(&get_result).ok());
- }
- 
-+// The result sink hands the final statistics to the control block while RPC and timer threads read them under
-+// the block lock (RB-1284). Replacing them without that lock races with the readers and with another writer, and a
-+// torn shared_ptr assignment releases the statistics twice.
-+TEST_F(BufferControlBlockTest, query_statistics_replaced_concurrently) {
-+    auto control_block = std::make_shared<BufferControlBlock>(TUniqueId(), 1024);
-+    ASSERT_TRUE(control_block->init().ok());
-+
-+    constexpr int kWriters = 4;
-+    constexpr int kRounds = 20000;
-+    std::vector<std::shared_ptr<QueryStatistics>> statistics;
-+    for (int i = 0; i < kWriters; ++i) {
-+        statistics.emplace_back(std::make_shared<QueryStatistics>());
-+    }
-+    std::atomic<bool> stop{false};
-+    std::thread reader([&] {
-+        while (!stop) {
-+            control_block->update_num_written_rows(1);
-+        }
-+    });
-+    std::vector<std::thread> writers;
-+    for (int i = 0; i < kWriters; ++i) {
-+        writers.emplace_back([&, i] {
-+            for (int round = 0; round < kRounds; ++round) {
-+                control_block->set_query_statistics(statistics[i]);
-+                control_block->update_num_written_rows(round);
+@@ -161,6 +161,12 @@ public Void visitBinaryPredicate(BinaryPredicateOperator predicate, Void context
+             if (left.isConstant() || right.isConstant()) {
+                 return null;
+             }
++            // `v > v` says nothing about the range of v. Deriving a bound from v's own range would give v a
++            // second descriptor whose source count includes v's range predicates again, so the conjuncts
++            // look fully covered by the derived range and the caller drops `v > v` and the others.
++            if (left.equals(right)) {
++                return null;
 +            }
-+        });
-+    }
-+    for (auto& writer : writers) {
-+        writer.join();
-+    }
-+    stop = true;
-+    reader.join();
-+
-+    // Exactly one of the statistics is still held by the block, each of the others only by the test.
-+    long held = 0;
-+    for (const auto& s : statistics) {
-+        held += s.use_count() - 1;
-+    }
-+    EXPECT_EQ(1, held);
-+    control_block->cancel();
-+    control_block.reset();
-+    for (const auto& s : statistics) {
-+        EXPECT_EQ(1, s.use_count());
-+    }
-+}
-+
- void* cancel_thread(void* param) {
-     auto* control_block = static_cast<BufferControlBlock*>(param);
-     sleep(1);
+             BinaryType binaryType = predicate.getBinaryType();
+             generateBound(left, binaryType, right);
+             generateBound(right, binaryType.commutative(), left);
 ```
 
-**File**: `be/test/runtime/query_statistics_test.cpp` (modified, +44/-0)
+**File**: `fe/fe-core/src/test/java/com/starrocks/sql/optimizer/rewrite/ScalarOperatorRewriterTest.java` (modified, +20/-0)
 ```diff
-@@ -16,6 +16,7 @@
+@@ -46,6 +46,7 @@
  
- #include <gtest/gtest.h>
+ import java.time.LocalDateTime;
+ import java.util.Arrays;
++import java.util.List;
+ import java.util.stream.Collectors;
  
-+#include <atomic>
- #include <limits>
- #include <thread>
- 
-@@ -198,6 +199,49 @@ TEST_F(QueryStatisticsTest, AIStatisticsConcurrentMergeDoesNotLoseTasks) {
-     EXPECT_EQ(2 * kTasks, pb.ai_statistics().request_count());
- }
- 
-+// add_exec_stats_item, to_pb and merge run on different threads for the same statistics (RB-1284). Without
-+// _lock around the node exec stats map, concurrent inserts and iteration corrupt it.
-+TEST_F(QueryStatisticsTest, ExecStatsConcurrentAddMergeAndReadDoNotLoseRows) {
-+    QueryStatistics source;
-+    QueryStatistics destination;
-+    constexpr int kNodes = 64;
-+    constexpr int kRounds = 200;
-+    std::atomic<bool> done{false};
-+    std::thread producer([&] {
-+        for (int round = 0; round < kRounds; ++round) {
-+            for (int node = 0; node < kNodes; ++node) {
-+                source.add_exec_stats_item(round * kNodes + node, 1, 2, 0, 0, 0);
-+                destination.add_exec_stats_item(node, 1, 0, 0, 0, 0);
-+            }
-+        }
-+        done = true;
-+    });
-+    std::thread reader([&] {
-+        while (!done) {
-+            PQueryStatistics pb;
-+            destination.to_pb(&pb);
-+            source.to_pb(&pb);
-+        }
-+    });
-+    while (!done) {
-+        destination.merge(0, source);
-+    }
-+    producer.join();
-+    reader.join();
-+    destination.merge(0, source);
-+
-+    PQueryStatistics pb;
-+    destination.to_pb(&pb);
-+    int64_t push_rows = 0;
-+    int64_t pull_rows = 0;
-+    for (const auto& item : pb.node_exec_stats_items()) {
-+        push_rows += item.push_rows();
-+        pull_rows += item.pull_rows();
-+    }
-+    EXPECT_EQ(2 * kNodes * kRounds, push_rows);
-+    EXPECT_EQ(2 * kNodes * kRounds, pull_rows);
-+}
-+
- TEST_F(QueryStatisticsTest, AIStatisticsUsageRequiresValidTokenAndCoveragePair) {
-     QueryStatistics statistics;
-     PQueryStatistics invalid;
-```
-
----
-
-### Incident Patch 2: `aee911d0` (2026-12-04)
-**Commit Message**: [BugFix] Count a server-side prepared statement as an access to the Iceberg table (#85812)
-
-Co-authored-by: tqqq <[REDACTED_EMAIL]>
-Co-authored-by: tqqq <[REDACTED_EMAIL]>
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/connector/iceberg/CachingIcebergCatalog.java` (modified, +7/-1)
-```diff
-@@ -254,7 +254,13 @@ public Table getTable(ConnectContext connectContext, String dbName, String table
-             return delegate.getTable(connectContext, dbName, tableName);
-         }
- 
--        if (ConnectContext.get() == null || ConnectContext.get().getCommand() == MysqlCommand.COM_QUERY) {
-+        // The background refresh keeps a table in its round only while this time is within
-+        // background_refresh_metadata_time_secs_since_last_access_secs, so every user statement that reads the
-+        // table has to record it. That includes a server-side prepared statement, which reaches the FE as
-+        // COM_STMT_EXECUTE rather than COM_QUERY.
-+        ConnectContext context = ConnectContext.get();
-+        if (context == null || context.getCommand() == MysqlCommand.COM_QUERY
-+                || context.getCommand() == MysqlCommand.COM_STMT_EXECUTE) {
-             tableLatestAccessTime.put(icebergTableName, System.currentTimeMillis());
-         }
-         evictIfMetadataLost(icebergTableName);
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/connector/iceberg/CachingIcebergCatalogTest.java` (modified, +29/-0)
-```diff
-@@ -28,6 +28,7 @@
- import com.starrocks.connector.exception.StarRocksConnectorException;
- import com.starrocks.connector.iceberg.CachingIcebergCatalog.IcebergTableName;
- import com.starrocks.connector.iceberg.rest.IcebergRESTCatalog;
-+import com.starrocks.mysql.MysqlCommand;
- import com.starrocks.qe.ConnectContext;
- import com.starrocks.qe.SessionVariable;
- import com.starrocks.utframe.UtFrameUtils;
-@@ -813,6 +814,34 @@ Table get(ConnectContext c, String db, String tbl) {
-         Assertions.assertSame(reloadedTable, tableCache.getIfPresent(key));
+ import static org.junit.jupiter.api.Assertions.assertEquals;
+@@ -205,6 +206,25 @@ public void testRangeExtract() {
+         Assertions.assertEquals(expect, actual, actual);
      }
  
-+    // A table read only through server-side prepared statements must count as accessed, otherwise every
-+    // background refresh round invalidates it (and the next query loads it again).
++    // v > v AND v > 1 AND v IS NULL: the self comparison must not let the derived `v > 1` stand in for all three
++    // conjuncts, which dropped `v > v` and `v IS NULL` and kept rows the filter rejects.
 +    @Test
-+    public void testPreparedStatementMarksTableAccessed(@Mocked IcebergCatalog delegate) throws Exception {
-+        Table t = createBaseTableWithManifests(1, 1);
-+        new Expectations() {
-+            {
-+                delegate.getTable((ConnectContext) any, "db1", "t1");
-+                result = t;
-+            }
-+        };
-+        ConnectContext ctx = new ConnectContext();
-+        ctx.setCommand(MysqlCommand.COM_STMT_EXECUTE);
-+        ctx.setThreadLocalInfo();
-+        ExecutorService es = Executors.newFixedThreadPool(2);
-+        try {
-+            CachingIcebergCatalog catalog = new CachingIcebergCatalog(CATALOG_NAME, delegate,
-+                    DEFAULT_CATALOG_PROPERTIES, es);
-+            catalog.getTable(ctx, "db1", "t1");
-+            Map<IcebergTableName, Long> accessTimes = Deencapsulation.getField(catalog, "tableLatestAccessTime");
-+            Assertions.assertTrue(accessTimes.containsKey(new IcebergTableName("db1", "t1")),
-+                    "COM_STMT_EXECUTE did not record the table access");
-+        } finally {
-+            ConnectContext.remove();
-+            es.shutdownNow();
++    public void testRangeExtractSelfComparison() {
++        for (BinaryType selfOp : new BinaryType[] {BinaryType.GT, BinaryType.GE, BinaryType.LT}) {
++            ColumnRefOperator v = new ColumnRefOperator(1, IntegerType.INT, "v", false);
++            ScalarOperator self = new BinaryPredicateOperator(selfOp, v, v);
++            ScalarOperator range = new BinaryPredicateOperator(BinaryType.GT, v, ConstantOperator.createInt(1));
++            ScalarOperator isNull = new IsNullPredicateOperator(false, v);
++            ScalarOperator predicate = Utils.compoundAnd(self, range, isNull);
++
++            ScalarOperator result = new ScalarRangePredicateExtractor().rewriteAll(predicate);
++            List<ScalarOperator> conjuncts = Utils.extractConjuncts(result);
++            Assertions.assertTrue(conjuncts.contains(self), result.toString());
++            Assertions.assertTrue(conjuncts.contains(isNull), result.toString());
++            Assertions.assertTrue(conjuncts.contains(range), result.toString());
 +        }
 +    }
 +
-     // The background refresh reads the cached table past its refreshAfterWrite interval. That read must not start
-     // Caffeine's own reload: the reload would replace the entry under the refresh, which then loses its
-     // compare-and-replace and drops the table from the cache (and from the next background round).
+     @Test
+     public void testDictMappingBothSidesInfiniteLoop() {
+         ColumnRefOperator dictColumn1 = new ColumnRefOperator(21, IntegerType.INT, "FIO_MANAGER_DICT", false);
 ```
 
----
-
-### Incident Patch 3: `0f1d1a54` (2026-12-04)
-**Commit Message**: [BugFix] Keep CTE producer columns dict-encoded when only a consumer column must be decoded (#85822)
-
-Co-authored-by: tqqq <[REDACTED_EMAIL]>
-Co-authored-by: tqqq <[REDACTED_EMAIL]>
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/rule/tree/lowcardinality/DecodeCollector.java` (modified, +70/-0)
+**File**: `test/sql/test_push_down_predicate/R/test_self_compare_range_derive` (added, +39/-0)
 ```diff
-@@ -183,6 +183,12 @@ public class DecodeCollector extends OptExpressionVisitor<DecodeInfo, DecodeInfo
-     private final UnionDictionaryManager unionDictionaryManager;
- 
-     private final Map<Integer, DecodeInfo> cteDecodeInfo = Maps.newHashMap();
-+    // CTE consume's DecodeInfo, per CTE id
-+    private final Map<Integer, List<DecodeInfo>> cteConsumeDecodeInfos = Maps.newHashMap();
-+    // CTE consumer string column -> the producer column it reads
-+    private final Map<Integer, Integer> cteConsumerToProducerColumns = Maps.newHashMap();
-+    // CTE producer string columns decoded at the CTE produce, because a consumer column can't stay encoded
-+    private final ColumnRefSet cteProduceDecodeColumns = new ColumnRefSet();
- 
-     // operators which are the children of Match operator
-     private final ColumnRefSet matchChildren = new ColumnRefSet();
-@@ -251,9 +257,19 @@ private void fillDisableStringColumns() {
-         // a = upper(b) b = upper(c)
-         // a -> set(b, c)
- 
-+        // A producer column whose dictionary is merged into a UNION ALL dictionary can't be decoded at the CTE produce
-+        // alone (the other UNION branches would stay encoded): keep its consumer -> producer edges in the closure.
-+        Set<Integer> mergedUnionDictColumns = unionDictionaryManager.getMergedDictColumnIds();
-+        cteConsumerToProducerColumns.values().removeIf(producer ->
-+                mergedUnionDictColumns.contains(unionDictionaryManager.getSourceDictionaryColumnId(producer)));
-+
-         Map<Integer, Set<Integer>> dependencyStringIds = Maps.newHashMap();
-         // build dependencies from project exprs
-         this.stringRefToDefineExprMap.forEach((k, v) -> {
-+            // CTE consumer -> producer edges are resolved by disableCTEConsumerColumns
-+            if (cteConsumerToProducerColumns.containsKey(k)) {
-+                return;
-+            }
-             for (ColumnRefOperator columnRef : v.getColumnRefs()) {
-                 dependencyStringIds.computeIfAbsent(columnRef.getId(), x -> Sets.newHashSet());
-                 final int cid = columnRef.getId();
-@@ -307,6 +323,57 @@ private void fillDisableStringColumns() {
-         for (int columnId : disableRewriteStringColumns.getColumnIds()) {
-             unionFind.getEquivGroup(columnId).forEach(disableRewriteStringColumns::union);
-         }
-+        disableCTEConsumerColumns(unionFind);
-+    }
-+
-+    // A CTE consumer column only copies its producer column. If the producer column is disabled, the consumer
-+    // column is disabled too. If only the consumer column is disabled (e.g. it is a shuffle join key), keep the
-+    // producer column encoded inside the CTE and decode it at the CTE produce; then every consumer of that
-+    // producer column reads strings.
-+    private void disableCTEConsumerColumns(UnionFind<Integer> unionFind) {
-+        boolean changed = true;
-+        while (changed) {
-+            changed = false;
-+            for (Map.Entry<Integer, Integer> entry : cteConsumerToProducerColumns.entrySet()) {
-+                int consumer = entry.getKey();
-+                int producer = entry.getValue();
-+                if (disableRewriteStringColumns.contains(producer) || cteProduceDecodeColumns.contains(producer)) {
-+                    if (!disableRewriteStringColumns.contains(consumer)) {
-+                        disableRewriteStringColumns.union(consumer);
-+                        unionFind.getEquivGroup(consumer).forEach(disableRewriteStringColumns::union);
-+                        changed = true;
-+                    }
-+                } else if (disableRewriteStringColumns.contains(consumer)) {
-+                    cteProduceDecodeColumns.union(producer);
-+                    changed = true;
-+                }
-+            }
-+        }
-+    }
-+
-+    private void decodeAtCTEProduce() {
-+        cteDecodeInfo.forEach((cteId, produceInfo) -> {
-+            ColumnRefSet decodeColumns = produceInfo.outputStringColumns.clone();
-+            decodeColumns.intersect(cteProduceDecodeColumns);
-+            if (decodeColumns.isEmpty()) {
-+                return;
-+            }
-+            produceInfo.decodeStringColumns.union(decodeColumns);
-+            produceInfo.inputStringColumns.except(decodeColumns);
-+            produceInfo.outputStringColumns.except(decodeColumns);
-+            // the consumer columns of a decoded producer column read strings
-+            ColumnRefSet decodedConsumerColumns = new ColumnRefSet();
-+            cteConsumerToProducerColumns.forEach((consumer, producer) -> {
-+                if (decodeColumns.contains(producer)) {
-+                    decodedConsumerColumns.union(consumer);
-+                }
-+            });
-+            for (DecodeInfo consumeInfo : cteConsumeDecodeInfos.getOrDefault(cteId, List.of())) {
-+                consumeInfo.inputStringColumns.except(decodeColumns);
-+                consumeInfo.usedStringColumns.except(decodeColumns);
-+                consumeInfo.outputStringColumns.ex
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/rule/tree/lowcardinality/UnionDictionaryManager.java` (modified, +1/-1)
-```diff
-@@ -82,7 +82,7 @@ private static ImmutableMap<ByteBuffer, Integer> mergeDictionaryData(List<Immuta
-         return builder.build();
-     }
- 
--    private Integer getSourceDictionaryColumnId(Integer cid) {
-+    Integer getSourceDictionaryColumnId(Integer cid) {
-         if (globalDicts.containsKey(cid)) {
-             return cid;
-         }
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/plan/LowCardinalityTest2.java` (modified, +57/-7)
-```diff
-@@ -1829,7 +1829,7 @@ public void testCTEWithDecode() throws Exception {
-             String sql = "with v1 as( select S_ADDRESS a, count(*) b from supplier group by S_ADDRESS) " +
-                     "select x1.a, x1.b from v1 x1 join v1 x2 on x1.a=x2.a";
-             String plan = getThriftPlan(sql);
--            Assertions.assertFalse(
-+            Assertions.assertTrue(
-                     plan.contains("query_global_dicts:[TGlobalDict(columnId:28, strings:[6D 6F 63 6B], ids:[1]"));
-         } finally {
-             connectContext.getSessionVariable().setCboCteReuse(cboCteReuse);
-@@ -3405,16 +3405,16 @@ CTE AS T1 JOIN CTE AS T2 USING (C_DEPT)
-                   """;
-         String plan = getVerboseExplain(sql);
-         assertContains(plan, "  Global Dict Exprs:\n" +
--                "    36: DictDefine(35: c_user, [upper(<place-holder>)])\n" +
--                "    37: DictDefine(35: c_user, [<place-holder>])\n" +
-+                "    37: DictDefine(35: c_user, [upper(<place-holder>)])\n" +
-+                "    38: DictDefine(35: c_user, [<place-holder>])\n" +
-                 "\n" +
--                "  10:Decode\n" +
--                "  |  <dict id 36> : <string id 34>\n" +
-+                "  11:Decode\n" +
-+                "  |  <dict id 37> : <string id 34>\n" +
-                 "  |  cardinality: 1\n" +
-                 "  |  \n" +
--                "  9:Project\n" +
-+                "  10:Project\n" +
-                 "  |  output columns:\n" +
--                "  |  36 <-> DictDefine([37: c_user, INT, true], [upper[(<place-holder>); args: VARCHAR; result: " +
-+                "  |  37 <-> DictDefine([38: c_user, INT, true], [upper[(<place-holder>); args: VARCHAR; result: " +
-                 "VARCHAR; args nullable: true; result nullable: true]])\n" +
-                 "  |  cardinality: 1", plan);
-     }
-@@ -3639,4 +3639,54 @@ WITH T1 AS ( SELECT C_USER, C_DEPT FROM low_card_t1) [MATERIALIZED]
-                 "  |  predicates: DictDecode(16: c_user, [<place-holder> = 'str'])\n" +
-                 "  |  cardinality: 1", plan);
-     }
-+
-+    // A CTE whose consumers are self-joined with a shuffle join on its string columns (TPC-DS Q47/Q57 shape):
-+    // the shuffle join decodes the consumer columns, but that must not stop the CTE producer from keeping the
-+    // columns dict-encoded through its aggregate and analytic functions.
-+    @Test
-+    public void testCTEConsumerShuffleJoinKeepsProducerEncoded() throws Exception {
-+        String sql = """
-+                WITH v1 AS (
-+                  SELECT c_dept, c_user, d_date, sum(cpc) s,
-+                    avg(sum(cpc)) OVER (PARTITION BY c_dept, c_user) avg_s,
-+                    rank() OVER (PARTITION BY c_dept, c_user ORDER BY d_date) rn
-+                  FROM low_card_t1
-+                  GROUP BY c_dept, c_user, d_date
-+                )
-+                SELECT /*+ SET_VAR(cbo_cte_reuse=true, cbo_cte_reuse_rate_v2=0) */
-+                  v1.c_dept, v1.c_user, v1.s, v2.s, v3.s
-+                FROM v1 JOIN [shuffle] v1 v2
-+                  ON v1.c_dept = v2.c_dept AND v1.c_user = v2.c_user AND v1.rn = v2.rn + 1
-+                JOIN [shuffle] v1 v3
-+                  ON v1.c_dept = v3.c_dept AND v1.c_user = v3.c_user AND v1.rn = v3.rn - 1
-+                ORDER BY v1.c_dept, v1.c_user
-+                LIMIT 100
-+                """;
-+        String plan = getFragmentPlan(sql);
-+        assertContains(plan, "  6:Decode\n" +
-+                "  |  <dict id 59> : <string id 2>\n" +
-+                "  |  <dict id 60> : <string id 3>\n" +
-+                "  |  \n" +
-+                "  5:Project");
-+        assertContains(plan, "  3:ANALYTIC\n" +
-+                "  |  functions: [, rank(), ]\n" +
-+                "  |  partition by: 60: c_dept, 59: c_user");
-+        assertContains(plan, "  |  analytic partition by: 60: c_dept, 59: c_user");
-+        assertContains(plan, "  |  group by: 60: c_dept, 59: c_user, 1: d_date");
-+    }
-+
-+    // A CTE consumer column that is decoded at the CTE produce must not leave the other UNION ALL branch, whose
-+    // dictionary was merged with the producer column, dict-encoded.
-+    @Test
-+    public void testCTEProduceDecodeWithUnionMergedDict() throws Exception {
-+        String sql = """
-+                WITH v AS (SELECT S_ADDRESS FROM supplier GROUP BY S_ADDRESS)
-+                SELECT /*+ SET_VAR(cbo_cte_reuse=true, cbo_cte_reuse_rate_v2=0) */ u.S_ADDRESS
-+                FROM (SELECT S_ADDRESS FROM v UNION ALL SELECT S_ADDRESS FROM supplier) u
-+                JOIN [shuffle] v b ON u.S_ADDRESS = b.S_ADDRESS
-+                """;
-+        // plan validation rejects a UNION whose branches disagree on the column type
-+        getVerboseExplain(sql);
-+        getThriftPlan(sql);
-+    }
- }
-```
-
-**File**: `test/sql/test_iceberg/R/test_iceberg_row_id_multi_row_group` (modified, +3/-3)
-```diff
-@@ -58,13 +58,13 @@ select id, _row_id from rowid_multi_rg where id in (0, 99, 100, 101, 1499, 1500,
- 1600	1600
- 2999	2999
- -- !result
-+drop table rowid_multi_rg force;
+@@ -0,0 +1,39 @@
++-- name: test_self_compare_range_derive
++CREATE TABLE t_self_${uuid0} (k INT, v SMALLINT NOT NULL, w SMALLINT NULL)
++DUPLICATE KEY(k) DISTRIBUTED BY HASH(k) BUCKETS 1 PROPERTIES ("replication_num" = "1");
 +-- result:
 +-- !result
- shell: ossutil64 rm -rf oss://${oss_bucket}/test_iceberg_row_id_multi_row_group/${uuid0}/ > /dev/null
- -- result:
- 0
- 
---- !result
--drop table rowid_multi_rg force;
---- result:
- -- !result
- set catalog default_catalog;
- -- result:
-```
-
-**File**: `test/sql/test_iceberg/R/test_iceberg_shredding_variant_query` (modified, +5/-5)
-```diff
-@@ -345,17 +345,17 @@ WHERE city IN ('city_1', 'city_3')
- ORDER BY id;
- -- result:
- 1003	city_3	130
---- !result
--shell: ossutil64 rm -rf oss://${oss_bucket}/test_iceberg_shredding_variant_query/${uuid0}/ > /dev/null
---- result:
--0
--
- -- !result
- drop table test_shredding_variant force;
- -- result:
- -- !result
- drop table test_noshredding_variant force;
- -- result:
++INSERT INTO t_self_${uuid0} VALUES (1, 0, 0), (2, 5, 5), (3, 7, NULL);
++-- result:
 +-- !result
-+shell: ossutil64 rm -rf oss://${oss_bucket}/test_iceberg_shredding_variant_query/${uuid0}/ > /dev/null
++SELECT k, v FROM t_self_${uuid0} WHERE v > v AND 1 < v AND (v BETWEEN v AND v) IS NULL;
++-- result:
++-- !result
++SELECT k, w FROM t_self_${uuid0} WHERE w > w AND 1 < w AND (w BETWEEN w AND w) IS NULL;
++-- result:
++-- !result
++SELECT count(*) FROM t_self_${uuid0} WHERE v > v AND 1 < v AND v IS NULL;
 +-- result:
 +0
-+
- -- !result
- set catalog default_catalog;
- -- result:
-```
-
-**File**: `test/sql/test_iceberg/R/test_iceberg_variant_virtual_column_rewrite` (modified, +3/-3)
-```diff
-@@ -375,13 +375,13 @@ order by updated_at;
- 2024-01-01 03:00:00
- 2024-01-01 04:00:00
- -- !result
-+drop table test_variant_virtual_column force;
++-- !result
++SELECT count(*) FROM t_self_${uuid0} WHERE v >= v AND 1 < v AND v IS NULL;
++-- result:
++0
++-- !result
++SELECT count(*) FROM t_self_${uuid0} WHERE w >= w AND 1 < w AND w IS NOT NULL;
++-- result:
++1
++-- !result
++SELECT k FROM t_self_${uuid0} WHERE w <= w AND w < 6 AND w IS NOT NULL ORDER BY k;
++-- result:
++1
++2
++-- !result
++SELECT k FROM t_self_${uuid0} WHERE v > 3 AND 1 < v AND (v BETWEEN v AND v) IS NOT NULL ORDER BY k;
++-- result:
++2
++3
++-- !result
++DROP TABLE t_self_${uuid0};
 +-- result:
 +-- !result
- shell: ossutil64 rm -rf oss://${oss_bucket}/test_iceberg_variant_virtual_column_rewrite/${uuid0}/ > /dev/null
+\ No newline at end of file
+```
+
+**File**: `test/sql/test_push_down_predicate/T/test_self_compare_range_derive` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++-- name: test_self_compare_range_derive
++-- `v > v` is never true. Range derivation must not let the derived `v > 1` stand in for the whole filter.
++CREATE TABLE t_self_${uuid0} (k INT, v SMALLINT NOT NULL, w SMALLINT NULL)
++DUPLICATE KEY(k) DISTRIBUTED BY HASH(k) BUCKETS 1 PROPERTIES ("replication_num" = "1");
++INSERT INTO t_self_${uuid0} VALUES (1, 0, 0), (2, 5, 5), (3, 7, NULL);
++SELECT k, v FROM t_self_${uuid0} WHERE v > v AND 1 < v AND (v BETWEEN v AND v) IS NULL;
++SELECT k, w FROM t_self_${uuid0} WHERE w > w AND 1 < w AND (w BETWEEN w AND w) IS NULL;
++SELECT count(*) FROM t_self_${uuid0} WHERE v > v AND 1 < v AND v IS NULL;
++SELECT count(*) FROM t_self_${uuid0} WHERE v >= v AND 1 < v AND v IS NULL;
++SELECT count(*) FROM t_self_${uuid0} WHERE w >= w AND 1 < w AND w IS NOT NULL;
++SELECT k FROM t_self_${uuid0} WHERE w <= w AND w < 6 AND w IS NOT NULL ORDER BY k;
++SELECT k FROM t_self_${uuid0} WHERE v > 3 AND 1 < v AND (v BETWEEN v AND v) IS NOT NULL ORDER BY k;
++DROP TABLE t_self_${uuid0};
+```
+
+---
+
+### Incident Patch 2: `0d8342e8` (2026-12-05)
+**Commit Message**: [UT] Update Iceberg logical metadata trace assertion (#85874)
+
+Signed-off-by: stephen <[REDACTED_EMAIL]>
+
+**File**: `test/sql/test_iceberg/R/test_iceberg_logical_metadata_table` (modified, +2/-2)
+```diff
+@@ -42,9 +42,9 @@ set enable_profile=true;
+ set plan_mode=local;
  -- result:
- 0
- 
---- !result
--drop table test_variant_virtual_column force;
---- result:
  -- !result
- set catalog default_catalog;
+-function: assert_trace_values_contains("select * from iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uuid0} where id=1;", "resultDataFiles=CounterResult{unit=COUNT, value=1}")
++trace values select * from iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uuid0} where id=1;
+ -- result:
+-None
++[REGEX](?m)^.*ICEBERG\.ScanMetrics\..*\.ResultDataFiles: 1$
+ -- !result
+ drop table iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uuid0} force;
  -- result:
 ```
 
-**File**: `test/sql/test_iceberg/T/test_iceberg_row_id_multi_row_group` (modified, +3/-2)
+**File**: `test/sql/test_iceberg/T/test_iceberg_logical_metadata_table` (modified, +1/-1)
 ```diff
-@@ -36,8 +36,9 @@ set new_planner_optimize_timeout = 30000;
- select count(*), count(distinct _row_id), min(_row_id), max(_row_id) from rowid_multi_rg;
- select id, _row_id from rowid_multi_rg where id in (0, 99, 100, 101, 1499, 1500, 1599, 1600, 2999) order by id;
+@@ -22,7 +22,7 @@ select count(1) from iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uui
+ set enable_connector_incremental_scan_ranges=false;
+ set enable_profile=true;
+ set plan_mode=local;
+-function: assert_trace_values_contains("select * from iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uuid0} where id=1;", "resultDataFiles=CounterResult{unit=COUNT, value=1}")
++trace values select * from iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uuid0} where id=1;
  
--shell: ossutil64 rm -rf oss://${oss_bucket}/test_iceberg_row_id_multi_row_group/${uuid0}/ > /dev/null
--
-+-- Cleanup: drop the table before removing its storage. The hadoop catalog keeps the metadata under the
-+-- warehouse, so a drop after the removal fails once the table is no longer cached in the FE.
- drop table rowid_multi_rg force;
-+shell: ossutil64 rm -rf oss://${oss_bucket}/test_iceberg_row_id_multi_row_group/${uuid0}/ > /dev/null
- set catalog default_catalog;
- drop catalog iceberg_rowid_${uuid0};
+ drop table iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uuid0} force;
+ drop database iceberg_sql_test_${uuid0}.iceberg_db_${uuid0};
 ```
 
-**File**: `test/sql/test_iceberg/T/test_iceberg_shredding_variant_query` (modified, +3/-3)
+---
+
+### Incident Patch 3: `d2e61593` (2026-12-05)
+**Commit Message**: [BugFix] Keep Iceberg reads working after an external expire or drop-and-recreate (#85870)
+
+Co-authored-by: tqqq <[REDACTED_EMAIL]>
+Co-authored-by: tqqq <[REDACTED_EMAIL]>
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/connector/iceberg/CachingIcebergCatalog.java` (modified, +9/-9)
 ```diff
-@@ -281,10 +281,10 @@ WHERE city IN ('city_1', 'city_3')
-   AND get_variant_int(data, '$.profile.metrics.views') > 115
- ORDER BY id;
+@@ -422,10 +422,10 @@ public View getView(ConnectContext connectContext, String dbName, String viewNam
+         return delegate.getView(connectContext, dbName, viewName);
+     }
  
---- Cleanup environment
--shell: ossutil64 rm -rf oss://${oss_bucket}/test_iceberg_shredding_variant_query/${uuid0}/ > /dev/null
--
-+-- Cleanup: drop the tables before removing their storage. The hadoop catalog keeps the metadata under the
-+-- warehouse, so a drop after the removal fails once the table is no longer cached in the FE.
- drop table test_shredding_variant force;
- drop table test_noshredding_variant force;
-+shell: ossutil64 rm -rf oss://${oss_bucket}/test_iceberg_shredding_variant_query/${uuid0}/ > /dev/null
- set catalog default_catalog;
- drop catalog iceberg_shredding_test_${uuid0};
+-    private Map<String, Partition> loadPartitions(IcebergTableName key) {
+-        ConnectContext context = new ConnectContext();
+-        context.setOnlyReadIcebergCache(true);
+-        Table nativeTable = getTable(context, key.dbName, key.tableName);
++    // Loads from the caller's table, not from a fresh lookup by name: a background refresh may already have
++    // replaced the cached table with a newer version whose metadata no longer has key's snapshot (expired, or
++    // the table was dropped and re-created), and the planning query would then fail on its own snapshot.
++    private Map<String, Partition> loadPartitions(IcebergTableName key, Table nativeTable) {
+         IcebergTable icebergTable =
+                 IcebergTable.builder()
+                         .setCatalogDBName(key.dbName)
+@@ -477,15 +477,15 @@ private String partitionLock(IcebergTableName table) {
+     }
+ 
+     @SuppressWarnings("unchecked")
+-    private Map<String, Partition> getCachedPartitions(IcebergTableName key) {
++    private Map<String, Partition> getCachedPartitions(IcebergTableName key, Table nativeTable) {
+         Object cached = partitionStore.getIfPresent(cacheScope, Kind.PARTITIONS, key);
+         if (cached != null) {
+             return (Map<String, Partition>) cached;
+         }
+         synchronized (partitionLock(key)) {
+             cached = partitionStore.getIfPresent(cacheScope, Kind.PARTITIONS, key);
+             if (cached == null) {
+-                cached = loadPartitions(key);
++                cached = loadPartitions(key, nativeTable);
+                 partitionStore.put(cacheScope, Kind.PARTITIONS, key, cached);
+             }
+             return (Map<String, Partition>) cached;
+@@ -508,7 +508,7 @@ public Map<String, Partition> getPartitions(IcebergTable icebergTable, long snap
+                                                 ExecutorService executorService) {
+         IcebergTableName key =
+                 new IcebergTableName(icebergTable.getCatalogDBName(), icebergTable.getCatalogTableName(), snapshotId);
+-        return getCachedPartitions(key);
++        return getCachedPartitions(key, icebergTable.getNativeTable());
+     }
+ 
+     @Override
+@@ -529,7 +529,7 @@ public List<String> listPartitionNames(IcebergTable icebergTable, ConnectorMetad
+                         try {
+                             backgroundExecutor.submit(() -> {
+                                 try {
+-                                    getCachedPartitions(key);
++                                    getCachedPartitions(key, icebergTable.getNativeTable());
+                                 } catch (Exception e) {
+                                     // nobody reads the future, so report the failure here
+                                     LOG.warn("Failed to load iceberg partitions of {}.{}.{} at snapshot {} in background",
+@@ -674,7 +674,7 @@ private boolean refreshTable(BaseTable currentTable, BaseTable updatedTable,
+         synchronized (partitionLock(baseIcebergTableName)) {
+             partitionStore.invalidate(cacheScope, Kind.PARTITIONS, baseIcebergTableName);
+         }
+-        getCachedPartitions(updatedIcebergTableName);
++        getCachedPartitions(updatedIcebergTableName, updatedTable);
+ 
+         TableMetadata updatedTableMetadata = updatedTable.operations().current();
+         List<ManifestFile> manifestFiles = updatedTable.currentSnapshot().dataManifests(updatedTable.io()).stream()
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/connector/iceberg/CachingIcebergCatalogTest.java` (modified, +36/-0)
+```diff
+@@ -297,6 +297,40 @@ public void testPartitionCacheCountedInEstimateSize(@Mocked IcebergCatalog icebe
+                 "partitionCache must be counted in estimateSize; before=" + before + " after=" + after);
+     }
+ 
++    /**
++     * The partitions of a query's snapshot load from the query's own table. The cache may already hold a newer
++     * version that lost the snapshot (expired, or the table was dropped and re-created), and loading from it
++     * failed the query with "Cannot find snapshot".
++     */
++    @Test
++    public void testPartitionsLoadFromTheCallersTable(@Mocked IcebergCatalog icebergCatalog) {
++        Table queryTable = Mockito.mock(Table.class);
++        Table newerTable = Mockito.mock(Table.class);
++        AtomicReference<Table> loadedFrom = new AtomicReference<>();
++        new Expectations() {
++            {
++                icebergCatalog.getTable((ConnectContext) any, "db", "test");
++                result = newerTable;
++                minTimes = 0;
++                icebergCatalog.getPartitions((IcebergTable) any, 7L, null);
++                result = new Delegate<Map<String, Partition>>() {
++                    Map<String, Partition> getPartitions(IcebergTable table, long snapshotId,
++                                                         ExecutorService executorService) {
++                        loadedFrom.set(table.getNativeTable());
++                        return Map.of("dt=1", new Partition(1L, 1L));
++                    }
++                };
++            }
++        };
++        CachingIcebergCatalog cachingIcebergCatalog = new CachingIcebergCatalog(CATALOG_NAME, icebergCatalog,
++                DEFAULT_CATALOG_PROPERTIES, Executors.newSingleThreadExecutor());
++        IcebergTable table = IcebergTable.builder().setSrTableName("test")
++                .setCatalogDBName("db").setCatalogTableName("test").setNativeTable(queryTable).build();
++
++        Assertions.assertEquals(1, cachingIcebergCatalog.getPartitions(table, 7L, null).size());
++        Assertions.assertSame(queryTable, loadedFrom.get());
++    }
++
+     @Test
+     public void testGetDB(@Mocked IcebergCatalog icebergCatalog, @Mocked Database db) {
+         new Expectations() {
+@@ -1555,8 +1589,10 @@ public void testLoadLargePartitionSetTriggersDiagnosticLog(@Mocked IcebergCatalo
+                 result = true;
+                 props.getIcebergMetaCacheTtlSec();
+                 result = 60L;
++                // Read only by a table lookup; the partitions load from the caller's table.
+                 props.isEnableIcebergTableCache();
+                 result = true;
++                minTimes = 0;
+                 props.getIcebergTableCacheMemoryUsageRatio();
+                 result = 1.0;
+                 props.getIcebergDataFileCacheMemoryUsageRatio();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #85846** (2026-12-04): [BugFix] Count a server-side prepared statement as an access to the Iceberg table (backport #85812) (@mergify[bot])
-- **PR #85845** (2026-12-04): [BugFix] Count a server-side prepared statement as an access to the Iceberg table (backport #85812) (@mergify[bot])
-- **PR #85844** (2026-12-04): [BugFix] Count a server-side prepared statement as an access to the Iceberg table (backport #85812) (@mergify[bot])
-- **PR #85840** (2026-12-04): [Enhancement] Count range-table INSERTs whose query the pre-split sampler cannot read (backport #85821) (@mergify[bot])
-- **PR #85839** (2026-12-04): [BugFix] Keep CTE producer columns dict-encoded when only a consumer column must be decoded (backport #85822) (@mergify[bot])
-- **PR #85838** (2026-12-04): [BugFix] Propagate tablet creation errors to FE (backport #85770) (@mergify[bot])
+- **PR #85875** (closed): [BugFix] Reset ORC compression state when suppressing PRESENT streams (@starrocks-bot[bot])
+- **PR #85874** (2026-12-05): [UT] Update Iceberg logical metadata trace assertion (@stephen-shelby)
+- **PR #85873** (2026-12-05): [BugFix] Keep Iceberg reads working after an external expire or drop-and-recreate (backport #85870) (@mergify[bot])
+- **PR #85872** (2026-12-05): [BugFix] Keep Iceberg reads working after an external expire or drop-and-recreate (backport #85870) (@mergify[bot])
+- **PR #85871** (2026-12-05): [BugFix] Keep Iceberg reads working after an external expire or drop-and-recreate (backport #85870) (@mergify[bot])
+- **PR #85870** (2026-12-05): [BugFix] Keep Iceberg reads working after an external expire or drop-and-recreate (@starrocks-bot[bot])
 
 ---
 
@@ -2462,32 +2128,33 @@ Co-authored-by: tqqq <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [BugFix] Guard the result statistics of BufferControlBlock and QueryStatistics w
+## X. [BugFix] Keep the filter when a self comparison meets a range on the same column
 
 **RULE**:
-When implementing operations in `be/src/compute_env/result/buffer_control_block.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/property/RangeExtractor.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6ec2e9c9`: [BugFix] Guard the result statistics of BufferControlBlock and QueryStatistics with their locks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e4a9ee7e`: [BugFix] Keep the filter when a self comparison meets a range on the same column. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `be/src/compute_env/result/buffer_control_block.h`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/property/RangeExtractor.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    // _query_statistics is read under _lock by get_batch / close / cancel on RPC and timer threads, so it is
-    // replaced under the same lock. The previous statistics are released after unlocking.
-        std::unique_lock<std::mutex> l(_lock);
-        _query_statistics.swap(statistics);
-        std::unique_lock<std::mutex> l(_lock);
+            // `v > v` says nothing about the range of v. Deriving a bound from v's own range would give v a
+            // second descriptor whose source count includes v's range predicates again, so the conjuncts
+            // look fully covered by the derived range and the caller drops `v > v` and the others.
+            if (left.equals(right)) {
+                return null;
+            }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-        _query_statistics = std::move(statistics);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6ec2e9c9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e4a9ee7e` are properly handled with clean fallback behavior.

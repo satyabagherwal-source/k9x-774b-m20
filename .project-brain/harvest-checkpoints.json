@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T18:09:03.629Z",
+  "last_updated": "2026-12-05T18:19:46.146Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1115,14 +1115,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-minimaxai-minimax-h3",
-      "content_hash": "ed7110e72ab3cbe94ed6ee95f0db546b979721597b4e64dc3dcae7e46a4edd92",
-      "verified_at": "2026-12-01T21:05:27.006Z",
+      "content_hash": "3127f07aeda47258259f73ef2163fc017be0fadc82b690aa784346ab61c1f338",
+      "verified_at": "2026-12-05T18:19:30.368Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T21:05:27.006Z"
+      "last_updated": "2026-12-05T18:19:30.368Z"
     },
     "Qwen/Qwen3.8-Flash-Next": {
       "repository": "Qwen/Qwen3.8-Flash-Next",
@@ -7956,14 +7956,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-starrocks-starrocks",
-      "content_hash": "1032813377526c2ad4c90cbe0c3e76eb6123b7355fd45c72e27aaef9625e4a65",
-      "verified_at": "2026-12-04T19:08:31.741Z",
+      "content_hash": "c6dd346c922a378ce73b56bc28112f98ec6a22eebe1b3ba9ba2c2517e86a77e4",
+      "verified_at": "2026-12-05T18:19:46.145Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T19:08:31.741Z"
+      "last_updated": "2026-12-05T18:19:46.145Z"
     },
     "lobehub/lobe-ui": {
       "repository": "lobehub/lobe-ui",
