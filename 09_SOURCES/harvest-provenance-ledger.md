@@ -16276,3 +16276,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-sand-ai-magi-2-preview` | `https://huggingface.co/sand-ai/MAGI-2-preview` | `hf-sand-ai` | Multi-dimensional audit evidence | 2026-12-05T02:02:37.048Z |
 | `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `384e6667` | Multi-dimensional audit evidence | 2026-12-05T02:02:39.120Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `b8d52708` | Multi-dimensional audit evidence | 2026-12-05T02:02:48.867Z |
+| `learn-huggingface-llamaindex-ocria-1` | `https://huggingface.co/llamaindex/OCRia-1` | `hf-llamain` | Multi-dimensional audit evidence | 2026-12-05T02:14:42.001Z |
+| `learn-github-sharkdp-fd` | `https://github.com/sharkdp/fd` | `e6d20995` | Multi-dimensional audit evidence | 2026-12-05T02:14:43.782Z |
+| `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `feb11225` | Multi-dimensional audit evidence | 2026-12-05T02:14:54.042Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `f0b07f1f` | Multi-dimensional audit evidence | 2026-12-05T02:14:58.435Z |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T02:02:57.733Z",
+  "last_updated": "2026-12-05T02:15:05.895Z",
   "directives": [
     {
       "id": "CD-001",
@@ -1687,14 +1687,14 @@
       "learning_id": "learn-github-svenstaro-miniserve"
     },
     {
-      "id": "CD-IXA3",
+      "id": "CD-5E0D",
       "directive_title": "Empirical Invariant Guard in Cargo.lock",
-      "source_repo": "kuddev-pebrel-learnings",
+      "source_repo": "sharkdp-fd-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-IXA3-empirical-invariant-guard-in-cargo-lock.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-5E0D-empirical-invariant-guard-in-cargo-lock.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-03",
+      "date_staged": "2026-12-05",
       "domain_letter": "D"
     },
     {
@@ -108072,6 +108072,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B2D2A6-stop-the-metrics-exporter-on-every-exit-.md",
       "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-5722",
+      "directive_title": "add FastH3 video generation guide",
+      "source_repo": "beclab/Olares",
+      "source_commit": "feb11225",
+      "staged_file": "11_INBOX/candidate-directives/CD-5722-add-fasth3-video-generation-guide.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-05",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-5AG6",
+      "directive_title": "compute fragment compaction row budgets exactly",
+      "source_repo": "milvus-io/milvus",
+      "source_commit": "f0b07f1f",
+      "staged_file": "11_INBOX/candidate-directives/CD-5AG6-compute-fragment-compaction-row-budgets-exactly.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-078D0C",
+      "directive_title": "Empirical Invariant Guard in Cargo.lock",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sharkdp-fd",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-078D0C-empirical-invariant-guard-in-cargo-lock.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-5FVQ",
+      "directive_title": "docs: add FastH3 video generation guide",
+      "source_repo": "beclab-olares-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5FVQ-docs-add-fasth3-video-generation-guide.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "I"
     }
   ]
 }

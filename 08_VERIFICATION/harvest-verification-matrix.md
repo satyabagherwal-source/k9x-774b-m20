@@ -16243,3 +16243,7 @@
 | `CYCLE-20261205-PE2B` | `2026-12-05T02:02:37.043Z` | `sand-ai/MAGI-2-preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sand-ai-magi-2-preview-learnings.md` | Yes (`4cb144ab...`) |
 | `CYCLE-20261205-PFNU` | `2026-12-05T02:02:39.114Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12340` | Yes (`8395d600...`) |
 | `CYCLE-20261205-PN6M` | `2026-12-05T02:02:48.862Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12341` | Yes (`1bae2711...`) |
+| `CYCLE-20261205-4XFV` | `2026-12-05T02:14:41.995Z` | `llamaindex/OCRia-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-llamaindex-ocria-1-learnings.md` | Yes (`5c62d9b9...`) |
+| `CYCLE-20261205-4YTC` | `2026-12-05T02:14:43.776Z` | `sharkdp/fd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`d8565036...`) |
+| `CYCLE-20261205-56QC` | `2026-12-05T02:14:54.036Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12342` | Yes (`9872c439...`) |
+| `CYCLE-20261205-5A4E` | `2026-12-05T02:14:58.430Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12343` | Yes (`6fa143b7...`) |

@@ -4,22 +4,22 @@
 {
   "source_repository": "milvus-io/milvus",
   "source_url": "https://github.com/milvus-io/milvus",
-  "source_version": "daa4c18b",
+  "source_version": "f0b07f1f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T00:44:16.878Z",
+  "timestamp": "2026-12-05T02:14:58.861Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-milvus-io-milvus",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `daa4c18b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T00:44:16.878Z`  
+> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `f0b07f1f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T02:14:58.861Z`  
 > **Learning ID**: `learn-github-milvus-io-milvus`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `milvus-io/milvus` (Commit: `daa4c18b`)
+- **Target Repository**: `milvus-io/milvus` (Commit: `f0b07f1f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T00:44:15.293Z  
+> **Harvest Timestamp**: 2026-12-05T02:14:56.593Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46803 stars
+- **Stars / Engagement**: 46809 stars
 
 ---
 
@@ -1558,11 +1558,14 @@ RunDataset(const Dataset& d) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56352** (2026-12-03): **[Enhancement]: Load Bloom filters on demand for ordinary sealed QueryView segments**
-  *Symptoms*: ### Is there an existing issue for this?  - [x] I have searched the existing issues  ### What would you like to be added?  Give QueryView an opt-in mode that loads primary-key Bloom filters for ordinary sealed segments on the first primary-key check. A background worker should read the filter. Until the complete filter is available, forward the original keys and timestamps to `segment.Delete` and advance the transform watermark only after the delete succeeds.  Bound the number of background reads. Releasing a segment should cancel a pending V3 manifest wait and prevent the worker from installing a filter on the released segment.  ### Why is this needed?  Eager loading reads Bloom stats during preparation even for segments that never receive a delete. Waiting for the same read on the first delete can delay QueryView readiness during catch-up or hold up later segments on the same channel during live delivery. Released V3 segments waiting for manifest I/O can also occupy every Bloom worker and delay a live V2 segment whose stats paths are already known.  ### Anything else?  Implementation in #56086. Related scalability work is tracked in #54143. 
+- **Issue #56416** (2026-12-05): **[Bug]: Strong Query and Query Iterator succeed with stale results after a bulk import reports Completed**
+  *Symptoms*: ### Existing issues  - [x] Searched open and closed issues. #56411 concerns reads **before** completion. #55454 concerns rows still missing after repeated refreshes under concurrent imports. Here one job suffices and a subsequent refresh after loading catches up returns the full data.  ### Expected and actual behavior  On an already loaded collection, a client observes a manual import job reach `Completed`, then opens a new session and requests a Strong read. Under the [Strong consistency guarantee](https://milvus.io/docs/consistency.md#Strong), a successful read should include the committed rows. Waiting for the new segments is acceptable. The [bulk import guide](https://milvus.io/docs/import-data.md#Constraints) describes refresh-load for an already loaded collection, but does not explicitly exempt a fresh Strong read from this guarantee.  Tested on standalone at `b830b0cddf` with a two-shard scalar-only collection. With new segment reads delayed, both Query and an iterator exhausted to its last page successfully returned only the pre-existing control row. Neither waited for the imported rows. After allowing loading to proceed and calling `refresh_load`, both returned the full expected set. Impact on vector collections and frequency without an induced delay are unverified.  ### First-read visibility and comparison with #55454  We compared the rows from each read against the source by primary key and checked each `score`. The expected set was the sentinel plus 2,000 imported
+  **Post-Mortem & Fix Analysis**:
+  > ### Follow-up: visibility while refresh_load is outstanding, after timeout, and after success  Tested on `b830b0cddfd7` with an already loaded scalar-only collection (2 shards). The collection contained one sentinel row (`id=-1, score=4242`). The import added 2,000 rows (`id=0..1999, score=3*id`). In both runs the import job reported `Completed` before refresh started. We deliberately held object reads needed to load the imported segments.  | Read timing | Strong Query | Strong Query Iterator | | --- | --- | --- | | While segment loading was held and refresh was outstanding | Only the sentinel | Only the sentinel, even after exhausting the iterator | | After refresh returned gRPC `DEADLINE_EXCEEDED` (8 s timeout), with loading still held through both reads | Only the sentinel | Only the sentinel | | After releasing the hold and waiting for refresh to return successfully | All 2,001 rows | All 2,001 rows |  In the overlap run, independent readers completed about 1.02 s and 1.09 s after 
+  > Closing as expected behavior under the bulk import visibility contract.  Before an import job reaches `Completed`, its new rows must remain invisible. Once the job reaches `Completed`, visibility in an already loaded collection can lag, including for a new Strong Query or Query Iterator. Applications that require the imported rows to be visible should call `refresh_load` after observing `Completed`, wait for it to return successfully, and then issue a new read.  In this case, the first Strong Query and new Query Iterator after a successful refresh both returned all 2,001 expected rows, with every primary key and field value verified. The separate report of rows becoming visible *before* `Completed` remains tracked in #56411.  [Milvus import visibility constraints](https://milvus.io/docs/import-data.md#Constraints) 
 
-- **Issue #56340** (2026-12-03): **fix: [3.0] Retry deleting snapshot cleanup after storage errors**
-  *Symptoms*: issue: #56101 pr: #56251  Backport of https://github.com/milvus-io/milvus/pull/56251 (commits `ed3e974fb6..7251a92ffe` on `master`) to `3.0`.  ### Summary - Retain the `DELETING` snapshot catalog record in `GarbageCollector.recycleSnapshots` when removing manifests or metadata fails so subsequent GC cycles retry. - Ignore `merr.ErrIoKeyNotFound` when removing `metadataPath` so retries converge after a lost delete response or catalog cleanup failure. - Append a trailing slash (`manifestDir + "/"`) in `RemoveWithPrefix` for both `PENDING` and `DELETING` snapshot cleanup branches to avoid matching sibling snapshots sharing an ID prefix. - Add unit tests covering object deletion failures (including partial manifest removal), lost delete responses, catalog cleanup failures, and sibling snapshot prefix preservation.  ### 3.0 Adaptation Notes - Resolved a context-only conflict at the end of `internal/datacoord/gc/garbage_collector_test.go` (`3.0` does not contain `TestGarbageCollectorIsPaused`). - Passed `nil` instead of `meta.NewMetaWithCollections()` to `NewGarbageCollector` in the new tests because `3.0` does not define that helper and `recycleSnapshots` does not access `gc.Meta` on `3.0`.  ### Validation - Base `milvus/3.0` (`c99ba428ca`), candidate `775f9de778`:   - Cloud targeted Go UT (`milvus-dev-cli go-ut local . -b 3.0 -t github.com/milvus-io/milvus/internal/datacoord/gc -k 'TestGarbageCollector_(DeletingSnapshot|PendingSnapshot)'`, task `go-ut-local-wei-liu-fix-snapsho-77
+- **Issue #56408** (2026-12-04): **fix: guard array Take offset access for Clang**
+  *Symptoms*: issue: #56404  ## Summary  Use the same compile-time condition for accessing the array Take offset buffer and selecting its storage type. Clang can then instantiate the masked current-cell cursor, whose offset member is `std::monostate`. The enclosing fast path already requires an unmasked request, so the same rows still reach the bulk array read under both pin policies.  Fixes #56404.  ## Verification  - Reproduced the original three diagnostics when compiling `ChunkedColumnTakeCursors.cpp` on master at `8d9e70b843` with Clang 21. Compiled the patched translation unit into an object with both Clang 19.1.7 and Clang 21 on macOS arm64. - Built and linked `libmilvus_core.dylib`. Linked the repository's unmodified `ColumnInterfaceTest.cpp` and GoogleTest entry point against that library. All 139 tests across five suites passed, including bulk ARRAY reads, mask handling, row order, duplicate offsets, nullable rows and both pin policies. - The first full unit-test build stopped in `FieldMetaTest.cpp` because its `std::barrier` requires a newer macOS deployment target than the local CMake default of 10.15. With a macOS 11 deployment target, that test compiled. The full test build then stopped at the existing optional FieldId comparison in `ChunkedSegmentSealedTest.cpp:655`, also reported in #55883. The focused suites above ran against the linked production library. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1579,914 +1582,799 @@ RunDataset(const Dataset& d) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c1dad437` (2026-12-03)
-**Commit Message**: fix: Retry deleting snapshot cleanup after storage errors (#56251)
+### Incident Patch 1: `be22eb1e` (2026-12-05)
+**Commit Message**: fix: compute fragment compaction row budgets exactly (#56213)
 
-issue: #56101
+Fixes #56206
 
-Snapshot GC discarded the DELETING catalog record even when deleting
-manifests or metadata failed, so subsequent cycles could no longer
-discover the remaining objects.
+issue: #56206
 
-Keep that record until both cleanup steps succeed. Treat an
-already-missing metadata object as successful cleanup, allowing retry
-completion when the delete succeeded but its response was lost. Other
-storage failures retain the record.
+A 256 MiB fragment with a 1 GiB expected segment size and a cap of
+9,007,199,254,740,995 rows was planned for 2,251,799,813,685,249 rows,
+one above the correct budget. Converting the cap to float64 rounded it
+up before scaling.
 
-Validation:
-- Reproduced the original lost-marker leak and missing-object retry
-failure before fixing each behavior.
-- On base `aba2089`, candidate
-`0a531398496d00d0964c6c23c07aba0ecc038c9f`: full cloud product build,
-`check-proto-product`, and complete `verifiers` passed; all four Go
-module static checks reported 0 issues. Build/check task:
-`build-local-wei-liu-fix-snapshot-del-0a53139-checked-u23866`.
-- Cloud targeted UT: 249 top-level tests passed. Task:
-`go-ut-local-wei-liu-fix-snapsho-0a53139-644ae57ede2dc157-u23866`.
-- Rebased to `6fbaafeb542cba79a5bd85ab62d7926987caa28b`, preserving the
-feature hunks including whitespace. The additional upstream change only
-touches Tantivy Rust implementation/de
+Use a wide integer product and integer division to compute the floor
+without rounding or overflow. The default-cap result, disabled-cap
+behavior, full-size cap, and one-row minimum for positive targets are
+preserved. No configuration or protobuf changes are required.
 
-**File**: `internal/datacoord/gc/garbage_collector.go` (modified, +5/-5)
+### Verification
+
+Tests: `/bin/sh -c 'python3 /tmp/opencode/osscout-row-budget.py
+'"'"'^(TestFragmentRowBudgetPrecision|TestRowCapSizing)$'"'"'
+TestFragmentRowBudgetPrecision TestRowCapSizing'`.
+Result: go test -tags dynamic,test -gcflags='all=-N -l' -count=1 -v
+./internal/datacoord/compaction/policy -run
+'^(TestGetSegmentMaxRows|TestRowCapSizing|TestCalculateClusteringCompactionConfigRowCap)$'
+on base: timed out at 120 seconds after reporting missing native
+pkg-config dependencies.
+Result: python3 /tmp/opencode/osscout-row-budget.py '^TestRowCapSizing$'
+TestRowCapSizing on base: passed all existing siz
+
+**File**: `internal/datacoord/compaction/policy/helpers.go` (modified, +5/-1)
 ```diff
-@@ -3071,7 +3071,7 @@ func (gc *GarbageCollector) recycleSnapshots(ctx context.Context, signal <-chan
+@@ -18,6 +18,7 @@ package policy
  
- 			// Delete manifest directory using RemoveWithPrefix (no list needed)
- 			// This removes all segment manifest files: manifests/{snapshot_id}/*.avro
--			if err := gc.Option.Cli.RemoveWithPrefix(ctx, manifestDir); err != nil {
-+			if err := gc.Option.Cli.RemoveWithPrefix(ctx, manifestDir+"/"); err != nil {
- 				snapshotLog.Warn(ctx, "failed to remove pending snapshot manifest directory", mlog.Err(err))
- 				// Keep catalog record for retry in next GC cycle.
- 				continue
-@@ -3129,15 +3129,15 @@ func (gc *GarbageCollector) recycleSnapshots(ctx context.Context, signal <-chan
- 				mlog.String("metadataPath", metadataPath))
+ import (
+ 	"context"
++	"math/bits"
+ 	"strconv"
  
- 			// Delete manifest directory
--			if err := gc.Option.Cli.RemoveWithPrefix(ctx, manifestDir); err != nil {
-+			if err := gc.Option.Cli.RemoveWithPrefix(ctx, manifestDir+"/"); err != nil {
- 				snapshotLog.Warn(ctx, "failed to remove deleting snapshot manifest directory", mlog.Err(err))
--				// Continue with metadata and etcd cleanup even if S3 cleanup fails
-+				continue
- 			}
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
+@@ -154,7 +155,10 @@ func PlanMaxSegmentRows(planMaxSize, expectedSize, maxRows int64) int64 {
+ 	if planMaxSize >= expectedSize {
+ 		return maxRows
+ 	}
+-	return max(int64(float64(maxRows)*float64(planMaxSize)/float64(expectedSize)), 1)
++	// The product can exceed 64 bits, but the quotient is less than maxRows.
++	hi, lo := bits.Mul64(uint64(maxRows), uint64(planMaxSize))
++	rows, _ := bits.Div64(hi, lo, uint64(expectedSize))
++	return max(int64(rows), 1)
+ }
  
- 			// Delete metadata file
--			if err := gc.Option.Cli.Remove(ctx, metadataPath); err != nil {
-+			if err := gc.Option.Cli.Remove(ctx, metadataPath); err != nil && !errors.Is(err, merr.ErrIoKeyNotFound) {
- 				snapshotLog.Warn(ctx, "failed to remove deleting snapshot metadata file", mlog.Err(err))
--				// Continue with etcd cleanup even if S3 cleanup fails
-+				continue
- 			}
- 
- 			// Delete etcd record
+ func IsNormalManualCompactionCandidate(mt *meta.Meta, segment *meta.SegmentInfo) bool {
 ```
 
-**File**: `internal/datacoord/gc/garbage_collector_test.go` (modified, +199/-0)
+**File**: `internal/datacoord/compaction/policy/segment_max_rows_test.go` (modified, +27/-0)
 ```diff
-@@ -5028,3 +5028,202 @@ func TestGarbageCollectorIsPaused(t *testing.T) {
- 	require.NoError(t, err)
- 	assert.True(t, gc.IsPaused(2), "a global pause covers every collection")
+@@ -17,6 +17,7 @@
+ package policy
+ 
+ import (
++	"math"
+ 	"testing"
+ 
+ 	"github.com/stretchr/testify/require"
+@@ -72,6 +73,32 @@ func TestRowCapSizing(t *testing.T) {
+ 	})
  }
-+
-+func TestGarbageCollector_DeletingSnapshotRetriesObjectFailures(t *testing.T) {
-+	ctx := t.Context()
-+	for _, failManifest := range []bool{true, false} {
-+		catalog := datacoord.NewCatalog(meta.NewMetaMemoryKV(), "", "")
-+		cm := storage.NewLocalChunkManager(objectstorage.RootPath(t.TempDir()))
-+		sm, err := snapshot.NewSnapshotMeta(ctx, catalog, cm)
-+		require.NoError(t, err)
-+		t.Cleanup(sm.Close)
-+		gc := NewGarbageCollector(meta.NewMetaWithCollections(), nil, GcOption{Cli: cm, SnapshotMeta: sm})
-+		t.Cleanup(gc.Close)
-+		info := &datapb.SnapshotInfo{Id: 5000, CollectionId: 100, State: datapb.SnapshotState_SnapshotStateDeleting}
-+		require.NoError(t, catalog.SaveSnapshot(ctx, info))
-+		manifestDir, metadataPath := snapshotstorage.GetSnapshotPaths(cm.RootPath(), 100, 5000)
-+		manifestPath := snapshotstorage.GetSegmentManifestPath(manifestDir, 1000)
-+		manifestPath2 := snapshotstorage.GetSegmentManifestPath(manifestDir, 1001)
-+		neighborManifestDir, neighborMetadataPath := snapshotstorage.GetSnapshotPaths(cm.RootPath(), 100, 50001)
-+		neighborManifestPath := snapshotstorage.GetSegmentManifestPath(neighborManifestDir, 1000)
-+		for _, file := range []string{manifestPath, manifestPath2, metadataPath, neighborManifestPath, neighborMetadataPath} {
-+			require.NoError(t, cm.Write(ctx, file, []byte("data")))
-+		}
-+		failedFile := metadataPath
-+		if failManifest {
-+			failedFile = manifestPath
-+		}
-+		var remove func(*storage.LocalChunkManager, context.Context, string) error
-+		patch := mockey.Mock((*storage.LocalChunkManager).Remove).Origin(&remove).To(
-+			func(cm *storage.LocalChunkManager, ctx context.Context, file string) error {
-+				if file == failedFile {
-+					return assert.AnError
-+				}
-+				return remove(cm, ctx, file)
-+			}).Build()
-+		defer patch.UnPatch()
-+		gc.recycleSnapshots(ctx, nil)
-+		patch.UnPatch()
-+		rows, err := sm.GetDeletingSnapshots(ctx)
-+		assert.NoError(t, err)
-+		assert.Len(t, rows, 1, "a failed object deletion must retain the durable retry marker")
-+		assert.FileExists(t, failedFile)
-+		if failManifest {
-+			assert.NoFileExists(t, manifestPath2, "partial manifest removal leaves remaining manifest and marker for retry")
-+			assert.FileExists(t, metadataPath)
-+		}
-+		gc.recycleSnapshots(ctx, nil)
-+		rows, err = catalog.ListSnapshots(ctx)
-+		assert.NoError(t, err)
-+		assert.Empty(t, rows, "remove the marker only after all objects have been deleted")
-+		assert.NoFileExists(t, manifestPath)
-+		assert.NoFileExists(t, manifestPath2)
-+		assert.NoFileExists(t, metadataPath)
-+		assert.FileExists(t, neighborManifestPath, "neighboring snapshot directory with shared prefix must survive")
-+		assert.FileExists(t, neighborMetadataPath)
-+		gc.Close()
-+		sm.Close()
+ 
++func TestFragmentRowBudgetPrecision(t *testing.T) {
++	const (
++		gb      int64 = 1 << 30
++		maxRows int64 = (1 << 53) + 3
++	)
++	tests := []struct {
++		name         string
++		planMaxSize  int64
++		expectedSize int64
++		maxRows      int64
++		want         int64
++	}{
++		{"large cap below a quarter boundary", gb / 4, gb, maxRows, 2251799813685248},
++		{"one row below the reported cap", gb / 4, gb, maxRows - 1, 2251799813685248},
++		{"at a quarter boundary", gb / 4, gb, maxRows + 1, 2251799813685249},
++		{"default cap", gb / 4, gb, 4_000_000, 1_000_000},
++		{"minimum positive budget", gb / 4, gb, 1, 1},
++		{"near full size with a wide product", math.MaxInt64 - 1, math.MaxInt64, math.MaxInt64, math.MaxInt64 - 1},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			require.Equal(t, tt.want, PlanMaxSegmentRows(tt.planMaxSize, tt.expectedSize, tt.maxRows))
++		})
 +	}
 +}
 +
-+func TestGarbageCollector_DeletingSnapshotRetriesLostDeleteResponse(t *testing.T) {
-+	ctx := t.Context()
-+	catalog := datacoord.NewCatalog(meta.NewMetaMemoryKV(), "", "")
-+	cm := storage.NewLocalChunkManager(objectstorage.RootPath(t.TempDir()))
-+	sm, err := snapshot.NewSnapshotMeta(ctx, catalog, cm)
-+	require.NoError(t, err)
-+	defer sm.Close()
-+	gc := NewGarbageCollector(meta.NewMetaWithCollections(), nil, GcOption{Cli: cm, SnapshotMeta: sm})
-+	defer gc.Close()
-+	info := &datapb.SnapshotInfo{Id: 5000, CollectionId: 100, State: datapb.SnapshotState_SnapshotStateDeleting}
-+	require.NoError(t, catalog.SaveSnapshot(ctx, info))
-+	manifestDir, metadataPath := snapshotstorage.GetSnapshotPaths(cm.RootPath(), 100, 5000)
-+	manifestPath := snapshotstorage.GetSegmentManifestPath(manifestDir, 1000)
-+	for _, file := range []string{manifestPath, metadataPath} {
-+		require.NoError(t, cm.Write(ctx, file, []byte("data")))
-+	}
-+	responseLost := false
-+	var remove func(*storage.LocalChunkManager, context.Context, string) error
-+	patch := mockey.Mock((*storage.LocalChunkManager).Remove).Origin(&remove).To(
-+		func(cm *storage.LocalChunkManager, ctx context.Context, file string) error {
-+			if file != metadataPath {
-+				return remove(cm, ctx, file)
-+			}
-+			if responseLost {
-+				return merr.WrapErrIoKeyNotFound(file)
-+			}
-+			if err := remove(cm, ctx, file); err != nil {
-+				return err
-+			}
-+			responseLost = true
-+			return assert.AnError
-+		}).Build()
-+	defer patch.UnPatch()
-+	gc.recycleSnapshots(ctx, nil)
-+	rows, err := sm.GetDeletingSnapshots(ctx)
-+	require.NoError(t, err)
-+	require.Len(t, rows, 1, "retain the marker when the successful delete response is lost")
-+	assert.NoFileExists(t, manifestPath)
-+	assert.NoFileExists(t, metadataPath)
-+	gc.recycleSnapshots(ctx, nil)
-+	rows, err = catalog.ListSnapshots(ctx)
-+	require.NoError(t, err)
-+	assert.Empty(t, rows, "a missing metadata object must not prevent retry completion")
-+}
-+
-+func TestGarbageCollector_DeletingSnapshotRetriesCatalogCleanupFailure(t *testing.T) {
-+	ctx := t.Context()
-+	catalog := datacoord.NewCatal
+ // Clustering derives its row limits from the expected size and the measured
+ // row size of the inputs; the row cap bounds them.
+ func TestCalculateClusteringCompactionConfigRowCap(t *testing.T) {
 ```
 
 ---
 
-### Incident Patch 2: `daa4c18b` (2026-12-03)
-**Commit Message**: fix: restrict analyzer and file resource reads (#55971)
+### Incident Patch 2: `f0b07f1f` (2026-12-05)
+**Commit Message**: fix: event dispatcher deadlock on re-entrant handlers and Get slice race (#56162)
 
-issue: #55970
+I hit this while wiring a config-change handler that re-registers itself
+under a new key. The dispatcher locked up and every config update in the
+process stopped with it.
 
-## Summary
+`EventDispatcher.Dispatch` holds `ed.mut.RLock()` while it calls
+`h.OnEvent(event)`, and `sync.RWMutex` isn't re-entrant: a handler that
+calls back into `Register`, `RegisterForKeyPrefix`, `Unregister` or
+`Clean` (all of which take `Lock`) wedges it for good. The RLock waits
+on OnEvent, OnEvent waits on Lock, and Lock waits on the first RLock.
+Since the config manager fans every config change through this one
+dispatcher, one self-registering handler is enough to stall config
+updates process-wide.
 
-New local analyzer dictionaries use
-`function.analyzer.local_resource_path`, which defaults to
-`<localStorage.path>/analyzer`. New file-resource registrations use
-`common.fileResource.allowedPath`, defaulting to
-`<minio.rootPath>/file_resource` on object storage and
-`<localStorage.path>/file_resource` on local storage. Both read limits
-default to 64 MiB. Resource registration reads use the existing
-`common.fileResource.downloadTimeout` (default 5 minutes). Tokenizer TLS
-credentials use `tls.allowedPath`, which defaults to
-`<localStorage.path>/tls`, with a 1 MiB limit per file. File parser
-errors omit file contents.
+There's a second, quieter bug in `Get`. It returns `ed.registry[key]`
+without copying, and `Register`'s `ed.registry[key] = append(v,
+handler)` writes into that same backing array whenever the group still
+has spare capacity. A caller appending to (or even just reslicing) a
+slice it got from `Get` races with concurrent registrations — `go test
+-race` flags it.
 
-Each `NewAnalyzer` construction gets its own helper. The server supplies
-`check_file_access` through `extraInfo` for inline requests and new,
-changed or newly activated definitions. Explicit resource bindings and
-the shared resource catalog are independent of this check. Relative
-paths for an active definition are pinned before schema persistence. An
-enabled field can use its scalar analyzer directly. Named analyzer
-definitions are first checked when a BM25 function binds to the field.
-E
+The fix itself is small: `Dispatch` snapshots the matching handlers
+under the r
 
-**File**: `configs/milvus.yaml` (modified, +6/-3)
+**File**: `internal/querycoordv2/collection_usage.go` (modified, +6/-0)
 ```diff
-@@ -1339,6 +1339,7 @@ grpc:
+@@ -62,6 +62,7 @@ type collectionUsageManager struct {
+ 	s  *Server
+ 	mu sync.Mutex
  
- # Configure external tls.
- tls:
-+  allowedPath:  # Admission base for request-selected TLS files, used by the gRPC tokenizer. Empty uses localStorage.path/tls. Existing schemas retain their paths. Keep separate from dictionary and file-resource directories. Restart required.
-   serverPemPath: configs/cert/server.pem
-   serverKeyPath: configs/cert/server.key
-   caPemPath: configs/cert/ca.pem
-@@ -1537,8 +1538,9 @@ common:
-       queryNode: sync # File resource mode for query node, options: [sync, close]. Default is sync.
-       dataNode: sync # File resource mode for data node, options: [sync, ref, close]. Default is sync.
-       proxy: close # File resource mode for proxy, options: [sync, close]. Default is close.
--    maxFileSize: 0 # Maximum size of a single file resource accepted by AddFileResource. Set to 0 to disable the admission limit.
--    downloadTimeout: 5m # Timeout for downloading a single file resource. It accepts duration strings such as 30s or 5m.
-+    allowedPath:  # New file resources must use this complete object-key prefix (remote storage) or absolute directory (local storage). Existing registrations are not rechecked. Empty uses the object-storage root plus /file_resource for remote storage, or localStorage.path/file_resource for local storage. Local request paths may be relative to this directory. Restart required.
-+    maxFileSize: 64m # Maximum bytes accepted by a new AddFileResource registration, including actual reads. Existing registrations are not rechecked; must be positive.
-+    downloadTimeout: 5m # Timeout for reading a single file resource during registration or download. It accepts duration strings such as 30s or 5m.
-     cacheTtl: 15m # Idle lease for on-demand analyzer resource files after their last consumer releases them. Accepts duration strings such as 30s or 15m; 0s disables retention. Takes effect on restart.
-   groupBy:
-     maxGroups: 100000 # Maximum number of groups allowed in GROUP BY aggregation, enforced both per segment and during cross-segment merge. Exceeding this limit fails the query.
-@@ -2084,7 +2086,8 @@ function:
-           enable: true # Whether to enable voyageai model service
-           url:  # Your voyageai rerank url, Default is the official rerank url
-   analyzer:
--    local_resource_path: /var/lib/milvus/analyzer
-+    local_resource_path:  # Admission directory for new or changed analyzer dictionaries. Empty uses localStorage.path/analyzer. Existing schemas retain their paths; new reads reject symbolic links. Restart required.
-+    max_dict_size: 67108864 # Maximum dictionary bytes for new or changed analyzers and inline requests. Existing schemas are not rechecked. Must be positive; restart required.
-     concurrency_per_cpu_core: 8 # The concurrency per cpu core for analyzer, pipeline not included
-     runner_concurrency: 8 # The concurrency for each function runner to tokenize text
-   pyUDF:
++	closed              bool
+ 	enabled             bool
+ 	lastActiveUnixNanos map[int64]int64
+ 	configWatcher       config.EventHandler
+@@ -105,6 +106,10 @@ func newCollectionUsageManager(s *Server) *collectionUsageManager {
+ func (m *collectionUsageManager) refreshConfig() {
+ 	params := paramtable.Get()
+ 	m.mu.Lock()
++	if m.closed {
++		m.mu.Unlock()
++		return
++	}
+ 	autoReleaseEnabled := params.QueryCoordCfg.AutoReleaseEnabled.GetAsBool()
+ 	autoLoadEnabled := params.ProxyCfg.EnableAutoLoad.GetAsBool()
+ 	misconfigured := autoReleaseEnabled && !autoLoadEnabled
+@@ -188,6 +193,7 @@ func (m *collectionUsageManager) close() {
+ 	params.Unwatch(params.QueryCoordCfg.AutoReleaseEnabled.Key, m.configWatcher)
+ 	params.Unwatch(params.ProxyCfg.EnableAutoLoad.Key, m.configWatcher)
+ 	m.mu.Lock()
++	m.closed = true
+ 	m.enabled = false
+ 	m.resetUsageLocked()
+ 	m.mu.Unlock()
 ```
 
-**File**: `docs/agent_guides/storage/path_contract.md` (modified, +29/-0)
+**File**: `internal/querycoordv2/collection_usage_test.go` (modified, +7/-0)
 ```diff
-@@ -289,3 +289,32 @@ and all three layout aliases of a retained V3 build's recorded keys/version stay
- protected from orphan scans until build retirement, subject to snapshot guards.
- This also protects partial destinations across failed attempts and restarts.
- See the [migration design](../../design-docs/design_docs/20260901-storagev3-manifest-index-backfill.md).
+@@ -301,6 +301,13 @@ func TestCollectionUsageHotEnableAndScanInterval(t *testing.T) {
+ 	require.Len(t, dispatcher.Get(enabledKey), enabledWatchers)
+ 	require.Len(t, dispatcher.Get(autoLoadKey), autoLoadWatchers)
+ 	require.Len(t, dispatcher.Get(intervalKey), intervalWatchers)
 +
-+## Analyzer and file resource sources
-+
-+New file-resource registrations use `common.fileResource.allowedPath` as their
-+source boundary. Remote keys remain complete keys, defaulting to
-+`<storage-root>/file_resource`; local sources default to
-+`<localStorage.path>/file_resource`. Local relative paths resolve to absolute
-+paths before registration is persisted. Admission rejects out-of-range paths
-+before backend probes and bounds actual reads as well as size metadata.
-+Registered resource downloads retain their recorded path across operator policy
-+changes and remain bounded by the object's reported size, with atomic cache
-+publication only after a complete download.
-+
-+New analyzer local dictionaries use `function.analyzer.local_resource_path`
-+(default `<localStorage.path>/analyzer`) and `function.analyzer.max_dict_size`.
-+Request-selected TLS files use the separate generic `tls.allowedPath`
-+(default `<localStorage.path>/tls`) and a fixed 1 MiB admission limit per file.
-+New relative dictionary/TLS paths are resolved in the schema before validation
-+and WAL publication. Existing schema restoration uses the recorded definition
-+without applying the current directory/size policy. Legacy relative paths retain
-+their process-working-directory meaning. Inline requests and changed definitions
-+always pass current admission. Error redaction applies to both paths.
-+
-+These are admission rules, not immutable content snapshots. Operators must retain
-+admitted files and protect them from replacement; changing policy does not revoke
-+existing definitions. Source directories and TLS credentials must remain separate
-+from disposable caches and from each other. CDC replays recorded schema and
-+resource paths through existing WAL messages, so corresponding files must be
-+provisioned on every cluster.
-```
-
-**File**: `docs/agent_guides/streaming-system/streaming-client/analyzer.md` (modified, +74/-5)
-```diff
-@@ -147,10 +147,16 @@ a batch of requested `FileResourceInfo` records by IDs or names; it replaces thi
- Metadata is cloned under Coord's metadata lock. Fetching a deleted ID reports a
- system error and cannot silently select a replacement with the same name.
- 
--Create/Alter validation forwards `AnalyzerInfo` parameters to StreamingNode;
--there is no resource-ID field in the validation request and no local name
--resolution in Coord. StreamingNode extracts and deduplicates remote names and
--fetches them in one RPC. Inline RunAnalyzer and runtime schemas without IDs use
-+When schema DDL recalculates analyzer bindings, RootCoord forwards all effective
-+analyzer definitions to StreamingNode.
-+An enabled field can run its scalar analyzer directly. Named analyzers become active
-+when a BM25 function selects the field. At that point their paths are resolved and
-+checked against the current file policy.
-+RootCoord marks unchanged definitions from the stored schema and supplies their
-+existing resource bindings. StreamingNode pins these resources by ID. For new or
-+changed definitions, it extracts and deduplicates remote names and fetches them
-+in one RPC. Only IDs actually used during native construction are persisted.
-+Inline RunAnalyzer and runtime schemas without IDs use
- the same path. Responses carry complete metadata including IDs, so downloading
- requires no additional ID Fetch. Each call performs its own name query; a delayed
- negative query cannot reject a later request after Add. There is no Resolve RPC.
-@@ -252,7 +258,9 @@ stream context; no per-message cancellation protocol is introduced.
- New StreamingNodes require a Coordinator supporting Fetch; the new DDL
- validation path requires StreamingNodes supporting ValidateAnalyzer. Milvus
- upgrades MixCoord before worker nodes. Existing published RPCs remain available;
--an unsupported new RPC surfaces as Unimplemented.
-+an unsupported new RPC surfaces as Unimplemented. During a rolling upgrade,
-+file admission policy and stored-definition handling follow the selected
-+StreamingNode's version until all StreamingNodes have upgraded.
- 
- ## Key Packages
- 
-@@ -293,3 +301,64 @@ schema history between search and highlighting: concurrent DDL/history cleanup
- can make the selected version unavailable. Upgrade SNs to support the Highlight
- operation and exact-schema analysis before activating the new Proxy path. An older
- SN rejects an absent/unknown operation; there is no fallback to detailed tokens.
-+
-+## Analyzer file security
-+
-+Directory and byte-limit policies apply at admission: new collection analyzers,
-+changed analyzer definitions, inline RunAnalyzer/ComputePhraseMatchSlop, and new
-+file-resource registrations. They do not retroactively revoke persisted schemas
-+or registered resources when operators change configuration, including on restart,
-+index rebuild, WAL recovery, or cache eviction. Unchanged named analyzers retain
-+their resource IDs when other schema fields or analyzers change.
-+
-+Request-selected TLS files use the generic startup-only `tls.allowedPath`,
-+defaulting to `<localStorage.path>/tls`. New gRPC tokenizer `ca_cert`, `client_cert`
-+and `client_key` reads use this directory and a fixed 1 MiB limit per file.
-+The client certificate and key must be supplied together. Custom CA and mTLS
-+remain supported; no new HTTPS trust roots are installed.
-+
-+Local dictionaries use the startup-only `function.analyzer.local_resource_path`,
-+defaulting to `<localStorage.path>/analyzer`. New dictionary reads are limited by
-+`function.analyzer.max_dict_size` (64 MiB by default). Admission resolves relative
-+paths against the appropriate base and requires absolute paths to be descendants.
-+Descriptor-relative reads reject traversal, symlinks and non-regular files before
-+reading. Text dictionaries stream through a bounded reader; TLS and binary
-+Lindera dictionaries use byte snapshots, and Lindera CSV uses a temporary file.
-+
-+For nodes using prebuilt Lindera system dictionaries, the `lindera/` directory
-+is also below `function.analyzer.local_resource_path`. Before upgrading a node
-+that used the former default, pin this setting to `/var/lib/milvus/analyzer`
-+or provision its `lindera/` directory under the new base, especially on offline nodes.
-+
-+Create/Alter resolves new relative dictionary and TLS paths to absolute paths in
-+the schema before validation and WAL publication. Old definitions remain unchanged,
-+including legacy relative paths that use the process working directory. Recovery
-+uses the persisted definition, without the current admission directory or limit.
-+Only internal schema consumers select this restoration path; client-supplied
-+analyzer JSON cannot select it. Native validation enforces admission by default.
-+For unchanged definitions RootCoord selects reconstruction with `check_file_access=false`.
-+Parser errors remain redacted
-+on both paths and must not append dictionary contents or analyzer parameters.
-+
-+`common.fileResource.allowedPa
-```
-
-**File**: `internal/core/thirdparty/tantivy/tantivy-binding/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -49,6 +49,7 @@ fs2 = "0.4"
- lindera-dictionary = { version = "0.42.4", default-features = false }
- futures = "0.3.21"
- libc = "0.2"
-+tempfile = "3.0"
- scopeguard = "1.2"
- zstd-sys = "=2.0.9"
- env_logger = "0.11.3"
-@@ -94,7 +95,6 @@ tar = { version = "0.4.44", optional = true }
- 
- [dev-dependencies]
- criterion = "0.5"
--tempfile = "3.0"
- 
- [build-dependencies]
- cbindgen = "0.27.0"
-```
-
-**File**: `internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/analyzer.rs` (modified, +3/-14)
-```diff
-@@ -2,7 +2,7 @@ use serde_json as json;
- use std::collections::HashMap;
- use tantivy::tokenizer::*;
- 
--use super::options::{get_global_file_resource_helper, FileResourcePathHelper};
-+use super::options::FileResourcePathHelper;
- use super::{
-     build_in_analyzer::*,
-     char_filter::{build_char_filters, OffsetMappingMode},
-@@ -204,17 +204,6 @@ pub fn create_analyzer_by_json(
-     builder.build()
++	// A dispatch may have copied the watcher before close unregistered it.
++	manager.configWatcher.OnEvent(nil)
++	manager.mu.Lock()
++	enabled := manager.enabled
++	manager.mu.Unlock()
++	require.False(t, enabled, "a delayed callback must not re-enable a closed manager")
  }
  
--pub fn create_helper(extra_info: &str) -> Result<FileResourcePathHelper> {
--    if extra_info.is_empty() {
--        Ok(get_global_file_resource_helper())
--    } else {
--        Ok(FileResourcePathHelper::from_json(
--            &json::from_str::<json::Value>(&extra_info)
--                .map_err(|e| TantivyBindingError::JsonError(e))?,
--        )?)
--    }
--}
--
- pub fn create_analyzer(params: &str, extra_info: &str) -> Result<TextAnalyzer> {
-     if params.len() == 0 {
-         return Ok(standard_analyzer(vec![]));
-@@ -223,7 +212,7 @@ pub fn create_analyzer(params: &str, extra_info: &str) -> Result<TextAnalyzer> {
-     let json_params = &json::from_str::<json::Map<String, json::Value>>(&params)
-         .map_err(|e| TantivyBindingError::JsonError(e))?;
- 
--    let mut helper = create_helper(extra_info)?;
-+    let mut helper = FileResourcePathHelper::from_json(extra_info, false)?;
-     create_analyzer_by_json(json_params, &mut helper)
- }
- 
-@@ -236,7 +225,7 @@ pub fn validate_analyzer(params: &str, extra_info: &str) -> Result<Vec<i64>> {
-         TantivyBindingError::InvalidArgument(format!("invalid analyzer parameters: {}", e))
-     })?;
- 
--    let mut helper = create_helper(extra_info)?;
-+    let mut helper = FileResourcePathHelper::from_json(extra_info, true)?;
-     create_analyzer_by_json(json_params, &mut helper)?;
-     Ok(helper.get_resource_ids())
- }
+ func TestCollectionUsageFeatureGatesClearActivityAndRestartTTI(t *testing.T) {
 ```
 
-**File**: `internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/decompounder_filter.rs` (modified, +5/-1)
+**File**: `internal/views/coord/balancer/config_source.go` (modified, +9/-0)
 ```diff
-@@ -74,7 +74,10 @@ mod tests {
-     fn test_decompounder_filter_with_file() {
-         init_log();
-         let file_dir = Path::new(file!()).parent().unwrap();
--        let decompounder_path = file_dir.join("../data/test/decompounder_dict.txt");
-+        let decompounder_path = file_dir
-+            .join("../data/test/decompounder_dict.txt")
-+            .canonicalize()
-+            .unwrap();
-         let decompounder_path_str = decompounder_path.to_string_lossy().to_string();
-         let params = format!(
-             r#"{{
-@@ -88,6 +91,7 @@ mod tests {
-         let json_params = json::from_str::<json::Value>(&params).unwrap();
-         // let filter = SplitCompoundWords::from_dictionary(vec!["bank", "note"]);
-         let mut helper = FileResourcePathHelper::new(Arc::new(ResourceInfo::new()));
-+        helper.test_root = Some(decompounder_path.parent().unwrap().to_path_buf());
-         let filter = SplitCompoundWords::from_json(json_params.as_object().unwrap(), &mut helper);
-         assert!(filter.is_ok(), "error: {}", filter.err().unwrap());
-         let builder = standard_builder().filter(filter.unwrap());
-```
-
-**File**: `internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/stop_word_filter.rs` (modified, +6/-1)
-```diff
-@@ -62,7 +62,10 @@ mod tests {
-     fn test_stop_words_filter_with_file() {
-         init_log();
-         let file_dir = Path::new(file!()).parent().unwrap();
--        let stop_words_path = file_dir.join("../data/test/stop_words_dict.txt");
-+        let stop_words_path = file_dir
-+            .join("../data/test/stop_words_dict.txt")
-+            .canonicalize()
-+            .unwrap();
-         let stop_words_path_str = stop_words_path.to_string_lossy().to_string();
-         let params = format!(
-             r#"{{
-@@ -76,6 +79,7 @@ mod tests {
+@@ -97,9 +97,13 @@ func (b *DefaultBalancer) watchBalanceConfig(ctx context.Context, params *paramt
+ 	}
  
-         let json_params = json::from_str::<json::Value>(&params).unwrap();
-         let mut helper = FileResourcePathHelper::new(Arc::new(ResourceInfo::new()));
-+        helper.test_root = Some(stop_words_path.parent().unwrap().to_path_buf());
-         let filter = StopWordFilter::from_json(json_params.as_object().unwrap(), &mut helper);
-         assert!(filter.is_ok(), "error: {}", filter.err().unwrap());
- 
-@@ -118,6 +122,7 @@ mod tests {
- 
-         let json_params = json::from_str::<json::Value>(&params).unwrap();
-         let mut helper = FileResourcePathHelper::new(Arc::new(ResourceInfo::new()));
-+        helper.test_root = Some(stop_words_path.parent().unwrap().to_path_buf());
-         let filter = StopWordFilter::from_json(json_params.as_object().unwrap(), &mut helper);
-         assert!(filter.is_ok(), "error: {}", filter.err().unwrap());
- 
-```
-
-**File**: `internal/core/thirdparty/tantivy/tantivy-binding/src/analyzer/filter/synonym_filter.rs` (modified, +33/-23)
-```diff
-@@ -1,4 +1,4 @@
--use crate::analyzer::options::{get_resource_path, FileResourcePathHelper};
-+use crate::analyzer::options::FileResourcePathHelper;
- use crate::error::{Result, TantivyBindingError};
- use serde_json as json;
- use std::collections::{HashMap, HashSet};
-@@ -75,8 +75,7 @@ impl SynonymDictBuilder {
-             if chars[i] == '\\' {
-                 if i + 1 >= chars.len() {
-                     return Err(TantivyBindingError::InvalidArgument(format!(
--                        "invalid synonym escaped in the end: {}",
--                        str
-+                        "invalid synonym escape at end of line"
-                     )));
-                 }
-                 if chars[i + 1] == ',' || chars[i + 1] == '\\' || chars[i + 1] == ' ' {
-@@ -93,9 +92,7 @@ impl SynonymDictBuilder {
-                 }
- 
-                 return Err(TantivyBindingError::InvalidArgument(format!(
--                    "invalid synonym escaped: \\{} in {}",
--                    chars[i + 1],
--                    str,
-+                    "invalid synonym escape"
-                 )));
-             }
- 
-@@ -131,8 +128,7 @@ impl SynonymDictBuilder {
-             if chars[i] == '=' && i + 1 < chars.len() && chars[i + 1] == '>' {
-                 if is_mapping {
-                     return Err(TantivyBindingError::InvalidArgument(format!(
--                        "read synonym dict failed, has more than one \"=>\" in {}",
--                        str,
-+                        "read synonym dict failed, has more than one \"=>\""
-                     )));
-                 } else {
-                     is_mapping = true;
-@@ -148,8 +144,7 @@ impl SynonymDictBuilder {
- 
-             if space_flag {
-                 return Err(TantivyBindingError::InvalidArgument(format!(
--                    "read synonym dict failed, has space between words {}, please use \\ to escape space",
--                    str,
-+                    "read synonym dict failed, has space between words; escape spaces"
-                 )));
-             }
- 
-@@ -232,19 +227,30 @@ impl SynonymFilter {
-         }
- 
-         if let Some(file_params) = params.get("synonyms_file") {
--            let path = get_resource_path(helper, file_params, "synonyms dict file")?;
--            let file = std::fs::File::open(path)?;
--            let reader = std::io::BufReader::new(file);
--            for line in reader.lines() {
--                if let Ok(row_data) = line {
--                    builder.add_row(&row_data)?;
--                } else {
--                    return Err(TantivyBindingError::InternalError(format!(
--                        "read synonyms dict file failed, error: {}",
--                        line.unwrap_err().to_string()
--                    )));
-+            helper.with_resource_file(file_params, "synonyms dict file", |reader| {
-+                for (index, line) in reader.lines().enumerate() {
-+                    if let Ok(row_data) = line {
-+                        builder.add_row(&row_data).map_err(|err| {
-+                            TantivyBindingError::InvalidArgument(format!(
-+                                "synonym dictionary line {}: {}",
-+                                index + 1,
-+                                err
-+                            ))
-+                        })?;
-+                    } else {
-+                        let err = line.unwrap_err();
-+                        return Err(if err.kind() == std::io::ErrorKind::InvalidData {
-+                            TantivyBindingError::InternalError(format!(
-+                                "read synonyms dict file failed, error: {}",
-+                                err
-+                            ))
-+                        } else {
-+                            err.into()
-+                        });
-+                    }
-                 }
--            }
-+                Ok(())
-+            })?;
-         }
- 
-         Ok(SynonymFilter {
-@@ -392,7 +398,10 @@ mod tests {
-     fn test_synonym_filter_with_file() {
-         init_log();
-         let file_dir = Path::new(file!()).parent().unwrap();
--        let synonyms_path = file_dir.join("../data/test/synonyms_dict.txt");
-+        let synonyms_path = file_dir
-+            .join("../data/test/synonyms_dict.txt")
-+            .canonicalize()
-+            .unwrap();
-         let synonyms_path_str = synonyms_path.to_string_lossy().to_string();
-         let params = format!(
-             r#"{{
-@@ -405,6 +414,7 @@ mod tests {
-         );
-         let json_params = json::from_str::<json::Value>(&params).unwrap();
-         let mut helper = FileResourcePathHelper::new(Arc::new(ResourceInfo::new()));
-+        helper.test_root = Some(synonyms_path.parent().unwrap().to_path_buf());
-         let filter = SynonymFilter::from_json(json_params.as_object().unwrap(), &mut helper);
-         assert!(filter.is_ok(), "error: {}", filter.err().unwrap());
-         let builder = standard_builder().filter(filter.unwrap());
-```
-
----
-
-### Incident Patch 3: `3649c381` (2026-12-03)
-**Commit Message**: fix: preserve tie identity in SearchIterator v2 continuation (#55860)
-
-## Summary
-
-SearchIterator could reach EOF while rows (or elements in
-`ArrayOfVector` element-level searches) tied at the previous page's last
-distance were never returned: the continuation cursor carried only the
-last score, and `CachedSearchIterator::IsValid` dropped every item with
-`dist == last_bound`.
-
-Preceding proto PR https://github.com/milvus-io/milvus-proto/pull/703
-added `SearchIteratorV2Results.cursor` so `token` (`search_iter_id`) can
-remain a constant session UUID across pages while cursor-aware SDKs
-forward the opaque `c1:` cursor in `search_iter_cursor`.
-
-## Fix
-
-- **Proto & Plan (`go.mod`, `plan.proto`, `QueryInfo.h`,
-`PlanProto.cpp`):** Bump `github.com/milvus-io/milvus-proto/go-api/v3`
-to `a752bd706b7b` (https://github.com/milvus-io/milvus-proto/pull/703),
-regenerate `MockProxy` / `MilvusServiceServer` mocks, and extend
-`SearchIteratorV2Info` with `last_primary_key`, `primary_key_type`, and
-`last_element_index` (for element-level searches).
-- **Proxy cursor wire & fallback (`keys.go`, `tasks_alias.go`,
-`search_util.go`, `task_search.go`):** Keep
-`SearchIteratorV2Results.Token` (`search_iter_id
-
-**File**: `client/go.mod` (modified, +1/-1)
-```diff
-@@ -9,7 +9,7 @@ require (
- 	github.com/cespare/xxhash/v2 v2.3.0
- 	github.com/cockroachdb/errors v1.9.1
- 	github.com/google/uuid v1.6.0
--	github.com/milvus-io/milvus-proto/go-api/v3 v3.0.0-20261123113001-86488f2f6240
-+	github.com/milvus-io/milvus-proto/go-api/v3 v3.0.0-20261125034201-a752bd706b7b
- 	github.com/quasilyte/go-ruleguard/dsl v0.3.23
- 	github.com/samber/lo v1.52.0
- 	github.com/stretchr/testify v1.11.1
-```
-
-**File**: `client/go.sum` (modified, +2/-0)
-```diff
-@@ -153,6 +153,8 @@ github.com/mediocregopher/radix/v3 v3.4.2/go.mod h1:8FL3F6UQRXHXIBSPUs5h0RybMF8i
- github.com/microcosm-cc/bluemonday v1.0.2/go.mod h1:iVP4YcDBq+n/5fb23BhYFvIMq/leAFZyRl6bYmGDlGc=
- github.com/milvus-io/milvus-proto/go-api/v3 v3.0.0-20261123113001-86488f2f6240 h1:PgzeXw5KQWbmokYfDKFoQpb1bYE0memlC/6k8tYgRfA=
- github.com/milvus-io/milvus-proto/go-api/v3 v3.0.0-20261123113001-86488f2f6240/go.mod h1:rbKpv5JToISTKTTLl0duL5r6wbYnjJ9SsD0QgXMzKy0=
-+github.com/milvus-io/milvus-proto/go-api/v3 v3.0.0-20261125034201-a752bd706b7b h1:N7Y3ey2zi9m1R4IBHC+MaUo4MzOVzHABQA3o/1Q4rHQ=
-+github.com/milvus-io/milvus-proto/go-api/v3 v3.0.0-20261125034201-a752bd706b7b/go.mod h1:rbKpv5JToISTKTTLl0duL5r6wbYnjJ9SsD0QgXMzKy0=
- github.com/mitchellh/go-homedir v1.1.0/go.mod h1:SfyaCUpYCn1Vlf4IUYiD9fPX4A5wJrkLzIz1N1q0pr0=
- github.com/mitchellh/mapstructure v1.1.2/go.mod h1:FVVH3fgwuzCH5S8UJGiWEs2h04kUh9fWfEaFds41c1Y=
- github.com/modern-go/concurrent v0.0.0-20180228061459-e0a39a4cb421/go.mod h1:6dJC0mAP4ikYIbvyc7fijjWJddQyLn8Ig3JB5CqoB9Q=
-```
-
-**File**: `client/milvusclient/iterator.go` (modified, +6/-0)
-```diff
-@@ -40,6 +40,7 @@ const (
- 	IteratorSearchBatchSizeKey = "search_iter_batch_size"
- 	IteratorSearchLastBoundKey = "search_iter_last_bound"
- 	IteratorSearchIDKey        = "search_iter_id"
-+	IteratorSearchCursorKey    = "search_iter_cursor"
- 	CollectionIDKey            = `collection_id`
- 
- 	// Unlimited
-@@ -123,6 +124,11 @@ func (it *searchIteratorV2) next(ctx context.Context) (ResultSet, error) {
- 		iteratorInfo := resp.GetResults().GetSearchIteratorV2Results()
- 		opt.annRequest.WithSearchParam(IteratorSearchIDKey, iteratorInfo.GetToken())
- 		opt.annRequest.WithSearchParam(IteratorSearchLastBoundKey, fmt.Sprintf("%v", iteratorInfo.GetLastBound()))
-+		if cursor := iteratorInfo.GetCursor(); cursor != "" {
-+			opt.annRequest.WithSearchParam(IteratorSearchCursorKey, cursor)
-+		} else {
-+			delete(opt.annRequest.searchParam, IteratorSearchCursorKey)
+ 	var mu sync.Mutex
++	stopped := false
+ 	refresh := func() {
+ 		mu.Lock()
+ 		defer mu.Unlock()
++		if stopped {
++			return
 +		}
- 
- 		resultSets, err := it.client.handleSearchResult(it.schema, req.GetOutputFields(), int(resp.GetResults().GetNumQueries()), resp)
- 		if err != nil {
+ 		value, valid := readBalanceConfig(params)
+ 		if !valid {
+ 			mlog.Warn(ctx, "invalid QueryView balance configuration; retaining last valid configuration")
+@@ -115,6 +119,11 @@ func (b *DefaultBalancer) watchBalanceConfig(ctx context.Context, params *paramt
+ 	}
+ 	refresh()
+ 	return func() {
++		// Wait for an active refresh and disable callbacks still queued in
++		// a dispatcher snapshot.
++		mu.Lock()
++		stopped = true
++		mu.Unlock()
+ 		for _, key := range keys {
+ 			params.Unwatch(key, handler)
+ 		}
 ```
 
-**File**: `client/milvusclient/iterator_test.go` (modified, +79/-0)
+**File**: `internal/views/coord/balancer/config_source_test.go` (modified, +45/-0)
 ```diff
-@@ -292,6 +292,7 @@ func (s *SearchIteratorSuite) TestNext() {
- 				SearchIteratorV2Results: &schemapb.SearchIteratorV2Results{
- 					Token:     token,
- 					LastBound: 0.5,
-+					Cursor:    "c1:testcursor",
- 				},
- 			},
- 		}, nil
-@@ -316,6 +317,7 @@ func (s *SearchIteratorSuite) TestNext() {
- 		s.True(checkSearchParam(sr.GetSearchParams(), IteratorSearchV2Key, "true"))
- 		s.True(checkSearchParam(sr.GetSearchParams(), IteratorSearchIDKey, token))
- 		s.True(checkSearchParam(sr.GetSearchParams(), IteratorSearchLastBoundKey, "0.5"))
-+		s.True(checkSearchParam(sr.GetSearchParams(), IteratorSearchCursorKey, "c1:testcursor"))
+@@ -13,6 +13,7 @@ import (
+ 	balancercache "github.com/milvus-io/milvus/internal/views/coord/balancer/cache"
+ 	"github.com/milvus-io/milvus/internal/views/coord/coordview"
+ 	"github.com/milvus-io/milvus/internal/views/qviews"
++	"github.com/milvus-io/milvus/pkg/v3/config"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
+ )
  
- 		return &milvuspb.SearchResults{
- 			Status: merr.Success(),
-@@ -348,6 +350,82 @@ func (s *SearchIteratorSuite) TestNext() {
- 	s.ErrorIs(err, io.EOF)
+@@ -189,6 +190,50 @@ func TestBalanceConfigConcurrentUpdates(t *testing.T) {
+ 	require.Equal(t, int64(6000), got.TargetLogicalSizePerNode)
  }
  
-+func (s *SearchIteratorSuite) TestNextClearsStaleCursorOnEmptyCursorResponse() {
-+	ctx := context.Background()
-+	collectionName := fmt.Sprintf("coll_%s", s.randString(6))
-+	token := fmt.Sprintf("iter_token_%s", s.randString(8))
++func TestBalanceConfigStopSkipsPendingRefresh(t *testing.T) {
++	base := paramtable.NewBaseTable(paramtable.SkipRemote(true), paramtable.SkipEnv(true), paramtable.Files([]string{}))
++	require.NoError(t, base.Save("localStorage.path", t.TempDir()))
++	p := &paramtable.ComponentParam{}
++	p.Init(base)
++	c := balancercache.New(nil)
++	b := NewDefaultBalancer(c, nil, nil, nil)
++	key := p.QueryViewCfg.BalancerShardBatchSize.Key
 +
-+	makeResp := func(ids []int64, scores []float32, lastBound float32, cursor string) *milvuspb.SearchResults {
-+		topK := int64(len(ids))
-+		return &milvuspb.SearchResults{
-+			Status: merr.Success(),
-+			Results: &schemapb.SearchResultData{
-+				NumQueries: 1,
-+				TopK:       1,
-+				FieldsData: []*schemapb.FieldData{s.getInt64FieldData("ID", ids)},
-+				Ids:        &schemapb.IDs{IdField: &schemapb.IDs_IntId{IntId: &schemapb.LongArray{Data: ids}}},
-+				Scores:     scores,
-+				Topks:      []int64{topK},
-+				Recalls:    []float32{1.0},
-+				SearchIteratorV2Results: &schemapb.SearchIteratorV2Results{
-+					Token:     token,
-+					LastBound: lastBound,
-+					Cursor:    cursor,
-+				},
-+			},
-+		}
++	entered := make(chan struct{})
++	resume := make(chan struct{})
++	release := sync.OnceFunc(func() { close(resume) })
++	defer release()
++	// Block after Dispatch takes its snapshot, before the balance watcher runs.
++	p.Watch(key, config.NewHandler("block-balance-refresh", func(*config.Event) {
++		close(entered)
++		<-resume
++	}))
++	stop := b.watchBalanceConfig(t.Context(), p)
++	previous := c.GetBalanceConfig()
++
++	saved := make(chan error, 1)
++	go func() { saved <- p.Save(key, "8") }()
++	select {
++	case <-entered:
++	case err := <-saved:
++		t.Fatalf("config change did not reach the blocking handler: %v", err)
 +	}
 +
-+	s.mock.EXPECT().DescribeCollection(mock.Anything, mock.Anything).Return(&milvuspb.DescribeCollectionResponse{
-+		CollectionID: 1,
-+		Schema:       s.schema.ProtoMessage(),
-+	}, nil).Once()
-+
-+	// Probe + page 1 (upgraded proxy returns cursor) + page 2 (legacy proxy returns empty cursor)
-+	// + page 3 (upgraded proxy returns new cursor) + page 4 (EOF)
-+	s.mock.EXPECT().Search(mock.Anything, mock.Anything).Return(makeResp([]int64{1}, []float32{0.1}, 0.1, ""), nil).Once()
-+
-+	iter, err := s.client.SearchIterator(ctx, NewSearchIteratorOption(collectionName, entity.FloatVector(lo.RepeatBy(128, func(_ int) float32 {
-+		return rand.Float32()
-+	}))))
-+	s.Require().NoError(err)
-+
-+	s.mock.EXPECT().Search(mock.Anything, mock.Anything).RunAndReturn(func(ctx context.Context, sr *milvuspb.SearchRequest) (*milvuspb.SearchResults, error) {
-+		s.NotContains(entity.KvPairsMap(sr.GetSearchParams()), IteratorSearchCursorKey)
-+		return makeResp([]int64{1}, []float32{0.5}, 0.5, "c1:page1"), nil
-+	}).Once()
-+	rs, err := iter.Next(ctx)
-+	s.Require().NoError(err)
-+	s.EqualValues(1, rs.IDs.Len())
-+
-+	s.mock.EXPECT().Search(mock.Anything, mock.Anything).RunAndReturn(func(ctx context.Context, sr *milvuspb.SearchRequest) (*milvuspb.SearchResults, error) {
-+		params := entity.KvPairsMap(sr.GetSearchParams())
-+		s.Equal("c1:page1", params[IteratorSearchCursorKey])
-+		return makeResp([]int64{2}, []float32{0.8}, 0.8, ""), nil
-+	}).Once()
-+	rs, err = iter.Next(ctx)
-+	s.Require().NoError(err)
-+	s.EqualValues(1, rs.IDs.Len())
-+
-+	s.mock.EXPECT().Search(mock.Anything, mock.Anything).RunAndReturn(func(ctx context.Context, sr *milvuspb.SearchRequest) (*milvuspb.SearchResults, error) {
-+		params := entity.KvPairsMap(sr.GetSearchParams())
-+		s.NotContains(params, IteratorSearchCursorKey)
-+		s.Equal("0.8", params[IteratorSearchLastBoundKey])
-+		return makeResp([]int64{3}, []float32{1.0}, 1.0, "c1:page3"), nil
-+	}).Once()
-+	rs, err = iter.Next(ctx)
-+	s.Require().NoError(err)
-+	s.EqualValues(1, rs.IDs.Len())
-+
-+	s.mock.EXPECT().Search(mock.Anything, mock.Anything).RunAndReturn(func(ctx context.Context, sr *milvuspb.SearchRequest) (*milvuspb.SearchResults, error) {
-+		params := entity.KvPairsMap(sr.GetSearchParams())
-+		s.Equal("c1:page3", params[IteratorSearchCursorKey])
-+		return makeResp([]int64{}, []float32{}, 1.0, ""), nil
-+	}).Once()
-+	_, err = iter.Next(ctx)
-+	s.ErrorIs(err, io.EOF)
++	stopped := make(chan struct{})
++	go func() {
++		stop()
++		close(stopped)
++	}()
++	select {
++	case <-stopped:
++	case <-time.After(5 * time.Second):
++		t.Fatal("stop did not return while the earlier handler was blocked")
++	}
++	release()
++	require.NoError(t, <-saved)
++	require.Same(t, previous, c.GetBalanceConfig(), "a pending refresh must not publish after stop")
 +}
 +
- func (s *SearchIteratorSuite) TestNextWithLimit() {
- 	ctx := context.Background()
- 	collectionName := fmt.Sprintf("coll_%s", s.randString(6))
-@@ -521,6 +599,7 @@ func (s *SearchIteratorSuite) TestNextPinsSessionTs() {
- 	// second page: request must pin the session ts as guarantee timestamp
- 	s.mock.EXPECT().Search(mock.Anything, mock.Anything).RunAndReturn(func(ctx context.Context, sr *milvuspb.SearchRequest) (*milvuspb.SearchResults, error) {
- 		s.EqualValues(sessionTs, sr.GetGuaranteeTimestamp())
-+		s.NotContains(entity.KvPairsMap(sr.GetSearchParams()), IteratorSearchCursorKey)
- 		return &milvuspb.SearchResults{
- 			Status:    merr.Success(),
- 			SessionTs: sessionTs,
+ func TestBalanceConfigRejectsZeroAndOverflowWeightSum(t *testing.T) {
+ 	p := newBalanceParams()
+ 	c := balancercache.New(nil)
 ```
 
-**File**: `client/milvusclient/mock_milvus_server_test.go` (modified, +59/-0)
+**File**: `pkg/config/event_dispatcher.go` (modified, +8/-3)
 ```diff
-@@ -8672,6 +8672,65 @@ func (_c *MilvusServiceServer_UnpinSnapshotData_Call) RunAndReturn(run func(cont
- 	return _c
+@@ -16,6 +16,7 @@
+ package config
+ 
+ import (
++	"slices"
+ 	"strings"
+ 	"sync"
+ )
+@@ -36,13 +37,12 @@ func NewEventDispatcher() *EventDispatcher {
+ func (ed *EventDispatcher) Get(key string) []EventHandler {
+ 	ed.mut.RLock()
+ 	defer ed.mut.RUnlock()
+-	return ed.registry[formatKey(key)]
++	return slices.Clone(ed.registry[formatKey(key)])
  }
  
-+// Update provides a mock function with given fields: _a0, _a1
-+func (_m *MilvusServiceServer) Update(_a0 context.Context, _a1 *milvuspb.UpdateRequest) (*milvuspb.MutationResult, error) {
-+	ret := _m.Called(_a0, _a1)
+ func (ed *EventDispatcher) Dispatch(event *Event) {
+-	ed.mut.RLock()
+-	defer ed.mut.RUnlock()
+ 	realKey := formatKey(event.Key)
++	ed.mut.RLock()
+ 	hs := append([]EventHandler(nil), ed.registry[realKey]...)
+ 	// Dispatch prefix handlers in addition to exact-key handlers.
+ 	for _, v := range ed.keyPrefix {
+@@ -52,6 +52,9 @@ func (ed *EventDispatcher) Dispatch(event *Event) {
+ 			}
+ 		}
+ 	}
++	// OnEvent may call back into Register/Unregister, which need ed.mut.Lock,
++	// so it has to run after the read lock is released.
++	ed.mut.RUnlock()
+ 	for _, h := range hs {
+ 		h.OnEvent(event)
+ 	}
+@@ -84,6 +87,8 @@ func (ed *EventDispatcher) RegisterForKeyPrefix(keyPrefix string, handler EventH
+ 	ed.keyPrefix = append(ed.keyPrefix, keyPrefix)
+ }
+ 
++// Unregister removes the handler from future dispatch snapshots. A dispatch
++// that already copied the handler may still invoke it.
+ func (ed *EventDispatcher) Unregister(key string, handler EventHandler) {
+ 	ed.mut.Lock()
+ 	defer ed.mut.Unlock()
+```
+
+**File**: `pkg/config/event_dispatcher_test.go` (modified, +79/-0)
+```diff
+@@ -17,7 +17,9 @@
+ package config
+ 
+ import (
++	"sync"
+ 	"testing"
++	"time"
+ 
+ 	"github.com/samber/lo"
+ 	"github.com/stretchr/testify/suite"
+@@ -149,6 +151,83 @@ func (s *EventDispatcherSuite) TestDispatch() {
+ 	})
+ }
+ 
++func (s *EventDispatcherSuite) TestDispatchReentrantHandler() {
++	s.Run("handler_registering_from_onevent_does_not_deadlock", func() {
++		dispatcher := NewEventDispatcher()
++		dispatcher.Register("reentrant", NewHandler("handler_1", func(*Event) {
++			dispatcher.Register("reentrant.next", NewHandler("handler_2", func(*Event) {}))
++		}))
 +
-+	if len(ret) == 0 {
-+		panic("no return value specified for Update")
-+	}
++		done := make(chan struct{})
++		go func() {
++			defer close(done)
++			dispatcher.Dispatch(newEvent("test", UpdateType, "reentrant", "b"))
++		}()
 +
-+	var r0 *milvuspb.MutationResult
-+	var r1 error
-+	if rf, ok := ret.Get(0).(func(context.Context, *milvuspb.UpdateRequest) (*milvuspb.MutationResult, error)); ok {
-+		return rf(_a0, _a1)
-+	}
-+	if rf, ok := ret.Get(0).(func(context.Context, *milvuspb.UpdateRequest) *milvuspb.MutationResult); ok {
-+		r0 = rf(_a0, _a1)
-+	} else {
-+		if ret.Get(0) != nil {
-+			r0 = ret.Get(0).(*milvuspb.MutationResult)
++		select {
++		case <-done:
++		case <-time.After(10 * time.Second):
++			s.T().Fatal("Dispatch deadlocked on a handler that calls Register")
 +		}
-+	}
 +
-+	if rf, ok := ret.Get(1).(func(context.Context, *milvuspb.UpdateRequest) error); ok {
-+		r1 = rf(_a0, _a1)
-+	} else {
-+		r1 = ret.Error(1)
-+	}
-+
-+	return r0, r1
-+}
-+
-+// MilvusServiceServer_Update_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'Update'
-+type MilvusServiceServer_Update_Call struct {
-+	*mock.Call
-+}
-+
-+// Update is a helper method to define mock.On call
-+//   - _a0 context.Context
-+//   - _a1 *milvuspb.UpdateRequest
-+func (_e *MilvusServiceServer_Expecter) Update(_a0 interface{}, _a1 interface{}) *MilvusServiceServer_Update_Call {
-+	return &MilvusServiceServer_Update_Call{Call: _e.mock.On("Update", _a0, _a1)}
-+}
-+
-+func (_c *MilvusServiceServer_Update_Call) Run(run func(_a0 context.Context, _a1 *milvuspb.UpdateRequest)) *MilvusServiceServer_Update_Call {
-+	_c.Call.Run(func(args mock.Arguments) {
-+		run(args[0].(context.Context), args[1].(*milvuspb.UpdateRequest))
++		s.ElementsMatch([]string{"handler_2"}, lo.Map(dispatcher.Get("reentrant.next"), func(h EventHandler, _ int) string { return h.GetIdentifier() }))
 +	})
-+	return _c
++
++	s.Run("handler_unregistering_from_onevent_does_not_deadlock", func() {
++		dispatcher := NewEventDispatcher()
++		dispatcher.Register("reentrant_unsub", NewHandler("handler_1", func(*Event) {
++			dispatcher.Unregister("reentrant_unsub", NewHandler("handler_1", func(*Event) {}))
++		}))
++
++		done := make(chan struct{})
++		go func() {
++			defer close(done)
++			dispatcher.Dispatch(newEvent("test", UpdateType, "reentrant_unsub", "b"))
++		}()
++
++		select {
++		case <-done:
++		case <-time.After(10 * time.Second):
++			s.T().Fatal("Dispatch deadlocked on a handler that calls Unregister")
++		}
++
++		s.Empty(dispatcher.Get("reentrant_unsub"))
++	})
 +}
 +
-+func (_c *MilvusServiceServer_Update_Call) Return(_a0 *milvuspb.MutationResult, _a1 error) *MilvusServiceServer_Update_Call {
-+	_c.Call.Return(_a0, _a1)
-+	return _c
++func (s *EventDispatcherSuite) TestGetReturnedSliceIsolated() {
++	s.Run("replacing_an_element_does_not_change_registry", func() {
++		dispatcher := NewEventDispatcher()
++		dispatcher.Register("iso", NewHandler("handler_1", func(*Event) {}))
++		handlers := dispatcher.Get("iso")
++		s.Require().Len(handlers, 1)
++		handlers[0] = NewHandler("handler_caller", func(*Event) {})
++
++		s.ElementsMatch([]string{"handler_1"}, lo.Map(dispatcher.Get("iso"), func(h EventHandler, _ int) string { return h.GetIdentifier() }))
++	})
++
++	s.Run("concurrent_register_and_caller_append_do_not_race", func() {
++		dispatcher := NewEventDispatcher()
++		// Register can append in place, regardless of the capacity of the Get copy.
++		group := make([]EventHandler, 1, 2)
++		group[0] = NewHandler("handler_init", func(*Event) {})
++		dispatcher.registry["race"] = group
++		handlers := dispatcher.Get("race")
++
++		var wg sync.WaitGroup
++		wg.Add(2)
++		go func() {
++			defer wg.Done()
++			dispatcher.Register("race", NewHandler("handler_concurrent", func(*Event) {}))
++		}()
++		go func() {
++			defer wg.Done()
++			_ = append(handlers, NewHandler("handler_caller", func(*Event) {}))
++		}()
++		wg.Wait()
++	})
 +}
 +
-+func (_c *MilvusServiceServer_Update_Call) RunAndReturn(run func(context.Context, *milvuspb.UpdateRequest) (*milvuspb.MutationResult, error)) *MilvusServiceServer_Update_Call {
-+	_c.Call.Return(run)
-+	return _c
-+}
-+
- // UpdateCredential provides a mock function with given fields: _a0, _a1
- func (_m *MilvusServiceServer) UpdateCredential(_a0 context.Context, _a1 *milvuspb.UpdateCredentialRequest) (*commonpb.Status, error) {
- 	ret := _m.Called(_a0, _a1)
+ func TestEventDispatcher(t *testing.T) {
+ 	suite.Run(t, new(EventDispatcherSuite))
+ }
 ```
 
-**File**: `go.mod` (modified, +1/-1)
-```diff
-@@ -75,7 +75,7 @@ require (
- 	github.com/hashicorp/golang-lru/v2 v2.0.7
- 	github.com/iskorotkov/avro/v2 v2.33.1
- 	github.com/magiconair/properties v1.8.7
--	github.com/milvus-io/milvus-proto/go-api/v3 v3.0.0-20261123113001-86488f2f6240
-+	github.com/milvus-io/milvus-proto/go-api/v3 v3.0.0-20261125034201-a752bd706b7b
- 	github.com/milvus-io/milvus/client/v3 v3.0.0
- 	github.com/milvus-io/milvus/pkg/v3 v3.0.0-beta
- 	github.com/shirou/gopsutil/v4 v4.25.10
-```
+---
 
-**File**: `go.sum` (modified, +2/-0)
-```diff
-@@ -785,6 +785,8 @@ github.com/milvus-io/milvus-proto/go-api/v3 v3.0.0-20261105020509-3c2afcbf9ce6 h
- github.com/milvus-io/milvus-proto/go-api/v3 v3.0.0-20261105020509-3c2afcbf9ce6/go.mod h1:rbKpv5JToISTKTTLl0duL5r6wbYnjJ9SsD0QgXMzKy0=
- github.com/milvus-io/milvus-proto/go-api/v3 v3.0.0-20261123113001-86488f2f6240 h1:PgzeXw5KQWbmokYfDKFoQpb1bYE0memlC/6k8tYgRfA=
- github.com/milvus-io/milvus-proto/go-api/v3 v3.0.0-20261123113001-86488f2f6240/go.mod h1:rbKpv5JToISTKTTLl0duL5r6wbYnjJ9SsD0QgXMzKy0=
-+github.com/milvus-io/milvus-proto/go-api/v3 v3.0.0-20261125034201-a752bd706b7b h1:N7Y3ey2zi9m1R4IBHC+MaUo4MzOVzHABQA3o/1Q4rHQ=
-+github.com/milvus-io/milvus-proto/go-api/v3 v3.0.0-20261125034201-a752bd706b7b/go.mod h1:rbKpv5JToISTKTTLl0duL5r6wbYnjJ9SsD0QgXMzKy0=
- github.com/minio/asm2plan9s v0.0.0-20200509001527-cdd76441f9d8 h1:AMFGa4R4MiIpspGNG7Z948v4n35fFGB3RR3G/ry4FWs=
- github.com/minio/asm2plan9s v0.0.0-20200509001527-cdd76441f9d8/go.mod h1:mC1jAcsrzbxHt8iiaC+zU4b1ylILSosueou12R++wfY=
- github.com/minio/c2goasm v0.0.0-20190812172519-36a3d3bbc4f3 h1:+n/aFZefKZp7spd8DFdX7uMikMLXX4oubIzJF4kv/wI=
-```
+### Incident Patch 3: `8d9e70b8` (2026-12-04)
+**Commit Message**: fix: honor boost function_score on hybrid search sub-requests (#55379)
 
-**File**: `internal/core/src/common/QueryInfo.h` (modified, +8/-0)
+issue: #52956
+
+Carries forward #53055 (closed by the stale bot), rebased onto the
+current `internal/proxy/dql` layout. Co-authored with @elyar1124.
+
+## Problem
+
+In `HybridSearch`, each sub-request (`AnnSearchRequest`) can carry its
+own `function_score`, such as a `boost`. The proxy dropped it when
+converting to `SubSearchRequest`, which has no `function_score` field,
+so the boost was silently ignored.
+
+## Solution
+
+- **Keep the score next to its sub-search.** `NewHybridSearchTask`
+converts the request and stores each sub-request's `function_score`
+paired with its `SubSearchRequest`. No parallel slices. The pairing is
+checked by pointer and count before use, and a mismatch returns an
+internal error.
+- **Use it when planning.** `tryGeneratePlan` now takes the
+`function_score` to plan with. A sub-request's own score is used if set;
+otherwise the top-level one is used, as before. No proto change is
+needed.
+- **Boost only.** Other reranker types (decay, model, weighted, rrf,
+...) on a sub-request return `ParameterInvalid` instead of being
+ignored. Fusion still belongs to the top-level ranker.
+- **Empty is unset.** A
+
+**File**: `internal/proxy/dql/README.md` (modified, +4/-0)
 ```diff
-@@ -41,6 +41,14 @@ struct SearchIteratorV2Info {
-     std::string token = "";
-     uint32_t batch_size = 0;
-     std::optional<float> last_bound = std::nullopt;
-+    // Tie-break continuation: primary key of the last returned row, encoded as
-+    // INT64 -> 8-byte big-endian; VARCHAR/String -> raw bytes.
-+    std::optional<std::string> last_primary_key = std::nullopt;
-+    // milvus::DataType of the collection primary key field (INT64 or VARCHAR).
-+    std::optional<milvus::DataType> primary_key_type = std::nullopt;
-+    // Element index within the parent row for element-level (ArrayOfVector)
-+    // searches, used alongside last_primary_key for tie-break continuation.
-+    std::optional<int32_t> last_element_index = std::nullopt;
- };
+@@ -94,6 +94,10 @@ func NewQueryTask(node taskmodel.TaskNode, ctx context.Context,
+ func NewGetStatisticsTask(node taskmodel.TaskNode, ctx context.Context,
+     request *milvuspb.GetStatisticsRequest, tr *timerecord.TimeRecorder) *GetStatisticsTask
  
- // Brute-force index params sourced from the collection-level index metadata at
++func NewHybridSearchTask(ctx context.Context, node taskmodel.TaskNode,
++    sched *scheduler.TaskScheduler, request *milvuspb.HybridSearchRequest,
++    optimizedSearch bool, tr *timerecord.TimeRecorder) (*SearchTask, *milvuspb.SearchRequest)
++
+ func ConvertHybridSearchToSearch(req *milvuspb.HybridSearchRequest) *milvuspb.SearchRequest
+ func PickFieldData(ids *schemapb.IDs, pkOffset map[any]int,
+     fields []*schemapb.FieldData, schema *schemapb.CollectionSchema,
+```
+
+**File**: `internal/proxy/dql/search_util.go` (modified, +23/-1)
+```diff
+@@ -1345,7 +1345,24 @@ func getGroupScorerStr(params []*commonpb.KeyValuePair) string {
+ 	return groupScorerStr
+ }
+ 
++// hybridSubSearch pairs a converted sub-search with the function_score of the
++// HybridSearch sub-request it was built from. milvuspb.SubSearchRequest has no
++// function_score field, so the score travels next to the sub-search it belongs
++// to instead of in a second index-aligned slice.
++type hybridSubSearch struct {
++	request       *milvuspb.SubSearchRequest
++	functionScore *schemapb.FunctionScore
++}
++
++// ConvertHybridSearchToSearch folds a HybridSearchRequest into the advanced
++// SearchRequest shape. It drops each sub-request's function_score, which
++// SubSearchRequest cannot carry; NewHybridSearchTask keeps it.
+ func ConvertHybridSearchToSearch(req *milvuspb.HybridSearchRequest) *milvuspb.SearchRequest {
++	ret, _ := convertHybridSearch(req)
++	return ret
++}
++
++func convertHybridSearch(req *milvuspb.HybridSearchRequest) (*milvuspb.SearchRequest, []hybridSubSearch) {
+ 	ret := &milvuspb.SearchRequest{
+ 		Base:                  req.GetBase(),
+ 		DbName:                req.GetDbName(),
+@@ -1366,6 +1383,7 @@ func ConvertHybridSearchToSearch(req *milvuspb.HybridSearchRequest) *milvuspb.Se
+ 		FunctionChains:        req.GetFunctionChains(),
+ 	}
+ 
++	subSearches := make([]hybridSubSearch, 0, len(req.GetRequests()))
+ 	for _, sub := range req.GetRequests() {
+ 		subReq := &milvuspb.SubSearchRequest{
+ 			Dsl:                sub.GetDsl(),
+@@ -1377,8 +1395,12 @@ func ConvertHybridSearchToSearch(req *milvuspb.HybridSearchRequest) *milvuspb.Se
+ 			FunctionChains:     sub.GetFunctionChains(),
+ 		}
+ 		ret.SubReqs = append(ret.SubReqs, subReq)
++		subSearches = append(subSearches, hybridSubSearch{
++			request:       subReq,
++			functionScore: sub.GetFunctionScore(),
++		})
+ 	}
+-	return ret
++	return ret, subSearches
+ }
+ 
+ func getMetricType(toReduceResults []*internalpb.SearchResults) string {
+```
+
+**File**: `internal/proxy/dql/task_search.go` (modified, +90/-2)
+```diff
+@@ -37,6 +37,7 @@ import (
+ 	"github.com/milvus-io/milvus/internal/util/function/chain"
+ 	"github.com/milvus-io/milvus/internal/util/function/embedding"
+ 	"github.com/milvus-io/milvus/internal/util/function/models"
++	"github.com/milvus-io/milvus/internal/util/function/rerank"
+ 	"github.com/milvus-io/milvus/internal/util/grpcclient"
+ 	"github.com/milvus-io/milvus/internal/util/reduce"
+ 	searchreducestream "github.com/milvus-io/milvus/internal/util/searchutil/reduce_stream"
+@@ -169,6 +170,10 @@ type SearchTask struct {
+ 
+ 	hybridSubSearchInfos []hybridSubSearchInfo
+ 	hybridElementLevel   bool
++	// hybridSubSearches carries each HybridSearch sub-request's function_score
++	// next to the converted sub-search. Nil for tasks not built from a
++	// HybridSearchRequest.
++	hybridSubSearches []hybridSubSearch
+ 
+ 	chMgr channelmgr.ChannelsMgr
+ }
+@@ -232,6 +237,72 @@ func NewSearchTask(ctx context.Context, node taskmodel.TaskNode, sched *schedule
+ 	}
+ }
+ 
++// NewHybridSearchTask constructs a search task for a HybridSearchRequest. Unlike
++// ConvertHybridSearchToSearch followed by NewSearchTask, it keeps each
++// sub-request's function_score so the sub-search plan can apply it. It also
++// returns the converted SearchRequest the task runs.
++func NewHybridSearchTask(ctx context.Context, node taskmodel.TaskNode, sched *scheduler.TaskScheduler, request *milvuspb.HybridSearchRequest, optimizedSearch bool, tr *timerecord.TimeRecorder) (*SearchTask, *milvuspb.SearchRequest) {
++	searchRequest, subSearches := convertHybridSearch(request)
++	task := NewSearchTask(ctx, node, sched, searchRequest, optimizedSearch, false, tr)
++	task.hybridSubSearches = subSearches
++	return task, searchRequest
++}
++
++// hybridSubFunctionScore returns the function_score of the HybridSearch
++// sub-request that sub-search[index] was converted from.
++func (t *SearchTask) hybridSubFunctionScore(index int, subReq *milvuspb.SubSearchRequest) (*schemapb.FunctionScore, error) {
++	if t.hybridSubSearches == nil {
++		return nil, nil
++	}
++	if len(t.hybridSubSearches) != len(t.request.GetSubReqs()) || t.hybridSubSearches[index].request != subReq {
++		// Both come from one pass over HybridSearchRequest.requests; a mismatch
++		// means something rebuilt SubReqs after conversion.
++		return nil, merr.WrapErrServiceInternalMsg(
++			"sub-search[%d] is not paired with its hybrid search sub-request", index)
++	}
++	functionScore := t.hybridSubSearches[index].functionScore
++	if len(functionScore.GetFunctions()) == 0 {
++		// An empty function_score was a no-op before sub-request boost was
++		// supported. Keep it a no-op so clients that send an empty message
++		// instead of omitting the field keep working.
++		return nil, nil
++	}
++	return functionScore, nil
++}
++
++// validateHybridSubFunctionScore checks the function_score set on one
++// HybridSearch sub-request. Only boost is supported there: it is applied to the
++// sub-search hits on the QueryNode before fusion. Other rerankers would be
++// dropped, because the proxy reranks with the top-level ranker only.
++func validateHybridSubFunctionScore(index int, functionScore *schemapb.FunctionScore, subReq *milvuspb.SubSearchRequest, topLevel *schemapb.FunctionScore) error {
++	for i, function := range functionScore.GetFunctions() {
++		if function == nil {
++			return merr.WrapErrParameterInvalidMsg(
++				"sub-search[%d] function_score function[%d] is nil", index, i)
++		}
++		if name := rerank.GetRerankName(function); name != rerank.BoostName {
++			return merr.WrapErrParameterInvalidMsg(
++				"sub-search[%d] function_score only supports the boost reranker, got %q; set fusion and other rerankers in the top-level function_score", index, name)
++		}
++	}
++	// QueryNode requires boost scorers and querynode_function_chains to be
++	// mutually exclusive within one plan.
++	if len(subReq.GetFunctionChains()) > 0 {
++		return merr.WrapErrParameterInvalidMsg(
++			"sub-search[%d] function_score cannot be used with function_chains", index)
++	}
++	// A boost in the top-level function_score is applied to every sub-search.
++	// There is no defined order for applying it together with a sub-request's
++	// own boost, so reject the combination.
++	for _, function := range topLevel.GetFunctions() {
++		if function != nil && rerank.GetRerankName(function) == rerank.BoostName {
++			return merr.WrapErrParameterInvalidMsg(
++				"sub-search[%d] function_score cannot be used when the top-level function_score contains a boost function", index)
++		}
++	}
++	return nil
++}
++
+ // Result returns the search result after execution.
+ func (t *SearchTask) Result() *milvuspb.SearchResults {
+ 	return t.result
+@@ -742,13 +813,28 @@ func (t *SearchTask) initAdvancedSearchRequest(ctx context.Context) error {
+ 			return merr.WrapErrParameterInvalidMsg(
+ 				"sub-search[%d] function chains only support L0 and L1 stages", index)
+ 		}
++		// The sub-search plan takes its boost scorers from the sub-request's
++		// own function_score when set, otherwise from the top-level one.
++		planFuncti
+```
+
+**File**: `internal/proxy/dql/task_search_hybrid_sub_function_score_test.go` (added, +444/-0)
+```diff
+@@ -0,0 +1,444 @@
++// Licensed to the LF AI & Data foundation under one
++// or more contributor license agreements. See the NOTICE file
++// distributed with this work for additional information
++// regarding copyright ownership. The ASF licenses this file
++// to you under the Apache License, Version 2.0 (the
++// "License"); you may not use this file except in compliance
++// with the License. You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package dql
++
++import (
++	"context"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++	"go.opentelemetry.io/otel/trace"
++	"google.golang.org/protobuf/proto"
++
++	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
++	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
++	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
++	"github.com/milvus-io/milvus/pkg/v3/common"
++	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
++	"github.com/milvus-io/milvus/pkg/v3/proto/planpb"
++	"github.com/milvus-io/milvus/pkg/v3/util/merr"
++	"github.com/milvus-io/milvus/pkg/v3/util/metric"
++	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
++	"github.com/milvus-io/milvus/pkg/v3/util/timerecord"
++)
++
++const subBoostTestCollection = "hybrid_sub_boost"
++
++func subBoostTestSchema() *schemapb.CollectionSchema {
++	return &schemapb.CollectionSchema{
++		Name: subBoostTestCollection,
++		Fields: []*schemapb.FieldSchema{
++			{FieldID: 100, Name: "pk", DataType: schemapb.DataType_Int64, IsPrimaryKey: true},
++			{FieldID: 101, Name: "tag", DataType: schemapb.DataType_VarChar, TypeParams: []*commonpb.KeyValuePair{{Key: common.MaxLengthKey, Value: "8"}}},
++			{FieldID: 102, Name: "vec", DataType: schemapb.DataType_FloatVector, TypeParams: []*commonpb.KeyValuePair{{Key: common.DimKey, Value: "4"}}},
++		},
++	}
++}
++
++// boostFunctionScore is the per-sub-request ranker from the #52956 repro:
++// rows with tag == "vip" get their sub-search score multiplied by 100.
++func boostFunctionScore() *schemapb.FunctionScore {
++	return &schemapb.FunctionScore{Functions: []*schemapb.FunctionSchema{
++		rerankFunction("boost", map[string]string{"filter": `tag == "vip"`, "weight": "100"}),
++	}}
++}
++
++func weightedFunctionScore() *schemapb.FunctionScore {
++	return &schemapb.FunctionScore{Functions: []*schemapb.FunctionSchema{
++		rerankFunction("weighted", map[string]string{"weights": "[0.5, 0.5]", "norm_score": "true"}),
++	}}
++}
++
++func rerankFunction(name string, params map[string]string) *schemapb.FunctionSchema {
++	function := &schemapb.FunctionSchema{
++		Type:   schemapb.FunctionType_Rerank,
++		Params: []*commonpb.KeyValuePair{{Key: "reranker", Value: name}},
++	}
++	for key, value := range params {
++		function.Params = append(function.Params, &commonpb.KeyValuePair{Key: key, Value: value})
++	}
++	return function
++}
++
++// newSubBoostHybridRequest returns a two-leg hybrid search fused by a top-level
++// weighted ranker. Callers attach sub-request function scores.
++func newSubBoostHybridRequest(t *testing.T) *milvuspb.HybridSearchRequest {
++	t.Helper()
++	placeholder, err := proto.Marshal(&commonpb.PlaceholderGroup{Placeholders: []*commonpb.PlaceholderValue{{
++		Tag: "$0", Type: commonpb.PlaceholderType_FloatVector, Values: [][]byte{make([]byte, 16)},
++	}}})
++	require.NoError(t, err)
++	request := &milvuspb.HybridSearchRequest{
++		CollectionName: subBoostTestCollection,
++		RankParams:     []*commonpb.KeyValuePair{{Key: LimitKey, Value: "5"}},
++		FunctionScore:  weightedFunctionScore(),
++	}
++	for range 2 {
++		request.Requests = append(request.Requests, &milvuspb.SearchRequest{
++			Nq:          1,
++			SearchInput: &milvuspb.SearchRequest_PlaceholderGroup{PlaceholderGroup: placeholder},
++			SearchParams: []*commonpb.KeyValuePair{
++				{Key: AnnsFieldKey, Value: "vec"},
++				{Key: TopKKey, Value: "5"},
++				{Key: common.MetricTypeKey, Value: metric.IP},
++				{Key: ParamsKey, Value: `{}`},
++			},
++		})
++	}
++	return request
++}
++
++// newSubBoostSearchTask builds the task the way NewHybridSearchTask does,
++// without a proxy node, and runs initAdvancedSearchRequest.
++func newSubBoostSearchTask(t *testing.T, request *milvuspb.HybridSearchRequest) (*SearchTask, error) {
++	t.Helper()
++	searchRequest, subSearches := convertHybridSearch(request)
++	task := &SearchTask{
++		ctx:               context.Background(),
++		collectionName:    subBoostTestCollection,
++		SearchRequest:     &internalpb.SearchRequest{Base: &commonpb.MsgBase{Timestamp: 1}, CollectionID: 1, PartitionIDs: []int64{1}, IsAdvanced: true, Nq: 1},
++		request:           searchRequest,
++		hybridSubSearches: subSearches,
++		schema:            mustNewSchemaInf
+```
+
+**File**: `internal/proxy/dql/task_search_namespace_test.go` (modified, +2/-2)
+```diff
+@@ -46,7 +46,7 @@ func TestSearchTask_PlanNamespace_AfterPreExecute(t *testing.T) {
+ 
+ 		// Capture plan to verify namespace by mocking tryGeneratePlan
+ 		var capturedPlan *planpb.PlanNode
+-		mockTestTo(t, (*SearchTask).tryGeneratePlan, func(_ *SearchTask, _ []*commonpb.KeyValuePair, _ string, _ map[string]*schemapb.TemplateValue, _ *planparserv2.MembershipPreflightBudget, _ bool) (*planpb.PlanNode, *planpb.QueryInfo, int64, bool, []OrderByField, internalpb.SearchType, error) {
++		mockTestTo(t, (*SearchTask).tryGeneratePlan, func(_ *SearchTask, _ []*commonpb.KeyValuePair, _ string, _ map[string]*schemapb.TemplateValue, _ *planparserv2.MembershipPreflightBudget, _ *schemapb.FunctionScore, _ bool) (*planpb.PlanNode, *planpb.QueryInfo, int64, bool, []OrderByField, internalpb.SearchType, error) {
+ 			capturedPlan = &planpb.PlanNode{}
+ 			qi := &planpb.QueryInfo{Topk: 10, MetricType: "L2", QueryFieldId: 101, GroupByFieldId: -1}
+ 			return capturedPlan, qi, 0, false, nil, internalpb.SearchType_DEFAULT, nil
+@@ -93,7 +93,7 @@ func TestSearchTask_NamespaceSetsPartitionIDs(t *testing.T) {
+ 		mockTest(t, (*metacache.MetaCache).GetPartitions, partitionIDs, nil)
+ 		mockTest(t, isIgnoreGrowing, false, nil)
+ 		mockTest(t, (*SearchTask).checkNq, int64(1), nil)
+-		mockTestTo(t, (*SearchTask).tryGeneratePlan, func(_ *SearchTask, _ []*commonpb.KeyValuePair, _ string, _ map[string]*schemapb.TemplateValue, _ *planparserv2.MembershipPreflightBudget, _ bool) (*planpb.PlanNode, *planpb.QueryInfo, int64, bool, []OrderByField, internalpb.SearchType, error) {
++		mockTestTo(t, (*SearchTask).tryGeneratePlan, func(_ *SearchTask, _ []*commonpb.KeyValuePair, _ string, _ map[string]*schemapb.TemplateValue, _ *planparserv2.MembershipPreflightBudget, _ *schemapb.FunctionScore, _ bool) (*planpb.PlanNode, *planpb.QueryInfo, int64, bool, []OrderByField, internalpb.SearchType, error) {
+ 			plan := &planpb.PlanNode{
+ 				Node: &planpb.PlanNode_VectorAnns{
+ 					VectorAnns: &planpb.VectorANNS{
+```
+
+**File**: `internal/proxy/impl.go` (modified, +1/-2)
+```diff
+@@ -3010,8 +3010,7 @@ func (node *Proxy) hybridSearch(ctx context.Context, request *milvuspb.HybridSea
+ 
+ 	ctx, sp := otel.Tracer(typeutil.ProxyRole).Start(ctx, "Proxy-HybridSearch")
+ 	defer sp.End()
+-	newSearchReq := ConvertHybridSearchToSearch(request)
+-	qt := NewSearchTask(ctx, node, node.sched, newSearchReq, optimizedSearch, false, tr)
++	qt, newSearchReq := NewHybridSearchTask(ctx, node, node.sched, request, optimizedSearch, tr)
+ 	qt.SetCountFeatures(countFeatures)
+ 
+ 	succeeded := false
+```
+
+**File**: `internal/proxy/tasks_alias.go` (modified, +1/-0)
+```diff
+@@ -141,6 +141,7 @@ const (
+ 
+ var (
+ 	NewSearchTask                            = dql.NewSearchTask
++	NewHybridSearchTask                      = dql.NewHybridSearchTask
+ 	NewQueryTask                             = dql.NewQueryTask
+ 	NewGetStatisticsTask                     = dql.NewGetStatisticsTask
+ 	NewGetCollectionStatisticsTask           = dql.NewGetCollectionStatisticsTask
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #56340** (2026-12-03): fix: [3.0] Retry deleting snapshot cleanup after storage errors (@weiliu1031)
-- **PR #56338** (closed): fix: [3.0] make the segment mutex writer-preferring so index attach is not starved (@zlg-codes)
-- **PR #56331** (2026-12-03): fix: [cp3.0] reject import commit after the collection is dropped (@liliu-z)
-- **PR #56328** (2026-12-03): fix: reject import commit after the collection is dropped (@liliu-z)
-- **PR #56324** (2026-12-03): fix: [GoSDK] Preserve dial options when setting authority (@congqixia)
-- **PR #56322** (2026-12-03): enhance: [3.0] Add snapshot count and creation latency metrics (@weiliu1031)
+- **PR #56408** (2026-12-04): fix: guard array Take offset access for Clang (@sijie-ni-0214)
+- **PR #56398** (2026-12-04): enhance: [3.0] raise default Take output result-count limit to 1000000 (@weiliu1031)
+- **PR #56393** (2026-12-04): test: [hotfix-3.0.7] fix binlog.NewReader call in struct evolution test (@huanghaoyuanhhy)
+- **PR #56368** (2026-12-04): fix: [2.6] enforce array max_capacity check in upsert (@weiliu1031)
+- **PR #56364** (2026-12-04): enhance: discover WAL writers through StreamingNode sessions and resolve the control channel from the catalog (@chyezh)
+- **PR #56363** (2026-12-04): enhance: raise default Take output result-count limit to 1000000 (@weiliu1031)
 
 ---
 
@@ -2506,39 +2394,35 @@ regenerate `MockProxy` / `MilvusServiceServer` mocks, and extend
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Retry deleting snapshot cleanup after storage errors
+## X. compute fragment compaction row budgets exactly
 
 **RULE**:
-When implementing operations in `internal/datacoord/gc/garbage_collector.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/datacoord/compaction/policy/helpers.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c1dad437`: Retry deleting snapshot cleanup after storage errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `be22eb1e`: compute fragment compaction row budgets exactly. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/datacoord/gc/garbage_collector.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/datacoord/compaction/policy/helpers.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			if err := gc.Option.Cli.RemoveWithPrefix(ctx, manifestDir+"/"); err != nil {
-			if err := gc.Option.Cli.RemoveWithPrefix(ctx, manifestDir+"/"); err != nil {
-				continue
-			if err := gc.Option.Cli.Remove(ctx, metadataPath); err != nil && !errors.Is(err, merr.ErrIoKeyNotFound) {
-				continue
+	"math/bits"
+	// The product can exceed 64 bits, but the quotient is less than maxRows.
+	hi, lo := bits.Mul64(uint64(maxRows), uint64(planMaxSize))
+	rows, _ := bits.Div64(hi, lo, uint64(expectedSize))
+	return max(int64(rows), 1)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			if err := gc.Option.Cli.RemoveWithPrefix(ctx, manifestDir); err != nil {
-			if err := gc.Option.Cli.RemoveWithPrefix(ctx, manifestDir); err != nil {
-				// Continue with metadata and etcd cleanup even if S3 cleanup fails
-			if err := gc.Option.Cli.Remove(ctx, metadataPath); err != nil {
-				// Continue with etcd cleanup even if S3 cleanup fails
+	return max(int64(float64(maxRows)*float64(planMaxSize)/float64(expectedSize)), 1)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c1dad437` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `be22eb1e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

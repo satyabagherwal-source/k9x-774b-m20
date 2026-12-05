@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T02:02:58.057Z",
+  "last_updated": "2026-12-05T02:15:06.226Z",
   "total_records": 3375,
   "domains": {
     "A": {
@@ -10402,8 +10402,8 @@
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "repository": "milvus-io/milvus",
-      "content_hash": "46839ec5ab843714d1fed8cfdd2ed512e6be4387fa7cb4313ff7c6caa4c1241f",
-      "created_at": "2026-12-04T00:44:17.119Z"
+      "content_hash": "ba05bad75a31f4b748b22cc8429da7fa581c6b058a076ce0c93e72be94ac6852",
+      "created_at": "2026-12-05T02:14:59.196Z"
     },
     "DOM-D-E7346FF5": {
       "record_id": "DOM-D-E7346FF5",
@@ -15759,8 +15759,8 @@
       "title": "Technical Construction Intelligence: beclab/Olares Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-technical-construction-intelligence-beclab-olares-core-invariants.md",
       "repository": "beclab/Olares",
-      "content_hash": "ecdb1e12f2a2a13198aebd35d17fcb2c87df646deb7a28ad9f1ea3450dd88424",
-      "created_at": "2026-12-04T02:23:03.080Z"
+      "content_hash": "64ea7d1d9a4aba75f08d7da64a93ed0cbe29a6f5abd2d53901357e8d457ec591",
+      "created_at": "2026-12-05T02:14:54.815Z"
     },
     "DOM-D-01385688": {
       "record_id": "DOM-D-01385688",
@@ -15819,8 +15819,8 @@
       "title": "Technical Construction Intelligence: beclab-olares-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-learnings-technical-construction-intelligence-beclab-olares-learni.md",
       "repository": "beclab-olares-learnings",
-      "content_hash": "a8dbba92c9671c3ebb918fdf48b1dd24de7ab5fc9bb9f7b9f4a3247d073566f8",
-      "created_at": "2026-12-04T02:23:10.740Z"
+      "content_hash": "601fea9f7bbf93311eddf49457c09a626b5f9bb78416cca9957aebfb0856bf05",
+      "created_at": "2026-12-05T02:15:06.226Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv",
@@ -19635,8 +19635,8 @@
       "title": "Search & Distribution Intelligence: sharkdp/fd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-sharkdp-fd-search-distribution-intelligence-sharkdp-fd-core-invariants.md",
       "repository": "sharkdp/fd",
-      "content_hash": "c04e62278380249e2717f3db212ba3faf5aa2090c8a6cf5c2b85ff2a0f0756cd",
-      "created_at": "2026-12-02T15:44:34.300Z"
+      "content_hash": "8e80b299a5fe302992821b81754a62586e7a310757be26b98f07460548fe223e",
+      "created_at": "2026-12-05T02:14:44.548Z"
     },
     "domain_intelligence-architecture-intelligence-mikepenz-aboutlibraries-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mikepenz-aboutlibraries-core-invariants",
@@ -19662,8 +19662,8 @@
       "title": "Search & Distribution Intelligence: sharkdp-fd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-sharkdp-fd-learnings-search-distribution-intelligence-sharkdp-fd-learnings-core-.md",
       "repository": "sharkdp-fd-learnings",
-      "content_hash": "43a5b7436d09bb2ebd64cfd12f8ee0af7483914780794db8cd1b766f2be560a5",
-      "created_at": "2026-12-02T15:44:39.551Z"
+      "content_hash": "d276169754eda11d0589b38b0317358279a421a3248dc0da0fb48b023d31bbe1",
+      "created_at": "2026-12-05T02:15:03.804Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gg": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gg",
@@ -47175,8 +47175,8 @@
       "title": "Research & Knowledge Intelligence: llamaindex/OCRia-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-llamaindex-ocria-1-research-knowledge-intelligence-llamaindex-ocria-1-core-in.md",
       "repository": "llamaindex/OCRia-1",
-      "content_hash": "a0a9622c23e9813149ab1e91f7b827839c2f33c96a89ed75e702b36b7b0ecfd7",
-      "created_at": "2026-11-26T15:37:57.765Z"
+      "content_hash": "42f163b49bc7810bc13b80557f71e6f7f20239c77d3a0541427699082dcf4fca",
+      "created_at": "2026-12-05T02:14:42.428Z"
     },
     "DOM-D-2C3FC3C9": {
       "record_id": "DOM-D-2C3FC3C9",
@@ -47226,8 +47226,8 @@
       "title": "Research & Knowledge Intelligence: hf-llamaindex-ocria-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-llamaindex-ocria-1-learnings-research-knowledge-intelligence-hf-llamaindex-oc.md",
       "repository": "hf-llamaindex-ocria-1-learnings",
-      "content_hash": "893b7b2c6a6d5dfa6f787874642dd48b24217a425e5800c4bfee3e44e977b52b",
-      "created_at": "2026-11-26T15:38:42.452Z"
+      "content_hash": "32a26899a061d94473c8c94c1f21ab2128002a08c1ef6f25ce7be7db6b27e8be",
+      "created_at": "2026-12-05T02:15:04.917Z"
     },
     "domain_intelligence-search-distribution-intelligence-appwrite-appwrite-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-appwrite-appwrite-core-invariants",

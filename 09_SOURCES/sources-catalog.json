@@ -2543,10 +2543,10 @@
     "repository": "sharkdp/fd",
     "platform": "github",
     "sourceUrl": "https://github.com/sharkdp/fd",
-    "sourceVersion": "84821c4f",
+    "sourceVersion": "e6d20995",
     "license": "Apache-2.0",
-    "contentHash": "1c424ed30470a2f4d42b49af24f6db6465d092bc8f488d25205b447d00403eeb",
-    "lastHarvestedAt": "2026-12-03T18:14:07.090Z",
+    "contentHash": "d8565036231c8c49b08b90441be19099a01b1d7747a6ba00b322776cdf610dc3",
+    "lastHarvestedAt": "2026-12-05T02:14:43.782Z",
     "learningId": "learn-github-sharkdp-fd"
   },
   "maotoumao-musicfree": {
@@ -2973,10 +2973,10 @@
     "repository": "beclab/Olares",
     "platform": "github",
     "sourceUrl": "https://github.com/beclab/Olares",
-    "sourceVersion": "0d8a85ff",
+    "sourceVersion": "feb11225",
     "license": "AGPL-3.0",
-    "contentHash": "fbf3eecfe0301fa02399427af2fc05d6d665a9ee377cf705076dc1cbe4bd5b4e",
-    "lastHarvestedAt": "2026-12-04T02:23:02.484Z",
+    "contentHash": "9872c4398eb201c01e12cc23f33b5541b1e2ac296e56a86219ad99843e3ef464",
+    "lastHarvestedAt": "2026-12-05T02:14:54.042Z",
     "learningId": "learn-github-beclab-olares"
   },
   "cryfs-cryfs": {
@@ -6673,10 +6673,10 @@
     "repository": "milvus-io/milvus",
     "platform": "github",
     "sourceUrl": "https://github.com/milvus-io/milvus",
-    "sourceVersion": "daa4c18b",
+    "sourceVersion": "f0b07f1f",
     "license": "Apache-2.0",
-    "contentHash": "d6bff3056477d96ec23abc79b0f4cfb1bade23adf2581aeabf8904cfe5aa5e22",
-    "lastHarvestedAt": "2026-12-04T00:44:16.613Z",
+    "contentHash": "6fa143b77e3996cbf606acffc05cd2d96a63e67eee813843bed9c1be47f09950",
+    "lastHarvestedAt": "2026-12-05T02:14:58.435Z",
     "learningId": "learn-github-milvus-io-milvus"
   },
   "ynqa-jnv": {
@@ -13555,8 +13555,8 @@
     "sourceUrl": "https://huggingface.co/llamaindex/OCRia-1",
     "sourceVersion": "hf-llamaindex-ocria-1",
     "license": "Open-Source",
-    "contentHash": "65c78f0f823067a6d590c3e0e69b1d0e23e988c475b8f622ef39d0a1d5e887d0",
-    "lastHarvestedAt": "2026-11-26T15:37:57.495Z",
+    "contentHash": "5c62d9b9b6fdceccb19132b1c051da9c2e416db1ab61284ed69c11c920296a40",
+    "lastHarvestedAt": "2026-12-05T02:14:42.001Z",
     "learningId": "learn-huggingface-llamaindex-ocria-1"
   },
   "open-wa-wa-automate-nodejs": {

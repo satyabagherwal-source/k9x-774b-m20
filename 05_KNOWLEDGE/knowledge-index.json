@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T02:02:58.388Z",
+  "last_updated": "2026-12-05T02:15:06.572Z",
   "total_verified_learnings": 9222,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30679,
+  "total_items": 30684,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114177,10 +114177,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "repository": "milvus-io/milvus",
-      "source_version": "daa4c18b",
-      "content_hash": "46839ec5ab843714d1fed8cfdd2ed512e6be4387fa7cb4313ff7c6caa4c1241f",
+      "source_version": "f0b07f1f",
+      "content_hash": "ba05bad75a31f4b748b22cc8429da7fa581c6b058a076ce0c93e72be94ac6852",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T00:44:17.119Z"
+      "persisted_at": "2026-12-05T02:14:59.196Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus",
@@ -114189,10 +114189,10 @@
       "relative_path": "08_VERIFICATION/milvus-io-milvus-verification-protocol-empirical-defect-shield-for-milvus-io-mil.md",
       "title": "Verification Protocol: Empirical Defect Shield for milvus-io/milvus",
       "repository": "milvus-io/milvus",
-      "source_version": "daa4c18b",
-      "content_hash": "59a838f1fe6795d3722da907cfadd1e867a1b573ba7b0c086625b246fe54a6a0",
+      "source_version": "f0b07f1f",
+      "content_hash": "7cabff7874e2f4c46978fa099bf749715f340729e68c0bf7c46660717015b819",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T00:44:17.326Z"
+      "persisted_at": "2026-12-05T02:14:59.520Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l",
@@ -217186,26 +217186,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8012,
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "source_url": "https://github.com/Kuddev/pebrel",
-      "source_version": "802dd1a5",
+      "source_url": "https://github.com/sharkdp/fd",
+      "source_version": "e6d20995",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-03T21:01:42.132Z"
+      "verified_at": "2026-12-05T02:14:43.394Z"
     },
     "candidate_directive-empirical-invariant-guard-in-cargo-lock": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-cargo-lock",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-IXA3-empirical-invariant-guard-in-cargo-lock.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-5E0D-empirical-invariant-guard-in-cargo-lock.md",
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "repository": "kuddev-pebrel-learnings",
+      "repository": "sharkdp-fd-learnings",
       "source_version": "HEAD",
-      "content_hash": "949c63544059cc135465a1c92466cc501bb85cae42faed80d283376524029ad9",
+      "content_hash": "ea755a4e48f03436029b3efb1ba42407a75b8dba75853f685d45aa4e797f4f40",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T21:01:59.169Z"
+      "persisted_at": "2026-12-05T02:15:03.470Z"
     },
     "learn-github-langchain4j-langchain4j": {
       "learning_id": "learn-github-langchain4j-langchain4j",
@@ -231656,8 +231656,8 @@
       "slug": "beclab-olares",
       "platform": "github",
       "source_url": "https://github.com/beclab/Olares",
-      "source_version": "0d8a85ff",
-      "content_hash": "fbf3eecfe0301fa02399427af2fc05d6d665a9ee377cf705076dc1cbe4bd5b4e",
+      "source_version": "feb11225",
+      "content_hash": "9872c4398eb201c01e12cc23f33b5541b1e2ac296e56a86219ad99843e3ef464",
       "dossier_path": "07_PROJECT_LEARNING/beclab-olares-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/beclab-olares-learnings.md",
       "promoted_rules": [
@@ -231735,6 +231735,11 @@
           "number": 12153,
           "title": "expose workload GPU requirements",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12342,
+          "title": "add FastH3 video generation guide",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -231742,7 +231747,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T02:23:02.239Z",
+      "verified_at": "2026-12-05T02:14:53.651Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231770,10 +231775,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-technical-construction-intelligence-beclab-olares-core-invariants.md",
       "title": "Technical Construction Intelligence: beclab/Olares Core Invariants",
       "repository": "beclab/Olares",
-      "source_version": "0d8a85ff",
-      "content_hash": "ecdb1e12f2a2a13198aebd35d17fcb2c87df646deb7a28ad9f1ea3450dd88424",
+      "source_version": "feb11225",
+      "content_hash": "64ea7d1d9a4aba75f08d7da64a93ed0cbe29a6f5abd2d53901357e8d457ec591",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T02:23:03.080Z"
+      "persisted_at": "2026-12-05T02:14:54.815Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares",
@@ -231782,10 +231787,10 @@
       "relative_path": "08_VERIFICATION/beclab-olares-verification-protocol-empirical-defect-shield-for-beclab-olares.md",
       "title": "Verification Protocol: Empirical Defect Shield for beclab/Olares",
       "repository": "beclab/Olares",
-      "source_version": "0d8a85ff",
-      "content_hash": "aef3fcb01a9a7682edbd3449f0ff4424816cc8c74544c236e1760125d95b9730",
+      "source_version": "feb11225",
+      "content_hash": "9e4d93dd83044c0dae92e93aa6ae7c8a19daa7ff0bb34dcf01b5c8b0ee0bc681",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T02:23:03.285Z"
+      "persisted_at": "2026-12-05T02:14:55.135Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openai-clip-vit-base-patch32-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openai-clip-vit-base-patch32-learnings-core-i",
@@ -231819,9 +231824,9 @@
       "title": "Technical Construction Intelligence: beclab-olares-learnings Core Invariants",
       "repository": "beclab-olares-learnings",
       "source_version": "HEAD",
-      "content_hash": "a8dbba92c9671c3ebb918fdf48b1dd24de7ab5fc9bb9f7b9f4a3247d073566f8",
+      "content_hash": "601fea9f7bbf93311eddf49457c09a626b5f9bb78416cca9957aebfb0856bf05",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T02:23:10.740Z"
+      "persisted_at": "2026-12-05T02:15:06.226Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-beclab-olares-learnings",
@@ -231831,9 +231836,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for beclab-olares-learnings",
       "repository": "beclab-olares-learnings",
       "source_version": "HEAD",
-      "content_hash": "db1f210114d1176167f9df26bdf85fd1be45b18a4c49b7171bc9c84f3f56b7e1",
+      "content_hash": "bdb61fc8fdfcdd3cfb5ee52baefe15f1e98f00707da82c6aa5e89e6ca85fae66",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T02:23:11.024Z"
+      "persisted_at": "2026-12-05T02:15:06.572Z"
     },
     "learn-huggingface-sentence-transformers-all-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
@@ -246373,11 +246378,16 @@
       "slug": "sharkdp-fd",
       "platform": "github",
       "source_url": "https://github.com/sharkdp/fd",
-      "source_version": "84821c4f",
-      "content_hash": "1c424ed30470a2f4d42b49af24f6db6465d092bc8f488d25205b447d00403eeb",
+      "source_version": "e6d20995",
+      "content_hash": "d8565036231c8c49b08b90441be19099a01b1d7747a6ba00b322776cdf610dc3",
       "dossier_path": "07_PROJECT_LEARNING/sharkdp-fd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sharkdp-fd-learnings.md",
       "promoted_rules": [
+        {
+          "number": 8012,
+          "title": "Empirical Invariant Guard in Cargo.lock",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
         {
           "number": 8545,
           "title": "Empirical Invariant Guard in CHANGELOG.md",
@@ -246404,7 +246414,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T18:14:06.842Z",
+      "verified_at": "2026-12-05T02:14:43.394Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246434,10 +246444,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-sharkdp-fd-search-distribution-intelligence-sharkdp-fd-core-invariants.md",
       "title": "Search & Distribution Intelligence: sharkdp/fd Core Invariants",
       "repository": "sharkdp/fd",
-      "source_version": "c7b1b2ea",
-      "content_hash": "c04e62278380249e2717f3db212ba3faf5aa2090c8a6cf5c2b85ff2a0f0756cd",
+      "source_version": "e6d20995",
+      "content_hash": "8e80b299a5fe302992821b81754a62586e7a310757be26b98f07460548fe223e",
       "domain_letter": "J",
-      "persisted_at": "2026-12-02T15:44:34.300Z"
+      "persisted_at": "2026-12-05T02:14:44.548Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-fd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-fd",
@@ -246446,10 +246456,10 @@
       "relative_path": "08_VERIFICATION/sharkdp-fd-verification-protocol-empirical-defect-shield-for-sharkdp-fd.md",
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp/fd",
       "repository": "sharkdp/fd",
-      "source_version": "84821c4f",
-      "content_hash": "6acc646e7026a527f3c83ff57da6119f8b163906cbcc0dd48c20d300c05f53fe",
+      "source_version": "e6d20995",
+      "content_hash": "502c98b45b25e26a2989c2c4e47d3a7c3ec3c77a0bfc74ddbb8ef6ec2bd01256",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T18:14:07.778Z"
+      "persisted_at": "2026-12-05T02:14:44.870Z"
     },
     "learn-github-mikepenz-aboutlibraries": {
       "learning_id": "learn-github-mikepenz-aboutlibraries",
@@ -246590,9 +246600,9 @@
       "title": "Search & Distribution Intelligence: sharkdp-fd-learnings Core Invariants",
       "repository": "sharkdp-fd-learnings",
       "source_version": "HEAD",
-      "content_hash": "43a5b7436d09bb2ebd64cfd12f8ee0af7483914780794db8cd1b766f2be560a5",
+      "content_hash": "d276169754eda11d0589b38b0317358279a421a3248dc0da0fb48b023d31bbe1",
       "domain_letter": "J",
-      "persisted_at": "2026-12-02T15:44:39.551Z"
+      "persisted_at": "2026-12-05T02:15:03.804Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-fd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-fd-learnings",
@@ -246602,9 +246612,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp-fd-learnings",
       "repository": "sharkdp-fd-learnings",
       "source_version": "HEAD",
-      "content_hash": "a9392121265c1eaca8fc02abf042c5ea502b47ab39e6737056fa80c79251eae5",
+      "content_hash": "36e64ddc51bf8a78f4f86c40e81461214875fa0b5b964976a17d11dc60bf478d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T18:14:23.473Z"
+      "persisted_at": "2026-12-05T02:15:04.162Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gg": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gg",
@@ -249317,8 +249327,8 @@
       "slug": "milvus-io-milvus",
       "platform": "github",
       "source_url": "https://github.com/milvus-io/milvus",
-      "source_version": "daa4c18b",
-      "content_hash": "d6bff3056477d96ec23abc79b0f4cfb1bade23adf2581aeabf8904cfe5aa5e22",
+      "source_version": "f0b07f1f",
+      "content_hash": "6fa143b77e3996cbf606acffc05cd2d96a63e67eee813843bed9c1be47f09950",
       "dossier_path": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "promoted_rules": [
@@ -249426,6 +249436,11 @@
           "number": 12139,
           "title": "Retry deleting snapshot cleanup after storage errors",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12343,
+          "title": "compute fragment compaction row budgets exactly",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249433,7 +249448,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T00:44:16.349Z",
+      "verified_at": "2026-12-05T02:14:58.046Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -364279,7 +364294,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/llamaindex/OCRia-1",
       "source_version": "hf-llamaindex-ocria-1",
-      "content_hash": "65c78f0f823067a6d590c3e0e69b1d0e23e988c475b8f622ef39d0a1d5e887d0",
+      "content_hash": "5c62d9b9b6fdceccb19132b1c051da9c2e416db1ab61284ed69c11c920296a40",
       "dossier_path": "07_PROJECT_LEARNING/hf-llamaindex-ocria-1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-llamaindex-ocria-1-learnings.md",
       "promoted_rules": [],
@@ -364288,7 +364303,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T15:37:57.213Z",
+      "verified_at": "2026-12-05T02:14:41.587Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -364305,9 +364320,9 @@
       "title": "Research & Knowledge Intelligence: llamaindex/OCRia-1 Core Invariants",
       "repository": "llamaindex/OCRia-1",
       "source_version": "hf-llamaindex-ocria-1",
-      "content_hash": "a0a9622c23e9813149ab1e91f7b827839c2f33c96a89ed75e702b36b7b0ecfd7",
+      "content_hash": "42f163b49bc7810bc13b80557f71e6f7f20239c77d3a0541427699082dcf4fca",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T15:37:57.765Z"
+      "persisted_at": "2026-12-05T02:14:42.428Z"
     },
     "candidate_directive-agent-guidelines-a-migration-note-is-for-a-breaking-change-or-a-deprecation": {
       "item_id": "candidate_directive-agent-guidelines-a-migration-note-is-for-a-breaking-change-or-a-deprecation",
@@ -364329,9 +364344,9 @@
       "title": "Research & Knowledge Intelligence: hf-llamaindex-ocria-1-learnings Core Invariants",
       "repository": "hf-llamaindex-ocria-1-learnings",
       "source_version": "HEAD",
-      "content_hash": "893b7b2c6a6d5dfa6f787874642dd48b24217a425e5800c4bfee3e44e977b52b",
+      "content_hash": "32a26899a061d94473c8c94c1f21ab2128002a08c1ef6f25ce7be7db6b27e8be",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T15:38:42.452Z"
+      "persisted_at": "2026-12-05T02:15:04.917Z"
     },
     "rule-10716": {
       "learning_id": "rule-10716",
@@ -425394,6 +425409,70 @@
       "content_hash": "51b653dd0ef29d2206aaf74f3501d0909ad4b3a6bc4df957263761f2b5b99029",
       "domain_letter": "A",
       "persisted_at": "2026-12-05T02:02:54.587Z"
+    },
+    "rule-12342": {
+      "learning_id": "rule-12342",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12342,
+      "title": "add FastH3 video generation guide",
+      "source_url": "https://github.com/beclab/Olares",
+      "source_version": "feb11225",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T02:14:53.651Z"
+    },
+    "candidate_directive-add-fasth3-video-generation-guide": {
+      "item_id": "candidate_directive-add-fasth3-video-generation-guide",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5722-add-fasth3-video-generation-guide.md",
+      "title": "add FastH3 video generation guide",
+      "repository": "beclab/Olares",
+      "source_version": "feb11225",
+      "content_hash": "24c21ec5037e80196f713cc73845f4b533869cfc868c43d31490beea36dde1ec",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-05T02:14:54.460Z"
+    },
+    "rule-12343": {
+      "learning_id": "rule-12343",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12343,
+      "title": "compute fragment compaction row budgets exactly",
+      "source_url": "https://github.com/milvus-io/milvus",
+      "source_version": "f0b07f1f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T02:14:58.046Z"
+    },
+    "candidate_directive-compute-fragment-compaction-row-budgets-exactly": {
+      "item_id": "candidate_directive-compute-fragment-compaction-row-budgets-exactly",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5AG6-compute-fragment-compaction-row-budgets-exactly.md",
+      "title": "compute fragment compaction row budgets exactly",
+      "repository": "milvus-io/milvus",
+      "source_version": "f0b07f1f",
+      "content_hash": "edb7ff9d510360af37e6b8a4f6184b7e2addb45135a9527f4ca92586a6539c86",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T02:14:58.862Z"
+    },
+    "candidate_directive-docs-add-fasth3-video-generation-guide": {
+      "item_id": "candidate_directive-docs-add-fasth3-video-generation-guide",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5FVQ-docs-add-fasth3-video-generation-guide.md",
+      "title": "docs: add FastH3 video generation guide",
+      "repository": "beclab-olares-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f9f692bd64510dfa38d60cf528e3240eb19095c200c4a3e690f2a5488aa4bc08",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-05T02:15:05.895Z"
     }
   },
   "ai-builder-brain": {
