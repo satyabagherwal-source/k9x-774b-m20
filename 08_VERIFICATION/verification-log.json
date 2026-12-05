@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-E3TK",
-    "timestamp": "2026-12-04T01:38:10.520Z",
-    "repository": "SulphurAI/Sulphur-3",
-    "learningId": "learn-huggingface-fusioncow-sulphur-3",
-    "contentHash": "3d39eb441889c1421ee0c288a45fcaf7c237c7bd68d9eeab8f7f44a9000fd801",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-EAUI",
-    "timestamp": "2026-12-04T01:38:19.626Z",
-    "repository": "karmada-io/karmada",
-    "learningId": "learn-github-karmada-io-karmada",
-    "contentHash": "045315f8305e547cdc61ff5369dc0e2ba81efba1f2b6fd8b5dd0afbeba83e600",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-ECAY",
     "timestamp": "2026-12-04T01:38:21.514Z",
     "repository": "aleo-labs-protocol/snarkOS",
@@ -7490,6 +7460,36 @@
     "repository": "kube-rs/kube",
     "learningId": "learn-github-kube-rs-kube",
     "contentHash": "3c7b0112e00d10c95d365af695526c9dfb817f33cc7b9be708f5f34819e093ad",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-815W",
+    "timestamp": "2026-12-05T18:08:53.732Z",
+    "repository": "black-forest-labs/FLUX.1-schnell",
+    "learningId": "learn-huggingface-black-forest-labs-flux-1-schnell",
+    "contentHash": "176ff7bf5941571afa589667d9c3cdc31fd0874ca91145d84106d127533c9090",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-88SD",
+    "timestamp": "2026-12-05T18:09:03.613Z",
+    "repository": "gardener/gardener",
+    "learningId": "learn-github-gardener-gardener",
+    "contentHash": "1ded986b0287a8ecd21166d6ab6e2c3e064e24044da5c9a0273a483564618f0b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

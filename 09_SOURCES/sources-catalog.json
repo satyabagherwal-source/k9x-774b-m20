@@ -855,8 +855,8 @@
     "sourceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
     "sourceVersion": "hf-black-forest-labs-flux.1-schnell",
     "license": "Open-Source",
-    "contentHash": "0a1e7577145bf59965ae39a268d38f9092ee0f2651f2a3165a1f1dfe3053f3e8",
-    "lastHarvestedAt": "2026-12-01T20:53:57.693Z",
+    "contentHash": "176ff7bf5941571afa589667d9c3cdc31fd0874ca91145d84106d127533c9090",
+    "lastHarvestedAt": "2026-12-05T18:08:53.737Z",
     "learningId": "learn-huggingface-black-forest-labs-flux-1-schnell"
   },
   "hf-minimaxai-minimax-h3": {
@@ -6893,10 +6893,10 @@
     "repository": "gardener/gardener",
     "platform": "github",
     "sourceUrl": "https://github.com/gardener/gardener",
-    "sourceVersion": "a378fbb2",
+    "sourceVersion": "41d66b9c",
     "license": "Apache-2.0",
-    "contentHash": "68e5829245ba318315cac3461a2e3b065a3d8ff29438c6339f93bf27730ee75f",
-    "lastHarvestedAt": "2026-12-04T21:09:09.549Z",
+    "contentHash": "1ded986b0287a8ecd21166d6ab6e2c3e064e24044da5c9a0273a483564618f0b",
+    "lastHarvestedAt": "2026-12-05T18:09:03.618Z",
     "learningId": "learn-github-gardener-gardener"
   },
   "nirdiamant-rag_techniques": {

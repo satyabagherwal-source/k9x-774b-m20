@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T17:58:57.224Z",
+  "last_updated": "2026-12-05T18:09:11.411Z",
   "total_records": 3443,
   "domains": {
     "A": {
@@ -12834,8 +12834,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "be5c8a587041cd082c4b944d2e45fc5ee74a7e0d50e014ecba07486b6abea47f",
-      "created_at": "2026-12-05T17:11:39.928Z"
+      "content_hash": "0322fd9b882e49079e605872568067d37b4f3406a9b8c272ba60eb183c9bb526",
+      "created_at": "2026-12-05T18:09:11.411Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -13032,8 +13032,8 @@
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "repository": "gardener/gardener",
-      "content_hash": "914450d4102e2c61f2a23c213877b8ea6feddffb0426e9cd1febc78fdac537f4",
-      "created_at": "2026-12-04T21:09:10.297Z"
+      "content_hash": "f91863e8fd85aec6ed46f37a1ffc9792743d038d9940c397adfd4b75c5cb7635",
+      "created_at": "2026-12-05T18:09:04.245Z"
     },
     "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants",
@@ -13127,8 +13127,8 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-learnings-deployment-operations-intelligence-gardener-gardener.md",
       "repository": "gardener-gardener-learnings",
-      "content_hash": "c4d370acfd8a90c082389608a59897b16a84e4e1ef0c0b049e70f47bbd02141d",
-      "created_at": "2026-12-04T21:09:24.849Z"
+      "content_hash": "5a25d02b52cbadf2f17d736127bad943b834f032918ab9a22e2364d6dafd6400",
+      "created_at": "2026-12-05T18:09:09.875Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari",
@@ -13344,8 +13344,8 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/FLUX.1-schnell Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-1-schnell-research-knowledge-intelligence-black-forest.md",
       "repository": "black-forest-labs/FLUX.1-schnell",
-      "content_hash": "13da3c2a3c9be8b45a117af9433789209e00605e989efe56f505802667002782",
-      "created_at": "2026-12-01T20:53:58.001Z"
+      "content_hash": "48b9f2a94c653ddc9721a8c73229e1f5cbc3fcf60c05ebd97ef5e64575ac2b25",
+      "created_at": "2026-12-05T18:08:54.068Z"
     },
     "domain_intelligence-architecture-intelligence-flux-iac-tofu-controller-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-flux-iac-tofu-controller-core-invariants",
@@ -13404,8 +13404,8 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux.1-schnell-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-1-schnell-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-black-forest-labs-flux.1-schnell-learnings",
-      "content_hash": "10229ad88b35e62edb160e83fb07c93961f89299991cf8902ad7d97f7341c7f1",
-      "created_at": "2026-12-01T20:54:18.556Z"
+      "content_hash": "2a2cb4def6ce2243cbca390aee3db37d179322e64ada9d4d6add6e4cb5af85fd",
+      "created_at": "2026-12-05T18:09:08.067Z"
     },
     "domain_intelligence-architecture-intelligence-flux-iac-tofu-controller-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-flux-iac-tofu-controller-learnings-core-invariants",

@@ -16487,3 +16487,5 @@ Every entry in this ledger must capture:
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `8676e492` | Multi-dimensional audit evidence | 2026-12-05T17:47:30.980Z |
 | `learn-huggingface-openai-whisper-large-v3` | `https://huggingface.co/openai/whisper-large-v3` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-05T17:58:41.713Z |
 | `learn-github-kube-rs-kube` | `https://github.com/kube-rs/kube` | `2edfb04c` | Multi-dimensional audit evidence | 2026-12-05T17:58:50.783Z |
+| `learn-huggingface-black-forest-labs-flux-1-schnell` | `https://huggingface.co/black-forest-labs/FLUX.1-schnell` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-05T18:08:53.737Z |
+| `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `41d66b9c` | Multi-dimensional audit evidence | 2026-12-05T18:09:03.618Z |

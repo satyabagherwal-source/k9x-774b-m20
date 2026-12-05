@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T17:58:56.919Z",
+  "last_updated": "2026-12-05T18:09:11.059Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54518,11 +54518,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-6FFG",
+      "id": "CD-8EJ6",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-6FFG-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-8EJ6-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-05",
@@ -110852,6 +110852,35 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-82EADE-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-8DD6",
+      "directive_title": "gardener-node-agent controller: etcd TLS certificate generation fails when IP lo",
+      "source_repo": "gardener-gardener-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8DD6-gardener-node-agent-controller-etcd-tls-certificate-generation-fails-when-ip-lo.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-REV-CD1FF7",
+      "directive_title": "gardener-node-agent controller: etcd TLS certificate generation fails when IP lo",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "gardener-gardener",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CD1FF7-gardener-node-agent-controller-etcd-tls-.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-REV-CF4E9F",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CF4E9F-bump-version-number.md",
       "staged_date": "2026-12-05"
     }
   ]

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T17:58:57.655Z",
+  "last_updated": "2026-12-05T18:09:11.943Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-05T15:48:04.087Z",
@@ -43,7 +43,7 @@
       "staged_for_review": 0
     },
     "zoontek-react-native-permissions-learnings.md": {
-      "processed_at": "2026-12-05T17:11:39.215Z",
+      "processed_at": "2026-12-05T18:09:10.506Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -358,7 +358,7 @@
       "staged_for_review": 1
     },
     "gardener-gardener-learnings.md": {
-      "processed_at": "2026-12-04T21:09:22.437Z",
+      "processed_at": "2026-12-05T18:09:08.456Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2283,7 +2283,7 @@
       "staged_for_review": 1
     },
     "hf-black-forest-labs-flux.1-schnell-learnings.md": {
-      "processed_at": "2026-12-01T20:54:18.204Z",
+      "processed_at": "2026-12-05T18:09:07.686Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4458,7 +4458,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8052,
+  "total_dossiers_evaluated": 8055,
   "total_canonical_promoted": 756,
-  "total_staged_for_review": 6018
+  "total_staged_for_review": 6020
 }

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T17:58:50.789Z",
-  "total_cycles_completed": 15572,
-  "total_learnings_persisted": 15572,
-  "total_rules_promoted": 13505,
+  "last_updated": "2026-12-05T18:09:03.625Z",
+  "total_cycles_completed": 15574,
+  "total_learnings_persisted": 15574,
+  "total_rules_promoted": 13506,
   "history": [
-    {
-      "timestamp": "2026-12-05T01:30:12.613Z",
-      "repository": "karmada-io/karmada",
-      "learningId": "learn-github-karmada-io-karmada",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T01:41:28.844Z",
-      "repository": "nvidia/Nemotron-Labs-Image-30B-A3B",
-      "learningId": "learn-huggingface-nvidia-nemotron-labs-image-30b-a3b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T01:41:38.465Z",
       "repository": "kgateway-dev/kgateway",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T17:58:50.789Z",
       "repository": "kube-rs/kube",
       "learningId": "learn-github-kube-rs-kube",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T18:08:53.745Z",
+      "repository": "black-forest-labs/FLUX.1-schnell",
+      "learningId": "learn-huggingface-black-forest-labs-flux-1-schnell",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T18:09:03.625Z",
+      "repository": "gardener/gardener",
+      "learningId": "learn-github-gardener-gardener",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

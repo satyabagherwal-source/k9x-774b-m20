@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
   "source_version": "hf-black-forest-labs-flux.1-schnell",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T20:53:58.000Z",
+  "timestamp": "2026-12-05T18:08:54.067Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-black-forest-labs-flux-1-schnell",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [black-forest-labs/FLUX.1-schnell](https://huggingface.co/black-forest-labs/FLUX.1-schnell) (Revision: `hf-black-f`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T20:53:58.000Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T18:08:54.067Z`  
 > **Learning ID**: `learn-huggingface-black-forest-labs-flux-1-schnell`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-schnell-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/black-forest-labs/FLUX.1-schnell](https://huggingface.co/black-forest-labs/FLUX.1-schnell))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T20:53:56.808Z  
+> **Harvest Timestamp**: 2026-12-05T18:08:52.629Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-to-image
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 294447 downloads | 7060 likes
+- **Stars / Engagement**: 299838 downloads | 6979 likes
 
 ---
 

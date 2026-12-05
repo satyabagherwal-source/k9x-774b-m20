@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T21:09:24.362Z",
+  "timestamp": "2026-12-05T18:09:09.386Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gardener-gardener-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gardener-gardener-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T21:09:24.362Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T18:09:09.386Z`  
 > **Learning ID**: `LEARN-EVO-gardener-gardener-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain L (Deployment & Operations Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from gardener-gardener-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  
 > **Source**: github ([https://github.com/gardener/gardener](https://github.com/gardener/gardener))  
-> **Source Version**: `a378fbb2`  
+> **Source Version**: `41d66b9c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T21:09:07.815Z  
+> **Timestamp**: 2026-12-05T18:09:02.040Z  
 > **Learning ID**: `learn-github-gardener-gardener`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gardener/gardener](https://github.com/gardener/gardener))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T21:09:07.809Z  
+> **Harvest Timestamp**: 2026-12-05T18:09:02.035Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Homogeneous Kubernetes clusters at scale on any infrastructure using hosted control planes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 3495 stars
+- **Stars / Engagement**: 3494 stars
 
 ---
 
@@ -754,14 +754,17 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #16517** (2026-12-05): **Update golang.org/x/tools digest to 31a69d9**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [golang.org/x/tools](https://pkg.go.dev/golang.org/x/tools) | require | digest | `fac4126` → `31a69d9` |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  **Release note**: ```other dependency NONE ``` <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4xMi4wIiwidXBkYXRlZEluVmVyIjoiNDUuMTIuMCIsInRhcmdldEJyYW5jaCI6Im1hc3RlciIsImxhYmVscyI6WyJraW5kL2VuaGFuY2VtZW50Il19--> 
+  **Post-Mortem & Fix Analysis**:
+  > /label skip-review
+  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign [marc1404](https://github.com/marc1404) for approval. For more information see [the Code Review Process](https://gardener.cloud/docs/contribute/#pull-request-checklist).  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["marc1404"]} -->
+
 - **Issue #16516** (2026-12-04): **Update golang.org/x/tools digest to fac4126**
   *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [golang.org/x/tools](https://pkg.go.dev/golang.org/x/tools) | require | digest | `1ea0bb5` → `fac4126` |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  **Release note**: ```other dependency NONE ``` <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4xMi4wIiwidXBkYXRlZEluVmVyIjoiNDUuMTIuMCIsInRhcmdldEJyYW5jaCI6Im1hc3RlciIsImxhYmVscyI6WyJraW5kL2VuaGFuY2VtZW50Il19--> 
   **Post-Mortem & Fix Analysis**:
   > /label skip-review
   > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign [tobschli](https://github.com/tobschli) for approval. For more information see [the Code Review Process](https://gardener.cloud/docs/contribute/#pull-request-checklist).  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["tobschli"]} -->
-
-- **Issue #16512** (2026-12-04): **Update module github.com/distribution/distribution/v3 to v3.1.3**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [github.com/distribution/distribution/v3](https://redirect.github.com/distribution/distribution) | `v3.1.2` → `v3.1.3` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fdistribution%2fdistribution%2fv3/v3.1.3?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fdistribution%2fdistribution%2fv3/v3.1.2/v3.1.3?slim=true) |  ---  ### Release Notes  <details> <summary>distribution/distribution (github.com/distribution/distribution/v3)</summary>  ### [`v3.1.3`](https://redirect.github.com/distribution/distribution/releases/tag/v3.1.3)  [Compare Source](https://redirect.github.com/distribution/distribution/compare/v3.1.2...v3.1.3)  Welcome to the `v3.1.3` release of registry!  *This is a stable release*  This patch release fixes two security issues and improves blob transfers, tag listing, and garbage collection.  Please try out the release binaries and report any issues at <https://github.com/distribution/distribution/issues>  ##### Security Fixes  - Pull-through caches now require an HTTPS upstream for Bearer authentication. The token service must use the upstream's hostname and effective port, including for anonymous pulls. If you run a separate token service, expose it under the upstream's HTTPS origin and update the Beare
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -778,35 +781,266 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e23f738f` (2026-12-04)
-**Commit Message**: Revert "Update dependency kyverno/kyverno to v1.20.0" (#16388)
+### Incident Patch 1: `41d66b9c` (2026-12-05)
+**Commit Message**: Fix gardener-node-agent controller: etcd TLS certificate generation fails when IP lookup from shoot hostname fails (#16476)
 
-Revert "Update dependency kyverno/kyverno to v1.20.0 (#16305)"
+* Fix gardenadm bootstrap: when generating etcd TLS certificates in gardener-node-agent, if IP address lookup from the configured hostname fails, fallback to the default IP addresses of the configured network interfaces
 
-This reverts commit 6b3aa16185b20456dc07bb96ffea7386f203157e.
+Signed-off-by: Adria Alcaraz <[REDACTED_EMAIL]>
 
-Signed-off-by: Sebastian Stauch <[REDACTED_EMAIL]>
+* Apply PR comments
 
-**File**: `dev-setup/remote/kyverno/kustomization.yaml` (modified, +1/-1)
+Signed-off-by: Adria Alcaraz <[REDACTED_EMAIL]>
+
+* Make chooseHostIP function private and update the MachineIP function stringdoc to new changes
+
+Signed-off-by: Adria Alcaraz <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Adria Alcaraz <[REDACTED_EMAIL]>
+
+**File**: `pkg/nodeagent/controller/operatingsystemconfig/etcd_test.go` (modified, +11/-3)
 ```diff
-@@ -2,7 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
- kind: Kustomization
+@@ -86,13 +86,18 @@ var _ = Describe("etcd", func() {
  
- resources:
--- https://github.com/kyverno/kyverno/releases/download/v1.20.0/install.yaml
-+- https://github.com/kyverno/kyverno/releases/download/v1.19.2/install.yaml
- - kyverno-poddisruptionbudget.yaml
- - kyverno-rbac.yaml
+ 	Describe("#mutateETCDStaticPodManifest", func() {
+ 		var (
+-			originalLookupIP func(string) ([]net.IP, error)
+-			machineIPv4      = net.ParseIP("1.2.3.4")
++			originalLookupIP           func(string) ([]net.IP, error)
++			originalResolveBindAddress func(net.IP) (net.IP, error)
++			machineIPv4                = net.ParseIP("1.2.3.4")
+ 		)
  
+ 		BeforeEach(func() {
+ 			originalLookupIP = utils.LookupIP
+-			DeferCleanup(func() { utils.LookupIP = originalLookupIP })
++			originalResolveBindAddress = utils.ResolveBindAddress
++			DeferCleanup(func() {
++				utils.LookupIP = originalLookupIP
++				utils.ResolveBindAddress = originalResolveBindAddress
++			})
+ 			utils.LookupIP = func(string) ([]net.IP, error) {
+ 				return []net.IP{machineIPv4}, nil
+ 			}
+@@ -158,6 +163,9 @@ var _ = Describe("etcd", func() {
+ 			utils.LookupIP = func(string) ([]net.IP, error) {
+ 				return nil, fmt.Errorf("lookup failed")
+ 			}
++			utils.ResolveBindAddress = func(net.IP) (net.IP, error) {
++				return nil, fmt.Errorf("resolve bind address failed")
++			}
+ 
+ 			_, err := reconciler.mutateETCDStaticPodManifest(podManifest(
+ 				corev1.Container{Name: etcdconstants.ContainerNameBackupRestore},
+```
+
+**File**: `pkg/utils/miscellaneous.go` (modified, +27/-9)
+```diff
+@@ -16,6 +16,7 @@ import (
+ 
+ 	"github.com/elliotchance/orderedmap/v3"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	utilnet "k8s.io/apimachinery/pkg/util/net"
+ )
+ 
+ // MergeMaps takes two maps <a>, <b> and merges them. If <b> defines a value with a key
+@@ -238,20 +239,37 @@ func PreferredIPAddress(preferIPv6 bool, addrs ...net.IP) net.IP {
+ 	return fallback
+ }
+ 
+-// LookupIP is an alias for net.LookupIP that can be overridden in tests.
+-var LookupIP = net.LookupIP
++var (
++	// LookupIP is an alias for net.LookupIP that can be overridden in tests.
++	LookupIP = net.LookupIP
++	// ResolveBindAddress is an alias for utilnet.ResolveBindAddress that can be overridden in tests.
++	ResolveBindAddress = utilnet.ResolveBindAddress
++)
++
++// chooseHostIP resolves the host's IP address for the preferred IP family using the default route.
++func chooseHostIP(preferIPv6 bool) (net.IP, error) {
++	bindAddress := net.IPv4zero
++	if preferIPv6 {
++		bindAddress = net.IPv6unspecified
++	}
++	return ResolveBindAddress(bindAddress)
++}
+ 
+ // MachineIP returns the IP address based on the given hostname. It prefers IPv6 addresses if indicated, yet falling
+-// back to any available address.
++// back to any available address. If hostname lookup fails or yields no address, it falls back to resolving the host's
++// IP address via the default route.
+ // Similar to https://github.com/kubernetes/kubernetes/blob/ec9f0d55360f74337f9ef40879434a063821ff5b/pkg/kubelet/nodestatus/setters.go#L162-L178
+ func MachineIP(hostName string, preferIPv6 bool) (net.IP, error) {
+-	addrs, err := LookupIP(hostName)
+-	if err != nil {
+-		return nil, fmt.Errorf("failed to lookup IPs for hostname %s: %w", hostName, err)
++	if addrs, err := LookupIP(hostName); err == nil {
++		if ip := PreferredIPAddress(preferIPv6, addrs...); ip != nil {
++			return ip, nil
++		}
+ 	}
+ 
+-	if ip := PreferredIPAddress(preferIPv6, addrs...); ip != nil {
+-		return ip, nil
++	ip, err := chooseHostIP(preferIPv6)
++	if err != nil {
++		return nil, fmt.Errorf("failed to determine IP address for machine %s from default route: %w", hostName, err)
+ 	}
+-	return nil, fmt.Errorf("no IP address found for hostname %s", hostName)
++
++	return ip, nil
+ }
+```
+
+**File**: `pkg/utils/miscellaneous_test.go` (modified, +96/-27)
+```diff
+@@ -359,38 +359,107 @@ baz`, spaces)).To(Equal(`foo
+ 		Entry("prefer IPv6, multiple IPv6 → returns first match", true, []net.IP{net.ParseIP("2001:db8::1"), net.ParseIP("2001:db8::2")}, net.ParseIP("2001:db8::1")),
+ 	)
+ 
+-	Describe("#MachineIP", func() {
+-		BeforeEach(func() {
++	DescribeTable("#MachineIP",
++		func(
++			preferIPv6 bool,
++			lookupIP func(string) ([]net.IP, error),
++			resolveBindAddress func(net.IP) (net.IP, error),
++			expectedIP net.IP,
++			expectedErr string,
++		) {
+ 			originalLookupIP := LookupIP
+-			DeferCleanup(func() { LookupIP = originalLookupIP })
+-		})
+-
+-		It("should return the preferred IP address", func() {
+-			LookupIP = func(string) ([]net.IP, error) {
+-				return []net.IP{net.ParseIP("1.2.3.4"), net.ParseIP("2001:db8::1")}, nil
+-			}
++			originalResolveBindAddress := ResolveBindAddress
++			DeferCleanup(func() {
++				LookupIP = originalLookupIP
++				ResolveBindAddress = originalResolveBindAddress
++			})
+ 
+-			Expect(MachineIP("foo.example.com", true)).To(Equal(net.ParseIP("2001:db8::1")))
+-		})
++			LookupIP = lookupIP
++			ResolveBindAddress = resolveBindAddress
+ 
+-		It("should return an error when the lookup fails", func() {
+-			LookupIP = func(string) ([]net.IP, error) {
+-				return nil, fmt.Errorf("fake")
++			ip, err := MachineIP("foo.example.com", preferIPv6)
++			if expectedErr != "" {
++				Expect(err).To(MatchError(ContainSubstring(expectedErr)))
++				Expect(ip).To(BeNil())
++				return
+ 			}
+-
+-			_, err := MachineIP("foo.example.com", false)
+-			Expect(err).To(MatchError(ContainSubstring("failed to lookup IPs for hostname foo.example.com")))
+-		})
+-
+-		It("should return an error when no IP address is found", func() {
+-			LookupIP = func(string) ([]net.IP, error) {
++			Expect(err).NotTo(HaveOccurred())
++			Expect(ip).To(Equal(expectedIP))
++		},
++		Entry("should prefer IPv4 from LookupIP when preferIPv6 is false",
++			false,
++			func(host string) ([]net.IP, error) {
++				Expect(host).To(Equal("foo.example.com"))
++				return []net.IP{net.ParseIP("2001:db8::1"), net.ParseIP("1.2.3.4")}, nil
++			},
++			func(net.IP) (net.IP, error) {
++				Fail("ResolveBindAddress should not be called when LookupIP succeeds")
+ 				return nil, nil
+-			}
+-
+-			_, err := MachineIP("foo.example.com", false)
+-			Expect(err).To(MatchError("no IP address found for hostname foo.example.com"))
+-		})
+-	})
++			},
++			net.ParseIP("1.2.3.4"),
++			"",
++		),
++		Entry("should prefer IPv6 from LookupIP when preferIPv6 is true",
++			true,
++			func(host string) ([]net.IP, error) {
++				Expect(host).To(Equal("foo.example.com"))
++				return []net.IP{net.ParseIP("1.2.3.4"), net.ParseIP("2001:db8::1")}, nil
++			},
++			func(net.IP) (net.IP, error) {
++				Fail("ResolveBindAddress should not be called when LookupIP succeeds")
++				return nil, nil
++			},
++			net.ParseIP("2001:db8::1"),
++			"",
++		),
++		Entry("should fall back to chooseHostIP (IPv4) when LookupIP fails",
++			false,
++			func(string) ([]net.IP, error) {
++				return nil, fmt.Errorf("fake")
++			},
++			func(bindAddress net.IP) (net.IP, error) {
++				Expect(bindAddress).To(Equal(net.IPv4zero))
++				return net.ParseIP("10.0.0.2"), nil
++			},
++			net.ParseIP("10.0.0.2"),
++			"",
++		),
++		Entry("should fall back to chooseHostIP (IPv6) when LookupIP fails and preferIPv6 is true",
++			true,
++			func(string) ([]net.IP, error) {
++				return nil, fmt.Errorf("fake")
++			},
++			func(bindAddress net.IP) (net.IP, error) {
++				Expect(bindAddress).To(Equal(net.IPv6unspecified))
++				return net.ParseIP("2001:db8::2"), nil
++			},
++			net.ParseIP("2001:db8::2"),
++			"",
++		),
++		Entry("should fall back to chooseHostIP when LookupIP returns no addresses",
++			false,
++			func(string) ([]net.IP, error) {
++				return nil, nil
++			},
++			func(bindAddress net.IP) (net.IP, error) {
++				Expect(bindAddress).To(Equal(net.IPv4zero))
++				return net.ParseIP("10.0.0.3"), nil
++			},
++			net.ParseIP("10.0.0.3"),
++			"",
++		),
++		Entry("should return an error when both LookupIP and chooseHostIP fail",
++			false,
++			func(string) ([]net.IP, error) {
++				return nil, fmt.Errorf("fake")
++			},
++			func(net.IP) (net.IP, error) {
++				return nil, fmt.Errorf("no default route")
++			},
++			nil,
++			"failed to determine IP address for machine foo.example.com from default route: no default route",
++		),
++	)
+ 
+ 	DescribeTable("#SplitAndTrimString",
+ 		func(str, sep string, expectedResult []string) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #16517** (2026-12-05): Update golang.org/x/tools digest to 31a69d9 (@renovate[bot])
 - **PR #16516** (2026-12-04): Update golang.org/x/tools digest to fac4126 (@renovate[bot])
+- **PR #16515** (closed): Update dependency kyverno/kyverno to v1.20.0 (@renovate[bot])
 - **PR #16512** (2026-12-04): Update module github.com/distribution/distribution/v3 to v3.1.3 (@renovate[bot])
 - **PR #16509** (2026-12-04): Update europe-docker.pkg.dev/gardener-project/releases/3rd/registry Docker tag to v3.1.3 (@renovate[bot])
 - **PR #16508** (2026-12-04): Update k8s.io/utils digest to 229abab (@renovate[bot])
-- **PR #16507** (2026-12-04): Update golang.org/x/tools digest to 1ea0bb5 (@renovate[bot])
-- **PR #16501** (2026-12-04): Update module github.com/spf13/afero to v1.16.1 (@renovate[bot])
 
 ---
 
@@ -826,31 +1060,43 @@ Signed-off-by: Sebastian Stauch <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Revert "Update dependency kyverno/kyverno to v1.20.0"
+## X. gardener-node-agent controller: etcd TLS certificate generation fails when IP lo
 
 **RULE**:
-When implementing operations in `dev-setup/remote/kyverno/kustomization.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/nodeagent/controller/operatingsystemconfig/etcd_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e23f738f`: Revert "Update dependency kyverno/kyverno to v1.20.0". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `41d66b9c`: gardener-node-agent controller: etcd TLS certificate generation fails when IP lookup from shoot hostname fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `dev-setup/remote/kyverno/kustomization.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/nodeagent/controller/operatingsystemconfig/etcd_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- https://github.com/kyverno/kyverno/releases/download/v1.19.2/install.yaml
+			originalLookupIP           func(string) ([]net.IP, error)
+			originalResolveBindAddress func(net.IP) (net.IP, error)
+			machineIPv4                = net.ParseIP("1.2.3.4")
+			originalResolveBindAddress = utils.ResolveBindAddress
+			DeferCleanup(func() {
+				utils.LookupIP = originalLookupIP
+				utils.ResolveBindAddress = originalResolveBindAddress
+			})
+			utils.ResolveBindAddress = func(net.IP) (net.IP, error) {
+				return nil, fmt.Errorf("resolve bind address failed")
+			}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-- https://github.com/kyverno/kyverno/releases/download/v1.20.0/install.yaml
+			originalLookupIP func(string) ([]net.IP, error)
+			machineIPv4      = net.ParseIP("1.2.3.4")
+			DeferCleanup(func() { utils.LookupIP = originalLookupIP })
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e23f738f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `41d66b9c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

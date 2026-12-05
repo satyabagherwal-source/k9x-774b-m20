@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T17:58:57.452Z",
+  "last_updated": "2026-12-05T18:09:11.697Z",
   "total_verified_learnings": 9230,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31066,
+  "total_items": 31068,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220888,9 +220888,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "be5c8a587041cd082c4b944d2e45fc5ee74a7e0d50e014ecba07486b6abea47f",
+      "content_hash": "0322fd9b882e49079e605872568067d37b4f3406a9b8c272ba60eb183c9bb526",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T17:11:39.928Z"
+      "persisted_at": "2026-12-05T18:09:11.411Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220900,9 +220900,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "90a83fa3beb566b708fe381cd642fb410315234fe62f24d92de88a5b05d3260d",
+      "content_hash": "fde874ff89efefa146fa652b1a96afa3209868c7cb4da9056f8a32d491abad6d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T17:11:40.185Z"
+      "persisted_at": "2026-12-05T18:09:11.697Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -221635,8 +221635,8 @@
       "slug": "gardener-gardener",
       "platform": "github",
       "source_url": "https://github.com/gardener/gardener",
-      "source_version": "a378fbb2",
-      "content_hash": "68e5829245ba318315cac3461a2e3b065a3d8ff29438c6339f93bf27730ee75f",
+      "source_version": "41d66b9c",
+      "content_hash": "1ded986b0287a8ecd21166d6ab6e2c3e064e24044da5c9a0273a483564618f0b",
       "dossier_path": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "promoted_rules": [
@@ -221744,6 +221744,11 @@
           "number": 12295,
           "title": "Revert \"Update dependency kyverno/kyverno to v1.20.0\"",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12468,
+          "title": "gardener-node-agent controller: etcd TLS certificate generation fails when IP lo",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221751,7 +221756,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T21:09:09.167Z",
+      "verified_at": "2026-12-05T18:09:03.214Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221793,10 +221798,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "repository": "gardener/gardener",
-      "source_version": "a378fbb2",
-      "content_hash": "914450d4102e2c61f2a23c213877b8ea6feddffb0426e9cd1febc78fdac537f4",
+      "source_version": "41d66b9c",
+      "content_hash": "f91863e8fd85aec6ed46f37a1ffc9792743d038d9940c397adfd4b75c5cb7635",
       "domain_letter": "L",
-      "persisted_at": "2026-12-04T21:09:10.297Z"
+      "persisted_at": "2026-12-05T18:09:04.245Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener",
@@ -221805,10 +221810,10 @@
       "relative_path": "08_VERIFICATION/gardener-gardener-verification-protocol-empirical-defect-shield-for-gardener-gar.md",
       "title": "Verification Protocol: Empirical Defect Shield for gardener/gardener",
       "repository": "gardener/gardener",
-      "source_version": "a378fbb2",
-      "content_hash": "cf5ebcbcb4c002ca089bedc852117f65702a012002def19a44f0e709d988c87b",
+      "source_version": "41d66b9c",
+      "content_hash": "b5af489b1000bdc44bf9e09ffd25706915ea0fb4a70786275f1ffb05d8f06c42",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T21:09:10.604Z"
+      "persisted_at": "2026-12-05T18:09:04.604Z"
     },
     "rule-8406": {
       "learning_id": "rule-8406",
@@ -221982,9 +221987,9 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "repository": "gardener-gardener-learnings",
       "source_version": "HEAD",
-      "content_hash": "c4d370acfd8a90c082389608a59897b16a84e4e1ef0c0b049e70f47bbd02141d",
+      "content_hash": "5a25d02b52cbadf2f17d736127bad943b834f032918ab9a22e2364d6dafd6400",
       "domain_letter": "L",
-      "persisted_at": "2026-12-04T21:09:24.849Z"
+      "persisted_at": "2026-12-05T18:09:09.875Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener-learnings",
@@ -221994,9 +221999,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gardener-gardener-learnings",
       "repository": "gardener-gardener-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4ac82de38f5b489e1df9df4a76ff01721b52286edefc0d9899d8e4c3c9aae1a",
+      "content_hash": "3fc9790583136d7a0b63e1106e51ea03c9d7518714cced42cf5ec2f82a8e1185",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T21:09:25.179Z"
+      "persisted_at": "2026-12-05T18:09:10.184Z"
     },
     "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf": {
       "learning_id": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf",
@@ -223292,7 +223297,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
       "source_version": "hf-black-forest-labs-flux.1-schnell",
-      "content_hash": "0a1e7577145bf59965ae39a268d38f9092ee0f2651f2a3165a1f1dfe3053f3e8",
+      "content_hash": "176ff7bf5941571afa589667d9c3cdc31fd0874ca91145d84106d127533c9090",
       "dossier_path": "07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-schnell-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-schnell-learnings.md",
       "promoted_rules": [
@@ -223317,7 +223322,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T20:53:57.309Z",
+      "verified_at": "2026-12-05T18:08:53.242Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223334,9 +223339,9 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/FLUX.1-schnell Core Invariants",
       "repository": "black-forest-labs/FLUX.1-schnell",
       "source_version": "hf-black-forest-labs-flux.1-schnell",
-      "content_hash": "13da3c2a3c9be8b45a117af9433789209e00605e989efe56f505802667002782",
+      "content_hash": "48b9f2a94c653ddc9721a8c73229e1f5cbc3fcf60c05ebd97ef5e64575ac2b25",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T20:53:58.001Z"
+      "persisted_at": "2026-12-05T18:08:54.068Z"
     },
     "learn-github-flux-iac-tofu-controller": {
       "learning_id": "learn-github-flux-iac-tofu-controller",
@@ -223454,9 +223459,9 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux.1-schnell-learnings Core Invariants",
       "repository": "hf-black-forest-labs-flux.1-schnell-learnings",
       "source_version": "HEAD",
-      "content_hash": "10229ad88b35e62edb160e83fb07c93961f89299991cf8902ad7d97f7341c7f1",
+      "content_hash": "2a2cb4def6ce2243cbca390aee3db37d179322e64ada9d4d6add6e4cb5af85fd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T20:54:18.556Z"
+      "persisted_at": "2026-12-05T18:09:08.067Z"
     },
     "candidate_directive-runner-set-controller-instance-id-in-environment": {
       "item_id": "candidate_directive-runner-set-controller-instance-id-in-environment",
@@ -357778,13 +357783,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-6FFG-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-8EJ6-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "d9939acf45259b5ee940c4f2cb018c1fd3cedaaf91bcea77e5617929f72d1dba",
+      "content_hash": "f80fd979f2dfe087c8ff4d9eadfb57b0094bbccc163cc67cb0b7de4f79bc8faf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T17:11:39.676Z"
+      "persisted_at": "2026-12-05T18:09:11.059Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -431064,6 +431069,32 @@
       "content_hash": "bed8fcc1a18b9c50cc98917448c72619ba56bd4f700cd586d243952751810b70",
       "domain_letter": "H",
       "persisted_at": "2026-12-05T17:58:55.774Z"
+    },
+    "rule-12468": {
+      "learning_id": "rule-12468",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12468,
+      "title": "gardener-node-agent controller: etcd TLS certificate generation fails when IP lo",
+      "source_url": "https://github.com/gardener/gardener",
+      "source_version": "41d66b9c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T18:09:03.214Z"
+    },
+    "candidate_directive-gardener-node-agent-controller-etcd-tls-certificate-generation-fails-when-ip-lo": {
+      "item_id": "candidate_directive-gardener-node-agent-controller-etcd-tls-certificate-generation-fails-when-ip-lo",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8DD6-gardener-node-agent-controller-etcd-tls-certificate-generation-fails-when-ip-lo.md",
+      "title": "gardener-node-agent controller: etcd TLS certificate generation fails when IP lo",
+      "repository": "gardener-gardener-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6ab0db9c1b9ec126fc5b46c978740a5c9521b402fe302fa36753f3d2de5e88e3",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-05T18:09:09.547Z"
     }
   },
   "ai-builder-brain": {
