@@ -365,8 +365,8 @@
     "sourceUrl": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo",
     "sourceVersion": "hf-viggle-qwen-image-2.1-viggle-turbo",
     "license": "Open-Source",
-    "contentHash": "f69e229cf29b0d8433febaeb5a42d97640945fc90b75478a6e916fb9915cdf6d",
-    "lastHarvestedAt": "2026-12-01T13:50:42.141Z",
+    "contentHash": "14c9c72dc365e9b96bd26432230d74cbc3617a90a3b02cbb774f8658b38f21e6",
+    "lastHarvestedAt": "2026-12-05T08:45:58.652Z",
     "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo"
   },
   "hf-qwen-qwen-image-2.1-turbo": {
@@ -4903,10 +4903,10 @@
     "repository": "encoredev/encore",
     "platform": "github",
     "sourceUrl": "https://github.com/encoredev/encore",
-    "sourceVersion": "5a6f299e",
+    "sourceVersion": "ed9ea017",
     "license": "MPL-2.0",
-    "contentHash": "36648098cf272797dc52647344f3aa7940a62cd03205e805cb9e46b0fb42eb27",
-    "lastHarvestedAt": "2026-12-02T18:08:10.977Z",
+    "contentHash": "812f9d0633c91eeadcd16a20d85aa68e0aecbd8e4b7388e17d88a4f2cafc06af",
+    "lastHarvestedAt": "2026-12-05T08:45:26.767Z",
     "learningId": "learn-github-encoredev-encore"
   },
   "rqlite-rqlite": {
@@ -8573,10 +8573,10 @@
     "repository": "rickclephas/KMP-NativeCoroutines",
     "platform": "github",
     "sourceUrl": "https://github.com/rickclephas/KMP-NativeCoroutines",
-    "sourceVersion": "5fdeeff5",
+    "sourceVersion": "fb166e0b",
     "license": "MIT",
-    "contentHash": "d3f37df4319689395e332587b56b37907a47bb95646fb87aacf5c1720eb82e19",
-    "lastHarvestedAt": "2026-11-16T01:45:16.730Z",
+    "contentHash": "9773f432b653f7bd35bd310d7e17ebc75cccc035ea9ff5008d8c8dad312afa99",
+    "lastHarvestedAt": "2026-12-05T08:45:55.637Z",
     "learningId": "learn-github-rickclephas-kmp-nativecoroutines"
   },
   "lifesciforge-seo-auditor": {

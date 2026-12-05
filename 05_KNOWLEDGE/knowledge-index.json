@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T08:31:59.642Z",
+  "last_updated": "2026-12-05T08:46:04.856Z",
   "total_verified_learnings": 9226,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30822,
+  "total_items": 30831,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111970,9 +111970,9 @@
       "title": "Research & Knowledge Intelligence: Viggle/Qwen-Image-2.1-viggle-turbo Core Invariants",
       "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
       "source_version": "hf-viggle-qwen-image-2.1-viggle-turbo",
-      "content_hash": "510e3682b9d125eb2a66154fc2a7f01e5bae1c33774fbb911939fd811072a5f8",
+      "content_hash": "1a877d343d70e50496c6cce624b40aac6bba6c7feedb0e249d593b2787c3d839",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T13:50:42.415Z"
+      "persisted_at": "2026-12-05T08:45:58.914Z"
     },
     "candidate_directive-ciliumenvoyconfig-clone-resources-retained-by-the-script-fixture": {
       "item_id": "candidate_directive-ciliumenvoyconfig-clone-resources-retained-by-the-script-fixture",
@@ -112018,9 +112018,9 @@
       "title": "Research & Knowledge Intelligence: hf-viggle-qwen-image-2.1-viggle-turbo-learnings Core Invariants",
       "repository": "hf-viggle-qwen-image-2.1-viggle-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "8462ddd4794a5ac32922c5b0313ceeeb486f0b53eb66076979ab99a512abd64b",
+      "content_hash": "0e969fff0682e476196f6f28a9647b8f38fb6cac979d5970c2c0cf8408a9772a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T13:50:54.291Z"
+      "persisted_at": "2026-12-05T08:46:02.128Z"
     },
     "domain_intelligence-product-intelligence-cilium-cilium-learnings-core-invariants": {
       "item_id": "domain_intelligence-product-intelligence-cilium-cilium-learnings-core-invariants",
@@ -112365,10 +112365,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "repository": "encoredev/encore",
-      "source_version": "5a6f299e",
-      "content_hash": "a438b49348435265881c8c92c5dde60b97b70c4d13a47115f3200cb8027f6774",
+      "source_version": "ed9ea017",
+      "content_hash": "8723681698f9b80312d8e5059db0ff23ad98db2040ba1063e3b24a27feb16ae0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T18:08:11.451Z"
+      "persisted_at": "2026-12-05T08:45:27.776Z"
     },
     "agent_contract-agent-contract-encoredev-encore-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-encoredev-encore-autonomous-specialist-persona",
@@ -112377,10 +112377,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/encoredev-encore-agent-contract-encoredev-encore-autonomous-specialist-persona.md",
       "title": "Agent Contract: encoredev/encore Autonomous Specialist Persona",
       "repository": "encoredev/encore",
-      "source_version": "4bd01c70",
-      "content_hash": "9cf9a07fc458256f8a435fb73a4917118db6561a12ca45538215ac29f91b6d3c",
-      "domain_letter": "J",
-      "persisted_at": "2026-11-25T01:18:29.676Z"
+      "source_version": "ed9ea017",
+      "content_hash": "42cdf6317d80bd3202223d076d13312b3d3c068e554e14d2b753336c2af5742b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T08:45:27.991Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-encoredev-encore": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-encoredev-encore",
@@ -112389,10 +112389,10 @@
       "relative_path": "08_VERIFICATION/encoredev-encore-verification-protocol-empirical-defect-shield-for-encoredev-enc.md",
       "title": "Verification Protocol: Empirical Defect Shield for encoredev/encore",
       "repository": "encoredev/encore",
-      "source_version": "5a6f299e",
-      "content_hash": "192b238eea9e3813cb1df9b23b121d5bdb95037b7889e1f47c406f8b4e5210a1",
+      "source_version": "ed9ea017",
+      "content_hash": "ce9075279857edba232f61ae986b5039a86b04f45f894dc83b9cb5bffa8fb891",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T18:08:11.649Z"
+      "persisted_at": "2026-12-05T08:45:28.208Z"
     },
     "candidate_directive-ipn-ipnlocal-don-t-write-a-netmap-cache-without-cachenetworkmaps-22335": {
       "item_id": "candidate_directive-ipn-ipnlocal-don-t-write-a-netmap-cache-without-cachenetworkmaps-22335",
@@ -112510,9 +112510,9 @@
       "title": "Technical Construction Intelligence: encoredev-encore-learnings Core Invariants",
       "repository": "encoredev-encore-learnings",
       "source_version": "HEAD",
-      "content_hash": "9ec4e988626a94dff292e0d86e7996200a9bbc3f72d835d8b074c43f16e7dd43",
+      "content_hash": "fc08f5dc1d90aef2c883a6890aef1878edab8a0db0879c30fbe5535c88c56f3f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T18:08:16.309Z"
+      "persisted_at": "2026-12-05T08:46:04.455Z"
     },
     "agent_contract-agent-contract-encoredev-encore-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-encoredev-encore-learnings-autonomous-specialist-persona",
@@ -112522,9 +112522,9 @@
       "title": "Agent Contract: encoredev-encore-learnings Autonomous Specialist Persona",
       "repository": "encoredev-encore-learnings",
       "source_version": "HEAD",
-      "content_hash": "8fa3076b655e3b3045eb1a44b4a82fc9b6534c2aff03c106ea3488ffd930eb9e",
-      "domain_letter": "J",
-      "persisted_at": "2026-11-25T01:18:33.905Z"
+      "content_hash": "3cff36d5a6633b6af1898217f9240a87b6cc6edb2c4fbb0fb8cbc770782e6edf",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T08:46:04.675Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-encoredev-encore-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-encoredev-encore-learnings",
@@ -112534,9 +112534,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for encoredev-encore-learnings",
       "repository": "encoredev-encore-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b9ae348dc46099c5419827c829b2efed69e88ed0f9a27cc76fc592e9c291cc6",
+      "content_hash": "ba55ff29c4c488e3b95dd9a439b14a8168002980b6f9513cda3a2fb52168094a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T18:08:16.540Z"
+      "persisted_at": "2026-12-05T08:46:04.856Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants",
@@ -262939,14 +262939,19 @@
       "slug": "rickclephas-kmp-nativecoroutines",
       "platform": "github",
       "source_url": "https://github.com/rickclephas/KMP-NativeCoroutines",
-      "source_version": "5fdeeff5",
-      "content_hash": "d3f37df4319689395e332587b56b37907a47bb95646fb87aacf5c1720eb82e19",
+      "source_version": "fb166e0b",
+      "content_hash": "9773f432b653f7bd35bd310d7e17ebc75cccc035ea9ff5008d8c8dad312afa99",
       "dossier_path": "07_PROJECT_LEARNING/rickclephas-kmp-nativecoroutines-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rickclephas-kmp-nativecoroutines-learnings.md",
       "promoted_rules": [
         {
           "number": 8684,
           "title": "Bump version to 1.0.7",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12394,
+          "title": "Add workaround for KT-91845 until `FirCliNativeFacade` is available",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -262955,7 +262960,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-16T01:45:16.588Z",
+      "verified_at": "2026-12-05T08:45:55.369Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263010,9 +263015,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rickclephas-kmp-nativecoroutines-learnings",
       "repository": "rickclephas-kmp-nativecoroutines-learnings",
       "source_version": "HEAD",
-      "content_hash": "dae819ef9d8e8ce37092d95c6abf7bc83a1d7b73d1b2d0169fefd8434434593f",
+      "content_hash": "8fc4984cfdd58d8d27c5a31c18ce85fe44d95cf580aac23182067998a8570069",
       "domain_letter": "K",
-      "persisted_at": "2026-11-16T01:45:26.514Z"
+      "persisted_at": "2026-12-05T08:46:03.255Z"
     },
     "rule-8685": {
       "learning_id": "rule-8685",
@@ -294267,7 +294272,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo",
       "source_version": "hf-viggle-qwen-image-2.1-viggle-turbo",
-      "content_hash": "f69e229cf29b0d8433febaeb5a42d97640945fc90b75478a6e916fb9915cdf6d",
+      "content_hash": "14c9c72dc365e9b96bd26432230d74cbc3617a90a3b02cbb774f8658b38f21e6",
       "dossier_path": "07_PROJECT_LEARNING/hf-viggle-qwen-image-2.1-viggle-turbo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-viggle-qwen-image-2.1-viggle-turbo-learnings.md",
       "promoted_rules": [],
@@ -294276,7 +294281,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T13:50:41.912Z",
+      "verified_at": "2026-12-05T08:45:58.346Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -344515,11 +344520,16 @@
       "slug": "encoredev-encore",
       "platform": "github",
       "source_url": "https://github.com/encoredev/encore",
-      "source_version": "5a6f299e",
-      "content_hash": "36648098cf272797dc52647344f3aa7940a62cd03205e805cb9e46b0fb42eb27",
+      "source_version": "ed9ea017",
+      "content_hash": "812f9d0633c91eeadcd16a20d85aa68e0aecbd8e4b7388e17d88a4f2cafc06af",
       "dossier_path": "07_PROJECT_LEARNING/encoredev-encore-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/encoredev-encore-learnings.md",
       "promoted_rules": [
+        {
+          "number": null,
+          "title": "In-Place JSON/JWCC AST Mutation Invariant",
+          "status": "WITHHELD_REJECT"
+        },
         {
           "number": 10221,
           "title": "runtimes/core: support CHAR(n) columns in sqldb",
@@ -344534,6 +344544,16 @@
           "number": 11818,
           "title": "v2/compiler/build: keep go test's cached results across commits",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12392,
+          "title": "Multi-Valued HTTP Response Header Preservation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12393,
+          "title": "WHATWG Forbidden Response Header Guard in Code Generators",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -344541,7 +344561,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T18:08:10.715Z",
+      "verified_at": "2026-12-05T08:45:26.483Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -427519,6 +427539,120 @@
       "content_hash": "b91e21c54f8a8b8fb1d9b922917dd84cd542f0617d96db1938ee2c4f798ae771",
       "domain_letter": "H",
       "persisted_at": "2026-12-05T08:31:59.380Z"
+    },
+    "rule-12392": {
+      "learning_id": "rule-12392",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12392,
+      "title": "Multi-Valued HTTP Response Header Preservation Invariant",
+      "source_url": "https://github.com/encoredev/encore",
+      "source_version": "ed9ea017",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T08:45:26.483Z"
+    },
+    "rule-12393": {
+      "learning_id": "rule-12393",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12393,
+      "title": "WHATWG Forbidden Response Header Guard in Code Generators",
+      "source_url": "https://github.com/encoredev/encore",
+      "source_version": "ed9ea017",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T08:45:26.483Z"
+    },
+    "candidate_directive-in-place-json-jwcc-ast-mutation-invariant": {
+      "item_id": "candidate_directive-in-place-json-jwcc-ast-mutation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-483J-in-place-json-jwcc-ast-mutation-invariant.md",
+      "title": "In-Place JSON/JWCC AST Mutation Invariant",
+      "repository": "encoredev-encore-learnings",
+      "source_version": "HEAD",
+      "content_hash": "09ffea2cef2714a3318ff8a6fe3895cd364172b24579bc57f1b2247ec19b4ac3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T08:46:03.776Z"
+    },
+    "candidate_directive-multi-valued-http-response-header-preservation-invariant": {
+      "item_id": "candidate_directive-multi-valued-http-response-header-preservation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-483J-multi-valued-http-response-header-preservation-invariant.md",
+      "title": "Multi-Valued HTTP Response Header Preservation Invariant",
+      "repository": "encoredev-encore-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9ad6b094b0efbfd0bc128d621a43cefc8bf053ee67d31a273062d6b3ce264494",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T08:46:04.018Z"
+    },
+    "candidate_directive-whatwg-forbidden-response-header-guard-in-code-generators": {
+      "item_id": "candidate_directive-whatwg-forbidden-response-header-guard-in-code-generators",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-483K-whatwg-forbidden-response-header-guard-in-code-generators.md",
+      "title": "WHATWG Forbidden Response Header Guard in Code Generators",
+      "repository": "encoredev-encore-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8beeeb13afffca7cccd763c75d8e6e191d728152b7964181b86d061bed2e745d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T08:46:04.239Z"
+    },
+    "rule-12394": {
+      "learning_id": "rule-12394",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12394,
+      "title": "Add workaround for KT-91845 until `FirCliNativeFacade` is available",
+      "source_url": "https://github.com/rickclephas/KMP-NativeCoroutines",
+      "source_version": "fb166e0b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T08:45:55.369Z"
+    },
+    "candidate_directive-add-workaround-for-kt-91845-until-firclinativefacade-is-available": {
+      "item_id": "candidate_directive-add-workaround-for-kt-91845-until-firclinativefacade-is-available",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-47CE-add-workaround-for-kt-91845-until-firclinativefacade-is-available.md",
+      "title": "Add workaround for KT-91845 until `FirCliNativeFacade` is available",
+      "repository": "rickclephas-kmp-nativecoroutines-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cfee6e89f6746ccfc12a2c8147baf845169401f9efd3245555f897f59cf7d8a3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T08:46:02.798Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-rickclephas-kmp-nativecoroutines-core-invari": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-rickclephas-kmp-nativecoroutines-core-invari",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rickclephas-kmp-nativecoroutines-technical-construction-intelligence-rickclephas.md",
+      "title": "Technical Construction Intelligence: rickclephas/KMP-NativeCoroutines Core Invariants",
+      "repository": "rickclephas/KMP-NativeCoroutines",
+      "source_version": "fb166e0b",
+      "content_hash": "c1b188ab16df1cff374d36f67a9aeef3e153646b3162a228c0fa60af762facf8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T08:45:56.145Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-rickclephas-kmp-nativecoroutines-learnings-c": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-rickclephas-kmp-nativecoroutines-learnings-c",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rickclephas-kmp-nativecoroutines-learnings-technical-construction-intelligence-r.md",
+      "title": "Technical Construction Intelligence: rickclephas-kmp-nativecoroutines-learnings Core Invariants",
+      "repository": "rickclephas-kmp-nativecoroutines-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0366a667e1ffe8a205411525061db9f3911c08196b51665e67efff67f6cbc131",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T08:46:03.041Z"
     }
   },
   "ai-builder-brain": {

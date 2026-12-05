@@ -16365,3 +16365,6 @@ Every entry in this ledger must capture:
 | `learn-github-xerj-org-xerj` | `https://github.com/xerj-org/xerj` | `6dc137b1` | Multi-dimensional audit evidence | 2026-12-05T08:30:41.688Z |
 | `learn-dom-h-1835cfd0` | `project://nasiko-labs-nasiko` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nasiko-labs-nasiko-learnings.md` | 2026-12-05T08:31:16.718Z |
 | `learn-dom-k-63073936` | `project://hf-prism-ml-ternary-bonsai-2-27b-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings.md` | 2026-12-05T08:31:56.333Z |
+| `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `ed9ea017` | Multi-dimensional audit evidence | 2026-12-05T08:45:26.767Z |
+| `learn-github-rickclephas-kmp-nativecoroutines` | `https://github.com/rickclephas/KMP-NativeCoroutines` | `fb166e0b` | Multi-dimensional audit evidence | 2026-12-05T08:45:55.637Z |
+| `learn-huggingface-viggle-qwen-image-2-1-viggle-turbo` | `https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo` | `hf-viggle-` | Multi-dimensional audit evidence | 2026-12-05T08:45:58.652Z |

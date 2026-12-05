@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T08:30:41.698Z",
+  "last_updated": "2026-12-05T08:45:58.660Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -440,14 +440,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
-      "content_hash": "f69e229cf29b0d8433febaeb5a42d97640945fc90b75478a6e916fb9915cdf6d",
-      "verified_at": "2026-12-01T13:50:42.150Z",
+      "content_hash": "14c9c72dc365e9b96bd26432230d74cbc3617a90a3b02cbb774f8658b38f21e6",
+      "verified_at": "2026-12-05T08:45:58.660Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T13:50:42.150Z"
+      "last_updated": "2026-12-05T08:45:58.660Z"
     },
     "XingChen-AGI/Xing4.0-29B-A4B": {
       "repository": "XingChen-AGI/Xing4.0-29B-A4B",
@@ -7476,14 +7476,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-encoredev-encore",
-      "content_hash": "36648098cf272797dc52647344f3aa7940a62cd03205e805cb9e46b0fb42eb27",
-      "verified_at": "2026-12-02T18:08:10.985Z",
+      "content_hash": "812f9d0633c91eeadcd16a20d85aa68e0aecbd8e4b7388e17d88a4f2cafc06af",
+      "verified_at": "2026-12-05T08:45:26.832Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T18:08:10.985Z"
+      "last_updated": "2026-12-05T08:45:26.832Z"
     },
     "rqlite/rqlite": {
       "repository": "rqlite/rqlite",
@@ -12906,14 +12906,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rickclephas-kmp-nativecoroutines",
-      "content_hash": "d3f37df4319689395e332587b56b37907a47bb95646fb87aacf5c1720eb82e19",
-      "verified_at": "2026-11-16T01:45:16.737Z",
+      "content_hash": "9773f432b653f7bd35bd310d7e17ebc75cccc035ea9ff5008d8c8dad312afa99",
+      "verified_at": "2026-12-05T08:45:55.645Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-16T01:45:16.737Z"
+      "last_updated": "2026-12-05T08:45:55.645Z"
     },
     "LifeSciForge/seo-auditor": {
       "repository": "LifeSciForge/seo-auditor",

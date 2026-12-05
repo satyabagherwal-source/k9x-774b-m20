@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T08:30:41.694Z",
-  "total_cycles_completed": 15465,
-  "total_learnings_persisted": 15465,
-  "total_rules_promoted": 13422,
+  "last_updated": "2026-12-05T08:45:58.657Z",
+  "total_cycles_completed": 15468,
+  "total_learnings_persisted": 15468,
+  "total_rules_promoted": 13426,
   "history": [
-    {
-      "timestamp": "2026-12-04T19:08:18.229Z",
-      "repository": "astral-sh/ruff",
-      "learningId": "learn-github-astral-sh-ruff",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T19:08:23.498Z",
-      "repository": "msasikanth/twine",
-      "learningId": "learn-github-msasikanth-twine",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T19:08:25.476Z",
-      "repository": "stakater/Reloader",
-      "learningId": "learn-github-stakater-reloader",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T19:08:28.946Z",
       "repository": "zama-ai/tfhe-rs",
@@ -1403,6 +1382,27 @@
       "repository": "xerj-org/xerj",
       "learningId": "learn-github-xerj-org-xerj",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T08:45:26.829Z",
+      "repository": "encoredev/encore",
+      "learningId": "learn-github-encoredev-encore",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T08:45:55.643Z",
+      "repository": "rickclephas/KMP-NativeCoroutines",
+      "learningId": "learn-github-rickclephas-kmp-nativecoroutines",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T08:45:58.657Z",
+      "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
+      "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

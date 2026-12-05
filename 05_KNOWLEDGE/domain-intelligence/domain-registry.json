@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T08:31:59.090Z",
-  "total_records": 3393,
+  "last_updated": "2026-12-05T08:46:04.455Z",
+  "total_records": 3395,
   "domains": {
     "A": {
       "total": 34,
@@ -2042,7 +2042,7 @@
       ]
     },
     "H": {
-      "total": 829,
+      "total": 831,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2872,7 +2872,9 @@
         "domain_intelligence-technical-construction-intelligence-nasiko-labs-nasiko-core-invariants",
         "DOM-H-1835CFD0",
         "domain_intelligence-technical-construction-intelligence-nasiko-labs-nasiko-learnings-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-hf-prism-ml-ternary-bonsai-2-27b-gguf-learni"
+        "domain_intelligence-technical-construction-intelligence-hf-prism-ml-ternary-bonsai-2-27b-gguf-learni",
+        "domain_intelligence-technical-construction-intelligence-rickclephas-kmp-nativecoroutines-core-invari",
+        "domain_intelligence-technical-construction-intelligence-rickclephas-kmp-nativecoroutines-learnings-c"
       ]
     },
     "I": {
@@ -9127,8 +9129,8 @@
       "title": "Research & Knowledge Intelligence: Viggle/Qwen-Image-2.1-viggle-turbo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-viggle-qwen-image-2-1-viggle-turbo-research-knowledge-intelligence-viggle-qwe.md",
       "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
-      "content_hash": "510e3682b9d125eb2a66154fc2a7f01e5bae1c33774fbb911939fd811072a5f8",
-      "created_at": "2026-12-01T13:50:42.415Z"
+      "content_hash": "1a877d343d70e50496c6cce624b40aac6bba6c7feedb0e249d593b2787c3d839",
+      "created_at": "2026-12-05T08:45:58.914Z"
     },
     "domain_intelligence-product-intelligence-cilium-cilium-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-cilium-cilium-core-invariants",
@@ -9145,8 +9147,8 @@
       "title": "Research & Knowledge Intelligence: hf-viggle-qwen-image-2.1-viggle-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-viggle-qwen-image-2.1-viggle-turbo-learnings",
-      "content_hash": "8462ddd4794a5ac32922c5b0313ceeeb486f0b53eb66076979ab99a512abd64b",
-      "created_at": "2026-12-01T13:50:54.291Z"
+      "content_hash": "0e969fff0682e476196f6f28a9647b8f38fb6cac979d5970c2c0cf8408a9772a",
+      "created_at": "2026-12-05T08:46:02.128Z"
     },
     "domain_intelligence-product-intelligence-cilium-cilium-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-cilium-cilium-learnings-core-invariants",
@@ -9271,8 +9273,8 @@
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "repository": "encoredev/encore",
-      "content_hash": "a438b49348435265881c8c92c5dde60b97b70c4d13a47115f3200cb8027f6774",
-      "created_at": "2026-12-02T18:08:11.451Z"
+      "content_hash": "8723681698f9b80312d8e5059db0ff23ad98db2040ba1063e3b24a27feb16ae0",
+      "created_at": "2026-12-05T08:45:27.776Z"
     },
     "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants",
@@ -9358,8 +9360,8 @@
       "title": "Technical Construction Intelligence: encoredev-encore-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-learnings-technical-construction-intelligence-encoredev-encore-.md",
       "repository": "encoredev-encore-learnings",
-      "content_hash": "9ec4e988626a94dff292e0d86e7996200a9bbc3f72d835d8b074c43f16e7dd43",
-      "created_at": "2026-12-02T18:08:16.309Z"
+      "content_hash": "fc08f5dc1d90aef2c883a6890aef1878edab8a0db0879c30fbe5535c88c56f3f",
+      "created_at": "2026-12-05T08:46:04.455Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants",
@@ -58664,6 +58666,24 @@
       "repository": "hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings",
       "content_hash": "597c77fe905b1344e507b0e56348f3d61d20fed1788163d7f032a4fbb681c466",
       "created_at": "2026-12-05T08:31:57.588Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-rickclephas-kmp-nativecoroutines-core-invari": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-rickclephas-kmp-nativecoroutines-core-invari",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: rickclephas/KMP-NativeCoroutines Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rickclephas-kmp-nativecoroutines-technical-construction-intelligence-rickclephas.md",
+      "repository": "rickclephas/KMP-NativeCoroutines",
+      "content_hash": "c1b188ab16df1cff374d36f67a9aeef3e153646b3162a228c0fa60af762facf8",
+      "created_at": "2026-12-05T08:45:56.145Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-rickclephas-kmp-nativecoroutines-learnings-c": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-rickclephas-kmp-nativecoroutines-learnings-c",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: rickclephas-kmp-nativecoroutines-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rickclephas-kmp-nativecoroutines-learnings-technical-construction-intelligence-r.md",
+      "repository": "rickclephas-kmp-nativecoroutines-learnings",
+      "content_hash": "0366a667e1ffe8a205411525061db9f3911c08196b51665e67efff67f6cbc131",
+      "created_at": "2026-12-05T08:46:03.041Z"
     }
   }
 }

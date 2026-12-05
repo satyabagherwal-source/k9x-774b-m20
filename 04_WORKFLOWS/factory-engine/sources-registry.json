@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-05T07:44:57.243Z",
+    "lastChecked": "2026-12-05T08:43:41.866Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-05T07:44:57.243Z"
+    "lastVerified": "2026-12-05T08:43:41.866Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T08:30:45.852Z",
-    "lastVerified": "2026-12-05T08:30:45.852Z",
+    "lastChecked": "2026-12-05T08:46:01.649Z",
+    "lastVerified": "2026-12-05T08:46:01.649Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -737,8 +737,8 @@
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T03:25:08.334Z",
-    "lastVerified": "2026-12-05T03:25:08.334Z",
+    "lastChecked": "2026-12-05T08:43:36.869Z",
+    "lastVerified": "2026-12-05T08:43:36.869Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
@@ -1595,12 +1595,12 @@
     "officialUrl": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T13:50:39.572Z",
-    "lastVerified": "2026-12-01T13:50:39.572Z",
+    "lastChecked": "2026-12-05T08:43:29.371Z",
+    "lastVerified": "2026-12-05T08:43:29.371Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
-    "contentHash": "f69e229cf29b0d8433febaeb5a42d97640945fc90b75478a6e916fb9915cdf6d",
+    "contentHash": "14c9c72dc365e9b96bd26432230d74cbc3617a90a3b02cbb774f8658b38f21e6",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -3125,9 +3125,9 @@
   "milvus-io-bootcamp": {
     "name": "bootcamp",
     "officialUrl": "https://github.com/milvus-io/bootcamp",
-    "lastChecked": "2026-12-04T06:46:02.368Z",
+    "lastChecked": "2026-12-05T08:43:39.382Z",
     "revisionIdentifier": "b2be8cc8",
-    "lastVerified": "2026-12-04T06:46:02.368Z"
+    "lastVerified": "2026-12-05T08:43:39.382Z"
   },
   "orf-gping": {
     "name": "gping",
@@ -3780,9 +3780,9 @@
   "mfontanini-presenterm": {
     "name": "presenterm",
     "officialUrl": "https://github.com/mfontanini/presenterm",
-    "lastChecked": "2026-12-04T00:32:36.991Z",
+    "lastChecked": "2026-12-05T08:43:26.866Z",
     "revisionIdentifier": "aa667f91",
-    "lastVerified": "2026-12-04T00:32:36.991Z"
+    "lastVerified": "2026-12-05T08:43:26.866Z"
   },
   "hf-qwen-qwen3-0.6b": {
     "name": "Qwen/Qwen3-0.6B",
@@ -5110,22 +5110,21 @@
     "lastVerified": "2026-12-04T05:45:07.352Z"
   },
   "encoredev-encore": {
-    "name": "encore",
+    "name": "encoredev/encore",
     "officialUrl": "https://github.com/encoredev/encore",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T08:49:16.852Z",
-    "lastVerified": "2026-12-04T08:49:16.852Z",
+    "lastChecked": "2026-12-05T08:43:37.665Z",
+    "lastVerified": "2026-12-05T08:43:37.665Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-encoredev-encore",
-    "contentHash": "36648098cf272797dc52647344f3aa7940a62cd03205e805cb9e46b0fb42eb27",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "contentHash": "812f9d0633c91eeadcd16a20d85aa68e0aecbd8e4b7388e17d88a4f2cafc06af",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "5a6f299e"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "skytable-skytable": {
     "name": "skytable",
@@ -9927,11 +9926,21 @@
     "lastVerified": "2026-12-02T20:16:34.302Z"
   },
   "rickclephas-kmp-nativecoroutines": {
-    "name": "KMP-NativeCoroutines",
+    "name": "rickclephas/KMP-NativeCoroutines",
     "officialUrl": "https://github.com/rickclephas/KMP-NativeCoroutines",
-    "lastChecked": "2026-12-02T20:16:36.777Z",
-    "revisionIdentifier": "5fdeeff5",
-    "lastVerified": "2026-12-02T20:16:36.777Z"
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-05T08:43:35.288Z",
+    "lastVerified": "2026-12-05T08:43:35.288Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-rickclephas-kmp-nativecoroutines",
+    "contentHash": "9773f432b653f7bd35bd310d7e17ebc75cccc035ea9ff5008d8c8dad312afa99",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "raghav453-multilipi-hreflang-generator": {
     "name": "multilipi-hreflang-generator",

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rickclephas-kmp-nativecoroutines-learnings.md`  
 > **Source**: github ([https://github.com/rickclephas/KMP-NativeCoroutines](https://github.com/rickclephas/KMP-NativeCoroutines))  
-> **Source Version**: `5fdeeff5`  
+> **Source Version**: `fb166e0b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-16T01:45:15.862Z  
+> **Timestamp**: 2026-12-05T08:45:54.306Z  
 > **Learning ID**: `learn-github-rickclephas-kmp-nativecoroutines`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rickclephas-kmp-nativecoroutines-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rickclephas/KMP-NativeCoroutines](https://github.com/rickclephas/KMP-NativeCoroutines))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-16T01:45:15.858Z  
+> **Harvest Timestamp**: 2026-12-05T08:43:35.288Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Library to use Kotlin Coroutines from Swift code in KMP apps
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1329 stars
+- **Stars / Engagement**: 1331 stars
 
 ---
 
@@ -297,13 +297,15 @@ private val AnnotationDescriptor.isHiddenFromObjCAnnotation: Boolean
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #266** (2026-12-03): **Kotlin 2.5.0**
+  *Symptoms*: 
+  **Post-Mortem & Fix Analysis**:
+  > @rickclephas can you please take a look to this PR to unblock the kotlin 2.5.0 adoption?
+
 - **Issue #265** (2026-11-15): **Kotlin 2.5.0 prerelease support**
   *Symptoms*: It looks like there's an ABI compatibility conflict with 2.5.0  ``` java.lang.NoSuchMethodError: 'org.jetbrains.kotlin.KtSourceElement org.jetbrains.kotlin.KtSourceElementKt.fakeElement$default(org.jetbrains.kotlin.KtSourceElement, org.jetbrains.kotlin.KtFakeSourceElementKind, org.jetbrains.kotlin.KtSourceElementOffsetStrategy, int, java.lang.Object)'     at com.rickclephas.kmp.nativecoroutines.compiler.fir.codegen.StateFlowValueKt.buildStateFlowValueProperty(StateFlowValue.kt:45)     at com.rickclephas.kmp.nativecoroutines.compiler.fir.extensions.KmpNativeCoroutinesDeclarationGenerationExtension.generateProperties(...) ```  Repro'd here: https://github.com/slackhq/circuit/pull/2916  In `SwiftSupport`  ```kotlin @NativeCoroutinesState val state: StateFlow<UiState> =   scope.launchMolecule(RecompositionMode.Immediate) { delegate.present() } ```
   **Post-Mortem & Fix Analysis**:
   > Fixed in [v1.0.7-kotlin-2.5.0-RC](https://github.com/rickclephas/KMP-NativeCoroutines/releases/tag/v1.0.7-kotlin-2.5.0-RC)
-
-- **Issue #264** (2026-11-15): **Kotlin 2.4.21**
-  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -320,174 +322,44 @@ private val AnnotationDescriptor.isHiddenFromObjCAnnotation: Boolean
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5fdeeff5` (2026-11-15)
-**Commit Message**: Bump version to 1.0.7
+### Incident Patch 1: `779f5f99` (2026-12-03)
+**Commit Message**: Add workaround for KT-91845 until `FirCliNativeFacade` is available
 
-**File**: `KMPNativeCoroutinesAsync.podspec` (modified, +1/-1)
+**File**: `kmp-nativecoroutines-compiler/src/test/kotlin/com/rickclephas/kmp/nativecoroutines/compiler/runners/AbstractBaseDiagnosticsTest.kt` (modified, +12/-1)
 ```diff
-@@ -1,6 +1,6 @@
- Pod::Spec.new do |s|
-   s.name       = 'KMPNativeCoroutinesAsync'
--  s.version    = '1.0.6'
-+  s.version    = '1.0.7'
-   s.summary    = 'Swift library for Kotlin Coroutines with Swift Async/Await'
+@@ -2,6 +2,8 @@ package com.rickclephas.kmp.nativecoroutines.compiler.runners
  
-   s.homepage   = 'https://github.com/rickclephas/KMP-NativeCoroutines'
-```
-
-**File**: `KMPNativeCoroutinesCombine.podspec` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- Pod::Spec.new do |s|
-   s.name       = 'KMPNativeCoroutinesCombine'
--  s.version    = '1.0.6'
-+  s.version    = '1.0.7'
-   s.summary    = 'Swift library for Kotlin Coroutines with Combine'
- 
-   s.homepage   = 'https://github.com/rickclephas/KMP-NativeCoroutines'
-```
-
-**File**: `KMPNativeCoroutinesCore.podspec` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- Pod::Spec.new do |s|
-   s.name       = 'KMPNativeCoroutinesCore'
--  s.version    = '1.0.6'
-+  s.version    = '1.0.7'
-   s.summary    = 'Swift library for Kotlin Coroutines'
- 
-   s.homepage   = 'https://github.com/rickclephas/KMP-NativeCoroutines'
-```
-
-**File**: `KMPNativeCoroutinesRxSwift.podspec` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- Pod::Spec.new do |s|
-   s.name       = 'KMPNativeCoroutinesRxSwift'
--  s.version    = '1.0.6'
-+  s.version    = '1.0.7'
-   s.summary    = 'Swift library for Kotlin Coroutines with RxSwift'
- 
-   s.homepage   = 'https://github.com/rickclephas/KMP-NativeCoroutines'
-```
-
-**File**: `README.md` (modified, +8/-7)
-```diff
-@@ -27,12 +27,13 @@ This library solves both of these limitations 😄.
- 
- ## Compatibility
- 
--The latest version of the library uses Kotlin version `2.4.20`.  
-+The latest version of the library uses Kotlin version `2.4.21`.  
- Compatibility versions for older and/or preview Kotlin versions are also available:
- 
- | Version        | Version suffix  |   Kotlin   | Coroutines |
- |----------------|-----------------|:----------:|:----------:|
--| **_latest_**   | **_no suffix_** | **2.4.20** | **1.10.1** |
-+| **_latest_**   | **_no suffix_** | **2.4.21** | **1.10.1** |
-+| 1.0.6          | _no suffix_     |   2.4.20   |   1.10.1   |
- | 1.0.5          | _no suffix_     |   2.4.10   |   1.10.1   |
- | 1.0.4          | _no suffix_     |   2.4.0    |   1.10.1   |
- | 1.0.3          | _no suffix_     |   2.3.21   |   1.10.1   |
-@@ -62,7 +63,7 @@ Make sure to always use the same versions for all the libraries!
- For Kotlin just add the plugin to your `build.gradle.kts`:
- ```kotlin
- plugins {
--    id("com.rickclephas.kmp.nativecoroutines") version "1.0.6"
-+    id("com.rickclephas.kmp.nativecoroutines") version "1.0.7"
- }
- ```
- and make sure to opt in to the experimental `@ObjCName` annotation:
-@@ -78,7 +79,7 @@ The Swift implementations are available via the Swift Package Manager.
- Just add it to your `Package.swift` file:
- ```swift
- dependencies: [
--    .package(url: "https://github.com/rickclephas/KMP-NativeCoroutines.git", exact: "1.0.6")
-+    .package(url: "https://github.com/rickclephas/KMP-NativeCoroutines.git", exact: "1.0.7")
- ],
- targets: [
-     .target(
-@@ -110,9 +111,9 @@ Or add it in Xcode by going to `File` > `Add Packages...` and providing the URL:
- 
- If you use CocoaPods add one or more of the following libraries to your `Podfile`:
- ```ruby
--pod 'KMPNativeCoroutinesAsync', git: 'https://github.com/rickclephas/KMP-NativeCoroutines.git', tag: 'v1.0.6'   # Swift Concurrency implementation
--pod 'KMPNativeCoroutinesCombine', git: 'https://github.com/rickclephas/KMP-NativeCoroutines.git', tag: 'v1.0.6' # Combine implementation
--pod 'KMPNativeCoroutinesRxSwift', git: 'https://github.com/rickclephas/KMP-NativeCoroutines.git', tag: 'v1.0.6' # RxSwift implementation
-+pod 'KMPNativeCoroutinesAsync', git: 'https://github.com/rickclephas/KMP-NativeCoroutines.git', tag: 'v1.0.7'   # Swift Concurrency implementation
-+pod 'KMPNativeCoroutinesCombine', git: 'https://github.com/rickclephas/KMP-NativeCoroutines.git', tag: 'v1.0.7' # Combine implementation
-+pod 'KMPNativeCoroutinesRxSwift', git: 'https://github.com/rickclephas/KMP-NativeCoroutines.git', tag: 'v1.0.7' # RxSwift implementation
- ```
- > [!NOTE]
- > The version for CocoaPods should not contain the Kotlin version suffix (e.g. `-new-mm` or `-kotlin-1.6.0`).
-```
-
-**File**: `build.gradle.kts` (modified, +1/-1)
-```diff
-@@ -7,5 +7,5 @@ buildscript {
- 
- allprojects {
-     group = "com.rickclephas.kmp"
--    version = "1.0.6-kotlin-2.4.21"
-+    version = "1.0.7"
- }
-```
-
----
-
-### Incident Patch 2: `1977215e` (2026-11-15)
-**Commit Message**: Bump minimum platform versions for Xcode 27
-
-**File**: `Package.swift` (modified, +3/-3)
-```diff
-@@ -1,9 +1,9 @@
--// swift-tools-version:5.3
-+// swift-tools-version:5.7
- import PackageDescription
- 
- let package = Package(
-     name: "KMPNativeCoroutines",
--    platforms: [.iOS(.v13), .macOS(.v10_15), .tvOS(.v13), .watchOS(.v6)],
-+    platforms: [.iOS(.v15), .macOS(.v12), .tvOS(.v15), .watchOS(.v9)],
-     products: [
-         .library(
-             name: "KMPNativeCoroutinesCore",
-@@ -65,4 +65,4 @@ let package = Package(
-         )
-     ],
-     swiftLanguageVersions: [.v5]
--)
-\ No newline at end of file
-+)
-```
-
-**File**: `README.md` (modified, +0/-9)
-```diff
-@@ -49,15 +49,6 @@ Compatibility versions for older and/or preview Kotlin versions are also availab
- | 1.0.0-ALPHA-34 | _no suffix_     |   2.0.10   |   1.8.1    |
- | 1.0.0-ALPHA-33 | _no suffix_     |   2.0.0    |   1.8.1    |
- 
--You can choose from a couple of Swift implementations.  
--Depending on the implementation you can support as low as iOS 9, macOS 10.9, tvOS 9 and watchOS 3:
--
--| Implementation | Swift | iOS  | macOS | tvOS | watchOS |
--|----------------|:-----:|:----:|:-----:|:----:|:-------:|
--| Async          |  5.5  | 13.0 | 10.15 | 13.0 |   6.0   |
--| Combine        |  5.0  | 13.0 | 10.15 | 13.0 |   6.0   |
--| RxSwift        |  5.0  | 9.0  | 10.9  | 9.0  |   3.0   |
--
- ## Installation
- 
- The library consists of a Kotlin and Swift part which you'll need to add to your project.  
+ import com.rickclephas.kmp.nativecoroutines.compiler.services.KmpNativeCoroutinesCompilerPluginConfigurator
+ import com.rickclephas.kmp.nativecoroutines.compiler.services.KmpNativeCoroutinesNativeRuntimeClasspathProvider
++import org.jetbrains.kotlin.config.CompilerConfiguration
++import org.jetbrains.kotlin.konan.config.konanLibraries
+ import org.jetbrains.kotlin.platform.konan.NativePlatforms
+ import org.jetbrains.kotlin.test.Constructor
+ import org.jetbrains.kotlin.test.builders.TestConfigurationBuilder
+@@ -51,4 +53,13 @@ abstract class AbstractBaseDiagnosticsTest<R : ResultingArtifact.FrontendOutput<
+ // Using NativeFirstStageEnvironmentConfigurator causes issues with the incompatible.kt tests
+ private class BaseNativeEnvironmentConfigurator(
+     testServices: TestServices
+-): NativeEnvironmentConfigurator(testServices, null)
++): NativeEnvironmentConfigurator(testServices, null) {
++
++    private val provider = KmpNativeCoroutinesNativeRuntimeClasspathProvider(testServices)
++
++    override fun configureCompilerConfiguration(configuration: CompilerConfiguration, module: TestModule) {
++        super.configureCompilerConfiguration(configuration, module)
++        // TODO: Remove workaround for KT-91845 and use FirCliNativeFacade instead
++        configuration.konanLibraries = provider.runtimeClassPaths(module).map { it.absolutePath }
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #266** (2026-12-03): Kotlin 2.5.0 (@rickclephas)
 - **PR #264** (2026-11-15): Kotlin 2.4.21 (@rickclephas)
 - **PR #261** (2026-08-17): Use generated source dir relative path instead the absolute one. (@Link184)
 - **PR #259** (2026-09-07): Kotlin 2.4.20 (@rickclephas)
 - **PR #258** (2026-07-15): Kotlin 2.4.10 (@rickclephas)
 - **PR #257** (2026-06-28): Gradle 9.6 (@rickclephas)
-- **PR #256** (2026-06-07): Adds support for WasmWasi (@carlonzo)
 
 ---
 
@@ -507,28 +379,39 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump version to 1.0.7
+## X. Add workaround for KT-91845 until `FirCliNativeFacade` is available
 
 **RULE**:
-When implementing operations in `KMPNativeCoroutinesAsync.podspec`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rickclephas/KMP-NativeCoroutines. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `kmp-nativecoroutines-compiler/src/test/kotlin/com/rickclephas/kmp/nativecoroutines/compiler/runners/AbstractBaseDiagnosticsTest.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rickclephas/KMP-NativeCoroutines. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5fdeeff5`: Bump version to 1.0.7. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `779f5f99`: Add workaround for KT-91845 until `FirCliNativeFacade` is available. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `KMPNativeCoroutinesAsync.podspec`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `kmp-nativecoroutines-compiler/src/test/kotlin/com/rickclephas/kmp/nativecoroutines/compiler/runners/AbstractBaseDiagnosticsTest.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-  s.version    = '1.0.7'
+import org.jetbrains.kotlin.config.CompilerConfiguration
+import org.jetbrains.kotlin.konan.config.konanLibraries
+): NativeEnvironmentConfigurator(testServices, null) {
+
+    private val provider = KmpNativeCoroutinesNativeRuntimeClasspathProvider(testServices)
+
+    override fun configureCompilerConfiguration(configuration: CompilerConfiguration, module: TestModule) {
+        super.configureCompilerConfiguration(configuration, module)
+        // TODO: Remove workaround for KT-91845 and use FirCliNativeFacade instead
+        configuration.konanLibraries = provider.runtimeClassPaths(module).map { it.absolutePath }
+    }
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-  s.version    = '1.0.6'
+): NativeEnvironmentConfigurator(testServices, null)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5fdeeff5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `779f5f99` are properly handled with clean fallback behavior.

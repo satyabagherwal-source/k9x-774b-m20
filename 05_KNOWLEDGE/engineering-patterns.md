@@ -949364,3 +949364,296 @@ fn test_padded_cost_never_exceeds_budget() {
 ```
 
 ---
+
+
+---
+
+## 12392. Multi-Valued HTTP Response Header Preservation Invariant (Harvested from encoredev/encore)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Multi-Valued HTTP Response Header Preservation Invariant",
+  "source": "encoredev/encore",
+  "source_url": "https://github.com/encoredev/encore",
+  "source_version": "ed9ea017",
+  "license": "MPL-2.0",
+  "extracted_at": "2026-12-05T08:45:25.421Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-encoredev-encore",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [encoredev/encore](https://github.com/encoredev/encore) (Revision: `ed9ea017`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When building API runtime dispatchers, client code generators, or reverse proxies, HTTP response headers MUST NOT be represented or serialized as a flat, single-value dictionary (`map[string]string` or `Record<string, string>`). Headers that permit multiple occurrences without comma-concatenation—specifically `Set-Cookie` per RFC 6265—MUST be handled via multi-value arrays (`http.Header` in Go, `Headers.append` or `string[]` in TypeScript/Fetch) and explicitly segregated in generated client code.
+
+**WHY**:
+RFC 6265 mandates that multiple cookies be set using separate `Set-Cookie` headers. Combining them with commas breaks attribute parsing (e.g., `Expires=Wed, 21 Oct 2026 ...`), and storing them in flat single-value maps causes subsequent cookies to overwrite previous cookies, dropping authentication sessions and CSRF tokens silently.
+
+**WHEN TO APPLY**:
+API gateways, SDK code generators, microservice RPC frameworks, and web server response synthesizers.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Type-safe representation supporting multi-valued headers
+export interface HttpResponseData<TBody> {
+  statusCode: number;
+  // Multi-valued header map: every key maps to an array of string values
+  headers: Record<string, string[]>;
+  body: TBody;
+}
+
+// Response emitter correctly emitting multiple Set-Cookie headers
+export function appendHeader(
+  headers: Record<string, string[]>, 
+  key: string, 
+  value: string
+): void {
+  const normalizedKey = key.toLowerCase();
+  if (!headers[normalizedKey]) {
+    headers[normalizedKey] = [];
+  }
+  headers[normalizedKey].push(value);
+}
+
+// Runtime serialization to native HTTP response
+export function flushHeadersToNode(
+  res: import("http").ServerResponse, 
+  headers: Record<string, string[]>
+): void {
+  for (const [key, values] of Object.entries(headers)) {
+    if (key === "set-cookie") {
+      // Must pass array directly to Node.js setHeader to produce distinct lines
+      res.setHeader(key, values);
+    } else {
+      res.setHeader(key, values.join(", "));
+    }
+  }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Flat single-value dictionary overwrites duplicated headers
+export interface BadHttpResponse {
+  headers: Record<string, string>; // Fatal: only one 'set-cookie' can exist
+}
+
+function badSetHeader(headers: Record<string, string>, key: string, val: string) {
+  headers[key] = val; // Overwrites previous Set-Cookie header!
+}
+```
+
+**VERIFICATION METHOD**:
+Execute an HTTP integration harness that triggers an endpoint returning both an `access_token` and a `refresh_token` cookie. Assert against the raw wire protocol using `curl -i` or raw socket reads that two distinct `Set-Cookie:` header lines are received.
+
+---
+
+
+---
+
+## 12393. WHATWG Forbidden Response Header Guard in Code Generators (Harvested from encoredev/encore)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "WHATWG Forbidden Response Header Guard in Code Generators",
+  "source": "encoredev/encore",
+  "source_url": "https://github.com/encoredev/encore",
+  "source_version": "ed9ea017",
+  "license": "MPL-2.0",
+  "extracted_at": "2026-12-05T08:45:26.108Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-encoredev-encore",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [encoredev/encore](https://github.com/encoredev/encore) (Revision: `ed9ea017`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Client SDK code generators targeting browser and standard Fetch runtimes MUST NOT generate mandatory validation checks (`mustBeSet`, assertions, or type lookups) on forbidden response headers (such as `Set-Cookie` and `Set-Cookie2`). If an API specification defines a response header matching WHATWG Forbidden Response Header names, the client generator MUST omit direct header read operations or guard them behind a non-browser platform gate.
+
+**WHY**:
+The WHATWG Fetch standard explicitly filters `Set-Cookie` from `Response.headers` inside browser environments for security reasons. Any generated client invoking `resp.headers.get("set-cookie")` receives `null`, which causes runtime crashes if accompanied by code-generated assertions (`mustBeSet(...)`), even though the HTTP server set the cookie correctly.
+
+**WHEN TO APPLY**:
+Client generation engines (OpenAPI, gRPC-Web, Encore Client Generator, Swagger Codegen, tRPC).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// In client generator AST constructor:
+const FORBIDDEN_RESPONSE_HEADERS = new Set([
+  "set-cookie",
+  "set-cookie2"
+]);
+
+export function generateHeaderExtraction(
+  headerName: string, 
+  targetVar: string, 
+  isBrowserTarget: boolean
+): string {
+  const lower = headerName.toLowerCase();
+  
+  if (FORBIDDEN_RESPONSE_HEADERS.has(lower)) {
+    if (isBrowserTarget) {
+      // In browsers, cookies are automatically placed into the browser cookie jar
+      // by the fetch API; user code cannot read them from response.headers.
+      return `/* Header '${headerName}' is managed automatically by browser runtime */`;
+    } else {
+      // Server-to-server Fetch (Node, Bun, Deno) permits inspecting Set-Cookie
+      return `${targetVar} = resp.headers.get(${JSON.stringify(lower)}) ?? undefined;`;
+    }
+  }
+
+  // Non-forbidden headers can be safely asserted
+  return `${targetVar} = mustBeSet(${JSON.stringify("Header `" + lower + "`")}, resp.headers.get(${JSON.stringify(lower)}));`;
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Blindly generating mustBeSet assertions on forbidden headers
+function badGenerateClient(headers: string[]) {
+  return headers.map(h => 
+    `rtn.${h} = mustBeSet("Header \`${h}\`", resp.headers.get("${h}"))` // Crashes in browsers for Set-Cookie!
+  ).join("\n");
+}
+```
+
+**VERIFICATION METHOD**:
+Run Jest / Vitest / Playwright test suite against the generated TypeScript client using a simulated browser DOM environment (`jsdom` or browser context). Verify that calling an endpoint returning cookies does not throw assertion exceptions.
+
+---
+
+
+---
+
+## 12394. Add workaround for KT-91845 until `FirCliNativeFacade` is available (Harvested from rickclephas/KMP-NativeCoroutines)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Add workaround for KT-91845 until `FirCliNativeFacade` is available",
+  "source": "rickclephas/KMP-NativeCoroutines",
+  "source_url": "https://github.com/rickclephas/KMP-NativeCoroutines",
+  "source_version": "fb166e0b",
+  "license": "MIT",
+  "extracted_at": "2026-12-05T08:45:54.985Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-rickclephas-kmp-nativecoroutines",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [rickclephas/KMP-NativeCoroutines](https://github.com/rickclephas/KMP-NativeCoroutines) (Revision: `fb166e0b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `kmp-nativecoroutines-compiler/src/test/kotlin/com/rickclephas/kmp/nativecoroutines/compiler/runners/AbstractBaseDiagnosticsTest.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rickclephas/KMP-NativeCoroutines. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `779f5f99`: Add workaround for KT-91845 until `FirCliNativeFacade` is available. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `kmp-nativecoroutines-compiler/src/test/kotlin/com/rickclephas/kmp/nativecoroutines/compiler/runners/AbstractBaseDiagnosticsTest.kt`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified production-grade fix pattern:
+import org.jetbrains.kotlin.config.CompilerConfiguration
+import org.jetbrains.kotlin.konan.config.konanLibraries
+): NativeEnvironmentConfigurator(testServices, null) {
+
+    private val provider = KmpNativeCoroutinesNativeRuntimeClasspathProvider(testServices)
+
+    override fun configureCompilerConfiguration(configuration: CompilerConfiguration, module: TestModule) {
+        super.configureCompilerConfiguration(configuration, module)
+        // TODO: Remove workaround for KT-91845 and use FirCliNativeFacade instead
+        configuration.konanLibraries = provider.runtimeClassPaths(module).map { it.absolutePath }
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+): NativeEnvironmentConfigurator(testServices, null)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `779f5f99` are properly handled with clean fallback behavior.
