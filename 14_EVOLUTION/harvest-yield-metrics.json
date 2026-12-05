@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T08:59:06.497Z",
-  "total_cycles_completed": 15471,
-  "total_learnings_persisted": 15471,
-  "total_rules_promoted": 13431,
+  "last_updated": "2026-12-05T09:13:24.107Z",
+  "total_cycles_completed": 15473,
+  "total_learnings_persisted": 15473,
+  "total_rules_promoted": 13434,
   "history": [
-    {
-      "timestamp": "2026-12-04T19:31:16.364Z",
-      "repository": "sigstore/cosign",
-      "learningId": "learn-github-sigstore-cosign",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T19:41:01.739Z",
-      "repository": "Cloudflare/clairic",
-      "learningId": "learn-huggingface-cloudflare-clairic",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T19:41:06.536Z",
       "repository": "oven-sh/bun",
@@ -1403,6 +1389,20 @@
       "repository": "XingChen-AGI/Xing4.0-29B-A4B",
       "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T09:11:56.144Z",
+      "repository": "meshery/meshery",
+      "learningId": "learn-github-meshery-meshery",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T09:13:24.107Z",
+      "repository": "SupersonicLabs/Julia-1",
+      "learningId": "learn-huggingface-supersoniclabs-julia-1",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

@@ -16371,3 +16371,6 @@ Every entry in this ledger must capture:
 | `learn-github-crossplane-crossplane` | `https://github.com/crossplane/crossplane` | `ced9af6c` | Multi-dimensional audit evidence | 2026-12-05T08:58:28.733Z |
 | `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `0a7c3cb2` | Multi-dimensional audit evidence | 2026-12-05T08:58:31.877Z |
 | `learn-huggingface-xingchen-agi-xing4-0-29b-a4b` | `https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-05T08:59:06.493Z |
+| `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `84205dbb` | Multi-dimensional audit evidence | 2026-12-05T09:11:56.137Z |
+| `learn-huggingface-supersoniclabs-julia-1` | `https://huggingface.co/SupersonicLabs/Julia-1` | `hf-superso` | Multi-dimensional audit evidence | 2026-12-05T09:13:24.099Z |
+| `learn-dom-k-0fdb6fab` | `project://meshery-meshery` | `84205dbb` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshery-meshery-learnings.md` | 2026-12-05T09:14:08.976Z |

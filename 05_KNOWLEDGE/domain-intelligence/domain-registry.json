@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T08:59:14.026Z",
-  "total_records": 3397,
+  "last_updated": "2026-12-05T09:14:11.558Z",
+  "total_records": 3400,
   "domains": {
     "A": {
       "total": 34,
@@ -1487,7 +1487,7 @@
       ]
     },
     "G": {
-      "total": 552,
+      "total": 554,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2040,7 +2040,9 @@
         "domain_intelligence-architecture-intelligence-outsourc-e-hermes-workspace-core-invariants",
         "domain_intelligence-architecture-intelligence-outsourc-e-hermes-workspace-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
-        "domain_intelligence-architecture-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-invaria"
+        "domain_intelligence-architecture-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-invaria",
+        "domain_intelligence-architecture-intelligence-supersoniclabs-julia-1-core-invariants",
+        "domain_intelligence-architecture-intelligence-hf-supersoniclabs-julia-1-learnings-core-invariants"
       ]
     },
     "H": {
@@ -3157,7 +3159,7 @@
       ]
     },
     "K": {
-      "total": 254,
+      "total": 255,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3412,7 +3414,8 @@
         "domain_intelligence-quality-verification-intelligence-pingcap-autoflow-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-uzairansaruzi-hermex-core-invariants",
         "domain_intelligence-quality-verification-intelligence-uzairansaruzi-hermex-learnings-core-invariants",
-        "DOM-K-63073936"
+        "DOM-K-63073936",
+        "DOM-K-0FDB6FAB"
       ]
     },
     "L": {
@@ -9494,8 +9497,8 @@
       "title": "Technical Construction Intelligence: meshery/meshery Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meshery-meshery-technical-construction-intelligence-meshery-meshery-core-invaria.md",
       "repository": "meshery/meshery",
-      "content_hash": "9052df5030f615b2427ee1144e5ffbfd555aa2b79178547b1c0ad6e5808576ca",
-      "created_at": "2026-12-04T09:35:43.922Z"
+      "content_hash": "33b358642b2d30d881e32e6fee2407b80633826675a1f8c44178115cefd46eb9",
+      "created_at": "2026-12-05T09:11:56.884Z"
     },
     "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
@@ -9572,8 +9575,8 @@
       "title": "Technical Construction Intelligence: meshery-meshery-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meshery-meshery-learnings-technical-construction-intelligence-meshery-meshery-le.md",
       "repository": "meshery-meshery-learnings",
-      "content_hash": "6a1acb865ee46e808190963ac601a7574ceaafbd9dfe39d406e92d9aeb345dc1",
-      "created_at": "2026-12-04T09:40:29.044Z"
+      "content_hash": "65bf6ca07ad76189f39ba6e6bbe627f77a4e4e4a103f93428b7f68042c6280df",
+      "created_at": "2026-12-05T09:14:09.878Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants",
@@ -10130,8 +10133,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "5eb63501ff4960287fdd6e2a8d05074f450c54eead0faa97fd4d461d07aa9396",
-      "created_at": "2026-12-05T07:35:56.668Z"
+      "content_hash": "9599d61f816cbfabf30e555f6bf6515a2682442ba721913323602a8e135fdd60",
+      "created_at": "2026-12-05T09:14:11.558Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -58704,6 +58707,72 @@
       "repository": "hf-xingchen-agi-xing4.0-29b-a4b-learnings",
       "content_hash": "ecd4da8f6cb7c3ff2ce575ec2ef56fedb6f89ededf5fe7c950338e770bb4b216",
       "created_at": "2026-12-05T08:59:11.787Z"
+    },
+    "domain_intelligence-architecture-intelligence-supersoniclabs-julia-1-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-supersoniclabs-julia-1-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: SupersonicLabs/Julia-1 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-supersoniclabs-julia-1-architecture-intelligence-supersoniclabs-julia-1-core-.md",
+      "repository": "SupersonicLabs/Julia-1",
+      "content_hash": "1884fb3fbdbcc2f27692c941d1a19b39fe9fd2b10d7a531a23c9e821f8091574",
+      "created_at": "2026-12-05T09:13:24.795Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-supersoniclabs-julia-1-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-hf-supersoniclabs-julia-1-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: hf-supersoniclabs-julia-1-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-supersoniclabs-julia-1-learnings-architecture-intelligence-hf-supersoniclabs-.md",
+      "repository": "hf-supersoniclabs-julia-1-learnings",
+      "content_hash": "42ca1e49c3dc8c2c5c0da93fae1e0adb4132ac4f4b20c44adf53489bca398d91",
+      "created_at": "2026-12-05T09:13:29.924Z"
+    },
+    "DOM-K-0FDB6FAB": {
+      "record_id": "DOM-K-0FDB6FAB",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        },
+        {
+          "letter": "F",
+          "id": "design",
+          "name": "Design Intelligence"
+        }
+      ],
+      "title": "no-mistakes(ci): Fixed the cause of the failing `tests-e2e / E2E Tests` check. I",
+      "content": "When implementing operations in `ui/components/dashboard/LayoutActionButton.a11y.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "468893ed99bd6c4ccd88d0bdc2ad0b32a2c1d6240a327c8f6a532e0e141e3095",
+      "summary": "Prevents defects observed in production commit `b29ec5c8`: no-mistakes(ci): Fixed the cause of the failing `tests-e2e / E2E Tests` check. It -> When implementing operations in `ui/components/dashboard/LayoutActionButton.a11y.test.tsx`, engineers MUST enforce rigorous boundary validat",
+      "provenance": {
+        "source_uri": "project://meshery-meshery/meshery-meshery-learnings.md",
+        "source_version": "84205dbb",
+        "observed_at": "2026-12-05T09:11:54.435Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (meshery-meshery)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of meshery-meshery"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G",
+          "F"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.66,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-05T09:14:08.915Z"
     }
   }
 }

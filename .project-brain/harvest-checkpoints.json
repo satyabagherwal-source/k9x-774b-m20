@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T08:59:06.500Z",
+  "last_updated": "2026-12-05T09:13:24.112Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -470,14 +470,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-supersoniclabs-julia-1",
-      "content_hash": "57b197fa2c245c91b8774dc0a979a363410f6051f410de1fe83526b31dcc5732",
-      "verified_at": "2026-12-01T14:14:10.469Z",
+      "content_hash": "9048fae6dc458de022651fca2e068e0ed5614d075f64d565c8d832dae5569a1e",
+      "verified_at": "2026-12-05T09:13:24.111Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T14:14:10.469Z"
+      "last_updated": "2026-12-05T09:13:24.111Z"
     },
     "apple/LensVLM-9B": {
       "repository": "apple/LensVLM-9B",
@@ -7626,14 +7626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshery-meshery",
-      "content_hash": "52a06b1502e8cd33d5b3212dbda58665c0c004448411ae860e929a95d0a2dfaf",
-      "verified_at": "2026-12-04T09:35:43.396Z",
+      "content_hash": "700b953344d6eb58df56b7284f669816fbc768e77342a0bfe3acc69ef64fb85d",
+      "verified_at": "2026-12-05T09:11:56.148Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T09:35:43.396Z"
+      "last_updated": "2026-12-05T09:11:56.148Z"
     },
     "arangodb/arangodb": {
       "repository": "arangodb/arangodb",

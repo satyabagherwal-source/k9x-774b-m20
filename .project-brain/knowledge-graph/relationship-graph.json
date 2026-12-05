@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-05T08:31:56.329Z",
+  "updated_at": "2026-12-05T09:14:08.972Z",
   "statistics": {
-    "total_nodes": 745,
-    "total_edges": 290,
+    "total_nodes": 746,
+    "total_edges": 292,
     "domain_distribution": {
       "D": 429,
       "M": 1,
       "H": 154,
       "J": 23,
-      "K": 53,
+      "K": 54,
       "L": 12,
       "G": 1,
       "F": 44,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 283,
+      "CONSTRAINED_BY_ARCHITECTURE": 285,
       "VERIFIED_BY_TEST": 3,
       "STYLED_BY_DESIGN": 4
     }
@@ -16626,6 +16626,30 @@
       ],
       "created_at": "2026-12-05T08:31:56.329Z",
       "updated_at": "2026-12-05T08:31:56.329Z"
+    },
+    "DOM-K-0FDB6FAB": {
+      "id": "DOM-K-0FDB6FAB",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "no-mistakes(ci): Fixed the cause of the failing `tests-e2e / E2E Tests` check. I",
+      "summary": "Prevents defects observed in production commit `b29ec5c8`: no-mistakes(ci): Fixed the cause of the failing `tests-e2e / E2E Tests` check. It -> When implementing operations in `ui/components/dashboard/LayoutActionButton.a11y.test.tsx`, engineers MUST enforce rigorous boundary validat",
+      "confidence": 0.66,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://meshery-meshery/meshery-meshery-learnings.md",
+        "source_version": "84205dbb",
+        "observed_at": "2026-12-05T09:11:54.435Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (meshery-meshery)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence",
+        "G",
+        "F"
+      ],
+      "created_at": "2026-12-05T09:14:08.971Z",
+      "updated_at": "2026-12-05T09:14:08.971Z"
     }
   },
   "edges": [
@@ -19528,6 +19552,26 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-D60D1B95 [D] with Domain M",
       "created_at": "2026-12-05T07:03:03.327Z"
+    },
+    {
+      "id": "EDGE-B94D6F9A75C3",
+      "sourceId": "DOM-K-0FDB6FAB",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-K-0FDB6FAB [K] with Domain G",
+      "created_at": "2026-12-05T09:14:08.971Z"
+    },
+    {
+      "id": "EDGE-D4B9DA0890E1",
+      "sourceId": "DOM-K-0FDB6FAB",
+      "targetId": "NODE-F-domain-bridge-f",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-K-0FDB6FAB [K] with Domain F",
+      "created_at": "2026-12-05T09:14:08.971Z"
     }
   ]
 }

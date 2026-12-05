@@ -4,24 +4,24 @@
 {
   "source_repository": "meshery/meshery",
   "source_url": "https://github.com/meshery/meshery",
-  "source_version": "7cbe834b",
+  "source_version": "84205dbb",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T09:35:43.665Z",
+  "timestamp": "2026-12-05T09:11:56.548Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meshery-meshery",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `7cbe834b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T09:35:43.665Z`  
+> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `84205dbb`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T09:11:56.548Z`  
 > **Learning ID**: `learn-github-meshery-meshery`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meshery/meshery:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T09:35:24.488Z  
+> **Harvest Timestamp**: 2026-12-05T09:11:54.243Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12412 stars
+- **Stars / Engagement**: 12425 stars
 
 ---
 
@@ -818,11 +818,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24976** (2026-12-04): **Add newcomer meeting preparation notes**
-  *Symptoms*: **Notes for Reviewers**  - This PR fixes #  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [ ] Yes, I signed my commits.  <!-- Thank you for contributing to Meshery!   Contributing Conventions:  1. Include descriptive PR titles with [<component-name>] prepended. 2. Build and test your changes before submitting a PR.  3. Sign your commits. 4. Include before and after screenshots/terminal output.  By following the community's contribution conventions upfront, the review process will  be accelerated and your PR merged more quickly. -->   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Updated the meeting notes to include a reference to newcomer meeting preparation, making this topic visible in the meeting document. No other changes are noted.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
+- **Issue #25061** (2026-12-05): **fix(mesheryctl): preserve fractional QPS in perf result output**
+  *Symptoms*: ## What Changed - `mesheryctl perf result` no longer truncates QPS to an integer. A new `formatQPS` helper in `perf/result.go` rounds to three decimals and trims trailing zeros, so 0.9965 shows as 0.997 and 300 stays 300. The `--view` output and the list table both use it. - `resultStruct.QPS` changed from `int` to `float64`, so the recorded rate is carried through unchanged. - Added `result_qps_test.go` and updated the `result.list.output.golden` fixture to match the new QPS formatting.  🤖 Generated with [Claude Code](https://claude.com/claude-code)  ## Risk Assessment  ✅ Low: Small, well-bounded change that stops truncating fractional QPS to an integer in both view and list output. The new test runs the real command against a mocked server, and the updated golden file matches the new formatting.  ## Testing  I ran the perf result command (view and list modes) against a mocked Meshery server. Fractional QPS (0.9966 shows as 0.997), whole numbers, zero and trailing-zero trimming all render correctly. The list-output golden files match. The only failure in the wider package run is the `TestResultCmd/Unmarshal_error` subtest, which compares a Go json error string (`PerformanceResultsAPIResponse.pageSize` against `.pageSize`). The change doesn't touch that path, but I did not run the base commit to confirm the failure was already there.  - Live validation: ✅ go - 2 of 2 scenarios driven live against the product  | Scenario | Result | Live | Evidence | | --- | --- | --- | --- | 
 
-- **Issue #24973** (2026-12-04): **fix(server): guard nil pointers and errors in getMeshModelSummary (Fixes #24917)**
-  *Symptoms*: ## Intent  Fix GitHub issue #24917 in Query.getMeshModelSummary so the GraphQL resolver never swallows registry errors or panics on nil pointers or unexpected entity types, and open/update a clean, DCO-signed PR (#24973) that passes all Meshery checks cleanly on the first review.  Key requirements and design choices: 1. Branch fix/24917-meshmodel-summary-guards off latest upstream/master, referencing Fixes `#24917` and signed off with DCO (git commit -s). 2. In server/internal/graphql/resolver/meshmodel.go: - Guard both !ok and typed-nil regManager == nil in getMeshModelSummary (returning ErrGettingRegistryManager) and in direct helpers getMeshModelComponents / getMeshModelRelationships. - Change getMeshModelComponents and getMeshModelRelationships to return error, check errors from regManager.GetEntities(...) instead of discarding them, wrap query failures with ErrGettingMeshModelSummary(err), and propagate errors from getMeshModelSummary. - Replace unchecked type assertions and unguarded def.Model dereferences with checked comma-ok assertions, nil entity pointer checks, and def.Model == nil handling (falling back to def.ModelReference when ModelReference.Name is non-empty, otherwise safely skipping) via shared deduplicating helper groupUniqueCounts. - Extract version in componentModelIdentity via firstNonEmpty(def.Model.Model.Version, def.Model.Version) and firstNonEmpty(def.ModelReference.Model.Version, def.ModelReference.Version) so managed software version takes preceden
+- **Issue #25059** (2026-12-05): **[mesheryctl] Preserve fractional QPS in perf result output**
+  *Symptoms*: ## Summary \`mesheryctl perf result\` truncates the recorded QPS to an integer, so a run that achieved 0.997 QPS is shown as \`0\`.  ## Where \`mesheryctl/internal/cli/root/perf/result.go\` - line ~262: \`qps := fmt.Sprintf(\"%d\", int(result.RunnerResults.QPS))\` (table view) - line ~330: \`QPS: int(result.RunnerResults.QPS)\` and \`resultStruct.QPS int\` (line ~43), used by the single-result view (\`printf(\"QPS: %v\\n\", a.QPS)\`, line ~193)  The server model already carries the value as a float (\`RunnerResults.QPS float64\`, \`json:\"ActualQPS\"\` in \`server/models/meshery_performance_api_response.go\`), so the precision is lost only in the CLI.  ## Steps to reproduce 1. Run Meshery with a deployed service reachable from the server. 2. Record a slow run so the achieved rate is below 1 request/second, for example:    \`mesheryctl perf apply <profile> --url <slow-endpoint> --qps 1 --concurrent-requests 1 --duration 30s\`    (an endpoint that takes about 1s per request works; fortio will report an ActualQPS just under 1, e.g. 0.997). 3. Show the result:    \`mesheryctl perf result <profile>\` (table) and \`mesheryctl perf result <profile> --view\` / \`-o json\`/\`yaml\` for the detailed view.  ## Expected The QPS column and the \`QPS:\` line show the recorded value, e.g. \`0.997\` (or rounded to a sensible number of decimals).  ## Actual \`QPS\` shows \`0\`, which reads as \"no traffic was sent\".  ## Fix idea - Change \`resultStruct.QPS\` from \`int\` to \`float64\` and a
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -839,720 +839,409 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a392f464` (2026-12-03)
-**Commit Message**: [UI] Guard list entries for ListFormatter and keep workingDir and securityContext in container details
+### Incident Patch 1: `b29ec5c8` (2026-12-04)
+**Commit Message**: no-mistakes(ci): Fixed the cause of the failing `tests-e2e / E2E Tests` check. It was not a flake. It was an accessibility bug in the dashboard's edit-mode buttons. **Invariant:** a `LayoutActionButton`'s accessible name must stay its visible label, even while its tooltip is open. Before the fix, Sistent's `CustomTooltip` passed MUI a non-string title, so an open tooltip set `aria-labelledby` on the child. That renamed the "Cancel" button to "Stop editing and discard any unsaved changes". The E2E click on `{ name: 'Cancel' }` then never matched and timed out after 180 s. The same invariant applies to both `CustomTooltip` uses in `LayoutActionButton`: the icon-only branch and the labelled branch. Both are fixed. **Changes** (the patch from the driver instructions, applied exactly): - `ui/components/dashboard/components.tsx`: added `describeChild` to both `CustomTooltip` usages, with a short comment explaining why. The tooltip now describes the button instead of naming it. - New `ui/components/dashboard/LayoutActionButton.a11y.test.tsx`: renders the real Sistent tooltip inside `SistentThemeProvider` and hovers "Cancel". It waits for the tooltip, then checks that the button is still n
 
-Require string or number entries before rendering Sistent's ListFormatter so object-valued list arrays fall back to JSONViewFormatter instead of throwing, and include container workingDir and securityContext in the supplemental container details.
-
-Signed-off-by: Sameer Kumar <[REDACTED_EMAIL]>
-
-**File**: `ui/components/dashboard/view-component.test.tsx` (modified, +11/-5)
+**File**: `ui/components/dashboard/LayoutActionButton.a11y.test.tsx` (added, +51/-0)
 ```diff
-@@ -120,17 +120,21 @@ it.each([
-   },
- );
- 
--// Handles empty table arrays, non-array list fields, and accessible container disclosure safely
--it('handles empty tolerations, non-array list fields, and accessible container disclosure', async () => {
-+// Handles empty table arrays, non-array and object-entry list fields, and accessible container disclosure safely
-+it('handles empty tolerations, non-array/object-entry list fields, and accessible container disclosure', async () => {
-   const user = userEvent.setup();
-   renderDetails({
-     tolerations: [],
--    accessModes: { read: true },
-+    accessModes: [{ mode: 'custom' }],
-+    nodeSelector: { read: true },
-     finalizers: ['kubernetes.io/pvc-protection'],
-     containers: { spec: [{ name: 'pending-web' }] },
-   });
-   expect(screen.queryByRole('grid')).not.toBeInTheDocument();
--  expect(JSON.parse(screen.getByTestId('json-view').textContent!)).toEqual({ read: true });
-+  expect(screen.getAllByTestId('json-view').map((el) => JSON.parse(el.textContent!))).toEqual([
-+    [{ mode: 'custom' }],
-+    { read: true },
-+  ]);
-   expectVisible('kubernetes.io/pvc-protection');
- 
-   const toggle = screen.getByRole('button', { name: 'pending-web' });
-@@ -188,6 +192,8 @@ it.each(['containers', 'initContainers'])('shows matched %s diagnostics', (secti
-   const env = Object.entries(references).map(([name, valueFrom]) => ({ name, valueFrom }));
-   const web = {
-     name: 'web',
-+    workingDir: '/app',
-+    securityContext: { runAsUser: 1000 },
-     env: [{ name: 'MODE', value: 'release' }, ...env],
-     envFrom: [
-       { prefix: 'APP_', configMapRef: { name: 'app-settings' } },
-@@ -228,7 +234,7 @@ it.each(['containers', 'initContainers'])('shows matched %s diagnostics', (secti
-   expect(screen.queryByText('Ready:')).not.toBeInTheDocument();
- 
-   clickText('web');
--  expectVisible('Running', '7', 'containerd://web', 'web@sha256:01234');
-+  expectVisible('Running', '7', 'containerd://web', 'web@sha256:01234', '/app', '1000');
-   expectVisible('app-settings', 'APP_', 'db-secrets', 'DB_', 'data', 'logs/$(POD_NAME)');
-   expectVisible('Previous State', 'OOMKilled', '137');
-   for (const label of ['Ready:', 'Started:'])
-```
-
-**File**: `ui/components/dashboard/view-component.tsx` (modified, +14/-2)
-```diff
-@@ -295,6 +295,8 @@ const ContainerDisclosure = ({ title, children }: { title: string; children: Rea
- type ContainerSpec = React.ComponentProps<typeof ContainerFormatter>['containerSpec'] & {
-   name: string;
-   envFrom?: unknown[];
-+  workingDir?: string;
-+  securityContext?: Record<string, unknown>;
- };
- 
- const ContainerList = ({ spec = [], status = [] }: { spec?: ContainerSpec[]; status?: any[] }) => {
-@@ -335,7 +337,12 @@ const ContainerList = ({ spec = [], status = [] }: { spec?: ContainerSpec[]; sta
-           ?.filter((mount) => _.has(mount, 'subPath') || _.has(mount, 'subPathExpr'))
-           .map((mount) => _.pick(mount, ['name', 'mountPath', 'subPath', 'subPathExpr']));
-         const specDetails = _.omitBy(
--          { envFrom: containerSpec.envFrom, volumeMountSubpaths },
-+          {
-+            envFrom: containerSpec.envFrom,
-+            volumeMountSubpaths,
-+            workingDir: containerSpec.workingDir,
-+            securityContext: containerSpec.securityContext,
-+          },
-           _.isEmpty,
-         );
-         const stateDetails = {
-@@ -388,7 +395,12 @@ const renderList = (title: string, value: unknown) => (
-   <KeyValueInRow
-     Key={title}
-     Value={
--      Array.isArray(value) ? <ListFormatter data={value} /> : <JSONViewFormatter data={value} />
-+      Array.isArray(value) &&
-+      value.every((entry) => typeof entry === 'string' || typeof entry === 'number') ? (
-+        <ListFormatter data={value.map(String)} />
-+      ) : (
-+        <JSONViewFormatter data={value} />
-+      )
-     }
-   />
- );
-```
-
----
-
-### Incident Patch 2: `7cbe834b` (2026-12-04)
-**Commit Message**: Merge pull request #24973 from ARJuice/fix/24917-meshmodel-summary-guards
-
-Merging: approved review from fitzergerald, all checks green (E2E 80 passed, unit, integration, lint, DCO, build), no unresolved threads, branch up to date with master.
-
-**File**: `server/internal/graphql/resolver/meshmodel.go` (modified, +93/-51)
-```diff
-@@ -6,6 +6,7 @@ import (
- 
- 	"github.com/meshery/meshery/server/internal/graphql/model"
- 	"github.com/meshery/meshery/server/models"
-+	"github.com/meshery/meshkit/models/meshmodel/entity"
- 	registry "github.com/meshery/meshkit/models/meshmodel/registry"
- 	regv1alpha3 "github.com/meshery/meshkit/models/meshmodel/registry/v1alpha3"
- 	regv1beta1 "github.com/meshery/meshkit/models/meshmodel/registry/v1beta1"
-@@ -15,18 +16,25 @@ import (
- 
- func (r *Resolver) getMeshModelSummary(ctx context.Context, _ models.Provider, selector model.MeshModelSummarySelector) (*model.MeshModelSummary, error) {
- 	regManager, ok := ctx.Value(models.RegistryManagerKey).(*registry.RegistryManager)
--	summary := &model.MeshModelSummary{}
--	if !ok {
-+	if !ok || regManager == nil {
- 		err := errors.New("unable to get registry manager from context")
- 		return nil, ErrGettingRegistryManager(err)
- 	}
+@@ -0,0 +1,51 @@
++// Renders LayoutActionButton with the real Sistent CustomTooltip (components.test.tsx
++// stubs it), because the behaviour under test lives in MUI's Tooltip: whether an
++// open tooltip labels or describes the element it wraps.
++import React from 'react';
++import { render, screen } from '@testing-library/react';
++import userEvent from '@testing-library/user-event';
++import { configureStore } from '@reduxjs/toolkit';
++import { Provider } from 'react-redux';
++import { SistentThemeProvider } from '@sistent/sistent';
++import { describe, expect, it, vi } from 'vitest';
++import { LayoutActionButton } from './components';
 +
-+	summary := &model.MeshModelSummary{}
- 	switch selector.Type {
- 	case "components":
--		components := getMeshModelComponents(regManager)
-+		components, err := getMeshModelComponents(regManager)
-+		if err != nil {
-+			return nil, err
-+		}
- 		summary.Components = components
- 		summary.Relationships = []*model.MeshModelRelationship{}
- 	case "relationships":
--		relationships := getMeshModelRelationships(regManager)
-+		relationships, err := getMeshModelRelationships(regManager)
-+		if err != nil {
-+			return nil, err
-+		}
- 		summary.Relationships = relationships
- 		summary.Components = []*model.MeshModelComponent{}
- 	}
-@@ -43,68 +51,102 @@ type MeshModelRelationshipResponse struct {
- 	Subtype []string `json:"subType"`
- }
- 
--func getMeshModelRelationships(regManager *registry.RegistryManager) []*model.MeshModelRelationship {
--	res, _, _, _ := regManager.GetEntities(&regv1alpha3.RelationshipFilter{})
--	relationships := make([]*model.MeshModelRelationship, 0)
--	var relmap = make(map[string]*MeshModelRelationshipResponse)
--	for _, r := range res {
--		def, _ := r.(*relationship.RelationshipDefinition)
--		if relmap[string(def.Kind)] == nil {
--			relmap[string(def.Kind)] = &MeshModelRelationshipResponse{
--				Name:    string(def.Kind),
--				Subtype: []string{def.SubType},
--			}
--		} else {
--			relmap[string(def.Kind)].Subtype = append(relmap[string(def.Kind)].Subtype, def.SubType)
--		}
-+func getMeshModelRelationships(regManager *registry.RegistryManager) ([]*model.MeshModelRelationship, error) {
-+	if regManager == nil {
-+		return nil, ErrGettingRegistryManager(errors.New("unable to get registry manager from context"))
- 	}
--	for _, x := range relmap {
--		x.Subtype = filterUniqueElementsArray(x.Subtype)
-+	res, _, _, err := regManager.GetEntities(&regv1alpha3.RelationshipFilter{})
-+	if err != nil {
-+		return nil, ErrGettingMeshModelSummary(err)
- 	}
--	for _, x := range relmap {
-+	return summarizeRelationships(res), nil
-+}
++vi.mock('css/icons.styles', () => ({ iconMedium: {} }));
 +
-+func getMeshModelComponents(regManager *registry.RegistryManager) ([]*model.MeshModelComponent, error) {
-+	if regManager == nil {
-+		return nil, ErrGettingRegistryManager(errors.New("unable to get registry manager from context"))
-+	}
-+	res, _, _, err := regManager.GetEntities(&regv1beta1.ComponentFilter{})
-+	if err != nil {
-+		return nil, ErrGettingMeshModelSummary(err)
-+	}
-+	return summarizeComponents(res), nil
-+}
++const FakeIcon = () => <svg data-testid="fake-icon" />;
 +
-+func summarizeRelationships(res []entity.Entity) []*model.MeshModelRelationship {
-+	counts := groupUniqueCounts(res, func(item entity.Entity) (string, string, bool) {
-+		def, ok := item.(*relationship.RelationshipDefinition)
-+		if !ok || def == nil {
-+			return "", "", false
-+		}
-+		return string(def.Kind), def.SubType, true
-+	})
-+	relationships := make([]*model.MeshModelRelationship, 0, len(counts))
-+	for name, count := range counts {
- 		relationships = append(relationships, &model.MeshModelRelationship{
--			Name:  x.Name,
--			Count: len(x.Subtype),
-+			Name:  name,
-+			Count: count,
- 		})
- 	}
- 	return relationships
- }
- 
--func getMeshModelComponents(regManager *registry.RegistryManager) []*model.MeshModelComponent {
--	res, _, _, _ := regManager.GetEntities(&regv1beta1.ComponentFilter{})
--	components := make([]*model.MeshModelComponent, 0)
--	var response = make(map[string]*MeshModelComponentResponse)
--	for _, r := range res {
--		def, _ := r.(*component.ComponentDefinition)
--		if response[def.Model.Name] == nil {
--			response[def.Model.Name] = &MeshModelComponentResponse{
--				Name:     def.Model.Name,
--				Versions: []string{def.Model.Version},
--			}
--		} else {
--			response[def.Model.Name].Versions = append(response[def.Model.Name].Versions, def.Model.Version)
-+func summarizeComponents(res []entity.Entity) []*model.MeshModelComponent {
-+	counts := groupUniqueCounts(res, func(item entity.Entity) (string, string, bool) {
-+		def, ok := item.(*component.ComponentDefinition)
-+		if !ok {
-+			return "", "", false
- 		}
--	}
--	for _, x := range response {
--		x.Versions = filterUniqueElementsArray(x.Versions)
--	}
--	for _, x := range response {
-+		return componentModelIdentity(def)
-+	})
-+	components := make([]*model.MeshModelComponent,
-```
-
-**File**: `server/internal/graphql/resolver/meshmodel_test.go` (added, +379/-0)
-```diff
-@@ -0,0 +1,379 @@
-+package resolver
-+
-+import (
-+	"context"
-+	"testing"
-+
-+	"github.com/gofrs/uuid"
-+	"github.com/meshery/meshery/server/internal/graphql/model"
-+	"github.com/meshery/meshery/server/models"
-+	meshkiterrors "github.com/meshery/meshkit/errors"
-+	"github.com/meshery/meshkit/models/meshmodel/entity"
-+	registry "github.com/meshery/meshkit/models/meshmodel/registry"
-+	"github.com/meshery/schemas/models/v1alpha3/relationship"
-+	"github.com/meshery/schemas/models/v1beta1/category"
-+	modelv1beta1 "github.com/meshery/schemas/models/v1beta1/model"
-+	"github.com/meshery/schemas/models/v1beta3/component"
-+	connectionv1beta3 "github.com/meshery/schemas/models/v1beta3/connection"
-+)
-+
-+func TestGetMeshModelSummary_ErrorsAndNilGuards(t *testing.T) {
-+	r := &Resolver{}
-+	prov := &stubTestProvider{}
-+
-+	t.Run("missing registry manager in context returns ErrGettingRegistryManager", func(t *testing.T) {
-+		res, err := r.getMeshModelSummary(context.Background(), prov, model.MeshModelSummarySelector{Type: "components"})
-+		if err == nil || res != nil {
-+			t.Fatalf("expected error and nil result, got res=%v, err=%v", res, err)
-+		}
-+		if code := meshkiterrors.GetCode(err); code != ErrGettingRegistryManagerCode {
-+			t.Fatalf("expected code %s, got %s", ErrGettingRegistryManagerCode, code)
-+		}
-+	})
-+
-+	t.Run("typed nil registry manager in context returns ErrGettingRegistryManager without panicking", func(t *testing.T) {
-+		var nilRM *registry.RegistryManager
-+		ctx := context.WithValue(context.Background(), models.RegistryManagerKey, nilRM)
-+		res, err := r.getMeshModelSummary(ctx, prov, model.MeshModelSummarySelector{Type: "components"})
-+		if err == nil || res != nil {
-+			t.Fatalf("expected error and nil result, got res=%v, err=%v", res, err)
-+		}
-+		if code := meshkiterrors.GetCode(err); code != ErrGettingRegistryManagerCode {
-+			t.Fatalf("expected code %s, got %s", ErrGettingRegistryManagerCode, code)
-+		}
-+	})
-+
-+	t.Run("direct helpers guard nil registry manager", func(t *testing.T) {
-+		if comps, err := getMeshModelComponents(nil); err == nil || comps != nil || meshkiterrors.GetCode(err) != ErrGettingRegistryManagerCode {
-+			t.Fatalf("expected ErrGettingRegistryManager for getMeshModelComponents(nil), got comps=%v, err=%v", comps, err)
-+		}
-+		if rels, err := getMeshModelRelationships(nil); err == nil || rels != nil || meshkiterrors.GetCode(err) != ErrGettingRegistryManagerCode {
-+			t.Fatalf("expected ErrGettingRegistryManager for getMeshModelRelationships(nil), got rels=%v, err=%v", rels, err)
-+		}
-+	})
-+
-+	for _, summaryType := range []string{"components", "relationships"} {
-+		t.Run("propagates registry query errors for "+summaryType, func(t *testing.T) {
-+			dbHandler := setupResolverTestDB(t)
-+			rm, err := registry.NewRegistryManager(dbHandler)
-+			if err != nil {
-+				t.Fatalf("NewRegistryManager failed: %v", err)
-+			}
-+			sqlDB, err := dbHandler.DB.DB()
-+			if err != nil {
-+				t.Fatalf("getting sql.DB failed: %v", err)
-+			}
-+			if err := sqlDB.Close(); err != nil {
-+				t.Fatalf("closing sql.DB failed: %v", err)
-+			}
-+
-+			ctx := context.WithValue(context.Background(), models.RegistryManagerKey, rm)
-+			res, err := r.getMeshModelSummary(ctx, prov, model.MeshModelSummarySelector{Type: summaryType})
-+			if err == nil || res != nil {
-+				t.Fatalf("expected ErrGettingMeshModelSummary for %s when DB is closed, got res=%+v, err=%v", summaryType, res, err)
-+			}
-+			if code := meshkiterrors.GetCode(err); code != ErrGettingMeshModelSummaryCode {
-+				t.Fatalf("expected code %s, got %s", ErrGettingMeshModelSummaryCode, code)
-+			}
-+		})
-+
-+		t.Run("returns empty slice without error on empty registry for "+summaryType, func(t *testing.T) {
-+			dbHandler := setupResolverTestDB(t)
-+			rm, err := registry.NewRegistryManager(dbHandler)
-+			if err != nil {
-+				t.Fatalf("NewRegistryManager failed: %v", err)
-+			}
-+
-+			ctx := context.WithValue(context.Background(), models.RegistryManagerKey, rm)
-+			res, err := r.getMeshModelSummary(ctx, prov, model.MeshModelSummarySelector{Type: summaryType})
-+			if err != nil {
-+				t.Fatalf("expected nil error on empty registry, got %v", err)
-+			}
-+			if res == nil {
-+				t.Fatalf("expected non-nil summary")
-+			}
-+			if len(res.Components) != 0 || len(res.Relationships) != 0 {
-+				t.Fatalf("expected empty summary slices, got %+v", res)
-+			}
-+		})
-+	}
-+}
-+
-+func TestSummarizeEntities_DefensiveGuardsAndAggregation(t *testing.T) {
-+	t.Run("summarizeComponents handles nil, wrong type, nil Model, and ModelReference fallback", func(t *testing.T) {
-+		var typedNilComp *component.ComponentDefinition
-+		entities := []entity.Entity{
-+			nil,
-+			typedNilComp,
-+			&relationship.RelationshipDefinition{Kind: "edge", SubType: "mount"},
-+			&component.ComponentDefinition{Model: nil},
-+			&component.ComponentDefinition{
-+				Model: nil,
-+				ModelReference: modelv1beta1.ModelReference{
-+					Name:    "istio",
-+					Version: "1.20.0",
-+				},
-+			},
-+			&component.ComponentDefiniti
-```
-
----
-
-### Incident Patch 3: `fab7c2f2` (2026-12-03)
-**Commit Message**: [UI] Address review feedback on dashboard resource detail formatters
-
-Guard Node status.attribute JSON/condition parsing in view.tsx and preserve condition reason/message details. Require non-empty arrays before rendering tables, default container spec/status to empty arrays, make unknown quantity suffixes explicitly return NaN with clarifying comments, move copy stopPropagation after the text check with inline failure feedback, and render Labels as non-interactive chips unless an onClick filter callback is provided.
-
-Signed-off-by: Sameer Kumar <[REDACTED_EMAIL]>
-
-**File**: `ui/components/dashboard/view-component.test.tsx` (modified, +46/-13)
-```diff
-@@ -33,7 +33,8 @@ afterAll(() => {
-   Reflect.deleteProperty(SVGElement.prototype, 'transform');
- });
- 
--it('renders Node chips, clickable labels, and capacity and allocatable tables', async () => {
-+// Renders Node chips, non-interactive labels without onClick, and capacity/allocatable tables
-+it('renders Node chips, non-interactive labels by default, and capacity/allocatable tables', () => {
-   const annotations = ['node.alpha.kubernetes.io/ttl=0'];
-   const labels = { data: ['kubernetes.io/os=linux'] };
-   renderDetails({
-@@ -44,12 +45,10 @@ it('renders Node chips, clickable labels, and capacity and allocatable tables',
-     totalAllocatable: { pods: '110' },
-   });
-   expectVisible('Conditions', 'Annotations', 'Labels', 'Capacity', 'Allocatable');
--  for (const text of ['Ready', ...annotations]) {
-+  for (const text of ['Ready', ...annotations, ...labels.data]) {
-     expect(screen.getByText(text).closest('.MuiChip-root')).toBeVisible();
-   }
--  const label = screen.getByRole('button', { name: labels.data[0] });
--  expect(label).toHaveClass('MuiChip-root');
--  await userEvent.click(label);
-+  expect(screen.queryByRole('button', { name: labels.data[0] })).not.toBeInTheDocument();
-   for (const [column, value] of [
-     ['Memory', '5036776Ki'],
-     ['Pods', '110'],
-@@ -60,9 +59,28 @@ it('renders Node chips, clickable labels, and capacity and allocatable tables',
-   expect(screen.queryByTestId('json-view')).not.toBeInTheDocument();
- });
- 
-+// Wires LabelFormatter clicks to the provided filter callback when onClick is supplied
-+it('toggles selected labels via LabelFormatter when onClick is provided', async () => {
-+  const onClick = vi.fn();
-+  renderDetails({
-+    labels: {
-+      data: ['kubernetes.io/os=linux', 'kubernetes.io/arch=amd64'],
-+      activeViewFilters: ['kubernetes.io/os=linux'],
-+      onClick,
-+    },
-+  });
-+  await userEvent.click(screen.getByRole('button', { name: 'kubernetes.io/arch=amd64' }));
-+  expect(onClick).toHaveBeenCalledWith(['kubernetes.io/os=linux', 'kubernetes.io/arch=amd64']);
-+});
-+
- const capacity = { cpu: '2', memory: '2Gi', 'ephemeral-storage': '4G' };
- it.each([
-   [capacity, { cpu: '1500000u', memory: '1024Mi', 'ephemeral-storage': '1e9' }, [25, 50, 75]],
-+  [
-+    { cpu: '1000m', memory: '2097152Ki', 'ephemeral-storage': '100Xi' },
-+    { cpu: '500m', memory: '1048576Ki', 'ephemeral-storage': '50Xi' },
-+    [50, 50, null],
-+  ],
-   [{ cpu: '2', memory: '2Gi' }, { cpu: '1', memory: '1Gi' }, [50, 50, null]],
-   [
-     { ...capacity, cpu: '0' },
-@@ -102,6 +120,17 @@ it.each([
-   },
- );
- 
-+// Handles empty table arrays and pending pods with omitted container spec/status safely
-+it('handles empty tolerations arrays and pending pods missing container status safely', () => {
-+  renderDetails({
-+    tolerations: [],
-+    containers: { spec: [{ name: 'pending-web' }] },
-+  });
-+  expect(screen.queryByRole('grid')).not.toBeInTheDocument();
-+  clickText('pending-web');
-+  expectVisible('Unknown');
-+});
-+
- it('keeps toleration columns and volume names, source names, and projections aligned', () => {
-   const sources = [
-     { secret: { name: 'credentials', items: [{ key: 'token', path: 'db/token' }] } },
-@@ -211,7 +240,8 @@ it.each(['containers', 'initContainers'])('shows matched %s diagnostics', (secti
-   expect(screen.getAllByText('0')).toHaveLength(2);
- });
- 
--it('guards container copy on missing and rejected clipboard writes', () => {
-+// Guards container copy on missing/rejected clipboard writes and surfaces copy failure feedback
-+it('guards container copy and surfaces failure on missing or rejected clipboard writes', async () => {
-   const clipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
-   const writeText = vi
-     .fn()
-@@ -224,14 +254,17 @@ it('guards container copy on missing and rejected clipboard writes', () => {
-   clickText('web');
-   clickText('setup');
-   try {
--    for (const value of [{ writeText }, undefined]) {
--      Object.defineProperty(navigator, 'clipboard', { configurable: true, value });
--      for (const text of ['/bin/sh', '--configure']) {
--        fireEvent.click(within(screen.getByText(text).parentElement!).getByRole('button'));
--      }
--    }
-+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined });
-+    fireEvent.click(within(screen.getByText('/bin/sh').parentElement!).getByRole('button'));
-+    expect(screen.getByRole('status')).toHaveTextContent(/unavailable/i);
-+
-+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
-+    fireEvent.click(within(screen.getByText('/bin/sh').parentElement!).getByRole('button'));
-+    await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument());
-+
-+    fireEvent.click(within(screen.getByText('--configure').parentElement!).getByRole('button'));
-+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(/denied/i));
-     expect(writeText.mock.calls).toEqual([['/bin/sh'], ['-
-```
-
-**File**: `ui/components/dashboard/view-component.tsx` (modified, +106/-80)
-```diff
-@@ -1,4 +1,4 @@
--import React, { useContext } from 'react';
-+import React, { useContext, useState } from 'react';
- import { reactJsonTheme } from '../registry/helper';
- import dynamic from 'next/dynamic';
- import { SectionBody, ArrayFormatter, SectionHeading } from '../data-formatter';
-@@ -14,7 +14,6 @@ import {
-   KeyValueInRow,
-   LabelFormatter,
-   ListFormatter,
--  MemoryUsage,
-   NumberStateFormatter,
-   OperatorDynamicFormatter,
-   SecretFormatter,
-@@ -25,6 +24,7 @@ import {
-   TextWithLinkFormatter,
-   Typography,
- } from '@sistent/sistent';
-+import type { MemoryUsage } from '@sistent/sistent';
- import { useTheme } from '@/theme';
- 
- type FormatterMap = Record<string, (value: any) => React.ReactNode>;
-@@ -156,13 +156,18 @@ const quantityMultipliers: Record<string, number> = {
-   Ei: 1024 ** 6,
- };
- 
-+// Sistent 0.24.3's MemoryUsage parses memory/storage with `.replace('Ki', '')`,
-+// which throws when `ephemeral-storage` is omitted and miscalculates ratios for
-+// mixed Kubernetes quantity suffixes (e.g. Gi/Mi/m). Parse quantities here and
-+// render each calculable metric with Sistent's BBChart until Sistent handles them.
- const parseQuantity = (quantity?: string) => {
-   if (typeof quantity !== 'string') return NaN;
-   const parts = /^([+-]?(?:\d+\.?\d*|\.\d+))(?:(e[+-]?\d+)|([a-z]*))$/i.exec(quantity);
-   if (!parts) return NaN;
- 
-   const [, number, exponent, suffix] = parts;
--  return exponent ? Number(quantity) : Number(number) * quantityMultipliers[suffix];
-+  const multiplier = quantityMultipliers[suffix];
-+  return exponent ? Number(quantity) : multiplier === undefined ? NaN : Number(number) * multiplier;
- };
- 
- const detailRow = (title: string, value: React.ReactElement) => (
-@@ -212,7 +217,7 @@ const renderResourceTable = (
-   value: unknown,
-   renderRows: (rows: Record<string, unknown>[]) => React.ReactElement,
- ) => {
--  if (Array.isArray(value) && value.every(_.isPlainObject)) {
-+  if (Array.isArray(value) && value.length > 0 && value.every(_.isPlainObject)) {
-     return detailRow(title, renderRows(value));
-   }
-   const content =
-@@ -246,85 +251,102 @@ const ResourceRows = ({ rows }: { rows: Record<string, unknown>[] }) => {
-   );
- };
- 
--const copyFormattedText = async (event: React.MouseEvent) => {
--  if (!(event.target instanceof Element)) return;
--  const button = event.target.closest('div + span > button.MuiIconButton-root');
--  if (!button) return;
--
--  event.stopPropagation();
--  const text = button.parentElement?.previousElementSibling?.textContent;
--  if (!text) return;
--
--  try {
--    await navigator.clipboard?.writeText(text);
--  } catch {
--    return;
--  }
--};
-+// Tied to Sistent 0.24.3's ContainerFormatter / OperatorDynamicFormatter copy
-+// button markup (`div + span > button.MuiIconButton-root`) to guard clipboard
-+// writes when Meshery is served over insecure HTTP or clipboard access is denied.
-+const CONTAINER_COPY_BUTTON_SELECTOR = 'div + span > button.MuiIconButton-root';
- 
- type ContainerSpec = React.ComponentProps<typeof ContainerFormatter>['containerSpec'] & {
-   name: string;
-   envFrom?: unknown[];
- };
- 
-+const ContainerList = ({ spec = [], status = [] }: { spec?: ContainerSpec[]; status?: any[] }) => {
-+  const [copyError, setCopyError] = useState<string | null>(null);
-+
-+  const handleCopyCapture = async (event: React.MouseEvent) => {
-+    if (!(event.target instanceof Element)) return;
-+    const button = event.target.closest(CONTAINER_COPY_BUTTON_SELECTOR);
-+    if (!button) return;
-+
-+    const text = button.parentElement?.previousElementSibling?.textContent;
-+    if (!text) return;
-+
-+    event.stopPropagation();
-+    if (!navigator.clipboard?.writeText) {
-+      setCopyError('Copy is unavailable in this browser context.');
-+      return;
-+    }
-+
-+    try {
-+      await navigator.clipboard.writeText(text);
-+      setCopyError(null);
-+    } catch {
-+      setCopyError('Copy failed: clipboard access was denied.');
-+    }
-+  };
-+
-+  return (
-+    <Box onClickCapture={handleCopyCapture} sx={{ px: 1 }}>
-+      {copyError && (
-+        <Typography variant="caption" color="error" role="status" sx={{ display: 'block', mb: 1 }}>
-+          {copyError}
-+        </Typography>
-+      )}
-+      {spec.map((containerSpec) => {
-+        const containerStatus = status.find(({ name }) => name === containerSpec.name);
-+        const volumeMountSubpaths = containerSpec.volumeMounts
-+          ?.filter((mount) => _.has(mount, 'subPath') || _.has(mount, 'subPathExpr'))
-+          .map((mount) => _.pick(mount, ['name', 'mountPath', 'subPath', 'subPathExpr']));
-+        const specDetails = _.omitBy(
-+          { envFrom: containerSpec.envFrom, volumeMountSubpaths },
-+          _.isEmpty,
-+        );
-+        const stateDetails = {
-+          ..._.omit(_.values(containerStatus?.state)[0], 'startedAt'),
-+          ..._.pick(containerStatus, ['ready', 'started', 'imageID']),
-+        };
-+        const details = {
-+          'Container Details': specDetails,
-+          'State Deta
-```
-
-**File**: `ui/components/dashboard/view.test.tsx` (modified, +14/-2)
-```diff
-@@ -177,24 +177,36 @@ describe('View', () => {
-     expect(setView).toHaveBeenCalledWith('all');
-   });
- 
-+  // Preserves Node readiness status and condition reason/message details when present
-   it.each([
-     ['True', 'Ready'],
-     ['False', 'NotReady'],
-     ['Unknown', 'Unknown'],
-   ])('shows Node readiness %s as %s and preserves condition values', (ready, status) => {
-     const conditions = [
-       { type: 'MemoryPressure', status: 'False' },
--      { type: 'Ready', status: ready },
-+      { type: 'Ready', status: ready, reason: 'KubeletStatus', message: 'node check' },
-     ];
-     const resource = { kind: 'Node', status: { attribute: JSON.stringify({ conditions }) } };
-     render(<View setView={setView} resource={resource} k8sConfig={{}} />);
-     const details = JSON.parse(screen.getByTestId('op-formatter').textContent!);
-     expect(details).toMatchObject({
-       status,
--      conditions: ['MemoryPressure: False', `Ready: ${ready}`],
-+      conditions: ['MemoryPressure: False', `Ready: ${ready} - KubeletStatus - node check`],
-     });
-   });
- 
-+  // Falls back safely without blanking the detail view when Node status.attribute is malformed or non-array
-+  it.each(['{not-json', JSON.stringify({ conditions: 'not-an-array' })])(
-+    'handles malformed Node status.attribute (%s) safely',
-+    (attribute) => {
-+      const resource = { kind: 'Node', status: { attribute } };
-+      render(<View setView={setView} resource={resource} k8sConfig={{}} />);
-+      const details = JSON.parse(screen.getByTestId('op-formatter').textContent!);
-+      expect(details).toMatchObject({ status: 'Unknown', conditions: [] });
-+    },
++const renderButton = () =>
++  render(
++    <Provider
++      store={configureStore({ reducer: { ui: (state = { isDrawerCollapsed: false }) => state } })}
++    >
++      <SistentThemeProvider>
++        <LayoutActionButton
++          Icon={FakeIcon}
++          label="Cancel"
++          action={vi.fn()}
++          description="Stop editing and discard any unsaved changes"
++          isShown
++        />
++      </SistentThemeProvider>
++    </Provider>,
 +  );
 +
-   it('renders cleanly without crashing when connection data is loading (undefined)', () => {
-     useGetConnectionsQuery.mockReturnValue({ data: undefined });
-     render(
++describe('LayoutActionButton tooltip accessibility', () => {
++  it('keeps the button named by its label while the tooltip is open', async () => {
++    const user = userEvent.setup();
++    renderButton();
++
++    await user.hover(screen.getByText('Cancel'));
++    expect(await screen.findByRole('tooltip')).toHaveTextContent(
++      'Stop editing and discard any unsaved changes',
++    );
++
++    // Hovering used to rename the button to the tooltip text (aria-labelledby),
++    // which stalled the dashboard E2E test's click on { name: 'Cancel' }.
++    expect(screen.getByRole('button', { name: 'Cancel' })).toBeInTheDocument();
++    expect(
++      screen.queryByRole('button', { name: 'Stop editing and discard any unsaved changes' }),
++    ).not.toBeInTheDocument();
++  });
++});
 ```
 
-**File**: `ui/components/dashboard/view.tsx` (modified, +36/-4)
+**File**: `ui/components/dashboard/components.tsx` (modified, +6/-2)
 ```diff
-@@ -78,18 +78,50 @@ const View = ({ setView, resource, k8sConfig }: DashboardViewProps) => {
-   const { getResourceCleanData } = useResourceCleanData();
-   const router = useRouter();
-   const cleanData = useMemo(() => {
--    const data = getResourceCleanData({ resource, router });
-+    let conditions: { type: string; status: string; reason?: string; message?: string }[] = [];
-+    let safeResource = resource;
-+    if (
-+      (resource?.kind === 'Node' || resource?.component?.kind === 'Node') &&
-+      typeof resource?.status?.attribute === 'string'
-+    ) {
-+      try {
-+        const parsed = JSON.parse(resource.status.attribute);
-+        if (Array.isArray(parsed?.conditions)) {
-+          conditions = parsed.conditions;
-+        } else if (parsed && typeof parsed === 'object') {
-+          safeResource = {
-+            ...resource,
-+            status: {
-+              ...resource.status,
-+              attribute: JSON.stringify({ ...parsed, conditions: [] }),
-+            },
-+          };
-+        } else {
-+          safeResource = {
-+            ...resource,
-+            status: { ...resource.status, attribute: '{}' },
-+          };
-+        }
-+      } catch {
-+        safeResource = {
-+          ...resource,
-+          status: { ...resource.status, attribute: '{}' },
-+        };
+@@ -192,9 +192,13 @@ export const LayoutActionButton = ({
+     return null;
+   }
+ 
++  // `describeChild` makes the tooltip the button's accessible description, not
++  // its name. Without it, CustomTooltip (which passes MUI a non-string title)
++  // sets aria-labelledby on the child while the tooltip is open, so hovering
++  // "Cancel" renames the button to its description text.
+   if (!alwaysShowLabel && ((isSmallTablet && !isDrawerCollapsed) || isMobile)) {
+     return (
+-      <CustomTooltip title={description} variant="standard">
++      <CustomTooltip title={description} variant="standard" describeChild>
+         <ActionButton
+           variant="text"
+           onClick={action}
+@@ -207,7 +211,7 @@ export const LayoutActionButton = ({
+ 
+   return (
+     <ActionButton variant="text" onClick={action} endIcon={<Icon {...iconsProps} />}>
+-      <CustomTooltip title={description} variant="standard">
++      <CustomTooltip title={description} variant="standard" describeChild>
+         <div>{label}</div>
+       </CustomTooltip>
+     </ActionButton>
+```
+
+**File**: `ui/tests/e2e/dashboard.spec.ts` (modified, +9/-1)
+```diff
+@@ -113,7 +113,15 @@ test.describe('Dashboard', () => {
+     await expect(page.getByRole('button', { name: 'Reset', exact: true })).toBeVisible();
+     await expect(widgetsHeading).toBeVisible();
+ 
+-    await page.getByRole('button', { name: 'Cancel', exact: true }).click();
++    // Cancel renders where Edit was, under the pointer. Open its tooltip first so
++    // the click runs against the hovered state every time: an open tooltip used
++    // to rename the button to its description, stalling this click.
++    const cancelButton = page.getByRole('button', { name: 'Cancel', exact: true });
++    await cancelButton.hover();
++    await expect(
++      page.getByRole('tooltip').filter({ hasText: 'Stop editing and discard any unsaved changes' }),
++    ).toBeVisible();
++    await cancelButton.click();
+     await expect(page.getByRole('button', { name: 'Edit', exact: true })).toBeVisible();
+     await expect(widgetsHeading).toBeHidden();
+     expect(preferenceWrites).toEqual([]);
+```
+
+---
+
+### Incident Patch 2: `d13da531` (2026-12-04)
+**Commit Message**: no-mistakes(ci): Fixed the maintainer finding: `GetK8sMeshModelComponents` could return zero components with a nil error. That let `RegisterK8sMeshModelComponents` report a successful registration of nothing. The rule that must hold: the function must never return an empty result with a nil error. It applies in two places in `server/models/meshmodel/core/register.go`: the OpenAPI v3 `contents` guard and the discovery `apiResources` guard. **Fix:** Both guards now check only whether the result is empty (`len(...) == 0`) and no longer also require an error. - If the error is already set, it is kept as it is. - If the error is nil, the code now creates one: "the Kubernetes OpenAPI v3 index lists no API group documents" or "the Kubernetes API discovery returned no resources". This is needed because `errors.Join(nil, nil)` is nil. - The discovery guard still returns `ErrGetK8sComponents(errors.Join(fetchErr, discoveryErr))`, so the OpenAPI fetch diagnostic is still kept when both steps fail. - The partial-result paths are unchanged. **New tests in `register_test.go`:** - `TestGetK8sMeshModelComponents_EmptyOpenAPIIndex`: the OpenAPI index lists no API groups and there is no error. - `Te
+
+**File**: `server/models/meshmodel/core/register.go` (modified, +8/-2)
+```diff
+@@ -249,11 +249,17 @@ func GetK8sMeshModelComponents(kubeconfig []byte) ([]component.ComponentDefiniti
+ 		return nil, patterncore.ErrGetK8sComponents(err)
+ 	}
+ 	contents, fetchErr := mergeAllAPIResults(content, cli)
+-	if fetchErr != nil && len(contents) == 0 {
++	if len(contents) == 0 {
++		if fetchErr == nil {
++			fetchErr = errors.New("the Kubernetes OpenAPI v3 index lists no API group documents")
++		}
+ 		return nil, patterncore.ErrGetK8sComponents(fetchErr)
+ 	}
+ 	apiResources, discoveryErr := getAPIRes(cli)
+-	if discoveryErr != nil && len(apiResources) == 0 {
++	if len(apiResources) == 0 {
++		if discoveryErr == nil {
++			discoveryErr = errors.New("the Kubernetes API discovery returned no resources")
++		}
+ 		return nil, patterncore.ErrGetK8sComponents(errors.Join(fetchErr, discoveryErr))
+ 	}
+ 
+```
+
+**File**: `server/models/meshmodel/core/register_test.go` (modified, +66/-0)
+```diff
+@@ -708,3 +708,69 @@ func TestGetK8sMeshModelComponents_AllDiscoveryFails(t *testing.T) {
+ 		t.Errorf("expected no components without any discovered resources, got %d", len(components))
+ 	}
+ }
++
++// emptyCoreResources is a core/v1 discovery document that lists no resources.
++const emptyCoreResources = `{"kind":"APIResourceList","groupVersion":"v1","resources":[]}`
++
++func TestGetK8sMeshModelComponents_EmptyOpenAPIIndex(t *testing.T) {
++	srv := fakeKubeAPIServer(t, nil, nil)
++
++	components, err := GetK8sMeshModelComponents(kubeconfigFor(srv.URL))
++
++	if err == nil {
++		t.Fatal("expected an error when the OpenAPI index lists no API groups, got nil")
++	}
++	if !strings.Contains(err.Error(), "no API group documents") {
++		t.Errorf("expected error to explain the empty OpenAPI index, got: %v", err)
++	}
++	if len(components) != 0 {
++		t.Errorf("expected no components, got %d", len(components))
++	}
++}
++
++func TestGetK8sMeshModelComponents_EmptyDiscovery(t *testing.T) {
++	srv := fakeKubeAPIServer(t, map[string]http.HandlerFunc{
++		"api/v1": respond(http.StatusOK, podOpenAPIDoc),
++	}, map[string]http.HandlerFunc{
++		"/api/v1": respond(http.StatusOK, emptyCoreResources),
++	})
++
++	components, err := GetK8sMeshModelComponents(kubeconfigFor(srv.URL))
++
++	if err == nil {
++		t.Fatal("expected an error when discovery returns no resources, got nil")
++	}
++	if !strings.Contains(err.Error(), "discovery returned no resources") {
++		t.Errorf("expected error to explain the empty discovery result, got: %v", err)
++	}
++	if len(components) != 0 {
++		t.Errorf("expected no components, got %d", len(components))
++	}
++}
++
++// When discovery yields nothing usable after an OpenAPI group also failed,
++// both failures must be reported rather than the fetch error being dropped.
++func TestGetK8sMeshModelComponents_FetchAndDiscoveryFail(t *testing.T) {
++	srv := fakeKubeAPIServer(t, map[string]http.HandlerFunc{
++		"api/v1":       respond(http.StatusOK, podOpenAPIDoc),
++		"apis/apps/v1": respond(http.StatusServiceUnavailable, "unavailable"),
++	}, map[string]http.HandlerFunc{
++		"/api/v1":                      respond(http.StatusOK, emptyCoreResources),
++		"/apis":                        respond(http.StatusOK, metricsGroupList),
++		"/apis/metrics.k8s.io/v1beta1": respond(http.StatusServiceUnavailable, "unavailable"),
++	})
++
++	components, err := GetK8sMeshModelComponents(kubeconfigFor(srv.URL))
++
++	if err == nil {
++		t.Fatal("expected an error when no resources were discovered, got nil")
++	}
++	for _, text := range []string{"/openapi/v3/apis/apps/v1", "metrics.k8s.io/v1beta1"} {
++		if !strings.Contains(err.Error(), text) {
++			t.Errorf("expected error to contain %q, got: %v", text, err)
++		}
++	}
++	if len(components) != 0 {
++		t.Errorf("expected no components, got %d", len(components))
++	}
++}
+```
+
+---
+
+### Incident Patch 3: `d5d4eb4b` (2026-12-05)
+**Commit Message**: Merge pull request #25058 from Jenil1905/fix/performance-result-errors-25054
+
+[UI] Show accurate Fortio failure percentages in performance results
+
+**File**: `docs/content/en/guides/performance-management/interpreting-performance-test-results/index.md` (modified, +8/-0)
+```diff
+@@ -10,6 +10,14 @@ When a performance test finishes, Meshery analyzes the results and stores them u
+ 
+ Open **Performance → Profiles**, open a profile, and select a result. The chart shows the latency distribution as a histogram, with the percentiles (such as p50, p90, and p99) and the achieved queries per second.
+ 
++For Fortio runs, the **Errors** field in the result metadata and chart title
++shows the percentage of all requests that failed. Meshery uses Fortio's measured
++failure count when it is valid. If that count is missing or invalid, Meshery
++counts HTTP 2xx and 418 responses and gRPC `SERVING` responses as successes.
++All other requests count as failures in that calculation. If the request total
++is invalid, or the fallback success counts are invalid or exceed that total,
++both displays show `N/A`.
++
+ <img src="images/performance-dashboard.png" alt="Performance results in Meshery" />
+ 
+ <img src="images/chart.png" alt="Latency histogram of a performance test" />
+```
+
+**File**: `ui/lib/__tests__/chartjs-formatter.test.ts` (modified, +61/-0)
+```diff
+@@ -121,6 +121,67 @@ describe('formatDate', () => {
+   });
+ });
+ 
++describe('Fortio error reporting', () => {
++  const checkErrors = (result, metadata: string, title = metadata) => {
++    expect(getMetadata(null, result).errors.display.value).toBe(metadata);
++    expect(makeTitle(null, result)).toContain(`Errors: ${title}`);
++  };
++
++  it.each([201, 204, 299, 418])('counts HTTP %i as successful in older results', (status) => {
++    checkErrors(makeResult({ RetCodes: { [status]: 100 } }), 'No Errors', 'No Error');
++  });
++
++  it('counts mixed HTTP outcomes when only status codes are available', () => {
++    checkErrors(makeResult({ RetCodes: { 200: 20, 204: 60, 500: 20 } }), '20% errors');
++  });
++
++  it.each([
++    [0, 'No Errors', 'No Error'],
++    [100, '100% errors!', '100% errors!'],
++  ] as const)('uses the measured failure count of %i', (count, metadata, title) => {
++    const result = makeResult({ ErrorsDurationHistogram: { Count: count }, RetCodes: null });
++    checkErrors(result, metadata, title);
++  });
++
++  it('prefers two measured failures in ten requests even when all returned HTTP 200', () => {
++    const result = makeResult({
++      DurationHistogram: {
++        ...makeResult().DurationHistogram,
++        Count: 10,
++        Data: [{ Start: 0.001, End: 0.02, Count: 10, Percent: 100 }],
++      },
++      ErrorsDurationHistogram: { Count: 2 },
++      RetCodes: { 200: 10 },
++    });
++    checkErrors(result, '20% errors');
++  });
++
++  it('falls back to status codes for an invalid measured count', () => {
++    const result = makeResult({ ErrorsDurationHistogram: { Count: 101 }, RetCodes: { 204: 75 } });
++    checkErrors(result, '25% errors');
++  });
++
++  it.each([-1, 100.5])('reports N/A for an invalid request total of %s', (total) => {
++    const result = makeResult({
++      DurationHistogram: { ...makeResult().DurationHistogram, Count: total },
++      ErrorsDurationHistogram: { Count: 0 },
++    });
++    checkErrors(result, 'N/A');
++  });
++
++  it('reports N/A when successful status counts add up to more than the request total', () => {
++    checkErrors(makeResult({ RetCodes: { 200: 60, 204: 41 } }), 'N/A');
++  });
++
++  it.each([-1, 0.5])('reports N/A for an invalid successful status count of %s', (count) => {
++    checkErrors(makeResult({ RetCodes: { 204: count } }), 'N/A');
++  });
++
++  it('keeps gRPC health checks compatible with older results', () => {
++    checkErrors(makeResult({ RetCodes: { SERVING: 75, NOT_SERVING: 25 } }), '25% errors');
++  });
++});
++
+ describe('getMetadata', () => {
+   it('uses Labels when rawdata is not supplied', () => {
+     const md = getMetadata(null, makeResult());
+```
+
+**File**: `ui/lib/chartjs-formatter.ts` (modified, +26/-29)
+```diff
+@@ -60,6 +60,30 @@ function getLabels(res) {
+   return res.Labels?.split(' -_- ') || [];
+ }
+ 
++function formatErrorRate(res, noErrors: string): string {
++  const total = res.DurationHistogram.Count;
++  if (!Number.isSafeInteger(total) || total < 0) return 'N/A';
++
++  let failures = res.ErrorsDurationHistogram?.Count;
++  if (!Number.isSafeInteger(failures) || failures < 0 || failures > total) {
++    // Older Fortio results only have RetCodes. Fortio accepts 2xx and 418 for
++    // HTTP requests and SERVING for gRPC health checks.
++    let successes = 0;
++    for (const [code, count] of Object.entries<number>(res.RetCodes ?? {})) {
++      if (code === 'SERVING' || code === '418' || /^2[0-9]{2}$/.test(code)) {
++        if (!Number.isSafeInteger(count) || count < 0) return 'N/A';
++        successes += count;
 +      }
 +    }
++    if (successes > total) return 'N/A';
++    failures = total - successes;
++  }
 +
-+    const data = getResourceCleanData({ resource: safeResource, router });
-     if (data.kind !== 'Node') return data;
- 
--    const conditions: { type: string; status: string }[] =
--      JSON.parse(resource?.status?.attribute || '{}')?.conditions ?? [];
-     const readiness = conditions.find(({ type }) => type === 'Ready')?.status;
-     const status = readiness === 'True' ? 'Ready' : readiness === 'False' ? 'NotReady' : 'Unknown';
- 
-     return {
-       ...data,
-       status,
--      conditions: conditions.map(({ type, status }) => `${type}: ${status}`),
-+      conditions: conditions.map(({ type, status, reason, message }) =>
-+        [`${type}: ${status}`, reason, message].filter(Boolean).join(' - '),
-+      ),
-     };
-   }, [getResourceCleanData, resource, router]);
- 
++  if (failures === 0) return noErrors;
++  if (failures === total) return '100% errors!';
++  return `${myRound((100 * failures) / total, 2)}% errors`;
++}
++
+ /**
+  * getMetadata takes in the test data and returns an object
+  * with partially computed data and a "display" field
+@@ -128,18 +152,7 @@ export function getMetadata(rawdata, res) {
+     errors: {
+       display: {
+         key: 'Errors',
+-        value: (() => {
+-          const status = res.RetCodes?.[200] || res.RetCodes?.SERVING || 0;
+-          const total = res.DurationHistogram.Count;
+-
+-          if (status !== total) {
+-            if (status) return myRound((100.0 * (total - status)) / total, 2) + '% errors';
+-
+-            return '100% errors!';
+-          }
+-
+-          return 'No Errors';
+-        })(),
++        value: formatErrorRate(res, 'No Errors'),
+       },
+     },
+     percentiles: {
+@@ -261,22 +274,6 @@ export function makeTitle(rawdata, res) {
+     }
+     percStr = percStr.slice(0, -2);
+   }
+-  var statusOk =
+-    typeof res.RetCodes !== 'undefined' && res.RetCodes !== null ? res.RetCodes[200] : 0;
+-  if (!statusOk) {
+-    // grpc results
+-    statusOk =
+-      typeof res.RetCodes !== 'undefined' && res.RetCodes !== null ? res.RetCodes.SERVING : 0;
+-  }
+-  var total = res.DurationHistogram.Count;
+-  var errStr = 'No Error';
+-  if (statusOk !== total) {
+-    if (statusOk) {
+-      errStr = myRound((100.0 * (total - statusOk)) / total, 2) + '% errors';
+-    } else {
+-      errStr = '100% errors!';
+-    }
+-  }
+   title.push(`Target QPS: ${res.RequestedQPS} ( Actual QPS: ${myRound(res.ActualQPS, 1)} )`);
+   title.push(`No of Connections: ${res.NumThreads}`);
+   title.push(
+@@ -285,7 +282,7 @@ export function makeTitle(rawdata, res) {
+       1,
+     )} )`,
+   );
+-  title.push(`Errors: ${errStr}`);
++  title.push(`Errors: ${formatErrorRate(res, 'No Error')}`);
+   title.push(percStr_2);
+   if (res.kubernetes) {
+     title.push(`Kubernetes server version: ${res.kubernetes.server_version}`);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #24976** (closed): Add newcomer meeting preparation notes (@Maanvi212006)
-- **PR #24973** (2026-12-04): fix(server): guard nil pointers and errors in getMeshModelSummary (Fixes #24917) (@ARJuice)
-- **PR #24967** (2026-12-04): fix(relationships): trim whitespace-padded model name in relationship view (@SachinyadavAug20)
-- **PR #24962** (2026-12-04): fix(mesheryctl): reject empty or whitespace-only argument in connection view (@madhavzanwar)
-- **PR #24961** (closed): fix(mesheryctl): trim connection view lookup arguments (@SachinyadavAug20)
-- **PR #24957** (2026-12-04): [Server] Query MeshSync tables and guard nil DB/logger in getTelemetryComps (@patelshivani2283-lab)
+- **PR #25061** (2026-12-05): fix(mesheryctl): preserve fractional QPS in perf result output (@x1-xh)
+- **PR #25058** (2026-12-05): [UI] Show accurate Fortio failure percentages in performance results (@Jenil1905)
+- **PR #25049** (2026-12-05): fix(mesheryctl): preserve full filter ID in verbose remote list (@madhavzanwar)
+- **PR #25047** (2026-12-05): fix(cli): trim whitespace from orgId in environment list (@SachinyadavAug20)
+- **PR #25045** (2026-12-05): [Server] Bound telemetry request bodies and guard nil logger/SystemID (@patelshivani2283-lab)
+- **PR #25039** (2026-12-05): fix(server): eliminate GraphQL data-plane N+1 queries with request-scoped dataloader (@nishant-devv)
 
 ---
 
@@ -1572,45 +1261,64 @@ Signed-off-by: Sameer Kumar <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [UI] Guard list entries for ListFormatter and keep workingDir and securityContex
+## X. no-mistakes(ci): Fixed the cause of the failing `tests-e2e / E2E Tests` check. I
 
 **RULE**:
-When implementing operations in `ui/components/dashboard/view-component.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ui/components/dashboard/LayoutActionButton.a11y.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a392f464`: [UI] Guard list entries for ListFormatter and keep workingDir and securityContext in container details. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b29ec5c8`: no-mistakes(ci): Fixed the cause of the failing `tests-e2e / E2E Tests` check. It was not a flake. It was an accessibility bug in the dashboard's edit-mode buttons. **Invariant:** a `LayoutActionButton`'s accessible name must stay its visible label, even while its tooltip is open. Before the fix, Sistent's `CustomTooltip` passed MUI a non-string title, so an open tooltip set `aria-labelledby` on the child. That renamed the "Cancel" button to "Stop editing and discard any unsaved changes". The E2E click on `{ name: 'Cancel' }` then never matched and timed out after 180 s. The same invariant applies to both `CustomTooltip` uses in `LayoutActionButton`: the icon-only branch and the labelled branch. Both are fixed. **Changes** (the patch from the driver instructions, applied exactly): - `ui/components/dashboard/components.tsx`: added `describeChild` to both `CustomTooltip` usages, with a short comment explaining why. The tooltip now describes the button instead of naming it. - New `ui/components/dashboard/LayoutActionButton.a11y.test.tsx`: renders the real Sistent tooltip inside `SistentThemeProvider` and hovers "Cancel". It waits for the tooltip, then checks that the button is still n. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/components/dashboard/view-component.test.tsx`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/components/dashboard/LayoutActionButton.a11y.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// Handles empty table arrays, non-array and object-entry list fields, and accessible container disclosure safely
-it('handles empty tolerations, non-array/object-entry list fields, and accessible container disclosure', async () => {
-    accessModes: [{ mode: 'custom' }],
-    nodeSelector: { read: true },
-  expect(screen.getAllByTestId('json-view').map((el) => JSON.parse(el.textContent!))).toEqual([
-    [{ mode: 'custom' }],
-    { read: true },
-  ]);
-    workingDir: '/app',
-    securityContext: { runAsUser: 1000 },
-  expectVisible('Running', '7', 'containerd://web', 'web@sha256:01234', '/app', '1000');
+// Renders LayoutActionButton with the real Sistent CustomTooltip (components.test.tsx
+// stubs it), because the behaviour under test lives in MUI's Tooltip: whether an
+// open tooltip labels or describes the element it wraps.
+import React from 'react';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { configureStore } from '@reduxjs/toolkit';
+import { Provider } from 'react-redux';
+import { SistentThemeProvider } from '@sistent/sistent';
+import { describe, expect, it, vi } from 'vitest';
+import { LayoutActionButton } from './components';
+
+vi.mock('css/icons.styles', () => ({ iconMedium: {} }));
+
+const FakeIcon = () => <svg data-testid="fake-icon" />;
+
+const renderButton = () =>
+  render(
+    <Provider
+      store={configureStore({ reducer: { ui: (state = { isDrawerCollapsed: false }) => state } })}
+    >
+      <SistentThemeProvider>
+        <LayoutActionButton
+          Icon={FakeIcon}
+          label="Cancel"
+          action={vi.fn()}
+          description="Stop editing and discard any unsaved changes"
+          isShown
+        />
+      </SistentThemeProvider>
+    </Provider>,
+  );
+
+describe('LayoutActionButton
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Handles empty table arrays, non-array list fields, and accessible container disclosure safely
-it('handles empty tolerations, non-array list fields, and accessible container disclosure', async () => {
-    accessModes: { read: true },
-  expect(JSON.parse(screen.getByTestId('json-view').textContent!)).toEqual({ read: true });
-  expectVisible('Running', '7', 'containerd://web', 'web@sha256:01234');
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a392f464` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b29ec5c8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

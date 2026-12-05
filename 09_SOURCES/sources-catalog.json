@@ -395,8 +395,8 @@
     "sourceUrl": "https://huggingface.co/SupersonicLabs/Julia-1",
     "sourceVersion": "hf-supersoniclabs-julia-1",
     "license": "Open-Source",
-    "contentHash": "57b197fa2c245c91b8774dc0a979a363410f6051f410de1fe83526b31dcc5732",
-    "lastHarvestedAt": "2026-12-01T14:14:10.460Z",
+    "contentHash": "9048fae6dc458de022651fca2e068e0ed5614d075f64d565c8d832dae5569a1e",
+    "lastHarvestedAt": "2026-12-05T09:13:24.099Z",
     "learningId": "learn-huggingface-supersoniclabs-julia-1"
   },
   "hf-apple-lensvlm-9b": {
@@ -5003,10 +5003,10 @@
     "repository": "meshery/meshery",
     "platform": "github",
     "sourceUrl": "https://github.com/meshery/meshery",
-    "sourceVersion": "7cbe834b",
+    "sourceVersion": "84205dbb",
     "license": "Apache-2.0",
-    "contentHash": "52a06b1502e8cd33d5b3212dbda58665c0c004448411ae860e929a95d0a2dfaf",
-    "lastHarvestedAt": "2026-12-04T09:35:43.388Z",
+    "contentHash": "700b953344d6eb58df56b7284f669816fbc768e77342a0bfe3acc69ef64fb85d",
+    "lastHarvestedAt": "2026-12-05T09:11:56.137Z",
     "learningId": "learn-github-meshery-meshery"
   },
   "arangodb-arangodb": {

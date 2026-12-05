@@ -16338,3 +16338,6 @@
 | `CYCLE-20261205-K6WP` | `2026-12-05T08:58:28.729Z` | `crossplane/crossplane` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11374` | Yes (`3dc1d58c...`) |
 | `CYCLE-20261205-K9C1` | `2026-12-05T08:58:31.873Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12395` | Yes (`16eed269...`) |
 | `CYCLE-20261205-L01L` | `2026-12-05T08:59:06.489Z` | `XingChen-AGI/Xing4.0-29B-A4B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12396, Rule 12397, Rule 12398` | Yes (`081aa32a...`) |
+| `CYCLE-20261205-1HWK` | `2026-12-05T09:11:56.132Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12399` | Yes (`700b9533...`) |
+| `CYCLE-20261205-3DRY` | `2026-12-05T09:13:24.094Z` | `SupersonicLabs/Julia-1` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12400, Rule 12401` | Yes (`9048fae6...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T09:14:08.976Z` | `meshery-meshery` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-0FDB6FAB` [Domain K] | Yes (`468893ed...`) |
