@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T10:20:17.904Z",
+  "last_updated": "2026-12-05T10:34:22.308Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -545,14 +545,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-orcarouter-orcasaq-2-27b",
-      "content_hash": "02db314d7aa8d41725fdbfeeeac30d022af4e5864661633e88b0ece04e3e0a36",
-      "verified_at": "2026-12-01T15:10:53.440Z",
+      "content_hash": "0421866ba89945d215f9c74e880a9e85b60f5b1e49383b4f4ae306388aabc9ea",
+      "verified_at": "2026-12-05T10:34:10.540Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T15:10:53.440Z"
+      "last_updated": "2026-12-05T10:34:10.540Z"
     },
     "TaichuAI/ZDTaichu5.0-9B": {
       "repository": "TaichuAI/ZDTaichu5.0-9B",
@@ -5061,14 +5061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-doobidoo-mcp-memory-service",
-      "content_hash": "5dae6eccacff7eaa99a276ff1465ea01cb2ad06ab6cb679abf1a7d135a55ccd5",
-      "verified_at": "2026-12-04T08:21:47.103Z",
+      "content_hash": "3af6576cffbc4e098ff60d3dea3b169e2b6c021064784ed478360c7a99cd3ce2",
+      "verified_at": "2026-12-05T10:34:22.308Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T08:21:47.103Z"
+      "last_updated": "2026-12-05T10:34:22.308Z"
     },
     "21st-dev/magic-mcp": {
       "repository": "21st-dev/magic-mcp",
@@ -8016,14 +8016,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-diggerhq-digger",
-      "content_hash": "e13be0207a9b7064ac197aafe8d5f7c19338cc259f9a94989ff03c45a4f4131d",
-      "verified_at": "2026-11-17T12:24:56.766Z",
+      "content_hash": "cc3b687bd9589cd339d1613aecfd9827a8129af6389c91915cb62c2b50b05af8",
+      "verified_at": "2026-12-05T10:34:17.871Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-17T12:24:56.766Z"
+      "last_updated": "2026-12-05T10:34:17.871Z"
     },
     "pingcap/talent-plan": {
       "repository": "pingcap/talent-plan",

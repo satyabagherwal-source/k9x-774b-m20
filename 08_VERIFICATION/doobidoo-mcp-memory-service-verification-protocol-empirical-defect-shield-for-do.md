@@ -4,22 +4,22 @@
 {
   "source_repository": "doobidoo/mcp-memory-service",
   "source_url": "https://github.com/doobidoo/mcp-memory-service",
-  "source_version": "0e489fb0",
+  "source_version": "7b7a9a6d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T08:21:47.369Z",
+  "timestamp": "2026-12-05T10:34:22.641Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-doobidoo-mcp-memory-service",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `0e489fb0`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T08:21:47.369Z`  
+> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `7b7a9a6d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T10:34:22.641Z`  
 > **Learning ID**: `learn-github-doobidoo-mcp-memory-service`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `doobidoo/mcp-memory-service` (Commit: `0e489fb0`)
+- **Target Repository**: `doobidoo/mcp-memory-service` (Commit: `7b7a9a6d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T08:21:41.619Z  
+> **Harvest Timestamp**: 2026-12-05T10:34:20.789Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Open-source persistent memory for AI agent pipelines (LangGraph, CrewAI, AutoGen) and Claude. REST API + knowledge graph + autonomous consolidation.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 2183 stars
+- **Stars / Engagement**: 2187 stars
 
 ---
 
@@ -383,6 +383,7 @@ const path = require('path');
 const { resolveConfigPath } = require('../utilities/config-loader');
 const { applySelfSignedCertsOption } = require('../utilities/tls-options');
 const https = require('https');
+const http = require('http');
 
 // Import utilities
 const { detectProjectContext } = require('../utilities/project-detector');
@@ -401,8 +402,8 @@ async function loadConfig() {
         console.warn('[Memory Retrieval] Using default configuration:', error.message);
         return {
             memoryService: {
-                endpoint: 'https://narrowbox.local:8443',
-                apiKey: 'test-key-123',
+                endpoint: 'http://127.0.0.1:8000',
+                apiKey: '',
                 maxMemoriesPerSession: 5
             }
         };
@@ -443,7 +444,7 @@ async function queryMemoryService(endpoint, apiKey, query, allowSelfSignedCerts 
 
         applySelfSignedCertsOption(options, isHttps, allowSelfSignedCerts, '[Memory Retrieval]');
 
-        const req = https.request(options, (res) => {
+        const req = (isHttps ? https : http).request(options, (res) => {
             let data = '';
             res.on('data', (chunk) => {
                 data += chunk;
@@ -605,6 +606,8 @@ module.exports = {
     description: 'Retrieve relevant memories on user request',
     trigger: 'manual', // This hook is triggered manually
     handler: retrieveMemories,
+    // Exported for testing
+    _internal: { queryMemoryService },
     config: {
         async: true,
         timeout: 10000,
@@ -1542,7 +1545,7 @@ async function loadConfig() {
             memoryService: {
                 http: {
                     endpoint: 'http://127.0.0.1:8000',
-                    apiKey: 'test-key-123'
+                    apiKey: ''
                 },
                 defaultTags: ['claude-code', 'auto-generated'],
                 enableSessionConsolidation: true
@@ -1756,7 +1759,8 @@ function triggerQualityEvaluation(endpoint, apiKey, contentHash, allowSelfSigned
 
         const postData = JSON.stringify({});
 
-        const op
+        const options = {
+  
 ```
 
 ### Core Architecture Module: `claude-hooks/core/session-start.js`
@@ -1808,10 +1812,10 @@ async function loadConfig() {
             memoryService: {
                 protocol: 'auto',
                 preferredProtocol: 'http',
-                fallbackEnabled: true,
+                fallbackEnabled: false,
                 http: {
-                    endpoint: 'http://127.0.0.1:8889',
-                    apiKey: 'test-key-123',
+                    endpoint: 'http://127.0.0.1:8000',
+                    apiKey: '',
                     healthCheckTimeout: 3000,
                     useDetailedHealthCheck: false
                 },
@@ -1971,7 +1975,7 @@ function detectStorageBackendFallback(config) {
     try {
         // Check environment variable first
         const envBackend = process.env.MCP_MEMORY_STORAGE_BACKEND?.toLowerCase();
-        const endpoint = config.memoryService?.http?.endpoint || 'http://127.0.0.1:8889';
+        const endpoint = config.memoryService?.http?.endpoint || 'http://127.0.0.1:8000';
         
         // Parse endpoint to determine if local or remote
         const url = new URL(endpoint);
@@ -2012,7 +2016,8 @@ function detectStorageBackendFallback(config) {
                         storageInfo = {
                             backend: 'chromadb',
                             type: 'remote',
-                            location: `${protocol}://${chromaHost}:${chromaP
+                            location: `${protocol}://${chromaHost}:${chromaPort}`,
+    
 ```
 
 ### Core Architecture Module: `claude-hooks/core/topic-change.js`
@@ -2028,6 +2033,7 @@ const path = require('path');
 const { resolveConfigPath } = require('../utilities/config-loader');
 const { applySelfSignedCertsOption } = require('../utilities/tls-options');
 const https = require('https');
+const http = require('http');
 
 // Import utilities
 const { analyzeConversation, detectTopicChanges } = require('../utilities/conversation-analyzer');
@@ -2054,8 +2060,8 @@ async function loadConfig() {
         console.warn('[Topic Change Hook] Using default configuration:', error.message);
         return {
             memoryService: {
-                endpoint: 'https://10.0.1.30:8443',
-                apiKey: 'test-key-123',
+                endpoint: 'http://127.0.0.1:8000',
+                apiKey: '',
                 maxMemoriesPerSession: 8
             },
             hooks: {
@@ -2112,7 +2118,7 @@ async function queryMemoryService(endpoint, apiKey, query, options = {}) {
 
         applySelfSignedCertsOption(requestOptions, isHttps, allowSelfSignedCerts);
 
-        const req = https.request(requestOptions, (res) => {
+        const req = (isHttps ? https : http).request(requestOptions, (res) => {
             let data = '';
             
             res.on('data', (chunk) => {
@@ -2174,8 +2180,13 @@ function parseMemoryResults(result) {
             // Try to extract results array from the response text
             const resultsMatch = text.match(/'results':\s*(\[[\s\S]*?\])/);
             if (resultsMatch) {
-                // Use eval carefully on controlled content
-                const resultsArray = eval(resultsMatch[1]);
+                // The reply is data from the network: convert the Python literal
+                // to JSON and parse it. It was passed to eval() before.
+                const resultsArray = JSON.parse(resultsMatch[1]
+                    .replace(/'/g, '"')
+                    .replace(/True/g, 'true')
+                    .replace(/False/g, 'false')
+                    .replace(/None/g, 'null'));
                 return resultsArray || [];
             }
         }
@@ -2313,16 +2324,7 @@ async function onTopicChange(context) {
         const queries = generateTopicQueries(currentAnalysis, changes);
         
         if (queries.length === 0) {
-            console.log('[Topic Change Hook] No actionable queries generated');
-            conversationState.previousAnalysis = currentAnalysis;
-            return;
-        }
-
-        // Query memory service for each topic
-        const allMemories = [];
-        for (const queryObj of queries) {
-            const memories = await queryMemoryService(
-                config.memoryService.e
+            console.log('[Topic Change Hook] No actionable queries generat
 ```
 
 ### Core Architecture Module: `claude-hooks/install_hooks.py`
@@ -2933,306 +2935,648 @@ Commands:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6565a910` (2026-12-03)
-**Commit Message**: fix(plugin): pin the uvx launcher and keep ensure-server inside the plugin folder (#2193)
+### Incident Patch 1: `7b7a9a6d` (2026-12-04)
+**Commit Message**: fix(release): author the plugin mirror commit with the repository's git identity (#2202)
 
-* fix(plugin): pin the uvx launcher and stop reaching outside the plugin folder
+* fix(release): author the mirror commit with the source repository's identity
 
-The Claude plugin directory refuses a launcher without an exact version, and
-a script path that climbs out of the plugin folder.
+The temporary clone has no config of its own, so the first sync was authored
+as <login>@<hostname>.local. Copy user.name and user.email from the source
+repository and stop when there is no user.email.
 
-- .mcp.json pins mcp-memory-service[sqlite]==13.2.1. A new gate,
-  scripts/ci/check_plugin_mcp_pin.sh, fails when the pin and _version.py
-  differ, so a release has to move both.
-- ensure-server.js no longer tries ../../.venv/bin/python or
-  ../../scripts/server/run_http_server.py. Both exist only in a checkout.
-  MCP_MEMORY_PYTHON covers the development case.
-- plugin.json declares the license and the hosts the plugin reaches.
-- The brain icon from video/public/assets ships as the listing icon.
+* docs(changelog): add fragment for #2202
 
-* docs(changelog): add the fragment for #2193
+* fix(release): take the mirror identity from the source only, isolate the test from the caller's git config
 
-* style: restore the final newline in the edited files
-
-**File**: `.claude/commands/release.md` (modified, +1/-1)
+**File**: `changelog.d/2202.internal.md` (added, +5/-0)
 ```diff
-@@ -7,7 +7,7 @@ Execute the complete release workflow for mcp-memory-service by delegating to th
- Spawn the `github-release-manager` agent to handle the entire release lifecycle:
- 
- 1. **Pre-Release**: List open PRs, merge approved ones, verify CI green on main
--2. **Version Bump**: Determine bump type (MAJOR/MINOR/PATCH) from PR labels, update `_version.py`, `pyproject.toml`, `uv.lock`
-+2. **Version Bump**: Determine bump type (MAJOR/MINOR/PATCH) from PR labels, update `_version.py`, `pyproject.toml`, `uv.lock`, the `==X.Y.Z` pin in `claude-hooks/.mcp.json` and the plugin version in `claude-hooks/.claude-plugin/plugin.json`
- 3. **Documentation**: Run `python3 scripts/release/collect_changelog.py` first — it merges the `changelog.d/` fragments every PR left behind into `[Unreleased]` and deletes them. Then retitle `[Unreleased]` in CHANGELOG.md to the new version and leave an empty `## [Unreleased]` heading above it. The README carries no version string and needs no edit. Do **not** add a version line to CLAUDE.md — it was removed on 2026-09-05 in favour of a pointer to CHANGELOG.md, because it was the file that actually got forgotten.
- 4. **Landing Page**: Update `site/index.html` for MINOR/MAJOR releases only — version badge, What's New cards, test count. Deploys automatically to mcpmemory.services on merge (`.github/workflows/deploy-site.yml`)
- 5. **Tag**: Annotated tag on the merge commit, pushed **with git** and an explicit refspec:
+@@ -0,0 +1,5 @@
++- **The plugin mirror commit was authored with the machine's fallback identity (#2202).**
++  `scripts/release/sync_plugin_repo.sh` commits in a temporary clone, which has no config
++  of its own, so the first sync was authored as `<login>@<hostname>.local`. The script
++  copies `user.name` and `user.email` from the source repository now and stops when
++  there is no `user.email`.
 ```
 
-**File**: `.claude/directives/version-management.md` (modified, +15/-2)
+**File**: `scripts/release/sync_plugin_repo.sh` (modified, +10/-0)
 ```diff
-@@ -130,13 +130,25 @@ Then the version files, always bumped together, in one commit:
-    empty `## [Unreleased]` heading above it. The entries move under the version; the
-    heading stays, because the next PR adds its entry there.
- 4. `uv lock` to update the dependency lock file
-+5. `claude-hooks/.mcp.json` — the `mcp-memory-service[sqlite]==X.Y.Z` pin in the uvx
-+   arguments. The Claude plugin directory refuses an unpinned launcher, so the plugin
-+   names the exact release it starts.
-+6. `claude-hooks/.claude-plugin/plugin.json` — bump `version`. Step 5 is a change
-+   under `claude-hooks/`, so since the pin exists every service release is also a
-+   plugin release.
+@@ -146,6 +146,16 @@ TOO_BIG="$(find "$EXPORT" -type f -size +"${MAX_FILE_BYTES}"c \
+ git -C "$MIRROR" init -q
+ git -C "$MIRROR" symbolic-ref HEAD refs/heads/main
+ git -C "$MIRROR" remote add origin "$REPO"
++# The clone is new and has no config of its own. Without this the commit is
++# authored with whatever the machine falls back to, which on a Mac without a
++# global identity is <login>@<hostname>.local, published in a public repository.
++# The address is the one the source repository commits with. If that is empty,
++# stop: falling through to another level of config is how a wrong one gets out.
++SOURCE_EMAIL="$(git -C "$SOURCE" config user.email || true)"
++SOURCE_NAME="$(git -C "$SOURCE" config user.name || true)"
++[ -n "$SOURCE_EMAIL" ] || fail "no git user.email configured in $SOURCE; set it before syncing"
++git -C "$MIRROR" config user.email "$SOURCE_EMAIL"
++[ -z "$SOURCE_NAME" ] || git -C "$MIRROR" config user.name "$SOURCE_NAME"
+ HAS_HISTORY=0
+ if git -C "$MIRROR" ls-remote --exit-code --heads origin main >/dev/null 2>&1; then
+   git -C "$MIRROR" fetch -q origin main "refs/tags/*:refs/tags/*"
+```
+
+**File**: `tests/ci/test_sync_plugin_repo.sh` (modified, +20/-3)
+```diff
+@@ -10,9 +10,14 @@ SCRIPT="$REPO_ROOT/scripts/release/sync_plugin_repo.sh"
+ TMPDIR_LOCAL="$(mktemp -d)"
+ trap 'rm -rf "$TMPDIR_LOCAL"' EXIT
  
- `README.md` is no longer on this list. It carried a "Latest Release" section and an
- inline v11 changelog that had to be hand-edited on every release; both were removed when
- the README was cut down, and it now links CHANGELOG.md instead. Do not reintroduce a
- version string there.
+-# CI has no git identity, and the script commits and tags.
+-export GIT_AUTHOR_NAME="Test" GIT_AUTHOR_EMAIL="test@example.invalid"
+-export GIT_COMMITTER_NAME="Test" GIT_COMMITTER_EMAIL="test@example.invalid"
++# The identity lives in the source repository's own config, as it does for the
++# maintainer: the script has to carry it into its temporary clone.
++# A caller's exported identity would override that config, and a caller's global
++# config would stand in for a missing one, so both are taken out of the picture.
++unset GIT_AUTHOR_NAME GIT_AUTHOR_EMAIL GIT_COMMITTER_NAME GIT_COMMITTER_EMAIL
++export GIT_CONFIG_GLOBAL="$TMPDIR_LOCAL/gitconfig"
++git config --global user.name "Global Identity"
++git config --global user.email "global@example.invalid"
+ export TMPDIR="$TMPDIR_LOCAL"
  
--Of those four, **only `_version.py` and `pyproject.toml` are covered by a CI gate.**
-+Of the first four, **only `_version.py` and `pyproject.toml` are covered by a CI gate.**
-+The pin has its own (`scripts/ci/check_plugin_mcp_pin.sh`, in the `plugin-version-check`
-+job), and the plugin bump is the gate listed below.
+ SRC="$TMPDIR_LOCAL/source"
+@@ -58,6 +63,8 @@ expect() {
+ mirror_has() { git -C "$MIRROR" cat-file -e "main:$1" 2>/dev/null; }
+ 
+ git init -q "$SRC"
++git -C "$SRC" config user.name "Source Identity"
++git -C "$SRC" config user.email "source@example.invalid"
+ git init -q --bare "$MIRROR"
+ git -C "$MIRROR" symbolic-ref HEAD refs/heads/main
+ mkdir -p "$SRC/claude-hooks/.claude-plugin" "$SRC/claude-hooks/scripts" "$SRC/claude-hooks/core" "$SRC/claude-hooks/tests"
+@@ -100,6 +107,12 @@ if mirror_has scripts/validate-plugin-schema.js || mirror_has scripts/test-plugi
+ else
+   ok "development-only files and the claude-hooks/ prefix stay out"
+ fi
++AUTHOR="$(git -C "$MIRROR" log -1 --format='%an <%ae> / %cn <%ce>' main)"
++if [ "$AUTHOR" = "Source Identity <source@example.invalid> / Source Identity <source@example.invalid>" ]; then
++  ok "the mirror commit carries the identity of the source repository"
++else
++  not_ok "the mirror commit carries the identity of the source repository" "$AUTHOR"
++fi
+ if [ "$(git -C "$MIRROR" rev-parse 'v0.1.0^{commit}')" = "$(git -C "$MIRROR" rev-parse main)" ]; then
+   ok "the plugin version is tagged on the pushed commit"
+ else
+@@ -140,6 +153,10 @@ else
+ fi
+ 
+ # --- refusals ----------------------------------------------------------------
++git -C "$SRC" config user.email ""
++expect "an empty user.email in the source is refused, not replaced by the global one" 1 "no git user.email" 1.0.1 --push
++git -C "$SRC" config user.email "source@example.invalid"
 +
-+Between the merge of the release PR and the PyPI upload, the pin on `main` names a
-+version that is not published yet, and a plugin installed in that window cannot start
-+its MCP server. Tag and publish right after the merge.
- 
- `CLAUDE.md` used to carry a "Current Version" line and was the one that actually got
- forgotten: v11.8.2 shipped without it, nothing failed, and main announced the previous
-@@ -149,7 +161,8 @@ Conditional, and each one is enforced by a CI gate:
-   PATCH (`version-drift-check`, `scripts/ci/check_versions.sh`)
- - `claude-hooks/.claude-plugin/plugin.json` — required when anything under
-   `claude-hooks/` changed since the last commit that moved the manifest version
--  (`plugin-version-check`, `scripts/ci/check_plugin_version.sh`)
-+  (`plugin-version-check`, `scripts/ci/check_plugin_version.sh`). With the pin in
-+  step 5 that is every release.
- 
- Do **not** hand-bump `pyproject-lite.toml`: the publish workflow force-syncs it from
- `_version.py`, and a manual value there is what left the lite distribution stuck on an
-```
-
-**File**: `.github/workflows/ci.yml` (modified, +5/-0)
-```diff
-@@ -126,6 +126,11 @@ jobs:
-     # users. Missed manually in v11.6.0 (issue #170).
-     - name: Check Claude Code plugin manifest version
-       run: bash scripts/ci/check_plugin_version.sh
-+    # claude-hooks/.mcp.json pins the MCP server to an exact version, because the
-+    # Claude plugin directory refuses an unpinned uvx launcher. Fails when a
-+    # release bumps _version.py and leaves the pin behind.
-+    - name: Check plugin MCP server pin matches the service version
-+      run: bash scripts/ci/check_plugin_mcp_pin.sh
- 
-   hooks-config-secrets:
-     runs-on: ubuntu-latest
-```
-
-**File**: `changelog.d/2193.fixed.md` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+- **The plugin matched two rules that make the Claude plugin directory refuse a submission (#2193).**
-+  `claude-hooks/.mcp.json` started `mcp-memory-service[sqlite]` through uvx without a
-+  version, and `ensure-server.js` tried a Python and a server script two levels above
-+  the plugin folder, which exist only in a repository checkout. The launcher is pinned
-+  to the release now (`==13.2.1`), and a CI gate (`scripts/ci/check_plugin_mcp_pin.sh`)
-+  fails when a release bumps the version without the pin. The hook starts only
-+  installed commands. **Behaviour change:** a development setup that relied on the hook
-+  finding the checkout's `.venv` has to set `MCP_MEMORY_PYTHON`. The plugin also
-+  declares its license, the hosts it reaches, and ships a listing icon.
-```
-
-**File**: `claude-hooks/.claude-plugin/plugin.json` (modified, +4/-0)
-```diff
-@@ -6,6 +6,10 @@
-     "name": "doobidoo"
-   },
-   "homepage": "https://github.com/doobidoo/mcp-memory-service",
-+  "license": "Apache-2.0",
-+  "network": {
-+    "hosts": ["127.0.0.1", "pypi.org", "files.pythonhosted.org", "chroma-onnx-models.s3.amazonaws.com"]
-+  },
-   "mcpServers": "./.mcp.json",
-   "hooks": "./.claude-plugin/hooks.json"
- }
-```
-
-**File**: `claude-hooks/.mcp.json` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
-   "mcpServers": {
-     "memory": {
-       "command": "uvx",
--      "args": ["--from", "mcp-memory-service[sqlite]", "memory", "server"],
-+      "args": ["--from", "mcp-memory-service[sqlite]==13.2.1", "memory", "server"],
-       "env": {
-         "MCP_HYBRID_SYNC_OWNER": "http"
-       }
-```
-
-**File**: `claude-hooks/PLUGIN.md` (modified, +10/-4)
-```diff
-@@ -22,11 +22,12 @@ The plugin has two halves, and they are started differently:
- 
- | Half | What starts it | What you need |
- |------|----------------|---------------|
--| MCP server (the memory tools) | Claude Code, via `uvx --from "mcp-memory-service[sqlite]" memory server` | [uv](https://docs.astral.sh/uv/) on the PATH Claude Code runs with |
-+| MCP server (the memory tools) | Claude Code, via `uvx --from "mcp-memory-service[sqlite]==<release>" memory server` | [uv](https://docs.astral.sh/uv/) on the PATH Claude Code runs with |
- | HTTP server (used by the hooks) | `scripts/ensure-server.js` on SessionStart | `pip install mcp-memory-service`, see [Server lifecycle](#server-lifecycle) |
- 
- `uvx` fetches the package into its own environment, so the MCP half needs no
--Python setup. The two halves are installed separately and share one database:
-+Python setup. The version is pinned in `.mcp.json` to the release the plugin
-+shipped with, so the MCP server moves to a new version when the plugin updates. The two halves are installed separately and share one database:
- keep them on the same version.
- 
- The first start downloads the package and the embedding model. Claude Code
-@@ -70,14 +71,19 @@ On SessionStart the plugin runs `scripts/ensure-server.js`, which:
- 1. Probes `GET /api/health` on the configured endpoint
- 2. If unreachable, tries (in order):
-    - `memory server --http` (CLI entry point, works from any directory if `mcp-memory-service` is pip-installed)
--   - `python -m mcp_memory_service.cli.main server --http` (module form)
--   - `python scripts/server/run_http_server.py` (dev-mode fallback, requires repo checkout as cwd)
-+   - `python -m mcp_memory_service.cli.main server --http` (module form), with
-+     `MCP_MEMORY_PYTHON` if set, then `python3`, then `python`
- 3. Polls for health for up to 10 seconds
- 
- The script never blocks session start — all failure paths exit 0 with a
- warning on stderr. Logs go to `~/.mcp-memory-service/http.log` (fallback:
- `/tmp/mcp-memory-service-http.log` if the preferred location is unwritable).
- 
-+The script starts only commands installed on the machine. It no longer looks
-+for a `.venv` or a server script in a repository checkout around the plugin
-+folder; to run the server from a checkout, set `MCP_MEMORY_PYTHON` to that
-+checkout's Python.
-+
- Set `ENSURE_SERVER_NO_SPAWN=1` to disable the spawn path (probe-only mode).
- 
- ## Saving a session on purpose
-```
-
-**File**: `claude-hooks/scripts/ensure-server.js` (modified, +5/-12)
-```diff
-@@ -115,22 +115,15 @@ function spawnServer() {
-     }
- 
-     try {
--        const pythonCandidates = [
--            process.env.MCP_MEMORY_PYTHON,
--            path.join(__dirname, '..', '..', '.venv', 'bin', 'python'),
--            'python3',
--            'python',
--        ].filter(Boolean);
--
--        const pythonInvocations = [
--            ['-m', 'mcp_memory_service.cli.main', 'server', '--http'],
--            [path.join(__dirname, '..', '..', 'scripts', 'server', 'run_http_server.py')],
--        ];
-+        // Only commands the user has installed. An installed plugin is its own
-+        // folder and nothing else, so no candidate may point outside it: a
-+        // developer who wants the checkout's venv sets MCP_MEMORY_PYTHON.
-+        const pythonCandidates = [process.env.MCP_MEMORY_PYTHON, 'python3', 'python'].filter(Boolean);
- 
-         const candidates = [
-             // memory CLI entry point (installed by pip install mcp-memory-service)
-             ['memory', ['server', '--http']],
--            ...pythonCandidates.flatMap((python) => pythonInvocations.map((args) => [python, args])),
-+            ...pythonCandidates.map((python) => [python, ['-m', 'mcp_memory_service.cli.main', 'server', '--http']]),
-         ];
- 
-         for (const [command, args] of candidates) {
+ echo "// hook v3" > "$SRC/claude-hooks/core/session-start.js"
+ release 1.0.2 1.0.2 0.1.1
+ expect "changed content under an existing plugin tag is refused" 1 "v0.1.1 already exists" 1.0.2 --push
 ```
 
 ---
 
-### Incident Patch 2: `e411b172` (2026-12-03)
-**Commit Message**: fix(tools): drop unused project_id from memory_bootstrap_profile schema (#2163) (#2192)
+### Incident Patch 2: `00f70e9f` (2026-12-04)
+**Commit Message**: fix(plugin): fall back to 127.0.0.1 with no key, and describe in the README what the plugin runs (#2197)
 
+* fix(plugin): fall back to 127.0.0.1 with no key, and say in the README what the plugin runs
+
+The hooks carried a private setup as their last-resort defaults: a host on a
+local network (narrowbox.local, 10.0.1.30), port 8889 in session-start, and
+the placeholder "test-key-123", which session-end sent to the server as an
+API key whenever none was configured. They now fall back to
+http://127.0.0.1:8000 and an empty key, like auto-capture-hook.js already did.
+
+The bundled config.json no longer enables the MCP fallback. With it on, an
+HTTP server that did not answer made session-start and mid-conversation spawn
+"uv run memory server -s hybrid" in the user's project directory.
+
+claude-hooks/README.md is the text a plugin listing shows. It now opens with
+the install line and with what the plugin runs, sends and writes.
+
+* fix(plugin): leave the MCP fallback off in the config template too
+
+* docs(changelog): add fragment for #2197
+
+* style: restore final newlines
+
+* style: keep the file endings as they were
+
+* fix(hooks): send HTTP to an http:// endpoint in the three search helpers
+
+
+
+**File**: `changelog.d/2197.fixed.md` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++- **The plugin's hooks fell back to a private setup when nothing was configured (#2197).**
++  Two hooks named hosts on a local network, `session-start.js` used port 8889, and
++  `session-end.js` sent the placeholder `test-key-123` as API key. The fallbacks are
++  `http://127.0.0.1:8000` and no key now. `config.json` and `config.template.json` ship
++  `fallbackEnabled: false`: with it on, an HTTP server that did not answer made the
++  hooks start `uv run memory server -s hybrid` in the project directory.
++  **Behaviour change:** to keep the MCP fallback, set `memoryService.fallbackEnabled: true`
++  in `~/.claude/hooks/config.json`. `claude-hooks/README.md` now opens with the install
++  line and with what the plugin runs, sends and writes. Three search helpers
++  (`memory-retrieval.js`, `topic-change.js`, `dynamic-context-updater.js`) spoke TLS to
++  every endpoint; they now use HTTP for an `http://` one.
+```
+
+**File**: `claude-hooks/README.md` (modified, +71/-3)
+```diff
+@@ -2,11 +2,79 @@
+ 
+ Automatic memory awareness and intelligent context injection for Claude Code using the MCP Memory Service.
+ 
+-## Installation (quick start)
++## Install as a Claude Code plugin
+ 
+-**Recommended (experimental):** Install as a Claude Code plugin — see [PLUGIN.md](./PLUGIN.md).
++```
++/plugin install mcp-memory-service --marketplace doobidoo/mcp-memory-service
++```
++
++On Claude Code older than 2.1.275, add the marketplace first:
++
++```
++/plugin marketplace add doobidoo/mcp-memory-service
++/plugin install mcp-memory-service
++```
+ 
+-**Legacy:** The Python installer (`install_hooks.py`) continues to work and is documented in the sections below. Both setups are mutually exclusive.
++The plugin gives Claude Code a local memory: an MCP server with the memory
++tools, hooks that load the memories of the current project when a session
++starts and store what a session produced when it ends, and a
++`remember-session` skill for saving a session on purpose. Requirements, setup
++and troubleshooting are in [PLUGIN.md](./PLUGIN.md).
++
++The Python installer (`install_hooks.py`) is the older way to install the same
++hooks and is documented in the sections below. Use one of the two, not both.
++
++### What the plugin runs on your machine
++
++| When | What runs | What it does |
++|------|-----------|--------------|
++| Claude Code starts the MCP server | `uvx --from "mcp-memory-service[sqlite]==<release>" memory server` | Serves the memory tools over stdio. Memories are stored in a local SQLite database. |
++| SessionStart | `scripts/ensure-server.js` | Asks the HTTP server for `/api/health`. If nothing answers, starts `memory server --http` in the background (needs `pip install mcp-memory-service`). That server keeps running after the session ends and logs to `~/.mcp-memory-service/http.log`. |
++| SessionStart | `core/session-start.js` | Runs `git` in the project directory (branch, recent commits, status, remote URL) to recognise the project, searches the memory service for matching memories and adds them to the session context. The search runs through `python3 -c` with the installed `mcp_memory_service` package when that is available, otherwise over HTTP; see the note on `codeExecution` below. |
++| UserPromptSubmit | `core/mid-conversation.js` | Looks at the prompt for signs that earlier work is relevant and, if so, searches the memory service. |
++| Stop | `core/auto-capture-hook.js` | Reads the session transcript and stores exchanges that look like a decision, an error, or a lesson. |
++| SessionEnd | `core/session-end.js` | Stores a summary of the session: topics, decisions, code changes, next steps. |
++
++The hooks are Node.js scripts, so `node` has to be on the PATH.
++
++### What it sends, and where
++
++- **The memory service you configured, by default `http://127.0.0.1:8000` on
++  your own machine.** Search queries built from the project name, git history
++  and your prompt go there, and so do the stored excerpts and session
++  summaries. If you point `memoryService.http.endpoint` at another machine,
++  that content leaves yours.
++- **One search does not use that endpoint.** With `codeExecution.enabled: true`,
++  the default, the session-start search imports the `mcp_memory_service`
++  package and uses that package's own storage settings. By default that is
++  the local SQLite database, and nothing is sent. If `MCP_MEMORY_STORAGE_BACKEND`
++  is `cloudflare` or `hybrid` in the environment, the search talks to
++  Cloudflare instead. Either way it is not the database a remote endpoint
++  would serve: if your memories live on another machine, set
++  `codeExecution.enabled: false`, and every search goes to the configured
++  service.
++- **pypi.org and files.pythonhosted.org.** `uvx` downloads the pinned package
++  on the first start, and the session-start hook asks pypi.org for the latest
++  version number of `mcp-memory-service` (turn off with
++  `versionCheck.enabled: false`).
++- **chroma-onnx-models.s3.amazonaws.com.** The server downloads its embedding
++  model from there once, on the first start.
++
++Nothing else is contacted. An API key is read from
++`memoryService.http.apiKey` in the hooks config; the `MCP_API_KEY` environment
++variable is read only by the session harvest, which is off by default.
++
++### What it writes
++
++- `~/.mcp-memory-service/`: the HTTP server log.
++- `~/.claude/last-session-context.txt`: what the last session start loaded.
++- `utilities/session-cache.json` inside the plugin folder: counts for the
++  status line.
++- The memory database of the service itself, in its own data directory (on
++  macOS `~/Library/Application Support/mcp-memory/`).
++
++`#skip` in a message skips the memory hooks for that message; see User
++Overrides below.
+ 
+ ---
+ 
+```
+
+**File**: `claude-hooks/config.json` (modified, +1/-1)
+```diff
+@@ -9,7 +9,7 @@
+   "memoryService": {
+     "protocol": "auto",
+     "preferredProtocol": "http",
+-    "fallbackEnabled": true,
++    "fallbackEnabled": false,
+     "http": {
+       "endpoint": "http://127.0.0.1:8000",
+       "apiKey": "auto-detect",
+```
+
+**File**: `claude-hooks/config.template.json` (modified, +1/-1)
+```diff
+@@ -2,7 +2,7 @@
+   "memoryService": {
+     "protocol": "auto",
+     "preferredProtocol": "http",
+-    "fallbackEnabled": true,
++    "fallbackEnabled": false,
+     "http": {
+       "endpoint": "https://your-server:8443",
+       "apiKey": "auto-detect",
+```
+
+**File**: `claude-hooks/core/memory-retrieval.js` (modified, +6/-3)
+```diff
+@@ -8,6 +8,7 @@ const path = require('path');
+ const { resolveConfigPath } = require('../utilities/config-loader');
+ const { applySelfSignedCertsOption } = require('../utilities/tls-options');
+ const https = require('https');
++const http = require('http');
+ 
+ // Import utilities
+ const { detectProjectContext } = require('../utilities/project-detector');
+@@ -26,8 +27,8 @@ async function loadConfig() {
+         console.warn('[Memory Retrieval] Using default configuration:', error.message);
+         return {
+             memoryService: {
+-                endpoint: 'https://narrowbox.local:8443',
+-                apiKey: 'test-key-123',
++                endpoint: 'http://127.0.0.1:8000',
++                apiKey: '',
+                 maxMemoriesPerSession: 5
+             }
+         };
+@@ -68,7 +69,7 @@ async function queryMemoryService(endpoint, apiKey, query, allowSelfSignedCerts
+ 
+         applySelfSignedCertsOption(options, isHttps, allowSelfSignedCerts, '[Memory Retrieval]');
+ 
+-        const req = https.request(options, (res) => {
++        const req = (isHttps ? https : http).request(options, (res) => {
+             let data = '';
+             res.on('data', (chunk) => {
+                 data += chunk;
+@@ -230,6 +231,8 @@ module.exports = {
+     description: 'Retrieve relevant memories on user request',
+     trigger: 'manual', // This hook is triggered manually
+     handler: retrieveMemories,
++    // Exported for testing
++    _internal: { queryMemoryService },
+     config: {
+         async: true,
+         timeout: 10000,
+```
+
+**File**: `claude-hooks/core/session-end.js` (modified, +2/-2)
+```diff
+@@ -31,7 +31,7 @@ async function loadConfig() {
+             memoryService: {
+                 http: {
+                     endpoint: 'http://127.0.0.1:8000',
+-                    apiKey: 'test-key-123'
++                    apiKey: ''
+                 },
+                 defaultTags: ['claude-code', 'auto-generated'],
+                 enableSessionConsolidation: true
+@@ -877,7 +877,7 @@ async function onSessionEnd(context) {
+ 
+         // Get endpoint and apiKey from new config structure
+         const endpoint = config.memoryService?.http?.endpoint || config.memoryService?.endpoint || 'http://127.0.0.1:8000';
+-        const apiKey = config.memoryService?.http?.apiKey || config.memoryService?.apiKey || 'test-key-123';
++        const apiKey = config.memoryService?.http?.apiKey || config.memoryService?.apiKey || '';
+ 
+         // Store to memory service
+         const result = await storeSessionMemory(
+```
+
+**File**: `claude-hooks/core/session-start.js` (modified, +4/-4)
+```diff
+@@ -45,10 +45,10 @@ async function loadConfig() {
+             memoryService: {
+                 protocol: 'auto',
+                 preferredProtocol: 'http',
+-                fallbackEnabled: true,
++                fallbackEnabled: false,
+                 http: {
+-                    endpoint: 'http://127.0.0.1:8889',
+-                    apiKey: 'test-key-123',
++                    endpoint: 'http://127.0.0.1:8000',
++                    apiKey: '',
+                     healthCheckTimeout: 3000,
+                     useDetailedHealthCheck: false
+                 },
+@@ -208,7 +208,7 @@ function detectStorageBackendFallback(config) {
+     try {
+         // Check environment variable first
+         const envBackend = process.env.MCP_MEMORY_STORAGE_BACKEND?.toLowerCase();
+-        const endpoint = config.memoryService?.http?.endpoint || 'http://127.0.0.1:8889';
++        const endpoint = config.memoryService?.http?.endpoint || 'http://127.0.0.1:8000';
+         
+         // Parse endpoint to determine if local or remote
+         const url = new URL(endpoint);
+```
+
+**File**: `claude-hooks/core/topic-change.js` (modified, +11/-5)
+```diff
+@@ -9,6 +9,7 @@ const path = require('path');
+ const { resolveConfigPath } = require('../utilities/config-loader');
+ const { applySelfSignedCertsOption } = require('../utilities/tls-options');
+ const https = require('https');
++const http = require('http');
+ 
+ // Import utilities
+ const { analyzeConversation, detectTopicChanges } = require('../utilities/conversation-analyzer');
+@@ -35,8 +36,8 @@ async function loadConfig() {
+         console.warn('[Topic Change Hook] Using default configuration:', error.message);
+         return {
+             memoryService: {
+-                endpoint: 'https://10.0.1.30:8443',
+-                apiKey: 'test-key-123',
++                endpoint: 'http://127.0.0.1:8000',
++                apiKey: '',
+                 maxMemoriesPerSession: 8
+             },
+             hooks: {
+@@ -93,7 +94,7 @@ async function queryMemoryService(endpoint, apiKey, query, options = {}) {
+ 
+         applySelfSignedCertsOption(requestOptions, isHttps, allowSelfSignedCerts);
+ 
+-        const req = https.request(requestOptions, (res) => {
++        const req = (isHttps ? https : http).request(requestOptions, (res) => {
+             let data = '';
+             
+             res.on('data', (chunk) => {
+@@ -155,8 +156,13 @@ function parseMemoryResults(result) {
+             // Try to extract results array from the response text
+             const resultsMatch = text.match(/'results':\s*(\[[\s\S]*?\])/);
+             if (resultsMatch) {
+-                // Use eval carefully on controlled content
+-                const resultsArray = eval(resultsMatch[1]);
++                // The reply is data from the network: convert the Python literal
++                // to JSON and parse it. It was passed to eval() before.
++                const resultsArray = JSON.parse(resultsMatch[1]
++                    .replace(/'/g, '"')
++                    .replace(/True/g, 'true')
++                    .replace(/False/g, 'false')
++                    .replace(/None/g, 'null'));
+                 return resultsArray || [];
+             }
+         }
+```
+
+---
+
+### Incident Patch 3: `4dea4b0c` (2026-12-04)
+**Commit Message**: fix(analytics): compute co-occurring tags in the top-tags report (#2195)
+
+* fix(analytics): compute co-occurring tags in the top-tags report
+
+* fix(analytics): count tags once per memory and limit pair counting to returned tags
+
+* fix: cap top-tags limit and wrap long lines
+
+* fix: break top-tags count ties alphabetically for stable limit
+
+* style: wrap remaining long lines in top-tags
+
+---------
+
+Co-authored-by: goul4rt <[REDACTED_EMAIL]>
 Co-authored-by: Henry Krupp <[REDACTED_EMAIL]>
 
-**File**: `changelog.d/2163.fixed.md` (added, +5/-0)
+**File**: `changelog.d/2195.fixed.md` (added, +1/-0)
 ```diff
-@@ -0,0 +1,5 @@
-+- **`memory_bootstrap_profile` advertised a `project_id` argument that did nothing (#2163, Iamgs05).**
-+  The tool schema offered `project_id` as an "Optional project scope", but
-+  `handle_get_bootstrap_profile` never read it, so callers believed they were getting a
-+  project-scoped profile when every profile is global. The parameter is gone from the
-+  schema; clients that still send it get the same profile as before instead of an error.
+@@ -0,0 +1 @@
++- **The top-tags report returned made-up `co_occurring_tags`.** Every tag listed the same fixed `related-tag-1` and `related-tag-2` entries. They are now computed from the memories in the period: the five tags most often stored alongside each tag, with the count and the share of that tag's memories.
 ```
 
-**File**: `src/mcp_memory_service/tools/registry.py` (modified, +0/-4)
+**File**: `src/mcp_memory_service/web/api/analytics.py` (modified, +38/-11)
 ```diff
-@@ -1361,10 +1361,6 @@ class ToolDef:
-                     "minItems": 1,
-                     "description": "Agent identifiers",
-                 },
--                "project_id": {
--                    "type": "string",
--                    "description": "Optional project scope",
--                },
-                 "task_summary": {
-                     "type": "string",
-                     "description": "Optional task context",
-```
-
-**File**: `tests/test_bootstrap_profile.py` (modified, +34/-3)
-```diff
-@@ -132,16 +132,47 @@ async def test_bootstrap_profile_multi_agent(self):
-         assert len(text) > 50  # Not empty
- 
-     @pytest.mark.asyncio
--    async def test_bootstrap_profile_with_project_filter(self):
--        """Profile can be scoped to a specific project."""
-+    async def test_bootstrap_profile_still_accepts_legacy_project_id(self):
-+        """Callers that still send project_id keep working (#2163).
-+
-+        The argument was never read, so it is no longer advertised in the
-+        schema. Older clients that pass it must still get a normal profile
-+        instead of an error.
-+        """
-         server = MemoryServer()
-         result = await server.handle_call_tool("memory_bootstrap_profile", {
-             "agent_ids": ["kiro"],
-             "project_id": "mir",
-         })
--        # Should not error
-         assert isinstance(result, list)
-         assert len(result) > 0
-+        assert "profile" in result[0].text.lower()
-+
-+    def test_bootstrap_profile_schema_only_declares_arguments_the_handler_reads(self):
-+        """Every schema property must be read by the handler (#2163).
-+
-+        memory_bootstrap_profile used to advertise project_id ("Optional
-+        project scope") although handle_get_bootstrap_profile never looked at
-+        it, so callers believed they were getting a project-scoped profile.
-+        """
-+        import inspect
-+        import re
-+
-+        from mcp_memory_service.server_impl import MemoryServer as ServerImpl
-+        from mcp_memory_service.tools.registry import TOOL_REGISTRY
-+
-+        tool = next(t for t in TOOL_REGISTRY if t.name == "memory_bootstrap_profile")
-+        declared = set(tool.input_schema["properties"])
-+
-+        source = inspect.getsource(ServerImpl.handle_get_bootstrap_profile)
-+        read = set(re.findall(r"""arguments(?:\.get\(|\[)\s*["'](\w+)["']""", source))
-+
-+        unread = declared - read
-+        assert not unread, (
-+            f"memory_bootstrap_profile declares {sorted(unread)} but "
-+            "handle_get_bootstrap_profile never reads them"
+@@ -584,12 +584,19 @@ async def get_tag_usage_analytics(
+         if days is not None:
+             cutoff_ts = (datetime.now(timezone.utc) - timedelta(days=days)).timestamp()
+             memories = [memory for memory in memories if memory.created_at and memory.created_at >= cutoff_ts]
+-        tag_counter = Counter(tag for memory in memories for tag in (memory.tags or []) if tag)
++        # Count each tag once per memory, so duplicates don't skew counts
++        # or strengths.
++        memory_tag_sets = [
++            {tag for tag in (memory.tags or []) if tag} for memory in memories
++        ]
++        tag_counter = Counter(
++            tag for tags in memory_tag_sets for tag in tags
 +        )
-+        assert tool.input_schema["required"] == ["agent_ids"]
+         tag_data = [{"tag": tag, "count": count} for tag, count in tag_counter.items()]
+         total_memories = len(memories)
  
-     @pytest.mark.asyncio
-     async def test_bootstrap_profile_has_version_and_metadata(self):
+         # Sort by count and limit
+-        tag_data.sort(key=lambda x: x["count"], reverse=True)
++        tag_data.sort(key=lambda x: (-x["count"], x["tag"]))
+         tag_data = tag_data[:limit]
+ 
+         # Convert to response format using helper
+@@ -913,7 +920,9 @@ async def get_activity_heatmap(
+ @router.get("/top-tags", response_model=TopTagsResponse, tags=["analytics"])
+ async def get_top_tags_report(
+     period: str = Query("30d", description="Time period: 7d, 30d, 90d, all"),
+-    limit: int = Query(20, description="Maximum number of tags to return"),
++    limit: int = Query(
++        20, ge=1, le=200, description="Maximum number of tags to return"
++    ),
+     store: str = Query("default", description="Target store partition (default: 'default'). Use 'all' for every store."),
+     storage: MemoryStorage = Depends(get_storage),
+     user: AuthenticationResult = Depends(require_store_read)
+@@ -939,28 +948,46 @@ async def get_top_tags_report(
+             cutoff_ts = (datetime.now(timezone.utc) - timedelta(days=days)).timestamp()
+             memories = [memory for memory in memories if memory.created_at and memory.created_at >= cutoff_ts]
+ 
+-        tag_counter = Counter(tag for memory in memories for tag in (memory.tags or []) if tag)
++        # Count each tag once per memory, so duplicates don't skew counts
++        # or strengths.
++        memory_tag_sets = [
++            {tag for tag in (memory.tags or []) if tag} for memory in memories
++        ]
++        tag_counter = Counter(tag for tags in memory_tag_sets for tag in tags)
+         tag_data = [{"tag": tag, "count": count} for tag, count in tag_counter.items()]
+         total_memories = len(memories)
+ 
+         if total_memories == 0:
+             return TopTagsResponse(tags=[], period=period)
+ 
+         # Sort and limit
+-        tag_data.sort(key=lambda x: x["count"], reverse=True)
++        tag_data.sort(key=lambda x: (-x["count"], x["tag"]))
+         tag_data = tag_data[:limit]
+ 
+-        # Calculate co-occurrence (simplified)
+-        # In a real implementation, this would analyze memory-tag relationships
++        # Count how often each pair of tags is stored on the same memory.
++        # Only the returned tags get counters; every tag can still be a companion.
++        pair_counts: Dict[str, Counter] = {
++            item["tag"]: Counter() for item in tag_data
++        }
++        for memory_tags in memory_tag_sets:
++            for tag in memory_tags.intersection(pair_counts):
++                pair_counts[tag].update(memory_tags - {tag})
++
+         enhanced_tags = []
+         for tag_item in tag_data:
+             percentage = (tag_item["count"] / total_memories * 100) if total_memories > 0 else 0
+ 
+-            # Placeholder co-occurrence data
+-            # Real implementation would query the storage for tag co-occurrence
++            # strength: share of this tag's memories that also carry the other tag
+             co_occurring = [
+-                {"tag": "related-tag-1", "count": 5, "strength": 0.8},
+-                {"tag": "related-tag-2", "count": 3, "strength": 0.6}
++                {
++                    "tag": other,
++                    "count": count,
++                    "strength": round(count / tag_item["count"], 2),
++                }
++                for other, count in sorted(
++                    pair_counts.get(tag_item["tag"], Counter()).items(),
++                    key=lambda item: (-item[1], item[0]),
++                )[:5]
+             ]
+ 
+             enhanced_tags.append(TopTagsReport(
+```
+
+**File**: `tests/web/api/test_analytics_top_tags_cooccurrence.py` (added, +114/-0)
+```diff
+@@ -0,0 +1,114 @@
++"""The top-tags report derives co_occurring_tags from the stored memories."""
++
++import pytest
++
++from mcp_memory_service.models.memory import Memory
++from mcp_memory_service.storage.sqlite_vec import SqliteVecMemoryStorage
++from mcp_memory_service.utils.hashing import generate_content_hash
++from mcp_memory_service.web.api.analytics import get_top_tags_report
++
++
++async def _store(
++    storage: SqliteVecMemoryStorage, content: str, tags: list[str]
++) -> None:
++    memory = Memory(
++        content=content,
++        content_hash=generate_content_hash(content),
++        tags=tags,
++    )
++    success, message = await storage.store(memory)
++    assert success, message
++
++
++@pytest.mark.asyncio
++async def test_co_occurring_tags_come_from_the_memories(temp_db_path: str) -> None:
++    storage = SqliteVecMemoryStorage(f"{temp_db_path}/test.db")
++    await storage.initialize()
++    try:
++        await _store(storage, "top tags one", ["python", "testing"])
++        await _store(storage, "top tags two", ["python", "testing"])
++        await _store(storage, "top tags three", ["python", "docs"])
++
++        response = await get_top_tags_report(
++            period="all", limit=10, store="default", storage=storage, user=None
++        )
++        python = next(item for item in response.tags if item.tag == "python")
++
++        assert python.co_occurring_tags == [
++            {"tag": "testing", "count": 2, "strength": 0.67},
++            {"tag": "docs", "count": 1, "strength": 0.33},
++        ]
++    finally:
++        await storage.close()
++
++
++@pytest.mark.asyncio
++async def test_tag_without_companions_has_no_co_occurring_tags(
++    temp_db_path: str,
++) -> None:
++    storage = SqliteVecMemoryStorage(f"{temp_db_path}/test.db")
++    await storage.initialize()
++    try:
++        await _store(storage, "lonely tag", ["solo"])
++        response = await get_top_tags_report(
++            period="all", limit=10, store="default", storage=storage, user=None
++        )
++        assert response.tags[0].co_occurring_tags == []
++    finally:
++        await storage.close()
++
++
++@pytest.mark.asyncio
++async def test_duplicate_tags_count_once_per_memory(temp_db_path: str) -> None:
++    storage = SqliteVecMemoryStorage(f"{temp_db_path}/test.db")
++    await storage.initialize()
++    try:
++        await _store(storage, "duplicate tags", ["python", "python", "testing"])
++        response = await get_top_tags_report(
++            period="all", limit=10, store="default", storage=storage, user=None
++        )
++        python = next(item for item in response.tags if item.tag == "python")
++        assert python.count == 1
++        assert python.co_occurring_tags == [
++            {"tag": "testing", "count": 1, "strength": 1.0}
++        ]
++    finally:
++        await storage.close()
++
++
++@pytest.mark.asyncio
++async def test_limit_still_allows_any_tag_as_companion(temp_db_path: str) -> None:
++    storage = SqliteVecMemoryStorage(f"{temp_db_path}/test.db")
++    await storage.initialize()
++    try:
++        await _store(storage, "limit one", ["python", "rare"])
++        await _store(storage, "limit two", ["python"])
++        response = await get_top_tags_report(
++            period="all", limit=1, store="default", storage=storage, user=None
++        )
++        assert [t.tag for t in response.tags] == ["python"]
++        assert response.tags[0].co_occurring_tags == [
++            {"tag": "rare", "count": 1, "strength": 0.5}
++        ]
++    finally:
++        await storage.close()
++
++
++@pytest.mark.asyncio
++async def test_equal_count_tags_are_cut_alphabetically_at_limit(
++    temp_db_path: str,
++) -> None:
++    storage = SqliteVecMemoryStorage(f"{temp_db_path}/test.db")
++    await storage.initialize()
++    try:
++        await _store(
++            storage,
++            "tie break",
++            ["foxtrot", "echo", "delta", "charlie", "bravo", "alpha"],
++        )
++        response = await get_top_tags_report(
++            period="all", limit=3, store="default", storage=storage, user=None
++        )
++        assert [item.tag for item in response.tags] == ["alpha", "bravo", "charlie"]
++    finally:
++        await storage.close()
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2202** (2026-12-04): fix(release): author the plugin mirror commit with the repository's git identity (@doobidoo)
+- **PR #2201** (2026-12-04): feat(release): sync claude-hooks/ into its own plugin repository (@doobidoo)
+- **PR #2199** (2026-12-04): chore(release): v13.2.2 (@doobidoo)
+- **PR #2197** (2026-12-04): fix(plugin): fall back to 127.0.0.1 with no key, and describe in the README what the plugin runs (@doobidoo)
 - **PR #2196** (2026-12-03): chore(ci): add ty type check with a baseline, report-only (@doobidoo)
-- **PR #2193** (2026-12-03): fix(plugin): pin the uvx launcher and keep ensure-server inside the plugin folder (@doobidoo)
-- **PR #2192** (2026-12-03): fix(tools): drop unused project_id from memory_bootstrap_profile schema (@Iamgs05)
-- **PR #2191** (2026-12-03): fix(sync): prevent hybrid drift from reviving deleted memories (@doobidoo)
-- **PR #2190** (2026-12-03): chore(release): v13.2.1 (@doobidoo)
-- **PR #2189** (2026-12-03): fix(sync): prevent metadata echoes after hybrid drift reconciliation (@doobidoo)
+- **PR #2195** (2026-12-04): fix(analytics): compute co-occurring tags in the top-tags report (@goul4rt)
 
 ---
 
@@ -3252,31 +3596,35 @@ Co-authored-by: Henry Krupp <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. plugin): pin the uvx launcher and keep ensure-server inside the plugin folder
+## X. release): author the plugin mirror commit with the repository's git identity
 
 **RULE**:
-When implementing operations in `.claude/commands/release.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/2202.internal.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6565a910`: plugin): pin the uvx launcher and keep ensure-server inside the plugin folder. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7b7a9a6d`: release): author the plugin mirror commit with the repository's git identity. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/commands/release.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2202.internal.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-2. **Version Bump**: Determine bump type (MAJOR/MINOR/PATCH) from PR labels, update `_version.py`, `pyproject.toml`, `uv.lock`, the `==X.Y.Z` pin in `claude-hooks/.mcp.json` and the plugin version in `claude-hooks/.claude-plugin/plugin.json`
+- **The plugin mirror commit was authored with the machine's fallback identity (#2202).**
+  `scripts/release/sync_plugin_repo.sh` commits in a temporary clone, which has no config
+  of its own, so the first sync was authored as `<login>@<hostname>.local`. The script
+  copies `user.name` and `user.email` from the source repository now and stops when
+  there is no `user.email`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-2. **Version Bump**: Determine bump type (MAJOR/MINOR/PATCH) from PR labels, update `_version.py`, `pyproject.toml`, `uv.lock`
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6565a910` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7b7a9a6d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

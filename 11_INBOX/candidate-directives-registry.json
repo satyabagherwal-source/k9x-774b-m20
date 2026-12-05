@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T10:20:56.012Z",
+  "last_updated": "2026-12-05T10:34:30.182Z",
   "directives": [
     {
       "id": "CD-001",
@@ -109633,6 +109633,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-2F8148-bump-version-number.md",
       "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-ZMX9",
+      "directive_title": "cache terraform and terragrunt binaries in a tool cache dir and retry downloads",
+      "source_repo": "diggerhq-digger-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZMX9-cache-terraform-and-terragrunt-binaries-in-a-tool-cache-dir-and-retry-downloads.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-ZINF",
+      "directive_title": "author the plugin mirror commit with the repository's git identity",
+      "source_repo": "doobidoo/mcp-memory-service",
+      "source_commit": "7b7a9a6d",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZINF-author-the-plugin-mirror-commit-with-the-repository-s-git-identity.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-6AF59C",
+      "directive_title": "cache terraform and terragrunt binaries in a tool cache dir and retry downloads",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "diggerhq-digger",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6AF59C-cache-terraform-and-terragrunt-binaries-.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-ZOGV",
+      "directive_title": "release): author the plugin mirror commit with the repository's git identity",
+      "source_repo": "doobidoo-mcp-memory-service-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZOGV-release-author-the-plugin-mirror-commit-with-the-repository-s-git-identity.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
     }
   ]
 }

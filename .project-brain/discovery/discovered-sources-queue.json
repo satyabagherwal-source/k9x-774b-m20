@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T10:07:49.945Z",
+  "updated_at": "2026-12-05T10:34:29.622Z",
   "stats": {
-    "total_discovered": 14511,
-    "approved_pending_harvest": 13788,
+    "total_discovered": 14516,
+    "approved_pending_harvest": 13793,
     "harvested_count": 0,
     "rejected_count": 723,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13790,
+      "COMMUNITY_AND_EXPERT": 13795,
       "OFFICIAL_DOCUMENTATION": 415,
       "STANDARDS_AND_SPECIFICATIONS": 189,
       "ENGINEERING_BLOGS": 8,
@@ -314211,6 +314211,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
         "fileName": "freenet-freenet-core-learnings.md"
+      }
+    },
+    "SRC-2BD31A2F4819": {
+      "id": "SRC-2BD31A2F4819",
+      "url": "https://checkpoint-api.hashicorp.com/v1/check/terraform",
+      "title": "https://checkpoint-api.hashicorp.com/v1/check/terraform",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T10:34:27.445Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/diggerhq-digger-learnings.md",
+        "fileName": "diggerhq-digger-learnings.md"
+      }
+    },
+    "SRC-179A4DFCDE16": {
+      "id": "SRC-179A4DFCDE16",
+      "url": "https://releases.hashicorp.com/terraform/$%7BTF_VERSION",
+      "title": "https://releases.hashicorp.com/terraform/$%7BTF_VERSION",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T10:34:27.566Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/diggerhq-digger-learnings.md",
+        "fileName": "diggerhq-digger-learnings.md"
+      }
+    },
+    "SRC-FEF459EE1ECE": {
+      "id": "SRC-FEF459EE1ECE",
+      "url": "https://terragrunt.gruntwork.io/docs/features/provider-cache-server",
+      "title": "https://terragrunt.gruntwork.io/docs/features/provider-cache-server",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T10:34:27.684Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/diggerhq-digger-learnings.md",
+        "fileName": "diggerhq-digger-learnings.md"
+      }
+    },
+    "SRC-9C37FC94FE7D": {
+      "id": "SRC-9C37FC94FE7D",
+      "url": "https://checkpoint-api.hash/",
+      "title": "https://checkpoint-api.hash/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T10:34:27.803Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/diggerhq-digger-learnings.md",
+        "fileName": "diggerhq-digger-learnings.md"
+      }
+    },
+    "SRC-C58987CB633D": {
+      "id": "SRC-C58987CB633D",
+      "url": "https://your-server:8443/",
+      "title": "https://your-server:8443/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T10:34:29.622Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
+        "fileName": "doobidoo-mcp-memory-service-learnings.md"
       }
     }
   }

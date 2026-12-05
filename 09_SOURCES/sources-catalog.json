@@ -445,8 +445,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/OrcaSAQ-2-27B",
     "sourceVersion": "hf-orcarouter-orcasaq-2-27b",
     "license": "Open-Source",
-    "contentHash": "02db314d7aa8d41725fdbfeeeac30d022af4e5864661633e88b0ece04e3e0a36",
-    "lastHarvestedAt": "2026-12-01T15:10:53.432Z",
+    "contentHash": "0421866ba89945d215f9c74e880a9e85b60f5b1e49383b4f4ae306388aabc9ea",
+    "lastHarvestedAt": "2026-12-05T10:34:10.530Z",
     "learningId": "learn-huggingface-orcarouter-orcasaq-2-27b"
   },
   "hf-taichuai-zdtaichu5.0-9b": {
@@ -3293,10 +3293,10 @@
     "repository": "doobidoo/mcp-memory-service",
     "platform": "github",
     "sourceUrl": "https://github.com/doobidoo/mcp-memory-service",
-    "sourceVersion": "0e489fb0",
+    "sourceVersion": "7b7a9a6d",
     "license": "Apache-2.0",
-    "contentHash": "5dae6eccacff7eaa99a276ff1465ea01cb2ad06ab6cb679abf1a7d135a55ccd5",
-    "lastHarvestedAt": "2026-12-04T08:21:47.095Z",
+    "contentHash": "3af6576cffbc4e098ff60d3dea3b169e2b6c021064784ed478360c7a99cd3ce2",
+    "lastHarvestedAt": "2026-12-05T10:34:22.299Z",
     "learningId": "learn-github-doobidoo-mcp-memory-service"
   },
   "21st-dev-magic-mcp": {
@@ -5263,10 +5263,10 @@
     "repository": "diggerhq/digger",
     "platform": "github",
     "sourceUrl": "https://github.com/diggerhq/digger",
-    "sourceVersion": "3dc1c51e",
+    "sourceVersion": "b77c1832",
     "license": "MIT",
-    "contentHash": "e13be0207a9b7064ac197aafe8d5f7c19338cc259f9a94989ff03c45a4f4131d",
-    "lastHarvestedAt": "2026-11-17T12:24:56.758Z",
+    "contentHash": "cc3b687bd9589cd339d1613aecfd9827a8129af6389c91915cb62c2b50b05af8",
+    "lastHarvestedAt": "2026-12-05T10:34:17.861Z",
     "learningId": "learn-github-diggerhq-digger"
   },
   "pingcap-talent-plan": {

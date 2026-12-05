@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T10:20:56.559Z",
+  "last_updated": "2026-12-05T10:34:30.998Z",
   "total_verified_learnings": 9226,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30921,
+  "total_items": 30928,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113314,9 +113314,9 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaSAQ-2-27B Core Invariants",
       "repository": "orcarouter/OrcaSAQ-2-27B",
       "source_version": "hf-orcarouter-orcasaq-2-27b",
-      "content_hash": "f073aece0a6d205713fa45ee625cb91266d2adeabe1e9991191be0a14bf9d605",
+      "content_hash": "810e427172512a3e10000b2752480af61401dc55a0cd958b00eb9021da5fff6b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T15:10:53.692Z"
+      "persisted_at": "2026-12-05T10:34:10.862Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-27b-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-27b-learnings-core-invar",
@@ -113326,9 +113326,9 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcasaq-2-27b-learnings Core Invariants",
       "repository": "hf-orcarouter-orcasaq-2-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "29e88371242611627827484d7792c2771c5fa6305472965497ef1d68427b0e3d",
+      "content_hash": "5022fdd80d8ed8ef81dc5e8402f3737cd785e22992d321428c5c6f591fbd8431",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T15:11:44.080Z"
+      "persisted_at": "2026-12-05T10:34:26.844Z"
     },
     "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants",
@@ -227265,8 +227265,8 @@
       "slug": "doobidoo-mcp-memory-service",
       "platform": "github",
       "source_url": "https://github.com/doobidoo/mcp-memory-service",
-      "source_version": "0e489fb0",
-      "content_hash": "5dae6eccacff7eaa99a276ff1465ea01cb2ad06ab6cb679abf1a7d135a55ccd5",
+      "source_version": "7b7a9a6d",
+      "content_hash": "3af6576cffbc4e098ff60d3dea3b169e2b6c021064784ed478360c7a99cd3ce2",
       "dossier_path": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "promoted_rules": [
@@ -227369,6 +227369,11 @@
           "number": 12198,
           "title": "pin the uvx launcher and keep ensure-server inside the plugin folder",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12420,
+          "title": "author the plugin mirror commit with the repository's git identity",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227376,7 +227381,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T08:21:46.816Z",
+      "verified_at": "2026-12-05T10:34:21.950Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227418,10 +227423,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "0e489fb0",
-      "content_hash": "7e5fe41645ca255aad558cc7576def96ef1a6f26531df1fefc260aac84dc2483",
+      "source_version": "7b7a9a6d",
+      "content_hash": "41fdf1f526b43d2db60ea12d6786064e2b7ddcf722e5106e9d997f3ec5691362",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T08:21:47.598Z"
+      "persisted_at": "2026-12-05T10:34:22.912Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service",
@@ -227430,10 +227435,10 @@
       "relative_path": "12_DECISIONS/ADR-doobidoo-mcp-memory-service-adr-subsystem-boundary-modular-decoupling-in-doobido.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "0e489fb0",
-      "content_hash": "df1e671f514de93770b4949fb76b3a7db96ea4d54629e21e8c058d690036dfcb",
+      "source_version": "7b7a9a6d",
+      "content_hash": "37d9326012fdcd395027f685644d18a513d938c1b3af9d393ae23af153b90101",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T08:21:47.817Z"
+      "persisted_at": "2026-12-05T10:34:23.232Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service",
@@ -227442,10 +227447,10 @@
       "relative_path": "08_VERIFICATION/doobidoo-mcp-memory-service-verification-protocol-empirical-defect-shield-for-do.md",
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "0e489fb0",
-      "content_hash": "375af5632c880df00e544d356d9d353d3b5ce99a1e813ae5e31c97daaf7d57ff",
+      "source_version": "7b7a9a6d",
+      "content_hash": "f1ac8d5ad2d597e8446956a9cb68e0a57a57effa196121f16bb085d2e9413be8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T08:21:48.006Z"
+      "persisted_at": "2026-12-05T10:34:23.472Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin",
@@ -257994,9 +257999,9 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "12d6742c89e0b03fe43c078176a5b1f21b2673afa1277b95a2007cd72c1247cf",
+      "content_hash": "abf63a59089a4529ebd23dfc1eebe10a0e7c7e759809ba1e6967ac7ca7709197",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T08:26:39.910Z"
+      "persisted_at": "2026-12-05T10:34:30.484Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin",
@@ -258006,9 +258011,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo-mcp-memory-service-learnings",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "e086fae9f2bf474de8fd86f572750f4ff9b89627f1067bcb88ae1d66bee11e21",
+      "content_hash": "968836eb52cf1f90a01c98db9ae027c94f5522d54fdf5bd5ed1ea8971e25091d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T08:26:40.125Z"
+      "persisted_at": "2026-12-05T10:34:30.763Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service-le",
@@ -258018,9 +258023,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo-mcp-memory-service-learnings",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "a501acebdedc5cf428e53e75dabe5d47ee88419bf6976252a5dc20c38eae98e1",
+      "content_hash": "e7e9e452c477876b6463db44d31e0e834e5d277759466a95e63128257b27ece8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T08:26:40.303Z"
+      "persisted_at": "2026-12-05T10:34:30.998Z"
     },
     "learn-github-lottie-react-native-lottie-react-native": {
       "learning_id": "learn-github-lottie-react-native-lottie-react-native",
@@ -284682,14 +284687,19 @@
       "slug": "diggerhq-digger",
       "platform": "github",
       "source_url": "https://github.com/diggerhq/digger",
-      "source_version": "3dc1c51e",
-      "content_hash": "e13be0207a9b7064ac197aafe8d5f7c19338cc259f9a94989ff03c45a4f4131d",
+      "source_version": "b77c1832",
+      "content_hash": "cc3b687bd9589cd339d1613aecfd9827a8129af6389c91915cb62c2b50b05af8",
       "dossier_path": "07_PROJECT_LEARNING/diggerhq-digger-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/diggerhq-digger-learnings.md",
       "promoted_rules": [
         {
           "number": 8963,
           "title": "index digger_jobs.digger_job_id and other hot lookups",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12419,
+          "title": "cache terraform and terragrunt binaries in a tool cache dir and retry downloads",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -284698,7 +284708,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-17T12:24:56.566Z",
+      "verified_at": "2026-12-05T10:34:17.473Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284752,10 +284762,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/diggerhq-digger-agent-contract-diggerhq-digger-autonomous-specialist-persona.md",
       "title": "Agent Contract: diggerhq/digger Autonomous Specialist Persona",
       "repository": "diggerhq/digger",
-      "source_version": "3dc1c51e",
-      "content_hash": "cd4b5df6edb069f035fd1757399c9f2822513726d4318f7da966930205dc55d2",
-      "domain_letter": "H",
-      "persisted_at": "2026-11-17T12:24:57.198Z"
+      "source_version": "b77c1832",
+      "content_hash": "4db6b364f38f032cdca756fd88d9c074b4c5942c3622cc5cd07d4d2aec2ab888",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-05T10:34:18.833Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-diggerhq-digger": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-diggerhq-digger",
@@ -284764,10 +284774,10 @@
       "relative_path": "08_VERIFICATION/diggerhq-digger-verification-protocol-empirical-defect-shield-for-diggerhq-digge.md",
       "title": "Verification Protocol: Empirical Defect Shield for diggerhq/digger",
       "repository": "diggerhq/digger",
-      "source_version": "3dc1c51e",
-      "content_hash": "bc749d5b7e323506ddd130720f8612365bd448c3a768c54d87c04d72f4444027",
+      "source_version": "b77c1832",
+      "content_hash": "1fc8870f3015451945e72aa5295dc79e1e8c1e2af2ef2be6163409c7852a5e98",
       "domain_letter": "K",
-      "persisted_at": "2026-11-17T12:24:57.317Z"
+      "persisted_at": "2026-12-05T10:34:19.098Z"
     },
     "rule-8964": {
       "learning_id": "rule-8964",
@@ -284839,9 +284849,9 @@
       "title": "Agent Contract: diggerhq-digger-learnings Autonomous Specialist Persona",
       "repository": "diggerhq-digger-learnings",
       "source_version": "HEAD",
-      "content_hash": "912bcd84eb47c622b4b3e69cda5bd3fb7a9ef2b2a04d395e7a2403801c6b001d",
-      "domain_letter": "H",
-      "persisted_at": "2026-11-17T12:26:14.766Z"
+      "content_hash": "22953ca33abb6b89b5994a34368af79f3d8e62206b871fbbb95bd26edd3ef064",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-05T10:34:28.766Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-diggerhq-digger-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-diggerhq-digger-learnings",
@@ -284851,9 +284861,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for diggerhq-digger-learnings",
       "repository": "diggerhq-digger-learnings",
       "source_version": "HEAD",
-      "content_hash": "211b5a35c01b80e4bfbd9d72dfca07586362eb89e5c03ce5176c253fcde10d6b",
+      "content_hash": "548c2919033b7e8d533ebdf2421fdd094b245c95ef82c54f3b12e3b9d08f4099",
       "domain_letter": "K",
-      "persisted_at": "2026-11-17T12:26:14.919Z"
+      "persisted_at": "2026-12-05T10:34:29.001Z"
     },
     "learn-github-fastify-fastify": {
       "learning_id": "learn-github-fastify-fastify",
@@ -295318,7 +295328,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/orcarouter/OrcaSAQ-2-27B",
       "source_version": "hf-orcarouter-orcasaq-2-27b",
-      "content_hash": "02db314d7aa8d41725fdbfeeeac30d022af4e5864661633e88b0ece04e3e0a36",
+      "content_hash": "0421866ba89945d215f9c74e880a9e85b60f5b1e49383b4f4ae306388aabc9ea",
       "dossier_path": "07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md",
       "promoted_rules": [],
@@ -295327,7 +295337,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T15:10:53.130Z",
+      "verified_at": "2026-12-05T10:34:10.188Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -428907,6 +428917,94 @@
       "content_hash": "f9883302c407b983e251a0e7ec1cc537548c6b7c654597118fa0fcdfcca2be0c",
       "domain_letter": "G",
       "persisted_at": "2026-12-05T10:20:54.537Z"
+    },
+    "rule-12419": {
+      "learning_id": "rule-12419",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12419,
+      "title": "cache terraform and terragrunt binaries in a tool cache dir and retry downloads",
+      "source_url": "https://github.com/diggerhq/digger",
+      "source_version": "b77c1832",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T10:34:17.473Z"
+    },
+    "candidate_directive-cache-terraform-and-terragrunt-binaries-in-a-tool-cache-dir-and-retry-downloads": {
+      "item_id": "candidate_directive-cache-terraform-and-terragrunt-binaries-in-a-tool-cache-dir-and-retry-downloads",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZMX9-cache-terraform-and-terragrunt-binaries-in-a-tool-cache-dir-and-retry-downloads.md",
+      "title": "cache terraform and terragrunt binaries in a tool cache dir and retry downloads",
+      "repository": "diggerhq-digger-learnings",
+      "source_version": "HEAD",
+      "content_hash": "43303b7306336113957355ad9b90d7054dfe603c2da1d89f6080fbcb903f9196",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-05T10:34:28.173Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-diggerhq-digger-core-invariants": {
+      "item_id": "domain_intelligence-deployment-operations-intelligence-diggerhq-digger-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-diggerhq-digger-deployment-operations-intelligence-diggerhq-digger-core-invarian.md",
+      "title": "Deployment & Operations Intelligence: diggerhq/digger Core Invariants",
+      "repository": "diggerhq/digger",
+      "source_version": "b77c1832",
+      "content_hash": "48fba6637df1375b2557ccf0dac3f18fa77a7191924d7b9ccbe1a7785a6db940",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-05T10:34:18.548Z"
+    },
+    "rule-12420": {
+      "learning_id": "rule-12420",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12420,
+      "title": "author the plugin mirror commit with the repository's git identity",
+      "source_url": "https://github.com/doobidoo/mcp-memory-service",
+      "source_version": "7b7a9a6d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T10:34:21.950Z"
+    },
+    "candidate_directive-author-the-plugin-mirror-commit-with-the-repository-s-git-identity": {
+      "item_id": "candidate_directive-author-the-plugin-mirror-commit-with-the-repository-s-git-identity",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZINF-author-the-plugin-mirror-commit-with-the-repository-s-git-identity.md",
+      "title": "author the plugin mirror commit with the repository's git identity",
+      "repository": "doobidoo/mcp-memory-service",
+      "source_version": "7b7a9a6d",
+      "content_hash": "06b43402802daf6f06c1e32f99ed06bff10deaafb84035f3c96f243765dfbcd6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T10:34:22.641Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-diggerhq-digger-learnings-core-invariants": {
+      "item_id": "domain_intelligence-deployment-operations-intelligence-diggerhq-digger-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-diggerhq-digger-learnings-deployment-operations-intelligence-diggerhq-digger-lea.md",
+      "title": "Deployment & Operations Intelligence: diggerhq-digger-learnings Core Invariants",
+      "repository": "diggerhq-digger-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3e8611563eeb9428b474ba4c141786c1af9a39e953d091f31069b3c2ee16690b",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-05T10:34:28.508Z"
+    },
+    "candidate_directive-release-author-the-plugin-mirror-commit-with-the-repository-s-git-identity": {
+      "item_id": "candidate_directive-release-author-the-plugin-mirror-commit-with-the-repository-s-git-identity",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZOGV-release-author-the-plugin-mirror-commit-with-the-repository-s-git-identity.md",
+      "title": "release): author the plugin mirror commit with the repository's git identity",
+      "repository": "doobidoo-mcp-memory-service-learnings",
+      "source_version": "HEAD",
+      "content_hash": "669f78d35cabef6d2c61f007259dfa2a5c57c81af7e825d83246731a2a169430",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T10:34:30.182Z"
     }
   },
   "ai-builder-brain": {

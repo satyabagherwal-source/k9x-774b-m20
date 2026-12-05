@@ -16362,3 +16362,6 @@
 | `CYCLE-20261205-G5H0` | `2026-12-05T10:19:19.092Z` | `yshrsmz/BuildKonfig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12416` | Yes (`5c90b439...`) |
 | `CYCLE-20261205-HEU9` | `2026-12-05T10:20:17.889Z` | `Ashmotv/H3-Style-Transfer-LoRA` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12417, Rule 12418` | Yes (`aedab9db...`) |
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T10:20:52.058Z` | `hf-ashmotv-h3-style-transfer-lora` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-7EA34ED1` [Domain H] | Yes (`cee5db47...`) |
+| `CYCLE-20261205-Z9B1` | `2026-12-05T10:34:10.525Z` | `orcarouter/OrcaSAQ-2-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md` | Yes (`0421866b...`) |
+| `CYCLE-20261205-ZEYP` | `2026-12-05T10:34:17.857Z` | `diggerhq/digger` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12419` | Yes (`cc3b687b...`) |
+| `CYCLE-20261205-ZIDY` | `2026-12-05T10:34:22.294Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12420` | Yes (`3af6576c...`) |

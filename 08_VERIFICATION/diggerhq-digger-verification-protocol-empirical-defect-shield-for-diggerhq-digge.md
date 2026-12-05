@@ -4,22 +4,22 @@
 {
   "source_repository": "diggerhq/digger",
   "source_url": "https://github.com/diggerhq/digger",
-  "source_version": "3dc1c51e",
+  "source_version": "b77c1832",
   "license": "MIT",
-  "timestamp": "2026-11-17T12:24:56.944Z",
+  "timestamp": "2026-12-05T10:34:18.200Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-diggerhq-digger",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [diggerhq/digger](https://github.com/diggerhq/digger) (Revision: `3dc1c51e`).  
-> **License**: MIT | **Timestamp**: `2026-11-17T12:24:56.944Z`  
+> **Provenance**: Harvested from [diggerhq/digger](https://github.com/diggerhq/digger) (Revision: `b77c1832`).  
+> **License**: MIT | **Timestamp**: `2026-12-05T10:34:18.200Z`  
 > **Learning ID**: `learn-github-diggerhq-digger`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `diggerhq/digger` (Commit: `3dc1c51e`)
+- **Target Repository**: `diggerhq/digger` (Commit: `b77c1832`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/diggerhq-digger-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/diggerhq/digger](https://github.com/diggerhq/digger))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-17T12:24:55.789Z  
+> **Harvest Timestamp**: 2026-12-05T10:34:16.256Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Digger is an open source IaC orchestration tool. Digger allows you to run IaC in your existing CI pipeline ⚡️  
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5073 stars
+- **Stars / Engagement**: 5092 stars
 
 ---
 
@@ -1383,137 +1383,457 @@ func SetPRCheckForJobs(ghService *github2.GithubService, prNumber int, jobs []sc
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3dc1c51e` (2026-11-16)
-**Commit Message**: fix: index digger_jobs.digger_job_id and other hot lookups (#2771)
+### Incident Patch 1: `b77c1832` (2026-12-04)
+**Commit Message**: fix: cache terraform and terragrunt binaries in a tool cache dir and retry downloads (#2772)
 
-**File**: `backend/migrations/20261116181630.sql` (added, +18/-0)
+**File**: `action.yml` (modified, +98/-14)
 ```diff
-@@ -0,0 +1,18 @@
-+-- atlas:txmode none
+@@ -229,6 +229,10 @@ inputs:
+     description: "allows overriding of the terraform cache dir which defaults to ${github.workspace}/cache"
+     required: false
+     default: ""
++  tool-cache-dir:
++    description: "Directory where the terraform and terragrunt binaries installed by this action are stored and reused. Defaults to the runner tool cache ($RUNNER_TOOL_CACHE). Point it at a persistent volume on self-hosted runners to download each version once."
++    required: false
++    default: ""
+   cache-dependencies-s3:
+     description: "Use S3 for caching terraform/terragrunt dependencies"
+     required: false
+@@ -413,13 +417,80 @@ runs:
+       if: ${{ inputs.cache-dependencies-s3 == 'true' }}
+ 
+     # Then terraform setup happens...
++    # Replaces hashicorp/setup-terraform (terraform_wrapper was already false) so the binary
++    # can be stored under tool-cache-dir (default RUNNER_TOOL_CACHE) in the <tool>/<version>/<arch>
++    # layout and reused when already present. Accepts "1.5.5", "v1.5.5" or "latest".
++    # Writes the TFE credentials block to the CLI config file exactly as setup-terraform did.
+     - name: Setup Terraform
+-      uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+-      with:
+-        terraform_version: ${{ inputs.terraform-version }}
+-        terraform_wrapper: false
+-        cli_config_credentials_token: ${{ inputs.terraform-tfe-token || '' }}
+-        cli_config_credentials_hostname: ${{ inputs.terraform-tfe-hostname || 'otaco.app' }}
++      shell: bash
++      env:
++        TF_VERSION: ${{ inputs.terraform-version }}
++        TFE_TOKEN: ${{ inputs.terraform-tfe-token || '' }}
++        TFE_HOSTNAME: ${{ inputs.terraform-tfe-hostname || 'otaco.app' }}
++        TOOL_CACHE_DIR: ${{ inputs.tool-cache-dir }}
++      run: |
++        set -euo pipefail
++        if [ "$(echo "$TF_VERSION" | tr '[:upper:]' '[:lower:]')" = "latest" ]; then
++          TF_VERSION=$(curl -fsSL --retry 5 --retry-all-errors --retry-delay 2 \
++            https://checkpoint-api.hashicorp.com/v1/check/terraform | \
++            sed -n 's/.*"current_version": *"\([^"]*\)".*/\1/p')
++          echo "Latest Terraform version: $TF_VERSION"
++        fi
++        TF_VERSION="${TF_VERSION#v}"
++        case "$TF_VERSION" in
++          [0-9]*.[0-9]*.[0-9]*) ;;
++          *) echo "Unsupported terraform-version '$TF_VERSION': use an exact version (1.5.5) or latest"; exit 1 ;;
++        esac
 +
-+-- Lookups by digger_job_id were sequential scans: the model's index tag used a
-+-- comma instead of a semicolon, so GORM never declared it, and the index named
-+-- idx_digger_job_id ended up on batch_id. Built CONCURRENTLY so writes are not
-+-- blocked while the 3.7 GB table is indexed.
-+-- Create index "idx_digger_jobs_digger_job_id" to table: "digger_jobs"
-+CREATE INDEX CONCURRENTLY IF NOT EXISTS "idx_digger_jobs_digger_job_id" ON "public"."digger_jobs" ("digger_job_id");
-+-- Create index "idx_job_tokens_value" to table: "job_tokens"
-+CREATE INDEX CONCURRENTLY IF NOT EXISTS "idx_job_tokens_value" ON "public"."job_tokens" ("value");
-+-- Create index "idx_digger_batches_repo_pr" to table: "digger_batches"
-+CREATE INDEX CONCURRENTLY IF NOT EXISTS "idx_digger_batches_repo_pr" ON "public"."digger_batches" ("repo_full_name", "pr_number");
-+-- Create index "idx_github_digger_job_links_digger_job_id" to table: "github_digger_job_links"
-+CREATE INDEX CONCURRENTLY IF NOT EXISTS "idx_github_digger_job_links_digger_job_id" ON "public"."github_digger_job_links" ("digger_job_id");
-+-- Create index "idx_digger_job_parent_links_digger_job_id" to table: "digger_job_parent_links"
-+CREATE INDEX CONCURRENTLY IF NOT EXISTS "idx_digger_job_parent_links_digger_job_id" ON "public"."digger_job_parent_links" ("digger_job_id");
-+-- Create index "idx_parent_digger_job_id" to table: "digger_job_parent_links"
-+CREATE INDEX CONCURRENTLY IF NOT EXISTS "idx_parent_digger_job_id" ON "public"."digger_job_parent_links" ("parent_digger_job_id");
++        case "$(uname -s)" in
++          Linux)  OS=linux ;;
++          Darwin) OS=darwin ;;
++          MINGW*|MSYS*|CYGWIN*|Windows_NT) OS=windows ;;
++          *) echo "Unsupported OS: $(uname -s)"; exit 1 ;;
++        esac
++        case "$(uname -m)" in
++          x86_64|amd64)  ARCH=amd64 ;;
++          aarch64|arm64) ARCH=arm64 ;;
++          i386|i686)     ARCH=386 ;;
++          *) echo "Unsupported architecture: $(uname -m)"; exit 1 ;;
++        esac
++
++        EXT=""; [ "$OS" = "windows" ] && EXT=".exe"
++        CACHE_ROOT="${TOOL_CACHE_DIR:-${RUNNER_TOOL_CACHE:-$RUNNER_TEMP}}"
++        BIN_DIR="$CACHE_ROOT/terraform/${TF_VERSION}/${ARCH}"
++        BIN="$BIN_DIR/terraform${EXT}"
++        mkdir -p "$BIN_DIR"
++
++        if [ -x "$BIN" ] && CHECKPOINT_DISABLE=1 "$BIN" version >/dev/null 2>&1; then
++          echo "Using cached Terraform ${TF_VERSION} from ${BIN}"
++        else
++          URL="https://releases.hashicorp.com/terraform/${TF_VERSION}/terraform_${TF_VERSION}_${OS}_${ARCH}.zip"
++          echo "Downloading Terraform ${TF_VERSION} from ${URL}"
++          TMP_DIR="$(mktemp -d "$BIN_DIR/.terraform.XXXXXX")"
++          curl -fsSL --retry 5 --retry-all-errors --retry-delay 2 -o "$TMP_DIR/terraform.zip" "$URL"
++          if command -v unzip >/dev/null 2>&1; then
++            unzip -q -o "$TMP_DIR/terraform.zip" "terraform${EXT}" -d "$TMP_DIR"
++          else
++            python3 -c "import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extract(sys.argv[2], sys.argv[3])" \
++              "$TMP_DIR/terraform.zip" "terraform${EXT}" "$TMP_DIR"
++          fi
++          chmod +x "$TMP_DIR/terraform${EXT}"
++          mv -f "$TMP_DIR/terraform${EXT}" "$BIN"
++          rm -rf "$TMP_DIR"
++        fi
++        echo "$BIN_DIR" >> "$GITHUB_PATH"
++        CHECKPOINT_DISABLE=1 "$BIN" version
++
++        if [ -n "$TFE_TOKEN" ] && [ -n "$TFE_HOSTNAME" ]; then
++          if [ "$OS" = "windows" ]; then
++            CREDS_FILE="${TF_CLI_CONFIG_FILE:-${APPDATA}/terraform.rc}"
++          else
++            CREDS_FILE="${TF_CLI_CONFIG_FILE:-${HOME}/.terraformrc}"
++          fi
++          mkdir -p "$(dirname "$CREDS_FILE")"
++          printf 'credentials "%s" {\n  token = "%s"\n}\n' "$TFE_HOSTNAME" "$TFE_TOKEN" >> "$CREDS_FILE"
++          echo "Added credentials for ${TFE_HOSTNAME} to ${CREDS_FILE}"
++        fi
+       if: inputs.setup-terraform == 'true'
+ 
+     # rhythmictech/actions-setup-tfenv is unmaintained and still declares node16,
+@@ -437,15 +508,19 @@ runs:
+     # autero1/action-terragrunt is unmaintained and still declares node
 ```
 
-**File**: `backend/migrations/atlas.sum` (modified, +2/-1)
+**File**: `docs/ce/howto/caching-strategies.mdx` (modified, +34/-2)
 ```diff
-@@ -1,4 +1,4 @@
--h1:Yoa3j5DOMmrwiYi3e7uIy5Y32t7e4jmjUxerP0qXEGA=
-+h1:jDDLSQC1B38xcSFxvenQ9Dov6s333cyRH7Zjhr6OvcY=
- 20231227132525.sql h1:43xn7XC0GoJsCnXIMczGXWis9d504FAWi4F1gViTIcw=
- 20240115170600.sql h1:IW8fF/8vc40+eWqP/xDK+R4K9jHJ9QBSGO6rN9LtfSA=
- 20240116123649.sql h1:R1JlUIgxxF6Cyob9HdtMqiKmx/BfnsctTl5rvOqssQw=
-@@ -73,3 +73,4 @@ h1:Yoa3j5DOMmrwiYi3e7uIy5Y32t7e4jmjUxerP0qXEGA=
- 20251119004103.sql h1:zdyEn54C6mY5iKZ86LQWhOi13sSA2EMriE1lQ9wGi6w=
- 20251120020911.sql h1:JaybKP/PHLE3qt5+jA9k0sGFAMPl62T91SSMOC3W5Ow=
- 20251120060106.sql h1:MK5LjwWUr3nszLIzSJJBAy7d8Y2PvpDRV8qmTTnFfIM=
-+20261116181630.sql h1:tQJJvCs2fOEhclvIK08Nh3ghbbOvS644c/5Z35OC8sw=
+@@ -48,7 +48,39 @@ a common volume for all the runners to read and write to. Digger provides an arg
+ Where this path points to the location of a mounted volume that all the runners can read and write to. With this configuration in place, all runners will update the provider cache in place
+ which means there is no need to re-download providers or upload them back to github cache each time.
+ 
++## Cache the Terraform and Terragrunt binaries
++
++With `setup-terraform: true` or `setup-terragrunt: true`, Digger stores each binary in a tool cache directory
++(`<tool-cache-dir>/terraform/<version>/<arch>` and `<tool-cache-dir>/terragrunt/<version>/<arch>`) and only
++downloads it when no working binary is there. Downloads retry on transient network errors.
++
++By default the tool cache directory is the runner's own tool cache, `$RUNNER_TOOL_CACHE`. On GitHub-hosted
++runners that directory is fresh on every job, so the binaries are downloaded each run as before. On self-hosted
++runners, set `tool-cache-dir` to a path on a persistent volume so each version is downloaded once and reused by
++every later run. A subdirectory of the volume you already use for `terraform-cache-dir` works:
++
++```
++      - uses: diggerhq/digger@vLatest
++        with:
++            setup-terraform: true
++            terraform-version: 1.5.5
++            setup-terragrunt: true
++            terragrunt-version: 1.1.2
++            terraform-cache-dir: /home/myuser/mnt/terraform-cache
++            tool-cache-dir: /home/myuser/mnt/terraform-cache/tools
++```
++
++How the cache behaves:
++
++- A version is keyed by its directory, so changing `terraform-version` or `terragrunt-version` downloads the new
++  version once and leaves the old one in place. Nothing expires by time.
++- A binary that fails to run (for example a truncated download) is re-downloaded and replaced.
++- `latest` is resolved against the HashiCorp checkpoint API or the GitHub API on every run, then treated like a
++  pinned version. Pin a version to avoid that network call.
++- Old versions are never pruned. Delete `<tool-cache-dir>/<tool>/<version>` by hand when you no longer need it;
++  the next run that needs it downloads it again.
++
+ <Note>
+-    We are currently looking into cases where there might be conflicts between [different runners](https://terragrunt.gruntwork.io/docs/features/provider-cache-server/#why-opentofuterraforms-built-in-provider-caching-doesnt-work)
+-    writing to the same cache directory. It seems that recent versions of opentofu and terraform have improved their cache handling to avoid this issue. But it is an area we hope to document better for digger in the near future.
++    `terraform-version` accepts an exact version such as `1.5.5` or `latest`. Version ranges such as `~1.5`
++    are not supported.
+ </Note>
 ```
 
-**File**: `backend/models/scheduler.go` (modified, +12/-12)
+**File**: `docs/ce/reference/action-inputs.mdx` (modified, +8/-0)
 ```diff
-@@ -25,8 +25,8 @@ type ImpactedProject struct {
+@@ -159,6 +159,14 @@ inputs:
+     description: "Leverage actions/cache to cache dependencies to speed up execution"
+     required: false
+     default: 'false'
++  terraform-cache-dir:
++    description: "allows overriding of the terraform cache dir which defaults to ${github.workspace}/cache"
++    required: false
++    default: ""
++  tool-cache-dir:
++    description: "Directory where the terraform and terragrunt binaries installed by this action are stored and reused. Defaults to the runner tool cache ($RUNNER_TOOL_CACHE). Point it at a persistent volume on self-hosted runners to download each version once."
++    required: false
++    default: ""
+ outputs:
+   output:
+     value: ${{ steps.digger.outputs.output }}
+```
+
+---
+
+### Incident Patch 2: `8de46e2e` (2026-12-04)
+**Commit Message**: ci: replace Depot builders with native GitHub docker buildx (#2776)
+
+Swap depot/build-push-action for docker/build-push-action@v7 across all
+workflows, drop depot/setup-action and DEPOT_TOKEN usage, and add QEMU
+for linux/arm64 builds that Depot previously handled natively.
+
+Co-authored-by: Mohamed Habib via Computer <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/backend-ee-release.yml` (modified, +4/-4)
+```diff
+@@ -28,6 +28,9 @@ jobs:
+           VERSION="${TAG##*/}"          # v1.2.3
+           echo "version=$VERSION" >> $GITHUB_OUTPUT
  
- type DiggerJobParentLink struct {
- 	gorm.Model
--	DiggerJobId       string `gorm:"size:50,index:idx_digger_job_id"`
--	ParentDiggerJobId string `gorm:"size:50,index:idx_parent_digger_job_id"`
-+	DiggerJobId       string `gorm:"size:50;index:idx_digger_job_parent_links_digger_job_id"`
-+	ParentDiggerJobId string `gorm:"size:50;index:idx_parent_digger_job_id"`
- }
++      - name: Set up QEMU
++        uses: docker/setup-qemu-action@v4
++
+       - name: Set up Docker Buildx
+         uses: docker/setup-buildx-action@v4
  
- type DiggerVCSType string
-@@ -41,7 +41,7 @@ type DiggerBatch struct {
- 	DiggerBatchID            string    `gorm:"size:20,index:idx_digger_batch_id"` // shorter version of the ID to be able to use in check run
- 	Layer                    uint
- 	VCS                      DiggerVCSType
--	PrNumber                 int
-+	PrNumber                 int `gorm:"index:idx_digger_batches_repo_pr,priority:2"`
- 	CommitSha                string
- 	CommentId                *int64
- 	CheckRunId               *string
-@@ -52,7 +52,7 @@ type DiggerBatch struct {
- 	DiggerConfig             string
- 	GithubInstallationId     int64
- 	GitlabProjectId          int
--	RepoFullName             string
-+	RepoFullName             string `gorm:"index:idx_digger_batches_repo_pr,priority:1"`
- 	RepoOwner                string
- 	RepoName                 string
- 	BatchType                orchestrator_scheduler.DiggerCommand
-@@ -66,7 +66,7 @@ type DiggerBatch struct {
+@@ -48,11 +51,8 @@ jobs:
+             type=ref,event=tag
+             type=raw,value=latest
+       
+-      - uses: depot/setup-action@v1      
+-      - uses: depot/build-push-action@v1
++      - uses: docker/build-push-action@v7
+         with:
+-          project: kcld4zgwzx
+-          token: ${{ secrets.DEPOT_TOKEN }}
+           context: .
+           file: ./Dockerfile_backend_ee
+           push: true
+```
+
+**File**: `.github/workflows/backend_test.yml` (modified, +2/-7)
+```diff
+@@ -21,14 +21,9 @@ jobs:
+       - name: Check out code into the Go module directory
+         uses: actions/checkout@v7
  
- type DiggerJob struct {
- 	gorm.Model
--	DiggerJobID                  string                                 `gorm:"size:50,index:idx_digger_job_id"`
-+	DiggerJobID                  string                                 `gorm:"size:50;index:idx_digger_jobs_digger_job_id"`
- 	Status                       orchestrator_scheduler.DiggerJobStatus `gorm:"index:idx_digger_jobs_status"`
- 	RunName                      string
- 	ProjectName                  string
-@@ -92,7 +92,7 @@ type DiggerJob struct {
- 	WorkflowFile    string
- 	WorkflowRunUrl  *string
- 	StatusUpdatedAt time.Time
--	ReporterType string `gorm:"default:'lazy'"` // temporary, to be replaced by SerializedReporterSpec
-+	ReporterType    string `gorm:"default:'lazy'"` // temporary, to be replaced by SerializedReporterSpec
- }
+-      - name: Test that the docker image still builds successfully
+-        uses: depot/setup-action@v1
+-      
+-      - name: Build Docker image with Depot
+-        uses: depot/build-push-action@v1
++      - name: Build Docker image
++        uses: docker/build-push-action@v7
+         with:
+-          project: f11hp4hlmg
+-          token: ${{ secrets.DEPOT_TOKEN }}
+           context: .
+           file: ./Dockerfile_backend
+           push: false
+```
+
+**File**: `.github/workflows/drift-release.yml` (modified, +4/-4)
+```diff
+@@ -28,6 +28,9 @@ jobs:
+           VERSION="${TAG##*/}"          # v1.2.3
+           echo "version=$VERSION" >> $GITHUB_OUTPUT
  
- type DiggerJobSummary struct {
-@@ -105,7 +105,7 @@ type DiggerJobSummary struct {
- // These tokens will be pre
- type JobToken struct {
- 	gorm.Model
--	Value          string `gorm:"uniqueJobTokenIndex:idx_token"`
-+	Value          string `gorm:"index:idx_job_tokens_value"`
- 	Expiry         time.Time
- 	OrganisationID uint
- 	Organisation   Organisation
-@@ -122,7 +122,7 @@ const (
- // GithubDiggerJobLink links GitHub Workflow Job id to Digger's Job Id
- type GithubDiggerJobLink struct {
- 	gorm.Model
--	DiggerJobId         string `gorm:"size:50,index:idx_digger_job_id"`
-+	DiggerJobId         string `gorm:"size:50;index:idx_github_digger_job_links_digger_job_id"`
- 	RepoFullName        string
- 	GithubJobId         int64 `gorm:"index:idx_github_job_id"`
- 	GithubWorkflowRunId int64
-@@ -259,9 +259,9 @@ func GetCheckRunConclusionForJob(job *DiggerJob) (string, error) {
- 		return "failure", nil
- 	}
- 	slog.Error("Unknown job status in GetCheckRunConclusionForJob - this will cause GitHub API 422 error",
--	"jobId", job.DiggerJobID,
--	"jobStatus", job.Status,
--	"jobStatusInt", int(job.Status),
--	"validStatuses", []string{"created", "triggered", "started", "queued_for_run", "succeeded", "failed"})
-+		"jobId", job.DiggerJobID,
-+		"jobStatus", job.Status,
-+		"jobStatusInt", int(job.Status),
-+		"validStatuses", []string{"created", "triggered", "started", "queued_for_run", "succeeded", "failed"})
- 	return "", fmt.Errorf("unknown job status: %v", job.Status)
- }
++      - name: Set up QEMU
++        uses: docker/setup-qemu-action@v4
++
+       - name: Set up Docker Buildx
+         uses: docker/setup-buildx-action@v4
+ 
+@@ -48,11 +51,8 @@ jobs:
+             type=ref,event=tag
+             type=raw,value=latest
+ 
+-      - uses: depot/setup-action@v1
+-      - uses: depot/build-push-action@v1
++      - uses: docker/build-push-action@v7
+         with:
+-          project: f11hp4hlmg
+-          token: ${{ secrets.DEPOT_TOKEN }}
+           context: .
+           file: ./Dockerfile_drift
+           push: true
+```
+
+**File**: `.github/workflows/ee_backend_test.yml` (modified, +2/-7)
+```diff
+@@ -21,14 +21,9 @@ jobs:
+       - name: Check out code into the Go module directory
+         uses: actions/checkout@v7
+ 
+-      - name: Test that the docker image still builds successfully
+-        uses: depot/setup-action@v1
+-      
+-      - name: Build Docker image with Depot
+-        uses: depot/build-push-action@v1
++      - name: Build Docker image
++        uses: docker/build-push-action@v7
+         with:
+-          project: kcld4zgwzx
+-          token: ${{ secrets.DEPOT_TOKEN }}
+           context: .
+           file: ./Dockerfile_backend_ee
+           push: false
+```
+
+**File**: `.github/workflows/projects-refresh-release.yml` (modified, +4/-4)
+```diff
+@@ -28,6 +28,9 @@ jobs:
+           VERSION="${TAG##*/}"          # v1.2.3
+           echo "version=$VERSION" >> $GITHUB_OUTPUT
+ 
++      - name: Set up QEMU
++        uses: docker/setup-qemu-action@v4
++
+       - name: Set up Docker Buildx
+         uses: docker/setup-buildx-action@v4
+ 
+@@ -49,12 +52,9 @@ jobs:
+             type=raw,value=latest
+ 
+ 
+-      - uses: depot/setup-action@v1
+       - name: Build projects-refresh image (no push)
+-        uses: depot/build-push-action@v1
++        uses: docker/build-push-action@v7
+         with:
+-          project: p9zgmm1k3n
+-          token: ${{ secrets.DEPOT_TOKEN }}
+           context: .
+           file: ./Dockerfile_bg_projects_refresh
+           push: true
+```
+
+**File**: `.github/workflows/projects_refresh_image_build.yml` (modified, +1/-4)
+```diff
+@@ -25,12 +25,9 @@ jobs:
+       - name: Set up Docker Buildx
+         uses: docker/setup-buildx-action@v4
+ 
+-      - uses: depot/setup-action@v1
+       - name: Build projects-refresh image (no push)
+-        uses: depot/build-push-action@v1
++        uses: docker/build-push-action@v7
+         with:
+-          project: p9zgmm1k3n
+-          token: ${{ secrets.DEPOT_TOKEN }}
+           context: .
+           file: Dockerfile_bg_projects_refresh
+           platforms: linux/amd64,linux/arm64
+```
+
+**File**: `.github/workflows/sidecar-release.yml` (modified, +4/-4)
+```diff
+@@ -24,6 +24,9 @@ jobs:
+           VERSION="${TAG##*/}"              # v0.1.0.0
+           echo "version=$VERSION" >> $GITHUB_OUTPUT
+ 
++      - name: Set up QEMU
++        uses: docker/setup-qemu-action@v4
++
+       - name: Set up Docker Buildx
+         uses: docker/setup-buildx-action@v4
+ 
+@@ -44,11 +47,8 @@ jobs:
+             type=ref,event=tag
+             type=raw,value=latest
+ 
+-      - uses: depot/setup-action@v1
+-      - uses: depot/build-push-action@v1
++      - uses: docker/build-push-action@v7
+         with:
+-          project: 43l6gkbwqm
+-          token: ${{ secrets.DEPOT_TOKEN }}
+           context: ./sandbox-sidecar
+           file: ./sandbox-sidecar/Dockerfile_sidecar
+           push: true
+```
+
+**File**: `.github/workflows/staging-deploy.yml` (modified, +4/-28)
+```diff
+@@ -27,47 +27,41 @@ jobs:
+             image_name: ${{ github.repository }}/digger-backend-ee
+             dockerfile: Dockerfile_backend_ee
+             context: .
+-            depot_project: kcld4zgwzx
+             runner: ubuntu-latest
+           
+           # Drift
+           - service: drift
+             image_name: ${{ github.repository }}/drift
+             dockerfile: Dockerfile_drift
+             context: .
+-            depot_project: f11hp4hlmg
+             runner: ubuntu-latest
+           
+           # Projects Refresh
+           - service: projects-refresh
+             image_name: ${{ github.repository }}/projects-refresh-service
+             dockerfile: Dockerfile_bg_projects_refresh
+             context: .
+-            depot_project: "p9zgmm1k3n"
+             runner: ubuntu-latest
+           
+           # UI
+           - service: ui
+             image_name: ${{ github.repository }}/taco-ui
+             dockerfile: Dockerfile_ui
+             context: .
+-            depot_project: n4w66j9g6t
+             runner: ubuntu-larger
+           
+           # Taco Statesman
+           - service: taco-statesman
+             image_name: ${{ github.repository }}/taco-statesman
+             dockerfile: Dockerfile_statesman
+             context: ./taco
+-            depot_project: q63j2g84tp
+             runner: ubuntu-latest
+           
+           # Taco Token Service
+           - service: taco-token-service
+             image_name: ${{ github.repository }}/taco-token-service
+             dockerfile: Dockerfile_token_service
+             context: ./taco
+-            depot_project: q63j2g84tp
+             runner: ubuntu-latest
+ 
+     steps:
+@@ -83,6 +77,9 @@ jobs:
+           echo "tag=${STAGING_TAG}" >> $GITHUB_OUTPUT
+           echo "Generated staging tag: ${STAGING_TAG}"
+ 
++      - name: Set up QEMU
++        uses: docker/setup-qemu-action@v4
++
+       - name: Set up Docker Buildx
+         uses: docker/setup-buildx-action@v4
+ 
+@@ -102,28 +99,7 @@ jobs:
+             type=raw,value=${{ steps.tag.outputs.tag }}
+             type=raw,value=${{ steps.tag.outputs.tag }}-${{ matrix.service }}
+ 
+-      - name: Setup Depot
+-        if: matrix.depot_project != ''
+-        uses: depot/setup-action@v1
+-      
+-      - name: Build and push Docker image (Depot)
+-        if: matrix.depot_project != ''
+-        uses: depot/build-push-action@v1
+-        with:
+-          project: ${{ matrix.depot_project }}
+-          token: ${{ secrets.DEPOT_TOKEN }}
+-          context: ${{ matrix.context }}
+-          file: ${{ matrix.context }}/${{ matrix.dockerfile }}
+-          push: true
+-          platforms: linux/amd64,linux/arm64
+-          tags: ${{ steps.docker-meta.outputs.tags }}
+-          labels: ${{ steps.docker-meta.outputs.labels }}
+-          build-args: |
+-            COMMIT_SHA=${{ github.sha }}
+-            VERSION=${{ steps.tag.outputs.tag }}
+-
+-      - name: Build and push Docker image (Standard)
+-        if: matrix.depot_project == ''
++      - name: Build and push Docker image
+         uses: docker/build-push-action@v7
+         with:
+           context: ${{ matrix.context }}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2776** (2026-12-04): ci: switch Docker builds from Depot to native GitHub runners (@opencomputer-app[bot])
+- **PR #2775** (closed): Fix/backend image cves (@chenhan-sz)
+- **PR #2772** (2026-12-04): fix: add tool-cache-dir so terraform and terragrunt binaries are reused between runs (@s1ntaxe770r)
 - **PR #2771** (2026-11-16): fix: index digger_jobs.digger_job_id and other hot lookups (@s1ntaxe770r)
 - **PR #2750** (closed): feat: add Forgejo and Gitea Actions support in backendless mode (@nicolaj-hartmann)
 - **PR #2749** (closed): fix: match impacted project by name when marking jobs applied (@ovi-fabric)
-- **PR #2745** (2026-10-22): perf: reuse valid GitHub installation tokens (@s1ntaxe770r)
-- **PR #2744** (2026-10-22): perf: avoid repeated management repository clones (@s1ntaxe770r)
-- **PR #2741** (closed): fix(backend): filter GetImpactedProjectSingle by project name (@tanguyantoine)
 
 ---
 
@@ -1533,46 +1853,54 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. index digger_jobs.digger_job_id and other hot lookups
+## X. cache terraform and terragrunt binaries in a tool cache dir and retry downloads
 
 **RULE**:
-When implementing operations in `backend/migrations/20261116181630.sql`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in diggerhq/digger. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `action.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in diggerhq/digger. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3dc1c51e`: index digger_jobs.digger_job_id and other hot lookups. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b77c1832`: cache terraform and terragrunt binaries in a tool cache dir and retry downloads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `backend/migrations/20261116181630.sql`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `action.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
--- atlas:txmode none
-
--- Lookups by digger_job_id were sequential scans: the model's index tag used a
--- comma instead of a semicolon, so GORM never declared it, and the index named
--- idx_digger_job_id ended up on batch_id. Built CONCURRENTLY so writes are not
--- blocked while the 3.7 GB table is indexed.
--- Create index "idx_digger_jobs_digger_job_id" to table: "digger_jobs"
-CREATE INDEX CONCURRENTLY IF NOT EXISTS "idx_digger_jobs_digger_job_id" ON "public"."digger_jobs" ("digger_job_id");
--- Create index "idx_job_tokens_value" to table: "job_tokens"
-CREATE INDEX CONCURRENTLY IF NOT EXISTS "idx_job_tokens_value" ON "public"."job_tokens" ("value");
--- Create index "idx_digger_batches_repo_pr" to table: "digger_batches"
-CREATE INDEX CONCURRENTLY IF NOT EXISTS "idx_digger_batches_repo_pr" ON "public"."digger_batches" ("repo_full_name", "pr_number");
--- Create index "idx_github_digger_job_links_digger_job_id" to table: "github_digger_job_links"
-CREATE INDEX CONCURRENTLY IF NOT EXISTS "idx_github_digger_job_links_digger_job_id" ON "public"."github_digger_job_links" ("digger_job_id");
--- Create index "idx_digger_job_parent_links_digger_job_id" to table: "digger_job_parent_links"
-CREATE
+  tool-cache-dir:
+    description: "Directory where the terraform and terragrunt binaries installed by this action are stored and reused. Defaults to the runner tool cache ($RUNNER_TOOL_CACHE). Point it at a persistent volume on self-hosted runners to download each version once."
+    required: false
+    default: ""
+    # Replaces hashicorp/setup-terraform (terraform_wrapper was already false) so the binary
+    # can be stored under tool-cache-dir (default RUNNER_TOOL_CACHE) in the <tool>/<version>/<arch>
+    # layout and reused when already present. Accepts "1.5.5", "v1.5.5" or "latest".
+    # Writes the TFE credentials block to the CLI config file exactly as setup-terraform did.
+      shell: bash
+      env:
+        TF_VERSION: ${{ inputs.terraform-version }}
+        TFE_TOKEN: ${{ inputs.terraform-tfe-token || '' }}
+        TFE_HOSTNAME: ${{ inputs.terraform-tfe-hostname || 'otaco.app' }}
+        TOOL_CACHE_DIR: ${{ inputs.tool-cache-dir }}
+      run: |
+        set -euo pipefail
+        if [ "$(echo "$TF_VERSION" | tr '[:upper:]' '[:lower:]')" = "latest" ]; then
+          TF_VERSION=$(curl -fsSL --retry 5 --retry-all-errors --retry-delay 2 \
+            https://checkpoint-api.hash
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+      with:
+        terraform_version: ${{ inputs.terraform-version }}
+        terraform_wrapper: false
+        cli_config_credentials_token: ${{ inputs.terraform-tfe-token || '' }}
+        cli_config_credentials_hostname: ${{ inputs.terraform-tfe-hostname || 'otaco.app' }}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3dc1c51e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b77c1832` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

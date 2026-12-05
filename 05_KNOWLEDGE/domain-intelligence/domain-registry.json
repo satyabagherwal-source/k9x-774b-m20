@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T10:20:56.291Z",
-  "total_records": 3418,
+  "last_updated": "2026-12-05T10:34:30.484Z",
+  "total_records": 3420,
   "domains": {
     "A": {
       "total": 34,
@@ -3437,7 +3437,7 @@
       ]
     },
     "L": {
-      "total": 40,
+      "total": 42,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -3478,7 +3478,9 @@
         "DOM-L-613F0FE1",
         "domain_intelligence-deployment-operations-intelligence-mariadb-server-learnings-core-invariants",
         "DOM-L-16BC2142",
-        "domain_intelligence-deployment-operations-intelligence-volcengine-openviking-core-invariants"
+        "domain_intelligence-deployment-operations-intelligence-volcengine-openviking-core-invariants",
+        "domain_intelligence-deployment-operations-intelligence-diggerhq-digger-core-invariants",
+        "domain_intelligence-deployment-operations-intelligence-diggerhq-digger-learnings-core-invariants"
       ]
     },
     "M": {
@@ -9821,8 +9823,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaSAQ-2-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-27b-research-knowledge-intelligence-orcarouter-orcasaq-2.md",
       "repository": "orcarouter/OrcaSAQ-2-27B",
-      "content_hash": "f073aece0a6d205713fa45ee625cb91266d2adeabe1e9991191be0a14bf9d605",
-      "created_at": "2026-12-01T15:10:53.692Z"
+      "content_hash": "810e427172512a3e10000b2752480af61401dc55a0cd958b00eb9021da5fff6b",
+      "created_at": "2026-12-05T10:34:10.862Z"
     },
     "DOM-D-1FD73085": {
       "record_id": "DOM-D-1FD73085",
@@ -9872,8 +9874,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcasaq-2-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-27b-learnings-research-knowledge-intelligence-hf-orcarou.md",
       "repository": "hf-orcarouter-orcasaq-2-27b-learnings",
-      "content_hash": "29e88371242611627827484d7792c2771c5fa6305472965497ef1d68427b0e3d",
-      "created_at": "2026-12-01T15:11:44.080Z"
+      "content_hash": "5022fdd80d8ed8ef81dc5e8402f3737cd785e22992d321428c5c6f591fbd8431",
+      "created_at": "2026-12-05T10:34:26.844Z"
     },
     "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants",
@@ -14368,8 +14370,8 @@
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "repository": "doobidoo/mcp-memory-service",
-      "content_hash": "7e5fe41645ca255aad558cc7576def96ef1a6f26531df1fefc260aac84dc2483",
-      "created_at": "2026-12-04T08:21:47.598Z"
+      "content_hash": "41fdf1f526b43d2db60ea12d6786064e2b7ddcf722e5106e9d997f3ec5691362",
+      "created_at": "2026-12-05T10:34:22.912Z"
     },
     "DOM-D-0BBA6E16": {
       "record_id": "DOM-D-0BBA6E16",
@@ -23084,8 +23086,8 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-learnings-technical-construction-intelligence-doobid.md",
       "repository": "doobidoo-mcp-memory-service-learnings",
-      "content_hash": "12d6742c89e0b03fe43c078176a5b1f21b2673afa1277b95a2007cd72c1247cf",
-      "created_at": "2026-12-04T08:26:39.910Z"
+      "content_hash": "abf63a59089a4529ebd23dfc1eebe10a0e7c7e759809ba1e6967ac7ca7709197",
+      "created_at": "2026-12-05T10:34:30.484Z"
     },
     "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core",
@@ -59169,6 +59171,24 @@
       "repository": "hf-ashmotv-h3-style-transfer-lora-learnings",
       "content_hash": "d5d407535095da6f8bfc97653ad7c74f286d907e32fe34add2d627337d810c05",
       "created_at": "2026-12-05T10:20:53.021Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-diggerhq-digger-core-invariants": {
+      "record_id": "domain_intelligence-deployment-operations-intelligence-diggerhq-digger-core-invariants",
+      "domain_letter": "L",
+      "title": "Deployment & Operations Intelligence: diggerhq/digger Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-diggerhq-digger-deployment-operations-intelligence-diggerhq-digger-core-invarian.md",
+      "repository": "diggerhq/digger",
+      "content_hash": "48fba6637df1375b2557ccf0dac3f18fa77a7191924d7b9ccbe1a7785a6db940",
+      "created_at": "2026-12-05T10:34:18.548Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-diggerhq-digger-learnings-core-invariants": {
+      "record_id": "domain_intelligence-deployment-operations-intelligence-diggerhq-digger-learnings-core-invariants",
+      "domain_letter": "L",
+      "title": "Deployment & Operations Intelligence: diggerhq-digger-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-diggerhq-digger-learnings-deployment-operations-intelligence-diggerhq-digger-lea.md",
+      "repository": "diggerhq-digger-learnings",
+      "content_hash": "3e8611563eeb9428b474ba4c141786c1af9a39e953d091f31069b3c2ee16690b",
+      "created_at": "2026-12-05T10:34:28.508Z"
     }
   }
 }

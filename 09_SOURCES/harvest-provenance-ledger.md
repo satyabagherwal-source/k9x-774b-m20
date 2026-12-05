@@ -16395,3 +16395,6 @@ Every entry in this ledger must capture:
 | `learn-github-yshrsmz-buildkonfig` | `https://github.com/yshrsmz/BuildKonfig` | `c634c654` | Multi-dimensional audit evidence | 2026-12-05T10:19:19.097Z |
 | `learn-huggingface-ashmotv-h3-style-transfer-lora` | `https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA` | `hf-ashmotv` | Multi-dimensional audit evidence | 2026-12-05T10:20:17.894Z |
 | `learn-dom-h-7ea34ed1` | `project://hf-ashmotv-h3-style-transfer-lora` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ashmotv-h3-style-transfer-lora-learnings.md` | 2026-12-05T10:20:52.058Z |
+| `learn-huggingface-orcarouter-orcasaq-2-27b` | `https://huggingface.co/orcarouter/OrcaSAQ-2-27B` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-05T10:34:10.530Z |
+| `learn-github-diggerhq-digger` | `https://github.com/diggerhq/digger` | `b77c1832` | Multi-dimensional audit evidence | 2026-12-05T10:34:17.861Z |
+| `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `7b7a9a6d` | Multi-dimensional audit evidence | 2026-12-05T10:34:22.299Z |

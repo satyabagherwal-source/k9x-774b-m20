@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T10:20:17.900Z",
-  "total_cycles_completed": 15486,
-  "total_learnings_persisted": 15486,
-  "total_rules_promoted": 13451,
+  "last_updated": "2026-12-05T10:34:22.305Z",
+  "total_cycles_completed": 15489,
+  "total_learnings_persisted": 15489,
+  "total_rules_promoted": 13453,
   "history": [
-    {
-      "timestamp": "2026-12-04T20:24:50.208Z",
-      "repository": "tencent/Hy4",
-      "learningId": "learn-huggingface-tencent-hy4",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T20:24:53.415Z",
-      "repository": "pola-rs/polars",
-      "learningId": "learn-github-pola-rs-polars",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T20:25:00.525Z",
-      "repository": "open-policy-agent/gatekeeper",
-      "learningId": "learn-github-open-policy-agent-gatekeeper",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T20:25:03.211Z",
       "repository": "tailscale/tailscale",
@@ -1403,6 +1382,27 @@
       "repository": "Ashmotv/H3-Style-Transfer-LoRA",
       "learningId": "learn-huggingface-ashmotv-h3-style-transfer-lora",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T10:34:10.536Z",
+      "repository": "orcarouter/OrcaSAQ-2-27B",
+      "learningId": "learn-huggingface-orcarouter-orcasaq-2-27b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T10:34:17.867Z",
+      "repository": "diggerhq/digger",
+      "learningId": "learn-github-diggerhq-digger",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T10:34:22.305Z",
+      "repository": "doobidoo/mcp-memory-service",
+      "learningId": "learn-github-doobidoo-mcp-memory-service",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
