@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T14:12:01.087Z",
-  "total_records": 3431,
+  "last_updated": "2026-12-05T14:26:49.344Z",
+  "total_records": 3434,
   "domains": {
     "A": {
       "total": 34,
@@ -98,7 +98,7 @@
       ]
     },
     "D": {
-      "total": 1224,
+      "total": 1227,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1323,7 +1323,10 @@
         "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flung-8b-core-invariants",
         "DOM-D-D60D1B95",
         "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flung-8b-learnings-core-inv",
-        "DOM-D-E106DDEE"
+        "DOM-D-E106DDEE",
+        "domain_intelligence-research-knowledge-intelligence-strata-engine-qwen4-35b-a3b-strata-core-invarian",
+        "DOM-D-1463628E",
+        "domain_intelligence-research-knowledge-intelligence-hf-strata-engine-qwen4-35b-a3b-strata-learnings-"
       ]
     },
     "E": {
@@ -11541,8 +11544,8 @@
       "title": "Research & Knowledge Intelligence: DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-co.md",
       "repository": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
-      "content_hash": "da1fadd8db463ed7efdba410decd3292ed475959429edcb8ab83c6744a2927c0",
-      "created_at": "2026-12-01T18:11:05.244Z"
+      "content_hash": "3e70c4ff398c20d1fbab67fb663cf834c44c8d94779f5f84f93fa7668a69f516",
+      "created_at": "2026-12-05T14:25:52.288Z"
     },
     "domain_intelligence-technical-construction-intelligence-karakeep-app-karakeep-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-karakeep-app-karakeep-core-invariants",
@@ -11559,8 +11562,8 @@
       "title": "Research & Knowledge Intelligence: hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-co.md",
       "repository": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings",
-      "content_hash": "1f32f1b589dec67a0c523e286c0f070a44f94bf75989a508b40255ae381c8a2d",
-      "created_at": "2026-12-01T18:11:19.499Z"
+      "content_hash": "7135a8a371ebcea5116c361e20aeee863a4f70a168c9b3e3c1a004bddb596085",
+      "created_at": "2026-12-05T14:26:46.982Z"
     },
     "domain_intelligence-technical-construction-intelligence-karakeep-app-karakeep-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-karakeep-app-karakeep-learnings-core-invaria",
@@ -13488,8 +13491,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "6610f4b2debc861179e709b3c99253d26eb709d5104c9c82c7c827a5b02a573f",
-      "created_at": "2026-12-04T14:18:57.152Z"
+      "content_hash": "9a5cb78959246f3a9314c864b0d82ab370119ba0cc4297d0341c3307fa109386",
+      "created_at": "2026-12-05T14:26:10.255Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -13557,8 +13560,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "bfbfbc3f6383525f0d02a0dce92877c3c5dd6de26d7ab51dfab65637d5de55fa",
-      "created_at": "2026-12-04T14:19:34.281Z"
+      "content_hash": "546c48962add48d01a05f7d2ede5c2f3c50d9b39b6197cea15cdd508aa5e8a06",
+      "created_at": "2026-12-05T14:26:49.344Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -59382,6 +59385,66 @@
       "repository": "hf-unsloth-qwen3.8-27b-gguf-learnings",
       "content_hash": "7904af67a934c80436b97c486d8273c58adbd7f1ba5ad076bdd8114b313b91a8",
       "created_at": "2026-12-05T14:11:59.370Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-strata-engine-qwen4-35b-a3b-strata-core-invarian": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-strata-engine-qwen4-35b-a3b-strata-core-invarian",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: strata-engine/Qwen4-35B-A3B-Strata Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-strata-engine-qwen4-35b-a3b-strata-research-knowledge-intelligence-strata-eng.md",
+      "repository": "strata-engine/Qwen4-35B-A3B-Strata",
+      "content_hash": "0c4e1346832f7622fb8abc80b6d4a2e17ccb4b1b9c65f03db2082d6aa8a23837",
+      "created_at": "2026-12-05T14:25:49.646Z"
+    },
+    "DOM-D-1463628E": {
+      "record_id": "DOM-D-1463628E",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): strata-engine/Qwen4-35B-A3B-Strata",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-strata-engine-qwen4-35b-a3b-strata-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata))  \n> **Source Version**: `hf-strata-en`  \n>",
+      "content_hash": "274844f1724344d2fe8cdfb35af320d1a93c69db94020e481e118fb15abffc3b",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-strata-engine-qwen4-35b-a3b-strata-learnings.md`  \n> **Source**: huggingface ([ht -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-strata-engine-qwen4-35b-a3b-strata-learnings.md`  \n> **Source**: huggingface ([ht",
+      "provenance": {
+        "source_uri": "project://hf-strata-engine-qwen4-35b-a3b-strata/hf-strata-engine-qwen4-35b-a3b-strata-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T14:26:13.430Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-strata-engine-qwen4-35b-a3b-strata)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-strata-engine-qwen4-35b-a3b-strata"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-05T14:26:45.801Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-strata-engine-qwen4-35b-a3b-strata-learnings-": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-strata-engine-qwen4-35b-a3b-strata-learnings-",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-strata-engine-qwen4-35b-a3b-strata-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-strata-engine-qwen4-35b-a3b-strata-learnings-research-knowledge-intelligence-.md",
+      "repository": "hf-strata-engine-qwen4-35b-a3b-strata-learnings",
+      "content_hash": "4df78969c4116214acbf936f063e460316eedc7c7826273dcd5b2909a06e52ad",
+      "created_at": "2026-12-05T14:26:46.298Z"
     }
   }
 }

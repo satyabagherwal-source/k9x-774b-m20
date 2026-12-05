@@ -23329,5 +23329,17 @@
     "qualityScore": 2938,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-05T10:56:58.797Z"
+  },
+  {
+    "name": "strata-engine/Qwen4-35B-A3B-Strata",
+    "fullName": "strata-engine/Qwen4-35B-A3B-Strata",
+    "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: strata-engine/Qwen4-35B-A3B-Strata (110 likes, 273879 downloads)",
+    "likes": 110,
+    "downloads": 273879,
+    "qualityScore": 3100,
+    "discoveredAt": "2026-12-05T14:23:34.730Z"
   }
 ]

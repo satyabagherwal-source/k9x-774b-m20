@@ -5712,3 +5712,7 @@ https://github.com/uzairansaruzi/hermex
 # --- Automatically Discovered by AI Scout Engine [2026-12-05T11:00:28.628Z] ---
 # [AI-AGENTS] Minglink/dsh-infinite-gen-5 (2938 score) - Claude、Codex、反重力、Deepseek 最强逆向工具插件（无限五代）     求 Star 收藏 ⭐欢迎大家提交项目的改进
 https://github.com/Minglink/dsh-infinite-gen-5
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-05T14:25:42.635Z] ---
+# [HUGGINGFACE-AI-MODELS] strata-engine/Qwen4-35B-A3B-Strata (3100 score) - Verified Hugging Face Model: strata-engine/Qwen4-35B-A3B-Strata (110 likes, 2738
+https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata

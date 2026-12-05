@@ -16406,3 +16406,7 @@
 | `CYCLE-20261205-P0D5` | `2026-12-05T14:10:09.305Z` | `salvo-rs/salvo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12444` | Yes (`c16a88c0...`) |
 | `CYCLE-20261205-P6C3` | `2026-12-05T14:10:17.043Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12445` | Yes (`f9cc3e5a...`) |
 | `CYCLE-20261205-R6T8` | `2026-12-05T14:11:50.972Z` | `unsloth/Qwen3.8-27B-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12446, Rule 1381` | Yes (`942b1199...`) |
+| `CYCLE-20261205-95PQ` | `2026-12-05T14:25:49.358Z` | `strata-engine/Qwen4-35B-A3B-Strata` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-strata-engine-qwen4-35b-a3b-strata-learnings.md` | Yes (`9ef21c42...`) |
+| `CYCLE-20261205-97R5` | `2026-12-05T14:25:52.001Z` | `DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings.md` | Yes (`ff9c1b34...`) |
+| `CYCLE-20261205-9LEQ` | `2026-12-05T14:26:09.698Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12447` | Yes (`b25c47a3...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T14:26:45.852Z` | `hf-strata-engine-qwen4-35b-a3b-strata` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-1463628E` [Domain D] | Yes (`274844f1...`) |

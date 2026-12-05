@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T14:12:01.680Z",
+  "last_updated": "2026-12-05T14:26:49.873Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-05T13:49:32.501Z",
@@ -748,9 +748,9 @@
       "staged_for_review": 1
     },
     "dathere-qsv-learnings.md": {
-      "processed_at": "2026-12-04T14:19:32.705Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-05T14:26:47.306Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "dragonflyoss-dragonfly-learnings.md": {
       "processed_at": "2026-12-04T03:45:19.240Z",
@@ -2123,7 +2123,7 @@
       "staged_for_review": 0
     },
     "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings.md": {
-      "processed_at": "2026-12-01T18:11:19.209Z",
+      "processed_at": "2026-12-05T14:26:46.612Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4441,9 +4441,14 @@
       "processed_at": "2026-12-05T11:47:54.325Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hf-strata-engine-qwen4-35b-a3b-strata-learnings.md": {
+      "processed_at": "2026-12-05T14:26:45.852Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7998,
-  "total_canonical_promoted": 753,
-  "total_staged_for_review": 5983
+  "total_dossiers_evaluated": 8001,
+  "total_canonical_promoted": 754,
+  "total_staged_for_review": 5985
 }

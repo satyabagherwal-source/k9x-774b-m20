@@ -645,8 +645,8 @@
     "sourceUrl": "https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
     "sourceVersion": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
     "license": "Open-Source",
-    "contentHash": "180e7a16b3f4673441d29ea980f0fbef5c2475535e4c9aec52f691d36ac9ab77",
-    "lastHarvestedAt": "2026-12-01T18:11:04.978Z",
+    "contentHash": "ff9c1b34643ecfb978ab7d6b7ffc4b88f55d9bf20f1718bd5d16c06684ba0f93",
+    "lastHarvestedAt": "2026-12-05T14:25:52.007Z",
     "learningId": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf"
   },
   "hf-canberkkkkkk-ema-lightning": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "8da0f732",
+    "sourceVersion": "41361bd3",
     "license": "NOASSERTION",
-    "contentHash": "3d728dd3b5f3e5005bc64e51ee0a1d241c8779080a336133ac975340b2bb5e05",
-    "lastHarvestedAt": "2026-12-04T14:18:56.589Z",
+    "contentHash": "b25c47a3f1a3a1bed63fcb6ef1ce902a2b93b1c66662712e478001fc68790cef",
+    "lastHarvestedAt": "2026-12-05T14:26:09.703Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -14238,5 +14238,15 @@
     "contentHash": "e7af86654d9e69de81dcd6945ad40290e66f3551b801431f1b02a23d70644a3c",
     "lastHarvestedAt": "2026-12-05T11:01:45.221Z",
     "learningId": "learn-github-minglink-dsh-infinite-gen-5"
+  },
+  "hf-strata-engine-qwen4-35b-a3b-strata": {
+    "repository": "strata-engine/Qwen4-35B-A3B-Strata",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata",
+    "sourceVersion": "hf-strata-engine-qwen4-35b-a3b-strata",
+    "license": "Open-Source",
+    "contentHash": "9ef21c42678430e02f58cc05439d94f9d4a3e963d264e0e4ad270cac5e0e013f",
+    "lastHarvestedAt": "2026-12-05T14:25:49.364Z",
+    "learningId": "learn-huggingface-strata-engine-qwen4-35b-a3b-strata"
   }
 }

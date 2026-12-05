@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T14:11:56.456Z",
+  "updated_at": "2026-12-05T14:26:48.606Z",
   "stats": {
-    "total_discovered": 14558,
-    "approved_pending_harvest": 13833,
+    "total_discovered": 14562,
+    "approved_pending_harvest": 13837,
     "harvested_count": 0,
     "rejected_count": 725,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13836,
+      "COMMUNITY_AND_EXPERT": 13840,
       "OFFICIAL_DOCUMENTATION": 415,
       "STANDARDS_AND_SPECIFICATIONS": 190,
       "ENGINEERING_BLOGS": 8,
@@ -315231,6 +315231,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
         "fileName": "salvo-rs-salvo-learnings.md"
+      }
+    },
+    "SRC-3F82BC9938C4": {
+      "id": "SRC-3F82BC9938C4",
+      "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata",
+      "title": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T14:26:45.918Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-strata-engine-qwen4-35b-a3b-strata-learnings.md",
+        "fileName": "hf-strata-engine-qwen4-35b-a3b-strata-learnings.md"
+      }
+    },
+    "SRC-4458EAE8B7A4": {
+      "id": "SRC-4458EAE8B7A4",
+      "url": "https://rustfoundation.org/media/rust-post-quantum-cryptography-and-you",
+      "title": "https://rustfoundation.org/media/rust-post-quantum-cryptography-and-you",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T14:26:48.361Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
+        "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-F129E3783C80": {
+      "id": "SRC-F129E3783C80",
+      "url": "https://github.com/pola-rs/polars/commit/b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c",
+      "title": "https://github.com/pola-rs/polars/commit/b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T14:26:48.483Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
+        "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-571579869461": {
+      "id": "SRC-571579869461",
+      "url": "https://github.com/dathere/qsv/pull/5163",
+      "title": "https://github.com/dathere/qsv/pull/5163",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T14:26:48.606Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
+        "fileName": "dathere-qsv-learnings.md"
       }
     }
   }

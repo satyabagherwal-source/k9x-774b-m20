@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T14:12:00.741Z",
+  "last_updated": "2026-12-05T14:26:49.062Z",
   "directives": [
     {
       "id": "CD-001",
@@ -110265,6 +110265,35 @@
       "source_repo": "open-policy-agent-opa",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-FCB539-v1-bundle-enforce-path-separator-boundar.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-AFRV",
+      "directive_title": "docs(changelog): note post-quantum TLS via rustls 0.23.48 [skip ci]",
+      "source_repo": "dathere-qsv-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-AFRV-docs-changelog-note-post-quantum-tls-via-rustls-0-23-48-skip-ci.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-902F23",
+      "directive_title": "Forensic Learning Record (Deep Inspection): DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-902F23-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-REV-BEEBEE",
+      "directive_title": "docs(changelog): note post-quantum TLS via rustls 0.23.48 [skip ci]",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dathere-qsv",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BEEBEE-docs-changelog-note-post-quantum-tls-via.md",
       "staged_date": "2026-12-05"
     }
   ]

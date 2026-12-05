@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T14:12:01.400Z",
-  "total_verified_learnings": 9227,
+  "last_updated": "2026-12-05T14:26:49.623Z",
+  "total_verified_learnings": 9228,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31004,
+  "total_items": 31009,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112137,10 +112137,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "8da0f732",
-      "content_hash": "8d93cadd739e0837ad830763c36a0c74b26d0b22182d7fff4d919d17fa6c34dc",
+      "source_version": "41361bd3",
+      "content_hash": "b8e92415f119f804c35a294162d707ea789e41c09d368a1b3d1b5ae5f7f24102",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T14:18:57.393Z"
+      "persisted_at": "2026-12-05T14:26:10.497Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112174,9 +112174,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "83c2458fae5faf3f3aace8f09465ce29fc134a9ac5d23a27e60b3baf7add8397",
+      "content_hash": "d4dc8fdb2f3eb03b7abb64a39db76cf94be6b5aa23184696ce259a348974ef23",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T14:19:34.547Z"
+      "persisted_at": "2026-12-05T14:26:49.623Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -215379,7 +215379,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
       "source_version": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
-      "content_hash": "180e7a16b3f4673441d29ea980f0fbef5c2475535e4c9aec52f691d36ac9ab77",
+      "content_hash": "ff9c1b34643ecfb978ab7d6b7ffc4b88f55d9bf20f1718bd5d16c06684ba0f93",
       "dossier_path": "07_PROJECT_LEARNING/hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings.md",
       "promoted_rules": [],
@@ -215388,7 +215388,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T18:11:04.701Z",
+      "verified_at": "2026-12-05T14:25:51.669Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215405,9 +215405,9 @@
       "title": "Research & Knowledge Intelligence: DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF Core Invariants",
       "repository": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
       "source_version": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
-      "content_hash": "da1fadd8db463ed7efdba410decd3292ed475959429edcb8ab83c6744a2927c0",
+      "content_hash": "3e70c4ff398c20d1fbab67fb663cf834c44c8d94779f5f84f93fa7668a69f516",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T18:11:05.244Z"
+      "persisted_at": "2026-12-05T14:25:52.288Z"
     },
     "learn-github-karakeep-app-karakeep": {
       "learning_id": "learn-github-karakeep-app-karakeep",
@@ -215535,9 +215535,9 @@
       "title": "Research & Knowledge Intelligence: hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings Core Invariants",
       "repository": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "1f32f1b589dec67a0c523e286c0f070a44f94bf75989a508b40255ae381c8a2d",
+      "content_hash": "7135a8a371ebcea5116c361e20aeee863a4f70a168c9b3e3c1a004bddb596085",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T18:11:19.499Z"
+      "persisted_at": "2026-12-05T14:26:46.982Z"
     },
     "candidate_directive-docker-pin-node-js-to-24-22-3-for-the-november-2026-security-release": {
       "item_id": "candidate_directive-docker-pin-node-js-to-24-22-3-for-the-november-2026-security-release",
@@ -222020,8 +222020,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "8da0f732",
-      "content_hash": "3d728dd3b5f3e5005bc64e51ee0a1d241c8779080a336133ac975340b2bb5e05",
+      "source_version": "41361bd3",
+      "content_hash": "b25c47a3f1a3a1bed63fcb6ef1ce902a2b93b1c66662712e478001fc68790cef",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -222404,6 +222404,11 @@
           "number": 12231,
           "title": "build(deps): bump anthropics/claude-code-action from 1.0.290 to 1.0.291",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12447,
+          "title": "docs(changelog): note post-quantum TLS via rustls 0.23.48 [skip ci]",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222411,7 +222416,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T14:18:56.284Z",
+      "verified_at": "2026-12-05T14:26:09.391Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223793,10 +223798,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "8da0f732",
-      "content_hash": "6610f4b2debc861179e709b3c99253d26eb709d5104c9c82c7c827a5b02a573f",
+      "source_version": "41361bd3",
+      "content_hash": "9a5cb78959246f3a9314c864b0d82ab370119ba0cc4297d0341c3307fa109386",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T14:18:57.152Z"
+      "persisted_at": "2026-12-05T14:26:10.255Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -223866,9 +223871,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "bfbfbc3f6383525f0d02a0dce92877c3c5dd6de26d7ab51dfab65637d5de55fa",
+      "content_hash": "546c48962add48d01a05f7d2ede5c2f3c50d9b39b6197cea15cdd508aa5e8a06",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T14:19:34.281Z"
+      "persisted_at": "2026-12-05T14:26:49.344Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -430122,6 +430127,83 @@
       "content_hash": "dc32e595cc1ea375792fa501bf79278cf8d7cbc2268bed5e47287ef91394556d",
       "domain_letter": "K",
       "persisted_at": "2026-12-05T14:11:59.679Z"
+    },
+    "learn-huggingface-strata-engine-qwen4-35b-a3b-strata": {
+      "learning_id": "learn-huggingface-strata-engine-qwen4-35b-a3b-strata",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "strata-engine/Qwen4-35B-A3B-Strata",
+      "repository": "strata-engine/Qwen4-35B-A3B-Strata",
+      "slug": "hf-strata-engine-qwen4-35b-a3b-strata",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata",
+      "source_version": "hf-strata-engine-qwen4-35b-a3b-strata",
+      "content_hash": "9ef21c42678430e02f58cc05439d94f9d4a3e963d264e0e4ad270cac5e0e013f",
+      "dossier_path": "07_PROJECT_LEARNING/hf-strata-engine-qwen4-35b-a3b-strata-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-strata-engine-qwen4-35b-a3b-strata-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-05T14:25:49.027Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-strata-engine-qwen4-35b-a3b-strata-core-invarian": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-strata-engine-qwen4-35b-a3b-strata-core-invarian",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-strata-engine-qwen4-35b-a3b-strata-research-knowledge-intelligence-strata-eng.md",
+      "title": "Research & Knowledge Intelligence: strata-engine/Qwen4-35B-A3B-Strata Core Invariants",
+      "repository": "strata-engine/Qwen4-35B-A3B-Strata",
+      "source_version": "hf-strata-engine-qwen4-35b-a3b-strata",
+      "content_hash": "0c4e1346832f7622fb8abc80b6d4a2e17ccb4b1b9c65f03db2082d6aa8a23837",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-05T14:25:49.646Z"
+    },
+    "rule-12447": {
+      "learning_id": "rule-12447",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12447,
+      "title": "docs(changelog): note post-quantum TLS via rustls 0.23.48 [skip ci]",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "41361bd3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T14:26:09.391Z"
+    },
+    "candidate_directive-docs-changelog-note-post-quantum-tls-via-rustls-0-23-48-skip-ci": {
+      "item_id": "candidate_directive-docs-changelog-note-post-quantum-tls-via-rustls-0-23-48-skip-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AFRV-docs-changelog-note-post-quantum-tls-via-rustls-0-23-48-skip-ci.md",
+      "title": "docs(changelog): note post-quantum TLS via rustls 0.23.48 [skip ci]",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2618e9fbafd85e1998f2a8928a1e518e0db35c9cfa9aa24f18847fd14e405dd3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T14:26:49.062Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-strata-engine-qwen4-35b-a3b-strata-learnings-": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-strata-engine-qwen4-35b-a3b-strata-learnings-",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-strata-engine-qwen4-35b-a3b-strata-learnings-research-knowledge-intelligence-.md",
+      "title": "Research & Knowledge Intelligence: hf-strata-engine-qwen4-35b-a3b-strata-learnings Core Invariants",
+      "repository": "hf-strata-engine-qwen4-35b-a3b-strata-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4df78969c4116214acbf936f063e460316eedc7c7826273dcd5b2909a06e52ad",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-05T14:26:46.298Z"
     }
   },
   "ai-builder-brain": {

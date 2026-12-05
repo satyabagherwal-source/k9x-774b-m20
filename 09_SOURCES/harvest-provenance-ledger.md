@@ -16439,3 +16439,7 @@ Every entry in this ledger must capture:
 | `learn-github-salvo-rs-salvo` | `https://github.com/salvo-rs/salvo` | `89a3068a` | Multi-dimensional audit evidence | 2026-12-05T14:10:09.313Z |
 | `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `3bf3ea0f` | Multi-dimensional audit evidence | 2026-12-05T14:10:17.049Z |
 | `learn-huggingface-unsloth-qwen3-8-27b-gguf` | `https://huggingface.co/unsloth/Qwen3.8-27B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-05T14:11:50.977Z |
+| `learn-huggingface-strata-engine-qwen4-35b-a3b-strata` | `https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata` | `hf-strata-` | Multi-dimensional audit evidence | 2026-12-05T14:25:49.364Z |
+| `learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf` | `https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF` | `hf-davidau` | Multi-dimensional audit evidence | 2026-12-05T14:25:52.007Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `41361bd3` | Multi-dimensional audit evidence | 2026-12-05T14:26:09.703Z |
+| `learn-dom-d-1463628e` | `project://hf-strata-engine-qwen4-35b-a3b-strata` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-strata-engine-qwen4-35b-a3b-strata-learnings.md` | 2026-12-05T14:26:45.852Z |
