@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T12:08:56.260Z",
+  "last_updated": "2026-12-05T12:19:10.190Z",
   "total_verified_learnings": 9227,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30972,
+  "total_items": 30975,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114406,9 +114406,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen-Image-2.1-GGUF Core Invariants",
       "repository": "unsloth/Qwen-Image-2.1-GGUF",
       "source_version": "hf-unsloth-qwen-image-2.1-gguf",
-      "content_hash": "eba02486010dc9c0450bfa4c8417e11d0214201d3ef79ae13570ee037f2f2545",
+      "content_hash": "0f957d162060e4c0d1c13178ced4193795dc01ea8ff041f6cd2bc1b2aab7ab36",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T16:39:08.471Z"
+      "persisted_at": "2026-12-05T12:18:48.299Z"
     },
     "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-learnings-core-invariants": {
       "item_id": "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-learnings-core-invariants",
@@ -114466,9 +114466,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen-image-2.1-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-qwen-image-2.1-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "f21b52630c26be788b2ca8cce85232c39cb05dae8c5567c55c32e81b890527c1",
+      "content_hash": "bf82bc799044764104fbb6faef6fbf668f537fb3702d399a8cba8653c0167cd3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T16:39:21.417Z"
+      "persisted_at": "2026-12-05T12:19:07.063Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-pro-rl-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-pro-rl-core-invariants",
@@ -229769,8 +229769,8 @@
       "slug": "risingwavelabs-risingwave",
       "platform": "github",
       "source_url": "https://github.com/risingwavelabs/risingwave",
-      "source_version": "a3bb7bbb",
-      "content_hash": "6900c8a1371007559d622899b23ca01024d9f1001c8a2fd61af56d5e58e30070",
+      "source_version": "eb41b285",
+      "content_hash": "4b4573c489c572501f2453cbaa4fae8668466b23b16be8f9282e56440e83bde8",
       "dossier_path": "07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
       "promoted_rules": [
@@ -229853,6 +229853,11 @@
           "number": 12213,
           "title": "Upstream DDL Derivation Must Re-Verify Source Privileges",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12435,
+          "title": "fix duplicate hash agg groups and spill writer memory growth",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229860,7 +229865,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T11:49:44.117Z",
+      "verified_at": "2026-12-05T12:19:02.672Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229914,10 +229919,10 @@
       "relative_path": "08_VERIFICATION/risingwavelabs-risingwave-verification-protocol-empirical-defect-shield-for-risi.md",
       "title": "Verification Protocol: Empirical Defect Shield for risingwavelabs/risingwave",
       "repository": "risingwavelabs/risingwave",
-      "source_version": "a3bb7bbb",
-      "content_hash": "43ba7cbfb5daa5280218c043c1cbb1ef59c57c4a94771785fe66b610e0512029",
+      "source_version": "eb41b285",
+      "content_hash": "8107bd37d0c0092c650c50b0667a0aff587c2abff2017362ea8c60c64e45e0a2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T11:49:45.434Z"
+      "persisted_at": "2026-12-05T12:19:03.773Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-phonon-2-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-phonon-2-learnings-core-invar",
@@ -229975,9 +229980,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for risingwavelabs-risingwave-learnings",
       "repository": "risingwavelabs-risingwave-learnings",
       "source_version": "HEAD",
-      "content_hash": "39eaf9f13cb06f4576bd62f634579aa4d311e08f5561f5d5b25ed14373c2b473",
+      "content_hash": "d6bfb25829d85244efb4908c1f2a243ab986badac3d0a293b1a8450a2b288739",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T11:53:09.466Z"
+      "persisted_at": "2026-12-05T12:19:08.366Z"
     },
     "learn-github-zvec-ai-zvec-grep": {
       "learning_id": "learn-github-zvec-ai-zvec-grep",
@@ -243678,9 +243683,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "05c4ade7b941c8dcefd37f9891a3d60dada99f615e6384a3d209233606b3a97b",
+      "content_hash": "72686e66e19e252ca9ed91f0acb39ac85fd8515c1473c1f966ee37bb956671f6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T07:23:26.367Z"
+      "persisted_at": "2026-12-05T12:19:10.190Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -295196,10 +295201,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-risingwavelabs-risingwave-content-information-intelligence-risingwavelabs-rising.md",
       "title": "Content & Information Intelligence: risingwavelabs/risingwave Core Invariants",
       "repository": "risingwavelabs/risingwave",
-      "source_version": "056dde65",
-      "content_hash": "33c8cf6fa94ebf67f3d75fd23890f9d106ae931f8ce37156c41a29fbb242546b",
+      "source_version": "eb41b285",
+      "content_hash": "83909b3aea993368e0c5194797cce831bcc70adc3a964fccd6c817b99e9ceff4",
       "domain_letter": "I",
-      "persisted_at": "2026-11-30T10:56:31.782Z"
+      "persisted_at": "2026-12-05T12:19:03.531Z"
     },
     "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-learnings-core-invariants",
@@ -295245,9 +295250,9 @@
       "title": "Content & Information Intelligence: risingwavelabs-risingwave-learnings Core Invariants",
       "repository": "risingwavelabs-risingwave-learnings",
       "source_version": "HEAD",
-      "content_hash": "06b56f8c406ebcb26225da4e244db72f0bb9b55f4de4899245dcf1ea63f491dc",
+      "content_hash": "651f13323b15edf6fe2913e4919f9b1a063185eb8028e63ba2eacbc4f4e16e78",
       "domain_letter": "I",
-      "persisted_at": "2026-11-30T10:56:39.335Z"
+      "persisted_at": "2026-12-05T12:19:08.125Z"
     },
     "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf",
@@ -296462,7 +296467,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF",
       "source_version": "hf-unsloth-qwen-image-2.1-gguf",
-      "content_hash": "2896ab890a81934039db3c52d3ef1538a9116d9fd2b2e92adc58287a46661af6",
+      "content_hash": "c7d7e7d6303abc42e5a24a0bee24086552444bab8eb7b7eb3ff88adf52930e32",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-qwen-image-2.1-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-qwen-image-2.1-gguf-learnings.md",
       "promoted_rules": [],
@@ -296471,7 +296476,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T16:39:07.925Z",
+      "verified_at": "2026-12-05T12:18:47.675Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -429648,6 +429653,44 @@
       "content_hash": "3cc194094e08a2d69f0ff4f60a19ef71d197b97d3a39cf8b7ba1de565688d08d",
       "domain_letter": "H",
       "persisted_at": "2026-12-05T12:08:49.603Z"
+    },
+    "rule-12435": {
+      "learning_id": "rule-12435",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12435,
+      "title": "fix duplicate hash agg groups and spill writer memory growth",
+      "source_url": "https://github.com/risingwavelabs/risingwave",
+      "source_version": "eb41b285",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T12:19:02.672Z"
+    },
+    "candidate_directive-fix-duplicate-hash-agg-groups-and-spill-writer-memory-growth": {
+      "item_id": "candidate_directive-fix-duplicate-hash-agg-groups-and-spill-writer-memory-growth",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q4TL-fix-duplicate-hash-agg-groups-and-spill-writer-memory-growth.md",
+      "title": "fix duplicate hash agg groups and spill writer memory growth",
+      "repository": "risingwavelabs/risingwave",
+      "source_version": "eb41b285",
+      "content_hash": "2f58c9ddf102f5be1d776e1ec78e0f2a63541061513a11daed01e4b04eb1e462",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T12:19:03.274Z"
+    },
+    "candidate_directive-batch-fix-duplicate-hash-agg-groups-and-spill-writer-memory-growth": {
+      "item_id": "candidate_directive-batch-fix-duplicate-hash-agg-groups-and-spill-writer-memory-growth",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q8DD-batch-fix-duplicate-hash-agg-groups-and-spill-writer-memory-growth.md",
+      "title": "batch): fix duplicate hash agg groups and spill writer memory growth",
+      "repository": "risingwavelabs-risingwave-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ae5729efd75c075ebdf66e05bbd9ad6c5265e998f5235245625573c64ac0a3cd",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T12:19:07.873Z"
     }
   },
   "ai-builder-brain": {

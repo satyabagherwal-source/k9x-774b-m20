@@ -535,8 +535,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF",
     "sourceVersion": "hf-unsloth-qwen-image-2.1-gguf",
     "license": "Open-Source",
-    "contentHash": "2896ab890a81934039db3c52d3ef1538a9116d9fd2b2e92adc58287a46661af6",
-    "lastHarvestedAt": "2026-12-01T16:39:08.219Z",
+    "contentHash": "c7d7e7d6303abc42e5a24a0bee24086552444bab8eb7b7eb3ff88adf52930e32",
+    "lastHarvestedAt": "2026-12-05T12:18:48.017Z",
     "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf"
   },
   "hf-xiaomimimo-mimo-v2.6-pro-rl": {
@@ -3773,10 +3773,10 @@
     "repository": "risingwavelabs/risingwave",
     "platform": "github",
     "sourceUrl": "https://github.com/risingwavelabs/risingwave",
-    "sourceVersion": "a3bb7bbb",
+    "sourceVersion": "eb41b285",
     "license": "Apache-2.0",
-    "contentHash": "6900c8a1371007559d622899b23ca01024d9f1001c8a2fd61af56d5e58e30070",
-    "lastHarvestedAt": "2026-12-04T11:49:44.414Z",
+    "contentHash": "4b4573c489c572501f2453cbaa4fae8668466b23b16be8f9282e56440e83bde8",
+    "lastHarvestedAt": "2026-12-05T12:19:02.981Z",
     "learningId": "learn-github-risingwavelabs-risingwave"
   },
   "mertjf-tailblocks": {

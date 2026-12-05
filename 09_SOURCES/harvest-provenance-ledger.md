@@ -16418,3 +16418,5 @@ Every entry in this ledger must capture:
 | `learn-github-actix-actix-web` | `https://github.com/actix/actix-web` | `7cc312d6` | Multi-dimensional audit evidence | 2026-12-05T12:08:35.995Z |
 | `learn-github-chrisbanes-skills` | `https://github.com/chrisbanes/skills` | `179a4a5f` | Multi-dimensional audit evidence | 2026-12-05T12:08:40.772Z |
 | `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `b0ce34c4` | Multi-dimensional audit evidence | 2026-12-05T12:08:49.342Z |
+| `learn-huggingface-unsloth-qwen-image-2-1-gguf` | `https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-05T12:18:48.017Z |
+| `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `eb41b285` | Multi-dimensional audit evidence | 2026-12-05T12:19:02.981Z |

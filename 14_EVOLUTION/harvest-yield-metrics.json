@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T12:08:49.347Z",
-  "total_cycles_completed": 15506,
-  "total_learnings_persisted": 15506,
-  "total_rules_promoted": 13468,
+  "last_updated": "2026-12-05T12:19:02.987Z",
+  "total_cycles_completed": 15508,
+  "total_learnings_persisted": 15508,
+  "total_rules_promoted": 13469,
   "history": [
-    {
-      "timestamp": "2026-12-04T21:40:20.181Z",
-      "repository": "thaw-app/Thaw",
-      "learningId": "learn-github-thaw-app-thaw",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T21:49:51.048Z",
-      "repository": "OVHaiLLM/Olala-v1.0-mini-7A1B",
-      "learningId": "learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T21:49:53.030Z",
       "repository": "tw93/Pake",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T12:08:49.347Z",
       "repository": "pixeltable/pixeltable",
       "learningId": "learn-github-pixeltable-pixeltable",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T12:18:48.023Z",
+      "repository": "unsloth/Qwen-Image-2.1-GGUF",
+      "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T12:19:02.987Z",
+      "repository": "risingwavelabs/risingwave",
+      "learningId": "learn-github-risingwavelabs-risingwave",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

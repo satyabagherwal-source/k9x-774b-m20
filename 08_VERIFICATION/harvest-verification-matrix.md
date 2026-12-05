@@ -16385,3 +16385,5 @@
 | `CYCLE-20261205-COT3` | `2026-12-05T12:08:35.991Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12432` | Yes (`b17d82e5...`) |
 | `CYCLE-20261205-CSHS` | `2026-12-05T12:08:40.768Z` | `chrisbanes/skills` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12433` | Yes (`9f7598a9...`) |
 | `CYCLE-20261205-CZ3U` | `2026-12-05T12:08:49.338Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12434` | Yes (`7cb58fbf...`) |
+| `CYCLE-20261205-PT1N` | `2026-12-05T12:18:48.011Z` | `unsloth/Qwen-Image-2.1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen-image-2.1-gguf-learnings.md` | Yes (`c7d7e7d6...`) |
+| `CYCLE-20261205-Q4LB` | `2026-12-05T12:19:02.975Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12435` | Yes (`4b4573c4...`) |

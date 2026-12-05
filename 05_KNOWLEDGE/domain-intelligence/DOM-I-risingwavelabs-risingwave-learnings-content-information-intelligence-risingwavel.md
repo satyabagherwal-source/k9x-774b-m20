@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T10:56:38.792Z",
+  "timestamp": "2026-12-05T12:19:07.716Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-risingwavelabs-risingwave-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [risingwavelabs-risingwave-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T10:56:38.792Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T12:19:07.716Z`  
 > **Learning ID**: `LEARN-EVO-risingwavelabs-risingwave-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from risingwavelabs-risingwave-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source**: github ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
-> **Source Version**: `056dde65`  
+> **Source Version**: `eb41b285`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T10:56:29.421Z  
+> **Timestamp**: 2026-12-05T12:19:01.529Z  
 > **Learning ID**: `learn-github-risingwavelabs-risingwave`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T10:56:29.414Z  
+> **Harvest Timestamp**: 2026-12-05T12:19:01.524Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Event streaming platform for agentic AI. Continuously ingest, transform, and serve event streams in real time, at scale.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9435 stars
+- **Stars / Engagement**: 9440 stars
 
 ---
 
@@ -1105,1046 +1105,113 @@ pub(crate) use def_path_lookup;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `056dde65` (2026-11-30)
-**Commit Message**: fix(cdc): report schema change outcomes in logs (#28027)
+### Incident Patch 1: `eb41b285` (2026-12-05)
+**Commit Message**: fix(batch): fix duplicate hash agg groups and spill writer memory growth (#27860)
 
-**File**: `proto/ddl_service.proto` (modified, +17/-1)
-```diff
-@@ -684,7 +684,23 @@ message AutoSchemaChangeRequest {
-   SchemaChangeEnvelope schema_change = 1;
- }
- 
--message AutoSchemaChangeResponse {}
-+message AutoSchemaChangeResult {
-+  enum Outcome {
-+    UNSPECIFIED = 0;
-+    NOOP = 1;
-+    APPLIED = 2;
-+    FAILED = 3;
-+  }
-+
-+  string cdc_table_id = 1;
-+  // Absent when no catalog table matches the upstream CDC table.
-+  optional uint32 table_id = 2;
-+  Outcome outcome = 3;
-+}
-+
-+message AutoSchemaChangeResponse {
-+  repeated AutoSchemaChangeResult results = 1;
-+}
- 
- message AlterDatabaseParamRequest {
-   uint32 database_id = 1;
-```
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `src/meta/service/src/ddl_service.rs` (modified, +33/-2)
+**File**: `src/batch/executors/src/executor/hash_agg.rs` (modified, +24/-19)
 ```diff
-@@ -41,6 +41,7 @@ use risingwave_pb::catalog::table::{CdcTableType as PbCdcTableType, OptionalAsso
- use risingwave_pb::catalog::{Comment, Connection, PbCreateType, Secret, Table};
- use risingwave_pb::common::WorkerType;
- use risingwave_pb::common::worker_node::State;
-+use risingwave_pb::ddl_service::auto_schema_change_result::Outcome as SchemaChangeOutcome;
- use risingwave_pb::ddl_service::create_iceberg_table_request::{PbSinkJobInfo, PbTableJobInfo};
- use risingwave_pb::ddl_service::ddl_service_server::DdlService;
- use risingwave_pb::ddl_service::drop_table_request::PbSourceId;
-@@ -1357,6 +1358,7 @@ impl DdlService for DdlServiceImpl {
-             ));
-         };
+@@ -12,7 +12,6 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
  
-+        let mut results = Vec::new();
-         for table_change in schema_change.table_changes {
-             for c in &table_change.columns {
-                 let c = ColumnCatalog::from(c.clone());
-@@ -1388,6 +1390,14 @@ impl DdlService for DdlServiceImpl {
-                 .get_table_catalog_by_cdc_table_id(&table_change.cdc_table_id)
-                 .await?;
+-use std::hash::BuildHasher;
+ use std::marker::PhantomData;
+ use std::sync::Arc;
  
-+            if tables.is_empty() {
-+                results.push(AutoSchemaChangeResult {
-+                    cdc_table_id: table_change.cdc_table_id.clone(),
-+                    table_id: None,
-+                    outcome: SchemaChangeOutcome::Noop as _,
-+                });
-+            }
-+
-             for table in tables {
-                 // Since we only support `ADD` and `DROP` column, we check whether the new columns and the original columns
-                 // is a subset of the other.
-@@ -1503,16 +1513,24 @@ impl DdlService for DdlServiceImpl {
+@@ -632,7 +631,9 @@ impl<K: HashKey + Send + Sync> HashAggExecutor<K> {
+                     agg_datums.push(encode_state);
                  }
-                 // skip the schema change if there is no change to original columns
-                 if original_columns == new_columns {
--                    tracing::warn!(target: "auto_schema_change",
-+                    tracing::debug!(target: "auto_schema_change",
-                                    table_id = %table.id,
-                                    cdc_table_id = table.cdc_table_id,
-                                    upstraem_ddl = table_change.upstream_ddl,
-                                     original_columns = ?original_columns,
-                                     new_columns = ?new_columns,
-                                    "No change to columns, skipping the schema change");
-+                    results.push(AutoSchemaChangeResult {
-+                        cdc_table_id: table_change.cdc_table_id.clone(),
-+                        table_id: Some(table.id),
-+                        outcome: SchemaChangeOutcome::Noop as _,
-+                    });
-                     continue;
-                 }
+                 let agg_state_row = OwnedRow::from_iter(agg_datums.into_iter());
+-                let hash_code = agg_spill_manager.spill_build_hasher.hash_one(key);
++                // Must match the partition of the group's remaining input rows, which are hashed
++                // by their key columns below.
++                let hash_code = key_row.hash(agg_spill_manager.spill_build_hasher).value();
+                 agg_spill_manager
+                     .write_agg_state_row(key_row.chain(agg_state_row), hash_code)
+                     .await?;
+@@ -1089,24 +1090,28 @@ mod tests {
  
-+                // Planning/replacement failures are logged below without failing the whole RPC.
-+                // Only a completed replacement can be reported as applied.
-+                let mut outcome = SchemaChangeOutcome::Failed;
-                 let latency_timer = self
-                     .meta_metrics
-                     .auto_schema_change_latency
-@@ -1549,6 +1567,7 @@ impl DdlService for DdlServiceImpl {
- 
-                             match replace_res {
-                                 Ok(_) => {
-+                                    outcome = SchemaChangeOutcome::Applied;
-                                     tracing::info!(
-                                         target: "auto_schema_change",
-                                         table_id = %table.id,
-@@ -1583,6 +1602,13 @@ impl DdlService for DdlServiceImpl {
-                                     );
-                                 }
-                             };
-+                        } else {
-+                            tracing::error!(
-+                                target: "auto_schema_change",
-+                                table_id = %table.id,
-+                                cdc_table_id = table_change.cdc_table_id,
-+                                "frontend returned no replacement plan",
-+                            );
-                         }
-                     }
-                     Err(e) => {
-@@ -1606,10 +1632,15 @@ impl DdlService for DdlServiceImpl {
-                         );
-                     }
-                 };
-+                results.push(AutoSchemaChangeResult {
-+                    cdc_table_id: table_change.cdc_table_id.clone(),
-+                    table_id: Some(table.id),
-+                    outcome: outcome as _,
-+                });
-             }
-         }
- 
--        Ok(Response::new(AutoSchemaChangeResponse {}))
-+        Ok(Response::new(AutoSchemaChangeResponse { results }))
-     }
- 
-     async fn wait_iceberg_pk_index_sink_epoch(
-```
-
-**File**: `src/prost/build.rs` (modified, +3/-0)
-```diff
-@@ -260,6 +260,9 @@ for_all_wrapped_id_fields! (
-             src_object_id: ObjectId,
-             dst_object_id: ObjectId,
-         }
-+        AutoSchemaChangeResult {
-+            table_id: TableId,
-+        }
-         CompactIcebergTableRequest {
-             sink_id: SinkId,
-         }
-```
-
-**File**: `src/rpc_client/src/meta_client.rs` (modified, +5/-3)
-```diff
-@@ -828,12 +828,14 @@ impl MetaClient {
-             .ok_or_else(|| anyhow!("wait version not set"))?)
-     }
- 
--    pub async fn auto_schema_change(&self, schema_change: SchemaChangeEnvelope) -> Result<()> {
-+    pub async fn auto_schema_change(
-+        &self,
-+        schema_change: SchemaChangeEnvelope,
-+    ) -> Result<AutoSchemaChangeResponse> {
-         let request = AutoSchemaChangeRequest {
-             schema_change: Some(schema_change),
-         };
--        let _ = self.inner.auto_schema_change(request).await?;
--        Ok(())
-+        self.inner.auto_schema_change(request).await
-     }
- 
-     /// Block until the pk-index sink `sink_id`'s database has committed through `epoch`, returning
-```
-
-**File**: `src/stream/src/executor/source/reader_stream.rs` (modified, +27/-8)
-```diff
-@@ -27,6 +27,7 @@ use risingwave_connector::source::{
-     CreateSplitReaderResult, SourceContext, SourceCtrlOpts, SourceReaderEvent, SplitId, SplitImpl,
-     SplitMetaData, StreamChunkWithState,
- };
-+use risingwave_pb::ddl_service::auto_schema_change_result::Outcome as SchemaChangeOutcome;
- use thiserror_ext::AsReport;
- use tokio::sync::{mpsc, oneshot};
- 
-@@ -108,25 +109,43 @@ impl StreamReaderBuilder {
-             // spawn a task to handle schema change event from source parser
-             let _join_handle = tokio::task::spawn(async move {
-                 while let Some((schema_change, finish_tx)) = schema_change_rx.recv().await {
--                    let table_ids = schema_change.table_ids();
--                    tracing::info!(
--                        target: "auto_schema_change",
--                        "recv a schema change event for tables: {:?}", table_ids);
-                     // TODO: retry on rpc error
-                     if let Some(ref meta_client) = meta_client {
-                         match meta_client
-                             .auto_schema_change(schema_change.to_protobuf())
-                             .await
-                         {
--                            Ok(_) => {
--                                tracing::info!(
--                                    target: "auto_schema_change",
--                                    "schema change success for tables: {:?}", table_ids);
-+                            Ok(response) => {
-+                                for result in response.results {
-+                                    match result.outcome() {
-+                                        SchemaChangeOutcome::Noop => tracing::debug!(
-+                                            target: "auto_schema_change",
-+                                            cdc_table_id = result.cdc_table_id,
-+                                            table_id = ?result.table_id,
-+                                            "schema change skipped: no catalog change"),
-+                                        SchemaChangeOutcome::Applied => tracing::info!(
-+                                            target: "auto_schema_change",
-+                                            cdc_table_id = result.cdc_table_id,
-+                                            table_id = ?result.table_id,
-+                                            "schema change success"),
-+                                        SchemaChangeOutcome::Failed => tracing::error!(
-+                                            target: "auto_schema_change",
-+                                            cdc_table_id = result.cdc_table_id,
-+                                            table_id = ?result.table_id,
-+                                            "schema change failed; see Meta logs for details"),
-+                                        SchemaChangeOutcome::Unspecified => tracing::warn!(
-+                                            target: "auto_schema_change",
-+                                            cdc_table_id = result.cdc_table_id,
-+                                            table_id = ?result.table_id,
-+                                            "schema change outcome is unknown"),
-+                                    }
-+                                }
-                                 let _ = finish_tx.send(());
-                             }
-                             Err(e) => {
-                                 tracing::error!(
-                                     target: "auto_schema_change",
-+                                    cdc_table_ids = ?schema_change.table_ids(),
-                                     error = %e.as_report(), "schema change error");
- 
-                                 let _ = finish_tx.send(());
-```
-
-**File**: `src/tests/simulation/tests/integration_tests/cdc_schema_change.rs` (added, +152/-0)
-```diff
-@@ -0,0 +1,152 @@
-+// Copyright 2026 RisingWave Labs
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+use std::sync::Arc;
-+
-+use anyhow::Result;
-+use risingwave_common::catalog::{ColumnCatalog, ColumnDesc, ColumnId};
-+use risingwave_common::config::RwConfig;
-+use risingwave_common::types::DataType;
-+use risingwave_common::util::addr::HostAddr;
-+use risingwave_common::util::meta_addr::MetaAddressStrategy;
-+use risingwave_meta_model::table;
-+use risingwave_pb::common::WorkerType;
-+use risingwave_pb::common::worker_node::Property;
-+use risingwave_pb::ddl_service::auto_schema_change_result::Outcome;
-+use risingwave_pb::ddl_service::table_schema_change::TableChangeType;
-+use risingwave_pb::ddl_service::{SchemaChangeEnvelope, TableSchemaChange};
-+use risingwave_rpc_client::MetaClient;
-+use risingwave_simulation::cluster::{Cluster, Configuration};
-+use sea_orm::sea_query::Expr;
-+use sea_orm::{ColumnTrait, Database, EntityTrait, QueryFilter};
-+
-+#[tokio::test]
-+async fn test_cdc_schema_change_outcomes() -> Result<()> {
-+    let mut cluster = Cluster::start(Configuration::default()).await?;
-+    let names = ["cdc_noop", "cdc_applied", "cdc_failed"];
-+    for name in names {
-+        cluster
-+            .run(format!(
-+                "CREATE TABLE {name} (id INT PRIMARY KEY, payload VARCHAR)"
-+            ))
-+            .await?;
-+    }
-+
-+    // Associate ordinary test tables with CDC IDs to exercise the Meta/Frontend RPC path
-+    // without running an external CDC connector, which is unavailable in madsim.
-+    let db = Database::connect(format!(
-+        "sqlite://{}?mode=rw",
-+        cluster.meta_sqlite_path().display()
-+    ))
-+    .await?;
-+    let mut table_ids = Vec::new();
-+    for name in names {
-+        let table = table::Entity::find()
-+            .filter(table::Column::Name.eq(name))
-+            .one(&db)
-+            .await?
-+            .unwrap();
-+        table_ids.push(table.table_id);
-+        let updated = table::Entity::update_many()
-+            .col_expr(
-+                table::Column::CdcTableId,
-+                Expr::value(format!("1.public.{name}")),
-+            )
-+            .filter(table::Column::TableId.eq(table.table_id))
-+            .exec(&db)
-+            .await?;
-+        assert_eq!(updated.rows_affected, 1);
-+    }
-+    db.close().await?;
-+
-+    cluster
-+        .run_on_client(async move {
-+            let (meta_client, _) = MetaClient::register_new(
-+                "http://meta-1:5690".parse::<MetaAddressStrategy>()?,
-+                WorkerType::RiseCtl,
-+                &"cdc-outcomes-test:0".parse::<HostAddr>()?,
-+                Property::default(),
-+                Arc::new(RwConfig::default().meta),
-+            )
-+            .await;
-+            let column = |name, data_type| {
-+                ColumnCatalog::visible(ColumnDesc::named(name, ColumnId::placeholder(), data_type))
-+                    .to_protobuf()
-+            };
-+            let change = |name, columns| TableSchemaChange {
-+                change_type: TableChangeType::Alter as _,
-+                cdc_table_id: format!("1.public.{name}"),
-+                columns,
-+                upstream_ddl: "UNKNOWN_DDL".to_owned(),
-+            };
-+            let columns = vec![
-+                column("id", DataType::Int32),
-+                column("payload", DataType::Varchar),
-+            ];
-+            let mut added_columns = columns.clone();
-+            added_columns.push(column("added", DataType::Int32));
-+            let response = meta_client
-+                .auto_schema_change(SchemaChangeEnvelope {
-+                    table_changes: vec![
-+                        change("cdc_noop", columns.clone()),
-+                        change("cdc_applied", added_columns),
-+                        // Dropping the primary key passes the subset check but fails planning.
-+                        change("cdc_failed", vec![column("payload", DataType::Varchar)]),
-+                        change("cdc_missing", columns.clone()),
-+                    ],
-+                })
-+                .await?;
-+            let outcomes: Vec<_> = response
-+                .results
-+                .iter()
-+                .map(|result| {
-+                    (
-+                        result.cdc_table_id.as_str(),
-+                        result.table_id,
-+                        result.outcome(),
-+                    )
-+                })
-+                .collect();
-+            assert_eq!(
-+                outc
-```
-
-**File**: `src/tests/simulation/tests/integration_tests/main.rs` (modified, +1/-0)
-```diff
-@@ -22,6 +22,7 @@
- 
- mod backfill_tests;
- mod batch;
-+mod cdc_schema_change;
- mod compaction;
- mod default_parallelism;
- mod license_cpu_limit;
-```
-
----
-
-### Incident Patch 2: `efe40c2a` (2026-11-30)
-**Commit Message**: fix(optimizer): restrict group key simplification to batch plans (#27888)
-
-Signed-off-by: StandingMan <[REDACTED_EMAIL]>
-
-**File**: `e2e_test/streaming/except.slt` (modified, +38/-0)
-```diff
-@@ -47,3 +47,41 @@ drop table t1;
- 
- statement ok
- drop table t2;
-+
-+statement ok
-+create table inventory (sku int primary key, stock int);
-+
-+statement ok
-+insert into inventory values (42, 314), (99, 2718);
-+
-+statement ok
-+create materialized view regional_stock as
-+select sku, stock from inventory
-+except
-+select sku, stock from inventory where sku = 99;
-+
-+query II
-+select * from regional_stock;
-+----
-+42 314
-+
-+statement ok
-+insert into inventory values (42, null);
-+
-+query II
-+select * from regional_stock;
-+----
-+42 NULL
-+
-+query II
-+select sku, stock from inventory
-+except
-+select sku, stock from inventory where sku = 99;
-+----
-+42 NULL
-+
-+statement ok
-+drop materialized view regional_stock;
-+
-+statement ok
-+drop table inventory;
-```
-
-**File**: `src/frontend/planner_test/tests/testdata/output/agg.yaml` (modified, +16/-16)
-```diff
-@@ -1478,14 +1478,14 @@
-             └─BatchSortAgg { group_key: [lineitem.l_orderkey], aggs: [internal_last_seen_value(lineitem.l_commitdate)] }
-               └─BatchScan { table: lineitem, columns: [lineitem.l_orderkey, lineitem.l_commitdate], distribution: UpstreamHashShard(lineitem.l_orderkey) }
-   stream_plan: |-
--    StreamMaterialize { columns: [col_0, internal_last_seen_value(lineitem.l_commitdate)(hidden)], stream_key: [internal_last_seen_value(lineitem.l_commitdate)], pk_columns: [internal_last_seen_value(lineitem.l_commitdate)], pk_conflict: NoCheck }
--    └─StreamProject { exprs: [max(max(internal_last_seen_value(lineitem.l_commitdate))), internal_last_seen_value(lineitem.l_commitdate)] }
--      └─StreamHashAgg { group_key: [internal_last_seen_value(lineitem.l_commitdate)], aggs: [max(max(internal_last_seen_value(lineitem.l_commitdate))), count] }
--        └─StreamExchange { dist: HashShard(internal_last_seen_value(lineitem.l_commitdate)) }
--          └─StreamHashAgg { group_key: [internal_last_seen_value(lineitem.l_commitdate), _vnode], aggs: [max(internal_last_seen_value(lineitem.l_commitdate)), count] }
--            └─StreamProject { exprs: [lineitem.l_orderkey, internal_last_seen_value(lineitem.l_commitdate), Vnode(lineitem.l_orderkey) as _vnode] }
--              └─StreamHashAgg { group_key: [lineitem.l_orderkey], aggs: [internal_last_seen_value(lineitem.l_commitdate), count] }
--                └─StreamTableScan { table: lineitem, columns: [lineitem.l_orderkey, lineitem.l_commitdate], stream_scan_type: SnapshotBackfill, stream_key: [lineitem.l_orderkey], pk: [l_orderkey], dist: UpstreamHashShard(lineitem.l_orderkey) }
-+    StreamMaterialize { columns: [col_0, lineitem.l_commitdate(hidden)], stream_key: [lineitem.l_commitdate], pk_columns: [lineitem.l_commitdate], pk_conflict: NoCheck }
-+    └─StreamProject { exprs: [max(max(lineitem.l_commitdate)), lineitem.l_commitdate] }
-+      └─StreamHashAgg { group_key: [lineitem.l_commitdate], aggs: [max(max(lineitem.l_commitdate)), count] }
-+        └─StreamExchange { dist: HashShard(lineitem.l_commitdate) }
-+          └─StreamHashAgg { group_key: [lineitem.l_commitdate, _vnode], aggs: [max(lineitem.l_commitdate), count] }
-+            └─StreamProject { exprs: [lineitem.l_orderkey, lineitem.l_tax, lineitem.l_commitdate, lineitem.l_shipinstruct, Vnode(lineitem.l_orderkey) as _vnode], noop_update_hint: true }
-+              └─StreamHashAgg { group_key: [lineitem.l_orderkey, lineitem.l_tax, lineitem.l_commitdate, lineitem.l_shipinstruct], aggs: [count] }
-+                └─StreamTableScan { table: lineitem, columns: [lineitem.l_orderkey, lineitem.l_tax, lineitem.l_commitdate, lineitem.l_shipinstruct], stream_scan_type: SnapshotBackfill, stream_key: [lineitem.l_orderkey], pk: [l_orderkey], dist: UpstreamHashShard(lineitem.l_orderkey) }
- - name: two phase agg on hop window input should use two phase agg
-   sql: |
-     SET QUERY_MODE TO DISTRIBUTED;
-@@ -1836,10 +1836,10 @@
-       └─BatchSortAgg { group_key: [t.id], aggs: [count] }
-         └─BatchScan { table: t, columns: [t.id], distribution: UpstreamHashShard(t.id) }
-   stream_plan: |-
--    StreamMaterialize { columns: [count, t.id(hidden)], stream_key: [t.id], pk_columns: [t.id], pk_conflict: NoCheck }
--    └─StreamProject { exprs: [count, t.id] }
--      └─StreamHashAgg { group_key: [t.id], aggs: [count] }
--        └─StreamTableScan { table: t, columns: [t.id], stream_scan_type: SnapshotBackfill, stream_key: [t.id], pk: [id], dist: UpstreamHashShard(t.id) }
-+    StreamMaterialize { columns: [count, t.id(hidden), t.a(hidden), t.b(hidden)], stream_key: [t.id, t.a, t.b], pk_columns: [t.id, t.a, t.b], pk_conflict: NoCheck }
-+    └─StreamProject { exprs: [count, t.id, t.a, t.b] }
-+      └─StreamHashAgg { group_key: [t.id, t.a, t.b], aggs: [count] }
-+        └─StreamTableScan { table: t, columns: [t.id, t.a, t.b], stream_scan_type: SnapshotBackfill, stream_key: [t.id], pk: [id], dist: UpstreamHashShard(t.id) }
- - sql: |
-     CREATE TABLE t (a int, b int);
-     SELECT a, sum((sum(b))) OVER (PARTITION BY a ORDER BY a) FROM t GROUP BY a;
-@@ -2367,7 +2367,7 @@
-     LogicalAgg { group_key: [m7.a], aggs: [internal_last_seen_value(m7.b), count] }
-     └─LogicalScan { table: m7, columns: [m7.a, m7.b], predicate: (m7.a > 0:Int32), cardinality: 1..=1 }
-   optimized_logical_plan_for_stream: |-
--    LogicalAgg { group_key: [m7.a], aggs: [internal_last_seen_value(m7.b), count] }
-+    LogicalAgg { group_key: [m7.a, m7.b], aggs: [count] }
-     └─LogicalScan { table: m7, columns: [m7.a, m7.b], predicate: (m7.a > 0:Int32), cardinality: 1..=1 }
-   batch_plan: |-
-     BatchExchange { order: [], dist: Single }
-@@ -2376,8 +2376,8 @@
-         └─BatchFilter { predicate: (m7.a > 0:Int32) }
-           └─BatchScan { table: m7, columns: [m7.a, m7.b], distribution: Single }
-   stream_plan: |-
--    StreamMaterialize { columns: [a, b, count], stream_key: [a], pk_columns: [a], pk_conflict: NoCheck }
--    └─StreamHashAgg { group_key: [m7.a]
-```
-
-**File**: `src/frontend/planner_test/tests/testdata/output/except.yaml` (modified, +24/-29)
-```diff
-@@ -123,47 +123,42 @@
-         └─BatchExchange { order: [], dist: UpstreamHashShard(t1.a) }
-           └─BatchScan { table: t1, columns: [t1.a, t1.b, t1.c], distribution: UpstreamHashShard(t1.a) }
-   stream_plan: |-
--    StreamMaterialize { columns: [a, b, c], stream_key: [a], pk_columns: [a], pk_conflict: NoCheck }
--    └─StreamProject { exprs: [t1.a, internal_last_seen_value(t1.b), internal_last_seen_value(t1.c)] }
--      └─StreamHashAgg { group_key: [t1.a], aggs: [internal_last_seen_value(t1.b), internal_last_seen_value(t1.c), count] }
--        └─StreamExchange { dist: HashShard(t1.a) }
--          └─StreamHashJoin { type: LeftAnti, predicate: t1.a IS NOT DISTINCT FROM t2.a AND t1.b IS NOT DISTINCT FROM t2.b AND t1.c IS NOT DISTINCT FROM t2.c, output: all }
--            ├─StreamExchange { dist: HashShard(t1.a, t1.b, t1.c) }
--            │ └─StreamTableScan { table: t1, columns: [t1.a, t1.b, t1.c], stream_scan_type: SnapshotBackfill, stream_key: [t1.a], pk: [a], dist: UpstreamHashShard(t1.a) }
--            └─StreamExchange { dist: HashShard(t2.a, t2.b, t2.c) }
--              └─StreamTableScan { table: t2, columns: [t2.a, t2.b, t2.c], stream_scan_type: SnapshotBackfill, stream_key: [t2.a], pk: [a], dist: UpstreamHashShard(t2.a) }
-+    StreamMaterialize { columns: [a, b, c], stream_key: [a, b, c], pk_columns: [a, b, c], pk_conflict: NoCheck }
-+    └─StreamProject { exprs: [t1.a, t1.b, t1.c], noop_update_hint: true }
-+      └─StreamHashAgg { group_key: [t1.a, t1.b, t1.c], aggs: [count] }
-+        └─StreamHashJoin { type: LeftAnti, predicate: t1.a IS NOT DISTINCT FROM t2.a AND t1.b IS NOT DISTINCT FROM t2.b AND t1.c IS NOT DISTINCT FROM t2.c, output: all }
-+          ├─StreamExchange { dist: HashShard(t1.a, t1.b, t1.c) }
-+          │ └─StreamTableScan { table: t1, columns: [t1.a, t1.b, t1.c], stream_scan_type: SnapshotBackfill, stream_key: [t1.a], pk: [a], dist: UpstreamHashShard(t1.a) }
-+          └─StreamExchange { dist: HashShard(t2.a, t2.b, t2.c) }
-+            └─StreamTableScan { table: t2, columns: [t2.a, t2.b, t2.c], stream_scan_type: SnapshotBackfill, stream_key: [t2.a], pk: [a], dist: UpstreamHashShard(t2.a) }
-   stream_dist_plan: |+
-     Fragment 0
--    StreamMaterialize { columns: [a, b, c], stream_key: [a], pk_columns: [a], pk_conflict: NoCheck }
--    └── StreamProject { exprs: [t1.a, internal_last_seen_value(t1.b), internal_last_seen_value(t1.c)] }
--        └── StreamHashAgg { group_key: [t1.a], aggs: [internal_last_seen_value(t1.b), internal_last_seen_value(t1.c), count] }
--            ├── tables: [ HashAggState: 0 ]
--            └── StreamExchange Hash([0]) from 1
-+    StreamMaterialize { columns: [a, b, c], stream_key: [a, b, c], pk_columns: [a, b, c], pk_conflict: NoCheck }
-+    └── StreamProject { exprs: [t1.a, t1.b, t1.c], noop_update_hint: true }
-+        └── StreamHashAgg { group_key: [t1.a, t1.b, t1.c], aggs: [count] } { tables: [ HashAggState: 0 ] }
-+            └── StreamHashJoin { type: LeftAnti, predicate: t1.a IS NOT DISTINCT FROM t2.a AND t1.b IS NOT DISTINCT FROM t2.b AND t1.c IS NOT DISTINCT FROM t2.c, output: all }
-+                ├── tables: [ HashJoinLeft: 1, HashJoinDegreeLeft: 2, HashJoinRight: 3, HashJoinDegreeRight: 4 ]
-+                ├── StreamExchange Hash([0, 1, 2]) from 1
-+                └── StreamExchange Hash([0, 1, 2]) from 2
- 
-     Fragment 1
--    StreamHashJoin { type: LeftAnti, predicate: t1.a IS NOT DISTINCT FROM t2.a AND t1.b IS NOT DISTINCT FROM t2.b AND t1.c IS NOT DISTINCT FROM t2.c, output: all }
--    ├── tables: [ HashJoinLeft: 1, HashJoinDegreeLeft: 2, HashJoinRight: 3, HashJoinDegreeRight: 4 ]
--    ├── StreamExchange Hash([0, 1, 2]) from 2
--    └── StreamExchange Hash([0, 1, 2]) from 3
--
--    Fragment 2
-     StreamTableScan { table: t1, columns: [t1.a, t1.b, t1.c], stream_scan_type: SnapshotBackfill, stream_key: [t1.a], pk: [a], dist: UpstreamHashShard(t1.a) }
-     ├── tables: [ StreamScan: 5 ]
-     ├── Upstream
-     └── BatchPlanNode
- 
--    Fragment 3
-+    Fragment 2
-     StreamTableScan { table: t2, columns: [t2.a, t2.b, t2.c], stream_scan_type: SnapshotBackfill, stream_key: [t2.a], pk: [a], dist: UpstreamHashShard(t2.a) }
-     ├── tables: [ StreamScan: 6 ]
-     ├── Upstream
-     └── BatchPlanNode
- 
-     Table 0
--    ├── columns: [ t1_a, internal_last_seen_value(t1_b), internal_last_seen_value(t1_c), count, _rw_timestamp ]
--    ├── primary key: [ $0 ASC ]
--    ├── value indices: [ 1, 2, 3 ]
--    ├── distribution key: [ 0 ]
--    └── read pk prefix len hint: 1
-+    ├── columns: [ t1_a, t1_b, t1_c, count, _rw_timestamp ]
-+    ├── primary key: [ $0 ASC, $1 ASC, $2 ASC ]
-+    ├── value indices: [ 3 ]
-+    ├── distribution key: [ 0, 1, 2 ]
-+    └── read pk prefix len hint: 3
- 
-     Table 1
-     ├── columns: [ t1_a, t1_b, t1_c, _rw_timestamp ]
-@@ -211,10 +206,10 @@
- 
-     Table 4294967294
-     ├── columns: [ a, b, c, _rw_timestamp ]
--    ├── primary key: [ $0 ASC ]
-+    ├── primary key: [ $0 ASC, $1 ASC, $2 ASC ]
-     ├── value indices: [ 0, 1, 2 ]
--    ├─
-```
-
-**File**: `src/frontend/planner_test/tests/testdata/output/intersect.yaml` (modified, +24/-29)
-```diff
-@@ -123,47 +123,42 @@
-         └─BatchExchange { order: [], dist: UpstreamHashShard(t1.a) }
-           └─BatchScan { table: t1, columns: [t1.a, t1.b, t1.c], distribution: UpstreamHashShard(t1.a) }
-   stream_plan: |-
--    StreamMaterialize { columns: [a, b, c], stream_key: [a], pk_columns: [a], pk_conflict: NoCheck }
--    └─StreamProject { exprs: [t1.a, internal_last_seen_value(t1.b), internal_last_seen_value(t1.c)] }
--      └─StreamHashAgg { group_key: [t1.a], aggs: [internal_last_seen_value(t1.b), internal_last_seen_value(t1.c), count] }
--        └─StreamExchange { dist: HashShard(t1.a) }
--          └─StreamHashJoin { type: LeftSemi, predicate: t1.a IS NOT DISTINCT FROM t2.a AND t1.b IS NOT DISTINCT FROM t2.b AND t1.c IS NOT DISTINCT FROM t2.c, output: all }
--            ├─StreamExchange { dist: HashShard(t1.a, t1.b, t1.c) }
--            │ └─StreamTableScan { table: t1, columns: [t1.a, t1.b, t1.c], stream_scan_type: SnapshotBackfill, stream_key: [t1.a], pk: [a], dist: UpstreamHashShard(t1.a) }
--            └─StreamExchange { dist: HashShard(t2.a, t2.b, t2.c) }
--              └─StreamTableScan { table: t2, columns: [t2.a, t2.b, t2.c], stream_scan_type: SnapshotBackfill, stream_key: [t2.a], pk: [a], dist: UpstreamHashShard(t2.a) }
-+    StreamMaterialize { columns: [a, b, c], stream_key: [a, b, c], pk_columns: [a, b, c], pk_conflict: NoCheck }
-+    └─StreamProject { exprs: [t1.a, t1.b, t1.c], noop_update_hint: true }
-+      └─StreamHashAgg { group_key: [t1.a, t1.b, t1.c], aggs: [count] }
-+        └─StreamHashJoin { type: LeftSemi, predicate: t1.a IS NOT DISTINCT FROM t2.a AND t1.b IS NOT DISTINCT FROM t2.b AND t1.c IS NOT DISTINCT FROM t2.c, output: all }
-+          ├─StreamExchange { dist: HashShard(t1.a, t1.b, t1.c) }
-+          │ └─StreamTableScan { table: t1, columns: [t1.a, t1.b, t1.c], stream_scan_type: SnapshotBackfill, stream_key: [t1.a], pk: [a], dist: UpstreamHashShard(t1.a) }
-+          └─StreamExchange { dist: HashShard(t2.a, t2.b, t2.c) }
-+            └─StreamTableScan { table: t2, columns: [t2.a, t2.b, t2.c], stream_scan_type: SnapshotBackfill, stream_key: [t2.a], pk: [a], dist: UpstreamHashShard(t2.a) }
-   stream_dist_plan: |+
-     Fragment 0
--    StreamMaterialize { columns: [a, b, c], stream_key: [a], pk_columns: [a], pk_conflict: NoCheck }
--    └── StreamProject { exprs: [t1.a, internal_last_seen_value(t1.b), internal_last_seen_value(t1.c)] }
--        └── StreamHashAgg { group_key: [t1.a], aggs: [internal_last_seen_value(t1.b), internal_last_seen_value(t1.c), count] }
--            ├── tables: [ HashAggState: 0 ]
--            └── StreamExchange Hash([0]) from 1
-+    StreamMaterialize { columns: [a, b, c], stream_key: [a, b, c], pk_columns: [a, b, c], pk_conflict: NoCheck }
-+    └── StreamProject { exprs: [t1.a, t1.b, t1.c], noop_update_hint: true }
-+        └── StreamHashAgg { group_key: [t1.a, t1.b, t1.c], aggs: [count] } { tables: [ HashAggState: 0 ] }
-+            └── StreamHashJoin { type: LeftSemi, predicate: t1.a IS NOT DISTINCT FROM t2.a AND t1.b IS NOT DISTINCT FROM t2.b AND t1.c IS NOT DISTINCT FROM t2.c, output: all }
-+                ├── tables: [ HashJoinLeft: 1, HashJoinDegreeLeft: 2, HashJoinRight: 3, HashJoinDegreeRight: 4 ]
-+                ├── StreamExchange Hash([0, 1, 2]) from 1
-+                └── StreamExchange Hash([0, 1, 2]) from 2
- 
-     Fragment 1
--    StreamHashJoin { type: LeftSemi, predicate: t1.a IS NOT DISTINCT FROM t2.a AND t1.b IS NOT DISTINCT FROM t2.b AND t1.c IS NOT DISTINCT FROM t2.c, output: all }
--    ├── tables: [ HashJoinLeft: 1, HashJoinDegreeLeft: 2, HashJoinRight: 3, HashJoinDegreeRight: 4 ]
--    ├── StreamExchange Hash([0, 1, 2]) from 2
--    └── StreamExchange Hash([0, 1, 2]) from 3
--
--    Fragment 2
-     StreamTableScan { table: t1, columns: [t1.a, t1.b, t1.c], stream_scan_type: SnapshotBackfill, stream_key: [t1.a], pk: [a], dist: UpstreamHashShard(t1.a) }
-     ├── tables: [ StreamScan: 5 ]
-     ├── Upstream
-     └── BatchPlanNode
- 
--    Fragment 3
-+    Fragment 2
-     StreamTableScan { table: t2, columns: [t2.a, t2.b, t2.c], stream_scan_type: SnapshotBackfill, stream_key: [t2.a], pk: [a], dist: UpstreamHashShard(t2.a) }
-     ├── tables: [ StreamScan: 6 ]
-     ├── Upstream
-     └── BatchPlanNode
- 
-     Table 0
--    ├── columns: [ t1_a, internal_last_seen_value(t1_b), internal_last_seen_value(t1_c), count, _rw_timestamp ]
--    ├── primary key: [ $0 ASC ]
--    ├── value indices: [ 1, 2, 3 ]
--    ├── distribution key: [ 0 ]
--    └── read pk prefix len hint: 1
-+    ├── columns: [ t1_a, t1_b, t1_c, count, _rw_timestamp ]
-+    ├── primary key: [ $0 ASC, $1 ASC, $2 ASC ]
-+    ├── value indices: [ 3 ]
-+    ├── distribution key: [ 0, 1, 2 ]
-+    └── read pk prefix len hint: 3
- 
-     Table 1
-     ├── columns: [ t1_a, t1_b, t1_c, _rw_timestamp ]
-@@ -211,10 +206,10 @@
- 
-     Table 4294967294
-     ├── columns: [ a, b, c, _rw_timestamp ]
--    ├── primary key: [ $0 ASC ]
-+    ├── primary key: [ $0 ASC, $1 ASC, $2 ASC ]
-     ├── value indices: [ 0, 1, 2 ]
--    ├─
-```
-
-**File**: `src/frontend/planner_test/tests/testdata/output/lateral_subquery.yaml` (modified, +25/-27)
-```diff
-@@ -513,7 +513,7 @@
-         └─StreamProject { exprs: [t1.price_at, t1.qid, t2.ex_date, t2.factor] }
-           └─StreamGroupTopN { order: [t2.ex_date ASC], limit: 1, offset: 0, group_key: [t1.price_at, t1.qid] }
-             └─StreamExchange { dist: HashShard(t1.price_at, t1.qid) }
--              └─StreamHashJoin { type: LeftSemi, predicate: t1.price_at = max(t3.price_at) AND t2.ex_date IS NOT DISTINCT FROM t2.ex_date AND t2.qid IS NOT DISTINCT FROM t2.qid AND t1.price_at IS NOT DISTINCT FROM t1.price_at AND t1.qid IS NOT DISTINCT FROM internal_last_seen_value(t1.qid), output: [t1.price_at, t1.qid, t2.ex_date, t2.factor, t2._row_id, t2.qid] }
-+              └─StreamHashJoin { type: LeftSemi, predicate: t1.price_at = max(t3.price_at) AND t2.ex_date IS NOT DISTINCT FROM t2.ex_date AND t2.qid IS NOT DISTINCT FROM t2.qid AND t1.price_at IS NOT DISTINCT FROM t1.price_at AND t1.qid IS NOT DISTINCT FROM t1.qid, output: [t1.price_at, t1.qid, t2.ex_date, t2.factor, t2._row_id, t2.qid] }
-                 ├─StreamExchange { dist: HashShard(t2.qid) }
-                 │ └─StreamHashJoin { type: Inner, predicate: t1.qid = t2.qid, output: all }
-                 │   ├─StreamExchange { dist: HashShard(t1.qid) }
-@@ -523,36 +523,34 @@
-                 │   │       └─StreamTableScan { table: t1, columns: [t1.price_at, t1.qid, t1._row_id], stream_scan_type: SnapshotBackfill, stream_key: [t1._row_id], pk: [_row_id], dist: UpstreamHashShard(t1._row_id) }
-                 │   └─StreamExchange { dist: HashShard(t2.qid) }
-                 │     └─StreamTableScan { table: t2, columns: [t2.ex_date, t2.qid, t2.factor, t2._row_id], stream_scan_type: SnapshotBackfill, stream_key: [t2._row_id], pk: [_row_id], dist: UpstreamHashShard(t2._row_id) }
--                └─StreamProject { exprs: [t1.price_at, internal_last_seen_value(t1.qid), t2.ex_date, t2.qid, max(t3.price_at)] }
--                  └─StreamHashAgg { group_key: [t1.price_at, internal_last_seen_value(t1.qid), t2.ex_date, t2.qid], aggs: [max(t3.price_at), count] }
--                    └─StreamHashJoin { type: LeftOuter, predicate: t2.ex_date IS NOT DISTINCT FROM t2.ex_date AND t2.qid IS NOT DISTINCT FROM t2.qid AND t1.price_at IS NOT DISTINCT FROM t1.price_at AND internal_last_seen_value(t1.qid) IS NOT DISTINCT FROM internal_last_seen_value(t1.qid), output: [t1.price_at, internal_last_seen_value(t1.qid), t2.ex_date, t2.qid, t3.price_at, t1.price_at, t2.ex_date, t2.qid, t3._row_id] }
-+                └─StreamProject { exprs: [t1.price_at, t1.qid, t2.ex_date, t2.qid, max(t3.price_at)] }
-+                  └─StreamHashAgg { group_key: [t1.price_at, t1.qid, t2.ex_date, t2.qid], aggs: [max(t3.price_at), count] }
-+                    └─StreamHashJoin { type: LeftOuter, predicate: t2.ex_date IS NOT DISTINCT FROM t2.ex_date AND t2.qid IS NOT DISTINCT FROM t2.qid AND t1.price_at IS NOT DISTINCT FROM t1.price_at AND t1.qid IS NOT DISTINCT FROM t1.qid, output: [t1.price_at, t1.qid, t2.ex_date, t2.qid, t3.price_at, t1.price_at, t1.qid, t2.ex_date, t2.qid, t3._row_id] }
-                       ├─StreamExchange { dist: HashShard(t2.qid) }
--                      │ └─StreamProject { exprs: [t1.price_at, t2.ex_date, t2.qid, internal_last_seen_value(t1.qid)] }
--                      │   └─StreamHashAgg { group_key: [t1.price_at, t2.ex_date, t2.qid], aggs: [internal_last_seen_value(t1.qid), count] }
--                      │     └─StreamExchange { dist: HashShard(t1.price_at, t2.ex_date, t2.qid) }
--                      │       └─StreamHashJoin { type: Inner, predicate: t1.qid = t2.qid, output: all }
--                      │         ├─StreamExchange { dist: HashShard(t1.qid) }
--                      │         │ └─StreamProject { exprs: [t1.price_at, t1.qid], noop_update_hint: true }
--                      │         │   └─StreamHashAgg { group_key: [t1.price_at, t1.qid], aggs: [count] }
--                      │         │     └─StreamExchange { dist: HashShard(t1.price_at, t1.qid) }
--                      │         │       └─StreamTableScan { table: t1, columns: [t1.price_at, t1.qid, t1._row_id], stream_scan_type: SnapshotBackfill, stream_key: [t1._row_id], pk: [_row_id], dist: UpstreamHashShard(t1._row_id) }
--                      │         └─StreamExchange { dist: HashShard(t2.qid) }
--                      │           └─StreamTableScan { table: t2, columns: [t2.ex_date, t2.qid, t2._row_id], stream_scan_type: SnapshotBackfill, stream_key: [t2._row_id], pk: [_row_id], dist: UpstreamHashShard(t2._row_id) }
--                      └─StreamProject { exprs: [t1.price_at, internal_last_seen_value(t1.qid), t2.ex_date, t2.qid, t3.price_at, t3._row_id] }
-+                      │ └─StreamProject { exprs: [t1.price_at, t1.qid, t2.ex_date, t2.qid], noop_update_hint: true }
-+                      │   └─StreamHashAgg { group_key: [t1.price_at, t1.qid, t2.ex_date, t2.qid], aggs: [count] }
-+                      │     └─StreamHashJoin { type: Inner, predicate: t1.qid = t2.qid, output: all }
-+                      │    
-```
-
-**File**: `src/frontend/planner_test/tests/testdata/output/nexmark.yaml` (modified, +52/-66)
-```diff
-@@ -769,12 +769,12 @@
-             └─BatchProject { exprs: [auction.date_time, auction.seller, TumbleStart(auction.date_time, '00:00:10':Interval) as $expr3] }
-               └─BatchScan { table: auction, columns: [auction.date_time, auction.seller], distribution: SomeShard }
-   stream_plan: |-
--    StreamMaterialize { columns: [id, name, starttime, $expr2(hidden), auction.seller(hidden), $expr3(hidden), $expr4(hidden)], stream_key: [id, starttime, $expr2], pk_columns: [id, starttime, $expr2], pk_conflict: NoCheck }
--    └─StreamExchange { dist: HashShard(person.id, $expr1, $expr2) }
--      └─StreamHashJoin { type: Inner, predicate: person.id = auction.seller AND $expr1 = $expr3 AND $expr2 = $expr4, output: [person.id, internal_last_seen_value(person.name), $expr1, $expr2, auction.seller, $expr3, $expr4] }
-+    StreamMaterialize { columns: [id, name, starttime, $expr2(hidden), auction.seller(hidden), $expr3(hidden), $expr4(hidden)], stream_key: [id, name, starttime, $expr2], pk_columns: [id, name, starttime, $expr2], pk_conflict: NoCheck }
-+    └─StreamExchange { dist: HashShard(person.id, person.name, $expr1, $expr2) }
-+      └─StreamHashJoin { type: Inner, predicate: person.id = auction.seller AND $expr1 = $expr3 AND $expr2 = $expr4, output: all }
-         ├─StreamExchange { dist: HashShard(person.id, $expr1, $expr2) }
--        │ └─StreamProject { exprs: [person.id, $expr1, $expr2, internal_last_seen_value(person.name)] }
--        │   └─StreamHashAgg { group_key: [person.id, $expr1, $expr2], aggs: [internal_last_seen_value(person.name), count] }
-+        │ └─StreamProject { exprs: [person.id, person.name, $expr1, $expr2], noop_update_hint: true }
-+        │   └─StreamHashAgg { group_key: [person.id, person.name, $expr1, $expr2], aggs: [count] }
-         │     └─StreamProject { exprs: [person.id, person.name, $expr1, ($expr1 + '00:00:10':Interval) as $expr2] }
-         │       └─StreamProject { exprs: [person.id, person.name, person.date_time, TumbleStart(person.date_time, '00:00:10':Interval) as $expr1] }
-         │         └─StreamTableScan { table: person, columns: [person.id, person.name, person.date_time], stream_scan_type: SnapshotBackfill, stream_key: [person.id], pk: [id], dist: UpstreamHashShard(person.id) }
-@@ -786,20 +786,19 @@
-                   └─StreamTableScan { table: auction, columns: [auction.date_time, auction.seller, auction.id], stream_scan_type: SnapshotBackfill, stream_key: [auction.id], pk: [id], dist: UpstreamHashShard(auction.id) }
-   stream_dist_plan: |+
-     Fragment 0
--    StreamMaterialize { columns: [id, name, starttime, $expr2(hidden), auction.seller(hidden), $expr3(hidden), $expr4(hidden)], stream_key: [id, starttime, $expr2], pk_columns: [id, starttime, $expr2], pk_conflict: NoCheck }
--    └── StreamExchange Hash([0, 2, 3]) from 1
-+    StreamMaterialize { columns: [id, name, starttime, $expr2(hidden), auction.seller(hidden), $expr3(hidden), $expr4(hidden)], stream_key: [id, name, starttime, $expr2], pk_columns: [id, name, starttime, $expr2], pk_conflict: NoCheck }
-+    └── StreamExchange Hash([0, 1, 2, 3]) from 1
- 
-     Fragment 1
--    StreamHashJoin { type: Inner, predicate: person.id = auction.seller AND $expr1 = $expr3 AND $expr2 = $expr4, output: [person.id, internal_last_seen_value(person.name), $expr1, $expr2, auction.seller, $expr3, $expr4] }
--    ├── tables: [ HashJoinLeft: 0, HashJoinDegreeLeft: 1, HashJoinRight: 2, HashJoinDegreeRight: 3 ]
--    ├── StreamExchange Hash([0, 1, 2]) from 2
-+    StreamHashJoin { type: Inner, predicate: person.id = auction.seller AND $expr1 = $expr3 AND $expr2 = $expr4, output: all } { tables: [ HashJoinLeft: 0, HashJoinDegreeLeft: 1, HashJoinRight: 2, HashJoinDegreeRight: 3 ] }
-+    ├── StreamExchange Hash([0, 2, 3]) from 2
-     └── StreamProject { exprs: [auction.seller, $expr3, $expr4], noop_update_hint: true }
-         └── StreamHashAgg { group_key: [auction.seller, $expr3, $expr4], aggs: [count] } { tables: [ HashAggState: 6 ] }
-             └── StreamExchange Hash([0, 1, 2]) from 3
- 
-     Fragment 2
--    StreamProject { exprs: [person.id, $expr1, $expr2, internal_last_seen_value(person.name)] }
--    └── StreamHashAgg { group_key: [person.id, $expr1, $expr2], aggs: [internal_last_seen_value(person.name), count] } { tables: [ HashAggState: 4 ] }
-+    StreamProject { exprs: [person.id, person.name, $expr1, $expr2], noop_update_hint: true }
-+    └── StreamHashAgg { group_key: [person.id, person.name, $expr1, $expr2], aggs: [count] } { tables: [ HashAggState: 4 ] }
-         └── StreamProject { exprs: [person.id, person.name, $expr1, ($expr1 + '00:00:10':Interval) as $expr2] }
-             └── StreamProject { exprs: [person.id, person.name, person.date_time, TumbleStart(person.date_time, '00:00:10':Interval) as $expr1] }
-                 └── StreamTableScan { table: person, columns: [person.id, person.name, person.date_time], stream_scan_type: SnapshotBackfill, stream_key: [person.id], pk: [id], dist: UpstreamHashShard(person.id) }
-@@ 
-```
-
-**File**: `src/frontend/planner_test/tests/testdata/output/subquery.yaml` (modified, +7/-7)
-```diff
-@@ -554,16 +554,16 @@
-               │ └─LogicalScan { table: t, columns: [t.x, t.k], predicate: (t.k = 1:Int32) }
-               └─LogicalValues { rows: [[]], schema: Schema { fields: [] } }
-   optimized_logical_plan_for_stream: |-
--    LogicalJoin { type: LeftOuter, on: IsNotDistinctFrom(t.x, internal_last_seen_value(t.x)) AND IsNotDistinctFrom(t.k, t.k), output: [t.x, t.y, t.k, sum(Unnest($0))] }
-+    LogicalJoin { type: LeftOuter, on: IsNotDistinctFrom(t.x, t.x) AND IsNotDistinctFrom(t.k, t.k), output: [t.x, t.y, t.k, sum(Unnest($0))] }
-     ├─LogicalScan { table: t, columns: [t.x, t.y, t.k] }
--    └─LogicalAgg { group_key: [internal_last_seen_value(t.x), t.k], aggs: [sum(Unnest($0))] }
--      └─LogicalJoin { type: LeftOuter, on: IsNotDistinctFrom(internal_last_seen_value(t.x), internal_last_seen_value(t.x)) AND IsNotDistinctFrom(t.k, t.k), output: [internal_last_seen_value(t.x), t.k, Unnest($0)] }
--        ├─LogicalAgg { group_key: [t.k], aggs: [internal_last_seen_value(t.x)] }
-+    └─LogicalAgg { group_key: [t.x, t.k], aggs: [sum(Unnest($0))] }
-+      └─LogicalJoin { type: LeftOuter, on: IsNotDistinctFrom(t.x, t.x) AND IsNotDistinctFrom(t.k, t.k), output: [t.x, t.k, Unnest($0)] }
-+        ├─LogicalAgg { group_key: [t.x, t.k], aggs: [] }
-         │ └─LogicalScan { table: t, columns: [t.x, t.k] }
--        └─LogicalProject { exprs: [internal_last_seen_value(t.x), t.k, Unnest($0)] }
-+        └─LogicalProject { exprs: [t.x, t.k, Unnest($0)] }
-           └─LogicalProjectSet { select_list: [$0, $1, Unnest($0)] }
--            └─LogicalJoin { type: Inner, on: true, output: [internal_last_seen_value(t.x), t.k] }
--              ├─LogicalAgg { group_key: [t.k], aggs: [internal_last_seen_value(t.x)] }
-+            └─LogicalJoin { type: Inner, on: true, output: all }
-+              ├─LogicalAgg { group_key: [t.x, t.k], aggs: [] }
-               │ └─LogicalScan { table: t, columns: [t.x, t.k], predicate: (t.k = 1:Int32) }
-               └─LogicalValues { rows: [[]], schema: Schema { fields: [] } }
- - name: CorrelatedInputRef in ProjectSet and apply on condition refers to table function.
-```
-
-**File**: `src/frontend/src/optimizer/logical_optimization.rs` (modified, +9/-1)
-```diff
-@@ -369,11 +369,18 @@ static CONVERT_DISTINCT_AGG_FOR_BATCH: LazyLock<OptimizationStage> = LazyLock::n
-     )
- });
- 
-+static SIMPLIFY_AGG_GROUP_BY: LazyLock<OptimizationStage> = LazyLock::new(|| {
-+    OptimizationStage::new(
-+        "Simplify Aggregation Group Keys",
-+        vec![AggGroupBySimplifyRule::create()],
-+        ApplyOrder::TopDown,
-+    )
-+});
-+
- static SIMPLIFY_AGG: LazyLock<OptimizationStage> = LazyLock::new(|| {
-     OptimizationStage::new(
-         "Simplify Aggregation",
-         vec![
--            AggGroupBySimplifyRule::create(),
-             AggCallMergeRule::create(),
-             UnifyFirstLastValueRule::create(),
-         ],
-@@ -935,6 +942,7 @@ impl LogicalOptimizer {
-         // Convert distinct aggregates.
-         plan = plan.optimize_by_rules(&CONVERT_DISTINCT_AGG_FOR_BATCH)?;
- 
-+        plan = plan.optimize_by_rules(&SIMPLIFY_AGG_GROUP_BY)?;
-         plan = plan.optimize_by_rules(&SIMPLIFY_AGG)?;
- 
-         plan = plan.optimize_by_rules(&JOIN_COMMUTE)?;
-```
-
----
-
-### Incident Patch 3: `f90b6eae` (2026-11-30)
-**Commit Message**: fix(cdc): preserve defaults for missing columns in buffered events (#28028)
-
-**File**: `src/connector/src/parser/chunk_builder.rs` (modified, +7/-2)
-```diff
-@@ -228,7 +228,8 @@ impl SourceStreamChunkBuilder {
- /// providing a closure that produces one or two [`Datum`]s by corresponding [`SourceColumnDesc`].
- /// Specifically,
- /// - only columns with [`SourceColumnType::Normal`] need to be handled;
--/// - errors for non-primary key columns will be ignored and filled with default value instead;
-+/// - missing non-primary key columns are filled with their default value, or `NULL` if none is set;
-+/// - other access errors for non-primary key columns are ignored and filled with `NULL`;
- /// - other errors will be propagated.
- pub struct SourceStreamChunkRowWriter<'a> {
-     builder: &'a mut SourceStreamChunkBuilder,
-@@ -283,9 +284,13 @@ impl SourceStreamChunkRowWriter<'_> {
- 
-                 // Throw error for failed access to primary key columns.
-                 Err(e) if desc.is_pk => Err(e),
-+                // Buffered CDC events may predate ADD COLUMN. Fill missing fields with the
-+                // same default used when reading older rows from storage.
-+                Err(AccessError::Undefined { .. }) if desc.default_value.is_some() => {
-+                    Ok(A::output_for(desc.default_value.clone()))
-+                }
-                 // Ignore error for other columns and fill in `NULL` instead.
-                 Err(error) => {
--                    // TODO: figure out a way to fill in not-null default value if user specifies one
-                     // TODO: decide whether the error should not be ignored (e.g., even not a valid Debezium message)
-                     // TODO: not using tracing span to provide `split_id` and `offset` due to performance concern,
-                     //       see #13105
-```
-
-**File**: `src/connector/src/parser/debezium/simd_json_parser.rs` (modified, +81/-5)
-```diff
-@@ -140,7 +140,7 @@ impl AccessBuilder for DebeziumMongoJsonAccessBuilder {
- mod tests {
-     use chrono::{NaiveDate, NaiveTime};
-     use risingwave_common::array::{Op, StructValue};
--    use risingwave_common::catalog::ColumnId;
-+    use risingwave_common::catalog::{ColumnDesc, ColumnId};
-     use risingwave_common::row::{OwnedRow, Row};
-     use risingwave_common::types::{DataType, Date, Interval, Scalar, ScalarImpl, Time, Timestamp};
-     use serde_json::Value;
-@@ -208,6 +208,78 @@ mod tests {
-             .collect::<Vec<_>>()
-     }
- 
-+    #[tokio::test]
-+    async fn test_debezium_missing_column_default() {
-+        let columns = vec![
-+            SourceColumnDesc::simple("id", DataType::Int32, 0.into()),
-+            SourceColumnDesc::from(&ColumnDesc::named_with_default_value(
-+                "c1",
-+                1.into(),
-+                DataType::Int32,
-+                Some(11.into()),
-+            )),
-+            SourceColumnDesc::simple("no_default", DataType::Int32, 2.into()),
-+        ];
-+
-+        for op in ["r", "c", "u", "d"] {
-+            for (row, expected_default) in [
-+                // An event buffered before ADD COLUMN must use the new column's default.
-+                (serde_json::json!({"id": 2}), Some(11.into())),
-+                (serde_json::json!({"id": 3, "c1": 22}), Some(22.into())),
-+                // An explicit NULL or a malformed value must not use the default.
-+                (serde_json::json!({"id": 4, "c1": null}), None),
-+                (serde_json::json!({"id": 5, "c1": "invalid"}), None),
-+            ] {
-+                let payload = serde_json::json!({
-+                    "op": op,
-+                    "before": if op == "d" || op == "u" { Some(&row) } else { None },
-+                    "after": if op == "d" { None } else { Some(&row) },
-+                });
-+                let parser = build_parser(columns.clone()).await;
-+                let result = parse_one(
-+                    parser,
-+                    columns.clone(),
-+                    serde_json::to_vec(&payload).unwrap(),
-+                )
-+                .await;
-+                let expected_op = if op == "d" { Op::Delete } else { Op::Insert };
-+                let id = row["id"].as_i64().unwrap() as i32;
-+                assert_eq!(
-+                    result,
-+                    vec![(
-+                        expected_op,
-+                        OwnedRow::new(vec![Some(id.into()), expected_default, None]),
-+                    )],
-+                    "payload: {payload}"
-+                );
-+            }
-+        }
-+    }
-+
-+    #[tokio::test]
-+    async fn test_debezium_missing_primary_key_with_default() {
-+        let mut id = SourceColumnDesc::from(&ColumnDesc::named_with_default_value(
-+            "id",
-+            0.into(),
-+            DataType::Int32,
-+            Some(1.into()),
+     #[tokio::test]
+     async fn test_spill_hash_agg() {
+-        let src_exec = Box::new(MockExecutor::with_chunk(
+-            DataChunk::from_pretty(
+-                "i i i
+-                 0 1 1
+-                 1 1 1
+-                 0 0 1
+-                 1 1 2
+-                 1 0 1
+-                 0 0 2
+-                 1 1 3
+-                 0 1 2",
+-            ),
+-            Schema::new(vec![
+-                Field::unnamed(DataType::Int32),
+-                Field::unnamed(DataType::Int32),
+-                Field::unnamed(DataType::Int64),
+-            ]),
++        let mut src_exec = MockExecutor::new(Schema::new(vec![
++            Field::unnamed(DataType::Int32),
++            Field::unnamed(DataType::Int32),
++            Field::unnamed(DataType::Int32),
++        ]));
++        // The executor spills its states after the first chunk, and the second chunk updates the
++        // same groups, so each group's state and its remaining rows must share a partition.
++        src_exec.add(DataChunk::from_pretty(
++            "i i i
++             0 1 1
++             1 1 1
++             0 0 1
++             1 1 2",
 +        ));
-+        id.is_pk = true;
-+        let columns = vec![id];
-+        let mut parser = build_parser(columns.clone()).await;
-+        let mut builder = SourceStreamChunkBuilder::new(columns, SourceCtrlOpts::for_test());
-+        let result = parser
-+            .parse_inner(
-+                None,
-+                Some(br#"{"op":"c","after":{}}"#.to_vec()),
-+                builder.row_writer(),
-+            )
-+            .await;
-+        assert!(result.is_err());
-+        builder.finish_current_chunk();
-+        assert_eq!(builder.consume_ready_chunks().len(), 0);
-+    }
-+
-     mod test1_basic {
-         use super::*;
++        src_exec.add(DataChunk::from_pretty(
++            "i i i
++             1 0 1
++             0 0 2
++             1 1 3
++             0 1 2",
+         ));
++        let src_exec = Box::new(src_exec);
  
-@@ -535,9 +607,7 @@ mod tests {
-             assert_json_eq(&row[12], "{\"k1\": \"v1_updated\", \"k2\": 33}");
-         }
- 
--        #[cfg(not(madsim))] // Traced test does not work with madsim
-         #[tokio::test]
--        #[tracing_test::traced_test]
-         async fn test2_debezium_json_parser_overflow() {
-             let columns = vec![
-                 SourceColumnDesc::simple("O_KEY", DataType::Int64, ColumnId::from(0)),
-@@ -575,9 +645,14 @@ mod tests {
-                     .await;
-                 if i < 5 {
-                     // For other overflow, the parsing succeeds but the type conversion fails
--                    // The errors are ignored and logged.
-+                    // and the column is padded with NULL. Check the value instead of the
-+                    // globally rate-limited log, which other parser tests may suppress.
-                     res.unwrap();
--                    assert!(logs_contain("expected type"), "{i}");
-+                    dummy_builder.finish_current_chunk();
-+                    let chunk = dummy_builder.consume_ready_chunks().next().unwrap();
-+                    assert_eq!(chunk.cardinality(), 1);
-+                    let (_, row) = chunk.rows().next().unwrap();
-+                    assert!(row.datum_at(i).is_none(), "{i}");
-                 } else {
-                     // For f64 overflow, the parsing fails
-                     let e = res.unwrap_err();
-@@ -652,6 +727,7 @@ mod tests {
-                     
+         let agg_call = AggCall {
+             kind: PbAggKind::Sum as i32,
 ```
 
-**File**: `src/connector/src/parser/json_parser.rs` (modified, +1/-0)
+**File**: `src/batch/src/spill/spill_op.rs` (modified, +2/-2)
 ```diff
-@@ -498,6 +498,7 @@ mod tests {
-             column_type: SourceColumnType::Normal,
-             is_pk: true,
-             is_hidden_addition_col: false,
-+            default_value: None,
-             additional_column: AdditionalColumn {
-                 column_type: Some(AdditionalColumnType::Key(AdditionalColumnKey {})),
-             },
-```
-
-**File**: `src/connector/src/source/manager.rs` (modified, +17/-2)
-```diff
-@@ -18,7 +18,8 @@ use risingwave_common::catalog::{
-     CDC_OFFSET_COLUMN_NAME, CDC_TABLE_NAME_COLUMN_NAME, ColumnDesc, ColumnId,
-     KAFKA_TIMESTAMP_COLUMN_NAME, ROW_ID_COLUMN_ID, ROW_ID_COLUMN_NAME,
- };
--use risingwave_common::types::DataType;
-+use risingwave_common::types::{DataType, Datum};
-+use risingwave_common::util::value_encoding::DatumFromProtoExt;
- use risingwave_pb::plan_common::column_desc::GeneratedOrDefaultColumn;
- use risingwave_pb::plan_common::{AdditionalColumn, ColumnDescVersion};
+@@ -37,7 +37,6 @@ use crate::monitor::BatchSpillMetrics;
+ pub const DEFAULT_SPILL_PARTITION_NUM: usize = 20;
+ const RW_MANAGED_SPILL_DIR: &str = "rw_batch_spill/";
+ const DEFAULT_IO_BUFFER_SIZE: usize = 256 * 1024;
+-const DEFAULT_IO_CONCURRENT_TASK: usize = 8;
  
-@@ -43,6 +44,8 @@ pub struct SourceColumnDesc {
-     pub is_pk: bool,
-     /// `is_hidden_addition_col` is used to indicate whether the column is a hidden addition column.
-     pub is_hidden_addition_col: bool,
-+    /// Default evaluated when the column was created or added, used for missing fields.
-+    pub default_value: Datum,
- }
- 
- /// `SourceColumnType` is used to indicate the type of a column emitted by the Source.
-@@ -89,6 +92,7 @@ impl SourceColumnDesc {
-             column_type: SourceColumnType::Normal,
-             is_pk: false,
-             is_hidden_addition_col: false,
-+            default_value: None,
-             additional_column: AdditionalColumn { column_type: None },
-         }
+ #[derive(Clone)]
+ pub enum SpillBackend {
+@@ -90,11 +89,12 @@ impl SpillOp {
+         op.delete_with("/").recursive(true).await
      }
-@@ -125,8 +129,8 @@ impl From<&ColumnDesc> for SourceColumnDesc {
-             column_id,
-             name,
-             additional_column,
--            // ignored fields below
-             generated_or_default_column,
-+            // ignored fields below
-             description: _,
-             version: _,
-             system_column: _,
-@@ -141,6 +145,15 @@ impl From<&ColumnDesc> for SourceColumnDesc {
-             )
-         }
  
-+        let default_value = match generated_or_default_column {
-+            Some(GeneratedOrDefaultColumn::DefaultColumn(default)) => {
-+                default.snapshot_value.as_ref().and_then(|value| {
-+                    Datum::from_protobuf(value, data_type).expect("invalid default value")
-+                })
-+            }
-+            _ => None,
-+        };
-+
-         let column_type = SourceColumnType::from_name(name);
-         if column_type == SourceColumnType::RowId {
-             debug_assert_eq!(name, ROW_ID_COLUMN_NAME);
-@@ -156,6 +169,7 @@ impl From<&ColumnDesc> for SourceColumnDesc {
-             column_type,
-             is_pk: false,
-             is_hidden_addition_col: false,
-+            default_value,
-         }
++    /// Writes are sequential. With `concurrent`, opendal's Fs writer queues up to 8192 chunks per
++    /// file, holding their buffers and file handles, without making the disk any faster.
+     pub async fn writer_with(&self, name: &str) -> Result<opendal::Writer> {
+         Ok(self
+             .op
+             .writer_with(name)
+-            .concurrent(DEFAULT_IO_CONCURRENT_TASK)
+             .chunk(DEFAULT_IO_BUFFER_SIZE)
+             .await?)
      }
- }
-@@ -171,6 +185,7 @@ impl From<&SourceColumnDesc> for ColumnDesc {
-             column_type: _,
-             is_pk: _,
-             is_hidden_addition_col: _,
-+            default_value: _,
-         }: &SourceColumnDesc,
-     ) -> Self {
-         ColumnDesc {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #28189** (closed): chore(deps): Bump zstd from 0.13.3 to 0.14.4 (@dependabot[bot])
-- **PR #28186** (2026-11-26): chore(deps): Bump simd-json from 0.17.0 to 0.18.1 (#27292) (@risingwave-ci)
-- **PR #28185** (2026-11-26): chore(deps): Bump simd-json from 0.17.0 to 0.18.1 (#27292) (@risingwave-ci)
-- **PR #28181** (2026-11-26): chore(deps): Bump axum-server from 0.8.0 to 0.9.2 (@dependabot[bot])
-- **PR #28178** (2026-11-30): fix(meta): notify worker deletion before refreshing cluster resources (#28174) (@risingwave-ci)
-- **PR #28177** (2026-11-30): fix(meta): notify worker deletion before refreshing cluster resources (#28174) (@risingwave-ci)
+- **PR #28255** (closed): fix(cdc): defer Debezium shutdown during task startup (@zwang28)
+- **PR #28250** (2026-12-03): fix(cdc): backport SQL Server CDC LSN mapping lock fix (@zwang28)
+- **PR #28249** (closed): fix(cdc): defer engine shutdown until source tasks finish starting (@zwang28)
+- **PR #28244** (closed): fix(cdc): backport engine startup cancellation when the reader is dropped (@zwang28)
+- **PR #28241** (2026-12-03): fix(cdc): backport Debezium task management timeout default (@zwang28)
+- **PR #28240** (closed): fix(cdc): force-close SQL Server JDBC before streaming starts (@zwang28)
 
 ---
 
@@ -2164,47 +1231,72 @@ Signed-off-by: StandingMan <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cdc): report schema change outcomes in logs
+## X. batch): fix duplicate hash agg groups and spill writer memory growth
 
 **RULE**:
-When implementing operations in `proto/ddl_service.proto`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/batch/executors/src/executor/hash_agg.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `056dde65`: cdc): report schema change outcomes in logs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `eb41b285`: batch): fix duplicate hash agg groups and spill writer memory growth. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `proto/ddl_service.proto`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/batch/executors/src/executor/hash_agg.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-message AutoSchemaChangeResult {
-  enum Outcome {
-    UNSPECIFIED = 0;
-    NOOP = 1;
-    APPLIED = 2;
-    FAILED = 3;
-  }
-
-  string cdc_table_id = 1;
-  // Absent when no catalog table matches the upstream CDC table.
-  optional uint32 table_id = 2;
-  Outcome outcome = 3;
-}
-
-message AutoSchemaChangeResponse {
-  repeated AutoSchemaChangeResult results = 1;
-}
+                // Must match the partition of the group's remaining input rows, which are hashed
+                // by their key columns below.
+                let hash_code = key_row.hash(agg_spill_manager.spill_build_hasher).value();
+        let mut src_exec = MockExecutor::new(Schema::new(vec![
+            Field::unnamed(DataType::Int32),
+            Field::unnamed(DataType::Int32),
+            Field::unnamed(DataType::Int32),
+        ]));
+        // The executor spills its states after the first chunk, and the second chunk updates the
+        // same groups, so each group's state and its remaining rows must share a partition.
+        src_exec.add(DataChunk::from_pretty(
+            "i i i
+             0 1 1
+             1 1 1
+             0 0 1
+             1 1 2",
+        ));
+        src_exec.add(DataChunk::from_pretty(
+            "i i i
+             1 0 1
+             0 0 2
+             1 1 3
+             0 1 2",
+        let src_exec = Box::new(src_exec);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-message AutoSchemaChangeResponse {}
+use std::hash::BuildHasher;
+                let hash_code = agg_spill_manager.spill_build_hasher.hash_one(key);
+        let src_exec = Box::new(MockExecutor::with_chunk(
+            DataChunk::from_pretty(
+                "i i i
+                 0 1 1
+                 1 1 1
+                 0 0 1
+                 1 1 2
+                 1 0 1
+                 0 0 2
+                 1 1 3
+                 0 1 2",
+            ),
+            Schema::new(vec![
+                Field::unnamed(DataType::Int32),
+                Field::unnamed(DataType::Int32),
+                Field::unnamed(DataType::Int64),
+            ]),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `056dde65` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `eb41b285` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

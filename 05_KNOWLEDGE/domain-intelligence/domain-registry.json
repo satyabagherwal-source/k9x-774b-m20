@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T12:08:56.045Z",
+  "last_updated": "2026-12-05T12:19:10.190Z",
   "total_records": 3429,
   "domains": {
     "A": {
@@ -10612,8 +10612,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen-Image-2.1-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen-image-2-1-gguf-research-knowledge-intelligence-unsloth-qwen-imag.md",
       "repository": "unsloth/Qwen-Image-2.1-GGUF",
-      "content_hash": "eba02486010dc9c0450bfa4c8417e11d0214201d3ef79ae13570ee037f2f2545",
-      "created_at": "2026-12-01T16:39:08.471Z"
+      "content_hash": "0f957d162060e4c0d1c13178ced4193795dc01ea8ff041f6cd2bc1b2aab7ab36",
+      "created_at": "2026-12-05T12:18:48.299Z"
     },
     "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-learnings-core-invariants",
@@ -10672,8 +10672,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen-image-2.1-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen-image-2-1-gguf-learnings-research-knowledge-intelligence-hf-unsl.md",
       "repository": "hf-unsloth-qwen-image-2.1-gguf-learnings",
-      "content_hash": "f21b52630c26be788b2ca8cce85232c39cb05dae8c5567c55c32e81b890527c1",
-      "created_at": "2026-12-01T16:39:21.417Z"
+      "content_hash": "bf82bc799044764104fbb6faef6fbf668f537fb3702d399a8cba8653c0167cd3",
+      "created_at": "2026-12-05T12:19:07.063Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-pro-rl-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-pro-rl-core-invariants",
@@ -19079,8 +19079,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "05c4ade7b941c8dcefd37f9891a3d60dada99f615e6384a3d209233606b3a97b",
-      "created_at": "2026-12-05T07:23:26.367Z"
+      "content_hash": "72686e66e19e252ca9ed91f0acb39ac85fd8515c1473c1f966ee37bb956671f6",
+      "created_at": "2026-12-05T12:19:10.190Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -30994,8 +30994,8 @@
       "title": "Content & Information Intelligence: risingwavelabs/risingwave Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-risingwavelabs-risingwave-content-information-intelligence-risingwavelabs-rising.md",
       "repository": "risingwavelabs/risingwave",
-      "content_hash": "33c8cf6fa94ebf67f3d75fd23890f9d106ae931f8ce37156c41a29fbb242546b",
-      "created_at": "2026-11-30T10:56:31.782Z"
+      "content_hash": "83909b3aea993368e0c5194797cce831bcc70adc3a964fccd6c817b99e9ceff4",
+      "created_at": "2026-12-05T12:19:03.531Z"
     },
     "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-learnings-core-invariants",
@@ -31012,8 +31012,8 @@
       "title": "Content & Information Intelligence: risingwavelabs-risingwave-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-risingwavelabs-risingwave-learnings-content-information-intelligence-risingwavel.md",
       "repository": "risingwavelabs-risingwave-learnings",
-      "content_hash": "06b56f8c406ebcb26225da4e244db72f0bb9b55f4de4899245dcf1ea63f491dc",
-      "created_at": "2026-11-30T10:56:39.335Z"
+      "content_hash": "651f13323b15edf6fe2913e4919f9b1a063185eb8028e63ba2eacbc4f4e16e78",
+      "created_at": "2026-12-05T12:19:08.125Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dathere-qsv-core-invariants",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T12:08:55.777Z",
+  "last_updated": "2026-12-05T12:19:08.630Z",
   "directives": [
     {
       "id": "CD-001",
@@ -109936,6 +109936,37 @@
       "source_repo": "chrisbanes-skills",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B18E84-bump-version-to-2026-12-4.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-Q4TL",
+      "directive_title": "fix duplicate hash agg groups and spill writer memory growth",
+      "source_repo": "risingwavelabs/risingwave",
+      "source_commit": "eb41b285",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q4TL-fix-duplicate-hash-agg-groups-and-spill-writer-memory-growth.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-Q8DD",
+      "directive_title": "batch): fix duplicate hash agg groups and spill writer memory growth",
+      "source_repo": "risingwavelabs-risingwave-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q8DD-batch-fix-duplicate-hash-agg-groups-and-spill-writer-memory-growth.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-00F043",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-00F043-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-05"
     }
   ]
