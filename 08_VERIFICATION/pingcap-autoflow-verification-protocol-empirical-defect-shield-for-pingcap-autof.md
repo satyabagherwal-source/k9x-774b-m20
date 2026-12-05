@@ -4,22 +4,22 @@
 {
   "source_repository": "pingcap/autoflow",
   "source_url": "https://github.com/pingcap/autoflow",
-  "source_version": "1c5b0719",
+  "source_version": "bea6675e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T06:16:50.424Z",
+  "timestamp": "2026-12-05T07:56:09.495Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pingcap-autoflow",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pingcap/autoflow](https://github.com/pingcap/autoflow) (Revision: `1c5b0719`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T06:16:50.424Z`  
+> **Provenance**: Harvested from [pingcap/autoflow](https://github.com/pingcap/autoflow) (Revision: `bea6675e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T07:56:09.495Z`  
 > **Learning ID**: `learn-github-pingcap-autoflow`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `pingcap/autoflow` (Commit: `1c5b0719`)
+- **Target Repository**: `pingcap/autoflow` (Commit: `bea6675e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-autoflow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/autoflow](https://github.com/pingcap/autoflow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T06:16:48.698Z  
+> **Harvest Timestamp**: 2026-12-05T07:56:07.198Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -176,7 +176,7 @@ def downgrade():
 
 ### Core Architecture Module: `backend/app/api/admin_routes/chat_engine.py`
 ```
-from fastapi import APIRouter, Depends, Response
+from fastapi import APIRouter, Depends, HTTPException, Response
 from fastapi_pagination import Params, Page
 
 from app.api.deps import SessionDep, CurrentSuperuserDep
@@ -185,6 +185,12 @@ from app.rag.chat.config import ChatEngineConfig
 from app.repositories import chat_engine_repo
 from app.models import ChatEngine, ChatEngineUpdate
 from app.models.chat_engine import ChatEngineOptionsPatch
+from app.security.verification_credentials import (
+    TOKEN,
+    SEALED_TOKEN,
+    VerificationCredentialError,
+    stored_options,
+)
 
 
 def private_response(response: Response):
@@ -195,10 +201,13 @@ router = APIRouter(dependencies=[Depends(private_response)])
 
 
 def admin_engine(engine: ChatEngine) -> ChatEngine:
-    options = dict(engine.engine_options or {})
-    options["post_verification_token_configured"] = bool(
-        options.pop("post_verification_token", None)
-    )
+    try:
+        options = stored_options(engine.engine_options)
+    except VerificationCredentialError as error:
+        raise HTTPException(409, str(error)) from None
+    legacy = options.pop(TOKEN, None)
+    encrypted = options.pop(SEALED_TOKEN, None)
+    options["post_verification_token_configured"] = bool(legacy or encrypted)
     return engine.model_copy(update={"engine_options": options})
 
 
@@ -301,7 +310,7 @@ from app.api.deps import SessionDep
 from fastapi_pagination import Params, Page
 
 from app.models.chat_engine import ChatEngine
-from app.rag.chat.config import ChatEngineConfig
+from app.rag.chat.public_options import public_engine_options
 from app.repositories.chat_engine import chat_engine_repo
 
 logger = logging.getLogger(__name__)
@@ -321,8 +330,9 @@ def list_chat_engines(
 
 
 def public_engine(engine: ChatEngine) -> ChatEngine:
-    config = ChatEngineConfig.model_validate(engine.engine_options)
-    return engine.model_copy(update={"engine_options": config.screenshot()})
+    return engine.model_copy(
+        update={"engine_options": public_engine_options(engine.engine_options)}
+    )
 
 
 @router.get("/chat-engines/{chat_engine_id}")
@@ -372,16 +382,17 @@ async def run_bounded_hash(executor, slots, busy_detail, operation, *args):
 
 ### Core Architecture Module: `backend/app/core/config.py`
 ```
+import base64
 import enum
 import json
 import warnings
 from urllib.parse import quote, urlsplit
+from uuid import UUID
 
 from pydantic import (
     AnyUrl,
     Field,
     HttpUrl,
-    MySQLDsn,
     SecretStr,
     ValidationInfo,
     field_validator,
@@ -392,6 +403,9 @@ from pydantic_core import MultiHostUrl
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from typing_extensions import Self
 
+from app.security.generation_limits import GenerationLimits
+from app.utils.aes import validate_separate_keys
+
 
 class Environment(str, enum.Enum):
     LOCAL = "local"
@@ -399,17 +413,27 @@ class Environment(str, enum.Enum):
     PRODUCTION = "production"
 
 
+class AdminRole(str, enum.Enum):
+    USAGE_ANALYST = "usage_analyst"
+    KNOWLEDGE_BASE_OPERATOR = "knowledge_base_operator"
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=".env", env_ignore_empty=True, extra="ignore"
+        env_file=".env",
+        env_ignore_empty=True,
+        extra="ignore",
+        hide_input_in_errors=True,
     )
     API_V1_STR: str = "/api/v1"
     SECRET_KEY: str
+    DATA_ENCRYPTION_KEY: SecretStr
     SIDECAR_AUTH_TOKEN: SecretStr | None = None
     LOCAL_MODEL_SERVICE_ORIGIN: str = "http://local-embedding-reranker:5001"
     DOMAIN: str = "localhost"
     ENVIRONMENT: Environment = Environment.PRODUCTION
     ENABLE_API_DOCS: bool = False
+    ADMIN_ROLE_GRANTS: dict[UUID, frozenset[AdminRole]] = Field(default_factory=dict)
     UPLOAD_MAX_REQUEST_BYTES: int = Field(default=50 * 1024 * 1024, gt=0)
     UPLOAD_MAX_FILES: int = Field(default=16, gt=0)
     LOG_LEVEL: str = "INFO"
@@ -529,13 +553,18 @@ class Settings(BaseSettings):
     TIDB_HOST: str = "127.0.0.1"
     TIDB_PORT: int = 4000
     TIDB_USER: str = "root"
-    TIDB_PASSWORD: str = ""
+    TIDB_PASSWORD: SecretStr = SecretStr("")
     TIDB_DATABASE: str
     TIDB_SSL: bool = True
 
     ENABLE_QUESTION_CACHE: bool = False
 
     LOGIN_REDIS_URL: SecretStr | None = None
+    GENERATION_REDIS_URL: SecretStr | None = None
+    GENERATION_LIMITS: GenerationLimits = Field(default_factory=GenerationLimits)
+    GENERATION_QUOTA_NAMESPACE: str = Field(
+        default="autoflow", pattern=r"^[a-zA-Z0-9_-]{1,32}$"
+    )
     CELERY_BROKER_URL: str = "redis://redis:6379/0"
     CELERY_RESULT_BACKEND: str = "redis://redis:6379/0"
 
@@ -552,31 +581,38 @@ class Settings(BaseSettings):
 
     EVALUATION_OPENAI_API_KEY: str | None = None
 
-    @computed_field  # type: ignore[misc]
-    @property
-    def SQLALCHEMY_DATABASE_URI(self) -> MySQLDsn:
+    @model_validator(mode="after")
+    def _require_deployment_database_credentials(self) -> Self:
+        if self.ENVIRONMENT == Environment.LOCAL:
+            return self
+        # TiDB Cloud prefixes usernames with the cluster identifier.
+        username = self.TIDB_USER.strip()
+        if not username or username.rsplit(".", 1)[-1].lower() == "root":
+            raise ValueError(
+                "Set TIDB_USER to a dedicated application database account"
+            )
+        if not self.TIDB_PASSWORD.get_secret_value().strip():
+            raise ValueError("Set TIDB_PASSWORD for the application database account")
+        return self
+
+    def _database_uri(self, scheme: str) -> MultiHostUrl:
         return MultiHostUrl.build(
-            scheme="mysql+pymysql",
-            username=self.TIDB_USER,
-            # TODO: remove quote after following issue is fixed:
-            # https://github.com/pydantic/pydantic/issues/8061
-            password=quote(self.TIDB_PASSWORD),
+            scheme=scheme,
+            username=quote(self.TIDB_USER, safe=""),
+            password=quote(self.TIDB_PASSWORD.get_secret_value(), safe=""),
             host=self.TIDB_HOST,
             port=self.TIDB_PORT,
             path=self.TIDB_DATABASE,
         )
 
-    @computed_field  # type: ignore[misc]
+    # Connection URIs carry the usable password. Keep them out of settings dumps.
     @property
-    def SQLALCHEMY_ASYNC_DATABASE_URI(self) -> MySQLDsn:
-        return MultiHostUrl.build(
-            scheme="mysql+asyncmy",
-            username=self.TIDB_USER,
-            password=quote(self.TIDB_PASSWORD),
-            host=self.TIDB_HOST,
-            port=self.TIDB_PORT,
-            path=self.TIDB_DATABASE,
-        )
+    def SQLALCHEMY_DATABASE_URI(self) -> MultiHostUrl:
+        return self._database_uri("mysql+pymysql")
+
+    @property
+    def SQLALCHEMY_ASYNC_DATABASE_URI(self) -> MultiHostUrl:
+        return self._database_uri("mysql+asyncmy")
 
     @model_validator(mode="after")
     def _validate_secrets(self) -> Self:
@@ -593,6 +629,19 @@ class Settings(BaseSettings):
                 f"please use a longer secret, at least {min_length} characters."
             )
             raise ValueError(message)
+        try:
+            encryption_key = base64.b64decode(
+                self.DATA_ENCRYPTION_KEY.get_secret_value(), validate=True
+            )
+        except (ValueError, TypeError):
+            raise ValueError(
+                "DATA_ENCRYPTION_KEY must be a base64-encoded 32-byte key"
+            ) from None
+        if len(encryption_key) != 32:
+            raise ValueError(
+                "DATA_ENCRYPTION_KEY must contain 32 securely generated bytes"
+            )
+        validate_separate_keys(encryption_key, secret.encode())
         return self
 
 
@@ -734,719 +783,741 @@ def require_sync_tls(engine: Engine) -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `be9b1637` (2026-12-04)
-**Commit Message**: Require AnyIO 4.14.2 for backend TLS and streams (#830)
+### Incident Patch 1: `94cee4d3` (2026-12-04)
+**Commit Message**: Apply browser security headers to deployed Autoflow services (#843)
 
-Raise the backend AnyIO minimum to 4.14.2 and update its frozen wheel
-and source hashes. This covers GHSA-82r6-8w77-94w6 and
-GHSA-5p39-cfhj-2xmp. All other locked package versions are preserved.
+The production frontend issues a fresh script nonce on each document and
+passes it to Next, the theme initializer, configured analytics, and the
+widget loader. Its policy permits the existing inline styles and HTTPS
+verifier connections. Zod selects its CSP-compatible parser before
+hydration. Framing is denied and HSTS applies to the host for one year.
 
-Verified a fresh frozen Python 3.11 installation, dependency
-compatibility, and the regular backend suite with 517 passing tests. The
-two Docker broker cases run in CI. A loopback TLS verifier also
-exercised trusted and untrusted certificates, hostname validation,
-redirect rejection, and the end-to-end header deadline using the updated
-transport.
+Both deployed API entry points set browser response headers, including
+on streamed data and error responses. Optional documentation keeps its
+asset loading behavior when explicitly enabled.
 
-**File**: `backend/pyproject.toml` (modified, +1/-1)
+I tested a production frontend and compiled widget against a local API,
+TiDB and Redis. Chromium signed in, hydrated the home page, loaded the
+configured analytics initializer with a local transport double, and
+opened the widget on a second registered origin. Login and 404 documents
+had fresh nonces. The login and home document checks recorded no CSP
+violations. The Playwright regression also passed independently of model
+bootstrap.
+
+The production build, 81 frontend tests and 584 local backend tests
+passed. Three Docker-only broker tests run in CI.
+
+**File**: `backend/app/api_server.py` (modified, +2/-1)
 ```diff
-@@ -9,7 +9,7 @@ authors = [
- readme = "README.md"
- requires-python = ">=3.11"
- dependencies = [
--    "anyio>=4.4,<5",
-+    "anyio>=4.14.2,<5",
-     "httpx>=0.28,<1",
-     "fastapi>=0.115.6",
-     "fastapi-cli>=0.0.5",
+@@ -9,6 +9,7 @@
+ from app.site_settings import SiteSetting
+ from app.auth.browser_session import identify_browser
+ from app.security.cors import add_credentialed_cors
++from app.security.api_headers import ApiApplication
+ from app.security.telemetry import configure_sentry
+ from app.security.generation_body import GenerationBodyLimitMiddleware
+ 
+@@ -27,7 +28,7 @@ async def lifespan(app: FastAPI):
+     yield
+ 
+ 
+-app = FastAPI(
++app = ApiApplication(
+     title=settings.PROJECT_NAME,
+     openapi_url=settings.openapi_url,
+     generate_unique_id_function=custom_generate_unique_id,
 ```
 
-**File**: `backend/uv.lock` (modified, +4/-5)
+**File**: `backend/app/security/api_headers.py` (added, +34/-0)
 ```diff
-@@ -262,16 +262,15 @@ wheels = [
+@@ -0,0 +1,34 @@
++from fastapi import FastAPI
++from starlette._utils import get_route_path
++from starlette.datastructures import MutableHeaders
++from starlette.types import Message, Receive, Scope, Send
++
++from app.core.config import Environment, settings
++
++
++class ApiApplication(FastAPI):
++    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
++        if scope["type"] != "http" or settings.ENVIRONMENT == Environment.LOCAL:
++            await super().__call__(scope, receive, send)
++            return
++
++        policy = "frame-ancestors 'none'; object-src 'none'; base-uri 'none'"
++        docs_page = self.openapi_url and get_route_path(scope) in (
++            self.docs_url,
++            self.redoc_url,
++            self.swagger_ui_oauth2_redirect_url,
++        )
++        if not docs_page:
++            policy = "default-src 'none'; form-action 'none'; " + policy
++
++        # Apply to streaming responses and to errors rendered by FastAPI itself.
++        async def send_with_headers(message: Message) -> None:
++            if message["type"] == "http.response.start":
++                headers = MutableHeaders(scope=message)
++                headers.setdefault("Content-Security-Policy", policy)
++                headers.setdefault("X-Frame-Options", "DENY")
++                headers.setdefault("Strict-Transport-Security", "max-age=31536000")
++                headers.setdefault("X-Content-Type-Options", "nosniff")
++            await send(message)
++
++        await super().__call__(scope, receive, send_with_headers)
+```
+
+**File**: `backend/main.py` (modified, +2/-1)
+```diff
+@@ -9,6 +9,7 @@
+ from dotenv import load_dotenv
  
- [[package]]
- name = "anyio"
--version = "4.9.0"
-+version = "4.14.2"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "idna" },
--    { name = "sniffio" },
-     { name = "typing-extensions", marker = "python_full_version < '3.13'" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/95/7d/4c1bd541d4dffa1b52bd83fb8527089e097a106fc90b467a7313b105f840/anyio-4.9.0.tar.gz", hash = "sha256:673c0c244e15788651a4ff38710fea9675823028a6f08a5eda409e0c9840a028", size = 190949, upload-time = "2025-03-17T00:02:54.77Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/61/cc/a381afa6efea9f496eff839d4a6a1aed3bfafc7b3ab4b0d1b243a12573dd/anyio-4.14.2.tar.gz", hash = "sha256:cfa139f3ed1a23ee8f88a145ddb5ac7605b8bbfd8592baacd7ce3d8bb4313c7f", size = 260176, upload-time = "2026-07-12T20:29:07.082Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/a1/ee/48ca1a7c89ffec8b6a0c5d02b89c305671d5ffd8d3c94acf8b8c408575bb/anyio-4.9.0-py3-none-any.whl", hash = "sha256:9f76d541cad6e36af7beb62e978876f3b41e3e04f2c1fbf0884604c0a9c4d93c", size = 100916, upload-time = "2025-03-17T00:02:52.713Z" },
-+    { url = "https://files.pythonhosted.org/packages/da/35/f2287558c17e29fafc8ef3daf819bb9834061cfa43bff8014f7df7f63bdc/anyio-4.14.2-py3-none-any.whl", hash = "sha256:9f505dda5ac9f0c8309b5e8bd445a8c2bf7246f3ce950121e45ea15bc41d1494", size = 125813, upload-time = "2026-07-12T20:29:05.763Z" },
- ]
+ from app.security.cors import add_credentialed_cors
++from app.security.api_headers import ApiApplication
+ from app.security.telemetry import configure_sentry
+ from app.security.generation_body import GenerationBodyLimitMiddleware
+ from app.api.main import api_router
+@@ -40,7 +41,7 @@ async def lifespan(app: FastAPI):
+     yield
  
- [[package]]
-@@ -5116,7 +5115,7 @@ dev = [
- [package.metadata]
- requires-dist = [
-     { name = "alembic", specifier = ">=1.14.0" },
--    { name = "anyio", specifier = ">=4.4,<5" },
-+    { name = "anyio", specifier = ">=4.14.2,<5" },
-     { name = "asyncmy", specifier = ">=0.2.9" },
-     { name = "celery", specifier = ">=5.4.0" },
-     { name = "click", specifier = ">=8.1.7" },
+ 
+-app = FastAPI(
++app = ApiApplication(
+     title=settings.PROJECT_NAME,
+     openapi_url=settings.openapi_url,
+     generate_unique_id_function=custom_generate_unique_id,
+```
+
+**File**: `backend/tests/test_api_schema_defaults.py` (modified, +39/-1)
+```diff
+@@ -27,7 +27,10 @@ def test_server_documentation_routes(module_name, enabled):
+     module = importlib.import_module(module_name)
+     # Configure the newly constructed app the same way as a process restart.
+     try:
+-        with patch.object(settings, "ENABLE_API_DOCS", enabled):
++        with (
++            patch.object(settings, "ENABLE_API_DOCS", enabled),
++            patch.object(settings, "ENVIRONMENT", Environment.PRODUCTION),
++        ):
+             app = importlib.reload(module).app
+             client = TestClient(app)
+             for path in (
+@@ -38,6 +41,41 @@ def test_server_documentation_routes(module_name, enabled):
+             ):
+                 response = client.get(path)
+                 assert response.status_code == (200 if enabled else 404)
++                policy = response.headers["Content-Security-Policy"]
++                assert "frame-ancestors 'none'" in policy
++                assert ("default-src 'none'" in policy) == (
++                    not enabled or path == settings.openapi_url
++                )
++                assert (
++                    response.headers["Strict-Transport-Security"] == "max-age=31536000"
++                )
++                assert response.headers["X-Frame-Options"] == "DENY"
++                assert response.headers["X-Content-Type-Options"] == "nosniff"
+             assert settings.API_V1_STR + "/admin/llms" in app.openapi()["paths"]
+     finally:
+         importlib.reload(module)
++
++
++def test_deployed_api_headers_on_errors_and_streams(monkeypatch):
++    from fastapi.responses import StreamingResponse
++
++    from app.security.api_headers import ApiApplication
++
++    app = ApiApplication()
++
++    @app.get("/stream")
++    def stream():
++        return StreamingResponse(iter([b"first", b"second"]), media_type="text/plain")
++
++    @app.get("/error")
++    def error():
++        raise RuntimeError("fixture failure")
++
++    monkeypatch.setattr(settings, "ENVIRONMENT", Environment.STAGING)
++    with TestClient(app, raise_server_exceptions=False) as client:
++        assert client.get("/stream").content == b"firstsecond"
++        response = client.get("/error")
++        assert response.status_code == 500
++        assert "default-src 'none'" in response.headers["Content-Security-Policy"]
++        monkeypatch.setattr(settings, "ENVIRONMENT", Environment.LOCAL)
++        assert "Strict-Transport-Security" not in client.get("/stream").headers
+```
+
+**File**: `docs/src/content/deploy-with-docker.mdx` (modified, +4/-0)
+```diff
+@@ -165,8 +165,12 @@ To delegate file imports, grant the `knowledge_base_operator` role using the sam
+ 
+ Serve the application over HTTPS in staging and production. The login cookie defaults to `Secure` and expires after 24 hours. The backend applies the same lifetime to database sessions, including existing sessions. Users with older sessions will need to sign in again after an upgrade.
+ 
++The production frontend sends HSTS for its own host for one year. Its Content Security Policy gives each rendered page a fresh script nonce and prevents other sites from framing the application. Preserve these headers at the reverse proxy and serve dynamic HTML without shared caching. For an embedded chat, use the [JavaScript widget](./javascript.mdx). The policy allows inline styles for the editor and widget, and HTTPS connections for configured verification services and analytics.
++
+ The backend defaults to the production environment. Swagger UI, ReDoc and the OpenAPI schema are disabled by default. Set `ENABLE_API_DOCS=true` in the backend environment and restart the service to publish them to everyone with network access to the backend.
+ 
++Staging and production API responses also send HSTS and disable framing and MIME sniffing. API data and downloaded files use a policy that blocks active content. The optional Swagger and ReDoc pages can still load their documentation assets.
++
+ Set `SESSION_COOKIE_MAX_AGE` in seconds to choose a lifetime between one minute and 90 days. A local HTTP development instance can use `ENVIRONMENT=local` and `SESSION_COOKIE_SECURE=false` in its backend environment.
+ 
+ After you deploy the application, you need to initialize the application by following [quick start guide](./quick-start.mdx).
+```
+
+**File**: `e2e/tests/bootstrap.ts` (modified, +22/-0)
+```diff
+@@ -1,5 +1,27 @@
+ import { expect, test } from '@playwright/test';
+ 
++test('Login renders with a fresh document policy', async ({ page }) => {
++  const nonces = new Set<string>();
++  for (let visit = 0; visit < 2; visit++) {
++    const response = await page.goto('/auth/login');
++    expect(response?.status()).toBe(200);
++    const headers = await response!.allHeaders();
++    expect(headers['x-frame-options']).toBe('DENY');
++    expect(headers['strict-transport-security']).toBe('max-age=31536000');
++    expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
++    expect(headers['cache-control']).toContain('no-store');
++    const nonce = /script-src 'nonce-([^']+)' 'strict-dynamic'/.exec(headers['content-security-policy'])?.[1];
++    expect(nonce).toBeTruthy();
++    await expect(page.getByRole('button', { name: 'Login', exact: true })).toBeVisible();
++    const scripts = page.locator('script:not([src]):not([type]), script[data-is-main-site="true"]');
++    await expect(page.locator('script[data-is-main-site="true"]')).toHaveCount(1);
++    const scriptNonces = await scripts.evaluateAll(nodes => nodes.map(node => (node as HTMLScriptElement).nonce));
++    expect([...new Set(scriptNonces)]).toEqual([nonce]);
++    nonces.add(nonce!);
++  }
++  expect(nonces.size).toBe(2);
++});
++
+ test('Bootstrap', async ({ browser, page }) => {
+   test.slow();
+ 
+```
+
+**File**: `frontend/app/next.config.ts` (modified, +11/-0)
+```diff
+@@ -4,6 +4,17 @@ import { NextConfig } from 'next';
+ const nextConfig: NextConfig = {
+   output: process.env.STANDALONE ? 'standalone' : undefined,
+   transpilePackages: ['monaco-editor'],
++  async headers () {
++    if (process.env.NODE_ENV !== 'production') return [];
++    return [{
++      source: '/:path*',
++      headers: [
++        { key: 'X-Frame-Options', value: 'DENY' },
++        { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
++        { key: 'X-Content-Type-Options', value: 'nosniff' },
++      ],
++    }];
++  },
+   experimental: {
+     optimizePackageImports: ['ai', 'lucide-react'],
+     turbo: {
+```
+
+**File**: `frontend/app/src/app/RootProviders.tsx` (modified, +3/-1)
+```diff
+@@ -21,9 +21,10 @@ export interface RootProvidersProps {
+   settings: PublicWebsiteSettings;
+   bootstrapStatus: BootstrapStatus;
+   experimentalFeatures: Partial<ExperimentalFeatures>;
++  nonce?: string;
+ }
+ 
+-export function RootProviders ({ me, settings, bootstrapStatus, experimentalFeatures, children }: RootProvidersProps) {
++export function RootProviders ({ me, settings, bootstrapStatus, experimentalFeatures, nonce, children }: RootProvidersProps) {
+   const { data, isValidating, isLoading, mutate } = useSWR('api.users.me', getMe, {
+     fallbackData: me,
+     revalidateOnMount: false,
+@@ -34,6 +35,7 @@ export function RootProviders ({ me, settings, bootstrapStatus, experimentalFeat
+   return (
+     <BootstrapStatusProvider bootstrapStatus={bootstrapStatus}>
+       <ThemeProvider
++        nonce={nonce}
+         attribute="class"
+         defaultTheme="dark"
+         enableSystem
 ```
 
 ---
 
-### Incident Patch 2: `dba26b9c` (2026-12-03)
-**Commit Message**: Enforce registered Langfuse origins for settings and chat traces (#818)
+### Incident Patch 2: `ae444916` (2026-12-04)
+**Commit Message**: Require explicit opt-in for external answer verification (#842)
 
-Use the deployment's registered Langfuse origins when saving settings,
-checking the connection and starting a chat trace. An old configuration
-outside the registry disables tracing while chat continues. The settings
-screen explains how to restore tracing. Editing the three tracing
-settings requires a verified administrator session and writes a redacted
-audit record in the same transaction.
+A configured post-verification service can receive a question and its
+completed answer. Require a saved global opt-in before internal
+evaluation jobs can send these messages. Website, widget and direct API
+chats also require the shared chat opt-in. Existing saved boolean
+settings continue to apply. Operators who relied on the old evaluation
+default can enable verification in site settings.
 
-The pinned Langfuse SDK normally shares an instrumentor across the
-process. Each enabled chat now uses its own client and transport.
-Concurrent traces retain their selected collector, streaming cleanup
-keeps the generator's context across worker threads, and disabled chats
-skip the SDK. Cloud collectors use pinned public addresses. Registered
-self-hosted collectors support private DNS and URL prefixes.
+The regression test runs the chat dispatch path against committed
+settings and a local verifier double. It covers a fresh database, each
+individual opt-in, both opt-ins, revocation, and a malformed stored
+value.
 
-Verified with disposable SQLite and two local collectors, including
-overlapping real SDK exports, origin removal, the operator settings page
-data, audit records and disconnect cleanup. The local backend suite
-passed 451 tests with five isolated-service cases left to CI. Ruff lint
-and formatting passed.
+In a fresh TiDB 8.5 instance, I applied the migrations, signed in
+through the app, read both settings catalogs, and changed the flags
+through the admin API. Subsequent dispatches honored each committed
+change while a chat transaction stayed open. The local backend suite
+passed 583 tests. Three Docker-only broker checks run in CI.
 
-**File**: `backend/app/api/admin_routes/langfuse.py` (modified, +2/-15)
+**File**: `backend/app/site_settings/__init__.py` (modified, +1/-4)
 ```diff
-@@ -7,17 +7,10 @@
- from pydantic import BaseModel, Field, SecretStr, ValidationError, WrapValidator
- 
- from app.api.deps import CurrentSuperuserDep
--from app.core.config import settings
--from app.security.crawl_http import checked_url, origin
-+from app.security.langfuse_settings import validate_host
- 
- router = APIRouter()
- 
--CLOUD_ORIGINS = {
--    "https://cloud.langfuse.com",
--    "https://us.cloud.langfuse.com",
--    "https://jp.cloud.langfuse.com",
--    "https://hipaa.cloud.langfuse.com",
--}
- MAX_RESULT_BYTES = 65536
- CHECK_SECONDS = 10
- CHECK_FAILED = (
-@@ -37,13 +30,7 @@ class LangfuseTestResult(BaseModel):
- 
- 
- async def has_projects(config: LangfuseSetting) -> bool:
--    base = checked_url(config.host)
--    registered = CLOUD_ORIGINS | {
--        origin(checked_url(url)) for url in settings.LANGFUSE_ALLOWED_ORIGINS
--    }
--    if base.query or base.fragment or origin(base) not in registered:
--        return False
--    target = str(base).rstrip("/") + "/api/public/projects"
-+    target = validate_host(config.host) + "/api/public/projects"
-     auth = httpx.BasicAuth(config.public_key, config.secret_key.get_secret_value())
-     async with httpx.AsyncClient(
-         trust_env=False, follow_redirects=False, timeout=httpx.Timeout(5)
-```
-
-**File**: `backend/app/api/admin_routes/site_setting.py` (modified, +25/-4)
-```diff
-@@ -1,14 +1,33 @@
--from typing import Dict
-+from typing import Annotated, Dict
- from pydantic import BaseModel
- from http import HTTPStatus
--from fastapi import APIRouter, HTTPException
-+from fastapi import APIRouter, Depends, HTTPException
- 
- from app.api.deps import CurrentSuperuserDep, SessionDep
- from app.site_settings import SiteSetting, SettingValue, SettingType
- 
-+from app.auth.users import verified_session_user
-+from app.models import User
-+from app.security.langfuse_settings import TRACING_SETTINGS
-+
- router = APIRouter()
- 
- 
-+def site_setting_editor(
-+    setting_name: str,
-+    user: CurrentSuperuserDep,
-+    browser_user: Annotated[User | None, Depends(verified_session_user)],
-+) -> User:
-+    if setting_name in TRACING_SETTINGS and (
-+        browser_user is None or browser_user.id != user.id
-+    ):
-+        raise HTTPException(
-+            HTTPStatus.FORBIDDEN,
-+            "A verified administrator session is required for tracing settings",
-+        )
-+    return user
-+
-+
- @router.get("/admin/site-settings", response_model=Dict[str, SettingValue])
- def site_settings(user: CurrentSuperuserDep):
-     return SiteSetting.get_all_settings(force_check_db_cache=True)
-@@ -50,7 +69,7 @@ class SettingUpdate(BaseModel):
- )
- def update_site_setting(
-     session: SessionDep,
--    user: CurrentSuperuserDep,
-+    user: Annotated[User, Depends(site_setting_editor)],
-     setting_name: str,
-     request: SettingUpdate,
- ):
-@@ -60,6 +79,8 @@ def update_site_setting(
-         )
- 
-     try:
--        SiteSetting.update_setting(session, setting_name, request.value)
-+        SiteSetting.update_setting(
-+            session, setting_name, request.value, actor_id=user.id
-+        )
-     except ValueError as e:
-         raise HTTPException(status_code=HTTPStatus.BAD_REQUEST, detail=str(e))
-```
-
-**File**: `backend/app/api/routes/chat.py` (modified, +2/-2)
-```diff
-@@ -10,7 +10,7 @@
-     model_validator,
- )
- from fastapi import Header, APIRouter, Depends, HTTPException, Request, Response, Query
--from fastapi.responses import StreamingResponse
-+from app.utils.chat_streaming import ChatStreamingResponse
- from fastapi_pagination import Params, Page
- from llama_index.core.base.llms.types import ChatMessage, MessageRole
- 
-@@ -131,7 +131,7 @@ def chats(
-         )
- 
-         if chat_request.stream:
--            return StreamingResponse(
-+            return ChatStreamingResponse(
-                 chat_flow.chat(),
-                 media_type="text/event-stream",
-                 headers={
-```
-
-**File**: `backend/app/auth/users.py` (modified, +6/-3)
-```diff
-@@ -145,11 +145,14 @@ async def current_user(
-     return user
- 
- 
-+verified_session_user = fastapi_users.current_user(
-+    optional=True, active=True, verified=True
-+)
-+
-+
- async def current_superuser(
-     request: Request,
--    user: User = Depends(
--        fastapi_users.current_user(optional=True, active=True, verified=True)
--    ),
-+    user: User = Depends(verified_session_user),
-     session: AsyncSession = Depends(get_db_async_session),
- ) -> User:
-     if user:
-```
-
-**File**: `backend/app/rag/chat/chat_flow.py` (modified, +6/-10)
-```diff
-@@ -5,7 +5,8 @@
- from uuid import UUID
- 
- import requests
--from langfuse.llama_index import LlamaIndexInstrumentor
-+from app.security.langfuse_settings import read_runtime_configuration
-+from app.utils.langfuse_instrumentor import BoundLangfuseInstrumentor
- from langfuse.llama_index._context import langfuse_instrumentor_context
- from llama_index.core import get_response_synthesizer
- from llama_index.core.base.llms.types import ChatMessage, MessageRole
-@@ -41,7 +42,7 @@
- from app.rag.types import ChatEventType, ChatMessageSate
- from app.rag.utils import parse_goal_response_format
- from app.repositories import chat_repo
--from app.site_settings import SiteSetting, allow_post_verification
-+from app.site_settings import allow_post_verification
- from app.utils.tracing import LangfuseContextManager
- 
- logger = logging.getLogger(__name__)
-@@ -113,14 +114,9 @@ def __init__(
-             chat_id = self.db_chat_obj.id
- 
-         # Init Langfuse for tracing.
--        enable_langfuse = (
--            SiteSetting.langfuse_secret_key and SiteSetting.langfuse_public_key
--        )
--        instrumentor = LlamaIndexInstrumentor(
--            host=SiteSetting.langfuse_host,
--            secret_key=SiteSetting.langfuse_secret_key,
--            public_key=SiteSetting.langfuse_public_key,
--            enabled=enable_langfuse,
-+        configuration = read_runtime_configuration(db_session)
-+        instrumentor = (
-+            BoundLangfuseInstrumentor(configuration) if configuration.enabled else None
-         )
-         self._trace_manager = LangfuseContextManager(instrumentor)
- 
-```
-
-**File**: `backend/app/rag/chat/chat_service.py` (modified, +2/-6)
-```diff
-@@ -46,7 +46,7 @@
- from app.repositories import chat_engine_repo
- from app.repositories.embedding_model import embedding_model_repo
- from app.repositories.llm import llm_repo
--from app.site_settings import SiteSetting
-+from app.security.langfuse_settings import read_runtime_configuration
- from llama_index.core.prompts.rich import RichPromptTemplate
- 
- logger = logging.getLogger(__name__)
-@@ -228,11 +228,7 @@ def check_rag_required_config(session: Session) -> RequiredConfigStatus:
- 
- 
- def check_rag_optional_config(session: Session) -> OptionalConfigStatus:
--    langfuse = bool(
--        SiteSetting.langfuse_host
--        and SiteSetting.langfuse_secret_key
--        and SiteSetting.langfuse_public_key
+@@ -48,10 +48,7 @@ def allow_post_verification(session: Session, *, internal_evaluation: bool) -> b
+             )
+         ).all()
+     values = dict(rows)
+-    return all(
+-        values.get(name, getattr(default_settings, name).default) is True
+-        for name in names
 -    )
-+    langfuse = read_runtime_configuration(session).enabled
-     default_reranker = session.scalar(select(func.count(DBRerankerModel.id))) > 0
-     return OptionalConfigStatus(
-         langfuse=langfuse,
++    return all(values.get(name) is True for name in names)
+ 
+ 
+ def get_db_last_updated_at(session: Session):
 ```
 
-**File**: `backend/app/security/langfuse_http.py` (added, +83/-0)
+**File**: `backend/app/site_settings/default_settings.yml` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,83 @@
-+"""Destination-bound Langfuse HTTP without ambient proxies or redirects."""
+@@ -106,9 +106,9 @@ chat:
+     description: "Use a supported Langfuse Cloud region or an origin registered in LANGFUSE_ALLOWED_ORIGINS."
+     client: false
+   enable_post_verifications:
+-    default: true
++    default: false
+     data_type: bool
+-    description: "Allow configured verifiers to receive questions and answers. Turning this off applies to every chat."
++    description: "Allow configured verifiers to receive evaluation questions and answers. Website, widget and API chats also require the shared chat verification setting."
+     client: true
+   enable_post_verifications_for_widgets:
+     default: false
+```
+
+**File**: `backend/tests/test_chat_verification_persistence.py` (modified, +42/-10)
+```diff
+@@ -112,31 +112,63 @@ def test_completed_answer_is_saved_when_verification_is_optional(
+         assert "private-provider-detail" not in caplog.text
+ 
+ 
+-def test_verification_uses_committed_settings_and_server_side_context(tmp_path):
+-    from app.site_settings import allow_post_verification
+-
++def test_verification_uses_committed_settings_and_server_side_context(
++    tmp_path, monkeypatch
++):
+     db = create_engine(f"sqlite:///{tmp_path / 'settings.db'}")
+     with db.begin() as conn:
+         conn.exec_driver_sql(
+             "CREATE TABLE site_settings (name TEXT PRIMARY KEY, value JSON)"
+         )
++    verifier_url = "https://verifier.example.test/jobs"
++    provider = Mock(return_value={"job_id": 42})
++    monkeypatch.setattr(chat_flow, "post_service_json", provider)
++    flow = chat_flow.ChatFlow.__new__(chat_flow.ChatFlow)
++    flow.engine_config = ChatEngineConfig(post_verification_url=verifier_url)
++    flow._trace_manager = Mock()
++    flow._trace_manager.span.return_value = nullcontext(Mock())
++    chat_id = uuid4()
 +
-+import time
-+import httpx
-+
-+from app.security.langfuse_settings import (
-+    CLOUD_ORIGINS,
-+    LangfuseConfigurationError,
-+    validate_host,
-+)
-+from app.security.crawl_http import checked_url, origin
-+from app.security.trace_network import TraceNetworkBackend
-+
-+REQUEST_SECONDS = 30
-+
-+
-+class LangfuseTransport(httpx.HTTPTransport):
-+    def __init__(self, host):
-+        super().__init__(
-+            trust_env=False,
-+            retries=0,
-+            limits=httpx.Limits(max_connections=5, max_keepalive_connections=2),
-+        )
-+        self.origin = origin(checked_url(validate_host(host)))
-+        self.network = TraceNetworkBackend(public_only=self.origin in CLOUD_ORIGINS)
-+        # HTTPX does not expose httpcore's network_backend argument. This pinned
-+        # transport is covered by real HTTP/TLS and SDK lifecycle regressions.
-+        self._pool._network_backend = self.network
-+
-+    def abort(self):
-+        self.network.abort()
-+
-+    def handle_request(self, request):
-+        if origin(checked_url(str(request.url))) != self.origin:
-+            raise LangfuseConfigurationError("Langfuse request changed destination")
-+        request.headers["Accept-Encoding"] = "identity"
-+        deadline = time.monotonic() + REQUEST_SECONDS
-+        token = self.network.deadline.set(deadline)
-+        try:
-+            return self._bounded_request(request, deadline)
-+        finally:
-+            self.network.deadline.reset(token)
-+
-+    def _bounded_request(self, request, deadline):
-+        self.network.timeout(10)
-+        response = super().handle_request(request)
-+        try:
-+            if 300 <= response.status_code < 400:
-+                raise LangfuseConfigurationError("Langfuse redirects are disabled")
-+            if response.status_code >= 400:
-+                # The SDK logs API error bodies. Do not let a reflected credential
-+                # or submitted trace content be copied into diagnostic logs.
-+                return httpx.Response(
-+                    response.status_code, json={"message": "Langfuse request failed"}
-+                )
-+            if (
-+                response.headers.get("content-encoding", "identity").lower()
-+                != "identity"
-+            ):
-+                raise LangfuseConfigurationError(
-+                    "Compressed Langfuse responses are disabled"
-+                )
-+            chunks, size = [], 0
-+            for chunk in response.stream:
-+                size += len(chunk)
-+                if size > 65536 or time.monotonic() > deadline:
-+                    raise LangfuseConfigurationError("Langfuse response limit exceeded")
-+                chunks.append(chunk)
-+            return httpx.Response(
-+                response.status_code, headers=response.headers, content=b"".join(chunks)
++    def check_dispatch(*, evaluations, public):
++        for internal, expected in ((True, evaluations), (False, public)):
++            flow.internal_evaluation = internal
++            provider.reset_mock()
++            result = flow._post_verification(
++                "Sample question", "Sample answer", chat_id, 1
 +            )
-+        finally:
-+            response.close()
++            if expected:
++                provider.assert_called_once()
++                assert result == f"{verifier_url}/42"
++            else:
++                provider.assert_not_called()
++                assert result is None
 +
-+
-+def langfuse_http_client(host):
-+    return httpx.Client(
-+        transport=LangfuseTransport(host),
-+        trust_env=False,
-+        follow_redirects=False,
-+        timeout=httpx.Timeout(10, connect=5),
-+        limits=httpx.Limits(max_connections=5, max_keepalive_connections=2),
-+    )
+     with Session(db) as chat:
+-        assert not allow_post_verification(chat, internal_evaluation=False)
+-        assert allow_post_verification(chat, internal_evaluation=True)
++        flow.db_session = chat
++        check_dispatch(evaluations=False, public=False)
+         with db.begin() as writer:
+             writer.exec_driver_sql(
+                 "INSERT INTO site_settings VALUES ('enable_post_verifications_for_widgets','true')"
+             )
+-        assert allow_post_verification(chat, internal_evaluation=False)
++        check_dispatch(evaluations=False, public=False)
++        with db.begin() as writer:
++            writer.exec_driver_sql(
++                "INSERT INTO site_settings VALUES ('enable_post_verifications','true')"
++            )
++        check_dispatch(evaluations=True, public=True)
++        with db.begin() as writer:
++            writer.exec_driver_sql(
++                "DELETE FROM site_settings WHERE name='enable_post_verifications_for_widgets'"
++            )
++        check_dispatch(evaluations=True, public=False)
+         with db.begin() as writer:
+             writer.exec_driver_sql(
+-                "INSERT INTO site_settings VALUES ('enable_post_verifications','false')"
++                "UPDATE site_settings SET value='false' WHERE name='enable_post_verifications'"
+             )
+-        assert not allow_post_verification(chat, internal_evaluation=False)
+-        assert not allow_post_verification(chat, internal_evaluation=True)
++        check_dispatch(evaluations=False, public=False)
+         with db.begin() as writer:
+             writer.exec_driver_sql(
+                 """UPDATE site_settings SET value='"true"' WHERE name='enable_post_verifications'"""
+             )
+-        assert not allow_post_verification(chat, internal_evaluation=True)
++        check_dispatch(evaluations=False, public=False)
+     db.dispose()
 ```
 
-**File**: `backend/app/security/langfuse_settings.py` (added, +72/-0)
+**File**: `docs/src/content/chat-engine.mdx` (modified, +4/-0)
 ```diff
-@@ -0,0 +1,72 @@
-+"""The same deployment-owned Langfuse origins apply to settings, checks and traces."""
+@@ -35,4 +35,8 @@ Administrators can inspect a stored message graph through the message subgraph e
+ 
+ ## Post-verification service
+ 
++Post-verification is off until an administrator saves `enable_post_verifications` as `true` in site settings. This permits the configured service to receive the question and completed answer from internal evaluation jobs. To include website, widget and direct API chats, also enable `enable_post_verifications_for_widgets`. Turning the global setting off stops submissions from all four sources.
 +
-+from dataclasses import dataclass, field
++Upgrades preserve saved settings. If your evaluation jobs relied on the previous default, explicitly enable the global setting to resume verification.
 +
-+from sqlmodel import Session, select
+ Before enabling post-verification or upgrading an installation that already uses it, set `VERIFICATION_ALLOWED_ORIGINS` on the API and worker to a JSON list such as `["https://verify.example.org"]` and restart both processes. Configure the engine with the full HTTPS endpoint on that origin. Use the token field for credentials. The endpoint can include a path and must return a JSON object with a numeric or URL-safe job ID. A failed or unregistered verifier leaves the completed answer available without a verification result.
+```
+
+---
+
+### Incident Patch 3: `a084bc0c` (2026-12-04)
+**Commit Message**: Require a dedicated TiDB account for deployed services (#840)
+
+## Deployment change
+
+Staging and production now require a named application database account
+and a nonblank password before the API, worker or migration command can
+start. This also recognizes TiDB Cloud's cluster-prefixed root account.
+An explicitly selected local environment still supports disposable
+development databases.
+
+Before upgrading, provision an account scoped to the application
+database and configure the same connection settings for all three
+processes. Migrations and knowledge base creation need schema
+privileges. The application performs no account or grant changes.
+
+The password is masked in settings diagnostics. The sync and async SQL
+connection URLs remain available to the drivers and migration runner,
+and are omitted from settings serialization. URL-reserved characters in
+credentials are encoded as user information.
+
+## Verification
+
+- Local backend suite passed 583 tests, with three Docker broker cases
+skipped. Ruff checks and formatting passed.
+- A disposable TiDB 8.5 instance used the existing first-start
+provisioning helper to create a schema-scoped account. With production
+settings and a generate
+
+**File**: `.env.example` (modified, +2/-1)
+```diff
+@@ -22,7 +22,8 @@ DATA_ENCRYPTION_KEY=
+ # Replace with your own TiDB cluster connection information,
+ # TiDB Serverless is recommended. You can quickly create one from https://tidbcloud.com/
+ TIDB_HOST=xxxxx.prod.aws.tidbcloud.com
+-TIDB_USER=
++# Use a database account scoped to the application schema.
++TIDB_USER=autoflow
+ TIDB_PASSWORD=
+ TIDB_DATABASE=
+ # Verify the TiDB server name against the system trust store. For a private CA,
+```
+
+**File**: `.github/workflows/backend-test.yml` (modified, +3/-1)
+```diff
+@@ -40,13 +40,15 @@ jobs:
+           uv run --no-sync ruff format --check
+       - name: Test backend policies and isolated Redis services
+         env:
++          TIDB_USER: test_service
+           TIDB_DATABASE: test
+           LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+           AUTOFLOW_TEST_BROKER_ACL: '1'
+           AUTOFLOW_TEST_LOGIN_REDIS_URL: redis://127.0.0.1:${{ job.services.redis.ports['6379'] }}/0
+         run: |
+           SECRET_KEY="$(uv run --no-sync python -c 'import secrets;print(secrets.token_hex(32))')"
+           DATA_ENCRYPTION_KEY="$(openssl rand -base64 32)"
+-          export SECRET_KEY DATA_ENCRYPTION_KEY
++          TIDB_PASSWORD="$(openssl rand -hex 32)"
++          export SECRET_KEY DATA_ENCRYPTION_KEY TIDB_PASSWORD
+           # The provider compatibility tests require live models and provider credentials.
+           uv run --no-sync python -m pytest -q -o log_cli=false tests --ignore=tests/test_llms.py
+```
+
+**File**: `.github/workflows/e2e-bootstrap.yml` (modified, +14/-4)
+```diff
+@@ -6,6 +6,8 @@ on:
+     paths:
+       - 'e2e/utils/tiup.sh'
+       - 'e2e/test_file_import.py'
++      - 'e2e/configure-tidb.py'
++      - 'backend/app/core/config.py'
+       - 'backend/app/api/admin_routes/knowledge_base/**'
+       - 'backend/app/api/admin_routes/upload.py'
+       - 'e2e/prepare-test.sh'
+@@ -16,6 +18,8 @@ on:
+     paths:
+       - 'e2e/utils/tiup.sh'
+       - 'e2e/test_file_import.py'
++      - 'e2e/configure-tidb.py'
++      - 'backend/app/core/config.py'
+       - 'backend/app/api/admin_routes/knowledge_base/**'
+       - 'backend/app/api/admin_routes/upload.py'
+       - 'e2e/prepare-test.sh'
+@@ -46,10 +50,10 @@ jobs:
+     runs-on: ubuntu-latest
+     timeout-minutes: 25
+     env:
+-      ENVIRONMENT: local
++      ENVIRONMENT: staging
+       TIDB_HOST: '127.0.0.1'
+       TIDB_PORT: '4000'
+-      TIDB_USER: root
++      TIDB_USER: autoflow_e2e
+       TIDB_DATABASE: test
+       TIDB_SSL: 'false'
+       LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+@@ -66,8 +70,13 @@ jobs:
+         run: |
+           source e2e/utils/tiup.sh
+           install_e2e_tiup
++          umask 077
++          config_dir="$RUNNER_TEMP/file-import-db"
++          mkdir "$config_dir"
++          openssl rand -hex 32 > "$config_dir/password"
++          E2E_TIDB_PASSWORD="$(cat "$config_dir/password")" python3 e2e/configure-tidb.py "$config_dir"
+           "$tiup_binary" "playground:$tiup_version" "$TIDB_VERSION" --tag file-import --without-monitor \
+-            --db 1 --pd 1 --kv 1 --tiflash 1 --host 127.0.0.1 > "$RUNNER_TEMP/file-import-cluster.log" 2>&1 &
++            --db.config "$config_dir/tidb.toml" --db 1 --pd 1 --kv 1 --tiflash 1 --host 127.0.0.1 > "$RUNNER_TEMP/file-import-cluster.log" 2>&1 &
+           cluster_pid=$!
+           for attempt in {1..120}; do
+             if curl -fsS 'http://127.0.0.1:2379/pd/api/v1/stores' 2>/dev/null | \
+@@ -85,6 +94,7 @@ jobs:
+           uv sync --frozen --python 3.11
+           SECRET_KEY="$(openssl rand -hex 32)"
+           DATA_ENCRYPTION_KEY="$(openssl rand -base64 32)"
+-          export SECRET_KEY DATA_ENCRYPTION_KEY
++          TIDB_PASSWORD="$(cat "$RUNNER_TEMP/file-import-db/password")"
++          export SECRET_KEY DATA_ENCRYPTION_KEY TIDB_PASSWORD
+           uv run --no-sync alembic upgrade head
+           PYTHONPATH=. uv run --no-sync python -m pytest -q -o log_cli=false ../e2e/test_file_import.py
+```
+
+**File**: `.github/workflows/external-chat-stream.yml` (modified, +3/-1)
+```diff
+@@ -34,10 +34,12 @@ jobs:
+       - run: uv sync --frozen --python 3.11
+       - name: Verify the stream reader and chat response policy
+         env:
++          TIDB_USER: test_service
+           TIDB_DATABASE: test
+           LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+         run: |
+           export SECRET_KEY="$(uv run --no-sync python -c 'import secrets;print(secrets.token_hex(32))')"
+           DATA_ENCRYPTION_KEY="$(openssl rand -base64 32)"
+-          export DATA_ENCRYPTION_KEY
++          TIDB_PASSWORD="$(openssl rand -hex 32)"
++          export DATA_ENCRYPTION_KEY TIDB_PASSWORD
+           uv run --no-sync python -m pytest -q tests/test_external_chat_stream.py tests/test_chat_source_visibility.py tests/test_chat_verification_persistence.py
+```
+
+**File**: `.github/workflows/regression.yml` (modified, +3/-3)
+```diff
+@@ -57,11 +57,11 @@ jobs:
+         GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+         OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+         TIDB_HOST: "127.0.0.1"
+-        TIDB_USER: "root"
+-        TIDB_PASSWORD: "fake"
++        TIDB_USER: regression_fixture
+         TIDB_DATABASE: "test"
+       run: |
+         SECRET_KEY="$(openssl rand -hex 32)"
+         DATA_ENCRYPTION_KEY="$(openssl rand -base64 32)"
+-        export SECRET_KEY DATA_ENCRYPTION_KEY
++        TIDB_PASSWORD="$(openssl rand -hex 32)"
++        export SECRET_KEY DATA_ENCRYPTION_KEY TIDB_PASSWORD
+         .venv/bin/python main.py runeval --llm-provider "$REGRESSION_LLM_PROVIDER" --dataset "$REGRESSION_DATASET" --tidb-ai-chat-engine "$REGRESSION_CHAT_ENGINE"
+```
+
+**File**: `backend/app/core/config.py` (modified, +26/-20)
+```diff
+@@ -9,7 +9,6 @@
+     AnyUrl,
+     Field,
+     HttpUrl,
+-    MySQLDsn,
+     SecretStr,
+     ValidationInfo,
+     field_validator,
+@@ -170,7 +169,7 @@ def _validate_sentry_sample_rate(self) -> Self:
+     TIDB_HOST: str = "127.0.0.1"
+     TIDB_PORT: int = 4000
+     TIDB_USER: str = "root"
+-    TIDB_PASSWORD: str = ""
++    TIDB_PASSWORD: SecretStr = SecretStr("")
+     TIDB_DATABASE: str
+     TIDB_SSL: bool = True
+ 
+@@ -198,31 +197,38 @@ def _validate_sentry_sample_rate(self) -> Self:
+ 
+     EVALUATION_OPENAI_API_KEY: str | None = None
+ 
+-    @computed_field  # type: ignore[misc]
+-    @property
+-    def SQLALCHEMY_DATABASE_URI(self) -> MySQLDsn:
++    @model_validator(mode="after")
++    def _require_deployment_database_credentials(self) -> Self:
++        if self.ENVIRONMENT == Environment.LOCAL:
++            return self
++        # TiDB Cloud prefixes usernames with the cluster identifier.
++        username = self.TIDB_USER.strip()
++        if not username or username.rsplit(".", 1)[-1].lower() == "root":
++            raise ValueError(
++                "Set TIDB_USER to a dedicated application database account"
++            )
++        if not self.TIDB_PASSWORD.get_secret_value().strip():
++            raise ValueError("Set TIDB_PASSWORD for the application database account")
++        return self
 +
-+from app.core.config import settings
-+from app.models import SiteSetting
-+from app.security.crawl_http import checked_url, origin
-+
-+DEFAULT_HOST = "https://us.cloud.langfuse.com"
-+CLOUD_ORIGINS = {
-+    DEFAULT_HOST,
-+    "https://cloud.langfuse.com",
-+    "https://jp.cloud.langfuse.com",
-+    "https://hipaa.cloud.langfuse.com",
-+}
-+
-+
-+TRACING_SETTINGS = {"langfuse_host", "langfuse_public_key", "langfuse_secret_key"}
-+INVALID_HOST_NOTICE = "Tracing is disabled. Register this Langfuse origin in LANGFUSE_ALLOWED_ORIGINS or choose a supported Langfuse Cloud region."
-+
-+
-+class LangfuseConfigurationError(ValueError):
-+    pass
-+
-+
-+def validate_host(value):
-+    try:
-+        url = checked_url(value)
-+        registered = CLOUD_ORIGINS | {
-+            origin(checked_url(item)) for item in settings.LANGFUSE_ALLOWED_ORIGINS
-+        }
-+        if not url.query and not url.fragment and origin(url) in registered:
-+            return str(url).rstrip("/")
-+    except ValueError:
-+        pass
-+    raise LangfuseConfigurationError(
-+        "Use a registered Langfuse origin without credentials, a query or a fragment"
-+    )
-+
-+
-+@dataclass(frozen=True)
-+class RuntimeConfiguration:
-+    host: str = DEFAULT_HOST
-+    public_key: str = field(default="", repr=False)
-+    secret_key: str = field(default="", repr=False)
++    def _database_uri(self, scheme: str) -> MultiHostUrl:
+         return MultiHostUrl.build(
+-            scheme="mysql+pymysql",
+-            username=self.TIDB_USER,
+-            # TODO: remove quote after following issue is fixed:
+-            # https://github.com/pydantic/pydantic/issues/8061
+-            password=quote(self.TIDB_PASSWORD),
++            scheme=scheme,
++            username=quote(self.TIDB_USER, safe=""),
++            password=quote(self.TIDB_PASSWORD.get_secret_value(), safe=""),
+             host=self.TIDB_HOST,
+             port=self.TIDB_PORT,
+             path=self.TIDB_DATABASE,
+         )
+ 
+-    @computed_field  # type: ignore[misc]
++    # Connection URIs carry the usable password. Keep them out of settings dumps.
+     @property
+-    def SQLALCHEMY_ASYNC_DATABASE_URI(self) -> MySQLDsn:
+-        return MultiHostUrl.build(
+-            scheme="mysql+asyncmy",
+-            username=self.TIDB_USER,
+-            password=quote(self.TIDB_PASSWORD),
+-            host=self.TIDB_HOST,
+-            port=self.TIDB_PORT,
+-            path=self.TIDB_DATABASE,
+-        )
++    def SQLALCHEMY_DATABASE_URI(self) -> MultiHostUrl:
++        return self._database_uri("mysql+pymysql")
 +
 +    @property
-+    def enabled(self):
-+        return bool(self.public_key and self.secret_key)
++    def SQLALCHEMY_ASYNC_DATABASE_URI(self) -> MultiHostUrl:
++        return self._database_uri("mysql+asyncmy")
+ 
+     @model_validator(mode="after")
+     def _validate_secrets(self) -> Self:
+```
+
+**File**: `backend/tests/test_database_credentials.py` (added, +66/-0)
+```diff
+@@ -0,0 +1,66 @@
++from urllib.parse import quote
++
++import pytest
++from pydantic import ValidationError
++from sqlalchemy.engine import make_url
++
++from app.core.config import Settings
 +
 +
-+def read_runtime_configuration(session: Session):
-+    # Read one committed version of the three settings before creating a client.
-+    names = ("langfuse_host", "langfuse_public_key", "langfuse_secret_key")
-+    with Session(session.get_bind()) as reader:
-+        values = dict(
-+            reader.exec(
-+                select(SiteSetting.name, SiteSetting.value).where(
-+                    SiteSetting.name.in_(names)
-+                )
-+            ).all()
++@pytest.mark.parametrize("environment", ["staging", "production"])
++@pytest.mark.parametrize(
++    "username,password",
++    [
++        ("root", "fixture-password"),
++        ("12345.ROOT", "fixture-password"),
++        (" ", "fixture-password"),
++        ("app", ""),
++        ("app", "  "),
++    ],
++)
++def test_deployments_require_a_named_account_and_password(
++    environment, username, password
++):
++    with pytest.raises(ValidationError, match="application database account") as exc:
++        Settings(
++            _env_file=None,
++            ENVIRONMENT=environment,
++            TIDB_USER=username,
++            TIDB_PASSWORD=password,
 +        )
-+    public, secret = values.get(names[1]), values.get(names[2])
-+    if isinstance(public, str) and public and isinstance(secret, str) and secret:
-+        try:
-+            host = validate_host(values.get(names[0], DEFAULT_HOST))
-+        except LangfuseConfigurationError:
-+            return RuntimeConfiguration()
-+        return RuntimeConfiguration(host, public, secret)
-+    return RuntimeConfiguration()
++    assert "fixture-password" not in str(exc.value)
++
++
++def test_default_environment_requires_credentials_while_local_is_explicit(monkeypatch):
++    for key in ("ENVIRONMENT", "TIDB_USER", "TIDB_PASSWORD"):
++        monkeypatch.delenv(key, raising=False)
++    with pytest.raises(ValidationError, match="TIDB_USER"):
++        Settings(_env_file=None)
++    with pytest.raises(ValidationError, match="TIDB_PASSWORD"):
++        Settings(_env_file=None, TIDB_USER="application")
++    local = Settings(_env_file=None, ENVIRONMENT="local")
++    assert (local.TIDB_USER, local.TIDB_PASSWORD.get_secret_value()) == ("root", "")
++
++
++def test_both_drivers_receive_the_original_credentials_without_serializing_them():
++    name = "1234.autoflow"
++    password = "example@/#?%+: ü"
++    config = Settings(
++        _env_file=None,
++        ENVIRONMENT="production",
++        TIDB_HOST="127.0.0.1",
++        TIDB_DATABASE="app",
++        TIDB_USER=name,
++        TIDB_PASSWORD=password,
++    )
++    for value, driver in [
++        (config.SQLALCHEMY_DATABASE_URI, "mysql+pymysql"),
++        (config.SQLALCHEMY_ASYNC_DATABASE_URI, "mysql+asyncmy"),
++    ]:
++        url = make_url(str(value))
++        assert url.drivername == driver
++        assert (url.username, url.password, url.database) == (name, password, "app")
++    for display in (repr(config), str(config.model_dump()), config.model_dump_json()):
++        assert password not in display
++        assert quote(password, safe="") not in display
++        assert "mysql+" not in display
 ```
 
----
-
-### Incident Patch 3: `f8d40319` (2026-12-03)
-**Commit Message**: Require an administrator login session to manage API keys (#806)
-
-Use the existing database-backed login session to authorize creation,
-listing and revocation of a user's API keys. The account must be active,
-verified and an administrator. Set private, no-store on successful key
-creation and listing responses. Existing integrations continue to use
-their issued credentials on business endpoints.
-
-The regression test signs into real accounts through FastAPI Users,
-exercises all three key-management routes against a temporary database,
-checks owner isolation, and verifies normal authenticated use before and
-after revocation. The browser test now checks the issued key against the
-account endpoint and uses fixed step titles so the generated key stays
-out of the report.
-
-The local backend suite passed 331 tests. Five infrastructure-specific
-tests were skipped. Ruff and formatting checks passed.
-
-**File**: `backend/README.md` (modified, +4/-0)
+**File**: `docs/src/content/deploy-with-docker.mdx` (modified, +1/-1)
 ```diff
-@@ -35,6 +35,10 @@ make migrate
- uv run python main.py runserver
- ```
+@@ -70,7 +70,7 @@ Each API worker runs one password derivation at a time and allows one additional
+       ```python
+       `python3 -c "import secrets; print(secrets.token_urlsafe(32))"`
+       ```
+-    - `TIDB_HOST`, `TIDB_USER`, `TIDB_PASSWORD` and `TIDB_DATABASE`: you can get these values from the TiDB cluster you set up before.
++    - `TIDB_HOST`, `TIDB_USER`, `TIDB_PASSWORD` and `TIDB_DATABASE`: you can get these values from the TiDB cluster you set up before. Use a dedicated account with a password and privileges on the application database, including the schema changes needed by migrations and knowledge base creation. Before upgrading an existing deployment, configure this account for the API, worker, and migration command. Staging and production refuse to start with a root account or a blank password. Disposable local development environments can select `ENVIRONMENT=local`.
+       - Note: if you are using a self-managed TiDB cluster, you need to set `TIDB_SSL=false`.
+     - `EMBEDDING_MAX_TOKENS`: set them according to the embedding model you choose before, it can not be changed after the deployment.(We will remove it in the future, and move it to the admin panel)
  
-+### API key management
-+
-+Sign in with an active, verified administrator account to create, list or revoke your API keys at `/api/v1/api-keys`. These operations require the login session cookie. The creation response returns the new key once.
-+
- ### External chat streams
- 
- An external engine supplies answer text and an optional StackVM task UUID. Autoflow
-```
-
-**File**: `backend/app/api/routes/api_key.py` (modified, +19/-6)
-```diff
-@@ -1,12 +1,19 @@
--from fastapi import APIRouter, Depends
-+from typing import Annotated
-+
-+from fastapi import APIRouter, Depends, Response
- from pydantic import BaseModel
- from fastapi_pagination import Params, Page
- 
--from app.api.deps import AsyncSessionDep, CurrentSuperuserDep
-+from app.api.deps import AsyncSessionDep
- from app.auth.api_keys import api_key_manager
--from app.models import PublicApiKey
-+from app.auth.users import fastapi_users
-+from app.models import PublicApiKey, User
- 
- router = APIRouter()
-+AdminSessionDep = Annotated[
-+    User,
-+    Depends(fastapi_users.current_user(active=True, verified=True, superuser=True)),
-+]
- 
- 
- class CreateApiKeyRequest(BaseModel):
-@@ -19,25 +26,31 @@ class CreateApiKeyResponse(BaseModel):
- 
- @router.post("/api-keys")
- async def create_api_key(
--    session: AsyncSessionDep, user: CurrentSuperuserDep, request: CreateApiKeyRequest
-+    session: AsyncSessionDep,
-+    user: AdminSessionDep,
-+    request: CreateApiKeyRequest,
-+    response: Response,
- ) -> CreateApiKeyResponse:
-     _, raw_api_key = await api_key_manager.acreate_api_key(
-         session, user, request.description
-     )
-+    response.headers["Cache-Control"] = "private, no-store"
-     return CreateApiKeyResponse(api_key=raw_api_key)
- 
- 
- @router.get("/api-keys")
- async def list_api_keys(
-     session: AsyncSessionDep,
--    user: CurrentSuperuserDep,
-+    user: AdminSessionDep,
-+    response: Response,
-     params: Params = Depends(),
- ) -> Page[PublicApiKey]:
-+    response.headers["Cache-Control"] = "private, no-store"
-     return await api_key_manager.list_api_keys(session, user, params)
- 
- 
- @router.delete("/api-keys/{api_key_id}")
- async def delete_api_key(
--    session: AsyncSessionDep, user: CurrentSuperuserDep, api_key_id: int
-+    session: AsyncSessionDep, user: AdminSessionDep, api_key_id: int
- ):
-     return await api_key_manager.delete_api_key(session, user, api_key_id)
-```
-
-**File**: `backend/tests/test_api_key_management.py` (added, +107/-0)
-```diff
-@@ -0,0 +1,107 @@
-+import asyncio
-+
-+from fastapi import FastAPI
-+from fastapi_users.password import PasswordHelper
-+from httpx import ASGITransport, AsyncClient
-+from sqlalchemy.ext.asyncio import create_async_engine
-+from sqlmodel import SQLModel
-+from sqlmodel.ext.asyncio.session import AsyncSession
-+
-+from app.api.routes import api_key, user
-+from app.auth.users import auth_backend, fastapi_users
-+from app.core.db import get_db_async_session
-+from app.models import ApiKey, User, UserSession
-+
-+
-+def test_key_management_requires_an_administrator_session():
-+    async def run():
-+        db = create_async_engine("sqlite+aiosqlite://")
-+        try:
-+            async with db.begin() as conn:
-+                await conn.run_sync(
-+                    SQLModel.metadata.create_all,
-+                    tables=[User.__table__, UserSession.__table__, ApiKey.__table__],
-+                )
-+            password = "local-test-password"
-+            hashed = PasswordHelper().hash(password)
-+            async with AsyncSession(db) as session:
-+                for name, admin in [("owner", True), ("peer", True), ("member", False)]:
-+                    session.add(
-+                        User(
-+                            email=f"{name}@example.org",
-+                            hashed_password=hashed,
-+                            is_verified=True,
-+                            is_superuser=admin,
-+                        )
-+                    )
-+                await session.commit()
-+
-+            async def session_dep():
-+                async with AsyncSession(db, expire_on_commit=False) as session:
-+                    yield session
-+
-+            app = FastAPI()
-+            app.include_router(
-+                fastapi_users.get_auth_router(auth_backend), prefix="/auth"
-+            )
-+            app.include_router(api_key.router)
-+            app.include_router(user.router)
-+            app.dependency_overrides[get_db_async_session] = session_dep
-+            async with AsyncClient(
-+                transport=ASGITransport(app=app), base_url="https://test.local"
-+            ) as client:
-+
-+                async def login(name):
-+                    client.cookies.clear()
-+                    response = await client.post(
-+                        "/auth/login",
-+                        data={
-+                            "username": f"{name}@example.org",
-+                            "password": password,
-+                        },
-+                    )
-+                    assert response.is_success
-+
-+                await login("owner")
-+                issued = await client.post(
-+                    "/api-keys", json={"description": "test integration"}
-+                )
-+                assert issued.status_code == 200
-+                assert issued.headers["cache-control"] == "private, no-store"
-+                bearer = {"Authorization": "Bearer " + issued.json()["api_key"]}
-+                listing = await client.get("/api-keys")
-+                assert listing.headers["cache-control"] == "private, no-store"
-+                (key,) = listing.json()["items"]
-+                assert key["description"] == "test integration"
-+                assert "hashed_secret" not in key
-+                item = f"/api-keys/{key['id']}"
-+
-+                client.cookies.clear()
-+                assert (
-+                    await client.get("/users/me", headers=bearer)
-+                ).status_code == 200
-+                for method, path, body in [
-+                    ("GET", "/api-keys", None),
-+                    ("POST", "/api-keys", {"description": "another integration"}),
-+                    ("DELETE", item, None),
-+                ]:
-+                    response = await client.request(
-+                        method, path, json=body, headers=bearer
-+                    )
-+                    assert response.status_code == 401
-+                await login("member")
-+                assert (await client.get("/api-keys")).status_code == 403
-+                await login("peer")
-+                assert (await client.get("/api-keys")).json()["items"] == []
-+                assert (await client.delete(item)).is_success
-+                await login("owner")
-+                assert (await client.get("/api-keys")).json()["total"] == 1
-+                assert (await client.delete(item)).is_success
-+                client.cookies.clear()
-+                assert (
-+                    await client.get("/users/me", headers=bearer)
-+                ).status_code == 401
-+        finally:
-+            await db.dispose()
-+
-+    asyncio.run(run())
-```
-
-**File**: `e2e/tests/api-keys.spec.ts` (modified, +6/-13)
-```diff
-@@ -34,18 +34,11 @@ test('API Keys Operations', async ({ page, baseURL }) => {
-     return apiKey;
-   });
- 
--  await test.step(`Try fetch with API Key ${apiKey}`, async () => {
--    const response = await fetch(`${baseURL}/api/v1/api-keys`, {
--      headers: {
--        Authorization: `Bearer ${apiKey}`,
--      },
-+  await test.step('Use the issued key for an authenticated request', async () => {
-+    const response = await fetch(`${baseURL}/api/v1/users/me`, {
-+      headers: { Authorization: `Bearer ${apiKey}` },
-     });
--
--    if (!response.ok) {
--      console.error(`${response.status} ${response.statusText}`, await response.text());
--    }
--
--    expect(response.ok).toBe(true);
-+    expect(response.status).toBe(200);
-   });
- 
-   await test.step('Delete API Key', async () => {
-@@ -62,8 +55,8 @@ test('API Keys Operations', async ({ page, baseURL }) => {
-     await row.waitFor({ state: 'detached' });
-   });
- 
--  await test.step(`Try fetch with API Key (expect 401 Unauthorized)`, async () => {
--    const response = await fetch(`${baseURL}/api/v1/api-keys`, {
-+  await test.step('Verify that the revoked key no longer authenticates', async () => {
-+    const response = await fetch(`${baseURL}/api/v1/users/me`, {
-       headers: {
-         Authorization: `Bearer ${apiKey}`,
-       },
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #834** (2026-12-04): Run source-built API and Celery containers without root (@shizn)
-- **PR #833** (2026-12-04): Keep existing chats private when introducing visibility (@shizn)
-- **PR #832** (2026-12-04): Store digests for database login sessions (@shizn)
-- **PR #831** (2026-12-04): Update backend account, JWT, and form parsing dependencies (@shizn)
-- **PR #830** (2026-12-04): Require AnyIO 4.14.2 for backend TLS and streams (@shizn)
-- **PR #829** (2026-12-04): Bound requests to registered verification and reranking services (@shizn)
+- **PR #855** (2026-12-04): Preserve the original Langfuse destination during credential migration (@shizn)
+- **PR #854** (2026-12-04): Update the 0.4 authentication stack to compatible patched versions (@shizn)
+- **PR #853** (2026-12-04): Backport the graph metadata dependency update to 0.4 (@shizn)
+- **PR #852** (2026-12-04): Update the 0.4 app and embedded documentation to Next.js 15.5.29 (@shizn)
+- **PR #851** (2026-12-04): Backport write-only Langfuse settings to the 0.4 branch (@shizn)
+- **PR #850** (2026-12-04): Document how to select release images or build from the checked-out revision (@shizn)
 
 ---
 
@@ -1466,31 +1537,32 @@ tests were skipped. Ruff and formatting checks passed.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Require AnyIO 4.14.2 for backend TLS and streams
+## X. Apply browser security headers to deployed Autoflow services
 
 **RULE**:
-When implementing operations in `backend/pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/autoflow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `backend/app/api_server.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/autoflow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `be9b1637`: Require AnyIO 4.14.2 for backend TLS and streams. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `94cee4d3`: Apply browser security headers to deployed Autoflow services. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `backend/pyproject.toml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `backend/app/api_server.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    "anyio>=4.14.2,<5",
+from app.security.api_headers import ApiApplication
+app = ApiApplication(
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    "anyio>=4.4,<5",
+app = FastAPI(
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `be9b1637` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `94cee4d3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

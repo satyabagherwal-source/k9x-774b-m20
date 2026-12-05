@@ -335,8 +335,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/Nemotron-3-Diarization",
     "sourceVersion": "hf-nvidia-nemotron-3-diarization",
     "license": "Open-Source",
-    "contentHash": "32ec039c1959cc06cd30c0055226c2aa85fee64e9a5845d4edc08e226e8099db",
-    "lastHarvestedAt": "2026-12-01T13:23:26.139Z",
+    "contentHash": "5ee51e9bf19c620e99b37923f800d1f37398f706e824cc3f1b5ea62fce164ac9",
+    "lastHarvestedAt": "2026-12-05T07:55:54.888Z",
     "learningId": "learn-huggingface-nvidia-nemotron-3-diarization"
   },
   "hf-lightricks-ltx-2.5": {
@@ -2643,10 +2643,10 @@
     "repository": "pingcap/autoflow",
     "platform": "github",
     "sourceUrl": "https://github.com/pingcap/autoflow",
-    "sourceVersion": "1c5b0719",
+    "sourceVersion": "bea6675e",
     "license": "Apache-2.0",
-    "contentHash": "bcb4508ab980225a99e33ec90e05d60c802c8c379d405292b21d20bb5db0e50b",
-    "lastHarvestedAt": "2026-12-04T06:16:50.147Z",
+    "contentHash": "0b659a56d402ace2f6bb1a054a69baa5a18f476c6cb63bf981c46bc43fd516e5",
+    "lastHarvestedAt": "2026-12-05T07:56:09.077Z",
     "learningId": "learn-github-pingcap-autoflow"
   },
   "saadeghi-daisyui": {

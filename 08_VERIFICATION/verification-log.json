@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-G08S",
-    "timestamp": "2026-12-03T19:07:44.572Z",
-    "repository": "prometheus/prometheus",
-    "learningId": "learn-github-prometheus-prometheus",
-    "contentHash": "2670fa0980697dec0cce4004f97f79a6b4cc65ab05eb69b33630342d3bc2ce86",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-G50Y",
-    "timestamp": "2026-12-03T19:07:50.770Z",
-    "repository": "ydb-platform/ydb",
-    "learningId": "learn-github-ydb-platform-ydb",
-    "contentHash": "e1be61533c9d6ba0280bbe0ec7d5550b1d2ef3ba58f3f4a65fcc44dce9d20f6d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-G5FS",
     "timestamp": "2026-12-03T19:07:51.304Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7460,36 @@
     "repository": "pulumi/pulumi",
     "learningId": "learn-github-pulumi-pulumi",
     "contentHash": "c96b548dce544ffd51f575961c2483afa6239a276a20f495c807f2785c8e79f6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-BQF6",
+    "timestamp": "2026-12-05T07:55:54.882Z",
+    "repository": "nvidia/Nemotron-3-Diarization",
+    "learningId": "learn-huggingface-nvidia-nemotron-3-diarization",
+    "contentHash": "5ee51e9bf19c620e99b37923f800d1f37398f706e824cc3f1b5ea62fce164ac9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-C1DB",
+    "timestamp": "2026-12-05T07:56:09.071Z",
+    "repository": "pingcap/autoflow",
+    "learningId": "learn-github-pingcap-autoflow",
+    "contentHash": "0b659a56d402ace2f6bb1a054a69baa5a18f476c6cb63bf981c46bc43fd516e5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

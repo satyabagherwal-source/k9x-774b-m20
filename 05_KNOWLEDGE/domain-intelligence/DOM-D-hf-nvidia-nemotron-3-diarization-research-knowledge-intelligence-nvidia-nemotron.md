@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/nvidia/Nemotron-3-Diarization",
   "source_version": "hf-nvidia-nemotron-3-diarization",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T13:23:26.436Z",
+  "timestamp": "2026-12-05T07:55:55.296Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-nvidia-nemotron-3-diarization",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nvidia/Nemotron-3-Diarization](https://huggingface.co/nvidia/Nemotron-3-Diarization) (Revision: `hf-nvidia-`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T13:23:26.436Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T07:55:55.296Z`  
 > **Learning ID**: `learn-huggingface-nvidia-nemotron-3-diarization`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/nvidia/Nemotron-3-Diarization](https://huggingface.co/nvidia/Nemotron-3-Diarization))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T13:23:25.251Z  
+> **Harvest Timestamp**: 2026-12-05T07:55:53.831Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: voice-activity-detection
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 218923 downloads | 862 likes
+- **Stars / Engagement**: 224959 downloads | 817 likes
 
 ---
 

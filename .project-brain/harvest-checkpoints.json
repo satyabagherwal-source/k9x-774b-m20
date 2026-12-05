@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T07:44:55.536Z",
+  "last_updated": "2026-12-05T07:56:09.090Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -395,14 +395,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-nemotron-3-diarization",
-      "content_hash": "32ec039c1959cc06cd30c0055226c2aa85fee64e9a5845d4edc08e226e8099db",
-      "verified_at": "2026-12-01T13:23:26.147Z",
+      "content_hash": "5ee51e9bf19c620e99b37923f800d1f37398f706e824cc3f1b5ea62fce164ac9",
+      "verified_at": "2026-12-05T07:55:54.899Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T13:23:26.147Z"
+      "last_updated": "2026-12-05T07:55:54.899Z"
     },
     "Lightricks/LTX-2.5": {
       "repository": "Lightricks/LTX-2.5",
@@ -4101,14 +4101,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pingcap-autoflow",
-      "content_hash": "bcb4508ab980225a99e33ec90e05d60c802c8c379d405292b21d20bb5db0e50b",
-      "verified_at": "2026-12-04T06:16:50.155Z",
+      "content_hash": "0b659a56d402ace2f6bb1a054a69baa5a18f476c6cb63bf981c46bc43fd516e5",
+      "verified_at": "2026-12-05T07:56:09.089Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T06:16:50.155Z"
+      "last_updated": "2026-12-05T07:56:09.089Z"
     },
     "saadeghi/daisyui": {
       "repository": "saadeghi/daisyui",

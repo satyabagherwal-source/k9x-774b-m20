@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T09:27:37.556Z",
+  "timestamp": "2026-12-05T07:56:15.416Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pingcap-autoflow-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pingcap-autoflow-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T09:27:37.556Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T07:56:15.416Z`  
 > **Learning ID**: `LEARN-EVO-pingcap-autoflow-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pingcap-autoflow-learnings.md`  
 > **Source**: github ([https://github.com/pingcap/autoflow](https://github.com/pingcap/autoflow))  
-> **Source Version**: `c5c06e20`  
+> **Source Version**: `bea6675e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T09:27:30.327Z  
+> **Timestamp**: 2026-12-05T07:56:07.206Z  
 > **Learning ID**: `learn-github-pingcap-autoflow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-autoflow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/autoflow](https://github.com/pingcap/autoflow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T09:27:30.323Z  
+> **Harvest Timestamp**: 2026-12-05T07:56:07.198Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -95,9 +95,102 @@ def downgrade():
 
 ```
 
+### Core Architecture Module: `backend/app/alembic/versions/073d2a7689cb_upload_erasure_queue.py`
+```
+"""Track source retirement and unfinished physical upload erasure."""
+
+from alembic import op
+import sqlalchemy as sa
+
+revision = "073d2a7689cb"
+down_revision = "ef94a4e080f3"
+branch_labels = None
+depends_on = None
+
+
+def upgrade():
+    op.create_table(
+        "upload_erasures",
+        sa.Column("upload_id", sa.Integer(), primary_key=True, autoincrement=False),
+        sa.Column("owner_id", sa.Uuid(), nullable=False),
+        sa.Column("path", sa.String(255), nullable=True),
+    )
+
+
+def downgrade():
+    if (
+        op.get_bind()
+        .execute(
+            sa.text("SELECT 1 FROM upload_erasures WHERE path IS NOT NULL LIMIT 1")
+        )
+        .first()
+    ):
+        raise RuntimeError("Finish committed file unlinks before downgrading")
+    op.drop_table("upload_erasures")
+
+```
+
+### Core Architecture Module: `backend/app/alembic/versions/81c0674ecf1a_evaluation_worker_claim.py`
+```
+"""Track the delivery that owns an evaluation item."""
+
+import sqlalchemy as sa
+from alembic import op
+
+revision = "81c0674ecf1a"
+down_revision = "d9b8ae6762c1"
+branch_labels = None
+depends_on = None
+
+
+def has_worker_claim() -> bool:
+    # TiDB may commit the DDL before Alembic records the new revision.
+    for column in sa.inspect(op.get_bind()).get_columns("evaluation_task_items"):
+        if column["name"] == "worker_task_id":
+            column_type = column["type"]
+            if not (
+                isinstance(column_type, sa.VARCHAR)
+                and column_type.length == 255
+                and column["nullable"]
+            ):
+                raise RuntimeError(
+                    "Unexpected definition for evaluation_task_items.worker_task_id"
+                )
+            return True
+    return False
+
+
+def upgrade():
+    if not op.get_context().as_sql and has_worker_claim():
+        return
+    op.add_column(
+        "evaluation_task_items",
+        sa.Column("worker_task_id", sa.String(255), nullable=True),
+    )
+
+
+def downgrade():
+    if op.get_context().as_sql:
+        raise RuntimeError("Downgrade online to check for active evaluation claims")
+    if not has_worker_claim():
+        return
+    if (
+        op.get_bind()
+        .execute(
+            sa.text(
+                "SELECT 1 FROM evaluation_task_items WHERE worker_task_id IS NOT NULL LIMIT 1"
+            )
+        )
+        .first()
+    ):
+        raise RuntimeError("Drain claimed evaluation items before downgrading")
+    op.drop_column("evaluation_task_items", "worker_task_id")
+
+```
+
 ### Core Architecture Module: `backend/app/api/admin_routes/chat_engine.py`
 ```
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException, Response
 from fastapi_pagination import Params, Page
 
 from app.api.deps import SessionDep, CurrentSuperuserDep
@@ -105,8 +198,31 @@ from app.exceptions import DefaultChatEngineCannotBeDeleted
 from app.rag.chat.config import ChatEngineConfig
 from app.repositories import chat_engine_repo
 from app.models import ChatEngine, ChatEngineUpdate
+from app.models.chat_engine import ChatEngineOptionsPatch
+from app.security.verification_credentials import (
+    TOKEN,
+    SEALED_TOKEN,
+    VerificationCredentialError,
+    stored_options,
+)
 
-router = APIRouter()
+
+def private_response(response: Response):
+    response.headers["Cache-Control"] = "private, no-store"
+
+
+router = APIRouter(dependencies=[Depends(private_response)])
+
+
+def admin_engine(engine: ChatEngine) -> ChatEngine:
+    try:
+        options = stored_options(engine.engine_options)
+    except VerificationCredentialError as error:
+        raise HTTPException(409, str(error)) from None
+    legacy = options.pop(TOKEN, None)
+    encrypted = options.pop(SEALED_TOKEN, None)
+    options["post_verification_token_configured"] = bool(legacy or encrypted)
+    return engine.model_copy(update={"engine_options": options})
 
 
 @router.get("/admin/chat-engines")
@@ -115,7 +231,10 @@ def list_chat_engines(
     user: CurrentSuperuserDep,
     params: Params = Depends(),
 ) -> Page[ChatEngine]:
-    return chat_engine_repo.paginate(db_session, params)
+    page = chat_engine_repo.paginate(db_session, params)
+    return page.model_copy(
+        update={"items": [admin_engine(item) for item in page.items]}
+    )
 
 
 @router.post("/admin/chat-engines")
@@ -124,7 +243,9 @@ def create_chat_engine(
     user: CurrentSuperuserDep,
     chat_engine: ChatEngine,
 ) -> ChatEngine:
-    return chat_engine_repo.create(db_session, chat_engine)
+    return admin_engine(
+        chat_engine_repo.create(db_session, chat_engine, actor_id=user.id)
+    )
 
 
 @router.get("/admin/chat-engines/{chat_engine_id}")
@@ -133,7 +254,7 @@ def get_chat_engine(
     user: CurrentSuperuserDep,
     chat_engine_id: int,
 ) -> ChatEngine:
-    return chat_engine_repo.must_get(db_session, chat_engine_id)
+    return admin_engine(chat_engine_repo.must_get(db_session, chat_engine_id))
 
 
 @router.put("/admin/chat-engines/{chat_engine_id}")
@@ -144,7 +265,29 @@ def update_chat_engine(
     update: ChatEngineUpdate,
 ) -> ChatEngine:
     chat_engine = chat_engine_repo.must_get(db_session, chat_engine_id)
-    return chat_engine_repo.update(db_session, chat_engine, update)
+    return admin_engine(
+        chat_engine_repo.update(db_session, chat_engine, update, actor_id=user.id)
+    )
+
+
+@router.patch("/admin/chat-engines/{chat_engine_id}/options")
+def patch_chat_engine_options(
+    db_session: SessionDep,
+    user: CurrentSuperuserDep,
+    chat_engine_id: int,
+    patch: ChatEngineOptionsPatch,
+) -> ChatEngine:
+    engine = chat_engine_repo.must_get(db_session, chat_engine_id)
+    update = ChatEngineUpdate(engine_options=patch.options)
+    return admin_engine(
+        chat_engine_repo.update(
+            db_session,
+            engine,
+            update,
+            actor_id=user.id,
+            options_patch=patch,
+        )
+    )
 
 
 @router.delete("/admin/chat-engines/{chat_engine_id}")
@@ -156,10 +299,15 @@ def delete_chat_engine(
     chat_engine = chat_engine_repo.must_get(db_session, chat_engine_id)
     if chat_engine.is_default:
         raise DefaultChatEngineCannotBeDeleted(chat_engine_id)
-    return chat_engine_repo.delete(db_session, chat_engine)
+    return admin_engine(
+        chat_engine_repo.delete(db_session, chat_engine, actor_id=user.id)
+    )
 
 
-@router.get("/admin/chat-engines-default-config")
+@router.get(
+    "/admin/chat-engines-default-config",
+    response_model_exclude={"post_verification_token"},
+)
 def get_default_config(
     db_session: SessionDep, user: CurrentSuperuserDep
 ) -> ChatEngineConfig:
@@ -176,7 +324,7 @@ from app.api.deps import SessionDep
 from fastapi_pagination import Params, Page
 
 from app.models.chat_engine import ChatEngine
-from app.rag.chat.config import ChatEngineConfig
+from app.rag.chat.public_options import public_engine_options
 from app.repositories.chat_engine import chat_engine_repo
 
 logger = logging.getLogger(__name__)
@@ -196,8 +344,9 @@ def list_chat_engines(
 
 
 def public_engine(engine: ChatEngine) -> ChatEngine:
-    config = ChatEngineConfig.model_validate(engine.engine_options)
-    return engine.model_copy(update={"engine_options": config.screenshot()})
+    return engine.model_copy(
+        update={"engine_options": public_engine_options(engine.engine_options)}
+    )
 
 
 @router.get("/chat-engines/{chat_engine_id}")
@@ -247,16 +396,17 @@ async def run_bounded_hash(executor, slots, busy_detail, operation, *args):
 
 ### Core Architecture Module: `backend/app/core/config.py`
 ```
+import base64
 import enum
 import json
 import warnings
 from urllib.parse import quote, urlsplit
+from uuid import UUID
 
 from pydantic import (
     AnyUrl,
     Field,
     HttpUrl,
-    MySQLDsn,
     SecretStr,
     ValidationInfo,
     field_validator,
@@ -267,6 +417,9 @@ from pydantic_core import MultiHostUrl
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from typing_extensions import Self
 
+from app.security.generation_limits import GenerationLimits
+from app.utils.aes import validate_separate_keys
+
 
 class Environment(str, enum.Enum):
     LOCAL = "local"
@@ -274,17 +427,29 @@ class Environment(str, enum.Enum):
     PRODUCTION = "production"
 
 
+class AdminRole(str, enum.Enum):
+    USAGE_ANALYST = "usage_analyst"
+    KNOWLEDGE_BASE_OPERATOR = "knowledge_base_operator"
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=".env", env_ignore_empty=True, extra="ignore"
+        env_file=".env",
+        env_ignore_empty=True,
+        extra="ignore",
+        hide_input_in_errors=True,
     )
     API_V1_STR: str = "/api/v1"
     SECRET_KEY: str
+    DATA_ENCRYPTION_KEY: SecretStr
     SIDECAR_AUTH_TOKEN: SecretStr | None = None
     LOCAL_MODEL_SERVICE_ORIGIN: str = "http://local-embedding-reranker:5001"
     DOMAIN: str = "localhost"
     ENVIRONMENT: Environment = Environment.PRODUCTION
     ENABLE_API_DOCS: bool = False
+    ADMIN_ROLE_GRANTS: dict[UUID, frozenset[AdminRole]] = Field(default_factory=dict)
+    UPLOAD_MAX_REQUEST_BYTES: int = Field(default=50 * 1024 * 1024, gt=0)
+    UPLOAD_MAX_FILES: int = Field(default=16, gt=0)
     LOG_LEVEL: str = "INFO"
     SQLALCHEMY_LOG_LEVEL: str = "WARNING"
 
@@ -307,7 +472,17 @@ class Settings(BaseSettings):
 
     LANGFUSE_ALLOWED_ORIGINS: list[str] = Field(default_factory=list, max_length=100)
 
-    @field_validator("CRAWLER_ALLOWED_PRIVATE_ORIGINS", "LANGFUSE_ALLOWED_ORIGINS")
+    VERIFICATION_ALLOWED_ORIGINS: list[str] = Field(
+        default_factory=list, max_length=100
+    )
+    RERANKER_ALLOWED_ORIGINS: list[str] = Field(default_factory=list, max_length=100)
+
+    @field_validator(
+        "CRAWLER_ALLOWED_PRIVATE_ORIGINS",
+        "LANGFUSE_ALLOWED_ORIGINS",
+        "VERIFICATION_ALLOWED_ORIGINS",
+        "RERANKER_ALLOWED_ORIGINS",
+    )
     @classmethod
     def validate_exact_origins(cls, values):
         for value in values:
@@ -374,7 +549,8 @@ class Settings(BaseSettings):
     PROJECT_NAME: str = "TiDB.AI"
     SENTRY_DSN: HttpUrl | None = None
     SENTRY_TRACES_SAMPLE_RATE: float = 1.0
-    SENTRY_PROFILES_SAMPLE_RATE: float = 1.0
+    # Retained for configuration compatibility. Profiles use a separate envelope.
+    SENTRY_PROFILES_SAMPLE_RATE: float = 0.0
 
     @model_validator(mode="after")
     def _validate_sentry_sample_rate(self) -> Self:
@@ -391,18 +567,22 @@ class Settings(BaseSettings):
     TIDB_HOST: str = "127.0.0.1"
     TIDB_PORT: int = 4000
     TIDB_USER: str = "root"
-    TIDB_PASSWORD: str = ""
+    TIDB_PASSWORD: SecretStr = SecretStr("")
     TIDB_DATABASE: str
     TIDB_SSL: bool = True
 
     ENABLE_QUESTION_CACHE: bool = False
 
     LOGIN_REDIS_URL: SecretStr | None = None
+    GENERATION_REDIS_URL: SecretStr | None = None
+    GENERATION_LIMITS: GenerationLimits = Field(default_factory=GenerationLimits)
+    GENERATION_QUOTA_NAMESPACE: str = Field(
+        default="autoflow", pattern=r"^[a-zA-Z0-9_-]{1,32}$"
+    )
     CELERY_BROKER_URL: str = "redis://redis:6379/0"
     CELERY_RESULT_BACKEND: str = "redis://redis:6379/0"
 
-    # TODO: move below config to `option` table, it should be configurable by staff in console
-    TIDB_AI_CHAT_ENDPOINT: str = "https://tidb.ai/api/v1/chats"
+    TIDB_AI_CHAT_ENDPOINT: str | None = None
     TIDB_AI_API_KEY: SecretStr | None = None
 
     COMPLIED_INTENT_ANALYSIS_PROGRAM_PATH: str | None = None
@@ -415,31 +595,38 @@ class Settings(BaseSettings):
 
     EVALUATION_OPENAI_API_KEY: str | None = None
 
-    @computed_field  # type: ignore[misc]
-    @property
-    def SQLALCHEMY_DATABASE_URI(self) -> MySQLDsn:
+    @model_validator(mode="after")
+    def _require_deployment_database_credentials(self) -> Self:
+        if self.ENVIRONMENT == Environment.LOCAL:
+            return self
+        # TiDB Cloud prefixes usernames with the cluster identifier.
+        username = self.TIDB_USER.strip()
+        if not username or username.rsplit(".", 1)[-1].lower() == "root":
+            raise ValueError(
+                "Set TIDB_USER to a dedicated application database account"
+            )
+        if not self.TIDB_PASSWORD.get_secret_value().strip():
+            raise ValueError("Set TIDB_PASSWORD for the application database account")
+        return self
+
+    def _database_uri(self, scheme: str) -> MultiHostUrl:
         return MultiHostUrl.build(
-            scheme="mysql+pymysql",
-            username=self.TIDB_USER,
-            # TODO: remove quote after following issue is fixed:
-            # https://github.com/pydantic/pydantic/issues/8061
-            password=quote(self.TIDB_PASSWORD),
+            scheme=scheme,
+            username=quote(self.TIDB_USER, safe=""),
+            password=quote(self.TIDB_PASSWORD.get_secret_value(), safe=""),
             host=self.TIDB_HOST,
             port=self.TIDB_PORT,
             path=self.TIDB_DATABASE,
         )
 
-    @computed_field  # type: ignore[misc]
+    # Connection URIs carry the usable password. Keep them out of settings dumps.
     @property
-    def SQLALCHEMY_ASYNC_DATABASE_URI(self) -> MySQLDsn:
-        return MultiHostUrl.build(
-            scheme="mysql+asyncmy",
-            username=self.TIDB_USER,
-            password=quote(self.TIDB_PASSWORD),
-            host=self.TIDB_HOST,
-            port=self.TIDB_PORT,
-            path=self.TIDB_DATABASE,
-        )
+    def SQLALCHEMY_DATABASE_URI(self) -> MultiHostUrl:
+        return self._database_uri("mysql+pymysql")
+
+    @property
+    def SQLALCHEMY_ASYNC_DATABASE_URI(self) -> MultiHostUrl:
+        return self._database_uri("mysql+asyncmy")
 
     @model_validator(mode="after")
     def _validate_secrets(self) -> Self:
@@ -456,6 +643,19 @@ class Settings(BaseSettings):
                 f"please use a longer secret, at least {min_length} characters."
             )
             raise ValueError(message)
+        try:
+            encryption_key = base64.b64decode(
+                self.DATA_ENCRYPTION_KEY.get_secret_value(), validate=True
+            )
+        except (ValueError, TypeError):
+            raise ValueError(
+                "DATA_ENCRYPTION_KEY must be a base64-encoded 32-byte key"
+            ) from None
+        if len(encryption_key) != 32:
+            raise ValueError(
+                "DATA_ENCRYPTION_KEY must contain 32 securely generated bytes"
+            )
+        validate_separate_keys(encryption_key, secret.encode())
         return self
 
 
@@ -568,168 +768,6 @@ def require_sync_tls(engine: Engine) -> None:
 
 ```
 
-### Core Architecture Module: `backend/app/models/chat_engine.py`
-```
-from typing import Optional, Dict
-from pydantic import BaseModel
-from datetime import datetime
-
-from sqlmodel import (
-    Field,
-    Column,
-    JSON,
-    DateTime,
-    Relationship as SQLRelationship,
-)
-
-from .base import UpdatableBaseModel
-
-
-class LinkedKnowledgeBase(BaseModel):
-    id: int
-
-
-class KnowledgeBaseOption(BaseModel):
-    linked_knowledge_base: Optional[LinkedKnowledgeBase] = None
-    linked_knowledge_bases: Optional[list[LinkedKnowledgeBase]] = Field(
-        default_factory=list
-    )
-
-    def ids(self) -> list[int]:
-        if self.linked_knowledge_bases:
-            return [kb.id for kb in self.linked_knowledge_bases]
-        return [self.linked_knowledge_base.id] if self.linked_knowledge_base else []
-
-
-class ChatEngine(UpdatableBaseModel, table=True):
-    id: Optional[int] = Field(default=None, primary_key=True)
-    name: str = Field(max_length=256)
-    engine_options: Dict = Field(default={}, sa_column=Column(JSON))
-    llm_id: Optional[int] = Field(foreign_key="llms.id", nullable=True)
-    llm: "LLM" = SQLRelationship(  # noqa:F821
-        sa_relationship_kwargs={
-            "foreign_keys": "ChatEngine.llm_id",
-        },
-    )
-    fast_llm_id: Optional[int] = Field(foreign_key="llms.id", nullable=True)
-    fast_llm: "LLM" = SQLRelationship(  # noqa:F821
-        sa_relationship_kwargs={
-            "foreign_keys": "ChatEngine.fast_llm_id",
-        },
-    )
-    reranker_id: Optional[int] = Field(foreign_key="reranker_models.id", nullable=True)
-    reranker: "RerankerModel" = SQLRelationship(  # noqa:F821
-        sa_relationship_kwargs={
-            "foreign_keys": "ChatEngine.reranker_id",
-        },
-    )
-    is_default: bool = Field(default=False)
-    is_public: bool = Field(default=False)
-    deleted_at: Optional[datetime] = Field(default=None, sa_column=Column(DateTime))
-
-    __tablename__ = "chat_engines"
-
-
-class ChatEngineUpdate(BaseModel):
-    name: Optional[str] = None
-    llm_id: Optional[int] = None
-    fast_llm_id: Optional[int] = None
-    reranker_id: Optional[int] = None
-    engine_options: Optional[dict] = None
-    is_default: Optional[bool] = None
-    is_public: Optional[bool] = None
-
-```
-
-### Core Architecture Module: `backend/app/rag/utils.py`
-```
-import re
-from typing import Tuple, Dict
-
-
-def _parse_response_format(response_format_str: str) -> Dict[str, str]:
-    """
-    Parses the requirements string into a dictionary.
-
-    Args:
-        req_str (str): The requirements string.
-
-    Returns:
-        Dict[str, str]: A dictionary of parsed requirements.
-    """
-    requirements = {}
-    parts = re.split(r",\s*(?=\w[\w\s]*:\s*[^,()]+)", response_format_str)
-    for part in parts:
-        if ":" in part:
-            key, value = part.split(":", 1)
-            requirements[key.strip()] = value.strip()
-        else:
-            requirements[part.strip()] = None
-    return requirements
-
-
-def parse_goal_response_format(goal: str) -> Tuple[str, Dict[str, str]]:
-    """
-    Extracts the main goal and its requirements from the input string.
-
-    Args:
-        goal (str): The input question string with optional requirements.
-
-    Returns:
-        Tuple[str, Dict[str, str]]: A tuple containing the main goal and a dictionary of requirements.
-    """
-    # Initialize
-    clean_goal = goal.strip()
-    response_format = None
-
-    # Remove starting quote if present
-    if clean_goal.startswith('"'):
-        clean_goal = clean_goal[1:].strip()
-
-    # Remove ending quote if present
-    if clean_goal.endswith('"'):
-        clean_goal = clean_goal[:-1].strip()
-
-    # Function to find the last balanced parentheses by reverse traversal
-    def extract_last_parentheses(s: str) -> Tuple[str, str]:
-        """
-        Extracts the last balanced parentheses content from the string by traversing from the end.
-
-        Args:
-            s (str): The input string.
-
-        Returns:
-            Tuple[str, str]: A tuple containing the string without the last parentheses
-                             and the content within the last parentheses.
-        """
-        stack = []
-        last_close = s.rfind(")")
-        if last_close == -1:
-            return s, ""  # No closing parenthesis found
-
-        for i in range(last_close, -1, -1):
-            if s[i] == ")":
-                stack.append(i)
-            elif s[i] == "(":
-                if stack:
-                    stack.pop()
-                    if not stack:
-                        # Found the matching opening parenthesis
-                        return s[:i].strip(), s[i + 1 : last_close].strip()
-        return s, ""  # No matching opening parenthesis found
-
-    # Extract the last parentheses content
-    clean_goal, req_str = extract_last_parentheses(clean_goal)
-
-    if req_str:
-        response_format = _parse_response_format(req_str)
-    else:
-        response_format = {}
-
-    return clean_goal, response_format
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -759,658 +797,741 @@ def parse_goal_response_format(goal: str) -> Tuple[str, Dict[str, str]]:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d816d2ad` (2026-12-02)
-**Commit Message**: Require patched dnspython and align the backend Python minimum (#771)
+### Incident Patch 1: `94cee4d3` (2026-12-04)
+**Commit Message**: Apply browser security headers to deployed Autoflow services (#843)
 
-The backend Docker image and regression workflow use Python 3.11. The
-backend also imports datetime.UTC, which was added in 3.11. Its package
-metadata still allowed 3.10, so uv kept dnspython 2.8.0 for that
-interpreter.
+The production frontend issues a fresh script nonce on each document and
+passes it to Next, the theme initializer, configured analytics, and the
+widget loader. Its policy permits the existing inline styles and HTTPS
+verifier connections. Zod selects its CSP-compatible parser before
+hydration. Framing is denied and HSTS applies to the host for one year.
 
-Set the backend minimum to Python 3.11 and require dnspython 2.9.2 or
-later in the 2.x series. Upstream requires Python 3.11 for this release.
-The updated backend lock removes the 3.10 resolution and its wheels. The
-standalone core SDK keeps its existing Python support.
+Both deployed API entry points set browser response headers, including
+on streamed data and error responses. Optional documentation keeps its
+asset loading behavior when explicitly enabled.
 
-Verified the lock with uv 0.13.6. Compared the exported dependency
-selections under six Python versions (3.11 through 3.14) on Linux,
-macOS, and Windows. All 18 selected the same package versions as before.
-All retained artifacts match the previous lock hashes.
+I tested a production frontend and compiled widget against a local API,
+TiDB and Redis. Chromium signed in, hydrated the home page, loaded the
+configured analytics initializer with a local transport double, and
+opened the widget on a second registered origin. Login and 404 documents
+had fresh nonces. The login and home document checks recorded no CSP
+violations. The Playwright regression also passed independently of model
+bootstrap.
 
-On Python 3.11.15 and 3.12.3, checked DNS message serialization and
-parsing, the backend resolver import, email address normalization, and
-two existing web source tests using mocked document retrieval.
+The production build, 81 frontend tests and 584 local backend tests
+passed. Three Docker-only broker tests run in CI.
 
-**File**: `backend/README.md` (modified, +2/-0)
+**File**: `backend/app/api_server.py` (modified, +2/-1)
 ```diff
-@@ -5,6 +5,8 @@
+@@ -9,6 +9,7 @@
+ from app.site_settings import SiteSetting
+ from app.auth.browser_session import identify_browser
+ from app.security.cors import add_credentialed_cors
++from app.security.api_headers import ApiApplication
+ from app.security.telemetry import configure_sentry
+ from app.security.generation_body import GenerationBodyLimitMiddleware
  
- ### Install dependencies
+@@ -27,7 +28,7 @@ async def lifespan(app: FastAPI):
+     yield
  
-+The backend requires Python 3.11 or later.
-+
- 1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/)
- 2. Use `uv` to install dependencies
  
+-app = FastAPI(
++app = ApiApplication(
+     title=settings.PROJECT_NAME,
+     openapi_url=settings.openapi_url,
+     generate_unique_id_function=custom_generate_unique_id,
 ```
 
-**File**: `backend/pyproject.toml` (modified, +2/-2)
+**File**: `backend/app/security/api_headers.py` (added, +34/-0)
 ```diff
-@@ -7,7 +7,7 @@ authors = [
-     { name = "mini256", email = "minianter@gmail.com" }
- ]
- readme = "README.md"
--requires-python = ">= 3.10"
-+requires-python = ">=3.11"
- dependencies = [
-     "fastapi>=0.115.6",
-     "fastapi-cli>=0.0.5",
-@@ -42,7 +42,7 @@ dependencies = [
-     "jinja2>=3.1.4",
-     "pyyaml>=6.0.1",
-     "playwright>=1.64.1,<2",
--    "dnspython>=2.8,<3",
-+    "dnspython>=2.9.2,<3",
-     "psutil>=7.2.2,<8",
-     "httpcore>=1.0.9,<2",
-     "markdownify>=0.13.1",
-```
-
----
-
-### Incident Patch 2: `a1f77a8a` (2026-12-02)
-**Commit Message**: Fix reranker default selection and preserve legacy embedding bindings (#772)
-
-The reranker editor now uses the reranker default endpoint and disables
-the switch on the current default. The embedding model API checks legacy
-knowledge bases before replacing their implicit binding. Both
-set-default and create-as-default return HTTP 409 if the requested
-change would displace a model that a legacy knowledge base still uses.
-The check also covers soft-deleted knowledge bases pending purge.
-
-Re-selecting the current model, creating an ordinary model, and
-initializing the first default still work. An explicit knowledge base
-binding stays attached to its original model after a default switch.
-
-Verification included 47 frontend tests, TypeScript checking, Ruff, and
-19 backend tests covering model lifecycle, knowledge base links, and
-related models. On an isolated TiDB 8.5.1 instance, two simultaneous
-switches both returned 409 while a legacy binding existed. After
-assigning the original model explicitly, both switches completed and
-exactly one default remained.
-
-**File**: `backend/app/exceptions.py` (modified, +9/-0)
-```diff
-@@ -75,6 +75,15 @@ def __init__(self, model_id: int):
-         )
- 
- 
-+class DefaultEmbeddingModelInUse(EmbeddingModelException):
-+    def __init__(self):
-+        super().__init__(
-+            status_code=409,
-+            detail="Assign an explicit embedding model to legacy knowledge bases "
-+            "before changing the default embedding model.",
-+        )
+@@ -0,0 +1,34 @@
++from fastapi import FastAPI
++from starlette._utils import get_route_path
++from starlette.datastructures import MutableHeaders
++from starlette.types import Message, Receive, Scope, Send
++
++from app.core.config import Environment, settings
 +
 +
- class DefaultEmbeddingModelNotFound(EmbeddingModelException):
-     status_code = 404
- 
-```
-
-**File**: `backend/app/repositories/embedding_model.py` (modified, +43/-14)
-```diff
-@@ -11,6 +11,7 @@
-     EmbeddingModelCreate,
- )
- from app.exceptions import (
-+    DefaultEmbeddingModelInUse,
-     DefaultEmbeddingModelNotFound,
-     EmbeddingModelInUse,
-     EmbeddingModelNotFound,
-@@ -42,18 +43,22 @@ def must_get(self, session: Session, model_id: int) -> Type[EmbeddingModel]:
-             raise EmbeddingModelNotFound(model_id)
-         return db_embed_model
- 
--    def exists_any_model(self, session: Session) -> bool:
--        stmt = select(EmbeddingModel).with_for_update().limit(1)
--        return session.exec(stmt).one_or_none() is not None
-+    def _lock_model_defaults(self, session: Session) -> dict[int, bool]:
-+        # Both default writers acquire the catalog rows in primary key order.
-+        stmt = (
-+            select(EmbeddingModel.id, EmbeddingModel.is_default)
-+            .order_by(EmbeddingModel.id)
-+            .with_for_update()
-+        )
-+        return dict(session.exec(stmt).all())
- 
-     def create(self, session: Session, create: EmbeddingModelCreate):
-         # If there is currently no model, the first model will be
-         # set as the default model.
--        if not self.exists_any_model(session):
--            create.is_default = True
--
--        if create.is_default:
--            self._unset_default(session)
-+        defaults = self._lock_model_defaults(session)
-+        is_default = not defaults or bool(create.is_default)
-+        if is_default:
-+            self._unset_other_defaults(session, defaults)
- 
-         embed_model = EmbeddingModel(
-             name=create.name,
-@@ -62,7 +67,7 @@ def create(self, session: Session, create: EmbeddingModelCreate):
-             vector_dimension=create.vector_dimension,
-             config=create.config,
-             credentials=create.credentials,
--            is_default=create.is_default,
-+            is_default=is_default,
-         )
-         session.add(embed_model)
-         session.commit()
-@@ -139,17 +144,41 @@ def must_get_default(self, session: Session) -> Type[EmbeddingModel]:
-             raise DefaultEmbeddingModelNotFound()
-         return embed_model
- 
--    def _unset_default(self, session: Session):
-+    def _unset_other_defaults(
-+        self, session: Session, defaults: dict[int, bool], keep_id: int | None = None
-+    ):
-+        displaced = [
-+            model_id
-+            for model_id, is_default in defaults.items()
-+            if is_default and model_id != keep_id
-+        ]
-+        if not displaced:
++class ApiApplication(FastAPI):
++    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
++        if scope["type"] != "http" or settings.ENVIRONMENT == Environment.LOCAL:
++            await super().__call__(scope, receive, send)
 +            return
-+        legacy_kb = (
-+            select(KnowledgeBase.id)
-+            .where(KnowledgeBase.embedding_model_id.is_(None))
-+            .limit(1)
-+            .with_for_update()
++
++        policy = "frame-ancestors 'none'; object-src 'none'; base-uri 'none'"
++        docs_page = self.openapi_url and get_route_path(scope) in (
++            self.docs_url,
++            self.redoc_url,
++            self.swagger_ui_oauth2_redirect_url,
 +        )
-+        if session.exec(legacy_kb).first() is not None:
-+            session.rollback()
-+            raise DefaultEmbeddingModelInUse()
-         session.exec(
-             update(EmbeddingModel)
-             .values(is_default=False)
--            .where(EmbeddingModel.is_default == True)
-+            .where(EmbeddingModel.id.in_(displaced))
-         )
- 
-     def set_default(self, session: Session, model: EmbeddingModel):
--        self._unset_default(session)
--        model.is_default = True
--        flag_modified(model, "is_default")
-+        model_id = model.id
-+        defaults = self._lock_model_defaults(session)
-+        if model_id not in defaults:
-+            session.rollback()
-+            raise EmbeddingModelNotFound(model_id)
-+        self._unset_other_defaults(session, defaults, keep_id=model_id)
-+        if not defaults[model_id]:
-+            model.is_default = True
-+            flag_modified(model, "is_default")
-         session.commit()
-         session.refresh(model)
-         return model
++        if not docs_page:
++            policy = "default-src 'none'; form-action 'none'; " + policy
++
++        # Apply to streaming responses and to errors rendered by FastAPI itself.
++        async def send_with_headers(message: Message) -> None:
++            if message["type"] == "http.response.start":
++                headers = MutableHeaders(scope=message)
++                headers.setdefault("Content-Security-Policy", policy)
++                headers.setdefault("X-Frame-Options", "DENY")
++                headers.setdefault("Strict-Transport-Security", "max-age=31536000")
++                headers.setdefault("X-Content-Type-Options", "nosniff")
++            await send(message)
++
++        await super().__call__(scope, receive, send_with_headers)
 ```
 
-**File**: `backend/tests/test_embedding_model_lifecycle.py` (renamed, +65/-1)
+**File**: `backend/main.py` (modified, +2/-1)
 ```diff
-@@ -2,7 +2,12 @@
- from fastapi import HTTPException
- from sqlmodel import Session, create_engine, select, text
+@@ -9,6 +9,7 @@
+ from dotenv import load_dotenv
  
--from app.api.admin_routes.embedding_model.routes import delete_embedding_model
-+from app.api.admin_routes.embedding_model.models import EmbeddingModelCreate
-+from app.api.admin_routes.embedding_model.routes import (
-+    create_embedding_model,
-+    delete_embedding_model,
-+    set_default_embedding_model,
-+)
- from app.models import EmbeddingModel
- from app.rag.embeddings.provider import EmbeddingProvider
+ from app.security.cors import add_credentialed_cors
++from app.security.api_headers import ApiApplication
+ from app.security.telemetry import configure_sentry
+ from app.security.generation_body import GenerationBodyLimitMiddleware
+ from app.api.main import api_router
+@@ -40,7 +41,7 @@ async def lifespan(app: FastAPI):
+     yield
  
-@@ -75,3 +80,62 @@ def test_unused_default_can_be_removed_and_repeated_delete_returns_not_found(db)
-     with pytest.raises(HTTPException) as error:
-         delete_embedding_model(db, None, 1)
-     assert error.value.status_code == 404
-+
-+
-+def model_settings(is_default=False):
-+    return EmbeddingModelCreate(
-+        name="new",
-+        provider=EmbeddingProvider.OPENAI,
-+        model="fixture",
-+        vector_dimension=32,
-+        config={},
-+        credentials=None,
-+        is_default=is_default,
-+    )
-+
-+
-+def default_ids(db):
-+    return db.exec(select(EmbeddingModel.id).where(EmbeddingModel.is_default)).all()
-+
-+
-+@pytest.mark.parametrize("deleted_at", [None, "2026-01-01"])
-+def test_legacy_reference_prevents_replacing_default_via_either_route(db, deleted_at):
-+    db.execute(
-+        text("INSERT INTO knowledge_bases VALUES (10, NULL, :deleted)"),
-+        {"deleted": deleted_at},
-+    )
-+    db.commit()
-+    assert set_default_embedding_model(db, None, 1).id == 1
-+    with pytest.raises(HTTPException) as change:
-+        set_default_embedding_model(db, None, 2)
-+    with pytest.raises(HTTPException) as create:
-+        create_embedding_model(db, None, model_settings(is_default=True))
-+    assert change.value.status_code == create.value.status_code == 409
-+    assert default_ids(db) == [1]
-+    assert db.exec(select(EmbeddingModel.id).order_by(EmbeddingModel.id)).all() == [
-+        1,
-+        2,
-+        3,
-+    ]
-+    assert not create_embedding_model(db, None, model_settings()).is_default
-+
-+
-+def test_explicit_reference_allows_setting_and_creating_a_new_default(db):
-+    db.execute(text("INSERT INTO knowledge_bases VALUES (10, 1, NULL)"))
-+    db.commit()
-+    assert set_default_embedding_model(db, None, 2).is_default
-+    assert default_ids(db) == [2]
-+    created = create_embedding_model(db, None, model_settings(is_default=True))
-+    assert default_ids(db) == [created.id]
-+    assert (
-+        db.execute(text("SELECT embedding_model_id FROM knowledge_bases")).scalar_one()
-+        == 1
-+    )
-+
-+
-+def test_first_model_can_restore_a_missing_default_for_a_legacy_knowledge_base(db):
-+    db.execute(text("DELETE FROM embedding_models"))
-+    db.execute(text("INSERT INTO knowledge_bases VALUES (10, NULL, NULL)"))
-+    db.commit()
-+    first = create_embedding_model(db, None, model_settings())
-+    assert default_ids(db) == [first.id]
+ 
+-app = FastAPI(
++app = ApiApplication(
+     title=settings.PROJECT_NAME,
+     openapi_url=settings.openapi_url,
+     generate_unique_id_function=custom_generate_unique_id,
 ```
 
-**File**: `frontend/app/src/components/reranker/UpdateRerankerForm.tsx` (modified, +5/-3)
+**File**: `backend/tests/test_api_schema_defaults.py` (modified, +39/-1)
 ```diff
-@@ -26,13 +26,15 @@ export function UpdateRerankerForm ({ reranker }: { reranker: Reranker }) {
+@@ -27,7 +27,10 @@ def test_server_documentation_routes(module_name, enabled):
+     module = importlib.import_module(module_name)
+     # Configure the newly constructed app the same way as a process restart.
+     try:
+-        with patch.object(settings, "ENABLE_API_DOCS", enabled):
++        with (
++            patch.object(settings, "ENABLE_API_DOCS", enabled),
++            patch.object(settings, "ENVIRONMENT", Environment.PRODUCTION),
++        ):
+             app = importlib.reload(module).app
+             client = TestClient(app)
+             for path in (
+@@ -38,6 +41,41 @@ def test_server_documentation_routes(module_name, enabled):
+             ):
+                 response = client.get(path)
+                 assert response.status_code == (200 if enabled else 404)
++                policy = response.headers["Content-Security-Policy"]
++                assert "frame-ancestors 'none'" in policy
++                assert ("default-src 'none'" in policy) == (
++                    not enabled or path == settings.openapi_url
++                )
++                assert (
++                    response.headers["Strict-Transport-Security"] == "max-age=31536000"
++                )
++                assert response.headers["X-Frame-Options"] == "DENY"
++                assert response.headers["X-Content-Type-Options"] == "nosniff"
+             assert settings.API_V1_STR + "/admin/llms" in app.openapi()["paths"]
+     finally:
+         importlib.reload(module)
++
++
++def test_deployed_api_headers_on_errors_and_streams(monkeypatch):
++    from fastapi.responses import StreamingResponse
++
++    from app.security.api_headers import ApiApplication
++
++    app = ApiApplication()
++
++    @app.get("/stream")
++    def stream():
++        return StreamingResponse(iter([b"first", b"second"]), media_type="text/plain")
++
++    @app.get("/error")
++    def error():
++        raise RuntimeError("fixture failure")
++
++    monkeypatch.setattr(settings, "ENVIRONMENT", Environment.STAGING)
++    with TestClient(app, raise_server_exceptions=False) as client:
++        assert client.get("/stream").content == b"firstsecond"
++        response = client.get("/error")
++        assert response.status_code == 500
++        assert "default-src 'none'" in response.headers["Content-Security-Policy"]
++        monkeypatch.setattr(settings, "ENVIRONMENT", Environment.LOCAL)
++        assert "Strict-Transport-Security" not in client.get("/stream").headers
+```
+
+**File**: `docs/src/content/deploy-with-docker.mdx` (modified, +4/-0)
+```diff
+@@ -165,8 +165,12 @@ To delegate file imports, grant the `knowledge_base_operator` role using the sam
  
+ Serve the application over HTTPS in staging and production. The login cookie defaults to `Secure` and expires after 24 hours. The backend applies the same lifetime to database sessions, including existing sessions. Users with older sessions will need to sign in again after an upgrade.
+ 
++The production frontend sends HSTS for its own host for one year. Its Content Security Policy gives each rendered page a fresh script nonce and prevents other sites from framing the application. Preserve these headers at the reverse proxy and serve dynamic HTML without shared caching. For an embedded chat, use the [JavaScript widget](./javascript.mdx). The policy allows inline styles for the editor and widget, and HTTPS connections for configured verification services and analytics.
++
+ The backend defaults to the production environment. Swagger UI, ReDoc and the OpenAPI schema are disabled by default. Set `ENABLE_API_DOCS=true` in the backend environment and restart the service to publish them to everyone with network access to the backend.
+ 
++Staging and production API responses also send HSTS and disable framing and MIME sniffing. API data and downloaded files use a policy that blocks active content. The optional Swagger and ReDoc pages can still load their documentation assets.
++
+ Set `SESSION_COOKIE_MAX_AGE` in seconds to choose a lifetime between one minute and 90 days. A local HTTP development instance can use `ENVIRONMENT=local` and `SESSION_COOKIE_SECURE=false` in its backend environment.
+ 
+ After you deploy the application, you need to initialize the application by following [quick start guide](./quick-start.mdx).
+```
+
+**File**: `e2e/tests/bootstrap.ts` (modified, +22/-0)
+```diff
+@@ -1,5 +1,27 @@
+ import { expect, test } from '@playwright/test';
+ 
++test('Login renders with a fresh document policy', async ({ page }) => {
++  const nonces = new Set<string>();
++  for (let visit = 0; visit < 2; visit++) {
++    const response = await page.goto('/auth/login');
++    expect(response?.status()).toBe(200);
++    const headers = await response!.allHeaders();
++    expect(headers['x-frame-options']).toBe('DENY');
++    expect(headers['strict-transport-security']).toBe('max-age=31536000');
++    expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
++    expect(headers['cache-control']).toContain('no-store');
++    const nonce = /script-src 'nonce-([^']+)' 'strict-dynamic'/.exec(headers['content-security-policy'])?.[1];
++    expect(nonce).toBeTruthy();
++    await expect(page.getByRole('button', { name: 'Login', exact: true })).toBeVisible();
++    const scripts = page.locator('script:not([src]):not([type]), script[data-is-main-site="true"]');
++    await expect(page.locator('script[data-is-main-site="true"]')).toHaveCount(1);
++    const scriptNonces = await scripts.evaluateAll(nodes => nodes.map(node => (node as HTMLScriptElement).nonce));
++    expect([...new Set(scriptNonces)]).toEqual([nonce]);
++    nonces.add(nonce!);
++  }
++  expect(nonces.size).toBe(2);
++});
++
+ test('Bootstrap', async ({ browser, page }) => {
+   test.slow();
+ 
+```
+
+**File**: `frontend/app/next.config.ts` (modified, +11/-0)
+```diff
+@@ -4,6 +4,17 @@ import { NextConfig } from 'next';
+ const nextConfig: NextConfig = {
+   output: process.env.STANDALONE ? 'standalone' : undefined,
+   transpilePackages: ['monaco-editor'],
++  async headers () {
++    if (process.env.NODE_ENV !== 'production') return [];
++    return [{
++      source: '/:path*',
++      headers: [
++        { key: 'X-Frame-Options', value: 'DENY' },
++        { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
++        { key: 'X-Content-Type-Options', value: 'nosniff' },
++      ],
++    }];
++  },
+   experimental: {
+     optimizePackageImports: ['ai', 'lucide-react'],
+     turbo: {
+```
+
+**File**: `frontend/app/src/app/RootProviders.tsx` (modified, +3/-1)
+```diff
+@@ -21,9 +21,10 @@ export interface RootProvidersProps {
+   settings: PublicWebsiteSettings;
+   bootstrapStatus: BootstrapStatus;
+   experimentalFeatures: Partial<ExperimentalFeatures>;
++  nonce?: string;
+ }
+ 
+-export function RootProviders ({ me, settings, bootstrapStatus, experimentalFeatures, children }: RootProvidersProps) {
++export function RootProviders ({ me, settings, bootstrapStatus, experimentalFeatures, nonce, children }: RootProvidersProps) {
+   const { data, isValidating, isLoading, mutate } = useSWR('api.users.me', getMe, {
+     fallbackData: me,
+     revalidateOnMount: false,
+@@ -34,6 +35,7 @@ export function RootProviders ({ me, settings, bootstrapStatus, experimentalFeat
    return (
-     <div className="max-w-screen-sm space-y-4">
--      <GeneralSettingsForm<UpdateReranker>
-+      <GeneralSettingsForm<UpdateReranker & Pick<Reranker, 'is_default'>>
-         data={reranker}
-         readonly={false}
-         loading={transitioning}
-         onUpdate={async (data, path) => {
-           if (path[0] === 'is_default') {
--            await setDefault('embedding-models', reranker.id);
-+            if (data.is_default) {
-+              await setDefault('reranker-models', reranker.id);
-+            }
-           } else {
-             const key = path[0] as keyof UpdateReranker;
-             await updateReranker(reranker.id, {
-@@ -90,7 +92,7 @@ export function UpdateRerankerForm ({ reranker }: { reranker: Reranker }) {
-             <FormInput type="number" min={1} step={1} />
-           </field.Basic>
-         </GeneralSettingsField>
--        <GeneralSettingsField accessor={isDefaultAccessor} schema={anySchema}>
-+        <GeneralSettingsField accessor={isDefaultAccessor} schema={anySchema} readonly={reranker.is_default}>
-           <field.Contained label="Is Default" name="value">
-             <FormSwitch />
-           </field.Contained>
-```
-
-**File**: `frontend/app/src/components/settings-form/model-settings.test.tsx` (renamed, +17/-0)
-```diff
-@@ -24,6 +24,23 @@ const model = {
- const originalFetch = globalThis.fetch;
- afterEach(() => { cleanup(); globalThis.fetch = originalFetch; });
- 
-+test('saving the reranker default targets the reranker with the selected ID', async () => {
-+  const request = jest.fn<typeof fetch>().mockResolvedValue(Response.json(model));
-+  globalThis.fetch = request;
-+  render(<UpdateRerankerForm reranker={model} />);
-+  fireEvent.click(screen.getByRole('switch', { name: 'Is Default' }));
-+  fireEvent.click(await screen.findByRole('button', { name: 'Save' }));
-+  await waitFor(() => expect(request).toHaveBeenCalledTimes(1));
-+  const [url, options] = request.mock.calls[0];
-+  expect(String(url)).toMatch(/\/api\/v1\/admin\/reranker-models\/7\/set_default$/);
-+  expect(options?.method).toBe('PUT');
-+});
-+
-+test('the current default reranker cannot be unset in isolation', () => {
-+  render(<UpdateRerankerForm reranker={{ ...model, is_default: true }} />);
-+  expect(screen.getByRole<HTMLButtonElement>('switch', { name: 'Is Default' }).disabled).toBe(true);
-+});
-+
- test.each([
-   ['llms', () => <UpdateLlmForm llm={model} />],
-   ['embedding-models', () => <UpdateEmbeddingModelForm embeddingModel={model} />],
+     <BootstrapStatusProvider bootstrapStatus={bootstrapStatus}>
+       <ThemeProvider
++        nonce={nonce}
+         attribute="class"
+         defaultTheme="dark"
+         enableSystem
 ```
 
 ---
 
-### Incident Patch 3: `833611dc` (2026-12-03)
-**Commit Message**: Build namespaced graph queries from mapped TiDB columns (#790)
+### Incident Patch 2: `ae444916` (2026-12-04)
+**Commit Message**: Require explicit opt-in for external answer verification (#842)
 
-Use the mapped entity and relationship columns to calculate degrees in a
-single grouped query. This preserves UUID keys, counts a self-loop once
-in the total degree, and returns zero for isolated entities.
-Relationship mappings use column references. Document and graph stores
-validate names before creating tables; standalone document stores retain
-their larger identifier allowance.
+A configured post-verification service can receive a question and its
+completed answer. Require a saved global opt-in before internal
+evaluation jobs can send these messages. Website, widget and direct API
+chats also require the shared chat opt-in. Existing saved boolean
+settings continue to apply. Operators who relied on the old evaluation
+default can enable verification in site settings.
 
-The new core storage check runs against isolated TiDB. It covers
-supported and invalid namespaces, identifier lengths, early failure,
-empty and duplicate inputs, missing entities, and consistency with
-individual degree queries. All 18 cases passed locally on TiDB 8.5.1.
-The test supplies fixed vectors and omits optional nearest-neighbor
-index creation.
+The regression test runs the chat dispatch path against committed
+settings and a local verifier double. It covers a fresh database, each
+individual opt-in, both opt-ins, revocation, and a malformed stored
+value.
 
-**File**: `.github/workflows/core-storage.yml` (added, +42/-0)
+In a fresh TiDB 8.5 instance, I applied the migrations, signed in
+through the app, read both settings catalogs, and changed the flags
+through the admin API. Subsequent dispatches honored each committed
+change while a chat transaction stayed open. The local backend suite
+passed 583 tests. Three Docker-only broker checks run in CI.
+
+**File**: `backend/app/site_settings/__init__.py` (modified, +1/-4)
 ```diff
-@@ -0,0 +1,42 @@
-+name: Core storage
-+on:
-+  pull_request:
-+    paths:
-+      - 'core/**'
-+      - '.github/workflows/core-storage.yml'
-+  push:
-+    branches: [main]
-+    paths:
-+      - 'core/**'
-+      - '.github/workflows/core-storage.yml'
-+permissions:
-+  contents: read
-+jobs:
-+  graph-storage:
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 15
-+    defaults:
-+      run:
-+        working-directory: core
-+    steps:
-+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-+        with:
-+          persist-credentials: false
-+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
-+        with:
-+          version: '0.13.6'
-+      - run: uv sync --frozen --python 3.12
-+      - name: Start isolated TiDB
-+        run: |
-+          docker run --detach --rm -p 127.0.0.1:4000:4000 -p 127.0.0.1:10080:10080 \
-+            pingcap/tidb@sha256:a40b5b4fe4c08ed9dae0ccf7c7d15f50aae9aa5613189e8991ec55e22b55717c \
-+            --store=unistore --path=/tmp/graph-test --host=0.0.0.0
-+          curl -fsS --retry 20 --retry-all-errors --retry-delay 1 http://127.0.0.1:10080/status > /dev/null
-+      - name: Check namespaces and graph degrees
-+        env:
-+          TIDB_HOST: '127.0.0.1'
-+          TIDB_PORT: '4000'
-+          TIDB_USERNAME: root
-+          TIDB_DATABASE: test
-+          LITELLM_LOCAL_MODEL_COST_MAP: 'True'
-+        run: uv run --no-sync python -m pytest -q tests/storage/test_store_namespace.py
-```
-
-**File**: `core/README.md` (modified, +5/-1)
-```diff
-@@ -1,3 +1,7 @@
- # Autoflow
- 
--A unified storage layer for AI agents and RAG applications.
-\ No newline at end of file
-+A unified storage layer for AI agents and RAG applications.
-+
-+Store namespaces may contain letters, digits, underscores and hyphens. An empty
-+namespace uses the original table names. A knowledge base or graph store accepts
-+up to 50 characters. A standalone document store accepts up to 54 characters.
-```
-
-**File**: `core/autoflow/knowledge_base/base.py` (modified, +3/-0)
-```diff
-@@ -23,6 +23,7 @@
- from autoflow.models.rerank_models import RerankModel
- from autoflow.types import BaseComponent, SearchMode
- from autoflow.storage.doc_store import DocumentSearchResult, Document
-+from autoflow.storage.namespace import namespace_suffix
- 
- logger = logging.getLogger(__name__)
- 
-@@ -65,6 +66,8 @@ def _init_stores(self):
-         from autoflow.storage.graph_store.tidb_graph_store import TiDBGraphStore
-         from pytidb import TiDBClient
- 
-+        # The graph tables have the longest names. Validate before either store creates tables.
-+        namespace_suffix(self.namespace, "relationships")
-         self._tidb_client = TiDBClient(self._db_engine)
-         self._doc_store = TiDBDocumentStore(
-             client=self._tidb_client,
-```
-
-**File**: `core/autoflow/storage/doc_store/tidb_doc_store.py` (modified, +2/-1)
-```diff
-@@ -13,6 +13,7 @@
- 
- from autoflow.data_types import DataType
- from autoflow.models.embedding_models import EmbeddingModel
-+from autoflow.storage.namespace import namespace_suffix
- from autoflow.orms.base import UUIDBaseModel
- from autoflow.storage.doc_store.types import (
-     Document,
-@@ -37,7 +38,7 @@ def dynamic_create_models(
-         raise ValueError("Either `embedding_model` or `vector_dims` must be specified")
- 
-     # Determine the table names.
--    suffix = f"_{namespace}" if namespace else ""
-+    suffix = namespace_suffix(namespace, "documents")
-     document_table_name = f"documents{suffix}"
-     document_model_name = f"DBDocument{suffix}"
-     chunk_table_name = f"chunks{suffix}"
-```
-
-**File**: `core/autoflow/storage/graph_store/tidb_graph_store.py` (modified, +25/-22)
-```diff
-@@ -14,9 +14,10 @@
- )
- from pytidb.sql import func, select, or_
- from pytidb.embeddings import EmbeddingFunction
--from sqlalchemy import Index
-+from sqlalchemy import Index, case
- 
- from autoflow.models.embedding_models import EmbeddingModel
-+from autoflow.storage.namespace import namespace_suffix
- from autoflow.orms.base import UUIDBaseModel
- from autoflow.storage.graph_store.base import GraphStore
- from autoflow.storage.graph_store.types import (
-@@ -46,7 +47,7 @@ def dynamic_create_models(
-         raise ValueError("Either `embedding_model` or `vector_dims` must be specified")
- 
-     # Determine the table names.
--    suffix = f"_{namespace}" if namespace else ""
-+    suffix = namespace_suffix(namespace, "relationships")
-     entity_table_name = f"entities{suffix}"
-     relationship_table_name = f"relationships{suffix}"
-     entity_model_name = f"DBEntity{suffix}"
-@@ -132,13 +133,13 @@ def __eq__(self, other):
-             },
-             "source_entity": SQLRelationship(
-                 sa_relationship_kwargs={
--                    "primaryjoin": f"{relationship_model_name}.source_entity_id == {entity_model_name}.id",
-+                    "foreign_keys": lambda: [relationship_model.source_entity_id],
-                     "lazy": "joined",
-                 },
-             ),
-             "target_entity": SQLRelationship(
-                 sa_relationship_kwargs={
--                    "primaryjoin": f"{relationship_model_name}.target_entity_id == {entity_model_name}.id",
-+                    "foreign_keys": lambda: [relationship_model.target_entity_id],
-                     "lazy": "joined",
-                 },
-             ),
-@@ -338,29 +339,31 @@ def calc_entity_degree(self, entity_id: UUID) -> int:
-     def calc_entities_degrees(
-         self, entity_ids: Collection[UUID]
-     ) -> Dict[UUID, EntityDegree]:
--        entity_table_name = self._entity_table.table_name
--        relationship_table_name = self._relationship_table.table_name
--        stmt = f"""
--            SELECT
--                e.id as id,
--                COALESCE(SUM(CASE WHEN r.target_entity_id = e.id THEN 1 ELSE 0 END), 0) AS in_degree,
--                COALESCE(SUM(CASE WHEN r.source_entity_id = e.id THEN 1 ELSE 0 END), 0) AS out_degree,
--                COALESCE(COUNT(e.id), 0) AS degree
--            FROM {entity_table_name} e
--            LEFT JOIN {relationship_table_name} r ON e.id = r.source_entity_id OR e.id = r.target_entity_id
--            WHERE e.id IN :entity_ids
--            GROUP BY e.id
--        """
--        results = self._db.query(
--            stmt, {"entity_ids": [entity_id.hex for entity_id in entity_ids]}
--        ).to_list()
-+        if not entity_ids:
-+            return {}
-+        entity = self._entity_db_model
-+        relationship = self._relationship_db_model
-+        incoming = relationship.target_entity_id == entity.id
-+        outgoing = relationship.source_entity_id == entity.id
-+        stmt = (
-+            select(
-+                entity.id,
-+                func.sum(case((incoming, 1), else_=0)).label("in_degree"),
-+                func.sum(case((outgoing, 1), else_=0)).label("out_degree"),
-+                func.count(relationship.id).label("degree"),
-+            )
-+            .select_from(entity)
-+            .outerjoin(relationship, or_(incoming, outgoing))
-+            .where(entity.id.in_(list(entity_ids)))
-+            .group_by(entity.id)
-+        )
-         return {
--            UUID(item["id"]): EntityDegree(
-+            item["id"]: EntityDegree(
-                 in_degree=item["in_degree"],
-                 out_degree=item["out_degree"],
-                 degrees=item["degree"],
+@@ -48,10 +48,7 @@ def allow_post_verification(session: Session, *, internal_evaluation: bool) -> b
              )
--            for item in results
-+            for item in self._db.query(stmt).to_list()
-         }
+         ).all()
+     values = dict(rows)
+-    return all(
+-        values.get(name, getattr(default_settings, name).default) is True
+-        for name in names
+-    )
++    return all(values.get(name) is True for name in names)
  
-     # Relationship Basic Operations
+ 
+ def get_db_last_updated_at(session: Session):
 ```
 
-**File**: `core/autoflow/storage/namespace.py` (added, +13/-0)
+**File**: `backend/app/site_settings/default_settings.yml` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,13 @@
-+from typing import Optional
-+
-+
-+def namespace_suffix(namespace: Optional[str], longest_table: str) -> str:
-+    """Keep generated TiDB table identifiers within the 64-character limit."""
-+    if namespace is None or namespace == "":
-+        return ""
-+    max_length = 64 - len(longest_table) - 1
-+    if not isinstance(namespace, str) or len(namespace) > max_length or not all(
-+        char.isalnum() or char in "_-" for char in namespace
-+    ):
-+        raise ValueError(f"Store namespace must be 1 to {max_length} letters, digits, underscores or hyphens")
-+    return f"_{namespace}"
+@@ -106,9 +106,9 @@ chat:
+     description: "Use a supported Langfuse Cloud region or an origin registered in LANGFUSE_ALLOWED_ORIGINS."
+     client: false
+   enable_post_verifications:
+-    default: true
++    default: false
+     data_type: bool
+-    description: "Allow configured verifiers to receive questions and answers. Turning this off applies to every chat."
++    description: "Allow configured verifiers to receive evaluation questions and answers. Website, widget and API chats also require the shared chat verification setting."
+     client: true
+   enable_post_verifications_for_widgets:
+     default: false
 ```
 
-**File**: `core/tests/storage/test_store_namespace.py` (added, +70/-0)
+**File**: `backend/tests/test_chat_verification_persistence.py` (modified, +42/-10)
 ```diff
-@@ -0,0 +1,70 @@
-+from uuid import uuid4
+@@ -112,31 +112,63 @@ def test_completed_answer_is_saved_when_verification_is_optional(
+         assert "private-provider-detail" not in caplog.text
+ 
+ 
+-def test_verification_uses_committed_settings_and_server_side_context(tmp_path):
+-    from app.site_settings import allow_post_verification
+-
++def test_verification_uses_committed_settings_and_server_side_context(
++    tmp_path, monkeypatch
++):
+     db = create_engine(f"sqlite:///{tmp_path / 'settings.db'}")
+     with db.begin() as conn:
+         conn.exec_driver_sql(
+             "CREATE TABLE site_settings (name TEXT PRIMARY KEY, value JSON)"
+         )
++    verifier_url = "https://verifier.example.test/jobs"
++    provider = Mock(return_value={"job_id": 42})
++    monkeypatch.setattr(chat_flow, "post_service_json", provider)
++    flow = chat_flow.ChatFlow.__new__(chat_flow.ChatFlow)
++    flow.engine_config = ChatEngineConfig(post_verification_url=verifier_url)
++    flow._trace_manager = Mock()
++    flow._trace_manager.span.return_value = nullcontext(Mock())
++    chat_id = uuid4()
++
++    def check_dispatch(*, evaluations, public):
++        for internal, expected in ((True, evaluations), (False, public)):
++            flow.internal_evaluation = internal
++            provider.reset_mock()
++            result = flow._post_verification(
++                "Sample question", "Sample answer", chat_id, 1
++            )
++            if expected:
++                provider.assert_called_once()
++                assert result == f"{verifier_url}/42"
++            else:
++                provider.assert_not_called()
++                assert result is None
++
+     with Session(db) as chat:
+-        assert not allow_post_verification(chat, internal_evaluation=False)
+-        assert allow_post_verification(chat, internal_evaluation=True)
++        flow.db_session = chat
++        check_dispatch(evaluations=False, public=False)
+         with db.begin() as writer:
+             writer.exec_driver_sql(
+                 "INSERT INTO site_settings VALUES ('enable_post_verifications_for_widgets','true')"
+             )
+-        assert allow_post_verification(chat, internal_evaluation=False)
++        check_dispatch(evaluations=False, public=False)
++        with db.begin() as writer:
++            writer.exec_driver_sql(
++                "INSERT INTO site_settings VALUES ('enable_post_verifications','true')"
++            )
++        check_dispatch(evaluations=True, public=True)
++        with db.begin() as writer:
++            writer.exec_driver_sql(
++                "DELETE FROM site_settings WHERE name='enable_post_verifications_for_widgets'"
++            )
++        check_dispatch(evaluations=True, public=False)
+         with db.begin() as writer:
+             writer.exec_driver_sql(
+-                "INSERT INTO site_settings VALUES ('enable_post_verifications','false')"
++                "UPDATE site_settings SET value='false' WHERE name='enable_post_verifications'"
+             )
+-        assert not allow_post_verification(chat, internal_evaluation=False)
+-        assert not allow_post_verification(chat, internal_evaluation=True)
++        check_dispatch(evaluations=False, public=False)
+         with db.begin() as writer:
+             writer.exec_driver_sql(
+                 """UPDATE site_settings SET value='"true"' WHERE name='enable_post_verifications'"""
+             )
+-        assert not allow_post_verification(chat, internal_evaluation=True)
++        check_dispatch(evaluations=False, public=False)
+     db.dispose()
+```
+
+**File**: `docs/src/content/chat-engine.mdx` (modified, +4/-0)
+```diff
+@@ -35,4 +35,8 @@ Administrators can inspect a stored message graph through the message subgraph e
+ 
+ ## Post-verification service
+ 
++Post-verification is off until an administrator saves `enable_post_verifications` as `true` in site settings. This permits the configured service to receive the question and completed answer from internal evaluation jobs. To include website, widget and direct API chats, also enable `enable_post_verifications_for_widgets`. Turning the global setting off stops submissions from all four sources.
++
++Upgrades preserve saved settings. If your evaluation jobs relied on the previous default, explicitly enable the global setting to resume verification.
++
+ Before enabling post-verification or upgrading an installation that already uses it, set `VERIFICATION_ALLOWED_ORIGINS` on the API and worker to a JSON list such as `["https://verify.example.org"]` and restart both processes. Configure the engine with the full HTTPS endpoint on that origin. Use the token field for credentials. The endpoint can include a path and must return a JSON object with a numeric or URL-safe job ID. A failed or unregistered verifier leaves the completed answer available without a verification result.
+```
+
+---
+
+### Incident Patch 3: `a084bc0c` (2026-12-04)
+**Commit Message**: Require a dedicated TiDB account for deployed services (#840)
+
+## Deployment change
+
+Staging and production now require a named application database account
+and a nonblank password before the API, worker or migration command can
+start. This also recognizes TiDB Cloud's cluster-prefixed root account.
+An explicitly selected local environment still supports disposable
+development databases.
+
+Before upgrading, provision an account scoped to the application
+database and configure the same connection settings for all three
+processes. Migrations and knowledge base creation need schema
+privileges. The application performs no account or grant changes.
+
+The password is masked in settings diagnostics. The sync and async SQL
+connection URLs remain available to the drivers and migration runner,
+and are omitted from settings serialization. URL-reserved characters in
+credentials are encoded as user information.
+
+## Verification
+
+- Local backend suite passed 583 tests, with three Docker broker cases
+skipped. Ruff checks and formatting passed.
+- A disposable TiDB 8.5 instance used the existing first-start
+provisioning helper to create a schema-scoped account. With production
+settings and a generate
+
+**File**: `.env.example` (modified, +2/-1)
+```diff
+@@ -22,7 +22,8 @@ DATA_ENCRYPTION_KEY=
+ # Replace with your own TiDB cluster connection information,
+ # TiDB Serverless is recommended. You can quickly create one from https://tidbcloud.com/
+ TIDB_HOST=xxxxx.prod.aws.tidbcloud.com
+-TIDB_USER=
++# Use a database account scoped to the application schema.
++TIDB_USER=autoflow
+ TIDB_PASSWORD=
+ TIDB_DATABASE=
+ # Verify the TiDB server name against the system trust store. For a private CA,
+```
+
+**File**: `.github/workflows/backend-test.yml` (modified, +3/-1)
+```diff
+@@ -40,13 +40,15 @@ jobs:
+           uv run --no-sync ruff format --check
+       - name: Test backend policies and isolated Redis services
+         env:
++          TIDB_USER: test_service
+           TIDB_DATABASE: test
+           LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+           AUTOFLOW_TEST_BROKER_ACL: '1'
+           AUTOFLOW_TEST_LOGIN_REDIS_URL: redis://127.0.0.1:${{ job.services.redis.ports['6379'] }}/0
+         run: |
+           SECRET_KEY="$(uv run --no-sync python -c 'import secrets;print(secrets.token_hex(32))')"
+           DATA_ENCRYPTION_KEY="$(openssl rand -base64 32)"
+-          export SECRET_KEY DATA_ENCRYPTION_KEY
++          TIDB_PASSWORD="$(openssl rand -hex 32)"
++          export SECRET_KEY DATA_ENCRYPTION_KEY TIDB_PASSWORD
+           # The provider compatibility tests require live models and provider credentials.
+           uv run --no-sync python -m pytest -q -o log_cli=false tests --ignore=tests/test_llms.py
+```
+
+**File**: `.github/workflows/e2e-bootstrap.yml` (modified, +14/-4)
+```diff
+@@ -6,6 +6,8 @@ on:
+     paths:
+       - 'e2e/utils/tiup.sh'
+       - 'e2e/test_file_import.py'
++      - 'e2e/configure-tidb.py'
++      - 'backend/app/core/config.py'
+       - 'backend/app/api/admin_routes/knowledge_base/**'
+       - 'backend/app/api/admin_routes/upload.py'
+       - 'e2e/prepare-test.sh'
+@@ -16,6 +18,8 @@ on:
+     paths:
+       - 'e2e/utils/tiup.sh'
+       - 'e2e/test_file_import.py'
++      - 'e2e/configure-tidb.py'
++      - 'backend/app/core/config.py'
+       - 'backend/app/api/admin_routes/knowledge_base/**'
+       - 'backend/app/api/admin_routes/upload.py'
+       - 'e2e/prepare-test.sh'
+@@ -46,10 +50,10 @@ jobs:
+     runs-on: ubuntu-latest
+     timeout-minutes: 25
+     env:
+-      ENVIRONMENT: local
++      ENVIRONMENT: staging
+       TIDB_HOST: '127.0.0.1'
+       TIDB_PORT: '4000'
+-      TIDB_USER: root
++      TIDB_USER: autoflow_e2e
+       TIDB_DATABASE: test
+       TIDB_SSL: 'false'
+       LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+@@ -66,8 +70,13 @@ jobs:
+         run: |
+           source e2e/utils/tiup.sh
+           install_e2e_tiup
++          umask 077
++          config_dir="$RUNNER_TEMP/file-import-db"
++          mkdir "$config_dir"
++          openssl rand -hex 32 > "$config_dir/password"
++          E2E_TIDB_PASSWORD="$(cat "$config_dir/password")" python3 e2e/configure-tidb.py "$config_dir"
+           "$tiup_binary" "playground:$tiup_version" "$TIDB_VERSION" --tag file-import --without-monitor \
+-            --db 1 --pd 1 --kv 1 --tiflash 1 --host 127.0.0.1 > "$RUNNER_TEMP/file-import-cluster.log" 2>&1 &
++            --db.config "$config_dir/tidb.toml" --db 1 --pd 1 --kv 1 --tiflash 1 --host 127.0.0.1 > "$RUNNER_TEMP/file-import-cluster.log" 2>&1 &
+           cluster_pid=$!
+           for attempt in {1..120}; do
+             if curl -fsS 'http://127.0.0.1:2379/pd/api/v1/stores' 2>/dev/null | \
+@@ -85,6 +94,7 @@ jobs:
+           uv sync --frozen --python 3.11
+           SECRET_KEY="$(openssl rand -hex 32)"
+           DATA_ENCRYPTION_KEY="$(openssl rand -base64 32)"
+-          export SECRET_KEY DATA_ENCRYPTION_KEY
++          TIDB_PASSWORD="$(cat "$RUNNER_TEMP/file-import-db/password")"
++          export SECRET_KEY DATA_ENCRYPTION_KEY TIDB_PASSWORD
+           uv run --no-sync alembic upgrade head
+           PYTHONPATH=. uv run --no-sync python -m pytest -q -o log_cli=false ../e2e/test_file_import.py
+```
+
+**File**: `.github/workflows/external-chat-stream.yml` (modified, +3/-1)
+```diff
+@@ -34,10 +34,12 @@ jobs:
+       - run: uv sync --frozen --python 3.11
+       - name: Verify the stream reader and chat response policy
+         env:
++          TIDB_USER: test_service
+           TIDB_DATABASE: test
+           LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+         run: |
+           export SECRET_KEY="$(uv run --no-sync python -c 'import secrets;print(secrets.token_hex(32))')"
+           DATA_ENCRYPTION_KEY="$(openssl rand -base64 32)"
+-          export DATA_ENCRYPTION_KEY
++          TIDB_PASSWORD="$(openssl rand -hex 32)"
++          export DATA_ENCRYPTION_KEY TIDB_PASSWORD
+           uv run --no-sync python -m pytest -q tests/test_external_chat_stream.py tests/test_chat_source_visibility.py tests/test_chat_verification_persistence.py
+```
+
+**File**: `.github/workflows/regression.yml` (modified, +3/-3)
+```diff
+@@ -57,11 +57,11 @@ jobs:
+         GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+         OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+         TIDB_HOST: "127.0.0.1"
+-        TIDB_USER: "root"
+-        TIDB_PASSWORD: "fake"
++        TIDB_USER: regression_fixture
+         TIDB_DATABASE: "test"
+       run: |
+         SECRET_KEY="$(openssl rand -hex 32)"
+         DATA_ENCRYPTION_KEY="$(openssl rand -base64 32)"
+-        export SECRET_KEY DATA_ENCRYPTION_KEY
++        TIDB_PASSWORD="$(openssl rand -hex 32)"
++        export SECRET_KEY DATA_ENCRYPTION_KEY TIDB_PASSWORD
+         .venv/bin/python main.py runeval --llm-provider "$REGRESSION_LLM_PROVIDER" --dataset "$REGRESSION_DATASET" --tidb-ai-chat-engine "$REGRESSION_CHAT_ENGINE"
+```
+
+**File**: `backend/app/core/config.py` (modified, +26/-20)
+```diff
+@@ -9,7 +9,6 @@
+     AnyUrl,
+     Field,
+     HttpUrl,
+-    MySQLDsn,
+     SecretStr,
+     ValidationInfo,
+     field_validator,
+@@ -170,7 +169,7 @@ def _validate_sentry_sample_rate(self) -> Self:
+     TIDB_HOST: str = "127.0.0.1"
+     TIDB_PORT: int = 4000
+     TIDB_USER: str = "root"
+-    TIDB_PASSWORD: str = ""
++    TIDB_PASSWORD: SecretStr = SecretStr("")
+     TIDB_DATABASE: str
+     TIDB_SSL: bool = True
+ 
+@@ -198,31 +197,38 @@ def _validate_sentry_sample_rate(self) -> Self:
+ 
+     EVALUATION_OPENAI_API_KEY: str | None = None
+ 
+-    @computed_field  # type: ignore[misc]
+-    @property
+-    def SQLALCHEMY_DATABASE_URI(self) -> MySQLDsn:
++    @model_validator(mode="after")
++    def _require_deployment_database_credentials(self) -> Self:
++        if self.ENVIRONMENT == Environment.LOCAL:
++            return self
++        # TiDB Cloud prefixes usernames with the cluster identifier.
++        username = self.TIDB_USER.strip()
++        if not username or username.rsplit(".", 1)[-1].lower() == "root":
++            raise ValueError(
++                "Set TIDB_USER to a dedicated application database account"
++            )
++        if not self.TIDB_PASSWORD.get_secret_value().strip():
++            raise ValueError("Set TIDB_PASSWORD for the application database account")
++        return self
++
++    def _database_uri(self, scheme: str) -> MultiHostUrl:
+         return MultiHostUrl.build(
+-            scheme="mysql+pymysql",
+-            username=self.TIDB_USER,
+-            # TODO: remove quote after following issue is fixed:
+-            # https://github.com/pydantic/pydantic/issues/8061
+-            password=quote(self.TIDB_PASSWORD),
++            scheme=scheme,
++            username=quote(self.TIDB_USER, safe=""),
++            password=quote(self.TIDB_PASSWORD.get_secret_value(), safe=""),
+             host=self.TIDB_HOST,
+             port=self.TIDB_PORT,
+             path=self.TIDB_DATABASE,
+         )
+ 
+-    @computed_field  # type: ignore[misc]
++    # Connection URIs carry the usable password. Keep them out of settings dumps.
+     @property
+-    def SQLALCHEMY_ASYNC_DATABASE_URI(self) -> MySQLDsn:
+-        return MultiHostUrl.build(
+-            scheme="mysql+asyncmy",
+-            username=self.TIDB_USER,
+-            password=quote(self.TIDB_PASSWORD),
+-            host=self.TIDB_HOST,
+-            port=self.TIDB_PORT,
+-            path=self.TIDB_DATABASE,
+-        )
++    def SQLALCHEMY_DATABASE_URI(self) -> MultiHostUrl:
++        return self._database_uri("mysql+pymysql")
++
++    @property
++    def SQLALCHEMY_ASYNC_DATABASE_URI(self) -> MultiHostUrl:
++        return self._database_uri("mysql+asyncmy")
+ 
+     @model_validator(mode="after")
+     def _validate_secrets(self) -> Self:
+```
+
+**File**: `backend/tests/test_database_credentials.py` (added, +66/-0)
+```diff
+@@ -0,0 +1,66 @@
++from urllib.parse import quote
 +
 +import pytest
-+from tidb_vector.sqlalchemy import VectorAdaptor
++from pydantic import ValidationError
++from sqlalchemy.engine import make_url
 +
-+from autoflow.knowledge_base.base import KnowledgeBase
-+from autoflow.storage.doc_store.tidb_doc_store import dynamic_create_models as document_models
-+from autoflow.storage.graph_store.tidb_graph_store import (
-+    TiDBGraphStore,
-+    dynamic_create_models as graph_models,
++from app.core.config import Settings
++
++
++@pytest.mark.parametrize("environment", ["staging", "production"])
++@pytest.mark.parametrize(
++    "username,password",
++    [
++        ("root", "fixture-password"),
++        ("12345.ROOT", "fixture-password"),
++        (" ", "fixture-password"),
++        ("app", ""),
++        ("app", "  "),
++    ],
 +)
-+from autoflow.storage.graph_store.types import EntityDegree
-+from autoflow.storage.namespace import namespace_suffix
++def test_deployments_require_a_named_account_and_password(
++    environment, username, password
++):
++    with pytest.raises(ValidationError, match="application database account") as exc:
++        Settings(
++            _env_file=None,
++            ENVIRONMENT=environment,
++            TIDB_USER=username,
++            TIDB_PASSWORD=password,
++        )
++    assert "fixture-password" not in str(exc.value)
 +
 +
-+@pytest.mark.parametrize("namespace", [None, "", "sandbox_03", "team-03", "文档", "n" * 50])
-+def test_namespace_preserves_supported_names(namespace):
-+    assert namespace_suffix(namespace, "relationships") == (f"_{namespace}" if namespace else "")
++def test_default_environment_requires_credentials_while_local_is_explicit(monkeypatch):
++    for key in ("ENVIRONMENT", "TIDB_USER", "TIDB_PASSWORD"):
++        monkeypatch.delenv(key, raising=False)
++    with pytest.raises(ValidationError, match="TIDB_USER"):
++        Settings(_env_file=None)
++    with pytest.raises(ValidationError, match="TIDB_PASSWORD"):
++        Settings(_env_file=None, TIDB_USER="application")
++    local = Settings(_env_file=None, ENVIRONMENT="local")
++    assert (local.TIDB_USER, local.TIDB_PASSWORD.get_secret_value()) == ("root", "")
 +
 +
-+@pytest.mark.parametrize("namespace", ["n" * 55, "two words", "db.schema", "line\nbreak"])
-+@pytest.mark.parametrize("models", [document_models, graph_models])
-+def test_both_stores_validate_before_creating_models(namespace, models):
-+    with pytest.raises(ValueError, match="namespace"):
-+        models(namespace=namespace, vector_dims=3)
-+
-+
-+@pytest.mark.parametrize(("models", "prefix", "maximum"), [
-+    (document_models, "documents", 54),
-+    (graph_models, "relationships", 50),
-+])
-+def test_names_fit_tidb_identifier_limit(models, prefix, maximum):
-+    names = {model.__tablename__ for model in models(namespace="z" * maximum, vector_dims=3)}
-+    assert prefix + "_" + "z" * maximum in names
-+    assert max(map(len, names)) == 64
-+    with pytest.raises(ValueError, match="namespace"):
-+        models(namespace="z" * (maximum + 1), vector_dims=3)
-+
-+
-+def test_knowledge_base_rejects_oversize_namespace_before_opening_a_store():
-+    with pytest.raises(ValueError, match="namespace"):
-+        KnowledgeBase(namespace="z" * 51, index_methods=[])
-+
-+
-+def test_namespaced_graph_degrees_match_individual_counts(tidb_client, monkeypatch):
-+    namespace = "test-degrees-" + uuid4().hex
-+    # Relational degree queries need no approximate-nearest-neighbor index or TiFlash replica.
-+    with monkeypatch.context() as setup:
-+        setup.setattr(VectorAdaptor, "create_vector_index", lambda *args: None)
-+        store = TiDBGraphStore(client=tidb_client, namespace=namespace, vector_dims=3)
-+    try:
-+        first, second, isolated = [
-+            store.create_entity(name=name, description=name, embedding=[1, 0, 0])
-+            for name in ["first", "second", "isolated"]
-+        ]
-+        for target in [second, first]:
-+            store.create_relationship(first, target, description="edge", embedding=[1, 0, 0])
-+        entities = [first.id, second.id, isolated.id]
-+        degrees = store.calc_entities_degrees([*entities, first.id, uuid4()])
-+        assert set(degrees) == set(entities)
-+        for entity in entities:
-+            assert degrees[entity] == EntityDegree(
-+                in_degree=store.calc_entity_in_degree(entity),
-+                out_degree=store.calc_entity_out_degree(entity),
-+                degrees=store.calc_entity_degree(entity),
-+            )
-+        assert degrees[isolated.id].degrees == 0
-+        assert store.calc_entities_degrees([]) == {}
-+    finally:
-+        store.drop()
++def test_both_drivers_receive_the_original_credentials_without_serializing_them():
++    name = "1234.autoflow"
++    password = "example@/#?%+: ü"
++    config = Settings(
++        _env_file=None,
++        ENVIRONMENT="production",
++        TIDB_HOST="127.0.0.1",
++        TIDB_DATABASE="app",
++        TIDB_USER=name,
++        TIDB_PASSWORD=password,
++    )
++    for value, driver in [
++        (config.SQLALCHEMY_DATABASE_URI, "mysql+pymysql"),
++        (config.SQLALCHEMY_ASYNC_DATABASE_URI, "mysql+asyncmy"),
++    ]:
++        url = make_url(str(value))
++        assert url.drivername == driver
++        assert (url.username, url.password, url.database) == (name, password, "app")
++    for display in (repr(config), str(config.model_dump()), config.model_dump_json()):
++        assert password not in display
++        assert quote(password, safe="") not in display
++        assert "mysql+" not in display
+```
+
+**File**: `docs/src/content/deploy-with-docker.mdx` (modified, +1/-1)
+```diff
+@@ -70,7 +70,7 @@ Each API worker runs one password derivation at a time and allows one additional
+       ```python
+       `python3 -c "import secrets; print(secrets.token_urlsafe(32))"`
+       ```
+-    - `TIDB_HOST`, `TIDB_USER`, `TIDB_PASSWORD` and `TIDB_DATABASE`: you can get these values from the TiDB cluster you set up before.
++    - `TIDB_HOST`, `TIDB_USER`, `TIDB_PASSWORD` and `TIDB_DATABASE`: you can get these values from the TiDB cluster you set up before. Use a dedicated account with a password and privileges on the application database, including the schema changes needed by migrations and knowledge base creation. Before upgrading an existing deployment, configure this account for the API, worker, and migration command. Staging and production refuse to start with a root account or a blank password. Disposable local development environments can select `ENVIRONMENT=local`.
+       - Note: if you are using a self-managed TiDB cluster, you need to set `TIDB_SSL=false`.
+     - `EMBEDDING_MAX_TOKENS`: set them according to the embedding model you choose before, it can not be changed after the deployment.(We will remove it in the future, and move it to the admin panel)
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #795** (2026-12-03): Resolve explicit chat engine names without falling back (@shizn)
-- **PR #794** (2026-12-03): Gate backend image publication on backend policy tests (@shizn)
-- **PR #793** (2026-12-03): Bound external chat streams and encode answers locally (@shizn)
-- **PR #792** (2026-12-03): Page document chunks and load embeddings on demand (@shizn)
-- **PR #791** (2026-12-03): Restrict chat verification diagnostics to authorized readers (@shizn)
-- **PR #790** (2026-12-03): Build namespaced graph queries from mapped TiDB columns (@shizn)
+- **PR #855** (2026-12-04): Preserve the original Langfuse destination during credential migration (@shizn)
+- **PR #854** (2026-12-04): Update the 0.4 authentication stack to compatible patched versions (@shizn)
+- **PR #853** (2026-12-04): Backport the graph metadata dependency update to 0.4 (@shizn)
+- **PR #852** (2026-12-04): Update the 0.4 app and embedded documentation to Next.js 15.5.29 (@shizn)
+- **PR #851** (2026-12-04): Backport write-only Langfuse settings to the 0.4 branch (@shizn)
+- **PR #850** (2026-12-04): Document how to select release images or build from the checked-out revision (@shizn)
 
 ---
 
@@ -1430,32 +1551,32 @@ index creation.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Require patched dnspython and align the backend Python minimum
+## X. Apply browser security headers to deployed Autoflow services
 
 **RULE**:
-When implementing operations in `backend/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/autoflow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `backend/app/api_server.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/autoflow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d816d2ad`: Require patched dnspython and align the backend Python minimum. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `94cee4d3`: Apply browser security headers to deployed Autoflow services. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `backend/README.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `backend/app/api_server.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-The backend requires Python 3.11 or later.
-
+from app.security.api_headers import ApiApplication
+app = ApiApplication(
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+app = FastAPI(
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d816d2ad` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `94cee4d3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

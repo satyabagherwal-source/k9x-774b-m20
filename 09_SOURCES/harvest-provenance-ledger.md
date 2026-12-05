@@ -16354,3 +16354,5 @@ Every entry in this ledger must capture:
 | `learn-github-rainbow-me-rainbow` | `https://github.com/rainbow-me/rainbow` | `e5ee9401` | Multi-dimensional audit evidence | 2026-12-05T07:35:48.994Z |
 | `learn-huggingface-contrastive-lm-clm-v0-1-8b` | `https://huggingface.co/Contrastive-LM/CLM-v0.1-8B` | `hf-contras` | Multi-dimensional audit evidence | 2026-12-05T07:44:45.517Z |
 | `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `23bdb430` | Multi-dimensional audit evidence | 2026-12-05T07:44:55.527Z |
+| `learn-huggingface-nvidia-nemotron-3-diarization` | `https://huggingface.co/nvidia/Nemotron-3-Diarization` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-05T07:55:54.888Z |
+| `learn-github-pingcap-autoflow` | `https://github.com/pingcap/autoflow` | `bea6675e` | Multi-dimensional audit evidence | 2026-12-05T07:56:09.077Z |

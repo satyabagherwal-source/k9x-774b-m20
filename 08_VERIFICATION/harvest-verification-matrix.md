@@ -16321,3 +16321,5 @@
 | `CYCLE-20261205-LVY4` | `2026-12-05T07:35:48.988Z` | `rainbow-me/rainbow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12377` | Yes (`05c4f89b...`) |
 | `CYCLE-20261205-XDXL` | `2026-12-05T07:44:45.513Z` | `Contrastive-LM/CLM-v0.1-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md` | Yes (`5578f7ae...`) |
 | `CYCLE-20261205-XLNM` | `2026-12-05T07:44:55.522Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12378` | Yes (`c96b548d...`) |
+| `CYCLE-20261205-BQF6` | `2026-12-05T07:55:54.882Z` | `nvidia/Nemotron-3-Diarization` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md` | Yes (`5ee51e9b...`) |
+| `CYCLE-20261205-C1DB` | `2026-12-05T07:56:09.071Z` | `pingcap/autoflow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12379` | Yes (`0b659a56...`) |

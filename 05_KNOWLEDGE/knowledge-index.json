@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T07:45:02.654Z",
+  "last_updated": "2026-12-05T07:56:18.234Z",
   "total_verified_learnings": 9225,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30779,
+  "total_items": 30783,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "8db5d6fd00966cd7b4d9ce5465de278f092ebb09c470f19877bd16ada703ae17",
+      "content_hash": "64ec45739a753c2cb684ed069bd30e4306826457cdac5c7ce3afaca2fbff0ebd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T19:31:23.262Z"
+      "persisted_at": "2026-12-05T07:56:18.234Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -293900,7 +293900,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/Nemotron-3-Diarization",
       "source_version": "hf-nvidia-nemotron-3-diarization",
-      "content_hash": "32ec039c1959cc06cd30c0055226c2aa85fee64e9a5845d4edc08e226e8099db",
+      "content_hash": "5ee51e9bf19c620e99b37923f800d1f37398f706e824cc3f1b5ea62fce164ac9",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md",
       "promoted_rules": [],
@@ -293909,7 +293909,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T13:23:25.774Z",
+      "verified_at": "2026-12-05T07:55:54.454Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -293926,9 +293926,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/Nemotron-3-Diarization Core Invariants",
       "repository": "nvidia/Nemotron-3-Diarization",
       "source_version": "hf-nvidia-nemotron-3-diarization",
-      "content_hash": "f806b190c86b7b7880babca3b30ad3490eb04c0cadbeef6ff7c575d81c433f83",
+      "content_hash": "0dbfa8bacdf638e14a8706bd9934ee3e36edba590a781ef728abce3b2a0fbcd8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T13:23:26.437Z"
+      "persisted_at": "2026-12-05T07:55:55.297Z"
     },
     "rule-9100": {
       "learning_id": "rule-9100",
@@ -293964,9 +293964,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nemotron-3-diarization-learnings Core Invariants",
       "repository": "hf-nvidia-nemotron-3-diarization-learnings",
       "source_version": "HEAD",
-      "content_hash": "23d4ae83a5d519ff19e087ccab96ec896eeb6adc11a0526e3bd18d6434ad4220",
+      "content_hash": "53563710e90c3753a783bbab44516a2e995e0ccd80aa4f501c786862adbc1273",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T13:23:47.961Z"
+      "persisted_at": "2026-12-05T07:56:13.803Z"
     },
     "candidate_directive-android-dispatch-helper-taps-and-keys-without-the-global-animation-wait": {
       "item_id": "candidate_directive-android-dispatch-helper-taps-and-keys-without-the-global-animation-wait",
@@ -365432,9 +365432,9 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "bee6a3dc7702498450e1c34c1b0faa9f909b3a8d9b98fcba7ae4fe3e408494ce",
+      "content_hash": "43e9ab065e67e2afa10807f7cd96d699109b3f5850cd5b28df6f6aa893157d5d",
       "domain_letter": "I",
-      "persisted_at": "2026-12-04T19:31:23.002Z"
+      "persisted_at": "2026-12-05T07:56:17.901Z"
     },
     "candidate_directive-ts-sdk-fix-ctx-from-in-a-submodule-view-for-explicitly-named-tables": {
       "item_id": "candidate_directive-ts-sdk-fix-ctx-from-in-a-submodule-view-for-explicitly-named-tables",
@@ -384174,8 +384174,8 @@
       "slug": "pingcap-autoflow",
       "platform": "github",
       "source_url": "https://github.com/pingcap/autoflow",
-      "source_version": "1c5b0719",
-      "content_hash": "bcb4508ab980225a99e33ec90e05d60c802c8c379d405292b21d20bb5db0e50b",
+      "source_version": "bea6675e",
+      "content_hash": "0b659a56d402ace2f6bb1a054a69baa5a18f476c6cb63bf981c46bc43fd516e5",
       "dossier_path": "07_PROJECT_LEARNING/pingcap-autoflow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pingcap-autoflow-learnings.md",
       "promoted_rules": [
@@ -384198,6 +384198,11 @@
           "number": 12187,
           "title": "Require AnyIO 4.14.2 for backend TLS and streams",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12379,
+          "title": "Apply browser security headers to deployed Autoflow services",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -384205,7 +384210,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T06:16:49.846Z",
+      "verified_at": "2026-12-05T07:56:08.672Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -384259,10 +384264,10 @@
       "relative_path": "08_VERIFICATION/pingcap-autoflow-verification-protocol-empirical-defect-shield-for-pingcap-autof.md",
       "title": "Verification Protocol: Empirical Defect Shield for pingcap/autoflow",
       "repository": "pingcap/autoflow",
-      "source_version": "1c5b0719",
-      "content_hash": "61a0ccef1b3fb5bb08bb59ab3c9dce3cde3f68de109d8cb7b0f55b4016ab5384",
+      "source_version": "bea6675e",
+      "content_hash": "d35e02e8fbe35e5f97cca90076794dbbee0edc92570c062000b330ac7136dba1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T06:16:50.908Z"
+      "persisted_at": "2026-12-05T07:56:10.189Z"
     },
     "domain_intelligence-technical-construction-intelligence-pingcap-autoflow-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-pingcap-autoflow-learnings-core-invariants",
@@ -384284,9 +384289,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pingcap-autoflow-learnings",
       "repository": "pingcap-autoflow-learnings",
       "source_version": "HEAD",
-      "content_hash": "91ddc1e3abb54eacaece4a802dd2ee1d0e0ea12953c45913e0eff94979f6d373",
+      "content_hash": "226e6a628ca5d2c528930a5f4fda31a05763fd9116392fbe6d7f58cea0959af7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T09:27:38.123Z"
+      "persisted_at": "2026-12-05T07:56:16.310Z"
     },
     "rule-11237": {
       "learning_id": "rule-11237",
@@ -416026,13 +416031,13 @@
       "item_id": "candidate_directive-cache-add-read-through-helper-with-stale-cache-race-protection",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Q96G-cache-add-read-through-helper-with-stale-cache-race-protection.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-C7WD-cache-add-read-through-helper-with-stale-cache-race-protection.md",
       "title": "cache: Add read-through helper with stale-cache race protection.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "1c5dc59a2b32d5896e95910030c0dd8fd9cdf60f64ef04d12156050f030644e0",
+      "content_hash": "2da7af3a8796ff690230f2d34c1dc8522c4b41143074a248d0eeda1957665ae9",
       "domain_letter": "I",
-      "persisted_at": "2026-12-04T19:31:22.748Z"
+      "persisted_at": "2026-12-05T07:56:17.540Z"
     },
     "candidate_directive-bpf-nodeport-fix-trace-aggregation-bypass-in-nat-fwd-tail-call": {
       "item_id": "candidate_directive-bpf-nodeport-fix-trace-aggregation-bypass-in-nat-fwd-tail-call",
@@ -426909,6 +426914,56 @@
       "content_hash": "7d3cc145c2fe81d91869c3ca777398fed2daf941a091f618ff4dbc1dc204fd19",
       "domain_letter": "I",
       "persisted_at": "2026-12-05T07:45:00.893Z"
+    },
+    "rule-12379": {
+      "learning_id": "rule-12379",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12379,
+      "title": "Apply browser security headers to deployed Autoflow services",
+      "source_url": "https://github.com/pingcap/autoflow",
+      "source_version": "bea6675e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T07:56:08.672Z"
+    },
+    "candidate_directive-apply-browser-security-headers-to-deployed-autoflow-services": {
+      "item_id": "candidate_directive-apply-browser-security-headers-to-deployed-autoflow-services",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C6EM-apply-browser-security-headers-to-deployed-autoflow-services.md",
+      "title": "Apply browser security headers to deployed Autoflow services",
+      "repository": "pingcap-autoflow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c2bb7af895591a7037555ff30983642bdc1cef9c82dd5e1df310042544f1ad69",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T07:56:15.599Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-pingcap-autoflow-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-pingcap-autoflow-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-pingcap-autoflow-quality-verification-intelligence-pingcap-autoflow-core-invaria.md",
+      "title": "Quality & Verification Intelligence: pingcap/autoflow Core Invariants",
+      "repository": "pingcap/autoflow",
+      "source_version": "bea6675e",
+      "content_hash": "ba3875c66406d3c07fb6de34c97f5f33b7b139550f50ff8487be0a5ed86803a9",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T07:56:09.852Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-pingcap-autoflow-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-pingcap-autoflow-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-pingcap-autoflow-learnings-quality-verification-intelligence-pingcap-autoflow-le.md",
+      "title": "Quality & Verification Intelligence: pingcap-autoflow-learnings Core Invariants",
+      "repository": "pingcap-autoflow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "98d3a8ce6aef9ce72f0f0f671e8c2ca45be2082f95e733bd0943182f1555d329",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T07:56:15.949Z"
     }
   },
   "ai-builder-brain": {

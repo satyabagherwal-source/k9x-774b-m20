@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T07:45:02.111Z",
+  "last_updated": "2026-12-05T07:56:17.540Z",
   "directives": [
     {
       "id": "CD-001",
@@ -102589,14 +102589,14 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-Q96G",
+      "id": "CD-C7WD",
       "directive_title": "cache: Add read-through helper with stale-cache race protection.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-Q96G-cache-add-read-through-helper-with-stale-cache-race-protection.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-C7WD-cache-add-read-through-helper-with-stale-cache-race-protection.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-04",
+      "date_staged": "2026-12-05",
       "domain_letter": "I"
     },
     {
@@ -109084,6 +109084,35 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-0D9BE8-bump-version-number.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-C6EM",
+      "directive_title": "Apply browser security headers to deployed Autoflow services",
+      "source_repo": "pingcap-autoflow-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-C6EM-apply-browser-security-headers-to-deployed-autoflow-services.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-4183A6",
+      "directive_title": "Apply browser security headers to deployed Autoflow services",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pingcap-autoflow",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4183A6-apply-browser-security-headers-to-deploy.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-REV-59F018",
+      "directive_title": "cache: Add read-through helper with stale-cache race protection.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-59F018-cache-add-read-through-helper-with-stale.md",
       "staged_date": "2026-12-05"
     }
   ]

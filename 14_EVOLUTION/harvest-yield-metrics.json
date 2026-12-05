@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T07:44:55.532Z",
-  "total_cycles_completed": 15457,
-  "total_learnings_persisted": 15457,
-  "total_rules_promoted": 13408,
+  "last_updated": "2026-12-05T07:56:09.085Z",
+  "total_cycles_completed": 15459,
+  "total_learnings_persisted": 15459,
+  "total_rules_promoted": 13409,
   "history": [
-    {
-      "timestamp": "2026-12-04T18:25:19.730Z",
-      "repository": "fabio-rovai/open-ontologies",
-      "learningId": "learn-github-fabio-rovai-open-ontologies",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T18:25:26.491Z",
-      "repository": "trinodb/trino",
-      "learningId": "learn-github-trinodb-trino",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T18:40:03.045Z",
       "repository": "inworld/voice-isolator",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T07:44:55.532Z",
       "repository": "pulumi/pulumi",
       "learningId": "learn-github-pulumi-pulumi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T07:55:54.896Z",
+      "repository": "nvidia/Nemotron-3-Diarization",
+      "learningId": "learn-huggingface-nvidia-nemotron-3-diarization",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T07:56:09.085Z",
+      "repository": "pingcap/autoflow",
+      "learningId": "learn-github-pingcap-autoflow",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
