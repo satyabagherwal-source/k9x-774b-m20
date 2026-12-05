@@ -16526,3 +16526,6 @@ Every entry in this ledger must capture:
 | `learn-dom-d-27420174` | `project://hf-aleph-alpha-kolibri-1` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1-learnings.md` | 2026-12-05T21:18:52.023Z |
 | `learn-huggingface-fermionresearch-phonon-2` | `https://huggingface.co/FermionResearch/Phonon-2` | `hf-fermion` | Multi-dimensional audit evidence | 2026-12-05T21:29:56.318Z |
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `f4311094` | Multi-dimensional audit evidence | 2026-12-05T21:30:09.879Z |
+| `learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw` | `https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw` | `hf-infatos` | Multi-dimensional audit evidence | 2026-12-05T21:39:56.967Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `a57bdca7` | Multi-dimensional audit evidence | 2026-12-05T21:40:09.800Z |
+| `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `c3285b74` | Multi-dimensional audit evidence | 2026-12-05T21:40:12.379Z |

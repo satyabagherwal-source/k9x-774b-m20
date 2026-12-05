@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T21:30:16.449Z",
+  "last_updated": "2026-12-05T21:40:18.683Z",
   "total_records": 3451,
   "domains": {
     "A": {
@@ -9347,8 +9347,8 @@
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "repository": "duckdb/duckdb",
-      "content_hash": "eecf2e7f4485a8d79a5b9c5a1c2a734851ea05070b9447ca02b43e69e7509dca",
-      "created_at": "2026-12-04T23:04:43.121Z"
+      "content_hash": "8346e0b96aea4971db15a4042ec2a8f62bfc36adcd5838abd447a4cea5cb3aae",
+      "created_at": "2026-12-05T21:40:12.933Z"
     },
     "DOM-D-A827EB1D": {
       "record_id": "DOM-D-A827EB1D",
@@ -10817,8 +10817,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "4ef5ae3ea2694462855e0c34c42e6fe38a1cb18c81ab846af6d65e8cadf1f139",
-      "created_at": "2026-12-05T16:25:06.001Z"
+      "content_hash": "6cd6fb6b953e7e7b3e9095ed3fcddf9583a1c2fedc72ae93d17711e066f3254a",
+      "created_at": "2026-12-05T21:40:10.363Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -10895,8 +10895,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "bc457ffdd421ca7fc99778ad354f19af2c9ec64ef8107f3d1c5384fc6e5b3b64",
-      "created_at": "2026-12-05T16:25:12.107Z"
+      "content_hash": "7a17a150b45d40c78d4f6ecea7bc369f82141af427bf6e0c32ed8339f415b79d",
+      "created_at": "2026-12-05T21:40:17.315Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -15351,8 +15351,8 @@
       "title": "Research & Knowledge Intelligence: Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-infatoshi-glm-5-3-uncensored-exl3-3-0bpw-research-knowledge-intelligence-infa.md",
       "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
-      "content_hash": "1acfa4e2b50ac00ccf62487a316c12687cf2eab268c64729a1a9d93e69f3097b",
-      "created_at": "2026-12-01T23:55:09.372Z"
+      "content_hash": "2447d8d47cd694f817d3302163f6fc7efb479130b674631c1b41eed72dd322b6",
+      "created_at": "2026-12-05T21:39:57.255Z"
     },
     "domain_intelligence-research-knowledge-intelligence-edge0-edge0-145b-nvfp4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-edge0-edge0-145b-nvfp4-core-invariants",
@@ -15471,8 +15471,8 @@
       "title": "Research & Knowledge Intelligence: hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-infatoshi-glm-5-3-uncensored-exl3-3-0bpw-learnings-research-knowledge-intelli.md",
       "repository": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings",
-      "content_hash": "9f5877d5104489afc17f249139d0747dd887a9424980b926b5c4aca707e8b8f7",
-      "created_at": "2026-12-01T23:55:28.220Z"
+      "content_hash": "cb19054d40b81a044ad6a2f9b766b06feebc908229bfc0c4c5e19abf15a62068",
+      "created_at": "2026-12-05T21:40:16.441Z"
     },
     "domain_intelligence-technical-construction-intelligence-shopify-react-native-skia-learnings-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-shopify-react-native-skia-learnings-core-inv",
@@ -19624,8 +19624,8 @@
       "title": "Architecture Intelligence: duckdb-duckdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-learnings-architecture-intelligence-duckdb-duckdb-learnings-core-i.md",
       "repository": "duckdb-duckdb-learnings",
-      "content_hash": "9aa9a60e993fe13b4a54d2e512a4cd568fb9ab96b808829cf67c66f1f18c7de0",
-      "created_at": "2026-12-03T21:42:59.487Z"
+      "content_hash": "bb2dc16b6b2ceb545ebc39d5b31de4c8433c9b63d1021f10a2c68b4e3e2d8126",
+      "created_at": "2026-12-05T21:40:18.683Z"
     },
     "domain_intelligence-research-knowledge-intelligence-facebook-sam3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-facebook-sam3-core-invariants",

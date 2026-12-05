@@ -1055,8 +1055,8 @@
     "sourceUrl": "https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
     "sourceVersion": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw",
     "license": "Open-Source",
-    "contentHash": "9a77822f807f0f392def99fee40d8bacb3b0312aa7a5ba413b640058bf688ed4",
-    "lastHarvestedAt": "2026-12-01T23:55:09.016Z",
+    "contentHash": "919ae876711442e13690bbe665233062a92c99ce01123b6fa6a584479aa5c5d7",
+    "lastHarvestedAt": "2026-12-05T21:39:56.967Z",
     "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw"
   },
   "hf-pablodawson-minimax-h3-360-orbit-lora": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "9d1d496e",
+    "sourceVersion": "a57bdca7",
     "license": "NOASSERTION",
-    "contentHash": "9f2bbbe19ddb3032410fb64ab175e166117a9d8613f0138b946c0a9b3bc27792",
-    "lastHarvestedAt": "2026-12-05T16:25:05.326Z",
+    "contentHash": "181632f60f6b2498d50284bd3de27f5db7ded1667a810ae8b494ff5340503076",
+    "lastHarvestedAt": "2026-12-05T21:40:09.800Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -6173,10 +6173,10 @@
     "repository": "duckdb/duckdb",
     "platform": "github",
     "sourceUrl": "https://github.com/duckdb/duckdb",
-    "sourceVersion": "68f07121",
+    "sourceVersion": "c3285b74",
     "license": "MIT",
-    "contentHash": "eba01274b9262e93b18064780e4de45feed7bb2ac1217b67fcd227eae1cbcb4d",
-    "lastHarvestedAt": "2026-12-04T23:04:42.610Z",
+    "contentHash": "40b0adab54a130d9da40b740a22242ce79a6859917b2049e17e9a4ad89bebf94",
+    "lastHarvestedAt": "2026-12-05T21:40:12.379Z",
     "learningId": "learn-github-duckdb-duckdb"
   },
   "megh-bari-pattern-craft": {

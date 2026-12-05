@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T21:30:16.178Z",
+  "last_updated": "2026-12-05T21:40:18.434Z",
   "directives": [
     {
       "id": "CD-001",
@@ -111353,6 +111353,48 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-2DA245-bump-version-number.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-RQB7",
+      "directive_title": "curb update resync loops, fail-fast orphan waits, fix tracing",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "a57bdca7",
+      "staged_file": "11_INBOX/candidate-directives/CD-RQB7-curb-update-resync-loops-fail-fast-orphan-waits-fix-tracing.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-RWQN",
+      "directive_title": "Keep the computed subtree on the build side in hash_join_dict_surviving_computed",
+      "source_repo": "duckdb-duckdb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RWQN-keep-the-computed-subtree-on-the-build-side-in-hash_join_dict_surviving_computed.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-RVOI",
+      "directive_title": "core): curb update resync loops, fail-fast orphan waits, fix tracing",
+      "source_repo": "freenet-freenet-core-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RVOI-core-curb-update-resync-loops-fail-fast-orphan-waits-fix-tracing.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-DEE972",
+      "directive_title": "Keep the computed subtree on the build side in hash_join_dict_surviving_computed",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "duckdb-duckdb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DEE972-keep-the-computed-subtree-on-the-build-s.md",
       "staged_date": "2026-12-05"
     }
   ]

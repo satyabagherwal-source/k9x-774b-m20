@@ -16493,3 +16493,6 @@
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T21:18:52.023Z` | `hf-aleph-alpha-kolibri-1` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-27420174` [Domain D] | Yes (`f34ebce8...`) |
 | `CYCLE-20261205-EKPK` | `2026-12-05T21:29:56.312Z` | `FermionResearch/Phonon-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fermionresearch-phonon-2-learnings.md` | Yes (`2f38778d...`) |
 | `CYCLE-20261205-EV6A` | `2026-12-05T21:30:09.874Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12481` | Yes (`87966005...`) |
+| `CYCLE-20261205-RG69` | `2026-12-05T21:39:56.961Z` | `Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md` | Yes (`919ae876...`) |
+| `CYCLE-20261205-RQ2Q` | `2026-12-05T21:40:09.794Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12482` | Yes (`181632f6...`) |
+| `CYCLE-20261205-RS2D` | `2026-12-05T21:40:12.373Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12483` | Yes (`40b0adab...`) |

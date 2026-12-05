@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T21:30:13.424Z",
-    "lastVerified": "2026-12-05T21:30:13.424Z",
+    "lastChecked": "2026-12-05T21:40:15.937Z",
+    "lastVerified": "2026-12-05T21:40:15.937Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -223,9 +223,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-05T20:56:05.918Z",
+    "lastChecked": "2026-12-05T21:40:08.275Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-05T20:56:05.918Z"
+    "lastVerified": "2026-12-05T21:40:08.275Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1224,14 +1224,14 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T16:25:03.793Z",
-    "lastVerified": "2026-12-05T16:25:03.793Z",
+    "lastChecked": "2026-12-05T21:40:08.320Z",
+    "lastVerified": "2026-12-05T21:40:08.320Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "9f2bbbe19ddb3032410fb64ab175e166117a9d8613f0138b946c0a9b3bc27792",
+    "contentHash": "181632f60f6b2498d50284bd3de27f5db7ded1667a810ae8b494ff5340503076",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2390,12 +2390,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "authzed-spicedb": {
-    "name": "authzed/spicedb",
+    "name": "spicedb",
     "officialUrl": "https://github.com/authzed/spicedb",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T00:36:15.296Z",
-    "lastVerified": "2026-12-05T00:36:15.296Z",
+    "lastChecked": "2026-12-05T21:40:00.794Z",
+    "lastVerified": "2026-12-05T21:40:00.794Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-authzed-spicedb",
@@ -2404,7 +2404,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "a9eb7c35"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -5435,12 +5436,12 @@
     "officialUrl": "https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T23:55:08.010Z",
-    "lastVerified": "2026-12-01T23:55:08.010Z",
+    "lastChecked": "2026-12-05T21:39:56.129Z",
+    "lastVerified": "2026-12-05T21:39:56.129Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
-    "contentHash": "9a77822f807f0f392def99fee40d8bacb3b0312aa7a5ba413b640058bf688ed4",
+    "contentHash": "919ae876711442e13690bbe665233062a92c99ce01123b6fa6a584479aa5c5d7",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -7010,14 +7011,14 @@
     "officialUrl": "https://github.com/duckdb/duckdb",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-04T23:04:41.297Z",
-    "lastVerified": "2026-12-04T23:04:41.297Z",
+    "lastChecked": "2026-12-05T21:40:10.923Z",
+    "lastVerified": "2026-12-05T21:40:10.923Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-duckdb-duckdb",
-    "contentHash": "eba01274b9262e93b18064780e4de45feed7bb2ac1217b67fcd227eae1cbcb4d",
+    "contentHash": "40b0adab54a130d9da40b740a22242ce79a6859917b2049e17e9a4ad89bebf94",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7657,9 +7658,9 @@
   "ouch-org-ouch": {
     "name": "ouch",
     "officialUrl": "https://github.com/ouch-org/ouch",
-    "lastChecked": "2026-12-04T15:08:38.794Z",
+    "lastChecked": "2026-12-05T21:39:53.332Z",
     "revisionIdentifier": "6df14b05",
-    "lastVerified": "2026-12-04T15:08:38.794Z"
+    "lastVerified": "2026-12-05T21:39:53.332Z"
   },
   "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf": {
     "name": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
@@ -11239,9 +11240,9 @@
   "alexdrone-render": {
     "name": "Render",
     "officialUrl": "https://github.com/alexdrone/Render",
-    "lastChecked": "2026-12-03T07:06:13.207Z",
+    "lastChecked": "2026-12-05T21:39:58.376Z",
     "revisionIdentifier": "0955baef",
-    "lastVerified": "2026-12-03T07:06:13.207Z"
+    "lastVerified": "2026-12-05T21:39:58.376Z"
   },
   "miso-belica-justext": {
     "name": "miso-belica/jusText",

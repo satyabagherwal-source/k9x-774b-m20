@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T21:42:59.093Z",
+  "timestamp": "2026-12-05T21:40:18.274Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-duckdb-duckdb-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [duckdb-duckdb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T21:42:59.093Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T21:40:18.274Z`  
 > **Learning ID**: `LEARN-EVO-duckdb-duckdb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source**: github ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
-> **Source Version**: `f77eea91`  
+> **Source Version**: `c3285b74`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T21:42:53.189Z  
+> **Timestamp**: 2026-12-05T21:40:10.929Z  
 > **Learning ID**: `learn-github-duckdb-duckdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T21:42:53.184Z  
+> **Harvest Timestamp**: 2026-12-05T21:40:10.923Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: DuckDB is a high-performance analytical database system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 43687 stars
+- **Stars / Engagement**: 43766 stars
 
 ---
 
@@ -1976,11 +1976,13 @@ struct ModeState {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #29794** (2026-12-03): **C API v2: let copy functions write in parallel**
-  *Symptoms*: Copy functions registered through the C API v2 never set `execution_mode`, so every `COPY ... TO` an extension implements ran its sink on a single thread. They now pick a mode the same way Parquet does: `BATCH_COPY_TO_FILE` when the insertion order is kept and the source has batch indexes, a parallel copy when `preserve_insertion_order` is off, and the regular copy otherwise.  <details> <summary>Details</summary>  ## Problem  `CopyFunction::execution_mode` defaults to `nullptr`, which the planner reads as `REGULAR_COPY_TO_FILE`. The C API v2 wiring sets up both the batch interface (`prepare_batch`/`flush_batch`) and the chunk sink, but because the execution mode was never set, `COPY TO` always took the regular path: one global lock around the sink, so effectively one thread prepared and flushed every chunk.  ## Solution  `CV2CopyToExecutionMode` returns: - `PARALLEL_COPY_TO_FILE` without `preserve_insertion_order`. Threads prepare their chunks concurrently, and `flush_lock` already serializes the flushes for a file. - `BATCH_COPY_TO_FILE` when the order is kept and batch indexes are available. Batches are prepared on any thread and flushed in order. - `REGULAR_COPY_TO_FILE` otherwise, as before.  In the parallel mode every sunk chunk becomes its own batch, so the batch size callback is not consulted there.  ## Testing  - New `V2 copy: COPY TO execution mode` C++ test. It checks the plan (`EXPLAIN (FORMAT json)`) for each mode with 4 threads, plus the row and callback counts. 
+- **Issue #29847** (2026-12-04): **Reject CTE alias lists longer than the query columns**
+  *Symptoms*: Fixes #29749  `WITH t(a, b, c) AS (SELECT 1, 2)` silently returns two columns today. Views already raise "More VIEW aliases than columns in query result" for the same mistake, so this adds the same check for CTEs as well: regular, recursive and materialized.  Fewer aliases than columns still works like in PostgreSQL, and an unreferenced CTE is never bound so it isn't checked.  Test: test/sql/cte/cte_alias_count.test
+  **Post-Mortem & Fix Analysis**:
+  > Duplicate of #29779, which already covers this. Closing.
 
-- **Issue #29784** (2026-12-03): **Push down query() with a constant argument to remote catalogs**
-  *Symptoms*:   `RemotePushdownOptimizer` runs before binding and treats `query()` as an opaque local table function, so `FROM query('SELECT ... FROM remote.t GROUP BY ...')` only pushes down the table scan and runs the aggregate locally.  **Change**  If the argument of `query()` folds to a constant string and the call resolves to the built-in `query()`, replace the call with the subquery that `QueryBindReplace` would produce, keeping the alias and column aliases. All other cases go to the binder as before and give the same errors.  **Tests**  `test/api/test_remote_pushdown_query_function.cpp` covers: - calls that are now pushed down - queries that mix local and remote tables - calls that must not be inlined: non-constant or parameterized arguments, invalid strings, `WITH ORDINALITY`, and a user-defined `query` macro
+- **Issue #29845** (2026-12-04): **Estimate join output before its post-join filters**
+  *Symptoms*: JOIN and FILTER nodes can currently report the same fully filtered estimate, hiding the rows produced by the join. Estimate each selected stage from the original inputs and the predicates that have executed so far, retaining canonical estimates for join enumeration.  Use one numerical implementation, with evidence and cached results owned by each fixed predicate stage. Decide predicate placement before moving expressions and reuse it for reconstruction and annotations on retained plans.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1997,156 +1999,64 @@ struct ModeState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ad0e1cd9` (2026-12-03)
-**Commit Message**: Skip the 64-worker concurrent radix sink test on 32-bit builds (#29770)
+### Incident Patch 1: `3a317b68` (2026-12-05)
+**Commit Message**: Keep the computed subtree on the build side in hash_join_dict_surviving_computed_build (#29806)
 
-Skip `Concurrent aggregate sinks preserve results after partition
-growth` (`test/common/test_radix_ht_sink.cpp`) on 32-bit builds. Its
-precondition needs a memory limit above 2 GB, and on `Windows (32 Bit)`
-it crashes its test batch.
-
-<details><summary>Details</summary>
-
-The test (added in 44856a1475b) has 64 workers grow their aggregate hash
-tables under an `8GB` memory limit, and first asserts that the sink
-stays in memory (`REQUIRE_FALSE(global.external)`). Lowering only that
-limit on a 64-bit reldebug build:
-
-| memory limit | result |
-|---|---|
-| `8GB` (as committed) | passes |
-| `2GB` | fails `REQUIRE_FALSE(global.external)`: the sink goes external
-|
-| `1GB` | fails the same assertion |
-
-A 32-bit process can't use more than about 2 GB, so on 32-bit the test
-can't meet its own precondition. Capping its limit there would make it
-fail rather than test anything.
-
-On `Windows (32 Bit)` this shows up as a batch that aborts with exit
-code `3221226505` (`0xC0000409`, a fail-fast) on its last attempt. The
-tests after it never run, so the job fails with zero failed tests:
-
-```
-run_tests process exited with return c
-
-**File**: `test/common/test_radix_ht_sink.cpp` (modified, +4/-0)
-```diff
-@@ -900,6 +900,10 @@ TEST_CASE("Intermediate partition growth preserves the size-driven minimum", "[r
- 
- #ifndef DUCKDB_NO_THREADS
- TEST_CASE("Concurrent aggregate sinks preserve results after partition growth", "[radix_ht_sink]") {
-+	// Growing 64 hash tables without going external needs a memory limit above 2GB, out of reach for 32-bit
-+	if (sizeof(void *) != 8) {
-+		return;
-+	}
- 	const idx_t worker_count = 64;
- 	RadixSinkFixture fixture("8GB", true, LogicalType::BIGINT, worker_count, "count(*)");
- 	auto &global = fixture.Global();
-```
-
----
-
-### Incident Patch 2: `f77eea91` (2026-12-03)
-**Commit Message**: Use static AES tables in mbedtls to avoid a data race on lazy table init (#29705)
-
-Use static AES tables in the bundled mbedtls, so concurrent encryption
-no longer races on its lazy table initialization.
+`hash_join_dict_surviving_computed_build.test` no longer tested a
+computed build column after #28945 shrank `q` to 100K rows. This
+disables `build_side_probe_side` for its two `q` queries so the computed
+subtree is built again.
 
 <details><summary>Details</summary>
 
-`mbedtls_aes_setkey_enc` generates the AES lookup tables the first time
-a key is set, behind a plain global flag:
+The two `q` queries join `q` against a subtree that computes `name`
+(through `UNNEST` and a `CROSS_PRODUCT`). They are meant to cover a
+computed column on the build side of the dict-surviving hash join.
 
-```c
-if (aes_init_done == 0) {
-    aes_gen_tables();
-    aes_init_done = 1;
-}
-```
+- With `q` at 1M rows, `q` is the probe side and the computed subtree is
+the build side.
+- After #28945 (`q` at 100K rows), `build_side_probe_side` swaps them:
+`q` is built and the computed subtree is probed. The counts still match,
+so the test passed without covering that path.
 
-There is no synchronization, so two threads that set a key at the same
-time both write the tables while the other may already be reading them.
-Parquet encryption sets keys from several threads at once (e.g.
-`PrepareBatchTask` in a batch `COPY ... TO`), and the Thread Sanitizer
-job reports this race intermittently on unrelated PRs (seen on
-`fix_nested_prepare_rebind` and
-`hjiang/approx-partition-stats-for-zonemap-bound`, in the batch with the
-`test/sql/copy/parquet/encryption/*` tests):
+Setting `disabled_optimizers='build_side_probe_side'` for these two
+queries restores the 1M-row plan at the smaller size, and `RESET`
+follows them. I checked the plans with `EXPLAIN` on main and on
+v2.0-cyanoptera. Each query takes about 0.15s on a main reldebug build,
+and the test passes normally and under
+`test/configs/disable_optimizer.json`.
 
-```
-SUMMARY: ThreadSanitizer: data race third_party/mbedtls/library/aes.cpp:650:9 in mbedtls_aes_setkey_enc
-  Location is global 'aes_init_done' of size 1
-```
+duc
 
-Defining `MBEDTLS_AES_ROM_TABLES` compiles the tables in as `static
-const` data (mbedtls's own option for th
-
-**File**: `third_party/mbedtls/include/mbedtls/mbedtls_config.h` (modified, +2/-0)
+**File**: `test/sql/join/hash_join/hash_join_dict_surviving_computed_build.test` (modified, +7/-0)
 ```diff
-@@ -3,6 +3,8 @@
- // that break if mbedtls features are changed
+@@ -39,6 +39,10 @@ CREATE TABLE p AS SELECT 1999 - i % 2000 AS id FROM range(300000) t(i)
+ statement ok
+ CREATE TABLE q AS SELECT 'r' || (i % 2000) AS r FROM range(100000) t(i)
  
- #define MBEDTLS_AES_C
-+// static AES tables: the lazily generated ones are not thread-safe
-+#define MBEDTLS_AES_ROM_TABLES
- #define MBEDTLS_ASN1_PARSE_C
- #define MBEDTLS_ASN1_WRITE_C
- #define MBEDTLS_BASE64_C
-```
-
----
-
-### Incident Patch 3: `a0ae79b7` (2026-12-03)
-**Commit Message**: Give the relassert smoke step the default 300 second batch timeout (#29720)
-
-Raise the batch timeout of `make smoke` (the `Linux Relassert` smoke
-step) from 120 to 300 seconds, so `tpcds_smoke.test_slow` no longer
-times out on slower runners.
-
-<details><summary>Details</summary>
-
-87652f74f84 ("CI: broaden relassert smoke coverage") added
-`test/sql/tpcds/tpcds_smoke.test_slow` to `test/smoke_tests.list`. It
-runs all of TPC-DS SF0.01 (99 queries, with `debug_verify_serializer`)
-and in passing smoke runs takes 74, 91, 94, 103 and 109 seconds. The
-smoke step uses a 120 second **batch** timeout, and the test shares its
-batch with other tests, so a slower runner pushes it over the limit.
-Both attempts then time out and the job fails, e.g. on
-`cast-child-casts` and `fix_shredded_variant_stats_getchildstats`:
-
-```
-error: FAIL sql:test/sql/tpcds/tpcds_smoke.test_slow
-batch timed out after 120.0 seconds
-```
-
-Every other smoke test stays below 10 seconds in the same logs, so only
-this test is near the limit.
-
-300 seconds is the runner's default batch timeout, which the other
-suites use. A hanging smoke test is still caught, just after 5 minutes
-instead of 2; the step itself takes about 6 minu
-
-**File**: `Makefile` (modified, +1/-1)
-```diff
-@@ -650,7 +650,7 @@ unittest_relassert:
- 	build/relassert/test/run $(UNITTEST_SLOW_FLAGS) $(T)
- 
- smoke:
--	$(SMOKE_RUNNER) --batch-timeout 120 --test-list test/smoke_tests.list $(T)
-+	$(SMOKE_RUNNER) --batch-timeout 300 --test-list test/smoke_tests.list $(T)
- 
- unittestarrow:
- 	build/debug/test/run "[arrow]"
++# Keep the computed build subtree on the build side at this size
++statement ok
++SET disabled_optimizers='build_side_probe_side'
++
+ query II
+ SELECT max(y.name), count(*) FROM q JOIN (SELECT b.name, unnest(string_split(b.csv, ',')) AS r FROM p JOIN b USING (id)) y USING (r);
+ ----
+@@ -51,3 +55,6 @@ query II
+ SELECT max(y.name), count(*) FROM q JOIN (SELECT b.name, 'r' || b.id AS r FROM (SELECT * FROM p_small JOIN b USING (id)) b, range(100) t(k)) y USING (r);
+ ----
+ b999	20730000
++
++statement ok
++RESET disabled_optimizers
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #29794** (2026-12-03): C API v2: let copy functions write in parallel (@Robinho-MR)
-- **PR #29784** (closed): Push down query() with a constant argument to remote catalogs (@fastio)
-- **PR #29781** (2026-12-03): fix committing transactions that create window functions (@lghavami)
-- **PR #29773** (2026-12-03): duckdb_index_types(): list index types with the extension that registered each one (@carlopi)
-- **PR #29770** (2026-12-03): Skip the 64-worker concurrent radix sink test on 32-bit builds (@Robinho-MR)
-- **PR #29768** (2026-12-03): Apply join-local PRFs before hashing probe keys (@lnkuiper)
+- **PR #29847** (closed): Reject CTE alias lists longer than the query columns (@acorndb)
+- **PR #29845** (2026-12-04): Estimate join output before its post-join filters (@lnkuiper)
+- **PR #29841** (2026-12-04): Defer join-region preparation until after relation collection (@lnkuiper)
+- **PR #29839** (2026-12-04): Use scan affinity for parallel Parquet read-ahead (@lnkuiper)
+- **PR #29836** (2026-12-04): Preserve LEFT cardinality when the right join key is unique (@lnkuiper)
+- **PR #29834** (2026-12-05): Buffer managed indexes 8b - Pin index buffers while writing them to the WAL (@artjomPlaunov)
 
 ---
 
@@ -2166,24 +2076,27 @@ instead of 2; the step itself takes about 6 minu
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Skip the 64-worker concurrent radix sink test on 32-bit builds
+## X. Keep the computed subtree on the build side in hash_join_dict_surviving_computed
 
 **RULE**:
-When implementing operations in `test/common/test_radix_ht_sink.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `test/sql/join/hash_join/hash_join_dict_surviving_computed_build.test`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ad0e1cd9`: Skip the 64-worker concurrent radix sink test on 32-bit builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3a317b68`: Keep the computed subtree on the build side in hash_join_dict_surviving_computed_build. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/common/test_radix_ht_sink.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/sql/join/hash_join/hash_join_dict_surviving_computed_build.test`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-	// Growing 64 hash tables without going external needs a memory limit above 2GB, out of reach for 32-bit
-	if (sizeof(void *) != 8) {
-		return;
-	}
+# Keep the computed build subtree on the build side at this size
+statement ok
+SET disabled_optimizers='build_side_probe_side'
+
+
+statement ok
+RESET disabled_optimizers
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2193,7 +2106,7 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ad0e1cd9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3a317b68` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T21:30:16.694Z",
+  "last_updated": "2026-12-05T21:40:18.940Z",
   "total_verified_learnings": 9231,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31107,
+  "total_items": 31112,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112449,10 +112449,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "repository": "duckdb/duckdb",
-      "source_version": "68f07121",
-      "content_hash": "eecf2e7f4485a8d79a5b9c5a1c2a734851ea05070b9447ca02b43e69e7509dca",
+      "source_version": "c3285b74",
+      "content_hash": "8346e0b96aea4971db15a4042ec2a8f62bfc36adcd5838abd447a4cea5cb3aae",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T23:04:43.121Z"
+      "persisted_at": "2026-12-05T21:40:12.933Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb",
@@ -112461,10 +112461,10 @@
       "relative_path": "08_VERIFICATION/duckdb-duckdb-verification-protocol-empirical-defect-shield-for-duckdb-duckdb.md",
       "title": "Verification Protocol: Empirical Defect Shield for duckdb/duckdb",
       "repository": "duckdb/duckdb",
-      "source_version": "68f07121",
-      "content_hash": "29a19c3413d0db93672f575ad17628d782c35d93827ad9cc79218aebfdbcbc83",
+      "source_version": "c3285b74",
+      "content_hash": "ae764d4af5fc4eecaaca68db1d13a8bd3533bd13ebb0e05e9efa26abe74049b6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T23:04:43.333Z"
+      "persisted_at": "2026-12-05T21:40:13.178Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants",
@@ -114657,10 +114657,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "9d1d496e",
-      "content_hash": "4ef5ae3ea2694462855e0c34c42e6fe38a1cb18c81ab846af6d65e8cadf1f139",
+      "source_version": "a57bdca7",
+      "content_hash": "6cd6fb6b953e7e7b3e9095ed3fcddf9583a1c2fedc72ae93d17711e066f3254a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T16:25:06.001Z"
+      "persisted_at": "2026-12-05T21:40:10.363Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114669,10 +114669,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "9d1d496e",
-      "content_hash": "f14c9542def24e6b150a80ff984eeff4b3cf2b00091bc800e6b78395c668193c",
+      "source_version": "a57bdca7",
+      "content_hash": "d5c014673a91bc29082d71765e536e9c5c3eef9fd1cd9b28ccd3e18b642cc625",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T16:25:06.314Z"
+      "persisted_at": "2026-12-05T21:40:10.826Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114754,9 +114754,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "bc457ffdd421ca7fc99778ad354f19af2c9ec64ef8107f3d1c5384fc6e5b3b64",
+      "content_hash": "7a17a150b45d40c78d4f6ecea7bc369f82141af427bf6e0c32ed8339f415b79d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T16:25:12.107Z"
+      "persisted_at": "2026-12-05T21:40:17.315Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114766,9 +114766,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "bb3e1026f0bea3f84f72752cf967698440b355f0620ad77b88485c4a78db0d05",
+      "content_hash": "e4f1a253177b5261a19401851f53cbe34b82673361ea03650d0f0454a837e661",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T16:25:12.370Z"
+      "persisted_at": "2026-12-05T21:40:17.797Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -222812,8 +222812,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "9d1d496e",
-      "content_hash": "9f2bbbe19ddb3032410fb64ab175e166117a9d8613f0138b946c0a9b3bc27792",
+      "source_version": "a57bdca7",
+      "content_hash": "181632f60f6b2498d50284bd3de27f5db7ded1667a810ae8b494ff5340503076",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -223186,6 +223186,11 @@
           "number": 12458,
           "title": "retry a PUT whose payload stream the transport gave up, instead of a false local",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12482,
+          "title": "curb update resync loops, fail-fast orphan waits, fix tracing",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223193,7 +223198,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T16:25:04.987Z",
+      "verified_at": "2026-12-05T21:40:09.486Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230450,7 +230455,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
       "source_version": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw",
-      "content_hash": "9a77822f807f0f392def99fee40d8bacb3b0312aa7a5ba413b640058bf688ed4",
+      "content_hash": "919ae876711442e13690bbe665233062a92c99ce01123b6fa6a584479aa5c5d7",
       "dossier_path": "07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md",
       "promoted_rules": [],
@@ -230459,7 +230464,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T23:55:08.644Z",
+      "verified_at": "2026-12-05T21:39:56.633Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230476,9 +230481,9 @@
       "title": "Research & Knowledge Intelligence: Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw Core Invariants",
       "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
       "source_version": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw",
-      "content_hash": "1acfa4e2b50ac00ccf62487a316c12687cf2eab268c64729a1a9d93e69f3097b",
+      "content_hash": "2447d8d47cd694f817d3302163f6fc7efb479130b674631c1b41eed72dd322b6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T23:55:09.372Z"
+      "persisted_at": "2026-12-05T21:39:57.255Z"
     },
     "learn-huggingface-edge0-edge0-145b-nvfp4": {
       "learning_id": "learn-huggingface-edge0-edge0-145b-nvfp4",
@@ -230663,9 +230668,9 @@
       "title": "Research & Knowledge Intelligence: hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings Core Invariants",
       "repository": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f5877d5104489afc17f249139d0747dd887a9424980b926b5c4aca707e8b8f7",
+      "content_hash": "cb19054d40b81a044ad6a2f9b766b06feebc908229bfc0c4c5e19abf15a62068",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T23:55:28.220Z"
+      "persisted_at": "2026-12-05T21:40:16.441Z"
     },
     "domain_intelligence-technical-construction-intelligence-shopify-react-native-skia-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-shopify-react-native-skia-learnings-core-inv",
@@ -246210,8 +246215,8 @@
       "slug": "duckdb-duckdb",
       "platform": "github",
       "source_url": "https://github.com/duckdb/duckdb",
-      "source_version": "68f07121",
-      "content_hash": "eba01274b9262e93b18064780e4de45feed7bb2ac1217b67fcd227eae1cbcb4d",
+      "source_version": "c3285b74",
+      "content_hash": "40b0adab54a130d9da40b740a22242ce79a6859917b2049e17e9a4ad89bebf94",
       "dossier_path": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "promoted_rules": [
@@ -246299,6 +246304,11 @@
           "number": 12313,
           "title": "a batch of wrong results and internal errors found by extended testing",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12483,
+          "title": "Keep the computed subtree on the build side in hash_join_dict_surviving_computed",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246306,7 +246316,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T23:04:42.341Z",
+      "verified_at": "2026-12-05T21:40:12.066Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246397,9 +246407,9 @@
       "title": "Architecture Intelligence: duckdb-duckdb-learnings Core Invariants",
       "repository": "duckdb-duckdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "9aa9a60e993fe13b4a54d2e512a4cd568fb9ab96b808829cf67c66f1f18c7de0",
+      "content_hash": "bb2dc16b6b2ceb545ebc39d5b31de4c8433c9b63d1021f10a2c68b4e3e2d8126",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T21:42:59.487Z"
+      "persisted_at": "2026-12-05T21:40:18.683Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb-learnings",
@@ -246409,9 +246419,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for duckdb-duckdb-learnings",
       "repository": "duckdb-duckdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "8c222700bad1df3abe516f1eb61cd7d29e55614fd548fd54ea722f3313fca986",
+      "content_hash": "9c951713d312bdcb0a1eaeef9b905d09a78be2f756462eddfc83f4af38794282",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T21:42:59.721Z"
+      "persisted_at": "2026-12-05T21:40:18.940Z"
     },
     "learn-github-clickhouse-clickhouse": {
       "learning_id": "learn-github-clickhouse-clickhouse",
@@ -341421,10 +341431,10 @@
       "relative_path": "12_DECISIONS/ADR-freenet-freenet-core-adr-subsystem-boundary-modular-decoupling-in-freenet-freene.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "014f59e9",
-      "content_hash": "db562325926b5044249c24b6fc9d44827370a559e64e90558fe447e83e18e1bf",
+      "source_version": "a57bdca7",
+      "content_hash": "9a6e0c73600a3f5a9e5799d3878fa4f742cfc0a45a1abbc10654963de195ec21",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T09:35:29.677Z"
+      "persisted_at": "2026-12-05T21:40:10.608Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-ling-3-2-air-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-ling-3-2-air-learnings-core-invar",
@@ -341458,9 +341468,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "1c416300e94d5d63e6bc4d78be98834f7eea5faba306a957794ea39f5734e22f",
+      "content_hash": "b61f48f4eaf9d9afb686194c72f2fad35bbeed1e9886f3632c7bcea88e4b2494",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T09:40:31.177Z"
+      "persisted_at": "2026-12-05T21:40:17.579Z"
     },
     "rule-10131": {
       "learning_id": "rule-10131",
@@ -431669,6 +431679,70 @@
       "content_hash": "5708badbe7eb823cc84bbae2a9772883fdd809ce0ef165aad67d0ac40e19a477",
       "domain_letter": "D",
       "persisted_at": "2026-12-05T21:30:14.823Z"
+    },
+    "rule-12482": {
+      "learning_id": "rule-12482",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12482,
+      "title": "curb update resync loops, fail-fast orphan waits, fix tracing",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "a57bdca7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T21:40:09.486Z"
+    },
+    "candidate_directive-curb-update-resync-loops-fail-fast-orphan-waits-fix-tracing": {
+      "item_id": "candidate_directive-curb-update-resync-loops-fail-fast-orphan-waits-fix-tracing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RQB7-curb-update-resync-loops-fail-fast-orphan-waits-fix-tracing.md",
+      "title": "curb update resync loops, fail-fast orphan waits, fix tracing",
+      "repository": "freenet/freenet-core",
+      "source_version": "a57bdca7",
+      "content_hash": "cf10f362b7751ca3bd4f1309f4aeb0e236fbbcb4b281738348345344d0534654",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T21:40:10.103Z"
+    },
+    "rule-12483": {
+      "learning_id": "rule-12483",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12483,
+      "title": "Keep the computed subtree on the build side in hash_join_dict_surviving_computed",
+      "source_url": "https://github.com/duckdb/duckdb",
+      "source_version": "c3285b74",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T21:40:12.066Z"
+    },
+    "candidate_directive-keep-the-computed-subtree-on-the-build-side-in-hash_join_dict_surviving_computed": {
+      "item_id": "candidate_directive-keep-the-computed-subtree-on-the-build-side-in-hash_join_dict_surviving_computed",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RWQN-keep-the-computed-subtree-on-the-build-side-in-hash_join_dict_surviving_computed.md",
+      "title": "Keep the computed subtree on the build side in hash_join_dict_surviving_computed",
+      "repository": "duckdb-duckdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "85c0034acaa1d4a3270bef4c627a680278b7adec1007cf4542952921040780ae",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T21:40:18.434Z"
+    },
+    "candidate_directive-core-curb-update-resync-loops-fail-fast-orphan-waits-fix-tracing": {
+      "item_id": "candidate_directive-core-curb-update-resync-loops-fail-fast-orphan-waits-fix-tracing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RVOI-core-curb-update-resync-loops-fail-fast-orphan-waits-fix-tracing.md",
+      "title": "core): curb update resync loops, fail-fast orphan waits, fix tracing",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1324178762e7c20d42e6502d0a141c4b9b7f71cb51bde60b5b6b947487d60661",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T21:40:17.062Z"
     }
   },
   "ai-builder-brain": {

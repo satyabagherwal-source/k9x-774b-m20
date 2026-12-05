@@ -4,22 +4,22 @@
 {
   "source_repository": "duckdb/duckdb",
   "source_url": "https://github.com/duckdb/duckdb",
-  "source_version": "68f07121",
+  "source_version": "c3285b74",
   "license": "MIT",
-  "timestamp": "2026-12-04T23:04:42.899Z",
+  "timestamp": "2026-12-05T21:40:12.674Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-duckdb-duckdb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [duckdb/duckdb](https://github.com/duckdb/duckdb) (Revision: `68f07121`).  
-> **License**: MIT | **Timestamp**: `2026-12-04T23:04:42.899Z`  
+> **Provenance**: Harvested from [duckdb/duckdb](https://github.com/duckdb/duckdb) (Revision: `c3285b74`).  
+> **License**: MIT | **Timestamp**: `2026-12-05T21:40:12.674Z`  
 > **Learning ID**: `learn-github-duckdb-duckdb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `duckdb/duckdb` (Commit: `68f07121`)
+- **Target Repository**: `duckdb/duckdb` (Commit: `c3285b74`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T23:04:41.297Z  
+> **Harvest Timestamp**: 2026-12-05T21:40:10.923Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: DuckDB is a high-performance analytical database system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 43746 stars
+- **Stars / Engagement**: 43766 stars
 
 ---
 
@@ -1982,837 +1982,55 @@ struct ModeState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f5af6612` (2026-12-04)
-**Commit Message**: Fix a batch of wrong results and internal errors found by extended testing (#29769)
+### Incident Patch 1: `3a317b68` (2026-12-05)
+**Commit Message**: Keep the computed subtree on the build side in hash_join_dict_surviving_computed_build (#29806)
 
-This PR collects 39 independent fixes for wrong results, internal
-errors, two scans / attaches that do not return and a few out-of-bounds
-reads. Each of the first commits is one fix with its own sqllogictest,
-followed by a few small follow-up commits (a revert and test adjustments
-for the CI configurations), so the PR can be read commit by commit; the
-commits do not depend on each other apart from touching the same file in
-a few places.
+`hash_join_dict_surviving_computed_build.test` no longer tested a
+computed build column after #28945 shrank `q` to 100K rows. This
+disables `build_side_probe_side` for its two `q` queries so the computed
+subtree is built again.
 
-The individual changes, each with a reproduction, the cause and what was
-tested, are described in the pull requests on my fork that are listed
-below (every commit message names its fork PR). I am happy to split any
-of them out into its own PR on request.
+<details><summary>Details</summary>
 
-### Storage, WAL and indexes
+The two `q` queries join `q` against a subtree that computes `name`
+(through `UNNEST` and a `CROSS_PRODUCT`). They are meant to cover a
+computed column on the build side of the dict-surviving hash join.
 
-- A checkpoint drops the sign of NaN values in a FLOAT/DOUBLE column
-that holds only NaNs - https://github.com/h4nsmuller/duckdb/pull/6
-- A corrupt DECIMAL width/scale inside a stored VARIANT value reads out
-of bounds or gives a wrong value -
-https://github.com/h4nsmuller/duckdb/pull/36
-- ATTACH hangs and grows without bound when a WAL row group entry names
-a block far outside the dat
+- With `q` at 1M rows, `q` is the probe side and the computed subtree is
+the build side.
+- After #28945 (`q` at 100K rows), `build_side_probe_side` swaps them:
+`q` is built and the computed subtree is probed. The counts still match,
+so the test passed without covering that path.
 
-**File**: `extension/icu/icu-timebucket.cpp` (modified, +3/-3)
+Setting `disabled_optimizers='build_side_probe_side'` for these two
+queries restores the 1M-row plan at the smaller size, and `RESET`
+follows them. I checked the plans with `EXPLAIN` on main and on
+v2.0-cyanoptera. Each query takes about 0.15s on a main reldebug build,
+and the test passes normally and under
+`test/configs/disable_optimizer.json`.
+
+duc
+
+**File**: `test/sql/join/hash_join/hash_join_dict_surviving_computed_build.test` (modified, +7/-0)
 ```diff
-@@ -507,9 +507,9 @@ struct ICUTimeBucket : public ICUDateFunc {
- 				throw NotImplementedException("Bucket type not implemented for ICU TIME_BUCKET");
- 			}
- 		} else {
--			TernaryExecutor::Execute<interval_t, timestamp_tz_t, interval_t, timestamp_tz_t>(
--			    bucket_width_arg, ts_arg, offset_arg, result,
--			    [&](interval_t bucket_width, timestamp_tz_t ts, interval_t offset) {
-+			TernaryExecutor::Execute<interval_t, TB, interval_t, timestamp_tz_t>(
-+			    bucket_width_arg, ts_arg, offset_arg, result, [&](interval_t bucket_width, TB tb, interval_t offset) {
-+				    const auto ts = TruncCast<TB, timestamp_tz_t>(tb);
- 				    return OffsetTernaryOperator::Operation(bucket_width, ts, offset, calendar);
- 			    });
- 		}
-```
-
-**File**: `extension/json/json_functions/json_create.cpp` (modified, +43/-8)
-```diff
-@@ -4,6 +4,7 @@
- #include "duckdb/common/vector/map_vector.hpp"
- #include "duckdb/common/vector/union_vector.hpp"
- #include "duckdb/common/vector/struct_vector.hpp"
-+#include "duckdb/common/type_visitor.hpp"
- #include "duckdb/execution/expression_executor.hpp"
- #include "duckdb/function/cast/cast_function_set.hpp"
- #include "duckdb/function/cast/default_casts.hpp"
-@@ -302,6 +303,22 @@ static LogicalType GetJSONType(StructNames &const_struct_names, const LogicalTyp
- 	}
- }
+@@ -39,6 +39,10 @@ CREATE TABLE p AS SELECT 1999 - i % 2000 AS id FROM range(300000) t(i)
+ statement ok
+ CREATE TABLE q AS SELECT 'r' || (i % 2000) AS r FROM range(100000) t(i)
  
-+//! Whether the JSON text of a value of this type depends on settings: a TIMESTAMPTZ is written in the session time
-+//! zone, and GEOMETRY in the format of the json_geometry_format setting
-+static bool JSONTextDependsOnSettings(const LogicalType &type) {
-+	return TypeVisitor::Contains(type, [](const LogicalType &child_type) {
-+		switch (child_type.id()) {
-+		case LogicalTypeId::TIMESTAMP_TZ:
-+		case LogicalTypeId::TIMESTAMP_TZ_NS:
-+		case LogicalTypeId::GEOMETRY:
-+		case LogicalTypeId::GEOGRAPHY:
-+			return true;
-+		default:
-+			return false;
-+		}
-+	});
-+}
++# Keep the computed build subtree on the build side at this size
++statement ok
++SET disabled_optimizers='build_side_probe_side'
 +
- //! Resolves the argument types and the struct names - this is called from both resolve_types and bind, which only
- //! works because the JSON type of a JSON type is the same type
- static unique_ptr<FunctionData> JSONCreateBindParams(BoundScalarFunction &bound_function,
-@@ -323,6 +340,10 @@ static unique_ptr<FunctionData> JSONCreateBindParams(BoundScalarFunction &bound_
- 		} else {
- 			// Value, cast to types that we can put in JSON
- 			bound_arguments.push_back(GetJSONType(const_struct_names, type));
-+			if (JSONTextDependsOnSettings(type)) {
-+				// the settings are read when the function runs, like a cast of such a value to VARCHAR
-+				bound_function.SetStability(FunctionStability::CONSISTENT_WITHIN_QUERY);
-+			}
- 		}
- 	}
- 	return make_uniq<JSONCreateFunctionData>(std::move(const_struct_names));
-@@ -673,15 +694,15 @@ static void CreateValuesStruct(const StructNames &names, yyjson_mut_doc *doc, yy
- }
- 
- static void CreateValuesTuple(const StructNames &names, yyjson_mut_doc *doc, yyjson_mut_val *vals[], Vector &value_v,
--                              idx_t count) {
-+                              idx_t count, const JSONCopyFormatOptions &options) {
- 	// a TUPLE becomes a JSON array (matching how Python serializes tuples)
- 	for (idx_t i = 0; i < count; i++) {
- 		vals[i] = yyjson_mut_arr(doc);
- 	}
- 	auto nested_vals = JSONCommon::AllocateArray<yyjson_mut_val *>(doc, count);
- 	auto &entries = StructVector::GetEntries(value_v);
- 	for (idx_t entry_i = 0; entry_i < entries.size(); entry_i++) {
--		CreateValues(names, doc, nested_vals, entries[entry_i], count);
-+		CreateValues(names, doc, nested_vals, entries[entry_i], count, options);
- 		for (idx_t i = 0; i < count; i++) {
- 			yyjson_mut_arr_append(vals[i], nested_vals[i]);
- 		}
-@@ -1022,7 +1043,7 @@ static void CreateValues(const StructNames &names, yyjson_mut_doc *doc, yyjson_m
- 		CreateValuesStruct(names, doc, vals, value_v, count, options);
- 		break;
- 	case LogicalTypeId::TUPLE:
--		CreateValuesTuple(names, doc, vals, value_v, count);
-+		CreateValuesTuple(names, doc, vals, value_v, count, options);
- 		break;
- 	case LogicalTypeId::MAP:
- 		CreateValuesMap(names, doc, vals, value_v, count, options);
-@@ -1606,7 +1627,7 @@ ScalarFunctionSet JSONFunctions::GetRowToJSONFunction() {
- 
- struct NestedToJSONCastData : public BoundCastData {
- public:
--	explicit NestedToJSONCastData(Context &context_p) : context(context_p) {
-+	explicit NestedToJSONCastData(optional_ptr<Context> context_p) : context(context_p) {
- 	}
- 
- 	unique_ptr<BoundCastData> Copy() const override {
-@@ -1616,7 +1637,8 @@ struct NestedToJSONCastData : public BoundCastData {
- 	}
- 
- public:
--	Context &context;
-+	//! The services of the session the cast was bound in - only set for a cast that depends on its settings
-+	optional_ptr<Context> context;
- 	StructNames const_struct_names;
- };
- 
-@@ -1628,14 +1650,27 @@ static bool AnyToJSONCast(Vector &source, Vector &result, idx_t count, CastParam
- 	const auto &names = cast_data.const_struct_names;
- 
- 	JSONCopyFormatOptions options;
--	options.context = cast_data.context;
--	options.geometry_format = ClientGeometryFormat(cast_data.context);
-+	if (cast_data.context) {
-+		options.context = cast_data.context;
-+		options.geometry_format = ClientGeometryFormat(*cast_data.context);
-+	}
- 	ToJSONFunctionInternal(names, source, count, result, alc, options);
- 	return true;
- }
- 
- static BoundCastInfo AnyToJSONCastBind(BindCastInput &input, const LogicalType &source, const LogicalType &target) {
--	auto cast_data = make_uniq<NestedToJSONCastData>(input.GetContext());
-+	if (TypeVisitor::Contains(source, LogicalTypeId::TYPE)) {
-+		// there is no cast from TYPE to JSON, so a TYPE nested in another type cannot be cast either
-+		throw ConversionException(input.query_location,
-+		                          TryCast::UnimplementedCastMessage(LogicalType::TYPE(), LogicalType::JSON()));
-+	}
-+	// a cast that does not depend on settings can outlive the session it was
-```
-
-**File**: `extension/json/json_functions/json_serialize_sql.cpp` (modified, +2/-0)
-```diff
-@@ -166,6 +166,8 @@ ScalarFunctionSet JSONFunctions::GetSerializeSqlFunction() {
- 	ScalarFunction func({}, LogicalType::JSON(), JsonSerializeFunction, JsonSerializeBind, nullptr,
- 	                    JSONFunctionLocalState::Init);
- 	func.GetProperties().SetRequiresExpressionNames(true);
-+	// the statement is parsed with the parser options of the session
-+	func.SetStability(FunctionStability::CONSISTENT_WITHIN_QUERY);
- 
- 	func.GetSignature()
- 	    .AddParameter("sql", LogicalType::VARCHAR)
-```
-
-**File**: `extension/parquet/parquet_metadata.cpp` (modified, +16/-7)
-```diff
-@@ -29,6 +29,7 @@
- #include "duckdb/common/optional_idx.hpp"
- #include "duckdb/common/optional_ptr.hpp"
- #include "duckdb/common/pair.hpp"
-+#include "duckdb/common/types/blob.hpp"
- #include "duckdb/common/shared_ptr_ipp.hpp"
- #include "duckdb/common/string.hpp"
- #include "duckdb/common/string_util.hpp"
-@@ -203,19 +204,27 @@ static string PrintParquetElementToString(T &&entry) {
- 	return ss.str();
- }
- 
-+//! Text of the file that is not valid UTF-8 is shown with its bytes escaped, like the string statistics
-+static Value ParquetStringValue(const string &value) {
-+	if (!Value::StringIsValid(value)) {
-+		return Value(Blob::ToString(string_t(value)));
-+	}
-+	return Value(value);
-+}
+ query II
+ SELECT max(y.name), count(*) FROM q JOIN (SELECT b.name, unnest(string_split(b.csv, ',')) AS r FROM p JOIN b USING (id)) y USING (r);
+ ----
+@@ -51,3 +55,6 @@ query II
+ SELECT max(y.name), count(*) FROM q JOIN (SELECT b.name, 'r' || b.id AS r FROM (SELECT * FROM p_small JOIN b USING (id)) b, range(100) t(k)) y USING (r);
+ ----
+ b999	20730000
 +
- template <class T>
- static Value ParquetElementString(T &&value, bool is_set) {
- 	if (!is_set) {
- 		return Value();
- 	}
--	return Value(ConvertParquetElementToString(value));
-+	return ParquetStringValue(ConvertParquetElementToString(value));
- }
- 
- static Value ParquetElementStringVal(const string &value, bool is_set) {
- 	if (!is_set) {
- 		return Value();
- 	}
--	return Value(value);
-+	return ParquetStringValue(value);
- }
- 
- template <class T>
-@@ -518,8 +527,8 @@ void ParquetRowGroupMetadataProcessor::ReadRow(vector<reference<Vector>> &output
- 	// num_values
- 	output[7].get().Append(Value::BIGINT(col_meta.num_values));
- 	// path_in_schema
--	output[8].get().Append(StringUtil::Join(col_meta.path_in_schema, ", ",
--	                                        [](const duckdb_parquet::ParquetString &part) { return string(part); }));
-+	output[8].get().Append(ParquetStringValue(StringUtil::Join(
-+	    col_meta.path_in_schema, ", ", [](const duckdb_parquet::ParquetString &part) { return string(part); })));
- 	// type
- 	output[9].get().Append(ConvertParquetElementToString(col_meta.type));
- 	// stats_min
-@@ -735,7 +744,7 @@ void ParquetSchemaProcessor::ReadRow(vector<reference<Vector>> &output, idx_t ro
- 	// file_name
- 	output[0].get().Append(reader.file.path);
- 	// name
--	output[1].get().Append(string(column.name));
-+	output[1].get().Append(ParquetStringValue(string(column.name)));
- 	// type
- 	output[2].get().Append(ParquetElementString(column.type, column.__isset.type));
- 	// type_length
-@@ -1149,8 +1158,8 @@ void ParquetPageIndexProcessor::ReadRow(vector<reference<Vector>> &output, idx_t
- 	output[2].get().Append(Value::BIGINT(NumericCast<int64_t>(chunk.column_idx)));
- 	// path_in_schema
- 	output[3].get().Append(
--	    Value(StringUtil::Join(column.meta_data.path_in_schema, ", ",
--	                           [](const duckdb_parquet::ParquetString &part) { return string(part); })));
-+	    ParquetStringValue(StringUtil::Join(column.meta_data.path_in_schema, ", ",
-+	                                        [](const duckdb_parquet::ParquetString &part) { return string(part); })));
- 	// page_id
- 	output[4].get().Append(Value::BIGINT(NumericCast<int64_t>(page_idx)));
- 
-```
-
-**File**: `extension/parquet/parquet_reader.cpp` (modified, +31/-0)
-```diff
-@@ -2905,6 +2905,26 @@ ParquetPrefetchStrategy ParquetReader::ColumnWisePrefetch(ParquetReaderScanState
- 	return strategy;
- }
- 
-+//! Rows that are produced without reading a column chunk come from the row count of the row group alone. Every
-+//! column chunk has a value (or NULL) per row, so a row group cannot have more rows than its chunks have values
-+static void ValidateRowGroupRowCount(const ParquetReader &reader, const duckdb_parquet::RowGroup &group) {
-+	for (auto &column : group.columns) {
-+		if (!column.__isset.meta_data) {
-+			// only the metadata of an encrypted column is not part of the footer
-+			if (!column.__isset.encrypted_column_metadata) {
-+				throw InvalidInputException("Failed to read file \"%s\": column chunk is missing its metadata",
-+				                            reader.GetFileName());
-+			}
-+			continue;
-+		}
-+		if (column.meta_data.num_values < group.num_rows) {
-+			throw DataCorruptionException(
-+			    "Failed to read file \"%s\": metadata is corrupt. Column has %lld values but row group has %lld rows",
-+			    reader.GetFileName(), column.meta_data.num_values, group.num_rows);
-+		}
-+	}
-+}
-+
- ParquetPrefetchStrategy ParquetReader::RegisterRowGroupReads(ClientContext &context, ParquetReaderScanState &state) {
- 	const bool log_prefetch =
- 	    Logger::Get(context).ShouldLog(ParquetPrefetchLogType::NAME, ParquetPrefetchLogType::LEVEL);
-@@ -2923,6 +2943,13 @@ ParquetPrefetchStrategy ParquetReader::RegisterRowGroupReads(ClientContext &cont
- 	state.group_offset = GetRowGroupOffset(*this, state.group_index);
- 
- 	auto &group = GetGroup(state);
-+	// the schema is checked against the column chunks of the first row group: the others must have the same chunks
-+	auto expected_column_count = GetFileMetadata()->row_groups[0].columns.size();
-+	if (group.columns.size() != expected_column_count) {
-+		throw DataCorruptionException(
-+		    "Failed to read file \"%s\": Parquet row group %llu column count mismatch (expected %llu, found %llu)",
-+		    GetFileName(), state.group_index, expected_column_count, group.columns.size());
-+	}
- 	// rule the row group out on the statistics of all filters before any column reads a Bloom filter
- 	if (filters && group.num_rows > 0 && FiltersExcludeRowGroup(context, state, false)) {
- 		rows_read += NumericCast<idx_t>(group.num_rows);
-@@ -2935,6 +2962,10 @@ ParquetPrefetchStrategy ParquetReader::RegisterRowGroupReads(ClientContext &cont
- 		PrepareRowGroupBuffer(context, state, col_idx);
- 		state.GetColumnReader(i).GatherColumnChunks(scanned_column_chunks);
- 	}
-+	if (scanned_column_chunks.empty() && group.num_rows > 0) {
-+		// no column chunk is read: nothing else compares the row count with the contents of the row group
-+		ValidateRowGroupRowCount(*this, group);
-+	}
- 	// the row group statistics could not rule the row group out - the page index may still rule out pages
- 	PreparePageIndex(context, state);
- 	uint64_t to_scan_compressed_bytes = 0;
-```
-
-**File**: `extension/parquet/parquet_statistics.cpp` (modified, +22/-7)
-```diff
-@@ -66,6 +66,17 @@ namespace duckdb {
- using duckdb_parquet::ConvertedType;
- using duckdb_parquet::Type;
- 
-+//! The deprecated min/max fields are bounds under a signed comparison of the bytes. For BYTE_ARRAY and
-+//! FIXED_LEN_BYTE_ARRAY columns that is not the order of the values (strings and blobs compare as unsigned bytes,
-+//! decimals and UUIDs as numbers), so these bounds can only be used when they are equal.
-+static bool CanUseDeprecatedMinMax(const ParquetColumnSchema &schema_ele,
-+                                   const duckdb_parquet::Statistics &parquet_stats) {
-+	if (schema_ele.parquet_type != Type::BYTE_ARRAY && schema_ele.parquet_type != Type::FIXED_LEN_BYTE_ARRAY) {
-+		return true;
-+	}
-+	return parquet_stats.__isset.min && parquet_stats.__isset.max && parquet_stats.min == parquet_stats.max;
-+}
-+
- unique_ptr<BaseStatistics> ParquetStatisticsUtils::CreateNumericStats(const LogicalType &type,
-                                                                       const ParquetColumnSchema &schema_ele,
-                                                                       const duckdb_parquet::Statistics &parquet_stats) {
-@@ -75,16 +86,17 @@ unique_ptr<BaseStatistics> ParquetStatisticsUtils::CreateNumericStats(const Logi
- 	// `max_value`. All are optional. such elegance.
- 	Value min;
- 	Value max;
-+	const bool use_deprecated = CanUseDeprecatedMinMax(schema_ele, parquet_stats);
- 	if (parquet_stats.__isset.min_value) {
- 		min = ParquetStatisticsUtils::ConvertValue(type, schema_ele, parquet_stats.min_value);
--	} else if (parquet_stats.__isset.min) {
-+	} else if (use_deprecated && parquet_stats.__isset.min) {
- 		min = ParquetStatisticsUtils::ConvertValue(type, schema_ele, parquet_stats.min);
- 	} else {
- 		min = Value(type);
- 	}
- 	if (parquet_stats.__isset.max_value) {
- 		max = ParquetStatisticsUtils::ConvertValue(type, schema_ele, parquet_stats.max_value);
--	} else if (parquet_stats.__isset.max) {
-+	} else if (use_deprecated && parquet_stats.__isset.max) {
- 		max = ParquetStatisticsUtils::ConvertValue(type, schema_ele, parquet_stats.max);
- 	} else {
- 		max = Value(type);
-@@ -100,14 +112,15 @@ static unique_ptr<BaseStatistics> CreateWideDecimalStats(const LogicalType &type
- 	auto stats = BignumStats::CreateUnknown(type);
- 	Value min;
- 	Value max;
-+	const bool use_deprecated = CanUseDeprecatedMinMax(schema_ele, parquet_stats);
- 	if (parquet_stats.__isset.min_value) {
- 		min = ParquetStatisticsUtils::ConvertValue(type, schema_ele, parquet_stats.min_value);
--	} else if (parquet_stats.__isset.min) {
-+	} else if (use_deprecated && parquet_stats.__isset.min) {
- 		min = ParquetStatisticsUtils::ConvertValue(type, schema_ele, parquet_stats.min);
- 	}
- 	if (parquet_stats.__isset.max_value) {
- 		max = ParquetStatisticsUtils::ConvertValue(type, schema_ele, parquet_stats.max_value);
--	} else if (parquet_stats.__isset.max) {
-+	} else if (use_deprecated && parquet_stats.__isset.max) {
- 		max = ParquetStatisticsUtils::ConvertValue(type, schema_ele, parquet_stats.max);
- 	}
- 	BignumStats::SetMin(stats, min);
-@@ -123,9 +136,10 @@ static unique_ptr<BaseStatistics> CreateFloatingPointStats(const LogicalType &ty
- 	// floating point values can always have NaN values - hence we cannot use the max value from the file
- 	Value min;
- 	Value max;
-+	const bool use_deprecated = CanUseDeprecatedMinMax(schema_ele, parquet_stats);
- 	if (parquet_stats.__isset.min_value) {
- 		min = ParquetStatisticsUtils::ConvertValue(type, schema_ele, parquet_stats.min_value);
--	} else if (parquet_stats.__isset.min) {
-+	} else if (use_deprecated && parquet_stats.__isset.min) {
- 		min = ParquetStatisticsUtils::ConvertValue(type, schema_ele, parquet_stats.min);
- 	} else {
- 		min = Value(type);
-@@ -614,12 +628,13 @@ unique_ptr<BaseStatistics> ParquetStatisticsUtils::TransformParquetStatistics(
- 		                          : StringStatsType::TRUNCATED_STATS;
- 		string min_stats;
- 		string max_stats;
-+		const bool use_deprecated = CanUseDeprecatedMinMax(schema, parquet_stats);
- 		const bool has_min_stats =
- 		    TryGetStringStats(parquet_stats.min_value, parquet_stats.__isset.min_value, parquet_stats.min,
--		                      parquet_stats.__isset.min, is_varchar, min_stats_type, min_stats);
-+		                      use_deprecated && parquet_stats.__isset.min, is_varchar, min_stats_type, min_stats);
- 		const bool has_max_stats =
- 		    TryGetStringStats(parquet_stats.max_value, parquet_stats.__isset.max_value, parquet_stats.max,
--		                      parquet_stats.__isset.max, is_varchar, max_stats_type, max_stats);
-+		                      use_deprecated && parquet_stats.__isset.max, is_varchar, max_stats_type, max_stats);
- 		if (has_min_stats && has_max_stats && min_stats_type == StringStatsType::EXACT_STATS &&
- 		    max_stats_type == StringStatsType::EXACT_STATS && min_stats == max_stats) {
- 			auto constant_stats = StringStats::CreateEmpty(type);
-```
-
-**File**: `extension/parquet/read_single_parquet_file.cpp` (modified, +2/-1)
-```diff
-@@ -584,7 +584,8 @@ TableFunction ParquetScanFunction::GetSingleFileFunction() {
- 	read_parquet.late_materialization = true;
- 	read_parquet.get_row_id_columns = ReadSingleParquetFileRowIdColumns;
- 	read_parquet.filter_pushdown = true;
--	read_parquet.filter_prune = true;
-+	// the scan emits every column it reads: the columns that are only used in filters are not pruned here
-+	read_parquet.filter_prune = false;
- 	ParquetScanFunction::AddNamedParameters(read_parquet);
- 	return read_parquet;
- }
-```
-
-**File**: `src/common/bignum.cpp` (modified, +10/-2)
-```diff
-@@ -448,8 +448,16 @@ void BignumIntermediate::AddInPlace(ArenaAllocator &allocator, const BignumInter
- 	const bool rhs_negative = rhs.is_negative != negate_rhs;
- 	const bool same_sign = is_negative == rhs_negative;
- 	idx_t actual_size = size - GetStartDataPos();
--	idx_t actual_rhs_size = rhs.size - rhs.GetStartDataPos();
--	if (actual_size < actual_rhs_size || (same_sign && (IsMSBSet() || (rhs.IsMSBSet() && size == rhs.size)))) {
-+	const idx_t rhs_start = rhs.GetStartDataPos();
-+	idx_t actual_rhs_size = rhs.size - rhs_start;
-+	// rhs can carry into a new byte if its magnitude fills all our bytes and has its top bit set
-+	// the magnitude of rhs can start behind leading fill bytes, so we look at its first data byte
-+	bool rhs_msb_set = false;
-+	if (actual_rhs_size == size) {
-+		const bool top_bit = (rhs.data[rhs_start] & 0x80) != 0;
-+		rhs_msb_set = rhs.is_negative ? !top_bit : top_bit;
-+	}
-+	if (actual_size < actual_rhs_size || (same_sign && (IsMSBSet() || rhs_msb_set))) {
- 		// We must reallocate
- 		idx_t min_size = actual_size < actual_rhs_size ? actual_rhs_size + 1 : size + 1;
- 		Reallocate(allocator, min_size);
-```
-
----
-
-### Incident Patch 2: `fdd1f93f` (2026-12-04)
-**Commit Message**: Skip the layout finalize rejection tests in crash-on-assert builds
-
-InternalException aborts instead of throwing under DUCKDB_CRASH_ON_ASSERT,
-so the REQUIRE_THROWS checks abort Linux Relassert. Same guard as the
-existing InternalException tests in test/api.
-
-**File**: `test/api/test_state_layout_finalize.cpp` (modified, +8/-0)
-```diff
-@@ -82,6 +82,10 @@ TEST_CASE("UseStateLayoutFinalize accepts values stored like the result", "[api]
- }
- 
- TEST_CASE("UseStateLayoutFinalize rejects values stored unlike the result", "[api]") {
-+#ifdef DUCKDB_CRASH_ON_ASSERT
-+	// InternalException aborts instead of throwing in crash-on-assert builds
-+	return;
-+#endif
- 	// an int64_t copied into a DOUBLE result would reinterpret its bits
- 	auto as_double = FunctionReturning(LogicalType::DOUBLE);
- 	REQUIRE_THROWS_MATCHES(AggregateFunction::UseStateLayoutFinalize<BigintState>(as_double), std::exception,
-@@ -98,6 +102,10 @@ TEST_CASE("UseStateLayoutFinalize rejects values stored unlike the result", "[ap
- }
- 
- TEST_CASE("UseStateLayoutFinalize rejects layouts outside the state", "[api]") {
-+#ifdef DUCKDB_CRASH_ON_ASSERT
-+	// InternalException aborts instead of throwing in crash-on-assert builds
-+	return;
-+#endif
- 	auto function = FunctionReturning(LogicalType::BIGINT);
- 	REQUIRE_THROWS_MATCHES(AggregateFunction::UseStateLayoutFinalize<TruncatedState>(function), std::exception,
- 	                       ExceptionMatches(ExceptionType::INTERNAL, Catch::Contains("exceeds the 8-byte state")));
-```
-
----
-
-### Incident Patch 3: `95187694` (2026-12-04)
-**Commit Message**: Merge remote-tracking branch 'upstream/main' into combined-fixes-2026-12-03
-
-**File**: `.github/workflows/Main.yml` (modified, +1/-1)
-```diff
-@@ -1261,7 +1261,7 @@ jobs:
-     env:
-       DUCKDB_VERSION: ${{ needs.prepare.outputs.duckdb_version }}
-       DUCKDB_COMMIT: ${{ needs.prepare.outputs.duckdb_commit }}
--      # Explicitly use GCC (11!) here to check compiler support in a PR CI run.
-+      # Explicitly use GCC (11!) here to check compiler support in a release CI run.
-       # Other CI job use Clang but GCC (11+) should continue to work well.
-       CC: gcc
-       CXX: g++
-```
-
-**File**: `extension/json/include/json_functions.hpp` (modified, +1/-0)
-```diff
-@@ -102,6 +102,7 @@ class JSONFunctions {
- 	// Scalar functions
- 	static ScalarFunctionSet GetExtractFunction();
- 	static ScalarFunctionSet GetExtractStringFunction();
-+	static ScalarFunctionSet GetSubscriptFunction();
- 
- 	static ScalarFunctionSet GetArrayFunction();
- 	static ScalarFunctionSet GetObjectFunction();
-```
-
-**File**: `extension/json/json_functions.cpp` (modified, +1/-0)
-```diff
-@@ -170,6 +170,7 @@ vector<ScalarFunctionSet> JSONFunctions::GetScalarFunctions() {
- 	// Extract functions
- 	AddAliases({"json_extract", "json_extract_path"}, GetExtractFunction(), functions);
- 	AddAliases({"json_extract_string", "json_extract_path_text", "->>"}, GetExtractStringFunction(), functions);
-+	functions.push_back(GetSubscriptFunction());
- 
- 	// Create functions
- 	functions.push_back(GetArrayFunction());
-```
-
-**File**: `extension/json/json_functions/json_extract.cpp` (modified, +27/-0)
-```diff
-@@ -1,4 +1,5 @@
- #include "json_executors.hpp"
-+#include "duckdb/common/operator/cast_operators.hpp"
- 
- namespace duckdb {
- 
-@@ -22,6 +23,32 @@ static void ExtractFunction(DataChunk &args, ExpressionState &state, Vector &res
- 	JSONExecutors::BinaryExecute<string_t>(args, state, result, ExtractFromVal);
- }
- 
-+static void SubscriptFunction(DataChunk &args, ExpressionState &state, Vector &result) {
-+	auto &local_state = JSONFunctionLocalState::ResetAndGet(state);
-+	auto alc = local_state.json_allocator->GetYYAlc();
-+	BinaryExecutor::Execute<string_t, string_t, string_t>(
-+	    args.data[0], args.data[1], result, args.size(), [&](string_t input, string_t key) -> optional<string_t> {
-+		    auto root = JSONCommon::ReadDocument(input, JSONCommon::READ_FLAG, alc)->root;
-+		    optional_ptr<yyjson_val> value;
-+		    uint32_t index;
-+		    if (yyjson_is_obj(root)) {
-+			    value = yyjson_obj_getn(root, key.GetData(), key.GetSize());
-+		    } else if (yyjson_is_arr(root) && TryCast::Operation<string_t, uint32_t>(key, index)) {
-+			    value = yyjson_arr_get(root, index);
-+		    }
-+		    return value ? ExtractFromVal(value.get(), alc, result) : nullopt;
-+	    });
-+	JSONAllocator::AddBuffer(result, alc);
-+}
-+
-+ScalarFunctionSet JSONFunctions::GetSubscriptFunction() {
-+	ScalarFunction function("__internal_json_subscript", {}, LogicalType::JSON(), SubscriptFunction, nullptr, nullptr,
-+	                        JSONFunctionLocalState::Init);
-+	function.GetSignature().AddParameter("json", LogicalType::JSON()).AddParameter("key", LogicalType::VARCHAR);
-+	function.SetFallible();
-+	return ScalarFunctionSet(std::move(function));
-+}
-+
- static void ExtractManyFunction(DataChunk &args, ExpressionState &state, Vector &result) {
- 	JSONExecutors::ExecuteMany<string_t>(args, state, result, ExtractFromVal);
- }
-```
-
-**File**: `extension/json/json_functions/json_normalize.cpp` (modified, +11/-9)
-```diff
-@@ -44,14 +44,16 @@ static void SortKeys(yyjson_mut_val *v) {
- 				pairs.emplace_back(key, child_val);
- 			}
- 
--			// Sort by key string
--			std::sort(pairs.begin(), pairs.end(),
--			          [](const std::pair<yyjson_mut_val *, yyjson_mut_val *> &a,
--			             const std::pair<yyjson_mut_val *, yyjson_mut_val *> &b) {
--				          const auto a_key = string_t(unsafe_yyjson_get_str(a.first), unsafe_yyjson_get_len(a.first));
--				          const auto b_key = string_t(unsafe_yyjson_get_str(b.first), unsafe_yyjson_get_len(b.first));
--				          return a_key < b_key;
--			          });
-+			// Preserve the encounter order of equal keys for first-match lookups.
-+			std::stable_sort(pairs.begin(), pairs.end(),
-+			                 [](const std::pair<yyjson_mut_val *, yyjson_mut_val *> &a,
-+			                    const std::pair<yyjson_mut_val *, yyjson_mut_val *> &b) {
-+				                 const auto a_key =
-+				                     string_t(unsafe_yyjson_get_str(a.first), unsafe_yyjson_get_len(a.first));
-+				                 const auto b_key =
-+				                     string_t(unsafe_yyjson_get_str(b.first), unsafe_yyjson_get_len(b.first));
-+				                 return a_key < b_key;
-+			                 });
- 
- 			// Recursively sort nested values
- 			for (auto &pair : pairs) {
-@@ -107,7 +109,7 @@ static void NormalizeFunction(DataChunk &args, ExpressionState &state, Vector &r
- ScalarFunctionSet JSONFunctions::GetNormalizeFunction() {
- 	ScalarFunctionSet set("json_normalize");
- 
--	ScalarFunction func({}, LogicalType::VARCHAR, NormalizeFunction, nullptr, nullptr, JSONFunctionLocalState::Init);
-+	ScalarFunction func({}, LogicalType::JSON(), NormalizeFunction, nullptr, nullptr, JSONFunctionLocalState::Init);
- 
- 	func.GetSignature().AddParameter("json", LogicalType::JSON());
- 
-```
-
-**File**: `extension/json/json_functions/json_serialize_plan.cpp` (modified, +1/-1)
-```diff
-@@ -210,7 +210,7 @@ ScalarFunctionSet JSONFunctions::GetSerializePlanFunction() {
- 	ScalarFunction func({}, LogicalType::JSON(), JsonSerializePlanFunction, JsonSerializePlanBind, nullptr,
- 	                    JSONFunctionLocalState::Init);
- 	func.GetProperties().SetRequiresExpressionNames(true);
--	// the statement is planned by the session, against its catalog and settings
-+	// the plan depends on the catalog and the data at the time of the query
- 	func.SetStability(FunctionStability::CONSISTENT_WITHIN_QUERY);
- 
- 	func.GetSignature()
-```
-
-**File**: `extension/parquet/include/thrift_tools.hpp` (modified, +73/-37)
-```diff
-@@ -23,24 +23,70 @@ namespace duckdb {
- // A ReadHead for prefetching data in a specific range
- struct ReadHead {
- 	ReadHead(idx_t location, uint64_t size) : location(location), size(size) {};
-+	// The caller keeps borrowed bytes alive while the head exists.
-+	ReadHead(idx_t location, uint64_t size, const_data_ptr_t data) : location(location), size(size), buffer_ptr(data) {
-+		D_ASSERT(data);
-+	}
- 	// Hint info
- 	idx_t location;
- 	uint64_t size;
- 
--	// Current info
--	FileBufferHandleGroup handle_group;
--	AllocatedData local_buffer;
--	const_data_ptr_t buffer_ptr = nullptr;
--	bool data_isset = false;
--	mutex fetch_lock;
- 	// Sub-ranges whose smaller cached blocks are re-fetched with the gaps around them (see CachingFileHandle::Read)
- 	vector<FileRange> absorb_ranges;
- 
- 	idx_t GetEnd() const {
- 		return size + location;
- 	}
- 
--	// Materialize [buffer_ptr], should call before access.
-+	// Inspect readiness during preparation or after the head's I/O has settled.
-+	bool HasBacking() const {
-+		return IsMaterialized() || !handle_group.GetHandles().empty();
-+	}
-+
-+	bool IsMaterialized() const {
-+		return buffer_ptr != nullptr;
-+	}
-+
-+	const_data_ptr_t GetData() const {
-+		D_ASSERT(IsMaterialized());
-+		return buffer_ptr;
-+	}
-+
-+	void Fetch(CachingFileHandle &file_handle) {
-+		lock_guard<mutex> guard(fetch_lock);
-+		if (IsMaterialized()) {
-+			return;
-+		}
-+		if (!HasBacking()) {
-+			if (GetEnd() > file_handle.GetFileSize()) {
-+				throw std::runtime_error("Prefetch registered requested for bytes outside file");
-+			}
-+			handle_group = file_handle.Read(size, location, absorb_ranges);
-+		}
-+		Materialize(file_handle.GetBufferAllocator());
-+	}
-+
-+	// Pin resident bytes without fetching or allocating a coalescing buffer. Fetch materializes them on demand.
-+	bool TryPinResident(CachingFileHandle &file_handle) {
-+		unique_lock<mutex> guard(fetch_lock, std::defer_lock);
-+		if (!guard.try_lock()) {
-+			return false;
-+		}
-+		if (HasBacking()) {
-+			return true;
-+		}
-+		auto resident = file_handle.TryReadResident(size, location);
-+		if (!resident) {
-+			return false;
-+		}
-+		handle_group = std::move(*resident);
-+		if (handle_group.GetHandles().size() == 1) {
-+			buffer_ptr = handle_group.Ptr();
-+		}
-+		return true;
-+	}
-+
-+private:
- 	void Materialize(Allocator &allocator) {
- 		if (handle_group.GetHandles().size() == 1) {
- 			buffer_ptr = handle_group.Ptr();
-@@ -52,18 +98,10 @@ struct ReadHead {
- 		}
- 	}
- 
--	void Fetch(CachingFileHandle &file_handle) {
--		lock_guard<mutex> guard(fetch_lock);
--		if (data_isset) {
--			return;
--		}
--		if (GetEnd() > file_handle.GetFileSize()) {
--			throw std::runtime_error("Prefetch registered requested for bytes outside file");
--		}
--		handle_group = file_handle.Read(size, location, absorb_ranges);
--		Materialize(file_handle.GetBufferAllocator());
--		data_isset = true;
--	}
-+	FileBufferHandleGroup handle_group;
-+	AllocatedData local_buffer;
-+	const_data_ptr_t buffer_ptr = nullptr;
-+	mutex fetch_lock;
- };
- 
- struct ReadHeadComparator {
-@@ -94,7 +132,8 @@ struct ReadHeadComparator {
- struct ReadAheadBuffer {
- 	explicit ReadAheadBuffer(CachingFileHandle &file_handle_p,
- 	                         uint64_t accepted_column_gap = ReadHeadComparator::DEFAULT_ACCEPTED_COLUMN_GAP)
--	    : merge_set(ReadHeadComparator(accepted_column_gap)), file_handle(file_handle_p) {
-+	    : merge_set(ReadHeadComparator(accepted_column_gap)), file_handle(file_handle_p),
-+	      file_size(file_handle.GetFileSize()) {
- 	}
- 
- 	// The list of read heads.
-@@ -103,6 +142,7 @@ struct ReadAheadBuffer {
- 	std::set<ReadHead *, ReadHeadComparator> merge_set;
- 
- 	CachingFileHandle &file_handle;
-+	const idx_t file_size;
- 
- 	idx_t total_size = 0;
- 
-@@ -141,20 +181,16 @@ struct ReadAheadBuffer {
- 			merge_set.insert(&read_head);
- 		}
- 
--		if (read_head.GetEnd() > file_handle.GetFileSize()) {
-+		if (read_head.GetEnd() > file_size) {
- 			throw std::runtime_error("Prefetch registered for bytes outside file: " + file_handle.GetPath() +
- 			                         ", attempted range: [" + std::to_string(pos) + ", " +
--			                         std::to_string(read_head.GetEnd()) +
--			                         "), file size: " + std::to_string(file_handle.GetFileSize()));
-+			                         std::to_string(read_head.GetEnd()) + "), file size: " + std::to_string(file_size));
- 		}
- 	}
- 
- 	// Add a read head whose bytes are already in memory; the caller keeps them alive while the head exists
- 	void AddFilledReadHead(idx_t pos, uint64_t len, const_data_ptr_t data) {
--		read_heads.insert(read_heads.begin(), make_shared_ptr<ReadHead>(pos, len));
--		auto &read_head = *read_heads.front();
--		read_head.buffer_ptr = data;
--		read_head.data_isset = true;
-+		read_heads.insert(read_heads.begin(), make_shared_ptr<ReadHead>(pos, len, data));
- 	}
- 
- 	// Returns the relevant read head
-@@ -163,7 +199,7 @@ struct ReadAheadBuffer {
- 		for (auto &read_head : read_heads) {
- 			if (pos >= read_head->location && pos < read_head->GetEnd() && len <= read_
-```
-
-**File**: `extension/parquet/parquet_reader.cpp` (modified, +17/-15)
-```diff
-@@ -368,7 +368,7 @@ LoadMetadata(ClientContext &context, Allocator &allocator, CachingFileHandle &fi
- 		transport.Prefetch(metadata_pos, total_footer_len);
- 
- 		auto read_head = transport.GetReadHead(metadata_pos);
--		auto data_ptr = read_head->buffer_ptr;
-+		auto data_ptr = read_head->GetData();
- 
- 		idx_t read_footer_len;
- 		ParseParquetFooter(data_ptr + footer_len, file_handle.GetPath(), file_size, encryption_config, read_footer_len,
-@@ -2749,20 +2749,26 @@ void ParquetReader::GetPartitionStats(const duckdb_parquet::FileMetaData &metada
- 	}
- }
- 
--// Async I/O tasks for the read heads in the index range [from, to), skipping any that are already fetched.
--static vector<unique_ptr<AsyncTask>>
--CollectIOTasks(ThriftFileTransport &trans, const shared_ptr<CachingFileHandle> &file_handle, idx_t from, idx_t to) {
-+// Pin resident read heads in [from, to), leaving other reads as async tasks.
-+static AsyncResult PrepareReadHeads(ThriftFileTransport &trans, const shared_ptr<CachingFileHandle> &file_handle,
-+                                    idx_t from, idx_t to) {
- 	auto &read_heads = trans.GetReadHeads();
- 	vector<unique_ptr<AsyncTask>> io_tasks;
-+	idx_t prepared_bytes = 0;
- 	for (idx_t i = from; i < to; i++) {
- 		auto &read_head = read_heads[i];
--		if (!read_head->data_isset) {
-+		if (read_head->HasBacking()) {
-+			continue;
-+		}
-+		if (read_head->TryPinResident(*file_handle)) {
-+			prepared_bytes += read_head->size;
-+		} else {
- 			// fetch the read head's bytes on the async pool
- 			io_tasks.push_back(make_uniq<CallbackAsyncTask>(
- 			    [read_head, file_handle] { read_head->Fetch(*file_handle); }, read_head->size));
- 		}
- 	}
--	return io_tasks;
-+	return AsyncResult::FromTasks(std::move(io_tasks), TaskSchedulerType::ASYNC, prepared_bytes);
- }
- 
- static void FetchBloomFilterGroups(ClientContext &context, const vector<shared_ptr<ReadHead>> &read_heads,
-@@ -3036,23 +3042,19 @@ AsyncResult ParquetReader::ScheduleRowGroupReads(ParquetReaderScanState &state,
- 	}
- 	auto &trans = reinterpret_cast<ThriftFileTransport &>(*state.thrift_file_proto->getTransport());
- 	auto read_head_count = trans.GetReadHeads().size();
--	vector<unique_ptr<AsyncTask>> io_tasks;
- 	switch (strategy) {
- 	case ParquetPrefetchStrategy::PREFETCH_FILTERS:
- 	case ParquetPrefetchStrategy::PREFETCH_FILTERS_PAGES:
- 		// schedule only the filter columns' I/O, they are last in our list
--		io_tasks = CollectIOTasks(trans, state.file_handle, read_head_count - state.filter_head_count, read_head_count);
--		break;
-+		return PrepareReadHeads(trans, state.file_handle, read_head_count - state.filter_head_count, read_head_count);
- 	case ParquetPrefetchStrategy::WHOLE_GROUP:
- 	case ParquetPrefetchStrategy::COLUMN_WISE_EAGER:
- 	case ParquetPrefetchStrategy::COLUMN_WISE_EAGER_PAGES:
- 		// schedule the I/O for all columns up front
--		io_tasks = CollectIOTasks(trans, state.file_handle, 0, read_head_count);
--		break;
-+		return PrepareReadHeads(trans, state.file_handle, 0, read_head_count);
- 	default:
- 		throw InternalException("Unexpected parquet prefetch strategy when scheduling I/O");
- 	}
--	return AsyncResult::FromTasks(std::move(io_tasks), TaskSchedulerType::ASYNC);
- }
- 
- void ParquetReader::FinishRowGroup(ClientContext &context, ParquetReaderScanState &state, bool log_prefetch) {
-@@ -3162,13 +3164,13 @@ vector<unique_ptr<AsyncTask>> ParquetReader::ScheduleRemainingColumns(ParquetRea
- 	auto &trans = reinterpret_cast<ThriftFileTransport &>(*state.thrift_file_proto->getTransport());
- 	auto payload_head_count = trans.GetReadHeads().size() - state.filter_head_count;
- 	// payload columns are the leading read heads
--	auto io_tasks = CollectIOTasks(trans, state.file_handle, 0, payload_head_count);
--	if (io_tasks.empty()) {
-+	auto scheduled = PrepareReadHeads(trans, state.file_handle, 0, payload_head_count);
-+	if (!scheduled.HasTasks()) {
- 		// no payload to do
- 		return {};
- 	}
- 	state.resuming_payload = true;
--	return io_tasks;
-+	return scheduled.ExtractAsyncTasks();
- }
- 
- AsyncResult ParquetReader::ProcessFilters(ParquetReaderScanState &state, DataChunk &result, idx_t scan_count,
++statement ok
++RESET disabled_optimizers
 ```
 
 #### Recent Merged Pull Requests:
@@ -2821,7 +2039,7 @@ existing InternalException tests in test/api.
 - **PR #29841** (2026-12-04): Defer join-region preparation until after relation collection (@lnkuiper)
 - **PR #29839** (2026-12-04): Use scan affinity for parallel Parquet read-ahead (@lnkuiper)
 - **PR #29836** (2026-12-04): Preserve LEFT cardinality when the right join key is unique (@lnkuiper)
-- **PR #29831** (2026-12-04): Mark `json_serialize_plan` as `CONSISTENT_WITHIN_QUERY` (@DinosL)
+- **PR #29834** (2026-12-05): Buffer managed indexes 8b - Pin index buffers while writing them to the WAL (@artjomPlaunov)
 
 ---
 
@@ -2841,35 +2059,37 @@ existing InternalException tests in test/api.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. a batch of wrong results and internal errors found by extended testing
+## X. Keep the computed subtree on the build side in hash_join_dict_surviving_computed
 
 **RULE**:
-When implementing operations in `extension/icu/icu-timebucket.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `test/sql/join/hash_join/hash_join_dict_surviving_computed_build.test`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f5af6612`: a batch of wrong results and internal errors found by extended testing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3a317b68`: Keep the computed subtree on the build side in hash_join_dict_surviving_computed_build. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `extension/icu/icu-timebucket.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/sql/join/hash_join/hash_join_dict_surviving_computed_build.test`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-			TernaryExecutor::Execute<interval_t, TB, interval_t, timestamp_tz_t>(
-			    bucket_width_arg, ts_arg, offset_arg, result, [&](interval_t bucket_width, TB tb, interval_t offset) {
-				    const auto ts = TruncCast<TB, timestamp_tz_t>(tb);
+# Keep the computed build subtree on the build side at this size
+statement ok
+SET disabled_optimizers='build_side_probe_side'
+
+
+statement ok
+RESET disabled_optimizers
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-			TernaryExecutor::Execute<interval_t, timestamp_tz_t, interval_t, timestamp_tz_t>(
-			    bucket_width_arg, ts_arg, offset_arg, result,
-			    [&](interval_t bucket_width, timestamp_tz_t ts, interval_t offset) {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f5af6612` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3a317b68` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

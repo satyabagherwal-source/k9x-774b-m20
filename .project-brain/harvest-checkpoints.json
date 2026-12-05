@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T21:30:09.888Z",
+  "last_updated": "2026-12-05T21:40:12.388Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1385,14 +1385,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
-      "content_hash": "9a77822f807f0f392def99fee40d8bacb3b0312aa7a5ba413b640058bf688ed4",
-      "verified_at": "2026-12-01T23:55:09.027Z",
+      "content_hash": "919ae876711442e13690bbe665233062a92c99ce01123b6fa6a584479aa5c5d7",
+      "verified_at": "2026-12-05T21:39:56.975Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T23:55:09.027Z"
+      "last_updated": "2026-12-05T21:39:56.975Z"
     },
     "pablodawson/MiniMax-H3-360-Orbit-LoRA": {
       "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "9f2bbbe19ddb3032410fb64ab175e166117a9d8613f0138b946c0a9b3bc27792",
-      "verified_at": "2026-12-05T16:25:05.339Z",
+      "content_hash": "181632f60f6b2498d50284bd3de27f5db7ded1667a810ae8b494ff5340503076",
+      "verified_at": "2026-12-05T21:40:09.808Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T16:25:05.339Z"
+      "last_updated": "2026-12-05T21:40:09.808Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -9381,14 +9381,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-duckdb-duckdb",
-      "content_hash": "eba01274b9262e93b18064780e4de45feed7bb2ac1217b67fcd227eae1cbcb4d",
-      "verified_at": "2026-12-04T23:04:42.618Z",
+      "content_hash": "40b0adab54a130d9da40b740a22242ce79a6859917b2049e17e9a4ad89bebf94",
+      "verified_at": "2026-12-05T21:40:12.387Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T23:04:42.618Z"
+      "last_updated": "2026-12-05T21:40:12.387Z"
     },
     "megh-bari/pattern-craft": {
       "repository": "megh-bari/pattern-craft",
