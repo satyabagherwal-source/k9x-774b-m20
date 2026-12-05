@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-G59L",
-    "timestamp": "2026-12-03T23:19:47.625Z",
-    "repository": "loft-sh/vcluster",
-    "learningId": "learn-github-loft-sh-vcluster",
-    "contentHash": "3ec72df1e0cee8b88a9c6f7ca8eb0a66f69af2bdc3fc381b7191b521c09ae233",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-G7FM",
-    "timestamp": "2026-12-03T23:19:50.434Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "379af4682965b96346e7fe2178bc710a424ccc4069a5261bb956a46761dd1a73",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-G99L",
-    "timestamp": "2026-12-03T23:19:52.809Z",
-    "repository": "vcaesar/riot",
-    "learningId": "learn-github-vcaesar-riot",
-    "contentHash": "fb4a434eb5ac6cc8b84fa084ef9e13b3c04a659b21c562bf21241108c41fd820",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-SXEU",
     "timestamp": "2026-12-03T23:29:43.974Z",
     "repository": "LiquidAI/LFM3-Audio-2B",
@@ -7492,6 +7447,51 @@
     "contentHash": "e8d0c3c274a8398e84f5e79c7f6c8e8361ded0a818dcf90de76bcc03f27223ea",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-KY9F",
+    "timestamp": "2026-12-05T15:02:59.187Z",
+    "repository": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+    "learningId": "learn-huggingface-obliteratus-qwen4-35b-a3b-obliterated",
+    "contentHash": "67c7e1d615d7f2848eec7b1a0db1c1c03a325bc3364ee97a1bd279c9484b9bde",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-L07Z",
+    "timestamp": "2026-12-05T15:03:01.727Z",
+    "repository": "Cloudflare/clef-flash",
+    "learningId": "learn-huggingface-cloudflare-clef-flash",
+    "contentHash": "b58f9eeaf5228606242f850516946c21c8fa592a2ae29b1b8bdd863ff7e64457",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-L7W7",
+    "timestamp": "2026-12-05T15:03:11.671Z",
+    "repository": "temporalio/temporal",
+    "learningId": "learn-github-temporalio-temporal",
+    "contentHash": "697c6b9c62d44a1739123ffc69edf2cfc5eca84fde9ed070f5f3e6406970f0a4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

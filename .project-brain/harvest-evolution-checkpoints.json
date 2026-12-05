@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T14:51:31.369Z",
+  "last_updated": "2026-12-05T15:03:54.051Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-05T14:51:30.134Z",
@@ -213,7 +213,7 @@
       "staged_for_review": 1
     },
     "temporalio-temporal-learnings.md": {
-      "processed_at": "2026-12-04T17:23:24.186Z",
+      "processed_at": "2026-12-05T15:03:52.428Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2143,7 +2143,7 @@
       "staged_for_review": 1
     },
     "hf-cloudflare-clef-flash-learnings.md": {
-      "processed_at": "2026-12-01T18:32:49.651Z",
+      "processed_at": "2026-12-05T15:03:51.651Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4446,9 +4446,14 @@
       "processed_at": "2026-12-05T14:26:45.852Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "hf-obliteratus-qwen4-35b-a3b-obliterated-learnings.md": {
+      "processed_at": "2026-12-05T15:03:50.720Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 8007,
-  "total_canonical_promoted": 754,
-  "total_staged_for_review": 5989
+  "total_dossiers_evaluated": 8010,
+  "total_canonical_promoted": 755,
+  "total_staged_for_review": 5990
 }

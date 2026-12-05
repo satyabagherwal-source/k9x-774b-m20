@@ -16413,3 +16413,7 @@
 | `CYCLE-20261205-NNYM` | `2026-12-05T14:37:06.190Z` | `ibm-granite/granite-docling-v2-500m` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-500m-learnings.md` | Yes (`f45e9133...`) |
 | `CYCLE-20261205-NVFJ` | `2026-12-05T14:37:15.871Z` | `linkerd/linkerd2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12448` | Yes (`6129af9b...`) |
 | `CYCLE-20261205-5W6Z` | `2026-12-05T14:51:16.667Z` | `Cloudflare/clef` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cloudflare-clef-learnings.md` | Yes (`e8d0c3c2...`) |
+| `CYCLE-20261205-KY9F` | `2026-12-05T15:02:59.187Z` | `OBLITERATUS/Qwen4-35B-A3B-OBLITERATED` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-obliteratus-qwen4-35b-a3b-obliterated-learnings.md` | Yes (`67c7e1d6...`) |
+| `CYCLE-20261205-L07Z` | `2026-12-05T15:03:01.727Z` | `Cloudflare/clef-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cloudflare-clef-flash-learnings.md` | Yes (`b58f9eea...`) |
+| `CYCLE-20261205-L7W7` | `2026-12-05T15:03:11.671Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12449` | Yes (`697c6b9c...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T15:03:50.720Z` | `hf-obliteratus-qwen4-35b-a3b-obliterated` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-C0C34CFD` [Domain D] | Yes (`b98d77b1...`) |

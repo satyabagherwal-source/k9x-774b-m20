@@ -16446,3 +16446,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ibm-granite-granite-docling-v2-500m` | `https://huggingface.co/ibm-granite/granite-docling-v2-500m` | `hf-ibm-gra` | Multi-dimensional audit evidence | 2026-12-05T14:37:06.196Z |
 | `learn-github-linkerd-linkerd2` | `https://github.com/linkerd/linkerd2` | `65d412d0` | Multi-dimensional audit evidence | 2026-12-05T14:37:15.877Z |
 | `learn-huggingface-cloudflare-clef` | `https://huggingface.co/Cloudflare/clef` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-05T14:51:16.671Z |
+| `learn-huggingface-obliteratus-qwen4-35b-a3b-obliterated` | `https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED` | `hf-obliter` | Multi-dimensional audit evidence | 2026-12-05T15:02:59.192Z |
+| `learn-huggingface-cloudflare-clef-flash` | `https://huggingface.co/Cloudflare/clef-flash` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-05T15:03:01.732Z |
+| `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `20a637ed` | Multi-dimensional audit evidence | 2026-12-05T15:03:11.675Z |
+| `learn-dom-d-c0c34cfd` | `project://hf-obliteratus-qwen4-35b-a3b-obliterated` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-obliteratus-qwen4-35b-a3b-obliterated-learnings.md` | 2026-12-05T15:03:50.720Z |

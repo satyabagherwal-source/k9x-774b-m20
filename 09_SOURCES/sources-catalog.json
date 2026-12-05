@@ -695,8 +695,8 @@
     "sourceUrl": "https://huggingface.co/Cloudflare/clef-flash",
     "sourceVersion": "hf-cloudflare-clef-flash",
     "license": "Open-Source",
-    "contentHash": "58b04db353a98432fc824912a47f8fc080cb6af28fa1d630a6e66c87b19e0ba3",
-    "lastHarvestedAt": "2026-12-01T18:32:30.501Z",
+    "contentHash": "b58f9eeaf5228606242f850516946c21c8fa592a2ae29b1b8bdd863ff7e64457",
+    "lastHarvestedAt": "2026-12-05T15:03:01.732Z",
     "learningId": "learn-huggingface-cloudflare-clef-flash"
   },
   "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2": {
@@ -6463,10 +6463,10 @@
     "repository": "temporalio/temporal",
     "platform": "github",
     "sourceUrl": "https://github.com/temporalio/temporal",
-    "sourceVersion": "d868e6c1",
+    "sourceVersion": "20a637ed",
     "license": "MIT",
-    "contentHash": "af0a71ec95a32e7a643e2319c3014fa18fdae9d25141984fb10d9834b2b6cf98",
-    "lastHarvestedAt": "2026-12-04T17:23:17.607Z",
+    "contentHash": "697c6b9c62d44a1739123ffc69edf2cfc5eca84fde9ed070f5f3e6406970f0a4",
+    "lastHarvestedAt": "2026-12-05T15:03:11.675Z",
     "learningId": "learn-github-temporalio-temporal"
   },
   "mintplex-labs-anything-llm": {
@@ -14248,5 +14248,15 @@
     "contentHash": "9ef21c42678430e02f58cc05439d94f9d4a3e963d264e0e4ad270cac5e0e013f",
     "lastHarvestedAt": "2026-12-05T14:25:49.364Z",
     "learningId": "learn-huggingface-strata-engine-qwen4-35b-a3b-strata"
+  },
+  "hf-obliteratus-qwen4-35b-a3b-obliterated": {
+    "repository": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+    "sourceVersion": "hf-obliteratus-qwen4-35b-a3b-obliterated",
+    "license": "Open-Source",
+    "contentHash": "67c7e1d615d7f2848eec7b1a0db1c1c03a325bc3364ee97a1bd279c9484b9bde",
+    "lastHarvestedAt": "2026-12-05T15:02:59.192Z",
+    "learningId": "learn-huggingface-obliteratus-qwen4-35b-a3b-obliterated"
   }
 }

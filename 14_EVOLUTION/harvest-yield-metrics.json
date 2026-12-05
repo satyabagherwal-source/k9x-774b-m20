@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T14:51:16.676Z",
-  "total_cycles_completed": 15533,
-  "total_learnings_persisted": 15533,
-  "total_rules_promoted": 13484,
+  "last_updated": "2026-12-05T15:03:11.682Z",
+  "total_cycles_completed": 15536,
+  "total_learnings_persisted": 15536,
+  "total_rules_promoted": 13485,
   "history": [
-    {
-      "timestamp": "2026-12-04T23:24:44.268Z",
-      "repository": "TenStrip/10Eros-Max",
-      "learningId": "learn-huggingface-tenstrip-10eros-max",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T23:24:47.156Z",
-      "repository": "xevrion/hatchzip",
-      "learningId": "learn-github-xevrion-hatchzip",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T23:24:54.757Z",
-      "repository": "siderolabs/talos",
-      "learningId": "learn-github-siderolabs-talos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T23:34:37.257Z",
       "repository": "inclusionAI/Ling-3.2-air",
@@ -1403,6 +1382,27 @@
       "repository": "Cloudflare/clef",
       "learningId": "learn-huggingface-cloudflare-clef",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T15:02:59.199Z",
+      "repository": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+      "learningId": "learn-huggingface-obliteratus-qwen4-35b-a3b-obliterated",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T15:03:01.738Z",
+      "repository": "Cloudflare/clef-flash",
+      "learningId": "learn-huggingface-cloudflare-clef-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T15:03:11.682Z",
+      "repository": "temporalio/temporal",
+      "learningId": "learn-github-temporalio-temporal",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

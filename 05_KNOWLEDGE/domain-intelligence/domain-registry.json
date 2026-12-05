@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T14:51:30.944Z",
-  "total_records": 3434,
+  "last_updated": "2026-12-05T15:03:53.459Z",
+  "total_records": 3437,
   "domains": {
     "A": {
       "total": 34,
@@ -98,7 +98,7 @@
       ]
     },
     "D": {
-      "total": 1227,
+      "total": 1230,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1326,7 +1326,10 @@
         "DOM-D-E106DDEE",
         "domain_intelligence-research-knowledge-intelligence-strata-engine-qwen4-35b-a3b-strata-core-invarian",
         "DOM-D-1463628E",
-        "domain_intelligence-research-knowledge-intelligence-hf-strata-engine-qwen4-35b-a3b-strata-learnings-"
+        "domain_intelligence-research-knowledge-intelligence-hf-strata-engine-qwen4-35b-a3b-strata-learnings-",
+        "domain_intelligence-research-knowledge-intelligence-obliteratus-qwen4-35b-a3b-obliterated-core-invar",
+        "DOM-D-C0C34CFD",
+        "domain_intelligence-research-knowledge-intelligence-hf-obliteratus-qwen4-35b-a3b-obliterated-learnin"
       ]
     },
     "E": {
@@ -11718,8 +11721,8 @@
       "title": "Research & Knowledge Intelligence: Cloudflare/clef-flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clef-flash-research-knowledge-intelligence-cloudflare-clef-flash-c.md",
       "repository": "Cloudflare/clef-flash",
-      "content_hash": "f733fd47b346c9517216f81760c78cce1d7f2f4a65ab9099c7860006fe22d237",
-      "created_at": "2026-12-01T18:32:30.764Z"
+      "content_hash": "3549043c393daec7086c1f289d73cc087bf1d52c0ce08dabca71998e977508c2",
+      "created_at": "2026-12-05T15:03:02.061Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-core-invariants",
@@ -11805,8 +11808,8 @@
       "title": "Research & Knowledge Intelligence: hf-cloudflare-clef-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clef-flash-learnings-research-knowledge-intelligence-hf-cloudflare.md",
       "repository": "hf-cloudflare-clef-flash-learnings",
-      "content_hash": "3fa25f2e486531b2a26dae854241654dc3ddafaa63977b316b105684fe2fde12",
-      "created_at": "2026-12-01T18:32:49.944Z"
+      "content_hash": "19baef28ab06c23f5286f1ee94a015003969d371f95ca6fe6e11b027dfa843ef",
+      "created_at": "2026-12-05T15:03:52.079Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mi": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mi",
@@ -11823,8 +11826,8 @@
       "title": "Content & Information Intelligence: temporalio/temporal Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-temporalio-temporal-content-information-intelligence-temporalio-temporal-core-in.md",
       "repository": "temporalio/temporal",
-      "content_hash": "ef690333d755e5ea5bc0ad0c97d9724baab4dad4cf7909fdb5e60b693163142a",
-      "created_at": "2026-12-04T17:23:18.364Z"
+      "content_hash": "ca212b18120ef8464390eb70f743b42a54eb368e19e335e359212aad1c56d085",
+      "created_at": "2026-12-05T15:03:12.302Z"
     },
     "domain_intelligence-content-information-intelligence-alibaba-zvec-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-alibaba-zvec-core-invariants",
@@ -11850,8 +11853,8 @@
       "title": "Content & Information Intelligence: temporalio-temporal-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-temporalio-temporal-learnings-content-information-intelligence-temporalio-tempor.md",
       "repository": "temporalio-temporal-learnings",
-      "content_hash": "9b84076943608f740cab5c4441c924619b509dc36f31e35b5ec86e0c16e3c163",
-      "created_at": "2026-12-04T17:23:25.226Z"
+      "content_hash": "6c2cc66e769c8f6b6b0d4b33161c858129f37184918af12c10646c29391511ed",
+      "created_at": "2026-12-05T15:03:53.459Z"
     },
     "domain_intelligence-content-information-intelligence-alibaba-zvec-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-alibaba-zvec-learnings-core-invariants",
@@ -59445,6 +59448,66 @@
       "repository": "hf-strata-engine-qwen4-35b-a3b-strata-learnings",
       "content_hash": "4df78969c4116214acbf936f063e460316eedc7c7826273dcd5b2909a06e52ad",
       "created_at": "2026-12-05T14:26:46.298Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-obliteratus-qwen4-35b-a3b-obliterated-core-invar": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-obliteratus-qwen4-35b-a3b-obliterated-core-invar",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: OBLITERATUS/Qwen4-35B-A3B-OBLITERATED Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-obliteratus-qwen4-35b-a3b-obliterated-research-knowledge-intelligence-obliter.md",
+      "repository": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+      "content_hash": "771e1a5d0cc17335eeeba9867c09a2a56e2d721c6b9f2bd9282bb8b846a7f0a9",
+      "created_at": "2026-12-05T15:02:59.527Z"
+    },
+    "DOM-D-C0C34CFD": {
+      "record_id": "DOM-D-C0C34CFD",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-obliteratus-qwen4-35b-a3b-obliterated-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED](https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED))  \n> **Source Version**: `hf-oblite",
+      "content_hash": "b98d77b1764b0c569002b2e0398cd8524bc742184cd4335d002d0df9af5f86df",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-obliteratus-qwen4-35b-a3b-obliterated-learnings.md`  \n> **Source**: huggingface ( -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-obliteratus-qwen4-35b-a3b-obliterated-learnings.md`  \n> **Source**: huggingface (",
+      "provenance": {
+        "source_uri": "project://hf-obliteratus-qwen4-35b-a3b-obliterated/hf-obliteratus-qwen4-35b-a3b-obliterated-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T15:03:15.684Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-obliteratus-qwen4-35b-a3b-obliterated)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-obliteratus-qwen4-35b-a3b-obliterated"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-05T15:03:50.666Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-obliteratus-qwen4-35b-a3b-obliterated-learnin": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-obliteratus-qwen4-35b-a3b-obliterated-learnin",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-obliteratus-qwen4-35b-a3b-obliterated-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-obliteratus-qwen4-35b-a3b-obliterated-learnings-research-knowledge-intelligen.md",
+      "repository": "hf-obliteratus-qwen4-35b-a3b-obliterated-learnings",
+      "content_hash": "ad40e12de391a3aaabc44103bb334aef7fa11d9f750f83a76a8ae6b806918ed1",
+      "created_at": "2026-12-05T15:03:51.260Z"
     }
   }
 }

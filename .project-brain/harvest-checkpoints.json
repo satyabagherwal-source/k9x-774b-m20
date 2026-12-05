@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T14:51:16.680Z",
+  "last_updated": "2026-12-05T15:03:11.686Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -875,14 +875,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cloudflare-clef-flash",
-      "content_hash": "58b04db353a98432fc824912a47f8fc080cb6af28fa1d630a6e66c87b19e0ba3",
-      "verified_at": "2026-12-01T18:32:30.509Z",
+      "content_hash": "b58f9eeaf5228606242f850516946c21c8fa592a2ae29b1b8bdd863ff7e64457",
+      "verified_at": "2026-12-05T15:03:01.741Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T18:32:30.509Z"
+      "last_updated": "2026-12-05T15:03:01.741Z"
     },
     "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2": {
       "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
@@ -9786,14 +9786,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-temporalio-temporal",
-      "content_hash": "af0a71ec95a32e7a643e2319c3014fa18fdae9d25141984fb10d9834b2b6cf98",
-      "verified_at": "2026-12-04T17:23:17.619Z",
+      "content_hash": "697c6b9c62d44a1739123ffc69edf2cfc5eca84fde9ed070f5f3e6406970f0a4",
+      "verified_at": "2026-12-05T15:03:11.685Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T17:23:17.619Z"
+      "last_updated": "2026-12-05T15:03:11.685Z"
     },
     "Mintplex-Labs/anything-llm": {
       "repository": "Mintplex-Labs/anything-llm",
@@ -21554,6 +21554,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-05T14:25:49.373Z"
+    },
+    "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED": {
+      "repository": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-obliteratus-qwen4-35b-a3b-obliterated",
+      "content_hash": "67c7e1d615d7f2848eec7b1a0db1c1c03a325bc3364ee97a1bd279c9484b9bde",
+      "verified_at": "2026-12-05T15:02:59.202Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-05T15:02:59.202Z"
     }
   },
   "repos": {

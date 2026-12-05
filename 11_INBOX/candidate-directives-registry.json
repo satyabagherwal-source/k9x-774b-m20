@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T14:51:30.698Z",
+  "last_updated": "2026-12-05T15:03:53.150Z",
   "directives": [
     {
       "id": "CD-001",
@@ -110341,6 +110341,26 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-4E1631-cache-add-read-through-helper-with-stale.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-M3W0",
+      "directive_title": "set the `await` timeout with an option",
+      "source_repo": "temporalio-temporal-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-M3W0-set-the-await-timeout-with-an-option.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-273C83",
+      "directive_title": "set the `await` timeout with an option",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "temporalio-temporal",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-273C83-set-the-await-timeout-with-an-option.md",
       "staged_date": "2026-12-05"
     }
   ]

@@ -23341,5 +23341,17 @@
     "downloads": 273879,
     "qualityScore": 3100,
     "discoveredAt": "2026-12-05T14:23:34.730Z"
+  },
+  {
+    "name": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+    "fullName": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+    "url": "https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: OBLITERATUS/Qwen4-35B-A3B-OBLITERATED (185 likes, 1253 downloads)",
+    "likes": 185,
+    "downloads": 1253,
+    "qualityScore": 3103,
+    "discoveredAt": "2026-12-05T15:00:44.155Z"
   }
 ]
