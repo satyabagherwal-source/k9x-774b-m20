@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T18:19:46.143Z",
-  "total_cycles_completed": 15576,
-  "total_learnings_persisted": 15576,
+  "last_updated": "2026-12-05T18:29:38.385Z",
+  "total_cycles_completed": 15577,
+  "total_learnings_persisted": 15577,
   "total_rules_promoted": 13507,
   "history": [
-    {
-      "timestamp": "2026-12-05T01:51:34.938Z",
-      "repository": "KRAFTON/Raon-1-mini",
-      "learningId": "learn-huggingface-krafton-raon-1-mini",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T02:02:37.056Z",
       "repository": "sand-ai/MAGI-2-preview",
@@ -1403,6 +1396,13 @@
       "repository": "StarRocks/starrocks",
       "learningId": "learn-github-starrocks-starrocks",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T18:29:38.385Z",
+      "repository": "Qwen/Qwen3.8-Flash-Next",
+      "learningId": "learn-huggingface-qwen-qwen3-8-flash-next",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
