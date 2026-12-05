@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T05:26:39.322Z",
+  "last_updated": "2026-12-05T05:37:51.410Z",
   "directives": [
     {
       "id": "CD-001",
@@ -108683,6 +108683,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-0185EE-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-E4UX",
+      "directive_title": "player overlay failing to auto-dismiss after activity ends",
+      "source_repo": "jellyfin-swiftfin-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-E4UX-player-overlay-failing-to-auto-dismiss-after-activity-ends.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-E09Q",
+      "directive_title": "don't follow redirects to a different origin",
+      "source_repo": "lancedb/lancedb",
+      "source_commit": "858d0140",
+      "staged_file": "11_INBOX/candidate-directives/CD-E09Q-don-t-follow-redirects-to-a-different-origin.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-05",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-296BA4",
+      "directive_title": "player overlay failing to auto-dismiss after activity ends",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "jellyfin-swiftfin",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-296BA4-player-overlay-failing-to-auto-dismiss-a.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-E6UJ",
+      "directive_title": "remote): don't follow redirects to a different origin",
+      "source_repo": "lancedb-lancedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-E6UJ-remote-don-t-follow-redirects-to-a-different-origin.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "I"
     }
   ]
 }

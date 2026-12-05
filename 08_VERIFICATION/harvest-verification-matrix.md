@@ -16287,3 +16287,6 @@
 | `CYCLE-20261205-KXB0` | `2026-12-05T05:15:06.012Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12361` | Yes (`18861353...`) |
 | `CYCLE-20261205-ZGMH` | `2026-12-05T05:26:24.233Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings.md` | Yes (`3c832d9f...`) |
 | `CYCLE-20261205-ZHRY` | `2026-12-05T05:26:25.726Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12362` | Yes (`0ff535c2...`) |
+| `CYCLE-20261205-DOY2` | `2026-12-05T05:37:28.202Z` | `sentence-transformers/all-MiniLM-L6-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-all-minilm-l6-v2-learnings.md` | Yes (`6e6950ec...`) |
+| `CYCLE-20261205-DTVG` | `2026-12-05T05:37:34.588Z` | `jellyfin/Swiftfin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12363` | Yes (`1bb2ea07...`) |
+| `CYCLE-20261205-DZYL` | `2026-12-05T05:37:42.477Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12364` | Yes (`0765057f...`) |

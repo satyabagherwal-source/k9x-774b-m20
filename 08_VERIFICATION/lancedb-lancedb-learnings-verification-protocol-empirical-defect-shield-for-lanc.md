@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T10:39:52.929Z",
+  "timestamp": "2026-12-05T05:37:51.225Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-lancedb-lancedb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [lancedb-lancedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T10:39:52.929Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T05:37:51.225Z`  
 > **Learning ID**: `LEARN-EVO-lancedb-lancedb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source**: github ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
-> **Source Version**: `c9ef03c6`  
+> **Source Version**: `858d0140`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T10:39:46.540Z  
+> **Timestamp**: 2026-12-05T05:37:40.738Z  
 > **Learning ID**: `learn-github-lancedb-lancedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T10:39:46.535Z  
+> **Harvest Timestamp**: 2026-12-05T05:37:40.731Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12025 stars
+- **Stars / Engagement**: 12041 stars
 
 ---
 
@@ -88,7 +88,7 @@ export async function withTempDirectory(
 // SPDX-License-Identifier: Apache-2.0
 // SPDX-FileCopyrightText: Copyright The LanceDB Authors
 
-import { isAnyArrayBuffer } from "node:util/types";
+import { isAnyArrayBuffer, isFloat32Array } from "node:util/types";
 
 export type IntoSql =
   | string
@@ -100,7 +100,38 @@ export type IntoSql =
   | Buffer
   | IntoSql[];
 
-export function toSQL(value: IntoSql): string {
+const INT64_MIN = -(1n << 63n);
+const INT64_MAX = (1n << 63n) - 1n;
+
+export function toSQL(value: IntoSql | bigint | Float32Array): string {
+  if (typeof value === "bigint") {
+    if (value < INT64_MIN || value > INT64_MAX) {
+      throw new RangeError(
+        "bigint update value must fit in a signed 64-bit integer",
+      );
+    }
+    // Casting decimal text also keeps Int64's minimum out of the SQL float path.
+    return `CAST('${value}' AS BIGINT)`;
+  }
+  if (isFloat32Array(value)) {
+    const elements = Array.from(
+      Float32Array.prototype.values.call(value),
+      (element) => {
+        if (!Number.isFinite(element)) {
+          throw new RangeError(
+            "Float32Array update values must contain only finite numbers",
+          );
+        }
+        // A float literal for every element keeps SQL array inference independent of magnitude.
+        return Object.is(element, -0) ? "-0.0" : element.toExponential();
+      },
+    );
+    return `[${elements.join(", ")}]`;
+  }
+  return toSqlLiteral(value);
+}
+
+function toSqlLiteral(value: IntoSql): string {
   if (typeof value === "string") {
     return `'${value.replace(/'/g, "''")}'`;
   } else if (typeof value === "number") {
@@ -120,7 +151,8 @@ export function toSQL(value: IntoSql): string {
   } else if (value instanceof Date) {
     return `'${value.toISOString()}'`;
   } else if (Array.isArray(value)) {
-    return `[${value.map(toSQL).join(", ")}]`;
+    // Ordinary arrays still accept the existing SQL literal element types.
+    return `[${value.map(toSqlLiteral).join(", ")}]`;
   } else if (Buffer.isBuffer(value)) {
     return `X'${value.toString("hex")}'`;
   } else if (isAnyArrayBuffer(value)) {
@@ -766,6 +798,7 @@ def check_reranker_result(result):
 import binascii
 import functools
 import importlib
+import json
 import math
 import os
 import pathlib
@@ -783,6 +816,7 @@ import pyarrow as pa
 import pyarrow.fs as pa_fs
 
 from ._lancedb import validate_table_name as native_validate_table_name
+from .dependencies import _check_for_pandas, pandas as pd
 
 
 def safe_import_adlfs():
@@ -1058,31 +1092,29 @@ def infer_vector_column_dim(data_type: pa.DataType) -> Optional[int]:
     return None
 
 
+def _unwrap_rank1_tensor_type(dtype: pa.DataType) -> pa.DataType:
+    if isinstance(dtype, pa.FixedShapeTensorType) and len(dtype.shape) == 1:
+        return dtype.storage_type
+    return dtype
+
+
 def _validate_query_vector(query: Any) -> None:
     """Reject empty vector inputs before vector-column inference or execution."""
-    if (isinstance(query, list) and not query) or (
-        isinstance(query, np.ndarray) and query.size == 0
-    ):
-        raise ValueError("Query vector must not be empty")
-
-
-def _query_vector_dim(query: Optional[Any]) -> Optional[int]:
-    if query is None:
-        return None
+    if isinstance(query, (list, tuple)):
+        if not query:
+            raise ValueError("Query vector must not be empty")
+        if isinstance(query[0], (list, tuple, np.ndarray, pa.Array, pa.ChunkedArray)):
+            for item in query:
+                _validate_query_vector(item)
+        return
     if isinstance(query, np.ndarray):
-        if query.ndim == 0:
-            return None
-        return query.shape[-1]
-    if isinstance(query, (pa.Array, pa.ChunkedArray)):
-        if len(query) == 0:
-            return None
-        if pa.types.is_fixed_size_list(query.type):
-            return query.type.list_size
-        if pa.types.is_list(query.type) or pa.types.is_large_list(query.type):
-            first = query[0].as_py()
-            return len(first) if first is not None else None
-        return len(query)
-    if isinstance(query, (
+        if query.size == 0:
+            raise ValueError("Query vector must not be empty")
+        if (
+            query.dtype == object
+            and query.ndim == 1
+            and len(query) > 0
+            and isinst
 ```
 
 ### Core Architecture Module: `python/src/util.rs`
@@ -1290,11 +1322,11 @@ pub fn rename_column(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5350** (2026-12-02): **fix: honor Enterprise query batch size limits**
-  *Symptoms*: Enterprise queries could return Arrow batches larger than the size explicitly requested by the caller. The SDK now slices oversized batches in the final query stream and keeps server-selected batch sizes when the caller omits the limit or passes zero.  The search guide shows how to stream a full table or filtered scan in one query using Python's `search().to_batches()`. It covers older deployments that return buffered Arrow IPC files or enforce a query row cap.  A local Enterprise 1.16.0 probe streamed all 131,073 rows from a pinned snapshot in one query, with batches of at most 37 rows and the first batch available before the Arrow end-of-stream marker. The probe ran with Plan Executor enabled and disabled.  Related to OSS-3133.
+- **Issue #5437** (2026-12-05): **fix(rust): allow disabling fast search per query**
+  *Symptoms*: ## Summary  Enterprise deployments can default to indexed-only search. Rust callers can override that default for one query by importing `lancedb::query::fast_search::FastSearchExt` and calling `with_fast_search(false)` on `Query` or `VectorQuery`. `true` enables indexed-only search. The last setting wins, including when mixed with `QueryBase::fast_search()`.  The extension uses the existing request setter. An Enterprise REST query with no setting inherits the deployment default. Searching otherwise eligible unindexed data can increase scan work.  Refs #5431.  ## Validation  - `cargo fmt --all --check` - `cargo test --profile ci --features remote -p lancedb --lib fast_search` - `cargo test --profile ci --features remote -p lancedb --doc fast_search::FastSearchExt` - Compiled an external Rust fixture exercising the public Boolean field, method and UFCS forms of `fast_search()`, a custom `QueryBase` implementation, and an existing downstream `with_fast_search` method. A separate scope exercised the explicit trait import. 
 
-- **Issue #5346** (2026-12-02): **fix(python): skip null texts when reranking with AssetFeed**
-  *Symptoms*: ## Summary  A vector, full-text, or hybrid search can return rows whose reranking text column is  ull. AssetFeedReranker._rerank currently forwards None values inside the JSON documents list to the AssetFeed rerank API, which rejects or misaligns results when null texts are present, still makes an HTTP request when every candidate text is  ull, and counts null rows against MAX_DOCUMENTS = 100.  This aligns AssetFeedReranker with the existing null-filtering pattern in #5283 (Cohere), #5296 (Jina), #5336 (VoyageAI), and #5337 (watsonx.ai):  - Filter out rows where esult_set[self.column] is null before self._handle_empty_results(result_set) and MAX_DOCUMENTS validation, so returned AssetFeed result indices select the exact matching rows and keep all original columns. - Return an empty loat32-scored result table without calling the AssetFeed API when all candidate rows have null text. - Document in AssetFeedReranker that rows with null values in column are omitted from the reranked results.  ## Verification  - Added unit tests in python/python/tests/test_assetfeed_reranker.py:   - 	est_nullable_documents (["first document", None, "last document"] and [None, None, None]): verifies only non-null strings are sent, row IDs/scores/_distance/loat32 _relevance_score align cleanly, and all-null inputs skip the HTTP request.   - 	est_null_documents_excluded_before_max_documents_check: verifies 100 valid documents plus 1 null row pass MAX_DOCUMENTS validation after null filtering. - Ran
+- **Issue #5436** (2026-12-05): **fix(node): allow disabling fast search per query**
+  *Symptoms*: ## Summary  TypeScript callers can use `fastSearch(false)` to let one Enterprise query search eligible unindexed data, even when the deployment defaults to indexed-only search. An omitted call leaves the choice to the deployment. `fastSearch()` and `fastSearch(true)` both enable indexed-only search.  The two Node bindings reuse the existing request setter. Exact HTTP payload tests cover scans, vector and full-text searches, automatic routing, and both hybrid legs. An Embedded test verifies that disabling fast search restores a flat scan with `bypassVectorIndex()`.  Refs #5431.  ## Validation  - `pnpm build` and generated native declarations for `Query` and `VectorQuery` - `pnpm lint`, `pnpm typecheck:tests`, and `pnpm run docs` - `cargo fmt --all --check` - `pnpm test --runInBand __test__/remote.test.ts __test__/query.test.ts __test__/table.test.ts` (921 passed, 3 skipped) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1311,636 +1343,697 @@ pub fn rename_column(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5373da57` (2026-12-02)
-**Commit Message**: fix: explain Flight SQL endpoint errors during function registration (#5342)
+### Incident Patch 1: `7ed548fb` (2026-12-04)
+**Commit Message**: fix(remote): don't follow redirects to a different origin (#5417)
 
 ## Summary
 
-Function registration uses Flight SQL. If the SDK has no usable SQL URI
-or cannot establish a connection, it points to the cluster’s published
-Flight SQL URI and the Public SQL or PrivateLink SQL settings. The
-diagnostic retains the original exception type, cause text, and request
-ID when present.
+The Enterprise client used reqwest's default redirect policy, which
+strips only standard credential headers (`Authorization`, `Cookie`) when
+a redirect changes host. LanceDB authenticates with `x-api-key`, so a
+redirect from the configured endpoint to another host carried the API
+key (and any `extra_headers` or header-provider values) there too.
+Redirects are now followed only within the original origin (scheme,
+host, port); a redirect elsewhere returns an error.
+
+reqwest's redirect policy can follow, stop, or fail, but can't remove
+arbitrary headers, so failing is the only way to keep cross-origin
+redirects from carrying credentials. Same-origin redirects still work.
+
+The Java `LanceDbRestClient` (RTE routes) had the same problem through
+Apache HttpClient, which copies custom headers onto 307/308 redirects.
+It only POSTs to fixed LanceDB routes, so redirect handling is now off
+there; a 3xx surfaces as `HttpException`.
+
+Python and TypeScript go through the Rust client and are covered by the
+Rust change. The presigned object-store client sends no credentials and
+is unchanged.
+
+## Evidence
+
+Regression test
+
+**File**: `java/lancedb-core/src/main/java/com/lancedb/LanceDbRestClient.java` (modified, +6/-3)
+```diff
+@@ -27,8 +27,8 @@
+ import java.io.UncheckedIOException;
+ 
+ /**
+- * Minimal HTTP client for LanceDB Enterprise routes that the Lance Namespace
+- * specification does not cover.
++ * Minimal HTTP client for LanceDB Enterprise routes that the Lance Namespace specification does not
++ * cover.
+  *
+  * <p>Most table operations reach LanceDB through {@link org.lance.namespace.LanceNamespace}, which
+  * is generated from the namespace spec. A handful of routes — the RTE write path in particular —
+@@ -54,7 +54,10 @@ public class LanceDbRestClient implements Closeable {
+     // silently double its explicit retry budget and would also retry compact_rte in
+     // place, where the loop is designed to fall through to a fresh stats poll instead.
+     // The checkpoint loop owns the 421/429/503 transitions; the transport must not.
+-    this.http = HttpClients.custom().disableAutomaticRetries().build();
++    //
++    // Redirects off too: HttpClient copies custom headers such as x-api-key onto the
++    // redirected request, even when it goes to a different host.
++    this.http = HttpClients.custom().disableAutomaticRetries().disableRedirectHandling().build();
+   }
+ 
+   /**
+```
+
+**File**: `java/lancedb-core/src/test/java/com/lancedb/LanceDbRestClientTest.java` (added, +82/-0)
+```diff
+@@ -0,0 +1,82 @@
++/*
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++package com.lancedb;
++
++import com.sun.net.httpserver.HttpServer;
++import org.junit.jupiter.api.AfterEach;
++import org.junit.jupiter.api.Test;
++
++import java.io.IOException;
++import java.net.InetSocketAddress;
++import java.util.ArrayList;
++import java.util.Collections;
++import java.util.List;
++
++import static org.junit.jupiter.api.Assertions.*;
++
++public class LanceDbRestClientTest {
++  private final List<HttpServer> servers = new ArrayList<HttpServer>();
++
++  @AfterEach
++  public void tearDown() {
++    for (HttpServer server : servers) {
++      server.stop(0);
++    }
++  }
++
++  @Test
++  public void testRedirectIsNotFollowed() throws IOException {
++    List<String> apiKeysSeenByTarget = Collections.synchronizedList(new ArrayList<String>());
++    HttpServer target = startServer();
++    target.createContext(
++        "/",
++        exchange -> {
++          apiKeysSeenByTarget.add(
++              String.valueOf(exchange.getRequestHeaders().getFirst("x-api-key")));
++          exchange.sendResponseHeaders(200, -1);
++          exchange.close();
++        });
++
++    HttpServer configured = startServer();
++    String targetBase = "http://127.0.0.1:" + target.getAddress().getPort();
++    configured.createContext(
++        "/",
++        exchange -> {
++          exchange.getResponseHeaders().add("Location", targetBase + exchange.getRequestURI());
++          exchange.sendResponseHeaders(307, -1);
++          exchange.close();
++        });
++
++    try (LanceDbRestClient client =
++        LanceDbNamespaceClientBuilder.newBuilder()
++            .apiKey("redirect-sentinel")
++            .database("test-db")
++            .endpoint("http://127.0.0.1:" + configured.getAddress().getPort())
++            .buildRestClient()) {
++      LanceDbRestClient.HttpException error =
++          assertThrows(
++              LanceDbRestClient.HttpException.class,
++              () -> client.post("/v1/table/my_table/enable_rte/", null));
++      assertEquals(307, error.statusCode());
++    }
++    assertEquals(Collections.emptyList(), apiKeysSeenByTarget);
++  }
++
++  private HttpServer startServer() throws IOException {
++    HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
++    server.start();
++    servers.add(server);
++    return server;
++  }
++}
+```
+
+**File**: `rust/lancedb/src/remote/client.rs` (modified, +146/-0)
+```diff
+@@ -51,6 +51,33 @@ pub fn redact_sensitive_headers(headers: &mut HeaderMap) {
+     }
+ }
+ 
++const MAX_REDIRECTS: usize = 10;
++
++/// Follow redirects only within the origin (scheme, host and port) of the
++/// original request.
++///
++/// reqwest's default policy strips only standard credential headers such as
++/// `Authorization` on a cross-host redirect. Requests carry `x-api-key`, user
++/// headers and header-provider tokens, which it would forward to the new host.
++/// reqwest cannot strip arbitrary headers from a redirect, so a cross-origin
++/// redirect is an error instead.
++fn same_origin_redirect_policy() -> reqwest::redirect::Policy {
++    reqwest::redirect::Policy::custom(|attempt| {
++        if attempt.previous().len() > MAX_REDIRECTS {
++            return attempt.error("too many redirects");
++        }
++        let original = attempt.previous().first().map(|url| url.origin());
++        if original.as_ref() == Some(&attempt.url().origin()) {
++            attempt.follow()
++        } else {
++            attempt.error(
++                "refusing to follow a redirect to a different origin; \
++                 configure the client with the final endpoint URL",
++            )
++        }
++    })
++}
++
+ /// Configuration for TLS/mTLS settings.
+ #[derive(Clone, Debug)]
+ pub struct TlsConfig {
+@@ -661,6 +688,7 @@ impl RestfulLanceDbClient<Sender> {
+             .and_then(|value| value.to_str().ok())
+             .map(str::to_owned);
+         let client = client_builder
++            .redirect(same_origin_redirect_policy())
+             .default_headers(default_headers)
+             .user_agent(client_config.user_agent.clone())
+             .build()
+@@ -1566,6 +1594,124 @@ mod tests {
+         }
+     }
+ 
++    fn client_for_redirect_test(base: &str) -> RestfulLanceDbClient<super::Sender> {
++        use super::*;
++        RestfulLanceDbClient::try_new(
++            &parse_db_url("db://test").unwrap(),
++            "us-east-2",
++            Some(base.to_string()),
++            HeaderMap::from_iter([(
++                HeaderName::from_static("x-api-key"),
++                HeaderValue::from_static("redirect-sentinel"),
++            )]),
++            ClientConfig {
++                retry_config: RetryConfig {
++                    retries: Some(0),
++                    connect_retries: Some(0),
++                    read_retries: Some(0),
++                    ..Default::default()
++                },
++                ..Default::default()
++            },
++            None,
++        )
++        .unwrap()
++    }
++
++    #[tokio::test]
++    async fn cross_origin_redirect_does_not_reach_target() {
++        use super::*;
++        use tokio::{io::AsyncWriteExt, net::TcpListener};
++
++        let configured = TcpListener::bind("127.0.0.1:0").await.unwrap();
++        let other = TcpListener::bind("127.0.0.1:0").await.unwrap();
++        let other_base = format!("http://{}", other.local_addr().unwrap());
++        let client =
++            client_for_redirect_test(&format!("http://{}", configured.local_addr().unwrap()));
++
++        let redirector = tokio::spawn(async move {
++            let (mut socket, _) = configured.accept().await.unwrap();
++            read_object_store_request(&mut socket).await;
++            let response = format!(
++                "HTTP/1.1 307 Temporary Redirect\r\nLocation: {other_base}/v1/table/\r\nContent-Length: 0\r\n\r\n"
++            );
++            socket.write_all(response.as_bytes()).await.unwrap();
++        });
++        let target = tokio::spawn(async move {
++            let (mut socket, _) = other.accept().await.unwrap();
++            let request = read_object_store_request(&mut socket).await;
++            socket
++                .write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\n{}")
++                .await
++                .unwrap();
++            request
++        });
++
++        let result = tokio::time::timeout(
++            Duration::from_secs(5),
++            client.send(client.get("/v1/table/")),
++        )
++        .await
++        .expect("request must not hang");
++        redirector.await.unwrap();
++
++        // Give a followed redirect time to land before checking the target.
++        let reached = tokio::time::timeout(Duration::from_millis(500), target).await;
++        if let Ok(request) = reached {
++            let request = request.unwrap();
++            assert!(
++                !request
++                    .iter()
++                    .any(|line| line.to_ascii_lowercase().starts_with("x-api-key:")),
++                "API key was forwarded to a different origin: {request:?}"
++            );
++            panic!("client followed a redirect to a different origin");
++        }
++        assert!(
++            result.is_err(),
++            "a cross-origin redirect must surface as an error"
++        );
++    }
++
++    #[tokio::test]
++    async fn same_origin_redirect_is_followed_with_credentials() {
++        use super::*;
++        use tokio::{io::AsyncWriteExt, net::TcpListener};
++
++        l
+```
+
+---
+
+### Incident Patch 2: `858d0140` (2026-12-05)
+**Commit Message**: fix(python): handle Azure OpenAI endpoint, api_version and unset dimensions (#5072)
+
+Fixes https://github.com/lancedb/lancedb/issues/2589
+
+Use `azure_endpoint` with `use_azure=True` to configure an Azure
+resource root. The resource URL accepts an optional trailing slash, and
+the SDK builds the `/openai/deployments/<name>/embeddings` route.
+LanceDB passes `base_url` verbatim to the SDK, preserving routes for
+pathless gateways restored from table metadata. Restored custom
+endpoints use the existing endpoint approval mechanism.
+
+Azure callers can set `api_version` explicitly. When it is unset, the
+SDK reads `OPENAI_API_VERSION`. Embedding requests omit `dimensions`
+when `dim` is unset. For models that accept dimensions, explicit values
+use the SDK’s `extra_body` option and appear as a top-level `dimensions`
+field in the JSON payload, including with OpenAI 1.6.1.
+
+This PR retains cicada0007’s contribution and builds on dutchfarao’s
+earlier Azure client and API version work. [Contributor
+commit](https://github.com/lancedb/lancedb/commit/0319a3fb536321bf70afcfd59dbe2edaf3827e8d)
+· [Earlier PR](https://github.com/lancedb/lancedb/pull/2588)
 
 ## Validation
 
-- Built main (`0abc7d48`) and the SDK change (`4bfdbb217`) in the same
-isolated Linux VM with the locked Python environment. The final commit
-updates only the test assertion for platform-dependent connection
-errors.
-- Compared 22 calls against a healthy HTTPS REST fixture and Flight
-endpoints. The expected five registration failures gained the hint.
-After accounting for request IDs, all original errors and successful
-results matched.
-- New regression tests on main had two expected failures and three
-passing controls. The SDK change passed 86 tests with 16 skipped across
-registration, Function catalog, SQL, and view creation. Rust formatting
-and Ruff passed.
-- All 50 GitHub checks passed on `7c2dad8bc`, including the [Python
-workflow](https://github.com/lancedb/lancedb/actions/runs/467
+| OpenAI SDK | HTTP transport | T
 
-**File**: `python/python/tests/test_function_registration_sql.py` (added, +94/-0)
+**File**: `docs/web/integrations/embedding/openai.mdx` (modified, +31/-2)
 ```diff
-@@ -0,0 +1,94 @@
-+# SPDX-License-Identifier: Apache-2.0
-+# SPDX-FileCopyrightText: Copyright The LanceDB Authors
+@@ -11,7 +11,10 @@ LanceDB registers the OpenAI embeddings function in the registry by default, as
+ |---|---|---|---|
+ | `name` | `str` | `"text-embedding-ada-002"` | The name of the model. |
+ | `dim` | `int` |  Model default   | Requested output dimensions for models that support shortening embeddings. Required for model names other than the OpenAI ones listed by `model_names()` (for example a model served behind an OpenAI-compatible `base_url`), where it is the model's embedding dimension. Use `func.ndims()` when defining the vector field. |
+-| `use_azure` | bool | `False` | Set true to use Azure OpenAI SDK |
++| `base_url` | `str` | SDK default | Custom API base for OpenAI-compatible services, Azure gateways, and deployment-scoped Azure URLs. |
++| `use_azure` | `bool` | `False` | Use the Azure OpenAI client. |
++| `azure_endpoint` | `str` | `AZURE_OPENAI_ENDPOINT` | Azure resource root when `use_azure=True`. Set either `azure_endpoint` or `base_url`. |
++| `api_version` | `str` | `OPENAI_API_VERSION` | Azure OpenAI API version when `use_azure=True`. |
+ 
+ Set your OpenAI API key before running the example:
+ 
+@@ -25,4 +28,30 @@ export OPENAI_API_KEY="your-api-key"
+   <CodeBlock filename="Python" language="Python" icon="python">
+     {PyEmbeddingOpenaiBasic}
+   </CodeBlock>
+-</CodeGroup>
+\ No newline at end of file
++</CodeGroup>
 +
-+import socket
++## Azure OpenAI
 +
-+import pytest
++Set `AZURE_OPENAI_API_KEY` in your environment. Pass the resource URL as
++`azure_endpoint`, with or without a trailing slash, and set `name` to the Azure
++deployment name. If the deployment name differs from the names in `model_names()`,
++set `dim` to the embedding width for a model that supports the `dimensions`
++parameter.
 +
-+import lancedb
-+from lancedb.functions import function
-+from lancedb.remote.errors import SqlError
++<CodeGroup>
++```python Python icon="python"
++from lancedb.embeddings import get_registry
 +
-+
-+@function
-+def identity(value: int) -> int:
-+    return value
-+
-+
-+@pytest.mark.parametrize("sql_host_override", [None, "grpc://127.0.0.1/bad-path"])
-+def test_function_registration_sql_address(sql_host_override):
-+    db = lancedb.connect(
-+        "db://catalog",
-+        api_key="test-key",
-+        host_override="https://127.0.0.1",
-+        sql_host_override=sql_host_override,
-+    )
-+    with pytest.raises(ValueError) as query_error:
-+        db.execute_query("SELECT 1")
-+    with pytest.raises(ValueError) as registration_error:
-+        db.create_function(identity)
-+
-+    assert type(registration_error.value) is type(query_error.value)
-+    assert registration_error.value.__cause__ is query_error.value.__cause__
-+    assert "Public SQL" not in str(query_error.value)
-+    if sql_host_override is None:
-+        assert "sql_host_override is required" in str(query_error.value)
-+        assert str(registration_error.value).startswith(str(query_error.value))
-+        assert "Public SQL or PrivateLink SQL" in str(registration_error.value)
-+    else:
-+        assert str(registration_error.value) == str(query_error.value)
-+
-+
-+@pytest.mark.asyncio
-+async def test_function_registration_unreachable_sql():
-+    # Hold the port open without listening so another process cannot claim it.
-+    # Depending on the OS, connecting to this port is refused or times out.
-+    connect_error = (
-+        r"(?i)request_id=[0-9a-f-]{36}\): "
-+        r"(?:transport error: [^\n]*(?:refused|deadline has elapsed)"
-+        r"|SQL connection timed out)"
-+    )
-+    with socket.socket() as sql_socket:
-+        sql_socket.bind(("127.0.0.1", 0))
-+        db = await lancedb.connect_async(
-+            "db://catalog",
-+            api_key="test-key",
-+            host_override="https://127.0.0.1",
-+            sql_host_override=f"grpc://127.0.0.1:{sql_socket.getsockname()[1]}",
-+            client_config={"timeout_config": {"connect_timeout": 5}},
-+        )
-+        with pytest.raises(RuntimeError, match=connect_error) as exc:
-+            await db.create_function_async(identity)
-+        assert type(exc.value) is RuntimeError
-+        assert exc.value.__cause__ is None
-+        assert "Public SQL or PrivateLink SQL" in str(exc.value)
-+        with pytest.raises(RuntimeError, match=connect_error) as exc:
-+            await db.execute_query("SELECT 1")
-+        assert "Public SQL" not in str(exc.value)
-+
-+
-+@pytest.mark.parametrize(
-+    ("exception_type", "grpc_code"),
-+    [("FlightUnauthenticatedError", 16), ("FlightUnavailableError", 14)],
++embedding_function = get_registry().get("openai").create(
++    use_azure=True,
++    azure_endpoint="https://my-resource.openai.azure.com",
++    name="text-embedding-3-small",
++    api_version="2024-10-21",
 +)
-+def test_function_registration_preserves_flight_status(exception_type, grpc_code):
-+    flight = pytest.importorskip("pyarrow.flight")
-+    error = getattr(flight, exception_type)
++```
++</CodeGroup>
 +
-+    class RejectRegistration(flight.FlightServerBase):
-+        def do_get(self, context, ticket):
-+            assert b'CREATE FUNCTION "identity" FROM' in ticket.ticket
-+            raise error("registration rejected by Flight server")
-+
-+    with RejectRegistration("grpc://127.0.0.1:0") as server:
-+        db = lancedb.connect(
-+            "db://catalog",
-+            api_key="test-key",
-+            host_override="https://127.0.0.1",
-+            sql_host_override=f"grpc://127.0.0.1:{server.port}",
-+        )
-+        with pytest.raises(SqlError) as exc:
-+            db.create_function(identity)
-+        assert exc.value.grpc_code == grpc_code
-+        assert "registration rejected by Flight server" in str(exc.value)
-+        assert "Public SQL" not in str(exc.value)
++Use `base_url` for an Azure gateway or a deployment-scoped API base. With a
++deployment-scoped URL, its path selects the deployment. When reopening a
++table in a new process, [approve the saved endpoint](/embedding#trusting-remote-code-and-custom-endpoints)
++before computing embeddings.
 ```
 
-**File**: `rust/lancedb/src/remote/sql.rs` (modified, +45/-13)
+**File**: `python/python/lancedb/embeddings/openai.py` (modified, +20/-4)
 ```diff
-@@ -61,16 +61,27 @@ const MAX_SQL_MESSAGE_SIZE: usize = 1024 * 1024 * 1024;
- const SQL_JOB_ID_METADATA_KEY: &str = "x-lancedb-sql-job-id";
- const TERMINAL_QUERY_RETENTION: Duration = Duration::from_secs(300);
- const ABANDONED_QUERY_RETENTION: Duration = Duration::from_secs(24 * 60 * 60);
-+const FUNCTION_SQL_ENDPOINT_HINT: &str = "\nFunction registration requires Flight SQL. \
-+    If your cluster publishes a Flight SQL endpoint, pass its URI as sql_host_override \
-+    and verify that your client can reach it. If no endpoint is published, check the \
-+    Public SQL or PrivateLink SQL setting for your network.";
+@@ -40,6 +40,11 @@ class OpenAIEmbeddings(TextEmbeddingFunction):
+         )
+     ```
  
- #[derive(Clone)]
- pub(super) struct SqlClient {
-     inner: Arc<SqlClientInner>,
-     queries: Arc<QueryRegistry>,
- }
++    For Azure OpenAI, set `use_azure=True` and use the deployment name as
++    `name`. Supply either `azure_endpoint` for a resource URL (with or without a
++    trailing slash) or `base_url` for a gateway or deployment API base. The
++    SDK reads `AZURE_OPENAI_ENDPOINT` when neither URL is set and
++    `OPENAI_API_VERSION` when `api_version` is unset.
+     """
  
--pub(super) struct SubmittedQuery {
--    pub(super) query: Query,
--    pub(super) materialized_view_job_handle_supported: bool,
-+struct SubmittedQuery {
-+    query: Query,
-+    materialized_view_job_handle_supported: bool,
-+}
-+
-+#[derive(Clone, Copy)]
-+enum SqlSubmission {
-+    Query,
-+    FunctionRegistration,
-+    MaterializedViewJob,
- }
+     name: str = "text-embedding-ada-002"
+@@ -49,8 +54,10 @@ class OpenAIEmbeddings(TextEmbeddingFunction):
+     organization: Optional[str] = None
+     api_key: Optional[str] = None
  
- #[derive(Clone)]
-@@ -84,6 +95,7 @@ struct SqlClientInner {
-     client: Arc<OnceCell<SqlConnection>>,
-     deadline: Option<tokio::time::Instant>,
-     cancel_on_drop: bool,
-+    endpoint_hint: &'static str,
- }
+-    # Set true to use Azure OpenAI API
++    # Azure OpenAI client options
+     use_azure: bool = False
++    azure_endpoint: Optional[str] = None
++    api_version: Optional[str] = None
  
- struct SqlConnection {
-@@ -222,6 +234,7 @@ impl SqlClient {
-                 client: Arc::new(OnceCell::new()),
-                 deadline: None,
-                 cancel_on_drop: false,
-+                endpoint_hint: "",
-             }),
-             queries: Arc::new(QueryRegistry::new()),
-         }
-@@ -278,17 +291,20 @@ impl SqlClient {
+     def ndims(self):
+         return self._ndims
+@@ -60,7 +67,10 @@ def sensitive_keys():
+         return ["api_key"]
  
-     pub(super) async fn execute(&self, request: ExecuteQueryRequest) -> Result<Query> {
-         Ok(self
--            .execute_with_materialized_view_job_handle(request, false)
-+            .execute_with_submission(request, SqlSubmission::Query)
-             .await?
-             .query)
-     }
+     def endpoints(self) -> List[str]:
+-        return [self.base_url] if self.base_url else []
++        urls = [self.base_url] if self.base_url else []
++        if self.use_azure and self.azure_endpoint:
++            urls.append(self.azure_endpoint)
++        return urls
  
--    pub(super) async fn execute_with_materialized_view_job_handle(
-+    async fn execute_with_submission(
-         &self,
-         request: ExecuteQueryRequest,
--        materialized_view_job_handle: bool,
-+        submission: SqlSubmission,
-     ) -> Result<SubmittedQuery> {
-         let mut client = self.inner.as_ref().clone();
-+        if matches!(submission, SqlSubmission::FunctionRegistration) {
-+            client.endpoint_hint = FUNCTION_SQL_ENDPOINT_HINT;
-+        }
-         client.deadline = request
-             .options
-             .timeout
-@@ -319,7 +335,7 @@ impl SqlClient {
-                 &request.query,
-                 request.parameters,
-                 &request.default_namespace_path,
--                materialized_view_job_handle,
-+                matches!(submission, SqlSubmission::MaterializedViewJob),
-             )
-             .await?;
-             let stream::OpenedSubmission {
-@@ -717,8 +733,11 @@ impl SqlClientInner {
-                 let target = resolve_sql_host_override(
-                     self.host_override.as_deref(),
-                     self.sql_host_override.as_deref(),
-+                    self.endpoint_hint,
-                 )?;
--                let channel = connect_channel(&target, &self.client_config, request_id).await?;
-+                let channel =
-+                    connect_channel(&target, &self.client_config, request_id, self.endpoint_hint)
-+                        .await?;
-                 let client = FlightServiceClient::new(channel.clone())
-                     .max_decoding_message_size(MAX_SQL_MESSAGE_SIZE);
-                 Ok::<_, Error>(SqlConnection { channel, client })
-@@ -1728,27 +1747,33 @@ struct SqlTarget {
- fn resolve_sql_host_override(
-     host_override: Option<&str>,
-     sql_host_override: Option<&str>,
-+    endpoint_hint: &str,
- ) -> Result<SqlTarget> {
-     if let Some(uri) = sql_host_override {
-         return normalize_sql_host_override(uri);
-     }
-     let host_override = host_override.ok_or_else(|| Error::InvalidInput {
--        message: "sql_host_override is required when the SQL service endpoint cannot be derived from host_override".to_string(),
-+        message: format!(
-+            "sql_host_override is required when the SQL service endpoint cannot be derived from host_override{endpoint_hint}"
-+        ),
-     })?;
-     let parsed = url::Url::parse(host_override).map_err(|err| Error::InvalidInput {
-         message: format!("Invalid host_override: {err}"),
-     })?;
-     if parsed.scheme() != "http" {
-         return Err(Error::InvalidInput {
--            message: "sql_host_override is required for TLS or non-HTTP host overrides".to_string(),
-+            message: format!(
-+                "sql_host_override is required for TLS or non-HTTP host overrides{endpoint_hint}"
-+            ),
-         });
-     }
-     validate_endpoint_url(&parsed, "host_override")?;
-     let port = match parsed.port().or(explicit_port(host_override)) {
-         Some(u16::MAX) => {
-             return Err(Error::InvalidInput {
--              
+     @staticmethod
+     def model_names():
+@@ -117,8 +127,9 @@ def embed_batch(texts_batch, indices_batch):
+                 "input": texts_batch,
+                 "model": self.name,
+             }
+-            if self.name != "text-embedding-ada-002":
+-                kwargs["dimensions"] = self.dim
++            if self.name != "text-embedding-ada-002" and self.dim is not None:
++                # Older OpenAI SDKs only accept dimensions through extra_body.
++                kwargs["extra_body"] = {"dimensions": self.dim}
+ 
+             rs = self._openai_client.embeddings.create(**kwargs)
+             embeddings = {}
+@@ -173,6 +184,11 @@ def _openai_client(self):
+             kwargs["api_key"] = self.api_key
+ 
+         if self.use_azure:
++            if self.azure_endpoint:
++                # Older OpenAI SDKs append /openai directly to this URL.
++                kwargs["azure_endpoint"] = self.azure_endpoint.rstrip("/")
++            if self.api_version is not None:
++                kwargs["api_version"] = self.api_version
+             return openai.AzureOpenAI(**kwargs)
+         else:
+             return openai.OpenAI(**kwargs)
 ```
 
-**File**: `rust/lancedb/src/remote/sql/function.rs` (modified, +16/-14)
+**File**: `python/python/tests/test_embeddings.py` (modified, +3/-1)
 ```diff
-@@ -2,7 +2,7 @@
- // SPDX-FileCopyrightText: Copyright The LanceDB Authors
- 
- use super::{
--    SqlClient,
-+    SqlClient, SqlSubmission,
-     materialized_view::quote_identifier,
-     objects::{definition, description, literal, string_lists, strings},
- };
-@@ -74,19 +74,21 @@ impl SqlClient {
-         })?;
-         body.as_object_mut().unwrap().remove("name");
-         body.as_object_mut().unwrap().remove("exist_ok");
--        self.object_job(
--            ExecuteQueryRequest {
--                query: format!(
--                    "CREATE FUNCTION{if_not_exists} {name} FROM {}",
--                    literal(&body.to_string())
--                ),
--                default_namespace_path: namespace.to_vec(),
--                parameters: None,
--                options: Default::default(),
--            },
--            definition,
--        )
--        .await
-+        let submitted = self
-+            .execute_with_submission(
-+                ExecuteQueryRequest {
-+                    query: format!(
-+                        "CREATE FUNCTION{if_not_exists} {name} FROM {}",
-+                        literal(&body.to_string())
-+                    ),
-+                    default_namespace_path: namespace.to_vec(),
-+                    parameters: None,
-+                    options: Default::default(),
-+                },
-+                SqlSubmission::FunctionRegistration,
-+            )
-+            .await?;
-+        Ok(Self::object_job_from_query(submitted.query, definition))
-     }
-     pub(in crate::remote) async fn describe_function(
-         &self,
-```
-
-**File**: `rust/lancedb/src/remote/sql/materialized_view.rs` (modified, +3/-3)
-```diff
-@@ -7,7 +7,7 @@ use arrow_array::{Array, StringArray};
- use futures::TryStreamExt;
- 
- use super::receipt::ReceiptRow;
--use super::{SqlClient, objects::description};
-+use super::{SqlClient, SqlSubmission, objects::description};
- use crate::database::ExecuteQueryRequest;
- use crate::error::{Error, Result};
- use crate::listing::{ListingOptions, ListingPage};
-@@ -37,14 +37,14 @@ impl SqlClient {
-         namespace: Vec<String>,
-     ) -> Result<MaterializedViewJobSubmission> {
-         let submitted = self
--            .execute_with_materialized_view_job_handle(
-+            .execute_with_submission(
-                 ExecuteQueryRequest {
-                     query: statement,
-                     default_namespace_path: namespace,
-                     parameters: None,
-                     options: Default::default(),
-                 },
--                true,
-+                SqlSubmission::MaterializedViewJob,
-             )
-             .await?;
-         if !submitted.materialized_view_job_handle_supported {
-```
-
-**File**: `rust/lancedb/src/remote/sql/objects.rs` (modified, +14/-3)
-```diff
-@@ -210,17 +210,28 @@ impl SqlClient {
-         T: Clone + Serialize + DeserializeOwned + Send + Sync + 'static,
-         F: FnOnce(Vec<RecordBatch>) -> Result<T> + Send + 'static,
-     {
--        let query = Arc::new(self.execute(request).await?);
-+        Ok(Self::object_job_from_query(
-+            self.execute(request).await?,
-+            decode,
-+        ))
-+    }
-+
-+    pub(super) fn object_job_from_query<T, F>(query: crate::sql::Query, decode: F) -> Job<T>
-+    where
-+        T: Clone + Serialize + DeserializeOwned + Send + Sync + 'static,
-+        F: FnOnce(Vec<RecordBatch>) -> Result<T> + Send + 'static,
-+    {
-+        let query = Arc::new(query);
-         let id = query.id();
-         let execution = query.clone();
-         let task = tokio::spawn(async move {
-             let reader = execution.reader().await?;
-             decode(reader.try_collect().await?)
-         });
--        Ok(Job::from_query_task(id, task, move || {
-+        Job::from_query_task(id, task, move || {
-             let query = query.clone();
-             async move { query.cancel().await }
--        }))
-+        })
-     }
- }
- 
-```
-
-**File**: `rust/lancedb/src/remote/sql_test.rs` (modified, +3/-3)
-```diff
-@@ -2655,14 +2655,14 @@ fn normalizes_supported_uris() {
- #[test]
- fn derives_plaintext_endpoint_from_host_override() {
-     assert_eq!(
--        resolve_sql_host_override(Some("http://localhost:10024"), None).unwrap(),
-+        resolve_sql_host_override(Some("http://localhost:10024"), None, "").unwrap(),
-         SqlTarget {
-             uri: "http://localhost:10025".to_string(),
-             tls: false,
-         }
-     );
-     assert_eq!(
--        resolve_sql_host_override(Some("http://localhost:80"), None).unwrap(),
-+        resolve_sql_host_override(Some("http://localhost:80"), None, "").unwrap(),
-         SqlTarget {
-             uri: "http://localhost:81".to_string(),
-             tls: false,
-@@ -2675,7 +2675,7 @@ fn rejects_unsafe_or_ambiguous_endpoints() {
-     assert!(normalize_sql_host_override("ftp://localhost").is_err());
-     assert!(normalize_sql_host_override("grpc://user@localhost").is_err());
-     assert!(normalize_sql_host_override("grpc://localhost/path").is_err());
--    assert!(resolve_sql_host_override(Some("https://localhost"), None).is_err());
-+    assert!(resolve_sql_host_override(Some("https://localhost"), None, "").is_err());
- }
- 
- #[test]
-```
-
----
-
-### Incident Patch 2: `108e8183` (2026-12-01)
-**Commit Message**: fix(ci): increase swap for Linux ARM Python wheels (#5333)
-
-Both Linux aarch64 wheel variants intermittently lose the final
-`lancedb-python` rustc process during fat LTO. The affected runners
-reported 31 GiB of RAM and 16 GiB of configured swap, and the logged
-Docker invocation supplies no explicit memory cap. The same runner image
-has also completed wheel builds, so the historical logs leave the source
-of SIGKILL undetermined. [Standard wheel
-failure](https://github.com/lancedb/lancedb/actions/runs/46692473826/job/142804749599)
-· [Free-threaded release
-failure](https://github.com/lancedb/lancedb/actions/runs/46648917509/job/142722631114)
-
-Give the two native ARM wheel builds 32 GiB of swap through their shared
-composite action. This keeps fat LTO and one codegen unit, which
-preserve release wheel size headroom, and keeps the existing manylinux
-platform and ABI tags. Record the build container's memory and swap
-peaks and OOM counters on exit, with kernel and systemd-oomd logs on
-failed native ARM jobs.
-
-**File**: `.github/workflows/build_linux_wheel/action.yml` (modified, +19/-0)
-```diff
-@@ -74,6 +74,17 @@ runs:
-           unzip /tmp/protoc.zip -d /usr/local
-           rm /tmp/protoc.zip
-           /usr/local/bin/protoc --version
-+    - name: Add swap for native Arm wheel builds
-+      if: ${{ inputs.arm-build == 'true' && runner.arch == 'ARM64' }}
-+      shell: bash
-+      run: |
-+        # Give the final fat-LTO rustc process room to spill beyond host RAM.
-+        swap_file="$RUNNER_TEMP/lancedb-swap"
-+        sudo fallocate --length 32G "$swap_file"
-+        sudo chmod 600 "$swap_file"
-+        sudo mkswap "$swap_file"
-+        sudo swapon "$swap_file"
-+        free -h
-     - name: Build Arm Manylinux Wheel
-       if: ${{ inputs.arm-build == 'true' }}
-       uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
-@@ -87,9 +98,17 @@ runs:
-         args: ${{ inputs.args }}
-         before-script-linux: |
-           set -e
-+          # Report peak usage and OOM counters before Docker removes the container.
-+          trap 'grep -H . /sys/fs/cgroup/memory.{max,peak,swap.max,swap.peak,events} 2>/dev/null || true' EXIT
-           yum install -y clang
-           curl -fsSL https://github.com/protocolbuffers/protobuf/releases/download/v${PROTOC_VERSION}/protoc-${PROTOC_VERSION}-linux-aarch_64.zip -o /tmp/protoc.zip
-           echo "${PROTOC_SHA256}  /tmp/protoc.zip" | sha256sum -c -
-           unzip /tmp/protoc.zip -d /usr/local
-           rm /tmp/protoc.zip
-           /usr/local/bin/protoc --version
-+    - name: Report host memory failures
-+      if: ${{ failure() && inputs.arm-build == 'true' && runner.arch == 'ARM64' }}
-+      shell: bash
-+      run: |
-+        sudo journalctl -k -b --no-pager --grep='oom-kill|Out of memory|Killed process' || true
-+        sudo journalctl -u systemd-oomd -b --no-pager --grep='Killed' || true
-```
-
-**File**: `.github/workflows/pypi-publish.yml` (modified, +0/-20)
-```diff
-@@ -79,16 +79,6 @@ jobs:
-         uses: actions/setup-python@v6
-         with:
-           python-version: "3.11"
--      - name: Add swap for Arm fat LTO
--        if: matrix.config.platform == 'aarch64'
--        shell: bash
--        run: |
--          swap_file="$RUNNER_TEMP/lancedb-swap"
--          sudo fallocate --length 16G "$swap_file"
--          sudo chmod 600 "$swap_file"
--          sudo mkswap "$swap_file"
--          sudo swapon "$swap_file"
--          free -h
-       - uses: ./.github/workflows/build_linux_wheel
-         with:
-           python-minor-version: 10
-@@ -194,16 +184,6 @@ jobs:
-         uses: actions/setup-python@v6
-         with:
-           python-version: "3.15t"
--      - name: Add swap for Arm fat LTO
--        if: matrix.config.platform == 'aarch64'
--        shell: bash
--        run: |
--          swap_file="$RUNNER_TEMP/lancedb-swap"
--          sudo fallocate --length 16G "$swap_file"
--          sudo chmod 600 "$swap_file"
--          sudo mkswap "$swap_file"
--          sudo swapon "$swap_file"
--          free -h
-       - uses: ./.github/workflows/build_linux_wheel
-         with:
-           python-minor-version: 15
-```
-
----
-
-### Incident Patch 3: `9b3398e3` (2026-12-02)
-**Commit Message**: fix(python): skip null texts when reranking with AssetFeed (#5346)
-
-## Summary
-
-A vector, full-text, or hybrid search can return rows whose reranking
-text column is
-ull. AssetFeedReranker._rerank currently forwards None values inside the
-JSON documents list to the AssetFeed rerank API, which rejects or
-misaligns results when null texts are present, still makes an HTTP
-request when every candidate text is
-ull, and counts null rows against MAX_DOCUMENTS = 100.
-
-This aligns AssetFeedReranker with the existing null-filtering pattern
-in #5283 (Cohere), #5296 (Jina), #5336 (VoyageAI), and #5337
-(watsonx.ai):
-
-- Filter out rows where esult_set[self.column] is null before
-self._handle_empty_results(result_set) and MAX_DOCUMENTS validation, so
-returned AssetFeed result indices select the exact matching rows and
-keep all original columns.
-- Return an empty loat32-scored result table without calling the
-AssetFeed API when all candidate rows have null text.
-- Document in AssetFeedReranker that rows with null values in column are
-omitted from the reranked results.
-
-## Verification
-
-- Added unit tests in python/python/tests/test_assetfeed_reranker.py:
-- est_nullable_documents (["first document",
-
-**File**: `python/python/lancedb/rerankers/assetfeed.py` (modified, +5/-0)
-```diff
-@@ -19,6 +19,8 @@ class AssetFeedReranker(Reranker):
-     Reranks the results using the AssetFeed rerank API.
-     https://assetfeed.com/models/reranker
- 
-+    Rows with null values in ``column`` are omitted from the reranked results.
-+
-     Parameters
-     ----------
-     model_name : str, default "assetfeed/assetfeed-rerank-v1"
-@@ -68,6 +70,9 @@ def _client(self):
-         return session
- 
-     def _rerank(self, result_set: pa.Table, query: str):
-+        if len(result_set) > 0 and result_set[self.column].null_count:
-+            # AssetFeed result indices refer to the documents actually sent.
-+            result_set = result_set.filter(result_set[self.column].is_valid())
-         result_set = self._handle_empty_results(result_set)
-         if len(result_set) == 0:
-             return result_set
-```
-
-**File**: `python/python/tests/test_assetfeed_reranker.py` (modified, +60/-0)
-```diff
-@@ -179,3 +179,63 @@ def test_rerank_hybrid_return_score_all(api):
+@@ -1195,7 +1195,9 @@ def test_openai_keeps_embedding_indices_aligned_with_input_rows(mock_openai_clie
+         None,
+     ]
+     mock_openai_client.embeddings.create.assert_called_once_with(
+-        input=["alpha", "beta"], model="text-embedding-3-small", dimensions=2
++        input=["alpha", "beta"],
++        model="text-embedding-3-small",
++        extra_body={"dimensions": 2},
      )
-     result = AssetFeedReranker(return_score="all").rerank_hybrid("query", vector, fts)
-     assert {"_distance", "_score", "_relevance_score"} <= set(result.column_names)
-+
-+
+ 
+ 
+```
+
+**File**: `python/python/tests/test_embeddings_trust.py` (modified, +100/-0)
+```diff
+@@ -8,6 +8,7 @@
+ """
+ 
+ import json
++from functools import partial
+ from unittest.mock import patch
+ 
+ import lancedb
+@@ -256,6 +257,105 @@ def test_restored_custom_endpoint_requires_allowlist(name, model, monkeypatch):
+     assert isinstance(restore(name, model), registry.get(name))
+ 
+ 
 +@pytest.mark.parametrize(
-+    ("texts", "expected_ids"),
++    ("url_option", "endpoint", "options", "path_prefix"),
 +    [
-+        (["first document", None, "last document"], [2, 0]),
-+        ([None, None, None], []),
++        ("base_url", "https://azure-gateway.example.test", {}, ""),
++        ("azure_endpoint", "https://azure-resource.example.test/", {}, "/openai"),
++        (
++            "azure_endpoint",
++            "https://azure-resource.example.test/",
++            {"api_version": "2024-10-21", "dim": 2},
++            "/openai",
++        ),
 +    ],
++    ids=["saved-gateway", "resource-default-dim", "resource-explicit-dim"],
 +)
-+def test_nullable_documents(api, texts, expected_ids):
-+    calls, reply = api
-+    reply["results"] = [
-+        {"index": 1, "relevance_score": 0.9},
-+        {"index": 0, "relevance_score": 0.4},
-+    ]
-+    table = pa.table(
-+        {
-+            "id": [0, 1, 2],
-+            "text": pa.array(texts, type=pa.string()),
-+            "_distance": pa.array([0.0, 0.5, 1.0], type=pa.float32()),
-+        }
++def test_openai_azure_request_from_table_metadata(
++    tmp_path, monkeypatch, url_option, endpoint, options, path_prefix
++):
++    openai = pytest.importorskip("openai")
++    # OpenAI SDK 3 switched to HTTPX2 for its transport.
++    httpx = pytest.importorskip(
++        "httpx2" if int(openai.__version__.split(".", 1)[0]) >= 3 else "httpx"
 +    )
-+    result = AssetFeedReranker(top_n=2, return_score="all").rerank_vector(
-+        "Which document is last?", table
-+    )
++    monkeypatch.setenv("AZURE_OPENAI_API_KEY", "test-azure-key")
++    monkeypatch.delenv("AZURE_OPENAI_AD_TOKEN", raising=False)
++    monkeypatch.delenv("AZURE_OPENAI_ENDPOINT", raising=False)
++    monkeypatch.setenv("OPENAI_API_VERSION", "2024-02-01")
 +
-+    assert result["id"].to_pylist() == expected_ids
-+    assert result.schema.field("_relevance_score").type == pa.float32()
-+    assert "_distance" in result.column_names
-+    if expected_ids:
-+        assert result["_relevance_score"].to_pylist() == pytest.approx([0.9, 0.4])
-+        assert calls == [
-+            (
-+                API_URL,
-+                {
-+                    "model": "assetfeed/assetfeed-rerank-v1",
-+                    "query": "Which document is last?",
-+                    "documents": ["first document", "last document"],
-+                    "top_n": 2,
-+                },
-+            )
-+        ]
++    name = "text-embedding-3-small"
++    width = options.get("dim", 1536)
++    embedding = [1.0] + [0.0] * (width - 1)
++    requests = []
++
++    def handle(request):
++        requests.append(request)
++        return httpx.Response(
++            200,
++            json={
++                "object": "list",
++                "data": [{"object": "embedding", "index": 0, "embedding": embedding}],
++                "model": name,
++                "usage": {"prompt_tokens": 1, "total_tokens": 1},
++            },
++        )
++
++    schema = pa.schema(
++        [
++            pa.field("text", pa.string()),
++            pa.field("vector", pa.list_(pa.float32(), width)),
++        ],
++        metadata=metadata_for(
++            "openai",
++            {
++                "name": name,
++                "use_azure": True,
++                "max_retries": 0,
++                url_option: endpoint,
++                **options,
++            },
++        ),
++    )
++    db = lancedb.connect(tmp_path)
++    db.create_table("docs", schema=schema)
++    with httpx.Client(transport=httpx.MockTransport(handle)) as transport:
++        monkeypatch.setattr(
++            openai, "AzureOpenAI", partial(openai.AzureOpenAI, http_client=transport)
++        )
++        # Keep requests in memory if client selection takes the ordinary OpenAI path.
++        monkeypatch.setattr(
++            openai,
++            "OpenAI",
++            partial(openai.OpenAI, api_key="test-openai-key", http_client=transport),
++        )
++        unapproved = db.open_table("docs")
++        with pytest.raises(UntrustedEmbeddingConfigError, match="allow_endpoint"):
++            unapproved.search("hello", vector_column_name="vector").limit(1).to_list()
++        assert not requests
++
++        get_registry().allow_endpoint(endpoint)
++        reopened = db.open_table("docs")
++        reopened.add([{"text": "hello"}])
++
++    assert reopened.to_arrow().to_pylist() == [{"text": "hello", "vector": embedding}]
++    (request,) = requests
++    assert request.method == "POST"
++    assert request.headers["api-key"] == "test-azure-key"
++    expected_version = options.get("api_version", "2024-02-01")
++    assert str(request.url) == (
++        f"{endpoint.rstrip('/')}{path_prefix}/deployments/{name}/embeddings"
++        f"?api-version={expected_version}"
++    )
++    body = json.loads(request.content)
++    assert body["input"] == ["hello"]
++    assert body["model"] == name
++    if "dim" in options:
++        assert body["dimensions"] == options["dim"]
 +    else:
-+        assert calls == []
++        assert "dimensions" not in body
 +
 +
-+def test_null_documents_excluded_before_max_documents_check(api):
-+    calls, reply = api
-+    reply["results"] = [{"index": i, "relevance_score": 0.5} for i in range(100)]
-+    texts = [str(i) for i in range(100)] + [None]
-+    table = pa.table(
-+        {
-+            "text": pa.array(texts, type=pa.string()),
-+            "_distance": pa.array([0.0] * 101, type=pa.float32()),
-+        }
-+    )
-+    result = AssetFeedReranker().rerank_vector("query", table)
-+    assert len(result) == 100
-+    assert len(calls) == 1
-+    assert len(calls[0][1]["documents"]) == 100
+ def test_default_endpoints_need_no_allowlist():
+     assert isinstance(restore("openai", {}), OpenAIEmbeddings)
+     assert isinstance(
+```
+
+---
+
+### Incident Patch 3: `10074a3f` (2026-12-04)
+**Commit Message**: fix(python): support PastDate, FutureDate, PastDatetime and FutureDatetime in pydantic models (#5424)
+
+#4817 added `AwareDatetime` and `NaiveDatetime`, but pydantic's other
+date/datetime types still fail when a `LanceModel` is turned into an
+Arrow schema:
+
+```python
+import tempfile, lancedb, pydantic
+from lancedb.pydantic import LanceModel
+
+class M(LanceModel):
+    born: pydantic.PastDate
+    expires_at: pydantic.FutureDatetime
+
+lancedb.connect(tempfile.mkdtemp()).create_table("t", schema=M)
+```
+
+```
+TypeError: Converting Pydantic type to Arrow Type: unsupported type <class 'pydantic.types.PastDate'>.
+```
+
+Same for `FutureDate`, `PastDatetime` and `FutureDatetime`.
+
+These types only add a validation constraint on the value, so this maps
+them the same way as their plain counterparts:
+
+- `PastDate` / `FutureDate` -> `date32`, like `date`
+- `PastDatetime` / `FutureDatetime` -> `timestamp[us]`, like `datetime`,
+including the `tz` extra. Unlike `AwareDatetime`/`NaiveDatetime` they
+accept both naive and aware values, so there is no UTC default and no
+`tz` restriction.
+
+Optional and list forms work through the existing handling. Added the
+two types to the table in `docs/web/integrations/d
+
+**File**: `docs/web/integrations/data/pydantic.mdx` (modified, +2/-0)
+```diff
+@@ -81,6 +81,8 @@ Current supported type conversions:
+ | `Literal["a", None]` | the same type, nullable, like `Optional[Literal["a"]]` |
+ | `pydantic.NaiveDatetime` | `pyarrow.timestamp("us")` |
+ | `pydantic.AwareDatetime` | `pyarrow.timestamp("us", tz="UTC")` |
++| `pydantic.PastDatetime`, `pydantic.FutureDatetime` | `pyarrow.timestamp("us")`, like `datetime` |
++| `pydantic.PastDate`, `pydantic.FutureDate` | `pyarrow.date32()`, like `date` |
+ 
+ `AwareDatetime` fields use UTC by default. To use another time zone for
+ returned values, set it on the field with
+```
+
+**File**: `python/python/lancedb/pydantic.py` (modified, +4/-2)
+```diff
+@@ -246,9 +246,11 @@ def _py_type_to_arrow_type(py_type: Type[Any], field: FieldInfo) -> pa.DataType:
+         return pa.bool_()
+     elif py_type is bytes:
+         return pa.binary()
+-    elif py_type is date:
++    elif py_type in (date, pydantic.PastDate, pydantic.FutureDate):
+         return pa.date32()
+-    elif py_type is datetime:
++    elif py_type in (datetime, pydantic.PastDatetime, pydantic.FutureDatetime):
++        # PastDatetime/FutureDatetime only constrain the value and accept naive and
++        # aware values alike, so they are stored like a plain datetime.
+         tz = get_extras(field, "tz")
+         return pa.timestamp("us", tz=tz)
+     elif py_type is pydantic.NaiveDatetime:
+```
+
+**File**: `python/python/tests/test_pydantic.py` (modified, +50/-0)
+```diff
+@@ -1811,6 +1811,56 @@ class TestModel(LanceModel):
+     assert all(row.aware.utcoffset() == expected_offset for row in result)
+ 
+ 
++def test_past_and_future_date_types():
++    class TestModel(pydantic.BaseModel):
++        past_date: pydantic.PastDate
++        future_date: pydantic.FutureDate
++        opt_past_date: Optional[pydantic.PastDate] = None
++        future_date_list: List[pydantic.FutureDate]
++        past_dt: pydantic.PastDatetime
++        future_dt: pydantic.FutureDatetime
++        past_dt_with_tz: pydantic.PastDatetime = Field(json_schema_extra={"tz": "UTC"})
++        opt_future_dt: Optional[pydantic.FutureDatetime] = None
++        past_dt_list: List[pydantic.PastDatetime]
++
++    schema = pydantic_to_schema(TestModel)
++
++    assert schema.field("past_date").type == pa.date32()
++    assert schema.field("future_date").type == pa.date32()
++    assert schema.field("opt_past_date").type == pa.date32()
++    assert schema.field("opt_past_date").nullable
++    assert schema.field("future_date_list").type == pa.list_(pa.date32())
++    assert schema.field("past_dt").type == pa.timestamp("us")
++    assert schema.field("future_dt").type == pa.timestamp("us")
++    assert schema.field("past_dt_with_tz").type == pa.timestamp("us", tz="UTC")
++    assert schema.field("opt_future_dt").type == pa.timestamp("us")
++    assert schema.field("opt_future_dt").nullable
++    assert schema.field("past_dt_list").type == pa.list_(pa.timestamp("us"))
++
++
++def test_past_and_future_date_round_trip(mem_db):
++    class TestModel(LanceModel):
++        past_date: pydantic.PastDate
++        future_date: pydantic.FutureDate
++        past_dt: pydantic.PastDatetime
++        future_dt: pydantic.FutureDatetime
++        vector: Vector(2)
++
++    rows = [
++        TestModel(
++            past_date=date(2020, 1, 2),
++            future_date=date(2999, 1, 2),
++            past_dt=datetime(2020, 1, 2, 3, 4, 5),
++            future_dt=datetime(2999, 1, 2, 3, 4, 5),
++            vector=[1.0, 2.0],
++        )
++    ]
++    tbl = mem_db.create_table("test", schema=TestModel)
++    tbl.add(rows)
++
++    assert tbl.search().to_pydantic(TestModel) == rows
++
++
+ @pytest.mark.parametrize("container", ["field", "list", "nested", "enum"])
+ def test_tz_aware_time_is_rejected_before_write(mem_db, container):
+     class Nested(LanceModel):
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5351** (2026-12-02): docs: group ordered takes for training batches (@Xuanwo)
-- **PR #5350** (2026-12-02): fix: honor Enterprise query batch size limits (@Xuanwo)
-- **PR #5349** (2026-12-02): docs(python): document single-commit RecordBatchReader appends (@Xuanwo)
-- **PR #5348** (2026-12-02): docs: clarify Enterprise migration writes and row caches (@Xuanwo)
-- **PR #5347** (2026-12-02): docs: expose checkpoint delta in the table guide (@Xuanwo)
-- **PR #5346** (2026-12-02): fix(python): skip null texts when reranking with AssetFeed (@buildwithpnj)
+- **PR #5437** (2026-12-05): fix(rust): allow disabling fast search per query (@BubbleCal)
+- **PR #5436** (2026-12-05): fix(node): allow disabling fast search per query (@BubbleCal)
+- **PR #5435** (2026-12-04): perf(rust): remove vestigial open_table cache and seed schema on open/checkout (@aldarund)
+- **PR #5434** (2026-12-04): chore: update lance dependency to v16.0.0-beta.10 (@hamersaw)
+- **PR #5433** (2026-12-04): fix(python): preserve false for Enterprise fast search (@BubbleCal)
+- **PR #5432** (closed): fix!: preserve explicit fast search settings across SDKs (@lancedb-gatefixer[bot])
 
 ---
 
@@ -1960,67 +2053,38 @@ omitted from the reranked results.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. explain Flight SQL endpoint errors during function registration
+## X. remote): don't follow redirects to a different origin
 
 **RULE**:
-When implementing operations in `python/python/tests/test_function_registration_sql.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `java/lancedb-core/src/main/java/com/lancedb/LanceDbRestClient.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5373da57`: explain Flight SQL endpoint errors during function registration. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7ed548fb`: remote): don't follow redirects to a different origin. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/tests/test_function_registration_sql.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `java/lancedb-core/src/main/java/com/lancedb/LanceDbRestClient.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# SPDX-License-Identifier: Apache-2.0
-# SPDX-FileCopyrightText: Copyright The LanceDB Authors
-
-import socket
-
-import pytest
-
-import lancedb
-from lancedb.functions import function
-from lancedb.remote.errors import SqlError
-
-
-@function
-def identity(value: int) -> int:
-    return value
-
-
-@pytest.mark.parametrize("sql_host_override", [None, "grpc://127.0.0.1/bad-path"])
-def test_function_registration_sql_address(sql_host_override):
-    db = lancedb.connect(
-        "db://catalog",
-        api_key="test-key",
-        host_override="https://127.0.0.1",
-        sql_host_override=sql_host_override,
-    )
-    with pytest.raises(ValueError) as query_error:
-        db.execute_query("SELECT 1")
-    with pytest.raises(ValueError) as registration_error:
-        db.create_function(identity)
-
-    assert type(registration_error.value) is type(query_error.value)
-    assert registration_error.value.__cause__ is query_error.value.__cause__
-    assert "Public SQL" not in str(query_error.value)
-    if sql_host_override is None:
-        assert "sql_host_override is required" in str(query_error.value)
-        assert str(registration_error.value).startswith(str(query_error.value))
-        assert "Public SQ
+ * Minimal HTTP client for LanceDB Enterprise routes that the Lance Namespace specification does not
+ * cover.
+    //
+    // Redirects off too: HttpClient copies custom headers such as x-api-key onto the
+    // redirected request, even when it goes to a different host.
+    this.http = HttpClients.custom().disableAutomaticRetries().disableRedirectHandling().build();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+ * Minimal HTTP client for LanceDB Enterprise routes that the Lance Namespace
+ * specification does not cover.
+    this.http = HttpClients.custom().disableAutomaticRetries().build();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5373da57` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7ed548fb` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

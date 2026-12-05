@@ -16320,3 +16320,6 @@ Every entry in this ledger must capture:
 | `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `94929cc1` | Multi-dimensional audit evidence | 2026-12-05T05:15:06.017Z |
 | `learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-GGUF` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-12-05T05:26:24.238Z |
 | `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `add790e5` | Multi-dimensional audit evidence | 2026-12-05T05:26:25.732Z |
+| `learn-huggingface-sentence-transformers-all-minilm-l6-v2` | `https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-05T05:37:28.208Z |
+| `learn-github-jellyfin-swiftfin` | `https://github.com/jellyfin/Swiftfin` | `9a8666ee` | Multi-dimensional audit evidence | 2026-12-05T05:37:34.593Z |
+| `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `858d0140` | Multi-dimensional audit evidence | 2026-12-05T05:37:42.483Z |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T17:37:31.509Z",
+  "timestamp": "2026-12-05T05:37:48.655Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-jellyfin-swiftfin-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [jellyfin-swiftfin-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T17:37:31.509Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T05:37:48.655Z`  
 > **Learning ID**: `LEARN-EVO-jellyfin-swiftfin-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from jellyfin-swiftfin-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md`  
 > **Source**: github ([https://github.com/jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin))  
-> **Source Version**: `f73445de`  
+> **Source Version**: `9a8666ee`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T17:36:37.011Z  
+> **Timestamp**: 2026-12-05T05:37:32.829Z  
 > **Learning ID**: `learn-github-jellyfin-swiftfin`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T17:36:36.788Z  
+> **Harvest Timestamp**: 2026-12-05T05:37:32.822Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Native Jellyfin Client for iOS and tvOS 
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4315 stars
+- **Stars / Engagement**: 4319 stars
 
 ---
 
@@ -667,8 +667,8 @@ extension MediaPlayerQueue {
 - **Issue #2479** (2026-11-27): **Keep connection form footers mounted to fix tvOS keyboard dismissal**
   *Symptoms*: Fixes #2477   On tvOS, typing in the Name or URL field of the Add/Edit Connection screen closes the keyboard after one character.  The orange footer under each field ("Required" / "Connection already exists") was added or removed with an `if` as you typed. This caused tvOS to re-evaluate focus and the keyboard was dismissed.  The footers now always stay in the layout and are shown or hidden with the existing `.isVisible()` helper, which also hides them from VoiceOver when invisible. The layout no longer changes while typing, so the keyboard stays open.  tvOS after fix:  https://github.com/user-attachments/assets/ab0618bb-1dca-41d1-8019-27a6d2edb3f8  **iOS note** The view is shared, so on iOS a valid field now keeps a small blank space where the hidden footer sits, instead of the form shifting up and down.  iOS before fix: https://github.com/user-attachments/assets/27af0ba0-d26b-46b7-955b-331594e9993a iOS after fix: https://github.com/user-attachments/assets/b10b0ebc-ddfd-45ab-a935-041ec1e08da4
 
-- **Issue #2473** (2026-11-25): **Respect Chromecast device / profile maximum bit rate value**
-  *Symptoms*: This PR fixes what appears to be a bug where we were always using the user's maximum bit rate value and not respecting the device/profile's maximum bit rate. The effective maximum bit rate used should be a `min(userPreferredMaxBitrate, deviceProfileMaxBitrate)`. I found this issue in #2468 while debugging why casting was failing. This change only affects the experimental Chromecast support, not local play.
+- **Issue #2478** (2026-12-03): **Fix Played/Unplayed Loop**
+  *Symptoms*: ### Summary  Resolves: https://github.com/jellyfin/Swiftfin/issues/2462  Marking a container of items (Series, Seasons, Collections, etc.) as played/favorited could leave its page stuck in an endless refresh loop.  This is because a user-data change rebuilds the page, and the rebuild refetches the children. The server can return different user data for the same item depending on the endpoint (cache vs. database), so each refetch counted as a new change and started another rebuild, **until the server restarted.** In my experience, restarting Swiftfin did not resolve this it was a full server restart only.  I fixed this by having `userdata` returned by a fetch no longer counts as a change. Only real writes and socket `UserDataChanged` messages trigger refreshes.  As a side effect of this, if the socket misses a change we have to then wait for the next normal refresh.  ### Before  #### Restarting Swiftfin does not resolve this only a full server restart  https://github.com/user-attachments/assets/b4e082b8-bc8b-4cf0-8cc3-f223995b6df8  ### After  #### Loops once now:  https://github.com/user-attachments/assets/1e9aa715-d8e7-4cf4-96b3-80d9147df13f  #### External changes from other clients still show up (See first ep):  https://github.com/user-attachments/assets/09b475dc-7591-486c-be6c-37fdf21119e3  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -685,23 +685,40 @@ extension MediaPlayerQueue {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f73445de` (2026-12-01)
-**Commit Message**: Translated using Weblate (Lithuanian)
+### Incident Patch 1: `cc260bf2` (2026-12-03)
+**Commit Message**: Fix player overlay failing to auto-dismiss after activity ends (#2471)
 
-Currently translated at 59.5% (619 of 1040 strings)
-
-Translation: Swiftfin/Swiftfin
-Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/lt/
-
-
+**File**: `Shared/Views/VideoPlayer/Container/VideoPlayer+ViewState.swift` (modified, +5/-8)
+```diff
+@@ -520,14 +520,11 @@ extension VideoPlayer {
+ 
+                 for await activity in activities {
+                     guard !Task.isCancelled else { return }
+-                    guard activity == (mediaSession?.activity, mediaSession?.canSeek == true),
+-                          let currentActivity = activity.0,
+-                          previousActivity != (
+-                              currentActivity,
+-                              activity.1
+-                          ) else { continue }
+-
+-                    previousActivity = (currentActivity, activity.1)
++                    guard let mediaSession,
++                          activity == (mediaSession.activity, mediaSession.canSeek),
++                          previousActivity != activity else { continue }
++
++                    previousActivity = activity
+                     self?.playbackActivityDidChange(canSeek: activity.1)
+                 }
+             }
+```
 
 #### Recent Merged Pull Requests:
+- **PR #2489** (closed): Add a native Swiftfin macOS app and Xcode scheme (@atinseau)
 - **PR #2485** (2026-12-01): Speak Play button durations in words for VoiceOver (@knottx)
 - **PR #2479** (2026-11-27): Keep connection form footers mounted to fix tvOS keyboard dismissal (@liamdty)
+- **PR #2478** (closed): Fix Played/Unplayed Loop (@JPKribs)
 - **PR #2476** (closed): Keep validation footers in the view hierarchy (@liamdty)
 - **PR #2473** (2026-11-25): Respect Chromecast device / profile maximum bit rate value (@gspetrou)
-- **PR #2472** (2026-11-27): Update Header focus style for Poster Library Section (@MaxCilauro)
-- **PR #2469** (2026-11-25): Update MPVUI (@LePips)
 
 ---
 
@@ -715,6 +732,48 @@ Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/lt/
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. player overlay failing to auto-dismiss after activity ends
+
+**RULE**:
+When implementing operations in `Shared/Views/VideoPlayer/Container/VideoPlayer+ViewState.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jellyfin/Swiftfin. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `cc260bf2`: player overlay failing to auto-dismiss after activity ends. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Shared/Views/VideoPlayer/Container/VideoPlayer+ViewState.swift`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+                    guard let mediaSession,
+                          activity == (mediaSession.activity, mediaSession.canSeek),
+                          previousActivity != activity else { continue }
+
+                    previousActivity = activity
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+                    guard activity == (mediaSession?.activity, mediaSession?.canSeek == true),
+                          let currentActivity = activity.0,
+                          previousActivity != (
+                              currentActivity,
+                              activity.1
+                          ) else { continue }
+
+                    previousActivity = (currentActivity, activity.1)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `cc260bf2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

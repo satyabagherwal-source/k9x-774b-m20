@@ -145,8 +145,8 @@
     "sourceUrl": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
     "sourceVersion": "hf-sentence-transformers-all-minilm-l6-v2",
     "license": "Open-Source",
-    "contentHash": "1cdd28bc5e4afb6f35d99c4ab1d627bdf62af02ad5c75c1c5eb53ed8e4ed684e",
-    "lastHarvestedAt": "2026-12-01T11:20:30.947Z",
+    "contentHash": "6e6950ec6a2665bb9e90a26b21fa2dc760ff7e8bc8dbdcee7831513cbb36f693",
+    "lastHarvestedAt": "2026-12-05T05:37:28.208Z",
     "learningId": "learn-huggingface-sentence-transformers-all-minilm-l6-v2"
   },
   "hf-cross-encoder-ms-marco-minilm-l6-v2": {
@@ -7433,10 +7433,10 @@
     "repository": "lancedb/lancedb",
     "platform": "github",
     "sourceUrl": "https://github.com/lancedb/lancedb",
-    "sourceVersion": "dad023b8",
+    "sourceVersion": "858d0140",
     "license": "Apache-2.0",
-    "contentHash": "04193d28c9ab69813576e58515f983eb93dec659cb38f2e8c83f36e833382237",
-    "lastHarvestedAt": "2026-12-04T04:05:02.939Z",
+    "contentHash": "0765057f90c394420b77375fa6adff49367e20fd0c8ebf070ef5828d93f7f493",
+    "lastHarvestedAt": "2026-12-05T05:37:42.483Z",
     "learningId": "learn-github-lancedb-lancedb"
   },
   "agent-of-empires-agent-of-empires": {
@@ -8333,10 +8333,10 @@
     "repository": "jellyfin/Swiftfin",
     "platform": "github",
     "sourceUrl": "https://github.com/jellyfin/Swiftfin",
-    "sourceVersion": "f73445de",
+    "sourceVersion": "9a8666ee",
     "license": "MPL-2.0",
-    "contentHash": "7a167dc0edb4c0f0133fda8fd6fed47caab68bb90da02f2823467ec9eea53c32",
-    "lastHarvestedAt": "2026-12-02T17:36:37.926Z",
+    "contentHash": "1bb2ea076c8161b945d8bb229f1b9d31bd147973b46b32e3faaccd5c92147f9d",
+    "lastHarvestedAt": "2026-12-05T05:37:34.593Z",
     "learningId": "learn-github-jellyfin-swiftfin"
   },
   "sergdort-moderncleanarchitectureswiftui": {

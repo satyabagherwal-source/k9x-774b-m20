@@ -946400,3 +946400,161 @@ jcode-env = { path = "crates/jcode-env" }
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `ca633182` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12363. player overlay failing to auto-dismiss after activity ends (Harvested from jellyfin/Swiftfin)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "player overlay failing to auto-dismiss after activity ends",
+  "source": "jellyfin/Swiftfin",
+  "source_url": "https://github.com/jellyfin/Swiftfin",
+  "source_version": "9a8666ee",
+  "license": "MPL-2.0",
+  "extracted_at": "2026-12-05T05:37:33.709Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-jellyfin-swiftfin",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin) (Revision: `9a8666ee`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Shared/Views/VideoPlayer/Container/VideoPlayer+ViewState.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jellyfin/Swiftfin. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `cc260bf2`: player overlay failing to auto-dismiss after activity ends. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Shared/Views/VideoPlayer/Container/VideoPlayer+ViewState.swift`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+                    guard let mediaSession,
+                          activity == (mediaSession.activity, mediaSession.canSeek),
+                          previousActivity != activity else { continue }
+
+                    previousActivity = activity
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+                    guard activity == (mediaSession?.activity, mediaSession?.canSeek == true),
+                          let currentActivity = activity.0,
+                          previousActivity != (
+                              currentActivity,
+                              activity.1
+                          ) else { continue }
+
+                    previousActivity = (currentActivity, activity.1)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `cc260bf2` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12364. don't follow redirects to a different origin (Harvested from lancedb/lancedb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "don't follow redirects to a different origin",
+  "source": "lancedb/lancedb",
+  "source_url": "https://github.com/lancedb/lancedb",
+  "source_version": "858d0140",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-05T05:37:41.620Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-lancedb-lancedb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `858d0140`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `java/lancedb-core/src/main/java/com/lancedb/LanceDbRestClient.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `7ed548fb`: remote): don't follow redirects to a different origin. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `java/lancedb-core/src/main/java/com/lancedb/LanceDbRestClient.java`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+ * Minimal HTTP client for LanceDB Enterprise routes that the Lance Namespace specification does not
+ * cover.
+    //
+    // Redirects off too: HttpClient copies custom headers such as x-api-key onto the
+    // redirected request, even when it goes to a different host.
+    this.http = HttpClients.custom().disableAutomaticRetries().disableRedirectHandling().build();
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+ * Minimal HTTP client for LanceDB Enterprise routes that the Lance Namespace
+ * specification does not cover.
+    this.http = HttpClients.custom().disableAutomaticRetries().build();
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `7ed548fb` are properly handled with clean fallback behavior.

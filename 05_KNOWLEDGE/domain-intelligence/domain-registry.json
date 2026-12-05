@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T05:26:39.666Z",
+  "last_updated": "2026-12-05T05:37:51.733Z",
   "total_records": 3377,
   "domains": {
     "A": {
@@ -12132,8 +12132,8 @@
       "title": "Content & Information Intelligence: lancedb/lancedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-lancedb-lancedb-content-information-intelligence-lancedb-lancedb-core-invariants.md",
       "repository": "lancedb/lancedb",
-      "content_hash": "43579b9cd03f269faa2d590866e7b43c4aa83868db8b59f544ce0b91b84617d9",
-      "created_at": "2026-12-03T06:55:38.239Z"
+      "content_hash": "b6f8fb45acb3d0c23fd34ad2fec314117a70fff312df988c3e65ae9ef8e03c1d",
+      "created_at": "2026-12-05T05:37:43.212Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants",
@@ -23853,8 +23853,8 @@
       "title": "Technical Construction Intelligence: jellyfin/Swiftfin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jellyfin-swiftfin-technical-construction-intelligence-jellyfin-swiftfin-core-inv.md",
       "repository": "jellyfin/Swiftfin",
-      "content_hash": "ce16bca61ddacfc103734dc7760b2dad2551be0cb4f6e0bc1f58e79134c5d03f",
-      "created_at": "2026-12-02T17:36:38.313Z"
+      "content_hash": "6341aaa6124629316fc09b5e58ab2f9175423b89bc713354823df579a7b36ecf",
+      "created_at": "2026-12-05T05:37:35.316Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-microsoft-florence-2-base-learnings-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-microsoft-florence-2-base-learnings-core-inva",
@@ -23871,8 +23871,8 @@
       "title": "Technical Construction Intelligence: jellyfin-swiftfin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jellyfin-swiftfin-learnings-technical-construction-intelligence-jellyfin-swiftfi.md",
       "repository": "jellyfin-swiftfin-learnings",
-      "content_hash": "e55634d099f4ba8efe6de043137041d27fa914bd325646087eac906fc946fee3",
-      "created_at": "2026-12-02T17:37:31.681Z"
+      "content_hash": "daca86ee1f794868a03771ed1726046cede567b69613eceabe78346b9262fcb9",
+      "created_at": "2026-12-05T05:37:49.155Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ataraxy-labs-sem-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ataraxy-labs-sem-core-invariants",
@@ -30117,8 +30117,8 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/all-MiniLM-L6-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-minilm-l6-v2-research-knowledge-intelligence-senten.md",
       "repository": "sentence-transformers/all-MiniLM-L6-v2",
-      "content_hash": "32e89f24b083f2786e5ed95e884eafa67d0dff2cf687ba8a91acf16681b79593",
-      "created_at": "2026-12-01T11:20:31.271Z"
+      "content_hash": "45b329c65b084e9ae0095af638f325ebed62639c0a6a12be72c0cee1f93d63c1",
+      "created_at": "2026-12-05T05:37:28.590Z"
     },
     "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-core-invariants",
@@ -30135,8 +30135,8 @@
       "title": "Research & Knowledge Intelligence: hf-sentence-transformers-all-minilm-l6-v2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-minilm-l6-v2-learnings-research-knowledge-intellige.md",
       "repository": "hf-sentence-transformers-all-minilm-l6-v2-learnings",
-      "content_hash": "751d9fcf1065a09f2175c9ee5ca166ffcaa6b659b890136264fc0e8b68bd7cd2",
-      "created_at": "2026-12-01T11:20:34.717Z"
+      "content_hash": "048d37a758ef63bed3ee78dec58e6d924136419804ed5fbed9b361f75d4d793d",
+      "created_at": "2026-12-05T05:37:47.099Z"
     },
     "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-learnings-core-invariants",
@@ -55424,8 +55424,8 @@
       "title": "Content & Information Intelligence: lancedb-lancedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-lancedb-lancedb-learnings-content-information-intelligence-lancedb-lancedb-learn.md",
       "repository": "lancedb-lancedb-learnings",
-      "content_hash": "afcfb0feda9c8161b9a06b5f262fd945199cafe48a6bfc736befb5f9d5de8b4d",
-      "created_at": "2026-12-03T06:56:22.779Z"
+      "content_hash": "fda06352c3b432414bb028d8e1c598788ad26b91ea1b321a23d5f5364d6659ce",
+      "created_at": "2026-12-05T05:37:51.733Z"
     },
     "domain_intelligence-technical-construction-intelligence-scrapinghub-dateparser-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-scrapinghub-dateparser-core-invariants",

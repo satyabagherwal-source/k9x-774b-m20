@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T05:26:25.744Z",
+  "last_updated": "2026-12-05T05:37:42.495Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -81,14 +81,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
-      "content_hash": "1cdd28bc5e4afb6f35d99c4ab1d627bdf62af02ad5c75c1c5eb53ed8e4ed684e",
-      "verified_at": "2026-12-01T11:20:30.958Z",
+      "content_hash": "6e6950ec6a2665bb9e90a26b21fa2dc760ff7e8bc8dbdcee7831513cbb36f693",
+      "verified_at": "2026-12-05T05:37:28.220Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T11:20:30.958Z"
+      "last_updated": "2026-12-05T05:37:28.220Z"
     },
     "cross-encoder/ms-marco-MiniLM-L6-v2": {
       "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
@@ -11196,14 +11196,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lancedb-lancedb",
-      "content_hash": "04193d28c9ab69813576e58515f983eb93dec659cb38f2e8c83f36e833382237",
-      "verified_at": "2026-12-04T04:05:02.948Z",
+      "content_hash": "0765057f90c394420b77375fa6adff49367e20fd0c8ebf070ef5828d93f7f493",
+      "verified_at": "2026-12-05T05:37:42.494Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T04:05:02.948Z"
+      "last_updated": "2026-12-05T05:37:42.494Z"
     },
     "agent-of-empires/agent-of-empires": {
       "repository": "agent-of-empires/agent-of-empires",
@@ -12531,14 +12531,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jellyfin-swiftfin",
-      "content_hash": "7a167dc0edb4c0f0133fda8fd6fed47caab68bb90da02f2823467ec9eea53c32",
-      "verified_at": "2026-12-02T17:36:37.937Z",
+      "content_hash": "1bb2ea076c8161b945d8bb229f1b9d31bd147973b46b32e3faaccd5c92147f9d",
+      "verified_at": "2026-12-05T05:37:34.604Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T17:36:37.937Z"
+      "last_updated": "2026-12-05T05:37:34.604Z"
     },
     "sergdort/ModernCleanArchitectureSwiftUI": {
       "repository": "sergdort/ModernCleanArchitectureSwiftUI",

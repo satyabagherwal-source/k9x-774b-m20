@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T05:26:39.979Z",
+  "last_updated": "2026-12-05T05:37:52.068Z",
   "total_verified_learnings": 9223,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30736,
+  "total_items": 30741,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -218286,8 +218286,8 @@
       "slug": "lancedb-lancedb",
       "platform": "github",
       "source_url": "https://github.com/lancedb/lancedb",
-      "source_version": "dad023b8",
-      "content_hash": "04193d28c9ab69813576e58515f983eb93dec659cb38f2e8c83f36e833382237",
+      "source_version": "858d0140",
+      "content_hash": "0765057f90c394420b77375fa6adff49367e20fd0c8ebf070ef5828d93f7f493",
       "dossier_path": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "promoted_rules": [
@@ -218400,6 +218400,11 @@
           "number": 12170,
           "title": "bound reader buffering by bytes instead of batch count",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12364,
+          "title": "don't follow redirects to a different origin",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218407,7 +218412,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T04:05:02.623Z",
+      "verified_at": "2026-12-05T05:37:42.106Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218449,10 +218454,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-lancedb-lancedb-content-information-intelligence-lancedb-lancedb-core-invariants.md",
       "title": "Content & Information Intelligence: lancedb/lancedb Core Invariants",
       "repository": "lancedb/lancedb",
-      "source_version": "00ead8d0",
-      "content_hash": "43579b9cd03f269faa2d590866e7b43c4aa83868db8b59f544ce0b91b84617d9",
+      "source_version": "858d0140",
+      "content_hash": "b6f8fb45acb3d0c23fd34ad2fec314117a70fff312df988c3e65ae9ef8e03c1d",
       "domain_letter": "I",
-      "persisted_at": "2026-12-03T06:55:38.239Z"
+      "persisted_at": "2026-12-05T05:37:43.212Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lancedb-lancedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lancedb-lancedb",
@@ -218461,10 +218466,10 @@
       "relative_path": "08_VERIFICATION/lancedb-lancedb-verification-protocol-empirical-defect-shield-for-lancedb-lanced.md",
       "title": "Verification Protocol: Empirical Defect Shield for lancedb/lancedb",
       "repository": "lancedb/lancedb",
-      "source_version": "dad023b8",
-      "content_hash": "04aba9a88d33be56761e9fe7f0c659212596d52e6792bb493551b917f1ae7648",
+      "source_version": "858d0140",
+      "content_hash": "76e0b57753bafd522aee219005f9a4118fb143b9e3963d6b8ef7b9fcc068c355",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T04:05:03.737Z"
+      "persisted_at": "2026-12-05T05:37:43.530Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants",
@@ -254494,9 +254499,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lancedb-lancedb-learnings",
       "repository": "lancedb-lancedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "d103c2a75dfbb7c224b30beff068bb1bcd7a1671b72a5351dd855dcfc8c64525",
+      "content_hash": "8d42db8a9a749946db0ba738421298fabd7eece68224a0757ca67c843526e136",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T10:39:53.480Z"
+      "persisted_at": "2026-12-05T05:37:52.068Z"
     },
     "learn-github-thaw-app-thaw": {
       "learning_id": "learn-github-thaw-app-thaw",
@@ -260452,8 +260457,8 @@
       "slug": "jellyfin-swiftfin",
       "platform": "github",
       "source_url": "https://github.com/jellyfin/Swiftfin",
-      "source_version": "f73445de",
-      "content_hash": "7a167dc0edb4c0f0133fda8fd6fed47caab68bb90da02f2823467ec9eea53c32",
+      "source_version": "9a8666ee",
+      "content_hash": "1bb2ea076c8161b945d8bb229f1b9d31bd147973b46b32e3faaccd5c92147f9d",
       "dossier_path": "07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md",
       "promoted_rules": [
@@ -260486,6 +260491,11 @@
           "number": 11528,
           "title": "Speak Play button durations in words for VoiceOver",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12363,
+          "title": "player overlay failing to auto-dismiss after activity ends",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -260493,7 +260503,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T17:36:37.541Z",
+      "verified_at": "2026-12-05T05:37:34.201Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260535,10 +260545,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jellyfin-swiftfin-technical-construction-intelligence-jellyfin-swiftfin-core-inv.md",
       "title": "Technical Construction Intelligence: jellyfin/Swiftfin Core Invariants",
       "repository": "jellyfin/Swiftfin",
-      "source_version": "f73445de",
-      "content_hash": "ce16bca61ddacfc103734dc7760b2dad2551be0cb4f6e0bc1f58e79134c5d03f",
+      "source_version": "9a8666ee",
+      "content_hash": "6341aaa6124629316fc09b5e58ab2f9175423b89bc713354823df579a7b36ecf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T17:36:38.313Z"
+      "persisted_at": "2026-12-05T05:37:35.316Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jellyfin-swiftfin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jellyfin-swiftfin",
@@ -260547,10 +260557,10 @@
       "relative_path": "08_VERIFICATION/jellyfin-swiftfin-verification-protocol-empirical-defect-shield-for-jellyfin-swi.md",
       "title": "Verification Protocol: Empirical Defect Shield for jellyfin/Swiftfin",
       "repository": "jellyfin/Swiftfin",
-      "source_version": "a59a363f",
-      "content_hash": "6055b542584ed8425835991e7eedc38d27660388f3de36cb67c4675c9bcf56ce",
+      "source_version": "9a8666ee",
+      "content_hash": "ec2ac11ddde6127b355af4c3ea590243bc47f40e59d17371ca721806479d80d1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T07:26:14.650Z"
+      "persisted_at": "2026-12-05T05:37:35.632Z"
     },
     "rule-8664": {
       "learning_id": "rule-8664",
@@ -260598,9 +260608,9 @@
       "title": "Technical Construction Intelligence: jellyfin-swiftfin-learnings Core Invariants",
       "repository": "jellyfin-swiftfin-learnings",
       "source_version": "HEAD",
-      "content_hash": "e55634d099f4ba8efe6de043137041d27fa914bd325646087eac906fc946fee3",
+      "content_hash": "daca86ee1f794868a03771ed1726046cede567b69613eceabe78346b9262fcb9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T17:37:31.681Z"
+      "persisted_at": "2026-12-05T05:37:49.155Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jellyfin-swiftfin-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jellyfin-swiftfin-learnings",
@@ -260610,9 +260620,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for jellyfin-swiftfin-learnings",
       "repository": "jellyfin-swiftfin-learnings",
       "source_version": "HEAD",
-      "content_hash": "613c7e9c985c31aa722136fa8e98745243516bacb447197c382672db6893d316",
+      "content_hash": "4281b7b0eac90d1ebe963a27d8e3de5e192cb281b92a11dab015e684b7b2a34c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T07:26:21.694Z"
+      "persisted_at": "2026-12-05T05:37:49.495Z"
     },
     "learn-github-ataraxy-labs-sem": {
       "learning_id": "learn-github-ataraxy-labs-sem",
@@ -291537,7 +291547,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
       "source_version": "hf-sentence-transformers-all-minilm-l6-v2",
-      "content_hash": "1cdd28bc5e4afb6f35d99c4ab1d627bdf62af02ad5c75c1c5eb53ed8e4ed684e",
+      "content_hash": "6e6950ec6a2665bb9e90a26b21fa2dc760ff7e8bc8dbdcee7831513cbb36f693",
       "dossier_path": "07_PROJECT_LEARNING/hf-sentence-transformers-all-minilm-l6-v2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sentence-transformers-all-minilm-l6-v2-learnings.md",
       "promoted_rules": [
@@ -291557,7 +291567,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T11:20:30.512Z",
+      "verified_at": "2026-12-05T05:37:27.801Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -291574,9 +291584,9 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/all-MiniLM-L6-v2 Core Invariants",
       "repository": "sentence-transformers/all-MiniLM-L6-v2",
       "source_version": "hf-sentence-transformers-all-minilm-l6-v2",
-      "content_hash": "32e89f24b083f2786e5ed95e884eafa67d0dff2cf687ba8a91acf16681b79593",
+      "content_hash": "45b329c65b084e9ae0095af638f325ebed62639c0a6a12be72c0cee1f93d63c1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T11:20:31.271Z"
+      "persisted_at": "2026-12-05T05:37:28.590Z"
     },
     "rule-9063": {
       "learning_id": "rule-9063",
@@ -291688,9 +291698,9 @@
       "title": "Research & Knowledge Intelligence: hf-sentence-transformers-all-minilm-l6-v2-learnings Core Invariants",
       "repository": "hf-sentence-transformers-all-minilm-l6-v2-learnings",
       "source_version": "HEAD",
-      "content_hash": "751d9fcf1065a09f2175c9ee5ca166ffcaa6b659b890136264fc0e8b68bd7cd2",
+      "content_hash": "048d37a758ef63bed3ee78dec58e6d924136419804ed5fbed9b361f75d4d793d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T11:20:34.717Z"
+      "persisted_at": "2026-12-05T05:37:47.099Z"
     },
     "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-learnings-core-invariants",
@@ -410319,9 +410329,9 @@
       "title": "Content & Information Intelligence: lancedb-lancedb-learnings Core Invariants",
       "repository": "lancedb-lancedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "afcfb0feda9c8161b9a06b5f262fd945199cafe48a6bfc736befb5f9d5de8b4d",
+      "content_hash": "fda06352c3b432414bb028d8e1c598788ad26b91ea1b321a23d5f5364d6659ce",
       "domain_letter": "I",
-      "persisted_at": "2026-12-03T06:56:22.779Z"
+      "persisted_at": "2026-12-05T05:37:51.733Z"
     },
     "rule-11932": {
       "learning_id": "rule-11932",
@@ -426246,6 +426256,70 @@
       "content_hash": "f5e2c9a7c5b044aeb01a9708140534839effcafd76582c9beb78346583696148",
       "domain_letter": "H",
       "persisted_at": "2026-12-05T05:26:36.745Z"
+    },
+    "rule-12363": {
+      "learning_id": "rule-12363",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12363,
+      "title": "player overlay failing to auto-dismiss after activity ends",
+      "source_url": "https://github.com/jellyfin/Swiftfin",
+      "source_version": "9a8666ee",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T05:37:34.201Z"
+    },
+    "candidate_directive-player-overlay-failing-to-auto-dismiss-after-activity-ends": {
+      "item_id": "candidate_directive-player-overlay-failing-to-auto-dismiss-after-activity-ends",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E4UX-player-overlay-failing-to-auto-dismiss-after-activity-ends.md",
+      "title": "player overlay failing to auto-dismiss after activity ends",
+      "repository": "jellyfin-swiftfin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2f0debe3f1a837120e9d4b278d8ab93b8511abd4441b3391796ff456926a46ed",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T05:37:48.825Z"
+    },
+    "rule-12364": {
+      "learning_id": "rule-12364",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12364,
+      "title": "don't follow redirects to a different origin",
+      "source_url": "https://github.com/lancedb/lancedb",
+      "source_version": "858d0140",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T05:37:42.106Z"
+    },
+    "candidate_directive-don-t-follow-redirects-to-a-different-origin": {
+      "item_id": "candidate_directive-don-t-follow-redirects-to-a-different-origin",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E09Q-don-t-follow-redirects-to-a-different-origin.md",
+      "title": "don't follow redirects to a different origin",
+      "repository": "lancedb/lancedb",
+      "source_version": "858d0140",
+      "content_hash": "94bdbb94dd464ab18aceee7d6e4d71869defd1d3ce84c64a018e60c306159860",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-05T05:37:42.886Z"
+    },
+    "candidate_directive-remote-don-t-follow-redirects-to-a-different-origin": {
+      "item_id": "candidate_directive-remote-don-t-follow-redirects-to-a-different-origin",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E6UJ-remote-don-t-follow-redirects-to-a-different-origin.md",
+      "title": "remote): don't follow redirects to a different origin",
+      "repository": "lancedb-lancedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "410e9765f9c946fc82cd7ff24e2fecd67e4a37eac610d7b10ecc4e264d86e6a6",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-05T05:37:51.410Z"
     }
   },
   "ai-builder-brain": {

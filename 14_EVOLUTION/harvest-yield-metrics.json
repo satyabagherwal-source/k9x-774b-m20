@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T05:26:25.739Z",
-  "total_cycles_completed": 15424,
-  "total_learnings_persisted": 15424,
-  "total_rules_promoted": 13390,
+  "last_updated": "2026-12-05T05:37:42.490Z",
+  "total_cycles_completed": 15427,
+  "total_learnings_persisted": 15427,
+  "total_rules_promoted": 13392,
   "history": [
-    {
-      "timestamp": "2026-12-04T16:28:41.814Z",
-      "repository": "DefGuard/defguard",
-      "learningId": "learn-github-defguard-defguard",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T16:37:33.372Z",
-      "repository": "sensenova/SenseNova-Loop-9B",
-      "learningId": "learn-huggingface-sensenova-sensenova-loop-9b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T16:37:44.206Z",
-      "repository": "open-policy-agent/opa",
-      "learningId": "learn-github-open-policy-agent-opa",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T16:47:34.585Z",
       "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-05T05:26:25.739Z",
       "repository": "1jehuang/jcode",
       "learningId": "learn-github-1jehuang-jcode",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T05:37:28.216Z",
+      "repository": "sentence-transformers/all-MiniLM-L6-v2",
+      "learningId": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T05:37:34.600Z",
+      "repository": "jellyfin/Swiftfin",
+      "learningId": "learn-github-jellyfin-swiftfin",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T05:37:42.490Z",
+      "repository": "lancedb/lancedb",
+      "learningId": "learn-github-lancedb-lancedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

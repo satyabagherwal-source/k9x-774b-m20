@@ -4,24 +4,24 @@
 {
   "source_repository": "lancedb/lancedb",
   "source_url": "https://github.com/lancedb/lancedb",
-  "source_version": "00ead8d0",
+  "source_version": "858d0140",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T06:55:38.234Z",
+  "timestamp": "2026-12-05T05:37:42.879Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lancedb-lancedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `00ead8d0`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T06:55:38.234Z`  
+> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `858d0140`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T05:37:42.879Z`  
 > **Learning ID**: `learn-github-lancedb-lancedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lancedb/lancedb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T06:55:37.005Z  
+> **Harvest Timestamp**: 2026-12-05T05:37:40.731Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12027 stars
+- **Stars / Engagement**: 12041 stars
 
 ---
 
@@ -77,7 +77,7 @@ export async function withTempDirectory(
 // SPDX-License-Identifier: Apache-2.0
 // SPDX-FileCopyrightText: Copyright The LanceDB Authors
 
-import { isAnyArrayBuffer } from "node:util/types";
+import { isAnyArrayBuffer, isFloat32Array } from "node:util/types";
 
 export type IntoSql =
   | string
@@ -89,7 +89,38 @@ export type IntoSql =
   | Buffer
   | IntoSql[];
 
-export function toSQL(value: IntoSql): string {
+const INT64_MIN = -(1n << 63n);
+const INT64_MAX = (1n << 63n) - 1n;
+
+export function toSQL(value: IntoSql | bigint | Float32Array): string {
+  if (typeof value === "bigint") {
+    if (value < INT64_MIN || value > INT64_MAX) {
+      throw new RangeError(
+        "bigint update value must fit in a signed 64-bit integer",
+      );
+    }
+    // Casting decimal text also keeps Int64's minimum out of the SQL float path.
+    return `CAST('${value}' AS BIGINT)`;
+  }
+  if (isFloat32Array(value)) {
+    const elements = Array.from(
+      Float32Array.prototype.values.call(value),
+      (element) => {
+        if (!Number.isFinite(element)) {
+          throw new RangeError(
+            "Float32Array update values must contain only finite numbers",
+          );
+        }
+        // A float literal for every element keeps SQL array inference independent of magnitude.
+        return Object.is(element, -0) ? "-0.0" : element.toExponential();
+      },
+    );
+    return `[${elements.join(", ")}]`;
+  }
+  return toSqlLiteral(value);
+}
+
+function toSqlLiteral(value: IntoSql): string {
   if (typeof value === "string") {
     return `'${value.replace(/'/g, "''")}'`;
   } else if (typeof value === "number") {
@@ -109,7 +140,8 @@ export function toSQL(value: IntoSql): string {
   } else if (value instanceof Date) {
     return `'${value.toISOString()}'`;
   } else if (Array.isArray(value)) {
-    return `[${value.map(toSQL).join(", ")}]`;
+    // Ordinary arrays still accept the existing SQL literal element types.
+    return `[${value.map(toSqlLiteral).join(", ")}]`;
   } else if (Buffer.isBuffer(value)) {
     return `X'${value.toString("hex")}'`;
   } else if (isAnyArrayBuffer(value)) {
@@ -755,6 +787,7 @@ def check_reranker_result(result):
 import binascii
 import functools
 import importlib
+import json
 import math
 import os
 import pathlib
@@ -772,6 +805,7 @@ import pyarrow as pa
 import pyarrow.fs as pa_fs
 
 from ._lancedb import validate_table_name as native_validate_table_name
+from .dependencies import _check_for_pandas, pandas as pd
 
 
 def safe_import_adlfs():
@@ -1047,31 +1081,29 @@ def infer_vector_column_dim(data_type: pa.DataType) -> Optional[int]:
     return None
 
 
+def _unwrap_rank1_tensor_type(dtype: pa.DataType) -> pa.DataType:
+    if isinstance(dtype, pa.FixedShapeTensorType) and len(dtype.shape) == 1:
+        return dtype.storage_type
+    return dtype
+
+
 def _validate_query_vector(query: Any) -> None:
     """Reject empty vector inputs before vector-column inference or execution."""
-    if (isinstance(query, list) and not query) or (
-        isinstance(query, np.ndarray) and query.size == 0
-    ):
-        raise ValueError("Query vector must not be empty")
-
-
-def _query_vector_dim(query: Optional[Any]) -> Optional[int]:
-    if query is None:
-        return None
+    if isinstance(query, (list, tuple)):
+        if not query:
+            raise ValueError("Query vector must not be empty")
+        if isinstance(query[0], (list, tuple, np.ndarray, pa.Array, pa.ChunkedArray)):
+            for item in query:
+                _validate_query_vector(item)
+        return
     if isinstance(query, np.ndarray):
-        if query.ndim == 0:
-            return None
-        return query.shape[-1]
-    if isinstance(query, (pa.Array, pa.ChunkedArray)):
-        if len(query) == 0:
-            return None
-        if pa.types.is_fixed_size_list(query.type):
-            return query.type.list_size
-        if pa.types.is_list(query.type) or pa.types.is_large_list(query.type):
-            first = query[0].as_py()
-            return len(first) if first is not None else None
-        return len(query)
-    if isinstance(query, (
+        if query.size == 0:
+            raise ValueError("Query vector must not be empty")
+        if (
+            query.dtype == object
+            and query.ndim == 1
+            and len(query) > 0
+            and isinst
 ```
 
 ### Core Architecture Module: `python/src/util.rs`
@@ -1279,11 +1311,11 @@ pub fn rename_column(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5370** (2026-12-02): **fix(ci): retry incomplete PyPI metadata after CLI uploads**
-  *Symptoms*: The [0.42.1 CLI publish run](https://github.com/lancedb/lancedb/actions/runs/46743361906/job/143030097235) uploaded all four distributions, then failed verification because the first PyPI metadata response listed only some of the files. The workflow fetched that response once and stopped at the first missing filename. This change gives PyPI time to list every expected file while still rejecting a published checksum mismatch immediately.  This was accomplished with the following changes:  - Fetch release metadata up to eight times, with a 15-second request timeout and 15 seconds between attempts. Report any filenames still missing when retries run out. - Compare every listed distribution against its local SHA-256 on each attempt, even when a different wheel or the source archive is missing.  ### Testing  Five regression tests passed, covering complete metadata, delayed files, persistent omissions, a mismatched digest in a partial listing, and a transient request error. The existing stable publishing checks also passed. 
+- **Issue #5437** (2026-12-05): **fix(rust): allow disabling fast search per query**
+  *Symptoms*: ## Summary  Enterprise deployments can default to indexed-only search. Rust callers can override that default for one query by importing `lancedb::query::fast_search::FastSearchExt` and calling `with_fast_search(false)` on `Query` or `VectorQuery`. `true` enables indexed-only search. The last setting wins, including when mixed with `QueryBase::fast_search()`.  The extension uses the existing request setter. An Enterprise REST query with no setting inherits the deployment default. Searching otherwise eligible unindexed data can increase scan work.  Refs #5431.  ## Validation  - `cargo fmt --all --check` - `cargo test --profile ci --features remote -p lancedb --lib fast_search` - `cargo test --profile ci --features remote -p lancedb --doc fast_search::FastSearchExt` - Compiled an external Rust fixture exercising the public Boolean field, method and UFCS forms of `fast_search()`, a custom `QueryBase` implementation, and an existing downstream `with_fast_search` method. A separate scope exercised the explicit trait import. 
 
-- **Issue #5369** (2026-12-02): **fix(python): skip null and empty texts in Gemini text embeddings**
-  *Symptoms*: ## Summary  A table with a `gemini-text` embedding function can contain rows whose source text is null or empty. `GeminiText.generate_embeddings` built a `{"parts": [{"text": None}]}` content entry for each of them and sent it to `embed_content`, so a single missing text could fail the request for the whole batch.  Skip null and empty texts before building the request, as #5233 does for Ollama and #4919 for Bedrock. Embed only the remaining texts and put each embedding back at its original position, so a skipped row gets `None` while the other rows keep their vectors. When every text is null or empty, return `None` for each without calling the API. If the service returns a different number of embeddings than texts sent, raise a `ValueError` instead of misaligning rows.  The optional L2 normalization for truncated `gemini-embedding-001` vectors still runs on the returned embeddings only.  ## Verification  - Added `test_source_embeddings_skip_null_and_empty_texts` to `tests/test_gemini_text_embeddings.py`, using the file's existing `fake_genai` fixture:   - `["a", None, "", "b"]`: only `["a", "b"]` is sent, and the result is `[vec_a, None, None, vec_b]`;   - `[None, ""]`: no request is sent and the result is `[None, None]`. - With `main`'s `gemini_text.py`, the new test fails and the existing 8 tests pass; with this change, all 9 pass. I ran the file against LanceDB 0.42.1 with `main`'s and then the changed `gemini_text.py` copied over the installed module. I did not call the l
+- **Issue #5436** (2026-12-05): **fix(node): allow disabling fast search per query**
+  *Symptoms*: ## Summary  TypeScript callers can use `fastSearch(false)` to let one Enterprise query search eligible unindexed data, even when the deployment defaults to indexed-only search. An omitted call leaves the choice to the deployment. `fastSearch()` and `fastSearch(true)` both enable indexed-only search.  The two Node bindings reuse the existing request setter. Exact HTTP payload tests cover scans, vector and full-text searches, automatic routing, and both hybrid legs. An Embedded test verifies that disabling fast search restores a flat scan with `bypassVectorIndex()`.  Refs #5431.  ## Validation  - `pnpm build` and generated native declarations for `Query` and `VectorQuery` - `pnpm lint`, `pnpm typecheck:tests`, and `pnpm run docs` - `cargo fmt --all --check` - `pnpm test --runInBand __test__/remote.test.ts __test__/query.test.ts __test__/table.test.ts` (921 passed, 3 skipped) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1300,373 +1332,697 @@ pub fn rename_column(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3031e7c2` (2026-12-03)
-**Commit Message**: fix(ci): restore PR metadata checks (#5374)
+### Incident Patch 1: `7ed548fb` (2026-12-04)
+**Commit Message**: fix(remote): don't follow redirects to a different origin (#5417)
 
-GitHub's default Actions policy blocks `pull_request_target` in public
-repositories before any jobs start. The same annotation appears on a
-fork PR and a repository branch. [Fork
-run](https://github.com/lancedb/lancedb/actions/runs/47003484815) ·
-[Repository branch
-run](https://github.com/lancedb/lancedb/actions/runs/46997657674)
+## Summary
 
-`PR Checks` validates the squash-merge title and description on
-`pull_request` with an empty token permission set. Commitlint reports
-failures in the check log. The default-branch `PR Labels` workflow uses
-`pull-requests: write` to append release and language labels after it
-verifies the current open PR and reads its metadata and changed paths
-through the GitHub API. The TypeScript rule covers the current `nodejs/`
-directory.
+The Enterprise client used reqwest's default redirect policy, which
+strips only standard credential headers (`Authorization`, `Cookie`) when
+a redirect changes host. LanceDB authenticates with `x-api-key`, so a
+redirect from the configured endpoint to another host carried the API
+key (and any `extra_headers` or header-provider values) there too.
+Redirects are now followed only within the original origin (scheme,
+host, port); a redirect elsewhere returns an error.
 
-GitHub activates the `workflow_run` subscriber once the workflow file
-reaches the default branch. Local verification used GitHub data from
-#4918 to exercise fork lookup, label rules, and rejection of stale or
-ambiguous matches with the write stubbed.
+reqwest's redirect policy can follow, stop, or fail, but can't remove
+arbitrary headers, so failing is the only way to keep cross-origin
+redirects from carrying credentials. Same-origin redirects still work.
 
-**File**: `.github/labeler.yml` (removed, +0/-33)
+The Java `LanceDbRestClient` (RTE routes) had the same problem through
+Apache HttpClient, which copies custom headers onto 307/308 redirects.
+It only POSTs to fixed LanceDB routes, so redirect handling is now off
+there; a 3xx surfaces as `HttpException`.
+
+Python and TypeScript go through the Rust client and are covered by the
+Rust change. The presigned object-store client sends no credentials and
+is unchanged.
+
+## Evidence
+
+Regression test
+
+**File**: `java/lancedb-core/src/main/java/com/lancedb/LanceDbRestClient.java` (modified, +6/-3)
 ```diff
-@@ -1,33 +0,0 @@
--version: 1
--appendOnly: true
--# Labels are applied based on conventional commits standard
--# https://www.conventionalcommits.org/en/v1.0.0/
--# These labels are later used in release notes. See .github/release.yml
--labels:
--# If the PR title has an ! before the : it will be considered a breaking change
--# For example, `feat!: add new feature` will be considered a breaking change
--- label: breaking-change
--  title: "^[^:]+!:.*"
--- label: breaking-change
--  body: "BREAKING CHANGE"
--- label: enhancement
--  title: "^feat(\\(.+\\))?!?:.*"
--- label: bug
--  title: "^fix(\\(.+\\))?!?:.*"
--- label: documentation
--  title: "^docs(\\(.+\\))?!?:.*"
--- label: performance
--  title: "^perf(\\(.+\\))?!?:.*"
--- label: ci
--  title: "^ci(\\(.+\\))?!?:.*"
--- label: chore
--  title: "^(chore|test|build|style)(\\(.+\\))?!?:.*"
--- label: Python
--  files:
--    - "^python\\/.*"
--- label: Rust
--  files:
--    - "^rust\\/.*"
--- label: typescript
--  files:
--    - "^node\\/.*"
-\ No newline at end of file
+@@ -27,8 +27,8 @@
+ import java.io.UncheckedIOException;
+ 
+ /**
+- * Minimal HTTP client for LanceDB Enterprise routes that the Lance Namespace
+- * specification does not cover.
++ * Minimal HTTP client for LanceDB Enterprise routes that the Lance Namespace specification does not
++ * cover.
+  *
+  * <p>Most table operations reach LanceDB through {@link org.lance.namespace.LanceNamespace}, which
+  * is generated from the namespace spec. A handful of routes — the RTE write path in particular —
+@@ -54,7 +54,10 @@ public class LanceDbRestClient implements Closeable {
+     // silently double its explicit retry budget and would also retry compact_rte in
+     // place, where the loop is designed to fall through to a fresh stats poll instead.
+     // The checkpoint loop owns the 421/429/503 transitions; the transport must not.
+-    this.http = HttpClients.custom().disableAutomaticRetries().build();
++    //
++    // Redirects off too: HttpClient copies custom headers such as x-api-key onto the
++    // redirected request, even when it goes to a different host.
++    this.http = HttpClients.custom().disableAutomaticRetries().disableRedirectHandling().build();
+   }
+ 
+   /**
 ```
 
-**File**: `.github/workflows/dev.yml` (modified, +10/-57)
+**File**: `java/lancedb-core/src/test/java/com/lancedb/LanceDbRestClientTest.java` (added, +82/-0)
 ```diff
-@@ -1,29 +1,17 @@
- name: PR Checks
- 
- on:
--  pull_request_target:
-+  pull_request:
-     types: [opened, edited, synchronize, reopened]
- 
- concurrency:
-   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-   cancel-in-progress: true
- 
--permissions:
--  contents: read
-+permissions: {}
- 
- jobs:
--  labeler:
--    permissions:
--      pull-requests: write
--    name: Label PR
--    runs-on: ubuntu-latest
--    steps:
--      - uses: srvaroa/labeler@9c29ad1ef33d169f9ef33c52722faf47a566bcf3 # v1
--        env:
--          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-   commitlint:
--    permissions:
--      pull-requests: write
-     name: Verify PR title / description conforms to semantic-release
-     runs-on: ubuntu-latest
-     steps:
-@@ -45,46 +33,11 @@ jobs:
-               "body-leading-blank": [0, "always"]
-             }
-           }' > .commitlintrc.js
--      - run: >
--          pnpm dlx
--          --package @commitlint/cli@21.2.2
--          --package @commitlint/config-conventional@21.2.2
--          commitlint --extends @commitlint/config-conventional --verbose <<< $COMMIT_MSG
--        env:
--          COMMIT_MSG: >
--            ${{ github.event.pull_request.title }}
--
--            ${{ github.event.pull_request.body }}
--      - if: failure()
--        uses: actions/github-script@v7
--        with:
--          script: |
--            const message = `**ACTION NEEDED**
--
--              Lance follows the [Conventional Commits specification](https://www.conventionalcommits.org/en/v1.0.0/) for release automation.
--
--              The PR title and description are used as the merge commit message.\
--              Please update your PR title and description to match the specification.
--
--              For details on the error please inspect the "PR Title Check" action.
--              `
--            // Get list of current comments
--            const comments = await github.paginate(github.rest.issues.listComments, {
--              owner: context.repo.owner,
--              repo: context.repo.repo,
--              issue_number: context.issue.number
--            });
--            // Check if this job already commented
--            for (const comment of comments) {
--              if (comment.body === message) {
--                return // Already commented
--              }
--            }
--            // Post the comment about Conventional Commits
--            github.rest.issues.createComment({
--              owner: context.repo.owner,
--              repo: context.repo.repo,
--              issue_number: context.issue.number,
--              body: message
--            })
--            core.setFailed(message)
-+      - name: Check PR title and description
-+        shell: bash
-+        run: |
-+          jq -er '.pull_request | select(.title != null) | .title + "\n\n" + (.body // "")' "$GITHUB_EVENT_PATH" | \
-+            pnpm dlx \
-+              --package @commitlint/cli@21.2.2 \
-+              --package @commitlint/config-conventional@21.2.2 \
-+              commitlint --extends @commitlint/config-conventional --verbose
+@@ -0,0 +1,82 @@
++/*
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++package com.lancedb;
++
++import com.sun.net.httpserver.HttpServer;
++import org.junit.jupiter.api.AfterEach;
++import org.junit.jupiter.api.Test;
++
++import java.io.IOException;
++import java.net.InetSocketAddress;
++import java.util.ArrayList;
++import java.util.Collections;
++import java.util.List;
++
++import static org.junit.jupiter.api.Assertions.*;
++
++public class LanceDbRestClientTest {
++  private final List<HttpServer> servers = new ArrayList<HttpServer>();
++
++  @AfterEach
++  public void tearDown() {
++    for (HttpServer server : servers) {
++      server.stop(0);
++    }
++  }
++
++  @Test
++  public void testRedirectIsNotFollowed() throws IOException {
++    List<String> apiKeysSeenByTarget = Collections.synchronizedList(new ArrayList<String>());
++    HttpServer target = startServer();
++    target.createContext(
++        "/",
++        exchange -> {
++          apiKeysSeenByTarget.add(
++              String.valueOf(exchange.getRequestHeaders().getFirst("x-api-key")));
++          exchange.sendResponseHeaders(200, -1);
++          exchange.close();
++        });
++
++    HttpServer configured = startServer();
++    String targetBase = "http://127.0.0.1:" + target.getAddress().getPort();
++    configured.createContext(
++        "/",
++        exchange -> {
++          exchange.getResponseHeaders().add("Location", targetBase + exchange.getRequestURI());
++          exchange.sendResponseHeaders(307, -1);
++          exchange.close();
++        });
++
++    try (LanceDbRestClient client =
++        LanceDbNamespaceClientBuilder.newBuilder()
++            .apiKey("redirect-sentinel")
++            .database("test-db")
++            .endpoint("http://127.0.0.1:" + configured.getAddress().getPort())
++            .buildRestClient()) {
++      LanceDbRestClient.HttpException error =
++          assertThrows(
++              LanceDbRestClient.HttpException.class,
++              () -> client.post("/v1/table/my_table/enable_rte/", null));
++      assertEquals(307, error.statusCode());
++    }
++    assertEquals(Collections.emptyList(), apiKeysSeenByTarget);
++  }
++
++  private HttpServer startServer() throws IOException {
++    HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
++    server.start();
++    servers.add(server);
++    return server;
++  }
++}
 ```
 
-**File**: `.github/workflows/pr-labels.yml` (added, +94/-0)
+**File**: `rust/lancedb/src/remote/client.rs` (modified, +146/-0)
 ```diff
-@@ -0,0 +1,94 @@
-+name: PR Labels
+@@ -51,6 +51,33 @@ pub fn redact_sensitive_headers(headers: &mut HeaderMap) {
+     }
+ }
+ 
++const MAX_REDIRECTS: usize = 10;
 +
-+on:
-+  workflow_run:
-+    workflows: [PR Checks]
-+    types: [completed]
-+
-+permissions: {}
-+
-+jobs:
-+  labeler:
-+    name: Label PR
-+    if: >-
-+      github.event.workflow_run.path == '.github/workflows/dev.yml' &&
-+      github.event.workflow_run.event == 'pull_request' &&
-+      github.event.workflow_run.repository.id == github.event.repository.id &&
-+      (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')
-+    permissions:
-+      pull-requests: write
-+    runs-on: ubuntu-latest
-+    steps:
-+      # This workflow runs from the default branch. Read PR metadata only through the API.
-+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-+        with:
-+          script: |
-+            const run = context.payload.workflow_run;
-+            const repository = context.payload.repository;
-+            if (!run.head_repository || !run.head_branch || !run.head_sha) {
-+              core.info('The triggering run has no PR head.');
-+              return;
-+            }
-+
-+            // GitHub can omit pull_requests from the run for fork PRs.
-+            const associated = new Set((run.pull_requests ?? []).map(pull => pull.number));
-+            const matchesRun = pull => pull.state === 'open' &&
-+              pull.base.repo.id === repository.id &&
-+              pull.head.repo?.id === run.head_repository.id &&
-+              pull.head.ref === run.head_branch &&
-+              pull.head.sha === run.head_sha &&
-+              (!associated.size || associated.has(pull.number));
-+            const pulls = await github.paginate(github.rest.pulls.list, {
-+              ...context.repo,
-+              state: 'open',
-+              head: `${run.head_repository.owner.login}:${run.head_branch}`,
-+              per_page: 100,
-+            });
-+            const matches = pulls.filter(matchesRun);
-+            if (matches.length !== 1) {
-+              core.info('The triggering run does not identify a unique open PR at its current head.');
-+              return;
-+            }
-+
-+            const [pull] = matches;
-+            const params = { ...context.repo, pull_number: pull.number };
-+            const files = await github.paginate(github.rest.pulls.listFiles, { ...params, per_page: 100 });
-+            const { data: current } = await github.rest.pulls.get(params);
-+            if (!matchesRun(current) || current.base.ref !== pull.base.ref || current.base.sha !== pull.base.sha) {
-+              core.info('The PR head or base changed while reading its files.');
-+              return;
-+            }
-+
-+            const labels = new Set();
-+            for (const [label, pattern] of [
-+              ['breaking-change', /^[^:]+!:/],
-+              ['enhancement', /^feat(\(.+\))?!?:/],
-+              ['bug', /^fix(\(.+\))?!?:/],
-+              ['documentation', /^docs(\(.+\))?!?:/],
-+              ['performance', /^perf(\(.+\))?!?:/],
-+              ['ci', /^ci(\(.+\))?!?:/],
-+              ['chore', /^(chore|test|build|style)(\(.+\))?!?:/],
-+            ]) {
-+              if (pattern.test(current.title)) labels.add(label);
-+            }
-+            if (current.body?.includes('BREAKING CHANGE')) labels.add('breaking-change');
-+
-+            for (const [label, pattern] of [
-+              ['Python', /^python\//],
-+              ['Rust', /^rust\//],
-+              ['typescript', /^node(?:js)?\//],
-+            ]) {
-+              if (files.some(file => pattern.test(file.filename) || pattern.test(file.previous_filename ?? ''))) {
-+                labels.add(label);
-+              }
-+            }
-+
-+            const existing = new Set(current.labels.map(label => label.name));
-+            const missing = [...labels].filter(label => !existing.has(label));
-+            if (missing.length) {
-+              await github.rest.issues.addLabels({
-+                ...context.repo,
-+                issue_number: current.number,
-+                labels: missing,
-+              });
-+            }
-```
-
----
-
-### Incident Patch 2: `03eeb6d1` (2026-12-02)
-**Commit Message**: test(rust): isolate deferred SQL read timeout from submission latency (#5372)
-
-The macOS 15 Rust job on `main` (`c3f005f7`) failed in
-`sql_read_timeout_is_per_query_and_cancels_deferred_execution`. The
-query's 100 ms read timeout expired during Flight submission with `SQL
-query submission timed out`, before result consumption began. [Failing
-job](https://github.com/lancedb/lancedb/actions/runs/46756444853/job/143033346699)
-
-Use a blocking task to keep paused Tokio time fixed while the real
-loopback submission completes. Resume the clock before reading results
-so the test still checks the 100 ms result timeout, deferred Flight
-cancellation, and a successful second query with the connection
-defaults. [Related reader
-fixture](https://github.com/lancedb/lancedb/pull/5000)
-
-On Linux, a temporary 300 ms wall-clock delay in the initial Flight
-`DoGet` reproduced the submission timeout on the original path. The
-repaired fixture passed the same result-read and cancellation assertions
-with the delay in place.
-
-**File**: `rust/lancedb/src/remote/sql_test.rs` (modified, +13/-1)
-```diff
-@@ -5668,7 +5668,19 @@ async fn sql_read_timeout_is_per_query_and_cancels_deferred_execution() {
-     let (client, _shutdown) = start_sql_service(service, ClientConfig::default()).await;
-     let mut request = ExecuteQueryRequest::new("SELECT slow get");
-     request.options.read_timeout = Some(Duration::from_millis(100));
--    let query = client.execute(request).await.unwrap();
-+
-+    // A blocking task keeps Tokio's paused clock from auto-advancing while
-+    // Flight submission waits on loopback I/O.
-+    tokio::time::pause();
-+    let submission_client = client.clone();
-+    let query = tokio::task::spawn_blocking(move || {
-+        tokio::runtime::Handle::current().block_on(submission_client.execute(request))
++/// Follow redirects only within the origin (scheme, host and port) of the
++/// original request.
++///
++/// reqwest's default policy strips only standard credential headers such as
++/// `Authorization` on a cross-host redirect. Requests carry `x-api-key`, user
++/// headers and header-provider tokens, which it would forward to the new host.
++/// reqwest cannot strip arbitrary headers from a redirect, so a cross-origin
++/// redirect is an error instead.
++fn same_origin_redirect_policy() -> reqwest::redirect::Policy {
++    reqwest::redirect::Policy::custom(|attempt| {
++        if attempt.previous().len() > MAX_REDIRECTS {
++            return attempt.error("too many redirects");
++        }
++        let original = attempt.previous().first().map(|url| url.origin());
++        if original.as_ref() == Some(&attempt.url().origin()) {
++            attempt.follow()
++        } else {
++            attempt.error(
++                "refusing to follow a redirect to a different origin; \
++                 configure the client with the final endpoint URL",
++            )
++        }
 +    })
-+    .await
-+    .unwrap()
-+    .unwrap();
-+    tokio::time::resume();
++}
 +
-     let error = collect_result(&query).await.unwrap_err();
-     assert!(
-         error.to_string().contains("SQL result read timed out"),
+ /// Configuration for TLS/mTLS settings.
+ #[derive(Clone, Debug)]
+ pub struct TlsConfig {
+@@ -661,6 +688,7 @@ impl RestfulLanceDbClient<Sender> {
+             .and_then(|value| value.to_str().ok())
+             .map(str::to_owned);
+         let client = client_builder
++            .redirect(same_origin_redirect_policy())
+             .default_headers(default_headers)
+             .user_agent(client_config.user_agent.clone())
+             .build()
+@@ -1566,6 +1594,124 @@ mod tests {
+         }
+     }
+ 
++    fn client_for_redirect_test(base: &str) -> RestfulLanceDbClient<super::Sender> {
++        use super::*;
++        RestfulLanceDbClient::try_new(
++            &parse_db_url("db://test").unwrap(),
++            "us-east-2",
++            Some(base.to_string()),
++            HeaderMap::from_iter([(
++                HeaderName::from_static("x-api-key"),
++                HeaderValue::from_static("redirect-sentinel"),
++            )]),
++            ClientConfig {
++                retry_config: RetryConfig {
++                    retries: Some(0),
++                    connect_retries: Some(0),
++                    read_retries: Some(0),
++                    ..Default::default()
++                },
++                ..Default::default()
++            },
++            None,
++        )
++        .unwrap()
++    }
++
++    #[tokio::test]
++    async fn cross_origin_redirect_does_not_reach_target() {
++        use super::*;
++        use tokio::{io::AsyncWriteExt, net::TcpListener};
++
++        let configured = TcpListener::bind("127.0.0.1:0").await.unwrap();
++        let other = TcpListener::bind("127.0.0.1:0").await.unwrap();
++        let other_base = format!("http://{}", other.local_addr().unwrap());
++        let client =
++            client_for_redirect_test(&format!("http://{}", configured.local_addr().unwrap()));
++
++        let redirector = tokio::spawn(async move {
++            let (mut socket, _) = configured.accept().await.unwrap();
++            read_object_store_request(&mut socket).await;
++            let response = format!(
++                "HTTP/1.1 307 Temporary Redirect\r\nLocation: {other_base}/v1/table/\r\nContent-Length: 0\r\n\r\n"
++            );
++            socket.write_all(response.as_bytes()).await.unwrap();
++        });
++        let target = tokio::spawn(async move {
++            let (mut socket, _) = other.accept().await.unwrap();
++            let request = read_object_store_request(&mut socket).await;
++            socket
++                .write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\n{}")
++                .await
++                .unwrap();
++            request
++        });
++
++        let result = tokio::time::timeout(
++            Duration::from_secs(5),
++            client.send(client.get("/v1/table/")),
++        )
++        .await
++        .expect("request must not hang");
++        redirector.await.unwrap();
++
++        // Give a followed redirect time to land before checking the target.
++        let reached = tokio::time::timeout(Duration::from_millis(500), target).await;
++        if let Ok(request) = reached {
++            let request = request.unwrap();
++            assert!(
++                !request
++                    .iter()
++                    .any(|line| line.to_ascii_lowercase().starts_with("x-api-key:")),
++                "API key was forwarded to a different origin: {request:?}"
++            );
++            panic!("client followed a redirect to a different origin");
++        }
++        assert!(
++            result.is_err(),
++            "a cross-origin redirect must surface as an error"
++        );
++    }
++
++    #[tokio::test]
++    async fn same_origin_redirect_is_followed_with_credentials() {
++        use super::*;
++        use tokio::{io::AsyncWriteExt, net::TcpListener};
++
++        l
 ```
 
 ---
 
-### Incident Patch 3: `62377738` (2026-12-02)
-**Commit Message**: fix(docs): unblock nightly eval preparation for Firecrawl (#5309)
+### Incident Patch 2: `858d0140` (2026-12-05)
+**Commit Message**: fix(python): handle Azure OpenAI endpoint, api_version and unset dimensions (#5072)
 
-The nightly Agent Evals workflow stops during documentation preparation
-because the Firecrawl example names a fixed Enterprise edition. Use the
-unversioned integrations URL and regenerate the snippet so the
-development composer accepts the example.
+Fixes https://github.com/lancedb/lancedb/issues/2589
 
-This fixes the preparation error in [run
-46482397051](https://github.com/lancedb/docs/actions/runs/46482397051).
-The public URL currently redirects to the same integrations page.
+Use `azure_endpoint` with `use_azure=True` to configure an Azure
+resource root. The resource URL accepts an optional trailing slash, and
+the SDK builds the `/openai/deployments/<name>/embeddings` route.
+LanceDB passes `base_url` verbatim to the SDK, preserving routes for
+pathless gateways restored from table metadata. Restored custom
+endpoints use the existing endpoint approval mechanism.
 
-## Checks completed
+Azure callers can set `api_version` explicitly. When it is unset, the
+SDK reads `OPENAI_API_VERSION`. Embedding requests omit `dimensions`
+when `dim` is unset. For models that accept dimensions, explicit values
+use the SDK’s `extra_body` option and appear as a top-level `dimensions`
+field in the JSON payload, including with OpenAI 1.6.1.
 
-- Reproduced the composer failure with the exact three source revisions
-from the failed run.
-- Passed documentation assembly, development composition, and skill
-packaging after the change.
-- Passed Ruff formatting, Ruff lint, and `git diff --check`.
-- Confirmed that the public URL redirects and returns HTTP 200.
+This PR retains cicada0007’s contribution and builds on dutchfarao’s
+earlier Azure client and API version work. [Contributor
+commit](https://github.com/lancedb/lancedb/commit/0319a3fb536321bf70afcfd59dbe2edaf3827e8d)
+· [Earlier PR](https://github.com/lancedb/lancedb/pull/2588)
 
-The live Firecrawl example and full eval suite were not run. The
-Firecrawl example requires a personal API key and consumes service
-credits.
+## Validation
 
-## Clicktesting
+| OpenAI SDK | HTTP transport | T
 
-Required tools: Git, GitHub CLI, GNU Make, uv, Node.js 20 or later, and
-npm. Use your own GitHub account with read access to `lancedb/docs` and
-`lancedb/sophon`. No service secrets are required for these
-docu
-
-**File**: `docs/web-tests/py/test_firecrawl.py` (modified, +1/-1)
+**File**: `docs/web/integrations/embedding/openai.mdx` (modified, +31/-2)
 ```diff
-@@ -27,7 +27,7 @@ def test_firecrawl_crawl_and_search() -> None:
-     firecrawl = Firecrawl(api_key=os.environ["FIRECRAWL_API_KEY"])
+@@ -11,7 +11,10 @@ LanceDB registers the OpenAI embeddings function in the registry by default, as
+ |---|---|---|---|
+ | `name` | `str` | `"text-embedding-ada-002"` | The name of the model. |
+ | `dim` | `int` |  Model default   | Requested output dimensions for models that support shortening embeddings. Required for model names other than the OpenAI ones listed by `model_names()` (for example a model served behind an OpenAI-compatible `base_url`), where it is the model's embedding dimension. Use `func.ndims()` when defining the vector field. |
+-| `use_azure` | bool | `False` | Set true to use Azure OpenAI SDK |
++| `base_url` | `str` | SDK default | Custom API base for OpenAI-compatible services, Azure gateways, and deployment-scoped Azure URLs. |
++| `use_azure` | `bool` | `False` | Use the Azure OpenAI client. |
++| `azure_endpoint` | `str` | `AZURE_OPENAI_ENDPOINT` | Azure resource root when `use_azure=True`. Set either `azure_endpoint` or `base_url`. |
++| `api_version` | `str` | `OPENAI_API_VERSION` | Azure OpenAI API version when `use_azure=True`. |
  
-     crawl = firecrawl.crawl(
--        "https://docs.lancedb.com/enterprise/v1-14-0/integrations",
-+        "https://docs.lancedb.com/integrations",
-         limit=10,
-         scrape_options={"formats": ["markdown"], "only_main_content": True},
-         integration="_lancedb",
+ Set your OpenAI API key before running the example:
+ 
+@@ -25,4 +28,30 @@ export OPENAI_API_KEY="your-api-key"
+   <CodeBlock filename="Python" language="Python" icon="python">
+     {PyEmbeddingOpenaiBasic}
+   </CodeBlock>
+-</CodeGroup>
+\ No newline at end of file
++</CodeGroup>
++
++## Azure OpenAI
++
++Set `AZURE_OPENAI_API_KEY` in your environment. Pass the resource URL as
++`azure_endpoint`, with or without a trailing slash, and set `name` to the Azure
++deployment name. If the deployment name differs from the names in `model_names()`,
++set `dim` to the embedding width for a model that supports the `dimensions`
++parameter.
++
++<CodeGroup>
++```python Python icon="python"
++from lancedb.embeddings import get_registry
++
++embedding_function = get_registry().get("openai").create(
++    use_azure=True,
++    azure_endpoint="https://my-resource.openai.azure.com",
++    name="text-embedding-3-small",
++    api_version="2024-10-21",
++)
++```
++</CodeGroup>
++
++Use `base_url` for an Azure gateway or a deployment-scoped API base. With a
++deployment-scoped URL, its path selects the deployment. When reopening a
++table in a new process, [approve the saved endpoint](/embedding#trusting-remote-code-and-custom-endpoints)
++before computing embeddings.
 ```
 
-**File**: `docs/web/snippets/firecrawl.mdx` (modified, +1/-1)
+**File**: `python/python/lancedb/embeddings/openai.py` (modified, +20/-4)
 ```diff
-@@ -2,7 +2,7 @@
+@@ -40,6 +40,11 @@ class OpenAIEmbeddings(TextEmbeddingFunction):
+         )
+     ```
  
- export const PyFirecrawlChunk = "def chunk_markdown(markdown: str, max_chars: int = 1000) -> list[str]:\n    chunks, current = [], \"\"\n    for paragraph in markdown.split(\"\\n\\n\"):\n        if current and len(current) + len(paragraph) > max_chars:\n            chunks.append(current.strip())\n            current = \"\"\n        current += paragraph + \"\\n\\n\"\n    if current.strip():\n        chunks.append(current.strip())\n    return chunks\n";
++    For Azure OpenAI, set `use_azure=True` and use the deployment name as
++    `name`. Supply either `azure_endpoint` for a resource URL (with or without a
++    trailing slash) or `base_url` for a gateway or deployment API base. The
++    SDK reads `AZURE_OPENAI_ENDPOINT` when neither URL is set and
++    `OPENAI_API_VERSION` when `api_version` is unset.
+     """
  
--export const PyFirecrawlCrawl = "import os\n\nfrom firecrawl import Firecrawl\n\nfirecrawl = Firecrawl(api_key=os.environ[\"FIRECRAWL_API_KEY\"])\n\ncrawl = firecrawl.crawl(\n    \"https://docs.lancedb.com/enterprise/v1-14-0/integrations\",\n    limit=10,\n    scrape_options={\"formats\": [\"markdown\"], \"only_main_content\": True},\n    integration=\"_lancedb\",\n)\npages = [page for page in crawl.data if page.markdown]\nprint(f\"Crawled {len(pages)} pages\")\n";
-+export const PyFirecrawlCrawl = "import os\n\nfrom firecrawl import Firecrawl\n\nfirecrawl = Firecrawl(api_key=os.environ[\"FIRECRAWL_API_KEY\"])\n\ncrawl = firecrawl.crawl(\n    \"https://docs.lancedb.com/integrations\",\n    limit=10,\n    scrape_options={\"formats\": [\"markdown\"], \"only_main_content\": True},\n    integration=\"_lancedb\",\n)\npages = [page for page in crawl.data if page.markdown]\nprint(f\"Crawled {len(pages)} pages\")\n";
+     name: str = "text-embedding-ada-002"
+@@ -49,8 +54,10 @@ class OpenAIEmbeddings(TextEmbeddingFunction):
+     organization: Optional[str] = None
+     api_key: Optional[str] = None
  
- export const PyFirecrawlQuery = "results = (\n    table.search(\"How do I query a LanceDB table with SQL?\")\n    .select([\"title\", \"source_url\", \"text\", \"_distance\"])\n    .limit(3)\n    .to_list()\n)\nfor row in results:\n    print(f\"{row['_distance']:.3f}\", row[\"source_url\"])\n";
+-    # Set true to use Azure OpenAI API
++    # Azure OpenAI client options
+     use_azure: bool = False
++    azure_endpoint: Optional[str] = None
++    api_version: Optional[str] = None
  
+     def ndims(self):
+         return self._ndims
+@@ -60,7 +67,10 @@ def sensitive_keys():
+         return ["api_key"]
+ 
+     def endpoints(self) -> List[str]:
+-        return [self.base_url] if self.base_url else []
++        urls = [self.base_url] if self.base_url else []
++        if self.use_azure and self.azure_endpoint:
++            urls.append(self.azure_endpoint)
++        return urls
+ 
+     @staticmethod
+     def model_names():
+@@ -117,8 +127,9 @@ def embed_batch(texts_batch, indices_batch):
+                 "input": texts_batch,
+                 "model": self.name,
+             }
+-            if self.name != "text-embedding-ada-002":
+-                kwargs["dimensions"] = self.dim
++            if self.name != "text-embedding-ada-002" and self.dim is not None:
++                # Older OpenAI SDKs only accept dimensions through extra_body.
++                kwargs["extra_body"] = {"dimensions": self.dim}
+ 
+             rs = self._openai_client.embeddings.create(**kwargs)
+             embeddings = {}
+@@ -173,6 +184,11 @@ def _openai_client(self):
+             kwargs["api_key"] = self.api_key
+ 
+         if self.use_azure:
++            if self.azure_endpoint:
++                # Older OpenAI SDKs append /openai directly to this URL.
++                kwargs["azure_endpoint"] = self.azure_endpoint.rstrip("/")
++            if self.api_version is not None:
++                kwargs["api_version"] = self.api_version
+             return openai.AzureOpenAI(**kwargs)
+         else:
+             return openai.OpenAI(**kwargs)
+```
+
+**File**: `python/python/tests/test_embeddings.py` (modified, +3/-1)
+```diff
+@@ -1195,7 +1195,9 @@ def test_openai_keeps_embedding_indices_aligned_with_input_rows(mock_openai_clie
+         None,
+     ]
+     mock_openai_client.embeddings.create.assert_called_once_with(
+-        input=["alpha", "beta"], model="text-embedding-3-small", dimensions=2
++        input=["alpha", "beta"],
++        model="text-embedding-3-small",
++        extra_body={"dimensions": 2},
+     )
+ 
+ 
+```
+
+**File**: `python/python/tests/test_embeddings_trust.py` (modified, +100/-0)
+```diff
+@@ -8,6 +8,7 @@
+ """
+ 
+ import json
++from functools import partial
+ from unittest.mock import patch
+ 
+ import lancedb
+@@ -256,6 +257,105 @@ def test_restored_custom_endpoint_requires_allowlist(name, model, monkeypatch):
+     assert isinstance(restore(name, model), registry.get(name))
+ 
+ 
++@pytest.mark.parametrize(
++    ("url_option", "endpoint", "options", "path_prefix"),
++    [
++        ("base_url", "https://azure-gateway.example.test", {}, ""),
++        ("azure_endpoint", "https://azure-resource.example.test/", {}, "/openai"),
++        (
++            "azure_endpoint",
++            "https://azure-resource.example.test/",
++            {"api_version": "2024-10-21", "dim": 2},
++            "/openai",
++        ),
++    ],
++    ids=["saved-gateway", "resource-default-dim", "resource-explicit-dim"],
++)
++def test_openai_azure_request_from_table_metadata(
++    tmp_path, monkeypatch, url_option, endpoint, options, path_prefix
++):
++    openai = pytest.importorskip("openai")
++    # OpenAI SDK 3 switched to HTTPX2 for its transport.
++    httpx = pytest.importorskip(
++        "httpx2" if int(openai.__version__.split(".", 1)[0]) >= 3 else "httpx"
++    )
++    monkeypatch.setenv("AZURE_OPENAI_API_KEY", "test-azure-key")
++    monkeypatch.delenv("AZURE_OPENAI_AD_TOKEN", raising=False)
++    monkeypatch.delenv("AZURE_OPENAI_ENDPOINT", raising=False)
++    monkeypatch.setenv("OPENAI_API_VERSION", "2024-02-01")
++
++    name = "text-embedding-3-small"
++    width = options.get("dim", 1536)
++    embedding = [1.0] + [0.0] * (width - 1)
++    requests = []
++
++    def handle(request):
++        requests.append(request)
++        return httpx.Response(
++            200,
++            json={
++                "object": "list",
++                "data": [{"object": "embedding", "index": 0, "embedding": embedding}],
++                "model": name,
++                "usage": {"prompt_tokens": 1, "total_tokens": 1},
++            },
++        )
++
++    schema = pa.schema(
++        [
++            pa.field("text", pa.string()),
++            pa.field("vector", pa.list_(pa.float32(), width)),
++        ],
++        metadata=metadata_for(
++            "openai",
++            {
++                "name": name,
++                "use_azure": True,
++                "max_retries": 0,
++                url_option: endpoint,
++                **options,
++            },
++        ),
++    )
++    db = lancedb.connect(tmp_path)
++    db.create_table("docs", schema=schema)
++    with httpx.Client(transport=httpx.MockTransport(handle)) as transport:
++        monkeypatch.setattr(
++            openai, "AzureOpenAI", partial(openai.AzureOpenAI, http_client=transport)
++        )
++        # Keep requests in memory if client selection takes the ordinary OpenAI path.
++        monkeypatch.setattr(
++            openai,
++            "OpenAI",
++            partial(openai.OpenAI, api_key="test-openai-key", http_client=transport),
++        )
++        unapproved = db.open_table("docs")
++        with pytest.raises(UntrustedEmbeddingConfigError, match="allow_endpoint"):
++            unapproved.search("hello", vector_column_name="vector").limit(1).to_list()
++        assert not requests
++
++        get_registry().allow_endpoint(endpoint)
++        reopened = db.open_table("docs")
++        reopened.add([{"text": "hello"}])
++
++    assert reopened.to_arrow().to_pylist() == [{"text": "hello", "vector": embedding}]
++    (request,) = requests
++    assert request.method == "POST"
++    assert request.headers["api-key"] == "test-azure-key"
++    expected_version = options.get("api_version", "2024-02-01")
++    assert str(request.url) == (
++        f"{endpoint.rstrip('/')}{path_prefix}/deployments/{name}/embeddings"
++        f"?api-version={expected_version}"
++    )
++    body = json.loads(request.content)
++    assert body["input"] == ["hello"]
++    assert body["model"] == name
++    if "dim" in options:
++        assert body["dimensions"] == options["dim"]
++    else:
++        assert "dimensions" not in body
++
++
+ def test_default_endpoints_need_no_allowlist():
+     assert isinstance(restore("openai", {}), OpenAIEmbeddings)
+     assert isinstance(
+```
+
+---
+
+### Incident Patch 3: `10074a3f` (2026-12-04)
+**Commit Message**: fix(python): support PastDate, FutureDate, PastDatetime and FutureDatetime in pydantic models (#5424)
+
+#4817 added `AwareDatetime` and `NaiveDatetime`, but pydantic's other
+date/datetime types still fail when a `LanceModel` is turned into an
+Arrow schema:
+
+```python
+import tempfile, lancedb, pydantic
+from lancedb.pydantic import LanceModel
+
+class M(LanceModel):
+    born: pydantic.PastDate
+    expires_at: pydantic.FutureDatetime
+
+lancedb.connect(tempfile.mkdtemp()).create_table("t", schema=M)
+```
+
+```
+TypeError: Converting Pydantic type to Arrow Type: unsupported type <class 'pydantic.types.PastDate'>.
+```
+
+Same for `FutureDate`, `PastDatetime` and `FutureDatetime`.
+
+These types only add a validation constraint on the value, so this maps
+them the same way as their plain counterparts:
+
+- `PastDate` / `FutureDate` -> `date32`, like `date`
+- `PastDatetime` / `FutureDatetime` -> `timestamp[us]`, like `datetime`,
+including the `tz` extra. Unlike `AwareDatetime`/`NaiveDatetime` they
+accept both naive and aware values, so there is no UTC default and no
+`tz` restriction.
+
+Optional and list forms work through the existing handling. Added the
+two types to the table in `docs/web/integrations/d
+
+**File**: `docs/web/integrations/data/pydantic.mdx` (modified, +2/-0)
+```diff
+@@ -81,6 +81,8 @@ Current supported type conversions:
+ | `Literal["a", None]` | the same type, nullable, like `Optional[Literal["a"]]` |
+ | `pydantic.NaiveDatetime` | `pyarrow.timestamp("us")` |
+ | `pydantic.AwareDatetime` | `pyarrow.timestamp("us", tz="UTC")` |
++| `pydantic.PastDatetime`, `pydantic.FutureDatetime` | `pyarrow.timestamp("us")`, like `datetime` |
++| `pydantic.PastDate`, `pydantic.FutureDate` | `pyarrow.date32()`, like `date` |
+ 
+ `AwareDatetime` fields use UTC by default. To use another time zone for
+ returned values, set it on the field with
+```
+
+**File**: `python/python/lancedb/pydantic.py` (modified, +4/-2)
+```diff
+@@ -246,9 +246,11 @@ def _py_type_to_arrow_type(py_type: Type[Any], field: FieldInfo) -> pa.DataType:
+         return pa.bool_()
+     elif py_type is bytes:
+         return pa.binary()
+-    elif py_type is date:
++    elif py_type in (date, pydantic.PastDate, pydantic.FutureDate):
+         return pa.date32()
+-    elif py_type is datetime:
++    elif py_type in (datetime, pydantic.PastDatetime, pydantic.FutureDatetime):
++        # PastDatetime/FutureDatetime only constrain the value and accept naive and
++        # aware values alike, so they are stored like a plain datetime.
+         tz = get_extras(field, "tz")
+         return pa.timestamp("us", tz=tz)
+     elif py_type is pydantic.NaiveDatetime:
+```
+
+**File**: `python/python/tests/test_pydantic.py` (modified, +50/-0)
+```diff
+@@ -1811,6 +1811,56 @@ class TestModel(LanceModel):
+     assert all(row.aware.utcoffset() == expected_offset for row in result)
+ 
+ 
++def test_past_and_future_date_types():
++    class TestModel(pydantic.BaseModel):
++        past_date: pydantic.PastDate
++        future_date: pydantic.FutureDate
++        opt_past_date: Optional[pydantic.PastDate] = None
++        future_date_list: List[pydantic.FutureDate]
++        past_dt: pydantic.PastDatetime
++        future_dt: pydantic.FutureDatetime
++        past_dt_with_tz: pydantic.PastDatetime = Field(json_schema_extra={"tz": "UTC"})
++        opt_future_dt: Optional[pydantic.FutureDatetime] = None
++        past_dt_list: List[pydantic.PastDatetime]
++
++    schema = pydantic_to_schema(TestModel)
++
++    assert schema.field("past_date").type == pa.date32()
++    assert schema.field("future_date").type == pa.date32()
++    assert schema.field("opt_past_date").type == pa.date32()
++    assert schema.field("opt_past_date").nullable
++    assert schema.field("future_date_list").type == pa.list_(pa.date32())
++    assert schema.field("past_dt").type == pa.timestamp("us")
++    assert schema.field("future_dt").type == pa.timestamp("us")
++    assert schema.field("past_dt_with_tz").type == pa.timestamp("us", tz="UTC")
++    assert schema.field("opt_future_dt").type == pa.timestamp("us")
++    assert schema.field("opt_future_dt").nullable
++    assert schema.field("past_dt_list").type == pa.list_(pa.timestamp("us"))
++
++
++def test_past_and_future_date_round_trip(mem_db):
++    class TestModel(LanceModel):
++        past_date: pydantic.PastDate
++        future_date: pydantic.FutureDate
++        past_dt: pydantic.PastDatetime
++        future_dt: pydantic.FutureDatetime
++        vector: Vector(2)
++
++    rows = [
++        TestModel(
++            past_date=date(2020, 1, 2),
++            future_date=date(2999, 1, 2),
++            past_dt=datetime(2020, 1, 2, 3, 4, 5),
++            future_dt=datetime(2999, 1, 2, 3, 4, 5),
++            vector=[1.0, 2.0],
++        )
++    ]
++    tbl = mem_db.create_table("test", schema=TestModel)
++    tbl.add(rows)
++
++    assert tbl.search().to_pydantic(TestModel) == rows
++
++
+ @pytest.mark.parametrize("container", ["field", "list", "nested", "enum"])
+ def test_tz_aware_time_is_rejected_before_write(mem_db, container):
+     class Nested(LanceModel):
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5375** (closed): Reject order_by on AsyncHybridQuery to match sync hybrid builder (@theluckystrike)
-- **PR #5374** (2026-12-03): fix(ci): restore PR metadata checks (@Xuanwo)
-- **PR #5373** (2026-12-03): fix(dataloader): skip oversized grouped split sorts (@BubbleCal)
-- **PR #5372** (2026-12-02): test(rust): isolate deferred SQL read timeout from submission latency (@Xuanwo)
-- **PR #5371** (2026-12-02): docs(python): show multiple embedding functions with Pydantic (@Rexon-Pambujya)
-- **PR #5370** (2026-12-02): fix(ci): retry incomplete PyPI metadata after CLI uploads (@ChilePiquin)
+- **PR #5437** (2026-12-05): fix(rust): allow disabling fast search per query (@BubbleCal)
+- **PR #5436** (2026-12-05): fix(node): allow disabling fast search per query (@BubbleCal)
+- **PR #5435** (2026-12-04): perf(rust): remove vestigial open_table cache and seed schema on open/checkout (@aldarund)
+- **PR #5434** (2026-12-04): chore: update lance dependency to v16.0.0-beta.10 (@hamersaw)
+- **PR #5433** (2026-12-04): fix(python): preserve false for Enterprise fast search (@BubbleCal)
+- **PR #5432** (closed): fix!: preserve explicit fast search settings across SDKs (@lancedb-gatefixer[bot])
 
 ---
 
@@ -1680,6 +2036,44 @@ docu
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. remote): don't follow redirects to a different origin
+
+**RULE**:
+When implementing operations in `java/lancedb-core/src/main/java/com/lancedb/LanceDbRestClient.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `7ed548fb`: remote): don't follow redirects to a different origin. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `java/lancedb-core/src/main/java/com/lancedb/LanceDbRestClient.java`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+ * Minimal HTTP client for LanceDB Enterprise routes that the Lance Namespace specification does not
+ * cover.
+    //
+    // Redirects off too: HttpClient copies custom headers such as x-api-key onto the
+    // redirected request, even when it goes to a different host.
+    this.http = HttpClients.custom().disableAutomaticRetries().disableRedirectHandling().build();
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+ * Minimal HTTP client for LanceDB Enterprise routes that the Lance Namespace
+ * specification does not cover.
+    this.http = HttpClients.custom().disableAutomaticRetries().build();
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `7ed548fb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
