@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T07:02:36.621Z",
+  "last_updated": "2026-12-05T07:14:21.505Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -350,14 +350,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xingchen-agi-teleocr",
-      "content_hash": "ce625109ff916728d4786e390db9b9f65f54b9ce03e1763b2e9b4c5def2672a8",
-      "verified_at": "2026-12-01T12:53:18.592Z",
+      "content_hash": "9fbf344edfbefe6c4b2961d8cae7e427665f9c9939f84361ba7b1b56e677042c",
+      "verified_at": "2026-12-05T07:14:05.181Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T12:53:18.592Z"
+      "last_updated": "2026-12-05T07:14:05.181Z"
     },
     "Qwen/Qwen-Image-2.1": {
       "repository": "Qwen/Qwen-Image-2.1",
@@ -3576,14 +3576,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ontos-ai-knowhere",
-      "content_hash": "d3611a1527d83dc4f33a071e7e102ed08a1d93e7d20cb5925f34a80271ce16b4",
-      "verified_at": "2026-12-04T05:35:36.423Z",
+      "content_hash": "073f7940000f8fc3e1cd44bc303cd5ab059d18a39cc49afafcdd9f40bd940fe0",
+      "verified_at": "2026-12-05T07:14:21.504Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T05:35:36.423Z"
+      "last_updated": "2026-12-05T07:14:21.504Z"
     },
     "Bitterbot-AI/bitterbot-desktop": {
       "repository": "Bitterbot-AI/bitterbot-desktop",
@@ -6186,14 +6186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gitoxidelabs-gitoxide",
-      "content_hash": "951bc5803e4e590678e6c57353572aa02103dd0851bfaa74cf4ae75c01d6bdc0",
-      "verified_at": "2026-12-03T23:29:47.418Z",
+      "content_hash": "d82e579ddb3e433cac1c67196c4c5944afe572ab6f51a14dcd4ec3c8e34d5e93",
+      "verified_at": "2026-12-05T07:14:08.287Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T23:29:47.418Z"
+      "last_updated": "2026-12-05T07:14:08.287Z"
     },
     "devhubapp/devhub": {
       "repository": "devhubapp/devhub",

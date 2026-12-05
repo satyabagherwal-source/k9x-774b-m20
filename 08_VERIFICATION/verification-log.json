@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-Q5Z6",
-    "timestamp": "2026-12-03T18:47:38.946Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "8b66b7870162333ec44bc9f83ab858894843c1ff3cc68fa9ad70669e253d6cfd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-Q6JK",
-    "timestamp": "2026-12-03T18:47:39.680Z",
-    "repository": "yugabyte/yugabyte-db",
-    "learningId": "learn-github-yugabyte-yugabyte-db",
-    "contentHash": "df113c2160643a463f5991c01f288df44d4dd30acc6a67acd94f772bc0bfb423",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-2PBB",
-    "timestamp": "2026-12-03T18:57:23.879Z",
-    "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
-    "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf",
-    "contentHash": "2bac520f5f934f20f22e8e73ace2c4447b11b9d3c33c9d16964366614a1f3818",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-2QWO",
     "timestamp": "2026-12-03T18:57:25.944Z",
     "repository": "cachix/devenv",
@@ -7490,6 +7445,51 @@
     "repository": "crate/crate",
     "learningId": "learn-github-crate-crate",
     "contentHash": "c2e631d075548d733c5db03a49f65a893d7866cb485cca2d17feb50b1959b047",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-TXWT",
+    "timestamp": "2026-12-05T07:14:05.165Z",
+    "repository": "XingChen-AGI/TeleOCR",
+    "learningId": "learn-huggingface-xingchen-agi-teleocr",
+    "contentHash": "9fbf344edfbefe6c4b2961d8cae7e427665f9c9939f84361ba7b1b56e677042c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-U0B3",
+    "timestamp": "2026-12-05T07:14:08.271Z",
+    "repository": "GitoxideLabs/gitoxide",
+    "learningId": "learn-github-gitoxidelabs-gitoxide",
+    "contentHash": "d82e579ddb3e433cac1c67196c4c5944afe572ab6f51a14dcd4ec3c8e34d5e93",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-UAI8",
+    "timestamp": "2026-12-05T07:14:21.488Z",
+    "repository": "Ontos-AI/knowhere",
+    "learningId": "learn-github-ontos-ai-knowhere",
+    "contentHash": "073f7940000f8fc3e1cd44bc303cd5ab059d18a39cc49afafcdd9f40bd940fe0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

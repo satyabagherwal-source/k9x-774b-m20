@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T07:03:05.698Z",
+  "last_updated": "2026-12-05T07:14:28.952Z",
   "total_verified_learnings": 9225,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30770,
+  "total_items": 30775,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221390,8 +221390,8 @@
       "slug": "ontos-ai-knowhere",
       "platform": "github",
       "source_url": "https://github.com/Ontos-AI/knowhere",
-      "source_version": "b0d6caba",
-      "content_hash": "d3611a1527d83dc4f33a071e7e102ed08a1d93e7d20cb5925f34a80271ce16b4",
+      "source_version": "7d1948db",
+      "content_hash": "073f7940000f8fc3e1cd44bc303cd5ab059d18a39cc49afafcdd9f40bd940fe0",
       "dossier_path": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "promoted_rules": [
@@ -221459,6 +221459,11 @@
           "number": 12181,
           "title": "Empirical Invariant Guard in document_ingestion_tasks.py",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12376,
+          "title": "Time the blocked native wait, not the whole run, in the execution-timeout test",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221466,7 +221471,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T05:35:36.113Z",
+      "verified_at": "2026-12-05T07:14:21.117Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221508,10 +221513,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-architecture-intelligence-ontos-ai-knowhere-core-invariants.md",
       "title": "Architecture Intelligence: Ontos-AI/knowhere Core Invariants",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "b0d6caba",
-      "content_hash": "20a1d6eb8a34abba02a4b6e11a2d7883732bae24bfe6bba07744d2b129107b00",
+      "source_version": "7d1948db",
+      "content_hash": "cf47dbd53b792148168040ad15fb0a4ad4436a737ff85f067ec313638254c93e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T05:35:36.951Z"
+      "persisted_at": "2026-12-05T07:14:22.243Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere",
@@ -221520,10 +221525,10 @@
       "relative_path": "08_VERIFICATION/ontos-ai-knowhere-verification-protocol-empirical-defect-shield-for-ontos-ai-kno.md",
       "title": "Verification Protocol: Empirical Defect Shield for Ontos-AI/knowhere",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "b0d6caba",
-      "content_hash": "abba6745ace5c600232255f3ff0b7fcf75460b5cc0ee4439e4b485b537544b94",
+      "source_version": "7d1948db",
+      "content_hash": "0bd2f96f69f127472ec2a5e297820f67bfb9306434a822ed84597d83741adabf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T05:35:37.189Z"
+      "persisted_at": "2026-12-05T07:14:22.563Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv",
@@ -221545,9 +221550,9 @@
       "title": "Architecture Intelligence: ontos-ai-knowhere-learnings Core Invariants",
       "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "5fdaaa2922639a6487fcc6e81ef9c7ce41cc39e2f60f9e187c447674aaa71351",
+      "content_hash": "c2c029c6ca213342bd3dc50927aa6c1b45f625dea396d5eee4ad208061bcc23e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T05:35:42.586Z"
+      "persisted_at": "2026-12-05T07:14:28.640Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere-learnings",
@@ -221557,9 +221562,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ontos-ai-knowhere-learnings",
       "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "eff03e0d93147c9d71f92ed9cdff26aa7bcd3c9f0052883b077a8f0295f19b3f",
+      "content_hash": "2f73520736317829abe08233a18113f9169e666ac8eeae6d37f07bd67beb03f3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T05:35:42.826Z"
+      "persisted_at": "2026-12-05T07:14:28.952Z"
     },
     "learn-github-gardener-gardener": {
       "learning_id": "learn-github-gardener-gardener",
@@ -253827,8 +253832,8 @@
       "slug": "gitoxidelabs-gitoxide",
       "platform": "github",
       "source_url": "https://github.com/GitoxideLabs/gitoxide",
-      "source_version": "b86e3e24",
-      "content_hash": "951bc5803e4e590678e6c57353572aa02103dd0851bfaa74cf4ae75c01d6bdc0",
+      "source_version": "7a76d99d",
+      "content_hash": "d82e579ddb3e433cac1c67196c4c5944afe572ab6f51a14dcd4ec3c8e34d5e93",
       "dossier_path": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
       "promoted_rules": [
@@ -253931,6 +253936,11 @@
           "number": 12128,
           "title": "Empirical Invariant Guard in core.rs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12375,
+          "title": "!: throttle object refreshes and retry invalidated loads",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253938,7 +253948,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T23:29:47.106Z",
+      "verified_at": "2026-12-05T07:14:07.901Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253980,10 +253990,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "b86e3e24",
-      "content_hash": "8a89daa81e8d85fd141ed3d93ff40e485491d57117f4c3b2a53dc272032be9ff",
+      "source_version": "7a76d99d",
+      "content_hash": "da2ac51a8ae204216d5eb62b0050d40dd64c52532a70e86903873d570af7d1ff",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T23:29:47.963Z"
+      "persisted_at": "2026-12-05T07:14:09.035Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide",
@@ -253992,10 +254002,10 @@
       "relative_path": "08_VERIFICATION/gitoxidelabs-gitoxide-verification-protocol-empirical-defect-shield-for-gitoxide.md",
       "title": "Verification Protocol: Empirical Defect Shield for GitoxideLabs/gitoxide",
       "repository": "GitoxideLabs/gitoxide",
-      "source_version": "b86e3e24",
-      "content_hash": "bb8c4aca10bcd7f48a637e89bdc2622ab12b24df819e7f51106e9e142bbfb048",
+      "source_version": "7a76d99d",
+      "content_hash": "072b007739941deb025abf87eb14d593eb330d99b363a739911352a0821313fb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T23:29:48.216Z"
+      "persisted_at": "2026-12-05T07:14:09.346Z"
     },
     "learn-github-melnixdev-seo-crawl-audit": {
       "learning_id": "learn-github-melnixdev-seo-crawl-audit",
@@ -254177,9 +254187,9 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "d1923f93fcff9b14cd73fd13c4d274d4fc932d9e921443ed4bf73afa7215f34b",
+      "content_hash": "c454a760b96af7a1992eded70e0dac6a66af828dc6f8e239ec3ab66da1c317c3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T23:30:03.743Z"
+      "persisted_at": "2026-12-05T07:14:26.454Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gitoxidelabs-gitoxide-learning",
@@ -254189,9 +254199,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gitoxidelabs-gitoxide-learnings",
       "repository": "gitoxidelabs-gitoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "f06f1fb6fd8f3c6ca0db184b67ca296b348554366360e7eb560b6de5fd81c993",
+      "content_hash": "69ee27306c796535edcd1035a62deecbf4d1cca39a5eed32d75d418275aec99c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T23:30:03.976Z"
+      "persisted_at": "2026-12-05T07:14:26.786Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-learnings-core-inv",
@@ -293084,7 +293094,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XingChen-AGI/TeleOCR",
       "source_version": "hf-xingchen-agi-teleocr",
-      "content_hash": "ce625109ff916728d4786e390db9b9f65f54b9ce03e1763b2e9b4c5def2672a8",
+      "content_hash": "9fbf344edfbefe6c4b2961d8cae7e427665f9c9939f84361ba7b1b56e677042c",
       "dossier_path": "07_PROJECT_LEARNING/hf-xingchen-agi-teleocr-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xingchen-agi-teleocr-learnings.md",
       "promoted_rules": [],
@@ -293093,7 +293103,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T12:53:18.301Z",
+      "verified_at": "2026-12-05T07:14:04.765Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -293110,9 +293120,9 @@
       "title": "Research & Knowledge Intelligence: XingChen-AGI/TeleOCR Core Invariants",
       "repository": "XingChen-AGI/TeleOCR",
       "source_version": "hf-xingchen-agi-teleocr",
-      "content_hash": "9ed1186806dc40ff17b75615699ba032d5ec5c6cb50ca3c4e37dd2924016d503",
+      "content_hash": "85dd678f2d354dc6829cdecc8361641cd2cbe92d02f796b00def9746297a0f74",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T12:53:18.829Z"
+      "persisted_at": "2026-12-05T07:14:05.550Z"
     },
     "rule-9085": {
       "learning_id": "rule-9085",
@@ -293200,9 +293210,9 @@
       "title": "Research & Knowledge Intelligence: hf-xingchen-agi-teleocr-learnings Core Invariants",
       "repository": "hf-xingchen-agi-teleocr-learnings",
       "source_version": "HEAD",
-      "content_hash": "6c76b96e163faca8b456efc44c60e07812923f72df6113c91f6d3f4e23e566cb",
+      "content_hash": "1c1204bd41d2a270d7d86a44afa3c8e9be070c7fc67ccd8e1a61395cacd99095",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T12:53:39.006Z"
+      "persisted_at": "2026-12-05T07:14:27.499Z"
     },
     "candidate_directive-cli-clean-up-full-uninstall-and-verify-installer-release-identity": {
       "item_id": "candidate_directive-cli-clean-up-full-uninstall-and-verify-installer-release-identity",
@@ -426773,6 +426783,70 @@
       "content_hash": "1ae77e82f050a21a4acbb9b48c5b99340ac02b1b9f43fa15c0cb2cb0ce82a33f",
       "domain_letter": "D",
       "persisted_at": "2026-12-05T07:03:03.740Z"
+    },
+    "rule-12375": {
+      "learning_id": "rule-12375",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12375,
+      "title": "!: throttle object refreshes and retry invalidated loads",
+      "source_url": "https://github.com/GitoxideLabs/gitoxide",
+      "source_version": "7a76d99d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T07:14:07.901Z"
+    },
+    "candidate_directive-throttle-object-refreshes-and-retry-invalidated-loads": {
+      "item_id": "candidate_directive-throttle-object-refreshes-and-retry-invalidated-loads",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U0MW-throttle-object-refreshes-and-retry-invalidated-loads.md",
+      "title": "!: throttle object refreshes and retry invalidated loads",
+      "repository": "GitoxideLabs/gitoxide",
+      "source_version": "7a76d99d",
+      "content_hash": "5cfebdb926e08911cac053066f2770168e46e632f977840c7a01354094f764c1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T07:14:08.704Z"
+    },
+    "rule-12376": {
+      "learning_id": "rule-12376",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12376,
+      "title": "Time the blocked native wait, not the whole run, in the execution-timeout test",
+      "source_url": "https://github.com/Ontos-AI/knowhere",
+      "source_version": "7d1948db",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T07:14:21.117Z"
+    },
+    "candidate_directive-time-the-blocked-native-wait-not-the-whole-run-in-the-execution-timeout-test": {
+      "item_id": "candidate_directive-time-the-blocked-native-wait-not-the-whole-run-in-the-execution-timeout-test",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UFRT-time-the-blocked-native-wait-not-the-whole-run-in-the-execution-timeout-test.md",
+      "title": "Time the blocked native wait, not the whole run, in the execution-timeout test",
+      "repository": "ontos-ai-knowhere-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ba75c1707745df42d6869dd0e0531b8740c4501cccf2f4a3f3cf8b31f2b5b711",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T07:14:28.320Z"
+    },
+    "candidate_directive-gix-odb-throttle-object-refreshes-and-retry-invalidated-loads": {
+      "item_id": "candidate_directive-gix-odb-throttle-object-refreshes-and-retry-invalidated-loads",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UE2W-gix-odb-throttle-object-refreshes-and-retry-invalidated-loads.md",
+      "title": "gix-odb)!: throttle object refreshes and retry invalidated loads",
+      "repository": "gitoxidelabs-gitoxide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cd2def4150c2e600686e47001da72411097fd1af5f9296537d8ed9142cbfceaa",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T07:14:26.127Z"
     }
   },
   "ai-builder-brain": {

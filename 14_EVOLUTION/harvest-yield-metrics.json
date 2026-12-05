@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T07:02:36.618Z",
-  "total_cycles_completed": 15449,
-  "total_learnings_persisted": 15449,
-  "total_rules_promoted": 13404,
+  "last_updated": "2026-12-05T07:14:21.501Z",
+  "total_cycles_completed": 15452,
+  "total_learnings_persisted": 15452,
+  "total_rules_promoted": 13406,
   "history": [
-    {
-      "timestamp": "2026-12-04T18:11:12.534Z",
-      "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
-      "learningId": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T18:11:15.126Z",
-      "repository": "rosenpass/rosenpass",
-      "learningId": "learn-github-rosenpass-rosenpass",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T18:11:21.223Z",
-      "repository": "CrossPaste/crosspaste-desktop",
-      "learningId": "learn-github-crosspaste-crosspaste-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T18:11:24.480Z",
       "repository": "prometheus/prometheus",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-05T07:02:36.618Z",
       "repository": "crate/crate",
       "learningId": "learn-github-crate-crate",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T07:14:05.177Z",
+      "repository": "XingChen-AGI/TeleOCR",
+      "learningId": "learn-huggingface-xingchen-agi-teleocr",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T07:14:08.284Z",
+      "repository": "GitoxideLabs/gitoxide",
+      "learningId": "learn-github-gitoxidelabs-gitoxide",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T07:14:21.501Z",
+      "repository": "Ontos-AI/knowhere",
+      "learningId": "learn-github-ontos-ai-knowhere",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -16346,3 +16346,6 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `1c437cb9` | Multi-dimensional audit evidence | 2026-12-05T07:02:34.030Z |
 | `learn-github-crate-crate` | `https://github.com/crate/crate` | `84f73329` | Multi-dimensional audit evidence | 2026-12-05T07:02:36.613Z |
 | `learn-dom-d-d60d1b95` | `project://hf-black-forest-labs-flung-8b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-black-forest-labs-flung-8b-learnings.md` | 2026-12-05T07:03:03.330Z |
+| `learn-huggingface-xingchen-agi-teleocr` | `https://huggingface.co/XingChen-AGI/TeleOCR` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-05T07:14:05.170Z |
+| `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `7a76d99d` | Multi-dimensional audit evidence | 2026-12-05T07:14:08.276Z |
+| `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `7d1948db` | Multi-dimensional audit evidence | 2026-12-05T07:14:21.493Z |

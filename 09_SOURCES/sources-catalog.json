@@ -305,8 +305,8 @@
     "sourceUrl": "https://huggingface.co/XingChen-AGI/TeleOCR",
     "sourceVersion": "hf-xingchen-agi-teleocr",
     "license": "Open-Source",
-    "contentHash": "ce625109ff916728d4786e390db9b9f65f54b9ce03e1763b2e9b4c5def2672a8",
-    "lastHarvestedAt": "2026-12-01T12:53:18.584Z",
+    "contentHash": "9fbf344edfbefe6c4b2961d8cae7e427665f9c9939f84361ba7b1b56e677042c",
+    "lastHarvestedAt": "2026-12-05T07:14:05.170Z",
     "learningId": "learn-huggingface-xingchen-agi-teleocr"
   },
   "hf-qwen-qwen-image-2.1": {
@@ -2293,10 +2293,10 @@
     "repository": "Ontos-AI/knowhere",
     "platform": "github",
     "sourceUrl": "https://github.com/Ontos-AI/knowhere",
-    "sourceVersion": "b0d6caba",
+    "sourceVersion": "7d1948db",
     "license": "Apache-2.0",
-    "contentHash": "d3611a1527d83dc4f33a071e7e102ed08a1d93e7d20cb5925f34a80271ce16b4",
-    "lastHarvestedAt": "2026-12-04T05:35:36.414Z",
+    "contentHash": "073f7940000f8fc3e1cd44bc303cd5ab059d18a39cc49afafcdd9f40bd940fe0",
+    "lastHarvestedAt": "2026-12-05T07:14:21.493Z",
     "learningId": "learn-github-ontos-ai-knowhere"
   },
   "bitterbot-ai-bitterbot-desktop": {
@@ -4043,10 +4043,10 @@
     "repository": "GitoxideLabs/gitoxide",
     "platform": "github",
     "sourceUrl": "https://github.com/GitoxideLabs/gitoxide",
-    "sourceVersion": "b86e3e24",
+    "sourceVersion": "7a76d99d",
     "license": "Apache-2.0",
-    "contentHash": "951bc5803e4e590678e6c57353572aa02103dd0851bfaa74cf4ae75c01d6bdc0",
-    "lastHarvestedAt": "2026-12-03T23:29:47.408Z",
+    "contentHash": "d82e579ddb3e433cac1c67196c4c5944afe572ab6f51a14dcd4ec3c8e34d5e93",
+    "lastHarvestedAt": "2026-12-05T07:14:08.276Z",
     "learningId": "learn-github-gitoxidelabs-gitoxide"
   },
   "devhubapp-devhub": {

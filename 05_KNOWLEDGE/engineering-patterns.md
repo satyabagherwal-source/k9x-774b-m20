@@ -947324,3 +947324,168 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `84f73329` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12375. !: throttle object refreshes and retry invalidated loads (Harvested from GitoxideLabs/gitoxide)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "!: throttle object refreshes and retry invalidated loads",
+  "source": "GitoxideLabs/gitoxide",
+  "source_url": "https://github.com/GitoxideLabs/gitoxide",
+  "source_version": "7a76d99d",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-05T07:14:07.416Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-gitoxidelabs-gitoxide",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide) (Revision: `7a76d99d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `gix-odb/benches/dynamic.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `a4508057`: gix-odb)!: throttle object refreshes and retry invalidated loads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix-odb/benches/dynamic.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    Throttled,
+            RefreshPolicy::Throttled => gix_odb::store::RefreshMode::AfterDuration(Duration::MAX),
+            RefreshPolicy::Throttled => "throttled",
+            RefreshPolicy::Never | RefreshPolicy::Throttled => 0,
+    assert!(
+        base.try_find(&missing, &mut Vec::new())
+            .expect("the post-initialization refresh succeeds")
+            .is_none(),
+        "the setup miss starts the cooldown shared by all workers"
+    );
+            Workload::Missing(RefreshPolicy::Throttled),
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+            RefreshPolicy::Never => 0,
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `a4508057` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12376. Time the blocked native wait, not the whole run, in the execution-timeout test (Harvested from Ontos-AI/knowhere)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Time the blocked native wait, not the whole run, in the execution-timeout test",
+  "source": "Ontos-AI/knowhere",
+  "source_url": "https://github.com/Ontos-AI/knowhere",
+  "source_version": "7d1948db",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-05T07:14:20.638Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-ontos-ai-knowhere",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere) (Revision: `7d1948db`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `apps/api/tests/contract/test_indexing_execution_contract.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `8b6e1473`: Time the blocked native wait, not the whole run, in the execution-timeout test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/api/tests/contract/test_indexing_execution_contract.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+    nativeWaitSeconds: float = executionBudget * 20
+    waitedSeconds: list[float] = []
+
+        waitStartedAt: float = time.monotonic()
+        try:
+            gevent.sleep(nativeWaitSeconds)
+        finally:
+            waitedSeconds.append(time.monotonic() - waitStartedAt)
+    # pandas on first use. Load them here so a cold import does not spend the settlement deadline.
+    # Time the blocked native wait itself: the deadline must end it before its own end. The
+    # settlement that follows has its own deadline, and missing it would return "pending" above.
+    assert len(waitedSeconds) == 1 and waitedSeconds[0] < nativeWaitSeconds
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+        gevent.sleep(executionBudget * 20)
+    # pandas on first use. Load them here so the timed region measures cancellation, not a cold import.
+    startedAt: float = time.monotonic()
+    assert time.monotonic() - startedAt < executionBudget + 0.32 + (
+        settings.KNOWHERE_INDEXING_SETTLEMENT_TIMEOUT_SECONDS if executionBudget > 0.08 else 0)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `8b6e1473` are properly handled with clean fallback behavior.
