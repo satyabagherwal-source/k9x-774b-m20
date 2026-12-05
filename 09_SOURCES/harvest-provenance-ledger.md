@@ -16405,3 +16405,5 @@ Every entry in this ledger must capture:
 | `learn-github-juullabs-kable` | `https://github.com/JuulLabs/kable` | `72a56a9c` | Multi-dimensional audit evidence | 2026-12-05T11:00:45.425Z |
 | `learn-github-minglink-dsh-infinite-gen-5` | `https://github.com/Minglink/dsh-infinite-gen-5` | `1c023464` | Multi-dimensional audit evidence | 2026-12-05T11:01:45.221Z |
 | `learn-dom-h-1833d465` | `project://minglink-dsh-infinite-gen-5` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/minglink-dsh-infinite-gen-5-learnings.md` | 2026-12-05T11:02:27.906Z |
+| `learn-huggingface-akhilaaa3-jev-omni` | `https://huggingface.co/akhilaaa3/Jev-Omni` | `hf-akhilaa` | Multi-dimensional audit evidence | 2026-12-05T11:18:35.508Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `951cd575` | Multi-dimensional audit evidence | 2026-12-05T11:18:52.144Z |

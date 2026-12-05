@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `cc0a1944`  
+> **Source Version**: `951cd575`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T09:27:16.518Z  
+> **Timestamp**: 2026-12-05T11:18:50.363Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T09:27:16.511Z  
+> **Harvest Timestamp**: 2026-12-05T11:18:50.356Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1179,12 +1179,34 @@ const SYNTHESIZING_ROUTINE = [{ x: 1, y: 1, rotation: 90 }];
 
 async function synthesize({ train, dataset, index, routine }) {
   const { x, y, rotation } = routine;
-  const potential_instances = [];
 
-  for (const instance of dataset.instances) {
-    const input_instance_matrix = Matrix.rotate_instance(
+  const copies = dataset.instances.map((instance) => ({
+    instance,
+    matrix: Matrix.rotate_instance(
       Matrix.move_instance(instance.input_instance_matrix, x, y),
       rotation
+    ),
+  }));
+
+  const matrices = [
+    dataset.input_matrix,
+    ...copies.map(({ matrix }) => matrix),
+  ];
+  const canvas_width: number = Math.max(
+    ...matrices.map((matrix) => matrix[0]?.length ?? 0)
+  );
+  const canvas_height: number = Math.max(
+    ...matrices.map((matrix) => matrix.length)
+  );
+  const potential_instances = [];
+
+  for (const { instance, matrix } of copies) {
+    const input_instance_matrix = Matrix.pad(
+      matrix,
+      canvas_height,
+      canvas_width,
+      0,
+      0
     );
 
     const synthesized_instance_name = instance.instance_name + "s" + index;
@@ -1222,15 +1244,11 @@ async function synthesize({ train, dataset, index, routine }) {
       volume: input_volume,
     });
 
-    const canvas_width: number = input_instance_matrix[0].length;
-    const canvas_height: number = input_instance_matrix.length;
-    const class_declaration = train.class_declaration;
-
     synthesized_instance.input_value = await nucleoid.run(
       [
         `canvas_width = ${canvas_width}`,
         `canvas_height = ${canvas_height}`,
-        class_declaration,
+        train.class_declaration,
         synthesized_instance.implementation,
         `${synthesized_instance_name}`,
       ].join("\n\n")
@@ -1242,11 +1260,6 @@ async function synthesize({ train, dataset, index, routine }) {
   const implementations = potential_instances.map(
     ({ implementation }) => implementation
   );
-
-  const canvas_width: number =
-    potential_instances[0].input_instance_matrix[0].length;
-  const canvas_height: number =
-    potential_instances[0].input_instance_matrix.length;
 
   const potential_objects = await nucleoid.run(
     [
@@ -1297,15 +1310,16 @@ function validate({ instance }) {
   };
 }
 
-function compose({ instances }) {
+function compose({ instances, output_canvas }) {
   return {
-    input_matrix: instances.reduce(
-      (acc, instance) => Matrix.merge(acc, instance.input_instance_matrix),
-      [[0]]
+    input_matrix: Matrix.merge(
+      ...instances.map(({ input_instance_matrix }) => input_instance_matrix)
     ),
-    output_matrix: instances.reduce(
-      (acc, instance) => Matrix.merge(acc, instance.output_instance_matrix),
-      [[0]]
+    output_matrix: Matrix.canvas(
+      Matrix.merge(
+        ...instances.map(({ output_instance_matrix }) => output_instance_matrix)
+      ),
+      output_canvas
     ),
     instances,
   };
@@ -1708,184 +1722,334 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cc0a1944` (2026-12-05)
-**Commit Message**: Switch OpenRouter to Qwen4 on Venice
+### Incident Patch 1: `951cd575` (2026-12-05)
+**Commit Message**: Continue synthesis when an instance or pair fails
 
-Use qwen/qwen4-35b-a3b with the Venice FP8 provider.
+Synthesis no longer stops the run when a rule or model call throws. A failing instance is dropped with a `Synthesis of <instance> failed` alert and a box of its input and output state, and its pair continues. Any other failure in a synthesized pair (the model call, the Nucleoid run, the merge) shows a `Synthesis from Train <n> failed` alert, and synthesis moves on to the next pair. Nothing is retried. Adds the `synthesized_instance_failed` and `synthesis_failed` milestones, called from `flow.ts`.\n\nSynchronized the ARC README, the arc-dataset agent wording, the 28bf18c6 canvas note and every `ARC-NUC-*` record that said synthesis stops the run on a thrown error.
 
-**File**: `arc/src/lib/openrouter.ts` (modified, +2/-2)
+**File**: `.claude/agents/arc-dataset.agent.md` (modified, +1/-1)
 ```diff
-@@ -30,7 +30,7 @@ export async function generate({ messages = [] }) {
-     .send(
-       {
-         chatRequest: {
--          model: "qwen/qwen3.8-27b",
-+          model: "qwen/qwen4-35b-a3b",
-           messages,
-           temperature: 0,
-           topP: 1,
-@@ -41,7 +41,7 @@ export async function generate({ messages = [] }) {
-           reasoning: { enabled: false },
-           responseFormat: { type: "json_object" },
-           provider: {
--            only: ["deepinfra/fp8"],
-+            only: ["venice/fp8"],
-             allowFallbacks: false,
-           },
-         },
+@@ -206,7 +206,7 @@ formatting exactly:
+   cell, or the box that the rules move, that every object of every pair meets
+   and that still holds when an object is moved one cell right and down and
+   turned a quarter turn: the solver's synthesis runs the rules on such copies
+-  and does not catch an error.
++  and, without a retry, drops the synthesized pair of a copy that breaks one.
+ - A kind is `l` followed by four digits and names a geometry. It acts as a
+   child class that the implementation assigns once and the rules only read.
+   Each rule transforms only the kinds it is written for, in an `if` that opens
+```
+
+**File**: `arc/README.md` (modified, +16/-6)
+```diff
+@@ -238,9 +238,18 @@ shows instead, such as
+ `1.20.1 Rejected <instance> · Output state ≠ Placed output · volume 5 ≠ 4`
+ when the first pair's second instance is rejected, naming each disagreeing
+ property with the state's value first, followed by one box titled with the
+-instance that holds the same three panels. As soon as a synthesized pair's
+-last instance has been validated or rejected, a pair with
+-at least one validated instance shows one box titled `Synthesized <n>`: the
++instance that holds the same three panels. Synthesis never retries what
++fails. When rendering or validating an instance throws, a yellow
++`⚠ Synthesis of <instance> failed · <error> · continuing` alert follows its
++step, then one box titled with the instance that holds its `Input` and
++`Output state`, and its pair continues without it. When anything else in a
++synthesized pair throws, such as a model call that encodes a moved and turned
++copy, a rule that throws for one of them in the pair's Nucleoid run, or the
++merge, a yellow `⚠ Synthesis from Train <n> failed · <error> · continuing`
++alert shows instead of that pair, naming its training pair as the `Train <n>`
++box does, and synthesis continues with the next one. As soon as a synthesized
++pair's last instance has been validated, rejected or dropped, a pair with at
++least one validated instance shows one box titled `Synthesized <n>`: the
+ pair's full `Input` and `Output` side by side, merged from its validated
+ instances, such as `1.20.1 Input` and `1.21.1 Output` for the first pair when
+ none of its instances is rejected. `Matrix.canvas` then frames only that
+@@ -606,9 +615,10 @@ as JSON, through the mustache interpolation of [NUC 187](../docs/nuc-0187.md).
+ Every object of every dataset passes its validation rule, so the rules throw
+ for none of them, and every snapshot is unchanged. Each rule also holds for the
+ copies that synthesis makes, each object moved one cell right and down and
+-turned a quarter turn, as long as a copy is encoded consistently, because the
+-solver runs the induced rules on those copies without catching an error, so a
+-rule that a consistent copy breaks would stop the run. Each dataset's own
++turned a quarter turn, as long as a copy is encoded consistently. The solver
++runs the induced rules on those copies too, and a rule that a copy breaks
++drops that synthesized pair, without a retry, while synthesis continues with
++the next one. Each dataset's own
+ paragraph below names its rule. Every dataset has had one since 2-Dec-2026, at
+ the user's request; the first, the one-color check of `dataset.9af7a82c.json`,
+ dates from 29-Nov-2026 and was rewritten on 2-Dec-2026 in the same declarative
+```
+
+**File**: `arc/docs/ARC-NUC-017c7c7b.md` (modified, +5/-5)
+```diff
+@@ -649,8 +649,8 @@ zero.
+     message shows the grid.
+   - Every run's few-shot context now shows a validation rule in every
+     dataset, and the model may write its own. The solver catches a thrown
+-    error in learning and prediction, where the attempt fails and retries, but
+-    not in synthesis: `augmentation.synthesize` runs the induced rules on the
+-    moved and turned copies without a `try`, so a rule that a copy breaks,
+-    for example because the model encodes the copy inconsistently, stops the
+-    run. This dataset's own rule holds for every consistently encoded copy.
++    error in learning and prediction, where the attempt fails and retries, and
++    in synthesis, where it does not retry: a rule that a moved and turned copy
++    breaks, for example because the model encodes the copy inconsistently,
++    drops that synthesized pair, and synthesis continues with the next one.
++    This dataset's own rule holds for every consistently encoded copy.
+```
+
+**File**: `arc/docs/ARC-NUC-0ca9ddb6.md` (modified, +5/-5)
+```diff
+@@ -741,8 +741,8 @@ zero.
+     message shows the grid.
+   - Every run's few-shot context now shows a validation rule in every
+     dataset, and the model may write its own. The solver catches a thrown
+-    error in learning and prediction, where the attempt fails and retries, but
+-    not in synthesis: `augmentation.synthesize` runs the induced rules on the
+-    moved and turned copies without a `try`, so a rule that a copy breaks,
+-    for example because the model encodes the copy inconsistently, stops the
+-    run. This dataset's own rule holds for every consistently encoded copy.
++    error in learning and prediction, where the attempt fails and retries, and
++    in synthesis, where it does not retry: a rule that a moved and turned copy
++    breaks, for example because the model encodes the copy inconsistently,
++    drops that synthesized pair, and synthesis continues with the next one.
++    This dataset's own rule holds for every consistently encoded copy.
+```
+
+**File**: `arc/docs/ARC-NUC-0d3d703e.md` (modified, +5/-5)
+```diff
+@@ -604,8 +604,8 @@ zero.
+     message shows the grid.
+   - Every run's few-shot context now shows a validation rule in every
+     dataset, and the model may write its own. The solver catches a thrown
+-    error in learning and prediction, where the attempt fails and retries, but
+-    not in synthesis: `augmentation.synthesize` runs the induced rules on the
+-    moved and turned copies without a `try`, so a rule that a copy breaks,
+-    for example because the model encodes the copy inconsistently, stops the
+-    run. This dataset's own rule holds for every consistently encoded copy.
++    error in learning and prediction, where the attempt fails and retries, and
++    in synthesis, where it does not retry: a rule that a moved and turned copy
++    breaks, for example because the model encodes the copy inconsistently,
++    drops that synthesized pair, and synthesis continues with the next one.
++    This dataset's own rule holds for every consistently encoded copy.
+```
+
+**File**: `arc/docs/ARC-NUC-25d8a9c8.md` (modified, +5/-5)
+```diff
+@@ -586,8 +586,8 @@ zero.
+     message shows the grid.
+   - Every run's few-shot context now shows a validation rule in every
+     dataset, and the model may write its own. The solver catches a thrown
+-    error in learning and prediction, where the attempt fails and retries, but
+-    not in synthesis: `augmentation.synthesize` runs the induced rules on the
+-    moved and turned copies without a `try`, so a rule that a copy breaks,
+-    for example because the model encodes the copy inconsistently, stops the
+-    run. This dataset's own rule holds for every consistently encoded copy.
++    error in learning and prediction, where the attempt fails and retries, and
++    in synthesis, where it does not retry: a rule that a moved and turned copy
++    breaks, for example because the model encodes the copy inconsistently,
++    drops that synthesized pair, and synthesis continues with the next one.
++    This dataset's own rule holds for every consistently encoded copy.
+```
+
+**File**: `arc/docs/ARC-NUC-25ff71a9.md` (modified, +5/-5)
+```diff
+@@ -501,8 +501,8 @@ zero.
+     message shows the grid.
+   - Every run's few-shot context now shows a validation rule in every
+     dataset, and the model may write its own. The solver catches a thrown
+-    error in learning and prediction, where the attempt fails and retries, but
+-    not in synthesis: `augmentation.synthesize` runs the induced rules on the
+-    moved and turned copies without a `try`, so a rule that a copy breaks,
+-    for example because the model encodes the copy inconsistently, stops the
+-    run. This dataset's own rule holds for every consistently encoded copy.
++    error in learning and prediction, where the attempt fails and retries, and
++    in synthesis, where it does not retry: a rule that a moved and turned copy
++    breaks, for example because the model encodes the copy inconsistently,
++    drops that synthesized pair, and synthesis continues with the next one.
++    This dataset's own rule holds for every consistently encoded copy.
+```
+
+**File**: `arc/docs/ARC-NUC-27a28665.md` (modified, +5/-5)
+```diff
+@@ -822,8 +822,8 @@ zero.
+     message shows the grid.
+   - Every run's few-shot context now shows a validation rule in every
+     dataset, and the model may write its own. The solver catches a thrown
+-    error in learning and prediction, where the attempt fails and retries, but
+-    not in synthesis: `augmentation.synthesize` runs the induced rules on the
+-    moved and turned copies without a `try`, so a rule that a copy breaks,
+-    for example because the model encodes the copy inconsistently, stops the
+-    run. This dataset's own rule holds for every consistently encoded copy.
++    error in learning and prediction, where the attempt fails and retries, and
++    in synthesis, where it does not retry: a rule that a moved and turned copy
++    breaks, for example because the model encodes the copy inconsistently,
++    drops that synthesized pair, and synthesis continues with the next one.
++    This dataset's own rule holds for every consistently encoded copy.
 ```
 
 ---
 
-### Incident Patch 2: `c9921b4c` (2026-12-05)
-**Commit Message**: Share rejected attempts across ARC segmentation
+### Incident Patch 2: `6414bd3d` (2026-12-05)
+**Commit Message**: Unify synthesized pair canvases
 
-Include failed training and test attempts in segmentation prompts and run logs, while keeping their retry limits independent.
+Use a shared canvas for synthesized inputs and Nucleoid runs, and frame merged outputs with the induced canvas mode.
 
-**File**: `.claude/agents/arc-debug.agent.md` (modified, +15/-7)
+**File**: `arc/README.md` (modified, +11/-3)
 ```diff
-@@ -116,18 +116,26 @@ between that code and the log. At the time of writing, `start()` writes
-    `output_value`. Every
-    pair, synthesized or not, is one world on its own canvas. Steps 3 to 5
-    form one training attempt, run up to three times: each failed attempt
--   before the last adds `{ error }`, the failure's message, to the top-level
--   `attempts` (the `train_attempts` list in `flow.ts`), and every later
--   `learning.segment` prompt receives that list. Logs written before
--   29-Nov-2026 have no `attempts`.
-+   before the last adds `{ dataset: { input_matrix, instances }, status:
-+   "REJECTED", error }` to the top-level `attempts` (the `train_attempts`
-+   list in `flow.ts`), its `instances` copied as segmentation returned them,
-+   and every later `learning.segment` and `prediction.segment` prompt
-+   receives that list as `rejected_attempts`. Logs written before
-+   29-Nov-2026 have no `attempts`; those written before 5-Dec-2026 hold each
-+   attempt's `instances` as an object keyed `0`, `1`, … with the fields that
-+   encoding added.
- 6. `prediction.segment` (LLM): the test `input_instances[].input_instance_matrix`.
- 7. `prediction.encode` (LLM), then `prediction.instantiate` (Nucleoid): test
-    `implementation`, `input_value`.
- 8. `object.execute` (Nucleoid), then `object.attach`: test `output_value`.
-    Steps 6 to 8 form one
--   test attempt, also run up to three times when step 8 fails. The log's
--   `test_instances` are the successful attempt's; failed test attempts show
--   only in the terminal.
-+   test attempt, also run up to three times when step 8 fails, counted apart
-+   from the training attempts. The log's `test_instances` are the successful
-+   attempt's; each failed test attempt before the last is recorded like a
-+   training one, with `test_input_matrix` and the test segmentation, after
-+   the training attempts in `attempts`, and later `prediction.segment`
-+   prompts receive it. Logs written before 5-Dec-2026 show failed test
-+   attempts only in the terminal.
- 9. `prediction.render` (LLM): the instance's matrix, padded by
-    `Matrix.pad` at `output_value.x` / `output_value.y` to the test input's size.
- 10. `Matrix.merge` of the test output instances, then
-```
-
-**File**: `arc/README.md` (modified, +11/-5)
-```diff
-@@ -213,9 +213,11 @@ attempt fails, for example because a rule throws, a yellow
- `⚠ Training attempt <k> failed · <error> · retrying` alert follows outside any
- box, and segmentation starts again at the pair that failed under the next
- attempt, its steps continuing their numbering; a third failure stops the run
--with the error's failure box. The run log lists each failed attempt's `error`
--in `attempts`, and every later segmentation prompt receives that list as
--`rejected_attempts`. After
-+with the error's failure box. Each failed attempt is recorded as `REJECTED`
-+with its `error`, the pair's `input_matrix` and the `instances` segmentation
-+returned, copied before encoding adds to them. The run log lists the records in
-+`attempts`, and every later segmentation prompt, the test input's included,
-+receives them as `rejected_attempts`. After
+@@ -219,8 +219,13 @@ returned, copied before encoding adds to them. The run log lists the records in
+ `attempts`, and every later segmentation prompt, the test input's included,
+ receives them as `rejected_attempts`. After
  the last `Learning · State` table, a
- `Synthesizing training pairs` step precedes the synthesis call. Each
- synthesized instance's output is then rendered as a test object's is, under
-@@ -257,8 +259,12 @@ When the rules then fail on the test objects, for example because one throws, a
- yellow `⚠ Test attempt <k> failed · <error> · retrying` alert follows and the
- test input is segmented again under the next attempt; its steps keep their
- numbers, repeated panels continue their occurrence numbers, and a third failure
--stops the run with the error's failure box. Failed test attempts are not
--written to the run log. After the `Prediction · State · Attempt <k>` table,
-+stops the run with the error's failure box. Test attempts count from 1 and get
-+their own three tries, whatever the training needed. Each failed test attempt
-+is recorded like a training one, with the test input and its segmented
-+objects, after the training's records: every later test segmentation prompt
-+receives them all as `rejected_attempts`, and the run log lists them in
-+`attempts`. After the `Prediction · State · Attempt <k>` table,
- whose rows are the objects' output states, each object's `Rendering the output object · <instance>` step opens with the
- object it renders, before the model call: one box titled with the instance
- holds its full-size `Input` beside its `Output state`, such as `2.12.1 Input`
+-`Synthesizing training pairs` step precedes the synthesis call. Each
+-synthesized instance's output is then rendered as a test object's is, under
++`Synthesizing training pairs` step precedes the synthesis call. A synthesized
++pair keeps one canvas: it starts at its training pair's input size and grows
++only when an object, moved one cell right and down and turned a quarter turn,
++needs more room, and every synthesized `Input`, like the `canvas_width` and
++`canvas_height` of the pair's Nucleoid runs, has its size. Each synthesized
++instance's output is then rendered as a test object's is, starting at that
++canvas and growing when the object reaches past it, under
+ its `Rendering the output object · <instance>` step, and the instance shows
+ as soon as it is generated, before the next one is rendered. An instance that
+ passes validation shows one box titled `Synthesized <n> · <instance>`, where
+@@ -238,7 +243,10 @@ last instance has been validated or rejected, a pair with
+ at least one validated instance shows one box titled `Synthesized <n>`: the
+ pair's full `Input` and `Output` side by side, merged from its validated
+ instances, such as `1.20.1 Input` and `1.21.1 Output` for the first pair when
+-none of its instances is rejected. After the last pair, a
++none of its instances is rejected. `Matrix.canvas` then frames only that
++merged `Output` with the induced `output_canvas`, as it frames the predicted
++test output: `EXACT` leaves it unchanged, and `FIT` crops it to its objects.
++After the last pair, a
+ `<count> training pairs synthesized` step (`pair` for one) closes the
+ synthesis. Model token usage remains attached to its active
+ milestone. Instance-specific steps, and the headers of instance panels shown
 ```
 
-**File**: `arc/src/flow.ts` (modified, +4/-3)
+**File**: `arc/docs/ARC-NUC-28bf18c6.md` (modified, +4/-3)
 ```diff
-@@ -83,7 +83,7 @@ export async function start(puzzle_id: string = "9af7a82c") {
-         });
+@@ -217,9 +217,10 @@ genesis datasets are `EXACT`.
+   beyond the placed objects. Such puzzles need another mode, for example
+   dimensions computed by the world model.
+ - `FIT` returns `[]` for an all-zero result.
+-- The value is checked only when `Matrix.canvas` runs, after every model call
+-  in the run, so an unknown value fails at the end rather than when the
+-  analyzer receives it.
++- The value is checked only when `Matrix.canvas` runs: when synthesis composes
++  its first synthesized pair, whose output it frames the same way, or
++  otherwise after every model call in the run. An unknown value therefore
++  fails then rather than when the analyzer receives it.
  
-         attempt.dataset.input_matrix = dataset.input_matrix;
--        attempt.dataset.instances = { ...instances };
-+        attempt.dataset.instances = instances;
+ ### Is assignments
  
-         milestone.training_objects_segmented({ instances });
+```
+
+**File**: `arc/src/augmentation.ts` (modified, +34/-20)
+```diff
+@@ -6,12 +6,34 @@ const SYNTHESIZING_ROUTINE = [{ x: 1, y: 1, rotation: 90 }];
  
-@@ -221,7 +221,7 @@ export async function start(puzzle_id: string = "9af7a82c") {
+ async function synthesize({ train, dataset, index, routine }) {
+   const { x, y, rotation } = routine;
+-  const potential_instances = [];
+ 
+-  for (const instance of dataset.instances) {
+-    const input_instance_matrix = Matrix.rotate_instance(
++  const copies = dataset.instances.map((instance) => ({
++    instance,
++    matrix: Matrix.rotate_instance(
+       Matrix.move_instance(instance.input_instance_matrix, x, y),
+       rotation
++    ),
++  }));
++
++  const matrices = [
++    dataset.input_matrix,
++    ...copies.map(({ matrix }) => matrix),
++  ];
++  const canvas_width: number = Math.max(
++    ...matrices.map((matrix) => matrix[0]?.length ?? 0)
++  );
++  const canvas_height: number = Math.max(
++    ...matrices.map((matrix) => matrix.length)
++  );
++  const potential_instances = [];
++
++  for (const { instance, matrix } of copies) {
++    const input_instance_matrix = Matrix.pad(
++      matrix,
++      canvas_height,
++      canvas_width,
++      0,
++      0
+     );
+ 
+     const synthesized_instance_name = instance.instance_name + "s" + index;
+@@ -49,15 +71,11 @@ async function synthesize({ train, dataset, index, routine }) {
+       volume: input_volume,
+     });
+ 
+-    const canvas_width: number = input_instance_matrix[0].length;
+-    const canvas_height: number = input_instance_matrix.length;
+-    const class_declaration = train.class_declaration;
+-
+     synthesized_instance.input_value = await nucleoid.run(
+       [
+         `canvas_width = ${canvas_width}`,
+         `canvas_height = ${canvas_height}`,
+-        class_declaration,
++        train.class_declaration,
+         synthesized_instance.implementation,
+         `${synthesized_instance_name}`,
+       ].join("\n\n")
+@@ -70,11 +88,6 @@ async function synthesize({ train, dataset, index, routine }) {
+     ({ implementation }) => implementation
    );
  
-   let test_instances = [];
--  const test_attempts = [...train_attempts];
-+  const test_attempts = [];
- 
-   for (let success = false; !success; ) {
-     const attempt_number: number = test_attempts.length + 1;
-@@ -243,6 +243,7 @@ export async function start(puzzle_id: string = "9af7a82c") {
-     milestone.test_input_separated({ test_input_matrix, partial_matrices });
- 
-     const { instances } = await prediction.segment({
-+      attempts: [...train_attempts, ...test_attempts],
-       train,
-       partial_matrices,
-     });
-@@ -349,7 +350,7 @@ export async function start(puzzle_id: string = "9af7a82c") {
-   const debug = {
-     puzzle_id,
-     train,
--    attempts: train_attempts,
-+    attempts: [...train_attempts, ...test_attempts],
-     test_instances,
-     test_input_matrix,
-     test_output_matrix,
-```
-
-**File**: `arc/src/learning.ts` (modified, +1/-1)
-```diff
-@@ -42,7 +42,7 @@ export async function segment({ attempts, train }) {
-       {
-         role: "user",
-         content: `
--          attempts:
-+          rejected_attempts:
-           ${JSON.stringify(attempts)}
-           query:
-           ${JSON.stringify({
-```
-
-**File**: `arc/src/prediction.ts` (modified, +3/-1)
-```diff
-@@ -9,7 +9,7 @@ export function separate({ test_input_matrix }) {
-   return { partial_matrices };
+-  const canvas_width: number =
+-    potential_instances[0].input_instance_matrix[0].length;
+-  const canvas_height: number =
+-    potential_instances[0].input_instance_matrix.length;
+-
+   const potential_objects = await nucleoid.run(
+     [
+       `canvas_width = ${canvas_width}`,
+@@ -124,15 +137,16 @@ function validate({ instance }) {
+   };
  }
  
--export async function segment({ train, partial_matrices }) {
-+export async function segment({ attempts, train, partial_matrices }) {
-   const partial_instances = [];
+-function compose({ instances }) {
++function compose({ instances, output_canvas }) {
+   return {
+-    input_matrix: instances.reduce(
+-      (acc, instance) => Matrix.merge(acc, instance.input_instance_matrix),
+-      [[0]]
++    input_matrix: Matrix.merge(
++      ...instances.map(({ input_instance_matrix }) => input_instance_matrix)
+     ),
+-    output_matrix: instances.reduce(
+-      (acc, instance) => Matrix.merge(acc, instance.output_instance_matrix),
+-      [[0]]
++    output_matrix: Matrix.canvas(
++      Matrix.merge(
++        ...instances.map(({ output_instance_matrix }) => output_instance_matrix)
++      ),
++      output_canvas
+     ),
+     instances,
+   };
+```
+
+**File**: `arc/src/flow.ts` (modified, +1/-0)
+```diff
+@@ -198,6 +198,7 @@ export async function start(puzzle_id: string = "9af7a82c") {
+       if (validated_instances.length > 0) {
+         const synthesized_dataset = augmentation.compose({
+           instances: validated_instances,
++          output_canvas,
+         });
  
-   for (const partial_matrix of partial_matrices) {
-@@ -55,6 +55,8 @@ export async function segment({ train, partial_matrices }) {
-         {
-           role: "user",
-           content: `
-+          rejected_attempts:
-+          ${JSON.stringify(attempts)}
-           query:
-           ${JSON.stringify({
-             class_declaration: train.class_declaration,
+         validated_dataset.push(synthesized_dataset);
 ```
 
 #### Recent Merged Pull Requests:
@@ -1914,30 +2078,28 @@ Include failed training and test attempts in segmentation prompts and run logs, 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Switch OpenRouter to Qwen4 on Venice
+## X. Continue synthesis when an instance or pair fails
 
 **RULE**:
-When implementing operations in `arc/src/lib/openrouter.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/agents/arc-dataset.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cc0a1944`: Switch OpenRouter to Qwen4 on Venice. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `951cd575`: Continue synthesis when an instance or pair fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/src/lib/openrouter.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-dataset.agent.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-          model: "qwen/qwen4-35b-a3b",
-            only: ["venice/fp8"],
+  and, without a retry, drops the synthesized pair of a copy that breaks one.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-          model: "qwen/qwen3.8-27b",
-            only: ["deepinfra/fp8"],
+  and does not catch an error.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cc0a1944` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `951cd575` are properly handled with clean fallback behavior.

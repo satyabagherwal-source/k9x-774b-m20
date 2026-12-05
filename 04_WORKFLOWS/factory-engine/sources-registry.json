@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T11:01:49.788Z",
-    "lastVerified": "2026-12-05T11:01:49.788Z",
+    "lastChecked": "2026-12-05T11:18:56.089Z",
+    "lastVerified": "2026-12-05T11:18:56.089Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -312,22 +312,21 @@
     "lastVerified": "2026-12-05T01:51:43.892Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T10:19:25.433Z",
-    "lastVerified": "2026-12-05T10:19:25.433Z",
+    "lastChecked": "2026-12-05T11:18:50.356Z",
+    "lastVerified": "2026-12-05T11:18:50.356Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "e49d44a53d5fb120f861cbf172b9502dc2f3fd24962fecdd9d5b6b4ab5f01d8e",
+    "contentHash": "fcfab941ae066be0d15426467a04ed53fca7d5d685711407d5ca7cc75be410ad",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "cc0a1944"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1551,9 +1550,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-05T05:26:30.527Z",
+    "lastChecked": "2026-12-05T11:18:41.878Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-05T05:26:30.527Z"
+    "lastVerified": "2026-12-05T11:18:41.878Z"
   },
   "seaql-sea-orm": {
     "name": "SeaQL/sea-orm",
@@ -2419,12 +2418,12 @@
     "officialUrl": "https://huggingface.co/akhilaaa3/Jev-Omni",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T15:47:51.934Z",
-    "lastVerified": "2026-12-01T15:47:51.934Z",
+    "lastChecked": "2026-12-05T11:18:34.503Z",
+    "lastVerified": "2026-12-05T11:18:34.503Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-akhilaaa3-jev-omni",
-    "contentHash": "87aa38d73782f4f18c11842139aa929adf925ff282a1fe3376b4d5a84d21795f",
+    "contentHash": "8e474b1604f5fd8f42ba0768eca5e4884ffb07b4cf319385e4f6dc1d3cdcc3d0",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -3827,9 +3826,9 @@
   "parthsarthi03-raptor": {
     "name": "raptor",
     "officialUrl": "https://github.com/parthsarthi03/raptor",
-    "lastChecked": "2026-12-04T09:35:24.351Z",
+    "lastChecked": "2026-12-05T11:18:44.374Z",
     "revisionIdentifier": "7da1d48a",
-    "lastVerified": "2026-12-04T09:35:24.351Z"
+    "lastVerified": "2026-12-05T11:18:44.374Z"
   },
   "vi-websocat": {
     "name": "websocat",
@@ -4354,9 +4353,9 @@
   "aome510-spotify-player": {
     "name": "spotify-player",
     "officialUrl": "https://github.com/aome510/spotify-player",
-    "lastChecked": "2026-12-04T02:43:02.768Z",
+    "lastChecked": "2026-12-05T11:18:31.863Z",
     "revisionIdentifier": "8d17edec",
-    "lastVerified": "2026-12-04T02:43:02.768Z"
+    "lastVerified": "2026-12-05T11:18:31.863Z"
   },
   "hf-minimaxai-minimax-h3": {
     "name": "MiniMaxAI/MiniMax-H3",
@@ -5841,9 +5840,9 @@
   "octodns-octodns": {
     "name": "octodns",
     "officialUrl": "https://github.com/octodns/octodns",
-    "lastChecked": "2026-12-04T13:06:29.980Z",
+    "lastChecked": "2026-12-05T11:18:39.388Z",
     "revisionIdentifier": "31bb4d3b",
-    "lastVerified": "2026-12-04T13:06:29.980Z"
+    "lastVerified": "2026-12-05T11:18:39.388Z"
   },
   "starrocks-starrocks": {
     "name": "StarRocks/starrocks",
@@ -10170,9 +10169,9 @@
   "touchlab-droidconkotlin": {
     "name": "DroidconKotlin",
     "officialUrl": "https://github.com/touchlab/DroidconKotlin",
-    "lastChecked": "2026-12-02T22:16:30.553Z",
+    "lastChecked": "2026-12-05T11:18:37.087Z",
     "revisionIdentifier": "27f3e87c",
-    "lastVerified": "2026-12-02T22:16:30.553Z"
+    "lastVerified": "2026-12-05T11:18:37.087Z"
   },
   "nometria-sitemap-generator": {
     "name": "sitemap-generator",

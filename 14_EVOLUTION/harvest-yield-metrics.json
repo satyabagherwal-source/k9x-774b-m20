@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T11:01:45.228Z",
-  "total_cycles_completed": 15494,
-  "total_learnings_persisted": 15494,
-  "total_rules_promoted": 13462,
+  "last_updated": "2026-12-05T11:18:52.152Z",
+  "total_cycles_completed": 15496,
+  "total_learnings_persisted": 15496,
+  "total_rules_promoted": 13463,
   "history": [
-    {
-      "timestamp": "2026-12-04T20:57:05.306Z",
-      "repository": "microsoft/Aion-1.0-Instruct-2.3B",
-      "learningId": "learn-huggingface-microsoft-aion-1-0-instruct-2-3b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T20:57:06.778Z",
-      "repository": "apache/arrow",
-      "learningId": "learn-github-apache-arrow",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T20:57:11.085Z",
       "repository": "SimonSchubert/LinuxCommandLibrary",
@@ -1403,6 +1389,20 @@
       "repository": "Minglink/dsh-infinite-gen-5",
       "learningId": "learn-github-minglink-dsh-infinite-gen-5",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T11:18:35.515Z",
+      "repository": "akhilaaa3/Jev-Omni",
+      "learningId": "learn-huggingface-akhilaaa3-jev-omni",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T11:18:52.152Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

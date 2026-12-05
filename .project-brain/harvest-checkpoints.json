@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T11:01:45.233Z",
+  "last_updated": "2026-12-05T11:18:52.157Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -590,14 +590,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-akhilaaa3-jev-omni",
-      "content_hash": "87aa38d73782f4f18c11842139aa929adf925ff282a1fe3376b4d5a84d21795f",
-      "verified_at": "2026-12-01T15:47:52.893Z",
+      "content_hash": "8e474b1604f5fd8f42ba0768eca5e4884ffb07b4cf319385e4f6dc1d3cdcc3d0",
+      "verified_at": "2026-12-05T11:18:35.519Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T15:47:52.893Z"
+      "last_updated": "2026-12-05T11:18:35.519Z"
     },
     "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B": {
       "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "e49d44a53d5fb120f861cbf172b9502dc2f3fd24962fecdd9d5b6b4ab5f01d8e",
-      "verified_at": "2026-12-05T09:27:18.360Z",
+      "content_hash": "fcfab941ae066be0d15426467a04ed53fca7d5d685711407d5ca7cc75be410ad",
+      "verified_at": "2026-12-05T11:18:52.156Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T09:27:18.360Z"
+      "last_updated": "2026-12-05T11:18:52.156Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",

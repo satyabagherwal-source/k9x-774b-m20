@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T11:02:33.140Z",
+  "last_updated": "2026-12-05T11:19:00.710Z",
   "total_verified_learnings": 9227,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30955,
+  "total_items": 30957,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113626,9 +113626,9 @@
       "title": "Research & Knowledge Intelligence: akhilaaa3/Jev-Omni Core Invariants",
       "repository": "akhilaaa3/Jev-Omni",
       "source_version": "hf-akhilaaa3-jev-omni",
-      "content_hash": "47f031110c54f914d97d7da74f0931893cec8ff6d29332c1c76f176021dcd5cd",
+      "content_hash": "c7288d632cc8747790b023d3265d1e9e3e9bc6eb5b50e771914f8b8c28fc206c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T15:47:53.238Z"
+      "persisted_at": "2026-12-05T11:18:35.903Z"
     },
     "candidate_directive-batch-qdrant-upserts-under-the-32mb-request-limit-7140": {
       "item_id": "candidate_directive-batch-qdrant-upserts-under-the-32mb-request-limit-7140",
@@ -113674,9 +113674,9 @@
       "title": "Research & Knowledge Intelligence: hf-akhilaaa3-jev-omni-learnings Core Invariants",
       "repository": "hf-akhilaaa3-jev-omni-learnings",
       "source_version": "HEAD",
-      "content_hash": "af3feecc89dd0816dac6c5d4bd8ae49375575e0c4c84ef870a287e7f33e85b09",
+      "content_hash": "64c485d8263ad7e9c7cc265b21064807fd3ecc41ef0e1b4180b67e2f567de5c0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T15:48:15.731Z"
+      "persisted_at": "2026-12-05T11:18:56.789Z"
     },
     "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-learnings-core-in": {
       "item_id": "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-learnings-core-in",
@@ -220827,9 +220827,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "9ef9a23f5553a23c05be4ddf39cfc8cc4e554879a1506eb061648ca21eb35628",
+      "content_hash": "907f4de678427998b588a593d7cebc109464be3ee92660291ae2a13506f86ec9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T07:45:02.408Z"
+      "persisted_at": "2026-12-05T11:19:00.374Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220839,9 +220839,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f47dd90442f1993998120b8bb2289db215393908af3b2d3a2e878adeec4e2af",
+      "content_hash": "e1b864e04a10da2cd8f0b8086595cc05c5e1d92ae54f1bbe28b2645c8e19c4af",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T07:45:02.654Z"
+      "persisted_at": "2026-12-05T11:19:00.710Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -233978,8 +233978,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "cc0a1944",
-      "content_hash": "e49d44a53d5fb120f861cbf172b9502dc2f3fd24962fecdd9d5b6b4ab5f01d8e",
+      "source_version": "951cd575",
+      "content_hash": "fcfab941ae066be0d15426467a04ed53fca7d5d685711407d5ca7cc75be410ad",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -234492,6 +234492,11 @@
           "number": 12403,
           "title": "Switch OpenRouter to Qwen4 on Venice",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12430,
+          "title": "Continue synthesis when an instance or pair fails",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234499,7 +234504,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T09:27:17.915Z",
+      "verified_at": "2026-12-05T11:18:51.758Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234541,10 +234546,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "cc0a1944",
-      "content_hash": "1929eb7c57ecb945c0cd55479aa5ad17527c7fcaced40c2b2d3987a16753910e",
+      "source_version": "951cd575",
+      "content_hash": "a68cc24b867bfff0f6ebded1885e7044af0ea062cdb2ff314a6e3a977a32dea1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T09:27:19.098Z"
+      "persisted_at": "2026-12-05T11:18:52.893Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -234553,10 +234558,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "cc0a1944",
-      "content_hash": "2680992b7235d57584760fb93ab73a54454be3ea903758c29fe3ba362c491e28",
+      "source_version": "951cd575",
+      "content_hash": "a07ec314ef148ce66b821fbc868e164e0fe34b02b746ee6a81f665f54653fc73",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T09:27:19.455Z"
+      "persisted_at": "2026-12-05T11:18:53.214Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -235879,9 +235884,9 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "afdd0f0d101a6c9c42f5478015c0ab67f2eded3a8a84e62ec7f6b95cc186b085",
+      "content_hash": "bf535079361d5b1ff260d3dc2669656305655ba076eb0e6609dffa3ddff3266a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T09:28:42.280Z"
+      "persisted_at": "2026-12-05T11:18:58.652Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings",
@@ -235891,9 +235896,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "8bdd6c421db42414e28bec056ddd610777a1f69608c1d4f51b41b3f18af58f90",
+      "content_hash": "60002201fda8a8da53f9f5072f313e74f6de154a2eb2c63bf1cd3e4560859bfb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T09:28:42.675Z"
+      "persisted_at": "2026-12-05T11:18:59.006Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -295647,7 +295652,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/akhilaaa3/Jev-Omni",
       "source_version": "hf-akhilaaa3-jev-omni",
-      "content_hash": "87aa38d73782f4f18c11842139aa929adf925ff282a1fe3376b4d5a84d21795f",
+      "content_hash": "8e474b1604f5fd8f42ba0768eca5e4884ffb07b4cf319385e4f6dc1d3cdcc3d0",
       "dossier_path": "07_PROJECT_LEARNING/hf-akhilaaa3-jev-omni-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-akhilaaa3-jev-omni-learnings.md",
       "promoted_rules": [
@@ -295672,7 +295677,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T15:47:52.512Z",
+      "verified_at": "2026-12-05T11:18:35.090Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -357582,13 +357587,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-I898-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KWIW-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "c06efdf3f2d0e0e2668b5e5d8df336381fad7151ea30e38acac689e76ec70774",
+      "content_hash": "e629be166c29c22a605b8df9c0dbea6023320e89b7ad12f895ce424cb9fcc3f3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T10:20:56.012Z"
+      "persisted_at": "2026-12-05T11:19:00.008Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -429409,6 +429414,32 @@
       "content_hash": "468b98293f2af708cb40d0648d580c1d66f2399d469d90549ac94a77e7ed885d",
       "domain_letter": "K",
       "persisted_at": "2026-12-05T11:02:29.904Z"
+    },
+    "rule-12430": {
+      "learning_id": "rule-12430",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12430,
+      "title": "Continue synthesis when an instance or pair fails",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "951cd575",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T11:18:51.758Z"
+    },
+    "candidate_directive-continue-synthesis-when-an-instance-or-pair-fails": {
+      "item_id": "candidate_directive-continue-synthesis-when-an-instance-or-pair-fails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KV7K-continue-synthesis-when-an-instance-or-pair-fails.md",
+      "title": "Continue synthesis when an instance or pair fails",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "afd6ae77e2e20bfedcfa05027247317d7d58e9cbb2114349960baec862b14587",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T11:18:58.311Z"
     }
   },
   "ai-builder-brain": {

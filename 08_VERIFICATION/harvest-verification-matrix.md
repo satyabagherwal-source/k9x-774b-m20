@@ -16372,3 +16372,5 @@
 | `CYCLE-20261205-XFXO` | `2026-12-05T11:00:45.420Z` | `JuulLabs/kable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12426` | Yes (`a38b62de...`) |
 | `CYCLE-20261205-YQ2O` | `2026-12-05T11:01:45.216Z` | `Minglink/dsh-infinite-gen-5` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12427, Rule 12428, Rule 12429` | Yes (`e7af8665...`) |
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T11:02:27.906Z` | `minglink-dsh-infinite-gen-5` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-1833D465` [Domain H] | Yes (`a2cd28d9...`) |
+| `CYCLE-20261205-KDM7` | `2026-12-05T11:18:35.503Z` | `akhilaaa3/Jev-Omni` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akhilaaa3-jev-omni-learnings.md` | Yes (`8e474b16...`) |
+| `CYCLE-20261205-KQGB` | `2026-12-05T11:18:52.139Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12430` | Yes (`fcfab941...`) |
