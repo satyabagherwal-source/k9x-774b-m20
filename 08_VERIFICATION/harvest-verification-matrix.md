@@ -16389,3 +16389,6 @@
 | `CYCLE-20261205-Q4LB` | `2026-12-05T12:19:02.975Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12435` | Yes (`4b4573c4...`) |
 | `CYCLE-20261205-2ZXP` | `2026-12-05T12:29:03.469Z` | `XiaomiMiMo/MiMo-V2.6-Pro-RL` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-pro-rl-learnings.md` | Yes (`8e5816d1...`) |
 | `CYCLE-20261205-31AZ` | `2026-12-05T12:29:05.243Z` | `transact-rs/sqlx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12436` | Yes (`2a42da87...`) |
+| `CYCLE-20261205-I806` | `2026-12-05T12:40:53.766Z` | `orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings.md` | Yes (`cd1187a7...`) |
+| `CYCLE-20261205-IAD8` | `2026-12-05T12:40:56.828Z` | `grpc/grpc-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12437` | Yes (`7da28d32...`) |
+| `CYCLE-20261205-IHY7` | `2026-12-05T12:41:06.655Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12438` | Yes (`646798bf...`) |

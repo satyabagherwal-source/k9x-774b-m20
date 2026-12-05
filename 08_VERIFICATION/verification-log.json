@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-DIHZ",
-    "timestamp": "2026-12-03T21:53:45.959Z",
-    "repository": "openbmb/MiniCPM-OCR-1.0",
-    "learningId": "learn-huggingface-openbmb-minicpm-ocr-1-0",
-    "contentHash": "d7d04d8d7046b604e567230425b77d96a401a96079c94b7a5842cc473d3b8d1a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-DKH9",
-    "timestamp": "2026-12-03T21:53:48.525Z",
-    "repository": "1jehuang/jcode",
-    "learningId": "learn-github-1jehuang-jcode",
-    "contentHash": "c5dc201c9c78fabdef748b931d1154fa747f5f62a4dcf4b7c4dedd475ea2e1fd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-DWK6",
-    "timestamp": "2026-12-03T21:54:04.182Z",
-    "repository": "ClickHouse/ClickHouse",
-    "learningId": "learn-github-clickhouse-clickhouse",
-    "contentHash": "a9c338d6a73df47b08855ecd1f8cd89e5c71b09961c8aa07846e847c7ad0b505",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-VRHQ",
     "timestamp": "2026-12-03T22:07:57.422Z",
     "repository": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
@@ -7490,6 +7445,51 @@
     "repository": "transact-rs/sqlx",
     "learningId": "learn-github-transact-rs-sqlx",
     "contentHash": "2a42da87198e155315a5c71cdf15eb09930d94f39c60ec2301afdf1a12a93f2d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-I806",
+    "timestamp": "2026-12-05T12:40:53.766Z",
+    "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
+    "learningId": "learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
+    "contentHash": "cd1187a789cd37f1032b699b27332b2e5753ed4c43a5c6dafa066afad7195a89",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-IAD8",
+    "timestamp": "2026-12-05T12:40:56.828Z",
+    "repository": "grpc/grpc-rust",
+    "learningId": "learn-github-grpc-grpc-rust",
+    "contentHash": "7da28d328066c238b6e34f8ba5bf477537ecd3a3a5a83fb4986c05996fe43850",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-IHY7",
+    "timestamp": "2026-12-05T12:41:06.655Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "646798bf27a264d4a5cfcbc5caea4f5b6a9a97eb58ffe8ce5ab6b6e8b422e54c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

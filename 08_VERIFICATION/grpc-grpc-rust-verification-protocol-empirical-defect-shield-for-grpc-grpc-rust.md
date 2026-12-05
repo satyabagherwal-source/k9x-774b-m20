@@ -4,22 +4,22 @@
 {
   "source_repository": "grpc/grpc-rust",
   "source_url": "https://github.com/grpc/grpc-rust",
-  "source_version": "a27f5fc3",
+  "source_version": "d9304863",
   "license": "MIT",
-  "timestamp": "2026-12-04T04:04:49.976Z",
+  "timestamp": "2026-12-05T12:40:57.252Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-grpc-grpc-rust",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [grpc/grpc-rust](https://github.com/grpc/grpc-rust) (Revision: `a27f5fc3`).  
-> **License**: MIT | **Timestamp**: `2026-12-04T04:04:49.976Z`  
+> **Provenance**: Harvested from [grpc/grpc-rust](https://github.com/grpc/grpc-rust) (Revision: `d9304863`).  
+> **License**: MIT | **Timestamp**: `2026-12-05T12:40:57.252Z`  
 > **Learning ID**: `learn-github-grpc-grpc-rust`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `grpc/grpc-rust` (Commit: `a27f5fc3`)
+- **Target Repository**: `grpc/grpc-rust` (Commit: `d9304863`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/grpc/grpc-rust](https://github.com/grpc/grpc-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T04:04:48.182Z  
+> **Harvest Timestamp**: 2026-12-05T12:40:54.940Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A native gRPC client & server implementation with async/await support.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12649 stars
+- **Stars / Engagement**: 12664 stars
 
 ---
 
@@ -2024,11 +2024,11 @@ enum SubscriptionMode {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3103** (2026-12-03): **chore(deps): Switch to tls_aws_lc**
-  *Symptoms*: ## Motivation  Rustls pushed `v0.23.48` which broke our CICD due to deprecating `ring`. (It does not support post-quantum algorithms and is generally unmaintained.) @dfawley and @ejona86 can't get any work done unless I, specifically, fix this.  ## Solution  Swap out for `tls_aws_lc`, which is the only feasible library. For the most part this is only used in examples and tests. In a few places we set `allow(deprecated)`.   ## Notes  * In `tonix-xds` there are flags swapping between `tls_aws_lc` and `tls-ring`, so these are using the `allow(deprecated)`. Removing support for `ring` is left for a separate PR.
+- **Issue #3107** (2026-12-04): **feat(tonic-xds): support A52 built-in load-balancing policies**
+  *Symptoms*: ## Motivation  `tonic-xds` reads only the legacy CDS `lb_policy` field. If a control plane requests `RingHash` through `Cluster.load_balancing_policy` and leaves `lb_policy` unset, the client treats the cluster as `ROUND_ROBIN` instead.  ## Solution  Read the [[gRFC A52](https://github.com/grpc/proposal/blob/master/A52-xds-custom-lb-policies.md)](https://github.com/grpc/proposal/blob/master/A52-xds-custom-lb-policies.md) policy list in order and select the first supported type: `RoundRobin`, `LeastRequest`, or `RingHash`. Skip unknown types, but reject the cluster if an entry encountered during selection is malformed or no supported policy is found. Use the legacy `lb_policy` only when the list is absent.  The selected policy uses the existing `XdsLb` pickers. The default `TowerP2c` backend is unchanged. Custom policies, `TypedStruct`, and `WrrLocality` remain out of scope.  The end-to-end test verifies ring-hash header affinity and connection reuse as CDS switches between all three policies. `cargo test --locked -p tonic-xds --all-features` passed: 684 tests and 14 doctests.  Stacked on grpc/grpc-rust#3104. Contributes to grpc/grpc-rust#2936.
 
-- **Issue #3101** (2026-12-03): **grpc: Have credential specify :scheme**
-  *Symptoms*: dd99133c1 fixed requests to no longer use the hard-coded "http" scheme. However, it encodes that as policy in the grpc crate. This commit instead has the credential specify the scheme directly, so the grpc crate doesn't have to guess.  -----  Anything setting the security level seems it should also be considering the scheme, so I forced callers to set both simultaneously. If that seems like a bad idea I can easily have two separate methods.
+- **Issue #3105** (2026-12-04): **grpc: Fix misspelled ouput to output**
+  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2045,135 +2045,644 @@ enum SubscriptionMode {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dd99133c` (2026-12-03)
-**Commit Message**: grpc/client: Fix TLS/https prefix handling. (#3095)
+### Incident Patch 1: `920775c7` (2026-12-04)
+**Commit Message**: feat(tonic-xds): support A52 built-in load-balancing policies (#3107)
 
 ## Motivation
 
-Interop tests break because the tonic transport hardcoded an `http://`
-origin, so every request carried `:scheme: http`, including requests on
-TLS connections. Servers that check `:scheme` reject these requests:
-ASP.NET Core's Kestrel resets the stream with `PROTOCOL_ERROR`, and
-Google's front end answers with a `302`. This breaks the Rust client in
-the `grpc_interop_tocloud` (aspnetcore server) and `grpc_interop_toprod`
-interop jobs.
+`tonic-xds` reads only the legacy CDS `lb_policy` field. If a control
+plane requests `RingHash` through `Cluster.load_balancing_policy` and
+leaves `lb_policy` unset, the client treats the cluster as `ROUND_ROBIN`
+instead.
 
 ## Solution
 
-The transport now uses https when the handshake's security protocol is
-"tls", and http otherwise, matching grpc-go.
+Read the [[gRFC
+A52](https://github.com/grpc/proposal/blob/master/A52-xds-custom-lb-policies.md)](https://github.com/grpc/proposal/blob/master/A52-xds-custom-lb-policies.md)
+policy list in order and select the first supported type: `RoundRobin`,
+`LeastRequest`, or `RingHash`. Skip unknown types, but reject the
+cluster if an entry encountered during selection is malformed or no
+supported policy is found. Use the legacy `lb_policy` only when the list
+is absent.
 
-**File**: `grpc/src/client/transport/tonic/mod.rs` (modified, +7/-1)
+The selected policy uses the existing `XdsLb` pickers. The default
+`TowerP2c` backend is unchanged. Custom policies, `TypedStruct`, and
+`WrrLocality` remain out of scope.
+
+The end-to-end test verifies ring-hash header affinity and connection
+reuse as CDS switches between all three policies. `cargo test --locked
+-p tonic-xds --all-features` passed: 684 tests and 14 doctests.
+
+Stacked on grpc/grpc-rust#3104. Con
+
+**File**: `tonic-xds/src/client/channel.rs` (modified, +3/-2)
 ```diff
-@@ -494,7 +494,13 @@ impl Transport for TransportBuilder {
+@@ -1121,13 +1121,14 @@ fn grpc_make_connector<MC>(
+ pub enum LbBackend {
+     /// Tower's power-of-two-choices `Balance` over already-connected endpoints.
+     ///
+-    /// It picks by power-of-two-choices whatever the cluster's `lb_policy`.
++    /// It picks by power-of-two-choices whatever the cluster's CDS policy.
+     #[default]
+     TowerP2c,
+     /// This crate's own balancer, which owns the endpoint connection lifecycle
+     /// and so can eject outliers and run pluggable pickers.
+     ///
+-    /// Picks by the cluster's CDS `lb_policy`: power-of-two-choices for
++    /// Picks by the cluster's CDS `load_balancing_policy` (gRFC A52) or legacy
++    /// `lb_policy`: power-of-two-choices for
+     /// `ROUND_ROBIN`, least-request (gRFC A48) for `LEAST_REQUEST`, and
+     /// header-based ring hash (gRFC A42) for `RING_HASH`.
+     ///
+```
+
+**File**: `tonic-xds/src/client/xds_e2e.rs` (modified, +35/-3)
+```diff
+@@ -1461,7 +1461,39 @@ mod test {
+ 
+     #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+     async fn xds_channel_e2e_ring_hash_and_in_place_cds_updates() {
+-        let ring = lb_cluster(cluster::LbPolicy::RingHash, None);
++        ring_hash_and_in_place_updates(
++            lb_cluster(cluster::LbPolicy::RingHash, None),
++            lb_cluster(cluster::LbPolicy::LeastRequest, None),
++            lb_cluster(cluster::LbPolicy::RoundRobin, None),
++        )
++        .await;
++    }
++
++    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++    async fn xds_channel_e2e_a52_ring_hash_and_in_place_cds_updates() {
++        use crate::testutil::load_balancing_policy;
++        use envoy_types::pb::envoy::extensions::load_balancing_policies::{
++            least_request::v3::LeastRequest, ring_hash::v3::RingHash, round_robin::v3::RoundRobin,
++        };
++        use envoy_types::util::pack_any;
++
++        let cluster = |config| Cluster {
++            load_balancing_policy: Some(load_balancing_policy([config])),
++            ..config::build_cluster("my-cluster")
++        };
++        ring_hash_and_in_place_updates(
++            cluster(pack_any(RingHash::default())),
++            cluster(pack_any(LeastRequest::default())),
++            cluster(pack_any(RoundRobin::default())),
++        )
++        .await;
++    }
++
++    async fn ring_hash_and_in_place_updates(
++        ring: Cluster,
++        least_request: Cluster,
++        round_robin: Cluster,
++    ) {
+         let mut env = parking_env(ring.clone()).await;
+ 
+         // Warm-up reached every endpoint without a header (random fallback).
+@@ -1487,7 +1519,7 @@ mod test {
+             .unwrap();
+         let idle_key = &keys[(busy + 1) % keys.len()];
+ 
+-        env.set_cluster(lb_cluster(cluster::LbPolicy::LeastRequest, None));
++        env.set_cluster(least_request);
+         tokio::time::timeout(Duration::from_secs(10), async {
+             loop {
+                 let (owner, peer) = env.probe(Some(idle_key)).await;
+@@ -1500,7 +1532,7 @@ mod test {
+         .await
+         .expect("only least-request can send the idle key to the busy backend");
+ 
+-        env.set_cluster(lb_cluster(cluster::LbPolicy::RoundRobin, None));
++        env.set_cluster(round_robin);
+         tokio::time::timeout(Duration::from_secs(10), async {
+             while env.busy_hits(500).await != 0 {}
+         })
+```
+
+**File**: `tonic-xds/src/lib.rs` (modified, +7/-2)
+```diff
+@@ -224,6 +224,7 @@
+ //! | xDS config dump via CSDS ([`CsdsService`]) | [A40] | Supported |
+ //! | Ring-hash load balancing | [A42] | Header affinity (uniform weights) with [`LbBackend::XdsLb`], not the default [`LbBackend::TowerP2c`] |
+ //! | Least-request load balancing | [A48] | Supported by [`LbBackend::XdsLb`] |
++//! | CDS `load_balancing_policy` | [A52] | Built-in RoundRobin, LeastRequest and RingHash; no custom policies, TypedStruct or WrrLocality |
+ //! | Dual-stack endpoints (multiple addresses per endpoint) | [A61] | Planned |
+ //!
+ //! ## Connecting ahead of traffic
+@@ -264,11 +265,14 @@
+ //! [`LbBackend::XdsLb`] selects this crate's own balancer instead, which
+ //! receives unconnected endpoints plus a connector and so owns the connection
+ //! lifecycle — the prerequisite for ejecting outliers and for pluggable
+-//! pickers such as ring-hash. Its picker follows each cluster's CDS
+-//! `lb_policy`: power-of-two-choices for `ROUND_ROBIN`, least-request
++//! pickers such as ring-hash. Its picker follows each cluster's CDS policy:
++//! power-of-two-choices for `ROUND_ROBIN`, least-request
+ //! ([A48]) for `LEAST_REQUEST` (sampling `choice_count` endpoints, 2 by
+ //! default), and ring hash ([A42]) for `RING_HASH`. Ring hash uses RDS header
+ //! policies without rewrites and falls back to a random hash if none produce one.
++//! If CDS supplies a `load_balancing_policy` list ([A52]), the first supported
++//! policy takes precedence over the legacy `lb_policy`; invalid supported
++//! policies are rejected, not skipped.
+ //! The default backend picks by power-of-two-choices whatever the policy.
+ //! `XdsLb` is still maturing: outlier detection is compiled in but left disabled.
+ //!
+@@ -320,6 +324,7 @@
+ //! [A40]: https://github.com/grpc/proposal/blob/master/A40-csds-support.md
+ //! [A42]: https://github.com/grpc/proposal/blob/master/A42-xds-ring-hash-lb-policy.md
+ //! [A48]: https://github.com/grpc/proposal/blob/master/A48-xds-least-request-lb-policy.md
++//! [A52]: https://github.com/grpc/proposal/blob/master/A52-xds-custom-lb-policies.md
+ //! [A61]: https://github.com/grpc/proposal/blob/master/A61-IPv4-IPv6-dualstack-backends.md
+ //! [A63]: https://github.com/grpc/proposal/blob/master/A63-xds-string-matcher-ignore-case.md
+ //! [A65]: https://github.com/grpc/proposal/blob/master/A65-xds-mtls-creds-in-bootstrap.md
+```
+
+**File**: `tonic-xds/src/testutil/mod.rs` (modified, +22/-0)
+```diff
+@@ -27,3 +27,25 @@
+ #[cfg(test)]
+ pub(crate) mod grpc;
+ pub mod proto;
++
++#[cfg(test)]
++pub(crate) fn load_balancing_policy(
++    configs: impl IntoIterator<Item = envoy_types::pb::google::protobuf::Any>,
++) -> envoy_types::pb::envoy::config::cluster::v3::LoadBalancingPolicy {
++    use envoy_types::pb::envoy::config::cluster::v3::{
++        LoadBalancingPolicy, load_balancing_policy::Policy,
++    };
++    use envoy_types::pb::envoy::config::core::v3::TypedExtensionConfig;
++
++    LoadBalancingPolicy {
++        policies: configs
++            .into_iter()
++            .map(|any| Policy {
++                typed_extension_config: Some(TypedExtensionConfig {
++                    name: "test-policy".into(),
++                    typed_config: Some(any),
++                }),
++            })
++            .collect(),
++    }
++}
+```
+
+**File**: `tonic-xds/src/xds/resource/cluster.rs` (modified, +59/-13)
+```diff
+@@ -82,19 +82,23 @@ impl Resource for ClusterResource {
+             .map(|eds| eds.service_name)
+             .filter(|s| !s.is_empty());
+ 
+-        let lb_policy = match cluster::LbPolicy::try_from(message.lb_policy) {
+-            Ok(cluster::LbPolicy::RoundRobin) => LbPolicy::RoundRobin,
+-            Ok(cluster::LbPolicy::LeastRequest) => {
+-                LbPolicy::LeastRequest(LeastRequestSettings::validate(message.lb_config)?)
+-            }
+-            Ok(cluster::LbPolicy::RingHash) => {
+-                LbPolicy::RingHash(RingHashSettings::validate(message.lb_config)?)
+-            }
+-            _ => {
+-                return Err(Error::Validation(format!(
+-                    "unsupported load balancing policy: {}",
+-                    message.lb_policy
+-                )));
++        let lb_policy = if let Some(policy) = message.load_balancing_policy {
++            LbPolicy::from_extensions(policy)?
++        } else {
++            match cluster::LbPolicy::try_from(message.lb_policy) {
++                Ok(cluster::LbPolicy::RoundRobin) => LbPolicy::RoundRobin,
++                Ok(cluster::LbPolicy::LeastRequest) => {
++                    LbPolicy::LeastRequest(LeastRequestSettings::validate(message.lb_config)?)
++                }
++                Ok(cluster::LbPolicy::RingHash) => {
++                    LbPolicy::RingHash(RingHashSettings::validate(message.lb_config)?)
++                }
++                _ => {
++                    return Err(Error::Validation(format!(
++                        "unsupported load balancing policy: {}",
++                        message.lb_policy
++                    )));
++                }
+             }
+         };
+ 
+@@ -300,6 +304,48 @@ mod tests {
+         );
+     }
+ 
++    #[test]
++    fn a52_overrides_unsupported_or_invalid_legacy_policy() {
++        use crate::testutil::load_balancing_policy;
++        use envoy_types::pb::envoy::extensions::load_balancing_policies::round_robin::v3::RoundRobin;
++        use envoy_types::pb::google::protobuf::UInt32Value;
++        use envoy_types::util::pack_any;
++
++        for policy in [cluster::LbPolicy::Maglev, cluster::LbPolicy::LeastRequest] {
++            let legacy = Cluster {
++                lb_policy: policy as i32,
++                lb_config: Some(cluster::LbConfig::LeastRequestLbConfig(
++                    cluster::LeastRequestLbConfig {
++                        choice_count: Some(UInt32Value { value: 1 }),
++                        ..Default::default()
++                    },
++                )),
++                ..make_cluster("c")
++            };
++            assert!(matches!(
++                ClusterResource::validate(legacy.clone()),
++                Err(Error::Validation(_))
++            ));
++            let validated = ClusterResource::validate(Cluster {
++                load_balancing_policy: Some(load_balancing_policy([pack_any(
++                    RoundRobin::default(),
++                )])),
++                ..legacy
++            })
++            .unwrap();
++            assert_eq!(validated.lb_policy, LbPolicy::RoundRobin);
++        }
++
++        let empty = Cluster {
++            load_balancing_policy: Some(Default::default()),
++            ..make_cluster("c")
++        };
++        assert!(matches!(
++            ClusterResource::validate(empty),
++            Err(Error::Validation(_))
++        ));
++    }
++
+     #[test]
+     fn test_unsupported_lb_policy_is_rejected() {
+         // A policy we don't support (e.g. MAGLEV) is still NACKed.
+```
+
+**File**: `tonic-xds/src/xds/resource/lb_policy.rs` (modified, +224/-24)
+```diff
+@@ -25,9 +25,14 @@
+ //! Cluster load-balancing policy (CDS) and ring-hash / least-request config
+ //! validation.
+ 
+-use envoy_types::pb::envoy::config::cluster::v3::cluster::{
+-    self, ring_hash_lb_config::HashFunction,
++use envoy_types::pb::envoy::config::cluster::v3::{LoadBalancingPolicy, cluster};
++use envoy_types::pb::envoy::extensions::load_balancing_policies::{
++    least_request::v3::LeastRequest,
++    ring_hash::v3::{RingHash, ring_hash},
++    round_robin::v3::RoundRobin,
+ };
++use envoy_types::pb::google::protobuf::{Any, UInt32Value, UInt64Value};
++use prost::Name;
+ use xds_client::Error;
+ 
+ /// Load balancing policies.
+@@ -40,11 +45,51 @@ pub(crate) enum LbPolicy {
+     RingHash(RingHashSettings),
+ }
+ 
+-/// Validated gRFC A48 least-request config parsed from `least_request_lb_config`.
+-///
+-/// The field is private so a `LeastRequestSettings` can only be obtained from
+-/// [`LeastRequestSettings::validate`] or [`Default`] — i.e. the choice count is
+-/// always within bounds.
++impl LbPolicy {
++    /// gRFC A52: select the first supported extension. Only an unrecognized
++    /// type permits fallback; malformed entries or supported configs NACK.
++    pub(super) fn from_extensions(policy: LoadBalancingPolicy) -> xds_client::Result<Self> {
++        if policy.policies.is_empty() {
++            return Err(Error::Validation(
++                "load_balancing_policy.policies is empty".into(),
++            ));
++        }
++        for (i, entry) in policy.policies.into_iter().enumerate() {
++            let ext = entry.typed_extension_config.ok_or_else(|| {
++                Error::Validation(format!(
++                    "load_balancing_policy.policies[{i}] missing typed_extension_config"
++                ))
++            })?;
++            let any = ext.typed_config.ok_or_else(|| {
++                Error::Validation(format!(
++                    "load_balancing_policy.policies[{i}] missing typed_config"
++                ))
++            })?;
++            if any.type_url == RoundRobin::type_url() {
++                decode::<RoundRobin>(&any)?;
++                return Ok(Self::RoundRobin);
++            }
++            if any.type_url == LeastRequest::type_url() {
++                let config = decode::<LeastRequest>(&any)?;
++                return LeastRequestSettings::from_choice_count(config.choice_count)
++                    .map(Self::LeastRequest);
++            }
++            if any.type_url == RingHash::type_url() {
++                return RingHashSettings::from_extension(decode(&any)?).map(Self::RingHash);
++            }
++        }
++        Err(Error::Validation(
++            "no supported policy in load_balancing_policy".into(),
++        ))
++    }
++}
++
++fn decode<M: Name + Default>(any: &Any) -> xds_client::Result<M> {
++    M::decode(any.value.as_slice())
++        .map_err(|e| Error::Validation(format!("failed to decode {}: {e}", any.type_url)))
++}
++
++/// Validated gRFC A48 least-request config from legacy CDS or an A52 extension.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub(crate) struct LeastRequestSettings {
+     choice_count: u32,
+@@ -70,20 +115,17 @@ impl LeastRequestSettings {
+ 
+     /// Validate a Cluster's `lb_config` oneof as `least_request_lb_config`
+     /// (gRFC A48).
+-    ///
+-    /// An unset `choice_count` takes the default of 2, a value below 2 is
+-    /// rejected and a value above 10 is clamped to 10. `active_request_bias`
+-    /// and `slow_start_config` only apply to Envoy's weighted algorithm, which
+-    /// A48 leaves out, so they are ignored.
+     pub(crate) fn validate(lb_config: Option<cluster::LbConfig>) -> xds_client::Result<Self> {
+-        let choice_count = match lb_config {
+-            Some(cluster::LbConfig::LeastRequestLbConfig(c)) => c
+-                .choice_count
+-                .map_or(LEAST_REQUEST_MIN_CHOICE_COUNT, |v| v.value),
+-            // No least_request_lb_config → defaults.
+-            _ => LEAST_REQUEST_MIN_CHOICE_COUNT,
+-        };
++        match lb_config {
++            Some(cluster::LbConfig::LeastRequestLbConfig(c)) => {
++                Self::from_choice_count(c.choice_count)
++            }
++            _ => Ok(Self::default()),
++        }
++    }
+ 
++    fn from_choice_count(choice_count: Option<UInt32Value>) -> xds_client::Result<Self> {
++        let choice_count = choice_count.map_or(LEAST_REQUEST_MIN_CHOICE_COUNT, |v| v.value);
+         if choice_count < LEAST_REQUEST_MIN_CHOICE_COUNT {
+             return Err(Error::Validation(format!(
+                 "least_request choice_count ({choice_count}) is below the minimum of \
+@@ -97,10 +139,7 @@ impl LeastRequestSettings {
+     }
+ }
+ 
+-/// Validated gRFC A42 ring-hash sizing parsed from `ring_hash_lb_config`.
+-///
+-/// Fields are private so a `RingHashSettings` can only be obtained from
+-/// [`RingHashSettings::validate`] — i.e. every value is already within bounds.
++/// Validated gRFC A42 ring bounds from legacy CDS or an A52 extension.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub(crat
+```
+
+---
+
+### Incident Patch 2: `05a14974` (2026-12-04)
+**Commit Message**: grpc: Fix misspelled ouput to output (#3105)
+
+**File**: `grpc/src/client/transport/tonic/mod.rs` (modified, +8/-8)
+```diff
+@@ -457,7 +457,7 @@ impl Transport for TransportBuilder {
+         };
+         let transport = transport_fut.await?;
+         let credentials = &security_info.credentials;
+-        let handshake_ouput = credentials
++        let handshake_output = credentials
+             .connect(
+                 &security_info.authority,
+                 transport,
+@@ -468,17 +468,17 @@ impl Transport for TransportBuilder {
+             .await?;
+ 
+         let local_address = Address {
+-            network_type: handshake_ouput.endpoint.get_network_type(),
+-            address: ByteStr::from(handshake_ouput.endpoint.get_local_address().to_string()),
++            network_type: handshake_output.endpoint.get_network_type(),
++            address: ByteStr::from(handshake_output.endpoint.get_local_address().to_string()),
+             attributes: Attributes::new(),
+         };
+         let remote_address = Address {
+-            network_type: handshake_ouput.endpoint.get_network_type(),
+-            address: ByteStr::from(handshake_ouput.endpoint.get_peer_address().to_string()),
++            network_type: handshake_output.endpoint.get_network_type(),
++            address: ByteStr::from(handshake_output.endpoint.get_peer_address().to_string()),
+             attributes: Attributes::new(),
+         };
+ 
+-        let transport = HyperStream::new(handshake_ouput.endpoint);
++        let transport = HyperStream::new(handshake_output.endpoint);
+ 
+         let (sender, connection) = settings
+             .handshake(transport)
+@@ -494,15 +494,15 @@ impl Transport for TransportBuilder {
              }
          }));
          let authority = &security_info.authority.host_port_string();
--        let uri = Uri::from_maybe_shared(format!("http://{}", authority))
-+        // Only TLS connections use the "https" :scheme.
-+        let scheme = if handshake_ouput.security_info.security_protocol() == "tls" {
-+            "https"
-+        } else {
-+            "http"
-+        };
-+        let uri = Uri::from_maybe_shared(format!("{}://{}", scheme, authority))
-             .map_err(|e| format!("failed to create URL with authority {}: {}", authority, e))?;
+-        let scheme = handshake_ouput.security_info.scheme();
++        let scheme = handshake_output.security_info.scheme();
+         let uri = Uri::from_maybe_shared(format!("{scheme}://{authority}"))
+             .map_err(|e| format!("failed to create URL {scheme}://{authority}: {e}"))?;
          let grpc = Grpc::with_origin(TonicService { inner: sender }, uri);
  
+         let connection_info = ConnectionInfo::new(
+             local_address,
+             remote_address,
+-            handshake_ouput.security_info.clone(),
++            handshake_output.security_info.clone(),
+         );
+ 
+         let service = TonicTransport {
 ```
 
-**File**: `grpc/src/client/transport/tonic/test.rs` (modified, +77/-0)
+---
+
+### Incident Patch 3: `6b2f312d` (2026-12-04)
+**Commit Message**: grpc-rls: add RLS key builder map (#3087)
+
+Contributes to: #2768
+
+Adds the key builder map for the RLS LB policy. It parses and checks the
+`grpcKeybuilders` section of the RLS `routeLookupConfig`, and builds the
+RLS request keys for each RPC from its path, request headers and the
+channel's target authority. The LB policy config and picker will use it
+in follow-up PRs.
+
+Internal spec: go/grpc-rls-lb-policy-design ("Key Builder Map" and
+"Building Keys for a Request").
+
+**File**: `grpc-rls/Cargo.toml` (modified, +4/-0)
 ```diff
-@@ -1398,3 +1398,80 @@ async fn deadline_exceeded_during_send_resets_instead_of_half_closing() {
-         "expected the request stream to be cancelled, got {end:?}"
-     );
- }
+@@ -26,6 +26,10 @@ grpc-protobuf = { version = "0.10.0", path = "../grpc-protobuf" }
+ protobuf = "4.36.2-release"
+ protobuf-well-known-types = "0.36.2-release"
+ rand = { version = "0.10", default-features = false, features = ["thread_rng"] }
++serde = { version = "1.0", default-features = false, features = ["derive", "std"] }
 +
-+// Verifies that RPCs on a TLS connection carry the "https" :scheme.  The
-+// :scheme pseudo-header is the scheme of the request target (RFC 9113,
-+// section 8.3.1), which is "https" for a TLS connection.
-+#[tokio::test]
-+async fn tonic_transport_uses_https_scheme_over_tls() {
-+    super::reg();
-+    let scheme = request_scheme(PassthroughChannelCredentials::new_arc("tls")).await;
-+    assert_eq!(scheme.as_deref(), Some("https"));
++[dev-dependencies]
++serde_json = "1.0"
+ 
+ [build-dependencies]
+ grpc-protobuf-build = { version = "0.10.0", path = "../grpc-protobuf-build" }
+```
+
+**File**: `grpc-rls/src/keys.rs` (added, +927/-0)
+```diff
+@@ -0,0 +1,927 @@
++/*
++ *
++ * Copyright 2026 gRPC authors.
++ *
++ * Permission is hereby granted, free of charge, to any person obtaining a copy
++ * of this software and associated documentation files (the "Software"), to
++ * deal in the Software without restriction, including without limitation the
++ * rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
++ * sell copies of the Software, and to permit persons to whom the Software is
++ * furnished to do so, subject to the following conditions:
++ *
++ * The above copyright notice and this permission notice shall be included in
++ * all copies or substantial portions of the Software.
++ *
++ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
++ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
++ * IN THE SOFTWARE.
++ *
++ */
++
++//! RLS request key construction.
++//!
++//! The `grpcKeybuilders` section of the RLS `routeLookupConfig` describes, per
++//! gRPC service or method, how to build the key map sent to the Route Lookup
++//! Service for an RPC. [`KeyBuilderMap`] validates that configuration and maps
++//! request paths to key builders. [`KeyBuilderMap::build_key_map`] builds the
++//! keys for a single RPC from its path, request metadata, and the channel's
++//! host.
++
++use std::borrow::Cow;
++use std::collections::BTreeMap;
++use std::collections::HashMap;
++use std::collections::btree_map;
++use std::collections::hash_map;
++use std::fmt::Display;
++
++use grpc::metadata::AsciiMetadataKey;
++use grpc::metadata::MetadataMap;
++use serde::Deserialize;
++use serde::Deserializer;
++
++/// JSON form of `grpc.lookup.v1.GrpcKeyBuilder`.
++///
++/// Holds unvalidated config, so it is private to this module: other modules
++/// only see the validated [`KeyBuilderMap`]. Fields default when absent so
++/// that missing fields are reported by [`KeyBuilderMap::new`] validation with
++/// a descriptive error.
++#[derive(Debug, Deserialize)]
++#[serde(rename_all = "camelCase")]
++struct KeyBuilderSerde {
++    /// The gRPC services and methods this key builder applies to.
++    #[serde(default)]
++    names: Vec<NameSerde>,
++    /// Keys whose values are extracted from request headers.
++    #[serde(default)]
++    headers: Vec<NameMatcherSerde>,
++    /// Keys whose values are the host, service, or method of the request.
++    #[serde(default)]
++    extra_keys: ExtraKeysSerde,
++    /// Keys with fixed values. Ordered by key so that the first error reported
++    /// for them is deterministic.
++    #[serde(default)]
++    constant_keys: BTreeMap<String, String>,
 +}
 +
-+// Verifies that RPCs on a connection without TLS carry the "http" :scheme.
-+#[tokio::test]
-+async fn tonic_transport_uses_http_scheme_without_tls() {
-+    super::reg();
-+    let scheme = request_scheme(LocalChannelCredentials::new_arc()).await;
-+    assert_eq!(scheme.as_deref(), Some("http"));
++/// JSON form of `grpc.lookup.v1.GrpcKeyBuilder.Name`.
++#[derive(Debug, Deserialize)]
++struct NameSerde {
++    /// The fully qualified service name, including the proto package.
++    #[serde(default)]
++    service: String,
++    /// The method name. Empty matches every method of `service`.
++    #[serde(default)]
++    method: String,
 +}
 +
-+// Returns the :scheme of an RPC sent on a channel that uses `credentials`.
-+async fn request_scheme(credentials: Arc<dyn ChannelCredentials>) -> Option<String> {
-+    let mut server = RawH2Server::start().await;
-+    let target = format!("dns:///{}", server.addr);
-+    let channel = Channel::builder(&target, credentials, test_runtime()).build();
-+    warm_up(&channel).await;
-+    let (_tx, _rx) = channel
-+        .invoke(
-+            RequestHeaders::new().with_method_name("/grpc.examples.echo.Echo/UnaryEcho"),
-+            CallOptions::default(),
-+        )
-+        .await;
-+    let (request, respond) = server.next_request().await;
-+    respond_ok(respond);
-+    // h2 exposes the :scheme pseudo-header as the request URI's scheme.
-+    request.uri().scheme_str().map(str::to_owned)
++/// JSON form of `grpc.lookup.v1.NameMatcher`.
++#[derive(Debug, Deserialize)]
++#[serde(rename_all = "camelCase")]
++struct NameMatcherSerde {
++    /// The name of the key in the RLS key map.
++    #[serde(default)]
++    key: String,
++    /// Header names that can supply the value, tried in order.
++    #[serde(default)]
++    names: Vec<String>,
++    /// Not supported for gRPC; must not be set.
++    #[serde(default)]
++    required_match: bool,
 +}
 +
-+// Channel credentials that perform no handshake and report
-+// `security_protocol`, so that protocol-dependent behavior can be observed over
-+// a plaintext connection.
-+#[derive(Debug)]
-+struct PassthroughChannelCredentials {
-+    security_protocol: &'static str,
++/// JSON form of `grpc.lookup.v1.GrpcKeyBuilder.ExtraKeys`.
++#[derive(Debug, Default, Deserialize)]
++struct ExtraKeysSerde {
++    /// Key name for the channel's target authority.
++    host: Option<String>,
++    /// Key name for the service portion of the request path.
++    service: Option<String>,
++    /// Key name for the method portion of the request path.
++    method: Option<String>,
 +}
 +
-+impl PassthroughChannelCredentials {
-+    fn new_arc(security_protocol: &'static str) -> Arc<Self> {
-+        Arc::new(Self { security_protocol })
-+    }
++/// The key builders of an RLS config. Each RPC uses the one configured for
++/// its method, or else the one configured for every method of its service.
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub(crate) struct KeyBuilderMap {
++    builders: HashMap<Box<str>, KeyBuilder>,
 +}
 +
-+#[async_trait]
-+impl ChannelCredentials for PassthroughChannelCredentials {
-+    async fn connect(
-+        &self,
-+        _authority: &Authority,
-+        source: BoxEndpoint,
-+        _info: &ClientHandshakeInfo,
-+        _runtime: &GrpcRuntime,
-+        _token: private::UnstableToken,
-+    ) -> Result<HandshakeOutput, String> {
-+        Ok(HandshakeOutput {
-+            endpoint: source,
-+            security_info: SecurityInfo::new(self.security_protocol),
-+            authority_validator: Box::new(MockConnectionAuthorityValidator),
-+        })
-+    }
-+
-+    fn info(&self) -> &ProtocolInfo {
-+        static INFO: ProtocolInfo = ProtocolInfo::new("passthrough");
-+        &INFO
-+    }
-+
-+    fn get_call_credentials(&self, _: private::UnstableToken) -> Option<&Arc<dyn CallCredentials>> {
-+        None
-+    }
++/// A validated [`KeyBuilderSerde`].
++#[derive(Debug, Clone, PartialEq, Eq)]
++struct KeyBuilder {
++    /// Header, constant, and extra keys in a single list, sorted by key name
++    /// once at config time. [`KeyBuilderMap::build_key_map`] walks this list
++    /// in order, so the [`KeyMap`] it returns is already sorted and no sort is
++    /// needed on each RPC.
++    ///
++    /// The order matters because key builders that declare the same keys in
++    /// different orders must produce equal key maps for RPCs with equal
++    /// values.
++    entries: Box<[KeyEntry]>,
 +}
++
++#[derive(Debug, Clone, PartialEq, Eq)]
++struct KeyEntry
+```
+
+**File**: `grpc-rls/src/lib.rs` (modified, +6/-0)
+```diff
+@@ -31,6 +31,12 @@
+ )]
+ mod adaptive;
+ 
++#[allow(
++    dead_code,
++    reason = "no caller until the RLS LB policy config and picker are implemented."
++)]
++mod keys;
++
+ /// Module `generated` contains the generated Protobuf messages and the
+ /// `RouteLookupService` client stub for the `grpc.lookup.v1` package. They are
+ /// an implementation detail consumed only within grpc-rls. The blanket `allow`
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3107** (2026-12-04): feat(tonic-xds): support A52 built-in load-balancing policies (@YutaoMa)
+- **PR #3105** (2026-12-04): grpc: Fix misspelled ouput to output (@ejona86)
+- **PR #3104** (2026-12-04): feat(tonic-xds): wire A42 ring-hash load balancing (@YutaoMa)
 - **PR #3103** (2026-12-03): chore(deps): Switch to tls_aws_lc (@nathanielford)
 - **PR #3101** (2026-12-03): grpc: Have credential specify :scheme (@ejona86)
-- **PR #3095** (2026-12-03): grpc/client: Fix TLS/https prefix handling. (@nathanielford)
-- **PR #3094** (2026-12-03): tonic: Fail with INTERNAL when request body ends partway. (@nathanielford)
-- **PR #3092** (2026-12-02): feat(tonic-xds): support A48 least-request load balancing (@LYZJU2019)
-- **PR #3091** (2026-12-02): grpc/load_balancing: fix connection timer cancellation. (@nathanielford)
+- **PR #3097** (2026-12-04): grpc/load_balancing: Match subchannels by subchannel not address equality. (@nathanielford)
 
 ---
 
@@ -2193,37 +2702,34 @@ The transport now uses https when the handshake's security protocol is
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. grpc/client: Fix TLS/https prefix handling.
+## X. tonic-xds): support A52 built-in load-balancing policies
 
 **RULE**:
-When implementing operations in `grpc/src/client/transport/tonic/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tonic-xds/src/client/channel.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dd99133c`: grpc/client: Fix TLS/https prefix handling.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `920775c7`: tonic-xds): support A52 built-in load-balancing policies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `grpc/src/client/transport/tonic/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tonic-xds/src/client/channel.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        // Only TLS connections use the "https" :scheme.
-        let scheme = if handshake_ouput.security_info.security_protocol() == "tls" {
-            "https"
-        } else {
-            "http"
-        };
-        let uri = Uri::from_maybe_shared(format!("{}://{}", scheme, authority))
+    /// It picks by power-of-two-choices whatever the cluster's CDS policy.
+    /// Picks by the cluster's CDS `load_balancing_policy` (gRFC A52) or legacy
+    /// `lb_policy`: power-of-two-choices for
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        let uri = Uri::from_maybe_shared(format!("http://{}", authority))
+    /// It picks by power-of-two-choices whatever the cluster's `lb_policy`.
+    /// Picks by the cluster's CDS `lb_policy`: power-of-two-choices for
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dd99133c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `920775c7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

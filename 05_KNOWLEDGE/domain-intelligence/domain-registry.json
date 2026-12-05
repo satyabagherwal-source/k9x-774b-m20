@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T12:29:17.397Z",
+  "last_updated": "2026-12-05T12:41:15.693Z",
   "total_records": 3429,
   "domains": {
     "A": {
@@ -10882,8 +10882,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-research-knowledge-intelligenc.md",
       "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
-      "content_hash": "c1f6bcfa25a72f8cd1cad6d4378f355ee4c7dfef7a3f91d562eddb869b525916",
-      "created_at": "2026-12-01T16:59:32.785Z"
+      "content_hash": "88199c21fda9f07683d89816fd216d137c8266037e0c2c2bb1820a80c6a0b168",
+      "created_at": "2026-12-05T12:40:54.135Z"
     },
     "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-core-invariants",
@@ -10918,8 +10918,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings-research-knowledge-i.md",
       "repository": "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings",
-      "content_hash": "58e960abf2923a33f2d7d03034658f8094895ad464b02ff42fa23f4e223a1626",
-      "created_at": "2026-12-01T17:00:17.979Z"
+      "content_hash": "b42eec013cf901ac84ce3423deeaf366d962b55ea1c653820bc53cb06da9151f",
+      "created_at": "2026-12-05T12:41:14.207Z"
     },
     "domain_intelligence-technical-construction-intelligence-expo-expo-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-expo-expo-learnings-core-invariants",
@@ -11179,8 +11179,8 @@
       "title": "Architecture Intelligence: grpc/grpc-rust Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-architecture-intelligence-grpc-grpc-rust-core-invariants.md",
       "repository": "grpc/grpc-rust",
-      "content_hash": "9b78daa3748dfa710d7d1ae7ef14431845a29d30627188fbd94673a951cde95f",
-      "created_at": "2026-12-04T04:04:50.239Z"
+      "content_hash": "8367345e5d0aff3fc5853b0624eaa8988f9f44e9d0826b2ba3d65c0fafc112e4",
+      "created_at": "2026-12-05T12:40:57.682Z"
     },
     "domain_intelligence-content-information-intelligence-mattermost-mattermost-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-mattermost-mattermost-core-invariants",
@@ -11215,8 +11215,8 @@
       "title": "Architecture Intelligence: grpc-grpc-rust-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-learnings-architecture-intelligence-grpc-grpc-rust-learnings-core.md",
       "repository": "grpc-grpc-rust-learnings",
-      "content_hash": "9f39902866724a9cbe89c8fc1b378fe3018d4ba1ad76ab467d41bb4e2799492f",
-      "created_at": "2026-12-04T04:05:07.445Z"
+      "content_hash": "6dd83eeb5783d8db8382484f71c5eae3fd3d9c0bdc7a6fb3ef9824d3686700d3",
+      "created_at": "2026-12-05T12:41:13.046Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-",
@@ -33071,8 +33071,8 @@
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "7840a31ca3f0f3f14d98ac289bffa80444f1e8a8466d19c1fd699d1ac39a13b8",
-      "created_at": "2026-12-05T06:40:51.632Z"
+      "content_hash": "9b5514c96265040511e26bda9a36ac19550c501b1fed9783f302839a1a6f5116",
+      "created_at": "2026-12-05T12:41:07.423Z"
     },
     "DOM-D-714854BB": {
       "record_id": "DOM-D-714854BB",
@@ -33122,8 +33122,8 @@
       "title": "Technical Construction Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-learnings-technical-construction-intelligence-tailscale-tail.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "a6e5e50deb09cb51ca794a66122ba325e970a6944e51401bb2aac5826e2b2992",
-      "created_at": "2026-12-05T06:41:00.109Z"
+      "content_hash": "7650d07beb399344a82b7bd53ab42f712f8e680a0410826c715a9a0f1a66bb02",
+      "created_at": "2026-12-05T12:41:15.693Z"
     },
     "domain_intelligence-research-knowledge-intelligence-compvis-stable-diffusion-v1-4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-compvis-stable-diffusion-v1-4-core-invariants",

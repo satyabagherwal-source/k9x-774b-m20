@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T12:29:14.802Z",
-    "lastVerified": "2026-12-05T12:29:14.802Z",
+    "lastChecked": "2026-12-05T12:41:10.651Z",
+    "lastVerified": "2026-12-05T12:41:10.651Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -223,9 +223,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-05T11:59:11.484Z",
+    "lastChecked": "2026-12-05T12:41:05.000Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-05T11:59:11.484Z"
+    "lastVerified": "2026-12-05T12:41:05.000Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -2158,12 +2158,12 @@
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T06:40:49.687Z",
-    "lastVerified": "2026-12-05T06:40:49.687Z",
+    "lastChecked": "2026-12-05T12:41:04.824Z",
+    "lastVerified": "2026-12-05T12:41:04.824Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "51ec17c0c5dc41c444a4de8615b5f130c44cad25048fc7ac7fbfc0a106e2faeb",
+    "contentHash": "646798bf27a264d4a5cfcbc5caea4f5b6a9a97eb58ffe8ce5ab6b6e8b422e54c",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -2901,12 +2901,12 @@
     "officialUrl": "https://huggingface.co/orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T16:59:31.642Z",
-    "lastVerified": "2026-12-01T16:59:31.642Z",
+    "lastChecked": "2026-12-05T12:40:52.663Z",
+    "lastVerified": "2026-12-05T12:40:52.663Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
-    "contentHash": "94c77d4812857f277d89aca0279c82be851889b1b80068780a7b40d4ddaea72c",
+    "contentHash": "cd1187a789cd37f1032b699b27332b2e5753ed4c43a5c6dafa066afad7195a89",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -4237,9 +4237,9 @@
   "erikgrinaker-toydb": {
     "name": "toydb",
     "officialUrl": "https://github.com/erikgrinaker/toydb",
-    "lastChecked": "2026-12-04T12:31:00.604Z",
+    "lastChecked": "2026-12-05T12:41:02.496Z",
     "revisionIdentifier": "2d7cd32e",
-    "lastVerified": "2026-12-04T12:31:00.604Z"
+    "lastVerified": "2026-12-05T12:41:02.496Z"
   },
   "pimalaya-himalaya": {
     "name": "himalaya",
@@ -4774,14 +4774,14 @@
     "officialUrl": "https://github.com/grpc/grpc-rust",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T04:04:48.182Z",
-    "lastVerified": "2026-12-04T04:04:48.182Z",
+    "lastChecked": "2026-12-05T12:40:54.940Z",
+    "lastVerified": "2026-12-05T12:40:54.940Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-grpc-grpc-rust",
-    "contentHash": "377838902e7a87e07e7fe7484c3a145afc835d7fb69a4da43b791c4999210207",
+    "contentHash": "7da28d328066c238b6e34f8ba5bf477537ecd3a3a5a83fb4986c05996fe43850",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6297,9 +6297,9 @@
   "someengineering-fixinventory": {
     "name": "fixinventory",
     "officialUrl": "https://github.com/someengineering/fixinventory",
-    "lastChecked": "2026-12-04T15:08:46.366Z",
+    "lastChecked": "2026-12-05T12:40:57.816Z",
     "revisionIdentifier": "21183338",
-    "lastVerified": "2026-12-04T15:08:46.366Z"
+    "lastVerified": "2026-12-05T12:40:57.816Z"
   },
   "lindb-lindb": {
     "name": "lindb",
@@ -10319,9 +10319,9 @@
   "touchlab-kermit": {
     "name": "Kermit",
     "officialUrl": "https://github.com/touchlab/Kermit",
-    "lastChecked": "2026-12-02T23:27:58.238Z",
+    "lastChecked": "2026-12-05T12:40:55.186Z",
     "revisionIdentifier": "21eb2603",
-    "lastVerified": "2026-12-02T23:27:58.238Z"
+    "lastVerified": "2026-12-05T12:40:55.186Z"
   },
   "trybyte-app-sitemap-validator": {
     "name": "sitemap-validator",

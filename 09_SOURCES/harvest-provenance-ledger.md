@@ -16422,3 +16422,6 @@ Every entry in this ledger must capture:
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `eb41b285` | Multi-dimensional audit evidence | 2026-12-05T12:19:02.981Z |
 | `learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl` | `https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL` | `hf-xiaomim` | Multi-dimensional audit evidence | 2026-12-05T12:29:03.474Z |
 | `learn-github-transact-rs-sqlx` | `https://github.com/transact-rs/sqlx` | `8d44fea7` | Multi-dimensional audit evidence | 2026-12-05T12:29:05.248Z |
+| `learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf` | `https://huggingface.co/orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-05T12:40:53.772Z |
+| `learn-github-grpc-grpc-rust` | `https://github.com/grpc/grpc-rust` | `d9304863` | Multi-dimensional audit evidence | 2026-12-05T12:40:56.834Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `057cb155` | Multi-dimensional audit evidence | 2026-12-05T12:41:06.661Z |

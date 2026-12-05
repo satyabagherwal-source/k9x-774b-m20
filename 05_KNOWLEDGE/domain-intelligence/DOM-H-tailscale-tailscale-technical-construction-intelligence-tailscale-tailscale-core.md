@@ -4,24 +4,24 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "aeb0f740",
+  "source_version": "057cb155",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-05T06:40:51.383Z",
+  "timestamp": "2026-12-05T12:41:07.036Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `aeb0f740`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-05T06:40:51.383Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `057cb155`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-05T12:41:07.036Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale/tailscale:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T06:40:49.687Z  
+> **Harvest Timestamp**: 2026-12-05T12:41:04.824Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40292 stars
+- **Stars / Engagement**: 40312 stars
 
 ---
 
@@ -814,11 +814,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #22933** (2026-12-05): **Android 1.106.4 with Headscale: DISCO ping works, but TSMP, ICMP and exit nodes fail. Downgrading to 1.104.7 restores connectivity.**
+  *Symptoms*: <h2><span>Describe the bug</span></h2><p><span>Tailscale for Android version 1.106.4 establishes a VPN connection successfully but fails to transmit normal network traffic to tailnet peers or through exit nodes when connected to a self-hosted Headscale 0.26.1 server.</span></p><p><span>The built-in Tailscale ping works, including direct peer-to-peer connections over the local network. However, TSMP and regular ICMP traffic fail, and remote services are inaccessible.</span></p><p><span>Other Tailscale devices connected to the same Headscale server continue to work normally. Other VPN applications on the affected Android device also work normally.</span></p><p><span>Uninstalling Tailscale 1.106.4 and installing version 1.104.7 restored connectivity without any changes to the Headscale server, ACL configuration, exit nodes, or network infrastructure.</span></p><h2><span>Environment</span></h2><ul><li><p><span>Device: HONOR Win</span></p></li><li><p><span>Android version: 17</span></p></li><li><p><span>MagicOS version: 11</span></p></li><li><p><span>Affected Android Tailscale version: 1.106.4-t88274021a-g4c5748e93</span></p></li><li><p><span>Working Android Tailscale version: 1.104.7</span></p></li><li><p><span>Coordination server: self-hosted Headscale 0.26.1</span></p></li><li><p><span>Linux test client: Manjaro Linux</span></p></li><li><p><span>Linux Tailscale version: 1.104.7</span></p></li><li><p><span>Linux Tailscale commit: fb3b9b2964ace04490fbd65d4f26a0eaf362131f-dirty</s
+
 - **Issue #22877** (2026-12-04): **util/linuxfw: “chain mangle not found in table OUTPUT”**
   *Symptoms*: In nftables, when a chain was not found, Tailscale would report:  	chain mangle not found in table OUTPUT  for the OUTPUT chain in the mangle table.  _Wait a minute. Strike that. Reverse it._
-
-- **Issue #22852** (2026-12-04): **Windows: Application popup: tailscale-ipn.exe - Fail Fast Exception : A fail fast exception occurred. Exception handlers will not be invoked and the process will be terminated immediately.**
-  *Symptoms*: ### What is the issue?  During installation a window pops up "fast fail exception", but the installation completes. Afterwards, when right clicking exit on the taskbar, the window reappears.  The required windows services seem to run. How to troubleshoot this? I added `reg add "HKLM\SOFTWARE\Tailscale IPN" /v HideWindowedUI /t REG_DWORD /d 1 /f` to the registry and the popup no longer appears.   ### Steps to reproduce  install on windows  ### Are there any recent changes that introduced the issue?  _No response_  ### OS  win10 enterprise x64  ### OS version  10 22h2  ### Tailscale version  `1.106.3`  ### Other software  _No response_  ### Bug report  Application popup: tailscale-ipn.exe - Fail Fast Exception : A fail fast exception occurred. Exception handlers will not be invoked and the process will be terminated immediately.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -835,523 +835,772 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aeb0f740` (2026-11-17)
-**Commit Message**: ssh/tailssh: report command exit status through login on macOS
+### Incident Patch 1: `057cb155` (2026-12-05)
+**Commit Message**: ipn/store/kubestore,feature/acme: refresh shared ACME account key on read
 
-On macOS, the incubator execs /usr/bin/login to run non-interactive
-commands so that they run in a macOS login session (see #4939). But
-macOS login runs the program as a child and exits 0 regardless of how
-it exited, so every command over Tailscale SSH to a Mac reported
-success to the client: "ssh mac 'exit 7'" exited 0. The same happened
-to shells without a TTY, such as "ssh -T mac < script".
+When kubestore is configured with a shared per-tailnet ACME accounts
+Secret (TS_ACME_ACCOUNT_SECRET_NAME), read through to the Secret on
+ReadState(acme-account.key.pem) and refresh the in-memory copy (falling
+back to memory if the Secret cannot be read or is empty). This lets
+already-running cert-share replicas observe account keys created or
+rotated to P-384 by another pod without restarting.
 
-For those sessions, run login as a child instead, telling it to run
-"tailscaled be-child ssh-login-cmd", which runs the user's shell as
-login would have (as a login shell, with argv[0] "-zsh") and writes its
-exit status to a file created by the incubator and owned by the local
-user. login closes inherited descriptors, so a pipe can't be used. The
-helper unlinks the file as soon as it starts, and the incubator reads
-the status through its own descriptor and exits with it, or with
-login's status (or 1) if none was recorded, so an unknown result is
-never reported as success.
+In feature/acme, also re-read the stored key and adopt a concurrently
+rotated key if GetReg returns ErrNoAccount or AccountKeyRollover fails,
+closing the race window when two pods sharing an account key start
+rotation simultaneously.
 
-login stays in the incubator's process group, as it did when the
-incubator exec'd into it, so the ssh-monitor's SIGHUP and SIGKILL to
-the session's group stil
+Updates #22893
 
-**File**: `.github/workflows/ssh-integrationtest.yml` (modified, +36/-1)
+Signed-off-by: James Tucker <[REDACTED_EMAIL]>
+Change-Id: I4d88ec69a578fff4cd47d7ab7a22e35c32322751
+
+**File**: `feature/acme/cert.go` (modified, +27/-8)
 ```diff
-@@ -1,4 +1,4 @@
--# Run the ssh integration tests in various Docker containers.
-+# Run the ssh integration tests in various Docker containers and on macOS.
- # These tests can also be run locally via `make sshintegrationtest`.
- name: "ssh-integrationtest"
+@@ -457,16 +457,15 @@ func (e *extension) ensureAccount(ctx context.Context, cs certStore, ac *xacme.C
+ 	e.accountMu.Lock()
+ 	defer e.accountMu.Unlock()
  
-@@ -49,3 +49,38 @@ jobs:
-       - name: Run SSH integration tests (${{ matrix.base }})
-         run: |
-           docker build --build-arg="BASE=${{ matrix.base }}" -t "${{ matrix.tag }}" ssh/tailssh/testcontainers
-+
-+  ssh-integrationtest-macos:
-+    runs-on: macos-latest
-+    steps:
-+      - name: Check out code
-+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-+      - name: Build test binaries
-+        run: |
-+          ./tool/go test -tags integrationtest -c ./ssh/tailssh -o /tmp/tailssh.test
-+          ./tool/go build -o /tmp/tailscaled ./cmd/tailscaled
-+      - name: Set up test user and Paramiko
-+        run: |
-+          sudo dseditgroup -o create groupone
-+          sudo dseditgroup -o create grouptwo
-+          # The Linux containers also give testuser /bin/sh. zsh, the macOS
-+          # default, turns ECHO back on for the commands it runs, which
-+          # TestIntegrationPTYTerminalModes notices.
-+          sudo sysadminctl -addUser testuser -password "$(uuidgen)" -shell /bin/sh
-+          sudo dseditgroup -o edit -a testuser -t user groupone
-+          sudo dseditgroup -o edit -a testuser -t user grouptwo
-+          sudo createhomedir -c -u testuser
-+          sudo -H python3 -m pip install paramiko==3.5.1 || sudo -H python3 -m pip install --break-system-packages paramiko==3.5.1
-+      - name: Run SSH integration tests as root
-+        working-directory: /tmp
-+        run: |
-+          eval $(ssh-agent -s)
-+          sudo --preserve-env=SSH_AUTH_SOCK TAILSCALED_PATH=/tmp/tailscaled ./tailssh.test -test.v \
-+            -test.run 'TestSSHAgentForwarding|TestIntegration|TestOpenSSHExitCodes|TestLocalUnixForwardingHalfClose'
-+      - name: Run SSH integration tests as testuser
-+        working-directory: /tmp
-+        run: |
-+          sudo touch /tmp/tailscalessh.log
-+          sudo chown testuser /tmp/tailscalessh.log
-+          sudo -u testuser env TAILSCALED_PATH=/tmp/tailscaled sh -c 'eval $(ssh-agent -s) && ./tailssh.test -test.v \
-+            -test.run "TestSSHAgentForwarding|TestIntegration|TestOpenSSHExitCodes|TestLocalUnixForwardingHalfClose|TestDoDropPrivileges"'
-```
-
-**File**: `ssh/tailssh/incubator.go` (modified, +276/-19)
-```diff
-@@ -23,6 +23,7 @@ import (
- 	"log/syslog"
- 	"os"
- 	"os/exec"
-+	"os/signal"
- 	"path/filepath"
- 	"runtime"
- 	"slices"
-@@ -62,6 +63,11 @@ func registerIncubator() {
- 	childproc.Add("sftp", beSFTP)
- 	childproc.Add("ssh-monitor", beMonitor)
- 	childproc.Add("ssh-fwd", beFwdChild)
-+	if runtime.GOOS == darwin {
-+		// Only macOS login needs its exit status relayed.
-+		// See [runLoginRelayingExitStatus].
-+		childproc.Add(loginCmdChildMode, beLoginCmd)
+-	// Re-check the stored key in case another goroutine rotated it while we
+-	// waited for accountMu.
+-	if shouldRotateACMEKey(ac.Key) {
+-		if stored, err := readACMEKey(cs); err == nil && !shouldRotateACMEKey(stored) {
+-			ac.Key = stored
+-			ac.KID = ""
+-		}
+-	}
++	// Re-check the stored key in case another goroutine or pod rotated it
++	// while we waited for accountMu.
++	adoptRotatedACMEKey(cs, ac)
+ 
+ 	a, err := ac.GetReg(ctx, "" /* pre-RFC param */)
++	if err == xacme.ErrNoAccount && adoptRotatedACMEKey(cs, ac) {
++		logf("acme: account key rotated concurrently; retrying GetReg with updated key.")
++		a, err = ac.GetReg(ctx, "" /* pre-RFC param */)
 +	}
+ 	switch {
+ 	case err == nil:
+ 		logf("already had ACME account.")
+@@ -499,6 +498,22 @@ func shouldRotateACMEKey(key crypto.Signer) bool {
+ 	return ok && ec.Curve == elliptic.P256()
  }
  
- var ptyName = func(f *os.File) (string, error) {
-@@ -577,11 +583,17 @@ func runningAsRoot() bool {
- //
- // 1. login cannot be used to execute commands except on macOS.
- // 2. On Linux and BSD, login requires a TTY to keep running.
-+// 3. On macOS, login exits 0 no matter how the command it ran exited.
- //
--// In these cases, tryExecLogin returns (false, nil) to indicate that processing
-+// In cases 1 and 2, tryExecLogin returns nil to indicate that processing
- // should fall through to other methods, such as using the su command.
- //
--// Note that this uses unix.Exec to replace the current process, so in cases
-+// Case 3 matters for commands and for shells without a TTY; see
-+// [incubatorArgs.loginNeedsExitStatusRelay]. For those, login is run as a
-+// child instead and the exit status is relayed around it by
-+// runLoginRelayingExitStatus, after which this process exits with that status.
-+//
-+// Otherwise, this uses unix.Exec to replace the current process, so in cases
- // where we actually do run login, no subsequent Go code will execute.
- func tryExecLogin(dlogf logger.Logf, ia incubatorArgs) error {
- 	// Only the macOS version of the login command supports executing a
-@@ -608,6 +620,19 @@ func tryExecLogin(dlogf logger.Logf, ia incubatorArgs) error {
- 		dlogf("failed to get login args: %s", err)
- 		return nil
- 	}
-+
-+	if ia.loginNeedsExitStatusRelay(runtime.GOOS) {
-+		self, err := os.Executable()
-+		if err != nil {
-+			return fmt.Errorf("finding tailscaled to relay the exit status through login: %w", err)
-+		}
-+		code, err := runLoginRelayingExitStatus(dlogf, ia, loginCmdPath, self)
-+		if err != nil {
-+			return err
-+		}
-+		os.Exit(code)
-+	}
-+
- 	loginArgs := ia.loginArgs(loginCmdPath)
- 	dlogf("logging in with %+v", loginArgs)
- 
-@@ -1382,25 +1407,10 @@ func fileExists(path string) bool {
- func (ia *incubatorArgs) loginArgs(loginCmdPath string) []string {
- 	switch runtime.GOOS {
- 	case darwin:
--		args := []string{
--			loginCmdPath,
--			"-f", // already authenticated
--
--			// login typically discards the previous environment, but we want to
--			// preserve any environment variables that we currently have.
--			"-p",
--
--			"-h", ia.remoteIP, // -h is "remote host"
--			ia.localUser,
--		}
--		if !ia.hasTTY {
--			args[2] = "-pq" // -q is "quiet" which suppresses the login banner
--		}
- 		if ia.cmd != "" {
--			args = append(args, ia.loginShell, "-c", ia.cmd)
-+			return ia.darwinLoginArgs(loginCmdPath, ia.loginShell, "-c", ia.cmd)
- 		}
--
--		return args
-+		return ia.darwinLoginArgs(loginCmdPath)
- 	case linux:
- 		if distro.Get() == distro.Arch && !fileExists("/etc/pam.d/remote") {
- 			// See https://github.com/tailscale/tailscale/issues/4924
-@@ -1417,6 +1427,253 @@ func (ia *incubatorArgs) loginArgs(loginCmdPath string) []string {
- 	panic("unimplemented")
- }
- 
-+// darwinLoginArgs returns the arguments to exec the macOS login binary at
-+// loginCmdPath, which runs prog (a program and its arguments) as ia.localUser,
-+// or the user's shell if prog is empty.
-+func (ia *incubatorArgs) darwinLoginArgs(loginCmdPath string, prog ...string) []string {
-+	args := []string{
-+		loginCmdPath,
-+		"-f", // already authenticated
-+
-+		// login typically discards the previous environment, but we want to
-+		// preserve any environment variables that we currently have.
-+		"-p",
-+
-+		"-h", ia.remoteIP, // -h is "remote host"
-+		ia.localUser,
-+	}
-+	if !ia.hasTTY {
-+		args[2] = "-pq" // -q is "quiet" which suppresses the login banner
-+	}
-+	return append(args, prog...)
-+}
-+
-+// loginNeedsExitStatusRelay reports whether a session that tryExecLogin hands
-+// to login on goos must relay the command's exit status around login rather
-+// than exec into it.
-+//
-+// macOS login runs the program it is given as a child and then exits 0
-+// regardless of how that program exited, so exec'ing into it would report
-+// every command, and every shell fed a script on stdin ("ssh -T host <
-+// script"), as successful to the SSH client. Interactive shells with a TTY
-+// and SFTP keep exec'ing into login unchanged.
-+func (ia *incubatorArgs) loginNeedsExitStatusRelay(goos string) bool {
-+	if goos != darwin || ia.isSFTP {
++// adoptRotatedACMEKey checks whether cs already contains a non-P-256 account
++// key (written by a concurrent goroutine or another pod sharing the store).
++// If so, it updates ac.Key, clears ac.KID, and reports true.
++func adoptRotatedACMEKey(cs certStore, ac *xacme.Client) bool {
++	if !shouldRotateACMEKey(ac.Key) {
 +		return false
 +	}
-+	if ia.isShell {
-+		return !ia.hasTTY
++	stored, err := readACMEKey(cs)
++	if err != nil || shouldRotateACMEKey(stored) {
++		return false
 +	}
-+	return ia.cmd != ""
++	ac.Key = stored
++	ac.KID = ""
++	return true
 +}
 +
-+// loginCmdChildMode is the "tailscaled be-child" mode that login runs, in
-+// place of the user's shell, when the incubator relays a command's exit
-+// status around macOS login. See runLoginRelayingExitStatus.
-+const loginCmdChildMode = "ssh-login-cmd"
-+
-+// loginCmdSpawnPrefix is the argv prefix, after 
+ // rotateACMEAccountKeyLocked rotates ac's P-256 account key to a fresh
+ // P-384 key via RFC 8555 §7.3.5 key rollover and persists the new key to cs.
+ //
+@@ -537,6 +552,10 @@ func (e *extension) rotateACMEAccountKeyLocked(ctx context.Context, cs certStore
+ 		if ctx.Err() != nil {
+ 			return ctx.Err()
+ 		}
++		if adoptRotatedACMEKey(cs, ac) {
++			logf("acme: account key rotated concurrently; adopted updated key from store.")
++			return nil
++		}
+ 		logf("acme: account key rollover to P-384 failed; continuing with existing key: %v", err)
+ 		return nil
+ 	}
 ```
 
-**File**: `ssh/tailssh/incubator_test.go` (modified, +281/-0)
+**File**: `feature/acme/issue_test.go` (modified, +110/-0)
 ```diff
-@@ -11,9 +11,13 @@ import (
- 	"fmt"
- 	"net/netip"
- 	"os"
-+	"os/exec"
- 	"os/user"
-+	"path/filepath"
- 	"slices"
-+	"strconv"
- 	"strings"
-+	"syscall"
- 	"testing"
- 
- 	gliderssh "github.com/tailscale/gliderssh"
-@@ -465,3 +469,280 @@ func TestDirectExecRootFallbackRefused(t *testing.T) {
+@@ -823,3 +823,113 @@ func TestEnsureAccount_ConcurrentP256RolloverRotatesOnce(t *testing.T) {
  		}
  	}
  }
 +
-+func TestLoginNeedsExitStatusRelay(t *testing.T) {
-+	for _, tt := range []struct {
-+		name string
-+		goos string
-+		ia   incubatorArgs
-+		want bool
-+	}{
-+		{name: "darwin-cmd", goos: darwin, ia: incubatorArgs{cmd: "exit 7"}, want: true},
-+		{name: "darwin-cmd-tty", goos: darwin, ia: incubatorArgs{cmd: "exit 7", hasTTY: true}, want: true},
-+		{name: "darwin-shell", goos: darwin, ia: incubatorArgs{isShell: true}, want: true},
-+		{name: "darwin-shell-tty", goos: darwin, ia: incubatorArgs{isShell: true, hasTTY: true}, want: false},
-+		{name: "darwin-sftp", goos: darwin, ia: incubatorArgs{isSFTP: true, cmd: "tailscaled be-child sftp"}, want: false},
-+		{name: "linux-cmd", goos: linux, ia: incubatorArgs{cmd: "exit 7"}, want: false},
-+		{name: "linux-shell", goos: linux, ia: incubatorArgs{isShell: true}, want: false},
-+		{name: "freebsd-cmd", goos: freebsd, ia: incubatorArgs{cmd: "exit 7"}, want: false},
-+	} {
-+		t.Run(tt.name, func(t *testing.T) {
-+			if got := tt.ia.loginNeedsExitStatusRelay(tt.goos); got != tt.want {
-+				t.Errorf("loginNeedsExitStatusRelay(%q) = %v; want %v", tt.goos, got, tt.want)
-+			}
-+		})
-+	}
++// dynamicACMEKeyStore lets a test swap the stored ACME account key dynamically
++// on each read (simulating another pod updating a shared Kubernetes Secret).
++type dynamicACMEKeyStore struct {
++	certStore
++	onRead func()
 +}
 +
-+func TestDarwinLoginArgs(t *testing.T) {
-+	ia := incubatorArgs{localUser: "alice", remoteIP: "100.64.0.1"}
-+	if got, want := ia.darwinLoginArgs("/usr/bin/login"), []string{"/usr/bin/login", "-f", "-pq", "-h", "100.64.0.1", "alice"}; !slices.Equal(got, want) {
-+		t.Errorf("no tty, no prog: got %q; want %q", got, want)
++func (s *dynamicACMEKeyStore) ACMEKey() ([]byte, error) {
++	if s.onRead != nil {
++		s.onRead()
 +	}
-+	ia.hasTTY = true
-+	got := ia.darwinLoginArgs("/usr/bin/login", "/bin/zsh", "-c", "exit 7")
-+	want := []string{"/usr/bin/login", "-f", "-p", "-h", "100.64.0.1", "alice", "/bin/zsh", "-c", "exit 7"}
-+	if !slices.Equal(got, want) {
-+		t.Errorf("tty, prog: got %q; want %q", got, want)
-+	}
++	return s.certStore.ACMEKey()
 +}
 +
-+func TestReadExitStatus(t *testing.T) {
-+	for _, tt := range []struct {
-+		content string
-+		code    int
-+		ok      bool
-+	}{
-+		{"7\n", 7, true},
-+		{"0\n", 0, true},
-+		{"255", 255, true},
-+		{"137\n", 137, true},
-+		{"", 0, false},
-+		{"256\n", 0, false},
-+		{"-1\n", 0, false},
-+		{"x\n", 0, false},
-+	} {
-+		f, err := os.CreateTemp(t.TempDir(), "status")
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+		if _, err := f.WriteString(tt.content); err != nil {
-+			t.Fatal(err)
-+		}
-+		code, ok := readExitStatus(f)
-+		f.Close()
-+		if code != tt.code || ok != tt.ok {
-+			t.Errorf("readExitStatus(%q) = %d, %v; want %d, %v", tt.content, code, ok, tt.code, tt.ok)
-+		}
-+	}
-+}
-+
-+func TestRunLoginCmd(t *testing.T) {
-+	dir := t.TempDir()
-+
-+	// run runs runLoginCmd with a fresh status file, opened beforehand as
-+	// runLoginRelayingExitStatus does, and returns the exit status and the
-+	// status read back through that descriptor.
-+	run := func(t *testing.T, args ...string) (code int, recorded string) {
-+		t.Helper()
-+		f, err := os.CreateTemp(dir, "status")
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+		defer f.Close()
-+		code, err = runLoginCmd(append([]string{"--status-file=" + f.Name()}, args...))
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+		if _, err := os.Lstat(f.Name()); !os.IsNotExist(err) {
-+			t.Errorf("status file still present after runLoginCmd: %v", err)
-+		}
-+		var buf [32]byte
-+		n, _ := f.ReadAt(buf[:], 0)
-+		return code, string(buf[:n])
-+	}
-+
-+	for _, tt := range []struct {
-+		cmd  string
-+		want int
-+	}{
-+		{"true", 0},
-+		{"exit 7", 7},
-+		{"kill -9 $$", 128 + 9},
-+	} {
-+		t.Run(tt.cmd, func(t *testing.T) {
-+			code, recorded := run(t, "--login-shell=/bin/sh", "--cmd="+tt.cmd)
-+			if code != tt.want {
-+				t.Errorf("exit status = %d; want %d", code, tt.want)
-+			}
-+			if want := fmt.Sprintf("%d\n", tt.want); recorded != want {
-+				t.Errorf("recorded status = %q; want %q", recorded, want)
-+			}
-+		})
-+	}
-+
-+	// The shell runs as a login shell, like login runs it: argv[0] is "-sh".
-+	out := filepath.Join(dir, "argv0")
-+	run(t, "--login-shell=/bin/sh", `--cmd=echo "$0" > `+out)
-+	if b, _ := os.ReadFile(out); strings.TrimSpace(string(b)) != "-sh" {
-+		t.Errorf("shell argv[0] = %q; want %q", b, "-sh")
-+	}
-+
-+	// With --shell, the shell is run with no arguments.
-+	shell := filepath.Join(dir, "shell")
-+	shellOut := filepath.Join(dir, "shell-args")
-+	if err := os.WriteFile(shell, []byte("#!/bin/sh\necho \"$#\" > "+shellOut+"\nexit 6\n"), 0o755); err != nil {
++func TestEnsureAccount_AdoptsKeyRotatedByPeerOnErrNoAccount(t *testing.T) {
++	oldKey, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
++	if err != nil {
 +		t.Fatal(err)
 +	}
-+	if code, recorded := run(t, "--login-shell="+shell, "--shell"); code != 6 || recorded != "6\n" {
-+		t.Errorf("--shell: exit status %d, recorded %q; want 6, %q", code, recorded, "6\n")
++	peerKey, err := ecdsa.GenerateKey(elliptic.P384(), rand.Reader)
++	if err != nil {
++		t.Fatal(err)
 +	}
-+	if b, _ := os.ReadFile(shellOut); strings.TrimSpace(string(b)) != "0" {
-+		t.Errorf("--shell: shell got %q arguments; want 0", b)
++	// Server already has peerKey (another pod just completed keyChange).
++	srv := newTestRolloverACMEServer(t, &peerKey.PublicKey, true)
++	baseCS := certStateStore{StateStore: new(mem.Store)}
++	writeTestAccountKey(t, baseCS, oldKey)
++
++	// First read (pre-GetReg) still sees oldKey; second read (after GetReg
++	// returns ErrNoAccount) sees peerKey written to the shared Secret.
++	var reads atomic.Int32
++	cs := &dynamicACMEKeyStore{
++		certStore: baseCS,
++		onRead: func() {
++			if reads.Add(1) == 2 {
++				writeTestAccountKey(t, baseCS, peerKey)
++			}
++		},
 +	}
 +
-+	// A missing status file does not prevent the command from running.
-+	if code, err := runLoginCmd([]string{
-```
-
-**File**: `ssh/tailssh/sessmonitor_test.go` (modified, +3/-0)
-```diff
-@@ -95,6 +95,9 @@ func TestSSHIncubatorHelperProcess(t *testing.T) {
- 			if path := incubDumpArg(os.Args[i+2:]); path != "" {
- 				dumpChildFdsTo(path, "incubator")
- 			}
-+			// On macOS, login runs os.Executable, which is this test
-+			// binary, so route it to TestSSHLoginCmdHelperProcess.
-+			loginCmdSpawnPrefix = testLoginCmdPrefix
- 			if err := beIncubator(os.Args[i+2:]); err != nil {
- 				fmt.Fprintln(os.Stderr, "ssh incubator child:", err)
- 				os.Exit(1)
-```
-
-**File**: `ssh/tailssh/tailssh_integration_session_test.go` (modified, +95/-25)
-```diff
-@@ -16,6 +16,7 @@ import (
- 	"os/exec"
- 	"path/filepath"
- 	"regexp"
-+	"runtime"
- 	"slices"
- 	"strings"
- 	"testing"
-@@ -135,6 +136,13 @@ type ptyShell struct {
- // startPTYShell starts an interactive shell on cl with a pty allocated
- // per req.
- func startPTYShell(t *testing.T, cl *ssh.Client, req ptyRequest) *ptyShell {
-+	t.Helper()
-+	return startPTYSession(t, cl, req, "")
++	e := &extension{logf: t.Logf}
++	ac := &xacme.Client{
++		Key:          oldKey,
++		DirectoryURL: srv.directoryURL(),
++		RetryBackoff: func(int, *http.Request, *http.Response) time.Duration { return 0 },
++	}
++	a, err := e.ensureAccount(t.Context(), cs, ac, t.Logf, func(any) {})
++	if err != nil {
++		t.Fatalf("ensureAccount: %v", err)
++	}
++	if a.Status != xacme.StatusValid {
++		t.Fatalf("account status = %q, want valid", a.Status)
++	}
++	gotEC, ok := ac.Key.(*ecdsa.PrivateKey)
++	if !ok || !gotEC.Equal(peerKey) {
++		t.Fatalf("ac.Key did not adopt peer's rotated P-384 key")
++	}
++	srv.mu.Lock()
++	kcCalls := srv.keyChangeCalls
++	srvKey := srv.accountKey
++	srv.mu.Unlock()
++	if kcCalls != 0 {
++		t.Errorf("keyChange calls = %d, want 0", kcCalls)
++	}
++	if !srvKey.Equal(&peerKey.PublicKey) {
++		t.Errorf("server account key changed unexpectedly")
++	}
 +}
 +
-+// startPTYSession starts cmd on cl with a pty allocated per req. An
-+// empty cmd starts an interactive shell.
-+func startPTYSession(t *testing.T, cl *ssh.Client, req ptyRequest, cmd string) *ptyShell {
- 	t.Helper()
- 	s, err := cl.NewSession()
- 	if err != nil {
-@@ -150,8 +158,13 @@ func startPTYShell(t *testing.T, cl *ssh.Client, req ptyRequest) *ptyShell {
- 	if err := s.RequestPty(req.term, req.rows, req.cols, req.modes); err != nil {
- 		t.Fatalf("RequestPty: %v", err)
- 	}
--	if err := s.Shell(); err != nil {
--		t.Fatalf("Shell: %v", err)
-+	if cmd == "" {
-+		err = s.Shell()
-+	} else {
-+		err = s.Start(cmd)
-+	}
++func TestEnsureAccount_AdoptsKeyRotatedByPeerOnRolloverFailure(t *testing.T) {
++	oldKey, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
 +	if err != nil {
-+		t.Fatalf("starting session: %v", err)
- 	}
- 	go func() { p.waitc <- s.Wait() }()
- 	return p
-@@ -207,14 +220,15 @@ func (p *ptyShell) queryValue(t *testing.T, cmd, key string) string {
- 	return val
- }
- 
--// parentCmd prints the command name of the shell's parent process.
--const parentCmd = `printf 'parent=%s\n' "$(cat /proc/$PPID/comm)"`
-+// parentCmd prints the command name of the shell's parent process. It
-+// falls back to ps where there is no /proc, as on macOS.
-+const parentCmd = `printf 'parent=%s\n' "$(cat /proc/$PPID/comm 2>/dev/null || basename "$(ps -o comm= -p $PPID)")"`
- 
- // loginWaitsForShell reports whether the shell's parent process is
- // login(1). That is the case when login forks the shell and waits for
--// it, as the shadow-utils login on Ubuntu and the BusyBox login on
--// Alpine do, rather than exec'ing it. Both exit 0 whatever the shell's
--// exit status.
-+// it, as the shadow-utils login on Ubuntu, the BusyBox login on Alpine,
-+// and the macOS login do, rather than exec'ing it. All of them exit 0
-+// whatever the shell's exit status.
- func (p *ptyShell) loginWaitsForShell(t *testing.T) bool {
- 	t.Helper()
- 	return p.queryValue(t, parentCmd, "parent") == "login"
-@@ -323,10 +337,10 @@ func TestIntegrationPTYTerminalModes(t *testing.T) {
- 		t.Run("shell", func(t *testing.T) {
- 			for _, tt := range tests {
- 				p := startPTYShell(t, cl, ptyRequest{term: "xterm", rows: 24, cols: 80, modes: tt.modes})
--				if p.loginWaitsForShell(t) && !isBusyBoxLogin() {
-+				if p.loginWaitsForShell(t) && runtime.GOOS == "linux" && !isBusyBoxLogin() {
- 					t.Skip("KNOWN BUG: shadow-utils login resets the client's terminal modes")
- 				}
--				out := p.queryValue(t, `printf 'modes=%s\n' "$(stty -a | tr ' \n' ',,')"`, "modes")
-+				out := p.queryValue(t, `printf 'modes=%s\n' "$(stty -a | tr ' \t\n' ',,,')"`, "modes")
- 				p.send(t, "exit")
- 				check(t, tt.modes, tt.want, strings.ReplaceAll(out, ",", " "))
- 			}
-@@ -355,6 +369,60 @@ func TestIntegrationPTYExec(t *testing.T) {
- 	})
- }
- 
-+// TestIntegrationPTYInterrupt tests that a Ctrl-C typed in a pty
-+// session's terminal reaches only the command: a command that traps
-+// SIGINT runs its trap and exits with its own status, and one that
-+// doesn't dies from SIGINT.
-+func TestIntegrationPTYInterrupt(t *testing.T) {
-+	forEachBehavior(t, func(t *testing.T, forceV1Behavior bool) {
-+		cl := dialSessionTestClient(t, testServerOpts{forceV1Behavior: forceV1Behavior})
-+		// interrupt starts cmd, which must print "ready" once it is
-+		// ready for the Ctrl-C, types a Ctrl-C, and returns the
-+		// session's output and the result of [ssh.Session.Wait].
-+		interrupt := func(t *testing.T, cmd string) (string, error) {
-+			t.Helper()
-+			p := startPTYSession(t, cl, defaultPTY, cmd)
-+			if err := tstest.WaitFor(20*time.Second, func() error {
-+				if !strings.Contains(p.output(), "ready") {
-+					return errors.New("no ready marker")
-+				}
-+				return nil
-+			}); err != nil {
-+				t.Fatalf("%v; output: %q", err, p.output())
++		t.Fatal(err)
++	}
++	peerKey, err := ecdsa.GenerateKey(elliptic.P384(), rand.Reader)
++	if err != nil {
++		t.Fatal(err)
++	}
++	srv := newTestRolloverACMEServer(t, &oldKey.PublicKey, true)
++	srv.keyChangeErr = http.StatusBadRequest
++	baseCS := certStateStore{StateStore: new(mem.Store)}
++	writeTestAccountKey(t, baseCS, oldKey)
++
++	// First read (pre-GetReg) sees oldKey; second read (after keyChange fails)
++	// sees peerKey written by the peer pod that won the rollover race.
++	var reads atomic.Int32
++	cs := &dynamicACMEKeyStore{
++		certStore: baseCS,
++		onRead: func() {
++			if reads.Add(1) == 2 {
++				writeTestAccountKey(t, baseCS, peerKey)
 +			}
-+			if _, err := p.stdin.Write([]byte{0x03}); err != nil {
-+				t.Fatal(err)
-+			}
-+			select {
-+			case err := <-p.waitc:
-+				return p.output(), err
-+			case <-time.After(20 * time.Second):
-+				t.Fatalf("timeout waiting for session to exit; output: %q", p.output())
-+			}
-+			panic("unreachable")
++		},
++	}
++
++	e := &extension{logf: t.Logf}
++	ac := &xacme.Client{
++		Key:          oldKey,
++		DirectoryURL: srv.directoryURL(),
++		RetryBackoff: func(int, *http.Request, *http.Response) time.Duration { return 0 },
++	}
++	if _, err := e.ensureAccount(t.Context(), cs, ac, t.Logf, func(any) {}); err != nil {
++		t.Fatalf("ensureAccount: %v", err)
++	}
++	gotEC, ok := ac.Key.(*ecdsa.PrivateKey)
++	if !ok || !gotEC.Equal(peerKey) {
++		t.Fatalf("ac.Key did not adopt peer's rotated P-384 key after rollover failure")
++	}
++}
+```
+
+**File**: `ipn/store/kubestore/store_kube.go` (modified, +32/-0)
+```diff
+@@ -338,8 +338,40 @@ func (s *Store) SetDialer(d func(ctx context.Context, network, address string) (
+ 
+ func (s *Store) String() string { return "kube.Store" }
+ 
++// readSharedACMEAccountKey fetches the shared per-tailnet ACME account key
++// from acmeAccountsSecretName and refreshes s.memory if present, so an
++// already-running replica observes keys written or rotated by another pod.
++// If the Secret cannot be read or the field is empty, it falls back to s.memory.
++// When a cached key is already in memory, it uses rwCertFallbackTimeout so a
++// slow API server cannot stall TLS handshakes during ARI checks.
++func (s *Store) readSharedACMEAccountKey() ([]byte, error) {
++	readTimeout := timeout
++	if cached, err := s.memory.ReadState(ipn.StateKey(acmeAccountStateKey)); err == nil && len(cached) > 0 {
++		readTimeout = rwCertFallbackTimeout
++	}
++	ctx, cancel := context.WithTimeout(context.Background(), readTimeout)
++	defer cancel()
++	shared, err := s.client.GetSecret(ctx, s.acmeAccountsSecretName)
++	if err != nil {
++		if !kubeclient.IsNotFoundErr(err) {
++			s.logf("kubestore: reading shared ACME accounts Secret %q: %v", s.acmeAccountsSecretName, err)
 +		}
-+		t.Run("trapped", func(t *testing.T) {
-+			out, err := interrupt(t, `trap 'echo caught; exit 3' INT; echo ready; while :; do sleep 1; done`)
-+			if strings.Contains(out, "Session terminated, killing shell") {
-+				// util-linux su shares the terminal's foreground
-+				// process group with the command, catches the
-+				// SIGINT, and kills the command.
-+				t.Skip("KNOWN BUG: su kills the command on Ctrl-C")
++		return s.memory.ReadState(ipn.StateKey(acmeAccountStateKey))
++	}
++	if shared != nil {
++		if key := shared.Data[sanitizeKey(s.acmeAccountField)]; len(key) > 0 {
++			s.memory.WriteState(ipn.StateKey(acmeAccountStateKey), key)
++			return bytes.Clone(key), nil
++		}
++	}
++	return s.memory.ReadState(ipn.StateKey(acmeAccountStateKey))
++}
++
+ // ReadState implements the StateStore interface.
+ func (s *Store) ReadState(id ipn.StateKey) ([]byte, error) {
++	if s.acmeAccountsSecretName != "" && string(id) == acmeAccountStateKey {
++		return s.readSharedACMEAccountKey()
++	}
+ 	return s.memory.ReadState(ipn.StateKey(sanitizeKey(id)))
+ }
+ 
+```
+
+**File**: `ipn/store/kubestore/store_kube_test.go` (modified, +143/-0)
+```diff
+@@ -1812,3 +1812,146 @@ func TestWriteTLSCertAndKeyStampsFingerprint(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestReadState_RefreshesSharedACMEAccountKey(t *testing.T) {
++	const (
++		sharedSecretName = "tailscale-acme-accounts"
++		sharedField      = "example.com.acme-account.key.pem"
++	)
++	oldKey := []byte("-----BEGIN EC PRIVATE KEY-----\nold-p256\n-----END EC PRIVATE KEY-----\n")
++	newKey := []byte("-----BEGIN EC PRIVATE KEY-----\nnew-p384\n-----END EC PRIVATE KEY-----\n")
++
++	tests := []struct {
++		name           string
++		sharedSecret   string
++		readKey        ipn.StateKey
++		inMemory       []byte
++		remoteData     map[string][]byte
++		remoteErr      error
++		want           []byte
++		wantErr        error
++		wantMem        []byte
++		wantGetSecrets int
++	}{
++		{
++			name:           "refreshes_rotated_key_from_shared_secret",
++			sharedSecret:   sharedSecretName,
++			readKey:        acmeAccountStateKey,
++			inMemory:       oldKey,
++			remoteData:     map[string][]byte{sharedField: newKey},
++			want:           newKey,
++			wantMem:        newKey,
++			wantGetSecrets: 1,
++		},
++		{
++			name:           "falls_back_to_memory_on_api_error",
++			sharedSecret:   sharedSecretName,
++			readKey:        acmeAccountStateKey,
++			inMemory:       oldKey,
++			remoteErr:      errors.New("apiserver unreachable"),
++			want:           oldKey,
++			wantMem:        oldKey,
++			wantGetSecrets: 1,
++		},
++		{
++			name:           "falls_back_to_memory_when_field_empty",
++			sharedSecret:   sharedSecretName,
++			readKey:        acmeAccountStateKey,
++			inMemory:       oldKey,
++			remoteData:     map[string][]byte{},
++			want:           oldKey,
++			wantMem:        oldKey,
++			wantGetSecrets: 1,
++		},
++		{
++			name:           "falls_back_to_not_exist_when_neither_present",
++			sharedSecret:   sharedSecretName,
++			readKey:        acmeAccountStateKey,
++			remoteErr:      &kubeapi.Status{Code: 404},
++			wantErr:        ipn.ErrStateNotExist,
++			wantGetSecrets: 1,
++		},
++		{
++			name:           "skips_api_for_other_state_keys",
++			sharedSecret:   sharedSecretName,
++			readKey:        "other-key",
++			inMemory:       oldKey,
++			remoteData:     map[string][]byte{sharedField: newKey},
++			wantErr:        ipn.ErrStateNotExist,
++			wantMem:        oldKey,
++			wantGetSecrets: 0,
++		},
++		{
++			name:           "skips_api_when_shared_secret_unconfigured",
++			sharedSecret:   "",
++			readKey:        acmeAccountStateKey,
++			inMemory:       oldKey,
++			remoteData:     map[string][]byte{sharedField: newKey},
++			want:           oldKey,
++			wantMem:        oldKey,
++			wantGetSecrets: 0,
++		},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			var getCalls int
++			var gotDeadline time.Duration
++			client := &kubeclient.FakeClient{
++				GetSecretImpl: func(ctx context.Context, name string) (*kubeapi.Secret, error) {
++					getCalls++
++					if dl, ok := ctx.Deadline(); ok {
++						gotDeadline = time.Until(dl)
++					}
++					if name != sharedSecretName {
++						t.Errorf("GetSecret(%q), want %q", name, sharedSecretName)
++					}
++					if tt.remoteErr != nil {
++						return nil, tt.remoteErr
++					}
++					return &kubeapi.Secret{Data: tt.remoteData}, nil
++				},
 +			}
-+			if code, sig := exitStatus(t, err); code != 3 || sig != "" {
-+				t.Errorf("exit status = %d, signal %q; want 3; output: %q", code, sig, out)
++			s := &Store{
++				client:                 client,
++				secretName:             "ts-state",
++				certShareMode:          "rw",
++				acmeAccountsSecretName: tt.sharedSecret,
++				acmeAccountField:       sharedField,
++				logf:                   t.Logf,
 +			}
-+			if !strings.Contains(out, "caught") {
-+				t.Errorf("command's SIGINT trap d
++			if len(tt.inMemory) > 0 {
++				s.memory.WriteState(ipn.StateKey(acmeAccountStateKey), tt.inMemory)
++			}
++
++			got, err := s.ReadState(tt.readKey)
++			if !errors.Is(err, tt.wantErr) {
++				t.Fatalf("ReadState(%q) err = %v, want %v", tt.readKey, err, tt.wantErr)
++			}
++			if !bytes.Equal(got, tt.want) {
++				t.Errorf("ReadState(%q) = %q, want %q", tt.readKey, got, tt.want)
++			}
++			if getCalls != tt.wantGetSecrets {
++				t.Errorf("GetSecret calls = %d, want %d", getCalls, tt.wantGetSecrets)
++			}
++			if getCalls > 0 {
++				if len(tt.inMemory) > 0 {
++					if gotDeadline > rwCertFallbackTimeout {
++						t.Errorf("GetSecret timeout with cached key = %v, want <= %v", gotDeadline, rwCertFallbackTimeout)
++					}
++				} else if gotDeadline <= rwCertFallbackTimeout {
++					t.Errorf("GetSecret timeout without cached key = %v, want > %v", gotDeadline, rwCertFallbackTimeout)
++				}
++			}
++			if tt.wantMem != nil {
++				gotMem, err := s.memory.ReadState(ipn.StateKey(acmeAccountStateKey))
++				if err != nil {
++					t.Fatalf("memory ReadState: %v", err)
++				}
++				if !bytes.Equal(gotMem, tt.wantMem) {
++					t.Errorf("memory ACME key = %q, want %q", gotMem, tt.wantMem)
++				}
++			}
++		})
++	}
++}
+```
+
+---
+
+### Incident Patch 2: `d4f09f59` (2026-12-05)
+**Commit Message**: feature/acme: rotate existing P-256 ACME account keys to P-384
+
+Upgrade persisted ECDSA P-256 ACME account keys to ECDSA P-384 on the
+next certificate issuance or renewal using RFC 8555 §7.3.5 account key
+rollover via (*tempfork/acme.Client).AccountKeyRollover.
+
+Pre-commit rollover failures (such as a CA without keyChange support or
+a transient CA error) are logged and treated as non-fatal so certificate
+issuance proceeds with the existing key and retries rotation later.
+Concurrent issuances that loaded the old P-256 key before rotation
+re-read the persisted key under accountMu so rollover happens once.
+
+Updates #22893
+
+Signed-off-by: James Tucker <[REDACTED_EMAIL]>
+Change-Id: I5685c5e247804f305926fa6b56bb7f19a02c0212
+
+**File**: `feature/acme/cert.go` (modified, +78/-5)
+```diff
+@@ -6,6 +6,7 @@ package acme
+ import (
+ 	"bytes"
+ 	"context"
++	"crypto"
+ 	"crypto/ecdsa"
+ 	"crypto/elliptic"
+ 	"crypto/rand"
+@@ -384,7 +385,7 @@ var getCertPEM = func(ctx context.Context, e *extension, b *ipnlocal.LocalBacken
+ 		logf("acme: using Directory URL %q", ac.DirectoryURL)
+ 	}
+ 
+-	a, err := e.ensureAccount(ctx, ac, logf, traceACME)
++	a, err := e.ensureAccount(ctx, cs, ac, logf, traceACME)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+@@ -449,15 +450,26 @@ var getCertPEM = func(ctx context.Context, e *extension, b *ipnlocal.LocalBacken
+ }
+ 
+ // ensureAccount returns a valid ACME account, registering one if
+-// needed. Locked so two first-time issuances don't both create one.
+-func (e *extension) ensureAccount(ctx context.Context, ac *xacme.Client, logf logger.Logf, traceACME func(any)) (*xacme.Account, error) {
++// needed, and upgrades an existing P-256 account key to P-384 via
++// RFC 8555 §7.3.5 account key rollover. Locked so concurrent issuances
++// do not race on registration or key rotation.
++func (e *extension) ensureAccount(ctx context.Context, cs certStore, ac *xacme.Client, logf logger.Logf, traceACME func(any)) (*xacme.Account, error) {
+ 	e.accountMu.Lock()
+ 	defer e.accountMu.Unlock()
++
++	// Re-check the stored key in case another goroutine rotated it while we
++	// waited for accountMu.
++	if shouldRotateACMEKey(ac.Key) {
++		if stored, err := readACMEKey(cs); err == nil && !shouldRotateACMEKey(stored) {
++			ac.Key = stored
++			ac.KID = ""
++		}
++	}
++
+ 	a, err := ac.GetReg(ctx, "" /* pre-RFC param */)
+ 	switch {
+ 	case err == nil:
+ 		logf("already had ACME account.")
+-		return a, nil
+ 	case err == xacme.ErrNoAccount:
+ 		a, err = ac.Register(ctx, new(xacme.Account), xacme.AcceptTOS)
+ 		if err == xacme.ErrAccountAlreadyExists {
+@@ -468,10 +480,71 @@ func (e *extension) ensureAccount(ctx context.Context, ac *xacme.Client, logf lo
+ 		}
+ 		logf("registered ACME account.")
+ 		traceACME(a)
+-		return a, nil
+ 	default:
+ 		return nil, fmt.Errorf("acme.GetReg: %w", err)
+ 	}
++
++	if a.Status == xacme.StatusValid && shouldRotateACMEKey(ac.Key) {
++		if err := e.rotateACMEAccountKeyLocked(ctx, cs, ac, a, logf); err != nil {
++			return nil, err
++		}
++	}
++	return a, nil
++}
++
++// shouldRotateACMEKey reports whether key is an ECDSA P-256 account key
++// that should be rotated to ECDSA P-384.
++func shouldRotateACMEKey(key crypto.Signer) bool {
++	ec, ok := key.(*ecdsa.PrivateKey)
++	return ok && ec.Curve == elliptic.P256()
++}
++
++// rotateACMEAccountKeyLocked rotates ac's P-256 account key to a fresh
++// P-384 key via RFC 8555 §7.3.5 key rollover and persists the new key to cs.
++//
++// Pre-commit failures (such as a CA without keyChange support or a rejected
++// rollover request) are logged and ignored so issuance proceeds with the
++// existing key; persistence failures after a successful rollover are returned.
++//
++// Caller must hold e.accountMu.
++func (e *extension) rotateACMEAccountKeyLocked(ctx context.Context, cs certStore, ac *xacme.Client, a *xacme.Account, logf logger.Logf) error {
++	dir, err := ac.Discover(ctx)
++	if err != nil {
++		if ctx.Err() != nil {
++			return ctx.Err()
++		}
++		logf("acme: skipping P-384 account key rotation: Discover: %v", err)
++		return nil
++	}
++	if dir.KeyChangeURL == "" {
++		logf("acme: CA does not advertise keyChange; skipping P-384 account key rotation")
++		return nil
++	}
++	if ac.KID == "" && a.URI != "" {
++		ac.KID = xacme.KeyID(a.URI)
++	}
++
++	newKey, err := ecdsa.GenerateKey(elliptic.P384(), rand.Reader)
++	if err != nil {
++		return fmt.Errorf("generating P-384 ACME account key: %w", err)
++	}
++	var pemBuf bytes.Buffer
++	if err := encodeECDSAKey(&pemBuf, newKey); err != nil {
++		return fmt.Errorf("encoding P-384 ACME account key: %w", err)
++	}
++
++	if err := ac.AccountKeyRollover(ctx, newKey); err != nil {
++		if ctx.Err() != nil {
++			return ctx.Err()
++		}
++		logf("acme: account key rollover to P-384 failed; continuing with existing key: %v", err)
++		return nil
++	}
++	if err := cs.WriteACMEKey(pemBuf.Bytes()); err != nil {
++		return fmt.Errorf("persisting rotated ACME account key: %w", err)
++	}
++	logf("rotated ACME account key to ECDSA P-384.")
++	return nil
+ }
+ 
+ type acmeCertIssueArgs struct {
+```
+
+**File**: `feature/acme/certstore.go` (modified, +14/-6)
+```diff
+@@ -364,18 +364,26 @@ func parsePrivateKey(der []byte) (crypto.Signer, error) {
+ 	return nil, errors.New("acme/autocert: failed to parse private key")
+ }
+ 
++func readACMEKey(cs certStore) (crypto.Signer, error) {
++	v, err := cs.ACMEKey()
++	if err != nil {
++		return nil, err
++	}
++	priv, _ := pem.Decode(v)
++	if priv == nil || !strings.Contains(priv.Type, "PRIVATE") {
++		return nil, errors.New("acme/autocert: invalid account key found in cache")
++	}
++	return parsePrivateKey(priv.Bytes)
++}
++
+ func (e *extension) acmeKey(cs certStore) (crypto.Signer, error) {
+ 	// Lock so two callers don't both generate a key and race on the
+ 	// write.
+ 	e.accountMu.Lock()
+ 	defer e.accountMu.Unlock()
+ 
+-	if v, err := cs.ACMEKey(); err == nil {
+-		priv, _ := pem.Decode(v)
+-		if priv == nil || !strings.Contains(priv.Type, "PRIVATE") {
+-			return nil, errors.New("acme/autocert: invalid account key found in cache")
+-		}
+-		return parsePrivateKey(priv.Bytes)
++	if key, err := readACMEKey(cs); err == nil {
++		return key, nil
+ 	} else if !errors.Is(err, ipn.ErrStateNotExist) {
+ 		return nil, err
+ 	}
+```
+
+**File**: `feature/acme/issue_test.go` (modified, +535/-0)
+```diff
+@@ -9,6 +9,8 @@ import (
+ 	"crypto/ecdsa"
+ 	"crypto/elliptic"
+ 	"crypto/rand"
++	"crypto/sha256"
++	"crypto/sha512"
+ 	"crypto/tls"
+ 	"crypto/x509"
+ 	"encoding/base64"
+@@ -30,6 +32,7 @@ import (
+ 	xacme "tailscale.com/tempfork/acme"
+ 	"tailscale.com/tstest/acmetest"
+ 	"tailscale.com/types/logger"
++	"tailscale.com/util/httpm"
+ )
+ 
+ func newTestACMEClient(t *testing.T, s *acmetest.Server) *xacme.Client {
+@@ -288,3 +291,535 @@ func TestIssueACMECertRetriesWithoutReplaces(t *testing.T) {
+ 		})
+ 	}
+ }
++
++type failingWriteACMEKeyStore struct {
++	certStore
++	writeErr error
++}
++
++func (s failingWriteACMEKeyStore) WriteACMEKey([]byte) error {
++	return s.writeErr
++}
++
++// testRolloverACMEServer is a minimal ACME server that tracks the single
++// registered account key and validates RFC 8555 §7.3.5 key-change requests.
++type testRolloverACMEServer struct {
++	t            *testing.T
++	ts           *httptest.Server
++	advertiseKC  bool
++	keyChangeErr int // if non-zero, HTTP status returned by /key-change
++
++	mu              sync.Mutex
++	accountKey      *ecdsa.PublicKey // currently registered key
++	keyChangeCalls  int
++	newAccountCalls int
++}
++
++func newTestRolloverACMEServer(t *testing.T, initialKey *ecdsa.PublicKey, advertiseKC bool) *testRolloverACMEServer {
++	t.Helper()
++	srv := &testRolloverACMEServer{
++		t:           t,
++		advertiseKC: advertiseKC,
++		accountKey:  initialKey,
++	}
++	srv.ts = httptest.NewServer(http.HandlerFunc(srv.serveHTTP))
++	t.Cleanup(srv.ts.Close)
++	return srv
++}
++
++func (s *testRolloverACMEServer) directoryURL() string { return s.ts.URL + "/directory" }
++
++func (s *testRolloverACMEServer) serveHTTP(w http.ResponseWriter, r *http.Request) {
++	w.Header().Set("Replay-Nonce", "test-nonce")
++	switch {
++	case r.Method == httpm.GET && r.URL.Path == "/directory":
++		dir := map[string]string{
++			"newNonce":   s.ts.URL + "/new-nonce",
++			"newAccount": s.ts.URL + "/new-account",
++			"newOrder":   s.ts.URL + "/new-order",
++		}
++		if s.advertiseKC {
++			dir["keyChange"] = s.ts.URL + "/key-change"
++		}
++		w.Header().Set("Content-Type", "application/json")
++		json.NewEncoder(w).Encode(dir)
++	case (r.Method == httpm.HEAD || r.Method == httpm.GET) && r.URL.Path == "/new-nonce":
++		w.WriteHeader(http.StatusOK)
++	case r.Method == httpm.POST && r.URL.Path == "/new-account":
++		s.serveNewAccount(w, r)
++	case r.Method == httpm.POST && r.URL.Path == "/key-change":
++		s.serveKeyChange(w, r)
++	default:
++		http.NotFound(w, r)
++	}
++}
++
++type rawJWS struct {
++	Protected string `json:"protected"`
++	Payload   string `json:"payload"`
++	Signature string `json:"signature"`
++}
++
++type jwsProtectedHeader struct {
++	Alg   string          `json:"alg"`
++	KID   string          `json:"kid"`
++	JWK   json.RawMessage `json:"jwk"`
++	Nonce string          `json:"nonce"`
++	URL   string          `json:"url"`
++}
++
++func parseECJWK(raw []byte) (*ecdsa.PublicKey, error) {
++	var jwk struct {
++		Kty string `json:"kty"`
++		Crv string `json:"crv"`
++		X   string `json:"x"`
++		Y   string `json:"y"`
++	}
++	if err := json.Unmarshal(raw, &jwk); err != nil {
++		return nil, err
++	}
++	if jwk.Kty != "EC" {
++		return nil, fmt.Errorf("unexpected kty %q", jwk.Kty)
++	}
++	var curve elliptic.Curve
++	switch jwk.Crv {
++	case "P-256":
++		curve = elliptic.P256()
++	case "P-384":
++		curve = elliptic.P384()
++	default:
++		return nil, fmt.Errorf("unsupported curve %q", jwk.Crv)
++	}
++	xb, err := base64.RawURLEncoding.DecodeString(jwk.X)
++	if err != nil {
++		return nil, err
++	}
++	yb, err := base64.RawURLEncoding.DecodeString(jwk.Y)
++	if err != nil {
++		return nil, err
++	}
++	return &ecdsa.PublicKey{
++		Curve: curve,
++		X:     new(big.Int).SetBytes(xb),
++		Y:     new(big.Int).SetBytes(yb),
++	}, nil
++}
++
++func verifyECJWS(msg rawJWS, pub *ecdsa.PublicKey, alg string) error {
++	var digest []byte
++	var coordLen int
++	switch alg {
++	case "ES256":
++		if pub.Curve != elliptic.P256() {
++			return fmt.Errorf("ES256 with curve %s", pub.Curve.Params().Name)
++		}
++		sum := sha256.Sum256([]byte(msg.Protected + "." + msg.Payload))
++		digest = sum[:]
++		coordLen = 32
++	case "ES384":
++		if pub.Curve != elliptic.P384() {
++			return fmt.Errorf("ES384 with curve %s", pub.Curve.Params().Name)
++		}
++		sum := sha512.Sum384([]byte(msg.Protected + "." + msg.Payload))
++		digest = sum[:]
++		coordLen = 48
++	default:
++		return fmt.Errorf("unsupported alg %q", alg)
++	}
++	sig, err := base64.RawURLEncoding.DecodeString(msg.Signature)
++	if err != nil {
++		return err
++	}
++	if len(sig) != coordLen*2 {
++		return fmt.Errorf("signature length = %d, want %d", len(sig), coordLen*2)
++	}
++	r := new(big.Int).SetBytes(sig[:coordLen])
++	s := new(big.Int).SetBytes(sig[coordLen:])
++	if !ecdsa.Verify(pub, digest, r, s) {
++		return errors.New("ECDSA signature verification failed")
++	}
++	return nil
++}
++
++func (s *testRolloverACMEServer) serveNewAccount(w http.ResponseWriter, r *http.Request) {
++	body, err := io.ReadAll(r.Body)
++	if err != nil {
++		http.Error(w, err.Error(), http.StatusBadRequest)
++		return
++	}
++	var msg ra
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #22932** (2026-12-05): ipn/store/kubestore,feature/acme: refresh shared ACME account key on read (@raggi)
+- **PR #22931** (2026-12-05): feature/acme: rotate existing P-256 ACME account keys to P-384 (@raggi)
+- **PR #22930** (2026-12-05): feature/acme: generate ECDSA P-384 keys for ACME certificates and accounts (@raggi)
 - **PR #22926** (closed): ssh/tailssh: propagate command exit codes through macOS login (@bradfitz)
 - **PR #22917** (2026-12-05): ssh/tailssh: report terminated session exit before the SIGKILL grace ends (@bradfitz)
 - **PR #22914** (2026-12-04): util/clientmetric: deflake TestRemoteConcurrent (@bradfitz)
-- **PR #22913** (2026-12-04): portlist: deflake TestPortlistBackendChurn (@bradfitz)
-- **PR #22912** (2026-12-04): tstest/membudget: measure with one TUN and UDP queue (@bradfitz)
-- **PR #22907** (2026-12-04): go.mod: bump golang.org/x/crypto (@tailscale-code-updater[bot])
 
 ---
 
@@ -1371,54 +1620,64 @@ the session's group stil
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ssh/tailssh: report command exit status through login on macOS
+## X. ipn/store/kubestore,feature/acme: refresh shared ACME account key on read
 
 **RULE**:
-When implementing operations in `.github/workflows/ssh-integrationtest.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `feature/acme/cert.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aeb0f740`: ssh/tailssh: report command exit status through login on macOS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `057cb155`: ipn/store/kubestore,feature/acme: refresh shared ACME account key on read. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ssh-integrationtest.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `feature/acme/cert.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-# Run the ssh integration tests in various Docker containers and on macOS.
+	// Re-check the stored key in case another goroutine or pod rotated it
+	// while we waited for accountMu.
+	adoptRotatedACMEKey(cs, ac)
+	if err == xacme.ErrNoAccount && adoptRotatedACMEKey(cs, ac) {
+		logf("acme: account key rotated concurrently; retrying GetReg with updated key.")
+		a, err = ac.GetReg(ctx, "" /* pre-RFC param */)
+	}
+// adoptRotatedACMEKey checks whether cs already contains a non-P-256 account
+// key (written by a concurrent goroutine or another pod sharing the store).
+// If so, it updates ac.Key, clears ac.KID, and reports true.
+func adoptRotatedACMEKey(cs certStore, ac *xacme.Client) bool {
+	if !shouldRotateACMEKey(ac.Key) {
+		return false
+	}
+	stored, err := readACMEKey(cs)
+	if err != nil || shouldRotateACMEKey(stored) {
+		return false
+	}
+	ac.Key = stored
+	ac.KID = ""
+	return true
+}
 
-  ssh-integrationtest-macos:
-    runs-on: macos-latest
-    steps:
-      - name: Check out code
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-      - name: Build test binaries
-        run: |
-          ./tool/go test -tags integrationtest -c ./ssh/tailssh -o /tmp/tailssh.test
-          ./tool/go build -o /tmp/tailscaled ./cmd/tailscaled
-      - name: Set up test user and Paramiko
-        run: |
-          sudo dseditgroup -o create groupone
-          sudo dseditgroup -o create grouptwo
-          # The Linux containers also give testuser /bin/sh. zsh, the macOS
-          # default, turns ECHO back on for the commands it runs, which
-          # TestIntegrationPTYTerminalModes notices.
-          sudo sysadminctl -addUser testuser -password "$(uuidgen)" -shell /bin/sh
-          sudo dseditgroup -o edit -a testuser -t user groupone
-          sudo dseditgroup -o edit -a testuser -t user grouptwo
-          sudo createhomedir -c -u testuser
-          sudo -H python3 -m pip install paramiko==3.5.1 || sudo -H python3 -m pip install --break-system-packages paramiko==3.5.1
-      - name: 
+		if adoptRotatedACMEKey(cs, ac) {
+			logf("acme: account key rotated concurrently; adopted updated key from store.")
+			return nil
+		}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-# Run the ssh integration tests in various Docker containers.
+	// Re-check the stored key in case another goroutine rotated it while we
+	// waited for accountMu.
+	if shouldRotateACMEKey(ac.Key) {
+		if stored, err := readACMEKey(cs); err == nil && !shouldRotateACMEKey(stored) {
+			ac.Key = stored
+			ac.KID = ""
+		}
+	}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aeb0f740` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `057cb155` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

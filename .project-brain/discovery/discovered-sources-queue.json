@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T12:08:53.417Z",
+  "updated_at": "2026-12-05T12:41:14.837Z",
   "stats": {
-    "total_discovered": 14525,
-    "approved_pending_harvest": 13802,
+    "total_discovered": 14533,
+    "approved_pending_harvest": 13810,
     "harvested_count": 0,
     "rejected_count": 723,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13804,
+      "COMMUNITY_AND_EXPERT": 13811,
       "OFFICIAL_DOCUMENTATION": 415,
-      "STANDARDS_AND_SPECIFICATIONS": 189,
+      "STANDARDS_AND_SPECIFICATIONS": 190,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 93,
       "LEGAL_AND_REGULATORY": 3,
@@ -314519,6 +314519,182 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actix-actix-web-learnings.md",
         "fileName": "actix-actix-web-learnings.md"
+      }
+    },
+    "SRC-84AEE3E2DEB7": {
+      "id": "SRC-84AEE3E2DEB7",
+      "url": "https://github.com/grpc/proposal/blob/master/A52-xds-custom-lb-policies.md",
+      "title": "https://github.com/grpc/proposal/blob/master/A52-xds-custom-lb-policies.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T12:41:11.090Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
+        "fileName": "grpc-grpc-rust-learnings.md"
+      }
+    },
+    "SRC-7E655A3092FF": {
+      "id": "SRC-7E655A3092FF",
+      "url": "https://github.com/grpc/proposal/blob/master/A40-csds-support.md",
+      "title": "https://github.com/grpc/proposal/blob/master/A40-csds-support.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T12:41:11.291Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
+        "fileName": "grpc-grpc-rust-learnings.md"
+      }
+    },
+    "SRC-DF23C9BE47A8": {
+      "id": "SRC-DF23C9BE47A8",
+      "url": "https://github.com/grpc/proposal/blob/master/A42-xds-ring-hash-lb-policy.md",
+      "title": "https://github.com/grpc/proposal/blob/master/A42-xds-ring-hash-lb-policy.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T12:41:11.459Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
+        "fileName": "grpc-grpc-rust-learnings.md"
+      }
+    },
+    "SRC-E929956B89CB": {
+      "id": "SRC-E929956B89CB",
+      "url": "https://github.com/grpc/proposal/blob/master/A48-xds-least-request-lb-policy.md",
+      "title": "https://github.com/grpc/proposal/blob/master/A48-xds-least-request-lb-policy.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T12:41:11.630Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
+        "fileName": "grpc-grpc-rust-learnings.md"
+      }
+    },
+    "SRC-E87CBF9DBD34": {
+      "id": "SRC-E87CBF9DBD34",
+      "url": "https://github.com/grpc/proposal/blob/master/A61-IPv4-IPv6-dualstack-backends.md",
+      "title": "https://github.com/grpc/proposal/blob/master/A61-IPv4-IPv6-dualstack-backends.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T12:41:11.803Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
+        "fileName": "grpc-grpc-rust-learnings.md"
+      }
+    },
+    "SRC-5DD192D293CA": {
+      "id": "SRC-5DD192D293CA",
+      "url": "https://github.com/grpc/proposal/blob/master/A63-xds-string-matcher-ignore-case.md",
+      "title": "https://github.com/grpc/proposal/blob/master/A63-xds-string-matcher-ignore-case.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T12:41:11.967Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
+        "fileName": "grpc-grpc-rust-learnings.md"
+      }
+    },
+    "SRC-B434795B7B92": {
+      "id": "SRC-B434795B7B92",
+      "url": "https://github.com/grpc/proposal/blob/master/A65-xds-mtls-creds-in-bootstrap.md",
+      "title": "https://github.com/grpc/proposal/blob/master/A65-xds-mtls-creds-in-bootstrap.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T12:41:12.132Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
+        "fileName": "grpc-grpc-rust-learnings.md"
+      }
+    },
+    "SRC-B1A46F76F2B2": {
+      "id": "SRC-B1A46F76F2B2",
+      "url": "https://www.rfc-editor.org/rfc/rfc8555",
+      "title": "IETF RFC 8555",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T12:41:14.837Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
+        "fileName": "tailscale-tailscale-learnings.md"
       }
     }
   }
