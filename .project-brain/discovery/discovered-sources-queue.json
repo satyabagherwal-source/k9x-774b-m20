@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T00:26:19.005Z",
+  "updated_at": "2026-12-05T00:36:23.534Z",
   "stats": {
-    "total_discovered": 14367,
-    "approved_pending_harvest": 13656,
+    "total_discovered": 14373,
+    "approved_pending_harvest": 13662,
     "harvested_count": 0,
     "rejected_count": 711,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13653,
+      "COMMUNITY_AND_EXPERT": 13659,
       "OFFICIAL_DOCUMENTATION": 413,
       "STANDARDS_AND_SPECIFICATIONS": 184,
       "ENGINEERING_BLOGS": 8,
@@ -311127,6 +311127,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-pinot-learnings.md",
         "fileName": "apache-pinot-learnings.md"
+      }
+    },
+    "SRC-4E4F9673CDD9": {
+      "id": "SRC-4E4F9673CDD9",
+      "url": "https://github.com/TableProApp/rust-postgres?rev=ac80d06d2881b83a6a89a5a615f9016dce44212d",
+      "title": "https://github.com/TableProApp/rust-postgres?rev=ac80d06d2881b83a6a89a5a615f9016dce44212d",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T00:36:21.302Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
+        "fileName": "tableproapp-tablepro-learnings.md"
+      }
+    },
+    "SRC-662DDFD16969": {
+      "id": "SRC-662DDFD16969",
+      "url": "https://github.com/TableProApp/rust-postgres?rev=f8bdf78d12df410a1c1b485445a9d0683361a173",
+      "title": "https://github.com/TableProApp/rust-postgres?rev=f8bdf78d12df410a1c1b485445a9d0683361a173",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T00:36:21.413Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
+        "fileName": "tableproapp-tablepro-learnings.md"
+      }
+    },
+    "SRC-FD8CDBB02411": {
+      "id": "SRC-FD8CDBB02411",
+      "url": "https://github.com/TableProApp/rust-postgres",
+      "title": "https://github.com/TableProApp/rust-postgres",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T00:36:21.522Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
+        "fileName": "tableproapp-tablepro-learnings.md"
+      }
+    },
+    "SRC-2BBD78F18734": {
+      "id": "SRC-2BBD78F18734",
+      "url": "https://github.com/authzed/spicedb/issues/3525",
+      "title": "https://github.com/authzed/spicedb/issues/3525",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T00:36:23.072Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
+        "fileName": "authzed-spicedb-learnings.md"
+      }
+    },
+    "SRC-A18B2FB75E97": {
+      "id": "SRC-A18B2FB75E97",
+      "url": "https://github.com/authzed/spicedb/issues/3520",
+      "title": "https://github.com/authzed/spicedb/issues/3520",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T00:36:23.182Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
+        "fileName": "authzed-spicedb-learnings.md"
+      }
+    },
+    "SRC-6970B6374660": {
+      "id": "SRC-6970B6374660",
+      "url": "https://github.com/authzed/spicedb/pull/3512",
+      "title": "https://github.com/authzed/spicedb/pull/3512",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T00:36:23.534Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
+        "fileName": "authzed-spicedb-learnings.md"
       }
     }
   }

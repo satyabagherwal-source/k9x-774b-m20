@@ -4,22 +4,22 @@
 {
   "source_repository": "TableProApp/TablePro",
   "source_url": "https://github.com/TableProApp/TablePro",
-  "source_version": "962bbbca",
+  "source_version": "91294ab1",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-02T12:41:52.529Z",
+  "timestamp": "2026-12-05T00:36:14.324Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tableproapp-tablepro",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [TableProApp/TablePro](https://github.com/TableProApp/TablePro) (Revision: `962bbbca`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-02T12:41:52.529Z`  
+> **Provenance**: Harvested from [TableProApp/TablePro](https://github.com/TableProApp/TablePro) (Revision: `91294ab1`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-05T00:36:14.324Z`  
 > **Learning ID**: `learn-github-tableproapp-tablepro`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `TableProApp/TablePro` (Commit: `962bbbca`)
+- **Target Repository**: `TableProApp/TablePro` (Commit: `91294ab1`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TableProApp/TablePro](https://github.com/TableProApp/TablePro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T12:41:50.941Z  
+> **Harvest Timestamp**: 2026-12-05T00:36:12.591Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Free, open-source native database client for macOS, Linux, iPhone and iPad.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6576 stars
+- **Stars / Engagement**: 6594 stars
 
 ---
 
@@ -1827,896 +1827,1249 @@ public enum MongoVocabulary {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2a51d3bc` (2026-12-02)
-**Commit Message**: fix(core-sync): a locked device that asks to be approved again reads its session's steps (#4823)
+### Incident Patch 1: `91294ab1` (2026-12-04)
+**Commit Message**: fix(query): run a restored parameter tab on the first Run, keep its panel reachable (#4878)
 
-**File**: `apple/changelog.d/4823.fixed.md` (added, +1/-0)
+**File**: `apple/TablePro/Core/Execution/TabRun.swift` (modified, +1/-1)
 ```diff
-@@ -0,0 +1 @@
-+Ask Another Device… no longer waits until the request expires on a Mac a key change left out.
+@@ -23,7 +23,7 @@ struct TabRun {
+         in coordinator: MainContentCoordinator
+     ) -> TabRun? {
+         guard let tab = coordinator.tabManager.tabs.first(where: { $0.id == tabId }) else { return nil }
+-        if let missing = parameters.first(where: { !$0.isNull && $0.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) {
++        if let missing = parameters.first(where: { $0.isAwaitingValue }) {
+             coordinator.tabManager.mutate(tabId: tabId) {
+                 $0.execution.errorMessage = String(format: String(localized: "Missing value for parameter: %@"), ":\(missing.name)")
+             }
 ```
 
-**File**: `core/crates/sync/src/api/key_flows.rs` (modified, +6/-0)
+**File**: `apple/TablePro/Models/Query/QueryParameter.swift` (modified, +5/-0)
 ```diff
-@@ -274,6 +274,12 @@ pub trait ApprovalFlows: Send + Sync {
-         let _ = request;
-         unimplemented("keys.resume_approval")
+@@ -28,6 +28,11 @@ struct QueryParameter: Identifiable, Codable, Equatable, Hashable, Sendable {
+         self.type = type
+         self.isNull = isNull
      }
 +
-+    // N's own session runs, from its request until its approval merges or the session ends. Its steps and the approval
-+    // arrive only in the personal scope, which a locked device reads for nothing else.
-+    async fn asks_for_approval(&self) -> Result<bool, SyncError> {
-+        Ok(false)
++    // The run needs a value the panel has not filled: not explicitly NULL and blank.
++    var isAwaitingValue: Bool {
++        !isNull && value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
 +    }
  }
  
- // K7-2: Rotation, Removing a device, Recovery.
+ extension QueryParameterType {
 ```
 
-**File**: `core/crates/sync/src/keys/approval/mod.rs` (modified, +6/-0)
+**File**: `apple/TablePro/Resources/Localizable.xcstrings` (modified, +4/-0)
 ```diff
-@@ -213,6 +213,12 @@ impl ApprovalFlows for KeyService {
+@@ -191243,6 +191243,9 @@
+           }
          }
-         self.drive(&mut record).await
-     }
+       }
++    },
++    "Show or hide the query's parameters" : {
 +
-+    async fn asks_for_approval(&self) -> Result<bool, SyncError> {
-+        let _serial = self.serialized().await;
-+        let mut txn = self.begin().await?;
-+        self.own_session_runs(txn.as_mut()).await
-+    }
- }
- 
- // A key change set whose push failed this way may have applied, or goes through once tried again, so it is queued for
+     },
+     "Show partitions" : {
+       "localizations" : {
+@@ -232624,6 +232627,7 @@
+       }
+     },
+     "This will fetch approximately %@ more rows. Large result sets use significant memory. Continue?" : {
++      "extractionState" : "stale",
+       "localizations" : {
+         "fr" : {
+           "stringUnit" : {
 ```
 
-**File**: `core/crates/sync/src/keys/approval/steps.rs` (modified, +10/-0)
+**File**: `apple/TablePro/Views/Editor/QueryEditorBar.swift` (modified, +22/-0)
 ```diff
-@@ -160,6 +160,16 @@ impl KeyService {
-         }))
+@@ -32,7 +32,12 @@ struct QueryEditorBar: View {
+     /// menu, which is the control that produces the history it is telling the reader about.
+     let showsHistoryTip: Bool
+ 
++    /// The query has bind parameters, so the panel that fills them can be shown or hidden.
++    let hasParameters: Bool
++    let parametersVisible: Bool
++
+     let onAIAction: (AIQueryAction) -> Void
++    let onToggleParameters: () -> Void
+     let onRun: () -> Void
+     let onRunAllStatements: () -> Void
+     let onRunWithoutLimit: () -> Void
+@@ -63,6 +68,10 @@ struct QueryEditorBar: View {
+ 
+             Spacer(minLength: 8)
+ 
++            if hasParameters {
++                parametersToggle
++            }
++
+             editingCommands
+ 
+             if commands.aiActions.isVisible {
+@@ -96,6 +105,19 @@ struct QueryEditorBar: View {
+         .fixedSize()
      }
  
-+    // A confirmed N waits for the approval past `expires_at`, since the server may have taken it before then.
-+    pub(super) async fn own_session_runs(&self, txn: &mut dyn StateTxn) -> Result<bool, SyncError> {
-+        let now = self.now_us();
-+        Ok(self.session_records(txn).await?.iter().any(|record| {
-+            record.role == Role::NewDevice
-+                && record.live()
-+                && (record.state == tablepro_keys::sas::SessionState::Confirmed || now < record.expires_at_us)
-+        }))
++    // The panel stays open once shown, so Run runs; this is the way back to it after it is closed.
++    private var parametersToggle: some View {
++        Toggle(isOn: Binding(get: { parametersVisible }, set: { _ in onToggleParameters() })) {
++            Label(String(localized: "Parameters"), systemImage: "curlybraces")
++        }
++        .toggleStyle(.button)
++        .labelStyle(.iconOnly)
++        .controlSize(.small)
++        .fixedSize()
++        .help(String(localized: "Show or hide the query's parameters"))
++        .accessibilityIdentifier("query-parameters-toggle")
 +    }
 +
-     pub(super) async fn revoke_owed(&self, txn: &mut dyn StateTxn) -> Result<bool, SyncError> {
-         Ok(self
-             .session_records(txn)
+     private var aiControl: some View {
+         ControlGroup {
+             Button(String(localized: "Review"), systemImage: "sparkles") { onAIAction(.review) }
 ```
 
-**File**: `core/crates/sync/src/service/mod.rs` (modified, +16/-3)
+**File**: `apple/TablePro/Views/Main/Child/MainEditorContentView.swift` (modified, +3/-0)
 ```diff
-@@ -184,6 +184,8 @@ struct PassCtx {
-     adopt: Vec<(ScopeName, EpochId, Vec<LineageEpoch>)>,
-     // Nothing personal syncs while the device is locked, and no secret goes up under a stopped or ended key.
-     locked: bool,
-+    // A locked device that asks to be approved again pulls the personal scope for its session's steps.
-+    asking: bool,
-     approved: bool,
-     // This device's own key state says it holds its keys, whatever the server says: only then is an envelope checked
-     // or sealed.
-@@ -976,6 +978,7 @@ impl ServiceSync {
-             pushed_back: None,
-             adopt: Vec::new(),
-             locked: false,
-+            asking: false,
-             approved,
-             keys_ready: false,
-             named,
-@@ -1093,6 +1096,14 @@ impl ServiceSync {
-         self.hooks.refresh(lock, stopped, ended);
-         ctx.locked = self.hooks.locked().is_some();
-         ctx.keys_ready = !ctx.locked && matches!(state, Ok(KeyState::Approved { .. }));
-+        ctx.asking = ctx.locked
-+            && match self.keys.asks_for_approval().await {
-+                Ok(asking) => asking,
-+                Err(error) => {
-+                    tracing::debug!(code = error.code(), "a locked device's session could not be read");
-+                    false
-+                }
-+            };
-         Ok(())
-     }
+@@ -1148,7 +1148,10 @@ extension MainEditorContentView {
+                     isExecuting: isExecuting,
+                     vimMode: vimMode,
+                     showsHistoryTip: showsHistoryTip,
++                    hasParameters: !parameters.wrappedValue.isEmpty,
++                    parametersVisible: isParameterPanelVisible.wrappedValue,
+                     onAIAction: { action in coordinator.runAIQueryAction(action, target: .selectionOrStatementAtCursor) },
++                    onToggleParameters: { isParameterPanelVisible.wrappedValue.toggle() },
+                     onRun: { coordinator.runQuery(onTab: tab.id, viewport: .firstRow) },
+                     onRunAllStatements: { coordinator.runAllStatements(onTab: tab.id) },
+                     onRunWithoutLimit: { coordinator.runQuery(onTab: tab.id, viewport: .firstRow, bypassRowLimit: true) },
+```
+
+**File**: `apple/TablePro/Views/Main/MainContentCoordinator.swift` (modified, +3/-1)
+```diff
+@@ -1079,7 +1079,9 @@ final class MainContentCoordinator: ObservableObject {
+                 let reconciled = detectAndReconcileParameters(sql: combinedSQL, existing: tab.content.queryParameters)
+                 tabManager.mutate(tabId: tabId) { $0.content.queryParameters = reconciled }
  
-@@ -1147,16 +1158,18 @@ impl ServiceSync {
-         Ok(())
-     }
- 
--    // Personal and history calls need this device's key, and nothing personal syncs on a locked device. The history
--    // scope takes no call before approval (0051, Whole-request refusals).
-+    // Personal and history calls need this device's key, and nothing personal syncs on a locked device. One that asks to
-+    // be approved again still pulls the personal scope, since its session's steps and the approval arrive there and
-+    // nowhere else (0056, Rotation, A device left out). It opens no record there: each waits, or is read again once it
-+    // can. The history scope takes no call before approval (0051, Whole-request refusals).
-     fn reachable(&self, ctx: &PassCtx) -> Vec<ScopeInfo> {
-         let locked = ctx.locked;
-         ctx.body
-             .scopes
-             .iter()
-             .filter(|info| match info.scope {
-                 ScopeName::Team(_) => !self.team_library_off(),
--                ScopeName::Personal => ctx.keyed && !locked,
-+                ScopeName::Personal => ctx.keyed && (!locked || ctx.asking),
-                 ScopeName::History => {
-                     ctx.mode == ServiceMode::Personal && ctx.keyed && !locked && info.approved == Some(true)
+-                guard tab.content.isParameterPanelVisible else {
++                // Open the panel only when a value is still missing. A restored tab whose panel was closed
++                // but whose parameters already carry values runs on the first press, not the second.
++                guard tab.content.isParameterPanelVisible || !reconciled.contains(where: { $0.isAwaitingValue }) else {
+                     tabManager.mutate(tabId: tabId) { $0.content.isParameterPanelVisible = true }
+                     return false
                  }
 ```
 
-**File**: `core/crates/sync/src/service/pull/mod.rs` (modified, +13/-3)
+**File**: `apple/TableProTests/Views/Editor/PaneBarThemeTests.swift` (modified, +3/-0)
 ```diff
-@@ -53,6 +53,10 @@ struct Pull {
-     seen: HashSet<(String, String)>,
-     // A locked or unapproved device holds no key to check an envelope with: it keeps each one until it can.
-     can_open: bool,
-+    // Such a device reads only the personal scope's key objects, whatever the server serves it: it takes no record, no
-+    // refill and no held record again, counts no kind as read and settles no base, store or epoch, so the first pull
-+    // once it can open reads the records again (0056, A locked device; 0051, Before approval).
-+    keys_only: bool,
-     // The bytes of key objects and envelopes a snapshot keeps until it is caught up.
-     buffered: usize,
-     // The kinds this build reads in the scope, which the row keeps once a snapshot read them all.
-@@ -394,10 +398,11 @@ impl ServiceSync {
-             && waited.get(&scope) != Some(&key_mark(&self.state, scope, can_open, rebuilding).await?);
-         // A build that reads a kind the last pull did not fetches again what it held for it (0054, Rules).
-         // A kind this device turned off is not read, so turning it on reads it again the same way.
-+        let keys_only = scope == ScopeName::Personal && !can_open;
-         let mut reading: Vec<KindName> = adapters
-             .iter()
-             .map(|adapter| adapter.kind())
--            .filter(|kind| categories.syncs(*kind))
-+            .filter(|kind| categories.syncs(*kind) && !keys_only)
-             .map(KindName::of)
-             .collect();
-         reading.sort();
-@@ -416,6 +421,7 @@ impl ServiceSync {
-             held_envelopes: Vec::new(),
-             seen: HashSet::new(),
-             can_open,
-+            keys_only,
-             buffered: 0,
-             reading,
-             new_waits: false,
-@@ -445,7 +451,7 @@ impl ServiceSync {
-         if stored.as_ref() != Some(&row) {
-             self.commit_page(PageWrites::default(), Some(&row)).await?;
-         }
--        if !pull.snapshot {
-+        if !pull.snapshot && !pull.keys_only {
-             self.retry_held(ctx, &mut pull, &adapters).await?;
-         }
-         let caught_up = self.pull_pages(ctx, &mut pull, &adapters, &mut row).await?;
-@@ -712,6 +718,9 @@ impl ServiceSync {
-         // Sealed personal records in order since the last run of key objects, each judged at its place.
-         let mut sealed: Vec<(PulledRecord, Place)> = Vec::new();
-         for mut record in records {
-+            if pull.keys_only && family(pull.scope, &record.kind).is_none() {
-+                continue;
-+            }
-             pull.seen
-                 .insert((record.kind.as_str().to_owned(), record.record_id.clone()));
-             // A personal record is read only sealed, and only by a pull that can open it (0114). A kind turned off is read
-@@ -1494,7 +1503,7 @@ impl ServiceSync {
-         self.take_sealed(pull, adapters, sealed, &mut writes, &mut opened)
-             .await?;
-         // Before approval a personal pull serves key objects only: it settles no base, store or epoch.
--        let whole = pull.scope != ScopeName::Personal || info.approved == Some(true);
-+        let whole = (pull.scope != ScopeName::Personal || info.approved == Some(true)) && !pull.keys_only;
-         if whole {
-             self.refill_from_floors(pull, adapters, &mut writes).await?;
-         }
-@@ -1600,6 +1609,7 @@ impl ServiceSync {
-             held_envelopes: Vec::new(),
-             seen: HashSet::new(),
-             can_open: self.history_opens_now().await,
-+            keys_only: false,
-             buffered: 0,
-             reading: Vec::new(),
-             new_waits: false,
+@@ -65,7 +65,10 @@ struct PaneBarThemeTests {
+             isExecuting: false,
+             vimMode: nil,
+             showsHistoryTip: false,
++            hasParameters: false,
++            parametersVisible: false,
+             onAIAction: { _ in },
++            onToggleParameters: {},
+             onRun: {},
+             onRunAllStatements: {},
+             onRunWithoutLimit: {},
 ```
 
-**File**: `core/crates/sync/tests/core_engine/approval.rs` (modified, +57/-1)
+**File**: `apple/TableProTests/Views/Editor/QueryEditorPaneLayoutTests.swift` (modified, +3/-0)
 ```diff
-@@ -3,7 +3,7 @@
- // device).
- 
- use tablepro_keys::encoding::TeamId;
--use tablepro_sync::api::key_flows::{ApprovalFlows, KeyState, SessionPhase, TeamFlows};
-+use tablepro_sync::api::key_flows::{ApprovalFlows, KeyState, LockCause, SessionPhase, TeamFlows};
- use tablepro_sync::api::scopes::Role;
- use tablepro_sync_testing::FakeServer;
- 
-@@ -80,3 +80,59 @@ async fn an_approval_confirmed_before_it_arrived_is_taken_by_the_pass_after_a_re
-         n.key_state().await
-     );
- }
-+
-+// Replace Recovery Key leaves N out, so N locks and asks again from A. The server no longer approves the key device N
-+// holds, so its passes read the personal scope's key objects only: A's `nonce` step, then its approval (0056, Rotation,
-+// A device left out; 0051, Before approval).
-+#[tokio::test]
-+async fn a_device_a_rotation_left_out_asks_again_and_is_approved() {
-+    let server = FakeServer::new();
-+    let account = new_account();
-+    let a = Device::new(&server, account, "dev_a").await;
-+    let recovery = a.genesis().await;
-+    let n = Device::new(&server, account, "dev_n").await;
-+    n.pass().await;
-+    let first = n.keys.request_approval().await.unwrap();
-+    a.pass().await;
-+    a.keys.choose_request(first).await.unwrap();
-+    n.pass().await;
-+    n.keys.approval_session(first).await.unwrap();
-+    a.pass().await;
-+    a.keys.approval_session(first).await.unwrap();
-+    a.keys.confirm_session(first).await.unwrap();
-+    n.pass().await;
-+    n.keys.confirm_session(first).await.unwrap();
-+    n.approve().await;
-+    n.pass().await;
-+    a.replace(recovery).await;
-+    a.pass().await;
-+    server.unapprove(&n.row);
-+    n.pass().await;
-+    let locked = n.key_state().await;
-+
-+    let request = n.keys.request_approval().await.unwrap();
-+    a.pass().await;
-+    a.keys.choose_request(request).await.unwrap();
-+    n.pass().await;
-+    let n_words = n.keys.approval_session(request).await.unwrap().phase;
-+    a.pass().await;
-+    let a_words = a.keys.approval_session(request).await.unwrap().phase;
-+    a.keys.confirm_session(request).await.unwrap();
-+    n.pass().await;
-+    let approved = n.keys.confirm_session(request).await.unwrap().phase;
-+
-+    assert_eq!(
-+        locked,
-+        KeyState::Locked {
-+            cause: LockCause::LeftOutOfRotation
-+        }
-+    );
-+    assert!(matches!(n_words, SessionPhase::Compare { .. }), "{n_words:?}");
-+    assert_eq!(n_words, a_words);
-+    assert_eq!(approved, SessionPhase::Approved);
-+    assert!(
-+        matches!(n.key_state().await, KeyState::Approved { av, .. } if av.get() == 2),
-+        "{:?}",
-+        n.key_state().await
-+    );
-+}
-```
-
-**File**: `core/crates/sync/tests/engine/harness.rs` (modified, +21/-2)
-```diff
-@@ -18,8 +18,8 @@ use tablepro_sync::api::error::{AdapterError, StateError, SyncError};
- use tablepro_sync::api::ids::{ChangeTag, DeviceRowId, IdempotencyKey, KindName, RecordKey, ScopeName};
- use tablepro_sync::api::key_flows::{
-     AccountDevice, AccountFlows, ApprovalFlows, ApprovalRequest, ArrivalOrder, DeviceFlows, KeyApplied, KeyArrival,
--    KeyChangeSet, KeyState, OpenedEnvelope, OpenedRecords, PushBackVerdict, RecordBody, RecordIds, RecordToOpen,
--    RecordToSeal, ResetFlows, RestoreFlows, Roster, SealedOut, StopAction, StopFlows, TeamFlows,
-+    KeyChangeSet, KeyState, LockCause, OpenedEnvelope, OpenedRecords, PushBackVerdict, RecordBody, RecordIds,
-+    RecordToOpen, RecordToSeal, ResetFlows, RestoreFlows, Roster, SealedOut, StopAction, StopFlows, TeamFlows,
- };
- use tablepro_sync::api::scopes::ScopesAnswer;
- use tablepro_sync::api::state::{
-@@ -568,6 +568,9 @@ pub struct KeyLog {
-     newest: Mutex<BTreeMap<String, u32>>,
-     waiting_for_approval: AtomicBool,
-     rebuilding: AtomicBool,
-+    // A lock the flows report, and whether this device's own approval session runs meanwhile.
-+    locked: Mutex<Option<LockCause>>,
-+    asking: AtomicBool,
-     // The device's key, which the builder sets.
-     proof: Mutex<Option<DpopKey>>,
-     // The key devices the account certifies, as another device's approval or removal leaves them.
-@@ -607,6 +610,12 @@ impl KeyLog {
-         self.waiting_for_approval.store(false, Ordering::SeqCst);
-     }
- 
-+    // Locked for `cause`, asking to be approved again when `asking`; `None` clears the lock as an approval does.
-+    pub fn lock_for(&self, cause: Option<LockCause>, asking: bool) {
-+        *lock(&self.locked) = cause;
-+        self.asking.store(asking, Ordering::SeqCst);
-+    }
-+
-     // The personal keys this device holds: PK at each version up to the newest, a rotation's version record included.
-     pub fn personal(&self) -> TestPersonalKeys {
-         let applied = lock(&self.newest)
-@@ -634,6 +643,9 @@ impl KeyLog {
-     }
- 
-     fn can_open_records(&self) -> Result<(), SyncError> {
-+        if let Some(cause) = *lock(&self.locked) {
-+            return Err(SyncError::Locked { cause });
-+        }
-         if self.waiting_for_approval.load(Ordering::SeqCst) || self.rebuilding.load(Ordering::SeqCst) {
-             return Err(SyncError::NotAllowed {
-                 what: "open a personal record before holding the personal key",
-@@ -752,6 +764,9 @@ impl KeyLog {
- #[async_trait]
- impl AccountFlows for KeyLog {
-     async fn key_state(&self) -> Result<KeyState, SyncError> {
-+        if let Some(cause) = *lock(&self.locked) {
-+            return Ok(KeyState::Locked { cause });
-+        }
-         Ok(if self.waiting_for_approval.load(Ordering::SeqCst) {
-             KeyState::NeedsApproval { request: None }
-         } else {
-@@ -849,6 +864,10 @@ impl ApprovalFlows for KeyLog {
-     async fn approval_requests(&self) -> Result<Vec<ApprovalRequest>, SyncError> {
-         Ok(lock(&self.requests).clone())
-     }
-+
-+    async fn asks_for_approval(&self) -> Result<bool, SyncError> {
-+        Ok(self.asking.load(Ordering::SeqCst))
-+    }
- }
- 
- #[async_trait]
+@@ -39,7 +39,10 @@ enum QueryEditorPaneFixture {
+                         isExecuting: false,
+                         vimMode: vimMode,
+                         showsHistoryTip: false,
++                        hasParameters: false,
++                        parametersVisible: false,
+                         onAIAction: { _ in },
++                        onToggleParameters: {},
+                         onRun: {},
+                         onRunAllStatements: {},
+                         onRunWithoutLimit: {},
 ```
 
 ---
 
-### Incident Patch 2: `5a0691f3` (2026-12-01)
-**Commit Message**: feat(core-sync): only a team's changes wait for approval, and rows older builds left settle (#4812)
+### Incident Patch 2: `ed98511f` (2026-12-04)
+**Commit Message**: revert(core-postgres): drop the typed editor FETCH from #4870 (#4876)
 
-**File**: `apple/changelog.d/4812.changed.md` (added, +1/-0)
+**File**: `Cargo.lock` (modified, +11/-11)
 ```diff
-@@ -0,0 +1 @@
-+Changes from your other devices on iCloud and TablePro Sync apply without asking; Team Library changes still ask.
+@@ -2348,7 +2348,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
+ dependencies = [
+  "libc",
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -2886,7 +2886,7 @@ dependencies = [
+  "gobject-sys",
+  "libc",
+  "system-deps 9.0.0",
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -5494,7 +5494,7 @@ dependencies = [
+ [[package]]
+ name = "postgres-protocol"
+ version = "0.6.12"
+-source = "git+https://github.com/TableProApp/rust-postgres?rev=ac80d06d2881b83a6a89a5a615f9016dce44212d#ac80d06d2881b83a6a89a5a615f9016dce44212d"
++source = "git+https://github.com/TableProApp/rust-postgres?rev=f8bdf78d12df410a1c1b485445a9d0683361a173#f8bdf78d12df410a1c1b485445a9d0683361a173"
+ dependencies = [
+  "base64 0.22.1",
+  "byteorder",
+@@ -5511,7 +5511,7 @@ dependencies = [
+ [[package]]
+ name = "postgres-types"
+ version = "0.2.14"
+-source = "git+https://github.com/TableProApp/rust-postgres?rev=ac80d06d2881b83a6a89a5a615f9016dce44212d#ac80d06d2881b83a6a89a5a615f9016dce44212d"
++source = "git+https://github.com/TableProApp/rust-postgres?rev=f8bdf78d12df410a1c1b485445a9d0683361a173#f8bdf78d12df410a1c1b485445a9d0683361a173"
+ dependencies = [
+  "bytes",
+  "chrono",
+@@ -5820,7 +5820,7 @@ dependencies = [
+  "once_cell",
+  "socket2",
+  "tracing",
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -6417,7 +6417,7 @@ dependencies = [
+  "errno",
+  "libc",
+  "linux-raw-sys",
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -6475,7 +6475,7 @@ dependencies = [
+  "security-framework",
+  "security-framework-sys",
+  "webpki-root-certs",
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -8497,10 +8497,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
+ dependencies = [
+  "fastrand",
+- "getrandom 0.3.4",
++ "getrandom 0.4.3",
+  "once_cell",
+  "rustix",
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -8767,7 +8767,7 @@ dependencies = [
+ [[package]]
+ name = "tokio-postgres"
+ version = "0.7.18"
+-source = "git+https://github.com/TableProApp/rust-postgres?rev=ac80d06d2881b83a6a89a5a615f9016dce44212d#ac80d06d2881b83a6a89a5a615f9016dce44212d"
++source = "git+https://github.com/TableProApp/rust-postgres?rev=f8bdf78d12df410a1c1b485445a9d0683361a173#f8bdf78d12df410a1c1b485445a9d0683361a173"
+ dependencies = [
+  "async-trait",
+  "byteorder",
+@@ -9705,7 +9705,7 @@ version = "0.1.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
+ dependencies = [
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
 ```
 
-**File**: `core/crates/ffi/src/sync/secrets_tests.rs` (modified, +9/-24)
+**File**: `Cargo.toml` (modified, +8/-9)
 ```diff
-@@ -370,17 +370,6 @@ impl Mac {
-         self.pass().await;
+@@ -230,16 +230,15 @@ testcontainers = { version = "0.27", default-features = false, features = ["aws-
+ testcontainers-modules = { version = "0.15", default-features = false, features = ["aws-lc-rs"] }
+ oo7 = { version = "0.6", default-features = false, features = ["tokio", "native_crypto", "unstable"] }
+ 
+-# TablePro's fork of rust-postgres, pinned by revision: the tokio-postgres-v0.7.18 tag, the copy_in
+-# fix in rust-postgres/rust-postgres#1402 (without which a COPY the server refuses before copy-in
+-# mode leaves the connection out of step), and query_typed_raw_with_formats, which picks text or
+-# binary per result column so the editor reads numbers typed without rewriting the user's SQL. All
+-# three crates come from the fork, so the driver's postgres-types and postgres-protocol stay the ones
+-# tokio-postgres uses. Remove this once a tokio-postgres release has the fixes.
++# TablePro's fork of rust-postgres, pinned by revision: the tokio-postgres-v0.7.18 tag plus the
++# copy_in fix in rust-postgres/rust-postgres#1402, without which a COPY the server refuses before
++# copy-in mode leaves the connection out of step. All three crates come from the fork, so the
++# driver's postgres-types and postgres-protocol stay the ones tokio-postgres uses. Remove this
++# once a tokio-postgres release has the fix.
+ [patch.crates-io]
+-tokio-postgres = { git = "https://github.com/TableProApp/rust-postgres", rev = "ac80d06d2881b83a6a89a5a615f9016dce44212d" }
+-postgres-types = { git = "https://github.com/TableProApp/rust-postgres", rev = "ac80d06d2881b83a6a89a5a615f9016dce44212d" }
+-postgres-protocol = { git = "https://github.com/TableProApp/rust-postgres", rev = "ac80d06d2881b83a6a89a5a615f9016dce44212d" }
++tokio-postgres = { git = "https://github.com/TableProApp/rust-postgres", rev = "f8bdf78d12df410a1c1b485445a9d0683361a173" }
++postgres-types = { git = "https://github.com/TableProApp/rust-postgres", rev = "f8bdf78d12df410a1c1b485445a9d0683361a173" }
++postgres-protocol = { git = "https://github.com/TableProApp/rust-postgres", rev = "f8bdf78d12df410a1c1b485445a9d0683361a173" }
+ # TablePro's fork of sqlx, pinned by revision: the v0.9.1 tag plus a sqlx-mysql fix that reads a
+ # result set wider than 4096 columns, which 0.9.1 refuses though MySQL returns one. sqlx-core
+ # comes from the fork too, unchanged, since sqlx-mysql takes it from its own repository and every
+```
+
+**File**: `core/crates/drivers/postgres/src/codec/decode.rs` (modified, +1/-63)
+```diff
+@@ -2,7 +2,7 @@ use std::fmt::Write as _;
+ 
+ use chrono::{DateTime, NaiveDate, NaiveDateTime, Utc};
+ use postgres_protocol::types as wire;
+-use postgres_types::{Date, Format, FromSql, Kind, Timestamp, Type};
++use postgres_types::{Date, FromSql, Kind, Timestamp, Type};
+ use tablepro_core::Value;
+ use tablepro_core::export::value_to_text;
+ use tablepro_core::value::{
+@@ -92,29 +92,6 @@ pub(crate) fn decodes_natively(ty: &Type) -> bool {
+     }
+ }
+ 
+-/// The wire format a result column of this type comes back in when the
+-/// caller picks per column: binary where the driver decodes it exactly
+-/// so a number reads as a number, text otherwise. It matches `read_form`,
+-/// so the editor reads values the way the generated-query path does
+-/// without having to rewrite the user's SQL to cast every column.
+-pub(crate) fn result_format(ty: &Type) -> Format {
+-    if decodes_natively(ty) {
+-        Format::Binary
+-    } else {
+-        Format::Text
+-    }
+-}
+-
+-/// A non-NULL value a result returned in text, kept as the server
+-/// rendered it. Invalid UTF-8 reads back as undecodable, never as a NULL
+-/// that would hide it.
+-pub(crate) fn decode_text(ty: &Type, raw: &[u8]) -> Value {
+-    match std::str::from_utf8(raw) {
+-        Ok(text) => Value::Text(text.to_owned()),
+-        Err(_) => undecodable(ty, UndecodableReason::InvalidEncoding),
+-    }
+-}
+-
+ fn decode(ty: &Type, raw: &[u8]) -> Result<Value, Failure> {
+     match ty.kind() {
+         Kind::Array(element) => return Ok(decode_array(ty, element, raw)?),
+@@ -532,45 +509,6 @@ mod tests {
+         assert_eq!(read.text, "[1,5)");
      }
  
--    // What waits for the person on this Mac, each record approved whole.
--    async fn approve_all(&self) {
--        for approval in self.service.approvals().await.unwrap() {
--            self.service
--                .decide_record_approval(approval.record, approval.digest, true)
--                .await
--                .unwrap();
+-    #[test]
+-    fn result_format_is_binary_for_types_decoded_exactly_and_text_otherwise() {
+-        for ty in [
+-            Type::INT2,
+-            Type::INT4,
+-            Type::INT8,
+-            Type::OID,
+-            Type::FLOAT8,
+-            Type::NUMERIC,
+-            Type::TEXT,
+-            Type::UUID,
+-            Type::POINT,
+-            Type::INT4_ARRAY,
+-        ] {
+-            assert!(matches!(result_format(&ty), Format::Binary), "{ty}");
 -        }
--        self.pass().await;
+-        let mood = Type::new(
+-            "mood".to_owned(),
+-            99_999,
+-            Kind::Enum(vec!["sad".to_owned(), "happy".to_owned()]),
+-            "public".to_owned(),
+-        );
+-        for ty in [Type::MONEY, Type::INT4_RANGE, mood] {
+-            assert!(matches!(result_format(&ty), Format::Text), "{ty}");
+-        }
 -    }
 -
-     // As a connect that kept the password it logged in with, which writes no record.
-     async fn save_password(&self, connection: &str, password: &str) {
-         let id = Uuid::parse_str(connection).unwrap();
-@@ -465,25 +454,21 @@ async fn a_password_saved_on_one_mac_opens_on_the_next_one_and_never_reaches_the
-     let sealed = stored_envelope(&server, account, &connection).expect("the envelope went up");
-     let second = Mac::open(&tasks, &server, account, "dev_01k8d6wpggfd68tbhz818p4ww5").await;
-     second.approved_by(&first, &server).await;
--    let before_approval = second.vault_password(&connection).await;
-+    let opened = second.vault_password(&connection).await;
-     let held = second.service.held_records().await.unwrap();
--    second.approve_all().await;
--    let after_approval = second.vault_password(&connection).await;
-     second.pass().await;
-     let unchanged = stored_envelope(&server, account, &connection);
- 
-     assert!(!sealed.to_string().contains("hunter2"), "{sealed}");
-     for member in ["suite", "kv", "nonce", "ct"] {
-         assert!(sealed.get(member).is_some(), "{member}: {sealed}");
-     }
--    // A new connection waits for the person, and its password with it.
--    assert_eq!(before_approval, None);
-+    // A new connection lands with its password, with nothing for the person to approve (0114, Approvals).
-+    assert_eq!(opened.as_deref(), Some("hunter2"));
-     assert!(
--        held.iter()
--            .any(|held| held.record.kind == "secret_envelope" && held.reason == HeldReasonTag::AwaitingApproval),
-+        held.iter().all(|held| held.reason != HeldReasonTag::AwaitingApproval),
-         "{held:?}"
-     );
--    assert_eq!(after_approval.as_deref(), Some("hunter2"));
-     assert_eq!(
-         second.keychain.password(&connection.to_lowercase()).as_deref(),
-         Some("hunter2")
-@@ -505,7 +490,7 @@ async fn a_password_changed_on_either_mac_reaches_the_other_and_a_removed_one_is
-     first.first_upload(&server).await;
-     let second = Mac::open(&tasks, &server, account, "dev_01k8d6wpggfd68tbhz818p4ww5").await;
-     second.approved_by(&first, &server).await;
--    second.approve_all().await;
-+    second.pass().await;
- 
-     second.save_password(&connection, "correct horse").await;
-     second.pass().await;
-@@ -531,7 +516,7 @@ async fn a_new_recovery_key_seals_every_password_again_under_the_new_key_and_bot
-     let recovery = first.first_upload(&server).await;
-     let second = Mac::open(&tasks, &server, account, "dev_01k8d6wpggfd68tbhz818p4ww5").await;
-     second.approved_by(&first, &server).await;
--    second.approve_all().await;
-+    second.pass().await;
-     let before = stored_envelope(&server, account, &connection).unwrap();
- 
-     let draft = first.service.begin_replace_recovery_key(recovery).await.unwrap();
-@@ -900,7 +885,7 @@ async fn a_pulled_profile_deletion_leaves_its_password_for_the_app_to_hand_over(
-     first.first_upload(&server).await;
-     let second = Mac::open(&tasks, &server, account, "dev_01k8d6wpggfd68tbhz818p4ww5").await;
-     second.approved_by(&first, &server).await;
--    second.approve_all().await;
-+    second.pass().await;
-     let landed = (second.profile_password(kept), second.profile_password(deleted));
- 
-     first.set_profile_password(kept, None);
-@@ -1097,7 +1082,7 @@ async fn a_pulled_ssh_profile_deletion_hands_its_tunnel_and_secrets_to_a_linked_
-     mac.first_upload(&server).await;
-     let pc = Mac::open_as(&tasks, &server, account, "dev_01k8d6wpggfd68tbhz818p4ww5", Keeper::Core).await;
-     pc.approved_by(&mac, &server).await;
--    pc.approve_all().await;
-+    pc.pass().await;
-     let landed = (
-         pc.profile_secret(profile, "ssh_password"),
-         pc.connection(&connection).await.details.ssh_profile_id,
-@@ -1157,7 +1142,7 @@ async fn a_pulled_credential_profile_deletion_hands_its_user_and_password_to_a_l
-     mac.first_upload(&server).await;
-     let pc = Mac::open_as(&tasks, &server, account, "dev_01k8d6wpggfd68tbhz818p4ww5", Keeper::Core).await;
-     pc.approved_by(&mac, &server).await;
--    pc.approve_all().await;
-+    pc.pass().await;
-     let landed = (
-         pc.profile_secret(deleted, "password"),
-         pc.vault_password(&prompted).await,
-```
-
-**File**: `core/crates/sync-host/src/engines_tests.rs` (modified, +4/-1)
-```diff
-@@ -250,5 +250,8 @@ async fn a_start_that_failed_for_a_reason_that_stays_is_not_tried_again() {
- 
-     assert_eq!(first, Some("sync.signed_out"));
-     assert_eq!(again, Some("sync.signed_out"));
--    assert!(!slot.waits_for_a_call(), "a wake starts nothing for a failure that stays");
-+    assert!(
-+        !slot.waits_for_a_call(),
-+        "a wake starts nothing for a failure that stays"
-+    );
- }
-```
-
-**File**: `core/crates/sync-host/src/service.rs` (modified, +2/-2)
-```diff
-@@ -132,8 +132,8 @@ impl From<SyncStatus> for HostStatus {
-     }
- }
- 
--// What the team scopes hold is the person's to see too, and a value waiting there asks for them as a personal one
--// does, whatever the personal provider is.
-+// What the team scopes hold is the person's to see too, and a value waiting there asks for them, whatever the personal
-+// provider is.
- pub(crate) fn with_teams(mut status: HostStatus, teams: Option<&SyncStatus>) -> HostStatus {
-     if let Some(teams) = teams {
-         status.waiting_approvals = status.waiting_approvals.saturating_add(teams.waiting_approvals);
-```
-
-**File**: `core/crates/sync-host/src/service_tests.rs` (modified, +5/-5)
-```diff
-@@ -26,20 +26,20 @@ fn teams(waiting: u32, conflicts: u32, held: u32) -> SyncStatus {
-     }
- }
- 
--// E2E F14: the status said Up to Date while values waited. What waits in a team counts on a device whose personal data
--// is on iCloud or nowhere, and any value waiting shows in place of a resting phase.
-+// E2E F14: the status said Up to Date while values waited. Only a team's values wait (0114, Approvals): they count on a
-+// device whose personal data is on iCloud or nowhere, and show in place of a resting phase.
- #[test]
--fn values_waiting_anywhere_show_as_needing_approval_in_place_of_a_resting_phase() {
-+fn values_waiting_in_a_team_show_as_needing_approval_in_place_of_a_resting_phase() {
-     let off = with_teams(status(SyncProvider::Off, SyncPhase::Off, 0), Some(&teams(1, 2, 3)));
--    let icloud = with_teams(status(SyncProvider::ICloud, SyncPhase::Idle, 1), Some(&teams(2, 0, 0)));
-+    let icloud = with_teams(status(SyncProvider::ICloud, SyncPhase::Idle, 0), Some(&teams(2, 0, 0)));
-     let nothing = with_teams(status(SyncProvider::Off, SyncPhase::Off, 0), Some(&teams(0, 0, 0)));
-     let syncing = with_teams(status(SyncProvider::TableProSync, SyncPhase::Syncing, 4), None);
- 
-     assert_eq!(
-         (off.phase, off.waiting_approvals, off.conflicts, off.held),
-         (SyncPhase::NeedsApproval, 1, 2, 3)
-     );
--    assert_eq!((icloud.phase, icloud.waiting_approvals), (SyncPhase::NeedsApproval, 3));
-+    assert_eq!((icloud.phase, icloud.waiting_approvals), (SyncPhase::NeedsApproval, 2));
-     assert_eq!(nothing.phase, SyncPhase::Off);
-     assert_eq!(syncing.phase, SyncPhase::Syncing);
- }
-```
-
-**File**: `core/crates/sync/src/adapters/approval.rs` (modified, +230/-68)
-```diff
-@@ -1,12 +1,12 @@
--// The approval queue (0044, Fields a pull applies only with approval; 0054, Rules for both providers; 0061, 2). A pulled
--// change to an approval-required member never lands in the store: the store keeps the device's value and the pulled one
--// waits for the person on this device. A rejection keeps the device's value as a local override, which never goes up.
--// The diff leaves both out, so the device never pushes its old value back over the pulled one. A row holds its member
--// back only while the store keeps the value the row held back: the person's own later edit goes up as any edit does,
--// and the write the server takes ends the row (0085). A record new to the device that has a member waiting is held
--// whole until each one is decided, since a connection with no host is no connection. The check is against what the
--// store holds, so a value the device applied before it ran the engine counts as approved and the upgrade asks nothing
--// new.
-+// The approval queue (0044, Fields a pull applies only with approval; 0054, Rules for both providers; 0061, 2), in team
-+// scopes only (0114, Approvals). A pulled change to an approval-required member never lands in the store: the store
-+// keeps the device's value and the pulled one waits for the person on this device. A rejection keeps the device's value
-+// as a local override, which never goes up. The diff leaves both out, so the device never pushes its old value back
-+// over the pulled one. A row holds its member back only while the store keeps the value the row held back: the person's
-+// own later edit goes up as any edit does, and the write the server takes ends the row (0085). A record new to the
-+// device that has a member waiting is held whole until each one is decided, since a connection with no host is no
-+// connection. The check is against what the store holds, so a value the device applied before it ran the engine counts
-+// as approved and the upgrade asks nothing new.
- 
- use std::collections::{BTreeMap, BTreeSet};
- use std::sync::Arc;
-@@ -493,13 +493,34 @@ impl StoreCopy {
-     }
- }
- 
--// The `legacy_mirror` item that holds an iCloud record's copy from before the pull that started its wait, which the
--// downgrade mirror hands the previous stable while the wait lasts.
--pub(crate) fn prior_item(key: &RecordKey) -> String {
--    format!("{PRIOR}{}/{}", key.kind.as_str(), key.record_id)
-+// The `legacy_mirror` items a build before 0114 kept of an iCloud record's copy from before the pull that started its
-+// wait, which no mirror reads now.
-+const PRIOR: &str = "prior/";
-+
-+// Where the personal rows a build before 0114 left are settled (0114, Approvals).
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub enum Earlier {
-+    // iCloud: what waited and each record held whole land, as Approve does, and a refusal goes, so the value it kept
-+    // goes up as the person's edit.
-+    Land,
-+    // TablePro Sync: a server that could write those values wrote them, so nothing lands. The start-over sends the
-+    // device's own.
-+    Drop,
-+}
-+
-+// The personal rows a build before 0114 left.
-+#[derive(Default)]
-+struct Left {
-+    rows: BTreeMap<RecordKey, Vec<ApprovalRow>>,
-+    held: BTreeMap<RecordKey, HeldRow>,
-+    prior: Vec<String>,
- }
- 
--pub(crate) const PRIOR: &str = "prior/";
-+impl Left {
-+    fn is_empty(&self) -> bool {
-+        self.rows.is_empty() && self.held.is_empty() && self.prior.is_empty()
-+    }
-+}
- 
- // The person's side of the queue, over one state file and its stores.
- pub struct Queue<'a> {
-@@ -749,15 +770,6 @@ impl Queue<'_> {
-                 }
-             }
-         }
--        // The wait ends with its last approved member, and the copy from before it with it, so a later wait keeps its
--        // own.
--        if rows_of(txn.as_mut(), key)
--            .await?
--            .iter()
--            .all(|row| row.decision == ApprovalDecision::Approved)
--        {
--            txn.delete(&RowKey::LegacyMirror(prior_item(key))).await?;
--        }
-         self.fence.check()?;
-         txn.commit().await?;
-         Ok(())
-@@ -800,20 +812,15 @@ impl Queue<'_> {
-                 .await?;
-         }
-         let mut txn = self.state.begin().await?;
--        let mut asked = false;
-         for row in rows {
-             let held = pulled_value(get(Some(&fields), &row.field));
-             if row.decision == ApprovalDecision::Approved || held == row.pulled {
-                 txn.delete(&RowKey::Approval(row.key, row.field)).await?;
-             } else {
--                asked = true;
-                 txn.put(Row::Approval(holding(&row, held))).await?;
-             }
-         }
-         txn.delete(&RowKey::Held(key.clone())).await?;
--        if !asked {
--            txn.delete(&RowKey::LegacyMirror(prior_item(key))).await?;
--        }
-         self.fence.check()?;
-         txn.commit().await?;
-         Ok(())
-@@ -830,7 +837,6 @@ impl Queue<'_> {
-         if awaits(txn.as_mut(), key).await? {
-             txn.delet
-```
-
-**File**: `core/crates/sync/src/adapters/fields.rs` (modified, +87/-77)
-```diff
-@@ -1,7 +1,8 @@
- // Each member of a record by the class that rules it (0044, Fields a pull applies only with approval; 0061): a walk
- // over a record's wire schema to the members a class decides, named by a JSON Pointer (RFC 6901). An object the schema
- // describes is walked into, so its own members decide; an entries list is judged by entry, a settings record by
--// option, and anything else as one value. A member the schema does not name waits for approval.
-+// option, and anything else as one value. Only a team's changes wait (0114, Approvals): the personal scope, on TablePro
-+// Sync and on iCloud, takes a pulled change on pull. In a team a member the schema does not name waits.
- 
- use std::collections::BTreeSet;
- 
-@@ -26,12 +27,24 @@ impl Rule {
-     fn of(class: Class, scope: ScopeName) -> Self {
-         match class {
-             Class::Inert => Self::Applies,
--            Class::Approval(approval) => Self::Waits(approval),
-+            Class::Approval(approval) => Self::waits(approval, scope),
-             Class::DeviceOnly | Class::Dropped => Self::Stays,
-             // Which entry a driver keeps on the device is the adapter's to leave out; on the wire each one waits.
-             Class::ByEntry => Rule::of(entry_class(scope.records_scope(), None), scope),
-         }
-     }
-+
-+    fn waits(approval: Approval, scope: ScopeName) -> Self {
-+        match scope {
-+            ScopeName::Team(_) => Self::Waits(approval),
-+            ScopeName::Personal | ScopeName::History => Self::Applies,
-+        }
-+    }
-+
-+    // A member no schema or registry names.
-+    fn unnamed(scope: ScopeName) -> Self {
-+        Self::waits(Approval::Always, scope)
-+    }
- }
- 
- #[derive(Debug, Clone, PartialEq, Eq)]
-@@ -40,8 +53,6 @@ pub struct Member {
-     pub rule: Rule,
- }
- 
--const ALWAYS: Rule = Rule::Waits(Approval::Always);
+-    #[test]
+-    fn a_text_cell_keeps_the_servers_rendering_and_marks_invalid_utf8() {
+-        assert_eq!(
+-            decode_text(&Type::INT4_RANGE, b"[1,5)"),
+-            Value::Text("[1,5)".to_owned())
+-        );
+-        let Value::Undecodable(bad) = decode_text(&Type::MONEY, &[0xff, 0xfe]) else {
+-            panic!("invalid UTF-8 decoded");
+-        };
+-        assert_eq!(bad.reason, UndecodableReason::InvalidEncoding);
+-    }
 -
- // The members of `kind` either copy holds, each once, in a stable order.
- pub fn members(kind: Kind, scope: ScopeName, a: Option<&Value>, b: Option<&Value>) -> Vec<Member> {
-     let mut out = Vec::new();
-@@ -67,7 +78,10 @@ fn walk_object(
-         let pointer = format!("{prefix}/{}", escape(&name));
-         let (left, right) = (a.and_then(|a| a.get(&name)), b.and_then(|b| b.get(&name)));
-         let Some(field) = fields.iter().find(|field| field.key == name) else {
--            out.push(Member { pointer, rule: ALWAYS });
-+            out.push(Member {
-+                pointer,
-+                rule: Rule::unnamed(scope),
-+            });
-             continue;
-         };
-         let rule = Rule::of(field.class, scope);
-@@ -121,7 +135,7 @@ fn walk_entries(scope: ScopeName, a: Option<&Value>, b: Option<&Value>, prefix:
- 
- // A driver's field by the trust the core gives its id (`field_trust`, the Mac's `ConnectionFieldTrust`): a secret or
- // a value the host sets never comes from a pull, a field for the person's own devices is dropped in a team, and any
--// other field waits.
-+// other field waits in a team.
- fn entry_rule(scope: ScopeName, id: &str) -> Rule {
-     let trust = field_trust(id).map(|trust| match trust {
-         FieldTrust::Secret => "secret",
-@@ -150,7 +164,7 @@ fn keyed(value: Option<&Value>) -> bool {
- }
- 
- // A settings record's options by the class its platform's registry gives each one in the record's category; an
--// option or a category nobody has classed waits (0061, 6).
-+// option or a category nobody has classed is judged as a member no schema names (0061, 6).
- #[expect(
-     clippy::too_many_arguments,
-     reason = "both copies of the record and of its options, with where they sit"
-@@ -177,7 +191,7 @@ fn walk_options(
-         Some(Document::List(fields)) if keyed(a) && keyed(b) => walk_list(kind, scope, fields, a, b, prefix, out),
-         _ => out.push(Member {
-             pointer: prefix.to_owned(),
--            rule: ALWAYS,
-+            rule: Rule::unnamed(scope),
-         }),
-     }
- }
-@@ -378,84 +392,90 @@ mod tests {
-             .map(|member| member.rule)
-     }
- 
-+    const ALWAYS: Rule = Rule::Waits(Approval::Always);
-+
      #[test]
--    fn nested_members_take_their_own_class() {
-+    fn nested_members_take_their_own_class_in_a_team() {
-         let record = json!({
-             "name": "Prod",
-             "host": "db",
--            "ssh_config": {"host": "bastion", "totp_digits": 6, "future": 1},
--            "local_only": true,
-+            "sshConfig": {"host": "bastion", "totpDigits": 6, "future": 1},
-+            "localOnly": true,
-+            "future": 1,
-         });
-+        let rule = |pointer| rule_of(Kind::LibraryConnection, ScopeName::Team(team()), &record, pointer);
-+
-+        assert_eq!(rule("/name"), Some(Rule::Applies));
-+        assert_eq!(rule("/host"), Some(ALWAYS));
-+        assert_eq!(rule("/sshConfig/totpDigits"), Some(Rule::Applies));
-+        assert_eq!(rule("/sshConfig/host"), Some(ALWAYS));
-+        assert_eq!(rule("/sshConfig/future"), Some(ALWAYS));
-+        assert_eq!(rule("/localOnly"), Some(Rule::Stays));
-+       
+     fn quoting_follows_the_composite_text_rules() {
+         assert_eq!(quote_element("plain", ",{}"), "plain");
 ```
 
-**File**: `core/crates/sync/src/cloudkit/fetch/mod.rs` (modified, +0/-1)
+**File**: `core/crates/drivers/postgres/src/codec/mod.rs` (modified, +2/-2)
 ```diff
-@@ -33,7 +33,6 @@ mod stores;
+@@ -13,8 +13,8 @@ mod temporal_wire;
+ mod text_array;
+ mod wire_error;
  
- pub(crate) use copy::{key_of_name as listed_key, wire_fields};
- pub use rebase::{RebaseFailure, Rebased, ServerChanged};
--pub(in crate::cloudkit) use settle::{PRIOR, prior_of};
- pub(in crate::cloudkit) use stores::{carried, stored_id};
+-pub(crate) use decode::{decodes_natively, result_format};
++pub(crate) use decode::decodes_natively;
+ pub(crate) use pg_param::typed;
+-pub(crate) use raw_cell::{RawCell, TextCell};
++pub(crate) use raw_cell::RawCell;
+ pub(crate) use text_array::TextArray;
+ pub(crate) use wire_error::WireError;
+```
+
+**File**: `core/crates/drivers/postgres/src/codec/raw_cell.rs` (modified, +1/-22)
+```diff
+@@ -3,7 +3,7 @@ use std::error::Error;
+ use postgres_types::{FromSql, Type};
+ use tablepro_core::Value;
  
- use copy::Incoming;
+-use super::decode::{decode_binary, decode_text};
++use super::decode::decode_binary;
+ 
+ /// One cell of a binary result, whatever its type.
+ ///
+@@ -26,27 +26,6 @@ impl<'a> FromSql<'a> for RawCell {
+     }
+ }
+ 
+-/// One cell a result returned in text, whatever its type: the server's
+-/// own rendering. It accepts every type, so a column read as text, which
+-/// `result_format` picks for a type with no exact binary decoder, is read
+-/// back by its bytes rather than by a Rust type.
+-#[derive(Debug, Clone, PartialEq)]
+-pub(crate) struct TextCell(pub(crate) Value);
+-
+-impl<'a> FromSql<'a> for TextCell {
+-    fn from_sql(ty: &Type, raw: &'a [u8]) -> Result<Self, Box<dyn Error + Sync + Send>> {
+-        Ok(Self(decode_text(ty, raw)))
+-    }
+-
+-    fn from_sql_null(_: &Type) -> Result<Self, Box<dyn Error + Sync + Send>> {
+-        Ok(Self(Value::Null))
+-    }
+-
+-    fn accepts(_: &Type) -> bool {
+-        true
+-    }
+-}
+-
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+```
+
+**File**: `core/crates/drivers/postgres/src/editor/run.rs` (modified, +9/-144)
+```diff
+@@ -7,8 +7,7 @@ use tablepro_core::sql_syntax::{SourceTable, SqlGrammar, turns_read_write};
+ use tablepro_core::{
+     DriverError, ReadOnlyRefusal, ResultBatch, ResultEvent, ResultSink, RowLimit, RunEnd, SinkFlow, Truncation, Value,
+ };
+-use tokio_postgres::types::{Format, Type};
+-use tokio_postgres::{Column, Row, RowStream, SimpleQueryMessage, SimpleQueryStream};
++use tokio_postgres::{SimpleQueryMessage, SimpleQueryStream};
+ use tracing::debug;
+ 
+ use super::cursor_flight::{
+@@ -22,8 +21,7 @@ use super::statement_class::{StatementClass, classify};
+ use super::stop_watch::{Interrupt, StopWatch};
+ use super::transaction_tracker::{KnownState, Next, PROBE_RELEASE, PROBE_SAVEPOINT, probe_answer};
+ use crate::cancel::acknowledges_stop;
+-use crate::catalog::{result_column, text_column};
+-use crate::codec::{RawCell, TextCell, result_format};
++use crate::catalog::text_column;
+ use crate::errors::{map_error, read_only_refusal, sqlstate};
+ 
+ /// What a message is for.
+@@ -216,7 +214,7 @@ impl<'a> Run<'a> {
+             self.abandon_cursor(owner, true).await?;
+             return Ok(Some(DriverError::Cancelled));
+         }
+-        self.fetch_rows(owner, traced).await
++        self.fetch_rows(class, owner, traced).await
+     }
+ 
+     // A failed open fails the DECLARE before it plans anything, so no part of the statement runs outside the
+@@ -284,18 +282,16 @@ impl<'a> Run<'a> {
+         })
+     }
+ 
+-    // The FETCH goes through the extended protocol so each result column comes back binary where the driver decodes
+-    // it exactly and text otherwise: a numeric column reads as a number, not as the text that sorts "10" before "9".
+-    // Its describe round trip is why it cannot share the open's flight. COMMIT closes a cursor declared without HOLD
+-    // and ends a block the FETCH aborted as a rollback, so it needs no answer before it goes; RELEASE leaves a cursor
+-    // open, so the savepoint's cursor is closed first. Both pipeline behind the FETCH's Execute. The connection reads
+-    // ahead into the notice queue, so a notice the COMMIT raises can reach the sink before the last rows.
++    // COMMIT closes a cursor declared without HOLD and ends a block the FETCH aborted as a rollback, so it needs no
++    // answer before it goes. RELEASE leaves a cursor open, so the savepoint's cursor is closed first. The connection
++    // reads ahead into the notice queue, so a notice the COMMIT raises can reach the sink before the last rows.
+     async fn fetch_rows(
+         &mut self,
++        class: StatementClass,
+         owner: CursorOwner,
+         traced: Option<TracedTable>,
+     ) -> Result<Option<DriverError>, Lost> {
+-        let opened = self.open_fetch().await?;
++        let fetching = self.queue(&fetch(self.limit)).await?;
+         let closing = match owner {
+             CursorOwner::Driver { .. } => None,
+             CursorOwner::Savepoint => Some(self.queue(CLOSE).await?),
+@@ -305,11 +301,7 @@ impl<'a> Run<'a> {
+             CursorOwner::Savepoint => self.queue(RELEASE_SAVEPOINT).await?,
+         };
+         self.traced = traced;
+-        let fetched = match opened {
+-            Ok(stream) => self.drain_rows(stream).await,
+-            // The FETCH failed before any row; the cursor's end still runs to undo its transaction or savepoint.
+-            Err(error) => Ok(Some(error)),
+-        };
++        let fetched = self.drain(fetching, Role::User { class, cursor: true }).await;
+         self.traced = None;
+         let fetched = fetched?;
+         self.forward_notices().await;
+@@ -516,117 +508,6 @@ impl<'a> Run<'a> {
+         }
+     }
+ 
+-    // Open the FETCH as a typed query. `result_format` picks text or binary for each column from its description,
+-    // so a cancel that fires during the describe round trip sends its request while this keeps reading, as a drain
+-    // does. The cursor is already declared, so the FETCH carries no parameters.
+-    async fn open_fetch(&mut self) -> Result<Result<RowStream, DriverError>, Lost> {
+-        self.watch.settle().await;
+-        let sql = fetch(self.limit);
+-        let client = &self.core.client;
+-        let mut flight = std::pin::pin!(client.query_typed_raw_with_formats(
+-            &sql,
+-            Vec::<(i32, Type)>::new(),
+-            |column: &Column| result_format(column.type_()),
+-        ));
+-        let opened = loop {
+-            tokio::select! {
+-                biased;
+-                opened = &mut flight => break opened,
+-                interrupt = self.watch.triggered(), if self.watch.fired().is_none() => {
+-                    let running = Some((Arc::clone(&self.core.endpoint), self.core.cancel_token.clone()));
+-                    self.watch.fire(interrupt, running);
+-                }
+-                () = self.watch.gave_up(), if self.watch.fired().is_some() => return Err(Lost),
+-            }
+-        };
+-        Ok(opened.map_err(|error| map_error(&error)))
+-    }
+-
+-    // Read the FETCH's rows, keeping the first error and stopping
+```
+
+**File**: `core/crates/drivers/postgres/tests/integration/editor_session.rs` (modified, +0/-41)
+```diff
+@@ -26,47 +26,6 @@ fn texts(events: &Events) -> Vec<String> {
+     events.rows().iter().flatten().map(text).collect()
+ }
+ 
+-/// A numeric column comes back decoded to its type, so the result store orders it by value ("10"
+-/// after "9") rather than as the text the simple protocol used to return, which sorted "10" first.
+-/// The store's own sort is pinned in `tablepro_ffi::results::store::tests`.
+-#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+-#[ignore = "requires docker"]
+-async fn a_numeric_column_reads_back_typed_not_as_text() {
+-    let fixture = start().await;
+-    let connection = connect(&fixture, false).await;
+-    let session = session(connection.as_ref()).await;
+-
+-    let events = run_ok(
+-        session.as_ref(),
+-        "SELECT n, n::numeric / 2 AS half FROM (VALUES (2), (10), (9)) AS t(n)",
+-    )
+-    .await;
+-
+-    let rows = events.rows();
+-    assert_eq!(
+-        rows.iter().map(|row| row[0].clone()).collect::<Vec<_>>(),
+-        [Value::Int(2), Value::Int(10), Value::Int(9)]
+-    );
+-    assert!(
+-        rows.iter().all(|row| matches!(row[1], Value::Decimal(_))),
+-        "a numeric expression reads back as a decimal: {rows:?}"
+-    );
+-}
+-
+-/// A type with no exact binary decoder still comes back as the server's own text, as before: the
+-/// per-column format asks for it in text, not binary.
+-#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+-#[ignore = "requires docker"]
+-async fn a_type_without_a_binary_decoder_reads_back_as_server_text() {
+-    let fixture = start().await;
+-    let connection = connect(&fixture, false).await;
+-    let session = session(connection.as_ref()).await;
+-
+-    let events = run_ok(session.as_ref(), "SELECT '[1,5)'::int4range AS r").await;
+-
+-    assert_eq!(events.rows(), [[Value::Text("[1,5)".to_owned())]]);
+-}
+-
+ #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+ #[ignore = "requires docker"]
+ async fn begin_update_rollback_persists_state() {
+```
+
+**File**: `linux/changelog.d/4870.fixed.md` (removed, +0/-1)
+```diff
+@@ -1 +0,0 @@
+-The PostgreSQL query editor sorted a numeric column as text, so 10 came before 2.
 ```
 
 ---
 
-### Incident Patch 3: `eb944691` (2026-12-01)
-**Commit Message**: fix(sync): a reopen after a sign-in change gives way to a provider a caller asked for after it (#4799)
+### Incident Patch 3: `697a6f30` (2026-12-04)
+**Commit Message**: perf(results): link the core result store and window ABI into the Apple build (#4872)
 
-**File**: `apple/TablePro/Core/Sync/Coordinator/SyncEngineHost.swift` (modified, +45/-4)
+**File**: `apple/Packages/TableProFFI/CHeaders/window_abi.h` (added, +42/-0)
 ```diff
-@@ -51,11 +51,15 @@ final class SyncEngineHost {
-     private let open: @MainActor (SyncProviderTag, any SyncListener) async throws -> any SyncEngine
-     private let keepICloudAccount: @MainActor (String?) -> Void
-     private let keepServiceAccount: @MainActor (String?) -> Void
--    private typealias Opening = (provider: SyncProviderTag, signIn: Int, task: Task<any SyncEngine, any Error>)
-+    private typealias Opening = (
-+        provider: SyncProviderTag, signIn: Int, index: Int, task: Task<any SyncEngine, any Error>
-+    )
-     private var opening: Opening?
-     private var opened: (provider: SyncProviderTag, engine: any SyncEngine)?
-     // Each sign-in, sign-out or switch, so an open that began under the one before is never kept.
-     private var signIn = 0
-+    // Each open started, so a reopen tells a caller's newer choice from an open that was out before it.
-+    private var opens = 0
-     private var signInObserver: AnyCancellable?
-     // Each closed service's flush of the marks it still held and its close, which a quit waits for.
-     private var retiring: [UUID: Task<Void, Never>] = [:]
-@@ -95,12 +99,47 @@ final class SyncEngineHost {
-             retire(old)
-         }
-         opened = nil
-+        let asked = opens
-         Task { [weak self] in
--            guard (try? await self?.engine(for: provider)) != nil else { return }
-+            guard await self?.reopen(provider, after: asked) == true else { return }
-             self?.reopened.send()
-         }
-     }
+@@ -0,0 +1,42 @@
++// The window cursor ABI of core/crates/ffi/src/window_abi.rs, for the Swift TableProFFIC module. UniFFI generates the
++// rest of that module; these raw extern "C" functions are not UniFFI, so they are declared here by hand and pinned to
++// the Rust structs by the layout test in window_abi.rs. Windows reads the same ABI through csbindgen (ResultCursor.cs).
++// build-core.sh copies this into the generated include directory and adds it to the module map.
++#pragma once
++
++#include <stdint.h>
++
++// One window of a result set, valid until the cursor's next fetch or its free. Cells are column by column: the cell of
++// row r and column c is (c - first_column) * row_count + (r - first_row). A cell's text is
++// text[offsets[cell] .. offsets[cell + 1]], UTF-8. nulls and truncated hold one bit per cell, lowest bit first.
++// column_kinds and cell_kinds hold a ValueKind byte each; a cell's kind says what its raw holds.
++typedef struct TpWindow {
++    uint64_t first_row;
++    uint64_t total_rows;
++    uint32_t row_count;
++    uint32_t first_column;
++    uint32_t column_count;
++    uint32_t finished;
++    const uint8_t *column_kinds;
++    const uint8_t *cell_kinds;
++    const uint8_t *nulls;
++    const uint8_t *truncated;
++    const int64_t *raw;
++    const uint32_t *offsets;
++    const uint8_t *text;
++} TpWindow;
++
++// A cursor over one result set, opened by ResultSet.openCursor(). One thread reads it at a time.
++typedef struct TpCursor TpCursor;
++
++// Packs the rows from first_row and the columns from first_column that the set holds, up to the counts asked for.
++// Null when cursor is null or the window's text could pass 4 GiB.
++const TpWindow *tablepro_cursor_fetch(TpCursor *cursor, uint64_t first_row, uint32_t row_count, uint32_t first_column,
++                                      uint32_t column_count, uint32_t max_chars);
++
++// As tablepro_cursor_fetch, with each line break in a cell kept as one '\n', for a grid that wraps its cells.
++const TpWindow *tablepro_cursor_fetch_lines(TpCursor *cursor, uint64_t first_row, uint32_t row_count,
++                                            uint32_t first_column, uint32_t column_count, uint32_t max_chars);
++
++// Frees a cursor ResultSet.openCursor() returned, once.
++void tablepro_cursor_free(TpCursor *cursor);
+```
+
+**File**: `apple/Packages/TableProFFI/Sources/TableProFFI/ResultCursor.swift` (added, +121/-0)
+```diff
+@@ -0,0 +1,121 @@
++import TableProFFIC
++
++// Reads a result set one window at a time off the core's columnar store, the macOS side of the window ABI the Windows
++// app reads through ResultCursor.cs (core ADR 0003, 0063). It keeps its packing buffers between fetches and hands out
++// windows that point into them, so one reader owns it: not Sendable, never shared across tasks, as the window ABI
++// requires. Open it over a ResultSet, read the visible rows and columns, build strings only for drawn cells.
++public final class ResultCursor {
++    private let handle: OpaquePointer
++    private var generation: Int = 0
++
++    // Takes the address ResultSet.openCursor() returns and frees it once, on deinit.
++    public init?(_ set: ResultSet) {
++        guard let handle = OpaquePointer(bitPattern: UInt(set.openCursor())) else { return nil }
++        self.handle = handle
++    }
++
++    deinit {
++        tablepro_cursor_free(handle)
++    }
++
++    // The rows from firstRow and the columns from firstColumn the set holds, up to the counts asked for, each cell cut
++    // at maxCharacters. nil when the window's text could pass 4 GiB: ask for fewer cells or characters. Readable until
++    // the next fetch. keepLineBreaks keeps each line break as one "\n", for a grid that wraps its cells.
++    public func fetch(
++        firstRow: UInt64,
++        rowCount: UInt32,
++        firstColumn: UInt32,
++        columnCount: UInt32,
++        maxCharacters: UInt32,
++        keepLineBreaks: Bool = false
++    ) -> ResultWindow? {
++        let window = keepLineBreaks
++            ? tablepro_cursor_fetch_lines(handle, firstRow, rowCount, firstColumn, columnCount, maxCharacters)
++            : tablepro_cursor_fetch(handle, firstRow, rowCount, firstColumn, columnCount, maxCharacters)
++        generation += 1
++        guard let window else { return nil }
++        return ResultWindow(cursor: self, window: window, generation: generation)
++    }
++
++    fileprivate func check(_ generation: Int) {
++        precondition(generation == self.generation, "a later fetch or the cursor's release replaced this window")
++    }
++}
++
++// One window's cells, row and column counted from the window's first. Each read checks no later fetch replaced the
++// memory. Cells are column by column: cell(row, column) = column * rowCount + row.
++public struct ResultWindow {
++    private let cursor: ResultCursor
++    private let window: UnsafePointer<TpWindow>
++    private let generation: Int
++
++    fileprivate init(cursor: ResultCursor, window: UnsafePointer<TpWindow>, generation: Int) {
++        self.cursor = cursor
++        self.window = window
++        self.generation = generation
++    }
++
++    private var live: UnsafePointer<TpWindow> {
++        cursor.check(generation)
++        return window
++    }
++
++    public var firstRow: UInt64 { live.pointee.first_row }
++    // The set's rows at the moment its cells were read.
++    public var totalRows: UInt64 { live.pointee.total_rows }
++    public var rowCount: Int { Int(live.pointee.row_count) }
++    public var firstColumn: Int { Int(live.pointee.first_column) }
++    public var columnCount: Int { Int(live.pointee.column_count) }
++    public var isFinished: Bool { live.pointee.finished != 0 }
++
++    public func columnKind(_ column: Int) -> ValueKind {
++        precondition(column >= 0 && column < columnCount)
++        return valueKindFromByte(byte: live.pointee.column_kinds[column])
++    }
++
++    // What raw(row:column:) means. A null cell has its column's kind.
++    public func kind(row: Int, column: Int) -> ValueKind {
++        valueKindFromByte(byte: live.pointee.cell_kinds[cell(row, column)])
++    }
++
++    public func isNull(row: Int, column: Int) -> Bool {
++        bit(live.pointee.nulls, cell(row, column))
++    }
++
++    // Cut at the fetch's character cap.
++    public func isTruncated(row: Int, column: Int) -> Bool {
++        bit(live.pointee.truncated, cell(row, column))
++    }
++
++    // Read by the cell's kind, for locale formatting of numbers and dates.
++    public func raw(row: Int, column: Int) -> Int64 {
++        live.pointee.raw[cell(row, column)]
++    }
++
++    // The cell's UTF-8 bytes in the window's buffer, valid only until the next fetch and only while this window is held.
++    // Private so no caller keeps the pointer past either: text(row:column:) reads it into an owned String in place. The
++    // grid's zero-copy reader comes with the follow-on, as a scoped accessor that holds the cursor for the read.
++    private func utf8(row: Int, column: Int) -> UnsafeBufferPointer<UInt8> {
++        let window = live
++        let at = cell(row, column)
++        let start = window.pointee.offsets[at]
++        let end = window.pointee.offsets[at + 1]
++        return UnsafeBufferPointer(start: window.pointee.text.advanced(by: Int(start)), count: Int(end - start))
++    }
++
++    // The cell's text, nil for SQL NULL. Builds a String, so call it only for the cells drawn. The store holds UTF-8, so
++    // a stray byte shows
+```
+
+**File**: `apple/Packages/TableProFFI/Tests/TableProFFITests/ResultCursorTests.swift` (added, +89/-0)
+```diff
+@@ -0,0 +1,89 @@
++import Foundation
++import TableProFFI
++import Testing
++
++// Fills a store through the host builder and reads it back through the window cursor: the macOS result path the app
++// builds on (core ADR 0063). Proves the raw window ABI reaches Swift and the cells read back as fed.
++struct ResultCursorTests {
++    private func builder() -> HostResultBuilder {
++        HostResultBuilder(index: 0, columns: [
++            HostColumn(name: "id", typeName: "int"),
++            HostColumn(name: "note", typeName: "text")
++        ])
++    }
++
++    private func filled() -> HostResultBuilder {
++        let builder = builder()
++        _ = builder.append(rows: [
++            [.text(text: "1"), .text(text: "first")],
++            [.text(text: "2"), .null],
++            [.text(text: "3"), .bytes(bytes: Data([0xca, 0xfe]))]
++        ])
++        builder.finish(totalRows: 3, cut: false)
++        return builder
++    }
++
++    @Test func aWindowReadsBackTheCellsTheHostFed() throws {
++        let set = filled().set()
++        let cursor = try #require(ResultCursor(set))
++
++        let window = try #require(cursor.fetch(firstRow: 0, rowCount: 50, firstColumn: 0, columnCount: 10, maxCharacters: 100))
++
++        #expect(window.rowCount == 3)
++        #expect(window.totalRows == 3)
++        #expect(window.columnCount == 2)
++        #expect(window.isFinished)
++        #expect(window.columnKind(0) == .other)
++        #expect(window.text(row: 0, column: 0) == "1")
++        #expect(window.text(row: 0, column: 1) == "first")
++        #expect(window.text(row: 1, column: 1) == nil)
++        #expect(window.isNull(row: 1, column: 1))
++        #expect(window.text(row: 2, column: 1) == "0xcafe")
++        #expect(window.kind(row: 2, column: 1) == .bytes)
++        #expect(window.raw(row: 2, column: 1) == 2)
++    }
++
++    @Test func columnsCarryTheirTypeName() {
++        let columns = filled().set().columns()
++
++        #expect(columns.map(\.name) == ["id", "note"])
++        #expect(columns.map(\.typeName) == ["int", "text"])
++        #expect(columns[0].valueKind == .other)
++    }
++
++    @Test func aCellCutAtTheCharacterCapReadsAsTruncated() throws {
++        let builder = HostResultBuilder(index: 0, columns: [HostColumn(name: "note", typeName: "text")])
++        _ = builder.append(rows: [[.text(text: "a long value")]])
++        builder.finish(totalRows: 1, cut: false)
++        let cursor = try #require(ResultCursor(builder.set()))
++
++        let window = try #require(cursor.fetch(firstRow: 0, rowCount: 1, firstColumn: 0, columnCount: 1, maxCharacters: 4))
++
++        #expect(window.text(row: 0, column: 0) == "a lo")
++        #expect(window.isTruncated(row: 0, column: 0))
++    }
++
++    @Test func aSortedSetReadsThroughItsOrder() async throws {
++        let builder = HostResultBuilder(index: 0, columns: [HostColumn(name: "v", typeName: "text")])
++        _ = builder.append(rows: [[.text(text: "cherry")], [.text(text: "apple")], [.text(text: "banana")]])
++        builder.finish(totalRows: 3, cut: false)
++
++        let sorted = try await builder.set().sorted(column: 0, ascending: true, cancel: nil)
++        let cursor = try #require(ResultCursor(sorted))
++        let window = try #require(cursor.fetch(firstRow: 0, rowCount: 50, firstColumn: 0, columnCount: 1, maxCharacters: 100))
++
++        #expect(window.rowCount == 3)
++        #expect((0..<3).map { window.text(row: $0, column: 0) } == ["apple", "banana", "cherry"])
++    }
++
++    // A window read into a wider column range keeps the range, so the grid can ask for a margin past the table.
++    @Test func aWindowPastTheColumnsIsEmptyAndKeepsItsRange() throws {
++        let cursor = try #require(ResultCursor(filled().set()))
++
++        let window = try #require(cursor.fetch(firstRow: 10, rowCount: 50, firstColumn: 0, columnCount: 2, maxCharacters: 100))
++
++        #expect(window.rowCount == 0)
++        #expect(window.totalRows == 3)
++        #expect(window.columnCount == 2)
++    }
++}
+```
+
+**File**: `apple/scripts/build-core.sh` (modified, +9/-0)
+```diff
+@@ -115,6 +115,15 @@ cargo run --locked --quiet -p tablepro-bindgen --bin uniffi-bindgen-swift -- \
+     "$(archive "${TRIPLES[0]}")" "$BUILD_DIR/include"
+ mv "$BUILD_DIR/include/TableProFFI.swift" "$PACKAGE_DIR/Sources/TableProFFI/TableProFFI.swift"
  
-+    // The provider the closed service served opens again, unless a caller asked for iCloud's or TablePro Sync's after
-+    // the change, which is the newer choice: a reopen that waited behind that open never replaces it. A read of the
-+    // account's keys or teams asks for any service, and gives way to the reopen as before.
-+    private func reopen(_ provider: SyncProviderTag, after asked: Int) async -> Bool {
-+        var asked = asked
-+        while true {
-+            if let opened {
-+                if Self.serves(opened.provider, provider) {
-+                    return true
-+                }
-+                if opened.provider != .off {
-+                    return false
-+                }
-+            }
-+            let current: Opening
-+            if let opening {
-+                if opening.index > asked, opening.provider != .off, !Self.serves(opening.provider, provider) {
-+                    return false
-+                }
-+                current = opening
-+            } else {
-+                current = startOpening(provider)
-+                asked = current.index
-+            }
-+            let result = await current.task.result
-+            if opening?.task == current.task {
-+                opening = nil
-+            }
-+            if case .failure = result, current.signIn == signIn, Self.serves(current.provider, provider) {
-+                return false
-+            }
++# The window cursor ABI (core/crates/ffi/src/window_abi.rs) is raw extern "C", not UniFFI, so its hand-written header
++# joins the generated TableProFFIC module. The header is pinned to the Rust structs by window_abi.rs's layout test.
++cp "$PACKAGE_DIR/CHeaders/window_abi.h" "$BUILD_DIR/include/window_abi.h"
++awk '{ print } /header "TableProFFIC.h"/ { print "    header \"window_abi.h\"" }' \
++    "$BUILD_DIR/include/module.modulemap" > "$BUILD_DIR/include/module.modulemap.tmp"
++mv "$BUILD_DIR/include/module.modulemap.tmp" "$BUILD_DIR/include/module.modulemap"
++grep -q 'header "window_abi.h"' "$BUILD_DIR/include/module.modulemap" \
++    || { echo "build-core.sh: could not add window_abi.h to the TableProFFIC module map" >&2; exit 1; }
++
+ XCFRAMEWORK_ARGS=()
+ for library in "${LIBRARIES[@]}"; do
+     XCFRAMEWORK_ARGS+=(-library "$library" -headers "$BUILD_DIR/include")
+```
+
+**File**: `core/crates/ffi/src/host_result.rs` (added, +199/-0)
+```diff
+@@ -0,0 +1,199 @@
++// A result the host fills, for an app with no engine in the library: the macOS app opens a builder, feeds it the
++// rows its plugin returns, and reads the set back through the window cursor (core ADR 0063). The sink of #4523 adds a
++// typed column entry per engine; until then a plugin's cells arrive as the server's text or bytes and convert once here.
++
++use std::sync::Arc;
++
++use tablepro_core::Value;
++use tablepro_core::column::{ColumnType, ResultColumn};
++
++use crate::results::{ResultSet, ResultStore, ValueKind};
++
++#[derive(Debug, Clone, uniffi::Record)]
++pub struct HostColumn {
++    pub name: String,
++    // The engine's type name, shown as the column's type. The store reads the cells as the server's text, so the kind
++    // stays Other until the column-batch sink of #4523 carries a typed kind.
++    pub type_name: String,
++}
++
++// One cell as a plugin's frozen `PluginCellValue` carries it: text already formatted by the engine, raw bytes, or null.
++#[derive(Debug, Clone, uniffi::Enum)]
++pub enum HostCell {
++    Null,
++    Text { text: String },
++    Bytes { bytes: Vec<u8> },
++}
++
++impl From<HostCell> for Value {
++    fn from(cell: HostCell) -> Self {
++        match cell {
++            HostCell::Null => Value::Null,
++            HostCell::Text { text } => Value::Text(text),
++            HostCell::Bytes { bytes } => Value::Bytes(bytes),
 +        }
 +    }
++}
 +
-     // Once the quit is decided: a service opened now would hold writes no flush waits for.
-     func stopReopening() {
-         signInObserver = nil
-@@ -212,6 +251,8 @@ final class SyncEngineHost {
-             opened = nil
-         }
-         let started = signIn
-+        opens += 1
-+        let index = opens
-         let task = Task { [weak self, open, listener = SyncEngineListener(host: self)] in
-             let engine = try await open(provider, listener)
-             if let self, signIn == started {
-@@ -222,8 +263,8 @@ final class SyncEngineHost {
-             }
-             return engine
-         }
--        opening = (provider, started, task)
--        return (provider, started, task)
-+        opening = (provider, started, index, task)
-+        return (provider, started, index, task)
-     }
- 
-     private static func serves(_ opened: SyncProviderTag, _ wanted: SyncProviderTag) -> Bool {
-```
-
-**File**: `apple/TableProTests/Core/Sync/SyncProviderCoordinatorTests.swift` (modified, +35/-0)
-```diff
-@@ -981,6 +981,41 @@ struct SyncEngineHostTests {
-         #expect(closes == [[1], [1], []])
-     }
- 
-+    @Test("A reopen after a sign-in change gives way to another provider asked for before it ran")
-+    func signInReopenKeepsANewerChoice() async throws {
-+        let changes = PassthroughSubject<Void, Never>()
-+        let opened = OSAllocatedUnfairLock<[(SyncProviderTag, FakeSyncEngine)]>(initialState: [])
-+        let host = Self.reopeningHost(signInChanges: changes, opened: opened)
-+        _ = try await host.engine(for: .icloud)
++// Fills one result set's store and hands back a `ResultSet` the host reads through a cursor. The store is internally
++// synchronised, so every method takes `&self`; the host appends in bounded batches, so the boundary copy of one batch
++// is all that is held twice.
++#[derive(Debug, uniffi::Object)]
++pub struct HostResultBuilder {
++    index: u32,
++    store: Arc<ResultStore>,
++}
 +
-+        changes.send()
-+        let chosen = try await host.engine(for: .tableproSync)
-+        // The reopen waited on that open, and resumes on the main actor once it ended: one more turn runs it.
-+        await Task {}.value
-+        await host.flushRetired()
-+
-+        #expect(host.openedEngine(for: .tableproSync) === chosen)
-+        #expect(opened.withLock { $0.map { $0.0 } } == [.icloud, .tableproSync])
++#[uniffi::export]
++impl HostResultBuilder {
++    #[uniffi::constructor]
++    pub fn new(index: u32, columns: Vec<HostColumn>) -> Arc<Self> {
++        Arc::new(Self {
++            index,
++            store: Arc::new(ResultStore::new(columns_of(columns))),
++        })
 +    }
 +
-+    @Test("A reopen after a sign-in change still opens iCloud's service past a read of the account's keys")
-+    func signInReopenOutlastsAnAccountRead() async throws {
-+        let changes = PassthroughSubject<Void, Never>()
-+        let opened = OSAllocatedUnfairLock<[(SyncProviderTag, FakeSyncEngine)]>(initialState: [])
-+        let reopenings = OSAllocatedUnfairLock(initialState: 0)
-+        let host = Self.reopeningHost(signInChanges: changes, opened: opened)
-+        let observer = host.reopened.sink { reopenings.withLock { $0 += 1 } }
-+        _ = try await host.engine(for: .icloud)
-+
-+        changes.send()
-+        _ = try await host.accountScopesEngine()
-+
-+        try await waitUntil { reopenings.withLock { $0 } == 1 }
-+        #expect(host.openedEngine(for: .icloud) != nil)
-+        #expect(opened.withLock { $0.map { $0.0 } } == [.icloud, .off, .icloud])
-+        withExtendedLifetime(observer) {}
++    // Columns the engine resolved after the first rows (a `SELECT *` the server widens); kept only while the set holds
++    // the same count, as the store has it.
++    pub fn resolve_columns(&self, columns: Vec<HostColumn>) {
++        self.store.resolve_columns(columns_of(columns));
 +    }
 +
-     @Test("A sign-in change closes the open service and opens one for the same provider")
-     func signInChangeReopens() async throws {
-         let changes = PassthroughSubject<Void, Never>()
++    // Appends one batch of rows, row by row of cells, and returns the rows held after it.
++    pub fn append(&self, rows: Vec<Vec<HostCell>>) -> u64 {
++        self.store.append_rows(
++            rows.into_iter()
++                .map(|row| row.into_iter().map(Value::from).collect())
++                .collect(),
++        )
++    }
++
++    // Every row the set will hold is in. `cut` is true when the run dropped rows it held, by the driver or a limit.
++    pub fn finish(&self, total_rows: Option<u64>, cut: bool) {
++        self.store.finish_cut(total_rows, cut);
++    }
++
++    // The rows held now, in arrival order; read it through `open_cursor` or sort it with `sorted`.
++    pub fn set(&self) -> Arc<ResultSet> {
++        Arc::new(ResultSet::new(self.index, self.store.clone()))
++    }
++
++    // The bytes the store keeps for the set, for the host's off-screen budget (#4556).
++    pub fn held_bytes(&self) -> u64 {
++        self.store.held_bytes()
++    }
++}
++
++fn columns_of(columns: Vec<HostColumn>) -> Arc<[ResultColumn]> {
++    columns
++        .into_iter()
++        .map(|column| ResultColumn::new(column.name, ColumnType::untyped_text(column.type_name)))
++        .collect()
++}
++
++// The `ValueKind` a window's `column_kinds`/`cell_kinds` byte names, so the Swift reader never copies the 0..22 map.
++#[uniffi::export]
++pub fn value_kind_from_byte(byte: u8) -> ValueKind {
++    ValueKind::from_byte(byte)
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn columns() -> Vec<HostColumn> {
++        vec![
++            HostColumn {
++                name: "id".to_owned(),
++                type_name: "int".to_owned(),
++            },
++            HostColumn {
++                name: "note".to_owned(),
++                type_name: "text".to_owned(),
++            },
++        ]
++    }
++
++    fn rows() -> Vec<Vec<HostCell>> {
++        vec![
++            vec![
++                HostCell::Text { text: "1".to_owned() },
++                HostCell::Text {
++                    text: "first".to_owned(),
++                },
++            ],
++            vec![HostCell::Text { text: "2".to_owned() }, HostCell::Null],
++            vec![
++                HostCell::Text { text: "3".to_owned() },
++                HostCell::Bytes {
++                    bytes: vec![0xca, 0xfe],
++                },
++            ],
++        ]
++    }
++
++    #[test]
++    fn a_built_set_reads_back_its_cells_as_text_null_and_hex() {
++        let builder = HostResultBuilder::new(0, columns());
++
++        assert_eq!(builder.append(rows()), 3);
++        builder.finish(Some(3), false);
++        let set = builder.set();
++
++        assert_eq!(set
 ```
 
-**File**: `apple/changelog.d/4799.fixed.md` (added, +1/-0)
+**File**: `core/crates/ffi/src/lib.rs` (modified, +1/-0)
 ```diff
-@@ -0,0 +1 @@
-+After a sign-out and sign-in, choosing TablePro Sync could have the Mac open its iCloud sync again in its place.
+@@ -30,6 +30,7 @@ mod foreign_import;
+ mod history;
+ mod host;
+ mod host_key;
++mod host_result;
+ mod host_stores;
+ mod import;
+ mod key_read;
+```
+
+**File**: `core/crates/ffi/src/window_abi.rs` (modified, +40/-0)
+```diff
+@@ -236,3 +236,43 @@ pub unsafe extern "C" fn tablepro_script_statements(
+         Ok(None) | Err(_) => 0,
+     }
+ }
++
++#[cfg(all(test, target_pointer_width = "64"))]
++mod tests {
++    use std::mem::{align_of, offset_of, size_of};
++
++    use super::{TpCursor, TpWindow, tablepro_cursor_fetch, tablepro_cursor_fetch_lines, tablepro_cursor_free};
++
++    // Pins the three cursor signatures the hand-written header declares. A changed argument or return type stops this
++    // compiling, which is the cue to update apple/Packages/TableProFFI/CHeaders/window_abi.h in step.
++    #[test]
++    fn the_cursor_functions_keep_the_signatures_the_hand_written_header_declares() {
++        let fetch: unsafe extern "C" fn(*mut TpCursor, u64, u32, u32, u32, u32) -> *const TpWindow = tablepro_cursor_fetch;
++        let lines: unsafe extern "C" fn(*mut TpCursor, u64, u32, u32, u32, u32) -> *const TpWindow =
++            tablepro_cursor_fetch_lines;
++        let free: unsafe extern "C" fn(*mut TpCursor) = tablepro_cursor_free;
++        let _ = (fetch, lines, free);
++    }
++
++    // Pins the C layout that apple/Packages/TableProFFI/CHeaders/window_abi.h declares by hand. A field reordered,
++    // resized or added here without that header changing would let the Swift reader read a window wrong. Windows reads
++    // the same ABI through csbindgen, which regenerates from this struct. The Apple and Windows targets are 64-bit.
++    #[test]
++    fn tp_window_keeps_the_c_layout_the_hand_written_header_declares() {
++        assert_eq!(offset_of!(TpWindow, first_row), 0);
++        assert_eq!(offset_of!(TpWindow, total_rows), 8);
++        assert_eq!(offset_of!(TpWindow, row_count), 16);
++        assert_eq!(offset_of!(TpWindow, first_column), 20);
++        assert_eq!(offset_of!(TpWindow, column_count), 24);
++        assert_eq!(offset_of!(TpWindow, finished), 28);
++        assert_eq!(offset_of!(TpWindow, column_kinds), 32);
++        assert_eq!(offset_of!(TpWindow, cell_kinds), 40);
++        assert_eq!(offset_of!(TpWindow, nulls), 48);
++        assert_eq!(offset_of!(TpWindow, truncated), 56);
++        assert_eq!(offset_of!(TpWindow, raw), 64);
++        assert_eq!(offset_of!(TpWindow, offsets), 72);
++        assert_eq!(offset_of!(TpWindow, text), 80);
++        assert_eq!(size_of::<TpWindow>(), 88);
++        assert_eq!(align_of::<TpWindow>(), 8);
++    }
++}
+```
+
+**File**: `windows/src/TablePro.Interop/Generated/tablepro_ffi.cs` (modified, +759/-71)
+```diff
+@@ -2140,6 +2140,22 @@ public struct UniffiVTableCallbackInterfaceHostSettings
+     
+     
+     
++    
++    
++    
++    
++    
++    
++    
++    
++    
++    
++    
++    
++    
++    
++    
++    
+     
+     
+     
+@@ -3842,6 +3858,94 @@ public static extern
+      ulong uniffi_tablepro_ffi_fn_method_queryhistorystore_remove_entries(ulong @ptr,RustBuffer @recordIds
+     );
+ 
++    #if NET8_0_OR_GREATER
++    [LibraryImport("tablepro_ffi")]
++    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
++    public static partial
++#else
++    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
++    public static extern
++#endif
++     ulong uniffi_tablepro_ffi_fn_clone_hostresultbuilder(ulong @handle,ref UniffiRustCallStatus _uniffi_out_err
++    );
++
++    #if NET8_0_OR_GREATER
++    [LibraryImport("tablepro_ffi")]
++    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
++    public static partial
++#else
++    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
++    public static extern
++#endif
++     void uniffi_tablepro_ffi_fn_free_hostresultbuilder(ulong @handle,ref UniffiRustCallStatus _uniffi_out_err
++    );
++
++    #if NET8_0_OR_GREATER
++    [LibraryImport("tablepro_ffi")]
++    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
++    public static partial
++#else
++    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
++    public static extern
++#endif
++     ulong uniffi_tablepro_ffi_fn_constructor_hostresultbuilder_new(uint @index,RustBuffer @columns,ref UniffiRustCallStatus _uniffi_out_err
++    );
++
++    #if NET8_0_OR_GREATER
++    [LibraryImport("tablepro_ffi")]
++    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
++    public static partial
++#else
++    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
++    public static extern
++#endif
++     ulong uniffi_tablepro_ffi_fn_method_hostresultbuilder_append(ulong @ptr,RustBuffer @rows,ref UniffiRustCallStatus _uniffi_out_err
++    );
++
++    #if NET8_0_OR_GREATER
++    [LibraryImport("tablepro_ffi")]
++    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
++    public static partial
++#else
++    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
++    public static extern
++#endif
++     void uniffi_tablepro_ffi_fn_method_hostresultbuilder_finish(ulong @ptr,RustBuffer @totalRows,sbyte @cut,ref UniffiRustCallStatus _uniffi_out_err
++    );
++
++    #if NET8_0_OR_GREATER
++    [LibraryImport("tablepro_ffi")]
++    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
++    public static partial
++#else
++    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
++    public static extern
++#endif
++     ulong uniffi_tablepro_ffi_fn_method_hostresultbuilder_held_bytes(ulong @ptr,ref UniffiRustCallStatus _uniffi_out_err
++    );
++
++    #if NET8_0_OR_GREATER
++    [LibraryImport("tablepro_ffi")]
++    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
++    public static partial
++#else
++    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
++    public static extern
++#endif
++     void uniffi_tablepro_ffi_fn_method_hostresultbuilder_resolve_columns(ulong @ptr,RustBuffer @columns,ref UniffiRustCallStatus _uniffi_out_err
++    );
++
++    #if NET8_0_OR_GREATER
++    [LibraryImport("tablepro_ffi")]
++    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
++    public static partial
++#else
++    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
++    public static extern
++#endif
++     ulong uniffi_tablepro_ffi_fn_method_hostresultbuilder_set(ulong @ptr,ref UniffiRustCallStatus _uniffi_out_err
++    );
++
+     #if NET8_0_OR_GREATER
+     [LibraryImport("tablepro_ffi")]
+     [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+@@ -7780,6 +7884,17 @@ public static extern
+      sbyte uniffi_tablepro_ffi_fn_func_connection_field_names_destination(RustBuffer @key,ref UniffiRustCallStatus _uniffi_out_err
+     );
+ 
++    #if NET8_0_OR_GREATER
++    [LibraryImport("tablepro_ffi")]
++    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
++    public static partial
++#else
++    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
++    public static extern
++#endif
++     RustBuffer uniffi_tablepro_ffi_fn_func_value_kind_from_byte(byte @byte,ref UniffiRustCallStatus _uniffi_out_err
++    );
++
+     #if NET8_0_OR_GREATER
+     [LibraryImport("tablepro_ffi")]
+     [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+@@ -8803,6 +8918,17 @@ public static extern
+      ushort uniffi_tablepro_ffi_checksum_func_connection_field_names_destination(
+     );
+ 
++    #if NET8_0_OR_GREATER
++    [LibraryImport("tablepro_ffi")]
++    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
++    public static partial
++#else
++    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
++    public static ex
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4830** (2026-12-02): docs(ci): xcode-27 is GitHub's standard Xcode 27 image, not a preview (@datlechin)
-- **PR #4829** (2026-12-02): fix(sync): the status names what stays out of sync and a key state that stops personal sync (@datlechin)
-- **PR #4828** (2026-12-02): fix(core-sync): close waits for Team Library's store writes, and Keep Mine checks the policy before a kept password goes back (@datlechin)
-- **PR #4827** (2026-12-02): fix(core-sync): Off and back on the same account no longer asks about another account (@datlechin)
-- **PR #4826** (2026-12-02): docs(core): record keyless image signing and the LicenseSigner role in ADR 0115 (@datlechin)
-- **PR #4825** (2026-12-02): chore(release): move release/0.89 to main fc3b98c241 for v0.89.0-beta.6 (@datlechin)
+- **PR #4878** (2026-12-04): fix(query): run a restored parameter tab on the first Run, keep its panel reachable (@datlechin)
+- **PR #4876** (2026-12-04): revert(core-postgres): drop the typed editor FETCH from #4870 (@datlechin)
+- **PR #4875** (2026-12-04): perf(core-results): stream postgres, sqlite and duckdb bounded reads (@datlechin)
+- **PR #4874** (2026-12-04): perf(core-ffi): type host result columns so the store sorts and filters by value (@datlechin)
+- **PR #4873** (2026-12-04): perf(data-grid): reuse one grid controller across table tabs (@datlechin)
+- **PR #4872** (2026-12-04): perf(results): link the core result store and window ABI into the Apple build (@datlechin)
 
 ---
 
@@ -2736,31 +3089,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core-sync): a locked device that asks to be approved again reads its session's s
+## X. query): run a restored parameter tab on the first Run, keep its panel reachable
 
 **RULE**:
-When implementing operations in `apple/changelog.d/4823.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apple/TablePro/Core/Execution/TabRun.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2a51d3bc`: core-sync): a locked device that asks to be approved again reads its session's steps. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `91294ab1`: query): run a restored parameter tab on the first Run, keep its panel reachable. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `apple/changelog.d/4823.fixed.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `apple/TablePro/Core/Execution/TabRun.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-Ask Another Device… no longer waits until the request expires on a Mac a key change left out.
+        if let missing = parameters.first(where: { $0.isAwaitingValue }) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        if let missing = parameters.first(where: { !$0.isNull && $0.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2a51d3bc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `91294ab1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

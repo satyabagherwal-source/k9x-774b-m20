@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T00:26:19.385Z",
+  "last_updated": "2026-12-05T00:36:23.955Z",
   "directives": [
     {
       "id": "CD-001",
@@ -107771,6 +107771,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D5C260-validate-segment-upload-source-uris.md",
       "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-MB1T",
+      "directive_title": "run a restored parameter tab on the first Run, keep its panel reachable",
+      "source_repo": "TableProApp/TablePro",
+      "source_commit": "91294ab1",
+      "staged_file": "11_INBOX/candidate-directives/CD-MB1T-run-a-restored-parameter-tab-on-the-first-run-keep-its-panel-reachable.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-05",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-MD4W",
+      "directive_title": "do not yield after consumer stops in QueryRelationships",
+      "source_repo": "authzed/spicedb",
+      "source_commit": "a9eb7c35",
+      "staged_file": "11_INBOX/candidate-directives/CD-MD4W-do-not-yield-after-consumer-stops-in-queryrelationships.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-MGVA",
+      "directive_title": "query): run a restored parameter tab on the first Run, keep its panel reachable",
+      "source_repo": "tableproapp-tablepro-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MGVA-query-run-a-restored-parameter-tab-on-the-first-run-keep-its-panel-reachable.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-MIHE",
+      "directive_title": "datastore): do not yield after consumer stops in QueryRelationships",
+      "source_repo": "authzed-spicedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MIHE-datastore-do-not-yield-after-consumer-stops-in-queryrelationships.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
     }
   ]
 }

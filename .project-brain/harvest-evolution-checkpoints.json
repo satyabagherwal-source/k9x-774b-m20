@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T00:26:20.116Z",
+  "last_updated": "2026-12-05T00:36:24.675Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T19:31:22.103Z",
@@ -578,7 +578,7 @@
       "staged_for_review": 1
     },
     "authzed-spicedb-learnings.md": {
-      "processed_at": "2026-12-04T00:44:20.755Z",
+      "processed_at": "2026-12-05T00:36:22.624Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -778,7 +778,7 @@
       "staged_for_review": 1
     },
     "tableproapp-tablepro-learnings.md": {
-      "processed_at": "2026-12-02T12:42:07.928Z",
+      "processed_at": "2026-12-05T00:36:21.052Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3848,7 +3848,7 @@
       "staged_for_review": 0
     },
     "hf-atomicchat-inkling-2-mini-gguf-learnings.md": {
-      "processed_at": "2026-11-28T03:17:57.562Z",
+      "processed_at": "2026-12-05T00:36:20.464Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4408,7 +4408,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7791,
+  "total_dossiers_evaluated": 7794,
   "total_canonical_promoted": 735,
-  "total_staged_for_review": 5855
+  "total_staged_for_review": 5857
 }

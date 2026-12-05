@@ -4,24 +4,24 @@
 {
   "source_repository": "TableProApp/TablePro",
   "source_url": "https://github.com/TableProApp/TablePro",
-  "source_version": "806d4c96",
+  "source_version": "91294ab1",
   "license": "AGPL-3.0",
-  "timestamp": "2026-11-27T16:03:07.954Z",
+  "timestamp": "2026-12-05T00:36:14.321Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tableproapp-tablepro",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [TableProApp/TablePro](https://github.com/TableProApp/TablePro) (Revision: `806d4c96`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-11-27T16:03:07.954Z`  
+> **Provenance**: Harvested from [TableProApp/TablePro](https://github.com/TableProApp/TablePro) (Revision: `91294ab1`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-05T00:36:14.321Z`  
 > **Learning ID**: `learn-github-tableproapp-tablepro`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from TableProApp/TablePro:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TableProApp/TablePro](https://github.com/TableProApp/TablePro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T16:03:06.404Z  
+> **Harvest Timestamp**: 2026-12-05T00:36:12.591Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Free, open-source native database client for macOS, Linux, iPhone and iPad.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6548 stars
+- **Stars / Engagement**: 6594 stars
 
 ---
 
@@ -528,7 +528,7 @@ let package = Package(
         ),
         .target(
             name: "TableProTrinoCore",
-            dependencies: ["TableProSQLGrammar", "TableProSQLQuoting", "TableProTLSClientIdentity"],
+            dependencies: ["TableProSQLGrammar", "TableProSQLQuoting", "TableProTLSClientIdentity", "TableProHTTP"],
             path: "Sources/TableProTrinoCore"
         ),
         .target(
@@ -568,8 +568,7 @@ let package = Package(
             path: "Sources/TableProWeaviateCore"
         ),
         // Only the plugin links this; the app tiers statements with TableProWeaviateCore alone.
-        .target(
-            
+        .targ
 ```
 
 ### Core Architecture Module: `apple/Packages/TableProCore/Sources/CSQLite/include/sqlite3.h`
@@ -1810,11 +1809,11 @@ public enum MongoVocabulary {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4635** (2026-11-27): **fix(theme): stop a themed window covering the sidebar in full screen**
-  *Symptoms*: ## Summary  - Content windows keep an opaque titlebar in full screen. Transparent under a theme's window color (macOS 26+), AppKit's full-screen toolbar window draws an opaque system backstop under one titlebar section: the sidebar's when the window has an inspector (main, Data File), over the workspace rail, Tables/Favorites and Filter. Handing the color back at `willEnterFullScreen` is too late to remove it. - The full-screen toolbar is now the system material in every theme, as it already was with the default theme. - The titlebar policy no longer reads toolbar visibility: drop the `toggleToolbarShown` override and the re-apply after the toolbar attaches. - A refused full-screen entry (`windowDidFailToEnterFullScreen`) restores the transparent titlebar in the main, Data File and Compare & Sync windows. - An opaque titlebar makes its accessories vibrant, where the selected editor tab drew below the track (76 over 88; One Dark 76 over 25). A vibrant tab strip now resolves its fills in its window's appearance, and its track takes the theme only while not vibrant. This also changes the strip before macOS 26, where every titlebar is opaque; not measured there. - `apple/scripts/probes/check-fullscreen-titlebar-backstop.sh` measures the backstop and the vibrant accessory. - `.claude/rules/theme.md`, Windows: the full-screen titlebar, the vibrant strip and the failed-entry forward. - `ContentWindowTitlebarTests` pinned a transparent titlebar in full screen with a toolbar; updated 
+- **Issue #4712** (2026-11-29): **fix(cassandra): Amazon Keyspaces IAM sign-in signs with the ISO 8601 timestamp Keyspaces reads**
+  *Symptoms*: ## Summary  - The Amazon Keyspaces SigV4 login sends `amzdate`, `X-Amz-Date` and the string-to-sign time as `yyyy-MM-ddTHH:mm:ss.SSSZ`, the form AWS's Java, Python, Go and Node.js Keyspaces plugins send. The compact SigV4 form we sent made Keyspaces answer "Internal Server Error". - Milliseconds are truncated, never rounded into the next second, and the scope date comes from the same instant. - `KeyspacesSigV4Tests/authResponseShape` pinned the old compact `amzdate` and is updated with it. - Body-only change in PluginKit, no ABI change. The host's PluginKit carries it, so installed Cassandra plugins get it with the app.  ## Test plan  - `KeyspacesSigV4Tests/awsReferenceVector` and `awsReferenceVectorWithSessionToken` check the full response against the test vector AWS's plugins share (signature `7f3691c1…`). Both fail on `main` and pass here. - `KeyspacesSigV4Tests/amzDateMilliseconds` covers truncation at a second and a year boundary. - Not run against a live Keyspaces endpoint.  Fixes #4705 
 
-- **Issue #4629** (2026-11-27): **Oracle 11.2.0.4 (SID): sidebar table list spins forever, session stuck at "SQL*Net more data from client"**
-  *Symptoms*: ### What happened?  Environment - TablePro 0.88.0 (880099), macOS - Oracle Database 11g Enterprise Edition 11.2.0.4.0, Linux - Connection Type: SID (equivalent JDBC URL: jdbc:oracle:thin:@host:1521:orcl)  Problem After connecting, the left sidebar never loads the table list. It spins until the query timeout, then shows: "The query did not finish within the configured timeout, so the connection was reset." Raising the timeout from 60s to 600s does not help.  Running queries in the SQL editor works fine and returns instantly (e.g. select * from dual; select table_name from user_tables).  Server-side observation While the sidebar is spinning, v$session shows no active SQL from TablePro. The TablePro session sits INACTIVE with event "SQL*Net more data from client" and last_call_et grows continuously. The server appears to be waiting for the rest of a request that the client never finishes sending. The editor connection is normal ("SQL*Net message from client"). Each retry leaves another stuck session behind.  Other clients (PL/SQL Developer, JDBC thin) against the same database work fine.  Expected: sidebar loads the table list.   Additional info from Console logs (subsystem com.TablePro):  16:33:36 Connected to Oracle ...:1521 16:33:36 [schema] activation action=load 16:34:26 OracleCoreConnection: Closed the Oracle connection: the query timeout fired 16:34:38 OracleCoreConnection: Oracle query timed out after 60s; the connection was closed to recover 16:34:38 SchemaService: [sch
+- **Issue #4705** (2026-11-29): **Amazon Keyspaces IAM (SigV4) login fails with "Internal Server Error (0x02000000)"**
+  *Symptoms*: ### What happened?  **Environment:** TablePro 0.88.0 on macOS 27.2.1  **Setup:**  - Host `cassandra.<region>.amazonaws.com`, port 9142, SSL on - Auth: AWS IAM with an IAM Identity Center (SSO) profile (`aws sso login` done beforehand) - Region set to `<region>`, matching the host  **Result:** Connecting fails with `Internal Server Error' (0x02000000)`. That's the driver's server-error code, so Keyspaces itself rejected the request.  **Expected:** Connection succeeds.  **Same credentials work elsewhere:** `cqlsh-expansion` with the AWS SigV4 auth plugin connects using the same profile and region:  ```sh AWS_PROFILE=<profile> AWS_DEFAULT_REGION=<region> cqlsh-expansion cassandra.<region>.amazonaws.com 9142 --ssl ```  **Possibly related:** The review on #1572 flagged that the Keyspaces login sends its timestamp (`amzdate`) in the compact SigV4 format. AWS's plugins send `YYYY-MM-DDTHH:mm:ss.SSSZ`. That thread was never resolved.  ### Steps to reproduce  _No response_  ### Expected behavior  _No response_  ### Database type  Cassandra  ### Database server version  _No response_  ### TablePro version  0.88.0  ### Platform  macOS  ### OS version & hardware  macOS 27.2.1 / Apple Silicon  ### Installed from (Linux)  None  ### Debugging information (Linux)  ```text  ```  ### Screenshots / Logs  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1831,127 +1830,1249 @@ public enum MongoVocabulary {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `806d4c96` (2026-11-27)
-**Commit Message**: fix(windows): mark ShortcutRecorderButton partial for the AOT publish (#4640)
+### Incident Patch 1: `91294ab1` (2026-12-04)
+**Commit Message**: fix(query): run a restored parameter tab on the first Run, keep its panel reachable (#4878)
 
-**File**: `windows/src/TablePro.App/Controls/ShortcutRecorderButton.cs` (modified, +1/-1)
+**File**: `apple/TablePro/Core/Execution/TabRun.swift` (modified, +1/-1)
 ```diff
-@@ -16,7 +16,7 @@ namespace TablePro.App.Controls;
- // while armed it rides its own key events, swallows them before any accelerator fires, reads the modifier state, maps
- // the key through EditorKey and reports the chord; Delete removes the binding, Esc or losing focus cancels, and plain
- // Tab is let through so focus can move on.
--internal sealed class ShortcutRecorderButton : Button
-+internal sealed partial class ShortcutRecorderButton : Button
- {
-     private bool _armed;
-     private bool _swallowing;
+@@ -23,7 +23,7 @@ struct TabRun {
+         in coordinator: MainContentCoordinator
+     ) -> TabRun? {
+         guard let tab = coordinator.tabManager.tabs.first(where: { $0.id == tabId }) else { return nil }
+-        if let missing = parameters.first(where: { !$0.isNull && $0.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) {
++        if let missing = parameters.first(where: { $0.isAwaitingValue }) {
+             coordinator.tabManager.mutate(tabId: tabId) {
+                 $0.execution.errorMessage = String(format: String(localized: "Missing value for parameter: %@"), ":\(missing.name)")
+             }
 ```
 
----
-
-### Incident Patch 2: `ddafb121` (2026-11-27)
-**Commit Message**: test(core-storage): the report test builds its profile without serde_json::json! (#4641)
-
-**File**: `core/crates/storage/src/connections/library/mod.rs` (modified, +3/-2)
+**File**: `apple/TablePro/Models/Query/QueryParameter.swift` (modified, +5/-0)
 ```diff
-@@ -93,8 +93,9 @@ impl ConnectionStore {
-             // Nothing written, so the file must still be the one it answers for.
-             return Err(StorageError::LibraryChanged.into());
-         }
--        // The write has landed, so a cleanup that cannot be written stays listed for the next write, and the host still
--        // gets the digest the file holds; an error here would leave it a tag for bytes the file no longer has.
-+        // The write has landed, so a cleanup that cannot be written stays listed for the next write and the host still
-+        // gets the landed write's digest. One that fails after its rename leaves bytes the host is not given, so its
-+        // next write is refused as a change: bytes read back from the file are never vouched for.
-         if let Err(error) = self.settle_secrets(&mut state, delete) {
-             tracing::warn!(%error, "the secrets a library write took out stay listed for the next write");
-         }
-```
-
-**File**: `core/crates/storage/src/connections/store_tests.rs` (modified, +1/-1)
-```diff
-@@ -556,7 +556,7 @@ fn journaled(root: &TempDir) -> (ConnectionStore, Arc<Recording>) {
-     (store, journal)
- }
- 
--fn ssh_profile() -> SshProfile {
-+pub(super) fn ssh_profile() -> SshProfile {
-     SshProfile {
-         id: Uuid::new_v4(),
-         name: "p".to_owned(),
-```
-
-**File**: `core/crates/storage/src/connections/written_tests.rs` (modified, +5/-8)
-```diff
-@@ -2,12 +2,11 @@ use std::path::Path;
- 
- use secrecy::SecretString;
- use tempfile::TempDir;
--use uuid::Uuid;
- 
--use super::super::store_tests::plain;
-+use super::super::store_tests::{plain, ssh_profile};
- use super::*;
- use crate::StoragePaths;
--use crate::connections::{LibraryChange, LibraryWrite, SshProfile};
-+use crate::connections::{LibraryChange, LibraryWrite};
- 
- fn paths(root: &TempDir) -> StoragePaths {
-     StoragePaths::under(root.path(), "tablepro", "app.tablepro.TablePro")
-@@ -66,10 +65,8 @@ fn a_pull_reports_what_it_wrote_once() {
- fn a_host_write_is_not_reported() {
-     let root = TempDir::new().expect("tempdir");
-     let store = reporting(&root);
--    let profile: SshProfile = serde_json::from_value(serde_json::json!({
--        "id": Uuid::from_u128(7), "name": "edge", "host": "edge.example.com", "auth": {"kind": "agent"},
--    }))
--    .expect("a profile");
-+    let profile = ssh_profile();
-+    let profile_id = profile.id;
- 
-     let with_profile = store
-         .replace_library_blocking::<StorageError>(
-@@ -110,7 +107,7 @@ fn a_host_write_is_not_reported() {
-         .expect("a rebuild");
- 
-     assert!(written.is_some());
--    assert_eq!(deleted, [Uuid::from_u128(7)]);
-+    assert_eq!(deleted, [profile_id]);
-     assert!(store.take_written_blocking().expect("take").is_empty());
- }
- 
-```
-
----
-
-### Incident Patch 3: `dc152430` (2026-11-27)
-**Commit Message**: fix(windows): make the command palette's commit event args a class (#4638)
-
-**File**: `windows/src/TablePro.App/Views/CommandPalette.xaml.cs` (modified, +6/-1)
-```diff
-@@ -11,7 +11,12 @@
- 
- namespace TablePro.App.Views;
- 
--public sealed record PaletteCommitEventArgs(PaletteItem Item, PaletteCommitIntent Intent) : System.EventArgs;
-+public sealed class PaletteCommitEventArgs(PaletteItem item, PaletteCommitIntent intent) : EventArgs
-+{
-+    public PaletteItem Item { get; } = item;
+@@ -28,6 +28,11 @@ struct QueryParameter: Identifiable, Codable, Equatable, Hashable, Sendable {
+         self.type = type
+         self.isNull = isNull
+     }
 +
-+    public PaletteCommitIntent Intent { get; } = intent;
-+}
++    // The run needs a value the panel has not filled: not explicitly NULL and blank.
++    var isAwaitingValue: Bool {
++        !isNull && value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
++    }
+ }
  
- // The command palette overlay: a Popup over the owning window's Root, a search box, a scope bar and the ranked list the
- // PaletteModel feeds. It mirrors the macOS QuickSwitcher panel, which WinUI has no borderless NSPanel for.
+ extension QueryParameterType {
+```
+
+**File**: `apple/TablePro/Resources/Localizable.xcstrings` (modified, +4/-0)
+```diff
+@@ -191243,6 +191243,9 @@
+           }
+         }
+       }
++    },
++    "Show or hide the query's parameters" : {
++
+     },
+     "Show partitions" : {
+       "localizations" : {
+@@ -232624,6 +232627,7 @@
+       }
+     },
+     "This will fetch approximately %@ more rows. Large result sets use significant memory. Continue?" : {
++      "extractionState" : "stale",
+       "localizations" : {
+         "fr" : {
+           "stringUnit" : {
+```
+
+**File**: `apple/TablePro/Views/Editor/QueryEditorBar.swift` (modified, +22/-0)
+```diff
+@@ -32,7 +32,12 @@ struct QueryEditorBar: View {
+     /// menu, which is the control that produces the history it is telling the reader about.
+     let showsHistoryTip: Bool
+ 
++    /// The query has bind parameters, so the panel that fills them can be shown or hidden.
++    let hasParameters: Bool
++    let parametersVisible: Bool
++
+     let onAIAction: (AIQueryAction) -> Void
++    let onToggleParameters: () -> Void
+     let onRun: () -> Void
+     let onRunAllStatements: () -> Void
+     let onRunWithoutLimit: () -> Void
+@@ -63,6 +68,10 @@ struct QueryEditorBar: View {
+ 
+             Spacer(minLength: 8)
+ 
++            if hasParameters {
++                parametersToggle
++            }
++
+             editingCommands
+ 
+             if commands.aiActions.isVisible {
+@@ -96,6 +105,19 @@ struct QueryEditorBar: View {
+         .fixedSize()
+     }
+ 
++    // The panel stays open once shown, so Run runs; this is the way back to it after it is closed.
++    private var parametersToggle: some View {
++        Toggle(isOn: Binding(get: { parametersVisible }, set: { _ in onToggleParameters() })) {
++            Label(String(localized: "Parameters"), systemImage: "curlybraces")
++        }
++        .toggleStyle(.button)
++        .labelStyle(.iconOnly)
++        .controlSize(.small)
++        .fixedSize()
++        .help(String(localized: "Show or hide the query's parameters"))
++        .accessibilityIdentifier("query-parameters-toggle")
++    }
++
+     private var aiControl: some View {
+         ControlGroup {
+             Button(String(localized: "Review"), systemImage: "sparkles") { onAIAction(.review) }
+```
+
+**File**: `apple/TablePro/Views/Main/Child/MainEditorContentView.swift` (modified, +3/-0)
+```diff
+@@ -1148,7 +1148,10 @@ extension MainEditorContentView {
+                     isExecuting: isExecuting,
+                     vimMode: vimMode,
+                     showsHistoryTip: showsHistoryTip,
++                    hasParameters: !parameters.wrappedValue.isEmpty,
++                    parametersVisible: isParameterPanelVisible.wrappedValue,
+                     onAIAction: { action in coordinator.runAIQueryAction(action, target: .selectionOrStatementAtCursor) },
++                    onToggleParameters: { isParameterPanelVisible.wrappedValue.toggle() },
+                     onRun: { coordinator.runQuery(onTab: tab.id, viewport: .firstRow) },
+                     onRunAllStatements: { coordinator.runAllStatements(onTab: tab.id) },
+                     onRunWithoutLimit: { coordinator.runQuery(onTab: tab.id, viewport: .firstRow, bypassRowLimit: true) },
+```
+
+**File**: `apple/TablePro/Views/Main/MainContentCoordinator.swift` (modified, +3/-1)
+```diff
+@@ -1079,7 +1079,9 @@ final class MainContentCoordinator: ObservableObject {
+                 let reconciled = detectAndReconcileParameters(sql: combinedSQL, existing: tab.content.queryParameters)
+                 tabManager.mutate(tabId: tabId) { $0.content.queryParameters = reconciled }
+ 
+-                guard tab.content.isParameterPanelVisible else {
++                // Open the panel only when a value is still missing. A restored tab whose panel was closed
++                // but whose parameters already carry values runs on the first press, not the second.
++                guard tab.content.isParameterPanelVisible || !reconciled.contains(where: { $0.isAwaitingValue }) else {
+                     tabManager.mutate(tabId: tabId) { $0.content.isParameterPanelVisible = true }
+                     return false
+                 }
+```
+
+**File**: `apple/TableProTests/Views/Editor/PaneBarThemeTests.swift` (modified, +3/-0)
+```diff
+@@ -65,7 +65,10 @@ struct PaneBarThemeTests {
+             isExecuting: false,
+             vimMode: nil,
+             showsHistoryTip: false,
++            hasParameters: false,
++            parametersVisible: false,
+             onAIAction: { _ in },
++            onToggleParameters: {},
+             onRun: {},
+             onRunAllStatements: {},
+             onRunWithoutLimit: {},
+```
+
+**File**: `apple/TableProTests/Views/Editor/QueryEditorPaneLayoutTests.swift` (modified, +3/-0)
+```diff
+@@ -39,7 +39,10 @@ enum QueryEditorPaneFixture {
+                         isExecuting: false,
+                         vimMode: vimMode,
+                         showsHistoryTip: false,
++                        hasParameters: false,
++                        parametersVisible: false,
+                         onAIAction: { _ in },
++                        onToggleParameters: {},
+                         onRun: {},
+                         onRunAllStatements: {},
+                         onRunWithoutLimit: {},
+```
+
+---
+
+### Incident Patch 2: `ed98511f` (2026-12-04)
+**Commit Message**: revert(core-postgres): drop the typed editor FETCH from #4870 (#4876)
+
+**File**: `Cargo.lock` (modified, +11/-11)
+```diff
+@@ -2348,7 +2348,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
+ dependencies = [
+  "libc",
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -2886,7 +2886,7 @@ dependencies = [
+  "gobject-sys",
+  "libc",
+  "system-deps 9.0.0",
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -5494,7 +5494,7 @@ dependencies = [
+ [[package]]
+ name = "postgres-protocol"
+ version = "0.6.12"
+-source = "git+https://github.com/TableProApp/rust-postgres?rev=ac80d06d2881b83a6a89a5a615f9016dce44212d#ac80d06d2881b83a6a89a5a615f9016dce44212d"
++source = "git+https://github.com/TableProApp/rust-postgres?rev=f8bdf78d12df410a1c1b485445a9d0683361a173#f8bdf78d12df410a1c1b485445a9d0683361a173"
+ dependencies = [
+  "base64 0.22.1",
+  "byteorder",
+@@ -5511,7 +5511,7 @@ dependencies = [
+ [[package]]
+ name = "postgres-types"
+ version = "0.2.14"
+-source = "git+https://github.com/TableProApp/rust-postgres?rev=ac80d06d2881b83a6a89a5a615f9016dce44212d#ac80d06d2881b83a6a89a5a615f9016dce44212d"
++source = "git+https://github.com/TableProApp/rust-postgres?rev=f8bdf78d12df410a1c1b485445a9d0683361a173#f8bdf78d12df410a1c1b485445a9d0683361a173"
+ dependencies = [
+  "bytes",
+  "chrono",
+@@ -5820,7 +5820,7 @@ dependencies = [
+  "once_cell",
+  "socket2",
+  "tracing",
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -6417,7 +6417,7 @@ dependencies = [
+  "errno",
+  "libc",
+  "linux-raw-sys",
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -6475,7 +6475,7 @@ dependencies = [
+  "security-framework",
+  "security-framework-sys",
+  "webpki-root-certs",
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -8497,10 +8497,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
+ dependencies = [
+  "fastrand",
+- "getrandom 0.3.4",
++ "getrandom 0.4.3",
+  "once_cell",
+  "rustix",
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -8767,7 +8767,7 @@ dependencies = [
+ [[package]]
+ name = "tokio-postgres"
+ version = "0.7.18"
+-source = "git+https://github.com/TableProApp/rust-postgres?rev=ac80d06d2881b83a6a89a5a615f9016dce44212d#ac80d06d2881b83a6a89a5a615f9016dce44212d"
++source = "git+https://github.com/TableProApp/rust-postgres?rev=f8bdf78d12df410a1c1b485445a9d0683361a173#f8bdf78d12df410a1c1b485445a9d0683361a173"
+ dependencies = [
+  "async-trait",
+  "byteorder",
+@@ -9705,7 +9705,7 @@ version = "0.1.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
+ dependencies = [
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+```
+
+**File**: `Cargo.toml` (modified, +8/-9)
+```diff
+@@ -230,16 +230,15 @@ testcontainers = { version = "0.27", default-features = false, features = ["aws-
+ testcontainers-modules = { version = "0.15", default-features = false, features = ["aws-lc-rs"] }
+ oo7 = { version = "0.6", default-features = false, features = ["tokio", "native_crypto", "unstable"] }
+ 
+-# TablePro's fork of rust-postgres, pinned by revision: the tokio-postgres-v0.7.18 tag, the copy_in
+-# fix in rust-postgres/rust-postgres#1402 (without which a COPY the server refuses before copy-in
+-# mode leaves the connection out of step), and query_typed_raw_with_formats, which picks text or
+-# binary per result column so the editor reads numbers typed without rewriting the user's SQL. All
+-# three crates come from the fork, so the driver's postgres-types and postgres-protocol stay the ones
+-# tokio-postgres uses. Remove this once a tokio-postgres release has the fixes.
++# TablePro's fork of rust-postgres, pinned by revision: the tokio-postgres-v0.7.18 tag plus the
++# copy_in fix in rust-postgres/rust-postgres#1402, without which a COPY the server refuses before
++# copy-in mode leaves the connection out of step. All three crates come from the fork, so the
++# driver's postgres-types and postgres-protocol stay the ones tokio-postgres uses. Remove this
++# once a tokio-postgres release has the fix.
+ [patch.crates-io]
+-tokio-postgres = { git = "https://github.com/TableProApp/rust-postgres", rev = "ac80d06d2881b83a6a89a5a615f9016dce44212d" }
+-postgres-types = { git = "https://github.com/TableProApp/rust-postgres", rev = "ac80d06d2881b83a6a89a5a615f9016dce44212d" }
+-postgres-protocol = { git = "https://github.com/TableProApp/rust-postgres", rev = "ac80d06d2881b83a6a89a5a615f9016dce44212d" }
++tokio-postgres = { git = "https://github.com/TableProApp/rust-postgres", rev = "f8bdf78d12df410a1c1b485445a9d0683361a173" }
++postgres-types = { git = "https://github.com/TableProApp/rust-postgres", rev = "f8bdf78d12df410a1c1b485445a9d0683361a173" }
++postgres-protocol = { git = "https://github.com/TableProApp/rust-postgres", rev = "f8bdf78d12df410a1c1b485445a9d0683361a173" }
+ # TablePro's fork of sqlx, pinned by revision: the v0.9.1 tag plus a sqlx-mysql fix that reads a
+ # result set wider than 4096 columns, which 0.9.1 refuses though MySQL returns one. sqlx-core
+ # comes from the fork too, unchanged, since sqlx-mysql takes it from its own repository and every
+```
+
+**File**: `core/crates/drivers/postgres/src/codec/decode.rs` (modified, +1/-63)
+```diff
+@@ -2,7 +2,7 @@ use std::fmt::Write as _;
+ 
+ use chrono::{DateTime, NaiveDate, NaiveDateTime, Utc};
+ use postgres_protocol::types as wire;
+-use postgres_types::{Date, Format, FromSql, Kind, Timestamp, Type};
++use postgres_types::{Date, FromSql, Kind, Timestamp, Type};
+ use tablepro_core::Value;
+ use tablepro_core::export::value_to_text;
+ use tablepro_core::value::{
+@@ -92,29 +92,6 @@ pub(crate) fn decodes_natively(ty: &Type) -> bool {
+     }
+ }
+ 
+-/// The wire format a result column of this type comes back in when the
+-/// caller picks per column: binary where the driver decodes it exactly
+-/// so a number reads as a number, text otherwise. It matches `read_form`,
+-/// so the editor reads values the way the generated-query path does
+-/// without having to rewrite the user's SQL to cast every column.
+-pub(crate) fn result_format(ty: &Type) -> Format {
+-    if decodes_natively(ty) {
+-        Format::Binary
+-    } else {
+-        Format::Text
+-    }
+-}
+-
+-/// A non-NULL value a result returned in text, kept as the server
+-/// rendered it. Invalid UTF-8 reads back as undecodable, never as a NULL
+-/// that would hide it.
+-pub(crate) fn decode_text(ty: &Type, raw: &[u8]) -> Value {
+-    match std::str::from_utf8(raw) {
+-        Ok(text) => Value::Text(text.to_owned()),
+-        Err(_) => undecodable(ty, UndecodableReason::InvalidEncoding),
+-    }
+-}
+-
+ fn decode(ty: &Type, raw: &[u8]) -> Result<Value, Failure> {
+     match ty.kind() {
+         Kind::Array(element) => return Ok(decode_array(ty, element, raw)?),
+@@ -532,45 +509,6 @@ mod tests {
+         assert_eq!(read.text, "[1,5)");
+     }
+ 
+-    #[test]
+-    fn result_format_is_binary_for_types_decoded_exactly_and_text_otherwise() {
+-        for ty in [
+-            Type::INT2,
+-            Type::INT4,
+-            Type::INT8,
+-            Type::OID,
+-            Type::FLOAT8,
+-            Type::NUMERIC,
+-            Type::TEXT,
+-            Type::UUID,
+-            Type::POINT,
+-            Type::INT4_ARRAY,
+-        ] {
+-            assert!(matches!(result_format(&ty), Format::Binary), "{ty}");
+-        }
+-        let mood = Type::new(
+-            "mood".to_owned(),
+-            99_999,
+-            Kind::Enum(vec!["sad".to_owned(), "happy".to_owned()]),
+-            "public".to_owned(),
+-        );
+-        for ty in [Type::MONEY, Type::INT4_RANGE, mood] {
+-            assert!(matches!(result_format(&ty), Format::Text), "{ty}");
+-        }
+-    }
+-
+-    #[test]
+-    fn a_text_cell_keeps_the_servers_rendering_and_marks_invalid_utf8() {
+-        assert_eq!(
+-            decode_text(&Type::INT4_RANGE, b"[1,5)"),
+-            Value::Text("[1,5)".to_owned())
+-        );
+-        let Value::Undecodable(bad) = decode_text(&Type::MONEY, &[0xff, 0xfe]) else {
+-            panic!("invalid UTF-8 decoded");
+-        };
+-        assert_eq!(bad.reason, UndecodableReason::InvalidEncoding);
+-    }
+-
+     #[test]
+     fn quoting_follows_the_composite_text_rules() {
+         assert_eq!(quote_element("plain", ",{}"), "plain");
+```
+
+**File**: `core/crates/drivers/postgres/src/codec/mod.rs` (modified, +2/-2)
+```diff
+@@ -13,8 +13,8 @@ mod temporal_wire;
+ mod text_array;
+ mod wire_error;
+ 
+-pub(crate) use decode::{decodes_natively, result_format};
++pub(crate) use decode::decodes_natively;
+ pub(crate) use pg_param::typed;
+-pub(crate) use raw_cell::{RawCell, TextCell};
++pub(crate) use raw_cell::RawCell;
+ pub(crate) use text_array::TextArray;
+ pub(crate) use wire_error::WireError;
+```
+
+**File**: `core/crates/drivers/postgres/src/codec/raw_cell.rs` (modified, +1/-22)
+```diff
+@@ -3,7 +3,7 @@ use std::error::Error;
+ use postgres_types::{FromSql, Type};
+ use tablepro_core::Value;
+ 
+-use super::decode::{decode_binary, decode_text};
++use super::decode::decode_binary;
+ 
+ /// One cell of a binary result, whatever its type.
+ ///
+@@ -26,27 +26,6 @@ impl<'a> FromSql<'a> for RawCell {
+     }
+ }
+ 
+-/// One cell a result returned in text, whatever its type: the server's
+-/// own rendering. It accepts every type, so a column read as text, which
+-/// `result_format` picks for a type with no exact binary decoder, is read
+-/// back by its bytes rather than by a Rust type.
+-#[derive(Debug, Clone, PartialEq)]
+-pub(crate) struct TextCell(pub(crate) Value);
+-
+-impl<'a> FromSql<'a> for TextCell {
+-    fn from_sql(ty: &Type, raw: &'a [u8]) -> Result<Self, Box<dyn Error + Sync + Send>> {
+-        Ok(Self(decode_text(ty, raw)))
+-    }
+-
+-    fn from_sql_null(_: &Type) -> Result<Self, Box<dyn Error + Sync + Send>> {
+-        Ok(Self(Value::Null))
+-    }
+-
+-    fn accepts(_: &Type) -> bool {
+-        true
+-    }
+-}
+-
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+```
+
+**File**: `core/crates/drivers/postgres/src/editor/run.rs` (modified, +9/-144)
+```diff
+@@ -7,8 +7,7 @@ use tablepro_core::sql_syntax::{SourceTable, SqlGrammar, turns_read_write};
+ use tablepro_core::{
+     DriverError, ReadOnlyRefusal, ResultBatch, ResultEvent, ResultSink, RowLimit, RunEnd, SinkFlow, Truncation, Value,
+ };
+-use tokio_postgres::types::{Format, Type};
+-use tokio_postgres::{Column, Row, RowStream, SimpleQueryMessage, SimpleQueryStream};
++use tokio_postgres::{SimpleQueryMessage, SimpleQueryStream};
+ use tracing::debug;
+ 
+ use super::cursor_flight::{
+@@ -22,8 +21,7 @@ use super::statement_class::{StatementClass, classify};
+ use super::stop_watch::{Interrupt, StopWatch};
+ use super::transaction_tracker::{KnownState, Next, PROBE_RELEASE, PROBE_SAVEPOINT, probe_answer};
+ use crate::cancel::acknowledges_stop;
+-use crate::catalog::{result_column, text_column};
+-use crate::codec::{RawCell, TextCell, result_format};
++use crate::catalog::text_column;
+ use crate::errors::{map_error, read_only_refusal, sqlstate};
+ 
+ /// What a message is for.
+@@ -216,7 +214,7 @@ impl<'a> Run<'a> {
+             self.abandon_cursor(owner, true).await?;
+             return Ok(Some(DriverError::Cancelled));
+         }
+-        self.fetch_rows(owner, traced).await
++        self.fetch_rows(class, owner, traced).await
+     }
+ 
+     // A failed open fails the DECLARE before it plans anything, so no part of the statement runs outside the
+@@ -284,18 +282,16 @@ impl<'a> Run<'a> {
+         })
+     }
+ 
+-    // The FETCH goes through the extended protocol so each result column comes back binary where the driver decodes
+-    // it exactly and text otherwise: a numeric column reads as a number, not as the text that sorts "10" before "9".
+-    // Its describe round trip is why it cannot share the open's flight. COMMIT closes a cursor declared without HOLD
+-    // and ends a block the FETCH aborted as a rollback, so it needs no answer before it goes; RELEASE leaves a cursor
+-    // open, so the savepoint's cursor is closed first. Both pipeline behind the FETCH's Execute. The connection reads
+-    // ahead into the notice queue, so a notice the COMMIT raises can reach the sink before the last rows.
++    // COMMIT closes a cursor declared without HOLD and ends a block the FETCH aborted as a rollback, so it needs no
++    // answer before it goes. RELEASE leaves a cursor open, so the savepoint's cursor is closed first. The connection
++    // reads ahead into the notice queue, so a notice the COMMIT raises can reach the sink before the last rows.
+     async fn fetch_rows(
+         &mut self,
++        class: StatementClass,
+         owner: CursorOwner,
+         traced: Option<TracedTable>,
+     ) -> Result<Option<DriverError>, Lost> {
+-        let opened = self.open_fetch().await?;
++        let fetching = self.queue(&fetch(self.limit)).await?;
+         let closing = match owner {
+             CursorOwner::Driver { .. } => None,
+             CursorOwner::Savepoint => Some(self.queue(CLOSE).await?),
+@@ -305,11 +301,7 @@ impl<'a> Run<'a> {
+             CursorOwner::Savepoint => self.queue(RELEASE_SAVEPOINT).await?,
+         };
+         self.traced = traced;
+-        let fetched = match opened {
+-            Ok(stream) => self.drain_rows(stream).await,
+-            // The FETCH failed before any row; the cursor's end still runs to undo its transaction or savepoint.
+-            Err(error) => Ok(Some(error)),
+-        };
++        let fetched = self.drain(fetching, Role::User { class, cursor: true }).await;
+         self.traced = None;
+         let fetched = fetched?;
+         self.forward_notices().await;
+@@ -516,117 +508,6 @@ impl<'a> Run<'a> {
+         }
+     }
+ 
+-    // Open the FETCH as a typed query. `result_format` picks text or binary for each column from its description,
+-    // so a cancel that fires during the describe round trip sends its request while this keeps reading, as a drain
+-    // does. The cursor is already declared, so the FETCH carries no parameters.
+-    async fn open_fetch(&mut self) -> Result<Result<RowStream, DriverError>, Lost> {
+-        self.watch.settle().await;
+-        let sql = fetch(self.limit);
+-        let client = &self.core.client;
+-        let mut flight = std::pin::pin!(client.query_typed_raw_with_formats(
+-            &sql,
+-            Vec::<(i32, Type)>::new(),
+-            |column: &Column| result_format(column.type_()),
+-        ));
+-        let opened = loop {
+-            tokio::select! {
+-                biased;
+-                opened = &mut flight => break opened,
+-                interrupt = self.watch.triggered(), if self.watch.fired().is_none() => {
+-                    let running = Some((Arc::clone(&self.core.endpoint), self.core.cancel_token.clone()));
+-                    self.watch.fire(interrupt, running);
+-                }
+-                () = self.watch.gave_up(), if self.watch.fired().is_some() => return Err(Lost),
+-            }
+-        };
+-        Ok(opened.map_err(|error| map_error(&error)))
+-    }
+-
+-    // Read the FETCH's rows, keeping the first error and stopping
+```
+
+**File**: `core/crates/drivers/postgres/tests/integration/editor_session.rs` (modified, +0/-41)
+```diff
+@@ -26,47 +26,6 @@ fn texts(events: &Events) -> Vec<String> {
+     events.rows().iter().flatten().map(text).collect()
+ }
+ 
+-/// A numeric column comes back decoded to its type, so the result store orders it by value ("10"
+-/// after "9") rather than as the text the simple protocol used to return, which sorted "10" first.
+-/// The store's own sort is pinned in `tablepro_ffi::results::store::tests`.
+-#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+-#[ignore = "requires docker"]
+-async fn a_numeric_column_reads_back_typed_not_as_text() {
+-    let fixture = start().await;
+-    let connection = connect(&fixture, false).await;
+-    let session = session(connection.as_ref()).await;
+-
+-    let events = run_ok(
+-        session.as_ref(),
+-        "SELECT n, n::numeric / 2 AS half FROM (VALUES (2), (10), (9)) AS t(n)",
+-    )
+-    .await;
+-
+-    let rows = events.rows();
+-    assert_eq!(
+-        rows.iter().map(|row| row[0].clone()).collect::<Vec<_>>(),
+-        [Value::Int(2), Value::Int(10), Value::Int(9)]
+-    );
+-    assert!(
+-        rows.iter().all(|row| matches!(row[1], Value::Decimal(_))),
+-        "a numeric expression reads back as a decimal: {rows:?}"
+-    );
+-}
+-
+-/// A type with no exact binary decoder still comes back as the server's own text, as before: the
+-/// per-column format asks for it in text, not binary.
+-#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+-#[ignore = "requires docker"]
+-async fn a_type_without_a_binary_decoder_reads_back_as_server_text() {
+-    let fixture = start().await;
+-    let connection = connect(&fixture, false).await;
+-    let session = session(connection.as_ref()).await;
+-
+-    let events = run_ok(session.as_ref(), "SELECT '[1,5)'::int4range AS r").await;
+-
+-    assert_eq!(events.rows(), [[Value::Text("[1,5)".to_owned())]]);
+-}
+-
+ #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+ #[ignore = "requires docker"]
+ async fn begin_update_rollback_persists_state() {
+```
+
+**File**: `linux/changelog.d/4870.fixed.md` (removed, +0/-1)
+```diff
+@@ -1 +0,0 @@
+-The PostgreSQL query editor sorted a numeric column as text, so 10 came before 2.
+```
+
+---
+
+### Incident Patch 3: `697a6f30` (2026-12-04)
+**Commit Message**: perf(results): link the core result store and window ABI into the Apple build (#4872)
+
+**File**: `apple/Packages/TableProFFI/CHeaders/window_abi.h` (added, +42/-0)
+```diff
+@@ -0,0 +1,42 @@
++// The window cursor ABI of core/crates/ffi/src/window_abi.rs, for the Swift TableProFFIC module. UniFFI generates the
++// rest of that module; these raw extern "C" functions are not UniFFI, so they are declared here by hand and pinned to
++// the Rust structs by the layout test in window_abi.rs. Windows reads the same ABI through csbindgen (ResultCursor.cs).
++// build-core.sh copies this into the generated include directory and adds it to the module map.
++#pragma once
++
++#include <stdint.h>
++
++// One window of a result set, valid until the cursor's next fetch or its free. Cells are column by column: the cell of
++// row r and column c is (c - first_column) * row_count + (r - first_row). A cell's text is
++// text[offsets[cell] .. offsets[cell + 1]], UTF-8. nulls and truncated hold one bit per cell, lowest bit first.
++// column_kinds and cell_kinds hold a ValueKind byte each; a cell's kind says what its raw holds.
++typedef struct TpWindow {
++    uint64_t first_row;
++    uint64_t total_rows;
++    uint32_t row_count;
++    uint32_t first_column;
++    uint32_t column_count;
++    uint32_t finished;
++    const uint8_t *column_kinds;
++    const uint8_t *cell_kinds;
++    const uint8_t *nulls;
++    const uint8_t *truncated;
++    const int64_t *raw;
++    const uint32_t *offsets;
++    const uint8_t *text;
++} TpWindow;
++
++// A cursor over one result set, opened by ResultSet.openCursor(). One thread reads it at a time.
++typedef struct TpCursor TpCursor;
++
++// Packs the rows from first_row and the columns from first_column that the set holds, up to the counts asked for.
++// Null when cursor is null or the window's text could pass 4 GiB.
++const TpWindow *tablepro_cursor_fetch(TpCursor *cursor, uint64_t first_row, uint32_t row_count, uint32_t first_column,
++                                      uint32_t column_count, uint32_t max_chars);
++
++// As tablepro_cursor_fetch, with each line break in a cell kept as one '\n', for a grid that wraps its cells.
++const TpWindow *tablepro_cursor_fetch_lines(TpCursor *cursor, uint64_t first_row, uint32_t row_count,
++                                            uint32_t first_column, uint32_t column_count, uint32_t max_chars);
++
++// Frees a cursor ResultSet.openCursor() returned, once.
++void tablepro_cursor_free(TpCursor *cursor);
+```
+
+**File**: `apple/Packages/TableProFFI/Sources/TableProFFI/ResultCursor.swift` (added, +121/-0)
+```diff
+@@ -0,0 +1,121 @@
++import TableProFFIC
++
++// Reads a result set one window at a time off the core's columnar store, the macOS side of the window ABI the Windows
++// app reads through ResultCursor.cs (core ADR 0003, 0063). It keeps its packing buffers between fetches and hands out
++// windows that point into them, so one reader owns it: not Sendable, never shared across tasks, as the window ABI
++// requires. Open it over a ResultSet, read the visible rows and columns, build strings only for drawn cells.
++public final class ResultCursor {
++    private let handle: OpaquePointer
++    private var generation: Int = 0
++
++    // Takes the address ResultSet.openCursor() returns and frees it once, on deinit.
++    public init?(_ set: ResultSet) {
++        guard let handle = OpaquePointer(bitPattern: UInt(set.openCursor())) else { return nil }
++        self.handle = handle
++    }
++
++    deinit {
++        tablepro_cursor_free(handle)
++    }
++
++    // The rows from firstRow and the columns from firstColumn the set holds, up to the counts asked for, each cell cut
++    // at maxCharacters. nil when the window's text could pass 4 GiB: ask for fewer cells or characters. Readable until
++    // the next fetch. keepLineBreaks keeps each line break as one "\n", for a grid that wraps its cells.
++    public func fetch(
++        firstRow: UInt64,
++        rowCount: UInt32,
++        firstColumn: UInt32,
++        columnCount: UInt32,
++        maxCharacters: UInt32,
++        keepLineBreaks: Bool = false
++    ) -> ResultWindow? {
++        let window = keepLineBreaks
++            ? tablepro_cursor_fetch_lines(handle, firstRow, rowCount, firstColumn, columnCount, maxCharacters)
++            : tablepro_cursor_fetch(handle, firstRow, rowCount, firstColumn, columnCount, maxCharacters)
++        generation += 1
++        guard let window else { return nil }
++        return ResultWindow(cursor: self, window: window, generation: generation)
++    }
++
++    fileprivate func check(_ generation: Int) {
++        precondition(generation == self.generation, "a later fetch or the cursor's release replaced this window")
++    }
++}
++
++// One window's cells, row and column counted from the window's first. Each read checks no later fetch replaced the
++// memory. Cells are column by column: cell(row, column) = column * rowCount + row.
++public struct ResultWindow {
++    private let cursor: ResultCursor
++    private let window: UnsafePointer<TpWindow>
++    private let generation: Int
++
++    fileprivate init(cursor: ResultCursor, window: UnsafePointer<TpWindow>, generation: Int) {
++        self.cursor = cursor
++        self.window = window
++        self.generation = generation
++    }
++
++    private var live: UnsafePointer<TpWindow> {
++        cursor.check(generation)
++        return window
++    }
++
++    public var firstRow: UInt64 { live.pointee.first_row }
++    // The set's rows at the moment its cells were read.
++    public var totalRows: UInt64 { live.pointee.total_rows }
++    public var rowCount: Int { Int(live.pointee.row_count) }
++    public var firstColumn: Int { Int(live.pointee.first_column) }
++    public var columnCount: Int { Int(live.pointee.column_count) }
++    public var isFinished: Bool { live.pointee.finished != 0 }
++
++    public func columnKind(_ column: Int) -> ValueKind {
++        precondition(column >= 0 && column < columnCount)
++        return valueKindFromByte(byte: live.pointee.column_kinds[column])
++    }
++
++    // What raw(row:column:) means. A null cell has its column's kind.
++    public func kind(row: Int, column: Int) -> ValueKind {
++        valueKindFromByte(byte: live.pointee.cell_kinds[cell(row, column)])
++    }
++
++    public func isNull(row: Int, column: Int) -> Bool {
++        bit(live.pointee.nulls, cell(row, column))
++    }
++
++    // Cut at the fetch's character cap.
++    public func isTruncated(row: Int, column: Int) -> Bool {
++        bit(live.pointee.truncated, cell(row, column))
++    }
++
++    // Read by the cell's kind, for locale formatting of numbers and dates.
++    public func raw(row: Int, column: Int) -> Int64 {
++        live.pointee.raw[cell(row, column)]
++    }
++
++    // The cell's UTF-8 bytes in the window's buffer, valid only until the next fetch and only while this window is held.
++    // Private so no caller keeps the pointer past either: text(row:column:) reads it into an owned String in place. The
++    // grid's zero-copy reader comes with the follow-on, as a scoped accessor that holds the cursor for the read.
++    private func utf8(row: Int, column: Int) -> UnsafeBufferPointer<UInt8> {
++        let window = live
++        let at = cell(row, column)
++        let start = window.pointee.offsets[at]
++        let end = window.pointee.offsets[at + 1]
++        return UnsafeBufferPointer(start: window.pointee.text.advanced(by: Int(start)), count: Int(end - start))
++    }
++
++    // The cell's text, nil for SQL NULL. Builds a String, so call it only for the cells drawn. The store holds UTF-8, so
++    // a stray byte shows
+```
+
+**File**: `apple/Packages/TableProFFI/Tests/TableProFFITests/ResultCursorTests.swift` (added, +89/-0)
+```diff
+@@ -0,0 +1,89 @@
++import Foundation
++import TableProFFI
++import Testing
++
++// Fills a store through the host builder and reads it back through the window cursor: the macOS result path the app
++// builds on (core ADR 0063). Proves the raw window ABI reaches Swift and the cells read back as fed.
++struct ResultCursorTests {
++    private func builder() -> HostResultBuilder {
++        HostResultBuilder(index: 0, columns: [
++            HostColumn(name: "id", typeName: "int"),
++            HostColumn(name: "note", typeName: "text")
++        ])
++    }
++
++    private func filled() -> HostResultBuilder {
++        let builder = builder()
++        _ = builder.append(rows: [
++            [.text(text: "1"), .text(text: "first")],
++            [.text(text: "2"), .null],
++            [.text(text: "3"), .bytes(bytes: Data([0xca, 0xfe]))]
++        ])
++        builder.finish(totalRows: 3, cut: false)
++        return builder
++    }
++
++    @Test func aWindowReadsBackTheCellsTheHostFed() throws {
++        let set = filled().set()
++        let cursor = try #require(ResultCursor(set))
++
++        let window = try #require(cursor.fetch(firstRow: 0, rowCount: 50, firstColumn: 0, columnCount: 10, maxCharacters: 100))
++
++        #expect(window.rowCount == 3)
++        #expect(window.totalRows == 3)
++        #expect(window.columnCount == 2)
++        #expect(window.isFinished)
++        #expect(window.columnKind(0) == .other)
++        #expect(window.text(row: 0, column: 0) == "1")
++        #expect(window.text(row: 0, column: 1) == "first")
++        #expect(window.text(row: 1, column: 1) == nil)
++        #expect(window.isNull(row: 1, column: 1))
++        #expect(window.text(row: 2, column: 1) == "0xcafe")
++        #expect(window.kind(row: 2, column: 1) == .bytes)
++        #expect(window.raw(row: 2, column: 1) == 2)
++    }
++
++    @Test func columnsCarryTheirTypeName() {
++        let columns = filled().set().columns()
++
++        #expect(columns.map(\.name) == ["id", "note"])
++        #expect(columns.map(\.typeName) == ["int", "text"])
++        #expect(columns[0].valueKind == .other)
++    }
++
++    @Test func aCellCutAtTheCharacterCapReadsAsTruncated() throws {
++        let builder = HostResultBuilder(index: 0, columns: [HostColumn(name: "note", typeName: "text")])
++        _ = builder.append(rows: [[.text(text: "a long value")]])
++        builder.finish(totalRows: 1, cut: false)
++        let cursor = try #require(ResultCursor(builder.set()))
++
++        let window = try #require(cursor.fetch(firstRow: 0, rowCount: 1, firstColumn: 0, columnCount: 1, maxCharacters: 4))
++
++        #expect(window.text(row: 0, column: 0) == "a lo")
++        #expect(window.isTruncated(row: 0, column: 0))
++    }
++
++    @Test func aSortedSetReadsThroughItsOrder() async throws {
++        let builder = HostResultBuilder(index: 0, columns: [HostColumn(name: "v", typeName: "text")])
++        _ = builder.append(rows: [[.text(text: "cherry")], [.text(text: "apple")], [.text(text: "banana")]])
++        builder.finish(totalRows: 3, cut: false)
++
++        let sorted = try await builder.set().sorted(column: 0, ascending: true, cancel: nil)
++        let cursor = try #require(ResultCursor(sorted))
++        let window = try #require(cursor.fetch(firstRow: 0, rowCount: 50, firstColumn: 0, columnCount: 1, maxCharacters: 100))
++
++        #expect(window.rowCount == 3)
++        #expect((0..<3).map { window.text(row: $0, column: 0) } == ["apple", "banana", "cherry"])
++    }
++
++    // A window read into a wider column range keeps the range, so the grid can ask for a margin past the table.
++    @Test func aWindowPastTheColumnsIsEmptyAndKeepsItsRange() throws {
++        let cursor = try #require(ResultCursor(filled().set()))
++
++        let window = try #require(cursor.fetch(firstRow: 10, rowCount: 50, firstColumn: 0, columnCount: 2, maxCharacters: 100))
++
++        #expect(window.rowCount == 0)
++        #expect(window.totalRows == 3)
++        #expect(window.columnCount == 2)
++    }
++}
+```
+
+**File**: `apple/scripts/build-core.sh` (modified, +9/-0)
+```diff
+@@ -115,6 +115,15 @@ cargo run --locked --quiet -p tablepro-bindgen --bin uniffi-bindgen-swift -- \
+     "$(archive "${TRIPLES[0]}")" "$BUILD_DIR/include"
+ mv "$BUILD_DIR/include/TableProFFI.swift" "$PACKAGE_DIR/Sources/TableProFFI/TableProFFI.swift"
+ 
++# The window cursor ABI (core/crates/ffi/src/window_abi.rs) is raw extern "C", not UniFFI, so its hand-written header
++# joins the generated TableProFFIC module. The header is pinned to the Rust structs by window_abi.rs's layout test.
++cp "$PACKAGE_DIR/CHeaders/window_abi.h" "$BUILD_DIR/include/window_abi.h"
++awk '{ print } /header "TableProFFIC.h"/ { print "    header \"window_abi.h\"" }' \
++    "$BUILD_DIR/include/module.modulemap" > "$BUILD_DIR/include/module.modulemap.tmp"
++mv "$BUILD_DIR/include/module.modulemap.tmp" "$BUILD_DIR/include/module.modulemap"
++grep -q 'header "window_abi.h"' "$BUILD_DIR/include/module.modulemap" \
++    || { echo "build-core.sh: could not add window_abi.h to the TableProFFIC module map" >&2; exit 1; }
++
+ XCFRAMEWORK_ARGS=()
+ for library in "${LIBRARIES[@]}"; do
+     XCFRAMEWORK_ARGS+=(-library "$library" -headers "$BUILD_DIR/include")
+```
+
+**File**: `core/crates/ffi/src/host_result.rs` (added, +199/-0)
+```diff
+@@ -0,0 +1,199 @@
++// A result the host fills, for an app with no engine in the library: the macOS app opens a builder, feeds it the
++// rows its plugin returns, and reads the set back through the window cursor (core ADR 0063). The sink of #4523 adds a
++// typed column entry per engine; until then a plugin's cells arrive as the server's text or bytes and convert once here.
++
++use std::sync::Arc;
++
++use tablepro_core::Value;
++use tablepro_core::column::{ColumnType, ResultColumn};
++
++use crate::results::{ResultSet, ResultStore, ValueKind};
++
++#[derive(Debug, Clone, uniffi::Record)]
++pub struct HostColumn {
++    pub name: String,
++    // The engine's type name, shown as the column's type. The store reads the cells as the server's text, so the kind
++    // stays Other until the column-batch sink of #4523 carries a typed kind.
++    pub type_name: String,
++}
++
++// One cell as a plugin's frozen `PluginCellValue` carries it: text already formatted by the engine, raw bytes, or null.
++#[derive(Debug, Clone, uniffi::Enum)]
++pub enum HostCell {
++    Null,
++    Text { text: String },
++    Bytes { bytes: Vec<u8> },
++}
++
++impl From<HostCell> for Value {
++    fn from(cell: HostCell) -> Self {
++        match cell {
++            HostCell::Null => Value::Null,
++            HostCell::Text { text } => Value::Text(text),
++            HostCell::Bytes { bytes } => Value::Bytes(bytes),
++        }
++    }
++}
++
++// Fills one result set's store and hands back a `ResultSet` the host reads through a cursor. The store is internally
++// synchronised, so every method takes `&self`; the host appends in bounded batches, so the boundary copy of one batch
++// is all that is held twice.
++#[derive(Debug, uniffi::Object)]
++pub struct HostResultBuilder {
++    index: u32,
++    store: Arc<ResultStore>,
++}
++
++#[uniffi::export]
++impl HostResultBuilder {
++    #[uniffi::constructor]
++    pub fn new(index: u32, columns: Vec<HostColumn>) -> Arc<Self> {
++        Arc::new(Self {
++            index,
++            store: Arc::new(ResultStore::new(columns_of(columns))),
++        })
++    }
++
++    // Columns the engine resolved after the first rows (a `SELECT *` the server widens); kept only while the set holds
++    // the same count, as the store has it.
++    pub fn resolve_columns(&self, columns: Vec<HostColumn>) {
++        self.store.resolve_columns(columns_of(columns));
++    }
++
++    // Appends one batch of rows, row by row of cells, and returns the rows held after it.
++    pub fn append(&self, rows: Vec<Vec<HostCell>>) -> u64 {
++        self.store.append_rows(
++            rows.into_iter()
++                .map(|row| row.into_iter().map(Value::from).collect())
++                .collect(),
++        )
++    }
++
++    // Every row the set will hold is in. `cut` is true when the run dropped rows it held, by the driver or a limit.
++    pub fn finish(&self, total_rows: Option<u64>, cut: bool) {
++        self.store.finish_cut(total_rows, cut);
++    }
++
++    // The rows held now, in arrival order; read it through `open_cursor` or sort it with `sorted`.
++    pub fn set(&self) -> Arc<ResultSet> {
++        Arc::new(ResultSet::new(self.index, self.store.clone()))
++    }
++
++    // The bytes the store keeps for the set, for the host's off-screen budget (#4556).
++    pub fn held_bytes(&self) -> u64 {
++        self.store.held_bytes()
++    }
++}
++
++fn columns_of(columns: Vec<HostColumn>) -> Arc<[ResultColumn]> {
++    columns
++        .into_iter()
++        .map(|column| ResultColumn::new(column.name, ColumnType::untyped_text(column.type_name)))
++        .collect()
++}
++
++// The `ValueKind` a window's `column_kinds`/`cell_kinds` byte names, so the Swift reader never copies the 0..22 map.
++#[uniffi::export]
++pub fn value_kind_from_byte(byte: u8) -> ValueKind {
++    ValueKind::from_byte(byte)
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn columns() -> Vec<HostColumn> {
++        vec![
++            HostColumn {
++                name: "id".to_owned(),
++                type_name: "int".to_owned(),
++            },
++            HostColumn {
++                name: "note".to_owned(),
++                type_name: "text".to_owned(),
++            },
++        ]
++    }
++
++    fn rows() -> Vec<Vec<HostCell>> {
++        vec![
++            vec![
++                HostCell::Text { text: "1".to_owned() },
++                HostCell::Text {
++                    text: "first".to_owned(),
++                },
++            ],
++            vec![HostCell::Text { text: "2".to_owned() }, HostCell::Null],
++            vec![
++                HostCell::Text { text: "3".to_owned() },
++                HostCell::Bytes {
++                    bytes: vec![0xca, 0xfe],
++                },
++            ],
++        ]
++    }
++
++    #[test]
++    fn a_built_set_reads_back_its_cells_as_text_null_and_hex() {
++        let builder = HostResultBuilder::new(0, columns());
++
++        assert_eq!(builder.append(rows()), 3);
++        builder.finish(Some(3), false);
++        let set = builder.set();
++
++        assert_eq!(set
+```
+
+**File**: `core/crates/ffi/src/lib.rs` (modified, +1/-0)
+```diff
+@@ -30,6 +30,7 @@ mod foreign_import;
+ mod history;
+ mod host;
+ mod host_key;
++mod host_result;
+ mod host_stores;
+ mod import;
+ mod key_read;
+```
+
+**File**: `core/crates/ffi/src/window_abi.rs` (modified, +40/-0)
+```diff
+@@ -236,3 +236,43 @@ pub unsafe extern "C" fn tablepro_script_statements(
+         Ok(None) | Err(_) => 0,
+     }
+ }
++
++#[cfg(all(test, target_pointer_width = "64"))]
++mod tests {
++    use std::mem::{align_of, offset_of, size_of};
++
++    use super::{TpCursor, TpWindow, tablepro_cursor_fetch, tablepro_cursor_fetch_lines, tablepro_cursor_free};
++
++    // Pins the three cursor signatures the hand-written header declares. A changed argument or return type stops this
++    // compiling, which is the cue to update apple/Packages/TableProFFI/CHeaders/window_abi.h in step.
++    #[test]
++    fn the_cursor_functions_keep_the_signatures_the_hand_written_header_declares() {
++        let fetch: unsafe extern "C" fn(*mut TpCursor, u64, u32, u32, u32, u32) -> *const TpWindow = tablepro_cursor_fetch;
++        let lines: unsafe extern "C" fn(*mut TpCursor, u64, u32, u32, u32, u32) -> *const TpWindow =
++            tablepro_cursor_fetch_lines;
++        let free: unsafe extern "C" fn(*mut TpCursor) = tablepro_cursor_free;
++        let _ = (fetch, lines, free);
++    }
++
++    // Pins the C layout that apple/Packages/TableProFFI/CHeaders/window_abi.h declares by hand. A field reordered,
++    // resized or added here without that header changing would let the Swift reader read a window wrong. Windows reads
++    // the same ABI through csbindgen, which regenerates from this struct. The Apple and Windows targets are 64-bit.
++    #[test]
++    fn tp_window_keeps_the_c_layout_the_hand_written_header_declares() {
++        assert_eq!(offset_of!(TpWindow, first_row), 0);
++        assert_eq!(offset_of!(TpWindow, total_rows), 8);
++        assert_eq!(offset_of!(TpWindow, row_count), 16);
++        assert_eq!(offset_of!(TpWindow, first_column), 20);
++        assert_eq!(offset_of!(TpWindow, column_count), 24);
++        assert_eq!(offset_of!(TpWindow, finished), 28);
++        assert_eq!(offset_of!(TpWindow, column_kinds), 32);
++        assert_eq!(offset_of!(TpWindow, cell_kinds), 40);
++        assert_eq!(offset_of!(TpWindow, nulls), 48);
++        assert_eq!(offset_of!(TpWindow, truncated), 56);
++        assert_eq!(offset_of!(TpWindow, raw), 64);
++        assert_eq!(offset_of!(TpWindow, offsets), 72);
++        assert_eq!(offset_of!(TpWindow, text), 80);
++        assert_eq!(size_of::<TpWindow>(), 88);
++        assert_eq!(align_of::<TpWindow>(), 8);
++    }
++}
+```
+
+**File**: `windows/src/TablePro.Interop/Generated/tablepro_ffi.cs` (modified, +759/-71)
+```diff
+@@ -2140,6 +2140,22 @@ public struct UniffiVTableCallbackInterfaceHostSettings
+     
+     
+     
++    
++    
++    
++    
++    
++    
++    
++    
++    
++    
++    
++    
++    
++    
++    
++    
+     
+     
+     
+@@ -3842,6 +3858,94 @@ public static extern
+      ulong uniffi_tablepro_ffi_fn_method_queryhistorystore_remove_entries(ulong @ptr,RustBuffer @recordIds
+     );
+ 
++    #if NET8_0_OR_GREATER
++    [LibraryImport("tablepro_ffi")]
++    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
++    public static partial
++#else
++    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
++    public static extern
++#endif
++     ulong uniffi_tablepro_ffi_fn_clone_hostresultbuilder(ulong @handle,ref UniffiRustCallStatus _uniffi_out_err
++    );
++
++    #if NET8_0_OR_GREATER
++    [LibraryImport("tablepro_ffi")]
++    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
++    public static partial
++#else
++    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
++    public static extern
++#endif
++     void uniffi_tablepro_ffi_fn_free_hostresultbuilder(ulong @handle,ref UniffiRustCallStatus _uniffi_out_err
++    );
++
++    #if NET8_0_OR_GREATER
++    [LibraryImport("tablepro_ffi")]
++    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
++    public static partial
++#else
++    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
++    public static extern
++#endif
++     ulong uniffi_tablepro_ffi_fn_constructor_hostresultbuilder_new(uint @index,RustBuffer @columns,ref UniffiRustCallStatus _uniffi_out_err
++    );
++
++    #if NET8_0_OR_GREATER
++    [LibraryImport("tablepro_ffi")]
++    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
++    public static partial
++#else
++    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
++    public static extern
++#endif
++     ulong uniffi_tablepro_ffi_fn_method_hostresultbuilder_append(ulong @ptr,RustBuffer @rows,ref UniffiRustCallStatus _uniffi_out_err
++    );
++
++    #if NET8_0_OR_GREATER
++    [LibraryImport("tablepro_ffi")]
++    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
++    public static partial
++#else
++    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
++    public static extern
++#endif
++     void uniffi_tablepro_ffi_fn_method_hostresultbuilder_finish(ulong @ptr,RustBuffer @totalRows,sbyte @cut,ref UniffiRustCallStatus _uniffi_out_err
++    );
++
++    #if NET8_0_OR_GREATER
++    [LibraryImport("tablepro_ffi")]
++    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
++    public static partial
++#else
++    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
++    public static extern
++#endif
++     ulong uniffi_tablepro_ffi_fn_method_hostresultbuilder_held_bytes(ulong @ptr,ref UniffiRustCallStatus _uniffi_out_err
++    );
++
++    #if NET8_0_OR_GREATER
++    [LibraryImport("tablepro_ffi")]
++    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
++    public static partial
++#else
++    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
++    public static extern
++#endif
++     void uniffi_tablepro_ffi_fn_method_hostresultbuilder_resolve_columns(ulong @ptr,RustBuffer @columns,ref UniffiRustCallStatus _uniffi_out_err
++    );
++
++    #if NET8_0_OR_GREATER
++    [LibraryImport("tablepro_ffi")]
++    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
++    public static partial
++#else
++    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
++    public static extern
++#endif
++     ulong uniffi_tablepro_ffi_fn_method_hostresultbuilder_set(ulong @ptr,ref UniffiRustCallStatus _uniffi_out_err
++    );
++
+     #if NET8_0_OR_GREATER
+     [LibraryImport("tablepro_ffi")]
+     [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+@@ -7780,6 +7884,17 @@ public static extern
+      sbyte uniffi_tablepro_ffi_fn_func_connection_field_names_destination(RustBuffer @key,ref UniffiRustCallStatus _uniffi_out_err
+     );
+ 
++    #if NET8_0_OR_GREATER
++    [LibraryImport("tablepro_ffi")]
++    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
++    public static partial
++#else
++    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
++    public static extern
++#endif
++     RustBuffer uniffi_tablepro_ffi_fn_func_value_kind_from_byte(byte @byte,ref UniffiRustCallStatus _uniffi_out_err
++    );
++
+     #if NET8_0_OR_GREATER
+     [LibraryImport("tablepro_ffi")]
+     [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
+@@ -8803,6 +8918,17 @@ public static extern
+      ushort uniffi_tablepro_ffi_checksum_func_connection_field_names_destination(
+     );
+ 
++    #if NET8_0_OR_GREATER
++    [LibraryImport("tablepro_ffi")]
++    [UnmanagedCallConv(CallConvs = new[] { typeof(CallConvCdecl) })]
++    public static partial
++#else
++    [DllImport("tablepro_ffi", CallingConvention = CallingConvention.Cdecl)]
++    public static ex
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4641** (2026-11-27): test(core-storage): the report test builds its profile without serde_json::json! (@datlechin)
-- **PR #4640** (2026-11-27): fix(windows): mark ShortcutRecorderButton partial for the AOT publish (@datlechin)
-- **PR #4639** (2026-11-27): fix(linux): read the assistant message text through ChatMessage::text() (@datlechin)
-- **PR #4638** (2026-11-27): fix(windows): make the command palette's commit event args a class (@datlechin)
-- **PR #4637** (2026-11-27): feat(core): end-to-end sync engine, accounts and keys (ADR 0044, 0056) (@datlechin)
-- **PR #4636** (2026-11-27): fix(theme): make selections visible in every built-in theme (@datlechin)
+- **PR #4878** (2026-12-04): fix(query): run a restored parameter tab on the first Run, keep its panel reachable (@datlechin)
+- **PR #4876** (2026-12-04): revert(core-postgres): drop the typed editor FETCH from #4870 (@datlechin)
+- **PR #4875** (2026-12-04): perf(core-results): stream postgres, sqlite and duckdb bounded reads (@datlechin)
+- **PR #4874** (2026-12-04): perf(core-ffi): type host result columns so the store sorts and filters by value (@datlechin)
+- **PR #4873** (2026-12-04): perf(data-grid): reuse one grid controller across table tabs (@datlechin)
+- **PR #4872** (2026-12-04): perf(results): link the core result store and window ABI into the Apple build (@datlechin)
 
 ---
 
@@ -1971,31 +3092,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. windows): mark ShortcutRecorderButton partial for the AOT publish
+## X. query): run a restored parameter tab on the first Run, keep its panel reachable
 
 **RULE**:
-When implementing operations in `windows/src/TablePro.App/Controls/ShortcutRecorderButton.cs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apple/TablePro/Core/Execution/TabRun.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `806d4c96`: windows): mark ShortcutRecorderButton partial for the AOT publish. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `91294ab1`: query): run a restored parameter tab on the first Run, keep its panel reachable. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `windows/src/TablePro.App/Controls/ShortcutRecorderButton.cs`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `apple/TablePro/Core/Execution/TabRun.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-internal sealed partial class ShortcutRecorderButton : Button
+        if let missing = parameters.first(where: { $0.isAwaitingValue }) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-internal sealed class ShortcutRecorderButton : Button
+        if let missing = parameters.first(where: { !$0.isNull && $0.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `806d4c96` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `91294ab1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

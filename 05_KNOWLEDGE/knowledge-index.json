@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T00:26:19.905Z",
+  "last_updated": "2026-12-05T00:36:24.460Z",
   "total_verified_learnings": 9221,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30641,
+  "total_items": 30647,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -228505,8 +228505,8 @@
       "slug": "authzed-spicedb",
       "platform": "github",
       "source_url": "https://github.com/authzed/spicedb",
-      "source_version": "7ae0cd2a",
-      "content_hash": "0027044f65595f04cf575cf1d7657544e3cf1ff8ed0fd717c7694fbb5e5eff01",
+      "source_version": "a9eb7c35",
+      "content_hash": "482306b212d332ab1a6d5a4d47e1f1a0f8a4bdaeaa62d08dd73dacfc512156fa",
       "dossier_path": "07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
       "promoted_rules": [
@@ -228584,6 +228584,11 @@
           "number": 12137,
           "title": "carry the schema hash in ZedTokens returned by relationship writes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12330,
+          "title": "do not yield after consumer stops in QueryRelationships",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228591,7 +228596,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T00:44:09.622Z",
+      "verified_at": "2026-12-05T00:36:16.426Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228709,10 +228714,10 @@
       "relative_path": "08_VERIFICATION/authzed-spicedb-verification-protocol-empirical-defect-shield-for-authzed-spiced.md",
       "title": "Verification Protocol: Empirical Defect Shield for authzed/spicedb",
       "repository": "authzed/spicedb",
-      "source_version": "7ae0cd2a",
-      "content_hash": "b595ad46d84903ce7e2937fbea6ca1c542f6f74cffd8aaacbc1aee0d069214ed",
+      "source_version": "a9eb7c35",
+      "content_hash": "18c3a509912af3b91fc6b86bd78d1f5d90bd7cdf684483ac57071b4bfc5953fd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T00:44:10.598Z"
+      "persisted_at": "2026-12-05T00:36:17.523Z"
     },
     "learn-github-restatedev-restate": {
       "learning_id": "learn-github-restatedev-restate",
@@ -256645,8 +256650,8 @@
       "slug": "tableproapp-tablepro",
       "platform": "github",
       "source_url": "https://github.com/TableProApp/TablePro",
-      "source_version": "962bbbca",
-      "content_hash": "abbfebc1955bb71b784b3f398a6ca30f789200d99d900292d01117553dce5580",
+      "source_version": "91294ab1",
+      "content_hash": "de3ca69df4f33dac87112ac1a90b57b06199cfded494a9cbe8380c16dad607c8",
       "dossier_path": "07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
       "promoted_rules": [
@@ -256684,6 +256689,11 @@
           "number": 11778,
           "title": "a locked device that asks to be approved again reads its session's s",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12329,
+          "title": "run a restored parameter tab on the first Run, keep its panel reachable",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -256691,7 +256701,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T12:41:51.990Z",
+      "verified_at": "2026-12-05T00:36:13.726Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256733,10 +256743,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tableproapp-tablepro-architecture-intelligence-tableproapp-tablepro-core-invaria.md",
       "title": "Architecture Intelligence: TableProApp/TablePro Core Invariants",
       "repository": "TableProApp/TablePro",
-      "source_version": "806d4c96",
-      "content_hash": "2e8ee23ec81642f466a0ebcd8720dd29a335349e5d78069241be5dcf2586e324",
+      "source_version": "91294ab1",
+      "content_hash": "5cb79b0e1bf38ab21cdfc5869d4e6bd76358855d3079c733ff046260d68386ec",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T16:03:08.202Z"
+      "persisted_at": "2026-12-05T00:36:14.586Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tableproapp-tablepro": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tableproapp-tablepro",
@@ -256745,10 +256755,10 @@
       "relative_path": "08_VERIFICATION/tableproapp-tablepro-verification-protocol-empirical-defect-shield-for-tableproa.md",
       "title": "Verification Protocol: Empirical Defect Shield for TableProApp/TablePro",
       "repository": "TableProApp/TablePro",
-      "source_version": "962bbbca",
-      "content_hash": "31816e0f71928d866ee2d07148bcf47bc6e55b5e08b04464dd057e37d4b0126f",
+      "source_version": "91294ab1",
+      "content_hash": "3eba3eece5ae7fb49c574484557e5e476b41154e1a9c500fb170f4acd643b22a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T12:41:53.149Z"
+      "persisted_at": "2026-12-05T00:36:14.845Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-lea": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-lea",
@@ -256782,9 +256792,9 @@
       "title": "Architecture Intelligence: tableproapp-tablepro-learnings Core Invariants",
       "repository": "tableproapp-tablepro-learnings",
       "source_version": "HEAD",
-      "content_hash": "a0296ca52ed3a619fc544eb8e9241b783b304bae8032af3964aa949d6f59eda4",
+      "content_hash": "3bd37e5d01baa3b93c80bc602e6c00e171f611fa0f39ee7b0cf977a5286dfc37",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T16:03:13.274Z"
+      "persisted_at": "2026-12-05T00:36:22.130Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tableproapp-tablepro-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tableproapp-tablepro-learnings",
@@ -256794,9 +256804,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tableproapp-tablepro-learnings",
       "repository": "tableproapp-tablepro-learnings",
       "source_version": "HEAD",
-      "content_hash": "d482e9aa6e014d1f086587d2e1421bde4c9bdbee53e48041283766c622a5a27f",
+      "content_hash": "78483e4a250a9ff77ba06fbc26adbf73c15d85e25c37c7ce3d7079a9dac20dcb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T12:42:08.943Z"
+      "persisted_at": "2026-12-05T00:36:22.371Z"
     },
     "learn-github-jarvis322-macos-sysdata": {
       "learning_id": "learn-github-jarvis322-macos-sysdata",
@@ -274040,10 +274050,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-authzed-spicedb-technical-construction-intelligence-authzed-spicedb-core-invaria.md",
       "title": "Technical Construction Intelligence: authzed/spicedb Core Invariants",
       "repository": "authzed/spicedb",
-      "source_version": "7ff826b7",
-      "content_hash": "18182feec6387173292744f4e3baa3741a022af3104021cc87eaa99d0544b9c2",
+      "source_version": "a9eb7c35",
+      "content_hash": "000413b630802c31a000f53cc988c36ed357235e612cf58b2a88f8d86ac0c22c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T10:05:57.949Z"
+      "persisted_at": "2026-12-05T00:36:17.285Z"
     },
     "rule-8822": {
       "learning_id": "rule-8822",
@@ -274154,9 +274164,9 @@
       "title": "Technical Construction Intelligence: authzed-spicedb-learnings Core Invariants",
       "repository": "authzed-spicedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "36d9021c7bd74034f04dbc67a84c2ac8801b3d568ab8f47f509b45e14bafe8a6",
+      "content_hash": "f9c1096bdee47c4c2c33bf065cfa7b5ca01415ae4ff8964366ccad8186acf6f3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T10:06:08.310Z"
+      "persisted_at": "2026-12-05T00:36:24.222Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-authzed-spicedb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-authzed-spicedb-learnings",
@@ -274166,9 +274176,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for authzed-spicedb-learnings",
       "repository": "authzed-spicedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "a29f4861988d9854f39d8824bcb15558b16d72d1f943cd5f7edb0cebb85cf9db",
+      "content_hash": "7bad61931e076f721a343bf9c7eec1212317fe5ad868d7bd679b96fbe871f496",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T00:44:22.027Z"
+      "persisted_at": "2026-12-05T00:36:24.460Z"
     },
     "rule-8823": {
       "learning_id": "rule-8823",
@@ -348671,7 +348681,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF",
       "source_version": "hf-atomicchat-inkling-2-mini-gguf",
-      "content_hash": "ad8a5595a1dbb7019228b15e0209b5a66eb426c9dfc6451368790ffa519cd1e7",
+      "content_hash": "0ead9eae74ec457fc9cbc7e654d91eee3a815da1f6fa5b35fb663a439b121b62",
       "dossier_path": "07_PROJECT_LEARNING/hf-atomicchat-inkling-2-mini-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-atomicchat-inkling-2-mini-gguf-learnings.md",
       "promoted_rules": [],
@@ -348680,7 +348690,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T03:17:36.534Z",
+      "verified_at": "2026-12-05T00:36:05.748Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -348697,9 +348707,9 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Inkling-2-Mini-GGUF Core Invariants",
       "repository": "AtomicChat/Inkling-2-Mini-GGUF",
       "source_version": "hf-atomicchat-inkling-2-mini-gguf",
-      "content_hash": "895ea5bd2382497a5b226691deb8bfc4059b648fe432a9b538b215f27b3bfa6d",
+      "content_hash": "b36251a270c34b13f1a8ffeb89350c47d4dc47a5b5c8feb0bc868727a39efa06",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T03:17:37.223Z"
+      "persisted_at": "2026-12-05T00:36:06.357Z"
     },
     "rule-10329": {
       "learning_id": "rule-10329",
@@ -348761,9 +348771,9 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-inkling-2-mini-gguf-learnings Core Invariants",
       "repository": "hf-atomicchat-inkling-2-mini-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "37e4fdba8cc0f4df68d8858eecd014b5034fefbe2c66ace0fa5c67dd432834e3",
+      "content_hash": "85b58b4dd540e5779b992399f923909c402c5552d2a2f2f7e4e762187c4776f2",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T03:17:57.910Z"
+      "persisted_at": "2026-12-05T00:36:20.775Z"
     },
     "candidate_directive-integer-make-encrypted-rotations-behavior-consistent": {
       "item_id": "candidate_directive-integer-make-encrypted-rotations-behavior-consistent",
@@ -424832,6 +424842,82 @@
       "content_hash": "903e686f73f34db2c0ec394103b04a83db7cf618fc44e5f34943bdbeb6e62d92",
       "domain_letter": "K",
       "persisted_at": "2026-12-05T00:26:18.244Z"
+    },
+    "rule-12329": {
+      "learning_id": "rule-12329",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12329,
+      "title": "run a restored parameter tab on the first Run, keep its panel reachable",
+      "source_url": "https://github.com/TableProApp/TablePro",
+      "source_version": "91294ab1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T00:36:13.726Z"
+    },
+    "candidate_directive-run-a-restored-parameter-tab-on-the-first-run-keep-its-panel-reachable": {
+      "item_id": "candidate_directive-run-a-restored-parameter-tab-on-the-first-run-keep-its-panel-reachable",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MB1T-run-a-restored-parameter-tab-on-the-first-run-keep-its-panel-reachable.md",
+      "title": "run a restored parameter tab on the first Run, keep its panel reachable",
+      "repository": "TableProApp/TablePro",
+      "source_version": "91294ab1",
+      "content_hash": "888300965b01123f73611d6cb238d085562307c05bc0c8f061a20f190127dd9d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T00:36:14.325Z"
+    },
+    "rule-12330": {
+      "learning_id": "rule-12330",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12330,
+      "title": "do not yield after consumer stops in QueryRelationships",
+      "source_url": "https://github.com/authzed/spicedb",
+      "source_version": "a9eb7c35",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T00:36:16.426Z"
+    },
+    "candidate_directive-do-not-yield-after-consumer-stops-in-queryrelationships": {
+      "item_id": "candidate_directive-do-not-yield-after-consumer-stops-in-queryrelationships",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MD4W-do-not-yield-after-consumer-stops-in-queryrelationships.md",
+      "title": "do not yield after consumer stops in QueryRelationships",
+      "repository": "authzed/spicedb",
+      "source_version": "a9eb7c35",
+      "content_hash": "aa101079d0d4cd942e253f63616fad5ffce5e246b287ac1f4d62df2d2abf9415",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T00:36:17.025Z"
+    },
+    "candidate_directive-query-run-a-restored-parameter-tab-on-the-first-run-keep-its-panel-reachable": {
+      "item_id": "candidate_directive-query-run-a-restored-parameter-tab-on-the-first-run-keep-its-panel-reachable",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MGVA-query-run-a-restored-parameter-tab-on-the-first-run-keep-its-panel-reachable.md",
+      "title": "query): run a restored parameter tab on the first Run, keep its panel reachable",
+      "repository": "tableproapp-tablepro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "809aa072a672a6656c690e13b990b068f3bca8a64099eb872eef45fc7ee393c5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T00:36:21.866Z"
+    },
+    "candidate_directive-datastore-do-not-yield-after-consumer-stops-in-queryrelationships": {
+      "item_id": "candidate_directive-datastore-do-not-yield-after-consumer-stops-in-queryrelationships",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MIHE-datastore-do-not-yield-after-consumer-stops-in-queryrelationships.md",
+      "title": "datastore): do not yield after consumer stops in QueryRelationships",
+      "repository": "authzed-spicedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ce3f06676f029ea9aca03b9544dfcae3b473c4653266f5c68615e3561beb9f52",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T00:36:23.955Z"
     }
   },
   "ai-builder-brain": {

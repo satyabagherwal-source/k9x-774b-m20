@@ -4,22 +4,22 @@
 {
   "source_repository": "authzed/spicedb",
   "source_url": "https://github.com/authzed/spicedb",
-  "source_version": "7ae0cd2a",
+  "source_version": "a9eb7c35",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T00:44:10.164Z",
+  "timestamp": "2026-12-05T00:36:17.025Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-authzed-spicedb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [authzed/spicedb](https://github.com/authzed/spicedb) (Revision: `7ae0cd2a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T00:44:10.164Z`  
+> **Provenance**: Harvested from [authzed/spicedb](https://github.com/authzed/spicedb) (Revision: `a9eb7c35`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T00:36:17.025Z`  
 > **Learning ID**: `learn-github-authzed-spicedb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `authzed/spicedb` (Commit: `7ae0cd2a`)
+- **Target Repository**: `authzed/spicedb` (Commit: `a9eb7c35`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/authzed-spicedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/authzed/spicedb](https://github.com/authzed/spicedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T00:44:08.568Z  
+> **Harvest Timestamp**: 2026-12-05T00:36:15.296Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Open Source, Google Zanzibar-inspired database for scalably storing and querying fine-grained authorization data
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 7262 stars
+- **Stars / Engagement**: 7264 stars
 
 ---
 
@@ -1122,384 +1122,323 @@ func inputMessagesForService[S any](
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7ae0cd2a` (2026-11-14)
-**Commit Message**: fix: carry the schema hash in ZedTokens returned by relationship writes
+### Incident Patch 1: `a9eb7c35` (2026-11-21)
+**Commit Message**: fix(datastore): do not yield after consumer stops in QueryRelationships
 
-WriteRelationships and DeleteRelationships returned ZedTokens without a
-schema hash. A client that sent such a token as at_least_as_fresh needed
-the fallback from the previous commit to prevent a full schema read.
+When a consumer stopped ranging over the iterator returned by
+common.QueryRelationships (e.g. ReadRelationships when resp.Send fails or
+optional_limit is reached) and QueryFunc then returned an error while
+draining the remaining rows (e.g. statement_timeout), the error was passed
+to yield again, panicking with "range function continued iteration after
+function for loop body returned false".
 
-Add SchemaHash to ReadWriteTransaction. It returns the schema hash at
-the commit revision of the transaction. This is the hash from
-WriteSchema in the transaction, or else the schema-hash precondition,
-which the datastore holds until commit.
+Track that the consumer stopped and skip yielding the trailing error in
+that case. Affects all SQL datastores that share this function.
 
-The two relationship write handlers read SchemaHash in the transaction
-function and put it in the ZedToken. If the datastore retries the
-function, the last call sets the value. Thus the token gets the hash of
-the attempt that committed.
+Fixes #3520
 
-In the legacy read modes, SchemaHash returns a sentinel and the tokens
-do not change. Tokens from earlier versions still use the fallback.
+Co-authored-by: bhuber <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +1/-1)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -19,7 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
- - Postgres: the minimum supported version is now 15. PostgreSQL 14 reached end of life on November 12, 2026 and is no longer tested. (https://github.com/authzed/spicedb/pull/3486)
- 
+@@ -21,6 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
  ### Fixed
--- Schema: with the single-store schema (`--experimental-schema-mode` set to `read-new-write-both` or `read-new-write-new`), an `at_least_as_fresh` request with a ZedToken from a write no longer reads the whole stored schema at each step of the dispatch tree. A ZedToken from a write has no schema hash. When the token was newer than the optimized revision, the request did not use the schema cache. Each such request read the schema once for each dispatch step, so its cost increased with the schema size and the dispatch fan-out. SpiceDB now uses a revision that is at least as fresh as the token and has a known schema hash. This is the newest revision that the server observed from its revision lookups and writes, or the head revision if the token is newer. The legacy schema modes do not change.
-+- Schema: this fix applies to the single-store schema (`--experimental-schema-mode` set to `read-new-write-both` or `read-new-write-new`). An `at_least_as_fresh` request with a ZedToken from a write no longer reads the whole stored schema at each step of the dispatch tree. A ZedToken from a write had no schema hash. When the token was newer than the optimized revision, the request did not use the schema cache. Each such request read the schema once for each dispatch step, so its cost increased with the schema size and the dispatch fan-out. `WriteRelationships` and `DeleteRelationships` now return ZedTokens with the schema hash. Some tokens have no schema hash, such as tokens from earlier versions. For these tokens, SpiceDB now uses a revision that is at least as fresh as the token and has a known schema hash. This is the newest revision that the server observed from its revision lookups and writes, or the head revision if the token is newer. The legacy schema modes do not change.
+ - Schema compiler: composable schema `import` paths now use slash-separated `fs.FS` path operations (`path.Join` and `path.Dir`) instead of OS-specific `filepath` separators, fixing `readfile ...: invalid argument` failures when compiling schemas with subdirectory imports on Windows. (https://github.com/authzed/spicedb/issues/3525)
+ - Schema: this fix applies to the single-store schema (`--experimental-schema-mode` set to `read-new-write-both` or `read-new-write-new`). An `at_least_as_fresh` request with a ZedToken from a write no longer reads the whole stored schema at each step of the dispatch tree. A ZedToken from a write had no schema hash. When the token was newer than the optimized revision, the request did not use the schema cache. Each such request read the schema once for each dispatch step, so its cost increased with the schema size and the dispatch fan-out. `WriteRelationships` and `DeleteRelationships` now return ZedTokens with the schema hash. Some tokens have no schema hash, such as tokens from earlier versions. For these tokens, SpiceDB now uses a revision that is at least as fresh as the token and has a known schema hash. This is the newest revision that the server observed from its revision lookups and writes, or the head revision if the token is newer. The legacy schema modes do not change.
++- Postgres, CockroachDB and MySQL: `ReadRelationships` no longer crashes the server with `range function continued iteration after function for loop body returned false` when a client disconnects (or `optional_limit` is reached) and the still-running query then fails, for example on `statement_timeout`. The shared relationship iterator passed the query error to its consumer after the consumer had already stopped reading. (https://github.com/authzed/spicedb/issues/3520)
  - Container images: `grpc_health_probe` is updated to v0.4.63, built with Go 1.27.4, which fixes CVE-2026-97054 in `net/http`'s `MaxBytesReader` for HTTP/1 servers. v0.4.61 was built with Go 1.27.3. The `spicedb` binary is not affected.
  - CockroachDB: a long-lived Watch no longer fails with `maximum changes byte size of N exceeded; adjust --datastore-watch-change-buffer-maximum-size accordingly` once the changes it has carried over its lifetime add up to more than `--datastore-watch-change-buffer-maximum-size`. The Watch change buffer added each change's size to its running total but never subtracted it once the change was sent, so the limit capped everything a stream had ever carried rather than what it was holding. CockroachDB keeps one buffer for the whole stream, and the flag has defaulted to 15% of available memory since v1.49.0, so every long-lived Watch on CockroachDB eventually failed under the default configuration; setting the flag to `0` was the workaround. Sent changes are now subtracted. Changing the same caveat twice at one revision, or touching or deleting the same relationship twice at one revision, no longer counts it twice. (https://github.com/authzed/spicedb/pull/3501)
  - Postgres: SpiceDB started with `--datastore-readonly=true` no longer tries to write a "heartbeat" row to the database every few seconds. A read-only instance can't write, so every attempt failed and logged `cannot execute INSERT in a read-only transaction (SQLSTATE 25006)` followed by `failed to write heartbeat revision`, about once every 5 seconds per pod. The heartbeat is now turned off for read-only instances, the same way garbage collection already was. Instances that are not read-only are unchanged. (https://github.com/authzed/spicedb/pull/3479)
 ```
 
-**File**: `internal/services/v1/relationships.go` (modified, +8/-2)
+**File**: `internal/datastore/common/relationships.go` (modified, +6/-4)
 ```diff
-@@ -436,7 +436,10 @@ func (ps *permissionServer) WriteRelationships(ctx context.Context, req *v1.Writ
- 		return nil, ps.rewriteError(ctx, err)
- 	}
+@@ -133,6 +133,9 @@ func QueryRelationships[R Rows, C ~map[string]any](ctx context.Context, builder
  
-+	var schemaHash datalayer.SchemaHash
- 	revision, err := dl.ReadWriteTx(ctx, func(ctx context.Context, rwt datalayer.ReadWriteTransaction) error {
-+		schemaHash = rwt.SchemaHash()
-+
- 		// Extract schema reader for validation.
- 		sr, err := rwt.ReadSchema(ctx)
- 		if err != nil {
-@@ -497,7 +500,7 @@ func (ps *permissionServer) WriteRelationships(ctx context.Context, req *v1.Writ
- 		ps.metrics.RecordWriteRelationshipsUpdates(kind, count)
- 	}
+ 	span.AddEvent(otelconv.EventDatastoreIteratorCreate, trace.WithAttributes(attribute.Int(otelconv.AttrDatastoreColumnCount, len(colsToSelect))))
+ 	return func(yield func(tuple.Relationship, error) bool) {
++		// stopped records that the consumer asked to stop; yield must not be called again
++		// after that, even if QueryFunc reports an error while draining the remaining rows.
++		stopped := false
+ 		span.AddEvent(otelconv.EventDatastoreExecuteIssued)
+ 		err := tx.QueryFunc(ctx, func(ctx context.Context, rows R) error {
+ 			span.AddEvent(otelconv.EventDatastoreExecuteStarted)
+@@ -203,6 +206,7 @@ func QueryRelationships[R Rows, C ~map[string]any](ctx context.Context, builder
+ 					OptionalExpiration: expiration,
+ 					OptionalIntegrity:  integrity,
+ 				}, nil) {
++					stopped = true
+ 					return nil
+ 				}
+ 			}
+@@ -214,10 +218,8 @@ func QueryRelationships[R Rows, C ~map[string]any](ctx context.Context, builder
  
--	zedToken, err := zedtoken.NewFromRevision(ctx, revision, datalayer.NoSchemaHashInTransaction, dl)
-+	zedToken, err := zedtoken.NewFromRevision(ctx, revision, schemaHash, dl)
- 	if err != nil {
- 		return nil, ps.rewriteError(ctx, err)
- 	}
-@@ -586,7 +589,10 @@ func (ps *permissionServer) DeleteRelationships(ctx context.Context, req *v1.Del
- 
- 	var deletedRelationshipCount uint64
- 	var afterDeleteCursor options.Cursor
-+	var schemaHash datalayer.SchemaHash
- 	revision, err := dl.ReadWriteTx(ctx, func(ctx context.Context, rwt datalayer.ReadWriteTransaction) error {
-+		schemaHash = rwt.SchemaHash()
-+
- 		// Extract schema reader for validation.
- 		sr, err := rwt.ReadSchema(ctx)
- 		if err != nil {
-@@ -705,7 +711,7 @@ func (ps *permissionServer) DeleteRelationships(ctx context.Context, req *v1.Del
- 		return nil, ps.rewriteError(ctx, err)
- 	}
- 
--	zedToken, err := zedtoken.NewFromRevision(ctx, revision, datalayer.NoSchemaHashInTransaction, dl)
-+	zedToken, err := zedtoken.NewFromRevision(ctx, revision, schemaHash, dl)
- 	if err != nil {
- 		return nil, ps.rewriteError(ctx, err)
- 	}
-```
-
-**File**: `internal/services/v1/relationships_test.go` (modified, +76/-0)
-```diff
-@@ -2642,3 +2642,79 @@ func TestDeleteRelationshipsCursorRequiresLimitAndPartial(t *testing.T) {
- 	})
- 	require.Equal(codes.InvalidArgument, status.Code(err), "cursor without partial deletions must be rejected: %v", err)
- }
-+
-+func TestWriteAndDeleteRelationshipsZedTokensCarrySchemaHash(t *testing.T) {
-+	t.Cleanup(func() {
-+		goleak.VerifyNone(t, testutil.GoLeakIgnores()...)
-+	})
-+
-+	for _, tc := range []struct {
-+		name       string
-+		mode       datalayer.SchemaMode
-+		expectHash bool
-+	}{
-+		{"read-new-write-both", datalayer.SchemaModeReadNewWriteBoth, true},
-+		{"read-new-write-new", datalayer.SchemaModeReadNewWriteNew, true},
-+		{"read-legacy-write-both", datalayer.SchemaModeReadLegacyWriteBoth, false},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			config := testserver.DefaultTestServerConfig
-+			config.DataLayerOpts = []datalayer.DataLayerOption{datalayer.WithSchemaMode(tc.mode)}
-+			conn, _, _ := testserver.NewTestServerWithConfig(t, 0, memdb.DisableGC, true, config, tf.EmptyDatastore)
-+			schemaClient := v1.NewSchemaServiceClient(conn)
-+			client := v1.NewPermissionsServiceClient(conn)
-+
-+			_, err := schemaClient.WriteSchema(t.Context(), &v1.WriteSchemaRequest{
-+				Schema: `definition user {}
-+
-+definition document {
-+	relation viewer: user
-+	permission view = viewer
-+}`,
-+			})
-+			require.NoError(t, err)
-+
-+			readResp, err := schemaClient.ReadSchema(t.Context(), &v1.ReadSchemaRequest{})
-+			require.NoError(t, err)
-+			readDecoded, err := zedtoken.Decode(readResp.ReadAt)
-+			require.NoError(t, err)
-+			schemaHash := readDecoded.GetV1().GetSchemaHash()
-+
-+			writeResp, err := client.WriteRelationships(t.Context(), &v1.WriteRelationshipsRequest{
-+				Updates: []*v1.RelationshipUpdate{tuple.MustUpdateToV1RelationshipUpdate(tuple.Create(
-+					tuple.MustParse("document:doc1#viewer@user:tom"),
-+				))},
-+			})
-+			require.NoError(t, err)
-+			writeDecoded, err := zedtoken.Decode(writeResp.WrittenAt)
-+			require.NoError(t, err)
-+
-+			deleteResp, err := client.DeleteRelationships(t.Context(), &v1.DeleteRelationshipsRequest{
-+				RelationshipFilter: &v1.RelationshipFilter{ResourceType: "document", OptionalResourceId: "doc1"},
-+			})
-+			require.NoError(t, err)
-+			deleteDecoded, err := zedtoken.Decode(deleteResp.DeletedAt)
-+			require.NoError(t, err)
-+
-+			if !tc.expectHash {
-+				require.Empty(t, writeDecoded.GetV1().GetSchemaHash())
-+				require.Empty(t, deleteDecoded.GetV1().GetSchemaHash())
-+				return
-+			}
-+			require.Len(t, schemaHash, 64)
-+			require.Equal(t, schemaHash, writeDecoded.GetV1().GetSchemaHash())
-+			require.Equal(t, schemaHash, deleteDecoded.GetV1().GetSchemaHash())
-+
-+			// The delete token works as at_least_as_fresh.
-+			_, err = client.CheckPermission(t.Context(), &v1.CheckPermissionRequest{
-+				Consistency: &v1.Consistency{
-+					Requirement: &v1.Consistency_AtLeastAsFresh{AtLeastAsFresh: deleteResp.DeletedAt},
-+				},
-+				Resource:   &v1.ObjectReference{ObjectType: "document", ObjectId: "doc1"},
-+				Permission: "view",
-+				Subject:    &v1.SubjectReference{Object: &v1.ObjectReference{ObjectType: "user", ObjectId: "tom"}},
-+			})
-+			require.NoError(t, err)
-+		})
-+	}
-+}
-```
-
-**File**: `pkg/datalayer/datalayer.go` (modified, +6/-0)
-```diff
-@@ -134,6 +134,12 @@ type ReadWriteTransaction interface {
- 	// when the DataLayer does not write to unified schema storage.
- 	WriteSchema(ctx context.Context, definitions []datastore.SchemaDefinition, schemaString string, caveatTypeSet *caveattypes.TypeSet) (SchemaHash, error)
- 
-+	// SchemaHash returns the schema hash at the commit revision of this transaction. This is the
-+	// hash from WriteSchema in this transaction, or else the schema-hash precondition, which the
-+	// datastore holds until commit. It returns a sentinel if the hash is unknown and in the legacy
-+	// read modes.
-+	SchemaHash() SchemaHash
-+
- 	// LegacySchemaWriter returns a legacy schema writer for backwards-compatible
- 	// additive-only schema operations.
- 	//
-```
-
-**File**: `pkg/datalayer/datalayer_test.go` (modified, +54/-0)
-```diff
-@@ -2322,3 +2322,57 @@ func TestObserveRevisionConcurrent(t *testing.T) {
- 	require.True(t, found)
- 	require.True(t, revisions.NewForTransactionID(100).Equal(rev))
- }
-+
-+func TestReadWriteTransactionSchemaHash(t *testing.T) {
-+	ctx := t.Context()
-+	dl := NewDataLayer(newTestDatastore(t), WithSchemaMode(SchemaModeReadNewWriteNew))
-+
-+	// Before any schema exists there is no precondition, so the hash is unknown.
-+	defs, schemaText := testSchemaDefinitions(t)
-+	var beforeWrite, afterWrite, written SchemaHash
-+	_, err := dl.ReadWriteTx(ctx, func(ctx context.Context, rwt ReadWriteTransaction) error {
-+		beforeWrite = rwt.SchemaHash()
-+		var err error
-+		written, err = rwt.WriteSchema(ctx, defs, schemaText, nil)
-+		afterWrite = rwt.SchemaHash()
-+		return err
-+	})
-+	require.NoError(t, err)
-+	require.Equal(t, NoSchemaHashInTransaction, beforeWrite)
-+	require.Equal(t, written, afterWrite)
-+	require.Equal(t, SchemaHash(computeHash(t, defs)), written)
-+
-+	// A relationship write runs under the precondition of the current schema.
-+	var relHash SchemaHash
-+	_, err = dl.ReadWriteTx(ctx, func(ctx context.Context, rwt ReadWriteTransaction) error {
-+		relHash = rwt.SchemaHash()
-+		return rwt.WriteRelationships(ctx, []tuple.RelationshipUpdate{
-+			tuple.Create(tuple.MustParse("document:foo#viewer@user:tom")),
-+		})
-+	})
-+	require.NoError(t, err)
-+	require.Equal(t, written, relHash)
-+}
-+
-+func TestReadWriteTransactionSchemaHashLegacyMode(t *testing.T) {
-+	ctx := t.Context()
-+	dl := NewDataLayer(newTestDatastore(t), WithSchemaMode(SchemaModeReadLegacyWriteBoth))
-+
-+	defs, schemaText := testSchemaDefinitions(t)
-+	var afterWrite SchemaHash
-+	_, err := dl.ReadWriteTx(ctx, func(ctx context.Context, rwt ReadWriteTransaction) error {
-+		_, err := rwt.WriteSchema(ctx, defs, schemaText, nil)
-+		afterWrite = rwt.SchemaHash()
-+		return err
-+	})
-+	require.NoError(t, err)
-+	require.Equal(t, NoSchemaHashInLegacyMode, afterWrite)
-+
-+	var relHash SchemaHash
-+	_, err = dl.ReadWriteTx(ctx, func(ctx context.Context, rwt ReadWriteTransaction) error {
-+		relHash = rwt.SchemaHash()
-+		return nil
-+	})
-+	require.NoError(t, err)
-+	require.Equal(t, NoSchemaHashInLegacyMode, relHash)
-+}
-```
-
-**File**: `pkg/datalayer/impl.go` (modified, +22/-0)
-```diff
-@@ -94,6 +94,11 @@ type LatestRevisionProvider interface {
- 
- // observeRevision records rev and its schema hash if rev is newer than the recorded revision.
- // A concurrent revision (Postgres) does not replace the recorded revision.
-+//
-+// The caller guarantees that the schema at rev has hash h: either h came from a WriteSchema
-+// that committed as rev, or h is a precondition that the datastore held until rev committed.
-+// Keeping only the newest rev means any hashless token at or before the recorded rev can be
-+// served from that rev without an extra HeadRevision call.
- func (d *defaultDataLayer) observeRevision(rev datastore.Revision, h SchemaHash) {
- 	if !d.schemaMode.ReadsFromNew() || h == "" || h.IsBypassSentinel() || rev == nil || rev == datastore.NoRevision {
- 		return
-@@ -362,6 +367,22 @@ type readWriteTransaction struct {
- 	// preconditionHash, when non-empty, is the hash the datastore asserted at tx open time
- 	// (via WithSchemaHashPrecondition). ReadSchema uses it directly for cache lookup.
- 	preconditionHash SchemaHash
-+
-+	// writtenHash is the hash from WriteSchema in this transaction, if any.
-+	writtenHash SchemaHash
-+}
-+
-+func (t *readWriteTransaction) SchemaHash() SchemaHash {
-+	if !t.schemaMode.ReadsFromNew() {
-+		return NoSchemaHashInLegacyMode
-+	}
-+	if t.writtenHash != "" {
-+		return t.writtenHash
-+	}
-+	if t.preconditionHash != "" {
-+		return t.preconditionHash
-+	}
-+	return NoSchemaHashInTransaction
- }
- 
- func (t *readWriteTransaction) ReadSchema(ctx context.Context) (SchemaReader, error) {
-@@ -417,6 +438,7 @@ func (t *readWriteTransaction) WriteSchema(ctx context.Context, definitions []da
- 		if err != nil {
- 			return "", err
+ 			return nil
+ 		}, sqlString, args...)
+-		if err != nil {
+-			if !yield(tuple.Relationship{}, err) {
+-				return
+-			}
++		if err != nil && !stopped {
++			yield(tuple.Relationship{}, err)
  		}
-+		t.writtenHash = schemaHash
- 		if t.onSchemaWritten != nil {
- 			t.onSchemaWritten(schemaHash, schema)
- 		}
+ 	}, nil
+ }
 ```
 
-**File**: `pkg/datalayer/mocks/mock_datalayer.go` (modified, +14/-0)
+**File**: `internal/datastore/common/relationships_test.go` (modified, +74/-0)
 ```diff
-@@ -788,6 +788,20 @@ func (mr *MockReadWriteTransactionMockRecorder) ReverseQueryRelationships(ctx, s
- 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ReverseQueryRelationships", reflect.TypeOf((*MockReadWriteTransaction)(nil).ReverseQueryRelationships), varargs...)
- }
- 
-+// SchemaHash mocks base method.
-+func (m *MockReadWriteTransaction) SchemaHash() datalayer.SchemaHash {
-+	m.ctrl.T.Helper()
-+	ret := m.ctrl.Call(m, "SchemaHash")
-+	ret0, _ := ret[0].(datalayer.SchemaHash)
-+	return ret0
-+}
-+
-+// SchemaHash indicates an expected call of SchemaHash.
-+func (mr *MockReadWriteTransactionMockRecorder) SchemaHash() *gomock.Call {
-+	mr.mock.ctrl.T.Helper()
-+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SchemaHash", reflect.TypeOf((*MockReadWriteTransaction)(nil).SchemaHash))
-+}
-+
- // StoreCounterValue mocks base method.
- func (m *MockReadWriteTransaction) StoreCounterValue(ctx context.Context, name string, value int, computedAtRevision datastore.Revision) error {
- 	m.ctrl.T.Helper()
-```
-
-**File**: `pkg/middleware/consistency/consistency_test.go` (modified, +34/-0)
-```diff
-@@ -720,3 +720,37 @@ func TestAtLeastAsFreshHashlessTokenConcurrentWithObservedUsesHead(t *testing.T)
- 	require.Equal(t, datalayer.SchemaHash("headhash"), hash)
- 	ds.AssertExpectations(t)
+@@ -166,3 +166,77 @@ func TestRunExplainIfNecessary(t *testing.T) {
+ 		})
+ 	}
  }
 +
-+// TestAtLeastAsFreshHashlessTokenSchemaHashCyclesABA verifies that when the schema
-+// changes A→B→A within the quantization window, the middleware does not mistakenly
-+// serve from the stale pre-B observation (rev 50, hash A) for a token from the B
-+// period (rev 123). It must use the post-A head (rev 145) instead, even though both
-+// observations carry the same hash value.
-+func TestAtLeastAsFreshHashlessTokenSchemaHashCyclesABA(t *testing.T) {
-+	// earlyRev (50) was observed when the schema had hash A. The token comes from
-+	// the B period at exact (123). earlyRev < exact, so atLeast(earlyRev, exact) is
-+	// false and the middleware must call HeadRevision. Head (145) is back to hash A.
-+	earlyRev := revisions.NewForTransactionID(50)
++// twoRows simulates a result set with two rows still buffered and no error of its own.
++type twoRows struct{ remaining int }
 +
-+	ds := &proxy_test.MockDatastore{}
-+	// First HeadRevision call seeds the DataLayer's observed revision at earlyRev with hash A.
-+	ds.On("HeadRevision").Return(datastore.RevisionWithSchemaHash{Revision: earlyRev, SchemaHash: "hashA"}, nil).Once()
-+	ds.On("OptimizedRevision").Return(datastore.RevisionWithSchemaHashAndValidity{Revision: optimizedWithHash.Revision, SchemaHash: optimizedWithHash.SchemaHash}, nil).Once()
-+	ds.On("RevisionFromString", exact.String()).Return(exact, nil).Once()
-+	// Second HeadRevision call is what the middleware falls back to because earlyRev < exact.
-+	// Schema has cycled back to A at head (145).
-+	ds.On("HeadRevision").Return(headWithHash, nil).Once()
-+	dl := datalayer.NewDataLayer(ds, datalayer.WithSchemaMode(datalayer.SchemaModeReadNewWriteNew))
++func (r *twoRows) Next() bool {
++	if r.remaining == 0 {
++		return false
++	}
++	r.remaining--
++	return true
++}
++func (*twoRows) Scan(dest ...any) error { return nil }
++func (*twoRows) Err() error             { return nil }
 +
-+	// Seed the observation at earlyRev.
-+	_, _, err := dl.HeadRevision(t.Context())
++// failsAfterCallbackQuerier mirrors pgxcommon.QuerierFuncs.QueryFunc when the query fails
++// (e.g. on statement_timeout) after the consumer has stopped reading: the closure returns
++// nil, then draining the remaining rows fails and QueryFunc returns rows.Err().
++type failsAfterCallbackQuerier struct{}
++
++func (failsAfterCallbackQuerier) QueryFunc(ctx context.Context, f func(context.Context, Rows) error, sql string, args ...any) error {
++	if err := f(ctx, &twoRows{remaining: 2}); err != nil {
++		return err
++	}
++	return context.Canceled
++}
++
++// Regression test for https://github.com/authzed/spicedb/issues/3520: when the consumer
++// stops ranging over the iterator (as ReadRelationships does when resp.Send fails) and
++// QueryFunc then returns an error, the iterator must not call yield again, or Go panics
++// with "range function continued iteration after function for loop body returned false".
++func TestQueryRelationshipsDoesNotYieldAfterConsumerStops(t *testing.T) {
++	schema := NewSchemaInformationWithOptions(
++		WithRelationshipTableName("relationtuples"),
++		WithColNamespace("ns"),
++		WithColObjectID("object_id"),
++		WithColRelation("relation"),
++		WithColUsersetNamespace("subject_ns"),
++		WithColUsersetObjectID("subject_object_id"),
++		WithColUsersetRelation("subject_relation"),
++		WithColCaveatName("caveat"),
++		WithColCaveatContext("caveat_context"),
++		WithColExpiration("expiration"),
++		WithPlaceholderFormat(sq.Question),
++		WithPaginationFilterType(TupleComparison),
++		WithColumnOptimization(ColumnOptimizationOptionStaticValues),
++		WithNowFunction("NOW"),
++	)
++	filterer := NewSchemaQueryFiltererForRelationshipsSelect(*schema, 100).FilterToResourceType("document")
++	builder := RelationshipsQueryBuilder{
++		Schema:           *schema,
++		filteringValues:  filterer.filteringColumnTracker,
++		baseQueryBuilder: filterer,
++	}
++
++	iterator, err := QueryRelationships[Rows, map[string]any](t.Context(), builder, failsAfterCallbackQuerier{}, nil)
 +	require.NoError(t, err)
 +
-+	// Token is hashless (from the B period). The DataLayer has observed earlyRev with
-+	// hash A, but earlyRev < exact, so the middleware must not use that observation.
-+	// It calls HeadRevision and gets head (145) with hash A.
-+	rev, hash := addAtLeastAsFresh(t, dl, zedtoken.MustNewFromRevisionForTesting(exact, datalayer.NoSchemaHashInLegacyZedToken))
-+	require.True(t, head.Equal(rev))
-+	require.Equal(t, datalayer.SchemaHash("testhash"), hash) // headWithHash.SchemaHash
-+	ds.AssertExpectations(t)
++	require.NotPanics(t, func() {
++		for _, err := range iterator {
++			require.NoError(t, err)
++			break
++		}
++	})
++
++	// A consumer that keeps reading still receives the error.
++	var errs []error
++	for _, err := range iterator {
++		if err != nil {
++			errs = append(errs, err)
++		}
++	}
++	require.Len(t, errs, 1)
++	require.ErrorIs(t, errs[0], context.Canceled)
 +}
 ```
 
 ---
 
-### Incident Patch 2: `2b406395` (2026-11-14)
-**Commit Message**: fix: serve hashless at_least_as_fresh tokens from a revision with a known schema hash
+### Incident Patch 2: `b81f8ece` (2026-11-19)
+**Commit Message**: fix(caveats): compare map values by value in isSubtreeOf
 
-A ZedToken from a write has no schema hash. When a request sends this
-token as at_least_as_fresh and the token is newer than the optimized
-revision, the request runs with the NoSchemaHashInLegacyZedToken
-sentinel. The sentinel goes into dispatch metadata. Thus every reader in
-the dispatch tree reads the whole stored schema from the datastore and
-does not use the schema cache. The cost of one such request increases
-with the schema size and the number of dispatch steps.
+subtree, which backs the map.isSubtreeOf caveat function, compared leaf values
+with the != operator. Caveat context values can be slices (CEL list values
+arrive as []any), and comparing a slice with != panics at runtime with
+"comparing uncomparable type". CEL recovered the panic into an internal error,
+so a valid map.isSubtreeOf(...) expression failed to evaluate whenever either
+map held a list value.
 
-The data layer now keeps the newest revision that it observed, with the
-schema hash at that revision. It observes revisions from
-OptimizedRevision, HeadRevision and committed writes. A write commits
-under the schema-hash precondition. Every datastore checks the
-precondition in the committing transaction and holds it until commit.
-Thus the schema at the commit revision has the precondition hash.
+Use reflect.DeepEqual for the leaf comparison instead. It handles slices,
+scalars and nested values without panicking and keeps the previous equality
+semantics for scalars.
 
-For a token without a schema hash, the consistency middleware uses the
-observed pair if the pair is at least as fresh as the token. If not, the
-middleware calls HeadRevision. A read after a write on the same node
-does not need an extra data
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -35,6 +35,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+ - Server: a shutdown that begins before the gRPC or dispatch server has started serving is no longer reported as a failure. The server's `Run` returned `grpc: the server has been stopped`, and SpiceDB logged `error shutting down server`, when the stop won the race against `Serve`, such as on a signal received during startup. A stop before `Serve` is now a clean shutdown, as a stop during `Serve` already was. (https://github.com/authzed/spicedb/pull/3541)
+ - LookupSubjects: no longer intermittently omits subjects when a group is reached through multiple parent groups. Subjects granted by CheckPermission could previously be missing from some LookupSubjects responses while present in others for the same data. (https://github.com/authzed/spicedb/pull/3522)
+ - WriteSchema: WriteSchema calls under the new Single Schema Store contend with WriteRelationships calls for locks on the schema hash row during relation removal validation. In Postgres, WriteSchema now does two validation passes, one without a lock over all relationships, then another with a lock over only those relationships written since the first check started, which should significantly reduce contention. (https://github.com/authzed/spicedb/pull/3528)
++- Caveats: `map.isSubtreeOf` no longer fails with an internal error when a map holds a list value. The subtree check compared leaf values with `!=`, which panics on a slice, and CEL list values arrive as slices (`[]any`), so a valid `map.isSubtreeOf(...)` over any map containing a list evaluated to an `internal error` instead of returning a boolean. Leaf values are now compared by value. (https://github.com/authzed/spicedb/pull/3512)
+ 
+ ## [1.57.1] - 2026-11-10
+ ### Fixed
+```
+
+**File**: `pkg/caveats/eval_test.go` (modified, +32/-0)
+```diff
+@@ -464,3 +464,35 @@ func TestEvalWithNesting(t *testing.T) {
+ 	require.False(t, result.Value())
+ 	require.False(t, result.IsPartial())
+ }
++
++// TestEvaluateIsSubtreeOfWithListValues proves that map.isSubtreeOf no longer
++// fails with an internal error when the map holds list values. Comparing slices
++// with `!=` used to panic inside the subtree helper; CEL recovered it into an
++// "internal error" and the caveat could not be evaluated.
++func TestEvaluateIsSubtreeOfWithListValues(t *testing.T) {
++	mapType := types.Default.MustMapType(types.Default.AnyType)
++	env := MustEnvForVariablesWithDefaultTypeSet(map[string]types.VariableType{
++		"a": mapType,
++		"b": mapType,
++	})
++
++	compiled, err := CompileCaveatWithName(env, "a.isSubtreeOf(b)", "c")
++	require.NoError(t, err)
++
++	cases := []struct {
++		name string
++		a, b map[string]any
++		want bool
++	}{
++		{"subset list matches", map[string]any{"ips": []any{"10.0.0.1"}}, map[string]any{"ips": []any{"10.0.0.1"}, "extra": "x"}, true},
++		{"different list does not match", map[string]any{"ips": []any{"10.0.0.1"}}, map[string]any{"ips": []any{"10.0.0.2"}}, false},
++	}
++	for _, tc := range cases {
++		t.Run(tc.name, func(t *testing.T) {
++			res, err := EvaluateCaveat(compiled, map[string]any{"a": tc.a, "b": tc.b})
++			require.NoError(t, err)
++			require.False(t, res.IsPartial())
++			require.Equal(t, tc.want, res.Value())
++		})
++	}
++}
+```
+
+**File**: `pkg/caveats/types/map.go` (modified, +17/-1)
+```diff
+@@ -1,5 +1,21 @@
+ package types
+ 
++import "reflect"
++
++// subtree reports whether every key in map0 is present in map1 with a matching
++// value: nested maps match when map0's is a subtree of map1's, and all other
++// values match when they are deeply equal.
++//
++// reflect.DeepEqual is used for the leaf comparison instead of the `!=`
++// operator because caveat context values may be slices (CEL list values arrive
++// as []any). Comparing uncomparable types such as a slice with `!=` panics at
++// runtime, which previously turned a valid `map.isSubtreeOf(...)` evaluation
++// into an internal error. DeepEqual handles slices, scalars and nested maps
++// without panicking, and for scalars it matches the previous `==` semantics.
++//
++// Lists compare by exact value: element order is significant, and a map nested
++// inside a list is compared element-by-element, NOT walked as a subtree. Only a
++// map nested directly as a value is matched recursively as a subtree.
+ func subtree(map0 map[string]any, map1 map[string]any) bool {
+ 	for k, v := range map0 {
+ 		val, ok := map1[k]
+@@ -16,7 +32,7 @@ func subtree(map0 map[string]any, map1 map[string]any) bool {
+ 			if !nestedResult {
+ 				return false
+ 			}
+-		} else if v != val {
++		} else if !reflect.DeepEqual(v, val) {
+ 			return false
+ 		}
+ 	}
+```
+
+**File**: `pkg/caveats/types/map_test.go` (modified, +48/-0)
+```diff
+@@ -59,3 +59,51 @@ func TestMapSubtree(t *testing.T) {
+ 		})
+ 	}
+ }
++
++// TestMapSubtreeWithListValues covers caveat context values that are slices.
++// Comparing slices with the `!=` operator panics ("comparing uncomparable
++// type"), so these cases guard that subtree handles them by value instead.
++func TestMapSubtreeWithListValues(t *testing.T) {
++	tcs := []struct {
++		name    string
++		map1    map[string]any
++		map2    map[string]any
++		subtree bool
++	}{
++		{
++			"equal list values",
++			map[string]any{"ips": []any{"10.0.0.1", "10.0.0.2"}},
++			map[string]any{"ips": []any{"10.0.0.1", "10.0.0.2"}},
++			true,
++		},
++		{
++			"different list values",
++			map[string]any{"ips": []any{"10.0.0.1"}},
++			map[string]any{"ips": []any{"10.0.0.2"}},
++			false,
++		},
++		{
++			"different list lengths",
++			map[string]any{"ips": []any{"10.0.0.1"}},
++			map[string]any{"ips": []any{"10.0.0.1", "10.0.0.2"}},
++			false,
++		},
++		{
++			"list inside a nested map",
++			map[string]any{"net": map[string]any{"ips": []any{"10.0.0.1"}}},
++			map[string]any{"net": map[string]any{"ips": []any{"10.0.0.1"}, "extra": 1}},
++			true,
++		},
++		{
++			"list missing in map2",
++			map[string]any{"ips": []any{"10.0.0.1"}},
++			map[string]any{"other": 1},
++			false,
++		},
++	}
++	for _, tt := range tcs {
++		t.Run(tt.name, func(t *testing.T) {
++			require.Equal(t, tt.subtree, subtree(tt.map1, tt.map2))
++		})
++	}
++}
+```
+
+---
+
+### Incident Patch 3: `ab51b7b6` (2026-12-03)
+**Commit Message**: fix(compiler): use slash-separated fs.FS paths for composable schema imports
+
+Use `path.Join` and `path.Dir` instead of OS-specific `filepath` helpers when resolving composable schema `import` paths against `fs.FS`, fixing `readfile ...: invalid argument` failures on Windows.
+
+Rebased cleanly onto latest `main` (`7ae0cd2aaa`) to resolve the `CHANGELOG.md` conflict.
+
+Fixes #3525
+
+Signed-off-by: Ömer <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
@@ -1507,396 +1446,147 @@ does not need an extra data
  - Postgres: the minimum supported version is now 15. PostgreSQL 14 reached end of life on November 12, 2026 and is no longer tested. (https://github.com/authzed/spicedb/pull/3486)
  
  ### Fixed
-+- Schema: with the single-store schema (`--experimental-schema-mode` set to `read-new-write-both` or `read-new-write-new`), an `at_least_as_fresh` request with a ZedToken from a write no longer reads the whole stored schema at each step of the dispatch tree. A ZedToken from a write has no schema hash. When the token was newer than the optimized revision, the request did not use the schema cache. Each such request read the schema once for each dispatch step, so its cost increased with the schema size and the dispatch fan-out. SpiceDB now uses a revision that is at least as fresh as the token and has a known schema hash. This is the newest revision that the server observed from its revision lookups and writes, or the head revision if the token is newer. The legacy schema modes do not change.
++- Schema compiler: composable schema `import` paths now use slash-separated `fs.FS` path operations (`path.Join` and `path.Dir`) instead of OS-specific `filepath` separators, fixing `readfile ...: invalid argument` failures when compiling schemas with subdirectory imports on Windows. (https://github.com/authzed/spicedb/issues/3525)
+ - Schema: this fix applies to the single-store schema (`--experimental-schema-mode` set to `read-new-write-both` or `read-new-write-new`). An `at_least_as_fresh` request with a ZedToken from a write no longer reads the whole stored schema at each step of the dispatch tree. A ZedToken from a write had no schema hash. When the token was newer than the optimized revision, the request did not use the schema cache. Each such request read the schema once for each dispatch step, so its cost increased with the schema size and the dispatch fan-out. `WriteRelationships` and `DeleteRelationships` now return ZedTokens with the schema hash. Some tokens have no schema hash, such as tokens from earlier versions. For these tokens, SpiceDB now uses a revision that is at least as fresh as the token and has a known schema hash. This is the newest revision that the server observed from its revision lookups and writes, or the head revision if the token is newer. The legacy schema modes do not change.
  - Container images: `grpc_health_probe` is updated to v0.4.63, built with Go 1.27.4, which fixes CVE-2026-97054 in `net/http`'s `MaxBytesReader` for HTTP/1 servers. v0.4.61 was built with Go 1.27.3. The `spicedb` binary is not affected.
  - CockroachDB: a long-lived Watch no longer fails with `maximum changes byte size of N exceeded; adjust --datastore-watch-change-buffer-maximum-size accordingly` once the changes it has carried over its lifetime add up to more than `--datastore-watch-change-buffer-maximum-size`. The Watch change buffer added each change's size to its running total but never subtracted it once the change was sent, so the limit capped everything a stream had ever carried rather than what it was holding. CockroachDB keeps one buffer for the whole stream, and the flag has defaulted to 15% of available memory since v1.49.0, so every long-lived Watch on CockroachDB eventually failed under the default configuration; setting the flag to `0` was the workaround. Sent changes are now subtracted. Changing the same caveat twice at one revision, or touching or deleting the same relationship twice at one revision, no longer counts it twice. (https://github.com/authzed/spicedb/pull/3501)
- - Postgres: SpiceDB started with `--datastore-readonly=true` no longer tries to write a "heartbeat" row to the database every few seconds. A read-only instance can't write, so every attempt failed and logged `cannot execute INSERT in a read-only transaction (SQLSTATE 25006)` followed by `failed to write heartbeat revision`, about once every 5 seconds per pod. The heartbeat is now turned off for read-only instances, the same way garbage collection already was. Instances that are not read-only are unchanged. (https://github.com/authzed/spicedb/pull/3479)
 ```
 
-**File**: `pkg/datalayer/datalayer_test.go` (modified, +119/-0)
+**File**: `pkg/schemadsl/compiler/importer.go` (modified, +13/-5)
 ```diff
-@@ -13,6 +13,7 @@ import (
- 	v1 "github.com/authzed/authzed-go/proto/authzed/api/v1"
- 
- 	"github.com/authzed/spicedb/internal/datastore/memdb"
-+	"github.com/authzed/spicedb/internal/datastore/revisions"
- 	"github.com/authzed/spicedb/pkg/caveats"
- 	"github.com/authzed/spicedb/pkg/datastore"
- 	"github.com/authzed/spicedb/pkg/datastore/options"
-@@ -2203,3 +2204,121 @@ func TestOptimizedRevisionErrorReturnsNoHash(t *testing.T) {
- 	require.ErrorIs(t, err, sentinelErr)
- 	require.Equal(t, NoSchemaHashInLegacyMode, hash)
- }
-+
-+func TestLatestObservedRevisionFromWrites(t *testing.T) {
-+	ctx := t.Context()
-+	dl := NewDataLayer(newTestDatastore(t), WithSchemaMode(SchemaModeReadNewWriteNew))
-+	provider := dl.(LatestRevisionProvider)
-+
-+	_, _, found := provider.LatestObservedRevision()
-+	require.False(t, found)
-+
-+	defs, schemaText := testSchemaDefinitions(t)
-+	schemaRev, err := dl.ReadWriteTx(ctx, func(ctx context.Context, rwt ReadWriteTransaction) error {
-+		_, err := rwt.WriteSchema(ctx, defs, schemaText, nil)
-+		return err
-+	})
-+	require.NoError(t, err)
-+
-+	expectedHash := SchemaHash(computeHash(t, defs))
-+	rev, hash, found := provider.LatestObservedRevision()
-+	require.True(t, found)
-+	require.True(t, schemaRev.Equal(rev))
-+	require.Equal(t, expectedHash, hash)
-+
-+	// A relationship write commits under the schema-hash precondition. The data layer observes
-+	// its revision with that hash.
-+	relRev, err := dl.ReadWriteTx(ctx, func(ctx context.Context, rwt ReadWriteTransaction) error {
-+		return rwt.WriteRelationships(ctx, []tuple.RelationshipUpdate{
-+			tuple.Create(tuple.MustParse("document:foo#viewer@user:tom")),
-+		})
-+	})
-+	require.NoError(t, err)
-+	require.True(t, relRev.GreaterThan(schemaRev))
-+
-+	rev, hash, found = provider.LatestObservedRevision()
-+	require.True(t, found)
-+	require.True(t, relRev.Equal(rev))
-+	require.Equal(t, expectedHash, hash)
-+
-+	// An older revision from OptimizedRevision does not replace the newest one.
-+	_, _, err = dl.OptimizedRevision(ctx)
-+	require.NoError(t, err)
-+	rev, _, _ = provider.LatestObservedRevision()
-+	require.True(t, relRev.Equal(rev) || rev.GreaterThan(relRev))
-+
-+	headRev, headHash, err := dl.HeadRevision(ctx)
-+	require.NoError(t, err)
-+	rev, hash, found = provider.LatestObservedRevision()
-+	require.True(t, found)
-+	require.True(t, headRev.Equal(rev))
-+	require.Equal(t, headHash, hash)
-+
-+	roRev, roHash, roFound := NewReadonlyDataLayer(dl).(LatestRevisionProvider).LatestObservedRevision()
-+	require.True(t, roFound)
-+	require.True(t, rev.Equal(roRev))
-+	require.Equal(t, hash, roHash)
-+}
-+
-+func TestLatestObservedRevisionNotRecordedInLegacyMode(t *testing.T) {
-+	ctx := t.Context()
-+	dl := NewDataLayer(newTestDatastore(t), WithSchemaMode(SchemaModeReadLegacyWriteBoth))
-+
-+	defs, schemaText := testSchemaDefinitions(t)
-+	_, err := dl.ReadWriteTx(ctx, func(ctx context.Context, rwt ReadWriteTransaction) error {
-+		_, err := rwt.WriteSchema(ctx, defs, schemaText, nil)
-+		return err
-+	})
-+	require.NoError(t, err)
-+	_, err = dl.ReadWriteTx(ctx, func(ctx context.Context, rwt ReadWriteTransaction) error {
-+		return rwt.WriteRelationships(ctx, []tuple.RelationshipUpdate{
-+			tuple.Create(tuple.MustParse("document:foo#viewer@user:tom")),
-+		})
-+	})
-+	require.NoError(t, err)
-+	_, _, err = dl.OptimizedRevision(ctx)
-+	require.NoError(t, err)
-+	_, _, err = dl.HeadRevision(ctx)
-+	require.NoError(t, err)
-+
-+	_, _, found := dl.(LatestRevisionProvider).LatestObservedRevision()
-+	require.False(t, found)
-+}
-+
-+func TestObserveRevisionKeepsNewest(t *testing.T) {
-+	d := &defaultDataLayer{schemaMode: SchemaModeReadNewWriteNew}
-+
-+	d.observeRevision(revisions.NewForTransactionID(5), "a")
-+	d.observeRevision(revisions.NewForTransactionID(3), "b")
-+	d.observeRevision(revisions.NewForTransactionID(9), NoSchemaHashInLegacyZedToken)
-+	d.observeRevision(revisions.NewForTransactionID(9), "")
-+	d.observeRevision(datastore.NoRevision, "c")
-+
-+	rev, hash, found := d.LatestObservedRevision()
-+	require.True(t, found)
-+	require.True(t, revisions.NewForTransactionID(5).Equal(rev))
-+	require.Equal(t, SchemaHash("a"), hash)
-+
-+	d.observeRevision(revisions.NewForTransactionID(7), "d")
-+	rev, hash, _ = d.LatestObservedRevision()
-+	require.True(t, revisions.NewForTransactionID(7).Equal(rev))
-+	require.Equal(t, SchemaHash("d"), hash)
-+}
-+
-+func TestObserveRevisionConcurrent(t *testing.T) {
-+	d := &defaultDataLayer{schemaMode: SchemaModeReadNewWriteNew}
-+
-+	var wg sync.WaitGroup
-+	for i := range uint64(100) {
-+		wg.Add(1)
-+		go func() {
-+			defer wg.Done()
-+			d.observeRevision(revisions.NewForTransactionID(i+1), "h")
-+		}()
-+	}
-+	wg.Wait()
-+
-+	rev, _, found := d.LatestObservedRevision()
-+	require.True(t, found)
-+	require.True(t, revisions.NewForTransactionID(100).Equal(rev))
-+}
-```
-
-**File**: `pkg/datalayer/impl.go` (modified, +46/-0)
-```diff
-@@ -76,6 +76,45 @@ type defaultDataLayer struct {
- 	schemaMode     SchemaMode
- 	cache          storedSchemaCache
- 	lastSchemaHash atomic.Pointer[string] // most recently observed non-bypass schema hash
-+	latestPair     atomic.Pointer[revisionAndHash]
-+}
-+
-+type revisionAndHash struct {
-+	rev  datastore.Revision
-+	hash SchemaHash
-+}
-+
-+// LatestRevisionProvider gives the newest revision that a DataLayer observed, with the schema
-+// hash at that revision.
-+type LatestRevisionProvider interface {
-+	// LatestObservedRevision returns the newest observed revision and the schema hash at it.
-+	// It returns false if there is no observed revision. The legacy schema modes observe none.
-+	LatestObservedRevision() (datastore.Revision, SchemaHash, bool)
-+}
-+
-+// observeRevision records rev and its schema hash if rev is newer than the recorded revision.
-+// A concurrent revision (Postgres) does not replace the recorded revision.
-+func (d *defaultDataLayer) observeRevision(rev datastore.Revision, h SchemaHash) {
-+	if !d.schemaMode.ReadsFromNew() || h == "" || h.IsBypassSentinel() || rev == nil || rev == datastore.NoRevision {
-+		return
-+	}
-+	next := &revisionAndHash{rev: rev, hash: h}
-+	for {
-+		cur := d.latestPair.Load()
-+		if cur != nil && !rev.GreaterThan(cur.rev) {
-+			return
-+		}
-+		if d.latestPair.CompareAndSwap(cur, next) {
-+			return
-+		}
-+	}
-+}
-+
-+func (d *defaultDataLayer) LatestObservedRevision() (datastore.Revision, SchemaHash, bool) {
-+	if p := d.latestPair.Load(); p != nil {
-+		return p.rev, p.hash, true
-+	}
-+	return datastore.NoRevision, "", false
- }
- 
- // observeSchemaHash stores h as the most recently observed schema hash.
-@@ -154,6 +193,11 @@ func (d *defaultDataLayer) ReadWriteTx(ctx context.Context, fn TxUserFunc, opts
- 			if pendingHash != "" {
- 				_ = d.cache.Set(pendingHash, pendingSchema)
- 				d.observeSchemaHash(pendingHash)
-+				d.observeRevision(rev, pendingHash)
-+			} else {
-+				// The datastore holds the precondition until commit, so the schema at rev has
-+				// preconditionHash.
-+				d.observeRevision(rev, preconditionHash)
- 			}
- 			return rev, nil
- 		}
-@@ -189,6 +233,7 @@ func (d *defaultDataLayer) OptimizedRevision(ctx context.Context) (datastore.Rev
- 	if d.schemaMode.ReadsFromNew() && result.SchemaHash != "" {
- 		hash := SchemaHash(result.SchemaHash)
- 		d.observeSchemaHash(hash)
-+		d.observeRevision(result.Revision, hash)
- 		return result.Revision, hash, nil
- 	}
- 
-@@ -204,6 +249,7 @@ func (d *defaultDataLayer) HeadRevision(ctx context.Context) (datastore.Revision
- 	if d.schemaMode.ReadsFromNew() && result.SchemaHash != "" {
- 		hash := SchemaHash(result.SchemaHash)
- 		d.observeSchemaHash(hash)
-+		d.observeRevision(result.Revision, hash)
- 		return result.Revision, hash, nil
- 	}
- 
-```
-
-**File**: `pkg/datalayer/readonly.go` (modified, +7/-0)
-```diff
-@@ -16,6 +16,13 @@ type readonlyDataLayer struct {
- 	delegate DataLayer
- }
- 
-+func (r *readonlyDataLayer) LatestObservedRevision() (datastore.Revision, SchemaHash, bool) {
-+	if p, ok := r.delegate.(LatestRevisionProvider); ok {
-+		return p.LatestObservedRevision()
-+	}
-+	return datastore.NoRevision, "", false
-+}
-+
- func (r *readonlyDataLayer) SnapshotReader(rev datastore.Revision, schemaHash SchemaHash) RevisionedReader {
- 	return r.delegate.SnapshotReader(rev, schemaHash)
- }
-```
-
-**File**: `pkg/middleware/consistency/consistency.go` (modified, +25/-0)
-```diff
-@@ -321,12 +321,37 @@ func pickBestRevision(ctx context.Context, requested *v1.ZedToken, dl datalayer.
- 			return databaseRev, hash, false, nil
- 		}
- 
-+		// A token without a schema hash makes every reader in the dispatch tree read the whole
-+		// stored schema. Use a revision that is at least as fresh and has a known schema hash.
-+		if decoded.SchemaHash.IsBypassSentinel() {
-+			if p, ok := dl.(datalayer.LatestRevisionProvider); ok {
-+				if rev, h, found := p.LatestObservedRevision(); found {
-+					if atLeast(rev, decoded.Revision) {
-+						return rev, h, true, nil
-+					}
-+					headRev, headHash, err := dl.HeadRevision(ctx)
-+					if err != nil {
-+						return datastore.NoRevision, "", false, err
-+					}
-+					if !headHash.IsBypassSentinel() && atLeast(headRev, decoded.Revision) {
-+						return headRev, headHash, true, nil
-+					}
-+				}
-+			}
-+		}
-+
- 		return decoded.Revision, decoded.SchemaHash, true, nil
- 	}
- 
- 	return databaseRev, hash, false, nil
- }
- 
-+// atLeast reports whether rev includes all changes at want. Postgres revisions are partially
-+// ordered, so !want.GreaterThan(rev) is not sufficient.
-+func atLeast(rev, want datastore.Revision) bool {
-+	return rev.Equal(want) || rev.GreaterThan(want)
-+}
-+
- func rewriteDatastoreError(err error) error {
- 	// Check if the error can be directly used.
- 	if _, ok := status.FromError(err); ok {
-```
-
-**File**: `pkg/middleware/consistency/consistency_test.go` (modified, +129/-0)
-```diff
-@@ -3,6 +3,7 @@ package consistency
+@@ -3,6 +3,7 @@ package compiler
  import (
- 	"context"
- 	"errors"
-+	"slices"
+ 	"fmt"
+ 	"io/fs"
++	"path"
+ 	"path/filepath"
+ 	"strings"
+ 
+@@ -32,19 +33,26 @@ func importFile(fsys fs.FS, filePath string, toplevel *dslNode, mapper input.Pos
+ }
+ 
+ // Take a filepath and ensure that it's local to the current context.
+-func validateFilepath(path string, toplevel *dslNode, mapper input.PositionMapper) error {
++func validateFilepath(importPath string, toplevel *dslNode, mapper input.PositionMapper) error {
+ 	nodeSource, _ := toplevel.GetString(dslshape.NodePredicateSource)
+-	if strings.Contains(path, "..") {
+-		errMsg := fmt.Errorf("import path %q contains '..'; paths must stay within their directory", path)
++	if strings.Contains(importPath, "..") {
++		errMsg := fmt.Errorf("import path %q contains '..'; paths must stay within their directory", importPath)
++		return toContextError(errMsg.Error(), nodeSource, toplevel, mapper)
++	}
++	// Import paths are resolved against an fs.FS, which requires slash-separated
++	// relative paths without backslashes on every OS.
++	if strings.Contains(importPath, "\\") {
++		errMsg := fmt.Errorf("import path %q must use forward slashes ('/')", importPath)
+ 		return toContextError(errMsg.Error(), nodeSource, toplevel, mapper)
+ 	}
+ 	// NOTE: This is slightly overly restrictive; it should theoretically be possible
+ 	// to take a given filepath and figure out whether it's local to the context where
+ 	// the compiler is being invoked, rather than whether it's local to the source
+ 	// folder of the current context. The assumption is that that won't matter
+ 	// right now, and we can fix it if we need to.
+-	if !filepath.IsLocal(path) {
+-		errMsg := fmt.Errorf("import path %q is outside the directory where the root schema is defined", path)
++	cleaned := path.Clean(importPath)
++	if !fs.ValidPath(cleaned) || !filepath.IsLocal(importPath) {
++		errMsg := fmt.Errorf("import path %q is outside the directory where the root schema is defined", importPath)
+ 		return toContextError(errMsg.Error(), nodeSource, toplevel, mapper)
+ 	}
+ 	return nil
+```
+
+**File**: `pkg/schemadsl/compiler/importer_test.go` (modified, +44/-2)
+```diff
+@@ -6,7 +6,6 @@ import (
+ 	"io/fs"
+ 	"os"
+ 	"path"
+-	"path/filepath"
  	"testing"
  
- 	"github.com/stretchr/testify/require"
-@@ -591,3 +592,131 @@ func TestAddRevisionToContextAtLeastAsFreshMatchingIDs(t *testing.T) {
- 	require.True(exact.Equal(rev))
- 	ds.AssertExpectations(t)
+ 	"github.com/stretchr/testify/assert"
+@@ -95,7 +94,7 @@ func TestImporter(t *testing.T) {
+ 			}
+ 		})
+ 		t.Run("fs/"+test.name, func(t *testing.T) {
+-			fsys, err := fs.Sub(testFS, filepath.Join("importer-test", test.folder))
++			fsys, err := fs.Sub(testFS, path.Join("importer-test", test.folder))
+ 			require.NoError(t, err)
+ 
+ 			inputSchema := test.input()
+@@ -200,3 +199,46 @@ func TestMissingImportErrorContainsSourceFile(t *testing.T) {
+ 	t.Log(contextErr.Error())
+ 	require.Equal(t, "parse error in `root.zed`, line 5, column 1: failed to read import \"doesnotexist.zed\": open doesnotexist.zed: no such file or directory", contextErr.Error())
  }
 +
-+func addAtLeastAsFresh(t *testing.T, dl datalayer.DataLayer, token *v1.ZedToken) (datastore.Revision, datalayer.SchemaHash) {
-+	t.Helper()
-+	updated := ContextWithHandle(t.Context())
-+	updated = datalayer.ContextWithDataLayer(updated, dl)
-+
-+	err := AddRevisionToContext(updated, &v1.CheckPermissionRequest{
-+		Consistency: &v1.Consistency{
-+			Requirement: &v1.Consistency_AtLeastAsFresh{AtLeastAsFresh: token},
-+		},
-+	}, dl, "somelabel", TreatMismatchingTokensAsError)
-+	require.NoError(t, err)
-+
-+	rev, hash, _, err := RevisionFromContext(updated)
-+	require.NoError(t, err)
-+	return rev, hash
++type strictValidPathFS struct {
++	inner    fs.FS
++	readKeys []string
 +}
 +
-+func TestAtLeastAsFreshHashlessTokenUsesObservedRevision(t *testing.T) {
-+	ds := &proxy_test.MockDatastore{}
-+	ds.On("HeadRevision").Return(headWithHash, nil).Once()
-+	ds.On("OptimizedRevision").Return(datastore.RevisionWithSchemaHashAndValidity{Revision: optimizedWithHash.Revision, SchemaHash: optimizedWithHash.SchemaHash}, nil).Once()
-+	ds.On("RevisionFromString", exact.String()).Return(exact, nil).Once()
-+	dl := datalayer.NewDataLayer(ds, datalayer.WithSchemaMode(datalayer.SchemaModeReadNewWriteNew))
-+
-+	// Observe head (145) and its hash.
-+	_, _, err := dl.HeadRevision(t.Context())
-+	require.NoError(t, err)
-+
-+	// The token (123) is newer than the optimized revision (100) and has no schema hash. The
-+	// observed pair (145) is at least as fresh, so the middleware uses it and does not call
-+	// HeadRevision again.
-+	rev, hash := addAtLeastAsFresh(t, dl, zedtoken.MustNewFromRevisionForTesting(exact, datalayer.NoSchemaHashInLegacyZedToken))
-+	require.True(t, head.Equal(rev))
-+	require.Equal(t, datalayer.SchemaHash("testhash"), hash)
-+	ds.AssertExpectations(t)
-+}
-+
-+func TestAtLeastAsFreshHashlessTokenNewerThanObservedUsesHead(t *testing.T) {
-+	ds := &proxy_test.MockDatastore{}
-+	ds.On("OptimizedRevision").Return(datastore.RevisionWithSchemaHashAndValidity{Revision: optimizedWithHash.Revision, SchemaHash: optimizedWithHash.SchemaHash}, nil).Once()
-+	ds.On("RevisionFromString", exact.String()).Return(exact, nil).Once()
-+	ds.On("HeadRevision").Return(headWithHash, nil).Once()
-+	dl := datalayer.NewDataLayer(ds, datalayer.WithSchemaMode(datalayer.SchemaModeReadNewWriteNew))
-+
-+	rev, hash := addAtLeastAsFresh(t, dl, zedtoken.MustNewFromRevisionForTesting(exact, datalayer.NoSchemaHashInLegacyZedToken))
-+	require.True(t, head.Equal(rev))
-+	require.Equal(t, datalayer.SchemaHash("testhash"), hash)
-+	ds.AssertExpectations(t)
-+}
-+
-+func TestAtLeastAsFreshHashlessTokenNewerThanHeadUsesToken(t *testing.T) {
-+	behind := revisions.NewForTransactionID(110)
-+
-+	ds := &proxy_test.MockDatastore{}
-+	ds.On("OptimizedRevision").Return(datastore.RevisionWithSchemaHashAndValidity{Revision: optimizedWithHash.Revision, SchemaHash: optimizedWithHash.SchemaHash}, nil).Once()
-+	ds.On("RevisionFromString", exact.String()).Return(exact, nil).Once()
-+	ds.On("HeadRevision").Return(datastore.RevisionWithSchemaHash{Revision: behind, SchemaHash: "testhash"}, nil).Once()
-+	dl := datalayer.NewDataLayer(ds, datalayer.WithSchemaMode(datalayer.SchemaModeReadNewWriteNew))
-+
-+	rev, hash := addAtLeastAsFresh(t, dl, zedtoken.MustNewFromRevisionForTesting(exact, datalayer.NoSchemaHashInLegacyZedToken))
-+	require.True(t, exact.Equal(rev))
-+	require.Equal(t, datalayer.NoSchemaHashInLegacyZedToken, hash)
-+	ds.AssertExpectations(t)
-+}
-+
-+func TestAtLeastAsFreshHashlessTokenLegacyModeSkipsHeadRevision(t *testing.T) {
-+	ds := &proxy_test.MockDatastore{}
-+	ds.On("OptimizedRevision").Return(datastore.RevisionWithSchemaHashAndValidity{Revision: optimizedWithHash.Revision, SchemaHash: optimizedWithHash.SchemaHash}, nil).Once()
-+	ds.On("RevisionFromString", exact.String()).Return(exact, nil).Once()
-+	dl := datalayer.NewDataLayer(ds, datalayer.WithSchemaMode(datalayer.SchemaModeReadLegacyWriteLegacy))
-+
-+	rev, hash := addAtLeastAsFresh(t, dl, zedtoken.MustNewFromRevisionForTesting(exact, datalayer.NoSchemaHashInLegacyZedToken))
-+	require.True(t, exact.Equal(rev))
-+	require.Equal(t, datalayer.NoSchemaHashInLegacyZedToken, hash)
-+	ds.AssertExpectations(t)
-+}
-+
-+// partialRevision is a partially ordered revision, like a Postgres snapshot. A revision is
-+// greater than only the revisions named in above.
-+type partialRevision struct {
-+	name  string
-+	above []string
-+}
-+
-+func (r partialRevision) String() string     { return r.name }
-+func (r partialRevision) ByteSortable() bool { return false }
-+func (r partialRevision) Equal(rhs datastore.Revision) bool {
-+	o, ok := rhs.(partialRevision)
-+	return ok && o.name == r.name
-+}
-+
-+func (r partialRevision) GreaterThan(rhs datastore.Revision) bool {
-+	if rhs == datastore.NoRevision {
-+		return true
++func (s *strictValidPathFS) Open(name string) (fs.File, error) {
++	if !fs.ValidPath(name) {
++		return nil, &fs.PathError{Op: "open", Path: name, Err: fs.ErrInvalid}
 +	}
-+	o, ok := rhs.(partialRevision)
-+	return o
++	s.readKeys = append(s.readKeys, name)
++	return s.inner.Open(name)
++}
++
++func TestNestedSubdirectoryImportsUseSlashSeparatedFSPaths(t *testing.T) {
++	fsys, err := fs.Sub(testFS, "importer-test/nested-local-with-hop")
++	require.NoError(t, err)
++
++	strictFS := &strictValidPathFS{inner: fsys}
++	schema := "use import\nimport \"./transitive/transitive.zed\"\ndefinition root {}\n"
++
++	compiled, err := compiler.Compile(compiler.InputSchema{
++		Source:       input.Source("nested.zed"),
++		SchemaString: schema,
++	}, compiler.AllowUnprefixedObjectType(), compiler.SourceFS(strictFS))
++	require.NoError(t, err)
++	require.NotNil(t, compiled)
++	require.Equal(t, []string{
++		"transitive/transitive.zed",
++		"transitive/user/user.zed",
++	}, strictFS.readKeys)
++}
++
++func TestBackslashImportPathCausesError(t *testing.T) {
++	fsys, err := fs.Sub(testFS, "importer-test/nested-local")
++	require.NoError(t, err)
++
++	_, err = compiler.Compile(compiler.InputSchema{
++		Source:       input.Source("nested.zed"),
++		SchemaString: "use import\nimport \"user\\\\user.zed\"\n",
++	}, compiler.AllowUnprefixedObjectType(), compiler.SourceFS(fsys))
++	require.ErrorContains(t, err, "must use forward slashes")
++}
+```
+
+**File**: `pkg/schemadsl/compiler/translator.go` (modified, +3/-3)
+```diff
+@@ -6,7 +6,7 @@ import (
+ 	"errors"
+ 	"fmt"
+ 	"io/fs"
+-	"path/filepath"
++	"path"
+ 	"strings"
+ 
+ 	"buf.build/go/protovalidate"
+@@ -880,9 +880,9 @@ func (itctx *importResolutionContext) translateImports(root *dslNode, locallyVis
+ 			if itctx.sourceFS == nil {
+ 				return errors.New("import statement found but no source filesystem was configured for compilation")
+ 			}
+-			filePath := filepath.Join(itctx.sourcePrefix, importPath)
++			filePath := path.Join(itctx.sourcePrefix, importPath)
+ 
+-			newSourcePrefix := filepath.Dir(filePath)
++			newSourcePrefix := path.Dir(filePath)
+ 
+ 			currentLocallyVisitedFiles := locallyVisitedFiles.Copy()
+ 
 ```
 
 #### Recent Merged Pull Requests:
@@ -1925,13 +1615,13 @@ does not need an extra data
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. carry the schema hash in ZedTokens returned by relationship writes
+## X. datastore): do not yield after consumer stops in QueryRelationships
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authzed/spicedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7ae0cd2a`: carry the schema hash in ZedTokens returned by relationship writes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a9eb7c35`: datastore): do not yield after consumer stops in QueryRelationships. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1939,17 +1629,17 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- Schema: this fix applies to the single-store schema (`--experimental-schema-mode` set to `read-new-write-both` or `read-new-write-new`). An `at_least_as_fresh` request with a ZedToken from a write no longer reads the whole stored schema at each step of the dispatch tree. A ZedToken from a write had no schema hash. When the token was newer than the optimized revision, the request did not use the schema cache. Each such request read the schema once for each dispatch step, so its cost increased with the schema size and the dispatch fan-out. `WriteRelationships` and `DeleteRelationships` now return ZedTokens with the schema hash. Some tokens have no schema hash, such as tokens from earlier versions. For these tokens, SpiceDB now uses a revision that is at least as fresh as the token and has a known schema hash. This is the newest revision that the server observed from its revision lookups and writes, or the head revision if the token is newer. The legacy schema modes do not change.
+- Postgres, CockroachDB and MySQL: `ReadRelationships` no longer crashes the server with `range function continued iteration after function for loop body returned false` when a client disconnects (or `optional_limit` is reached) and the still-running query then fails, for example on `statement_timeout`. The shared relationship iterator passed the query error to its consumer after the consumer had already stopped reading. (https://github.com/authzed/spicedb/issues/3520)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-- Schema: with the single-store schema (`--experimental-schema-mode` set to `read-new-write-both` or `read-new-write-new`), an `at_least_as_fresh` request with a ZedToken from a write no longer reads the whole stored schema at each step of the dispatch tree. A ZedToken from a write has no schema hash. When the token was newer than the optimized revision, the request did not use the schema cache. Each such request read the schema once for each dispatch step, so its cost increased with the schema size and the dispatch fan-out. SpiceDB now uses a revision that is at least as fresh as the token and has a known schema hash. This is the newest revision that the server observed from its revision lookups and writes, or the head revision if the token is newer. The legacy schema modes do not change.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7ae0cd2a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a9eb7c35` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

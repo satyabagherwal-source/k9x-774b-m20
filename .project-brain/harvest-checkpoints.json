@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T00:26:12.309Z",
+  "last_updated": "2026-12-05T00:36:16.738Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3891,14 +3891,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-authzed-spicedb",
-      "content_hash": "0027044f65595f04cf575cf1d7657544e3cf1ff8ed0fd717c7694fbb5e5eff01",
-      "verified_at": "2026-12-04T00:44:09.899Z",
+      "content_hash": "482306b212d332ab1a6d5a4d47e1f1a0f8a4bdaeaa62d08dd73dacfc512156fa",
+      "verified_at": "2026-12-05T00:36:16.737Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T00:44:09.899Z"
+      "last_updated": "2026-12-05T00:36:16.737Z"
     },
     "hashicorp/boundary": {
       "repository": "hashicorp/boundary",
@@ -12096,14 +12096,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tableproapp-tablepro",
-      "content_hash": "abbfebc1955bb71b784b3f398a6ca30f789200d99d900292d01117553dce5580",
-      "verified_at": "2026-12-02T12:41:52.259Z",
+      "content_hash": "de3ca69df4f33dac87112ac1a90b57b06199cfded494a9cbe8380c16dad607c8",
+      "verified_at": "2026-12-05T00:36:14.036Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T12:41:52.259Z"
+      "last_updated": "2026-12-05T00:36:14.036Z"
     },
     "twostraws/ControlRoom": {
       "repository": "twostraws/ControlRoom",
@@ -20196,14 +20196,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-inkling-2-mini-gguf",
-      "content_hash": "ad8a5595a1dbb7019228b15e0209b5a66eb426c9dfc6451368790ffa519cd1e7",
-      "verified_at": "2026-11-28T03:17:36.904Z",
+      "content_hash": "0ead9eae74ec457fc9cbc7e654d91eee3a815da1f6fa5b35fb663a439b121b62",
+      "verified_at": "2026-12-05T00:36:06.089Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T03:17:36.904Z"
+      "last_updated": "2026-12-05T00:36:06.089Z"
     },
     "orcarouter/Inkling-2-Mini-abliterated-GGUF": {
       "repository": "orcarouter/Inkling-2-Mini-abliterated-GGUF",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T00:26:19.666Z",
+  "last_updated": "2026-12-05T00:36:24.222Z",
   "total_records": 3369,
   "domains": {
     "A": {
@@ -22765,8 +22765,8 @@
       "title": "Architecture Intelligence: TableProApp/TablePro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tableproapp-tablepro-architecture-intelligence-tableproapp-tablepro-core-invaria.md",
       "repository": "TableProApp/TablePro",
-      "content_hash": "2e8ee23ec81642f466a0ebcd8720dd29a335349e5d78069241be5dcf2586e324",
-      "created_at": "2026-11-27T16:03:08.202Z"
+      "content_hash": "5cb79b0e1bf38ab21cdfc5869d4e6bd76358855d3079c733ff046260d68386ec",
+      "created_at": "2026-12-05T00:36:14.586Z"
     },
     "DOM-D-3B7C0B67": {
       "record_id": "DOM-D-3B7C0B67",
@@ -22825,8 +22825,8 @@
       "title": "Architecture Intelligence: tableproapp-tablepro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tableproapp-tablepro-learnings-architecture-intelligence-tableproapp-tablepro-le.md",
       "repository": "tableproapp-tablepro-learnings",
-      "content_hash": "a0296ca52ed3a619fc544eb8e9241b783b304bae8032af3964aa949d6f59eda4",
-      "created_at": "2026-11-27T16:03:13.274Z"
+      "content_hash": "3bd37e5d01baa3b93c80bc602e6c00e171f611fa0f39ee7b0cf977a5286dfc37",
+      "created_at": "2026-12-05T00:36:22.130Z"
     },
     "domain_intelligence-technical-construction-intelligence-jarvis322-macos-sysdata-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jarvis322-macos-sysdata-core-invariants",
@@ -26281,8 +26281,8 @@
       "title": "Technical Construction Intelligence: authzed/spicedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-authzed-spicedb-technical-construction-intelligence-authzed-spicedb-core-invaria.md",
       "repository": "authzed/spicedb",
-      "content_hash": "18182feec6387173292744f4e3baa3741a022af3104021cc87eaa99d0544b9c2",
-      "created_at": "2026-12-02T10:05:57.949Z"
+      "content_hash": "000413b630802c31a000f53cc988c36ed357235e612cf58b2a88f8d86ac0c22c",
+      "created_at": "2026-12-05T00:36:17.285Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-",
@@ -26317,8 +26317,8 @@
       "title": "Technical Construction Intelligence: authzed-spicedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-authzed-spicedb-learnings-technical-construction-intelligence-authzed-spicedb-le.md",
       "repository": "authzed-spicedb-learnings",
-      "content_hash": "36d9021c7bd74034f04dbc67a84c2ac8801b3d568ab8f47f509b45e14bafe8a6",
-      "created_at": "2026-12-02T10:06:08.310Z"
+      "content_hash": "f9c1096bdee47c4c2c33bf065cfa7b5ca01415ae4ff8964366ccad8186acf6f3",
+      "created_at": "2026-12-05T00:36:24.222Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nousresearch-arete-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nousresearch-arete-27b-core-invariants",
@@ -43811,8 +43811,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Inkling-2-Mini-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-inkling-2-mini-gguf-research-knowledge-intelligence-atomicchat-ink.md",
       "repository": "AtomicChat/Inkling-2-Mini-GGUF",
-      "content_hash": "895ea5bd2382497a5b226691deb8bfc4059b648fe432a9b538b215f27b3bfa6d",
-      "created_at": "2026-11-28T03:17:37.223Z"
+      "content_hash": "b36251a270c34b13f1a8ffeb89350c47d4dc47a5b5c8feb0bc868727a39efa06",
+      "created_at": "2026-12-05T00:36:06.357Z"
     },
     "DOM-D-EBA58F46": {
       "record_id": "DOM-D-EBA58F46",
@@ -43862,8 +43862,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-inkling-2-mini-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-inkling-2-mini-gguf-learnings-research-knowledge-intelligence-hf-a.md",
       "repository": "hf-atomicchat-inkling-2-mini-gguf-learnings",
-      "content_hash": "37e4fdba8cc0f4df68d8858eecd014b5034fefbe2c66ace0fa5c67dd432834e3",
-      "created_at": "2026-11-28T03:17:57.910Z"
+      "content_hash": "85b58b4dd540e5779b992399f923909c402c5552d2a2f2f7e4e762187c4776f2",
+      "created_at": "2026-12-05T00:36:20.775Z"
     },
     "domain_intelligence-architecture-intelligence-kgateway-dev-kgateway-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kgateway-dev-kgateway-core-invariants",

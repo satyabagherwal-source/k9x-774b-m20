@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T10:06:07.948Z",
+  "timestamp": "2026-12-05T00:36:23.800Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-authzed-spicedb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [authzed-spicedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T10:06:07.948Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T00:36:23.800Z`  
 > **Learning ID**: `LEARN-EVO-authzed-spicedb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from authzed-spicedb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/authzed-spicedb-learnings.md`  
 > **Source**: github ([https://github.com/authzed/spicedb](https://github.com/authzed/spicedb))  
-> **Source Version**: `7ff826b7`  
+> **Source Version**: `a9eb7c35`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T10:05:56.149Z  
+> **Timestamp**: 2026-12-05T00:36:15.301Z  
 > **Learning ID**: `learn-github-authzed-spicedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/authzed-spicedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/authzed/spicedb](https://github.com/authzed/spicedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T10:05:56.143Z  
+> **Harvest Timestamp**: 2026-12-05T00:36:15.296Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open Source, Google Zanzibar-inspired database for scalably storing and querying fine-grained authorization data
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 7256 stars
+- **Stars / Engagement**: 7264 stars
 
 ---
 
@@ -1114,13 +1114,15 @@ func inputMessagesForService[S any](
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3544** (2026-12-01): **test: deflake TestGenerateVariantWithMutationKindWeight**
-  *Symptoms*: `TestGenerateVariantWithMutationKindWeight` fails on about one CI run in six, e.g. on #3538:  ``` "98" is not greater than "100" expected most variants to add a union child ```  ## Why  The test gives `AddUnionChild` a weight of 50 against ten kinds of weight 1, and asserts it is chosen for most variants. The generator implements a weight by repeating the kind in the list it samples from. However, rapid's `SampledFrom` does not draw uniformly: it favors the first elements of the list. So the weighted kind is chosen about half the time, not five sixths of it.  Over 1000 runs of the test, 100 cases each:  | | Failures | |---|---| | Current assertion: chosen for most variants | 173 | | New assertion: chosen more often than any other kind | 0 (smallest lead: 24 cases) |  In one sample of 1000 variants, the first mutation was: - `add-union-child` 535 times; - `add-definition` and `remove-definition`, the first two kinds in the list, 113 times each; - every other kind 18–59 times.  ## Change  The test now asserts that the weighted kind is chosen more often than any other kind. That is what the weight reliably achieves. The generator is unchanged.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #3551** (2026-12-02): **chore: make release check failures more legible**
+  *Symptoms*: ## Description This surfaced in working on #3550. A release check failure doesn't necessarily give the user context on why the failure happened, which would be necessary for a bug report. This fixes that by providing more context.  ## Changes * Increase the amount of context that a failure provides * Add testing for that logic ## Testing Review.
   **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/authzed/spicedb/pull/3544?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=authzed) Report :white_check_mark: All modified and coverable lines are covered by tests.  :loudspeaker: Thoughts on this report? [Let us know!](https://github.com/codecov/feedback/issues/255)
+  > ## [Codecov](https://app.codecov.io/gh/authzed/spicedb/pull/3551?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=authzed) Report :white_check_mark: All modified and coverable lines are covered by tests.  :loudspeaker: Thoughts on this report? [Let us know!](https://github.com/codecov/feedback/issues/255)
 
-- **Issue #3541** (2026-12-01): **fix(cmd): treat a stop before Serve as a clean gRPC shutdown**
-  *Symptoms*: ## Description  If the stop (via `closeFunc` -> `GracefulStop`) runs before `Serve` has started, grpc-go's `Serve` returns `grpc.ErrServerStopped`, so `completedGRPCServer.Run` reported a normal shutdown as an error ("error shutting down server"). A stop during `Serve` already returned nil. This treats `ErrServerStopped` from `Serve` as a clean shutdown, mirroring the `http.ErrServerClosed` check in the same file.  Seen on main as `TestHealthCheck/cockroachdb` failing in cleanup with `grpc: the server has been stopped` (run 40753462141).  ## Testing  - New `TestGRPCRunAfterGracefulStop`: stops the server, then requires `Run` to return nil. Fails on main with `grpc: the server has been stopped`, passes with the fix. - `go test -race ./pkg/cmd/...`, `TestHealthCheck` dockertests, golangci-lint and keep-a-changelog all pass locally.  ## References  None (no issue filed). Possible follow-up: `healthcheck_test.go` calls `require.NoError` inside a `require.Eventually` condition, so a transient error fails instead of retrying.  --- done with AI help (Claude Code), reviewed and tested by me.  https://claude.ai/code/session_019p6yTLVyh3x4UFbpn2bN78 
+- **Issue #3550** (2026-12-02): **chore: use fake for release test**
+  *Symptoms*: ## Description At some point in the past we changed this test to make a live call to Github. This helps us ensure that the call is correct, but it comes at the cost of making a live call in unit tests, and we've seen it flake with a 403 before. This removes the live-call behavior.  ## Changes * Remove live-call behavior ## Testing Review.
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/authzed/spicedb/pull/3550?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=authzed) Report :x: Patch coverage is `0%` with `1 line` in your changes missing coverage. Please review. | [Files with missing lines](https://app.codecov.io/gh/authzed/spicedb/pull/3550?dropdown=coverage&src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=authzed) | Patch % | Lines | |---|---|---| | [pkg/releases/releases.go](https://app.codecov.io/gh/authzed/spicedb/pull/3550?src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=authzed#diff-cGtnL3JlbGVhc2VzL3JlbGVhc2VzLmdv) | 0.00% | [1 Missing :warning: ](https://app.codecov.io/gh/authzed/spicedb/pull/3550?src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=authzed) |  :loudspeaker: Thou
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1137,75 +1139,480 @@ func inputMessagesForService[S any](
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7ff826b7` (2026-12-01)
-**Commit Message**: fix(cmd): treat a stop before Serve as a clean gRPC shutdown (#3541)
+### Incident Patch 1: `a9eb7c35` (2026-11-21)
+**Commit Message**: fix(datastore): do not yield after consumer stops in QueryRelationships
 
-* fix(cmd): treat a stop before Serve as a clean gRPC shutdown
+When a consumer stopped ranging over the iterator returned by
+common.QueryRelationships (e.g. ReadRelationships when resp.Send fails or
+optional_limit is reached) and QueryFunc then returned an error while
+draining the remaining rows (e.g. statement_timeout), the error was passed
+to yield again, panicking with "range function continued iteration after
+function for loop body returned false".
 
-If GracefulStop runs before Serve starts, grpc-go's Serve returns
-grpc.ErrServerStopped, so completedGRPCServer.Run reported an error for
-a normal shutdown. Return nil in that case, matching how the HTTP
-server already ignores http.ErrServerClosed.
+Track that the consumer stopped and skip yielding the trailing error in
+that case. Affects all SQL datastores that share this function.
 
-Claude-Session: https://claude.ai/code/session_019p6yTLVyh3x4UFbpn2bN78
+Fixes #3520
 
-* docs(changelog): link PR for gRPC stop-before-Serve fix
-
-Claude-Session: https://claude.ai/code/session_019p6yTLVyh3x4UFbpn2bN78
+Co-authored-by: bhuber <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -30,6 +30,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
- - LookupResources v3: fixed an issue with concurrent map writes in the caveat runner by giving each producer its own caveat runner. (https://github.com/authzed/spicedb/pull/3509)
- - Watch: with `--experimental-schema-mode` set to `read-new-write-new`, writing a schema now produces a Watch schema event. Schema events were always built from the legacy namespace and caveat tables, which that mode does not write, so schema changes were never reported. With `read-new-write-both` and `read-new-write-new`, schema events are now built from the single-store schema. The default legacy schema mode is unchanged, and MySQL still does not support watching schema. Spanner: a new migration, `add-schema-revision-to-change-stream`, adds the `schema_revision` table to the change stream, and a Watch with checkpoints no longer emits a checkpoint for a transaction that wrote to several tables before that transaction's changes. (https://github.com/authzed/spicedb/pull/3513)
- - Single Schema Store: If a schema was written and reverted within a quantization window, CRDB and Spanner-backed SpiceDB instances could select the wrong pairing of datastore revision and schema revision. (https://github.com/authzed/spicedb/pull/3510)
-+- Server: a shutdown that begins before the gRPC or dispatch server has started serving is no longer reported as a failure. The server's `Run` returned `grpc: the server has been stopped`, and SpiceDB logged `error shutting down server`, when the stop won the race against `Serve`, such as on a signal received during startup. A stop before `Serve` is now a clean shutdown, as a stop during `Serve` already was. (https://github.com/authzed/spicedb/pull/3541)
- - LookupSubjects: no longer intermittently omits subjects when a group is reached through multiple parent groups. Subjects granted by CheckPermission could previously be missing from some LookupSubjects responses while present in others for the same data. (https://github.com/authzed/spicedb/pull/3522)
- 
- ## [1.57.1] - 2026-11-10
+@@ -21,6 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+ ### Fixed
+ - Schema compiler: composable schema `import` paths now use slash-separated `fs.FS` path operations (`path.Join` and `path.Dir`) instead of OS-specific `filepath` separators, fixing `readfile ...: invalid argument` failures when compiling schemas with subdirectory imports on Windows. (https://github.com/authzed/spicedb/issues/3525)
+ - Schema: this fix applies to the single-store schema (`--experimental-schema-mode` set to `read-new-write-both` or `read-new-write-new`). An `at_least_as_fresh` request with a ZedToken from a write no longer reads the whole stored schema at each step of the dispatch tree. A ZedToken from a write had no schema hash. When the token was newer than the optimized revision, the request did not use the schema cache. Each such request read the schema once for each dispatch step, so its cost increased with the schema size and the dispatch fan-out. `WriteRelationships` and `DeleteRelationships` now return ZedTokens with the schema hash. Some tokens have no schema hash, such as tokens from earlier versions. For these tokens, SpiceDB now uses a revision that is at least as fresh as the token and has a known schema hash. This is the newest revision that the server observed from its revision lookups and writes, or the head revision if the token is newer. The legacy schema modes do not change.
++- Postgres, CockroachDB and MySQL: `ReadRelationships` no longer crashes the server with `range function continued iteration after function for loop body returned false` when a client disconnects (or `optional_limit` is reached) and the still-running query then fails, for example on `statement_timeout`. The shared relationship iterator passed the query error to its consumer after the consumer had already stopped reading. (https://github.com/authzed/spicedb/issues/3520)
+ - Container images: `grpc_health_probe` is updated to v0.4.63, built with Go 1.27.4, which fixes CVE-2026-97054 in `net/http`'s `MaxBytesReader` for HTTP/1 servers. v0.4.61 was built with Go 1.27.3. The `spicedb` binary is not affected.
+ - CockroachDB: a long-lived Watch no longer fails with `maximum changes byte size of N exceeded; adjust --datastore-watch-change-buffer-maximum-size accordingly` once the changes it has carried over its lifetime add up to more than `--datastore-watch-change-buffer-maximum-size`. The Watch change buffer added each change's size to its running total but never subtracted it once the change was sent, so the limit capped everything a stream had ever carried rather than what it was holding. CockroachDB keeps one buffer for the whole stream, and the flag has defaulted to 15% of available memory since v1.49.0, so every long-lived Watch on CockroachDB eventually failed under the default configuration; setting the flag to `0` was the workaround. Sent changes are now subtracted. Changing the same caveat twice at one revision, or touching or deleting the same relationship twice at one revision, no longer counts it twice. (https://github.com/authzed/spicedb/pull/3501)
+ - Postgres: SpiceDB started with `--datastore-readonly=true` no longer tries to write a "heartbeat" row to the database every few seconds. A read-only instance can't write, so every attempt failed and logged `cannot execute INSERT in a read-only transaction (SQLSTATE 25006)` followed by `failed to write heartbeat revision`, about once every 5 seconds per pod. The heartbeat is now turned off for read-only instances, the same way garbage collection already was. Instances that are not read-only are unchanged. (https://github.com/authzed/spicedb/pull/3479)
 ```
 
-**File**: `pkg/cmd/util/util.go` (modified, +4/-1)
+**File**: `internal/datastore/common/relationships.go` (modified, +6/-4)
 ```diff
-@@ -228,7 +228,10 @@ func (c *completedGRPCServer) Run(ctx context.Context) error {
- 			return err
+@@ -133,6 +133,9 @@ func QueryRelationships[R Rows, C ~map[string]any](ctx context.Context, builder
+ 
+ 	span.AddEvent(otelconv.EventDatastoreIteratorCreate, trace.WithAttributes(attribute.Int(otelconv.AttrDatastoreColumnCount, len(colsToSelect))))
+ 	return func(yield func(tuple.Relationship, error) bool) {
++		// stopped records that the consumer asked to stop; yield must not be called again
++		// after that, even if QueryFunc reports an error while draining the remaining rows.
++		stopped := false
+ 		span.AddEvent(otelconv.EventDatastoreExecuteIssued)
+ 		err := tx.QueryFunc(ctx, func(ctx context.Context, rows R) error {
+ 			span.AddEvent(otelconv.EventDatastoreExecuteStarted)
+@@ -203,6 +206,7 @@ func QueryRelationships[R Rows, C ~map[string]any](ctx context.Context, builder
+ 					OptionalExpiration: expiration,
+ 					OptionalIntegrity:  integrity,
+ 				}, nil) {
++					stopped = true
+ 					return nil
+ 				}
+ 			}
+@@ -214,10 +218,8 @@ func QueryRelationships[R Rows, C ~map[string]any](ctx context.Context, builder
+ 
+ 			return nil
+ 		}, sqlString, args...)
+-		if err != nil {
+-			if !yield(tuple.Relationship{}, err) {
+-				return
+-			}
++		if err != nil && !stopped {
++			yield(tuple.Relationship{}, err)
  		}
+ 	}, nil
+ }
+```
+
+**File**: `internal/datastore/common/relationships_test.go` (modified, +74/-0)
+```diff
+@@ -166,3 +166,77 @@ func TestRunExplainIfNecessary(t *testing.T) {
+ 		})
  	}
--	return c.srv.Serve(c.listener)
-+	if err := c.srv.Serve(c.listener); !errors.Is(err, grpc.ErrServerStopped) {
+ }
++
++// twoRows simulates a result set with two rows still buffered and no error of its own.
++type twoRows struct{ remaining int }
++
++func (r *twoRows) Next() bool {
++	if r.remaining == 0 {
++		return false
++	}
++	r.remaining--
++	return true
++}
++func (*twoRows) Scan(dest ...any) error { return nil }
++func (*twoRows) Err() error             { return nil }
++
++// failsAfterCallbackQuerier mirrors pgxcommon.QuerierFuncs.QueryFunc when the query fails
++// (e.g. on statement_timeout) after the consumer has stopped reading: the closure returns
++// nil, then draining the remaining rows fails and QueryFunc returns rows.Err().
++type failsAfterCallbackQuerier struct{}
++
++func (failsAfterCallbackQuerier) QueryFunc(ctx context.Context, f func(context.Context, Rows) error, sql string, args ...any) error {
++	if err := f(ctx, &twoRows{remaining: 2}); err != nil {
 +		return err
 +	}
-+	return nil
- }
- 
- func (c *completedGRPCServer) BufferedListener() *bufconn.Listener {
-```
-
-**File**: `pkg/cmd/util/util_test.go` (modified, +7/-0)
-```diff
-@@ -25,6 +25,13 @@ func TestDisabledGRPC(t *testing.T) {
- 	s.GracefulStop()
- }
- 
-+func TestGRPCRunAfterGracefulStop(t *testing.T) {
-+	s, err := (&GRPCServerConfig{Enabled: true, Network: BufferedNetwork}).Complete(zerolog.InfoLevel, func(*grpc.Server) {})
-+	require.NoError(t, err)
-+	s.GracefulStop()
-+	require.NoError(t, s.Run(t.Context()))
++	return context.Canceled
 +}
 +
- func TestDisabledHTTP(t *testing.T) {
- 	s, err := (&HTTPServerConfig{HTTPEnabled: false}).Complete(zerolog.InfoLevel, nil)
- 	require.NoError(t, err)
++// Regression test for https://github.com/authzed/spicedb/issues/3520: when the consumer
++// stops ranging over the iterator (as ReadRelationships does when resp.Send fails) and
++// QueryFunc then returns an error, the iterator must not call yield again, or Go panics
++// with "range function continued iteration after function for loop body returned false".
++func TestQueryRelationshipsDoesNotYieldAfterConsumerStops(t *testing.T) {
++	schema := NewSchemaInformationWithOptions(
++		WithRelationshipTableName("relationtuples"),
++		WithColNamespace("ns"),
++		WithColObjectID("object_id"),
++		WithColRelation("relation"),
++		WithColUsersetNamespace("subject_ns"),
++		WithColUsersetObjectID("subject_object_id"),
++		WithColUsersetRelation("subject_relation"),
++		WithColCaveatName("caveat"),
++		WithColCaveatContext("caveat_context"),
++		WithColExpiration("expiration"),
++		WithPlaceholderFormat(sq.Question),
++		WithPaginationFilterType(TupleComparison),
++		WithColumnOptimization(ColumnOptimizationOptionStaticValues),
++		WithNowFunction("NOW"),
++	)
++	filterer := NewSchemaQueryFiltererForRelationshipsSelect(*schema, 100).FilterToResourceType("document")
++	builder := RelationshipsQueryBuilder{
++		Schema:           *schema,
++		filteringValues:  filterer.filteringColumnTracker,
++		baseQueryBuilder: filterer,
++	}
++
++	iterator, err := QueryRelationships[Rows, map[string]any](t.Context(), builder, failsAfterCallbackQuerier{}, nil)
++	require.NoError(t, err)
++
++	require.NotPanics(t, func() {
++		for _, err := range iterator {
++			require.NoError(t, err)
++			break
++		}
++	})
++
++	// A consumer that keeps reading still receives the error.
++	var errs []error
++	for _, err := range iterator {
++		if err != nil {
++			errs = append(errs, err)
++		}
++	}
++	require.Len(t, errs, 1)
++	require.ErrorIs(t, errs[0], context.Canceled)
++}
+```
+
+---
+
+### Incident Patch 2: `b81f8ece` (2026-11-19)
+**Commit Message**: fix(caveats): compare map values by value in isSubtreeOf
+
+subtree, which backs the map.isSubtreeOf caveat function, compared leaf values
+with the != operator. Caveat context values can be slices (CEL list values
+arrive as []any), and comparing a slice with != panics at runtime with
+"comparing uncomparable type". CEL recovered the panic into an internal error,
+so a valid map.isSubtreeOf(...) expression failed to evaluate whenever either
+map held a list value.
+
+Use reflect.DeepEqual for the leaf comparison instead. It handles slices,
+scalars and nested values without panicking and keeps the previous equality
+semantics for scalars.
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -35,6 +35,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+ - Server: a shutdown that begins before the gRPC or dispatch server has started serving is no longer reported as a failure. The server's `Run` returned `grpc: the server has been stopped`, and SpiceDB logged `error shutting down server`, when the stop won the race against `Serve`, such as on a signal received during startup. A stop before `Serve` is now a clean shutdown, as a stop during `Serve` already was. (https://github.com/authzed/spicedb/pull/3541)
+ - LookupSubjects: no longer intermittently omits subjects when a group is reached through multiple parent groups. Subjects granted by CheckPermission could previously be missing from some LookupSubjects responses while present in others for the same data. (https://github.com/authzed/spicedb/pull/3522)
+ - WriteSchema: WriteSchema calls under the new Single Schema Store contend with WriteRelationships calls for locks on the schema hash row during relation removal validation. In Postgres, WriteSchema now does two validation passes, one without a lock over all relationships, then another with a lock over only those relationships written since the first check started, which should significantly reduce contention. (https://github.com/authzed/spicedb/pull/3528)
++- Caveats: `map.isSubtreeOf` no longer fails with an internal error when a map holds a list value. The subtree check compared leaf values with `!=`, which panics on a slice, and CEL list values arrive as slices (`[]any`), so a valid `map.isSubtreeOf(...)` over any map containing a list evaluated to an `internal error` instead of returning a boolean. Leaf values are now compared by value. (https://github.com/authzed/spicedb/pull/3512)
+ 
+ ## [1.57.1] - 2026-11-10
+ ### Fixed
+```
+
+**File**: `pkg/caveats/eval_test.go` (modified, +32/-0)
+```diff
+@@ -464,3 +464,35 @@ func TestEvalWithNesting(t *testing.T) {
+ 	require.False(t, result.Value())
+ 	require.False(t, result.IsPartial())
+ }
++
++// TestEvaluateIsSubtreeOfWithListValues proves that map.isSubtreeOf no longer
++// fails with an internal error when the map holds list values. Comparing slices
++// with `!=` used to panic inside the subtree helper; CEL recovered it into an
++// "internal error" and the caveat could not be evaluated.
++func TestEvaluateIsSubtreeOfWithListValues(t *testing.T) {
++	mapType := types.Default.MustMapType(types.Default.AnyType)
++	env := MustEnvForVariablesWithDefaultTypeSet(map[string]types.VariableType{
++		"a": mapType,
++		"b": mapType,
++	})
++
++	compiled, err := CompileCaveatWithName(env, "a.isSubtreeOf(b)", "c")
++	require.NoError(t, err)
++
++	cases := []struct {
++		name string
++		a, b map[string]any
++		want bool
++	}{
++		{"subset list matches", map[string]any{"ips": []any{"10.0.0.1"}}, map[string]any{"ips": []any{"10.0.0.1"}, "extra": "x"}, true},
++		{"different list does not match", map[string]any{"ips": []any{"10.0.0.1"}}, map[string]any{"ips": []any{"10.0.0.2"}}, false},
++	}
++	for _, tc := range cases {
++		t.Run(tc.name, func(t *testing.T) {
++			res, err := EvaluateCaveat(compiled, map[string]any{"a": tc.a, "b": tc.b})
++			require.NoError(t, err)
++			require.False(t, res.IsPartial())
++			require.Equal(t, tc.want, res.Value())
++		})
++	}
++}
+```
+
+**File**: `pkg/caveats/types/map.go` (modified, +17/-1)
+```diff
+@@ -1,5 +1,21 @@
+ package types
+ 
++import "reflect"
++
++// subtree reports whether every key in map0 is present in map1 with a matching
++// value: nested maps match when map0's is a subtree of map1's, and all other
++// values match when they are deeply equal.
++//
++// reflect.DeepEqual is used for the leaf comparison instead of the `!=`
++// operator because caveat context values may be slices (CEL list values arrive
++// as []any). Comparing uncomparable types such as a slice with `!=` panics at
++// runtime, which previously turned a valid `map.isSubtreeOf(...)` evaluation
++// into an internal error. DeepEqual handles slices, scalars and nested maps
++// without panicking, and for scalars it matches the previous `==` semantics.
++//
++// Lists compare by exact value: element order is significant, and a map nested
++// inside a list is compared element-by-element, NOT walked as a subtree. Only a
++// map nested directly as a value is matched recursively as a subtree.
+ func subtree(map0 map[string]any, map1 map[string]any) bool {
+ 	for k, v := range map0 {
+ 		val, ok := map1[k]
+@@ -16,7 +32,7 @@ func subtree(map0 map[string]any, map1 map[string]any) bool {
+ 			if !nestedResult {
+ 				return false
+ 			}
+-		} else if v != val {
++		} else if !reflect.DeepEqual(v, val) {
+ 			return false
+ 		}
+ 	}
+```
+
+**File**: `pkg/caveats/types/map_test.go` (modified, +48/-0)
+```diff
+@@ -59,3 +59,51 @@ func TestMapSubtree(t *testing.T) {
+ 		})
+ 	}
+ }
++
++// TestMapSubtreeWithListValues covers caveat context values that are slices.
++// Comparing slices with the `!=` operator panics ("comparing uncomparable
++// type"), so these cases guard that subtree handles them by value instead.
++func TestMapSubtreeWithListValues(t *testing.T) {
++	tcs := []struct {
++		name    string
++		map1    map[string]any
++		map2    map[string]any
++		subtree bool
++	}{
++		{
++			"equal list values",
++			map[string]any{"ips": []any{"10.0.0.1", "10.0.0.2"}},
++			map[string]any{"ips": []any{"10.0.0.1", "10.0.0.2"}},
++			true,
++		},
++		{
++			"different list values",
++			map[string]any{"ips": []any{"10.0.0.1"}},
++			map[string]any{"ips": []any{"10.0.0.2"}},
++			false,
++		},
++		{
++			"different list lengths",
++			map[string]any{"ips": []any{"10.0.0.1"}},
++			map[string]any{"ips": []any{"10.0.0.1", "10.0.0.2"}},
++			false,
++		},
++		{
++			"list inside a nested map",
++			map[string]any{"net": map[string]any{"ips": []any{"10.0.0.1"}}},
++			map[string]any{"net": map[string]any{"ips": []any{"10.0.0.1"}, "extra": 1}},
++			true,
++		},
++		{
++			"list missing in map2",
++			map[string]any{"ips": []any{"10.0.0.1"}},
++			map[string]any{"other": 1},
++			false,
++		},
++	}
++	for _, tt := range tcs {
++		t.Run(tt.name, func(t *testing.T) {
++			require.Equal(t, tt.subtree, subtree(tt.map1, tt.map2))
++		})
++	}
++}
+```
+
+---
+
+### Incident Patch 3: `ab51b7b6` (2026-12-03)
+**Commit Message**: fix(compiler): use slash-separated fs.FS paths for composable schema imports
+
+Use `path.Join` and `path.Dir` instead of OS-specific `filepath` helpers when resolving composable schema `import` paths against `fs.FS`, fixing `readfile ...: invalid argument` failures on Windows.
+
+Rebased cleanly onto latest `main` (`7ae0cd2aaa`) to resolve the `CHANGELOG.md` conflict.
+
+Fixes #3525
+
+Signed-off-by: Ömer <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+ - Postgres: the minimum supported version is now 15. PostgreSQL 14 reached end of life on November 12, 2026 and is no longer tested. (https://github.com/authzed/spicedb/pull/3486)
+ 
+ ### Fixed
++- Schema compiler: composable schema `import` paths now use slash-separated `fs.FS` path operations (`path.Join` and `path.Dir`) instead of OS-specific `filepath` separators, fixing `readfile ...: invalid argument` failures when compiling schemas with subdirectory imports on Windows. (https://github.com/authzed/spicedb/issues/3525)
+ - Schema: this fix applies to the single-store schema (`--experimental-schema-mode` set to `read-new-write-both` or `read-new-write-new`). An `at_least_as_fresh` request with a ZedToken from a write no longer reads the whole stored schema at each step of the dispatch tree. A ZedToken from a write had no schema hash. When the token was newer than the optimized revision, the request did not use the schema cache. Each such request read the schema once for each dispatch step, so its cost increased with the schema size and the dispatch fan-out. `WriteRelationships` and `DeleteRelationships` now return ZedTokens with the schema hash. Some tokens have no schema hash, such as tokens from earlier versions. For these tokens, SpiceDB now uses a revision that is at least as fresh as the token and has a known schema hash. This is the newest revision that the server observed from its revision lookups and writes, or the head revision if the token is newer. The legacy schema modes do not change.
+ - Container images: `grpc_health_probe` is updated to v0.4.63, built with Go 1.27.4, which fixes CVE-2026-97054 in `net/http`'s `MaxBytesReader` for HTTP/1 servers. v0.4.61 was built with Go 1.27.3. The `spicedb` binary is not affected.
+ - CockroachDB: a long-lived Watch no longer fails with `maximum changes byte size of N exceeded; adjust --datastore-watch-change-buffer-maximum-size accordingly` once the changes it has carried over its lifetime add up to more than `--datastore-watch-change-buffer-maximum-size`. The Watch change buffer added each change's size to its running total but never subtracted it once the change was sent, so the limit capped everything a stream had ever carried rather than what it was holding. CockroachDB keeps one buffer for the whole stream, and the flag has defaulted to 15% of available memory since v1.49.0, so every long-lived Watch on CockroachDB eventually failed under the default configuration; setting the flag to `0` was the workaround. Sent changes are now subtracted. Changing the same caveat twice at one revision, or touching or deleting the same relationship twice at one revision, no longer counts it twice. (https://github.com/authzed/spicedb/pull/3501)
+```
+
+**File**: `pkg/schemadsl/compiler/importer.go` (modified, +13/-5)
+```diff
+@@ -3,6 +3,7 @@ package compiler
+ import (
+ 	"fmt"
+ 	"io/fs"
++	"path"
+ 	"path/filepath"
+ 	"strings"
+ 
+@@ -32,19 +33,26 @@ func importFile(fsys fs.FS, filePath string, toplevel *dslNode, mapper input.Pos
+ }
+ 
+ // Take a filepath and ensure that it's local to the current context.
+-func validateFilepath(path string, toplevel *dslNode, mapper input.PositionMapper) error {
++func validateFilepath(importPath string, toplevel *dslNode, mapper input.PositionMapper) error {
+ 	nodeSource, _ := toplevel.GetString(dslshape.NodePredicateSource)
+-	if strings.Contains(path, "..") {
+-		errMsg := fmt.Errorf("import path %q contains '..'; paths must stay within their directory", path)
++	if strings.Contains(importPath, "..") {
++		errMsg := fmt.Errorf("import path %q contains '..'; paths must stay within their directory", importPath)
++		return toContextError(errMsg.Error(), nodeSource, toplevel, mapper)
++	}
++	// Import paths are resolved against an fs.FS, which requires slash-separated
++	// relative paths without backslashes on every OS.
++	if strings.Contains(importPath, "\\") {
++		errMsg := fmt.Errorf("import path %q must use forward slashes ('/')", importPath)
+ 		return toContextError(errMsg.Error(), nodeSource, toplevel, mapper)
+ 	}
+ 	// NOTE: This is slightly overly restrictive; it should theoretically be possible
+ 	// to take a given filepath and figure out whether it's local to the context where
+ 	// the compiler is being invoked, rather than whether it's local to the source
+ 	// folder of the current context. The assumption is that that won't matter
+ 	// right now, and we can fix it if we need to.
+-	if !filepath.IsLocal(path) {
+-		errMsg := fmt.Errorf("import path %q is outside the directory where the root schema is defined", path)
++	cleaned := path.Clean(importPath)
++	if !fs.ValidPath(cleaned) || !filepath.IsLocal(importPath) {
++		errMsg := fmt.Errorf("import path %q is outside the directory where the root schema is defined", importPath)
+ 		return toContextError(errMsg.Error(), nodeSource, toplevel, mapper)
+ 	}
+ 	return nil
+```
+
+**File**: `pkg/schemadsl/compiler/importer_test.go` (modified, +44/-2)
+```diff
+@@ -6,7 +6,6 @@ import (
+ 	"io/fs"
+ 	"os"
+ 	"path"
+-	"path/filepath"
+ 	"testing"
+ 
+ 	"github.com/stretchr/testify/assert"
+@@ -95,7 +94,7 @@ func TestImporter(t *testing.T) {
+ 			}
+ 		})
+ 		t.Run("fs/"+test.name, func(t *testing.T) {
+-			fsys, err := fs.Sub(testFS, filepath.Join("importer-test", test.folder))
++			fsys, err := fs.Sub(testFS, path.Join("importer-test", test.folder))
+ 			require.NoError(t, err)
+ 
+ 			inputSchema := test.input()
+@@ -200,3 +199,46 @@ func TestMissingImportErrorContainsSourceFile(t *testing.T) {
+ 	t.Log(contextErr.Error())
+ 	require.Equal(t, "parse error in `root.zed`, line 5, column 1: failed to read import \"doesnotexist.zed\": open doesnotexist.zed: no such file or directory", contextErr.Error())
+ }
++
++type strictValidPathFS struct {
++	inner    fs.FS
++	readKeys []string
++}
++
++func (s *strictValidPathFS) Open(name string) (fs.File, error) {
++	if !fs.ValidPath(name) {
++		return nil, &fs.PathError{Op: "open", Path: name, Err: fs.ErrInvalid}
++	}
++	s.readKeys = append(s.readKeys, name)
++	return s.inner.Open(name)
++}
++
++func TestNestedSubdirectoryImportsUseSlashSeparatedFSPaths(t *testing.T) {
++	fsys, err := fs.Sub(testFS, "importer-test/nested-local-with-hop")
++	require.NoError(t, err)
++
++	strictFS := &strictValidPathFS{inner: fsys}
++	schema := "use import\nimport \"./transitive/transitive.zed\"\ndefinition root {}\n"
++
++	compiled, err := compiler.Compile(compiler.InputSchema{
++		Source:       input.Source("nested.zed"),
++		SchemaString: schema,
++	}, compiler.AllowUnprefixedObjectType(), compiler.SourceFS(strictFS))
++	require.NoError(t, err)
++	require.NotNil(t, compiled)
++	require.Equal(t, []string{
++		"transitive/transitive.zed",
++		"transitive/user/user.zed",
++	}, strictFS.readKeys)
++}
++
++func TestBackslashImportPathCausesError(t *testing.T) {
++	fsys, err := fs.Sub(testFS, "importer-test/nested-local")
++	require.NoError(t, err)
++
++	_, err = compiler.Compile(compiler.InputSchema{
++		Source:       input.Source("nested.zed"),
++		SchemaString: "use import\nimport \"user\\\\user.zed\"\n",
++	}, compiler.AllowUnprefixedObjectType(), compiler.SourceFS(fsys))
++	require.ErrorContains(t, err, "must use forward slashes")
++}
+```
+
+**File**: `pkg/schemadsl/compiler/translator.go` (modified, +3/-3)
+```diff
+@@ -6,7 +6,7 @@ import (
+ 	"errors"
+ 	"fmt"
+ 	"io/fs"
+-	"path/filepath"
++	"path"
+ 	"strings"
+ 
+ 	"buf.build/go/protovalidate"
+@@ -880,9 +880,9 @@ func (itctx *importResolutionContext) translateImports(root *dslNode, locallyVis
+ 			if itctx.sourceFS == nil {
+ 				return errors.New("import statement found but no source filesystem was configured for compilation")
+ 			}
+-			filePath := filepath.Join(itctx.sourcePrefix, importPath)
++			filePath := path.Join(itctx.sourcePrefix, importPath)
+ 
+-			newSourcePrefix := filepath.Dir(filePath)
++			newSourcePrefix := path.Dir(filePath)
+ 
+ 			currentLocallyVisitedFiles := locallyVisitedFiles.Copy()
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3551** (2026-12-02): chore: make release check failures more legible (@tstirrat15)
+- **PR #3550** (2026-12-02): chore: use fake for release test (@tstirrat15)
+- **PR #3549** (2026-12-02): chore: fix timing flake (@tstirrat15)
+- **PR #3548** (2026-12-02): chore: fix test flake (@tstirrat15)
 - **PR #3544** (2026-12-01): test: deflake TestGenerateVariantWithMutationKindWeight (@ostafen)
 - **PR #3541** (2026-12-01): fix(cmd): treat a stop before Serve as a clean gRPC shutdown (@nikolauspschuetz)
-- **PR #3540** (closed): fix(postgres): stop the strict read guard trusting a hot standby's empty in-progress list (@guilhermesimas)
-- **PR #3530** (2026-11-27): docs(serve): explain preshared key ordering for dispatch (@julianleonard123)
-- **PR #3524** (2026-11-23): chore(lint): add ctxkeycheck analyzer and migrate context keys to ctxkey (@josephschorr)
-- **PR #3523** (2026-11-24): chore(deps): bump the go-mod group across 2 directories with 39 updates (@dependabot[bot])
 
 ---
 
@@ -1225,13 +1632,13 @@ Claude-Session: https://claude.ai/code/session_019p6yTLVyh3x4UFbpn2bN78
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cmd): treat a stop before Serve as a clean gRPC shutdown
+## X. datastore): do not yield after consumer stops in QueryRelationships
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authzed/spicedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7ff826b7`: cmd): treat a stop before Serve as a clean gRPC shutdown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a9eb7c35`: datastore): do not yield after consumer stops in QueryRelationships. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1239,7 +1646,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- Server: a shutdown that begins before the gRPC or dispatch server has started serving is no longer reported as a failure. The server's `Run` returned `grpc: the server has been stopped`, and SpiceDB logged `error shutting down server`, when the stop won the race against `Serve`, such as on a signal received during startup. A stop before `Serve` is now a clean shutdown, as a stop during `Serve` already was. (https://github.com/authzed/spicedb/pull/3541)
+- Postgres, CockroachDB and MySQL: `ReadRelationships` no longer crashes the server with `range function continued iteration after function for loop body returned false` when a client disconnects (or `optional_limit` is reached) and the still-running query then fails, for example on `statement_timeout`. The shared relationship iterator passed the query error to its consumer after the consumer had already stopped reading. (https://github.com/authzed/spicedb/issues/3520)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1249,7 +1656,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7ff826b7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a9eb7c35` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

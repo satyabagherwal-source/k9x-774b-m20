@@ -16215,3 +16215,6 @@
 | `CYCLE-20261205-92T9` | `2026-12-05T00:25:57.117Z` | `baidu/ERNIE-5.5-Flash-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-ernie-5.5-flash-preview-learnings.md` | Yes (`1c9f2e1d...`) |
 | `CYCLE-20261205-98GT` | `2026-12-05T00:26:04.445Z` | `github/CopilotForXcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12327` | Yes (`c13a2cd6...`) |
 | `CYCLE-20261205-9EIU` | `2026-12-05T00:26:12.294Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12328` | Yes (`bb80cf9a...`) |
+| `CYCLE-20261205-M4OQ` | `2026-12-05T00:36:06.074Z` | `AtomicChat/Inkling-2-Mini-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-inkling-2-mini-gguf-learnings.md` | Yes (`0ead9eae...`) |
+| `CYCLE-20261205-MATH` | `2026-12-05T00:36:14.021Z` | `TableProApp/TablePro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12329` | Yes (`de3ca69d...`) |
+| `CYCLE-20261205-MCWK` | `2026-12-05T00:36:16.724Z` | `authzed/spicedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12330` | Yes (`482306b2...`) |

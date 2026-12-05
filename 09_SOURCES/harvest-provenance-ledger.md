@@ -16248,3 +16248,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-baidu-ernie-5-5-flash-preview` | `https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview` | `hf-baidu-e` | Multi-dimensional audit evidence | 2026-12-05T00:25:57.123Z |
 | `learn-github-github-copilotforxcode` | `https://github.com/github/CopilotForXcode` | `318e6ed2` | Multi-dimensional audit evidence | 2026-12-05T00:26:04.451Z |
 | `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `fbf1cf6e` | Multi-dimensional audit evidence | 2026-12-05T00:26:12.300Z |
+| `learn-huggingface-atomicchat-inkling-2-mini-gguf` | `https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-05T00:36:06.080Z |
+| `learn-github-tableproapp-tablepro` | `https://github.com/TableProApp/TablePro` | `91294ab1` | Multi-dimensional audit evidence | 2026-12-05T00:36:14.027Z |
+| `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `a9eb7c35` | Multi-dimensional audit evidence | 2026-12-05T00:36:16.729Z |

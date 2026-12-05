@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T00:26:12.306Z",
-  "total_cycles_completed": 15354,
-  "total_learnings_persisted": 15354,
-  "total_rules_promoted": 13353,
+  "last_updated": "2026-12-05T00:36:16.735Z",
+  "total_cycles_completed": 15357,
+  "total_learnings_persisted": 15357,
+  "total_rules_promoted": 13355,
   "history": [
-    {
-      "timestamp": "2026-12-04T07:08:02.743Z",
-      "repository": "MiniMaxAI/MiniMax-H3-Image",
-      "learningId": "learn-huggingface-minimaxai-minimax-h3-image",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T07:17:42.518Z",
-      "repository": "Comfy-Org/MiniMax-H3-Image",
-      "learningId": "learn-huggingface-comfy-org-minimax-h3-image",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T07:17:44.170Z",
-      "repository": "u-root/u-root",
-      "learningId": "learn-github-u-root-u-root",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T07:27:31.139Z",
       "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-05T00:26:12.306Z",
       "repository": "apache/pinot",
       "learningId": "learn-github-apache-pinot",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T00:36:06.087Z",
+      "repository": "AtomicChat/Inkling-2-Mini-GGUF",
+      "learningId": "learn-huggingface-atomicchat-inkling-2-mini-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T00:36:14.033Z",
+      "repository": "TableProApp/TablePro",
+      "learningId": "learn-github-tableproapp-tablepro",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T00:36:16.735Z",
+      "repository": "authzed/spicedb",
+      "learningId": "learn-github-authzed-spicedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

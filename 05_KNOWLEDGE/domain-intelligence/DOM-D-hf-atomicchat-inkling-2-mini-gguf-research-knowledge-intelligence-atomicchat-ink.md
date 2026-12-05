@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF",
   "source_version": "hf-atomicchat-inkling-2-mini-gguf",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T03:17:37.222Z",
+  "timestamp": "2026-12-05T00:36:06.356Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-atomicchat-inkling-2-mini-gguf",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [AtomicChat/Inkling-2-Mini-GGUF](https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF) (Revision: `hf-atomicc`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T03:17:37.222Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T00:36:06.356Z`  
 > **Learning ID**: `learn-huggingface-atomicchat-inkling-2-mini-gguf`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-atomicchat-inkling-2-mini-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF](https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T03:17:35.974Z  
+> **Harvest Timestamp**: 2026-12-05T00:36:05.257Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 216748 downloads | 208 likes
+- **Stars / Engagement**: 281437 downloads | 113 likes
 
 ---
 

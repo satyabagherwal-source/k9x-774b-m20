@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-04T23:55:04.016Z",
+    "lastChecked": "2026-12-05T00:36:17.552Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-04T23:55:04.016Z"
+    "lastVerified": "2026-12-05T00:36:17.552Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T00:26:15.832Z",
-    "lastVerified": "2026-12-05T00:26:15.832Z",
+    "lastChecked": "2026-12-05T00:36:20.281Z",
+    "lastVerified": "2026-12-05T00:36:20.281Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -405,9 +405,9 @@
   "lapce-lapce": {
     "name": "lapce",
     "officialUrl": "https://github.com/lapce/lapce",
-    "lastChecked": "2026-12-03T16:36:41.887Z",
+    "lastChecked": "2026-12-05T00:36:02.500Z",
     "revisionIdentifier": "fbd06b35",
-    "lastVerified": "2026-12-03T16:36:41.887Z"
+    "lastVerified": "2026-12-05T00:36:02.500Z"
   },
   "hf-cross-encoder-ms-marco-minilm-l6-v2": {
     "name": "cross-encoder/ms-marco-MiniLM-L6-v2",
@@ -1620,9 +1620,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-04T18:58:34.823Z",
+    "lastChecked": "2026-12-05T00:36:12.375Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-04T18:58:34.823Z"
+    "lastVerified": "2026-12-05T00:36:12.375Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -2368,14 +2368,14 @@
     "officialUrl": "https://github.com/authzed/spicedb",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T00:44:08.568Z",
-    "lastVerified": "2026-12-04T00:44:08.568Z",
+    "lastChecked": "2026-12-05T00:36:15.296Z",
+    "lastVerified": "2026-12-05T00:36:15.296Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-authzed-spicedb",
-    "contentHash": "0027044f65595f04cf575cf1d7657544e3cf1ff8ed0fd717c7694fbb5e5eff01",
+    "contentHash": "482306b212d332ab1a6d5a4d47e1f1a0f8a4bdaeaa62d08dd73dacfc512156fa",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9045,14 +9045,14 @@
     "officialUrl": "https://github.com/TableProApp/TablePro",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-02T12:41:50.941Z",
-    "lastVerified": "2026-12-02T12:41:50.941Z",
+    "lastChecked": "2026-12-05T00:36:12.591Z",
+    "lastVerified": "2026-12-05T00:36:12.591Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tableproapp-tablepro",
-    "contentHash": "abbfebc1955bb71b784b3f398a6ca30f789200d99d900292d01117553dce5580",
+    "contentHash": "de3ca69df4f33dac87112ac1a90b57b06199cfded494a9cbe8380c16dad607c8",
     "promotedRulesCount": 1,
-    "recentFixesCount": 21,
+    "recentFixesCount": 20,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -13115,12 +13115,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "datalevin-datalevin": {
-    "name": "datalevin/datalevin",
+    "name": "datalevin",
     "officialUrl": "https://github.com/datalevin/datalevin",
     "sourceType": "github",
     "technology": "Clojure",
-    "lastChecked": "2026-12-03T23:19:38.238Z",
-    "lastVerified": "2026-12-03T23:19:38.238Z",
+    "lastChecked": "2026-12-05T00:36:15.420Z",
+    "lastVerified": "2026-12-05T00:36:15.420Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-datalevin-datalevin",
@@ -13129,7 +13129,8 @@
     "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "4110b21b"
   },
   "hf-liquidai-lfm3-audio-2b": {
     "name": "LiquidAI/LFM3-Audio-2B",
@@ -15190,6 +15191,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-baidu-ernie-5-5-flash-preview",
     "contentHash": "1c9f2e1dbe951ba8b6372f08cdc052ea73157a07ed6662f435089c3507cd0e4d",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-atomicchat-inkling-2-mini-gguf": {
+    "name": "AtomicChat/Inkling-2-Mini-GGUF",
+    "officialUrl": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-05T00:36:05.257Z",
+    "lastVerified": "2026-12-05T00:36:05.257Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-atomicchat-inkling-2-mini-gguf",
+    "contentHash": "0ead9eae74ec457fc9cbc7e654d91eee3a815da1f6fa5b35fb663a439b121b62",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
