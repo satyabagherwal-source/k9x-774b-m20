@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T03:56:12.900Z",
+  "updated_at": "2026-12-05T04:20:07.576Z",
   "stats": {
-    "total_discovered": 14435,
-    "approved_pending_harvest": 13720,
+    "total_discovered": 14436,
+    "approved_pending_harvest": 13721,
     "harvested_count": 0,
     "rejected_count": 715,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13721,
+      "COMMUNITY_AND_EXPERT": 13722,
       "OFFICIAL_DOCUMENTATION": 413,
       "STANDARDS_AND_SPECIFICATIONS": 184,
       "ENGINEERING_BLOGS": 8,
@@ -312595,6 +312595,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
         "fileName": "fallow-rs-fallow-learnings.md"
+      }
+    },
+    "SRC-D1FC7408A025": {
+      "id": "SRC-D1FC7408A025",
+      "url": "https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md",
+      "title": "https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T04:20:07.576Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flox-flox-learnings.md",
+        "fileName": "flox-flox-learnings.md"
       }
     }
   }

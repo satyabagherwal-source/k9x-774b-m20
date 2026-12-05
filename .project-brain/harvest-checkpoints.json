@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T04:07:34.069Z",
+  "last_updated": "2026-12-05T04:20:03.076Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "1bae2711b603d37ca5d52182ed69cc605c57685a0b06f1e737a96946a64627e0",
-      "verified_at": "2026-12-05T02:02:48.878Z",
+      "content_hash": "e4e613f689f7c039ece1dfd5012d795cefd164995303e2187bf46bc21c65b1f7",
+      "verified_at": "2026-12-05T04:20:00.892Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T02:02:48.878Z"
+      "last_updated": "2026-12-05T04:20:00.892Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -5001,14 +5001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-flox-flox",
-      "content_hash": "c06b192aa8cc0b4f382e26c659608a9bea9429a055b461d5c80bee4f341ce7e8",
-      "verified_at": "2026-12-03T20:25:54.950Z",
+      "content_hash": "9f4affde84ca39da2dfd892e2fdb0178d3e67f514933b09814a8c401753ccd6e",
+      "verified_at": "2026-12-05T04:19:49.873Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T20:25:54.950Z"
+      "last_updated": "2026-12-05T04:19:49.873Z"
     },
     "wix/react-native-navigation": {
       "repository": "wix/react-native-navigation",
@@ -10791,14 +10791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-t8y2-dbx",
-      "content_hash": "a230872c6ca3fb55c94ed9380b36bf01d66da43c86c58d6c064e6698c699063f",
-      "verified_at": "2026-12-04T02:53:14.868Z",
+      "content_hash": "727840400b6d59c2e6c0d36479a501bbd5d6ff00b9681914b2040ef5d9177607",
+      "verified_at": "2026-12-05T04:20:03.076Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T02:53:14.868Z"
+      "last_updated": "2026-12-05T04:20:03.076Z"
     },
     "ouch-org/ouch": {
       "repository": "ouch-org/ouch",
@@ -20781,14 +20781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ibm-granite-granite-docling-v2-2b",
-      "content_hash": "a6241398dc2f3c07074db5703771432ab5d2ff8fc8b2fac4b3a38f5fa81d8e46",
-      "verified_at": "2026-11-30T23:04:23.773Z",
+      "content_hash": "cf9c4a5da97397b270f35d6b312f7b01a072f0f2b94c724c578b3d2e3b073705",
+      "verified_at": "2026-12-05T04:19:47.586Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T23:04:23.773Z"
+      "last_updated": "2026-12-05T04:19:47.586Z"
     },
     "mistralai/Mistral-Multimodal-Embed-1B": {
       "repository": "mistralai/Mistral-Multimodal-Embed-1B",

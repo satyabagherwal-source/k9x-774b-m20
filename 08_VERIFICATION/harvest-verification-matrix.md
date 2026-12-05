@@ -16271,3 +16271,7 @@
 | `CYCLE-20261205-RDTR` | `2026-12-05T03:56:08.511Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12354` | Yes (`bb5df7bd...`) |
 | `CYCLE-20261205-5VIF` | `2026-12-05T04:07:24.615Z` | `sliderforthewin/Looped-Qwen3.8-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen3.8-27b-learnings.md` | Yes (`177bc010...`) |
 | `CYCLE-20261205-62SJ` | `2026-12-05T04:07:34.051Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12272` | Yes (`3790e677...`) |
+| `CYCLE-20261205-LSS1` | `2026-12-05T04:19:47.569Z` | `ibm-granite/granite-docling-v2-2b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-2b-learnings.md` | Yes (`cf9c4a5d...`) |
+| `CYCLE-20261205-LUJL` | `2026-12-05T04:19:49.857Z` | `flox/flox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12355` | Yes (`9f4affde...`) |
+| `CYCLE-20261205-M31N` | `2026-12-05T04:20:00.875Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12341` | Yes (`e4e613f6...`) |
+| `CYCLE-20261205-M4QC` | `2026-12-05T04:20:03.060Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12356` | Yes (`72784040...`) |

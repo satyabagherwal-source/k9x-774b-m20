@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T04:07:42.076Z",
+  "last_updated": "2026-12-05T04:20:11.377Z",
   "total_verified_learnings": 9223,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30717,
+  "total_items": 30722,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112818,25 +112818,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "b8d52708",
-      "content_hash": "156ffe1ab6710fa867718957a1be63454a00d60fdc6d1c13c8c8c2ae6a2f9246",
+      "source_version": "1c437cb9",
+      "content_hash": "5f49149ac4287e87bfe8f4b4446abac2be9324b9fe954c8473598a135a9be1d0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T02:02:49.594Z"
+      "persisted_at": "2026-12-05T04:20:01.673Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
+      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "b8d52708",
-      "content_hash": "4329a28868c39498e77e4dc5b938944c8218629ed735a5f8fec26765b439d80f",
+      "source_version": "1c437cb9",
+      "content_hash": "0273bb4cc910bd49c454a5169ac417892bf9f7baa72b07f55bf9f8c18fa1f97a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T02:02:49.905Z"
+      "persisted_at": "2026-12-05T04:20:02.005Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -114598,9 +114598,9 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "7c27c6e84abbe1d00c47dc0155349d33133931571af03b44c0ece9d78759db9e",
+      "content_hash": "39b98c18f9f021ca7be6456337cf10f9204813d73437dab49e34c3406a62ddb3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T23:08:20.580Z"
+      "persisted_at": "2026-12-05T04:20:11.052Z"
     },
     "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_": {
       "item_id": "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_",
@@ -215101,8 +215101,8 @@
       "slug": "t8y2-dbx",
       "platform": "github",
       "source_url": "https://github.com/t8y2/dbx",
-      "source_version": "2561a92e",
-      "content_hash": "a230872c6ca3fb55c94ed9380b36bf01d66da43c86c58d6c064e6698c699063f",
+      "source_version": "9cd0fa80",
+      "content_hash": "727840400b6d59c2e6c0d36479a501bbd5d6ff00b9681914b2040ef5d9177607",
       "dossier_path": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "promoted_rules": [
@@ -215220,6 +215220,11 @@
           "number": 12158,
           "title": "guide macOS users through Keychain access failures",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12356,
+          "title": "make the A-mode package scan work on real G100 kernels",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215227,7 +215232,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T02:53:14.484Z",
+      "verified_at": "2026-12-05T04:20:02.697Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215269,10 +215274,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "repository": "t8y2/dbx",
-      "source_version": "2561a92e",
-      "content_hash": "714e367cbf560dc02c1284f712db995dd4bd89962c1a7dc70322c4b85c601700",
+      "source_version": "9cd0fa80",
+      "content_hash": "8883c2bf317b7e689ce260a36d549918648dfb902d9044bf8dd600d632279719",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T02:53:15.549Z"
+      "persisted_at": "2026-12-05T04:20:03.776Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx",
@@ -215281,10 +215286,10 @@
       "relative_path": "08_VERIFICATION/t8y2-dbx-verification-protocol-empirical-defect-shield-for-t8y2-dbx.md",
       "title": "Verification Protocol: Empirical Defect Shield for t8y2/dbx",
       "repository": "t8y2/dbx",
-      "source_version": "2561a92e",
-      "content_hash": "d09e767a626936a55fc6ff40356f54f771e5f8bfb464132b55381d4dd7c3a344",
+      "source_version": "9cd0fa80",
+      "content_hash": "5e30083e4d7b3626ddd618f3e0ab453a12402e65abf4fd48d9e8fd9d293e8e60",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T02:53:15.808Z"
+      "persisted_at": "2026-12-05T04:20:04.086Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar",
@@ -216973,13 +216978,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "aleo-labs-protocol-snarkos",
+      "slug": "provablehq-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "b8d52708",
-      "content_hash": "1bae2711b603d37ca5d52182ed69cc605c57685a0b06f1e737a96946a64627e0",
-      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "1c437cb9",
+      "content_hash": "e4e613f689f7c039ece1dfd5012d795cefd164995303e2187bf46bc21c65b1f7",
+      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -217174,7 +217179,7 @@
         {
           "number": 12341,
           "title": "Stop the metrics exporter on every exit, and require a clean shutdown",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217182,7 +217187,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T02:02:48.493Z",
+      "verified_at": "2026-12-05T04:20:00.491Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222397,9 +222402,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for provablehq-snarkos-learnings",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "c785040cda13a32d3578d0b1649f8e4a0124b69834fba8eb2506bd6b2d758cdb",
+      "content_hash": "e882af0ff39d009fb99d16ce063a46d75c88bddae2442fb421c698262abb7b48",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T23:08:20.827Z"
+      "persisted_at": "2026-12-05T04:20:11.377Z"
     },
     "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions": {
       "item_id": "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions",
@@ -250290,8 +250295,8 @@
       "slug": "flox-flox",
       "platform": "github",
       "source_url": "https://github.com/flox/flox",
-      "source_version": "92c959ee",
-      "content_hash": "c06b192aa8cc0b4f382e26c659608a9bea9429a055b461d5c80bee4f341ce7e8",
+      "source_version": "b40ee0ec",
+      "content_hash": "9f4affde84ca39da2dfd892e2fdb0178d3e67f514933b09814a8c401753ccd6e",
       "dossier_path": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "promoted_rules": [
@@ -250359,6 +250364,11 @@
           "number": 12093,
           "title": "decouple NEF builds from COMMON_NIXPKGS_URL",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12355,
+          "title": "approve owner-endorsed low-risk pull requests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250366,7 +250376,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T20:25:54.565Z",
+      "verified_at": "2026-12-05T04:19:49.490Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250408,10 +250418,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-architecture-intelligence-flox-flox-core-invariants.md",
       "title": "Architecture Intelligence: flox/flox Core Invariants",
       "repository": "flox/flox",
-      "source_version": "92c959ee",
-      "content_hash": "469e2f70cc06fab2669004efe6a9d3ae8475f514c74b859b8c14bab63797e9dd",
+      "source_version": "b40ee0ec",
+      "content_hash": "6dcec39144aa1ee47aafdfcf22ae985aa77f58120a40e2309f50044e80ac2d72",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T20:25:55.604Z"
+      "persisted_at": "2026-12-05T04:19:50.576Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox",
@@ -250420,10 +250430,10 @@
       "relative_path": "08_VERIFICATION/flox-flox-verification-protocol-empirical-defect-shield-for-flox-flox.md",
       "title": "Verification Protocol: Empirical Defect Shield for flox/flox",
       "repository": "flox/flox",
-      "source_version": "92c959ee",
-      "content_hash": "97553318526efab59e003dc82f3a29d368bd3713adf23a15b54247c07d0d62c9",
+      "source_version": "b40ee0ec",
+      "content_hash": "e3f8fcc67a8af812256e003c8573a7ad63393f6d7e711b68167b7e04d99f2b4f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T20:25:55.871Z"
+      "persisted_at": "2026-12-05T04:19:50.908Z"
     },
     "rule-8572": {
       "learning_id": "rule-8572",
@@ -250471,9 +250481,9 @@
       "title": "Architecture Intelligence: flox-flox-learnings Core Invariants",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "56e39044f4845cf337714672b7f66bd6c6d158adb446b2599d8828b9591d1791",
+      "content_hash": "3e9c3f175f6f56d33aad22077ed1a32f7e65b4b2ff2ed8f465f26b1af720a266",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T20:26:10.387Z"
+      "persisted_at": "2026-12-05T04:20:08.390Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox-learnings",
@@ -250483,9 +250493,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for flox-flox-learnings",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "f83963554efb58b4acf532e9593b534638f1a4d89036779744b41f3137d86175",
+      "content_hash": "8b9c03fb4c004527c0eb89c21a6cc3f288bae3b3be5ab67241e0e5f6b34b4490",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T20:26:10.638Z"
+      "persisted_at": "2026-12-05T04:20:08.699Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear",
@@ -392272,7 +392282,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
       "source_version": "hf-ibm-granite-granite-docling-v2-2b",
-      "content_hash": "a6241398dc2f3c07074db5703771432ab5d2ff8fc8b2fac4b3a38f5fa81d8e46",
+      "content_hash": "cf9c4a5da97397b270f35d6b312f7b01a072f0f2b94c724c578b3d2e3b073705",
       "dossier_path": "07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-2b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-2b-learnings.md",
       "promoted_rules": [],
@@ -392281,7 +392291,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T23:04:23.422Z",
+      "verified_at": "2026-12-05T04:19:47.181Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -392298,9 +392308,9 @@
       "title": "Research & Knowledge Intelligence: ibm-granite/granite-docling-v2-2b Core Invariants",
       "repository": "ibm-granite/granite-docling-v2-2b",
       "source_version": "hf-ibm-granite-granite-docling-v2-2b",
-      "content_hash": "39f92b2d8dfeb1995deb5b5cf7d31040ff6c0b9c5893956b2906924b0e7e9dfa",
+      "content_hash": "11ed96690d152ff13fb85a7c4b106e9a907a43a952ea5f6739d5bb215d0d135f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T23:04:24.103Z"
+      "persisted_at": "2026-12-05T04:19:47.952Z"
     },
     "rule-11456": {
       "learning_id": "rule-11456",
@@ -392362,9 +392372,9 @@
       "title": "Research & Knowledge Intelligence: hf-ibm-granite-granite-docling-v2-2b-learnings Core Invariants",
       "repository": "hf-ibm-granite-granite-docling-v2-2b-learnings",
       "source_version": "HEAD",
-      "content_hash": "2b0642291723d774d0f6c3a478c6ce2b779414bb08a0f558f4350234dc861dee",
+      "content_hash": "328ae9bd092005ae89fdcc7f0170a665f68007d28b6a665dfc2d65bf269574f7",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T23:05:22.419Z"
+      "persisted_at": "2026-12-05T04:20:09.427Z"
     },
     "candidate_directive-ty-fix-stack-overflow-when-checking-generic-return-types-with-recursive-aliase": {
       "item_id": "candidate_directive-ty-fix-stack-overflow-when-checking-generic-return-types-with-recursive-aliase",
@@ -425427,26 +425437,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 12341,
       "title": "Stop the metrics exporter on every exit, and require a clean shutdown",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "b8d52708",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "1c437cb9",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-05T02:02:48.493Z"
+      "verified_at": "2026-12-05T04:20:00.491Z"
     },
     "candidate_directive-stop-the-metrics-exporter-on-every-exit-and-require-a-clean-shutdown": {
       "item_id": "candidate_directive-stop-the-metrics-exporter-on-every-exit-and-require-a-clean-shutdown",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-PU0U-stop-the-metrics-exporter-on-every-exit-and-require-a-clean-shutdown.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-MANA-stop-the-metrics-exporter-on-every-exit-and-require-a-clean-shutdown.md",
       "title": "Stop the metrics exporter on every exit, and require a clean shutdown",
-      "repository": "aleo-labs-protocol-snarkos-learnings",
+      "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e52f9141735a02d6d24eb7c7e932675e0795e4c6528592f418f6dc9d56b7cf8",
+      "content_hash": "061006155bcfec96b522ca305a3a17710dae902bd45fb18feb0608193e15f9f4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T02:02:57.733Z"
+      "persisted_at": "2026-12-05T04:20:10.733Z"
     },
     "candidate_directive-ci-add-plumber-workflow-security-check": {
       "item_id": "candidate_directive-ci-add-plumber-workflow-security-check",
@@ -425962,6 +425972,70 @@
       "content_hash": "533ef20165e44a21c9c9f975ed36b29795b75d9c4ab5ab17c241437c5af7ed7c",
       "domain_letter": "G",
       "persisted_at": "2026-12-05T03:56:13.242Z"
+    },
+    "rule-12355": {
+      "learning_id": "rule-12355",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12355,
+      "title": "approve owner-endorsed low-risk pull requests",
+      "source_url": "https://github.com/flox/flox",
+      "source_version": "b40ee0ec",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T04:19:49.490Z"
+    },
+    "candidate_directive-approve-owner-endorsed-low-risk-pull-requests": {
+      "item_id": "candidate_directive-approve-owner-endorsed-low-risk-pull-requests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LUUJ-approve-owner-endorsed-low-risk-pull-requests.md",
+      "title": "approve owner-endorsed low-risk pull requests",
+      "repository": "flox/flox",
+      "source_version": "b40ee0ec",
+      "content_hash": "3b601da20980f46d5a74c9fd9a5156d701c8ed8fd2720902c7446ef73080dcc1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T04:19:50.258Z"
+    },
+    "rule-12356": {
+      "learning_id": "rule-12356",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12356,
+      "title": "make the A-mode package scan work on real G100 kernels",
+      "source_url": "https://github.com/t8y2/dbx",
+      "source_version": "9cd0fa80",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T04:20:02.697Z"
+    },
+    "candidate_directive-make-the-a-mode-package-scan-work-on-real-g100-kernels": {
+      "item_id": "candidate_directive-make-the-a-mode-package-scan-work-on-real-g100-kernels",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M518-make-the-a-mode-package-scan-work-on-real-g100-kernels.md",
+      "title": "make the A-mode package scan work on real G100 kernels",
+      "repository": "t8y2/dbx",
+      "source_version": "9cd0fa80",
+      "content_hash": "bf521a6389961d2bb0117d48be9b70e7da9a43480d8892114957ec30e12b082a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T04:20:03.460Z"
+    },
+    "candidate_directive-ci-approve-owner-endorsed-low-risk-pull-requests": {
+      "item_id": "candidate_directive-ci-approve-owner-endorsed-low-risk-pull-requests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M8KN-ci-approve-owner-endorsed-low-risk-pull-requests.md",
+      "title": "ci): approve owner-endorsed low-risk pull requests",
+      "repository": "flox-flox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f9955263a2caed32d813c756dc61ac23d04ed91996ab7f7dc8a475878dfb74b1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T04:20:08.047Z"
     }
   },
   "ai-builder-brain": {

@@ -4,22 +4,22 @@
 {
   "source_repository": "t8y2/dbx",
   "source_url": "https://github.com/t8y2/dbx",
-  "source_version": "2561a92e",
+  "source_version": "9cd0fa80",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T02:53:15.197Z",
+  "timestamp": "2026-12-05T04:20:03.459Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-t8y2-dbx",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `2561a92e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T02:53:15.197Z`  
+> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `9cd0fa80`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T04:20:03.459Z`  
 > **Learning ID**: `learn-github-t8y2-dbx`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `t8y2/dbx` (Commit: `2561a92e`)
+- **Target Repository**: `t8y2/dbx` (Commit: `9cd0fa80`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T02:53:13.333Z  
+> **Harvest Timestamp**: 2026-12-05T04:20:01.271Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 32359 stars
+- **Stars / Engagement**: 32454 stars
 
 ---
 
@@ -2036,11 +2036,11 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16210** (2026-12-04): **[Bug] Doris 大库的表名和视图名补全延迟，连续输入时偶尔不弹出**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  Apache Doris。反馈环境的具体版本待补充。  ### 问题描述 / Problem description  1. 打开对象较多的 Doris 数据库，在 SQL 编辑器中将补全提示延迟设为 `0 ms`。 2. 输入 `SELECT * FROM `，接着连续输入表名或视图名前缀。也可以在 `SELECT * FROM 库名.` 后继续输入对象名。 3. 期望当前前缀匹配的表和视图及时出现在候选中。实际候选经常延迟出现，连续输入时偶尔不弹出。  ### 支持信息 / Support information  原反馈来自 DBX 桌面端。两份元数据统计分别记录了 1,963 张表和 59 张视图（44,361 个字段），以及 1 张表和 1,270 张视图（36,530 个字段）。  ### 补充信息 / Additional information  Doris 的过滤式对象补全会重复枚举数据库对象。编辑器取消旧的补全计时器时，也可能让对应请求一直等待。用真实 Doris 测试连接在 Chromium 中复测时，可见业务库含 11 张表和 0 张视图。修复前首次表名补全每轮发起 2 次对象清单请求，缓存预热后连续更换前缀并测试库名限定补全仍发起 7–9 次。大库中的偶发现象待在同规模 Doris 实例上验证。 
+- **Issue #16296** (2026-12-04): **[Bug] ClickHouse 含标量 WITH 和 merge() 的 SELECT 显示成功但返回 0 行**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  ClickHouse。现场版本待补充。本地使用 ClickHouse `26.12.1.1637` 验证。  ### 问题描述 / Problem description  用户在 DBX 查询 ClickHouse 时，带标量 `WITH` 别名、`merge()` 表函数和 `ARRAY JOIN` 的 SELECT 显示执行成功、返回 0 行。同一条查询在 DataGrip 返回 1 行。用户已确认，在 DBX 中把原语句包在 `SELECT * FROM (...)` 里能查到这 1 行。  在有权限读取 `system.one` 的 ClickHouse 连接中，将下面的只读 SQL 整段作为一条语句执行。  ```sql WITH 'system' AS db_name SELECT count() AS n FROM merge(db_name, '^one$'); ```  - **预期结果**为 1 行，`n = 1`。 - **实际结果**为执行成功，但结果集为空。  ### 支持信息 / Support information  用户现场使用 DBX Desktop。现场 DBX 版本、操作系统和架构待补充。  ### 优先级 / Priority  P1。查询成功却显示空结果，容易被误认为数据不存在。  ### 补充信息 / Additional information  DBX 的 SQL 解析器无法解析标量 `WITH`，回退到关键字判断时把 `merge()` 识别成写入关键字。驱动按无结果集的命令处理 HTTP 响应，丢弃了服务器返回的列和行。 
 
-- **Issue #16190** (2026-12-03): **[Bug] JDBC驱动始终失败**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  tdengine 3.3.3.0  ### 问题描述 / Problem description   阿里云maven仓储中可以找到 tdengine的驱动包，DBX中安装提示失败  <img width="1619" height="958" alt="image" src="https://github.com/user-attachments/assets/f2b844d6-70da-45a2-93bf-a948c8c50319" />  <img width="1622" height="984" alt="image" src="https://github.com/user-attachments/assets/3b93f89d-1913-460a-bffc-8472badbe124" />  ### 支持信息 / Support information  DBX 版本 0.6.77  JDBC插件版本：v0.1.57，Windows 11 Desktop x64  ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
+- **Issue #16275** (2026-12-04): **[Bug] Oracle 19c 加载全部查询结果时第 100、101 行重复并漏行**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  Oracle Database 19c  ### 问题描述 / Problem description  1. 在 SQL 编辑器运行下面的查询，结果页大小设为 100。 2. 在结果网格点击「加载全部数据」。 3. 检查第 100、101 行和 `ID` 的唯一值数量。  ```sql SELECT ID, ORA_HASH(ID, 6, 20) AS DEF_TYPE FROM (SELECT LEVEL AS ID FROM DUAL CONNECT BY LEVEL <= 145) ORDER BY DEF_TYPE; ```  期望结果为 145 行，`ID` 1 至 145 各出现一次。反馈录屏中第 100、101 行重复，页大小设为 200 时正常。  使用 Oracle Agent 在 Oracle 19c 上按录屏中的 `ROWNUM` 分页方式连续复测 3 次。每次先取 `ROWNUM <= 100`，再独立查询并拼接行号大于 100 的结果。拼接后恰有 145 行，但第 100、101 行都是 `ID=12`，且 `ID=136` 缺失，共 144 个不同的 ID。对照测试中，一次请求取 200 行或从同一游标取 `100 + 45` 行均得到完整的 145 个 ID。  ### 支持信息 / Support information  反馈客户端为 DBX Desktop，录屏中的构建号待确认。上述 SQL 复现通过 DBX Oracle Agent 在 Oracle 19c 上执行，测试客户端为 macOS 26.3（arm64）。  ### 优先级（是否紧急） / Priority (urgency)  🟠 P1 重要 · 尽快处理 / Important · Fix soon 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2057,669 +2057,999 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b465329d` (2026-12-03)
-**Commit Message**: feat(migration): guide macOS users through Keychain access failures
+### Incident Patch 1: `92ec30ec` (2026-12-04)
+**Commit Message**: fix(vastbase): make the A-mode package scan work on real G100 kernels (#16245)
 
-Refs: #12944
+The package listing merged for #15359 never ran against a real instance:
+both gs_package candidates joined pg_catalog.gs_namespace/gs_description,
+which do not exist on G100 (verified on V3.0 Build 9, openGauss 6.0.0
+lineage), so every package scan failed and the A-mode object tree stayed
+empty. The hasBody probe compared with '', which A-compatibility kernels
+evaluate as NULL (Oracle semantics), turning the boolean into NULL for
+every row and failing the scan even with the joins fixed. CREATE PACKAGE
+support in the SQL editor had the same shape twice: trimStatementSQL
+stripped the terminator the package grammar requires after END <name>;,
+and the rebuilt DDL quoted the package name, which the package parser
+rejects outright.
 
-**File**: `apps/desktop/src/components/migration/SecurityMigrationWizard.spec.ts` (modified, +12/-0)
+- package list/source queries join pg_namespace/pg_description next to
+  pg_catalog.gs_package (sys_catalog candidates keep the sys_* family).
+- the body probe uses COALESCE(length(col), 0) > 0, NULL-safe in every
+  compatibility mode.
+- trimStatementSQL keeps the trailing semicolon for CREATE [OR REPLACE]
+  PACKAGE [BODY], mirroring the Oracle driver's PL/SQL block handling.
+- re
+
+**File**: `agents/drivers/vastbase-go/integration_test.go` (modified, +126/-0)
 ```diff
-@@ -5,6 +5,9 @@ import { useMigrationStore } from "@/stores/migrationStore";
- import Wizard from "./SecurityMigrationWizard.vue";
- const mocks = vi.hoisted(() => ({ save: vi.fn().mockRejectedValue(new Error("unavailable")) }));
- vi.mock("@/lib/backend/api", () => ({}));
-+vi.mock("@/lib/backend/platform", () => ({ isMacOS: () => true }));
-+const clipboard = vi.hoisted(() => ({ copy: vi.fn().mockResolvedValue(undefined) }));
-+vi.mock("@/lib/common/clipboard", () => ({ copyToClipboard: clipboard.copy }));
- vi.mock("@/lib/backend/tauriRuntime", () => ({ isTauriRuntime: () => true }));
- vi.mock("@/i18n", () => ({ setLocale: vi.fn() }));
- vi.mock("vue-i18n", () => ({ useI18n: () => ({ t: (key: string) => key, locale: "en" }) }));
-@@ -115,6 +118,15 @@ describe("migration failure actions", () => {
-       expect(labels).not.toContain("migration.retryMigration");
-       expect(root.querySelector("textarea")?.value).toContain('"keyRecoveryRequired": true');
-       expect(root.textContent).toContain("User interaction is not allowed.");
-+      expect(root.textContent).toContain("migration.errors.macKeychainAdvice");
-+      const copyButton = Array.from(root.querySelectorAll("button")).find((button) => button.textContent === "migration.copyAgentPrompt");
-+      expect(copyButton).toBeTruthy();
-+      copyButton!.click();
-+      await nextTick();
-+      await nextTick();
-+      expect(clipboard.copy).toHaveBeenCalledOnce();
-+      expect(clipboard.copy.mock.calls[0][0]).toContain("User interaction is not allowed.");
-+      expect(root.textContent).toContain("migration.agentPromptCopied");
-       expect(root.querySelector("textarea")?.value).toContain("User interaction is not allowed.");
-     } finally {
-       app.unmount();
+@@ -172,6 +172,132 @@ func TestVastbaseIntegration(t *testing.T) {
+ 	}
+ }
+ 
++// TestVastbasePackageIntegration covers the #15359 flow end to end against a
++// real kernel: the package scan itself, the A-mode object tree request, the
++// rebuilt DDL (which has to stay runnable), and the routine list excluding
++// package members. Only Oracle-compatible databases run it; other modes skip
++// because gs_package objects cannot exist there.
++func TestVastbasePackageIntegration(t *testing.T) {
++	host := os.Getenv("VASTBASE_TEST_HOST")
++	portText := os.Getenv("VASTBASE_TEST_PORT")
++	username := os.Getenv("VASTBASE_TEST_USERNAME")
++	password := os.Getenv("VASTBASE_TEST_PASSWORD")
++	if host == "" || portText == "" || username == "" || password == "" {
++		t.Skip("Vastbase integration environment is not configured")
++	}
++	port, err := strconv.Atoi(portText)
++	if err != nil {
++		t.Fatal(err)
++	}
++	database := os.Getenv("VASTBASE_TEST_DATABASE")
++	if database == "" {
++		database = "postgres"
++	}
++	suffix := strconv.FormatInt(time.Now().UnixNano(), 36)
++	pkg := "dbx_go_pkg_" + suffix
++
++	server := newServer()
++	cp := connectParams{
++		Host: host, Port: port, Database: database, Username: username, Password: password,
++		ConnectionString: fmt.Sprintf("jdbc:vastbase://%s:%d/%s", host, port, database),
++	}
++	if err := server.connect(cp); err != nil {
++		t.Fatal(err)
++	}
++	t.Cleanup(func() { _ = server.disconnect() })
++	t.Cleanup(func() {
++		_, _ = server.executeQuery(queryOptions{SQL: "DROP PACKAGE IF EXISTS public." + pkg})
++	})
++	if server.mode.compatibilityMode != "oracle" {
++		t.Skipf("packages only exist in Oracle-compatible databases, mode=%q", server.mode.compatibilityModeRaw)
++	}
++
++	// The package name is spelled unquoted on purpose: the A-compatibility
++	// CREATE PACKAGE parser rejects quoted package names, and the generated
++	// suffix is lowercase-safe. The trailing semicolon is likewise required by
++	// the package grammar — the driver has to preserve it through trimming.
++	mustExecute(t, server, "CREATE OR REPLACE PACKAGE public."+pkg+" AS "+
++		"FUNCTION add1(n INTEGER) RETURN INTEGER; "+
++		"g_const CONSTANT INTEGER := 42; "+
++		"END "+pkg+";")
++	mustExecute(t, server, "CREATE OR REPLACE PACKAGE BODY public."+pkg+" AS "+
++		"FUNCTION add1(n INTEGER) RETURN INTEGER IS BEGIN RETURN n + g_const; END add1; "+
++		"BEGIN NULL; END "+pkg+";")
++
++	// Package scan: both the PACKAGE node and the stored PACKAGE_BODY node must
++	// come back from gs_package with the schema attached.
++	objects, err := server.listPackages("public")
++	if err != nil {
++		t.Fatalf("list packages failed: %v", err)
++	}
++	var spec, body bool
++	for _, item := range objects {
++		if item.Name != pkg || item.Schema != "public" {
++			continue
++		}
++		switch item.ObjectType {
++		case "PACKAGE":
++			spec = true
++		case "PACKAGE_BODY":
++			body = true
++		}
++	}
++	if !spec || !body {
++		t.Fatalf("expected PACKAGE and PACKAGE_BODY nodes for %s, got %#v", pkg, objects)
++	}
++
++	// The sidebar requests packages as their own group: a package-only request
++	// must return the nodes without scanning relations or routines.
++	packageOnly, err := server.listObjects("public", metadataListConstraints{ObjectTypes: []string{"PACKAGE", "PACKAGE_BODY"}, Filter: pkg})
++	if err != nil {
++		t.Fatalf("package-only object request failed: %v", err)
++	}
++	if len(packageOnly) != 2 {
++		t.Fatalf("expected the package and its body from a package-only request, got %#v", packageOnly)
++	}
++
++	// Routine scan must not duplicate package members at the top level.
++	routines, err := server.listRoutines("public")
++	if err != nil {
++		t.Fatalf("list routines failed: %v", err)
++	}
++	for _, routine := range routines {
++		if routine.Name == "add1" {
++			t.Fatalf("package member add1 leaked into the top-level routine list: %#v", routine)
++		}
++	}
++
++	// Source rebuild: the kernel stores fragments, the driver has to emit
++	// runnable CREATE OR REPLACE statements.
++	specSource, err := server.getObjectSource("public", pkg, "PACKAGE")
++	if err != nil {
++		t.Fatalf("get package source failed: %v", err)
++	}
++	specDDL, _ := specSource["source"].(string)
++	if !strings.Contains(specDDL, "CREATE OR REPLACE PACKAGE public."+pkg+" ") {
++		t.Fatalf("package source was not rebuilt: %q", specDDL)
++	}
++	bodySource, err := server.getObjectSource("public", pkg, "PACKAGE_BODY")
++	if err != nil {
++		t.Fatalf("get package body source failed: %v", err)
++	}
++	bodyDDL, _ := bodySource["source"].(string)
++	if !strings.Contains(bodyDDL, "CREATE OR REPLACE PACKAGE BODY public."+pkg+" ") {
++		t.Fatalf("package body source was not rebuilt: %q", bodyDDL)
++	}
++
++	// Round-trip: the rebuilt DDL has to execute on a real kernel.
++	mustExecute(t, server, specDDL)
++	mustExecute(t, server, bodyDDL)
++	result, err := server.executeQuery(queryOptions{SQL: "SELECT public." + pkg + ".add1(1)", MaxRows: 1})
++	if err != nil {
++		t.Fatalf("call package function failed: %v", err)
++	}
++	if len(result.Rows) != 1 || len(result.Rows[0]) !=
 ```
 
-**File**: `apps/desktop/src/components/migration/SecurityMigrationWizard.vue` (modified, +19/-0)
+**File**: `agents/drivers/vastbase-go/main.go` (modified, +43/-1)
 ```diff
-@@ -3,6 +3,9 @@ import { computed, ref, nextTick } from "vue";
- import { useI18n } from "vue-i18n";
- import * as api from "@/lib/backend/api";
- import { isTauriRuntime } from "@/lib/backend/tauriRuntime";
-+import { isMacOS } from "@/lib/backend/platform";
-+import { copyToClipboard } from "@/lib/common/clipboard";
-+import { buildMacKeychainAgentPrompt } from "./macKeychainAgentPrompt";
- import { setLocale, type Locale } from "@/i18n";
- import { LOCALE_OPTIONS } from "@/lib/app/localeOptions";
- import { saveTextFile } from "@/lib/export/saveTextFile";
-@@ -26,6 +29,8 @@ const diagnosticText = computed(() => (props.store.state.error ? JSON.stringify(
- const exportingDiagnostic = ref(false);
- const canRevealPaths = computed(() => isTauriRuntime());
- const errorCode = computed(() => props.store.state.errorCode);
-+// Keychain ACL/signature failures cannot be fixed from inside DBX, so give macOS users the manual recovery path.
-+const showMacKeychainAdvice = computed(() => errorCode.value === "KEYRING_ACCESS_FAILED" && isMacOS());
- const errorMessage = computed(() => props.store.state.errorMessage);
- const keyRecoveryRequired = computed(() => props.store.state.status?.keyRecoveryRequired === true);
- const errorAdviceKey = computed(() => {
-@@ -76,6 +81,15 @@ async function revealPath(path: string | null | undefined) {
-     /* the path stays visible so it can still be copied manually */
-   }
+@@ -1424,7 +1424,49 @@ func errorResponse(id json.RawMessage, method, agentSessionID string, err error)
  }
-+const agentPromptCopied = ref(false);
-+async function copyAgentPrompt() {
-+  try {
-+    await copyToClipboard(buildMacKeychainAgentPrompt({ errorCode: errorCode.value, errorDetail: status.value?.errorDetail, keySource: status.value?.keySource }));
-+    agentPromptCopied.value = true;
-+  } catch {
-+    agentPromptCopied.value = false;
+ 
+ func trimStatementSQL(sqlText string) string {
+-	return strings.TrimRight(strings.TrimSpace(sqlText), "; \t\r\n")
++	trimmed := strings.TrimSpace(sqlText)
++	if vastbasePackageDDLNeedsTerminator(trimmed) {
++		return strings.TrimRight(trimmed, " \t\r\n")
++	}
++	return strings.TrimRight(trimmed, "; \t\r\n")
++}
++
++// vastbasePackageDDLNeedsTerminator reports whether the statement is a
++// A-compatibility CREATE PACKAGE [BODY]. The kernel grammar only finishes the
++// package after the `END <name>;` terminator, so the trailing semicolon is part
++// of the statement and must survive trimming — stripping it makes the server
++// reject the statement with "package variable/function/procedure is not
++// terminated at end of input". The Oracle driver keeps terminators for PL/SQL
++// blocks for the same reason.
++func vastbasePackageDDLNeedsTerminator(sqlText string) bool {
++	start := strings.ToUpper(strings.TrimSpace(sqlText))
++	for {
++		if strings.HasPrefix(start, "--") {
++			newline := strings.IndexAny(start, "\r\n")
++			if newline < 0 {
++				return false
++			}
++			start = strings.ToUpper(strings.TrimSpace(start[newline:]))
++			continue
++		}
++		if strings.HasPrefix(start, "/*") {
++			end := strings.Index(start, "*/")
++			if end < 0 {
++				return false
++			}
++			start = strings.ToUpper(strings.TrimSpace(start[end+2:]))
++			continue
++		}
++		break
++	}
++	fields := strings.Fields(start)
++	if len(fields) < 2 || fields[0] != "CREATE" {
++		return false
++	}
++	if fields[1] == "PACKAGE" {
++		return true
++	}
++	return len(fields) > 3 && fields[1] == "OR" && fields[2] == "REPLACE" && fields[3] == "PACKAGE"
+ }
+ 
+ func isQuerySQL(sqlText string) bool {
+```
+
+**File**: `agents/drivers/vastbase-go/main_test.go` (modified, +26/-0)
+```diff
+@@ -418,6 +418,32 @@ func TestVastbaseObjectSourceNormalization(t *testing.T) {
+ 	}
+ }
+ 
++// The A-compatibility package grammar only finishes the package after the
++// `END <name>;` terminator, so trimming the trailing semicolon off a CREATE
++// PACKAGE statement makes the server reject it. Everything else keeps the
++// historical separator-stripping behavior.
++func TestVastbaseTrimStatementSQLKeepsPackageTerminator(t *testing.T) {
++	const spec = `CREATE OR REPLACE PACKAGE app.pkg AS FUNCTION f() RETURN INTEGER; END pkg;`
++	const body = `CREATE OR REPLACE PACKAGE BODY app.pkg AS BEGIN NULL; END pkg;`
++	for _, statement := range []string{spec, body} {
++		if got := trimStatementSQL(statement); got != statement {
++			t.Fatalf("trimStatementSQL(%q) = %q, want the statement with its terminator", statement, got)
++		}
++	}
++	if got := trimStatementSQL("-- header comment\n" + spec); got != "-- header comment\n"+spec {
++		t.Fatalf("trimStatementSQL must skip leading comments before the package check: %q", got)
++	}
++	// Non-package statements still lose the separator.
++	for input, expected := range map[string]string{
++		"SELECT 1;":                    "SELECT 1",
++		"CREATE TABLE t (id integer);": "CREATE TABLE t (id integer)",
++	} {
++		if got := trimStatementSQL(input); got != expected {
++			t.Fatalf("trimStatementSQL(%q) = %q, want %q", input, got, expected)
++		}
++	}
++}
++
+ func TestVastbaseDataTypesIncludeVectorFamilies(t *testing.T) {
+ 	types := agentDataTypes()
+ 	for _, expected := range []string{"floatvector", "halfvector", "int8vector", "sparsevector"} {
+```
+
+**File**: `agents/drivers/vastbase-go/vastbase_metadata.go` (modified, +59/-12)
+```diff
+@@ -2456,14 +2456,22 @@ func (s *server) listPackages(schema string) ([]objectInfo, error) {
+ // vastbasePackageListQueries prefers pg_catalog, which every openGauss-derived
+ // kernel exposes directly, and falls back to the sys_catalog mirror used by
+ // instances that only publish the system catalogs there. The mirror renames the
+-// table as well (sys_package), not just the catalog schema.
++// package table (sys_package) together with the namespace and description
++// tables, so each candidate keeps its own catalog family.
++//
++// The body probe must not compare with '': A-compatibility kernels evaluate ''
++// as NULL (Oracle semantics), which turns `COALESCE(col, '') <> ''` into NULL
++// for every row and fails the boolean scan. length() is NULL-safe in every
++// compatibility mode.
+ func vastbasePackageListQueries(schema string) []string {
+ 	queries := make([]string, 0, 2)
+-	for _, catalogs := range [][2]string{{"pg_catalog", "gs"}, {"sys_catalog", "sys"}} {
+-		catalog, prefix := catalogs[0], catalogs[1]
++	for _, catalogs := range [][3]string{
++		{"pg_catalog.gs_package", "pg_catalog.pg_namespace", "pg_catalog.pg_description"},
++		{"sys_catalog.sys_package", "sys_catalog.sys_namespace", "sys_catalog.sys_description"},
++	} {
+ 		queries = append(queries, fmt.Sprintf(
+-			"SELECT p.pkgname, d.description, (COALESCE(p.pkgbodydeclsrc, '') <> '' OR COALESCE(p.pkgbodyinitsrc, '') <> '') FROM %s.%s_package p JOIN %s.%s_namespace n ON n.oid = p.pkgnamespace LEFT JOIN %s.%s_description d ON d.objoid = p.oid AND d.objsubid = 0 WHERE n.nspname = %s ORDER BY p.pkgname",
+-			catalog, prefix, catalog, prefix, catalog, prefix, quoteLiteral(schema)))
++			"SELECT p.pkgname, d.description, (COALESCE(length(p.pkgbodydeclsrc), 0) > 0 OR COALESCE(length(p.pkgbodyinitsrc), 0) > 0) FROM %s p JOIN %s n ON n.oid = p.pkgnamespace LEFT JOIN %s d ON d.objoid = p.oid AND d.objsubid = 0 WHERE n.nspname = %s ORDER BY p.pkgname",
++			catalogs[0], catalogs[1], catalogs[2], quoteLiteral(schema)))
+ 	}
+ 	return queries
+ }
+@@ -2518,13 +2526,19 @@ func (s *server) packageSource(schema, name, kind string) (string, error) {
+ 	return "", firstErr
+ }
+ 
++// vastbasePackageSourceQueries mirrors the catalog pairing of the list queries:
++// pg_catalog.gs_package lives next to pg_namespace/pg_description (there is no
++// gs_namespace on a real G100 kernel), while the sys_catalog mirror keeps the
++// sys_* spellings for every table.
+ func vastbasePackageSourceQueries(schema, name string) []string {
+ 	queries := make([]string, 0, 2)
+-	for _, catalogs := range [][2]string{{"pg_catalog", "gs"}, {"sys_catalog", "sys"}} {
+-		catalog, prefix := catalogs[0], catalogs[1]
++	for _, catalogs := range [][2]string{
++		{"pg_catalog.gs_package", "pg_catalog.pg_namespace"},
++		{"sys_catalog.sys_package", "sys_catalog.sys_namespace"},
++	} {
+ 		queries = append(queries, fmt.Sprintf(
+-			"SELECT p.pkgspecsrc, p.pkgbodydeclsrc, p.pkgbodyinitsrc, p.pkgsecdef FROM %s.%s_package p JOIN %s.%s_namespace n ON n.oid = p.pkgnamespace WHERE n.nspname = %s AND p.pkgname = %s LIMIT 1",
+-			catalog, prefix, catalog, prefix, quoteLiteral(schema), quoteLiteral(name)))
++			"SELECT p.pkgspecsrc, p.pkgbodydeclsrc, p.pkgbodyinitsrc, p.pkgsecdef FROM %s p JOIN %s n ON n.oid = p.pkgnamespace WHERE n.nspname = %s AND p.pkgname = %s LIMIT 1",
++			catalogs[0], catalogs[1], quoteLiteral(schema), quoteLiteral(name)))
+ 	}
+ 	return queries
+ }
+@@ -2567,7 +2581,7 @@ func vastbasePackageSpecSource(schema, name, spec string, secdef bool) string {
+ 		authid = " AUTHID DEFINER"
+ 	}
+ 	return fmt.Sprintf("CREATE OR REPLACE PACKAGE %s.%s%s AS\n%s\nEND %s;",
+-		quoteIdentifier(schema), quoteIdentifier(name), authid, decl, quoteIdentifier(name))
++		packageDDLIdentifier(schema), packageDDLIdentifier(name), authid, decl, packageDDLIdentifier(name))
+ }
+ 
+ // vastbasePackageBodySource rebuilds a complete CREATE OR REPLACE PACKAGE BODY.
+@@ -2581,7 +2595,7 @@ func vastbasePackageBodySource(schema, name, declFragment, initFragment string)
+ 		return strings.TrimSpace(strings.Join([]string{declFragment, initFragment}, "\n"))
+ 	}
+ 	var source strings.Builder
+-	fmt.Fprintf(&source, "CREATE OR REPLACE PACKAGE BODY %s.%s AS\n", quoteIdentifier(schema), quoteIdentifier(name))
++	fmt.Fprintf(&source, "CREATE OR REPLACE PACKAGE BODY %s.%s AS\n", packageDDLIdentifier(schema), packageDDLIdentifier(name))
+ 	if decl != "" {
+ 		source.WriteString(decl)
+ 		source.WriteString("\n")
+@@ -2590,10 +2604,43 @@ func vastbasePackageBodySource(schema, name, declFragment, initFragment string)
+ 		source.WriteString(init)
+ 		source.WriteString("\n")
+ 	}
+-	fmt.Fprintf(&source, "END %s;", quoteIdentifier(name))
++	fmt.Fprintf(&source, "END %s;", packageDDLIdentifier(name))
+ 	return source.String()
+ }
+ 
++// packageDDLIdentifier renders an identifier for a CREATE PACKAGE [BODY]
++// header. A-compatibility kernels reject quoted package names — the parser
++// reads the quoted token as the start of the member list and the statement
++// fails with "p
+```
+
+**File**: `agents/drivers/vastbase-go/vastbase_metadata_test.go` (modified, +78/-4)
+```diff
+@@ -867,6 +867,13 @@ type vastbaseListObjectsState struct {
+ 
+ func (state *vastbaseListObjectsState) query(statement string) (driver.Rows, error) {
+ 	state.queries = append(state.queries, statement)
++	for _, missing := range []string{"gs_namespace", "gs_description"} {
++		if strings.Contains(statement, missing) {
++			// A real G100 kernel has no gs_namespace/gs_description next to
++			// gs_package; joining them fails the whole package scan (#15359).
++			return nil, fmt.Errorf("relation %q does not exist", missing)
++		}
++	}
+ 	for _, marker := range state.markerOrder() {
+ 		if strings.Contains(statement, marker) {
+ 			return &valueRows{columns: state.columns[marker], rows: state.rows[marker]}, nil
+@@ -1048,18 +1055,18 @@ func TestVastbaseObjectSourceReturnsPackageText(t *testing.T) {
+ 	server.db = openVastbaseListObjectsDB(t, state)
+ 
+ 	want := map[string]string{
+-		"PACKAGE": `CREATE OR REPLACE PACKAGE "app"."pkg_order" AUTHID CURRENT_USER AS
++		"PACKAGE": `CREATE OR REPLACE PACKAGE app.pkg_order AUTHID CURRENT_USER AS
+   PROCEDURE touch(order_id INTEGER);
+-END "pkg_order";`,
++END pkg_order;`,
+ 		// The body keeps the member declarations and the initialization block.
+-		"PACKAGE_BODY": `CREATE OR REPLACE PACKAGE BODY "app"."pkg_order" AS
++		"PACKAGE_BODY": `CREATE OR REPLACE PACKAGE BODY app.pkg_order AS
+   PROCEDURE touch(order_id INTEGER) IS
+   BEGIN
+     NULL;
+   END;
+ BEGIN
+   NULL;
+-END "pkg_order";`,
++END pkg_order;`,
+ 	}
+ 	for objectType, expected := range want {
+ 		source, err := server.getObjectSource("app", "pkg_order", objectType)
+@@ -1155,3 +1162,70 @@ func TestVastbaseListDatabasesFallsBackWithoutCompatibilityColumn(t *testing.T)
+ 		t.Fatalf("unexpected fallback databases: %#v", databases)
+ 	}
+ }
++
++// A-compatibility kernels evaluate '' as NULL (Oracle semantics), so any
++// `COALESCE(col, '') <> ''` predicate is NULL for every row and the boolean
++// scan into hasBody fails. The body probe must use the NULL-safe length()
++// form, which reads correctly in every compatibility mode (verified on G100
++// V3.0 Build 9, openGauss 6.0.0 lineage).
++func TestVastbasePackageListQueryIsNullSafeInOracleMode(t *testing.T) {
++	for _, query := range vastbasePackageListQueries("app") {
++		if strings.Contains(query, "<> ''") {
++			t.Fatalf("package list query compares with '' (NULL in A mode): %s", query)
++		}
++		if !strings.Contains(query, "COALESCE(length(p.pkgbodydeclsrc), 0)") ||
++			!strings.Contains(query, "COALESCE(length(p.pkgbodyinitsrc), 0)") {
++			t.Fatalf("package list query lost the length-based body probe: %s", query)
++		}
++	}
++}
++
++// CREATE PACKAGE headers must keep plain identifiers unquoted: the kernel
++// parser rejects a quoted package name, so the rebuilt DDL would not run.
++// Identifiers that cannot be spelled unquoted (mixed case, embedded spaces,
++// digits up front) keep the quoted form — there is no runnable alternative.
++func TestVastbasePackageDDLIdentifierQuoting(t *testing.T) {
++	plain := map[string]bool{"fdc": true, "pkg_tool": true, "dbx_go_pkg_9x1": true, "_private": true}
++	for value := range plain {
++		if got := packageDDLIdentifier(value); got != value {
++			t.Fatalf("packageDDLIdentifier(%q) = %q, want the plain identifier", value, got)
++		}
++	}
++	for _, value := range []string{"PkgTool", "pkg tool", "1pkg", ""} {
++		if got := packageDDLIdentifier(value); got == value {
++			t.Fatalf("packageDDLIdentifier(%q) stayed unquoted", value)
++		}
++	}
++}
++
++// The pg_catalog package candidates must only join catalogs a real G100 kernel
++// exposes: gs_package sits next to pg_namespace/pg_description and there is no
++// gs_namespace/gs_description. Joining them made both candidates fail, which
++// took the package group (and the whole A-mode object listing) down on real
++// instances while the mock-based suite stayed green.
++func TestVastbasePackageQueriesJoinExistingCatalogs(t *testing.T) {
++	list := vastbasePackageListQueries("app")
++	source := vastbasePackageSourceQueries("app", "pkg_order")
++	if len(list) != 2 || len(source) != 2 {
++		t.Fatalf("expected two candidates each, got list=%d source=%d", len(list), len(source))
++	}
++	pgList, sysList := list[0], list[1]
++	for _, query := range []string{pgList, source[0]} {
++		if !strings.Contains(query, "pg_catalog.gs_package") ||
++			!strings.Contains(query, "pg_catalog.pg_namespace") {
++			t.Fatalf("pg_catalog candidate must join gs_package with pg_namespace: %s", query)
++		}
++		if strings.Contains(query, "gs_namespace") || strings.Contains(query, "gs_description") {
++			t.Fatalf("pg_catalog candidate joins a catalog that does not exist on G100: %s", query)
++		}
++	}
++	if !strings.Contains(pgList, "pg_catalog.pg_description") {
++		t.Fatalf("pg_catalog list query lost the description join: %s", pgList)
++	}
++	for _, query := range []string{sysList, source[1]} {
++		if !strings.Contains(query, "sys_catalog.sys_package") ||
++			!strings.Contains(query, "sys_catalog.sys_namespace") {
++			t.Fatalf("sys_catalog candidate must keep the sys_* 
+```
+
+---
+
+### Incident Patch 2: `9958bc00` (2026-12-04)
+**Commit Message**: fix(tabs): scroll overflowing pinned tabs with the mouse wheel (#16285)
+
+**File**: `apps/desktop/src/components/layout/EditorGroupTabBar.vue` (modified, +6/-2)
+```diff
+@@ -385,7 +385,11 @@ function hasHorizontalRowOverflow(): boolean {
+   return tabSectionHasOverflow("fixed") || tabSectionHasOverflow("regular");
+ }
+ 
+-function onHorizontalTabWheel(event: WheelEvent) {
++function onHorizontalTabWheel(event: WheelEvent, sectionKey: string, pinned: boolean) {
++  if (pinned && tabSectionHasOverflow(sectionKey)) {
++    fixedTabsScroll.onTabsWheel(event);
++    return;
 +  }
-+}
- async function diagnostic() {
-   if (exportingDiagnostic.value) return;
-   exportingDiagnostic.value = true;
-@@ -176,6 +190,11 @@ async function diagnostic() {
-             <p v-if="errorMessage">{{ errorMessage }}</p>
-             <p v-if="status?.errorDetail" class="break-all text-xs opacity-80">{{ status.errorDetail }}</p>
-             <p v-if="!recoveryView">{{ t(errorAdviceKey) }}</p>
-+            <p v-if="showMacKeychainAdvice" class="break-words text-xs">{{ t("migration.errors.macKeychainAdvice") }}</p>
-+            <div v-if="showMacKeychainAdvice" class="flex flex-wrap items-center gap-2 pt-1">
-+              <button class="rounded-md border border-destructive/40 px-3 py-1 text-xs" @click="copyAgentPrompt">{{ t("migration.copyAgentPrompt") }}</button>
-+              <span v-if="agentPromptCopied" role="status" class="text-xs">{{ t("migration.agentPromptCopied") }}</span>
-+            </div>
-             <p v-if="props.store.state.resetFailure">{{ props.store.state.resetFailure.code }} ({{ props.store.state.resetFailure.stage }})</p>
-             <p v-if="props.store.state.resetFailure?.backupPath" class="break-all">{{ t("migration.backupPath") }} {{ props.store.state.resetFailure.backupPath }}</p>
-           </div>
+   // A trackpad can emit vertical and horizontal deltas together. Only let a
+   // clearly horizontal gesture reach the row's native horizontal scroller.
+   if (Math.abs(event.deltaX) < Math.abs(event.deltaY)) {
+@@ -2522,7 +2526,7 @@ watch([() => props.specialPageTabs?.settingsActive, () => props.specialPageTabs?
+                 class="tab-section"
+                 :class="isVerticalLayout ? 'tab-section--vertical' : ['tab-section--horizontal', isClassicLayout && !hasHorizontalFixedRows ? 'h-full' : '']"
+                 @scroll="hasHorizontalFixedRows && tabSectionScroll(section.key).updateScrollButtons()"
+-                @wheel="hasHorizontalFixedRows && onHorizontalTabWheel($event)"
++                @wheel="hasHorizontalFixedRows && onHorizontalTabWheel($event, section.key, section.pinned)"
+               >
+                 <template v-for="entry in section.entries" :key="entry.key">
+                   <CustomContextMenu v-if="entry.kind === 'header'" :items="() => getTabGroupHeaderMenuItems(entry)" v-slot="{ onContextMenu }">
 ```
 
-**File**: `apps/desktop/src/components/migration/macKeychainAgentPrompt.spec.ts` (added, +19/-0)
+**File**: `apps/desktop/src/components/layout/__tests__/EditorGroupTabBar.behavior.spec.ts` (modified, +33/-0)
 ```diff
-@@ -0,0 +1,19 @@
-+import { describe, expect, it } from "vitest";
-+import { buildMacKeychainAgentPrompt } from "./macKeychainAgentPrompt";
-+
-+describe("buildMacKeychainAgentPrompt", () => {
-+  it("includes the diagnostic facts and the read-only service/account", () => {
-+    const prompt = buildMacKeychainAgentPrompt({ errorCode: "KEYRING_ACCESS_FAILED", errorDetail: "User interaction is not allowed.", keySource: "unavailable" });
-+    expect(prompt).toContain("DBX error code: KEYRING_ACCESS_FAILED");
-+    expect(prompt).toContain("Platform detail: User interaction is not allowed.");
-+    expect(prompt).toContain("-s com.dbx.app.secret-store.v1 -a local-data-encryption-key");
-+  });
-+  it("never asks the agent to reveal the key or modify the keychain", () => {
-+    const commands = buildMacKeychainAgentPrompt({})
-+      .split("\n")
-+      .filter((line) => /^\d+\. /.test(line));
-+    expect(commands.length).toBeGreaterThan(0);
-+    for (const line of commands) expect(line).not.toMatch(/ -[wg]\b|delete-|add-|import|unlock|set-/);
-+    expect(buildMacKeychainAgentPrompt({})).toContain("DBX error code: unknown");
-+  });
-+});
-```
-
-**File**: `apps/desktop/src/components/migration/macKeychainAgentPrompt.ts` (added, +32/-0)
-```diff
-@@ -0,0 +1,32 @@
-+// Read-only troubleshooting prompt a user can hand to a local AI agent when the
-+// macOS Keychain refuses access to the DBX secret-store key. Deliberately avoids
-+// `-w`/`-g` so neither the key nor any password can reach the agent transcript.
-+export interface MacKeychainPromptContext {
-+  errorCode?: string | null;
-+  errorDetail?: string | null;
-+  keySource?: string | null;
-+}
-+
-+export function buildMacKeychainAgentPrompt(context: MacKeychainPromptContext): string {
-+  const facts = [`DBX error code: ${context.errorCode || "unknown"}`, context.errorDetail ? `Platform detail: ${context.errorDetail}` : null, context.keySource ? `Key source: ${context.keySource}` : null].filter(Boolean);
-+  return `DBX (a database client) cannot start on my Mac because the macOS Keychain refuses access to its encryption key.
-+${facts.join("\n")}
-+
-+Please investigate READ-ONLY and report back. Rules:
-+- Never run delete, add, import, unlock, set-* or any other modifying \`security\` subcommand, and never change or delete a Keychain item.
-+- Never pass -w or -g to security, and never print, log or save any key or password.
-+- Do not modify anything under ~/Library/Application Support/dbx (ls -l only) and do not reinstall or reset DBX.
-+- Replace my user name and host name with <user> and <host> in your report.
-+
-+Run and summarize:
-+1. sw_vers; uname -m
-+2. security find-generic-password -s com.dbx.app.secret-store.v1 -a local-data-encryption-key   (attributes only: does the item exist, and in which keychain?)
-+3. security dump-keychain ~/Library/Keychains/login.keychain-db 2>/dev/null | grep -c com.dbx.app.secret-store.v1   (count only: are there duplicates?)
-+4. security list-keychains -d user; security default-keychain -d user
-+5. security show-keychain-info ~/Library/Keychains/login.keychain-db   (locked? auto-lock settings?)
-+6. codesign -dv --verbose=4 /Applications/DBX.app 2>&1 | head -40
-+7. codesign --verify --deep --strict --verbose=2 /Applications/DBX.app 2>&1 | tail -5; spctl -a -vv /Applications/DBX.app 2>&1
-+8. ls -l "$HOME/Library/Application Support/dbx/"   (is secret.key present? permissions only)
-+
-+Finish with a short summary: whether the Keychain item exists and is unique, whether the login keychain is locked, whether DBX.app is correctly signed (team ID), and anything suspicious. Do not delete or recreate anything on your own — tell me what you found and wait.`;
-+}
-```
-
-**File**: `apps/desktop/src/i18n/__tests__/migrationMacKeychainAdviceParity.spec.ts` (added, +53/-0)
-```diff
-@@ -0,0 +1,53 @@
-+import { describe, expect, it } from "vitest";
-+import az from "../locales/az";
-+import en from "../locales/en";
-+import es from "../locales/es";
-+import fr from "../locales/fr";
-+import id from "../locales/id";
-+import it_ from "../locales/it";
-+import ja from "../locales/ja";
-+import ko from "../locales/ko";
-+import pl from "../locales/pl";
-+import ptBR from "../locales/pt-BR";
-+import ru from "../locales/ru";
-+import th from "../locales/th";
-+import tr from "../locales/tr";
-+import zhCN from "../locales/zh-CN";
-+import zhTW from "../locales/zh-TW";
-+
-+const locales: Array<[string, Record<string, unknown>]> = [
-+  ["az", az],
-+  ["en", en],
-+  ["es", es],
-+  ["fr", fr],
-+  ["id", id],
-+  ["it", it_],
-+  ["ja", ja],
-+  ["ko", ko],
-+  ["pl", pl],
-+  ["pt-BR", ptBR],
-+  ["ru", ru],
-+  ["th", th],
-+  ["tr", tr],
-+  ["zh-CN", zhCN],
-+  ["zh-TW", zhTW],
-+];
-+
-+// The macOS Keychain recovery advice carries a copy-paste command, so every
-+// locale must keep the exact command and key file path intact.
-+describe("migration macOS Keychain advice locale parity", () => {
-+  it.each(locales)("%s keeps the recovery command and key path", (name, locale) => {
-+    const advice = (locale as { migration: { errors: Record<string, string> } }).migration.errors.macKeychainAdvice;
-+    expect(advice, `${name}: migration.errors.macKeychainAdvice`).toBeTypeOf("string");
-+    expect(advice).toContain("security find-generic-password -s com.dbx.app.secret-store.v1 -a local-data-encryption-key -w");
-+    expect(advice).toContain("~/Library/Application Support/dbx/secret.key");
-+  });
-+
-+  it.each(locales)("%s labels the agent prompt button", (name, locale) => {
-+    const migration = (locale as { migration: Record<string, unknown> }).migration;
-+    for (const key of ["copyAgentPrompt", "agentPromptCopied"]) {
-+      expect(migration[key], `${name}: migration.${key}`).toBeTypeOf("string");
-+      expect((migration[key] as string).trim()).not.toBe("");
+@@ -194,6 +194,39 @@ describe("EditorGroupTabBar behavior", () => {
+     setActivePinia(pinia);
+   });
+ 
++  it.each([{ deltaY: 80 }, { deltaY: 80, shiftKey: true }, { deltaX: 80 }])("scrolls only the overflowing fixed row with %o", async (wheel) => {
++    const store = useQueryStore();
++    useSettingsStore().editorSettings.tabGroupRows = "single";
++    const pinned = store.createTab("pg-1", "app", "Pinned");
++    const regular = store.createTab("pg-1", "app", "Regular");
++    store.togglePinnedTab(pinned);
++    const { app, host } = mountBar(store.groups[0].id, [pinned, regular], regular, pinia);
++    try {
++      await settle();
++      const fixedRow = tabPill(host, pinned).closest<HTMLElement>(".tab-section--horizontal")!;
++      const regularRow = tabPill(host, regular).closest<HTMLElement>(".tab-section--horizontal")!;
++      expect(fixedRow).not.toBe(regularRow);
++      for (const row of [fixedRow, regularRow]) {
++        Object.defineProperties(row, { clientWidth: { value: 120 }, scrollWidth: { value: 360, configurable: true } });
++        row.scrollLeft = 0;
++      }
++      const event = new WheelEvent("wheel", { ...wheel, bubbles: true, cancelable: true });
++      tabPill(host, pinned).dispatchEvent(event);
++      expect(fixedRow.scrollLeft).toBe(80);
++      expect(regularRow.scrollLeft).toBe(0);
++      expect(event.defaultPrevented).toBe(true);
++      regularRow.dispatchEvent(new WheelEvent("wheel", { deltaY: 80, bubbles: true, cancelable: true }));
++      expect(regularRow.scrollLeft).toBe(0);
++      fixedRow.scrollLeft = 0;
++      Object.defineProperty(fixedRow, "scrollWidth", { value: 120, configurable: true });
++      fixedRow.dispatchEvent(new WheelEvent("wheel", { deltaY: 80, bubbles: true, cancelable: true }));
++      expect(fixedRow.scrollLeft).toBe(0);
++    } finally {
++      app.unmount();
++      host.remove();
 +    }
 +  });
-+});
-```
-
-**File**: `apps/desktop/src/i18n/locales/az.ts` (modified, +4/-0)
-```diff
-@@ -11809,6 +11809,8 @@ export default withEnglishFallback({
-     enter: "DBX-ə daxil ol",
-     deleteBackup: "Ehtiyat nüsxəni sil",
-     exportDiagnostic: "Diaqnostikanı ixrac et",
-+    copyAgentPrompt: "AI agenti üçün promptu kopyala",
-+    agentPromptCopied: "Kopyalandı. Yalnız oxuma diaqnostikası üçün lokal AI agentinə (Claude Code, Codex…) yapışdırın.",
-     openDataDir: "Məlumat qovluğunu aç",
-     exit: "DBX-dən çıx",
-     confirmDelete: "Köçürmə ehtiyat nüsxəsi silinsin?",
-@@ -11823,6 +11825,8 @@ export default withEnglishFallback({
-       cleanupAdvice: "Ehtiyat qovluğunun icazələrini yoxlayın və yenidən cəhd edin.",
-       genericAdvice: "Problemi həll edib yenidən cəhd edin.",
-       keyProviderAdvice: "DBX-in etimadnamə yaddaşına daxil ola bildiyini yoxlayın. Problem davam edərsə DBX_SECRET_KEY_FILE qurun. Mövcud DBX açarını silməyin.",
-+      macKeychainAdvice:
-+        "macOS: DBX-i bağlayın, Terminal-da `security find-generic-password -s com.dbx.app.secret-store.v1 -a local-data-encryption-key -w` əmrini icra edin və Keychain girişinə icazə verin. 43 simvollu açar çıxarsa, onu ~/Library/Application Support/dbx/secret.key faylına (icazə 600) yazıb yenidən cəhd edin. Xəta çıxarsa, diaqnostikanı ixrac edib GitHub-da bildirin. Keychain elementini heç vaxt silməyin.",
-       backupAdvice: "Məlumat qovluğunun yazıla bildiyini və boş yer olduğunu yoxlayın.",
-       jsonAdvice: "Göstərilən faylı düzəldib yenidən cəhd edin.",
-       verifyAdvice: "Yoxlama uğurlu olana qədər ehtiyat nüsxəni saxlayın.",
-```
-
-**File**: `apps/desktop/src/i18n/locales/en.ts` (modified, +4/-0)
-```diff
-@@ -14944,6 +14944,8 @@ export default {
-     launching: "Starting DBX…",
-     deleteBackup: "Delete backup",
-     exportDiagnostic: "Export redacted diagnostics",
-+    copyAgentPrompt: "Copy prompt for AI agent",
-+    agentPromptCopied: "Copied. Paste it into a local AI agent (Claude Code, Codex, …) for read-only diagnosis.",
-     openDataDir: "Open data directory",
-     openBackupDir: "Open backup location",
-     exit: "Exit DBX",
-@@ -14955,6 +14957,8 @@ export default {
-       cleanupAdvice: "Check backup directory permissions and retry deleting the backup. Your migrated data is ready to use.",
-       genericAdvice: "Fix the issue above and retry. Your original data is still available.",
-       keyProviderAdvice: "Check that DBX can access its credential store. If access still fails, configure a persistent DBX_SECRET_KEY_FILE. Do not delete the existing DBX key item.",
-+      macKeychainAdvice:
-+        "macOS: quit DBX, run `security find-generic-password -s com.dbx.app.secret-store.v1 -a local-data-encryption-key -w` in Terminal and allow the Keychain prompt. If it prints a 43-character key, save it to ~/Library/Application Support/dbx/secret.key (permission 600) and retry. If it prints an error, export the diagnostic and report it on GitHub. Never delete the Keychain item.",
-       backupAdvice: "Check that the data directory is writable and has enough free space.",
-       jsonAdvice: "Repair the reported legacy JSON file, then retry the migration.",
-       verifyAdvice: "Keep the backup and retry. Do not delete migration backups until verification succeeds.",
-```
-
-**File**: `apps/desktop/src/i18n/locales/es.ts` (modified, +4/-0)
-```diff
-@@ -14614,6 +14614,8 @@ export default withEnglishFallback({
-     enter: "Entrar en DBX",
-     deleteBackup: "Eliminar copia",
-     exportDiagnostic: "Exportar diagnóstico",
-+    copyAgentPrompt: "Copiar prompt para agente de IA",
-+    agentPromptCopied: "Copiado. Pégalo en un agente de IA local (Claude Code, Codex…) para un diagnóstico de solo lectura.",
-     openDataDir: "Abrir directorio de datos",
-     exit: "Salir de DBX",
-     confirmDelete: "¿Eliminar la copia de migración?",
-@@ -14628,6 +14630,8 @@ export default withEnglishFallback({
-       cleanupAdvice: "Comprueba los permisos del directorio y vuelve a intentarlo.",
-       genericAdvice: "Soluciona el problema y vuelve a intentarlo.",
-       keyProviderAdvice: "Comprueba que DBX pueda acceder a su almacén de credenciales. Si sigue fallando, configura DBX_SECRET_KEY_FILE. No elimines la clave existente de DBX.",
-+      macKeychainAdvice:
-+        "macOS: cierra DBX, ejecuta `security find-generic-password -s com.dbx.app.secret-store.v1 -a local-data-encryption-key -w` en Terminal y permite el acceso al llavero. Si muestra una clave de 43 caracteres, guárdala en ~/Library/Application Support/dbx/secret.key (permiso 600) y reinténtalo. Si muestra un error, exporta el diagnóstico e infórmalo en GitHub. No elimines nunca el elemento del llavero.",
-       backupAdvice: "Comprueba que el directorio permite escribir y tiene espacio suficiente.",
-       jsonAdvice: "Repara el archivo indicado y vuelve a intentarlo.",
-       verifyAdvice: "Conserva la copia hasta que la verificación sea correcta.",
++
+   it.each(["pointerup", "pointercancel", "blur", "unmount"])("blocks content selection from pointerdown until %s", async (ending) => {
+     const store = useQueryStore();
+     useSettingsStore().editorSettings.tabSortMode = "manual";
 ```
 
 ---
 
-### Incident Patch 2: `de7c1723` (2026-12-03)
-**Commit Message**: fix(migration): surface the platform keychain failure detail
+### Incident Patch 3: `55dd6243` (2026-12-04)
+**Commit Message**: fix(postgres): skip ctid locator for non-heap access methods (#15883)
 
-Refs: #12944
+* fix(postgres): skip ctid locator for non-heap access methods
 
-**File**: `apps/desktop/src/components/migration/SecurityMigrationWizard.spec.ts` (modified, +3/-0)
+PolarDB CSI column-store tables (USING duckdb) reject the
+tableoid/ctid/xmin tuple locator DBX injects for keyless tables, and
+the version-string engine check cannot see them because PolarDB
+reports a plain PostgreSQL version. Probe the table access method
+(pg_class.relam -> pg_am.amname) during table metadata load and skip
+the locator when it is not heap.
+
+Also scope the locator-rejection memory to the failing table instead
+of the whole connection, so one column-store table no longer strips
+the locator from heap tables on the same instance, and give the
+large-value preview the same no-locator retry the grid load has.
+
+* fix(editor): narrow connection id for large-value preview
+
+* fix(postgres): preserve row locators for compatible custom access methods
+
+---------
+
+Co-authored-by: zipg <[REDACTED_EMAIL]>
+
+**File**: `apps/desktop/src/components/grid/DataGrid.vue` (modified, +9/-6)
 ```diff
-@@ -93,6 +93,7 @@ describe("migration failure actions", () => {
-       backupRequired: false,
-       errorCode: "KEYRING_ACCESS_FAILED",
-       errorMessage: "The platform credential store refused access",
-+      errorDetail: "Platform secure storage failure: User interaction is not allowed.",
-     };
-     const backend = {
-       migrationStatus: vi.fn().mockResolvedValue(recoveryStatus),
-@@ -113,6 +114,8 @@ describe("migration failure actions", () => {
-       expect(labels).not.toContain("migration.start");
-       expect(labels).not.toContain("migration.retryMigration");
-       expect(root.querySelector("textarea")?.value).toContain('"keyRecoveryRequired": true');
-+      expect(root.textContent).toContain("User interaction is not allowed.");
-+      expect(root.querySelector("textarea")?.value).toContain("User interaction is not allowed.");
-     } finally {
-       app.unmount();
+@@ -159,7 +159,7 @@ import {
+   showsKeylessEditWarning,
+   postgresTupleLocatorUnsupportedEngine,
+ } from "@/lib/table/tableEditing";
+-import { rowIdLocatorUnsupported } from "@/lib/table/tableRowIdSupport";
++import { rowIdLocatorTableKey, rowIdLocatorUnsupported } from "@/lib/table/tableRowIdSupport";
+ import { buildDataGridConditionalUpdateSql, buildDataGridContextFilterCondition, buildDataGridCountSql, buildHiveTablePropertiesSql, type DataGridContextFilterMode } from "@/lib/dataGrid/dataGridSql";
+ import { sumGridCountValues } from "@/lib/dataGrid/dataGridCountValue";
+ import {
+@@ -693,6 +693,7 @@ interface DataGridProps {
+     tableType?: string;
+     columns: ColumnInfo[];
+     primaryKeys: string[];
++    accessMethod?: string;
+     virtualPrimaryKeys?: string[];
+   };
+   tableInfoTab?: TableInfoTab;
+@@ -5170,7 +5171,9 @@ async function refreshSavedRows(request: { dirtyRows: ReadonlyMap<number, Readon
+     whereInput: identityConditions.join(" OR "),
+     limit: planResult.plan.sourceIndexes.length + 1,
+     includeRowId:
+-      shouldIncludeSyntheticRowId(resolvedDatabaseType.value, tableMeta.primaryKeys, tableMeta.tableType) && !(props.connectionId && rowIdLocatorUnsupported(props.connectionId)) && !postgresTupleLocatorUnsupportedEngine(props.connectionId ? connectionStore.getConfig(props.connectionId) : undefined),
++      shouldIncludeSyntheticRowId(resolvedDatabaseType.value, tableMeta.primaryKeys, tableMeta.tableType, tableMeta.accessMethod) &&
++      !(props.connectionId && rowIdLocatorUnsupported(props.connectionId, rowIdLocatorTableKey(props.connectionId, tableMeta.database, tableMeta.schema, tableMeta.catalog, tableMeta.tableName))) &&
++      !postgresTupleLocatorUnsupportedEngine(props.connectionId ? connectionStore.getConfig(props.connectionId) : undefined),
+   });
+   const refreshed = await executeDataGridSavedRowRefreshQuery(api, {
+     connectionId,
+@@ -8944,8 +8947,8 @@ async function applyOrderBySearch(_value?: string, structuredOrderByOverride?: s
+       limit: pageSize.value,
+       whereInput: currentWhereInput(),
+       includeRowId:
+-        shouldIncludeSyntheticRowId(resolvedDatabaseType.value, tableMeta.primaryKeys, tableMeta.tableType) &&
+-        !(props.connectionId && rowIdLocatorUnsupported(props.connectionId)) &&
++        shouldIncludeSyntheticRowId(resolvedDatabaseType.value, tableMeta.primaryKeys, tableMeta.tableType, tableMeta.accessMethod) &&
++        !(props.connectionId && rowIdLocatorUnsupported(props.connectionId, rowIdLocatorTableKey(props.connectionId, tableMeta.database, tableMeta.schema, tableMeta.catalog, tableMeta.tableName))) &&
+         !postgresTupleLocatorUnsupportedEngine(props.connectionId ? connectionStore.getConfig(props.connectionId) : undefined),
+     });
+     markConditionInputsApplied();
+@@ -9032,8 +9035,8 @@ async function applyWhereFilter() {
+       guardUnboundedScan: true,
+       whereInput,
+       includeRowId:
+-        shouldIncludeSyntheticRowId(resolvedDatabaseType.value, tableMeta.primaryKeys, tableMeta.tableType) &&
+-        !(props.connectionId && rowIdLocatorUnsupported(props.connectionId)) &&
++        shouldIncludeSyntheticRowId(resolvedDatabaseType.value, tableMeta.primaryKeys, tableMeta.tableType, tableMeta.accessMethod) &&
++        !(props.connectionId && rowIdLocatorUnsupported(props.connectionId, rowIdLocatorTableKey(props.connectionId, tableMeta.database, tableMeta.schema, tableMeta.catalog, tableMeta.tableName))) &&
+         !postgresTupleLocatorUnsupportedEngine(props.connectionId ? connectionStore.getConfig(props.connectionId) : undefined),
+     });
+     markConditionInputsApplied();
+```
+
+**File**: `apps/desktop/src/composables/__tests__/useNavigationTargets.spec.ts` (modified, +4/-3)
+```diff
+@@ -356,7 +356,7 @@ describe("useNavigationTargets openTableTarget", () => {
+   });
+ 
+   it("retries without the synthetic row-id locator when the engine rejects system columns (Hologres, #12647)", async () => {
+-    const { resetRowIdLocatorStateForTests, rowIdLocatorUnsupported } = await import("@/lib/table/tableRowIdSupport");
++    const { resetRowIdLocatorStateForTests, rowIdLocatorTableKey, rowIdLocatorUnsupported } = await import("@/lib/table/tableRowIdSupport");
+     resetRowIdLocatorStateForTests();
+     expect(rowIdLocatorUnsupported("connection-1")).toBe(false);
+     // Hologres-like: keyless PostgreSQL base table; the engine rejects every
+@@ -381,9 +381,10 @@ describe("useNavigationTargets openTableTarget", () => {
+     expect(executedSql.some((sql) => sql.includes("__DBX_ROWID"))).toBe(true);
+     // Same degradation contract as the sidebar open path: replay once without
+     // the locator so the table still opens (read-only), then remember the
+-    // connection so later opens skip the locator up front.
++    // table so later opens skip the locator up front (#15865: the memory is
++    // per table, so heap tables on the same connection keep theirs).
+     expect(executedSql.some((sql) => !sql.includes("__DBX_ROWID") && sql.includes("FROM users"))).toBe(true);
+-    expect(rowIdLocatorUnsupported("connection-1")).toBe(true);
++    expect(rowIdLocatorUnsupported("connection-1", rowIdLocatorTableKey("connection-1", "app", undefined, undefined, "users"))).toBe(true);
+     resetRowIdLocatorStateForTests();
+   });
+ });
+```
+
+**File**: `apps/desktop/src/composables/useDataGridActions.ts` (modified, +5/-3)
+```diff
+@@ -9,7 +9,7 @@ import { tableOpenPageLimit } from "@/lib/table/tableOpenPageLimit";
+ import { tableDataLargeValuePreviewOptions, tableDataPreviewRowBudget } from "@/lib/dataGrid/dataGridLargeValues";
+ import { elasticsearchCursorPageJumpRequestCount } from "@/lib/dataGrid/dataGridPagination";
+ import { editablePrimaryKeys, postgresTupleLocatorUnsupportedEngine, shouldIncludeSyntheticRowId } from "@/lib/table/tableEditing";
+-import { markRowIdLocatorUnsupported, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
++import { markRowIdLocatorUnsupported, rowIdLocatorTableKey, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
+ import { tableMetaForDataTab } from "@/lib/table/tableDataTabMeta";
+ import { loadVirtualRowIdentifier } from "@/lib/table/virtualRowIdentifier";
+ import * as api from "@/lib/backend/api";
+@@ -124,7 +124,8 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>)
+     const primaryKeys = tab.tableMeta ? tab.tableMeta.primaryKeys : (tableMeta?.primaryKeys ?? []);
+     // 已确认该连接拒绝合成行定位器（如 Hologres 拒绝 tableoid，#12647）时不再注入，
+     // 避免无主键表每次打开都报错。
+-    const useRowId = includeRowId ?? (shouldIncludeSyntheticRowId(effectiveDbType, primaryKeys, tableMeta?.tableType) && !rowIdLocatorUnsupported(tab.connectionId) && !postgresTupleLocatorUnsupportedEngine(config));
++    const locatorTableKey = tableMeta ? rowIdLocatorTableKey(tab.connectionId, tableMeta.database, tableMeta.schema, tableMeta.catalog, tableMeta.tableName) : undefined;
++    const useRowId = includeRowId ?? (shouldIncludeSyntheticRowId(effectiveDbType, primaryKeys, tableMeta?.tableType, tableMeta?.accessMethod) && !rowIdLocatorUnsupported(tab.connectionId, locatorTableKey) && !postgresTupleLocatorUnsupportedEngine(config));
+     // 列投影只信任真实元数据列：tableMetaForDataTab 的 fallback 列来自查询
+     // 结果（可能是失败结果的 ["Error"]），进入 SQL 会生成非法投影；
+     // 真实列缺失时省略 columns 让 builder 生成 SELECT *
+@@ -163,7 +164,8 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>)
+       const fallbackSql = await rebuildSql();
+       queryStore.updateSql(tab.id, fallbackSql);
+       await queryStore.executeTabSql(tab.id, fallbackSql, executeOptions);
+-      if (shouldKeepRowIdLocatorDisabled(tabResultFor(tab))) markRowIdLocatorUnsupported(tab.connectionId);
++      const fallbackMeta = tableMetaForDataTab(tab);
++      if (shouldKeepRowIdLocatorDisabled(tabResultFor(tab))) markRowIdLocatorUnsupported(tab.connectionId, fallbackMeta ? rowIdLocatorTableKey(tab.connectionId, fallbackMeta.database, fallbackMeta.schema, fallbackMeta.catalog, fallbackMeta.tableName) : undefined);
+     } catch {
+       // Keep the fallback/build error visible without changing shared capability memory.
      }
 ```
 
-**File**: `apps/desktop/src/components/migration/SecurityMigrationWizard.vue` (modified, +1/-0)
+**File**: `apps/desktop/src/composables/useDataGridLargeValues.ts` (modified, +53/-30)
 ```diff
-@@ -174,6 +174,7 @@ async function diagnostic() {
-             </p>
-             <p v-if="errorCode">{{ t("migration.errorCode", { code: errorCode }) }}</p>
-             <p v-if="errorMessage">{{ errorMessage }}</p>
-+            <p v-if="status?.errorDetail" class="break-all text-xs opacity-80">{{ status.errorDetail }}</p>
-             <p v-if="!recoveryView">{{ t(errorAdviceKey) }}</p>
-             <p v-if="props.store.state.resetFailure">{{ props.store.state.resetFailure.code }} ({{ props.store.state.resetFailure.stage }})</p>
-             <p v-if="props.store.state.resetFailure?.backupPath" class="break-all">{{ t("migration.backupPath") }} {{ props.store.state.resetFailure.backupPath }}</p>
-```
-
-**File**: `apps/desktop/src/lib/backend/migration.ts` (modified, +1/-0)
-```diff
-@@ -22,6 +22,7 @@ export interface MigrationPreflight {
-   backupPath?: string | null;
-   errorMessage?: string | null;
-   errorCode?: string | null;
-+  errorDetail?: string | null;
-   dataDir?: string;
-   backupDir?: string;
-   keyFileConfigured?: boolean;
-```
-
-**File**: `apps/desktop/src/stores/migrationStore.ts` (modified, +1/-0)
-```diff
-@@ -184,6 +184,7 @@ export function useMigrationStore(backend: MigrationApi = api) {
-       keyStatus: s?.keyStatus,
-       backupPath: s?.backupPath,
-       errorCode: state.errorCode,
-+      errorDetail: s?.errorDetail,
-     };
-   }
-   function enter() {
-```
-
-**File**: `crates/dbx-core/src/persistence/storage.rs` (modified, +31/-0)
-```diff
-@@ -400,6 +400,12 @@ pub struct MigrationPreflight {
-     pub backup_path: Option<String>,
-     pub error_message: Option<String>,
-     pub error_code: Option<String>,
-+    /// Platform credential-store failure text (for example the macOS
-+    /// Keychain status message) behind `error_code`. Never contains key
-+    /// material; surfaced so diagnostics can tell ACL, locked-keychain and
-+    /// signature failures apart.
-+    #[serde(default)]
-+    pub error_detail: Option<String>,
-     pub data_dir: String,
-     pub backup_dir: String,
-     pub key_file_configured: bool,
-@@ -1515,6 +1521,15 @@ fn migration_error_code(error: &str) -> &'static str {
-     }
+@@ -5,7 +5,7 @@ import { chunkLegacyLargeValueRequests, fetchLegacyLargeValueRequestChunk, legac
+ import { useConnectionStore } from "@/stores/connectionStore";
+ import { buildTableSelectSql } from "@/lib/table/tableSelectSql";
+ import { postgresTupleLocatorUnsupportedEngine, shouldIncludeSyntheticRowId } from "@/lib/table/tableEditing";
+-import { rowIdLocatorUnsupported } from "@/lib/table/tableRowIdSupport";
++import { markRowIdLocatorUnsupported, rowIdLocatorTableKey, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
+ import { queryTimeoutSecsForConnection } from "@/lib/sql/queryTimeout";
+ import { SnapshotCompletionError } from "@/lib/export/snapshotCompletion";
+ import { connectionConfigFingerprint } from "@/lib/connection/connectionDatabaseInfo";
+@@ -47,6 +47,7 @@ interface LargeValueTableMeta {
+   tableType?: string;
+   columns: ColumnInfo[];
+   primaryKeys: string[];
++  accessMethod?: string;
  }
  
-+/// The text after a `KEYRING_*_FAILED:` code, which carries the platform
-+/// credential store failure. Other error codes have no useful detail.
-+fn keyring_error_detail(error: &str) -> Option<String> {
-+    ["KEYRING_ACCESS_FAILED", "KEYRING_WRITE_FAILED"].iter().find_map(|code| {
-+        let rest = error.split_once(code)?.1.trim_start_matches(':').trim();
-+        (!rest.is_empty()).then(|| rest.to_string())
-+    })
-+}
-+
- fn migration_safe_message(code: &str, _error: &str) -> String {
-     match code {
-         "MIGRATION_STATE_WRITE_FAILED" => {
-@@ -2178,6 +2193,7 @@ impl Storage {
-             backup_path: stored.backup_path,
-             error_message,
-             error_code,
-+            error_detail: key_probe.as_ref().err().and_then(|error| keyring_error_detail(error)),
-             data_dir: self.data_dir().to_string_lossy().to_string(),
-             backup_dir: self.data_dir().to_string_lossy().to_string(),
-             key_file_configured: std::env::var_os("DBX_SECRET_KEY_FILE").is_some(),
-@@ -11661,6 +11677,7 @@ mod tests {
- 
-         let cached = storage.inspect_data_migration().await.unwrap();
-         assert_eq!(cached.error_code.as_deref(), Some("KEYRING_ACCESS_FAILED"));
-+        assert_eq!(cached.error_detail.as_deref(), Some("cached locked keyring"));
-         assert_eq!(storage.resolve_secret_key(false).err().unwrap(), cached_error);
- 
-         let retried = storage.retry_data_migration_inspection().await.unwrap();
-@@ -17724,6 +17741,20 @@ mod tests {
-         );
+ export interface UseDataGridLargeValuesOptions {
+@@ -357,40 +358,58 @@ export function useDataGridLargeValues(options: UseDataGridLargeValuesOptions) {
+     const sourceLocator = createResultKeyLocator(sourceResult, primaryKeyIndexes, originalKeys, options.translate("grid.largeValueOriginalKeyUnavailable"));
+     const predicates = await Promise.all([...requests.values()].map((request) => largeValueRowPredicate(request.sourceIndex, primaryKeyIndexes)));
+     if (!visibleLargeValuePreviewActive || generation !== visibleLargeValuePreviewRequestedGeneration || options.result.value !== sourceResult) return;
+-    const sql = await buildTableSelectSql({
+-      databaseType: options.databaseType.value,
+-      serverVersion: options.getConnectionConfig(options.connectionId.value!)?.database_info?.productVersion,
+-      identifierQuote: options.connectionIdentifierQuote(options.connectionId.value),
+-      database: tableMeta.database,
+-      schema: tableMeta.schema,
+-      tableName: tableMeta.tableName,
+-      tableType: tableMeta.tableType,
+-      catalog: tableMeta.catalog,
+-      columns: selectedColumns,
+-      columnTypes: selectedColumnTypes,
+-      largeValuePreviewSize: TABLE_DATA_VISIBLE_PREVIEW_SIZE,
+-      primaryKeys: tableMeta.primaryKeys,
+-      whereInput: predicates.map((predicate) => `(${predicate})`).join(" OR "),
+-      limit: requests.size,
+-      offset: 0,
+-      includeRowId:
+-        shouldIncludeSyntheticRowId(options.databaseType.value, tableMeta.primaryKeys, tableMeta.tableType) &&
+-        !(options.connectionId.value ? rowIdLocatorUnsupported(options.connectionId.value) : false) &&
++    const locatorTableKey = options.connectionId.value ? rowIdLocatorTableKey(options.connectionId.value, tableMeta.database, tableMeta.schema, tableMeta.catalog, tableMeta.tableName) : undefined;
++    const buildPreviewSql = (includeRowId: boolean) =>
++      buildTableSelectSql({
++        databaseType: options.databaseType.value,
++        serverVersion: options.getConnectionConfig(options.connectionId.value!)?.database_info?.productVersion,
++        identifierQuote: options.connectionIdentifierQuote(options.connectionId.value),
++        database: tableMeta.database,
++        schema: tableMeta.schema,
++        tableName: tableMeta.tableName,
++        tableType: tableMeta.tableType,
++        catalog: tableMeta.catalog,
++        columns: selectedColumns,
++        columnTypes: selectedColumnTypes,
++        largeValuePreviewSize: TABLE_DATA_VISIBLE_PREVIEW_SIZE,
++        primaryKeys: tableMeta.primaryKeys,
++        whereInput: predicates.map((predicate) => `(${predicate})`).join(" OR "),
++        limit: requests.size,
++        offset: 0,
++        includeRowId,
++      });
++    const sql = await buildPreviewSql(
++      shouldIncludeSyntheticRowId(options.databaseType.value, tableMeta.primaryKeys, tableMeta.tableType, tableMeta.accessMethod) &&
++        !(options.connectionId.value ? rowIdLocatorUnsupported(options.connectionId.value, locatorTableKey) : false) &&
+         !postgresTupleLocatorUnsupportedEngine(useConnectionStore().getConfig(options.connectionId.value)),
+-    });
++    );
+     if (!visibleLargeValuePreviewActive || generation !== visibleLargeValuePreviewRequestedGeneration || options.result.value !== sourceResult) return;
+-    const connection = options.getConnectionConfig(options.connectionId.value!);
++    const connectionId = options.connectionId.value;
++    if (!connectionId) return;
++    const connection = options.getConnectionConfig(connectionId);
+     const executionId = options.uuid();
+     visibleLargeValuePreviewExecutionIds.set(generation, executionId);
+     let results: QueryResult[];
+     try {
+-      results = await api.executeMulti(options.connectionId.value, options.executionDatabase.value, sql, undefined, executionId, {
+-        maxRows: requests.size,
+-        fetchSize: requests.size,
+-        resultKeyColumns: tableMeta.primaryKeys,
+-        tableDataPreview: true,
+-        timeoutSecs: queryTimeoutSecs
+```
+
+**File**: `apps/desktop/src/composables/useNavigationTargets.ts` (modified, +6/-4)
+```diff
+@@ -8,7 +8,7 @@ import { loadTableDataQueryDefaults, removeTableDataQueryDefaults, shouldRetryWi
+ import { resolveTableDefaultSort, applyTableDefaultSortResult } from "@/lib/table/tableDefaultSort";
+ import { tableDataLargeValuePreviewOptions } from "@/lib/dataGrid/dataGridLargeValues";
+ import { editableRowIdentifierColumns, isViewTableType, physicalTablePrimaryKeys, postgresTupleLocatorUnsupportedEngine, shouldIncludeSyntheticRowId } from "@/lib/table/tableEditing";
+-import { markRowIdLocatorUnsupported, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
++import { markRowIdLocatorUnsupported, rowIdLocatorTableKey, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
+ import { tableOpenPageLimit } from "@/lib/table/tableOpenPageLimit";
+ import { uuid } from "@/lib/common/utils";
+ import { beginDataTabNavigation, endDataTabNavigation, isCurrentDataTabNavigation } from "@/lib/tabs/dataTabNavigationGeneration";
+@@ -254,7 +254,8 @@ async function openTableTarget(target: NavigationTarget, options: NavigationOpen
      }
- 
-+    #[test]
-+    fn keyring_error_detail_keeps_the_platform_failure_text_only() {
-+        assert_eq!(
-+            super::keyring_error_detail(
-+                "KEYRING_ACCESS_FAILED: Platform secure storage failure: User interaction is not allowed."
-+            )
-+            .as_deref(),
-+            Some("Platform secure storage failure: User interaction is not allowed.")
-+        );
-+        assert_eq!(super::keyring_error_detail("KEYRING_WRITE_FAILED: denied").as_deref(), Some("denied"));
-+        assert_eq!(super::keyring_error_detail("KEYRING_ACCESS_FAILED"), None);
-+        assert_eq!(super::keyring_error_detail("KEY_PROVIDER_UNAVAILABLE"), None);
-+    }
-+
-     #[tokio::test]
-     async fn stored_connection_count_reads_the_table_without_loading_secrets() {
-         let dir = tempfile::tempdir().unwrap();
+     const eagerColumns = eagerMetadata?.metadata.columns ?? [];
+     const eagerPrimaryKeys = eagerMetadata?.metadata.primaryKeys ?? [];
+-    const eagerIncludeRowId = Boolean(eagerMetadata) && shouldIncludeSyntheticRowId(effectiveDbType, eagerPrimaryKeys, targetTableType) && !rowIdLocatorUnsupported(target.connectionId) && !postgresTupleLocatorUnsupportedEngine(config);
++    const locatorTableKey = rowIdLocatorTableKey(target.connectionId, target.database, tableSchema, target.catalog, target.tableName);
++    const eagerIncludeRowId = Boolean(eagerMetadata) && shouldIncludeSyntheticRowId(effectiveDbType, eagerPrimaryKeys, targetTableType, eagerMetadata?.metadata.accessMethod) && !rowIdLocatorUnsupported(target.connectionId, locatorTableKey) && !postgresTupleLocatorUnsupportedEngine(config);
+     const defaultSort = resolveTableDefaultSort(settingsStore.editorSettings, effectiveDbType, physicalTablePrimaryKeys(eagerColumns, eagerMetadata?.metadata.indexes, effectiveDbType), identifierQuote);
+     const tableSelectSqlOptions = {
+       databaseType: effectiveDbType,
+@@ -316,7 +317,7 @@ async function openTableTarget(target: NavigationTarget, options: NavigationOpen
+       await queryStore.executeTabSql(tabId, fallbackSql, { pagination: { limit: pageLimit, offset: 0 } });
+       if (!isCurrentTarget()) return;
+       const retryTab = queryStore.tabs.find((tab) => tab.id === tabId);
+-      if (shouldKeepRowIdLocatorDisabled(retryTab?.result)) markRowIdLocatorUnsupported(target.connectionId);
++      if (shouldKeepRowIdLocatorDisabled(retryTab?.result)) markRowIdLocatorUnsupported(target.connectionId, locatorTableKey);
+     }
+     // 保存的默认筛选/排序随首查执行失败（列被删/改名，schema 漂移）：镜像
+     // #12647 的降级契约——清掉过期默认值并不带它们重试一次，表仍能打开；
+@@ -377,7 +378,7 @@ async function openTableTarget(target: NavigationTarget, options: NavigationOpen
+       // 异步窗口内 tab 可能已被复用为其他目标：旧请求的元数据不得落地、
+       // 不得解除新目标的 pending
+       if (!isCurrentTarget() || !isCurrentGeneration()) return;
+-      const useRowId = shouldIncludeSyntheticRowId(effectiveDbType, primaryKeys, targetTableType) && !rowIdLocatorUnsupported(target.connectionId) && !postgresTupleLocatorUnsupportedEngine(connectionStore.getConfig(target.connectionId));
++      const useRowId = shouldIncludeSyntheticRowId(effectiveDbType, primaryKeys, targetTableType, metadata.accessMethod) && !rowIdLocatorUnsupported(target.connectionId, locatorTableKey) && !postgresTupleLocatorUnsupportedEngine(connectionStore.getConfig(target.connectionId));
+       queryStore.setTableMeta(tabId, {
+         schema: tableSchema,
+         catalog: target.catalog,
+@@ -386,6 +387,7 @@ async function openTableTarget(target: NavigationTarget, options: NavigationOpen
+         tableType: targetTableType,
+         columns,
+         primaryKeys,
++        ...(metadata.accessMethod ? { accessMethod: metadata.accessMethod } : {}),
+       });
+       if (!fellBackToLimitZero && !firstQueryFailed && ((useRowId && !eagerIncludeRowId) || config.db_type === "tdengine")) {
+         const newSql = await buildTableSelectSql({
 ```
 
----
-
-### Incident Patch 3: `b5b83358` (2026-12-03)
-**Commit Message**: fix(mongodb): fetch large document pages in chunks so the filter builder gets fields (#16206) (#16217)
-
-An opened MongoDB collection fetched the whole page size in one request. Mongo
-documents are routinely hundreds of KB, so a 1000/2000-row page turned into a
-205 MB / 410 MB JSON payload (the backend ships `documents` and
-`extended_documents`, i.e. every document twice). Preparing that payload in the
-webview took 8-16 s and used ~0.4-0.8 GB of heap; when it never finished, no
-document was ever committed.
-
-The document filter builder derives its field list from the loaded documents
-(`documentFilterFieldTree` -> `documentFieldPathTreeFromDocuments`), so a page
-that never landed left the filter funnel with no fields at all — issue #16206.
-The table view also showed nothing, because the only ErrorBanner lived in the
-document pane that is not rendered in table view.
-
-Fetch MongoDB pages in 200-document chunks instead: each chunk commits as it
-arrives, so the first 200 rows (and therefore the field list) are available
-after one small round trip, a later chunk failure keeps the rows already loaded,
-and cancel targets the chunk that is actually in flight. Also surface load
-errors in the t
-
-**File**: `apps/desktop/src/components/document/DocumentBrowser.vue` (modified, +74/-22)
+**File**: `apps/desktop/src/composables/useSidebarDataOpenRuntime.ts` (modified, +4/-3)
 ```diff
-@@ -529,6 +529,14 @@ const documentFilterComposingEditors = new Set<string>();
- const documentFilterCompositionEndedAt = new Map<string, number>();
- const DOCUMENT_FILTER_IME_COMPOSITION_END_GRACE_MS = 120;
- 
-+/// MongoDB documents are routinely hundreds of KB, so one large page can turn
-+/// into a multi-hundred-megabyte IPC payload that the webview takes tens of
-+/// seconds to materialize (or never finishes parsing at all). Pages are fetched
-+/// in chunks of this size instead, which keeps every round trip small and lets
-+/// the first chunk land — and the filter builder get its field list — long
-+/// before the last one arrives (#16206).
-+const DOCUMENT_FETCH_CHUNK_SIZE = 200;
-+
- const selectedDoc = computed(() => {
-   if (selectedIdx.value === null) return null;
-   return documents.value[selectedIdx.value] ?? null;
-@@ -854,6 +862,9 @@ const documentStructuredFilterCount = computed(() => {
- const currentDocumentFilterModeOptions = computed(() => documentFilterModeOptionsFor(documentStoreProvider.value.kind));
- const documentLoadingLabelKey = computed(() => (documentLoadCancelling.value ? "common.stopping" : "common.loading"));
- let documentLoadingTimer: ReturnType<typeof setInterval> | undefined;
-+/// Backend execution id of the in-flight document request (a chunk of the page
-+/// when the page is fetched in pieces); user cancel targets this one.
-+let activeDocumentChunkExecutionId = "";
- 
- function createDocumentFilterRule(): DocumentFilterRule {
-   const fieldName = documentFilterFieldOptions.value[0] ?? "";
-@@ -2010,6 +2021,7 @@ async function load(options: { page?: number; append?: boolean; offset?: number;
-   const executionId = uuid();
-   loading.value = true;
-   documentLoadExecutionId.value = executionId;
-+  activeDocumentChunkExecutionId = "";
-   documentLoadCancelling.value = false;
-   startDocumentLoadingTimer();
-   error.value = "";
-@@ -2045,24 +2057,55 @@ async function load(options: { page?: number; append?: boolean; offset?: number;
-     const skip = storeKind === "dynamodb" || storeKind === "elasticsearch" ? 0 : (options.offset ?? requestPage * pageSize.value);
-     const requestedLimit = options.limit ?? pageSize.value;
-     const requestLimit = storeKind === "elasticsearch" ? Math.min(requestedLimit, ELASTICSEARCH_DEFAULT_MAX_RESULT_WINDOW) : requestedLimit;
--    const result = await api.documentFindDocuments(connectionId, database, collection, skip, requestLimit, filter, undefined, sort, undefined, executionId, cursor, storeKind === "elasticsearch");
--    if (documentLoadExecutionId.value !== executionId) return;
--    if (connectionId !== props.connectionId || database !== props.database || collection !== props.collection || storeKind !== documentStoreProvider.value.kind) return;
--    const nextDocuments =
--      (storeKind === "elasticsearch" || storeKind === "solr") && result.raw_documents?.length === result.documents.length
--        ? result.raw_documents.map((raw, index) => {
--            try {
--              return asRecord(parseJsonPreservingLargeNumbers(raw));
--            } catch {
--              return asRecord(result.documents[index]);
--            }
--          })
--        : result.documents.map(asRecord);
--    const hasTypePreservingCopyDocuments = result.extended_documents?.length === nextDocuments.length;
--    const nextCopyDocuments = hasTypePreservingCopyDocuments ? result.extended_documents!.map(asRecord) : nextDocuments;
--    // Commit page + rows together so stale rows never briefly show last-page indexes.
--    if (options.page !== undefined) page.value = options.page;
--    commitLoadedDocuments(nextDocuments, nextCopyDocuments, hasTypePreservingCopyDocuments, options.append === true, storeKind);
-+    const chunkedFetch = storeKind === "mongodb" && requestLimit > DOCUMENT_FETCH_CHUNK_SIZE;
-+    let result: Awaited<ReturnType<typeof api.documentFindDocuments>>;
-+    let loadedRowCount = 0;
-+    if (chunkedFetch) {
-+      // The provider only reports the total for the unfiltered collection here, so
-+      // every chunk carries the same conditions and only the offset moves.
-+      let firstChunk: Awaited<ReturnType<typeof api.documentFindDocuments>> | undefined;
-+      while (loadedRowCount < requestLimit) {
-+        // Every chunk is its own backend execution (the request id is what
-+        // cancel targets), while `documentLoadExecutionId` stays the identity of
-+        // the whole page load so late chunks cannot commit after a newer load.
-+        const chunkExecutionId = loadedRowCount === 0 ? executionId : uuid();
-+        activeDocumentChunkExecutionId = chunkExecutionId;
-+        const chunkLimit = Math.min(DOCUMENT_FETCH_CHUNK_SIZE, requestLimit - loadedRowCount);
-+        const chunk = await api.documentFindDocuments(connectionId, database, collection, skip + loadedRowCount, chunkLimit, filter, undefined, sort, undefined, chunkExecutionId, undefined, false);
-+        if (documentLoadExecutionId.value !== executionId) return;
-+        if (connectionId !== pr
+@@ -16,7 +16,7 @@ import { buildTableSelectSql, requiresEagerTableMetadataForDataOpen } from "@/li
+ import { loadTableDataQueryDefaults, removeTableDataQueryDefaults, shouldRetryWithoutTableDataQueryDefaults } from "@/lib/table/tableDataQueryDefaults";
+ import { resolveTableDefaultSort, applyTableDefaultSortResult } from "@/lib/table/tableDefaultSort";
+ import { physicalTablePrimaryKeys, postgresTupleLocatorUnsupportedEngine, shouldIncludeSyntheticRowId } from "@/lib/table/tableEditing";
+-import { markRowIdLocatorUnsupported, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
++import { markRowIdLocatorUnsupported, rowIdLocatorTableKey, rowIdLocatorUnsupported, shouldKeepRowIdLocatorDisabled, shouldRetryWithoutRowIdLocator } from "@/lib/table/tableRowIdSupport";
+ import { tableOpenPageLimit } from "@/lib/table/tableOpenPageLimit";
+ import { tableDataLargeValuePreviewOptions } from "@/lib/dataGrid/dataGridLargeValues";
+ import { canActivateExistingDataTableTab } from "@/lib/tabs/dataTabActivation";
+@@ -431,7 +431,8 @@ export function useSidebarDataOpenRuntime() {
+       const initialOrderBy = savedOrderBy ?? defaultSort.orderBy;
+       // #12647：首开路径同样尊重"该连接的行定位器已被引擎拒绝"的记忆，否则
+       // 被降级过的连接每次重新单击表都会再发一次注定失败的定位器查询。
+-      const includeRowId = shouldIncludeSyntheticRowId(effectiveDbType, primaryKeys, tableType) && !rowIdLocatorUnsupported(node.connectionId) && !postgresTupleLocatorUnsupportedEngine(connectionStore.getConfig(node.connectionId));
++      const locatorTableKey = rowIdLocatorTableKey(node.connectionId, node.database, tableSchema, node.catalog, node.label);
++      const includeRowId = shouldIncludeSyntheticRowId(effectiveDbType, primaryKeys, tableType, loadedTableMeta?.accessMethod) && !rowIdLocatorUnsupported(node.connectionId, locatorTableKey) && !postgresTupleLocatorUnsupportedEngine(connectionStore.getConfig(node.connectionId));
+       const buildOpenSql = (withRowId: boolean, withSavedDefaults = true) =>
+         buildTableSelectSql({
+           databaseType: effectiveDbType,
+@@ -520,7 +521,7 @@ export function useSidebarDataOpenRuntime() {
+             return;
+           }
+           finalExecutedSql = fallbackSql;
+-          if (shouldKeepRowIdLocatorDisabled(retryTab.result)) markRowIdLocatorUnsupported(node.connectionId);
++          if (shouldKeepRowIdLocatorDisabled(retryTab.result)) markRowIdLocatorUnsupported(node.connectionId, locatorTableKey);
+         } catch {
+           // Fallback execution keeps its own error result visible and must not
+           // change the connection capability memory.
 ```
 
-**File**: `apps/desktop/src/components/document/__tests__/DocumentBrowserMongoPageFetch.spec.ts` (added, +258/-0)
+**File**: `apps/desktop/src/lib/metadata/__tests__/tableMetadataCache.accessMethod.spec.ts` (added, +82/-0)
 ```diff
-@@ -0,0 +1,258 @@
-+// @vitest-environment happy-dom
+@@ -0,0 +1,82 @@
++import { beforeEach, describe, expect, it, vi } from "vitest";
++import type { ColumnInfo } from "@/types/database";
 +
-+import { createApp, defineComponent, h, nextTick, type App } from "vue";
-+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++/**
++ * PostgreSQL access-method probe (#15865): keyless base tables carry their
++ * `pg_am.amname` in table metadata so the grid can skip the ctid tuple
++ * locator on column-store storage (PolarDB CSI `polar_duckdb`). Keyed
++ * tables never receive the locator, so they must not pay the probe.
++ */
 +
-+const backend = vi.hoisted(() => ({
-+  documentFindDocuments: vi.fn(),
-+  documentCountDocuments: vi.fn(),
-+  cancelQuery: vi.fn(),
-+  closeQuerySession: vi.fn(),
-+  ensureConnected: vi.fn(),
-+  getConfig: vi.fn(),
-+  documentInsertDocument: vi.fn(),
-+  documentUpdateDocument: vi.fn(),
-+  documentDeleteDocument: vi.fn(),
-+  documentSaveMeilisearchBatch: vi.fn(),
-+}));
-+
-+const dataGrid = vi.hoisted(() => ({
-+  rows: [] as unknown[],
-+  columns: [] as string[],
-+}));
-+
-+const settings = vi.hoisted(() => ({
-+  editorSettings: {
-+    pageSize: 2,
-+    tableOpenPageSize: 1000,
-+    infiniteScroll: false,
-+    mongoViewMode: "table" as "document" | "table",
-+    columnWidthDensity: "standard" as "compact" | "standard" | "comfortable",
-+    dataGridRenderMode: "canvas" as "canvas" | "dom",
-+    tableFontFamily: "system-ui",
-+    tableFontSize: 12,
-+    numericColumnRightAlign: true,
-+    confirmDangerousSqlExecution: true,
-+    exportBatchSize: 2,
-+    exportRowLimitEnabled: false,
-+    exportRowLimit: 100_000,
-+  },
-+  updateEditorSettings: vi.fn(),
-+}));
-+
-+vi.mock("vue-i18n", async (importOriginal) => ({
-+  ...(await importOriginal<typeof import("vue-i18n")>()),
-+  useI18n: () => ({ t: (key: string) => key }),
++const mocks = vi.hoisted(() => ({
++  getColumns: vi.fn(),
++  listIndexes: vi.fn(),
++  executeQuery: vi.fn(),
 +}));
 +
 +vi.mock("@/lib/backend/api", () => ({
-+  getColumns: vi.fn(),
-+  documentFindDocuments: backend.documentFindDocuments,
-+  documentCountDocuments: backend.documentCountDocuments,
-+  dynamodbDescribeTable: vi.fn(),
-+  cancelQuery: backend.cancelQuery,
-+  closeQuerySession: backend.closeQuerySession,
-+  documentInsertDocument: backend.documentInsertDocument,
-+  documentUpdateDocument: backend.documentUpdateDocument,
-+  documentDeleteDocument: backend.documentDeleteDocument,
-+  documentSaveMeilisearchBatch: backend.documentSaveMeilisearchBatch,
++  getColumns: mocks.getColumns,
++  listIndexes: mocks.listIndexes,
++  executeQuery: mocks.executeQuery,
 +}));
 +
-+vi.mock("@/stores/connectionStore", () => ({
-+  useConnectionStore: () => ({ ensureConnected: backend.ensureConnected, getConfig: backend.getConfig }),
-+}));
++import { clearTableMetadataCache, loadTableMetadata, postgresAccessMethodFromResult, postgresAccessMethodProbeSql } from "@/lib/metadata/tableMetadataCache";
 +
-+vi.mock("@/stores/settingsStore", () => ({
-+  TABLE_FONT_SIZE_MIN: 8,
-+  TABLE_FONT_SIZE_MAX: 16,
-+  useSettingsStore: () => settings,
-+}));
++function column(name: string, primaryKey = false): ColumnInfo {
++  return { name, data_type: "text", is_nullable: true, is_primary_key: primaryKey } as ColumnInfo;
++}
 +
-+vi.mock("@/components/grid/DataGrid.vue", () => ({
-+  default: defineComponent({
-+    name: "DataGridStub",
-+    inheritAttrs: false,
-+    props: {
-+      result: { type: Object, required: true },
-+      customSaveHandler: { type: Object, required: false },
-+      pageOffset: { type: Number, required: false },
-+      pageLimit: { type: Number, required: false },
-+      pageSizePreference: { type: String, required: false },
-+    },
-+    setup(props, { expose }) {
-+      expose({
-+        visibleColumnCount: 2,
-+        displayableColumnCount: 2,
-+        hiddenColumnCount: 0,
-+        orderedColumnLayoutOptions: [],
-+        filteredColumnLayoutOptions: () => [],
-+        toggleColumnVisibility: vi.fn(),
-+        showAllColumns: vi.fn(),
-+        invertColumnVisibility: vi.fn(),
-+        hasCustomColumnOrder: false,
-+        moveDisplayableColumn: vi.fn(),
-+        resetColumnOrder: vi.fn(),
-+        nullColumnsHidden: false,
-+        canToggleAllNullColumns: false,
-+        allNullColumnCount: 0,
-+        toggleAllNullColumns: vi.fn(),
-+        multiRowTranspose: false,
-+        setMultiRowTranspose: vi.fn(),
-+        resetInfiniteScrollState: vi.fn(),
-+      });
-+      return () => {
-+        const result = props.result as { rows: unknown[]; columns?: string[] };
-+        dataGrid.rows = result.rows;
-+        dataGrid.columns = result.columns ?? [];
-+        return h("div", { "data-testid": "data-grid" });
-+      };
-+    },
-+  }),
-+}));
++const keylessRequest = { connectionId: "pg-1", database: "app", schema: "chat", tableName: "room_messages", tableType: "BASE TABLE", databaseType: "postgres" };
 +
-+vi.mock("@/components/redis/RedisJsonEditor.vue", async () => {
-+  const { defineComponent, h } = await import("vue");
-+  return {
-+    default: defineComponent({
-+      props: { modelValue: { type: String, required: true } },
-+      setup(props) {
-+        return () => h("div", {}, props.modelValue);
-+      },
-+    }),
-+  };
++describe("postgres access-method probe", () => {
++  beforeEach(() => {
++    clearTableMetadataCache();
++    mocks.getColumns.mockReset();
++    mocks.listIndexes.mockReset();
++    mocks.executeQuery.mockReset();
++    mocks.listIndexes.mockResolvedValue([]);
++  });
++
++  it("attaches the probed access method for keyless postgres tables", async () => {
++    mocks.getColumns.mockResolvedValue([column("payload")]);
++    mocks.executeQuery.mockResolvedValue({ columns: ["amname"], rows: [["polar_duckdb"]], execution_error: false });
++
++    const { metadata } = await loadTableMetadata(keylessRequest);
++
++    expect(metadata.accessMethod).toBe("polar_duckdb");
++    expect(mocks.executeQuery).toHaveBeenCalledTimes(1);
++    expect(String(mocks.executeQuery.mock.calls[0]?.[2])).toContain("pg_am");
++  });
++
++  it("does not probe keyed tables", async () => {
++    mocks.getColumns.mockResolvedValue([column("id", true)]);
++
++    const { metadata } = await loadTableMetadata(keylessRequest);
++
++    expect(metadata.accessMethod).toBeUndefined();
++    expect(mocks.executeQuery).not.toHaveBeenCalled();
++  });
++
++  it("keeps metadata usable when the probe fails", async () => {
++    mocks.getColumns.mockResolvedValue([column("payload")]);
++    mocks.executeQuery.mockRejectedValue(new Error("permission denied"));
++
++    const { metadata } = await loadTableMetadata(keylessRequest);
++
++    expect(metadata.columns).toHaveLength(1);
++    expect(metadata.accessMethod).toBeUndefined();
++  });
++
++  it("builds a schema-scoped probe and escapes literals", () => {
++    expect(postgresAccessMethodProbeSql("chat", "room_messages")).toContain("n.nspname = 'chat'");
++    expect(postgresAccessMethodProbeSql(undefined, "o'brien")).toContain("current_schema()");
++    expect(postgresAccessMethodProbeSql(undefined, "o'brien")).toContain("'o''brien'");
++  });
++
++  it("parses only successful non-empty probe results", () => {
++    expect(postgresAccessMethodFromResult({ rows: [["heap"]] })).toBe("heap");
++    expect(postgresAccessMethodFromResult({ rows: [[""]] })).toBeUndefined();
++    expect(postgresAccessMethodFromResult({ rows: [["heap"]], execution_error: true })).toBeUndefined();
++    expect(postgresAccessMethodFromResult(undefined)).toBeUndefined();
++  });
 +});
+```
+
+**File**: `apps/desktop/src/lib/metadata/tableMetadataCache.ts` (modified, +44/-2)
+```diff
+@@ -19,6 +19,8 @@ export interface TableMetadata {
+   columns: ColumnInfo[];
+   indexes: IndexInfo[];
+   primaryKeys: string[];
++  /** PostgreSQL table access method (`pg_am.amname`), probed for keyless base tables. */
++  accessMethod?: string;
+   virtualPrimaryKeys?: string[];
+   rowIdentityResolved?: boolean;
+   cachedAt: number;
+@@ -294,6 +296,7 @@ export function tableMetadataToDataTabMeta(metadata: TableMetadata, overrides?:
+     database: metadata.database,
+     columns: metadata.columns,
+     primaryKeys: metadata.primaryKeys,
++    ...(metadata.accessMethod ? { accessMethod: metadata.accessMethod } : {}),
+     ...(metadata.virtualPrimaryKeys?.length ? { virtualPrimaryKeys: metadata.virtualPrimaryKeys } : {}),
+     physicalPrimaryKeys: physicalTablePrimaryKeys(metadata.columns, metadata.indexes, metadata.databaseType),
+   };
+@@ -348,12 +351,51 @@ function tableMetadataFromFacets(request: TableMetadataRequest, columnsResult: T
+   };
+ }
+ 
++function quoteMetadataSqlLiteral(value: string): string {
++  return `'${value.replace(/'/g, "''")}'`;
++}
 +
-+vi.mock("@/components/ui/popover", async () => {
-+  const { defineComponent, h } = await import("vue");
-+  const passthrough = (name: string) =>
-+    defineComponent({
-+      name,
-+      setup(_, { slots }) {
-+        return () => h("div", slots.default?.());
-+      },
-+    });
-+  return { Popover: passthrough("PopoverStub"), PopoverTrigger: passthrough("PopoverTriggerStub"), PopoverContent: passthrough("PopoverContentStub") };
-+});
++/**
++ * Access-method probe for keyless PostgreSQL base tables. The tuple locator
++ * decision needs `pg_class.relam -> pg_am.amname`: system columns exist in
++ * `pg_attribute` even on column-store tables that reject them at execution
++ * (PolarDB CSI `polar_duckdb`, #15865), so only the access method tells.
++ */
++export function postgresAccessMethodProbeSql(schema: string | undefined, tableName: string): string {
++  const schemaPredicate = schema ? `n.nspname = ${quoteMetadataSqlLiteral(schema)}` : "n.nspname = current_schema()";
++  return `SELECT COALESCE(am.amname, '') FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace LEFT JOIN pg_catalog.pg_am am ON am.oid = c.relam WHERE ${schemaPredicate} AND c.relname = ${quoteMetadataSqlLiteral(tableName)} AND c.relkind IN ('r', 'p', 'f')`;
++}
 +
-+vi.mock("@/components/ui/select", async () => {
-+  const { defineComponent, h } = await import("vue");
-+  const passthrough = (name: string) =>
-+    defineComponent({
-+      name,
-+      setup(_, { slots }) {
-+        return () => h("div", slots.default?.());
-+      },
-+    });
-+  return { Select: passthrough("SelectStub"), SelectContent: passthrough("SelectContentStub"), SelectItem: passthrough("SelectItemStub"), SelectTrigger: passthrough("SelectTri
++export function postgresAccessMethodFromResult(result: { rows: readonly (readonly unknown[])[]; execution_error?: boolean } | undefined | null): string | undefined {
++  if (!result || result.execution_error) return undefined;
++  const value = result.rows[0]?.[0];
++  return typeof value === "string" && value.trim() ? value.trim() : undefined;
++}
++
++async function withPostgresAccessMethod(request: TableMetadataRequest, metadata: TableMetadata, read?: <T>(request: () => Promise<T>) => Promise<T>): Promise<TableMetadata> {
++  // Only keyless base tables ever receive the locator, so keyed tables and
++  // other engines skip the probe round trip entirely.
++  if (request.databaseType !== "postgres" || metadata.primaryKeys.length > 0 || metadata.columns.length === 0) return metadata;
++  const tableType = metadata.tableType?.trim().toUpperCase();
++  if (tableType !== "TABLE" && tableType !== "BASE TABLE") return metadata;
++  try {
++    const sql = postgresAccessMethodProbeSql(metadata.schema || request.schema || request.currentSchema, metadata.tableName);
++    const run = () => api.executeQuery(request.connectionId, request.database, sql, metadata.schema || request.schema, undefined, { maxRows: 1, pageSize: 1 });
++    const accessMethod = postgresAccessMethodFromResult(read ? await read(run) : await run());
++    return accessMethod ? { ...metadata, accessMethod } : metadata;
++  } catch {
++    // A failed probe keeps the previous behavior: inject the locator and let
++    // the retry fallback handle engines that reject it.
++    return metadata;
++  }
++}
++
+ export async function loadTableMetadataForExport(request: TableMetadataRequest, read: <T>(request: () => Promise<T>) => Promise<T>, capturedVirtualPrimaryKeys: readonly string[] = []): Promise<TableMetadata> {
+   const columnsResult = await read(() => loadTableColumns({ ...request, force: true }));
+   const resolvedTarget = columnsResult.columns.find((column) => column.resolved_table);
+   const indexRequest = { ...request, force: true, schema: resolvedTarget?.resolved_schema ?? (columnsResult.schema || request.schema || request.currentSchema), tableName: resolvedTarget?.resolved_table ?? request.tableName };
+   const indexes = columnsResult.columns.length ? await read(() => loadTableIndexes(indexRequest)) : [];
+-  const metadata = tableMetadataFromFacets(request, columnsResult, indexes, true);
++  const metadata = await withPostgresAccessMethod(request, tableMetadataFromFacets(request, columnsResult, indexes, true), read);
+   const virtualPrimaryKeys = metadata.primaryKeys.length ? [] : (resolveRowIdentifierColumns(capturedVirtualPrimaryKeys, metadata.columns) ?? []);
+   return virtualPrimaryKeys.length ? { ...metadata, primaryKeys: virtualPrimaryKeys, virtualPrimaryKeys } : metadata;
+ }
+@@ -405,7 +447,7 @@ export async function loadTableMetadata(request: TableMetadataRequest): Promise<
+         const indexRequest = { ...request, schema: resolvedTarget?.resolved_schema ?? (resolvedSchema || request.currentSchema), tableName: resolvedTarget?.resolved_table ?? request.tableName };
+         const loadedInde
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16250** (2026-12-03): feat(db-env): add SQL Server 2022 recipe with demo data (@eryajf)
-- **PR #16243** (2026-12-04): improve(kafka): 优化消息列表和详情预览 (@zipg)
-- **PR #16227** (2026-12-03): fix(sundb): 保留表结构 DDL 中的表和列注释 (@zipg)
-- **PR #16219** (2026-12-03): fix(sundb): 修复导出 DDL 的索引、注释、序列和默认值 (@zipg)
-- **PR #16217** (2026-12-03): fix(mongodb): fetch large document pages in chunks so the filter builder gets fields (#16206) (@zipg)
-- **PR #16215** (2026-12-03): fix(sundb): 删除列时生成 SET UNUSED (@zipg)
+- **PR #16314** (2026-12-04): feat(objects): preview table structure without opening the editor (@ThugKd)
+- **PR #16313** (2026-12-04): fix(grid): export the transposed result layout from the context menu (@ThugKd)
+- **PR #16312** (2026-12-04): fix(grid): scroll horizontally on small Shift wheel deltas (@ThugKd)
+- **PR #16310** (2026-12-04): feat(editor): locate SQL tables in the sidebar from the editor (@ThugKd)
+- **PR #16309** (2026-12-04): Add MongoDB collection filter history (@ThugKd)
+- **PR #16308** (2026-12-04): Allow adjusting SQL editor line height (@ThugKd)
 
 ---
 
@@ -2739,32 +3069,48 @@ errors in the t
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. migration): guide macOS users through Keychain access failures
+## X. vastbase): make the A-mode package scan work on real G100 kernels
 
 **RULE**:
-When implementing operations in `apps/desktop/src/components/migration/SecurityMigrationWizard.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `agents/drivers/vastbase-go/integration_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b465329d`: migration): guide macOS users through Keychain access failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `92ec30ec`: vastbase): make the A-mode package scan work on real G100 kernels. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/components/migration/SecurityMigrationWizard.spec.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `agents/drivers/vastbase-go/integration_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-vi.mock("@/lib/backend/platform", () => ({ isMacOS: () => true }));
-const clipboard = vi.hoisted(() => ({ copy: vi.fn().mockResolvedValue(undefined) }));
-vi.mock("@/lib/common/clipboard", () => ({ copyToClipboard: clipboard.copy }));
-      expect(root.textContent).toContain("migration.errors.macKeychainAdvice");
-      const copyButton = Array.from(root.querySelectorAll("button")).find((button) => button.textContent === "migration.copyAgentPrompt");
-      expect(copyButton).toBeTruthy();
-      copyButton!.click();
-      await nextTick();
-      await nextTick();
-      expect(clipboard.copy).toHaveBeenCalledOnce();
-      expect(clipboard.copy.mock.calls[0][0]).toContain("User interaction is not allowed.");
-      expect(root.textContent).toContain("migration.agentPromptCopied");
+// TestVastbasePackageIntegration covers the #15359 flow end to end against a
+// real kernel: the package scan itself, the A-mode object tree request, the
+// rebuilt DDL (which has to stay runnable), and the routine list excluding
+// package members. Only Oracle-compatible databases run it; other modes skip
+// because gs_package objects cannot exist there.
+func TestVastbasePackageIntegration(t *testing.T) {
+	host := os.Getenv("VASTBASE_TEST_HOST")
+	portText := os.Getenv("VASTBASE_TEST_PORT")
+	username := os.Getenv("VASTBASE_TEST_USERNAME")
+	password := os.Getenv("VASTBASE_TEST_PASSWORD")
+	if host == "" || portText == "" || username == "" || password == "" {
+		t.Skip("Vastbase integration environment is not configured")
+	}
+	port, err := strconv.Atoi(portText)
+	if err != nil {
+		t.Fatal(err)
+	}
+	database := os.Getenv("VASTBASE_TEST_DATABASE")
+	if database == "" {
+		database = "postgres"
+	}
+	suffix := strconv.FormatInt(time.Now().UnixNano(), 36)
+	pkg := "dbx_go_pkg_" + suffix
+
+	server := newServer()
+	cp := connectParams{
+		Host: host, Port: port, Database: database, Username: username, Password: password,
+		ConnectionString: fmt.Sprintf("jdbc:vastbase://%s:%d/%s", host, port, database
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2774,7 +3120,7 @@ vi.mock("@/lib/common/clipboard", () => ({ copyToClipboard: clipboard.copy }));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b465329d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `92ec30ec` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -16304,3 +16304,7 @@ Every entry in this ledger must capture:
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `287d936f` | Multi-dimensional audit evidence | 2026-12-05T03:56:08.517Z |
 | `learn-huggingface-sliderforthewin-looped-qwen3-8-27b` | `https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B` | `hf-sliderf` | Multi-dimensional audit evidence | 2026-12-05T04:07:24.621Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `1a966bc4` | Multi-dimensional audit evidence | 2026-12-05T04:07:34.057Z |
+| `learn-huggingface-ibm-granite-granite-docling-v2-2b` | `https://huggingface.co/ibm-granite/granite-docling-v2-2b` | `hf-ibm-gra` | Multi-dimensional audit evidence | 2026-12-05T04:19:47.574Z |
+| `learn-github-flox-flox` | `https://github.com/flox/flox` | `b40ee0ec` | Multi-dimensional audit evidence | 2026-12-05T04:19:49.862Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `1c437cb9` | Multi-dimensional audit evidence | 2026-12-05T04:20:00.881Z |
+| `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `9cd0fa80` | Multi-dimensional audit evidence | 2026-12-05T04:20:03.065Z |

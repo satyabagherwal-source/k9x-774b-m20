@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T04:07:41.707Z",
+  "last_updated": "2026-12-05T04:20:11.052Z",
   "total_records": 3377,
   "domains": {
     "A": {
@@ -9481,10 +9481,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "156ffe1ab6710fa867718957a1be63454a00d60fdc6d1c13c8c8c2ae6a2f9246",
-      "created_at": "2026-12-05T02:02:49.594Z"
+      "content_hash": "5f49149ac4287e87bfe8f4b4446abac2be9324b9fe954c8473598a135a9be1d0",
+      "created_at": "2026-12-05T04:20:01.673Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -10716,8 +10716,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "7c27c6e84abbe1d00c47dc0155349d33133931571af03b44c0ece9d78759db9e",
-      "created_at": "2026-12-03T23:08:20.580Z"
+      "content_hash": "39b98c18f9f021ca7be6456337cf10f9204813d73437dab49e34c3406a62ddb3",
+      "created_at": "2026-12-05T04:20:11.052Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -11418,8 +11418,8 @@
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "repository": "t8y2/dbx",
-      "content_hash": "714e367cbf560dc02c1284f712db995dd4bd89962c1a7dc70322c4b85c601700",
-      "created_at": "2026-12-04T02:53:15.549Z"
+      "content_hash": "8883c2bf317b7e689ce260a36d549918648dfb902d9044bf8dd600d632279719",
+      "created_at": "2026-12-05T04:20:03.776Z"
     },
     "DOM-D-218A5260": {
       "record_id": "DOM-D-218A5260",
@@ -20645,8 +20645,8 @@
       "title": "Architecture Intelligence: flox/flox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-architecture-intelligence-flox-flox-core-invariants.md",
       "repository": "flox/flox",
-      "content_hash": "469e2f70cc06fab2669004efe6a9d3ae8475f514c74b859b8c14bab63797e9dd",
-      "created_at": "2026-12-03T20:25:55.604Z"
+      "content_hash": "6dcec39144aa1ee47aafdfcf22ae985aa77f58120a40e2309f50044e80ac2d72",
+      "created_at": "2026-12-05T04:19:50.576Z"
     },
     "domain_intelligence-architecture-intelligence-flox-flox-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-flox-flox-learnings-core-invariants",
@@ -20654,8 +20654,8 @@
       "title": "Architecture Intelligence: flox-flox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-learnings-architecture-intelligence-flox-flox-learnings-core-invariant.md",
       "repository": "flox-flox-learnings",
-      "content_hash": "56e39044f4845cf337714672b7f66bd6c6d158adb446b2599d8828b9591d1791",
-      "created_at": "2026-12-03T20:26:10.387Z"
+      "content_hash": "3e9c3f175f6f56d33aad22077ed1a32f7e65b4b2ff2ed8f465f26b1af720a266",
+      "created_at": "2026-12-05T04:20:08.390Z"
     },
     "DOM-D-8240E8AC": {
       "record_id": "DOM-D-8240E8AC",
@@ -52328,8 +52328,8 @@
       "title": "Research & Knowledge Intelligence: ibm-granite/granite-docling-v2-2b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ibm-granite-granite-docling-v2-2b-research-knowledge-intelligence-ibm-granite.md",
       "repository": "ibm-granite/granite-docling-v2-2b",
-      "content_hash": "39f92b2d8dfeb1995deb5b5cf7d31040ff6c0b9c5893956b2906924b0e7e9dfa",
-      "created_at": "2026-11-30T23:04:24.103Z"
+      "content_hash": "11ed96690d152ff13fb85a7c4b106e9a907a43a952ea5f6739d5bb215d0d135f",
+      "created_at": "2026-12-05T04:19:47.952Z"
     },
     "DOM-D-E5BDF5B1": {
       "record_id": "DOM-D-E5BDF5B1",
@@ -52379,8 +52379,8 @@
       "title": "Research & Knowledge Intelligence: hf-ibm-granite-granite-docling-v2-2b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ibm-granite-granite-docling-v2-2b-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-ibm-granite-granite-docling-v2-2b-learnings",
-      "content_hash": "2b0642291723d774d0f6c3a478c6ce2b779414bb08a0f558f4350234dc861dee",
-      "created_at": "2026-11-30T23:05:22.419Z"
+      "content_hash": "328ae9bd092005ae89fdcc7f0170a665f68007d28b6a665dfc2d65bf269574f7",
+      "created_at": "2026-12-05T04:20:09.427Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-multimodal-embed-1b-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-multimodal-embed-1b-core-invar",

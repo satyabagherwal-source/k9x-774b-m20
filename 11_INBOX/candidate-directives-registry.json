@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T04:07:41.302Z",
+  "last_updated": "2026-12-05T04:20:10.733Z",
   "directives": [
     {
       "id": "CD-001",
@@ -108043,11 +108043,11 @@
       "domain_letter": "A"
     },
     {
-      "id": "CD-PU0U",
+      "id": "CD-MANA",
       "directive_title": "Stop the metrics exporter on every exit, and require a clean shutdown",
-      "source_repo": "aleo-labs-protocol-snarkos-learnings",
+      "source_repo": "provablehq-snarkos-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-PU0U-stop-the-metrics-exporter-on-every-exit-and-require-a-clean-shutdown.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-MANA-stop-the-metrics-exporter-on-every-exit-and-require-a-clean-shutdown.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-05",
@@ -108462,6 +108462,48 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-A73046-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-LUUJ",
+      "directive_title": "approve owner-endorsed low-risk pull requests",
+      "source_repo": "flox/flox",
+      "source_commit": "b40ee0ec",
+      "staged_file": "11_INBOX/candidate-directives/CD-LUUJ-approve-owner-endorsed-low-risk-pull-requests.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-05",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-M518",
+      "directive_title": "make the A-mode package scan work on real G100 kernels",
+      "source_repo": "t8y2/dbx",
+      "source_commit": "9cd0fa80",
+      "staged_file": "11_INBOX/candidate-directives/CD-M518-make-the-a-mode-package-scan-work-on-real-g100-kernels.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-M8KN",
+      "directive_title": "ci): approve owner-endorsed low-risk pull requests",
+      "source_repo": "flox-flox-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-M8KN-ci-approve-owner-endorsed-low-risk-pull-requests.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-8A63F0",
+      "directive_title": "Stop the metrics exporter on every exit, and require a clean shutdown",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "provablehq-snarkos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8A63F0-stop-the-metrics-exporter-on-every-exit-.md",
       "staged_date": "2026-12-05"
     }
   ]

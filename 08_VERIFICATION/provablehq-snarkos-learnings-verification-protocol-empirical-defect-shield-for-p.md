@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T23:08:20.182Z",
+  "timestamp": "2026-12-05T04:20:10.549Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-provablehq-snarkos-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [provablehq-snarkos-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T23:08:20.182Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T04:20:10.549Z`  
 > **Learning ID**: `LEARN-EVO-provablehq-snarkos-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source**: github ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
-> **Source Version**: `c7d53282`  
+> **Source Version**: `1c437cb9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T23:08:12.043Z  
+> **Timestamp**: 2026-12-05T04:19:59.603Z  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T23:08:12.037Z  
+> **Harvest Timestamp**: 2026-12-05T04:19:59.595Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A Decentralized Operating System for ZK Applications
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4525 stars
+- **Stars / Engagement**: 4524 stars
 
 ---
 
@@ -189,7 +189,12 @@ use crate::{
     helpers::{Pending, Ready, Storage, WorkerReceiver, fmt_id, max_redundant_requests},
     spawn_blocking,
 };
-use snarkos_node_bft_ledger_service::{LedgerService, deserialize_transaction_strict};
+use snarkos_node_bft_ledger_service::{
+    LedgerService,
+    check_deployment_not_frozen,
+    deserialize_transaction_strict,
+    is_deployment,
+};
 use snarkos_utilities::{
     locks::parking_lot::{Mutex, RwLock},
     time::timeout,
@@ -209,6 +214,16 @@ use rand::seq::IteratorRandom;
 
 use std::{future::Future, net::SocketAddr, sync::Arc};
 use tokio::{sync::oneshot, task::JoinHandle};
+
+/// Where a transmission from a peer comes from. It decides which checks `Worker::insert_transmission_from_peer` applies.
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+enum TransmissionSource {
+    /// Fetched in response to a worker ping. The ready-queue capacity limit applies, and deployments
+    /// are turned away while they are frozen.
+    Ping,
+    /// Fetched to materialize a peer's batch proposal before signing it. Every transmission is kept.
+    PeerProposal,
+}
 
 /// A worker's main role is maintaining a queue of verified ("ready") transmissions,
 /// which will eventually be fetched by the primary when the primary generates a new batch.
@@ -407,17 +422,7 @@ impl<N: Network> Worker<N> {
         self.ready.write().insert_front(key, value);
     }
 
-    /// Removes and returns the transmission at the front of the ready queue.
-    pub(crate) fn remove_front(&self) -> Option<(TransmissionID<N>, Transmission<N>)> {
-        self.ready.write().remove_front()
-    }
-
-    /// Reinserts the specified transmission into the ready queue.
-    pub(crate) fn reinsert(&self, transmission_id: TransmissionID<N>, transmission: Transmission<N>) -> bool {
-        // Check if the transmission ID exists.
-        if !self.contains_transmission(transmission_id) {
-            // Insert the transmission into the ready queue.
-            return self.ready.write().insert(
+    /// Removes and returns the transmission at the front of the re
 ```
 
 ### Core Architecture Module: `node/consensus/src/transactions_queue.rs`
@@ -667,11 +672,10 @@ impl<N: Network> TransactionsQueueInner<N> {
     fn pop_transaction(&mut self) -> Option<(N::TransactionID, Transaction<N>)> {
         self.pop().map(|(id, queued)| (id, queued.transaction))
     }
-}
 
-struct PriorityQueue<N: Network> {
-    /// A counter to ensure fifo ordering for transmissions with the same fee.
-    counter:
+    /// Removes every transaction, and returns the IDs of those removed.
+    pub fn clear(&mut self) -> Vec<N::TransactionID> {
+
 ```
 
 ### Core Architecture Module: `node/sync/src/block_sync/sync_state.rs`
@@ -1823,11 +1827,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #4859** (2026-12-05): **Do not lose the first message behind the router handshake**
+  *Symptoms*: ## Motivation  A node can lose the first message that a peer sends after the router handshake. If that message is the first `Ping`, the peer never learns the sender's block locators.  - The router handshake read through a `Framed` over the connection's stream. A `Framed` reads all bytes that the socket holds. - The handshake dropped the `Framed` and its buffer when it returned. The connection's reader then started with an empty buffer. - A dialing node sends its first `Ping` directly after its `ChallengeResponse`. When both arrive in one read, the `Ping` is lost. - `Ping` scheduled a peer again only when a `Pong` arrived. When a `Ping` or a `Pong` was lost, the node never pinged that peer again on that connection.  A client that only one validator dials can then stay at genesis. In Gauntlet devnets with 16 validators, both REST clients stayed at genesis in 5 of 6 stockpile replay runs on one commit. The node logs fit this cause, but no devnet run confirmed it yet.  Commits:  - `Ping a peer again even if it does not Pong`: a peer stays in the schedule until a ping to it fails to send. A new block pings the peers that answered their last ping. `MAX_PING_INTERVAL` after its last ping, a peer is pinged whether or not it answered. - `Read router handshake messages exactly`: the handshake reads the length prefix, checks the body size against the handshake limit, then reads exactly the body of the frame. - `Describe what the Pong handlers do`: the doc comments of the `pong` handlers
+
 - **Issue #4825** (2026-12-02): **Tear down a banned peer when its connection closes**
   *Symptoms*: ## Motivation  Part of #4818.  [`ip_ban_peer`](https://github.com/aleo-labs-protocol/snarkOS/blob/d44d0f6c0e3242025728b547cc76e20011f7a673/node/network/src/peering.rs#L593-L609) removed the peer pool entry before the connection closed. The disconnect callback then got `false` from `downgrade_peer_to_candidate`. As a result, the resolver kept the peer's entries, and each node skipped its own cleanup. Nothing removed this state later.  The effects:  - Client: block sync kept the locators of the banned peer and could keep selecting it. - Validator: the gateway kept the banned validator's Aleo address in the resolver. The [handshake](https://github.com/aleo-labs-protocol/snarkOS/blob/d44d0f6c0e3242025728b547cc76e20011f7a673/node/bft/src/gateway.rs#L2162) then rejected that validator with `AlreadyConnectedToAleoAddress` after the ban expired. The gateway also skipped the block sync removal.  ### Design  - [`ip_ban_peer`](https://github.com/aleo-labs-protocol/snarkOS/blob/4a0eb075a/node/network/src/peering.rs#L599-L622) bans the IP and disconnects the peer. It leaves the pool entry of a peer with an open connection in place. The disconnect callback resolves the peer through that entry. - [`downgrade_peer_to_candidate`](https://github.com/aleo-labs-protocol/snarkOS/blob/00d0e79cc/node/network/src/peering.rs#L197-L232) takes its normal branch in the callback. It removes the resolver entries, including the BootstrapClient exception, and returns `true`. Each node then runs its own clea
-
-- **Issue #4802** (2026-12-02): **Do not store a certificate after garbage collection took its transmission**
-  *Symptoms*: ## Motivation  A caller of `Storage::insert_certificate` leaves out a transmission that storage has. Two certificates can have the same transmission, and storage keeps it as long as one of them is stored.  The check of a certificate and its insertion are two steps. Garbage collection can run between them. If it removes the last certificate with a transmission, the transmission is gone. The new certificate is then stored without it: `insert_transmissions` logs `Failed to provide a missing transmission` and goes on. Storage then has a certificate with a transmission that it cannot return.  The code reviews of #4790 and #4794 both found this. It is the last open item in the description of #4790.  This PR is stacked on #4794.  **The fix**  - `insert_certificate_atomic` checks, under `certificate_updates`, that each transmission of the certificate is in storage, provided, or aborted. If one is not, it returns the new `CheckCertificateError::MissingTransmission` and stores nothing. Garbage collection sweeps under the same lock, so the check holds until the insertion is done. - `insert_certificate` hands every transmission of its caller to that step. Before, it kept only the ones that storage lacked at the time of the check. The primary provides all transmissions of its own batch, so its own certificate cannot fail this check. - The check of the certificate before the lock no longer looks at the transmissions. `check_certificate` and `check_batch_header` do not change for their othe
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1844,318 +1848,364 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d3fc7b09` (2026-12-03)
-**Commit Message**: consensus: drain the memory pool only after a transaction enters it, and count pool-full drops
+### Incident Patch 1: `187aaad3` (2026-12-04)
+**Commit Message**: Stop the metrics exporter on every exit, and require a clean shutdown
 
-`add_unconfirmed_transaction` drained the memory pool after every
-admission, including a transaction seen recently or held back. A
-validator gets one copy of a transaction per relaying peer, and each
-copy took the queue lock and waited on the drain. The drain now runs
-only when the transaction entered the queue.
+The exporter's thread outlives the runtime that `Start::parse` builds,
+so a startup that failed after metrics started left the exporter
+listening in a process that embeds the CLI. `parse` now holds a guard
+that stops it however startup or the node ends, and
+`shut_down_metrics` only acts on its first call. If the recorder can't
+be installed, `initialize_metrics` stops the exporter it started before
+it panics.
 
-A transaction rejected because the pool is full is rejected before the
-queue's insert, which counts the drop, so it was missing from
-`snarkos_consensus_dropped_transactions`. The early return counts it.
+`stop_node` falls back to SIGKILL, after which validator 0's log shows
+no shutdown, so the full upgrade test could pass without one. It now
+fails unless validator 0 exits cleanly.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01UYfmmLVta1KocZKA6y6pSR
+Claude-Session: https://claude.ai/code/session_01UYfmmNiFXgL3xQEDqFA8LB
 
-**File**: `node/consensus/src/lib.rs` (modified, +40/-12)
+**File**: `.ci/test_full_upgrade.sh` (modified, +7/-0)
 ```diff
-@@ -473,20 +473,27 @@ impl<N: Network> Consensus<N> {
-         transaction: Transaction<N>,
-         on_verified: impl FnOnce() + Send + Sync + 'static,
-     ) -> Result<()> {
--        // Admit the transaction, then try to process the unconfirmed transactions in the memory pool. A task of its
--        // own does this, so that a caller that is cancelled cannot leave the transaction seen but not queued, or drop
--        // the transactions taken from the queue, or their callbacks.
-+        // Admit the transaction and, if it entered the queue, try to process the unconfirmed transactions in the
-+        // memory pool. A task of its own does this, so that a caller that is cancelled cannot leave the transaction
-+        // seen but not queued, or drop the transactions taken from the queue, or their callbacks.
-         let consensus = self.clone();
-         tokio::spawn(async move {
--            consensus.admit_unconfirmed_transaction(transaction, Box::new(on_verified)).await?;
--            consensus.process_unconfirmed_transactions().await
-+            match consensus.admit_unconfirmed_transaction(transaction, Box::new(on_verified)).await? {
-+                true => consensus.process_unconfirmed_transactions().await,
-+                false => Ok(()),
-+            }
-         })
-         .await?
-     }
+@@ -643,7 +643,14 @@ log "Upgrade test passed: all nodes upgraded to PR snarkos, the network kept adv
+ surplus_tasks="There are [0-9]+ surplus live tasks"
  
-     /// Adds the given unconfirmed transaction to the memory pool, or holds it back until this node knows
--    /// its global state root (see [`Self::add_unconfirmed_transaction`]).
--    async fn admit_unconfirmed_transaction(&self, transaction: Transaction<N>, on_verified: OnVerified) -> Result<()> {
-+    /// its global state root (see [`Self::add_unconfirmed_transaction`]). Returns `true` if the transaction
-+    /// entered the queue, and `false` if it was seen recently, was already queued, or is held back.
-+    async fn admit_unconfirmed_transaction(
-+        &self,
-+        transaction: Transaction<N>,
-+        on_verified: OnVerified,
-+    ) -> Result<bool> {
-         // Calculate the transmission checksum.
-         let bytes = transaction.to_bytes_le()?;
-         let size = bytes.len();
-@@ -508,7 +515,7 @@ impl<N: Network> Consensus<N> {
-                 #[cfg(feature = "metrics")]
-                 metrics::record_mempool_transaction(kind, "recently_seen");
-                 // If the transaction was recently seen, return early.
--                return Ok(());
-+                return Ok(false);
-             }
-             // Check if the transaction already exists in the ledger.
-             if self.ledger.contains_transmission(&TransmissionID::Transaction(transaction_id, checksum))? {
-@@ -528,7 +535,10 @@ impl<N: Network> Consensus<N> {
-             if !self.transactions_queue.read().would_admit(transaction.is_execute(), priority_fee) {
-                 self.seen_transactions.lock().pop(&transaction_id);
-                 #[cfg(feature = "metrics")]
--                metrics::record_mempool_transaction(kind, "rejected_pool_full");
-+                {
-+                    metrics::record_mempool_transaction(kind, "rejected_pool_full");
-+                    metrics::increment_counter(metrics::consensus::DROPPED_TRANSACTIONS);
-+                }
-                 bail!("The memory pool is full");
-             }
-             // Hold back a transaction whose global state root this node does not know yet: its fee check
-@@ -537,7 +547,7 @@ impl<N: Network> Consensus<N> {
-                 #[cfg(feature = "metrics")]
-                 metrics::record_mempool_transaction(kind, "awaiting_state_root");
-                 self.await_state_root(Queued { transaction, on_verified }, size);
--                return Ok(());
-+                return Ok(false);
-             }
-             // Reject the transaction if too many wait for a fee check. It is forgotten by the seen cache, so it can
-             // be resubmitted.
-@@ -592,10 +602,10 @@ impl<N: Network> Consensus<N> {
-                     metrics::TrackedId::Transaction(transaction_id),
+ # Stop upgraded validator 0, so that the checks below cover how this build shuts down with metrics.
++# `stop_node` falls back to SIGKILL, after which the log shows no shutdown at all, so require the
++# node to exit cleanly.
++validator_0_pid=${PIDS[0]}
+ stop_node 0
++if ! wait "$validator_0_pid"; then
++  log "❌ Test failed! Upgraded validator 0 did not shut down cleanly."
++  exit 1
++fi
+ 
+ # Only the release binary may log the certificate sync race error or the surplus task error. Clients
+ # do not sync certificates.
+```
+
+**File**: `cli/src/commands/start.rs` (modified, +5/-0)
+```diff
+@@ -488,6 +488,11 @@ impl Start {
+         #[cfg(all(feature = "cuda", target_arch = "x86_64"))]
+         log_msm_cutoff("CUDA", snarkvm::algorithms::msm::CUDA_MIN_BASES_VAR, VariableBase::cuda_min_bases())?;
+ 
++        // The metrics exporter runs on a thread of its own, which outlives this runtime, so stop it
++        // however startup or the node ends.
++        #[cfg(feature = "metrics")]
++        let _metrics_shutdown = metrics::MetricsShutdownGuard;
++
+         // Initialize the runtime.
+         let runtime = Self::runtime();
+         let handle = runtime.handle().clone();
+```
+
+**File**: `node/metrics/src/lib.rs` (modified, +24/-4)
+```diff
+@@ -35,7 +35,7 @@ use std::{
+     sync::{
+         Arc,
+         OnceLock,
+-        atomic::{AtomicUsize, Ordering},
++        atomic::{AtomicBool, AtomicUsize, Ordering},
+         mpsc,
+     },
+     thread,
+@@ -45,6 +45,8 @@ use tokio::sync::Notify;
+ 
+ /// Stops the metrics exporter; see [`shut_down_metrics`].
+ static EXPORTER_STOP: OnceLock<Arc<Notify>> = OnceLock::new();
++/// Whether [`shut_down_metrics`] has stopped the metrics exporter.
++static EXPORTER_STOPPED: AtomicBool = AtomicBool::new(false);
+ 
+ /// Initializes the metrics and starts the metrics exporter.
+ ///
+@@ -124,7 +126,11 @@ pub fn initialize_metrics(ip: Option<SocketAddr>) {
+         .recv()
+         .expect("the metrics exporter's thread stopped")
+         .expect("can't build the prometheus exporter");
+-    metrics::set_global_recorder(recorder).expect("can't install the prometheus recorder");
++    if let Err(error) = metrics::set_global_recorder(recorder) {
++        // Nothing else holds this exporter's stop handle, so stop it here.
++        stop.notify_one();
++        panic!("can't install the prometheus recorder: {error:?}");
++    }
+     if EXPORTER_STOP.set(stop).is_err() {
+         // Note: unreachable in practice, as installing the recorder twice fails above.
+         tracing::warn!("The metrics exporter was already initialized");
+@@ -148,15 +154,29 @@ pub fn initialize_metrics(ip: Option<SocketAddr>) {
+     set_build_info();
+ }
+ 
+-/// Stops the metrics exporter, if one was started.
++/// Stops the metrics exporter, if one was started. Calls after the first do nothing.
+ pub fn shut_down_metrics() {
+-    if let Some(stop) = EXPORTER_STOP.get() {
++    if let Some(stop) = EXPORTER_STOP.get()
++        && !EXPORTER_STOPPED.swap(true, Ordering::Relaxed)
++    {
+         tracing::info!("Shutting down the metrics exporter...");
+         // Note: `notify_one` stores a permit, so the exporter stops even if it is not waiting yet.
+         stop.notify_one();
+     }
+ }
+ 
++/// Stops the metrics exporter when dropped; see [`shut_down_metrics`].
++///
++/// The exporter runs on a thread of its own, which outlives the runtime that started the node. A caller
++/// holds this guard so that the exporter stops however the node's startup or run ends.
++pub struct MetricsShutdownGuard;
++
++impl Drop for MetricsShutdownGuard {
++    fn drop(&mut self) {
++        shut_down_metrics();
++    }
++}
++
+ pub fn update_block_metrics<N: Network>(block: &Block<N>) {
+     use snarkvm::ledger::ConfirmedTransaction;
+ 
+```
+
+---
+
+### Incident Patch 2: `5378434c` (2026-12-04)
+**Commit Message**: Revert "Accept the refused activation block in the partial upgrade test"
+
+The partial upgrade test is restructured instead, so that no node
+forks or needs its ledger reset.
+
+Co-Authored-By: Claude Fable 5.1 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01UYfmmNiFXgL3xQEDqFA8LB
+
+**File**: `.ci/test_partial_upgrade.sh` (modified, +1/-14)
+```diff
+@@ -301,20 +301,7 @@ upgrade_stop="Validators holding at least a third of the stake run ConsensusVers
+ outdated_peer="The peer's consensus version for height [0-9]+ is behind ours"
+ # The release binary leaves a task running when it shuts down this way.
+ surplus_tasks="There are [0-9]+ surplus live tasks"
+-# The penultimate node keeps the ledger that the release binary extended past the activation
+-# height. If the new version changes the finalize root at activation, as V24 does, the new version
+-# derives a different block at that height from the same certificates, so the last node refuses
+-# the penultimate node's block there and derives its own.
+-stale_activation_block="Finalize root is incorrect in block ${new_consensus_height} \\("
+-expected_errors="$upgrade_stop|$outdated_peer|$surplus_tasks|$stale_activation_block|$RELEASE_CERTIFICATE_SYNC_RACE_ERROR"
+-
+-# Only the last node syncs from the penultimate node's stale ledger.
+-for ((node_index = 0; node_index < last_node; node_index++)); do
+-  if grep -E "ERROR.*$stale_activation_block" "$log_dir/validator-$node_index.log"; then
+-    log "❌ Test failed! Validator #${node_index} refused a block for its finalize root."
+-    exit 1
+-  fi
+-done
++expected_errors="$upgrade_stop|$outdated_peer|$surplus_tasks|$RELEASE_CERTIFICATE_SYNC_RACE_ERROR"
+ 
+ # Only the release validators may log the surplus task error, and only the release binary may log
+ # the certificate sync race error.
+```
+
+---
+
+### Incident Patch 3: `5c16fb11` (2026-12-04)
+**Commit Message**: Merge pull request #4854 from aleo-labs-protocol/fix/wait-rejected-transaction
+
+Fail `--wait` when the transaction is rejected
+
+**File**: `.ci/test_devnet.sh` (modified, +10/-3)
+```diff
+@@ -334,10 +334,17 @@ if [ -z "$recipient" ] || [ "$recipient" = "null" ]; then
+   exit 1
+ fi
+ 
+-rejected_execute_result=$(snarkos developer execute --dev-key 0 --network "$network_id" \
++# With `--wait`, the CLI fails on a rejected transaction, and its error names the transaction.
++if rejected_execute_result=$(snarkos developer execute --dev-key 0 --network "$network_id" \
+   --broadcast --endpoint="http://$localhost:3030" --wait --timeout 60 \
+-  credits.aleo transfer_public "$recipient" 18446744073709551615u64)
+-rejected_tx=$(echo "$rejected_execute_result" | tail -n 1)
++  credits.aleo transfer_public "$recipient" 18446744073709551615u64 2>&1); then
++  log "❌ Test failed! Expected --wait to fail on a rejected transaction, but it succeeded: $rejected_execute_result"
++  exit 1
++fi
++if ! rejected_tx=$(grep -oE 'Execution at1[0-9a-z]+ was rejected' <<< "$rejected_execute_result" | awk '{print $2}'); then
++  log "❌ Test failed! Expected --wait to report the rejected transaction, but it printed: $rejected_execute_result"
++  exit 1
++fi
+ 
+ rest_rejected=$(curl -s "http://$localhost:3030/v2/$network_name/transaction/confirmed/$rejected_tx")
+ rest_status=$(jq --raw-output '.status' <<< "$rest_rejected")
+```
+
+**File**: `cli/src/commands/developer/deployment_freeze.rs` (modified, +3/-23)
+```diff
+@@ -17,7 +17,7 @@ use super::{DEFAULT_ENDPOINT, Developer, Execute, ExecuteOptions};
+ use crate::commands::aleo_literal_to_fields;
+ 
+ use snarkvm::{
+-    ledger::{block::ConfirmedTransaction, committee::Committee},
++    ledger::committee::Committee,
+     prelude::{Address, Literal, Network, Plaintext, Signature, Value},
+     synthesizer::process::aleo_protocol_controls::{
+         ACTION_FREEZE,
+@@ -150,20 +150,15 @@ impl DeploymentFreeze {
+                     "{report}\nThe signatures do not reach the quorum threshold; nothing was submitted"
                  );
+                 let inputs = submission_inputs(&tally)?;
+-                let (wait, endpoint) = (options.wait, options.endpoint.clone());
++                // With `--wait`, this fails if the vote was rejected and only its fee was paid (for
++                // example, when another vote changed the nonce first).
+                 let execution = Execute::new(
+                     PROTOCOL_CONTROLS_PROGRAM_ID.to_string(),
+                     SUBMIT_VOTES_FUNCTION.to_string(),
+                     inputs,
+                     *options,
+                 )
+                 .parse::<N>()?;
+-                // `--wait` returns once the transaction is in a block, which is also the case when the
+-                // execution was rejected and only its fee was paid (for example, when another vote
+-                // changed the nonce first). Fail unless the vote was accepted.
+-                if wait {
+-                    ensure_accepted::<N>(&endpoint, &execution)?;
+-                }
+                 Ok(format!("{report}\n{execution}"))
              }
--            insertion?;
-+            let inserted = matches!(insertion?, QueueInsertion::Inserted | QueueInsertion::InsertedWithEviction(_));
-             trace!("Received unconfirmed transaction '{}' in the queue", fmt_id(transaction_id));
-+            Ok(inserted)
          }
--        Ok(())
-     }
+@@ -396,21 +391,6 @@ fn ensure_submissions_accepted<N: Network>(endpoint: &str) -> Result<()> {
+     Ok(())
+ }
  
-     /// Processes unconfirmed transactions in the mempool, and passes them to the BFT layer
-@@ -1556,6 +1566,24 @@ mod tests {
-         assert_eq!(ready[0].transaction.id(), waiting.id());
-     }
- 
-+    #[tokio::test]
-+    async fn a_transaction_that_does_not_enter_the_queue_does_not_drain_it() {
-+        let mut rng = TestRng::default();
-+        let held_back = sample_execution_transaction(&mut rng);
-+        let state_root = held_back.fee_transition().unwrap().global_state_root();
-+        let ledger =
-+            Arc::new(MockLedgerService::new(sample_committee(&mut rng)).with_unknown_state_roots([state_root]));
-+        let consensus = sample_consensus(l
+-/// Fails unless the confirmed transaction `transaction_id` was accepted.
+-fn ensure_accepted<N: Network>(endpoint: &str, transaction_id: &str) -> Result<()> {
+-    let endpoint = endpoint_uri::<N>(endpoint)?;
+-    let confirmed = Developer::http_get_json::<N, ConfirmedTransaction<N>>(
+-        &endpoint,
+-        &format!("transaction/confirmed/{transaction_id}"),
+-    )?
+-    .ok_or_else(|| anyhow!("The node returned 404 for the confirmed transaction {transaction_id}"))?;
+-    ensure!(
+-        confirmed.is_accepted(),
+-        "The vote in transaction {transaction_id} was rejected, and only its fee was paid. Check the nonce with `status`; if a vote changed it, collect signatures on a new payload"
+-    );
+-    Ok(())
+-}
+-
+ /// Prints the freeze, the nonce, and the committee's quorum threshold.
+ fn status<N: Network>(endpoint: &str) -> Result<String> {
+     let endpoint = endpoint_uri::<N>(endpoint)?;
 ```
 
----
-
-### Incident Patch 2: `072265b5` (2026-12-02)
-**Commit Message**: consensus: admit a transaction in its own task, and test the review fixes
-
-- add_unconfirmed_transaction runs the admission and the drain in a task of its own. The fee check waits after
-  the seen cache records the transaction, so a cancelled caller could otherwise leave it seen but not queued.
-- Tests: a caller cancelled during the fee check does not lose the transaction; a held-back transaction whose
-  root is known is taken without waiting for a block; held-back deployments drain one per pass.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01UYfmmLVta1KocZKA6y6pSR
-
-**File**: `node/consensus/src/lib.rs` (modified, +68/-5)
+**File**: `cli/src/commands/developer/mod.rs` (modified, +86/-18)
 ```diff
-@@ -468,11 +468,15 @@ impl<N: Network> Consensus<N> {
-         transaction: Transaction<N>,
-         on_verified: impl FnOnce() + Send + Sync + 'static,
-     ) -> Result<()> {
--        self.admit_unconfirmed_transaction(transaction, Box::new(on_verified)).await?;
--        // Try to process the unconfirmed transactions in the memory pool. A task of its own does this, so that a
--        // caller that is cancelled cannot drop the transactions taken from the queue, or their callbacks.
-+        // Admit the transaction, then try to process the unconfirmed transactions in the memory pool. A task of its
-+        // own does this, so that a caller that is cancelled cannot leave the transaction seen but not queued, or drop
-+        // the transactions taken from the queue, or their callbacks.
-         let consensus = self.clone();
--        tokio::spawn(async move { consensus.process_unconfirmed_transactions().await }).await?
-+        tokio::spawn(async move {
-+            consensus.admit_unconfirmed_transaction(transaction, Box::new(on_verified)).await?;
-+            consensus.process_unconfirmed_transactions().await
-+        })
-+        .await?
+@@ -37,7 +37,7 @@ use crate::helpers::{
+ };
+ 
+ use snarkvm::{
+-    ledger::store::helpers::memory::BlockMemory,
++    ledger::{block::ConfirmedTransaction, store::helpers::memory::BlockMemory},
+     package::Package,
+     prelude::{query::Query, *},
+     utilities::{VmHalt, try_vm_runtime},
+@@ -422,22 +422,15 @@ impl Developer {
+         }
      }
  
-     /// Adds the given unconfirmed transaction to the memory pool, or holds it back until this node knows
-@@ -1182,6 +1186,7 @@ mod tests {
-         ledger::{committee::test_helpers::sample_committee, test_helpers::sample_execution_transaction_with_fee},
-         prelude::{MainnetV0, TestRng},
-     };
-+    use std::time::Duration;
+-    /// Helper function to send a GET request to an endpoint and await the response.
+-    fn http_get<N: Network>(base_url: &http::Uri, route: &str) -> Result<Option<ureq::Body>> {
+-        let (endpoint, _api_version) = Self::build_endpoint::<N>(base_url, route)?;
+-        debug!("Issuing GET request to \"{endpoint}\"");
+-
+-        let result = ureq::get(&endpoint).config().http_status_as_error(false).build().call().map_err(|err| err.into());
+-
+-        Self::handle_ureq_result(result).with_context(|| format!("HTTP GET request to {endpoint} failed"))
+-    }
+-
+-    /// Wait for a transaction to be confirmed by the network.
++    /// Waits for a transaction to be confirmed in a block, and returns the confirmed transaction.
++    ///
++    /// For a rejected transaction, `transaction/confirmed/{id}` with the original ID returns the
++    /// confirmed transaction with a rejected type.
+     fn wait_for_transaction_confirmation<N: Network>(
+         endpoint: &Uri,
+         transaction_id: &N::TransactionID,
+         timeout_seconds: u64,
+-    ) -> Result<()> {
++    ) -> Result<ConfirmedTransaction<N>> {
+         // The polled URL, not the broadcast URL, decides how a response is read.
+         let api_version = api_version_of(endpoint.path()).context("The endpoint URL must end in an API version")?;
+         let start_time = Instant::now();
+@@ -446,11 +439,14 @@ impl Developer {
  
-     type CurrentNetwork = MainnetV0;
+         while start_time.elapsed() < timeout_duration {
+             // Check if transaction exists in a confirmed block
+-            let result = Self::http_get::<N>(endpoint, &format!("transaction/{transaction_id}"));
++            let result = Self::http_get_json::<N, ConfirmedTransaction<N>>(
++                endpoint,
++                &format!("transaction/confirmed/{transaction_id}"),
++            );
  
-@@ -1427,7 +1432,65 @@ mod tests {
-         }
-         ledger.advance_height();
-         assert_eq!(consensus.take_awaited_transactions(10).len(), MAX_DEPLOYMENTS_PER_INTERVAL);
-+        {
-+            let awaiting = consensus.awaiting_state_root.lock();
-+            assert_eq!((awaiting.entries.len(), awaiting.resolved.len(), awaiting.num_entries), (0, 1, 1));
-+        }
-+        // The next pass takes the remaining deployment without waiting for another block.
-+        assert_eq!(consensus.take_awaited_transactions(10).len(), 1);
-         let awaiting = consensus.awaiting_state_root.lock();
--        assert_eq!((awaiting.entries.len(), awaiting.resolved.len(), awaiting.num_entries), (0, 1, 1));
-+        assert_eq!((awaiting.resolved.len(), awaiting.num_entries, awaiting.num_bytes), (0, 0, 0));
-+    }
-+
-+    #[tokio::test]
-+    async fn a_held_back_transaction_whose_root_is_known_is_taken_without_waiting_for_a_block() {
-+        let mut rng = TestRng::default();
-+        let waiting = sample_execution_transaction(&mut rng);
-+        let state_root = waiting.fee_transition().unwrap().global_state_root();
-+        let ledger =
-+            Arc::new(MockLedgerService::new(sample_committee(&mut rng)).with_unknown_state_roots([state_root]));
-+        let consensus = sample_consensus(ledger.clone(), &mut rng).await;
-+
-+        consensus.admit_unconfirmed_transaction(waiting.clone(), noop()).await.unwrap();
-+        ledger.learn_state_root(&state_root);
-+        ledger.advance_height();
-+        // This pass finds the root, but there is no room.
-+        assert!(consensus.take_awaited_transactions(0).is_empty());
-+        // A later pass at the same height takes the transaction.
-+        let ready = consensus.take_awaited_transactions(10);
-+        assert_eq!(ready.len(), 1);
-+        assert_eq!(ready[0].transaction.id(), waiting.id());
-+    }
-+
-+    #[tokio::test]
-+    async fn a_caller_cancelled_during_the_fee_check_does_not_lose_the_transaction() {
-+        let mut rng = TestRng::default();
-+        let transaction = sample_execution_transaction(&mut rng);
-+        let consensus = sample_consensus(Arc::new(MockLedgerService::new(sample_committee(&mut rng))), &mut rng).await;
-+
-+        // Hold every fee check slot, so that the admission waits in the fee check.
-+        let slots = consensus.fee_check_slots.acquire_many(MAX_PARALLEL_FEE_CHECKS as u32).await.unwrap();
-+        let caller = {
-+            let (consensus, transaction) = (consensus.clone(), transaction.clone());
-+            tokio::spawn(async move { consensus.add_unconfirmed_transaction(transaction, || {}).await })
-+        };
-+        wait_until(|| is_seen(&consensus, &transaction.id())).await;
-+        caller.abort();
-+        assert!(caller.await.unwrap_err().is_cancelled());
-+        drop(slots);
-+        // The admission finishes, and the transaction reaches the memory pool. The drain that follows panics,
-+        // because the primary does not run in this test.
-+        wait_until(|| consensus.contains_transaction(&transaction.id())).await;
-+    }
-+
-+    /// Waits up to 10 s for the condition to hold.
-+    async fn wait_until(condition: impl Fn() -> bool) {
-+        tokio::time::timeout(Duration::from_secs(10), async {
-+            while !condition() {
-+                tokio::time::sleep(Duration::from_millis(10)).await;
+             match api_version {
+                 ApiVersion::V1 => match result {
+-                    Ok(Some(_)) => return Ok(()),
++                    Ok(Some(confirmed)) => return Ok(confirmed),
+                     Ok(None) => {
+                         // Transaction not found yet, continue polling.
+                     }
+@@ -462,7 +458,7 @@ impl Developer {
+                 ApiVersion::V2 => {
+                     // With the V2 API, we can differentiate between benign errors and fatal errors.
+                     match result.with_context(|| "Failed to check transaction status")? {
+-                        Some(_) => return Ok(()),
++                        Some(confirmed) => return Ok(confirmed),
+                         None => {
+                             // Transaction not found yet, continue polling.
+                         }
+@@ -477,6 +473,24 @@ impl Developer {
+         bail!("❌ Transaction {transaction_id} was not confirmed within {timeout_seconds} seconds");
+     }
+ 
++    /// Fails if the confirmed transaction was rejected.
++    ///
++    /// A rejected deployment or execution is still included in a block, but only its fee is applied.
++    fn ensure_accepted<N: Network>(
++        confirmed: &ConfirmedTransaction<N>,
++        transaction_id: &N::TransactionID,
++    ) -> Result<()> {
++        match confirmed {
++            ConfirmedTransaction::AcceptedDeploy(..) | ConfirmedTransaction::AcceptedExecute(..) => Ok(()),
++            ConfirmedTransaction::RejectedDeploy(..) => {
++                bail!("❌ Deployment {transaction_id} was rejected, and only its fee was paid")
 +            }
-+        })
-+        .await
-+        .unwrap();
-     }
- }
-```
-
----
-
-### Incident Patch 3: `423a1167` (2026-12-03)
-**Commit Message**: fix(node): address checkpoint review feedback
-
-**File**: `node/src/checkpoints.rs` (modified, +29/-6)
-```diff
-@@ -62,8 +62,7 @@ pub(crate) fn spawn_auto_checkpoints<N: Network>(
-         loop {
-             tokio::time::sleep(Duration::from_millis(500)).await;
- 
--            // Skip if we've already created a checkpoint during this run, and the
--            // number of blocks baked since then is lower than the configured threshold.
-+            // Skip while fewer than CHECKPOINT_BLOCK_FREQUENCY blocks have passed since the last known checkpoint.
-             let current_height = ledger.vm().block_store().current_block_height();
-             if last_checkpoint_height.is_some_and(|checkpoint_height| {
-                 current_height.saturating_sub(checkpoint_height) < CHECKPOINT_BLOCK_FREQUENCY
-@@ -95,7 +94,7 @@ pub(crate) fn spawn_auto_checkpoints<N: Network>(
-                 Ok(true) => last_checkpoint_height = Some(current_height),
-                 Ok(false) => (),
-                 Err(error) => {
--                    warn!("The automatic ledger checkpoint task failed: {error}");
-+                    error!("Automatic ledger checkpoints stopped: {error}. No further checkpoints will be taken");
-                     return;
-                 }
-             }
-@@ -116,7 +115,6 @@ fn prune_auto_checkpoints(auto_checkpoint_path: &Path) {
-         }
-     };
-     for entry in checkpoint_dir {
--        // Handle possible IO errors.
-         let entry = match entry {
-             Ok(entry) => entry,
-             Err(e) => {
-@@ -125,14 +123,15 @@ fn prune_auto_checkpoints(auto_checkpoint_path: &Path) {
-             }
-         };
- 
--        // Skip non-directories.
-         let path = entry.path();
-         if !path.is_dir() {
-             continue;
-         }
- 
-         // Recognize checkpoints by the "checkpoint_height" name.
--        let file_name = entry.file_name().into_string().unwrap(); // can't fail - we create Unicode filenames
-+        let Ok(file_name) = entry.file_name().into_string() else {
-+            continue;
-+        };
-         let mut name_iter = file_name.split("_");
-         if name_iter.next() != Some("checkpoint") {
-             continue;
-@@ -181,4 +180,28 @@ mod tests {
-         let seeded_height = existing_startup_checkpoint_height(base_dir.path(), startup_height);
-         assert_eq!(seeded_height, None);
-     }
-+
-+    #[test]
-+    fn pruning_skips_unrelated_directories_and_keeps_newest_checkpoints() {
-+        #[cfg(target_os = "linux")]
-+        use std::{ffi::OsString, os::unix::ffi::OsStringExt};
-+
-+        let base_dir = tempfile::tempdir().unwrap();
-+        #[cfg(target_os = "linux")]
-+        let unrelated_dir = base_dir.path().join(OsString::from_vec(vec![0xff]));
-+        #[cfg(not(target_os = "linux"))]
-+        let unrelated_dir = base_dir.path().join("unrelated");
-+        fs::create_dir(&unrelated_dir).unwrap();
-+        for height in 0..=super::MAX_AUTO_CHECKPOINTS {
-+            fs::create_dir(base_dir.path().join(format!("checkpoint_{height}"))).unwrap();
-+        }
-+
-+        super::prune_auto_checkpoints(base_dir.path());
-+
-+        assert!(unrelated_dir.is_dir());
-+        assert!(!base_dir.path().join("checkpoint_0").exists());
-+        for height in 1..=super::MAX_AUTO_CHECKPOINTS {
-+            assert!(base_dir.path().join(format!("checkpoint_{height}")).is_dir());
++            ConfirmedTransaction::RejectedExecute(..) => {
++                bail!("❌ Execution {transaction_id} was rejected, and only its fee was paid")
++            }
 +        }
 +    }
- }
++
+     /// Gets the latest eidtion of an Aleo program.
+     fn get_latest_edition<N: Network>(endpoint: &Uri, program_id: &ProgramID<N>) -> Result<u16> {
+         match Self::http_get_json::<N, _>(endpoint, &format!("program/{program_id}/latest_edition"))? {
+@@ -610,7 +624,9 @@ impl Developer {
+                         let endpoint = endpoint
+                             .context("Cannot wait for confirmation of a transaction built from a static query")?;
+                         println!("⏳ Waiting for transaction confirmation (timeout: {timeout}s)...");
+-                        Self::wait_for_transaction_confirmation::<N>(endpoint, &transaction_id, timeout)?;
++                        let confirmed =
++                            Self::wait_for_transaction_confirmation::<N>(endpoint, &transaction_id, timeout)?;
++                        Self::ensure_accepted(&confirmed, &transaction_id)?;
+ 
+                         match transaction {
+                             Transaction::Deploy(..) => {
+@@ -655,7 +671,17 @
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4848** (2026-12-03): Bump snarkVM to aleo-labs-protocol/snarkVM@6a3bd2cac (@aleo-labs-merge-bot[bot])
-- **PR #4847** (2026-12-03): Bump snarkVM to aleo-labs-protocol/snarkVM@b1d6c7433 (@aleo-labs-merge-bot[bot])
-- **PR #4844** (2026-12-03): Bump crates with security advisories (@aleo-labs-merge-bot[bot])
-- **PR #4842** (2026-12-03): Bump snarkVM to aleo-labs-protocol/snarkVM@ef177a792 (@aleo-labs-merge-bot[bot])
-- **PR #4841** (2026-12-03): Bump snarkVM to aleo-labs-protocol/snarkVM@b87b4cc86 (@aleo-labs-merge-bot[bot])
-- **PR #4840** (2026-12-02): Log the CUDA MSM cutoff at startup and reject an invalid value (@cbeck88)
+- **PR #4863** (2026-12-05): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
+- **PR #4862** (2026-12-04): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
+- **PR #4861** (2026-12-04): Bump snarkVM to aleo-labs-protocol/snarkVM@69cdbe12c (@aleo-labs-merge-bot[bot])
+- **PR #4859** (2026-12-05): Do not lose the first message behind the router handshake (@cbeck88)
+- **PR #4857** (2026-12-04): Stop the metrics exporter's tasks on shutdown, and fix the upgrade test against v5.0.0 (@cbeck88)
+- **PR #4855** (2026-12-04): Use one check for a serialized deployment (@cbeck88)
 
 ---
 
@@ -2175,62 +2225,37 @@ Claude-Session: https://claude.ai/code/session_01UYfmmLVta1KocZKA6y6pSR
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. consensus: drain the memory pool only after a transaction enters it, and count p
+## X. Stop the metrics exporter on every exit, and require a clean shutdown
 
 **RULE**:
-When implementing operations in `node/consensus/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.ci/test_full_upgrade.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d3fc7b09`: consensus: drain the memory pool only after a transaction enters it, and count pool-full drops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `187aaad3`: Stop the metrics exporter on every exit, and require a clean shutdown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `node/consensus/src/lib.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.ci/test_full_upgrade.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        // Admit the transaction and, if it entered the queue, try to process the unconfirmed transactions in the
-        // memory pool. A task of its own does this, so that a caller that is cancelled cannot leave the transaction
-        // seen but not queued, or drop the transactions taken from the queue, or their callbacks.
-            match consensus.admit_unconfirmed_transaction(transaction, Box::new(on_verified)).await? {
-                true => consensus.process_unconfirmed_transactions().await,
-                false => Ok(()),
-            }
-    /// its global state root (see [`Self::add_unconfirmed_transaction`]). Returns `true` if the transaction
-    /// entered the queue, and `false` if it was seen recently, was already queued, or is held back.
-    async fn admit_unconfirmed_transaction(
-        &self,
-        transaction: Transaction<N>,
-        on_verified: OnVerified,
-    ) -> Result<bool> {
-                return Ok(false);
-                {
-                    metrics::record_mempool_transaction(kind, "rejected_pool_full");
-                    metrics::increment_counter(metrics::consensus::DROPPED_TRANSACTIONS);
-                }
-                return Ok(false);
-  
+# `stop_node` falls back to SIGKILL, after which the log shows no shutdown at all, so require the
+# node to exit cleanly.
+validator_0_pid=${PIDS[0]}
+if ! wait "$validator_0_pid"; then
+  log "❌ Test failed! Upgraded validator 0 did not shut down cleanly."
+  exit 1
+fi
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        // Admit the transaction, then try to process the unconfirmed transactions in the memory pool. A task of its
-        // own does this, so that a caller that is cancelled cannot leave the transaction seen but not queued, or drop
-        // the transactions taken from the queue, or their callbacks.
-            consensus.admit_unconfirmed_transaction(transaction, Box::new(on_verified)).await?;
-            consensus.process_unconfirmed_transactions().await
-    /// its global state root (see [`Self::add_unconfirmed_transaction`]).
-    async fn admit_unconfirmed_transaction(&self, transaction: Transaction<N>, on_verified: OnVerified) -> Result<()> {
-                return Ok(());
-                metrics::record_mempool_transaction(kind, "rejected_pool_full");
-                return Ok(());
-            insertion?;
-        Ok(())
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d3fc7b09` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `187aaad3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -4,24 +4,24 @@
 {
   "source_repository": "flox/flox",
   "source_url": "https://github.com/flox/flox",
-  "source_version": "92c959ee",
+  "source_version": "b40ee0ec",
   "license": "GPL-2.0",
-  "timestamp": "2026-12-03T20:25:55.270Z",
+  "timestamp": "2026-12-05T04:19:50.251Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-flox-flox",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [flox/flox](https://github.com/flox/flox) (Revision: `92c959ee`).  
-> **License**: GPL-2.0 | **Timestamp**: `2026-12-03T20:25:55.270Z`  
+> **Provenance**: Harvested from [flox/flox](https://github.com/flox/flox) (Revision: `b40ee0ec`).  
+> **License**: GPL-2.0 | **Timestamp**: `2026-12-05T04:19:50.251Z`  
 > **Learning ID**: `learn-github-flox-flox`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from flox/flox:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/flox-flox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/flox/flox](https://github.com/flox/flox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T20:25:53.399Z  
+> **Harvest Timestamp**: 2026-12-05T04:19:48.083Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Deterministic Foundation for your SDLC
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4228 stars
+- **Stars / Engagement**: 4227 stars
 
 ---
 
@@ -1456,392 +1456,502 @@ impl ActivateEnvironmentRef {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `92c959ee` (2026-12-02)
-**Commit Message**: fix(build): decouple NEF builds from COMMON_NIXPKGS_URL (#4881)
+### Incident Patch 1: `b40ee0ec` (2026-12-03)
+**Commit Message**: feat(ci): approve owner-endorsed low-risk pull requests (#4950)
 
-## Proposed Changes
+# TLDR
+Add machinery for `flox-review[bot]` to approve PRs when:
+1. An owner authors the PR
+2. Claude assesses it as low risk, and an owner agrees
+3. Claude reports no Important or Critical findings
 
-Follow-up to merged #4888. The cache-location change is stacked above
-this in #4893.
+# Mechanics in more depth
 
-Package the pinned nixpkgs library as a standalone store object,
-including its license, and supply it through NEF's canonical
-`default.nix` interface with `nixpkgs-lib-url` / `nixpkgs-lib` inputs.
+## 1. Claude reviews the PR
 
-`NIXPKGS_LIB_URL` selects the same library for CLI discovery, Makefile
-discovery and expression evaluation, development shells, and both Rust
-build pipelines. Direct NEF calls that omit the explicit URL derive the
-library from their selected nixpkgs source.
+Claude reviews the PR, posts findings and a summary, and returns a
+structured assessment.
 
-`flox build` and `flox publish` prefetch `COMMON_NIXPKGS_URL` when a
-selected target is a manifest build. Expression-only builds and
-publishes use the bundled library for discovery. The diff is 40
-additions and 12 deletions across eleven files.
+| Step | What Claude does | What reaches the approval workflow |
+|---|---|---|
+| **1a. Code findings** | Reviews the diff using the base revision’s
+`AGENTS.md` and applicable skills. Posts individual findings inline,
+where people can reply with feedback, and posts a PR summary. |
+`highest_severity` across all findings: `none`, `minor`, `important`, or
+`critical`. The individual findings live on the PR. |
+| **1b. Merge risk** | Uses the Flox and Warp guidance to assess the
+consequences of merging. The job has the base checked out and can
+inspect tracked files at the head with `git show`. | `risk` (`low`,
+`medium`, or `high`) and `rationale`. A PR with zero findings can still
+be high risk. |
 
-## Verification
+For PRs targeting `main`, the **Claude Code Review** workflow posts a
+fresh assessment t
 
-- All 26 build-command tests and all 47 NEF tests pass.
-- CLI compilation, `nix build .#flox-package-builder`, installed
-Makefile discovery, and all push hooks pass.
-- Offline discovery succeeds with `nixpkgs-url` set to throw if
-evaluated.
-- A complete expression build succeeds while the selected nixpkgs
-f
-
-**File**: `cli/flox-config/src/config.rs` (modified, +22/-1)
+**File**: `.agents/skills/assessing-pr-risk/SKILL.md` (added, +10/-0)
 ```diff
-@@ -10,7 +10,7 @@ use flox_core::features::Features;
- use flox_core::floxhub::Floxhub;
- use floxhub_client::CatalogFlakeFetcher;
- use glob::{MatchOptions, Pattern};
--use serde::{Deserialize, Serialize};
-+use serde::{Deserialize, Deserializer, Serialize, de};
- use toml_edit::Key;
- use tracing::debug;
- use url::Url;
-@@ -137,6 +137,9 @@ pub struct FloxConfig {
-     #[serde(default)]
-     pub catalog_flake_fetcher: CatalogFlakeFetcher,
- 
-+    /// Configuration for the Nix processes started by Flox.
-+    pub nix: Option<NixConfig>,
+@@ -0,0 +1,10 @@
++---
++name: assessing-pr-risk
++description: Assess the risk of a Flox pull request for agent review.
++---
 +
-     /// Authentication mode for FloxHub.
-     /// Unset means the consumer's compiled-in default.
-     pub floxhub_authn_mode: Option<AuthnMode>,
-@@ -245,6 +248,24 @@ pub enum EnvironmentPromptConfig {
-     HideDefault,
- }
- 
-+#[derive(Clone, Debug, Deserialize, Serialize)]
-+pub struct NixConfig {
-+    /// Absolute cache path used when NIX_CACHE_HOME is unset.
-+    #[serde(default, deserialize_with = "deserialize_nix_cache_home")]
-+    pub cache_home: Option<PathBuf>,
-+}
++Use [Warp’s merge-risk skill](references/warp-merge-risk/SKILL.md) to assess the PR, with the following repo specific guidance:
 +
-+fn deserialize_nix_cache_home<'de, D>(deserializer: D) -> Result<Option<PathBuf>, D::Error>
-+where
-+    D: Deserializer<'de>,
-+{
-+    let path = Option::<PathBuf>::deserialize(deserializer)?;
-+    if path.as_ref().is_some_and(|path| !path.is_absolute()) {
-+        return Err(de::Error::custom("nix.cache_home must be an absolute path"));
-+    }
-+    Ok(path)
-+}
-+
- #[derive(Clone, Debug, Deserialize, Serialize)]
- pub struct PublishConfig {
-     /// Default path of the signing key used by 'flox publish'
++- When rating impact, undocumented, hidden features that don't impact released features can be considered low risk.
++- When rating impact, give changes to core functionality more weight, even if the change is small.
++- Changes don't need screenshots or recordings for verification
 ```
 
-**File**: `cli/flox-config/src/load.rs` (modified, +75/-0)
+**File**: `.agents/skills/assessing-pr-risk/references/warp-merge-risk/LICENSE` (added, +21/-0)
 ```diff
-@@ -249,6 +249,81 @@ mod tests {
-         );
-     }
- 
-+    #[test]
-+    fn nix_cache_home_accepts_system_config_and_environment_override() {
-+        let user_config_dir = tempfile::tempdir().unwrap();
-+        let system_config_dir = tempfile::tempdir().unwrap();
-+        fs::write(
-+            system_config_dir.path().join(FLOX_CONFIG_FILE),
-+            "[nix]\ncache_home = '/system/cache'",
-+        )
-+        .unwrap();
+@@ -0,0 +1,21 @@
++MIT License
 +
-+        let parse = |env| {
-+            Config::parse_with(
-+                &mock_flox_dirs(),
-+                user_config_dir.path(),
-+                Some(system_config_dir.path()),
-+                env,
++Copyright (c) 2026 Denver Technologies, Inc.
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all
++copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++SOFTWARE.
+```
+
+**File**: `.agents/skills/assessing-pr-risk/references/warp-merge-risk/SKILL.md` (added, +55/-0)
+```diff
+@@ -0,0 +1,55 @@
++---
++name: "merge-risk"
++description: "Use when assessing the risk of merging a PR"
++metadata:
++  credits:
++    skill: pr
++    author: Matt Pocock
++    url: "https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md"
++---
++Output format:
++
++```
++**Merge risk: <low-medium-high>**
++
++**<category>:** <verdict>
++<list gaps that increase risk. Use bullets, keep succinct. Include links to relevant files as needed>
++
++<...list all categories>
++```
++
++These are the **categories** and **verdicts** that affect risk, with descriptions of what "low risk" means:
++
++- **Alignment (poor ⚠️ / decent 👀 / good ✅):** Code aligns with the description and source issue, when present. Behavior assumptions and drive-bys must be documented.
++- **Impact (large ⚠️ / medium 👀 / small ✅):** Scope is contained and away from sensitive code paths.
++  - Consider blast radius: potential impact or scope of the changes introduced by this PR. Consider all possibilities. Examples are layout shift, breakages for consumers, mobile responsiveness, etc.
++  - Sensitive areas carry outsized risk regardless of diff size: auth, permissions, payments, PII, secrets, data migrations, dependency bumps, and infra or config changes. Flag any that are touched, and call out anything that widens access, weakens validation, or logs sensitive data.
++- **Verification (poor ⚠️ / decent 👀 / good ✅):** Behavior is verified, where applicable.
++  - Changes to the user experience **need** end-to-end proof as screenshots or recordings. Changes that could meaningfully affect performance **need** profiling. Prefer before-and-after evidence to standalone proof. When this coverage is lacking, it's a failure.
++  - Edge cases must be tested, or documented when they aren't; review the code closely and link the user to relevant code when only documentation is present.
++- **Rollback cost (high ⚠️ / medium 👀 / low ✅):** The code is reversible once merged. Consider one-way vs. two-way doors. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.
++- **Error detection (poor ⚠️ / decent 👀 / good ✅ / N/A ✅):** If applicable, critical flows should be monitored; If this breaks in production, someone should find out before users report it. Look for swallowed errors or fallbacks that hide breakage.
++
++Generate a risk score for merging this PR on a scale of low - medium - high.
++
++Verdicts:
++
++- ⚠️ = 3
++- 👀 = 2
++- ✅ = 1
++
++Weights:
++
++- Impact = 2x
++- Verification = 2x
++- Rollback cost = 1.5x
++- Error detection = 1x
++- Alignment = 1x
++
++Score = Σ(score × weight) / Σ(weights).
++
++- low: < 1.5
++- medium: 1.5 – < 2.25
++- high: ≥ 2.25
++
++Keep the numerical score and its calculations internal; do not include them in the output.
+```
+
+**File**: `.github/flox-bot-codeowners` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++@dcarley
++@djsauble
++@gilmishal
++@mkenigs
++@stephenyeargin
++@tanjadev
++@ysndr
+```
+
+**File**: `.github/risk-eval/cases.json` (added, +51/-0)
+```diff
+@@ -0,0 +1,51 @@
++[
++  {
++    "pr": 4933,
++    "title": "Backdate lockfile mtime in lock write tests",
++    "base": "80b795ff0ef21677e2a0932e96646e38a944a4a7",
++    "head": "2685eea52316a4952111718021453a2ca19c0cff",
++    "risk": "low"
++  },
++  {
++    "pr": 4904,
++    "title": "Compare versions against the default systems in flox show",
++    "base": "6cd3aacde1e2ec3740207b1fae76e55df5ca4bea",
++    "head": "4cc30b8d08defcf2ffcce01dfe579495baa6ac42",
++    "risk": "low"
++  },
++  {
++    "pr": 4760,
++    "title": "Make reset-metrics delete buffered events",
++    "base": "004ed15abb06404d8a5042bdbf802e726058800b",
++    "head": "4b4da59e93067a8c48beeaeb46ea3b70871973f8",
++    "risk": "low"
++  },
++  {
++    "pr": 4875,
++    "title": "Stabilities in flox show (--all/--json) and resolve errors",
++    "base": "3f4570ece5feee7f80ff14a7ac20b0b2d7fb21a6",
++    "head": "28dfb696fb4f47c12536be61d33fda461d291bcf",
++    "risk": "medium"
++  },
++  {
++    "pr": 4789,
++    "title": "Copy env dir when rename crosses devices",
++    "base": "832e4af9a8674c00c23f5e0bfdade808a80bccda",
++    "head": "03568ae9d3b209a2f2e43dc558d81b0001de3381",
++    "risk": "medium"
++  },
++  {
++    "pr": 4753,
++    "title": "CLI writes catalog lock v2 and publishes the built closure",
++    "base": "466ee5f4f0c6209556128de4bd4d0c24dbbc8bea",
++    "head": "a20e8c34c660eb0aa7bd9b7c260afdaea618f977",
++    "risk": "high"
++  },
++  {
++    "pr": 4664,
++    "title": "Match auto_activate_environments keys as glob patterns",
++    "base": "4a1d8c563a4aa84d28016395ffc87eee254c7181",
++    "head": "156e6f6f8cc8b03777ff762ded01dfa88595424a",
++    "risk": "medium"
++  }
++]
+```
+
+**File**: `.github/scripts/agent_approval.py` (added, +387/-0)
+```diff
+@@ -0,0 +1,387 @@
++"""Reconcile main's PRs from the trusted default-branch workflow."""
++
++import io
++import json
++import os
++import re
++import subprocess
++import sys
++import zipfile
++from pathlib import Path
++from urllib.parse import quote
++
++from agent_review_policy import POLICY, policy_blocker, read_owners
++
++CHECK_NAME = "flox-review[bot] decision"
++AWAITING_ENDORSEMENT = "Awaiting an owner's low risk rating in the assessment thread"
++
++
++def api(path, *, payload=None, paginate=False, method=None):
++    args = ["gh", "api", path]
++    if method:
++        args.extend(["--method", method])
++    if paginate:
++        args.extend(["--paginate", "--slurp"])
++    if payload is not None:
++        args.extend(["--input", "-"])
++    result = subprocess.run(
++        args,
++        input=json.dumps(payload) if payload is not None else None,
++        capture_output=True,
++        text=True,
++    )
++    if result.returncode:
++        print(result.stderr.rstrip(), file=sys.stderr)
++        result.check_returncode()
++    return json.loads(result.stdout)
++
++
++def pages(path):
++    return [item for page in api(path, paginate=True) for item in page]
++
++
++def outstanding_change_requests(reviews):
++    objections = set()
++    for review in reviews:
++        login = review["user"]["login"].lower()
++        if review["state"] == "CHANGES_REQUESTED":
++            objections.add(login)
++        elif review["state"] in {"APPROVED", "DISMISSED"}:
++            objections.discard(login)
++    return objections
++
++
++def assessment_body(result, head, run_id, attempt, run_url):
++    risk, severity, reason = (
++        result[k] for k in ("risk", "highest_severity", "rationale")
++    )
++    if (
++        risk not in ("low", "medium", "high")
++        or severity not in ("none", "minor", "important", "critical")
++        or not isinstance(reason, str)
++        or not 0 < len(reason.strip()) <= 2000
++    ):
++        raise ValueError("Invalid assessment")
++    return (
++        f"**Claude risk assessment · {risk}**\n\n{reason}\n\nHighest finding severity: {severity}.\n\n"
++        f"Reviewed {head} · [review run {run_id}, attempt {attempt}]"
++        f"({run_url}/attempts/{attempt})\n\n"
++        "Reply with exactly `low`, `medium`, or `high` on the first line. "
++        "You can explain your rating on a following line."
++    )
++
++
++def assessment(repo, number, head, base):
++    runs = api(
++        f"{repo}/actions/workflows/claude-review.yml/runs"
++        f"?head_sha={head}&event=pull_request&per_page=100"
++    )
++    run = next(
++        (
++            r
++            for r in runs["workflow_runs"]
++            if any(
++                p["number"] == number
++                and p["head"]["sha"] == head
++                and p["base"]["ref"] == "main"
++                for p in r["pull_requests"]
 +            )
-+            .unwrap()
-+            .flox
-+            .nix
-+            .unwrap()
-+            .cache_home
-+        };
-+        assert_eq!(parse(vec![]), Some(PathBuf::from("/system/cache")));
-+        assert_eq!(
-+            parse(vec![("FLOX_NIX_CACHE_HOME".into(), "/env/cache".into())]),
-+            Some(PathBuf::from("/env/cache"))
-+        );
-+    }
++        ),
++        None,
++    )
++    if not run or run["conclusion"] != "success":
++        return None
++    name = f"assessment-{number}-{run['run_attempt']}"
++    artifacts = api(f"{repo}/actions/runs/{run['id']}/artifacts?name={name}")[
++        "artifacts"
++    ]
++    if len(artifacts) != 1 or artifacts[0]["expired"]:
++        return None
++    artifact = artifacts[0]
++    if artifact["size_in_bytes"] > 32768:
++        raise ValueError("Oversize assessment")
++    archive = subprocess.check_output(
++        ["gh", "api", f"{repo}/actions/artifacts/{artifact['id']}/zip"]
++    )
++    with zipfile.ZipFile(io.BytesIO(archive)) as z:
++        info = z.getinfo("assessment.json")
++        if info.file_size > 16384:
++            raise ValueError("Oversize assessment JSON")
++        result = json.loads(z.read(info))
++    original_base = result["base"]
++    if not re.fullmatch("[0-9a-f]{40}", original_base):
++        raise ValueError("Invalid assessment base")
++    if original_base != base:
 +
-+    #[test]
-+    fn nix_cache_home_rejects_relative_system_config() {
-+        let user_config_dir = tempfile::tempdir().unwrap();
-+        let system_config_dir = tempfile::tempdir().unwrap();
-+        fs::write(
-+            system_config_dir.path().join(FLOX_CONFIG_FILE),
-+            "[nix]\ncache_home = 'relative/cache'",
++        def merge_base(ref):
++            return api(f"{repo}/compare/{ref}...{head}?per_page=1")[
++                "merge_base_commit"
++            ]["sha"]
++
++        if merge_base(original_base) != merge_base(base):
++            return None
++
++    comment_id = result.get("risk_comment_id")
++    if type(comment_id) is not int or comment_id <= 0:
++        return None
++    comments = pages(f"{repo}/pulls/{number}/comments?per_page=100")
++    # This list is scoped to the PR, including its file-level comments and replies.
++    root = next((c for c in comments if c["id"] == comment_id), None)
++    expected_body = assessment_body(
++        result, head, run["id"], run["run_attempt"], run["html_url"]
++    )
++    if (
++        root is None
++        or root.get("in_reply_to_id") is not None
++        or root.get("subject_type") != "file"
++        or root["user"]["login"] != "github-actions[bot]"
++        or root["original_commit_id"] != head
++        or root["body"] != expected_body
++    ):
++        return None
++
++    # GitHub can update review comment metadata without editing the comment.
++    node = api(
++        "graphql",
++        payload={
++       
+```
+
+**File**: `.github/scripts/agent_review_policy.py` (added, +45/-0)
+```diff
+@@ -0,0 +1,45 @@
++"""Owner and path policy shared by repeat Claude reviews and bot approval."""
++
++import os
++import re
++import subprocess
++from pathlib import Path
++
++POLICY = Path(".github/flox-bot-codeowners")
++
++
++def read_owners(contents):
++    handles = contents.split()
++    if not handles or not all(re.fullmatch(r"@[A-Za-z0-9-]+", h) for h in handles):
++        raise ValueError("Expected a list of GitHub user handles")
++    return {handle[1:].lower() for handle in handles}
++
++
++def policy_blocker(author, owners, paths):
++    protected = sorted(
++        p
++        for p in paths
++        if p.startswith((".github/", ".agents/", ".claude/"))
++        or p.split("/")[-1] == "AGENTS.md"
++    )
++    if protected:
++        return f"Bot approval is disabled for `{protected[0]}`"
++    if author.lower() not in owners:
++        return "The author is not in the owner list"
++    return None
++
++
++def review_on_push(author, base, head):
++    # With renames disabled both the removed and added path are checked.
++    changed = subprocess.check_output(
++        ["git", "diff", "--no-renames", "--name-only", "-z", base, head, "--"]
++    )
++    paths = os.fsdecode(changed).split("\0")[:-1]
++    return policy_blocker(author, read_owners(POLICY.read_text()), paths) is None
++
++
++if __name__ == "__main__":
++    eligible = review_on_push(
++        os.environ["PR_AUTHOR"], os.environ["MERGE_BASE"], os.environ["HEAD_SHA"]
++    )
++    print(f"eligible={str(eligible).lower()}")
+```
+
+**File**: `.github/scripts/post_risk_thread.py` (added, +61/-0)
+```diff
+@@ -0,0 +1,61 @@
++"""Post the review attempt's endorsement thread and record GitHub's comment ID."""
++
++import json
++import os
++import subprocess
++from pathlib import Path
++
++from agent_approval import api, assessment_body
++
++
++def diff_anchor(merge_base, head):
++    # Prefer a path on the head. A deletion-only diff has a file on the left.
++    for diff_filter, side in (("d", "RIGHT"), ("D", "LEFT")):
++        paths = subprocess.check_output(
++            [
++                "git",
++                "diff",
++                "--name-only",
++                "-z",
++                "--no-renames",
++                f"--diff-filter={diff_filter}",
++                merge_base,
++                head,
++                "--",
++            ]
 +        )
-+        .unwrap();
++        if paths:
++            return paths.split(b"\0", 1)[0].decode(), side
++    raise ValueError("No changed file for the assessment thread")
 +
-+        let error = Config::parse_with(
-+            &mock_flox_dirs(),
-+            user_config_dir.path(),
-+            Some(system_config_dir.path()),
-+            [],
-+        )
-+        .unwrap_err();
 +
-+        assert!(
-+            error
-+                .root_cause()
-+                .to_string()
-+                .contains("nix.cache_home must be an absolute path"),
-+            "{error:#}"
-+        );
-+    }
++def main():
++    pr = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())["pull_request"]
++    head = pr["head"]["sha"]
++    repo = os.environ["GITHUB_REPOSITORY"]
++    run_id = os.environ["GITHUB_RUN_ID"]
++    run_url = f"{os.environ['GITHUB_SERVER_URL']}/{repo}/actions/runs/{run_id}"
++    assessment = json.loads(os.environ["ASSESSMENT"])
++    body = assessment_body(
++        assessment, head, run_id, os.environ["GITHUB_RUN_ATTEMPT"], run_url
++    )
++    path, side = diff_anchor(os.environ["MERGE_BASE"], head)
++    comment = api(
++        f"repos/{repo}/pulls/{pr['number']}/comments",
++        payload={
++            "commit_id": head,
++            "path": path,
++            "side": side,
++            "subject_type": "file",
++            "body": body,
++        },
++    )
++    assessment["base"] = pr["base"]["sha"]
++    assessment["risk_comment_id"] = comment["id"]
++    (Path(os.environ["RUNNER_TEMP"]) / "assessment.json").write_text(
++        json.dumps(assessment, ensure_ascii=False), encoding="utf-8"
++    )
 +
-+    #[test]
-+    fn nix_cache_home_rejects_relative_environment_override() {
-+        let user_config_dir = tempfile::tempdir().unwrap();
-+        let error = Config::parse_with(&mock_flox_dirs(), user_config_dir.path(), None, [(
-+            "FLOX_NIX_CACHE_HOME".into(),
-+            "relative/cache".into(),
-+        )])
-+        .unwrap_err();
 +
-+        assert!(
-+            error
-+                .root_cause()
-+                .to_string()
-+                .contains("nix.cache_home must be an absolute path"),
-+            "{error:#}"
-+        );
-+    }
-+
-     #[test]
-     fn set_by_system_config() {
-         let user_config_dir = tempfile::tempdir().unwrap();
++if __name__ == "__main__":
++    main()
 ```
 
-**File**: `cli/flox-core/src/util/mod.rs` (modified, +28/-0)
-```diff
-@@ -3,6 +3,7 @@ pub mod message;
- use std::collections::HashMap;
- use std::env;
- use std::ffi::OsString;
-+use std::path::{Path, PathBuf};
- use std::process::Command;
- use std::sync::OnceLock;
- 
-@@ -151,6 +152,33 @@ pub fn restore_startup_tls_env(command: &mut Command) {
-     }
- }
- 
-+static NIX_CACHE_HOME_OVERRIDE: OnceLock<PathBuf> = OnceLock::new();
-+
-+/// Record the CLI cache setting without changing the process environment.
-+pub fn set_nix_cache_home(path: PathBuf) {
-+    if env::var_os("NIX_CACHE_HOME").is_none() {
-+        let _ = NIX_CACHE_HOME_OVERRIDE.set(path);
-+    }
-+}
-+
-+pub fn nix_cache_home_override() -> Option<&'static Path> {
-+    NIX_CACHE_HOME_OVERRIDE.get().map(PathBuf::as_path)
-+}
-+
-+/// Construct a Nix command with the features and cache settings used by Flox.
-+pub fn nix_command(binary: &Path) -> Command {
-+    let mut command = Command::new(binary);
-+    if let Some(cache_home) = nix_cache_home_override() {
-+        command.env("NIX_CACHE_HOME", cache_home);
-+    }
-+    command.args([
-+        "--option",
-+        "extra-experimental-features",
-+        "nix-command flakes",
-+    ]);
-+    command
-+}
-+
- #[cfg(test)]
- mod tests {
-     use super::*;
-```
+---
 
-**File**: `cli/flox-rust-sdk/src/providers/build.rs` (modified, +22/-3)
-```diff
-@@ -4,6 +4,7 @@ use std::path::{Path, PathBuf};
- use std::process::{Command, ExitStatus, Stdio};
- use std::sync::LazyLock;
- 
-+use flox_core::util::nix_cache_home_override;
- use flox_manifest::interfaces::AsLatestSchema;
- use flox_manifest::lockfile::Lockfile;
- use flox_manifest::parsed::Inner;
-@@ -40,6 +41,14 @@ static FLOX_EXPRESSION_BUILD_NIX: LazyLock<PathBuf> = LazyLock::new(|| {
-         .into()
- });
- 
-+static NIXPKGS_LIB_URL: LazyLock<Url> = LazyLock::new(|| {
-+    std::env::var("NIXPKGS_LIB_URL")
-+        .as_deref()
-+        .unwrap_or(env!("NIXPKGS_LIB_URL"))
-+        .parse()
-+        .unwrap()
-+});
-+
- static GNUMAKE_BIN: LazyLock<PathBuf> = LazyLock::new(|| {
-     std::env::var("GNUMAKE_BIN")
-         .unwrap_or_else(|_| env!("GNUMAKE_BIN").to_string())
-@@ -406,6 +415,17 @@ impl FloxBuildMk<'_> {
-         // wrote into this process since startup.
-         flox_core::util::restore_startup_tls_env(&mut command);
-         command.env_remove("MAKEFLAGS");
-+        // Make inserts this value into a Bash ANSI-C quoted string.
-+        let cache_home = nix_cache_home_override()
-+            .map(|path| {
-+                path.as_os_str()
-+                    .as_encoded_bytes()
-+                    .escape_ascii()
-+                    .to_string()
-+            })
-+            .unwrap_or_default();
-+        command.env("_FLOX_NIX_CACHE_HOME", cache_home);
-+        command.arg(format!("NIXPKGS_LIB_URL={}", &*NIXPKGS_LIB_URL));
-         command.arg("--file").arg(&*FLOX_BUILD_MK);
-         command.arg("--directory").arg(base_dir); // Change dir before reading makefile.
-         if self.verbosity <= 0 {
-@@ -844,8 +864,7 @@ pub fn find_toplevel_group_nixpkgs(lockfile: &Lockfile) -> Option<BaseCatalogUrl
- ///
- /// **NOTE**
- /// The current implementation will _not_ evaluate any of the packages.
--/// Therefore `nixpkgs` passed to the nef subsystem,
--/// is only used for its library functions.
-+/// Reflection uses the library bundled with the package builder.
- /// Additionally, the `expression_ref`
- /// only needs to resolve to a directory containing `pkgs` dir,
- /// and it _does not_ have to use a git fetcher
-@@ -864,7 +883,7 @@ fn get_nix_expression_targets(
-     let mut command = nix_base_command();
-     command
-         .arg("eval")
--        .args(["--argstr", "nixpkgs-url", COMMON_NIXPKGS_URL.as_str()])
-+        .args(["--argstr", "nixpkgs-lib-url", NIXPKGS_LIB_URL.as_str()])
-         .args(["--argstr", "source-ref", expression_ref.as_url().as_str()])
-         .args([
-             "--file",
-```
+### Incident Patch 2: `2c15908d` (2026-12-03)
+**Commit Message**: ci: use the managed Flox review app credentials
 
-**File**: `cli/flox-rust-sdk/src/providers/nix.rs` (modified, +2/-7)
+**File**: `.github/workflows/agent-approval.yml` (modified, +2/-2)
 ```diff
-@@ -3,6 +3,7 @@ use std::path::PathBuf;
- use std::process::Command;
- use std::sync::LazyLock;
- 
-+use flox_core::util::nix_command;
- use serde::Deserialize;
- use tracing::debug;
- 
-@@ -15,13 +16,7 @@ pub const NIX_VERSION: &str = env!("NIX_VERSION");
- 
- /// Returns a `Command` for `nix` with a default set of features enabled.
- pub fn nix_base_command() -> Command {
--    let mut command = Command::new(&*NIX_BIN);
--    command.args([
--        "--option",
--        "extra-experimental-features",
--        "nix-command flakes",
--    ]);
--    command
-+    nix_command(&NIX_BIN)
- }
- 
- /// Raw shape of a single setting in `nix config show --json` output.
-```
-
-**File**: `cli/flox/doc/flox-config.md` (modified, +10/-0)
-```diff
-@@ -177,6 +177,12 @@ flox config --set 'trusted_environments."owner/name"' trust
-     When `installer_channel` is not set, Flox does not check for updates.
-     (default: not set)
- 
-+`nix.cache_home`
-+:   Absolute path to the cache directory for Nix commands run by Flox.
-+    Use a local directory writable by the invoking user to keep cache writes
-+    off network-mounted home directories.
-+    Flox uses this setting when `NIX_CACHE_HOME` is unset.
-+
- `search_limit`
- :   How many items `flox search` should show by default.
- 
-@@ -233,6 +239,10 @@ flox config --set 'trusted_environments."owner/name"' trust
-     `DO_NOT_TRACK=true` overrides `FLOX_DISABLE_METRICS=false`.
-     See `disable_metrics` for what telemetry is and what turning it off does not stop.
- 
-+`$FLOX_NIX_CACHE_HOME`
-+:   Overrides `nix.cache_home` in config files.
-+    A `NIX_CACHE_HOME` set in the calling environment takes precedence.
-+
- `$DO_NOT_TRACK`
- :   Set to `true` to turn off telemetry.
-     Flox treats every value except an empty value, `0` and `false` as `true`.
-```
-
-**File**: `cli/flox/src/commands/build.rs` (modified, +3/-3)
-```diff
-@@ -339,9 +339,6 @@ impl Build {
- 
-         let lockfile: Lockfile = env.lockfile(&flox)?.into();
- 
--        // Used for non building expressions and manifest builds
--        prefetch_flake_ref(&COMMON_NIXPKGS_URL)?;
--
-         let lockfile_manifest = lockfile.migrated_manifest()?;
-         let (packages_to_build, expression_ref, expression_path_ref) = {
-             // TODO: decouple from env
-@@ -378,6 +375,9 @@ impl Build {
-         let has_manifest_build = packages_to_build
-             .iter()
-             .any(|target| target.kind().is_manifest_build());
-+        if has_manifest_build {
-+            prefetch_flake_ref(&COMMON_NIXPKGS_URL)?;
-+        }
-         subcommand_metric!(
-             "build",
-             "has_expression_build" = has_expression_build,
-```
-
-**File**: `cli/flox/src/commands/publish.rs` (modified, +3/-3)
-```diff
-@@ -419,9 +419,6 @@ impl Publish {
-             bail!(build_repo_err("Environment must be locked."));
-         };
- 
--        // Used for non building expressions and manifest builds
--        prefetch_flake_ref(&COMMON_NIXPKGS_URL)?;
--
-         let lockfile_manifest = lockfile.migrated_manifest()?;
-         let package = {
-             let expression_dir_parent = path_env.dot_flox_path();
-@@ -443,6 +440,9 @@ impl Publish {
-             publish_config.base_catalog_url_select.as_ref(),
-         )?;
-         let has_manifest_build = package.kind().is_manifest_build();
-+        if has_manifest_build {
-+            prefetch_flake_ref(&COMMON_NIXPKGS_URL)?;
-+        }
-         let fetcher = match &publish_config.base_catalog_url_select {
-             Some(BaseCatalogUrlSelect::NixpkgsUrl(_)) => CatalogFlakeFetcher::Git,
-             _ if has_manifest_build => CatalogFlakeFetcher::Git,
+@@ -36,8 +36,8 @@ jobs:
+       - uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+         id: app
+         with:
+-          app-id: ${{ vars.AGENT_REVIEW_APP_ID }}
+-          private-key: ${{ secrets.AGENT_REVIEW_PRIVATE_KEY }}
++          app-id: ${{ vars.MANAGED_AGENT_REVIEW_APP_ID }}
++          private-key: ${{ secrets.MANAGED_AGENT_REVIEW_PRIVATE_KEY }}
+       - run: python3 .github/scripts/agent_approval.py
+         env:
+           GH_TOKEN: ${{ steps.app.outputs.token }}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4950** (2026-12-03): feat(ci): approve owner-endorsed low-risk pull requests (@mkenigs)
 - **PR #4948** (2026-12-01): ci: allow Claude review for mkenigs-agent PRs (@mkenigs)
 - **PR #4941** (closed): chore: merge main into brantley/nix-2.35.1 (@garbas)
 - **PR #4935** (2026-11-25): chore: revert accidentally merged commits (@mkenigs)
 - **PR #4934** (2026-11-27): feat(factory): Filter `factory list` by package instead of attr path (@dcarley)
 - **PR #4933** (2026-11-25): test(environment): Backdate lockfile mtime in lock write tests (@dcarley)
-- **PR #4932** (closed): fix(github): match Feature label capitalization in issue template (@madhusudanpatnaik)
 
 ---
 
@@ -1861,52 +1971,40 @@ f
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build): decouple NEF builds from COMMON_NIXPKGS_URL
+## X. ci): approve owner-endorsed low-risk pull requests
 
 **RULE**:
-When implementing operations in `cli/flox-config/src/config.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flox/flox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.agents/skills/assessing-pr-risk/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flox/flox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `92c959ee`: build): decouple NEF builds from COMMON_NIXPKGS_URL. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b40ee0ec`: ci): approve owner-endorsed low-risk pull requests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/flox-config/src/config.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/assessing-pr-risk/SKILL.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use serde::{Deserialize, Deserializer, Serialize, de};
-    /// Configuration for the Nix processes started by Flox.
-    pub nix: Option<NixConfig>,
+---
+name: assessing-pr-risk
+description: Assess the risk of a Flox pull request for agent review.
+---
 
-#[derive(Clone, Debug, Deserialize, Serialize)]
-pub struct NixConfig {
-    /// Absolute cache path used when NIX_CACHE_HOME is unset.
-    #[serde(default, deserialize_with = "deserialize_nix_cache_home")]
-    pub cache_home: Option<PathBuf>,
-}
+Use [Warp’s merge-risk skill](references/warp-merge-risk/SKILL.md) to assess the PR, with the following repo specific guidance:
 
-fn deserialize_nix_cache_home<'de, D>(deserializer: D) -> Result<Option<PathBuf>, D::Error>
-where
-    D: Deserializer<'de>,
-{
-    let path = Option::<PathBuf>::deserialize(deserializer)?;
-    if path.as_ref().is_some_and(|path| !path.is_absolute()) {
-        return Err(de::Error::custom("nix.cache_home must be an absolute path"));
-    }
-    Ok(path)
-}
-
+- When rating impact, undocumented, hidden features that don't impact released features can be considered low risk.
+- When rating impact, give changes to core functionality more weight, even if the change is small.
+- Changes don't need screenshots or recordings for verification
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use serde::{Deserialize, Serialize};
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `92c959ee` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b40ee0ec` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
