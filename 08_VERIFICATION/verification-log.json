@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-ALY8",
-    "timestamp": "2026-12-03T22:47:29.696Z",
-    "repository": "invertase/react-native-firebase",
-    "learningId": "learn-github-invertase-react-native-firebase",
-    "contentHash": "5134f259a84be06ba66f0c10c061867770ee600418d0693473dc30fcfb9a1123",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-O6A2",
     "timestamp": "2026-12-03T22:58:02.571Z",
     "repository": "Diffuspace/Clover-35B-A3B-Preview",
@@ -7492,6 +7477,21 @@
     "contentHash": "345c5aba6af03269c404a129550eae279e41f576698101dc83770dcac1725ca6",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-Y7EO",
+    "timestamp": "2026-12-05T13:49:18.720Z",
+    "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
+    "contentHash": "d0c3ebe8847da496f619c7a89ba94f3a30c17bf31047e64e9ac64c1847abc8a2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

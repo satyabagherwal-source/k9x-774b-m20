@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T13:36:15.932Z",
-    "lastVerified": "2026-12-05T13:36:15.932Z",
+    "lastChecked": "2026-12-05T13:49:30.156Z",
+    "lastVerified": "2026-12-05T13:49:30.156Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -291,8 +291,8 @@
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-05T07:35:46.928Z",
-    "lastVerified": "2026-12-05T07:35:46.928Z",
+    "lastChecked": "2026-12-05T13:49:25.142Z",
+    "lastVerified": "2026-12-05T13:49:25.142Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -316,8 +316,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T12:51:23.588Z",
-    "lastVerified": "2026-12-05T12:51:23.588Z",
+    "lastChecked": "2026-12-05T13:49:30.144Z",
+    "lastVerified": "2026-12-05T13:49:30.144Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -3217,12 +3217,12 @@
     "officialUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T17:51:01.699Z",
-    "lastVerified": "2026-12-01T17:51:01.699Z",
+    "lastChecked": "2026-12-05T13:49:17.763Z",
+    "lastVerified": "2026-12-05T13:49:17.763Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
-    "contentHash": "b420398d4e8ebf8a1c3615b7d416917ff661fdcdba069c300f84fe55e981bc73",
+    "contentHash": "d0c3ebe8847da496f619c7a89ba94f3a30c17bf31047e64e9ac64c1847abc8a2",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -4533,12 +4533,12 @@
     "revisionIdentifier": "c6ea0339"
   },
   "typedb-typedb": {
-    "name": "typedb/typedb",
+    "name": "typedb",
     "officialUrl": "https://github.com/typedb/typedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T13:52:41.101Z",
-    "lastVerified": "2026-12-04T13:52:41.101Z",
+    "lastChecked": "2026-12-05T13:49:27.668Z",
+    "lastVerified": "2026-12-05T13:49:27.668Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-typedb-typedb",
@@ -4547,7 +4547,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "2b9509fa"
   },
   "kucherenko-jscpd": {
     "name": "jscpd",
@@ -5145,9 +5146,9 @@
   "tokio-rs-console": {
     "name": "console",
     "officialUrl": "https://github.com/tokio-rs/console",
-    "lastChecked": "2026-12-04T04:55:40.357Z",
+    "lastChecked": "2026-12-05T13:49:15.142Z",
     "revisionIdentifier": "b59758e5",
-    "lastVerified": "2026-12-04T04:55:40.357Z"
+    "lastVerified": "2026-12-05T13:49:15.142Z"
   },
   "hf-deepseek-ai-deepseek-v3": {
     "name": "deepseek-ai/DeepSeek-V3",
@@ -6595,9 +6596,9 @@
   "databricks-click": {
     "name": "click",
     "officialUrl": "https://github.com/databricks/click",
-    "lastChecked": "2026-12-04T16:28:33.588Z",
+    "lastChecked": "2026-12-05T13:49:22.630Z",
     "revisionIdentifier": "47ff7d1b",
-    "lastVerified": "2026-12-04T16:28:33.588Z"
+    "lastVerified": "2026-12-05T13:49:22.630Z"
   },
   "mariadb-server": {
     "name": "MariaDB/server",
@@ -10401,9 +10402,9 @@
   "yattee-yattee": {
     "name": "yattee",
     "officialUrl": "https://github.com/yattee/yattee",
-    "lastChecked": "2026-12-03T00:17:42.962Z",
+    "lastChecked": "2026-12-05T13:49:20.287Z",
     "revisionIdentifier": "10ea2798",
-    "lastVerified": "2026-12-03T00:17:42.962Z"
+    "lastVerified": "2026-12-05T13:49:20.287Z"
   },
   "ryze-ai-adgent-ryze-open-seo-mcp-claude-skills": {
     "name": "Ryze-AI-Adgent/ryze-open-seo-mcp-claude-skills",

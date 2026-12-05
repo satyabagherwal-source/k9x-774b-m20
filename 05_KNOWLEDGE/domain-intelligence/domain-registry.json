@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T13:36:22.109Z",
+  "last_updated": "2026-12-05T13:49:33.569Z",
   "total_records": 3429,
   "domains": {
     "A": {
@@ -10162,8 +10162,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "d8c2dd5ff8ad8c67a00f284f0b0d641d94a68291d781b23211d43167c1d1cb23",
-      "created_at": "2026-12-05T09:41:12.123Z"
+      "content_hash": "0607bb2507ad6254af85826766d5eff04722afd4986463ffab60488fc855b1d1",
+      "created_at": "2026-12-05T13:49:31.904Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -11251,8 +11251,8 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-research-knowledge-intelligence-i.md",
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
-      "content_hash": "d806b6942b4bf5edb4ace9843bc908c6d64f301c00646365f177581579a6daca",
-      "created_at": "2026-12-01T17:51:02.951Z"
+      "content_hash": "d0c9b3e277b9a9de22a4ed037ed78bf6d1d531794a7092fe37c003f559bd436a",
+      "created_at": "2026-12-05T13:49:19.051Z"
     },
     "domain_intelligence-technical-construction-intelligence-nervjs-taro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nervjs-taro-core-invariants",
@@ -11338,8 +11338,8 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-learnings-research-knowledge-inte.md",
       "repository": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings",
-      "content_hash": "daf7b34a0fc9eb08e6432faef999a7031f4e250fb35c2d6c1b0e732e3d1c440d",
-      "created_at": "2026-12-01T17:51:19.778Z"
+      "content_hash": "06501c16aa23b6977a41bea1ee66508ac44a6830426cc5b7578881947cdb9da3",
+      "created_at": "2026-12-05T13:49:30.725Z"
     },
     "domain_intelligence-technical-construction-intelligence-nervjs-taro-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nervjs-taro-learnings-core-invariants",
@@ -47376,8 +47376,8 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zulip-zulip-learnings-content-information-intelligence-zulip-zulip-learnings-cor.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "f63151812a25b535f1adf3eec531ad33f5ffeff702caa2c0cbe98c65b1880223",
-      "created_at": "2026-12-05T10:49:19.699Z"
+      "content_hash": "fc5f90490d747bdebd87bfe5e48559cb4c44e9e311c66707ef5aab99e6531875",
+      "created_at": "2026-12-05T13:49:33.569Z"
     },
     "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants",
