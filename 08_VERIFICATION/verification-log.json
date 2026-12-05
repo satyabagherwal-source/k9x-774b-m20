@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-ZA0T",
-    "timestamp": "2026-12-03T18:26:44.477Z",
-    "repository": "codewhale-hq/Codewhale",
-    "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "5f6c944907f234ae7be084f36d67f4a1ba682731ac3ea9f5cef815a7b7a6287b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-ZC79",
-    "timestamp": "2026-12-03T18:26:47.301Z",
-    "repository": "dkhamsing/open-source-ios-apps",
-    "learningId": "learn-github-dkhamsing-open-source-ios-apps",
-    "contentHash": "47509ce23f11383a48a35aac668143959c8ab0b744b17b9affc90bf905b3f4be",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-ZFLM",
-    "timestamp": "2026-12-03T18:26:51.706Z",
-    "repository": "opentofu/opentofu",
-    "learningId": "learn-github-opentofu-opentofu",
-    "contentHash": "caeb18f5e47251395a7545423675f6ffaaa336f647edf45350691c58efbd12d1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-ZIH7",
     "timestamp": "2026-12-03T18:26:55.435Z",
     "repository": "freenet/freenet-core",
@@ -7490,6 +7445,51 @@
     "repository": "ClementTsang/bottom",
     "learningId": "learn-github-clementtsang-bottom",
     "contentHash": "f5dc3105866a20a103f260ea6e8cb958a9b68645a26cdd14254982eaba931049",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-MZ2H",
+    "timestamp": "2026-12-05T06:40:40.457Z",
+    "repository": "moonshotai/Kimi-K3",
+    "learningId": "learn-huggingface-moonshotai-kimi-k3",
+    "contentHash": "d6f7e5fec43e5696a9dc4166aba0a99ebd1c64b3743f85ae058202b659082e1c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-N79Y",
+    "timestamp": "2026-12-05T06:40:51.094Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "51ec17c0c5dc41c444a4de8615b5f130c44cad25048fc7ac7fbfc0a106e2faeb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-NAF4",
+    "timestamp": "2026-12-05T06:40:55.168Z",
+    "repository": "infiniflow/infinity",
+    "learningId": "learn-github-infiniflow-infinity",
+    "contentHash": "04d0dbe12416c0da8b2b00cf58b4a78131ee38f1d6bf0c688a6c678db0c83c01",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

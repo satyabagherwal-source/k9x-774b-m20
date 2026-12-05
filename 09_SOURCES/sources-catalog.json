@@ -275,8 +275,8 @@
     "sourceUrl": "https://huggingface.co/moonshotai/Kimi-K3",
     "sourceVersion": "hf-moonshotai-kimi-k3",
     "license": "Open-Source",
-    "contentHash": "321a03c69703c002e164bc50f0c9d100231eadef5f01f1c31439d9a380a25318",
-    "lastHarvestedAt": "2026-12-01T12:23:51.513Z",
+    "contentHash": "d6f7e5fec43e5696a9dc4166aba0a99ebd1c64b3743f85ae058202b659082e1c",
+    "lastHarvestedAt": "2026-12-05T06:40:40.462Z",
     "learningId": "learn-huggingface-moonshotai-kimi-k3"
   },
   "hf-stabilityai-stable-diffusion-xl-base-1.0": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "67489a95",
+    "sourceVersion": "aeb0f740",
     "license": "BSD-3-Clause",
-    "contentHash": "955684b86e1935075e624eb603400fb12eec1517ade4717e091ff37fdfb101ae",
-    "lastHarvestedAt": "2026-12-05T01:41:40.805Z",
+    "contentHash": "51ec17c0c5dc41c444a4de8615b5f130c44cad25048fc7ac7fbfc0a106e2faeb",
+    "lastHarvestedAt": "2026-12-05T06:40:51.099Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -7613,10 +7613,10 @@
     "repository": "infiniflow/infinity",
     "platform": "github",
     "sourceUrl": "https://github.com/infiniflow/infinity",
-    "sourceVersion": "a1285e36",
+    "sourceVersion": "252f8ddf",
     "license": "Apache-2.0",
-    "contentHash": "c9a1c3aa9c4c097c7f99c10597fd8a9817d274392f0a3eb80f1cf35accdaf935",
-    "lastHarvestedAt": "2026-12-04T05:05:32.332Z",
+    "contentHash": "04d0dbe12416c0da8b2b00cf58b4a78131ee38f1d6bf0c688a6c678db0c83c01",
+    "lastHarvestedAt": "2026-12-05T06:40:55.173Z",
     "learningId": "learn-github-infiniflow-infinity"
   },
   "astral-sh-ruff": {

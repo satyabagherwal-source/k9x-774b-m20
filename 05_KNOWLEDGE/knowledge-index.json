@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T06:30:48.655Z",
+  "last_updated": "2026-12-05T06:41:01.558Z",
   "total_verified_learnings": 9224,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30756,
+  "total_items": 30761,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112425,10 +112425,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "67489a95",
-      "content_hash": "ce8efe80f334fc546bb6247d9a2554efbd3879ac005ba65ec3fe13f2aababf7b",
+      "source_version": "aeb0f740",
+      "content_hash": "1a0c92cfb2ea8f10d74d24a10a977526c52aa2beec9b158b3e6ab23cd9c94819",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T01:41:41.612Z"
+      "persisted_at": "2026-12-05T06:40:51.874Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -220255,8 +220255,8 @@
       "slug": "infiniflow-infinity",
       "platform": "github",
       "source_url": "https://github.com/infiniflow/infinity",
-      "source_version": "a1285e36",
-      "content_hash": "c9a1c3aa9c4c097c7f99c10597fd8a9817d274392f0a3eb80f1cf35accdaf935",
+      "source_version": "252f8ddf",
+      "content_hash": "04d0dbe12416c0da8b2b00cf58b4a78131ee38f1d6bf0c688a6c678db0c83c01",
       "dossier_path": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "promoted_rules": [
@@ -220349,6 +220349,11 @@
           "number": 12176,
           "title": "convert OpenCC matches to the whole first candidate",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12371,
+          "title": "reclaim unsealed memory on a tick, and let Cleanup own a drop's files",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220356,7 +220361,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T05:05:32.046Z",
+      "verified_at": "2026-12-05T06:40:54.883Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220410,10 +220415,10 @@
       "relative_path": "08_VERIFICATION/infiniflow-infinity-verification-protocol-empirical-defect-shield-for-infiniflow.md",
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow/infinity",
       "repository": "infiniflow/infinity",
-      "source_version": "a1285e36",
-      "content_hash": "adf7d047a7a7117fa9b0a0d9e0c217bc730283cfa7c2fc636fb75efd51192c8d",
+      "source_version": "252f8ddf",
+      "content_hash": "4751ae730db423f3a147327db15b989f049d9170405392a78158627321b6b1a7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T05:05:33.079Z"
+      "persisted_at": "2026-12-05T06:40:55.925Z"
     },
     "learn-github-bitterbot-ai-bitterbot-desktop": {
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -220593,9 +220598,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow-infinity-learnings",
       "repository": "infiniflow-infinity-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4a3dde558c1004cf38c2a95d5423f6a73ff0d3ab407b7c83ad35b5ec6b5ab25",
+      "content_hash": "02244a22934f64a0dd5ab4936594c58d3fcd310b3f6ca40afd8e78ee72a52f77",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T15:48:18.853Z"
+      "persisted_at": "2026-12-05T06:41:01.558Z"
     },
     "candidate_directive-wallet-stop-coinbase-agentkit-sending-analytics-to-coinbase": {
       "item_id": "candidate_directive-wallet-stop-coinbase-agentkit-sending-analytics-to-coinbase",
@@ -226455,8 +226460,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "67489a95",
-      "content_hash": "955684b86e1935075e624eb603400fb12eec1517ade4717e091ff37fdfb101ae",
+      "source_version": "aeb0f740",
+      "content_hash": "51ec17c0c5dc41c444a4de8615b5f130c44cad25048fc7ac7fbfc0a106e2faeb",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -226739,6 +226744,11 @@
           "number": 12339,
           "title": "ssh/tailssh: report terminated session exit before the SIGKILL grace ends",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12370,
+          "title": "ssh/tailssh: report command exit status through login on macOS",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226746,7 +226756,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T01:41:40.489Z",
+      "verified_at": "2026-12-05T06:40:50.801Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226849,9 +226859,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tailscale-tailscale-learnings",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "97ebee7844accb989c7603ced98d3b7033a6c8cc39213cfa31a7b5964b07efaf",
+      "content_hash": "929f45252162e457779fbf9f6b4d6fedbaa2b6d5af3cfd8fcf9b7e7fb0693988",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T01:41:47.206Z"
+      "persisted_at": "2026-12-05T06:41:00.339Z"
     },
     "learn-huggingface-stabilityai-stable-diffusion-3-medium": {
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
@@ -292703,7 +292713,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/moonshotai/Kimi-K3",
       "source_version": "hf-moonshotai-kimi-k3",
-      "content_hash": "321a03c69703c002e164bc50f0c9d100231eadef5f01f1c31439d9a380a25318",
+      "content_hash": "d6f7e5fec43e5696a9dc4166aba0a99ebd1c64b3743f85ae058202b659082e1c",
       "dossier_path": "07_PROJECT_LEARNING/hf-moonshotai-kimi-k3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-moonshotai-kimi-k3-learnings.md",
       "promoted_rules": [],
@@ -292712,7 +292722,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T12:23:51.216Z",
+      "verified_at": "2026-12-05T06:40:40.152Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -292729,9 +292739,9 @@
       "title": "Research & Knowledge Intelligence: moonshotai/Kimi-K3 Core Invariants",
       "repository": "moonshotai/Kimi-K3",
       "source_version": "hf-moonshotai-kimi-k3",
-      "content_hash": "c76e1b504f677208db44923ea3ad6f963e7be0b14881d4b66a5d2a6dfe9ab62b",
+      "content_hash": "005ddd459a5873075eca25fafb241680f8f09b90b801a7a9672cb1e0f74fcae8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T12:23:51.771Z"
+      "persisted_at": "2026-12-05T06:40:40.735Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-learnings-core-invariants",
@@ -292741,9 +292751,9 @@
       "title": "Research & Knowledge Intelligence: hf-moonshotai-kimi-k3-learnings Core Invariants",
       "repository": "hf-moonshotai-kimi-k3-learnings",
       "source_version": "HEAD",
-      "content_hash": "68248bc7b8d6ffb5fcbe2eab5f00e7943143a96432ee0318b019b2d88397f2b3",
+      "content_hash": "b78048dc6f6f48a6fc4f88f990a8337aa5ed85b0801f6bf3680826532548b5f3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T12:24:11.239Z"
+      "persisted_at": "2026-12-05T06:40:59.154Z"
     },
     "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-learnings-core-invaria",
@@ -302958,10 +302968,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "67489a95",
-      "content_hash": "243f9b9ced6f8af37c579139521d2b9bd85eb6ae49a839a97aa57f012a302ab1",
+      "source_version": "aeb0f740",
+      "content_hash": "7840a31ca3f0f3f14d98ac289bffa80444f1e8a8466d19c1fd699d1ac39a13b8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T01:41:41.360Z"
+      "persisted_at": "2026-12-05T06:40:51.632Z"
     },
     "rule-9268": {
       "learning_id": "rule-9268",
@@ -302997,9 +303007,9 @@
       "title": "Technical Construction Intelligence: tailscale-tailscale-learnings Core Invariants",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "4abaf9f17d50e30d7e9eb7d48561646a08383bdd7a23f782b432bd676f0506fa",
+      "content_hash": "a6e5e50deb09cb51ca794a66122ba325e970a6944e51401bb2aac5826e2b2992",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T01:41:46.959Z"
+      "persisted_at": "2026-12-05T06:41:00.109Z"
     },
     "rule-9269": {
       "learning_id": "rule-9269",
@@ -309844,10 +309854,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-infiniflow-infinity-technical-construction-intelligence-infiniflow-infinity-core.md",
       "title": "Technical Construction Intelligence: infiniflow/infinity Core Invariants",
       "repository": "infiniflow/infinity",
-      "source_version": "62e00ca0",
-      "content_hash": "b1f2db06a0da67b046ae2bf860f74a46b0b00bb719f661f7b35a19403c8ae5c1",
+      "source_version": "252f8ddf",
+      "content_hash": "122fec865e458d2165ba812318396d65c2df11be577db4a5975ac691a2eb0711",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T07:54:31.743Z"
+      "persisted_at": "2026-12-05T06:40:55.701Z"
     },
     "rule-9426": {
       "learning_id": "rule-9426",
@@ -330058,9 +330068,9 @@
       "title": "Technical Construction Intelligence: infiniflow-infinity-learnings Core Invariants",
       "repository": "infiniflow-infinity-learnings",
       "source_version": "HEAD",
-      "content_hash": "fb0a38d2025ff52e01dfb4a2466f9b7ca414c69c27b6711854b71f08037159d0",
+      "content_hash": "f8bd3bf7a8ab8d5f65770ca8eea8258b8058baa7ecd64d06afba9c8de370b8c2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T15:48:18.521Z"
+      "persisted_at": "2026-12-05T06:41:01.323Z"
     },
     "rule-9884": {
       "learning_id": "rule-9884",
@@ -426550,6 +426560,70 @@
       "content_hash": "ef5df8b13d3043c382fcf0b569e34c977392d48afbd494829039e043b69253d4",
       "domain_letter": "B",
       "persisted_at": "2026-12-05T06:30:45.848Z"
+    },
+    "rule-12370": {
+      "learning_id": "rule-12370",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12370,
+      "title": "ssh/tailssh: report command exit status through login on macOS",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "aeb0f740",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T06:40:50.801Z"
+    },
+    "candidate_directive-ssh-tailssh-report-command-exit-status-through-login-on-macos": {
+      "item_id": "candidate_directive-ssh-tailssh-report-command-exit-status-through-login-on-macos",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NE1W-ssh-tailssh-report-command-exit-status-through-login-on-macos.md",
+      "title": "ssh/tailssh: report command exit status through login on macOS",
+      "repository": "tailscale-tailscale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9370c82d0a7ba361170f9239a7a9fa12af7de1b9e5147e0f32d8c033f21cf708",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T06:40:59.876Z"
+    },
+    "rule-12371": {
+      "learning_id": "rule-12371",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12371,
+      "title": "reclaim unsealed memory on a tick, and let Cleanup own a drop's files",
+      "source_url": "https://github.com/infiniflow/infinity",
+      "source_version": "252f8ddf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T06:40:54.883Z"
+    },
+    "candidate_directive-reclaim-unsealed-memory-on-a-tick-and-let-cleanup-own-a-drop-s-files": {
+      "item_id": "candidate_directive-reclaim-unsealed-memory-on-a-tick-and-let-cleanup-own-a-drop-s-files",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NAN7-reclaim-unsealed-memory-on-a-tick-and-let-cleanup-own-a-drop-s-files.md",
+      "title": "reclaim unsealed memory on a tick, and let Cleanup own a drop's files",
+      "repository": "infiniflow/infinity",
+      "source_version": "252f8ddf",
+      "content_hash": "aaabbef1d845f4ef7dae15eddbc780f639222c2bce2ad2ffc25380caeb6cc872",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T06:40:55.463Z"
+    },
+    "candidate_directive-executor-reclaim-unsealed-memory-on-a-tick-and-let-cleanup-own-a-drop-s-files": {
+      "item_id": "candidate_directive-executor-reclaim-unsealed-memory-on-a-tick-and-let-cleanup-own-a-drop-s-files",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NEZO-executor-reclaim-unsealed-memory-on-a-tick-and-let-cleanup-own-a-drop-s-files.md",
+      "title": "executor: reclaim unsealed memory on a tick, and let Cleanup own a drop's files",
+      "repository": "infiniflow-infinity-learnings",
+      "source_version": "HEAD",
+      "content_hash": "69a81a89405ec32eaaa0dac390c7615acf4f7e0341a579e50690c84b705fb624",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T06:41:01.096Z"
     }
   },
   "ai-builder-brain": {

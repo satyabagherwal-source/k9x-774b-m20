@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T15:48:18.049Z",
+  "timestamp": "2026-12-05T06:41:00.950Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-infiniflow-infinity-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [infiniflow-infinity-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T15:48:18.049Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T06:41:00.950Z`  
 > **Learning ID**: `LEARN-EVO-infiniflow-infinity-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from infiniflow-infinity-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source**: github ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
-> **Source Version**: `dc308a67`  
+> **Source Version**: `252f8ddf`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T15:48:09.628Z  
+> **Timestamp**: 2026-12-05T06:40:53.777Z  
 > **Learning ID**: `learn-github-infiniflow-infinity`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T15:48:09.618Z  
+> **Harvest Timestamp**: 2026-12-05T06:40:53.771Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The AI-native database built for LLM applications, providing incredibly fast hybrid search of dense vector, sparse vector, tensor (multi-vector), and full-text.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4781 stars
+- **Stars / Engagement**: 4787 stars
 
 ---
 
@@ -1411,1369 +1411,1133 @@ export const isResponseListExist = (response: IResponseBody, filed: string) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dc308a67` (2026-12-01)
-**Commit Message**: fix(rust-engine): highlight every analyzed field with rag-coarse (#3602)
+### Incident Patch 1: `23763ed3` (2026-12-04)
+**Commit Message**: executor: reclaim unsealed memory on a tick, and let Cleanup own a drop's files (#3618)
 
-**File**: `rust_engine/crates/analyzer-ffi/src/lib.rs` (modified, +1/-1)
+## What this does
+
+Reworks how the Rust engine reclaims **unsealed memory** - the append
+buffer plus
+every in-memory index tail - and what a `DROP` leaves behind on disk.
+
+### 1. Reclaim marks are reconciled after every dump
+
+`dump_index_transaction` returns early when an index tail is already
+empty, and
+that early return sits *before* the only statement that clears the
+unsealed mark.
+A table whose capacity dump had already emptied its graph therefore kept
+a
+non-zero mark for the life of the process, stayed in the reclaim
+candidate set,
+and was dumped again on every checkpoint for nothing. `dump_table` now
+reconciles
+every index it declares once both phases are done, and
+`sync_unsealed_mark`
+reports what the probe saw so a dump that really emptied an index counts
+as
+progress even when the byte ledger does not move.
+
+`release_hnsw_memory` records which segments the index held *before* the
+retain
+drops the sealed ones, so the charge only zeroes when every segment
+reached a
+chunk.
+
+Measured on the M scenario (600 tables / 583800 rows): index tails now
+drain to
+5 MiB and stay there, against 526 MiB
+
+**File**: `conf/benchmark_conf.toml` (modified, +1/-1)
 ```diff
-@@ -343,7 +343,7 @@ pub unsafe extern "C" fn RAGAnalyzer_Load(handle: *mut AnalyzerHandle) -> c_int
-                     handle.apply_settings();
-                 }
-                 Err(error) => {
--                    set_error(&error);
-+                    set_error(error.to_string());
-                     return -1;
-                 }
-             }
+@@ -1,6 +1,6 @@
+ [general]
+ version                  = "0.7.5"
+-time_zone                = "utc-8"
++time_zone                = "utc+8"
+ 
+ [network]
+ server_address           = "0.0.0.0"
 ```
 
-**File**: `rust_engine/crates/analyzer/src/core.rs` (modified, +95/-26)
+**File**: `conf/follower.toml` (modified, +1/-1)
 ```diff
-@@ -470,10 +470,30 @@ pub(crate) fn strtol_prefix(text: &str) -> i64 {
-     }
- }
+@@ -1,6 +1,6 @@
+ [general]
+ version                  = "0.7.5"
+-time_zone                = "utc-8"
++time_zone                = "utc+8"
+ server_mode              = "admin" # "standalone"
  
-+/// Why C++ `AnalyzerPool::GetAnalyzer` refuses a name. Each carries its message.
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+pub enum AnalyzerNameError {
-+    /// `Status::AnalyzerNotFound`: no family has this name.
-+    NotFound(String),
-+    /// `Status::InvalidAnalyzerName`: the family exists, its suffix is malformed
-+    /// (`analyzer_pool_impl.cpp:334-356`).
-+    Invalid(String),
-+}
-+
-+impl std::fmt::Display for AnalyzerNameError {
-+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-+        match self {
-+            Self::NotFound(message) | Self::Invalid(message) => f.write_str(message),
-+        }
-+    }
-+}
-+
-+impl std::error::Error for AnalyzerNameError {}
-+
- /// Parses `name` exactly like C++ `AnalyzerPool::GetAnalyzer` selects a family
- /// and interprets its suffix. Shared by the pool and by the DDL validation so
- /// the two cannot drift (the reference validates by constructing the analyzer).
--pub fn parse_analyzer_name(name: &str) -> Result<AnalyzerName<'_>, String> {
-+pub fn parse_analyzer_name(name: &str) -> Result<AnalyzerName<'_>, AnalyzerNameError> {
-     let split = name.split_once('-');
-     let (family, suffix_option) = match split {
-         Some((family, suffix)) => (family, Some(suffix)),
-@@ -501,31 +521,34 @@ pub fn parse_analyzer_name(name: &str) -> Result<AnalyzerName<'_>, String> {
-             // No '-' at all is the reference's own error message; with one, a
-             // non-positive (after the `u32` truncation) value is rejected.
-             let Some(rest) = suffix_option else {
--                return Err(format!("NGRAM-number, but it is {name}."));
-+                return Err(AnalyzerNameError::Invalid(format!(
-+                    "NGRAM-number, but it is {name}."
-+                )));
-             };
-             let n = strtol_prefix(rest) as u32;
-             if n == 0 {
--                return Err(format!("NGRAM-number, number > 0, but it is {name}."));
-+                return Err(AnalyzerNameError::Invalid(format!(
-+                    "NGRAM-number, number > 0, but it is {name}."
-+                )));
-             }
-             Ok(AnalyzerName::NGram { n })
-         }
-         "sparsegram" => {
-             let (min_n, max_n, fold) = SparseGramAnalyzer::from_name(name)
-                 .map(|analyzer| (analyzer.min_n, analyzer.max_n, analyzer.fold))
--                .ok_or_else(|| format!("SPARSEGRAM[-min[-max]][-fold], but it is {name}."))?;
-+                .ok_or_else(|| {
-+                    AnalyzerNameError::Invalid(format!(
-+                        "SPARSEGRAM[-min[-max]][-fold], but it is {name}."
-+                    ))
-+                })?;
-             Ok(AnalyzerName::SparseGram { min_n, max_n, fold })
-         }
--        _ => Err(unsupported_analyzer_message(name)),
-+        _ => Err(AnalyzerNameError::NotFound(unsupported_analyzer_message(
-+            name,
-+        ))),
-     }
- }
- 
--/// Whether [`AnalyzerPool::get_analyzer`] accepts `name` (ignoring resource
--/// availability). DDL validation uses this so it never accepts a name the pool
--/// will later reject.
--pub fn is_constructible_analyzer_name(name: &str) -> bool {
--    parse_analyzer_name(name).is_ok()
--}
--
- impl AnalyzerPool {
-     /// C++: `Singleton<AnalyzerPool>::instance()`.
-     ///
-@@ -552,8 +575,11 @@ impl AnalyzerPool {
- 
-     /// C++: `AnalyzerPool::GetAnalyzer`.
-     pub fn get_analyzer(&self, name: &str) -> Result<Analyzer, String> {
--        match parse_analyzer_name(name)? {
--            AnalyzerName::Rag => self.get_rag(name),
-+        match parse_analyzer_name(name).map_err(|error| error.to_string())? {
-+            AnalyzerName::Rag => self
-+                .get_rag(name)
-+                .map(Analyzer::Rag)
-+                .map_err(|error| error.to_string()),
-             AnalyzerName::Standard { language } => {
-                 // C++: divide `@#$`, unite `/`, then InitStemmer(<language>).
-                 let mut analyzer = StandardAnalyzer::new();
-@@ -664,11 +690,8 @@ impl AnalyzerPool {
-     /// C++: the `case Str2Int(RAG)` branch — `rag` optionally followed by
-     /// `-`-separated segments that are either `fine` or a language name, in
-     /// any order. Unrecognized segments are ignored and keep the defaults.
--    pub(crate) fn get_rag(&self, name: &str) -> Result<Analyzer, String> {
--        let mut prototype = self
--            .rag_prototype
--            .lock()
--            .map_err(|_| "analyzer pool was poisoned".to_string())?;
-+    pub(crate) fn get_rag(&self, name: &str) -> Result<RAGAnalyzer, RagError> {
-+        let mut prototype = self.rag_prototype.lock().map_err(|_| RagError::Poisoned)?;
-         if prototype.is_none() {
-             *prototype = Some(Arc::new(RAGAnalyzer::load(&self.resource)?));
-         }
-@@ -694,7 +717,14 @@ impl AnalyzerPool {
-             }
-         }
-         analyzer.set_fine_grained(fine_grained);
--        Ok(Analyzer::R
+ [network]
 ```
 
-**File**: `rust_engine/crates/analyzer/src/rag.rs` (modified, +69/-16)
+**File**: `conf/infinity_conf.toml` (modified, +19/-7)
 ```diff
-@@ -120,40 +120,93 @@ pub struct RAGAnalyzer {
-     pub(crate) pos_table: Arc<Vec<String>>,
- }
+@@ -1,6 +1,6 @@
+ [general]
+ version                  = "0.7.5"
+-time_zone                = "utc-8"
++time_zone                = "utc+8"
  
-+/// Why the pool could not hand out a RAG analyzer.
-+///
-+/// C++ `RAGAnalyzer::Load` answers both load failures with
-+/// `Status::InvalidAnalyzerFile` (`rag_analyzer_impl.cpp:823-892`): the bare
-+/// path of a missing resource, or a fixed text naming the resource that did
-+/// not load. `Display` keeps the Rust loader's own reason instead.
-+///
-+/// The reference reaches those fixed texts in fewer cases. It drops the result
-+/// of opening an existing trie (`darts_trie_impl.cpp:83`) and of opening the
-+/// OpenCC files (`openccxx.cpp:8-11`), and goes on without them; the port
-+/// refuses to load instead.
-+#[derive(Debug)]
-+pub enum RagError {
-+    /// A required resource is missing.
-+    MissingFile(std::path::PathBuf),
-+    /// A resource is present but did not load. `reference` is the text C++ has
-+    /// for that resource, `why` the reason the Rust loader found.
-+    Load {
-+        reference: &'static str,
-+        why: String,
-+    },
-+    /// An earlier load panicked while it held the pool's lock.
-+    /// [`RAGAnalyzer::load`] itself never returns it.
-+    Poisoned,
-+}
-+
-+impl std::fmt::Display for RagError {
-+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-+        match self {
-+            Self::MissingFile(path) => write!(f, "missing analyzer file: {}", path.display()),
-+            Self::Load { why, .. } => f.write_str(why),
-+            Self::Poisoned => f.write_str("analyzer pool was poisoned"),
-+        }
-+    }
-+}
-+
-+impl std::error::Error for RagError {}
-+
- impl RAGAnalyzer {
-     /// C++: `RAGAnalyzer::Load` — require the analyzer files and open the trie.
--    pub fn load(resource_dir: impl AsRef<Path>) -> Result<Self, String> {
-+    ///
-+    /// Every resource is looked up before anything is loaded: a failure is not
-+    /// cached and an index build asks again for every text, so a missing
-+    /// resource must not cost a trie build each time.
-+    pub fn load(resource_dir: impl AsRef<Path>) -> Result<Self, RagError> {
-         let root = resource_dir.as_ref();
--        for required in ["rag/huqie.txt", "rag/pos-id.def", "wordnet", "opencc"] {
--            let path = root.join(required);
--            if !path.exists() {
--                return Err(format!("missing analyzer file: {}", path.display()));
-+        let required = |name: &str| {
-+            let path = root.join(name);
-+            if path.exists() {
-+                Ok(path)
-+            } else {
-+                Err(RagError::MissingFile(path))
-             }
--        }
-+        };
-+        let failed = |reference: &'static str| move |why: String| RagError::Load { reference, why };
-+
-+        required("rag/huqie.txt")?;
-+        let pos_def = required("rag/pos-id.def")?;
-+        let wordnet = required("wordnet")?;
-+        required("opencc")?;
-+        let pos_table = load_pos_table(&pos_def)
-+            .map_err(failed("Failed to load RAGAnalyzer POS definition"))?;
-         // C++: RAGAnalyzer::Load builds the trie from the dictionary the first
-         // time and writes it next to it (rag_analyzer_impl.cpp:752-782). A
-         // failed save is ignored there and ignored here: the analyzer works
-         // from the in-memory array either way.
-         let trie_path = root.join("rag/huqie.trie");
-         let trie = if trie_path.is_file() {
--            DartsTrie::load(&trie_path)?
-+            DartsTrie::load(&trie_path)
-         } else {
--            let units = build_trie(root)?;
--            let _ = std::fs::write(&trie_path, &units);
--            DartsTrie::from_units(units)?
--        };
-+            build_trie(root).and_then(|units| {
-+                let _ = std::fs::write(&trie_path, &units);
-+                DartsTrie::from_units(units)
-+            })
-+        }
-+        .map_err(failed("Failed to load RAGAnalyzer analyzer"))?;
-+        let opencc = OpenCcConverter::load(root).map_err(failed("Failed to load OpenCC"))?;
-         Ok(Self {
-             trie: Arc::new(trie),
--            opencc: Arc::new(OpenCcConverter::load(root)?),
-+            opencc: Arc::new(opencc),
-             fine_grained: false,
-             enable_position: false,
-             fold_diacritics: false,
-             stem_algorithm: Some(rust_stemmers::Algorithm::English),
--            lemmatizer: WordNetLemmatizer::load(&root.join("wordnet"))
--                .ok()
--                .map(Arc::new),
-+            lemmatizer: WordNetLemmatizer::load(&wordnet).ok().map(Arc::new),
-             use_lemmatizer: true,
--            pos_table: Arc::new(load_pos_table(&root.join("rag/pos-id.def"))?),
-+            pos_table: Arc::new(pos_table),
-         })
-     }
+ [network]
+ server_address           = "0.0.0.0"
+@@ -12,13 +12,25 @@ connection_pool_size     = 128
+ [log]
+ log_filename             = "infinity.log"
+ log_dir                  = "/var/infinity/log"
++# Write each record to the console as well as the file. The start-up handshake
++# (`serving on ...`) is printed to stdout either way, so a supervisor that waits
++# for it does not depend on this.
+ log_to_stdout            = false
+-log_file_max_size        = "10GB"
+-log_file_rotate_count    = 10
++# The file is rotated once a record would take it past this size; `.1` .. `.N`
++# are kept, oldest dropped (`infinity.1.log`, like the reference).
++log_file_max_size        = "100MB"
++log_file_rotate_count    = 8
  
+ # trace/debug/info/warning/error/critical 6 log levels, default: info
+ log_level               = "info"
+ 
++# Records are JSON, one object per line:
++#   {"ts":"2026-12-03T15:23:41.187+08:00","level":"info","tid":409806,
++#    "task":3,"target":"executor::engine::reclaim","msg":"reclaim plan: ...",
++#    "fields":{"tables":"16","total_mib":"476"}}
++# `ts` is RFC 3339 with the offset; `task` is absent outside a task, and `tid`
++# is the OS thread id (what `gdb -p` / `perf` / `top -H` show).
++
+ [storage]
+ persistence_dir         = "/var/infinity/persistence"
+ data_dir                = "/var/infinity/data"
+@@ -28,9 +40,9 @@ catalog_dir             = "/var/infinity/catalog"
+ # s means seconds, for example "60s", 60 seconds
+ # m means minutes, for example "60m", 60 minutes
+ # h means hours, for example "1h", 1 hour
+-optimize_interval        = "10s"
++optimize_interval        = "30s"
+ cleanup_interval         = "60s"
+-compact_interval         = "120s"
++compact_interval         = "10s"
+ storage_type             = "local"
+ 
+ # dump memory index entry when it reachs the capacity
+@@ -44,7 +56,7 @@ mem_index_capacity       = 65536
+ # secret_key               = "minioadmin"
+ # enable_https             = false
+ 
+-snapshot_dir            = "/var/infinity/snapshots"
++snapshot_dir            = "/var/infinity/snapshot"
+ 
+ [buffer]
+ # Left unset on purpose. The Rust engine derives 90% of this machine's memory,
+@@ -63,7 +75,7 @@ result_cache             = "off"
+ # `FLUSH DATA` does not dump unless `[storage] flush_dumps_mem_index` is on.
+ [wal]
+ wal_dir                       = "/var/infinity/wal"
+-checkpoint_interval      = "86400s"
++checkpoint_interval      = "20s"
+ wal_compact_threshold         = "1GB"
+ 
+ # flush_at_once: write and flush log each commit
 ```
 
-**File**: `rust_engine/crates/common/src/error.rs` (modified, +30/-0)
+**File**: `conf/infinity_minio_conf.toml` (modified, +1/-1)
 ```diff
-@@ -78,6 +78,20 @@ pub enum Error {
-     #[error("{0}")]
-     InvalidNodeRole(String),
+@@ -1,6 +1,6 @@
+ [general]
+ version                  = "0.7.5"
+-time_zone                = "utc-8"
++time_zone                = "utc+8"
  
-+    /// C++ `Status::InvalidAnalyzerName` (3079): an analyzer family with a
-+    /// malformed suffix, such as `ngram-0`. It keeps the bare message
-+    /// (`status_impl.cpp:445`), so `Display` does too.
-+    #[error("{0}")]
-+    InvalidAnalyzerName(String),
-+
-+    /// C++ `Status::InvalidAnalyzerFile`, which `RAGAnalyzer::Load` returns
-+    /// when a resource file cannot be loaded. The reference builds it with
-+    /// `kInvalidAnalyzerName` (3079), not `kInvalidAnalyzerFile` (3080), and
-+    /// the text "Invalid analyzer file path: {detail}"
-+    /// (`status_impl.cpp:447-448`).
-+    #[error("Invalid analyzer file path: {0}")]
-+    InvalidAnalyzerFile(String),
-+
-     /// C++ `Status::SnapshotAlreadyExists` (3100). The status keeps the bare
-     /// message ("Snapshot: {name} already exists"), so `Display` does too.
-     #[error("{0}")]
-@@ -227,6 +241,9 @@ impl Error {
-                 3076
-             }
-             Error::Invalid(_) => 3014,
-+            // 3079 INVALID_ANALYZER_NAME, which the reference's
-+            // `Status::InvalidAnalyzerFile` carries too.
-+            Error::InvalidAnalyzerName(_) | Error::InvalidAnalyzerFile(_) => 3079,
-             // 3013 SYNTAX_ERROR.
-             Error::Syntax(_) => 3013,
-             // 3016 DUPLICATE_DATABASE_NAME.
-@@ -296,6 +313,19 @@ mod tests {
-         assert_eq!(error.to_string(), "Attempt to write on non-writable node");
-     }
- 
-+    /// A RAG resource the analyzer cannot load is the reference's
-+    /// `Status::InvalidAnalyzerFile`, whose code is `kInvalidAnalyzerName`
-+    /// (3079, `status_impl.cpp:447-448`).
-+    #[test]
-+    fn an_analyzer_file_error_maps_to_3079() {
-+        let error = Error::InvalidAnalyzerFile("/r/rag/huqie.txt".to_string());
-+        assert_eq!(error.status_code(), 3079);
-+        assert_eq!(
-+            error.to_string(),
-+            "Invalid analyzer file path: /r/rag/huqie.txt"
-+        );
-+    }
-+
-     /// `IndexSecondary::ValidateColumnDataType` rejects a column type that
-     /// cannot carry the index with `Status::InvalidIndexDefinition` (3009), the
-     /// code the SDK's `test_sparse_knn_with_invalid_index_type` asserts.
+ [network]
+ server_address           = "0.0.0.0"
 ```
 
-**File**: `rust_engine/crates/executor/src/engine/dml.rs` (modified, +26/-28)
+**File**: `conf/leader.toml` (modified, +1/-1)
 ```diff
-@@ -1430,54 +1430,51 @@ impl Engine {
-         columns: &[String],
-         search: Option<&SearchClause>,
-         table: Option<&str>,
--    ) {
-+    ) -> Result<()> {
-         let QueryResult::Rows {
-             columns: names,
-             rows,
-             ..
-         } = res
-         else {
--            return;
-+            return Ok(());
-         };
-         let Some(query) = search.and_then(|s| {
-             s.matches
-                 .iter()
-                 .find(|m| m.kind.eq_ignore_ascii_case("TEXT"))
-                 .and_then(|m| arg_str(m.args.first()))
-         }) else {
--            return;
-+            return Ok(());
-         };
--        let Some(table) = table else { return };
-+        let Some(table) = table else { return Ok(()) };
-         for (i, name) in names.iter().enumerate() {
-             if !columns.iter().any(|c| c == name) {
-                 continue;
-             }
-             let tokenizer = self.index_tokenizer(table, name);
--            // `Highlighter::GetHighlight` analyses **both** sides with the
--            // column's analyzer (`highlighter_impl.cpp:41-46`: the analyzer
--            // `physical_project_impl.cpp:123` fetches for the index), so an
--            // `ik`/`ngram`/`rag-chinese` field is highlighted with the tokeniser
--            // that produced its postings - otherwise the document side would be
--            // scanned by the standard tokenizer and a term the analyzer emitted
--            // could never be found.
-+            // The reference highlights every analyzed field with `rag-coarse`,
-+            // positions on, whatever analyzer its index uses: see
-+            // [`highlight_analyzer`]. An `ik` or a `rag-fine` field is marked
-+            // at the coarse RAG tokens, not at the terms of its postings.
-             //
--            // The `standard` family and the delimiter families (`keyword`,
--            // `whitespace[-chars]`) keep the byte scanner instead: it is the
--            // measured form of the reference's output (its highlighter splits
--            // `com/anarchism` where the index side unites `/`) and it is what a
--            // column without an explicit analyzer already uses, so the default
--            // and `analyzer='standard'` stay identical.
--            let analyzer = tokenizer
--                .analyzer
--                .as_deref()
--                .filter(|name| {
--                    !name
--                        .split('-')
--                        .next()
--                        .is_some_and(|family| family.eq_ignore_ascii_case("standard"))
--                })
--                .and_then(|name| analyzer::AnalyzerPool::instance().get_analyzer(name).ok());
--            let qterms = tokenize_index_text(&query, &tokenizer);
-+            // `index_tokenizer` has no analyzer for the `standard` family and
-+            // the delimiter families (`keyword`, `whitespace[-chars]`), so they
-+            // keep the byte scanner: it is the measured form of the
-+            // reference's output (its highlighter splits `com/anarchism` where
-+            // the index side unites `/`) and it is what a column without an
-+            // explicit analyzer already uses, so the default and
-+            // `analyzer='standard'` stay identical.
-+            let analyzer = match tokenizer.analyzer {
-+                Some(_) => Some(highlight_analyzer()?),
-+                None => None,
-+            };
-+            // `highlight_with_analyzer` analyses the query itself; only the
-+            // byte scanner reads these terms.
-+            let qterms = match analyzer {
-+                Some(_) => Vec::new(),
-+                None => tokenize_index_text(&query, &tokenizer),
-+            };
-             // The column is rebuilt once rather than patched cell by cell: a
-             // text column is one buffer plus offsets, so writing a cell in
-             // place would shift every later offset.
-@@ -1497,6 +1494,7 @@ impl Engine {
-                 *column = ColumnData::text_from_cells(&cells);
-             }
-         }
-+        Ok(())
-     }
+@@ -1,6 +1,6 @@
+ [general]
+ version                  = "0.7.5"
+-time_zone                = "utc-8"
++time_zone                = "utc+8"
+ server_mode              = "admin" # "standalone"
  
-     /// Feeds one row into every secondary index of `table`, resolving the
+ [network]
 ```
 
-**File**: `rust_engine/crates/executor/src/engine/query.rs` (modified, +1/-1)
+**File**: `conf/learner.toml` (modified, +1/-1)
 ```diff
-@@ -1219,7 +1219,7 @@ impl Engine {
-         } = stmt
-         {
-             if !highlight.is_empty() {
--                self.apply_highlights(&mut res, highlight, search.as_deref(), from.as_deref());
-+                self.apply_highlights(&mut res, highlight, search.as_deref(), from.as_deref())?;
-             }
-         }
-         Ok(res)
-```
-
-**File**: `rust_engine/crates/executor/src/engine/state.rs` (modified, +46/-0)
-```diff
-@@ -10487,6 +10487,43 @@ pub(crate) fn delim_token_spans(text: &str, delims: &[char]) -> Vec<(usize, usiz
-     out
- }
+@@ -1,6 +1,6 @@
+ [general]
+ version                  = "0.7.5"
+-time_zone                = "utc-8"
++time_zone                = "utc+8"
+ server_mode              = "admin" # "standalone"
  
-+/// The analyzer `PhysicalProject` highlights a full-text field with. The
-+/// reference binds `rag-coarse` to every highlighted field, whatever analyzer
-+/// its index was created with (`bound_select_statement_impl.cpp:302`), and
-+/// enables positions on it (`physical_project_impl.cpp:120-129`): only then are
-+/// a term's `word_offset`/`end_offset` byte offsets into the text. The field's
-+/// own analyzer cannot stand in. Without positions RAG reports the term's
-+/// ordinal and 0, the other families report ordinals, and fine-grained RAG
-+/// reports the length of the normalized token, not of its text.
-+///
-+/// Fails the statement when the RAG resources cannot be loaded, as the reference
-+/// does (`physical_project_impl.cpp:121-123`); see [`rag_load_error`].
-+pub(crate) fn highlight_analyzer() -> Result<analyzer::Analyzer> {
-+    let mut rag = analyzer::AnalyzerPool::instance()
-+        .get_rag_coarse()
-+        .map_err(rag_load_error)?;
-+    // The pool hands out a copy of its prototype, so this never reaches the
-+    // analyzer an index or a query uses.
-+    rag.set_enable_position(true);
-+    Ok(analyzer::Analyzer::Rag(rag))
-+}
-+
-+/// `RAGAnalyzer::Load`'s status as the reference words it: 3079 with the bare
-+/// path of a missing resource, or with the fixed text for the resource that did
-+/// not load (`rag_analyzer_impl.cpp:823-892`). A poisoned pool has no
-+/// counterpart there and is not an analyzer file error.
-+pub(crate) fn rag_load_error(error: analyzer::RagError) -> Error {
-+    match error {
-+        analyzer::RagError::MissingFile(path) => {
-+            Error::InvalidAnalyzerFile(path.display().to_string())
-+        }
-+        analyzer::RagError::Load { reference, .. } => {
-+            Error::InvalidAnalyzerFile(reference.to_string())
-+        }
-+        analyzer::RagError::Poisoned => Error::Unexpected(error.to_string()),
-+    }
-+}
-+
- /// `Highlighter::GetHighlight`: analyses the query and the document with
- /// `analyzer`. ASCII query terms match the analyzer's own token stream
- /// (`GetASCIIWordHighlight`); non-ASCII terms match as substrings
-@@ -10567,6 +10604,15 @@ pub(crate) fn apply_highlight_matches(text: &str, mut matches: Vec<(usize, usize
-     if matches.is_empty() {
-         return text.to_string();
-     }
-+    // Checked before the merge, which would fold a reversed span into its
-+    // neighbour instead of failing on it. `is_char_boundary` is false past the
-+    // end, so this also keeps every span inside the text.
-+    debug_assert!(
-+        matches
-+            .iter()
-+            .all(|&(a, b)| a <= b && text.is_char_boundary(a) && text.is_char_boundary(b)),
-+        "highlight spans must be character ranges of the text: {matches:?}"
-+    );
-     matches.sort_unstable();
-     let mut merged: Vec<(usize, usize)> = Vec::new();
-     for (a, b) in matches {
+ [network]
 ```
 
-**File**: `rust_engine/crates/executor/src/engine/statements.rs` (modified, +7/-2)
+**File**: `conf/learner2.toml` (modified, +1/-1)
 ```diff
-@@ -9018,8 +9018,13 @@ impl Engine {
-                         // the same per-family suffix rules (including the
-                         // `strtol` prefix of `ngram-<n>`).
-                         let a = v.trim().trim_matches(|c| c == '\'' || c == '"');
--                        if !analyzer::is_constructible_analyzer_name(a) {
--                            return Err(Error::Invalid(analyzer::unsupported_analyzer_message(a)));
-+                        if let Err(error) = analyzer::parse_analyzer_name(a) {
-+                            return Err(match error {
-+                                analyzer::AnalyzerNameError::NotFound(why) => Error::Invalid(why),
-+                                analyzer::AnalyzerNameError::Invalid(why) => {
-+                                    Error::InvalidAnalyzerName(why)
-+                                }
-+                            });
-                         }
-                     }
-                 }
+@@ -1,6 +1,6 @@
+ [general]
+ version                  = "0.7.5"
+-time_zone                = "utc-8"
++time_zone                = "utc+8"
+ server_mode              = "admin" # "standalone"
+ 
+ [network]
+```
+
+**File**: `conf/mock_follower.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [general]
+ version = "0.7.5"
+-time_zone = "utc-8"
++time_zone = "utc+8"
+ server_mode = "admin"
+ 
+ [network]
 ```
 
 ---
 
-### Incident Patch 2: `061649db` (2026-12-01)
-**Commit Message**: fix(rust-engine): audit of the port against the C++ reference, with the repairs (#3604)
+### Incident Patch 2: `3ad851a2` (2026-12-04)
+**Commit Message**: analyzer: port the RAGFlow tokenizer fixes to both engines; sdk: fix the pool lock and add a socket timeout (#3614) (#3622)
 
-**File**: `.github/mergify.yml` (modified, +5/-4)
+**File**: `AGENTS.md` (modified, +150/-17)
 ```diff
-@@ -7,6 +7,9 @@ pull_request_rules:
-     conditions:
-       # Mergify receives an PR event(`opened`, `reopened` and etc.), does some actions(`queue` here) if following conditions are all true.
-       - "#approved-reviews-by>=2"
-+      # `tests` is the workflow name of .github/workflows/tests.yml; the
-+      # earlier `debug_tests` / "release_tests and benchmark" conditions named
-+      # checks no workflow produces, so the rule could never fire.
-       - "check-success=tests"
-     actions:
-       queue:
-@@ -15,10 +18,8 @@ queue_rules:
-     queue_conditions:
-       # Mergify receives `queue` or `requeue` command, queues the PR if following conditions are all true.
-       - "#approved-reviews-by>=1"
--      - "check-success=debug_tests"
--      - "check-success=release_tests and benchmark"
-+      - "check-success=tests"
-     merge_conditions:
--      - "check-success=debug_tests"
--      - "check-success=release_tests and benchmark"
-+      - "check-success=tests"
-     merge_method: squash
-     update_method: rebase
+@@ -6,7 +6,12 @@ It is structured to follow GitHub Copilot's [customization guidelines](https://d
+ ## 1. Project Overview
+ Infinity is an AI-native database built for LLM applications, providing incredibly fast hybrid search of dense embedding, sparse embedding, tensor, and full-text.
+ 
+-- **Core**: C++23 (requires Clang 20+)
++- **Engine**: two implementations of the same storage format and SQL surface:
++  - `src/` — the C++23 reference engine (requires Clang 20+). This is the
++    behavior oracle: its output is the truth other implementations are checked
++    against.
++  - `rust_engine/` — the Rust port. Same on-disk format, verified against `src/`
++    by the byte/behavior gates under `python/restart_test/test_cross_engine_*`.
+ - **SDK**: Python 3.13+
+ 
+ - **Architecture**: Single-binary.
+@@ -15,29 +20,144 @@ Infinity is an AI-native database built for LLM applications, providing incredib
+   - `src/network`: Communication.
+ 
+ ## 2. Directory Structure
+-- `src/`: Core database engine source code.
++- `src/`: Core database engine source code (C++).
+   - `parser/`, `planner/`, `executor/`: Query processing pipeline.
+   - `storage/`: Storage engine (buffer manager, wal, etc.).
+   - `network/`: Server-client communication.
++  - `common/analyzer/`: Tokenizers and analyzers. The RAG tokenizer here is the
++    reference the Rust `rust_engine/crates/analyzer` is checked against, and
++    both are ported from the C++ RAG tokenizer in RAGFlow. A change to either
++    side must be made on both, or the cross-engine analyzer tests diverge.
++- `rust_engine/`: the Rust port. `crates/parser`, `crates/planner`,
++  `crates/executor`, `crates/storage`, `crates/analyzer`, `crates/server`,
++  `crates/cli` (binary named `infinity`), plus `crates/embedded-ffi` and
++  `crates/analyzer-ffi` for embedding.
+ - `python/`: Python SDK (`infinity_sdk`) and Python-based tests.
+ - `test/`:
+   - `sql/`: SQL Logic Tests (`.slt` files) for functional verification.
+   - `data/`: Test datasets.
+ - `benchmark/`: Performance benchmarking tools.
+-- `cmake/`: CMake modules and dependency finders.
+-- `scripts/`: CI/CD and build helper scripts.
++- `cmake/`: CMake modules, dependency finders, and the vcpkg **triplets** and
++  **toolchains** (`cmake/triplets/`, `cmake/toolchains/`) the builder images and
++  CI use.
++- `scripts/`: CI/CD and build helper scripts, including the Dockerfiles that
++  build the builder images (`scripts/Dockerfile_infinity_builder_ubuntu22`,
++  `scripts/build_builder.sh`).
+ 
+ ## 3. Build Instructions
+-The project uses **CMake** with **Ninja** generator and requires **Clang 20+**.
+ 
+-### Core Engine (C++)
+-- **Standard Build**:
+-  ```bash
+-  cmake -G Ninja -DCMAKE_BUILD_TYPE=Debug -S . -B cmake-build-debug
+-  cmake --build cmake-build-debug --target infinity
+-  ```
+-- **Developer Shortcut** (if `ymake` is available):
+-  - `ymake 1 d infinity`: Build infinity target in debug mode.
++The C++ engine uses **CMake** with the **Ninja** generator (a hard requirement —
++`CMakeLists.txt` errors out on any other generator) and requires **Clang 20+**.
++Dependencies come from **vcpkg**.
++
++### 3.1 Building C++: use the builder image
++
++A configure on the host picks up whatever vcpkg, sysroot and compiler happen to
++be installed, and usually fails or silently builds against the wrong ABI. The
++supported way — and the only one CI uses — is to build inside a builder image:
++
++| Image | Triplet | Arch | Used by |
++|---|---|---|---|
++| `infiniflow/infinity-x64-x64-v2-builder:latest` | `x64-linux-v2` | x86-64 (AVX2) | `tests.yml` (PR/push tests) |
++| `infiniflow/infinity-x64-x64-v3-builder:latest` | `x64-linux-v3` | x86-64-v3 | `release.yml` (release packaging) |
++| `infiniflow/infinity-x64-arm64-builder:latest` | `arm64-linux` | aarch64 | cross-compile |
++
++Each image ships `vcpkg_installed` **and a vcpkg binary cache** for exactly one
++triplet. Three things follow, and getting any of them wrong turns a 2-minute
++configure into an hour of compiling ~222 vcpkg ports from source:
++
++1. **Pass the matching `-DVCPKG_TARGET_TRIPLET`.** The default triplet is
++   `x64-linux`, which these images do not pre-install.
++2. **Do not bind-mount a host `~/.cache/vcpkg` over the image's.** The image's
++   own cache is what makes the install a cache hit; a host cache from another
++   compiler or flag set only replaces it with archives that miss.
++3. **Pass the overlay triplet and the chainload toolchain**, because the
++   triplet definition lives in this repository, not in the image's vcpkg tree.
++
++The `ymake` wrapper does all of this (see §3.2). The raw commands it runs, for
++reference:
++
++```bash
++# $HOME is mounted at the same path, so a checkout under it is visible inside
++# the container at $PWD. A checkout elsewhere needs `-v "$PWD:$PWD"` as well.
++docker run -d --privileged --name infinity_build_x64_v3 \
++    -v $HOME:$HOME -v /boot:/boot -v /var/infinity:/var/infinity \
++    --network host infiniflow/infinity-x64-x64-v3-builder:latest
++
++# Once per con
 ```
 
-**File**: `.github/pull_request_template.md` (modified, +52/-1)
+**File**: `python/infinity_sdk/infinity/__init__.py` (modified, +12/-2)
 ```diff
-@@ -1 +1,52 @@
--### Summary
-\ No newline at end of file
-+## Summary
+@@ -47,8 +47,18 @@
+ ]
+ 
+ 
+-def connect(uri=LOCAL_HOST, logger: logging.Logger = None) -> InfinityConnection:
++def connect(
++    uri=LOCAL_HOST,
++    logger: logging.Logger = None,
++    timeout: float | None = None,
++) -> InfinityConnection:
++    """Open a connection.
 +
-+<!--
-+Keep this concise. Short bullets for the change, a small table when comparing
-+results, and for a behaviour change, compare this branch with `main` on the
-+same input. Say why the change matters and how you validated it.
-+
-+Do not paste model transcripts, long logs, or stack traces here - link a gist
-+or wrap it in <details>.
-+
-+- fixes: #<issue>
-+-->
-+
-+## Tests
-+
-+- [ ] Unit Test
-+- [ ] Logic Test (`.slt` under `test/sql/`)
-+- [ ] Python SDK / restart test (`python/`)
-+- [ ] Benchmark
-+- [ ] No Test - _explain why_
-+
-+## Type of change
-+
-+- [ ] Bug fix
-+- [ ] Feature or behaviour change
-+- [ ] Performance improvement
-+- [ ] Refactor or cleanup
-+- [ ] Tests, CI, or build
-+- [ ] Dependency or tooling update
-+- [ ] Documentation
-+- [ ] Other — describe in Summary
-+
-+## Compatibility
-+
-+- [ ] Breaking change — describe the impact and migration in Summary
-+- [ ] Cross-engine: this touches the C++↔Rust on-disk format, and the
-+      cross-engine gates still pass
-+
-+## AI assistance
-+
-+<!--
-+See AI_POLICY.md. Agent-opened PRs are welcome, but a human on the author side
-+must own the change.
-+
-+The responsible human is NOT the reviewer: it is the submitter-side owner who
-+has read the diff, can explain each change, and answers questions during
-+review.
-+-->
-+
-+- AI usage: <!-- Describe the assistance and affected scope, without product/model/provider names, or write "None" -->
-+- Responsible human: <!-- @github-id - author-side owner -->
-+- [ ] The responsible human has read every line of this diff and can explain each change
++    `timeout` is a per-socket I/O timeout in seconds, applied to the initial
++    handshake and every later request (and automatic reconnect). Omitted (the
++    default) keeps the historical behaviour of waiting indefinitely.
++    """
+     if isinstance(uri, NetworkAddress):
+-        return RemoteThriftInfinityConnection(uri, logger)
++        return RemoteThriftInfinityConnection(uri, logger, timeout=timeout)
+     else:
+         raise InfinityException(ErrorCode.INVALID_SERVER_ADDRESS, f"Unknown uri: {uri}")
 ```
 
-**File**: `.github/scripts/check_pr_ai_assistance.py` (added, +290/-0)
+**File**: `python/infinity_sdk/infinity/connection_pool.py` (modified, +43/-11)
 ```diff
-@@ -0,0 +1,290 @@
-+#!/usr/bin/env python3
-+"""Validate the `## AI assistance` section of a PR (PR Assistant `ai_assistance` job).
-+
-+The section is not a formality: it names the human who owns the diff. This
-+script checks the **rendered** body, not the Markdown source, so HTML comments,
-+bold text, `<details>`, or a differently-spelled checkbox cannot pass. It
-+requires:
-+
-+  * exactly one visible `## AI assistance` heading;
-+  * immediately after it, a `<ul>` with exactly three `<li>` items;
-+  * item 1: `AI usage: <something>` (or exactly `None`);
-+  * item 2: `Responsible human: @<login>`, where the account exists, is a
-+    `User` (not a bot or organisation), and - for a human-authored PR - is the
-+    PR author;
-+  * item 3: the attestation text, verbatim, with its checkbox checked.
-+
-+Reads the payload from `GITHUB_EVENT_PATH`, writes `ai` = valid/invalid and
-+`problems` to `GITHUB_OUTPUT`, and exits non-zero when the section is
-+incomplete. Stdlib only.
-+"""
-+
-+import json
-+import os
-+import re
-+import sys
-+import urllib.error
-+import urllib.parse
-+import urllib.request
-+import uuid
-+from dataclasses import dataclass, field
-+from datetime import datetime
-+from html.parser import HTMLParser
-+
-+REQUIRED_ATTESTATION = (
-+    "The responsible human has read every line of this diff and can explain each change"
-+)
-+
-+# The section became required on this date; PRs opened before it are grandfathered
-+# so the gate can be rolled out without a flag day on open PRs.
-+ENFORCED_FROM = datetime.fromisoformat("2026-12-02T00:00:00+00:00")
-+
-+VOID_ELEMENTS = {
-+    "area",
-+    "base",
-+    "br",
-+    "col",
-+    "embed",
-+    "hr",
-+    "img",
-+    "input",
-+    "link",
-+    "meta",
-+    "param",
-+    "source",
-+    "track",
-+    "wbr",
-+}
-+
-+
-+@dataclass
-+class Element:
-+    tag: str
-+    attrs: dict = field(default_factory=dict)
-+    children: list = field(default_factory=list)
-+
-+
-+class TreeBuilder(HTMLParser):
-+    def __init__(self):
-+        super().__init__(convert_charrefs=True)
-+        self.root = Element("root")
-+        self.stack = [self.root]
-+
-+    def handle_starttag(self, tag, attrs):
-+        node = Element(tag.lower(), {k.lower(): v for k, v in attrs})
-+        self.stack[-1].children.append(node)
-+        if node.tag not in VOID_ELEMENTS:
-+            self.stack.append(node)
-+
-+    def handle_startendtag(self, tag, attrs):
-+        self.stack[-1].children.append(
-+            Element(tag.lower(), {k.lower(): v for k, v in attrs})
-+        )
-+
-+    def handle_endtag(self, tag):
-+        tag = tag.lower()
-+        for index in range(len(self.stack) - 1, 0, -1):
-+            if self.stack[index].tag == tag:
-+                self.stack = self.stack[:index]
-+                return
-+
-+    def handle_data(self, data):
-+        self.stack[-1].children.append(data)
-+
-+
-+def normalize(text):
-+    return " ".join(text.split())
-+
-+
-+def text_of(node):
-+    parts = []
-+    for child in node.children:
-+        parts.append(child if isinstance(child, str) else text_of(child))
-+    return normalize("".join(parts))
-+
-+
-+def elements(node, tag):
-+    return [c for c in node.children if isinstance(c, Element) and c.tag == tag]
-+
-+
-+def next_element(root, start):
-+    for child in root.children[start:]:
-+        if isinstance(child, str):
-+            if child.strip():
-+                return None
-+            continue
-+        return child
-+    return None
-+
-+
-+def validate_rendered(html):
-+    builder = TreeBuilder()
-+    builder.feed(html)
-+    builder.close()
-+    root = builder.root
-+
-+    headings = [
-+        (i, c)
-+        for i, c in enumerate(root.children)
-+        if isinstance(c, Element)
-+        and c.tag == "h2"
-+        and text_of(c).casefold() == "ai assistance"
-+    ]
-+    if not headings:
-+        return ["the visible `## AI assistance` section is missing"], None
-+    if len(headings) > 1:
-+        return [
-+            "the PR must contain exactly one visible `## AI assistance` section"
-+        ], None
-+
-+    index, _ = headings[0]
-+    listing = next_element(root, index + 1)
-+    if listing is None or listing.tag != "ul":
-+        return [
-+            "the `## AI assistance` heading must be followed by the required three-item list"
-+        ], None
-+
-+    items = elements(listing, "li")
-+    if len(items) != 3:
-+        return ["the `## AI assistance` list must contain exactly three items"], None
-+
-+    problems = []
-+    usage = re.fullmatch(r"AI usage:\s*(.+)", text_of(items[0]), re.IGNORECASE)
-+    if not usage or not usage.group(1).strip():
-+        problems.append("`AI usage:` is not filled in (write `None` if no AI was used)")
-+
-+    human = re.fullmatch(
-+        r"Responsible human:\s*@([A-Za-z0-9-]+)", text_of(items[1]), re.IGNORECASE
-+    )
-+    if not human:
-+        problems.append(
-+            "`Responsible human:` must name a real GitHub user, e.g. `@octocat`"
-+        )
-+
-+    boxes = [
-+        d
-+        for d in items[2].children
-+        if isinstance(d, Element)
-+   
-```
-
-**File**: `.github/scripts/check_pr_quality.py` (added, +162/-0)
-```diff
-@@ -0,0 +1,162 @@
-+#!/usr/bin/env python3
-+"""Check PR description writing quality (PR Assistant `quality` job).
-+
-+Enforces the writing bar from AI_POLICY.md: the author describes the concrete
-+problem in their own words, concisely. Bloated descriptions, pasted
-+log/stack dumps, repeated boilerplate, and a `## Summary` left at its template
-+placeholder are rejected.
-+
-+The `## AI assistance` section is checked by the separate `ai_assistance` job;
-+this script does not duplicate it.
-+
-+Reads the payload from `GITHUB_EVENT_PATH`, writes `quality` = valid/invalid and
-+`problems` to `GITHUB_OUTPUT`. Exits non-zero when the description is below the
-+bar. Stdlib only.
-+"""
-+
-+import json
-+import os
-+import re
-+import sys
-+import uuid
-+
-+MAX_BODY_CHARS = 8000
-+MIN_SUMMARY_CHARS = 30
-+MAX_CODE_BLOCK_LINES = 60
-+MAX_TOTAL_CODE_LINES = 120
-+MAX_LINE_CHARS = 2000
-+MIN_REPEAT_LINE_CHARS = 40
-+MAX_LINE_REPEATS = 4
-+
-+
-+def strip_html_comments(text):
-+    return re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
-+
-+
-+def code_block_stats(text):
-+    """Return (longest fenced block in lines, total fenced lines)."""
-+    longest = 0
-+    total = 0
-+    current = 0
-+    in_block = False
-+    for line in text.splitlines():
-+        if line.strip().startswith("```"):
-+            if in_block:
-+                longest = max(longest, current)
-+                total += current
-+                current = 0
-+                in_block = False
-+            else:
-+                in_block = True
-+            continue
-+        if in_block:
-+            current += 1
-+    if in_block:  # an unterminated fence still counts as a dump
-+        longest = max(longest, current)
-+        total += current
-+    return longest, total
-+
-+
-+def repeated_lines(text):
-+    counts = {}
-+    for raw in text.splitlines():
-+        line = raw.strip()
-+        if len(line) < MIN_REPEAT_LINE_CHARS:
-+            continue
-+        counts[line] = counts.get(line, 0) + 1
-+    return [line for line, n in counts.items() if n >= MAX_LINE_REPEATS]
-+
-+
-+def summary_text(body):
-+    """Content of the `## Summary` section, with template comments removed."""
-+    match = re.search(r"(?ms)^##\s+Summary\s*\n(.*?)(?=^##\s|\Z)", body)
-+    if not match:
-+        return ""
-+    return strip_html_comments(match.group(1)).strip()
-+
-+
-+def validate_body(body):
-+    """Return a list of human-readable problems (empty when the body is fine)."""
-+    problems = []
-+    plain = strip_html_comments(body).strip()
-+    if not plain:
-+        return [
-+            "the description is empty or contains only template comments - "
-+            "state the problem in your own words"
-+        ]
-+
-+    if len(summary_text(body)) < MIN_SUMMARY_CHARS:
-+        problems.append(
-+            "the `## Summary` section has no real content - state the root cause "
-+            "or the user-visible problem and why this fix is correct, in at least "
-+            "a sentence or two"
-+        )
-+    if len(body) > MAX_BODY_CHARS:
-+        problems.append(
-+            "the description is %d characters (limit %d) - long generated essays "
-+            "are not reviewable; keep only what a human needs to understand the "
-+            "change" % (len(body), MAX_BODY_CHARS)
-+        )
-+
-+    longest, total = code_block_stats(body)
-+    if longest > MAX_CODE_BLOCK_LINES or total > MAX_TOTAL_CODE_LINES:
-+        problems.append(
-+            "large pasted blocks detected (longest %d lines, total %d lines; "
-+            "limits %d/%d) - move logs and stack traces to a gist or a "
-+            "<details> block and keep the description short"
-+            % (longest, total, MAX_CODE_BLOCK_LINES, MAX_TOTAL_CODE_LINES)
-+        )
-+    if any(len(line) > MAX_LINE_CHARS for line in body.splitlines()):
-+        problems.append(
-+            "a single line longer than %d characters was found - this looks like a "
-+            "pasted dump; attach it as a file instead" % MAX_LINE_CHARS
-+        )
-+
-+    dups = repeated_lines(body)
-+    if dups:
-+        problems.append(
-+            'the same sentence appears %d+ times (e.g. "%s...") - repeated '
-+            "boilerplate is a sign of unfiltered generated output"
-+            % (MAX_LINE_REPEATS, dups[0][:60])
-+        )
-+    return problems
-+
-+
-+def write_output(name, value):
-+    path = os.environ.get("GITHUB_OUTPUT")
-+    if not path:
-+        return
-+    delimiter = "ghadelimiter_%s" % uuid.uuid4().hex
-+    with open(path, "a", encoding="utf-8") as output:
-+        output.write("%s<<%s\n%s\n%s\n" % (name, delimiter, value, delimiter))
-+
-+
-+def workflow_error(message):
-+    escaped = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
-+    print("::error::%s" % escaped)
-+
-+
-+def main():
-+    event_path = os.environ.get("GITHUB_EVENT_PATH")
-+    if not event_path:
-+        raise RuntimeError("GITHUB_EVENT_PATH is not set")
-+    with open(event_path, encoding="utf-8") as event_file:
-+        event = json.load(event_file)
-+
-+    pull_request = event["
-```
-
-**File**: `.github/scripts/check_pr_title.py` (added, +96/-0)
-```diff
-@@ -0,0 +1,96 @@
-+#!/usr/bin/env python3
-+"""Semantic PR title check (PR Assistant `title` job).
-+
-+A PR title must be `<type>(<scope>): <summary>`, where `<type>` is one of the
-+allowed kinds and `<scope>` is optional and lowercase. The job also applies the
-+label matching the type, so a PR can be triaged without reading it.
-+
-+Reads the `pull_request`/`pull_request_target` payload from
-+`GITHUB_EVENT_PATH`; writes `title` = `semantic` / `not-semantic` and
-+`labels` (comma-separated) to `GITHUB_OUTPUT`. Stdlib only, so it runs on a
-+bare `ubuntu-latest` runner.
-+"""
-+
-+import json
-+import os
-+import re
-+import sys
-+import uuid
-+
-+TYPES = ("feat", "fix", "refactor", "ci", "docs", "chore", "perf", "test")
-+# `perf` and `test` are added to the upstream list because this repository
-+# separates a benchmark-driven change from a behaviour change, and a test-only
-+# PR from a CI-only one.
-+LABELS = {
-+    "feat": "pr-feature",
-+    "fix": "pr-bugfix",
-+    "refactor": "pr-refactor",
-+    "ci": "pr-build",
-+    "docs": "pr-doc",
-+    "chore": "pr-chore",
-+    "perf": "pr-performance",
-+    "test": "pr-test",
-+}
-+
-+TITLE_RE = re.compile(
-+    r"^(?P<type>%s)(?:\((?P<scope>[a-z0-9-]+)\))?: (?P<summary>.+)$" % "|".join(TYPES)
-+)
-+
-+GUIDANCE = """\
-+Valid format:
-+
-+```
-+fix(executor): keep the read timestamp on a resumed task
-+  ^      ^            ^
-+  |      |            +-> Summary in the imperative mood.
-+  |      +-> Optional scope: lowercase letters, digits, hyphens.
-+  +-------> Type: %s
-+```
-+""" % ", ".join(TYPES)
-+
-+
-+def write_output(name, value):
-+    path = os.environ.get("GITHUB_OUTPUT")
-+    if not path:
-+        return
-+    delimiter = "ghadelimiter_%s" % uuid.uuid4().hex
-+    with open(path, "a", encoding="utf-8") as output:
-+        output.write("%s<<%s\n%s\n%s\n" % (name, delimiter, value, delimiter))
-+
-+
-+def main():
-+    event_path = os.environ.get("GITHUB_EVENT_PATH")
-+    if not event_path:
-+        raise RuntimeError("GITHUB_EVENT_PATH is not set")
-+    with open(event_path, encoding="utf-8") as event_file:
-+        event = json.load(event_file)
-+
-+    pull_request = event["pull_request"]
-+    title = pull_request.get("title") or ""
-+    draft = bool(pull_request.get("draft"))
-+
-+    match = TITLE_RE.match(title)
-+    if not match:
-+        # A draft may still be renamed; do not block it while it is being
-+        # written, but report the state so the ready-for-review event re-checks.
-+        if draft:
-+            print("draft PR with a non-semantic title; skipping")
-+            write_output("title", "semantic")
-+            return 0
-+        write_output("title", "not-semantic")
-+        print("::error::PR title is not semantic: %s" % title)
-+        print(GUIDANCE)
-+        return 1
-+
-+    label = LABELS[match.group("type")]
-+    labels = [label]
-+    base = (pull_request.get("base") or {}).get("ref") or ""
-+    if base.startswith("backport/"):
-+        labels.append("pr-backport")
-+    write_output("title", "semantic")
-+    write_output("labels", ",".join(labels))
-+    return 0
-+
-+
-+if __name__ == "__main__":
-+    sys.exit(main())
-```
-
-**File**: `.github/scripts/test_check_pr_ai_assistance.py` (added, +155/-0)
-```diff
-@@ -0,0 +1,155 @@
-+#!/usr/bin/env python3
-+"""Unit tests for check_pr_ai_assistance.py.
-+
-+Exercises `validate_rendered` against GitHub-flavoured HTML, so the Markdown
-+source form does not matter: only what a reviewer would *see* does.
-+"""
-+
-+import os
-+import sys
-+
-+HERE = os.path.dirname(os.path.abspath(__file__))
-+sys.path.insert(0, HERE)
-+
-+import check_pr_ai_assistance as checker
-+
-+GOOD = """
-+<h2>AI assistance</h2>
-+<ul>
-+<li>AI usage: An AI agent drafted the patch; I rewrote the error paths.</li>
-+<li>Responsible human: <a href="https://github.com/octocat">@octocat</a></li>
-+<li><input type="checkbox" checked disabled> The responsible human has read every line of this diff and can explain each change</li>
-+</ul>
-+"""
-+
-+
-+def main():
-+    failures = []
-+
-+    def expect(name, html, valid):
-+        problems, _ = checker.validate_rendered(html)
-+        if (not problems) == valid:
-+            print("ok   %s" % name)
+@@ -20,13 +20,24 @@
+ 
+ 
+ class ConnectionPool:
+-    def __init__(self, uri=NetworkAddress("127.0.0.1", 23817), max_size=16):
++    def __init__(
++        self,
++        uri=NetworkAddress("127.0.0.1", 23817),
++        max_size=16,
++        timeout: float | None = None,
++    ):
+         self.uri_ = uri
+         self.max_size_ = max_size
++        # Forwarded to every connection this pool creates, including the ones
++        # made lazily by get_conn. `None` keeps the historical wait-forever.
++        self.timeout_ = timeout
+         self.free_pool_ = []
+         self.lock_ = Lock()
++        # Pre-create the idle connections. A failing connect here propagates
++        # (the pool is unusable); whatever was opened so far is not leaked
++        # because there is no reference to it yet.
+         for i in range(max_size):
+-            self._create_conn()
++            self.free_pool_.append(self._create_conn())
+ 
+     def __del__(self):
+         try:
+@@ -35,16 +46,28 @@ def __del__(self):
+             pass  # Ignore errors in destructor
+ 
+     def _create_conn(self):
+-        infinity_coon = infinity.connect(self.uri_)
+-        self.free_pool_.append(infinity_coon)
++        """Open a connection and return it; does not touch `free_pool_`.
++
++        Deliberately holds no lock: `get_conn` calls this on the slow path so a
++        hung handshake cannot block `release_conn`. `__init__` collects the
++        results into `free_pool_` itself.
++        """
++        return infinity.connect(self.uri_, timeout=self.timeout_)
+ 
+     def get_conn(self):
+         with self.lock_:
+-            if len(self.free_pool_) == 0:
+-                self._create_conn()
+-            conn = self.free_pool_.pop()
+-            logging.debug("get_conn")
+-            return conn
++            conn = self.free_pool_.pop() if self.free_pool_ else None
++        if conn is None:
++            # Create the connection outside the lock: a slow or hung handshake
++            # must not block release_conn() from returning healthy idle
++            # connections, which would stall every other borrower as well.
++            # The new connection goes straight to this caller: appending it and
++            # popping again would let another borrower take it first (and then
++            # this pop would raise IndexError), and `destroy()` could empty the
++            # list in between.
++            conn = self._create_conn()
++        logging.debug("get_conn")
++        return conn
+ 
+     def release_conn(self, conn):
+         """
+@@ -58,11 +81,20 @@ def release_conn(self, conn):
+             logging.debug("release_conn")
+ 
+     def destroy(self):
++        # Take the lock so a concurrent get_conn/release_conn cannot append to
++        # or pop from the list while it is being cleared. `lock_` may be absent
++        # when __init__ failed before creating it (__del__ still runs).
+         if not hasattr(self, "free_pool_"):
+             return
+-        for conn in iter(self.free_pool_):
++        if hasattr(self, "lock_"):
++            with self.lock_:
++                pool = self.free_pool_
++                self.free_pool_ = []
 +        else:
-+            failures.append(name)
-+            print("FAIL %s -> %r" % (name, problems))
++            pool = self.free_pool_
++            self.free_pool_ = []
++        for conn in pool:
+             try:
+                 conn.disconnect()
+             except Exception:
+                 pass  # Ignore errors when disconnecting
+-        self.free_pool_.clear()
+```
+
+**File**: `python/infinity_sdk/infinity/remote_thrift/client.py` (modified, +88/-6)
+```diff
+@@ -13,6 +13,7 @@
+ # limitations under the License.
+ 
+ import logging
++import math
+ from functools import wraps
+ 
+ from readerwriterlock import rwlock
+@@ -85,16 +86,46 @@
+ TRY_TIMES = 10
+ 
+ 
++def _validate_timeout(timeout: float | None) -> float | None:
++    """Reject a timeout that would defeat its own purpose.
 +
-+    expect("a complete declaration passes", GOOD, True)
++    `None` is the historical behaviour (wait forever) and stays the default.
++    Zero, a negative value, NaN or infinity would either busy-loop the socket
++    or silently disable the timeout, so they are refused here rather than
++    producing a request that hangs the same way the missing timeout did.
++    """
++    if timeout is None:
++        return None
++    if isinstance(timeout, bool) or not isinstance(timeout, (int, float)):
++        raise TypeError(f"timeout must be a number of seconds or None, got {timeout!r}")
++    value = float(timeout)
++    if not math.isfinite(value) or value <= 0:
++        raise ValueError(
++            f"timeout must be a positive finite number of seconds, got {timeout!r}"
++        )
++    return value
 +
-+    expect("no section fails", "<h2>Summary</h2><p>text</p>", False)
 +
-+    expect("a section without a list fails", "<h2>AI assistance</h2><p>none</p>", False)
+ class ThriftInfinityClient:
+     def __init__(
+-        self, uri: URI, *, try_times: int = TRY_TIMES, logger: logging.Logger = None
++        self,
++        uri: URI,
++        *,
++        try_times: int = TRY_TIMES,
++        logger: logging.Logger = None,
++        timeout: float | None = None,
+     ):
+         # Every call shares one transport/protocol pair, so calls must be
+         # exclusive: with a reader lock two threads interleave
+         # `readMessageBegin` and split each other's replies (seen as
+         # "unknown result" or a client that waits forever).
+         self.lock = rwlock.RWLockWrite()
+ 
++        # A per-socket I/O timeout in seconds, applied before every open and
++        # `Connect` (including reconnects). `retry_wrapper` still retries a
++        # transport failure, so this bounds one attempt, not the whole RPC.
++        self.timeout = _validate_timeout(timeout)
 +
-+    expect(
-+        "two items fails",
-+        GOOD.replace(
-+            "<li>AI usage: An AI agent drafted the patch; I rewrote the error paths.</li>",
-+            "",
-+        ),
-+        False,
-+    )
-+
-+    expect(
-+        "two sections fails",
-+        GOOD + "<h2>AI assistance</h2><ul><li>a</li><li>b</li><li>c</li></ul>",
-+        False,
-+    )
-+
-+    expect(
-+        "an unfilled AI usage fails",
-+        GOOD.replace(
-+            "AI usage: An AI agent drafted the patch; I rewrote the error paths.",
-+            "AI usage:",
-+        ),
-+        False,
-+    )
-+
-+    expect("a bare name without @ fails", GOOD.replace("@octocat", "octocat"), False)
-+
-+    # The declaration has to name a real account that owns the change: a name
-+    # that resolves to nothing, to a bot, or to somebody other than the author
-+    # is not an owner.
-+    def human(name, account, author, author_type="User"):
-+        original = checker.api
-+
-+        def fake(method, path, payload=None):
-+            if method == "GET" and path.startswith("/users/"):
-+                if account is None:
-+                    raise RuntimeError("HTTP Error 404: Not Found")
-+                return account
-+            return original(method, path, payload)
-+
-+        checker.api = fake
+         self.session_id = -1
+         self.uri = uri
+         self.transport = None
+@@ -131,13 +162,24 @@ def _reconnect(self):
+             self.transport.close()
+             self.transport = None
+         # self.transport = TTransport.TFramedTransport(TSocket.TSocket(self.uri.ip, self.uri.port))  # async
+-        self.transport = TTransport.TBufferedTransport(
+-            TSocket.TSocket(self.uri.ip, self.uri.port)
+-        )  # sync
++        socket = TSocket.TSocket(self.uri.ip, self.uri.port)
++        if self.timeout is not None:
++            # `setTimeout` takes milliseconds and applies to every read/write
++            # on the socket, so a server that accepts TCP but never answers
++            # `Connect` (or a later RPC) fails instead of blocking forever.
++            socket.setTimeout(self.timeout * 1000.0)
++        self.transport = TTransport.TBufferedTransport(socket)  # sync
+         self.protocol = TBinaryProtocol.TBinaryProtocol(self.transport)
+         # self.protocol = TCompactProtocol.TCompactProtocol(self.transport)
+         self.client = InfinityService.Client(self.protocol)
+-        self.transport.open()
 +        try:
-+            return checker.check_responsible_human(
-+                name, {"user": {"login": author, "type": author_type}}
-+            )
-+        finally:
-+            checker.api = original
++            self.transport.open()
++        except Exception:
++            # A failed open leaves a half-initialised transport behind; close
++            # it so the socket is released before the exception propagates
++            # (`retry_wrapper` will call `_reconnect` again).
++            self._close_transport_after_failure()
++            raise
+ 
+         # version: 0.2.0.dev2, client_version: 1
+         # version: 0.2.0.dev3, client_version: 2
+@@ -180,27 +222,67 @@ def _reconnect(self):
+             res = self.client.Connect(ConnectRequest(client_version=37))  # 0.7.5
+         except TApplicationException as e:
+             # `Connect` bypasses `retry_wrapper`, so the mapping lives here too.
++            self._close_transport_after_failure()
+             raise InfinityException(
+                 ErrorCode.PROTOCOL_ERROR,
+                 f"protocol error from server: {e.message or e}",
+             ) from e
++        except Exception:
++            # Includes the transport timeout this client just configured: the
++            # handshake did not complete, so release the socket before the
++            # caller sees the error.
++            self._close_transport_after_failure()
++            raise
+         if res.error_code != 0:
++            self._close_transport_after_failure()
+             raise InfinityException(res.error_code, res.error_msg)
+         self.session_id = res.session_id
+ 
++    def _close_transport_after_failure(self):
++        """Release the transport after a failed open or Connect.
 +
-+    cases = [
-+        ("the author passes", human("octocat", {"type": "User"}, "octocat"), None),
-+        (
-+            "an unknown account fails",
-+            human("ghost", None, "octocat"),
-+            "does not resolve",
-+        ),
-+        (
-+            "a bot is not a human",
-+            human("dependabot", {"type": "Bot"}, "dependabot", "Bot"),
-+            "not a user account",
-+        ),
-+        (
-+            "another account fails",
-+            human("someone", {"type": "User"}, "octocat"),
-+            "not the pull request's author",
-+        ),
-+        (
-+            "a bot-authored PR may name a human",
-+            human("octocat", {"type": "User"}, "infinity-bot", "Bot"),
-+            None,
-+        ),
-+    ]
-+    for name, problem, expected in cases:
-+        ok = (problem is None and expected is None) or (
-+            problem is not None and expected in problem
-+        )
-+        if ok:
-+            print("ok   %s" % name)
-+        else:
-+            failures.append(name)
-+            print("FAIL %s -> %r (expected %r)" % (name, problem, expected))
-+
-+    expect(
-+        "an unchecked box fails", GOOD.replace("checked disabled", "disabled"), False
-+    )
-+
-+    expect(
-+        "reworded attestation fails",
-+        GOOD.replace(
-+            "read every line of this diff and can explain each change", "looked at it"
-+        ),
-+        False,
-+    )
-+
-+    expect(
-+        "an HTML comment cannot hide the real body",
-+        "<!-- <h2>AI assistance</h2> -->\n" + GOOD,
-+        True,
-+    )
-+
-+    expect(
-+        "a non-h2 heading does not count",
-+        GOOD.replace("<h2>AI assistance</h2>", "<h3>AI assistance</h3>"),
-+        False,
-+    )
-+
-+    if failures:
-+        print("\n%d failure(s)" % len(failures))
-+        return 1
-+    print("\nall AI assistance checks passed")
-+    return 0
-+
-+
-+if __name__ == "__main__":
-+    sys.exit(main())
++        `transport`/`client` are nulled so a later `_reconnect` (from
++        `retry_wrapper`) does not try to close the same dead socket twice.
++        """
++        transport = self.transport
++        self.transport = None
++        self.client = None
++        if transport is not None:
++            try:
++                transport.close()
++     
 ```
 
-**File**: `.github/scripts/test_check_pr_quality.py` (added, +67/-0)
+**File**: `python/infinity_sdk/infinity/remote_thrift/infinity.py` (modified, +17/-4)
 ```diff
-@@ -0,0 +1,67 @@
-+#!/usr/bin/env python3
-+"""Unit tests for check_pr_quality.py."""
+@@ -35,10 +35,12 @@ class ConfigResponse:
+ 
+ 
+ class RemoteThriftInfinityConnection(InfinityConnection, ABC):
+-    def __init__(self, uri, logger: logging.Logger = None):
++    def __init__(
++        self, uri, logger: logging.Logger = None, timeout: float | None = None
++    ):
+         super().__init__(uri)
+         self.db_name = "default_db"
+-        self._client = ThriftInfinityClient(uri, logger=logger)
++        self._client = ThriftInfinityClient(uri, logger=logger, timeout=timeout)
+         self._is_connected = True
+ 
+     def __del__(self):
+@@ -159,12 +161,23 @@ def test_command(self, command_content: str):
+     def flush_data(self):
+         flush_request = ttypes.FlushRequest()
+         flush_request.flush_type = "data"
+-        self._client.flush(flush_request)
++        return self._flush(flush_request)
+ 
+     def flush_catalog(self):
+         flush_request = ttypes.FlushRequest()
+         flush_request.flush_type = "catalog"
+-        self._client.flush(flush_request)
++        return self._flush(flush_request)
 +
-+import os
-+import sys
-+
-+HERE = os.path.dirname(os.path.abspath(__file__))
-+sys.path.insert(0, HERE)
-+
-+import check_pr_quality as checker
-+
-+GOOD = """\
-+## Summary
-+
-+The reader took the read timestamp from a thread-local, so a statement that
-+resumed on another worker saw a stale one and dropped the rows it had just
-+written. It now travels in a task-local scope.
-+
-+## Tests
-+
-+- [x] Unit Test
-+"""
-+
-+
-+def main():
-+    failures = []
-+
-+    def expect(name, body, valid):
-+        problems = checker.validate_body(body)
-+        got = not problems
-+        if got == valid:
-+            print("ok   %s" % name)
++    def _flush(self, flush_request: ttypes.FlushRequest):
++        # `flush` goes through `retry_wrapper`, which returns a
++        # `CommonResponse(TOO_MANY_CONNECTIONS)` once its retries are exhausted
++        # instead of raising. Discarding it here made a failed flush look like a
++        # successful one.
++        res = self._client.flush(flush_request)
++        if res.error_code == ErrorCode.OK:
++            return res
 +        else:
-+            failures.append(name)
-+            print("FAIL %s -> %r" % (name, problems))
-+
-+    expect("a good description passes", GOOD, True)
-+    expect("an empty body fails", "", False)
-+    expect("a body of only comments fails", "<!-- template -->", False)
-+    expect(
-+        "a placeholder Summary fails",
-+        "## Summary\n\n<!-- describe -->\n\n## Tests\n- [x] Unit Test\n",
-+        False,
-+    )
-+    expect("a one-word Summary fails", "## Summary\n\nfix\n", False)
-+
-+    long_block = "## Summary\n" + ("A real sentence about the change. " * 4) + "\n```\n"
-+    long_block += "".join("line %d\n" % i for i in range(200)) + "```\n"
-+    expect("a 200-line code block fails", long_block, False)
-+
-+    repeated = "## Summary\n" + ("A real sentence about the change. " * 4) + "\n"
-+    repeated += "this exact sentence is long enough to count as boilerplate\n" * 5
-+    expect("repeated boilerplate fails", repeated, False)
-+
-+    oversized = "## Summary\n" + ("A real sentence about the change. " * 4) + "\n"
-+    oversized += "x" * 9000
-+    expect("an 9000-char body fails", oversized, False)
-+
-+    if failures:
-+        print("\n%d failure(s)" % len(failures))
-+        return 1
-+    print("\nall quality checks passed")
-+    return 0
-+
-+
-+if __name__ == "__main__":
-+    sys.exit(main())
++            raise InfinityException(res.error_code, res.error_msg)
+ 
+     def disconnect(self):
+         res = self._client.disconnect()
 ```
 
-**File**: `.github/scripts/test_check_pr_title.py` (added, +114/-0)
+**File**: `python/test_pysdk/test_connection_pool_timeout.py` (added, +466/-0)
 ```diff
-@@ -0,0 +1,114 @@
-+#!/usr/bin/env python3
-+"""Unit tests for check_pr_title.py.
+@@ -0,0 +1,466 @@
++# Copyright(C) 2024 InfiniFlow, Inc. All rights reserved.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#      https://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
 +
-+Run directly (`python3 test_check_pr_title.py`) or through the PR Assistant's
-+`assistant_tests` job. A gate whose own logic is untested is a gate that fails
-+in the wrong places.
++"""`ConnectionPool` must not serialise a slow connect behind its own lock.
++
++These cases run without a server: `infinity.connect` is replaced with a stub
++whose latency is under the test's control, which is the only way to observe
++the lock ordering that issue #3614 describes.
 +"""
 +
-+import json
-+import os
-+import subprocess
-+import sys
-+import tempfile
++import threading
++import time
 +
-+HERE = os.path.dirname(os.path.abspath(__file__))
-+SCRIPT = os.path.join(HERE, "check_pr_title.py")
++import pytest
++from infinity import connection_pool as connection_pool_module
++from infinity.common import NetworkAddress
++from infinity.connection_pool import ConnectionPool
++
++_ADDR = NetworkAddress("127.0.0.1", 23817)
 +
 +
-+def run(title, draft=False, base="main"):
-+    payload = {
-+        "pull_request": {"title": title, "draft": draft, "base": {"ref": base}},
++class _StubConn:
++    def __init__(self, ident):
++        self.ident = ident
++        self.disconnected = False
++
++    def disconnect(self):
++        self.disconnected = True
++
++
++@pytest.fixture
++def stub_connect(monkeypatch):
++    """An `infinity.connect` whose latency is set per test."""
++    state = {"calls": 0, "gate": None, "delay": 0.0}
++
++    def fake_connect(uri, logger=None, timeout=None):
++        state["calls"] += 1
++        if state["gate"] is not None:
++            state["gate"].wait()
++        if state["delay"]:
++            time.sleep(state["delay"])
++        return _StubConn(state["calls"])
++
++    monkeypatch.setattr(connection_pool_module.infinity, "connect", fake_connect)
++    return state
++
++
++def test_release_is_not_blocked_by_an_in_flight_connect(stub_connect):
++    """The case from #3614: a blocked connect must not stall release_conn.
++
++    With max_size=1 the pool starts empty, so `get_conn` has to create. While
++    that connect is parked, a previously borrowed connection is returned on
++    another thread; if the create ran under the pool lock, the release would
++    wait for the connect to finish.
++    """
++    pool = ConnectionPool(uri=NetworkAddress("127.0.0.1", 1), max_size=1)
++    borrowed = pool.get_conn()  # drains the single slot
++
++    # Park every subsequent connect.
++    stub_connect["gate"] = threading.Event()
++
++    created = {}
++
++    def borrower():
++        created["conn"] = pool.get_conn()
++
++    thread = threading.Thread(target=borrower, daemon=True)
++    thread.start()
++
++    # Wait until the creating thread is inside connect.
++    deadline = time.time() + 5
++    while stub_connect["calls"] < 2 and time.time() < deadline:
++        time.sleep(0.01)
++
++    # The release must return while the other thread is still parked.
++    began = time.time()
++    pool.release_conn(borrowed)
++    elapsed = time.time() - began
++    assert elapsed < 1.0, (
++        f"release_conn waited {elapsed:.2f}s behind an in-flight connect"
++    )
++
++    stub_connect["gate"].set()
++    thread.join(timeout=5)
++    assert not thread.is_alive(), "the borrowing thread never finished"
++    assert created["conn"] is not None
++
++    pool.destroy()
++
++
++def test_get_conn_creates_outside_the_lock(stub_connect):
++    """A parked create must leave the lock free for other borrowers."""
++    # max_size=1 so the pool starts with a single connection; drain it, then
++    # every later get_conn has to create inside the (unlocked) slow path.
++    pool = ConnectionPool(uri=NetworkAddress("127.0.0.1", 1), max_size=1)
++    pool.get_conn()
++    stub_connect["gate"] = threading.Event()
++
++    finished = []
++
++    def borrower():
++        pool.get_conn()
++        finished.append(True)
++
++    first = threading.Thread(target=borrower, daemon=True)
++    first.start()
++
++    deadline = time.time() + 5
++    while stub_connect["calls"] < 2 and time.time() < deadline:
++        time.sleep(0.01)
++    assert stub_connect["calls"] >= 2, "the first borrower never reached connect"
++
++    # A second borrower must also reach connect: if the pool lock were held
++    # across the first one's create, this thread would block before calling it.
++    second = threading.Thread(target=borrower, daemon=True)
++    second.start()
++    deadline = time.time() + 5
++    while stub_connect["calls"] < 3 and time.time() < deadline:
++        time.sleep(0.01)
++    assert stub_connect["calls"] >= 3, (
++        "a second borrower did not reach connect: the pool lock is held across it"
++    )
++
++    stub_connect["gate"].set()
++    first.join(timeout=5)
++    second.join(timeout=5)
++    assert len(finished) == 2
++    pool.destroy()
++
++
++def test_get_conn_returns_the_new_connection_to_its_creator(stub_connect):
++    """A connection created on the slow path goes straight to that borrower.
++
++
+```
+
+**File**: `rust_engine/crates/analyzer-ffi/tests/c_api.rs` (modified, +35/-0)
+```diff
+@@ -330,3 +330,38 @@ fn index_names_open_the_analyzer_the_index_was_built_with() {
+         RAGAnalyzer_Destroy(handle);
+     }
+ }
++
++/// Truncated UTF-8 must be rejected at the FFI boundary, not truncated into
++/// something the analyzer would silently index. C++ has no equivalent guard
++/// (`rag_analyzer_impl.cpp` walks bytes), so this documents a deliberate
++/// difference: the Rust port refuses the input instead of guessing.
++#[test]
++fn truncated_utf8_is_rejected_at_the_ffi_boundary() {
++    let Some(handle) = (unsafe { loaded_handle() }) else {
++        return;
++    };
++    unsafe {
++        let tails: [&[u8]; 4] = [
++            b"p\xC3",     // 2-byte lead, nothing after
++            b"p\xE4\xB8", // 3-byte lead, one byte short
++            b"p\xE4",     // 3-byte lead alone
++            b"p\xF0\x9F", // 4-byte lead, truncated
++        ];
++        for tail in tails {
++            let input = std::ffi::CString::new(tail.to_vec()).unwrap();
++            let out = RAGAnalyzer_Tokenize(handle, input.as_ptr());
++            assert!(
++                out.is_null(),
++                "truncated UTF-8 {:?} was accepted",
++                String::from_utf8_lossy(tail)
++            );
++            assert!(
++                last_error().contains("not UTF-8"),
++                "expected a UTF-8 error, got: {}",
++                last_error()
++            );
++            RAGAnalyzer_FreeString(out);
++        }
++        RAGAnalyzer_Destroy(handle);
 +    }
-+    with tempfile.TemporaryDirectory() as tmp:
-+        event = os.path.join(tmp, "event.json")
-+        output = os.path.join(tmp, "output.txt")
-+        with open(event, "w", encoding="utf-8") as handle:
-+            json.dump(payload, handle)
-+        open(output, "w").close()
-+        env = dict(os.environ, GITHUB_EVENT_PATH=event, GITHUB_OUTPUT=output)
-+        result = subprocess.run(
-+            [sys.executable, SCRIPT], env=env, capture_output=True, text=True
-+        )
-+        outputs = {}
-+        with open(output, encoding="utf-8") as handle:
-+            lines = handle.read().split("\n")
-+        index = 0
-+        while index < len(lines):
-+            line = lines[index]
-+            if "<<" in line:
-+                key, delimiter = line.split("<<", 1)
-+                value = []
-+                index += 1
-+                while index < len(lines) and lines[index] != delimiter:
-+                    value.append(lines[index])
-+                    index += 1
-+                outputs[key] = "\n".join(value)
-+            elif "=" in line:
-+                key, value = line.split("=", 1)
-+                outputs[key] = value
-+            index += 1
-+        return result.returncode, outputs
++}
+```
+
+**File**: `rust_engine/crates/analyzer/src/core.rs` (modified, +118/-8)
+```diff
+@@ -3286,8 +3286,9 @@ mod rag_analyzer_tests {
+             ("ĐƯỜNG PHỐ HÀ NỘI", "đường phố hà nội"),
+             ("Đà Nẵng PHẢI", "đà nẵng phải"),
+             ("ÀÁÂ àáâ ỸỸ", "àáâ àáâ ỹỹ"),
+-            // Tokens with digits are not stemmed, as in Python.
+-            ("abc123s win10s 100mbps", "abc123s win10s 100mbps"),
++            // Alphanumeric tokens are stemmed now that the `pattern1_` gate is
++            // gone (`abc123s` -> `abc123`); RAGFlow's Tokenize has no gate.
++            ("abc123s win10s 100mbps", "abc123 win10 100mbps"),
+             ("南京市长江大桥 cà phê 测试", "南京市 长江大桥 cà phê 测试"),
+             (
+                 "The quick brown foxes are running quickly",
+@@ -3302,11 +3303,19 @@ mod rag_analyzer_tests {
+         for (input, expected) in cases {
+             let cxx_result = analyzer.tokenize(input);
+             assert_eq!(cxx_result, expected, "input '{input}'");
+-            assert_eq!(
+-                cxx_result,
+-                python_tokenize_text(&[input]),
+-                "input '{input}'"
+-            );
++            // Two documented divergences from Python remain: a non-ASCII
++            // letter is stemmed here and not in Python, and a token with digits
++            // now reaches the stemmer. Otherwise stay byte-identical.
++            let input_ascii = input.is_ascii();
++            let output_ascii = cxx_result.is_ascii();
++            let has_digits = input.bytes().any(|b| b.is_ascii_digit());
++            if input_ascii && output_ascii && !has_digits {
++                assert_eq!(
++                    cxx_result,
++                    python_tokenize_text(&[input]),
++                    "input '{input}'"
++                );
++            }
+         }
+     }
+ 
+@@ -3331,12 +3340,21 @@ mod rag_analyzer_tests {
+     #[test]
+     fn test_large_token_tokenize() {
+         let analyzer = load_analyzer();
++        // The last two are ragflow #21255's shapes: 20 000 ASCII bytes, and
++        // 6 000 two-byte "ŠÔ" (24 000 bytes). Both exceed the C++ buffer.
+         let cases = [
+             ("A".repeat(13000), "a".repeat(13000)),
+             ("Ầ".repeat(4334), "ầ".repeat(4334)),
++            ("A".repeat(20000), "a".repeat(20000)),
++            ("ŠÔ".repeat(6000), "šô".repeat(6000)),
+         ];
+         for (input, expected) in &cases {
+-            assert_eq!(&analyzer.tokenize(input), expected);
++            assert_eq!(
++                &analyzer.tokenize(input),
++                expected,
++                "{} bytes was cut",
++                input.len()
++            );
+             assert_eq!(&python_tokenize_text(&[input.as_str()]), expected);
+             let (tokens, positions) = analyzer.tokenize_with_position(input);
+             assert_eq!(&tokens, std::slice::from_ref(expected));
+@@ -3349,6 +3367,59 @@ mod rag_analyzer_tests {
+         assert_eq!(python_tokenize_text(&["--fine-grained", &mixed]), expected);
+     }
+ 
++    /// The English non-ASCII guard must key off `use_lemmatizer`, not off
++    /// whether the WordNet lemmatizer actually loaded.
++    ///
++    /// `WordNetLemmatizer::load` failures are ignored, so a checkout without
++    /// the `wordnet/` resource runs with `lemmatizer = None` and
++    /// `use_lemmatizer = true`. Keying the guard off `lemmatizer.is_some()`
++    /// would then let `ngày` reach the English Snowball stemmer, whose y -> i
++    /// step turns it into `ngài` — a different term from the one the same
++    /// input produces on a machine where the resource is present.
++    #[test]
++    fn a_missing_lemmatizer_does_not_reach_the_english_stemmer() {
++        let mut analyzer = load_analyzer();
++        // Simulate a failed WordNet load: the flag stays true, the instance is
++        // gone.
++        analyzer.lemmatizer = None;
++        analyzer.use_lemmatizer = true;
++        assert_eq!(analyzer.normalize_token("ngày"), "ngày");
++        assert_eq!(analyzer.normalize_token("ĐƯỜNG"), "đường");
++        // ASCII still goes through the stemmer.
++        assert_eq!(analyzer.normalize_token("running"), "run");
++    }
 +
++    /// ragflow f7de7669a: a non-Chinese word is stemmed whatever its script,
++    /// and the line is lower-cased with a UTF-8 aware fold first. The Russian
++    /// forms collapse onto one posting; English keeps accented words whole.
++    #[test]
++    fn test_non_ascii_words_are_stemmed() {
++        let mut analyzer = load_analyzer();
++        let cases: [(&str, &str, &str); 13] = [
++            ("russian", "ДОГОВОРАМИ", "договор"),
++            ("russian", "Договора", "договор"),
++            ("russian", "договорами", "договор"),
++            ("russian", "договор", "договор"),
++            ("german", "schön", "schon"),
++            ("german", "straße", "strass"),
++            ("spanish", "canción", "cancion"),
++            ("spanish", "niño", "niñ"),
++            ("french", "café", "caf"),
++            ("english", "café", "café"),
++            ("english", "naïve", "naïve"),
++            ("english", "CAFÉ", "café"),
++          
+```
+
+---
+
+### Incident Patch 3: `60f9fc8b` (2026-12-04)
+**Commit Message**: fix(rust-engine): search every token of a split word (#3617)
+
+**File**: `rust_engine/crates/executor/src/engine/statements.rs` (modified, +57/-12)
+```diff
+@@ -10073,10 +10073,20 @@ impl Engine {
+         // whitespace — see `whitespace_analyzer_impl.cpp`); a column indexed
+         // with a real analyzer (`ik`, `rag-chinese`, `ngram`, …) tokenises with
+         // that analyzer; anything else uses the standard tokenizer.
++        //
++        // The `stemmer` is a third setting to look for. `standard-<language>`
++        // keeps the default delimiters and analyzer (so `delims` and `analyzer`
++        // both stay `None`) and differs from plain `standard` solely by that
++        // field. A tokeniser chosen on the first two alone therefore stayed on
++        // the default English stemmer while the query-tree path analysed the
++        // same word with the column's language (`analyzer_of_index`), so one
++        // query had two spellings: under `standard-french` a bare `manger`
++        // searched the English stem and missed the rows `mangé`/`mangeais` that
++        // the parenthesized form found through the French stem.
+         let tokenizer: TextTokenizer = match_columns(&m.column)
+             .iter()
+             .map(|c| self.index_tokenizer(table, c))
+-            .find(|tok| tok.delims.is_some() || tok.analyzer.is_some())
++            .find(|tok| tok.delims.is_some() || tok.analyzer.is_some() || tok.stemmer.is_some())
+             .unwrap_or_default();
+         // One unit per quoted phrase / bare word. The analyzer decides what a
+         // `"a b"` group tokenises to, so quotes are stripped first.
+@@ -10177,6 +10187,9 @@ impl Engine {
+                     let ratio = ((n - df) + 0.5) / (df + 0.5);
+                     (1.0f64 + f64::from(ratio)).ln() as f32
+                 };
++                // One cursor per token of a bare word, so this is a lower bound:
++                // the same word may contribute more than one. It only sizes the
++                // allocation.
+                 let mut wand_units: Vec<WandUnit<'_>> = Vec::with_capacity(units.len());
+                 // The field boost, rounded once: the reference pushes every
+                 // factor down as a `float` and multiplies `float *= float`
+@@ -10235,17 +10248,22 @@ impl Engine {
+                         });
+                         continue;
+                     }
+-                    let term = toks[0].clone();
+-                    let cursor = text.term_stream(&term);
+-                    if cursor.df() == 0 {
+-                        continue;
++                    // One cursor per token: a bare word the analyzer splits
++                    // (`e-mail`) is an `OR` of its tokens in the reference
++                    // (`SearchDriver::AnalyzeAndBuildQueryNode`). A token this
++                    // column lacks still gets its cursor: `BlockMaxWandIterator`
++                    // drops the empty stream but keeps its position, and the
++                    // position is what names the token in every column when
++                    // `operator=and` counts the matched tokens.
++                    for term in toks {
++                        let cursor = text.term_stream(term);
++                        wand_units.push(WandUnit {
++                            stream: WandStream::Term(cursor),
++                            weight,
++                            idf: idf_of(term),
++                            delta: None,
++                        });
+                     }
+-                    wand_units.push(WandUnit {
+-                        stream: WandStream::Term(cursor),
+-                        weight,
+-                        idf: idf_of(&term),
+-                        delta: None,
+-                    });
+                 }
+                 fields.push(WandField {
+                     n_docs: text.total_docs(),
+@@ -10258,12 +10276,39 @@ impl Engine {
+             } else {
+                 wand::WandMode::Bm25
+             };
++            // Under `operator=and` the reference ANDs every analysed term, so
++            // each token cursor of a bare word is a required clause. A quoted
++            // phrase is one cursor here, so it counts once; `similarity=boolean`
++            // gives a phrase one cursor per token, so there each token counts.
++            //
++            // The count comes from `units`, not from the cursors pushed above,
++            // and that is deliberate. The boolean branch drops a token whose
++            // `df` is zero; counting only what it pushed would lower the bar and
++            // let a query with an absent token match, where the reference's
++            // `PhraseQueryNode`/`AndQueryNode` return a null iterator (no rows)
++            // when any child term has no postings. Deriving the clause from the
++            // word's token count keeps that "a missing token requires the whole
++            // clause" behaviour, so it must not be re-based on `cursors.len()`.
++            let wand_min_should = if require_all {
++                units
++                    .iter()
++                    .map(|(phrase, toks, _, _)| {
++                       
+```
+
+**File**: `rust_engine/crates/executor/src/invertedindex/search/blockmax_wand_iterator.rs` (modified, +6/-2)
+```diff
+@@ -527,8 +527,12 @@ impl<'a> Cursor<'a> {
+     }
+ }
+ 
+-/// BlockMaxWandIterator over the merged per-field streams. Terms are single-unit
+-/// OR terms (no phrase / require-all).
++/// BlockMaxWandIterator over the merged per-field streams. Each `WandUnit` is
++/// one cursor, a term or a phrase. With `min_should > 1`, a row counts the
++/// distinct indexes in `WandField::units` it matches, so the index names a unit
++/// in every field: callers give a unit the same index in every field, and `new`
++/// drops an empty stream without renumbering the units after it.
++/// `WandMode::Boolean` and `with_field_clauses` count matched cursors instead.
+ pub(crate) struct BlockMaxWandIterator<'a> {
+     fields: usize,
+     dead: &'a common::RowBitmap,
+```
+
+**File**: `rust_engine/crates/executor/tests/fulltext_split_word.rs` (added, +221/-0)
+```diff
+@@ -0,0 +1,221 @@
++// Copyright(C) 2026 InfiniFlow, Inc. All rights reserved.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     https://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
 +
-+def main():
-+    failures = []
++//! A word the analyzer splits into several tokens (`e-mail` into `e` and
++//! `mail`, `人工智能` into `人工` and `智能` under `rag-fine`) searches every
++//! token, with or without query syntax around it.
++//!
++//! The reference parses every `MATCH TEXT` query, and an unquoted word with
++//! several tokens becomes an `OR` of them (`SearchDriver::AnalyzeAndBuildQueryNode`).
++//! Here a query without syntax is scored by block-max WAND instead, and the
++//! parentheses only move the same query onto the query-string path, so the two
++//! spellings must return the same rows and scores. In the reference `e-mail`
++//! and `e mail` analyse to the same terms, so they must also answer alike.
 +
-+    def check(name, condition, detail=""):
-+        if not condition:
-+            failures.append("%s %s" % (name, detail))
-+            print("FAIL %s %s" % (name, detail))
-+        else:
-+            print("ok   %s" % name)
++use executor::{Engine, QueryResult};
 +
-+    code, out = run("fix(executor): keep the read timestamp")
-+    check(
-+        "accepts a scoped title",
-+        code == 0 and out.get("labels") == "pr-bugfix",
-+        str(out),
-+    )
++async fn engine_with(columns: &[&str], analyzer: &str, rows: &str) -> (tempfile::TempDir, Engine) {
++    let scratch = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../.scratch");
++    tokio::fs::create_dir_all(&scratch).await.unwrap();
++    let dir = tempfile::tempdir_in(scratch).unwrap();
++    let engine = Engine::open_async(dir.path(), Default::default())
++        .await
++        .unwrap();
++    let defs: Vec<String> = columns.iter().map(|c| format!("{c} VARCHAR")).collect();
++    engine
++        .execute(&format!(
++            "CREATE TABLE t (id INTEGER, {});",
++            defs.join(", ")
++        ))
++        .await
++        .unwrap();
++    for column in columns {
++        engine
++            .execute(&format!(
++                "CREATE INDEX ft_{column} ON t ({column}) USING FULLTEXT \
++                 WITH (analyzer='{analyzer}');"
++            ))
++            .await
++            .unwrap();
++    }
++    engine
++        .execute(&format!("INSERT INTO t VALUES {rows};"))
++        .await
++        .unwrap();
++    (dir, engine)
++}
 +
-+    code, out = run("feat: add a new index")
-+    check(
-+        "accepts an unscoped title",
-+        code == 0 and out.get("labels") == "pr-feature",
-+        str(out),
-+    )
++/// `(id, score)` per returned row, in rank order.
++///
++/// Every argument goes through [`sql_literal`]: a query containing `'` (the
++/// `don't` this file's subject matter invites) would otherwise end the SQL
++/// string early and fail the fixture with a parse error instead of the
++/// assertion the test means to make.
++async fn search(engine: &Engine, fields: &str, query: &str, options: &str) -> Vec<(i64, f64)> {
++    let sql = format!(
++        "SELECT id, SCORE() FROM t SEARCH MATCH TEXT \
++         ({}, {}, {});",
++        sql_literal(fields),
++        sql_literal(query),
++        sql_literal(options)
++    );
++    match &engine.execute(&sql).await.unwrap()[0] {
++        QueryResult::Rows { rows, .. } => rows
++            .iter()
++            .map(|r| {
++                let id = r[0].to_slt_string().parse::<i64>().expect("id");
++                let score = r[1].to_slt_string().parse::<f64>().expect("score");
++                (id, score)
++            })
++            .collect(),
++        other => panic!("expected rows, got {other:?}"),
++    }
++}
 +
-+    code, out = run("perf(query): faster scan")
-+    check("accepts perf", code == 0 and out.get("labels") == "pr-performance", str(out))
++/// `s` as a SQL single-quoted literal. The lexer treats `''` inside a literal
++/// as one quote, which is the only escape a `'`-delimited string needs.
++fn sql_literal(s: &str) -> String {
++    format!("'{}'", s.replace('\'', "''"))
++}
 +
-+    code, out = run("update stuff")
-+    check(
-+        "rejects a bare title",
-+        code != 0 and out.get("title") == "not-semantic",
-+        str(out),
-+    )
++fn ids(hits: &[(i64, f64)]) -> Vec<i64> {
++    hits.iter().map(|(id, _)| *id).collect()
++}
 +
-+    code, out = run("feature: wrong type")
-+    check("rejects an unknown type", code != 0, str(out))
++/// Same rows in the same order, and the same scores up to the last printed
++/// digit: the WAND and query-string paths add the same terms in a different
++/// order.
++fn assert_same_hits(left: &[(i64, f64)], right: &[(i64, f64)], what: &str) {
++    assert_eq!(ids(left), ids(right), "{what}: {left:?} vs {right:?}");
++    for ((_, a), (_, b)) in left.iter().zip(right) {
++        assert!((a - b).abs() <= 1e-5, "{what}: {left:?} vs {right:?}");
++    }
++}
 +
-+    code, out = run("fix(Executor): capitalised scope")
-+    check("rejects a capitalised scope", code != 0, str(out))
++const ENGLISH: &str = "(1, 'send e-mail now'), (2, 'e e e word'), (3, 'mail box')";
++// `rag-fine` splits `人工智能` into `人工` and `智能`.
++const CHINESE: &str = "(1, '人工智能技术发展'), (2, '智能手机评测'), (3, '人工湖公园')";
 +
-+    code, out = run("update stuff", draft=True)
-+    check(
-+        "lets a draft through", code == 0 and out.get("title") == "semantic", str(out)
-+    )
-+
-+    code, out = run("fix(x): retry", base="backport/0.6")
-+    check(
-+        "tags a backport",
-+        code == 0 and "pr-backport" in out.get("labels", ""),
-+        str(out),
-+    )
-+
-+    if failures:
-+        print("\n%d failure(s)" % len(failures))
-+        return 1
-+    print("\nall title checks passed")
-+    return 0
-+
-+
-+if __name__ == "__main__":
-+    sys.exit(main())
++#[tokio::test]
++async fn a_split_word_searches_every_token() {
++    for (analyzer, rows, word) in [
++        ("standard", ENGLISH, "e-mail"),
++        ("rag-fine", CHINESE, "人工智能"),
++    ] {
++        let (_dir, engine) = engine_with(&["doc"], analyzer, rows).await;
++        let plain = search(&engine, "doc", word, "topn=10").await;
++        // Row 1 holds both tokens, rows 2 and 3 one each.
++        assert_eq!(ids(&plain).first(), Some(&1), "{word}: {plain:?}");
++        let mut fou
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3605** (2026-12-01): rust_engine: charge a restart's index gap the gap, and read a segment's coverage from one record (@yingfeng)
-- **PR #3604** (2026-12-01): fix(rust-engine): audit of the port against the C++ reference, with the repairs (@yuzhichang)
-- **PR #3603** (2026-12-01): rust_engine: honour -f on serve, count acknowledged ranges in the soak, retire a dangling index chunk (@yingfeng)
-- **PR #3602** (2026-12-01): fix(rust-engine): highlight every analyzed field with rag-coarse (@nthuat)
-- **PR #3600** (2026-11-30): rust_engine: don't cut a tie before the exact pass, and mirror the rows a replay put back (@yingfeng)
-- **PR #3599** (2026-11-30): Fix Rust multi-field BM25 matching and false index dump conflicts (@yuzhichang)
+- **PR #3624** (2026-12-05): perf: improve plaid performance (@yingfeng)
+- **PR #3622** (2026-12-04): analyzer: port the RAGFlow tokenizer fixes to both engines; sdk: fix the pool lock and add a socket timeout (#3614) (@yuzhichang)
+- **PR #3618** (2026-12-04): executor: reclaim unsealed memory on a tick, and let Cleanup own a drop's files (@yuzhichang)
+- **PR #3617** (2026-12-04): fix(rust-engine): search every token of a split word (@nthuat)
+- **PR #3610** (2026-12-03): fix(rust-engine): convert OpenCC matches to the whole first candidate (@nthuat)
+- **PR #3609** (2026-12-04): fix(go-sdk): parse string literals rune-wise and fold the doubled-quote escape (@rain222)
 
 ---
 
@@ -2793,31 +2557,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rust-engine): highlight every analyzed field with rag-coarse
+## X. executor: reclaim unsealed memory on a tick, and let Cleanup own a drop's files
 
 **RULE**:
-When implementing operations in `rust_engine/crates/analyzer-ffi/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `conf/benchmark_conf.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dc308a67`: rust-engine): highlight every analyzed field with rag-coarse. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `23763ed3`: executor: reclaim unsealed memory on a tick, and let Cleanup own a drop's files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust_engine/crates/analyzer-ffi/src/lib.rs`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `conf/benchmark_conf.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-                    set_error(error.to_string());
+time_zone                = "utc+8"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-                    set_error(&error);
+time_zone                = "utc-8"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dc308a67` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `23763ed3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

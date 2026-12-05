@@ -16334,3 +16334,6 @@ Every entry in this ledger must capture:
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `20d964dd` | Multi-dimensional audit evidence | 2026-12-05T06:20:46.727Z |
 | `learn-huggingface-deepseek-ai-deepseek-r1` | `https://huggingface.co/deepseek-ai/DeepSeek-R1` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-05T06:30:33.171Z |
 | `learn-github-clementtsang-bottom` | `https://github.com/ClementTsang/bottom` | `d38041a6` | Multi-dimensional audit evidence | 2026-12-05T06:30:34.008Z |
+| `learn-huggingface-moonshotai-kimi-k3` | `https://huggingface.co/moonshotai/Kimi-K3` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-12-05T06:40:40.462Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `aeb0f740` | Multi-dimensional audit evidence | 2026-12-05T06:40:51.099Z |
+| `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `252f8ddf` | Multi-dimensional audit evidence | 2026-12-05T06:40:55.173Z |

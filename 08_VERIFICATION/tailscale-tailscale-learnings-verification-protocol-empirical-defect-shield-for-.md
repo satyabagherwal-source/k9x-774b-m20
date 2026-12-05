@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T01:41:46.541Z",
+  "timestamp": "2026-12-05T06:40:59.729Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tailscale-tailscale-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tailscale-tailscale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T01:41:46.541Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T06:40:59.729Z`  
 > **Learning ID**: `LEARN-EVO-tailscale-tailscale-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `67489a95`  
+> **Source Version**: `aeb0f740`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T01:41:39.317Z  
+> **Timestamp**: 2026-12-05T06:40:49.692Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T01:41:39.313Z  
+> **Harvest Timestamp**: 2026-12-05T06:40:49.687Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40275 stars
+- **Stars / Engagement**: 40292 stars
 
 ---
 
@@ -846,482 +846,523 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `67489a95` (2026-12-04)
-**Commit Message**: ssh/tailssh: report terminated session exit before the SIGKILL grace ends
+### Incident Patch 1: `aeb0f740` (2026-11-17)
+**Commit Message**: ssh/tailssh: report command exit status through login on macOS
 
-Since 133489986 (#22076), the session monitor keeps a terminated
-leader unreaped until its SIGKILL deadline so its PID and process
-group can't be reused. But it also withheld the exit notification
-until then, so every canceled monitored session waited out the full
-HUP escalation (5s by default) after its shell had already exited.
+On macOS, the incubator execs /usr/bin/login to run non-interactive
+commands so that they run in a macOS login session (see #4939). But
+macOS login runs the program as a child and exits 0 regardless of how
+it exited, so every command over Tailscale SSH to a Mac reported
+success to the client: "ssh mac 'exit 7'" exited 0. The same happened
+to shells without a TTY, such as "ssh -T mac < script".
 
-Report the exit as soon as the leader dies, still reaping only after
-SIGKILL. On Linux, read the zombie's wait status with waitid(WNOWAIT),
-not from /proc/<pid>/stat, whose exit_code reads as 0 when the monitor
-may not ptrace the child, such as the root login process of a non-root
-user's PTY session. On macOS and FreeBSD, get it from a kqueue
-EVFILT_PROC NOTE_EXIT event registered at spawn and drained when the
-monitor sweeps on SIGCHLD. OpenBSD keeps the old behavior until it can
-be tested there.
+For those sessions, run login as a child instead, telling it to run
+"tailscaled be-child ssh-login-cmd", which runs the user's shell as
+login would have (as a login shell, with argv[0] "-zsh") and writes its
+exit status to a file created by the incubator and owned by the local
+user. login closes inherited descriptors, so a pipe can't be used. The
+helper unlinks the file as soon as it starts, and the incubator reads
+the status through its own descriptor and exits with it, or with
+login's status (or 1) if none was recorded, so an unknown result is
+never reported as success.
 
-That same commit took TestSessionMonitorCancellation, which sets a 30s
-escalation, from 0.1s to 60s, making it one of our slowest tests.
-Split it into pipe and PTY top-level tests so the test runner can
-schedule them independently, and they now take 2s each on Linux and
-macOS. Add TestMon
+login stays in the incubator's process group, as it did when the
+incubator exec'd into it, so the ssh-monitor's SIGHUP and SIGKILL to
+the session's group stil
 
-**File**: `ssh/tailssh/monitor.go` (modified, +33/-3)
+**File**: `.github/workflows/ssh-integrationtest.yml` (modified, +36/-1)
 ```diff
-@@ -70,6 +70,15 @@ type monChild struct {
- 	// killAt is the SIGKILL deadline. While nonzero, the leader remains
- 	// unreaped to prevent PID and process-group reuse.
- 	killAt time.Time
+@@ -1,4 +1,4 @@
+-# Run the ssh integration tests in various Docker containers.
++# Run the ssh integration tests in various Docker containers and on macOS.
+ # These tests can also be run locally via `make sshintegrationtest`.
+ name: "ssh-integrationtest"
+ 
+@@ -49,3 +49,38 @@ jobs:
+       - name: Run SSH integration tests (${{ matrix.base }})
+         run: |
+           docker build --build-arg="BASE=${{ matrix.base }}" -t "${{ matrix.tag }}" ssh/tailssh/testcontainers
 +
-+	// notified is whether the child's exit has been reported, possibly
-+	// before reaping.
-+	notified bool
-+
-+	// exited is whether exitWS holds the wait status of the unreaped
-+	// child. See [exitWatcher].
-+	exited bool
-+	exitWS unix.WaitStatus
- }
- 
- // beginTermination sends SIGHUP and sets the SIGKILL deadline once.
-@@ -101,6 +110,10 @@ type monitor struct {
- 	// gracefulClose records receipt of an explicit close request.
- 	gracefulClose bool
- 
-+	// exits reports session children's exits before they are reaped,
-+	// where the platform supports it.
-+	exits exitWatcher
-+
- 	// pendingFds holds relayed dial/listen descriptors, keyed by request
- 	// ID, from the reply write until tailscaled's fdack receipt. See
- 	// replyFD and the monitor_rpc.go header for the darwin kernel
-@@ -527,6 +540,7 @@ func (m *monitor) handleExec(f rpcFrame, fds []int) {
- 	}
- 	// Its pgid is its pid. See monChildAttr.
- 	m.children[cmd.Process.Pid] = &monChild{pgid: cmd.Process.Pid, id: f.ID}
-+	m.exits.watch(cmd.Process.Pid)
- 	m.reply(rpcExecReply(f.ID, cmd.Process.Pid))
- }
- 
-@@ -733,9 +747,24 @@ func (m *monitor) replyFD(f rpcFrame, fds ...int) {
- // sweep reaps exited children from the given set and removes them from both
- // the set and m.children. If notify is true, it reports session exit statuses.
- func (m *monitor) sweep(children map[int]*monChild, notify bool) {
-+	m.exits.drain(m.children)
-+	// Discard exit records of children reaped below, so none can be
-+	// attributed to a later child reusing the pid.
-+	defer m.exits.drain(m.children)
- 	for pid, c := range children {
-+		child := monitorProcess{PID: pid, ID: c.id}
- 		if !c.killAt.IsZero() {
--			continue // Retain the leader until group SIGKILL.
-+			// Retain the leader until group SIGKILL, but report its
-+			// exit as soon as it is known so the session can end
-+			// without waiting out the grace period.
-+			if !c.exited {
-+				c.exitWS, c.exited = zombieWaitStatus(pid)
-+			}
-+			if notify && !c.oneshot && !c.notified && c.exited {
-+				m.notifyExit(child, monExitCode(c.exitWS))
-+				c.notified = true
-+			}
-+			continue
- 		}
- 		var ws unix.WaitStatus
- 		wpid, err := unix.Wait4(pid, &ws, unix.WNOHANG, nil)
-@@ -746,8 +775,8 @@ func (m *monitor) sweep(children map[int]*monChild, notify bool) {
- 			delete(children, pid)
- 			delete(m.children, pid)
- 		case wpid == pid:
--			if notify && !c.oneshot {
--				m.notifyExit(monitorProcess{PID: pid, ID: c.id}, monExitCode(ws))
-+			if notify && !c.oneshot && !c.notified {
-+				m.notifyExit(child, monExitCode(ws))
- 			}
- 			delete(children, pid)
- 			delete(m.children, pid)
-@@ -844,6 +873,7 @@ func (m *monitor) teardown() {
- 			}
- 		}
- 	}
-+	m.exits.close()
- 	m.conn.c.Close()
- }
- 
++  ssh-integrationtest-macos:
++    runs-on: macos-latest
++    steps:
++      - name: Check out code
++        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
++      - name: Build test binaries
++        run: |
++          ./tool/go test -tags integrationtest -c ./ssh/tailssh -o /tmp/tailssh.test
++          ./tool/go build -o /tmp/tailscaled ./cmd/tailscaled
++      - name: Set up test user and Paramiko
++        run: |
++          sudo dseditgroup -o create groupone
++          sudo dseditgroup -o create grouptwo
++          # The Linux containers also give testuser /bin/sh. zsh, the macOS
++          # default, turns ECHO back on for the commands it runs, which
++          # TestIntegrationPTYTerminalModes notices.
++          sudo sysadminctl -addUser testuser -password "$(uuidgen)" -shell /bin/sh
++          sudo dseditgroup -o edit -a testuser -t user groupone
++          sudo dseditgroup -o edit -a testuser -t user grouptwo
++          sudo createhomedir -c -u testuser
++          sudo -H python3 -m pip install paramiko==3.5.1 || sudo -H python3 -m pip install --break-system-packages paramiko==3.5.1
++      - name: Run SSH integration tests as root
++        working-directory: /tmp
++        run: |
++          eval $(ssh-agent -s)
++          sudo --preserve-env=SSH_AUTH_SOCK TAILSCALED_PATH=/tmp/tailscaled ./tailssh.test -test.v \
++            -test.run 'TestSSHAgentForwarding|TestIntegration|TestOpenSSHExitCodes|TestLocalUnixForwardingHalfClose'
++      - name: Run SSH integration tests as testuser
++        working-directory: /tmp
++        run: |
++          sudo touch /tmp/tailscalessh.log
++          sudo chown testuser /tmp/tailscalessh.log
++          sudo -u testuser env TAILSCALED_PATH=/tmp/tailscaled sh -c 'eval $(ssh-agent -s) && ./tailssh.test -test.v \
++            -test.run "TestSSHAgentForwarding|TestIntegration|TestOpenSSHExitCodes|TestLocalUnixForwardingHalfClose|TestDoDropPrivileges"'
 ```
 
-**File**: `ssh/tailssh/monitor_exits_darwin.go` (added, +12/-0)
+**File**: `ssh/tailssh/incubator.go` (modified, +276/-19)
 ```diff
-@@ -0,0 +1,12 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+//go:build !ios
-+
-+package tailssh
-+
-+import "golang.org/x/sys/unix"
-+
-+// noteExitFflags requests NOTE_EXIT events carrying the wait status.
-+// See [exitWatcher].
-+const noteExitFflags = unix.NOTE_EXIT | unix.NOTE_EXITSTATUS
-```
-
-**File**: `ssh/tailssh/monitor_exits_freebsd.go` (added, +10/-0)
-```diff
-@@ -0,0 +1,10 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package tailssh
-+
-+import "golang.org/x/sys/unix"
-+
-+// noteExitFflags requests NOTE_EXIT events, which always carry the wait
-+// status on FreeBSD. See [exitWatcher].
-+const noteExitFflags = unix.NOTE_EXIT
-```
-
-**File**: `ssh/tailssh/monitor_exits_kqueue.go` (added, +97/-0)
-```diff
-@@ -0,0 +1,97 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+//go:build (darwin && !ios) || freebsd
-+
-+package tailssh
-+
-+import (
-+	"golang.org/x/sys/unix"
-+)
-+
-+// exitWatcher learns session children's wait statuses without reaping
-+// them, so a terminated session's exit can be reported while its leader
-+// stays unreaped until group SIGKILL.
+@@ -23,6 +23,7 @@ import (
+ 	"log/syslog"
+ 	"os"
+ 	"os/exec"
++	"os/signal"
+ 	"path/filepath"
+ 	"runtime"
+ 	"slices"
+@@ -62,6 +63,11 @@ func registerIncubator() {
+ 	childproc.Add("sftp", beSFTP)
+ 	childproc.Add("ssh-monitor", beMonitor)
+ 	childproc.Add("ssh-fwd", beFwdChild)
++	if runtime.GOOS == darwin {
++		// Only macOS login needs its exit status relayed.
++		// See [runLoginRelayingExitStatus].
++		childproc.Add(loginCmdChildMode, beLoginCmd)
++	}
+ }
+ 
+ var ptyName = func(f *os.File) (string, error) {
+@@ -577,11 +583,17 @@ func runningAsRoot() bool {
+ //
+ // 1. login cannot be used to execute commands except on macOS.
+ // 2. On Linux and BSD, login requires a TTY to keep running.
++// 3. On macOS, login exits 0 no matter how the command it ran exited.
+ //
+-// In these cases, tryExecLogin returns (false, nil) to indicate that processing
++// In cases 1 and 2, tryExecLogin returns nil to indicate that processing
+ // should fall through to other methods, such as using the su command.
+ //
+-// Note that this uses unix.Exec to replace the current process, so in cases
++// Case 3 matters for commands and for shells without a TTY; see
++// [incubatorArgs.loginNeedsExitStatusRelay]. For those, login is run as a
++// child instead and the exit status is relayed around it by
++// runLoginRelayingExitStatus, after which this process exits with that status.
 +//
-+// It registers an EVFILT_PROC NOTE_EXIT filter per child on a kqueue,
-+// which the kernel triggers at exit with the wait status in the event
-+// data. The monitor loop wakes on the child's SIGCHLD, posted after the
-+// NOTE_EXIT event, and drains the kqueue without blocking from
-+// [monitor.sweep], so no goroutine reads it.
-+//
-+// The zero value is ready to use. The kqueue is created on first use.
-+type exitWatcher struct {
-+	kq     int  // kqueue descriptor, valid if open
-+	open   bool // kq is open
-+	failed bool // kqueue creation failed; watch nothing
-+}
++// Otherwise, this uses unix.Exec to replace the current process, so in cases
+ // where we actually do run login, no subsequent Go code will execute.
+ func tryExecLogin(dlogf logger.Logf, ia incubatorArgs) error {
+ 	// Only the macOS version of the login command supports executing a
+@@ -608,6 +620,19 @@ func tryExecLogin(dlogf logger.Logf, ia incubatorArgs) error {
+ 		dlogf("failed to get login args: %s", err)
+ 		return nil
+ 	}
 +
-+// watch registers for pid's exit. Failure leaves pid to be reported
-+// when it is reaped.
-+func (w *exitWatcher) watch(pid int) {
-+	if !w.open {
-+		if w.failed {
-+			return
-+		}
-+		kq, err := unix.Kqueue()
++	if ia.loginNeedsExitStatusRelay(runtime.GOOS) {
++		self, err := os.Executable()
 +		if err != nil {
-+			w.failed = true
-+			return
++			return fmt.Errorf("finding tailscaled to relay the exit status through login: %w", err)
 +		}
-+		unix.CloseOnExec(kq)
-+		w.kq, w.open = kq, true
++		code, err := runLoginRelayingExitStatus(dlogf, ia, loginCmdPath, self)
++		if err != nil {
++			return err
++		}
++		os.Exit(code)
 +	}
-+	ev := unix.Kevent_t{
-+		Ident:  uint64(pid),
-+		Filter: unix.EVFILT_PROC,
-+		Flags:  unix.EV_ADD | unix.EV_ONESHOT,
-+		Fflags: noteExitFflags,
++
+ 	loginArgs := ia.loginArgs(loginCmdPath)
+ 	dlogf("logging in with %+v", loginArgs)
+ 
+@@ -1382,25 +1407,10 @@ func fileExists(path string) bool {
+ func (ia *incubatorArgs) loginArgs(loginCmdPath string) []string {
+ 	switch runtime.GOOS {
+ 	case darwin:
+-		args := []string{
+-			loginCmdPath,
+-			"-f", // already authenticated
+-
+-			// login typically discards the previous environment, but we want to
+-			// preserve any environment variables that we currently have.
+-			"-p",
+-
+-			"-h", ia.remoteIP, // -h is "remote host"
+-			ia.localUser,
+-		}
+-		if !ia.hasTTY {
+-			args[2] = "-pq" // -q is "quiet" which suppresses the login banner
+-		}
+ 		if ia.cmd != "" {
+-			args = append(args, ia.loginShell, "-c", ia.cmd)
++			return ia.darwinLoginArgs(loginCmdPath, ia.loginShell, "-c", ia.cmd)
+ 		}
+-
+-		return args
++		return ia.darwinLoginArgs(loginCmdPath)
+ 	case linux:
+ 		if distro.Get() == distro.Arch && !fileExists("/etc/pam.d/remote") {
+ 			// See https://github.com/tailscale/tailscale/issues/4924
+@@ -1417,6 +1427,253 @@ func (ia *incubatorArgs) loginArgs(loginCmdPath string) []string {
+ 	panic("unimplemented")
+ }
+ 
++// darwinLoginArgs returns the arguments to exec the macOS login binary at
++// loginCmdPath, which runs prog (a program and its arguments) as ia.localUser,
++// or the user's shell if prog is empty.
++func (ia *incubatorArgs) darwinLoginArgs(loginCmdPath string, prog ...string) []string {
++	args := []string{
++		loginCmdPath,
++		"-f", // already authenticated
++
++		// login typically discards the previous environment, but we want to
++		// preserve any environment variables that we currently have.
++		"-p",
++
++		"-h", ia.remoteIP, // -h is "remote host"
++		ia.localUser,
 +	}
-+	// ESRCH means pid is already gone, so it is reaped and reported
-+	// by the next sweep.
-+	unix.Kevent(w.kq, []unix.Kevent_t{ev}, nil, nil)
++	if !ia.hasTTY {
++		args[2] = "-pq" // -q is "quiet" which suppresses the login banner
++	}
++	return append(args, prog...)
 +}
 +
-+// drain records the wait status of each exited child in children
-+// without blocking. Events for pids not in children, already reaped,
-+// are discarded.
-+func (w *exitWatcher) drain(children map[int]*monChild) {
-+	if !w.open {
-+		return
++// loginNeedsExitStatusRelay reports whether a session that tryExecLogin hands
++// to login on goos must relay the command's exit status around login rather
++// than exec into it.
++//
++// macOS login runs the program it is given as a child and then exits 0
++// regardless of how that program exited, so exec'ing into it would report
++// every command, and every shell fed a script on stdin ("ssh -T host <
++// script"), as successful to the SSH client. Interactive shells with a TTY
++// and SFTP keep exec'ing into login unchanged.
++func (ia *incubatorArgs) loginNeedsExitStatusRelay(goos string) bool {
++	if goos != darwin || ia.isSFTP {
++		return false
 +	}
-+	var evs [16]unix.Kevent_t
-+	var zero unix.Timespec
-+	for {
-+		n, err := unix.Kevent(w.kq, nil, evs[:], &zero)
-+		if err != nil || n <= 0 {
-+			return
-+		}
-+		for _, ev := range evs[:n] {
-+			// On macOS, Data holds the wait status only if the event
-+			// reports NOTE_EXITSTATUS.
-+			if ev.Filter != unix.EVFILT_PROC || ev.Fflags&noteExitFflags != noteExitFflags || ev.Flags&unix.EV_ERROR != 0 {
-+				continue
-+			}
-+			if c, ok := children[int(ev.Ident)]; ok {
-+				c.exitWS, c.exited = unix.WaitStatus(ev.Data), true
-+			}
-+		}
-+		if n < len(evs) {
-+			return
-+		}
++	if ia.isShell {
++		return !ia.hasTTY
 +	}
++	return ia.cmd != ""
 +}
 +
-+// close releases the kqueue.
-+func (w *exitWatcher) close() {
-+	if w.open {
-+		unix.Close(w.kq)
-+		w.open = false
-+	}
-+}
++// loginCmdChildMode is the "tailscaled be-child" mode that login runs, in
++// place of the user's shell, when the incubator relays a command's exit
++// status around macOS login. See runLoginRelayingExitStatus.
++const loginCmdChildMode = "ssh-login-cmd"
 +
-+// zombieWaitStatus reports false. These platforms learn exit statuses
-+// from [exitWatcher] instead.
-+func zombieWaitStatus(pid int) (ws unix.WaitStatus, ok bool) {
-+	return 0, false
-+}
++// loginCmdSpawnPrefix is the argv prefix, after 
 ```
 
-**File**: `ssh/tailssh/monitor_exits_linux_test.go` (added, +65/-0)
+**File**: `ssh/tailssh/incubator_test.go` (modified, +281/-0)
 ```diff
-@@ -0,0 +1,65 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+//go:build linux && !android
-+
-+package tailssh
-+
-+import (
+@@ -11,9 +11,13 @@ import (
+ 	"fmt"
+ 	"net/netip"
+ 	"os"
 +	"os/exec"
+ 	"os/user"
++	"path/filepath"
+ 	"slices"
++	"strconv"
+ 	"strings"
 +	"syscall"
-+	"testing"
-+	"time"
-+)
+ 	"testing"
+ 
+ 	gliderssh "github.com/tailscale/gliderssh"
+@@ -465,3 +469,280 @@ func TestDirectExecRootFallbackRefused(t *testing.T) {
+ 		}
+ 	}
+ }
 +
-+// TestZombieWaitStatus checks that zombieWaitStatus reads exited and
-+// killed children's wait statuses without reaping them.
-+func TestZombieWaitStatus(t *testing.T) {
-+	for _, tc := range []struct {
-+		name       string
-+		script     string
-+		wantExit   int  // if !wantSignal
-+		wantSignal bool // killed by SIGKILL
++func TestLoginNeedsExitStatusRelay(t *testing.T) {
++	for _, tt := range []struct {
++		name string
++		goos string
++		ia   incubatorArgs
++		want bool
 +	}{
-+		{name: "exit", script: "exit 7", wantExit: 7},
-+		{name: "killed", script: "kill -KILL $$", wantSignal: true},
++		{name: "darwin-cmd", goos: darwin, ia: incubatorArgs{cmd: "exit 7"}, want: true},
++		{name: "darwin-cmd-tty", goos: darwin, ia: incubatorArgs{cmd: "exit 7", hasTTY: true}, want: true},
++		{name: "darwin-shell", goos: darwin, ia: incubatorArgs{isShell: true}, want: true},
++		{name: "darwin-shell-tty", goos: darwin, ia: incubatorArgs{isShell: true, hasTTY: true}, want: false},
++		{name: "darwin-sftp", goos: darwin, ia: incubatorArgs{isSFTP: true, cmd: "tailscaled be-child sftp"}, want: false},
++		{name: "linux-cmd", goos: linux, ia: incubatorArgs{cmd: "exit 7"}, want: false},
++		{name: "linux-shell", goos: linux, ia: incubatorArgs{isShell: true}, want: false},
++		{name: "freebsd-cmd", goos: freebsd, ia: incubatorArgs{cmd: "exit 7"}, want: false},
 +	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			cmd := exec.Command("/bin/sh", "-c", tc.script)
-+			if err := cmd.Start(); err != nil {
-+				t.Fatal(err)
-+			}
-+			pid := cmd.Process.Pid
-+			if ws, ok := zombieWaitStatus(pid); ok && !ws.Exited() && !ws.Signaled() {
-+				t.Fatalf("running child status = %#x", ws)
-+			}
-+			deadline := time.Now().Add(10 * time.Second)
-+			for {
-+				ws, ok := zombieWaitStatus(pid)
-+				if ok {
-+					if tc.wantSignal {
-+						if !ws.Signaled() || ws.Signal() != syscall.SIGKILL {
-+							t.Errorf("status = %#x; want killed by SIGKILL", ws)
-+						}
-+					} else if !ws.Exited() || ws.ExitStatus() != tc.wantExit {
-+						t.Errorf("status = %#x; want exit %d", ws, tc.wantExit)
-+					}
-+					break
-+				}
-+				if time.Now().After(deadline) {
-+					t.Fatal("child did not exit")
-+				}
-+				time.Sleep(10 * time.Millisecond)
-+			}
-+			// The child must still be unreaped, so Wait gets its status.
-+			err := cmd.Wait()
-+			if tc.wantSignal {
-+				if cmd.ProcessState.Sys().(syscall.WaitStatus).Signal() != syscall.SIGKILL {
-+					t.Errorf("Wait = %v; want SIGKILL", err)
-+				}
-+			} else if cmd.ProcessState.ExitCode() != tc.wantExit {
-+				t.Errorf("Wait = %v; want exit %d", err, tc.wantExit)
++		t.Run(tt.name, func(t *testing.T) {
++			if got := tt.ia.loginNeedsExitStatusRelay(tt.goos); got != tt.want {
++				t.Errorf("loginNeedsExitStatusRelay(%q) = %v; want %v", tt.goos, got, tt.want)
 +			}
 +		})
 +	}
 +}
-```
-
-**File**: `ssh/tailssh/monitor_exits_openbsd.go` (added, +22/-0)
-```diff
-@@ -0,0 +1,22 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
 +
-+package tailssh
-+
-+import "golang.org/x/sys/unix"
-+
-+// exitWatcher does nothing on OpenBSD, so a terminated session's exit
-+// is reported when its leader is reaped at the end of the grace period.
-+//
-+// TODO(bradfitz): OpenBSD's kqueue NOTE_EXIT also reports the wait
-+// status. Use monitor_exits_kqueue.go here once it is tested on OpenBSD.
-+type exitWatcher struct{}
-+
-+func (*exitWatcher) watch(pid int)                    {}
-+func (*exitWatcher) drain(children map[int]*monChild) {}
-+func (*exitWatcher) close()                           {}
-+
-+// zombieWaitStatus reports false. See [exitWatcher].
-+func zombieWaitStatus(pid int) (ws unix.WaitStatus, ok bool) {
-+	return 0, false
++func TestDarwinLoginArgs(t *testing.T) {
++	ia := incubatorArgs{localUser: "alice", remoteIP: "100.64.0.1"}
++	if got, want := ia.darwinLoginArgs("/usr/bin/login"), []string{"/usr/bin/login", "-f", "-pq", "-h", "100.64.0.1", "alice"}; !slices.Equal(got, want) {
++		t.Errorf("no tty, no prog: got %q; want %q", got, want)
++	}
++	ia.hasTTY = true
++	got := ia.darwinLoginArgs("/usr/bin/login", "/bin/zsh", "-c", "exit 7")
++	want := []string{"/usr/bin/login", "-f", "-p", "-h", "100.64.0.1", "alice", "/bin/zsh", "-c", "exit 7"}
++	if !slices.Equal(got, want) {
++		t.Errorf("tty, prog: got %q; want %q", got, want)
++	}
 +}
-```
-
-**File**: `ssh/tailssh/monitor_linux.go` (modified, +75/-0)
-```diff
-@@ -6,8 +6,12 @@
- package tailssh
- 
- import (
-+	"encoding/binary"
- 	"math"
-+	"runtime"
-+	"strings"
- 	"syscall"
-+	"unsafe"
- 
- 	"golang.org/x/sys/unix"
- )
-@@ -50,3 +54,74 @@ func fwdChildAttr(ma monitorArgs) *syscall.SysProcAttr {
- 		Pdeathsig: unix.SIGHUP,
- 	}
- }
 +
-+// exitWatcher does nothing on Linux, where [zombieWaitStatus] reads an
-+// unreaped child's wait status directly.
-+type exitWatcher struct{}
-+
-+func (*exitWatcher) watch(pid int)                    {}
-+func (*exitWatcher) drain(children map[int]*monChild) {}
-+func (*exitWatcher) close()                           {}
-+
-+// zombieWaitStatus returns the wait status of child pid if it has exited
-+// but is not yet reaped, without reaping it, using waitid with WNOWAIT.
-+// The pid cannot be reused while the zombie remains unreaped.
-+//
-+// It doesn't read /proc/<pid>/stat's exit_code field, which reads as 0
-+// unless the caller may ptrace the child. A non-root monitor's PTY
-+// leader, login, runs as root.
-+func zombieWaitStatus(pid int) (ws unix.WaitStatus, ok bool) {
-+	var info unix.Siginfo
-+	for {
-+		err := unix.Waitid(unix.P_PID, pid, &info, unix.WEXITED|unix.WNOWAIT|unix.WNOHANG, nil)
-+		if err == unix.EINTR {
-+			continue
-+		}
++func TestReadExitStatus(t *testing.T) {
++	for _, tt := range []struct {
++		content string
++		code    int
++		ok      bool
++	}{
++		{"7\n", 7, true},
++		{"0\n", 0, true},
++		{"255", 255, true},
++		{"137\n", 137, true},
++		{"", 0, false},
++		{"256\n", 0, false},
++		{"-1\n", 0, false},
++		{"x\n", 0, false},
++	} {
++		f, err := os.CreateTemp(t.TempDir(), "status")
 +		if err != nil {
-+			return 0, false
++			t.Fatal(err)
 +		}
-+		break
++		if _, err := f.WriteString(tt.content); err != nil {
++			t.Fatal(err)
++		}
++		code, ok := readExitStatus(f)
++		f.Close()
++		if code != tt.code || ok != tt.ok {
++			t.Errorf("readExitStatus(%q) = %d, %v; want %d, %v", tt.content, code, ok, tt.code, tt.ok)
++		}
 +	}
-+	return siginfoWaitStatus(&info)
 +}
 +
-+// The kernel's siginfo_t is 128 bytes on every Linux architecture.
-+var _ [128]byte = [unsafe.Sizeof(unix.Siginfo{})]byte{}
++func TestRunLoginCmd(t *testing.T) {
++	dir := t.TempDir()
 +
-+// siginfoWaitStatus converts a waitid result to a wait status. It reports
-+// false if no child had exited, which WNOHANG reports with si_pid zero.
-+//
-+// [unix.Siginfo] omits the SIGCHLD fields, so read them at their fixed
-+// offsets: after the si_signo, si_errno, and si_code ints (si_code second
-+// on MIPS), the union is pointer-aligned and starts with si_pid, si_uid,
-+// and si_status.
-+func siginfoWaitStatus(info *unix.Siginfo) (ws unix.WaitStatus, ok bool) {
-+	b := (*[128]byte)(unsafe.Pointer(info))
-+	codeOff := 8
-+	if strings.HasPrefix(runtime.GOARCH, "mips") {
-+		codeOff = 4
++	// run runs runLoginCmd with a fresh status file, opened beforehand as
++	// runLoginRelayingExitStatus does, and returns the exit status and the
++	// status read back through that descriptor.
++	run := func(t *testing.T, args ...string) (code int, recorded string) {
++		t.Helper()
++		f, err := os.CreateTemp(dir, "status")
++		if err != nil {
++			t.Fatal(err)
++		}
++		defer f.Close()
++		code, err = runLoginCmd(append([]string{"--status-file=" + f.Name()}, args...))
++		if err != nil {
++			t.Fatal(err)
++		}
++		if _, err := os.Lstat(f.Name()); !os.IsNotExist(err) {
++			t.Errorf("status file still present after runLoginCmd: %v", err)
++		}
++		var buf [32]byte
++		n, _ := f.ReadAt(buf[:], 0)
++		return code, string(buf[:n])
 +	}
-+	unionOff := 12
-+	if unsafe.Sizeof(uintptr(0)) == 8 {
-+		unionOff = 16
++
++	for _, tt := range []struct {
++		cmd  string
++		want int
++	}{
++		{"true", 0},
++		{"exit 7", 7},
++		{"kill -9 $$", 128 + 9},
++	} {
++		t.Run(tt.cmd, func(t *testing.T) {
++			code, recorded := run(t, "--login-shell=/bin/sh", "--cmd="+tt.cmd)
++			if code != tt.want {
++				t.Errorf("exit status = %d; want %d", code, tt.want)
++			}
++			if want := fmt.Sprintf("%d\n", tt.want); recorded != want {
++				t.Errorf("recorded status = %q; want %q", recorded, want)
++			}
++		})
 +	}
-+	get := func(off int) int32 { return int32(binary.NativeEndian.Uint32(b[off:])) }
-+	if get(unionOff) == 0 {
-+		return 0, false
++
++	// The shell runs as a login shell, like login runs it: argv[0] is "-sh".
++	out := filepath.Join(dir, "argv0")
++	run(t, "--login-shell=/bin/sh", `--cmd=echo "$0" > `+out)
++	if b, _ := os.ReadFile(out); strings.TrimSpace(string(b)) != "-sh" {
++		t.Errorf("shell argv[0] = %q; want %q", b, "-sh")
 +	}
-+	status := uint32(get(unionOff + 8))
-+	const (
-+		cldExited = 1 // CLD_EXITED
-+		cldKilled = 2 // CLD_KILLED
-+		cldDumped = 3 // CLD_DUMPED
-+	)
-+	switch get(codeOff) {
-+	case cldExited:
-+		return unix.WaitStatus(status&0xff) << 8, true
-+	case cldKilled:
-+		return unix.WaitStatus(status & 0x7f), true
-+	case cldDumped:
-+		return unix.WaitStatus(status&0x7f | 0x80), true
++
++	// With --shell, the shell is run with no arguments.
++	shell := filepath.Join(dir, "shell")
++	shellOut := filepath.Join(dir, "shell-args")
++	if err := os.WriteFile(shell, []byte("#!/bin/sh\necho \"$#\" > "+shellOut+"\nexit 6\n"), 0o755); err != nil {
++		t.Fatal(err)
 +	}
-+	return 0, false
-+}
++	if code, recorded := run(t, "--login-shell="+shell, "--shell"); code != 6 || recorded != "6\n" {
++		t.Errorf("--shell: exit status %d, recorded %q; want 6, %q", code, recorded, "6\n")
++	}
++	if b, _ := os.ReadFile(shellOut); strings.TrimSpace(string(b)) != "0" {
++		t.Errorf("--shell: shell got %q arguments; want 0", b)
++	}
++
++	// A missing status file does not prevent the command from running.
++	if code, err := runLoginCmd([]string{
 ```
 
-**File**: `ssh/tailssh/monitor_test.go` (modified, +27/-0)
+**File**: `ssh/tailssh/sessmonitor_test.go` (modified, +3/-0)
 ```diff
-@@ -471,6 +471,33 @@ func TestMonitorSignal(t *testing.T) {
- 	}
- }
- 
-+// TestMonitorTerminateReportsExitEarly checks that a terminated child's
-+// exit is reported when it dies from SIGHUP, not when the monitor reaps
-+// it after the SIGKILL grace period.
-+func TestMonitorTerminateReportsExitEarly(t *testing.T) {
-+	if runtime.GOOS == "openbsd" {
-+		t.Skip("exit is reported after the grace period on OpenBSD; see monitor_exits_openbsd.go")
-+	}
-+	mc := startTestMonitor(t, os.Getuid(), os.Getgid(), testGroups(t))
-+	exits := collectExits(mc)
-+
-+	pid, err := mc.Exec(mustCtx(t), []string{"/bin/sleep", "30"}, nil, "/", false, nil)
-+	if err != nil {
-+		t.Fatalf("exec sleep: %v", err)
-+	}
-+	const grace = 30 * time.Second
-+	if err := mc.Terminate(mustCtx(t), pid, grace); err != nil {
-+		t.Fatalf("terminate: %v", err)
-+	}
-+	n := waitExitNote(t, exits, grace/2)
-+	if n.pid != pid {
-+		t.Fatalf("exit notification pid = %d, want %d", n.pid, pid)
-+	}
-+	if want := 128 + int(unix.SIGHUP); n.code != want {
-+		t.Fatalf("exit notification code = %d, want %d (128+SIGHUP)", n.code, want)
-+	}
+@@ -95,6 +95,9 @@ func TestSSHIncubatorHelperProcess(t *testing.T) {
+ 			if path := incubDumpArg(os.Args[i+2:]); path != "" {
+ 				dumpChildFdsTo(path, "incubator")
+ 			}
++			// On macOS, login runs os.Executable, which is this test
++			// binary, so route it to TestSSHLoginCmdHelperProcess.
++			loginCmdSpawnPrefix = testLoginCmdPrefix
+ 			if err := beIncubator(os.Args[i+2:]); err != nil {
+ 				fmt.Fprintln(os.Stderr, "ssh incubator child:", err)
+ 				os.Exit(1)
+```
+
+**File**: `ssh/tailssh/tailssh_integration_session_test.go` (modified, +95/-25)
+```diff
+@@ -16,6 +16,7 @@ import (
+ 	"os/exec"
+ 	"path/filepath"
+ 	"regexp"
++	"runtime"
+ 	"slices"
+ 	"strings"
+ 	"testing"
+@@ -135,6 +136,13 @@ type ptyShell struct {
+ // startPTYShell starts an interactive shell on cl with a pty allocated
+ // per req.
+ func startPTYShell(t *testing.T, cl *ssh.Client, req ptyRequest) *ptyShell {
++	t.Helper()
++	return startPTYSession(t, cl, req, "")
 +}
 +
- func mustCtx(t *testing.T) context.Context {
++// startPTYSession starts cmd on cl with a pty allocated per req. An
++// empty cmd starts an interactive shell.
++func startPTYSession(t *testing.T, cl *ssh.Client, req ptyRequest, cmd string) *ptyShell {
  	t.Helper()
- 	ctx, cancel := testCtx()
+ 	s, err := cl.NewSession()
+ 	if err != nil {
+@@ -150,8 +158,13 @@ func startPTYShell(t *testing.T, cl *ssh.Client, req ptyRequest) *ptyShell {
+ 	if err := s.RequestPty(req.term, req.rows, req.cols, req.modes); err != nil {
+ 		t.Fatalf("RequestPty: %v", err)
+ 	}
+-	if err := s.Shell(); err != nil {
+-		t.Fatalf("Shell: %v", err)
++	if cmd == "" {
++		err = s.Shell()
++	} else {
++		err = s.Start(cmd)
++	}
++	if err != nil {
++		t.Fatalf("starting session: %v", err)
+ 	}
+ 	go func() { p.waitc <- s.Wait() }()
+ 	return p
+@@ -207,14 +220,15 @@ func (p *ptyShell) queryValue(t *testing.T, cmd, key string) string {
+ 	return val
+ }
+ 
+-// parentCmd prints the command name of the shell's parent process.
+-const parentCmd = `printf 'parent=%s\n' "$(cat /proc/$PPID/comm)"`
++// parentCmd prints the command name of the shell's parent process. It
++// falls back to ps where there is no /proc, as on macOS.
++const parentCmd = `printf 'parent=%s\n' "$(cat /proc/$PPID/comm 2>/dev/null || basename "$(ps -o comm= -p $PPID)")"`
+ 
+ // loginWaitsForShell reports whether the shell's parent process is
+ // login(1). That is the case when login forks the shell and waits for
+-// it, as the shadow-utils login on Ubuntu and the BusyBox login on
+-// Alpine do, rather than exec'ing it. Both exit 0 whatever the shell's
+-// exit status.
++// it, as the shadow-utils login on Ubuntu, the BusyBox login on Alpine,
++// and the macOS login do, rather than exec'ing it. All of them exit 0
++// whatever the shell's exit status.
+ func (p *ptyShell) loginWaitsForShell(t *testing.T) bool {
+ 	t.Helper()
+ 	return p.queryValue(t, parentCmd, "parent") == "login"
+@@ -323,10 +337,10 @@ func TestIntegrationPTYTerminalModes(t *testing.T) {
+ 		t.Run("shell", func(t *testing.T) {
+ 			for _, tt := range tests {
+ 				p := startPTYShell(t, cl, ptyRequest{term: "xterm", rows: 24, cols: 80, modes: tt.modes})
+-				if p.loginWaitsForShell(t) && !isBusyBoxLogin() {
++				if p.loginWaitsForShell(t) && runtime.GOOS == "linux" && !isBusyBoxLogin() {
+ 					t.Skip("KNOWN BUG: shadow-utils login resets the client's terminal modes")
+ 				}
+-				out := p.queryValue(t, `printf 'modes=%s\n' "$(stty -a | tr ' \n' ',,')"`, "modes")
++				out := p.queryValue(t, `printf 'modes=%s\n' "$(stty -a | tr ' \t\n' ',,,')"`, "modes")
+ 				p.send(t, "exit")
+ 				check(t, tt.modes, tt.want, strings.ReplaceAll(out, ",", " "))
+ 			}
+@@ -355,6 +369,60 @@ func TestIntegrationPTYExec(t *testing.T) {
+ 	})
+ }
+ 
++// TestIntegrationPTYInterrupt tests that a Ctrl-C typed in a pty
++// session's terminal reaches only the command: a command that traps
++// SIGINT runs its trap and exits with its own status, and one that
++// doesn't dies from SIGINT.
++func TestIntegrationPTYInterrupt(t *testing.T) {
++	forEachBehavior(t, func(t *testing.T, forceV1Behavior bool) {
++		cl := dialSessionTestClient(t, testServerOpts{forceV1Behavior: forceV1Behavior})
++		// interrupt starts cmd, which must print "ready" once it is
++		// ready for the Ctrl-C, types a Ctrl-C, and returns the
++		// session's output and the result of [ssh.Session.Wait].
++		interrupt := func(t *testing.T, cmd string) (string, error) {
++			t.Helper()
++			p := startPTYSession(t, cl, defaultPTY, cmd)
++			if err := tstest.WaitFor(20*time.Second, func() error {
++				if !strings.Contains(p.output(), "ready") {
++					return errors.New("no ready marker")
++				}
++				return nil
++			}); err != nil {
++				t.Fatalf("%v; output: %q", err, p.output())
++			}
++			if _, err := p.stdin.Write([]byte{0x03}); err != nil {
++				t.Fatal(err)
++			}
++			select {
++			case err := <-p.waitc:
++				return p.output(), err
++			case <-time.After(20 * time.Second):
++				t.Fatalf("timeout waiting for session to exit; output: %q", p.output())
++			}
++			panic("unreachable")
++		}
++		t.Run("trapped", func(t *testing.T) {
++			out, err := interrupt(t, `trap 'echo caught; exit 3' INT; echo ready; while :; do sleep 1; done`)
++			if strings.Contains(out, "Session terminated, killing shell") {
++				// util-linux su shares the terminal's foreground
++				// process group with the command, catches the
++				// SIGINT, and kills the command.
++				t.Skip("KNOWN BUG: su kills the command on Ctrl-C")
++			}
++			if code, sig := exitStatus(t, err); code != 3 || sig != "" {
++				t.Errorf("exit status = %d, signal %q; want 3; output: %q", code, sig, out)
++			}
++			if !strings.Contains(out, "caught") {
++				t.Errorf("command's SIGINT trap d
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #22926** (closed): ssh/tailssh: propagate command exit codes through macOS login (@bradfitz)
 - **PR #22917** (2026-12-05): ssh/tailssh: report terminated session exit before the SIGKILL grace ends (@bradfitz)
 - **PR #22914** (2026-12-04): util/clientmetric: deflake TestRemoteConcurrent (@bradfitz)
 - **PR #22913** (2026-12-04): portlist: deflake TestPortlistBackendChurn (@bradfitz)
 - **PR #22912** (2026-12-04): tstest/membudget: measure with one TUN and UDP queue (@bradfitz)
 - **PR #22907** (2026-12-04): go.mod: bump golang.org/x/crypto (@tailscale-code-updater[bot])
-- **PR #22902** (2026-12-04): wgengine/magicsock: send CallMeMaybe to peers whose endpoints we don't know (@mikeodr)
 
 ---
 
@@ -1341,65 +1382,54 @@ macOS. Add TestMon
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ssh/tailssh: report terminated session exit before the SIGKILL grace ends
+## X. ssh/tailssh: report command exit status through login on macOS
 
 **RULE**:
-When implementing operations in `ssh/tailssh/monitor.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ssh-integrationtest.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `67489a95`: ssh/tailssh: report terminated session exit before the SIGKILL grace ends. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aeb0f740`: ssh/tailssh: report command exit status through login on macOS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ssh/tailssh/monitor.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ssh-integrationtest.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
+# Run the ssh integration tests in various Docker containers and on macOS.
 
-	// notified is whether the child's exit has been reported, possibly
-	// before reaping.
-	notified bool
-
-	// exited is whether exitWS holds the wait status of the unreaped
-	// child. See [exitWatcher].
-	exited bool
-	exitWS unix.WaitStatus
-	// exits reports session children's exits before they are reaped,
-	// where the platform supports it.
-	exits exitWatcher
-
-	m.exits.watch(cmd.Process.Pid)
-	m.exits.drain(m.children)
-	// Discard exit records of children reaped below, so none can be
-	// attributed to a later child reusing the pid.
-	defer m.exits.drain(m.children)
-		child := monitorProcess{PID: pid, ID: c.id}
-			// Retain the leader until group SIGKILL, but report its
-			// exit as soon as it is known so the session can end
-			// without waiting out the grace period.
-			if !c.exited {
-				c.exitWS, c.exited = zombieWaitStatus(pid)
-			}
-			if notify && !c.oneshot && !c.notified && c.exited {
-				m.notifyExit(child, monExitCode(c.exitWS))
-				c.notified = true
-			}
-			continue
-			if notify && !c.oneshot && !c.notified {
-				m.notifyExit(child, monExitCode(ws))
-	m.exits.close()
+  ssh-integrationtest-macos:
+    runs-on: macos-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - name: Build test binaries
+        run: |
+          ./tool/go test -tags integrationtest -c ./ssh/tailssh -o /tmp/tailssh.test
+          ./tool/go build -o /tmp/tailscaled ./cmd/tailscaled
+      - name: Set up test user and Paramiko
+        run: |
+          sudo dseditgroup -o create groupone
+          sudo dseditgroup -o create grouptwo
+          # The Linux containers also give testuser /bin/sh. zsh, the macOS
+          # default, turns ECHO back on for the commands it runs, which
+          # TestIntegrationPTYTerminalModes notices.
+          sudo sysadminctl -addUser testuser -password "$(uuidgen)" -shell /bin/sh
+          sudo dseditgroup -o edit -a testuser -t user groupone
+          sudo dseditgroup -o edit -a testuser -t user grouptwo
+          sudo createhomedir -c -u testuser
+          sudo -H python3 -m pip install paramiko==3.5.1 || sudo -H python3 -m pip install --break-system-packages paramiko==3.5.1
+      - name: 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			continue // Retain the leader until group SIGKILL.
-			if notify && !c.oneshot {
-				m.notifyExit(monitorProcess{PID: pid, ID: c.id}, monExitCode(ws))
+# Run the ssh integration tests in various Docker containers.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `67489a95` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aeb0f740` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

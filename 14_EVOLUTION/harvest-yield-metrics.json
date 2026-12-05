@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T06:30:34.013Z",
-  "total_cycles_completed": 15438,
-  "total_learnings_persisted": 15438,
-  "total_rules_promoted": 13397,
+  "last_updated": "2026-12-05T06:40:55.179Z",
+  "total_cycles_completed": 15441,
+  "total_learnings_persisted": 15441,
+  "total_rules_promoted": 13399,
   "history": [
-    {
-      "timestamp": "2026-12-04T17:23:15.158Z",
-      "repository": "linkwarden/linkwarden",
-      "learningId": "learn-github-linkwarden-linkwarden",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T17:23:17.615Z",
-      "repository": "temporalio/temporal",
-      "learningId": "learn-github-temporalio-temporal",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T17:34:32.949Z",
-      "repository": "KORMo-VL/KORMo-Web-11B",
-      "learningId": "learn-huggingface-kormo-vl-kormo-web-11b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T17:34:45.187Z",
       "repository": "envoyproxy/envoy",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-05T06:30:34.013Z",
       "repository": "ClementTsang/bottom",
       "learningId": "learn-github-clementtsang-bottom",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T06:40:40.468Z",
+      "repository": "moonshotai/Kimi-K3",
+      "learningId": "learn-huggingface-moonshotai-kimi-k3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T06:40:51.105Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T06:40:55.179Z",
+      "repository": "infiniflow/infinity",
+      "learningId": "learn-github-infiniflow-infinity",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

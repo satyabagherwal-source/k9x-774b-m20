@@ -4,24 +4,24 @@
 {
   "source_repository": "infiniflow/infinity",
   "source_url": "https://github.com/infiniflow/infinity",
-  "source_version": "62e00ca0",
+  "source_version": "252f8ddf",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T07:54:31.441Z",
+  "timestamp": "2026-12-05T06:40:55.459Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-infiniflow-infinity",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [infiniflow/infinity](https://github.com/infiniflow/infinity) (Revision: `62e00ca0`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T07:54:31.441Z`  
+> **Provenance**: Harvested from [infiniflow/infinity](https://github.com/infiniflow/infinity) (Revision: `252f8ddf`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T06:40:55.459Z`  
 > **Learning ID**: `learn-github-infiniflow-infinity`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from infiniflow/infinity:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T07:54:30.004Z  
+> **Harvest Timestamp**: 2026-12-05T06:40:53.771Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The AI-native database built for LLM applications, providing incredibly fast hybrid search of dense vector, sparse vector, tensor (multi-vector), and full-text.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4786 stars
+- **Stars / Engagement**: 4787 stars
 
 ---
 
@@ -1397,899 +1397,1133 @@ export const isResponseListExist = (response: IResponseBody, filed: string) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `62e00ca0` (2026-12-03)
-**Commit Message**: refactor(executor): split memory reclaim from the restart gap and unblock index dumping (#3607)
+### Incident Patch 1: `23763ed3` (2026-12-04)
+**Commit Message**: executor: reclaim unsealed memory on a tick, and let Cleanup own a drop's files (#3618)
 
-**File**: `.github/workflows/pr-assistant.yml` (modified, +99/-97)
+## What this does
+
+Reworks how the Rust engine reclaims **unsealed memory** - the append
+buffer plus
+every in-memory index tail - and what a `DROP` leaves behind on disk.
+
+### 1. Reclaim marks are reconciled after every dump
+
+`dump_index_transaction` returns early when an index tail is already
+empty, and
+that early return sits *before* the only statement that clears the
+unsealed mark.
+A table whose capacity dump had already emptied its graph therefore kept
+a
+non-zero mark for the life of the process, stayed in the reclaim
+candidate set,
+and was dumped again on every checkpoint for nothing. `dump_table` now
+reconciles
+every index it declares once both phases are done, and
+`sync_unsealed_mark`
+reports what the probe saw so a dump that really emptied an index counts
+as
+progress even when the byte ledger does not move.
+
+`release_hnsw_memory` records which segments the index held *before* the
+retain
+drops the sealed ones, so the charge only zeroes when every segment
+reached a
+chunk.
+
+Measured on the M scenario (600 tables / 583800 rows): index tails now
+drain to
+5 MiB and stay there, against 526 MiB
+
+**File**: `conf/benchmark_conf.toml` (modified, +1/-1)
 ```diff
-@@ -7,10 +7,19 @@ name: PR Assistant
- # fork's workflow file must not be the one that decides whether the fork passed.
- # Nothing below checks out or executes the PR's code.
- #
--# Each job reports through a comment keyed by an identifier, so a push edits the
--# existing comment instead of adding another; the comment is deleted once the
--# problem is fixed (the `everpcpc/comment-on-pr-action` behavior). Which of these
--# are blocking is set below; `quality` and `ai_assistance` start as advisory.
-+# **One job, not four.** Each check used to be its own job, which meant four
-+# `uv run --python 3.13` invocations and four virtualenv builds of this
-+# repository's SDK - minutes of dependency download per PR for validators that
-+# are stdlib-only and finish in milliseconds. They now share one job, one
-+# Python, and no project environment (`uv run --no-project`), which is the
-+# whole cost: the checks themselves are pure text processing plus two GitHub
-+# API calls.
-+#
-+# Steps keep their identity through `id` + `GITHUB_OUTPUT`, and each check
-+# still comments under its own identifier, so a push edits the existing comment
-+# instead of adding another; a fixed problem deletes its comment
-+# (the `everpcpc/comment-on-pr-action` behavior). Every check runs even when an
-+# earlier one fails (`if: always()`), so one push reports all of them.
+@@ -1,6 +1,6 @@
+ [general]
+ version                  = "0.7.5"
+-time_zone                = "utc-8"
++time_zone                = "utc+8"
  
- on:
-   pull_request_target:
-@@ -26,19 +35,76 @@ concurrency:
-   cancel-in-progress: true
- 
- jobs:
--  title:
--    name: title
-+  # Blocking: the description bar is what AI_POLICY.md asks reviewers to hold,
-+  # so a job that only warns on every PR is a gate that never closes.
-+  assistant:
-+    name: assistant
-     runs-on: ubuntu-latest
-     steps:
-       - uses: actions/checkout@v6
-         with:
-           persist-credentials: false
-+      # `--no-project`: the validators import nothing outside the standard
-+      # library, and a project environment would build this repository's SDK
-+      # (numpy, pyarrow, polars, ...) before running them - minutes per PR for
-+      # milliseconds of work.
-       - uses: astral-sh/setup-uv@v7
-+
-       - name: Check the PR title
--        id: check
--        run: uv run --python 3.13 python .github/scripts/check_pr_title.py
-+        id: title
-+        run: uv run --no-project --python 3.13 python .github/scripts/check_pr_title.py
-+
-+      - name: Check the checkbox sections
-+        id: description
-+        uses: actions/github-script@v9
-+        with:
-+          script: |
-+            const pr = context.payload.pull_request;
-+            if (pr.draft) {
-+              core.setOutput('tests', 'ok');
-+              core.setOutput('kind', 'ok');
-+              return;
-+            }
-+            const body = pr.body || '';
-+            const section = (name) => {
-+              const m = body.match(new RegExp('^##\\s*' + name + '\\s*$', 'im'));
-+              if (!m) return '';
-+              const rest = body.slice(m.index + m[0].length);
-+              const next = rest.search(/^##\s/m);
-+              return next === -1 ? rest : rest.slice(0, next);
-+            };
-+            const ticked = (text) => /^\s*-\s*\[[xX]\]\s*\S/m.test(text);
-+            core.setOutput('tests', ticked(section('Tests')) ? 'ok' : 'missing');
-+            core.setOutput('kind', ticked(section('Type of change')) ? 'ok' : 'missing');
-+            if (!ticked(section('Tests'))) core.setFailed('At least one test kind must be ticked');
-+            if (!ticked(section('Type of change'))) core.setFailed('At least one change type must be ticked');
-+
-+      - name: Check the description quality
-+        id: quality
-+        if: always()
-+        run: uv run --no-project --python 3.13 python .github/scripts/check_pr_quality.py
-+
-+      - name: Check the `## AI assistance` section
-+        id: ai
-+        if: always()
-+        env:
-+          GITHUB_TOKEN: ${{ github.token }}
-+        run: uv run --no-project --python 3.13 python .github/scripts/check_pr_ai_assistance.py
-+
-+      # The validator scripts are code; they get their own tests. A gate whose
-+      # own logic is untested fails shut in the wrong places. They run in the
-+      # same job - the same reason the checks share it.
-+      - name: Test the PR Assistant validators
-+        if: always()
-+        run: |
-+          uv run --no-project --python 3.13 python .github/scripts/test_check_pr_title.py
-+          uv run --no-project --python 3.13 python .github/scripts/test_check_pr_quality.py
-+          uv run --no-project --python 3.13 python .github/scripts/test_check_pr_ai_assistance.py
-+
-+      # --- comments and labels, per check -----------------------------------
-+
-       - name: Apply the type label
--        if: always() && steps.check.outputs.title == 'semantic'
-+        if: always() && steps.title.outputs.title == 'semantic'
-         uses: actions/github-script@v9
-         with:
-           script: |
-@@ -51,9 +117,10 @@ jobs:
-               });
-             }
-         env:
--          LABELS: ${{ steps.check.
+ [network]
+ server_address           = "0.0.0.0"
 ```
 
-**File**: `conf/infinity_conf.toml` (modified, +7/-17)
+**File**: `conf/follower.toml` (modified, +1/-1)
 ```diff
-@@ -54,23 +54,13 @@ snapshot_dir            = "/var/infinity/snapshots"
- lru_num                  = 7
- temp_dir                 = "/var/infinity/tmp"
- result_cache             = "off"
--# When omitted, the default differs by engine: the Rust engine derives half of
--# `buffer_manager_size` (including the machine-derived default), while the C++
--# engine uses a fixed 4GB constant and does not follow the buffer at all. Pin a
--# value whenever the two have to agree.
--# unsealed_memory_quota  = "1GB"
--# Periodic reclaim of memory that is not on disk yet (buffer + index tails):
--# tables nobody writes any more would otherwise hold it until the process ends.
--# A round sorts every such table by fused size/age ranks and dumps until the
--# ledger is back under HALF of unsealed_memory_quota. `unsealed_memory_quota = 0`
--# turns the whole mechanism off; it is the real switch, since the target is
--# derived from it. (The older name `memindex_memory_quota` is still accepted.)
--# unsealed_reclaim_interval:      the loop's period; "0s" stops the scheduler
--#                                 (a direct call still drains).
--# unsealed_max_tables_per_round:  how many tables one round may dump; 0 = no limit.
--unsealed_reclaim_interval     = "30s"
--unsealed_max_tables_per_round = 100
--
-+# Unsealed memory (the append buffer plus every in-memory index tail) is
-+# reclaimed on two independent occasions, both without a quota to configure:
-+#   * under memory pressure - tables are dumped largest-first until the
-+#     unsealed total is back under the low watermark (70% of the ceiling);
-+#   * after every periodic checkpoint - every table holding unsealed data is
-+#     dumped, which bounds the gap a restart has to rebuild.
-+# `FLUSH DATA` does not dump unless `[storage] flush_dumps_mem_index` is on.
+@@ -1,6 +1,6 @@
+ [general]
+ version                  = "0.7.5"
+-time_zone                = "utc-8"
++time_zone                = "utc+8"
+ server_mode              = "admin" # "standalone"
+ 
+ [network]
+```
+
+**File**: `conf/infinity_conf.toml` (modified, +19/-7)
+```diff
+@@ -1,6 +1,6 @@
+ [general]
+ version                  = "0.7.5"
+-time_zone                = "utc-8"
++time_zone                = "utc+8"
+ 
+ [network]
+ server_address           = "0.0.0.0"
+@@ -12,13 +12,25 @@ connection_pool_size     = 128
+ [log]
+ log_filename             = "infinity.log"
+ log_dir                  = "/var/infinity/log"
++# Write each record to the console as well as the file. The start-up handshake
++# (`serving on ...`) is printed to stdout either way, so a supervisor that waits
++# for it does not depend on this.
+ log_to_stdout            = false
+-log_file_max_size        = "10GB"
+-log_file_rotate_count    = 10
++# The file is rotated once a record would take it past this size; `.1` .. `.N`
++# are kept, oldest dropped (`infinity.1.log`, like the reference).
++log_file_max_size        = "100MB"
++log_file_rotate_count    = 8
+ 
+ # trace/debug/info/warning/error/critical 6 log levels, default: info
+ log_level               = "info"
+ 
++# Records are JSON, one object per line:
++#   {"ts":"2026-12-03T15:23:41.187+08:00","level":"info","tid":409806,
++#    "task":3,"target":"executor::engine::reclaim","msg":"reclaim plan: ...",
++#    "fields":{"tables":"16","total_mib":"476"}}
++# `ts` is RFC 3339 with the offset; `task` is absent outside a task, and `tid`
++# is the OS thread id (what `gdb -p` / `perf` / `top -H` show).
++
+ [storage]
+ persistence_dir         = "/var/infinity/persistence"
+ data_dir                = "/var/infinity/data"
+@@ -28,9 +40,9 @@ catalog_dir             = "/var/infinity/catalog"
+ # s means seconds, for example "60s", 60 seconds
+ # m means minutes, for example "60m", 60 minutes
+ # h means hours, for example "1h", 1 hour
+-optimize_interval        = "10s"
++optimize_interval        = "30s"
+ cleanup_interval         = "60s"
+-compact_interval         = "120s"
++compact_interval         = "10s"
+ storage_type             = "local"
+ 
+ # dump memory index entry when it reachs the capacity
+@@ -44,7 +56,7 @@ mem_index_capacity       = 65536
+ # secret_key               = "minioadmin"
+ # enable_https             = false
+ 
+-snapshot_dir            = "/var/infinity/snapshots"
++snapshot_dir            = "/var/infinity/snapshot"
+ 
+ [buffer]
+ # Left unset on purpose. The Rust engine derives 90% of this machine's memory,
+@@ -63,7 +75,7 @@ result_cache             = "off"
+ # `FLUSH DATA` does not dump unless `[storage] flush_dumps_mem_index` is on.
  [wal]
  wal_dir                       = "/var/infinity/wal"
- checkpoint_interval      = "86400s"
-```
-
-**File**: `rust_engine/crates/cli/src/config.rs` (modified, +6/-139)
-```diff
-@@ -179,28 +179,6 @@ pub struct Config {
-     /// that default unreachable, and on a 30 GiB host it capped ingest at an
-     /// eighth of the RAM nobody asked it to cap.
-     buffer_manager_size: Option<i64>,
--    /// `[buffer] unsealed_memory_quota`. `None` derives it from
--    /// `buffer_manager_size` (half), so the two cannot be configured out of
--    /// step by a file that only sets one.
--    mem_index_memory_quota: Option<i64>,
--    /// `[buffer] unsealed_reclaim_interval` in seconds: the sweep's period.
--    unsealed_reclaim_interval: u64,
--    /// `[buffer] unsealed_max_tables_per_round`: `0` means no limit.
--    unsealed_max_tables_per_round: u64,
--    /// `[buffer] unsealed_max_tail_age` in seconds: how long a table's
--    /// unsealed rows may sit before a reclaim round dumps them, whatever the
--    /// byte quota says. `0` disables the age trigger.
--    ///
--    /// This is the key that caps the **gap a restart has to rebuild**
--    /// (`docs/checkpoint.md` R2). It is separate from the quota because a
--    /// lightly written table never crosses the quota and would otherwise
--    /// accumulate a tail for the whole session.
--    unsealed_max_tail_age: u64,
--    /// `[buffer] recovery_budget` in seconds: how long the open path may spend
--    /// filling index gaps before leaving the rest to the query path's exact
--    /// scan. `0` means no bound, which is the desktop default.
--    recovery_budget: u64,
--
-     checkpoint_interval: u64,
-     wal_compact_threshold: i64,
-     wal_flush: String,
-@@ -264,11 +242,6 @@ impl Default for Config {
-             lru_num: 7,
-             temp_dir: "/var/infinity/tmp".into(),
-             buffer_manager_size: None,
--            mem_index_memory_quota: None,
--            unsealed_reclaim_interval: 30,
--            unsealed_max_tables_per_round: 100,
--            unsealed_max_tail_age: 60,
--            recovery_budget: 0,
-             checkpoint_interval: DEFAULT_CHECKPOINT_INTERVAL_SECS,
-             wal_compact_threshold: 1024 * 1024 * 1024,
-             wal_flush: txn::DEFAULT_WAL_FLUSH.as_str().into(),
-@@ -476,31 +449,6 @@ impl Config {
-             }
-             ("buffer", "lru_num") => self.lru_num = integer()? as usize,
-             ("buffer", "temp_dir") => self.temp_dir = string(),
--            ("buffer", "unsealed_memory_quota") => {
--                self.mem_index_memory_quota = Some(parse_byte_size(&string())?)
--            }
--            // The old spelling. Kept so an existing config keeps working; the
--            // name is misleading now - the quota bounds everything not yet on
--            // disk (the append buffer plus every index tail), not one index.
--            ("buffer", "memindex_memory_quota") => {
--                self.mem_index_memory_quota = Some(parse_byte_size(&string())?)
--            }
--            // The reclaim loop's two settings (`docs/MEMORY_RECLAIM.md` §5).
--            // This parser has no consumer of its own - the serving binary reads
--            // the same file through `toml_value` - but the shipped
--            // `conf/infinity_conf.toml` carries both keys and `Config::init`
--            // rejects a key it does not know, so leaving them out made the
--            // shipped config unloadable.
--            ("buffer", "unsealed_reclaim_interval") => {
--                self.unsealed_reclaim_interval = parse_time_info(&string())?
--            }
--            ("buffer", "unsealed_max_tables_per_round") => {
--                self.unsealed_max_tables_per_round = integer()? as u64
--            }
--            ("buffer", "unsealed_max_tail_age") => {
--                self.unsealed_max_tail_age = parse_time_info(&string())?
--            }
--            ("buffer", "recovery_budget") => self.recovery_budget = parse_time_info(&string())?,
-             ("buffer", "result_cache") => self.result_cache = string(),
-             ("buffer", "cache_result_capacity") => self.cache_result_capacity = integer()? as u64,
-             ("wal", "wal_dir") => self.wal_dir = string(),
-@@ -695,32 +643,6 @@ impl Config {
-     pub fn temp_dir(&self) -> &str {
-         &self.temp_dir
-     }
--    /// `[buffer] unsealed_memory_quota`.
--    ///
--    /// Half of whatever `buffer_manager_size` resolved to - including the
--    /// machine-derived default - so a file that names only the buffer still
--    /// gets a quota in proportion to it, instead of a hardcoded 1 GiB that
--    /// could be a fiftieth of the buffer on a large host.
--    pub fn mem_index_memory_quota(&self) -> i64 {
--        self.mem_index_memory_quota
--            .unwrap_or(self.buffer_manager_size() / 2)
--    }
--    /// `[buffer] unsealed_reclaim_interval` in seconds; `0` stops the sweep.
--    pub fn unsealed_reclaim_interval(&self) -> u64 {
--        self.unsealed_reclaim_interval
--    }
--    /// `[buffer] unsealed_max_tables_per_round`; `0` means no limit.
--    pub fn unsealed_max_tables_per_round(&self) -> u64 {
--        self.unsealed_max_tables_per_round
--    }
--    /// `[buffer] u
-```
-
-**File**: `rust_engine/crates/cli/src/main.rs` (modified, +9/-54)
-```diff
-@@ -109,7 +109,7 @@ fn usage() -> ! {
- /// Reads `key = "value"` out of a TOML text without pulling in a parser.
- ///
- /// A trailing `# comment` is dropped, and only outside a quoted string: an
--/// operator who writes `unsealed_memory_quota = "512MB" # container budget`
-+/// operator who writes `buffer_manager_size = "512MB" # container budget`
- /// means the size, and the stricter validation below would otherwise reject the
- /// whole line and refuse to start. A `#` inside the quotes stays part of the
- /// value.
-@@ -298,8 +298,8 @@ async fn serve_from_config(path: Option<&str>, maintenance: bool) -> common::Res
-     // The embedded host's shutdown, which a server did not have
-     // (`docs/checkpoint.md` §5 item 6). Without it a stopped server's last
-     // writes stay in memory: the next open replays them from the WAL and
--    // rebuilds them into every index, and a table the reclaim round never had to
--    // touch carries the whole session's gap.
-+    // rebuilds them into every index, and a table the periodic checkpoint never
-+    // happened to seal carries the whole session's gap.
-     if engine.has_work_since_checkpoint().await {
-         engine.set_flush_dumps_mem_index(true);
-         if let Err(e) = engine.flush().await {
-@@ -386,9 +386,6 @@ async fn configure_server(
-     let buffer_size = resolved.buffer_manager_size();
-     engine.set_buffer_budget(usize::try_from(buffer_size).unwrap_or(usize::MAX));
-     engine.set_memory_limit(buffer_size as u64);
--    // Half of the resolved buffer unless the file names its own value; the
--    // getter derives both from the same figure, so they cannot disagree.
--    engine.set_unsealed_memory_quota(resolved.mem_index_memory_quota() as u64);
-     // `[storage] mem_index_capacity` — rows an in-memory index holds before it
-     // is dumped into a sealed chunk (the reference defaults to 65536 rows).
-     let capacity = toml_value(text, "mem_index_capacity")
-@@ -420,51 +417,13 @@ async fn configure_server(
-     let compact = resolved.compact_interval();
-     let optimize = configured_interval(text, "optimize_interval")?
-         .unwrap_or(config::DEFAULT_OPTIMIZE_INTERVAL_SECS);
--    // `[buffer] unsealed_*`: the loop that reclaims memory from tables nobody
--    // writes any more (`docs/MEMORY_RECLAIM.md` §5). An absent key keeps the
--    // engine's default, so "not configured" must not become `0` - that value
--    // means "scheduler off" for the interval. `"250ms"` is a request, not a
--    // zero: `configured_interval` rejects anything a positive value cannot
--    // express in whole seconds instead of silently disabling the sweep.
--    if let Some(secs) = configured_interval(text, "unsealed_reclaim_interval")? {
--        engine.set_unsealed_reclaim_interval(secs);
--    }
--    if let Some(raw) = toml_value(text, "unsealed_max_tables_per_round") {
--        let raw = raw.trim();
--        if !raw.is_empty() {
--            // `0` is the documented "no limit"; anything unparseable is an
--            // operator error, not a reason to fall back to 100 tables.
--            let tables = raw.parse::<usize>().map_err(|_| {
--                common::Error::Invalid(format!(
--                    "[buffer] unsealed_max_tables_per_round: '{raw}' is not a count \
--                     (expected a non-negative integer; 0 means no limit)"
--                ))
--            })?;
--            engine.set_unsealed_max_tables_per_round(tables);
--        }
--    }
--    // `[buffer] unsealed_max_tail_age`: the age bound that caps the gap a
--    // restart has to rebuild (`docs/checkpoint.md` R2). An absent key keeps the
--    // engine's 60 s; `"0s"` disables the trigger for a deployment that would
--    // rather dump on size alone.
--    if let Some(secs) = configured_interval(text, "unsealed_max_tail_age")? {
--        engine.set_unsealed_max_tail_age(secs);
--    }
--    // `[buffer] recovery_budget`: how long the open path may spend filling
--    // index gaps before the query path's exact scan takes over. A server wants
--    // this bounded (R3 of `docs/checkpoint.md`); an absent key keeps 0, which is
--    // the desktop's "pay it once, at open".
--    if let Some(secs) = configured_interval(text, "recovery_budget")? {
--        engine.set_recovery_budget_ms(secs.saturating_mul(1000));
--    }
-     if !maintenance {
-         engine
-             .start_background_tasks(
-                 std::time::Duration::from_secs(checkpoint),
-                 std::time::Duration::from_secs(cleanup),
-                 std::time::Duration::from_secs(compact),
-                 std::time::Duration::from_secs(optimize),
--                std::time::Duration::from_millis(engine.unsealed_reclaim_interval_ms()),
-             )
-             .await;
-     }
-@@ -1351,11 +1310,11 @@ mod config_parse_tests {
-     /// value by name; this covers the duration one still read here.
-     #[test]
-     fn an_invalid_interval_names_its_field() {
--        let text = "unsealed_reclaim_interval = \"250ms\"\n";
--        le
-```
-
-**File**: `rust_engine/crates/cli/src/write_bench.rs` (modified, +0/-1)
-```diff
-@@ -180,7 +180,6 @@ pub async fn run(dir: &Path, rows: usize, batch: usize, lang: &str, shapes: &str
-         std::time::Duration::ZERO,
-         std::time::Duration::ZERO,
-         std::time::Duration::ZERO,
--        std::time::Duration::ZERO,
-     )
-     .await;
-     let text = text_for(lang);
-```
-
-**File**: `rust_engine/crates/embedded-ffi/src/lib.rs` (modified, +9/-14)
-```diff
-@@ -130,20 +130,15 @@ fn boot(
-             .map_err(|e| format!("open {data_dir}: {e}"))?,
-     );
+-checkpoint_interval      = "86400s"
++checkpoint_interval      = "20s"
+ wal_compact_threshold         = "1GB"
  
--    // `[buffer] memindex_memory_quota`, which the CLI sets and this host did
--    // not: `0` disables the dump trigger, so a tail was never sealed and
--    // every query rebuilt the index from the rows instead of mapping a
--    // chunk. A multi-vector row is ~48 KB, so a 62 k-unit table kept 3 GiB
--    // of vectors resident and one query peaked at 8.2 GiB and still had to
--    // brute-force its way through, because the structure that would have
--    // pruned it is what the dump builds.
--    //
--    // 1 GiB is a laptop's answer, not the reference's 4 GiB default: it
--    // bounds the tail at ~20 k units and pays the same build work the query
--    // would have paid, once per dump, during the import instead of on the
--    // first search. The chunks it writes are what later opens and queries
--    // map.
--    engine.set_unsealed_memory_quota(1 << 30);
-+    // Unsealed memory (append buffers plus index tails) is reclaimed on two
-+    // occasions, neither of which needs configuring: under memory pressure, and
-+    // after a periodic checkpoint. This host runs **no trigger loop**, so it has
-+    // neither during its lifetime - instead the shutdown below dumps before it
-+    // stops (see `engine.set_flush_dumps_mem_index(true)` there). That is what
-+    // keeps a multi-vector table from rebuilding its index from the rows on the
-+    // next open: without a chunk there is nothing to map, and the previous
-+    // version of this host kept ~3 GiB of vectors resident for a 62 k-unit table
-+    // and peaked at 8.2 GiB in one query.
-     // `install_engine_handle` records the running runtime, so the bind has
-     // to happen inside its context.
-     let bound = {
+ # flush_at_once: write and flush log each commit
 ```
 
-**File**: `rust_engine/crates/executor/examples/ckpt_multi.rs` (modified, +0/-1)
+**File**: `conf/infinity_minio_conf.toml` (modified, +1/-1)
 ```diff
-@@ -64,7 +64,6 @@ async fn run() {
-     let e = Engine::open_async(dir.path(), Default::default())
-         .await
-         .unwrap();
--    e.set_unsealed_memory_quota(1 << 30);
-     for t in 0..tables {
-         e.execute(&format!(
-             "CREATE TABLE m{t} (id INT, a INT, b INT, c VARCHAR);"
+@@ -1,6 +1,6 @@
+ [general]
+ version                  = "0.7.5"
+-time_zone                = "utc-8"
++time_zone                = "utc+8"
+ 
+ [network]
+ server_address           = "0.0.0.0"
 ```
 
-**File**: `rust_engine/crates/executor/examples/ckpt_probe.rs` (modified, +0/-1)
+**File**: `conf/leader.toml` (modified, +1/-1)
 ```diff
-@@ -31,7 +31,6 @@ async fn run() {
-     let e = Engine::open_async(dir.path(), Default::default())
-         .await
-         .unwrap();
--    e.set_unsealed_memory_quota(1 << 30);
-     let rows: usize = std::env::args()
-         .nth(1)
-         .and_then(|v| v.parse().ok())
+@@ -1,6 +1,6 @@
+ [general]
+ version                  = "0.7.5"
+-time_zone                = "utc-8"
++time_zone                = "utc+8"
+ server_mode              = "admin" # "standalone"
+ 
+ [network]
+```
+
+**File**: `conf/learner.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [general]
+ version                  = "0.7.5"
+-time_zone                = "utc-8"
++time_zone                = "utc+8"
+ server_mode              = "admin" # "standalone"
+ 
+ [network]
+```
+
+**File**: `conf/learner2.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [general]
+ version                  = "0.7.5"
+-time_zone                = "utc-8"
++time_zone                = "utc+8"
+ server_mode              = "admin" # "standalone"
+ 
+ [network]
+```
+
+**File**: `conf/mock_follower.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [general]
+ version = "0.7.5"
+-time_zone = "utc-8"
++time_zone = "utc+8"
+ server_mode = "admin"
+ 
+ [network]
 ```
 
 ---
 
-### Incident Patch 2: `7f999928` (2026-12-02)
-**Commit Message**: fix(analyzer): count bytes in fine-grained spans (#3601)
+### Incident Patch 2: `3ad851a2` (2026-12-04)
+**Commit Message**: analyzer: port the RAGFlow tokenizer fixes to both engines; sdk: fix the pool lock and add a socket timeout (#3614) (#3622)
 
-**File**: `conf/infinity_conf.toml` (modified, +7/-3)
+**File**: `AGENTS.md` (modified, +150/-17)
 ```diff
-@@ -47,13 +47,17 @@ mem_index_capacity       = 65536
- snapshot_dir            = "/var/infinity/snapshots"
+@@ -6,7 +6,12 @@ It is structured to follow GitHub Copilot's [customization guidelines](https://d
+ ## 1. Project Overview
+ Infinity is an AI-native database built for LLM applications, providing incredibly fast hybrid search of dense embedding, sparse embedding, tensor, and full-text.
  
- [buffer]
--# Left unset on purpose: 90% of this machine's physical memory, or the cgroup
--# limit when the process runs under one. Pin a value only to cap below that.
-+# Left unset on purpose. The Rust engine derives 90% of this machine's memory,
-+# or of the cgroup limit when the process runs under one; the C++ engine falls
-+# back to its built-in 8GB. Pin a value only to give both the same ceiling.
- # buffer_manager_size    = "4GB"
- lru_num                  = 7
- temp_dir                 = "/var/infinity/tmp"
- result_cache             = "off"
--# Half of buffer_manager_size (including the derived default) when omitted.
-+# When omitted, the default differs by engine: the Rust engine derives half of
-+# `buffer_manager_size` (including the machine-derived default), while the C++
-+# engine uses a fixed 4GB constant and does not follow the buffer at all. Pin a
-+# value whenever the two have to agree.
- # unsealed_memory_quota  = "1GB"
- # Periodic reclaim of memory that is not on disk yet (buffer + index tails):
- # tables nobody writes any more would otherwise hold it until the process ends.
-```
-
-**File**: `python/infinity_sdk/infinity/infinity_http.py` (modified, +4/-1)
-```diff
-@@ -1586,10 +1586,13 @@ def __repr__(self):
+-- **Core**: C++23 (requires Clang 20+)
++- **Engine**: two implementations of the same storage format and SQL surface:
++  - `src/` — the C++23 reference engine (requires Clang 20+). This is the
++    behavior oracle: its output is the truth other implementations are checked
++    against.
++  - `rust_engine/` — the Rust port. Same on-disk format, verified against `src/`
++    by the byte/behavior gates under `python/restart_test/test_cross_engine_*`.
+ - **SDK**: Python 3.13+
  
+ - **Architecture**: Single-binary.
+@@ -15,29 +20,144 @@ Infinity is an AI-native database built for LLM applications, providing incredib
+   - `src/network`: Communication.
  
- def convert_to_list_tables_result(data_dict):
-+    # A database with no tables comes back without the key at all, and callers
-+    # iterate the result (`name not in ... .table_names`), so `None` would be a
-+    # `TypeError` instead of "empty".
-     return list_tables_result(
-         error_code=data_dict.get("error_code"),
-         error_msg=data_dict.get("error_msg"),
--        table_names=data_dict.get("table_names"),
-+        table_names=data_dict.get("table_names") or [],
-     )
+ ## 2. Directory Structure
+-- `src/`: Core database engine source code.
++- `src/`: Core database engine source code (C++).
+   - `parser/`, `planner/`, `executor/`: Query processing pipeline.
+   - `storage/`: Storage engine (buffer manager, wal, etc.).
+   - `network/`: Server-client communication.
++  - `common/analyzer/`: Tokenizers and analyzers. The RAG tokenizer here is the
++    reference the Rust `rust_engine/crates/analyzer` is checked against, and
++    both are ported from the C++ RAG tokenizer in RAGFlow. A change to either
++    side must be made on both, or the cross-engine analyzer tests diverge.
++- `rust_engine/`: the Rust port. `crates/parser`, `crates/planner`,
++  `crates/executor`, `crates/storage`, `crates/analyzer`, `crates/server`,
++  `crates/cli` (binary named `infinity`), plus `crates/embedded-ffi` and
++  `crates/analyzer-ffi` for embedding.
+ - `python/`: Python SDK (`infinity_sdk`) and Python-based tests.
+ - `test/`:
+   - `sql/`: SQL Logic Tests (`.slt` files) for functional verification.
+   - `data/`: Test datasets.
+ - `benchmark/`: Performance benchmarking tools.
+-- `cmake/`: CMake modules and dependency finders.
+-- `scripts/`: CI/CD and build helper scripts.
++- `cmake/`: CMake modules, dependency finders, and the vcpkg **triplets** and
++  **toolchains** (`cmake/triplets/`, `cmake/toolchains/`) the builder images and
++  CI use.
++- `scripts/`: CI/CD and build helper scripts, including the Dockerfiles that
++  build the builder images (`scripts/Dockerfile_infinity_builder_ubuntu22`,
++  `scripts/build_builder.sh`).
  
+ ## 3. Build Instructions
+-The project uses **CMake** with **Ninja** generator and requires **Clang 20+**.
  
-```
-
-**File**: `python/parallel_test/test_ddl_parallel.py` (modified, +44/-1)
-```diff
-@@ -62,6 +62,13 @@
- # Every thread races the others, so "the database I just looked up is gone" and
- # "the table I just looked up is gone" are legitimate outcomes. Anything else is
- # a defect the chaos test used to swallow.
-+#
-+# The two conflict classes are the engine's answer to a lost race, not a bug:
-+# 4003/4004/4005 come from two threads committing against the same catalog
-+# entry (this run hits them on `drop_index` contending with itself), and 3033
-+# is "you dropped the database while I was using it". 9003 is a RocksDB
-+# `Resource busy` from the catalog's write path under the same contention.
-+_LEGAL_RACE_CODES = {4003, 4004, 4005, 3033, 9003}
- ALLOWED_RACE_CODES = {
-     ErrorCode.OK,
-     ErrorCode.DB_NOT_EXIST,
-@@ -70,6 +77,7 @@
-     ErrorCode.DUPLICATE_DATABASE_NAME,
-     ErrorCode.DUPLICATE_TABLE_NAME,
-     ErrorCode.DUPLICATE_INDEX_NAME,
-+    *_LEGAL_RACE_CODES,
- }
- 
- 
-@@ -208,7 +216,15 @@ def create_index(self, infinity_obj: RemoteThriftInfinityConnection):
-         table_name = exist_tables[random.randint(0, len(exist_tables) - 1)]
-         table_obj = db_obj.get_table(table_name)
-         if table_name[0:3] == "vec":
--            index_on = vec_indexes_on[random.randint(0, len(vec_indexes_on) - 1)]
-+            # IVF and HNSW accept a float embedding only (the engine rejects
-+            # int8/uint8 only via the plain-storage check and refuses int
-+            # outright with 3009), and `vec_columns` declares c2 as
-+            # `vector,…,int`. Index the columns the table actually allows
-+            # instead of failing the run on a type the schema never permitted.
-+            indexable = self._indexable_vector_columns(table_obj)
-+            if not indexable:
-+                return ErrorCode.OK
-+            index_on = indexable[random.randint(0, len(indexable) - 1)]
-             choice = random.randint(0, len(vector_index_type) - 1)
-             index_type = vector_index_type[choice]
-             index_option = vector_index_option[choice]
-@@ -224,6 +240,33 @@ def create_index(self, infinity_obj: RemoteThriftInfinityConnection):
-             conflict_type=ConflictType.Ignore,
-         ).error_code
- 
-+    @staticmethod
-+    def _indexable_vector_columns(table_obj):
-+        """The table's vector columns whose element type IVF/HNSW accept.
+-### Core Engine (C++)
+-- **Standard Build**:
+-  ```bash
+-  cmake -G Ninja -DCMAKE_BUILD_TYPE=Debug -S . -B cmake-build-debug
+-  cmake --build cmake-build-debug --target infinity
+-  ```
+-- **Developer Shortcut** (if `ymake` is available):
+-  - `ymake 1 d infinity`: Build infinity target in debug mode.
++The C++ engine uses **CMake** with the **Ninja** generator (a hard requirement —
++`CMakeLists.txt` errors out on any other generator) and requires **Clang 20+**.
++Dependencies come from **vcpkg**.
 +
-+        `SHOW COLUMNS` renders the declared type as ``embedding(float,1024)``
-+        (element type, then dimension) or, for an older spelling,
-+        ``vector,1024,float``. Both put the element type where this reads it;
-+        an unreadable schema falls back to the configured candidates.
++### 3.1 Building C++: use the builder image
++
++A configure on the host picks up whatever vcpkg, sysroot and compiler happen to
++be installed, and usually fails or silently builds against the wrong ABI. The
++supported way — and the only one CI uses — is to build inside a builder image:
++
++| Image | Triplet | Arch | Used by |
++|---|---|---|---|
++| `infiniflow/infinity-x64-x64-v2-builder:latest` | `x64-linux-v2` | x86-64 (AVX2) | `tests.yml` (PR/push tests) |
++| `infiniflow/infinity-x64-x64-v3-builder:latest` | `x64-linux-v3` | x86-64-v3 | `release.yml` (release packaging) |
++| `infiniflow/infinity-x64-arm64-builder:latest` | `arm64-linux` | aarch64 | cross-compile |
++
++Each image ships `vcpkg_installed` **and a vcpkg binary cache** for exactly one
++triplet. Three things follow, and getting any of them wrong turns a 2-minute
++configure into an hour of compiling ~222 vcpkg ports from source:
++
++1. **Pass the matching `-DVCPKG_TARGET_TRIPLET`.** The default triplet is
++   `x64-linux`, which these images do not pre-install.
++2. **Do not bind-mount a host `~/.cache/vcpkg` over the image's.** The image's
++   own cache is what makes the install a cache hit; a host cache from another
++   compiler or flag set only replaces it with archives that miss.
++3. **Pass the overlay triplet and the chainload toolchain**, because the
++   triplet definition lives in this repository, not in the image's vcpkg tree.
++
++The `ymake` wrapper does all of this (see §3.2). The raw commands it runs, for
++reference:
++
++```bash
++# $HOME is mounted at the same path, so a checkout under it is visible inside
++# the container at $PWD. A checkout elsewhere needs `-v "$PWD:$PWD"` as well.
++docker run -d --privileged --name infinity_build_x64_v3 \
++    -v $HOME:$HOME -v /boot:/boot -v /var/infinity:/var/infinity \
++    --network host infiniflow/infinity-x64-x64-v3-builder:latest
++
++# Once per con
+```
+
+**File**: `python/infinity_sdk/infinity/__init__.py` (modified, +12/-2)
+```diff
+@@ -47,8 +47,18 @@
+ ]
+ 
+ 
+-def connect(uri=LOCAL_HOST, logger: logging.Logger = None) -> InfinityConnection:
++def connect(
++    uri=LOCAL_HOST,
++    logger: logging.Logger = None,
++    timeout: float | None = None,
++) -> InfinityConnection:
++    """Open a connection.
++
++    `timeout` is a per-socket I/O timeout in seconds, applied to the initial
++    handshake and every later request (and automatic reconnect). Omitted (the
++    default) keeps the historical behaviour of waiting indefinitely.
++    """
+     if isinstance(uri, NetworkAddress):
+-        return RemoteThriftInfinityConnection(uri, logger)
++        return RemoteThriftInfinityConnection(uri, logger, timeout=timeout)
+     else:
+         raise InfinityException(ErrorCode.INVALID_SERVER_ADDRESS, f"Unknown uri: {uri}")
+```
+
+**File**: `python/infinity_sdk/infinity/connection_pool.py` (modified, +43/-11)
+```diff
+@@ -20,13 +20,24 @@
+ 
+ 
+ class ConnectionPool:
+-    def __init__(self, uri=NetworkAddress("127.0.0.1", 23817), max_size=16):
++    def __init__(
++        self,
++        uri=NetworkAddress("127.0.0.1", 23817),
++        max_size=16,
++        timeout: float | None = None,
++    ):
+         self.uri_ = uri
+         self.max_size_ = max_size
++        # Forwarded to every connection this pool creates, including the ones
++        # made lazily by get_conn. `None` keeps the historical wait-forever.
++        self.timeout_ = timeout
+         self.free_pool_ = []
+         self.lock_ = Lock()
++        # Pre-create the idle connections. A failing connect here propagates
++        # (the pool is unusable); whatever was opened so far is not leaked
++        # because there is no reference to it yet.
+         for i in range(max_size):
+-            self._create_conn()
++            self.free_pool_.append(self._create_conn())
+ 
+     def __del__(self):
+         try:
+@@ -35,16 +46,28 @@ def __del__(self):
+             pass  # Ignore errors in destructor
+ 
+     def _create_conn(self):
+-        infinity_coon = infinity.connect(self.uri_)
+-        self.free_pool_.append(infinity_coon)
++        """Open a connection and return it; does not touch `free_pool_`.
++
++        Deliberately holds no lock: `get_conn` calls this on the slow path so a
++        hung handshake cannot block `release_conn`. `__init__` collects the
++        results into `free_pool_` itself.
 +        """
-+        accepted = ("float", "float32", "int8", "uint8")
-+        try:
-+            columns = table_obj.show_columns()
-+        except Exception:
-+            return list(vec_indexes_on)
-+        declared = dict(zip(columns["name"].to_list(), columns["type"].to_list()))
-+        out = []
-+        for column in vec_indexes_on:
-+            kind = str(declared.get(column, "")).replace(" ", "").lower()
-+            if "(" in kind:
-+                inner = kind[kind.find("(") + 1 :].rstrip(")")
-+                element = inner.split(",")[0]
-+            else:
-+                element = kind.split(",")[-1]
-+            if element in accepted:
-+                out.append(column)
-+        return out
-+
-     def drop_index(self, infinity_obj: RemoteThriftInfinityConnection):
-         db_name = db_names[random.randint(0, len(db_names) - 1)]
-         db_obj = infinity_obj.get_database(db_name)
-```
-
-**File**: `python/parallel_test/test_index_parallel.py` (modified, +115/-38)
-```diff
-@@ -8,7 +8,7 @@
- import pandas
- import pytest
- from infinity import index
--from infinity.common import ConflictType, SparseVector
-+from infinity.common import ConflictType, InfinityException, SparseVector
- from infinity.connection_pool import ConnectionPool
- from infinity.errors import ErrorCode
- from test_sdkbase import TestSdk
-@@ -19,6 +19,35 @@
- kRuningTime = 10
- kThreadNum = 4
++        return infinity.connect(self.uri_, timeout=self.timeout_)
  
-+# Threads race each other on the same catalog entry, so a rejected write is an
-+# outcome, not a defect: 4003/4004/4005 are the engine's transaction-conflict
-+# codes and 3033 means the database went away under the caller. The worker
-+# itself is untimed, so without this a single lost race fails the run.
-+LEGAL_RACE_CODES = {4003, 4004, 4005, 3033}
-+
-+# The SDK's `ErrorCode` has no name for this one, so it is spelled out here:
-+# 9003 is the engine's generic RocksDB code.
-+ROCKSDB_ERROR = 9003
-+
-+
-+def _is_lost_race(error) -> bool:
-+    """Whether `error` is a race the test is meant to survive.
-+
-+    9003 is the engine's generic RocksDB code, and every RocksDB status text
-+    flows through it (`Status::RocksDBError` appends `rocksdb_s.ToString()`).
-+    Two writers racing the same `next_index_id` surface as `Resource busy`
-+    ("Timeout waiting to lock key" on a slower runner), both a lost race; a
-+    corrupt or read-only store is not, and must still fail the run - otherwise
-+    the test could pass without a single successful index operation.
-+    """
-+    code = getattr(error, "error_code", None)
-+    if code in LEGAL_RACE_CODES:
-+        return True
-+    if code != ROCKSDB_ERROR:
-+        return False
-+    message = str(getattr(error, "error_msg", "") or "").lower()
-+    return "busy" in message or "timed out" in message or "timeout" in message
-+
+     def get_conn(self):
+         with self.lock_:
+-            if len(self.free_pool_) == 0:
+-                self._create_conn()
+-            conn = self.free_pool_.pop()
+-            logging.debug("get_conn")
+-            return conn
++            conn = self.free_pool_.pop() if self.free_pool_ else None
++        if conn is None:
++            # Create the connection outside the lock: a slow or hung handshake
++            # must not block release_conn() from returning healthy idle
++            # connections, which would stall every other borrower as well.
++            # The new connection goes straight to this caller: appending it and
++            # popping again would let another borrower take it first (and then
++            # this pop would raise IndexError), and `destroy()` could empty the
++            # list in between.
++            conn = self._create_conn()
++        logging.debug("get_conn")
++        return conn
  
- class TestIndexParallel(TestSdk):
-     @pytest.mark.parametrize("file_format", ["csv"])
-@@ -334,29 +363,49 @@ def index_worker(
-             table_obj = db_obj.get_table(table_name)
+     def release_conn(self, conn):
+         """
+@@ -58,11 +81,20 @@ def release_conn(self, conn):
+             logging.debug("release_conn")
  
-             while time.time() < end_time:
--                res = table_obj.create_index(
--                    index_name,
--                    index.IndexInfo(column_name, index.IndexType.FullText),
--                    ConflictType.Ignore,
--                )
--                if res.error_code == ErrorCode.OK:
--                    # print(f"thread {thread_id}: index {index_name} created")
--                    self.logger.info(f"thread {thread_id}: index {index_name} created")
--                else:
--                    # print(f"thread {thread_id}: create_index {index_name} failed: {res.error_msg}")
-+                try:
-+                    res = table_obj.create_index(
-+                        index_name,
-+                        index.IndexInfo(column_name, index.IndexType.FullText),
-+                        ConflictType.Ignore,
-+                    )
-+                except InfinityException as e:
-+                    if not _is_lost_race(e):
-+                        raise
-                     self.logger.info(
--                        f"thread {thread_id}: create_index {index_name} failed: {res.error_msg}"
-+                        f"thread {thread_id}: create_index {index_name} lost a race: {e}"
-                     )
--                time.sleep(0.5)
--                res = table_obj.drop_index(index_name, ConflictType.Ignore)
--                if res.error_code == ErrorCode.OK:
--                    # print(f"thread {thread_id}: index {index_name} deleted")
--                    self.logger.info(f"thread {thread_id}: index {index_name} deleted")
-                 else:
--                    # print(f"thread {thread_id}: delete_index {index_name} failed: {res.error_msg}")
-+                    if res.error_code == ErrorCode.OK:
-+                        # print(f"thread {thread_id}: index {index_name} created")
-+                        self.logger.info(
-+                            f"thread {thread_id}: index {index_name} created"
-+                        )
-+                    else:
-+                        # print(f"thread {thread_id}: create_index {index_name} failed: {res.error_msg}")
-+                        self.logger.info(
-+                            f"thread {thread_id}: create_index {index_name} failed: {res.error_msg}"
-+                        )
-+                time.sleep(0.5)
-+                try:
-+                    res = table_obj.drop_index(index_name, ConflictType.Ignore)
-+                except InfinityException as e:
-+                    if not _is_lost_race(e):
-+                        raise
-                     self.logger.info(
--                        f"thread {thread_id}: delete_index {index_name} failed: {res.error_msg}"
-+                        f"thread {thread_id}: drop_index {index_name} lost a race: {e}"
-                     )
-+                else:
-+                    if res.error_code == ErrorCode.OK:
-+                        # print(f"thread {thread_id}: index {index_name} deleted")
-+                        self.logger.info(
-+                            f"thread 
-```
-
-**File**: `python/test_pysdk/test_delete.py` (modified, +20/-28)
-```diff
-@@ -1,7 +1,6 @@
- import time
- 
- import infinity
--import numpy as np
- import pandas as pd
- import pytest
- from infinity.common import ConflictType, InfinityException
-@@ -377,28 +376,6 @@ def test_delete_dropped_table(self, suffix):
-         assert e.type == InfinityException
-         assert e.value.args[0] == ErrorCode.TABLE_NOT_EXIST
- 
--    @staticmethod
--    def _where_clause(column_type, value):
--        """Render a predicate that matches exactly the value written by the test.
--
--        A vector value has no SQL literal form, so it is matched by the
--        identity predicate. ``str(True)`` is not a SQL literal either.
--
--        Floating-point literals must reproduce the stored value exactly: the
--        column is widened to f64 before comparison, so ``str()`` of an f32
--        (``0.33333334``) parses to a different f64 than the stored
--        ``0.3333333432674408`` and the predicate would match nothing.
--        """
--        if column_type.startswith("vector"):
--            return "c1 = c1"
--        if isinstance(value, (float, np.floating)):
--            return "c1 = " + repr(float(value))
--        if column_type == "varchar":
--            return "c1 = '" + str(value).replace("'", "''") + "'"
--        if column_type == "bool":
--            return "c1 = true"
--        return "c1 = " + str(value)
--
-     @pytest.mark.parametrize(
-         "column_types, column_types_example",
-         list(zip(common_values.types_array, common_values.types_example_array)),
-@@ -411,23 +388,38 @@ def test_various_expression_in_where_clause(
-         db_obj.drop_table(
-             "test_various_expression_in_where_clause" + suffix, ConflictType.Ignore
-         )
-+        # `c0` is the key column. A vector has no SQL literal at all, and for a
-+        # float column the two engines disagree on how a decimal literal is
-+        # compared with the stored value - C++ widens the f32 to f64 while the
-+        # Rust engine narrows the literal to f32, so `c1 = 1.1` matches on one
-+        # and `c1 = 1.100000023841858` on the other, never both. Those types
-+        # delete on `c0`; `bool` and `varchar` have an exact literal and delete
-+        # on `c1`, so their comparison is still covered.
-         db_obj.create_table(
-             "test_various_expression_in_where_clause" + suffix,
--            {"c1": {"type": column_types}},
-+            {"c0": {"type": "int"}, "c1": {"type": column_types}},
-             ConflictType.Error,
-         )
- 
-         table_obj = db_obj.get_table("test_various_expression_in_where_clause" + suffix)
- 
--        values = [{"c1": column_types_example} for _ in range(5)]
-+        values = [{"c0": 1, "c1": column_types_example} for _ in range(5)]
-         table_obj.insert(values)
- 
-         insert_res, extra_result = table_obj.output(["*"]).to_df()
-         assert len(insert_res) == 5
- 
--        res = table_obj.delete(self._where_clause(column_types, column_types_example))
--        assert res.error_code == ErrorCode.OK
--        assert res.deleted_rows == 5
-+        if column_types == "bool":
-+            predicate = "c1 = true"
-+        elif column_types == "varchar":
-+            predicate = (
-+                "c1 = " + "'" + str(column_types_example).replace("'", "''") + "'"
-+            )
+     def destroy(self):
++        # Take the lock so a concurrent get_conn/release_conn cannot append to
++        # or pop from the list while it is being cleared. `lock_` may be absent
++        # when __init__ failed before creating it (__del__ still runs).
+         if not hasattr(self, "free_pool_"):
+             return
+-        for conn in iter(self.free_pool_):
++        if hasattr(self, "lock_"):
++            with self.lock_:
++                pool = self.free_pool_
++                self.free_pool_ = []
 +        else:
-+            predicate = "c0 = 1"
-+        res = table_obj.delete(predicate)
-+        assert res.error_code == ErrorCode.OK, predicate
-+        assert res.deleted_rows == 5, predicate
- 
-         delete_res, extra_result = table_obj.output(["*"]).to_df()
-         assert len(delete_res) == 0
++            pool = self.free_pool_
++            self.free_pool_ = []
++        for conn in pool:
+             try:
+                 conn.disconnect()
+             except Exception:
+                 pass  # Ignore errors when disconnecting
+-        self.free_pool_.clear()
 ```
 
-**File**: `python/test_pysdk/test_table.py` (modified, +46/-4)
+**File**: `python/infinity_sdk/infinity/remote_thrift/client.py` (modified, +88/-6)
 ```diff
-@@ -9,6 +9,33 @@
+@@ -13,6 +13,7 @@
+ # limitations under the License.
  
- from common import common_values
+ import logging
++import math
+ from functools import wraps
  
-+# The SDK's `ErrorCode` names none of these. 9003 is the engine's generic
-+# RocksDB code (`Status::RocksDBError` appends the RocksDB status text); 4003,
-+# 4004 and 4005 are its transaction-conflict codes.
-+ROCKSDB_ERROR = 9003
-+_TXN_CONFLICT_CODES = {4003, 4004, 4005}
+ from readerwriterlock import rwlock
+@@ -85,16 +86,46 @@
+ TRY_TIMES = 10
+ 
+ 
++def _validate_timeout(timeout: float | None) -> float | None:
++    """Reject a timeout that would defeat its own purpose.
 +
-+
-+def _is_lost_race(error) -> bool:
-+    """Whether `error` is a race the caller is meant to survive.
-+
-+    Two of these 16 threads can allocate the same next table id (9003
-+    `Resource busy`) or commit against the same catalog entry (4005); both are
-+    the engine rejecting a lost race. Any other 9003 - a corrupt or read-only
-+    store - still fails the run.
++    `None` is the historical behaviour (wait forever) and stays the default.
++    Zero, a negative value, NaN or infinity would either busy-loop the socket
++    or silently disable the timeout, so they are refused here rather than
++    producing a request that hangs the same way the missing timeout did.
 +    """
-+    code = getattr(error, "error_code", None)
-+    if code in _TXN_CONFLICT_CODES:
-+        return True
-+    if code != ROCKSDB_ERROR:
-+        return False
-+    # `error_msg` is not always populated (the HTTP path leaves it unset), so
-+    # a 9003 with no text cannot be told apart and is treated as a lost race.
-+    # Under contention the same lock shows up as `Resource busy` or, on a
-+    # slower runner, as "Timeout waiting to lock key".
-+    message = str(getattr(error, "error_msg", None) or "").lower()
-+    return not message or "busy" in message or "timed out" in message
++    if timeout is None:
++        return None
++    if isinstance(timeout, bool) or not isinstance(timeout, (int, float)):
++        raise TypeError(f"timeout must be a number of seconds or None, got {timeout!r}")
++    value = float(timeout)
++    if not math.isfinite(value) or value <= 0:
++        raise ValueError(
++            f"timeout must be a positive finite number of seconds, got {timeout!r}"
++        )
++    return value
 +
++
+ class ThriftInfinityClient:
+     def __init__(
+-        self, uri: URI, *, try_times: int = TRY_TIMES, logger: logging.Logger = None
++        self,
++        uri: URI,
++        *,
++        try_times: int = TRY_TIMES,
++        logger: logging.Logger = None,
++        timeout: float | None = None,
+     ):
+         # Every call shares one transport/protocol pair, so calls must be
+         # exclusive: with a reader lock two threads interleave
+         # `readMessageBegin` and split each other's replies (seen as
+         # "unknown result" or a client that waits forever).
+         self.lock = rwlock.RWLockWrite()
  
- @pytest.fixture(scope="class")
- def http(request):
-@@ -180,14 +207,29 @@ def test_create_or_drop_same_table_in_different_thread(self, suffix):
-         table_name = "test_create_or_drop_same_table_in_different_thread" + suffix
-         db_obj.drop_table(table_name, ConflictType.Ignore)
++        # A per-socket I/O timeout in seconds, applied before every open and
++        # `Connect` (including reconnects). `retry_wrapper` still retries a
++        # transport failure, so this bounds one attempt, not the whole RPC.
++        self.timeout = _validate_timeout(timeout)
++
+         self.session_id = -1
+         self.uri = uri
+         self.transport = None
+@@ -131,13 +162,24 @@ def _reconnect(self):
+             self.transport.close()
+             self.transport = None
+         # self.transport = TTransport.TFramedTransport(TSocket.TSocket(self.uri.ip, self.uri.port))  # async
+-        self.transport = TTransport.TBufferedTransport(
+-            TSocket.TSocket(self.uri.ip, self.uri.port)
+-        )  # sync
++        socket = TSocket.TSocket(self.uri.ip, self.uri.port)
++        if self.timeout is not None:
++            # `setTimeout` takes milliseconds and applies to every read/write
++            # on the socket, so a server that accepts TCP but never answers
++            # `Connect` (or a later RPC) fails instead of blocking forever.
++            socket.setTimeout(self.timeout * 1000.0)
++        self.transport = TTransport.TBufferedTransport(socket)  # sync
+         self.protocol = TBinaryProtocol.TBinaryProtocol(self.transport)
+         # self.protocol = TCompactProtocol.TCompactProtocol(self.transport)
+         self.client = InfinityService.Client(self.protocol)
+-        self.transport.open()
++        try:
++            self.transport.open()
++        except Exception:
++            # A failed open leaves a half-initialised transport behind; close
++            # it so the socket is released before the exception propagates
++            # (`retry_wrapper` will call `_reconnect` again).
++            self._close_transport_after_failure()
++            raise
  
-+        # `ConflictType.Ignore` covers "the table is already there" and "it is
-+        # already gone", but not every write the concurrent path races on: the
-+        # catalog allocates the next table id under a RocksDB transaction, and
-+        # two of them can collide with 9003 `Resource busy` before the conflict
-+        # policy is consulted. That is a lost race, not a defect, and the
-+        # assertions below still prove the table ends up created once and gone
-+        # once, so it is accepted here.
-         def create():
--            db_obj.create_table(
--                table_name, {"c1": {"type": "int"}}, ConflictType.Ignore
--            )
+         # version: 0.2.0.dev2, client_version: 1
+         # version: 0.2.0.dev3, client_version: 2
+@@ -180,27 +222,67 @@ def _reconnect(self):
+             res = self.client.Connect(ConnectRequest(client_version=37))  # 0.7.5
+         except TApplicationException as e:
+             # `Connect` bypasses `retry_wrapper`, so the mapping lives here too.
++            self._close_transport_after_failure()
+             raise InfinityException(
+                 ErrorCode.PROTOCOL_ERROR,
+                 f"protocol error from server: {e.message or e}",
+             ) from e
++        except Exception:
++            # Includes the transport timeout this client just configured: the
++            # handshake did not complete, so release the socket before the
++            # caller sees the error.
++            self._close_transport_after_failure()
++            raise
+         if res.error_code != 0:
++            self._close_transport_after_failure()
+             raise InfinityException(res.error_code, res.error_msg)
+         self.session_id = res.session_id
+ 
++    def _close_transport_after_failure(self):
++        """Release the transport after a failed open or Connect.
++
++        `transport`/`client` are nulled so a later `_reconnect` (from
++        `retry_wrapper`) does not try to close the same dead socket twice.
++        """
++        transport = self.transport
++        self.transport = None
++        self.client = None
++        if transport is not None:
 +            try:
-+                db_obj.create_table(
-+                    table_name, {"c1": {"type": "int"}}, ConflictType.Ignore
-+                )
-+            except InfinityException as e:
-+                if not _is_lost_race(e):
-+                    raise
-             return ErrorCode.OK
- 
-         def drop():
--            db_obj.drop_table(table_name, ConflictType.Ignore)
-+            try:
-+                db_obj.drop_table(table_name, ConflictType.Ignore)
-+            except InfinityException as e:
-+                if not _is_lost_race(e):
-+                    raise
-             return ErrorCode.OK
- 
-         # create table concurrently; every call must succeed under Ignore
++                transport.close()
++     
 ```
 
-**File**: `python/test_pysdk/test_update.py` (modified, +11/-4)
+**File**: `python/infinity_sdk/infinity/remote_thrift/infinity.py` (modified, +17/-4)
 ```diff
-@@ -247,11 +247,18 @@ def test_update_all_row_is_met_the_condition(self, suffix):
-             row_ids_before, _ = tb_obj.output(["_row_id"]).to_df()
-             assert len(before) == 1
+@@ -35,10 +35,12 @@ class ConfigResponse:
  
--            # `c1 = c1` matches the single row for every type without embedding a
--            # column literal into SQL text (vector values have no SQL literal)
-+            # A predicate over `c1` itself, so no column literal has to be
-+            # embedded in SQL text (vector values have no SQL literal). A
-+            # vector column cannot be compared with itself - the C++ binder
-+            # rejects `c1 = c1` on an embedding with 3013 - so those rows are
-+            # selected with `is not null`, which still matches on `c1`.
-+            column_type = common_values.types_array[i]
-+            predicate = (
-+                "c1 is not null" if column_type.startswith("vector") else "c1 = c1"
-+            )
-             new_value = self._updated_value(i)
--            res = tb_obj.update("c1 = c1", {"c2": new_value})
--            assert res.error_code == ErrorCode.OK
-+            res = tb_obj.update(predicate, {"c2": new_value})
-+            assert res.error_code == ErrorCode.OK, predicate
  
-             after, _ = tb_obj.output(["*"]).to_df()
-             row_ids_after, _ = tb_obj.output(["_row_id"]).to_df()
+ class RemoteThriftInfinityConnection(InfinityConnection, ABC):
+-    def __init__(self, uri, logger: logging.Logger = None):
++    def __init__(
++        self, uri, logger: logging.Logger = None, timeout: float | None = None
++    ):
+         super().__init__(uri)
+         self.db_name = "default_db"
+-        self._client = ThriftInfinityClient(uri, logger=logger)
++        self._client = ThriftInfinityClient(uri, logger=logger, timeout=timeout)
+         self._is_connected = True
+ 
+     def __del__(self):
+@@ -159,12 +161,23 @@ def test_command(self, command_content: str):
+     def flush_data(self):
+         flush_request = ttypes.FlushRequest()
+         flush_request.flush_type = "data"
+-        self._client.flush(flush_request)
++        return self._flush(flush_request)
+ 
+     def flush_catalog(self):
+         flush_request = ttypes.FlushRequest()
+         flush_request.flush_type = "catalog"
+-        self._client.flush(flush_request)
++        return self._flush(flush_request)
++
++    def _flush(self, flush_request: ttypes.FlushRequest):
++        # `flush` goes through `retry_wrapper`, which returns a
++        # `CommonResponse(TOO_MANY_CONNECTIONS)` once its retries are exhausted
++        # instead of raising. Discarding it here made a failed flush look like a
++        # successful one.
++        res = self._client.flush(flush_request)
++        if res.error_code == ErrorCode.OK:
++            return res
++        else:
++            raise InfinityException(res.error_code, res.error_msg)
+ 
+     def disconnect(self):
+         res = self._client.disconnect()
 ```
 
-**File**: `rust_engine/crates/analyzer/src/core.rs` (modified, +42/-0)
+**File**: `python/test_pysdk/test_connection_pool_timeout.py` (added, +466/-0)
 ```diff
-@@ -3767,6 +3767,48 @@ mod rag_analyzer_tests {
+@@ -0,0 +1,466 @@
++# Copyright(C) 2024 InfiniFlow, Inc. All rights reserved.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#      https://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++
++"""`ConnectionPool` must not serialise a slow connect behind its own lock.
++
++These cases run without a server: `infinity.connect` is replaced with a stub
++whose latency is under the test's control, which is the only way to observe
++the lock ordering that issue #3614 describes.
++"""
++
++import threading
++import time
++
++import pytest
++from infinity import connection_pool as connection_pool_module
++from infinity.common import NetworkAddress
++from infinity.connection_pool import ConnectionPool
++
++_ADDR = NetworkAddress("127.0.0.1", 23817)
++
++
++class _StubConn:
++    def __init__(self, ident):
++        self.ident = ident
++        self.disconnected = False
++
++    def disconnect(self):
++        self.disconnected = True
++
++
++@pytest.fixture
++def stub_connect(monkeypatch):
++    """An `infinity.connect` whose latency is set per test."""
++    state = {"calls": 0, "gate": None, "delay": 0.0}
++
++    def fake_connect(uri, logger=None, timeout=None):
++        state["calls"] += 1
++        if state["gate"] is not None:
++            state["gate"].wait()
++        if state["delay"]:
++            time.sleep(state["delay"])
++        return _StubConn(state["calls"])
++
++    monkeypatch.setattr(connection_pool_module.infinity, "connect", fake_connect)
++    return state
++
++
++def test_release_is_not_blocked_by_an_in_flight_connect(stub_connect):
++    """The case from #3614: a blocked connect must not stall release_conn.
++
++    With max_size=1 the pool starts empty, so `get_conn` has to create. While
++    that connect is parked, a previously borrowed connection is returned on
++    another thread; if the create ran under the pool lock, the release would
++    wait for the connect to finish.
++    """
++    pool = ConnectionPool(uri=NetworkAddress("127.0.0.1", 1), max_size=1)
++    borrowed = pool.get_conn()  # drains the single slot
++
++    # Park every subsequent connect.
++    stub_connect["gate"] = threading.Event()
++
++    created = {}
++
++    def borrower():
++        created["conn"] = pool.get_conn()
++
++    thread = threading.Thread(target=borrower, daemon=True)
++    thread.start()
++
++    # Wait until the creating thread is inside connect.
++    deadline = time.time() + 5
++    while stub_connect["calls"] < 2 and time.time() < deadline:
++        time.sleep(0.01)
++
++    # The release must return while the other thread is still parked.
++    began = time.time()
++    pool.release_conn(borrowed)
++    elapsed = time.time() - began
++    assert elapsed < 1.0, (
++        f"release_conn waited {elapsed:.2f}s behind an in-flight connect"
++    )
++
++    stub_connect["gate"].set()
++    thread.join(timeout=5)
++    assert not thread.is_alive(), "the borrowing thread never finished"
++    assert created["conn"] is not None
++
++    pool.destroy()
++
++
++def test_get_conn_creates_outside_the_lock(stub_connect):
++    """A parked create must leave the lock free for other borrowers."""
++    # max_size=1 so the pool starts with a single connection; drain it, then
++    # every later get_conn has to create inside the (unlocked) slow path.
++    pool = ConnectionPool(uri=NetworkAddress("127.0.0.1", 1), max_size=1)
++    pool.get_conn()
++    stub_connect["gate"] = threading.Event()
++
++    finished = []
++
++    def borrower():
++        pool.get_conn()
++        finished.append(True)
++
++    first = threading.Thread(target=borrower, daemon=True)
++    first.start()
++
++    deadline = time.time() + 5
++    while stub_connect["calls"] < 2 and time.time() < deadline:
++        time.sleep(0.01)
++    assert stub_connect["calls"] >= 2, "the first borrower never reached connect"
++
++    # A second borrower must also reach connect: if the pool lock were held
++    # across the first one's create, this thread would block before calling it.
++    second = threading.Thread(target=borrower, daemon=True)
++    second.start()
++    deadline = time.time() + 5
++    while stub_connect["calls"] < 3 and time.time() < deadline:
++        time.sleep(0.01)
++    assert stub_connect["calls"] >= 3, (
++        "a second borrower did not reach connect: the pool lock is held across it"
++    )
++
++    stub_connect["gate"].set()
++    first.join(timeout=5)
++    second.join(timeout=5)
++    assert len(finished) == 2
++    pool.destroy()
++
++
++def test_get_conn_returns_the_new_connection_to_its_creator(stub_connect):
++    """A connection created on the slow path goes straight to that borrower.
++
++
+```
+
+**File**: `rust_engine/crates/analyzer-ffi/tests/c_api.rs` (modified, +35/-0)
+```diff
+@@ -330,3 +330,38 @@ fn index_names_open_the_analyzer_the_index_was_built_with() {
+         RAGAnalyzer_Destroy(handle);
+     }
+ }
++
++/// Truncated UTF-8 must be rejected at the FFI boundary, not truncated into
++/// something the analyzer would silently index. C++ has no equivalent guard
++/// (`rag_analyzer_impl.cpp` walks bytes), so this documents a deliberate
++/// difference: the Rust port refuses the input instead of guessing.
++#[test]
++fn truncated_utf8_is_rejected_at_the_ffi_boundary() {
++    let Some(handle) = (unsafe { loaded_handle() }) else {
++        return;
++    };
++    unsafe {
++        let tails: [&[u8]; 4] = [
++            b"p\xC3",     // 2-byte lead, nothing after
++            b"p\xE4\xB8", // 3-byte lead, one byte short
++            b"p\xE4",     // 3-byte lead alone
++            b"p\xF0\x9F", // 4-byte lead, truncated
++        ];
++        for tail in tails {
++            let input = std::ffi::CString::new(tail.to_vec()).unwrap();
++            let out = RAGAnalyzer_Tokenize(handle, input.as_ptr());
++            assert!(
++                out.is_null(),
++                "truncated UTF-8 {:?} was accepted",
++                String::from_utf8_lossy(tail)
++            );
++            assert!(
++                last_error().contains("not UTF-8"),
++                "expected a UTF-8 error, got: {}",
++                last_error()
++            );
++            RAGAnalyzer_FreeString(out);
++        }
++        RAGAnalyzer_Destroy(handle);
++    }
++}
+```
+
+**File**: `rust_engine/crates/analyzer/src/core.rs` (modified, +118/-8)
+```diff
+@@ -3286,8 +3286,9 @@ mod rag_analyzer_tests {
+             ("ĐƯỜNG PHỐ HÀ NỘI", "đường phố hà nội"),
+             ("Đà Nẵng PHẢI", "đà nẵng phải"),
+             ("ÀÁÂ àáâ ỸỸ", "àáâ àáâ ỹỹ"),
+-            // Tokens with digits are not stemmed, as in Python.
+-            ("abc123s win10s 100mbps", "abc123s win10s 100mbps"),
++            // Alphanumeric tokens are stemmed now that the `pattern1_` gate is
++            // gone (`abc123s` -> `abc123`); RAGFlow's Tokenize has no gate.
++            ("abc123s win10s 100mbps", "abc123 win10 100mbps"),
+             ("南京市长江大桥 cà phê 测试", "南京市 长江大桥 cà phê 测试"),
+             (
+                 "The quick brown foxes are running quickly",
+@@ -3302,11 +3303,19 @@ mod rag_analyzer_tests {
+         for (input, expected) in cases {
+             let cxx_result = analyzer.tokenize(input);
+             assert_eq!(cxx_result, expected, "input '{input}'");
+-            assert_eq!(
+-                cxx_result,
+-                python_tokenize_text(&[input]),
+-                "input '{input}'"
+-            );
++            // Two documented divergences from Python remain: a non-ASCII
++            // letter is stemmed here and not in Python, and a token with digits
++            // now reaches the stemmer. Otherwise stay byte-identical.
++            let input_ascii = input.is_ascii();
++            let output_ascii = cxx_result.is_ascii();
++            let has_digits = input.bytes().any(|b| b.is_ascii_digit());
++            if input_ascii && output_ascii && !has_digits {
++                assert_eq!(
++                    cxx_result,
++                    python_tokenize_text(&[input]),
++                    "input '{input}'"
++                );
++            }
          }
      }
  
-+    /// C++: `test_fine_grained_split_span_counts_bytes` — the parts of a token
-+    /// with an ASCII letter add up their byte lengths from the start of the
-+    /// coarse span, like the parts of other tokens ("大学生" is 3 characters, 9
-+    /// bytes). A token that is not as long as its span gives every part the
-+    /// coarse span: StrQ2B makes the full-width "ｉ" (3 bytes) "i" (1 byte).
-+    #[test]
-+    fn test_fine_grained_split_span_counts_bytes() {
-+        let analyzer = load_analyzer();
-+        let cases: [PositionCase; 3] = [
-+            ("大学生I豆网", &["大学生", "i豆网"], &[(0, 9), (9, 16)]),
-+            (
-+                "易马达e换电 小扳手e维网",
-+                &["易马达", "e换电", "小扳手", "e维网"],
-+                &[(0, 9), (9, 16), (17, 26), (26, 33)],
-+            ),
-+            ("大学生ｉ豆网", &["大学生", "i豆网"], &[(0, 18), (0, 18)]),
-+        ];
-+        for (input, tokens, positions) in cases {
-+            let (coarse_tokens, coarse_positions, composed) =
-+                analyzer.tokenize_with_position_composed(input);
-+            let (fine_tokens, fine_positions) = analyzer.fine_grained_tokenize_with_position(
-+                input,
-+                composed,
-+                &coarse_tokens.join(" "),
-+                &coarse_positions,
+@@ -3331,12 +3340,21 @@ mod rag_analyzer_tests {
+     #[test]
+     fn test_large_token_tokenize() {
+         let analyzer = load_analyzer();
++        // The last two are ragflow #21255's shapes: 20 000 ASCII bytes, and
++        // 6 000 two-byte "ŠÔ" (24 000 bytes). Both exceed the C++ buffer.
+         let cases = [
+             ("A".repeat(13000), "a".repeat(13000)),
+             ("Ầ".repeat(4334), "ầ".repeat(4334)),
++            ("A".repeat(20000), "a".repeat(20000)),
++            ("ŠÔ".repeat(6000), "šô".repeat(6000)),
+         ];
+         for (input, expected) in &cases {
+-            assert_eq!(&analyzer.tokenize(input), expected);
++            assert_eq!(
++                &analyzer.tokenize(input),
++                expected,
++                "{} bytes was cut",
++                input.len()
 +            );
-+            assert_eq!(fine_tokens, tokens, "input '{input}'");
-+            assert_eq!(fine_positions, positions, "input '{input}'");
-+        }
-+
-+        // The same holds for a token without an ASCII letter: "矩阵多元" is 12
-+        // bytes, its span here 13.
-+        let (tokens, positions) = analyzer.fine_grained_tokenize_with_position(
-+            "矩阵 多元",
-+            false,
-+            "矩阵多元",
-+            &[(0, 13)],
-+        );
-+        assert_eq!(tokens, ["矩阵", "多元"]);
-+        assert_eq!(positions, [(0, 13), (0, 13)]);
+             assert_eq!(&python_tokenize_text(&[input.as_str()]), expected);
+             let (tokens, positions) = analyzer.tokenize_with_position(input);
+             assert_eq!(&tokens, std::slice::from_ref(expected));
+@@ -3349,6 +3367,59 @@ mod rag_analyzer_tests {
+         assert_eq!(python_tokenize_text(&["--fine-grained", &mixed]), expected);
+     }
+ 
++    /// The English non-ASCII guard must key off `use_lemmatizer`, not off
++    /// whether the WordNet lemmatizer actually loaded.
++    ///
++    /// `WordNetLemmatizer::load` failures are ignored, so a checkout without
++    /// the `wordnet/` resource runs with `lemmatizer = None` and
++    /// `use_lemmatizer = true`. Keying the guard off `lemmatizer.is_some()`
++    /// would then let `ngày` reach the English Snowball stemmer, whose y -> i
++    /// step turns it into `ngài` — a different term from the one the same
++    /// input produces on a machine where the resource is present.
++    #[test]
++    fn a_missing_lemmatizer_does_not_reach_the_english_stemmer() {
++        let mut analyzer = load_analyzer();
++        // Simulate a failed WordNet load: the flag stays true, the instance is
++        // gone.
++        analyzer.lemmatizer = None;
++        analyzer.use_lemmatizer = true;
++        assert_eq!(analyzer.normalize_token("ngày"), "ngày");
++        assert_eq!(analyzer.normalize_token("ĐƯỜNG"), "đường");
++        // ASCII still goes through the stemmer.
++        assert_eq!(analyzer.normalize_token("running"), "run");
 +    }
 +
-     /// Fine-grained spans through `analyze`: the words NFC left as they are
-     /// keep the spans they had before NFC, also in an input NFC changed.
-     #[test]
++    /// ragflow f7de7669a: a non-Chinese word is stemmed whatever its script,
++    /// and the line is lower-cased with a UTF-8 aware fold first. The Russian
++    /// forms collapse onto one posting; English keeps accented words whole.
++    #[test]
++    fn test_non_ascii_words_are_stemmed() {
++        let mut analyzer = load_analyzer();
++        let cases: [(&str, &str, &str); 13] = [
++            ("russian", "ДОГОВОРАМИ", "договор"),
++            ("russian", "Договора", "договор"),
++            ("russian", "договорами", "договор"),
++            ("russian", "договор", "договор"),
++            ("german", "schön", "schon"),
++            ("german", "straße", "strass"),
++            ("spanish", "canción", "cancion"),
++            ("spanish", "niño", "niñ"),
++            ("french", "café", "caf"),
++            ("english", "café", "café"),
++            ("english", "naïve", "naïve"),
++            ("english", "CAFÉ", "café"),
++          
+```
+
+---
+
+### Incident Patch 3: `60f9fc8b` (2026-12-04)
+**Commit Message**: fix(rust-engine): search every token of a split word (#3617)
+
+**File**: `rust_engine/crates/executor/src/engine/statements.rs` (modified, +57/-12)
+```diff
+@@ -10073,10 +10073,20 @@ impl Engine {
+         // whitespace — see `whitespace_analyzer_impl.cpp`); a column indexed
+         // with a real analyzer (`ik`, `rag-chinese`, `ngram`, …) tokenises with
+         // that analyzer; anything else uses the standard tokenizer.
++        //
++        // The `stemmer` is a third setting to look for. `standard-<language>`
++        // keeps the default delimiters and analyzer (so `delims` and `analyzer`
++        // both stay `None`) and differs from plain `standard` solely by that
++        // field. A tokeniser chosen on the first two alone therefore stayed on
++        // the default English stemmer while the query-tree path analysed the
++        // same word with the column's language (`analyzer_of_index`), so one
++        // query had two spellings: under `standard-french` a bare `manger`
++        // searched the English stem and missed the rows `mangé`/`mangeais` that
++        // the parenthesized form found through the French stem.
+         let tokenizer: TextTokenizer = match_columns(&m.column)
+             .iter()
+             .map(|c| self.index_tokenizer(table, c))
+-            .find(|tok| tok.delims.is_some() || tok.analyzer.is_some())
++            .find(|tok| tok.delims.is_some() || tok.analyzer.is_some() || tok.stemmer.is_some())
+             .unwrap_or_default();
+         // One unit per quoted phrase / bare word. The analyzer decides what a
+         // `"a b"` group tokenises to, so quotes are stripped first.
+@@ -10177,6 +10187,9 @@ impl Engine {
+                     let ratio = ((n - df) + 0.5) / (df + 0.5);
+                     (1.0f64 + f64::from(ratio)).ln() as f32
+                 };
++                // One cursor per token of a bare word, so this is a lower bound:
++                // the same word may contribute more than one. It only sizes the
++                // allocation.
+                 let mut wand_units: Vec<WandUnit<'_>> = Vec::with_capacity(units.len());
+                 // The field boost, rounded once: the reference pushes every
+                 // factor down as a `float` and multiplies `float *= float`
+@@ -10235,17 +10248,22 @@ impl Engine {
+                         });
+                         continue;
+                     }
+-                    let term = toks[0].clone();
+-                    let cursor = text.term_stream(&term);
+-                    if cursor.df() == 0 {
+-                        continue;
++                    // One cursor per token: a bare word the analyzer splits
++                    // (`e-mail`) is an `OR` of its tokens in the reference
++                    // (`SearchDriver::AnalyzeAndBuildQueryNode`). A token this
++                    // column lacks still gets its cursor: `BlockMaxWandIterator`
++                    // drops the empty stream but keeps its position, and the
++                    // position is what names the token in every column when
++                    // `operator=and` counts the matched tokens.
++                    for term in toks {
++                        let cursor = text.term_stream(term);
++                        wand_units.push(WandUnit {
++                            stream: WandStream::Term(cursor),
++                            weight,
++                            idf: idf_of(term),
++                            delta: None,
++                        });
+                     }
+-                    wand_units.push(WandUnit {
+-                        stream: WandStream::Term(cursor),
+-                        weight,
+-                        idf: idf_of(&term),
+-                        delta: None,
+-                    });
+                 }
+                 fields.push(WandField {
+                     n_docs: text.total_docs(),
+@@ -10258,12 +10276,39 @@ impl Engine {
+             } else {
+                 wand::WandMode::Bm25
+             };
++            // Under `operator=and` the reference ANDs every analysed term, so
++            // each token cursor of a bare word is a required clause. A quoted
++            // phrase is one cursor here, so it counts once; `similarity=boolean`
++            // gives a phrase one cursor per token, so there each token counts.
++            //
++            // The count comes from `units`, not from the cursors pushed above,
++            // and that is deliberate. The boolean branch drops a token whose
++            // `df` is zero; counting only what it pushed would lower the bar and
++            // let a query with an absent token match, where the reference's
++            // `PhraseQueryNode`/`AndQueryNode` return a null iterator (no rows)
++            // when any child term has no postings. Deriving the clause from the
++            // word's token count keeps that "a missing token requires the whole
++            // clause" behaviour, so it must not be re-based on `cursors.len()`.
++            let wand_min_should = if require_all {
++                units
++                    .iter()
++                    .map(|(phrase, toks, _, _)| {
++                       
+```
+
+**File**: `rust_engine/crates/executor/src/invertedindex/search/blockmax_wand_iterator.rs` (modified, +6/-2)
+```diff
+@@ -527,8 +527,12 @@ impl<'a> Cursor<'a> {
+     }
+ }
+ 
+-/// BlockMaxWandIterator over the merged per-field streams. Terms are single-unit
+-/// OR terms (no phrase / require-all).
++/// BlockMaxWandIterator over the merged per-field streams. Each `WandUnit` is
++/// one cursor, a term or a phrase. With `min_should > 1`, a row counts the
++/// distinct indexes in `WandField::units` it matches, so the index names a unit
++/// in every field: callers give a unit the same index in every field, and `new`
++/// drops an empty stream without renumbering the units after it.
++/// `WandMode::Boolean` and `with_field_clauses` count matched cursors instead.
+ pub(crate) struct BlockMaxWandIterator<'a> {
+     fields: usize,
+     dead: &'a common::RowBitmap,
+```
+
+**File**: `rust_engine/crates/executor/tests/fulltext_split_word.rs` (added, +221/-0)
+```diff
+@@ -0,0 +1,221 @@
++// Copyright(C) 2026 InfiniFlow, Inc. All rights reserved.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     https://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++//! A word the analyzer splits into several tokens (`e-mail` into `e` and
++//! `mail`, `人工智能` into `人工` and `智能` under `rag-fine`) searches every
++//! token, with or without query syntax around it.
++//!
++//! The reference parses every `MATCH TEXT` query, and an unquoted word with
++//! several tokens becomes an `OR` of them (`SearchDriver::AnalyzeAndBuildQueryNode`).
++//! Here a query without syntax is scored by block-max WAND instead, and the
++//! parentheses only move the same query onto the query-string path, so the two
++//! spellings must return the same rows and scores. In the reference `e-mail`
++//! and `e mail` analyse to the same terms, so they must also answer alike.
++
++use executor::{Engine, QueryResult};
++
++async fn engine_with(columns: &[&str], analyzer: &str, rows: &str) -> (tempfile::TempDir, Engine) {
++    let scratch = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../.scratch");
++    tokio::fs::create_dir_all(&scratch).await.unwrap();
++    let dir = tempfile::tempdir_in(scratch).unwrap();
++    let engine = Engine::open_async(dir.path(), Default::default())
++        .await
++        .unwrap();
++    let defs: Vec<String> = columns.iter().map(|c| format!("{c} VARCHAR")).collect();
++    engine
++        .execute(&format!(
++            "CREATE TABLE t (id INTEGER, {});",
++            defs.join(", ")
++        ))
++        .await
++        .unwrap();
++    for column in columns {
++        engine
++            .execute(&format!(
++                "CREATE INDEX ft_{column} ON t ({column}) USING FULLTEXT \
++                 WITH (analyzer='{analyzer}');"
++            ))
++            .await
++            .unwrap();
++    }
++    engine
++        .execute(&format!("INSERT INTO t VALUES {rows};"))
++        .await
++        .unwrap();
++    (dir, engine)
++}
++
++/// `(id, score)` per returned row, in rank order.
++///
++/// Every argument goes through [`sql_literal`]: a query containing `'` (the
++/// `don't` this file's subject matter invites) would otherwise end the SQL
++/// string early and fail the fixture with a parse error instead of the
++/// assertion the test means to make.
++async fn search(engine: &Engine, fields: &str, query: &str, options: &str) -> Vec<(i64, f64)> {
++    let sql = format!(
++        "SELECT id, SCORE() FROM t SEARCH MATCH TEXT \
++         ({}, {}, {});",
++        sql_literal(fields),
++        sql_literal(query),
++        sql_literal(options)
++    );
++    match &engine.execute(&sql).await.unwrap()[0] {
++        QueryResult::Rows { rows, .. } => rows
++            .iter()
++            .map(|r| {
++                let id = r[0].to_slt_string().parse::<i64>().expect("id");
++                let score = r[1].to_slt_string().parse::<f64>().expect("score");
++                (id, score)
++            })
++            .collect(),
++        other => panic!("expected rows, got {other:?}"),
++    }
++}
++
++/// `s` as a SQL single-quoted literal. The lexer treats `''` inside a literal
++/// as one quote, which is the only escape a `'`-delimited string needs.
++fn sql_literal(s: &str) -> String {
++    format!("'{}'", s.replace('\'', "''"))
++}
++
++fn ids(hits: &[(i64, f64)]) -> Vec<i64> {
++    hits.iter().map(|(id, _)| *id).collect()
++}
++
++/// Same rows in the same order, and the same scores up to the last printed
++/// digit: the WAND and query-string paths add the same terms in a different
++/// order.
++fn assert_same_hits(left: &[(i64, f64)], right: &[(i64, f64)], what: &str) {
++    assert_eq!(ids(left), ids(right), "{what}: {left:?} vs {right:?}");
++    for ((_, a), (_, b)) in left.iter().zip(right) {
++        assert!((a - b).abs() <= 1e-5, "{what}: {left:?} vs {right:?}");
++    }
++}
++
++const ENGLISH: &str = "(1, 'send e-mail now'), (2, 'e e e word'), (3, 'mail box')";
++// `rag-fine` splits `人工智能` into `人工` and `智能`.
++const CHINESE: &str = "(1, '人工智能技术发展'), (2, '智能手机评测'), (3, '人工湖公园')";
++
++#[tokio::test]
++async fn a_split_word_searches_every_token() {
++    for (analyzer, rows, word) in [
++        ("standard", ENGLISH, "e-mail"),
++        ("rag-fine", CHINESE, "人工智能"),
++    ] {
++        let (_dir, engine) = engine_with(&["doc"], analyzer, rows).await;
++        let plain = search(&engine, "doc", word, "topn=10").await;
++        // Row 1 holds both tokens, rows 2 and 3 one each.
++        assert_eq!(ids(&plain).first(), Some(&1), "{word}: {plain:?}");
++        let mut fou
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3608** (2026-12-02): fix(highlight): keep a run of sentence terminators inside the sentences (@nthuat)
-- **PR #3607** (2026-12-03): refactor(executor): split memory reclaim from the restart gap and unblock index dumping (@yuzhichang)
-- **PR #3605** (2026-12-01): rust_engine: charge a restart's index gap the gap, and read a segment's coverage from one record (@yingfeng)
-- **PR #3604** (2026-12-01): fix(rust-engine): audit of the port against the C++ reference, with the repairs (@yuzhichang)
-- **PR #3603** (2026-12-01): rust_engine: honour -f on serve, count acknowledged ranges in the soak, retire a dangling index chunk (@yingfeng)
-- **PR #3602** (2026-12-01): fix(rust-engine): highlight every analyzed field with rag-coarse (@nthuat)
+- **PR #3624** (2026-12-05): perf: improve plaid performance (@yingfeng)
+- **PR #3622** (2026-12-04): analyzer: port the RAGFlow tokenizer fixes to both engines; sdk: fix the pool lock and add a socket timeout (#3614) (@yuzhichang)
+- **PR #3618** (2026-12-04): executor: reclaim unsealed memory on a tick, and let Cleanup own a drop's files (@yuzhichang)
+- **PR #3617** (2026-12-04): fix(rust-engine): search every token of a split word (@nthuat)
+- **PR #3610** (2026-12-03): fix(rust-engine): convert OpenCC matches to the whole first candidate (@nthuat)
+- **PR #3609** (2026-12-04): fix(go-sdk): parse string literals rune-wise and fold the doubled-quote escape (@rain222)
 
 ---
 
@@ -2309,59 +2543,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. executor): split memory reclaim from the restart gap and unblock index dumping
+## X. executor: reclaim unsealed memory on a tick, and let Cleanup own a drop's files
 
 **RULE**:
-When implementing operations in `.github/workflows/pr-assistant.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `conf/benchmark_conf.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `62e00ca0`: executor): split memory reclaim from the restart gap and unblock index dumping. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `23763ed3`: executor: reclaim unsealed memory on a tick, and let Cleanup own a drop's files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/pr-assistant.yml`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `conf/benchmark_conf.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-# **One job, not four.** Each check used to be its own job, which meant four
-# `uv run --python 3.13` invocations and four virtualenv builds of this
-# repository's SDK - minutes of dependency download per PR for validators that
-# are stdlib-only and finish in milliseconds. They now share one job, one
-# Python, and no project environment (`uv run --no-project`), which is the
-# whole cost: the checks themselves are pure text processing plus two GitHub
-# API calls.
-#
-# Steps keep their identity through `id` + `GITHUB_OUTPUT`, and each check
-# still comments under its own identifier, so a push edits the existing comment
-# instead of adding another; a fixed problem deletes its comment
-# (the `everpcpc/comment-on-pr-action` behavior). Every check runs even when an
-# earlier one fails (`if: always()`), so one push reports all of them.
-  # Blocking: the description bar is what AI_POLICY.md asks reviewers to hold,
-  # so a job that only warns on every PR is a gate that never closes.
-  assistant:
-    name: assistant
-      # `--no-project`: the validators import nothing outside the standard
-      # library, and a project environment would build this repository's SDK
-      # (numpy, pyarrow, p
+time_zone                = "utc+8"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-# Each job reports through a comment keyed by an identifier, so a push edits the
-# existing comment instead of adding another; the comment is deleted once the
-# problem is fixed (the `everpcpc/comment-on-pr-action` behavior). Which of these
-# are blocking is set below; `quality` and `ai_assistance` start as advisory.
-  title:
-    name: title
-        id: check
-        run: uv run --python 3.13 python .github/scripts/check_pr_title.py
-        if: always() && steps.check.outputs.title == 'semantic'
-          LABELS: ${{ steps.check.
+time_zone                = "utc-8"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `62e00ca0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `23763ed3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

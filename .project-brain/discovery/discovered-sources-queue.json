@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T06:30:45.443Z",
+  "updated_at": "2026-12-05T06:41:00.746Z",
   "stats": {
-    "total_discovered": 14484,
-    "approved_pending_harvest": 13764,
+    "total_discovered": 14486,
+    "approved_pending_harvest": 13765,
     "harvested_count": 0,
-    "rejected_count": 720,
+    "rejected_count": 721,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13768,
+      "COMMUNITY_AND_EXPERT": 13770,
       "OFFICIAL_DOCUMENTATION": 415,
       "STANDARDS_AND_SPECIFICATIONS": 184,
       "ENGINEERING_BLOGS": 8,
@@ -313638,6 +313638,43 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clementtsang-bottom-learnings.md",
         "fileName": "clementtsang-bottom-learnings.md"
+      }
+    },
+    "SRC-20913C728C7A": {
+      "id": "SRC-20913C728C7A",
+      "url": "https://github.com/tailscale/tailscale/issues/4924",
+      "title": "https://github.com/tailscale/tailscale/issues/4924",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T06:40:59.556Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
+        "fileName": "tailscale-tailscale-learnings.md"
+      }
+    },
+    "SRC-BCEC94EBC692": {
+      "id": "SRC-BCEC94EBC692",
+      "url": "https://d/",
+      "title": "https://d/",
+      "status": "REJECTED_ANONYMOUS_OR_MISSING_PUBLISHER",
+      "rejection_reasons": [
+        "ANONYMOUS_OR_MISSING_PUBLISHER"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-05T06:41:00.746Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
+        "fileName": "infiniflow-infinity-learnings.md"
       }
     }
   }
