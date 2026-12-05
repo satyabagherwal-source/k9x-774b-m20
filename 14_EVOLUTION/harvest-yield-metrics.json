@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T06:20:46.735Z",
-  "total_cycles_completed": 15436,
-  "total_learnings_persisted": 15436,
-  "total_rules_promoted": 13396,
+  "last_updated": "2026-12-05T06:30:34.013Z",
+  "total_cycles_completed": 15438,
+  "total_learnings_persisted": 15438,
+  "total_rules_promoted": 13397,
   "history": [
-    {
-      "timestamp": "2026-12-04T17:11:43.645Z",
-      "repository": "etcd-io/etcd",
-      "learningId": "learn-github-etcd-io-etcd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T17:23:06.737Z",
-      "repository": "tencent/Hy4-flash",
-      "learningId": "learn-huggingface-tencent-hy4-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T17:23:15.158Z",
       "repository": "linkwarden/linkwarden",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T06:20:46.735Z",
       "repository": "paradedb/paradedb",
       "learningId": "learn-github-paradedb-paradedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T06:30:33.177Z",
+      "repository": "deepseek-ai/DeepSeek-R1",
+      "learningId": "learn-huggingface-deepseek-ai-deepseek-r1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T06:30:34.013Z",
+      "repository": "ClementTsang/bottom",
+      "learningId": "learn-github-clementtsang-bottom",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

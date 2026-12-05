@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T06:20:57.874Z",
+  "last_updated": "2026-12-05T06:30:48.655Z",
   "total_records": 3379,
   "domains": {
     "A": {
@@ -19029,8 +19029,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "55e732beee7dee6d563dc0f115fb40b0c892b37bf10d914499564cfa4cf238e2",
-      "created_at": "2026-12-05T03:35:05.352Z"
+      "content_hash": "bf5b7583598239f79d387e26fc45b7da1b4f840283171e2493ba356d0229fa63",
+      "created_at": "2026-12-05T06:30:48.655Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -21541,8 +21541,8 @@
       "title": "Architecture Intelligence: ClementTsang/bottom Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-architecture-intelligence-clementtsang-bottom-core-invariant.md",
       "repository": "ClementTsang/bottom",
-      "content_hash": "5bcbecd6f43690babd8c825b841e614be41129c8c70c124bde2881b434ba5de3",
-      "created_at": "2026-12-03T22:47:23.673Z"
+      "content_hash": "3e048ab836393ab7abe31d4b8f6fb535862c15dfd17edf755072ccfee20ffe61",
+      "created_at": "2026-12-05T06:30:34.560Z"
     },
     "domain_intelligence-architecture-intelligence-clementtsang-bottom-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clementtsang-bottom-learnings-core-invariants",
@@ -21550,8 +21550,8 @@
       "title": "Architecture Intelligence: clementtsang-bottom-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-learnings-architecture-intelligence-clementtsang-bottom-lear.md",
       "repository": "clementtsang-bottom-learnings",
-      "content_hash": "471b1e959fdd54998c017a93f514fcced7420800257a41f6e78102a5398c7a77",
-      "created_at": "2026-12-03T22:47:35.088Z"
+      "content_hash": "f892b07f6a967cb52194ae2a622a1c30bfc46935b253d85a789d6a4ae62df6f4",
+      "created_at": "2026-12-05T06:30:46.096Z"
     },
     "domain_intelligence-research-knowledge-intelligence-burner22-numbat-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-burner22-numbat-core-invariants",
@@ -30383,8 +30383,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-R1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-r1-research-knowledge-intelligence-deepseek-ai-deepseek-.md",
       "repository": "deepseek-ai/DeepSeek-R1",
-      "content_hash": "a0e4d0cbb067f16e1fe6d7980c905f502cae2d933092da95ff690794e3fdfdd3",
-      "created_at": "2026-12-01T12:14:10.666Z"
+      "content_hash": "8a202ffe7adb1794bf2d6f7886956bb45bade104e81deee2125a8c3706ed51ab",
+      "created_at": "2026-12-05T06:30:33.460Z"
     },
     "domain_intelligence-quality-verification-intelligence-xerj-org-xerj-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-xerj-org-xerj-core-invariants",
@@ -30401,8 +30401,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-r1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-r1-learnings-research-knowledge-intelligence-hf-deepseek.md",
       "repository": "hf-deepseek-ai-deepseek-r1-learnings",
-      "content_hash": "17069a5d43024f4f8ccc758a90642a033f959924e358d4c48085c2d6c7647886",
-      "created_at": "2026-12-01T12:14:24.827Z"
+      "content_hash": "0dfde9fd30e99f51d907229f5265d7805e1c2bab4395d48b455596784b127452",
+      "created_at": "2026-12-05T06:30:46.885Z"
     },
     "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-core-invariants",

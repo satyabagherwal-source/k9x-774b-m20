@@ -265,8 +265,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
     "sourceVersion": "hf-deepseek-ai-deepseek-r1",
     "license": "Open-Source",
-    "contentHash": "c3fa51e8f98d95cc420b54d652094785e9405a8797b0313da0950d3182c889ef",
-    "lastHarvestedAt": "2026-12-01T12:14:10.416Z",
+    "contentHash": "0e4a283688c75cd1aff3275426e5c1fbb30da929372551f762a75671141a7120",
+    "lastHarvestedAt": "2026-12-05T06:30:33.171Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-r1"
   },
   "hf-moonshotai-kimi-k3": {
@@ -3893,10 +3893,10 @@
     "repository": "ClementTsang/bottom",
     "platform": "github",
     "sourceUrl": "https://github.com/ClementTsang/bottom",
-    "sourceVersion": "8ebc8521",
+    "sourceVersion": "d38041a6",
     "license": "MIT",
-    "contentHash": "8cfa3e9e1dc0552ed30b0894c32beb08eb37ea69e60b21d1cb05aef7aa0ef2c1",
-    "lastHarvestedAt": "2026-12-03T22:47:23.088Z",
+    "contentHash": "f5dc3105866a20a103f260ea6e8cb958a9b68645a26cdd14254982eaba931049",
+    "lastHarvestedAt": "2026-12-05T06:30:34.008Z",
     "learningId": "learn-github-clementtsang-bottom"
   },
   "jhen0409-react-native-debugger": {

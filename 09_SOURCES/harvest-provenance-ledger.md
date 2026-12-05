@@ -16332,3 +16332,5 @@ Every entry in this ledger must capture:
 | `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `21b33749` | Multi-dimensional audit evidence | 2026-12-05T06:09:00.719Z |
 | `learn-huggingface-black-forest-labs-flux-1-dev` | `https://huggingface.co/black-forest-labs/FLUX.1-dev` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-05T06:20:31.343Z |
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `20d964dd` | Multi-dimensional audit evidence | 2026-12-05T06:20:46.727Z |
+| `learn-huggingface-deepseek-ai-deepseek-r1` | `https://huggingface.co/deepseek-ai/DeepSeek-R1` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-05T06:30:33.171Z |
+| `learn-github-clementtsang-bottom` | `https://github.com/ClementTsang/bottom` | `d38041a6` | Multi-dimensional audit evidence | 2026-12-05T06:30:34.008Z |

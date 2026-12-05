@@ -16299,3 +16299,5 @@
 | `CYCLE-20261205-I97T` | `2026-12-05T06:09:00.713Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12367` | Yes (`be385327...`) |
 | `CYCLE-20261205-X23T` | `2026-12-05T06:20:31.337Z` | `black-forest-labs/FLUX.1-dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-dev-learnings.md` | Yes (`31414595...`) |
 | `CYCLE-20261205-XDZ4` | `2026-12-05T06:20:46.720Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12368` | Yes (`cdf5d982...`) |
+| `CYCLE-20261205-9YHA` | `2026-12-05T06:30:33.166Z` | `deepseek-ai/DeepSeek-R1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-r1-learnings.md` | Yes (`0e4a2836...`) |
+| `CYCLE-20261205-9Z4I` | `2026-12-05T06:30:34.002Z` | `ClementTsang/bottom` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12369` | Yes (`f5dc3105...`) |

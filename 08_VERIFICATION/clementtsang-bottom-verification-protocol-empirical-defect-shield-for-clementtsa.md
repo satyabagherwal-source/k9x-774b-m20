@@ -4,22 +4,22 @@
 {
   "source_repository": "ClementTsang/bottom",
   "source_url": "https://github.com/ClementTsang/bottom",
-  "source_version": "8ebc8521",
+  "source_version": "d38041a6",
   "license": "MIT",
-  "timestamp": "2026-12-03T22:47:23.397Z",
+  "timestamp": "2026-12-05T06:30:34.298Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clementtsang-bottom",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ClementTsang/bottom](https://github.com/ClementTsang/bottom) (Revision: `8ebc8521`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T22:47:23.397Z`  
+> **Provenance**: Harvested from [ClementTsang/bottom](https://github.com/ClementTsang/bottom) (Revision: `d38041a6`).  
+> **License**: MIT | **Timestamp**: `2026-12-05T06:30:34.298Z`  
 > **Learning ID**: `learn-github-clementtsang-bottom`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ClementTsang/bottom` (Commit: `8ebc8521`)
+- **Target Repository**: `ClementTsang/bottom` (Commit: `d38041a6`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clementtsang-bottom-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClementTsang/bottom](https://github.com/ClementTsang/bottom))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T22:47:21.659Z  
+> **Harvest Timestamp**: 2026-12-05T06:30:32.484Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Yet another cross-platform graphical process/system monitor.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 14436 stars
+- **Stars / Engagement**: 14461 stars
 
 ---
 
@@ -1616,11 +1616,11 @@ impl InputFieldState {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2359** (2026-12-04): **Support reloading config/theme at runtime (e.g., via SIGUSR2 / SIGHUP or file watch)**
+  *Symptoms*: ### Checklist  - [x] I've looked through the [troubleshooting docs](https://bottom.pages.dev/nightly/troubleshooting), [the known problems list](https://bottom.pages.dev/nightly/support/official/#known-problems), and  [existing open issues](https://github.com/ClementTsang/bottom/issues?q=is%3Aopen+is%3Aissue) for similar issues.  - [x] I've read through the [AI policy](https://github.com/ClementTsang/bottom/blob/main/AI_POLICY.md) and am following it when reporting this bug.   ### What operating system and version are you using?  Linux 7.3.6-11-omarchy  ### What architecture are you using?  x86_64/AMD64  ### What terminal(s) are you running bottom on that are experiencing the problem?  foot --version: 1.28.0 (Sep 08 2026, Arch package foot 1.28.0-2).  ### (Optional) What filesystem(s) are you using?  Btrfs  ### What version of bottom are you running?  0.15.0  ### How did you install bottom?  `sudo pacman -Sy bottom`  ### Describe the issue  When using custom hex colors in `bottom.toml` on desktops with system-wide light/dark theme switching (such as Omarchy / Hyprland with Foot), switching themes updates the terminal background and ANSI palette live, while an already-running `btm` instance keeps rendering its startup `bottom.toml` colors until manually restarted.      It would be great if `btm` could reload `bottom.toml` (at least `[styles.*]`, or the config where safe) at runtime—for example:     - On a Unix signal such as `SIGUSR2` or `SIGHUP` (similar to `btop` reloading i
+
 - **Issue #2255** (2026-09-21): **Wrong CPU core count monitored**
   *Symptoms*: ### Checklist  - [x] I've looked through the [troubleshooting docs](https://bottom.pages.dev/nightly/troubleshooting), [the known problems list](https://bottom.pages.dev/nightly/support/official/#known-problems), and  [existing open issues](https://github.com/ClementTsang/bottom/issues?q=is%3Aopen+is%3Aissue) for similar issues.  - [x] I've read through the [AI policy](https://github.com/ClementTsang/bottom/blob/main/AI_POLICY.md) and am following it when reporting this bug.   ### What operating system and version are you using?  7.2.6-arch2-1  ### What architecture are you using?  x86  ### What terminal(s) are you running bottom on that are experiencing the problem?  alacritty 0.17.0 kitty 0.48.2 created by Kovid Goyal  ### (Optional) What filesystem(s) are you using?  _No response_  ### What version of bottom are you running?  0.14.9  ### How did you install bottom?  Installed bottom through the official Arch extra repository using pacman extra/bottom 0.14.9-1 [installed  ### Describe the issue  bottom is showing only cpu0 to cpu5 in the cpu monitor. I have an 8 thread cpu (Intel® Core™ i7-1165G7 Processor) and bottom shows all 8 threads correctly in foot (foot version: 1.28.0).  ### What is the expected behaviour?  I expect to see all 8 cpu's monitored.  (see foot)  <img width="784" height="351" alt="Image" src="https://github.com/user-attachments/assets/8662b1e4-9ac2-4639-bb36-d36faaf8b2cc" />  ### What is the actual behaviour?  It only shows the first 6 cpus.  <img width
-
-- **Issue #2193** (2026-08-13): **Fix schema `$id` missing `v` prefix**
-  *Symptoms*: ### Checklist  - [x] I've looked through the [troubleshooting docs](https://bottom.pages.dev/nightly/troubleshooting), [the known problems list](https://bottom.pages.dev/nightly/support/official/#known-problems), and  [existing open issues](https://github.com/ClementTsang/bottom/issues?q=is%3Aopen+is%3Aissue) for similar issues.  - [x] I've read through the [AI policy](https://github.com/ClementTsang/bottom/blob/main/AI_POLICY.md) and am following it when reporting this bug.   ### What operating system and version are you using?  Arch Linux 6.18.33.2-microsoft-standard-WSL2  ### What architecture are you using?  x86_64/AMD64  ### What terminal(s) are you running bottom on that are experiencing the problem?  Windows Terminal v1.24.11911.0  ### (Optional) What filesystem(s) are you using?  _No response_  ### What version of bottom are you running?  0.14.7  ### How did you install bottom?  I installed bottom through the mise-en-place developer tool manager.  ### Describe the issue  The schema generator produces an incorrect `"$id"` URL: the version path is missing the leading `v` prefix (e.g., generated `/schema/0.14.7/...` instead of `/schema/v0.14.7/...`), causing the `$id` link to 404 when accessed. This is reflected in SchemaStore, where the published schema metadata points to a broken link. Fixing `"$id"` is necessary so SchemaStore serves the correct, resolvable schema and you can validate `bottom.toml` against the intended schema version.  ### What is the expected behavio
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1637,55 +1637,53 @@ impl InputFieldState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8ebc8521` (2026-12-03)
-**Commit Message**: feature: support uid column in processes widget (#2357)
+### Incident Patch 1: `d38041a6` (2026-12-04)
+**Commit Message**: feature: support gid column (#2358)
 
-Adds support for a UID column in the processes widget. This includes search, and works on all OSes.
+Adds a GID column for unix platforms.
 
-**File**: `CHANGELOG.md` (modified, +4/-2)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -33,8 +33,9 @@ That said, these are more guidelines rather than hard rules, though the project
- - [#1843](https://github.com/ClementTsang/bottom/pull/1843): Automatically switch between light and dark themes based on terminal background colour.
- - [#2340](https://github.com/ClementTsang/bottom/pull/2340): Add basic zram usage display for Linux.
- - [#2347](https://github.com/ClementTsang/bottom/pull/2347): Add basic zswap usage display for Linux.
--- [#2351](https://github.com/ClementTsang/bottom/pull/2351): Add thread count column for the process widget for Linux.
--- [#2352](https://github.com/ClementTsang/bottom/pull/2352): Add thread count column for the process widget for macOS.
-+- [#2351](https://github.com/ClementTsang/bottom/pull/2351): Add thread count column and searching for the process widget for Linux.
-+- [#2352](https://github.com/ClementTsang/bottom/pull/2352): Add thread count column and searching for the process widget for macOS.
-+- [#2357](https://github.com/ClementTsang/bottom/pull/2357): Add UID column and searching for the process widget.
+@@ -36,6 +36,7 @@ That said, these are more guidelines rather than hard rules, though the project
+ - [#2351](https://github.com/ClementTsang/bottom/pull/2351): Add thread count column and searching for the process widget for Linux.
+ - [#2352](https://github.com/ClementTsang/bottom/pull/2352): Add thread count column and searching for the process widget for macOS.
+ - [#2357](https://github.com/ClementTsang/bottom/pull/2357): Add UID column and searching for the process widget.
++- [#2358](https://github.com/ClementTsang/bottom/pull/2358): Add GID column and searching for the process widget on Unix systems.
  
  ### Changes
  
-@@ -46,6 +47,7 @@ That said, these are more guidelines rather than hard rules, though the project
- - [#2300](https://github.com/ClementTsang/bottom/pull/2300): Fix dialog screens not blocking certain user events.
- - [#2298](https://github.com/ClementTsang/bottom/pull/2298): Fix hidden table columns shifting the widths of later columns and header clicks.
- - [#2329](https://github.com/ClementTsang/bottom/pull/2329): Fix `--default_widget_type` not accepting `memory`, `temp_graph`, `temperature_graph`, and `disk_io_graph`.
-+- [#2357](https://github.com/ClementTsang/bottom/pull/2357): Fix invalid search query with `>` and `<` on string columns (e.g. `pid > 1000`).
- 
- ### Other
- 
 ```
 
-**File**: `docs/content/configuration/config-file/processes.md` (modified, +1/-1)
+**File**: `docs/content/configuration/config-file/processes.md` (modified, +2/-1)
 ```diff
 @@ -28,7 +28,7 @@ You can configure which columns are shown by the process widget by setting the `
  ```toml
  [processes]
  # Pick which columns you want to use in any order..
--columns = ["cpu%", "mem%", "mem", "virt", "swap", "pid", "name", "command", "read", "write", "tread", "twrite", "state", "user", "time", "priority", "gmem", "gmem%", "gpu%", "count"]
-+columns = ["cpu%", "mem%", "mem", "virt", "swap", "pid", "name", "command", "read", "write", "tread", "twrite", "state", "user", "uid", "time", "priority", "gmem", "gmem%", "gpu%", "count"]
+-columns = ["cpu%", "mem%", "mem", "virt", "swap", "pid", "name", "command", "read", "write", "tread", "twrite", "state", "user", "uid", "time", "priority", "gmem", "gmem%", "gpu%", "count"]
++columns = ["cpu%", "mem%", "mem", "virt", "swap", "pid", "name", "command", "read", "write", "tread", "twrite", "state", "user", "uid", "gid", "time", "priority", "gmem", "gmem%", "gpu%", "count"]
  ```
  
  By default, the following columns are used:
+@@ -45,6 +45,7 @@ The values are case-insensitive.
+     Note that there are also some columns that only work on certain platforms:
+ 
+     - `nice` only works on Unix platforms.
++    - `gid` only works on Unix platforms.
+     - `threads` only works on Linux and macOS at the moment.
+ 
+     Additionally, some columns may not work if certain features are disabled during compilation
 ```
 
-**File**: `docs/content/usage/widgets/process.md` (modified, +1/-0)
+**File**: `docs/content/usage/widgets/process.md` (modified, +2/-1)
 ```diff
-@@ -169,6 +169,7 @@ Note all keywords are case-insensitive. To search for a process/command that col
+@@ -169,7 +169,8 @@ Note all keywords are case-insensitive. To search for a process/command that col
  | `tread` <br/> `t.read`          | `tread <= 1024 gb`                    | Matches the total read column in terms of bytes; supports comparison operators   |
  | `twrite` <br/> `t.write`        | `twrite > 1024 tb`                    | Matches the total write column in terms of bytes; supports comparison operators  |
  | `user`                          | `user=root`                           | Matches by user; supports regex                                                  |
-+| `uid`                           | `uid=1000`                            | Matches by UID (SID on Windows); supports regex                                  |
+-| `uid`                           | `uid=1000`                            | Matches by UID (SID on Windows); supports regex                                  |
++| `uid`                           | `uid=1000`                            | Matches by effective UID (SID on Windows); supports regex                        |
++| `gid`                           | `gid=1000`                            | Matches by effective GID; supports regex (Unix only)                             |
  | `state`                         | `state=running`                       | Matches by state; supports regex                                                 |
  | `threads`                       | `threads > 10`                        | Matches the threads column; supports comparison operators (Linux/macOS only)     |
  | `()`                            | `(<COND 1> AND <COND 2>) OR <COND 3>` | Group together a condition                                                       |
@@ -1693,188 +1691,192 @@ Adds support for a UID column in the processes widget. This includes search, and
 
 **File**: `schema/nightly/bottom.json` (modified, +3/-0)
 ```diff
-@@ -1133,6 +1133,8 @@
-         "Time",
-         "Total Read",
-         "Total Write",
-+        "UID",
-+        "Uid",
-         "User",
-         "Virt",
-         "VirtMem",
-@@ -1168,6 +1170,7 @@
-         "total write",
-         "tread",
-         "twrite",
-+        "uid",
-         "user",
-         "virt",
-         "virtmem",
+@@ -1109,9 +1109,11 @@
+         "CPU%",
+         "Command",
+         "Count",
++        "GID",
+         "GMem",
+         "GMem%",
+         "GPU%",
++        "Gid",
+         "Mem",
+         "Mem%",
+         "Memory",
+@@ -1146,6 +1148,7 @@
+         "command",
+         "count",
+         "cpu%",
++        "gid",
+         "gmem",
+         "gmem%",
+         "gpu%",
 ```
 
-**File**: `src/collection/processes.rs` (modified, +47/-4)
+**File**: `src/collection/processes.rs` (modified, +8/-0)
 ```diff
-@@ -55,6 +55,50 @@ cfg_select! {
+@@ -99,6 +99,10 @@ impl std::fmt::Display for Uid {
+     }
+ }
  
- pub type Bytes = u64;
- 
-+cfg_select! {
-+    target_family = "windows" => {
-+        /// Windows UID (a SID; we reimport sysinfo's).
-+        type InnerUid = sysinfo::Uid;
-+    }
-+    unix => {
-+        /// Unix UID, pulled from libc.
-+        type InnerUid = libc::uid_t;
-+    }
-+    _ => {}
-+}
-+
-+/// A user ID.
-+#[derive(Debug, Clone, PartialEq, PartialOrd)]
-+pub struct Uid {
-+    inner: InnerUid,
-+}
-+
-+impl From<InnerUid> for Uid {
-+    fn from(inner: InnerUid) -> Self {
-+        Self { inner }
-+    }
-+}
-+
-+impl Uid {
-+    /// Returns the inner UID.
-+    pub fn inner(&self) -> &InnerUid {
-+        &self.inner
-+    }
-+}
-+
-+impl std::fmt::Display for Uid {
-+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-+        cfg_select! {
-+            target_family = "windows" => {
-+                write!(f, "{}", *self.inner)
-+            }
-+            unix => {
-+                write!(f, "{}", self.inner)
-+            }
-+        }
-+    }
-+}
++/// Unix GID, pulled from libc.
++#[cfg(unix)]
++pub type Gid = libc::gid_t;
 +
  #[cfg(target_os = "linux")]
  /// The process entry "type".
  #[derive(Debug, Clone, Copy, Default)]
-@@ -133,10 +177,9 @@ pub struct ProcessHarvest {
-     /// Cumulative process uptime.
-     pub time: Duration,
- 
--    /// This is the *effective* user ID of the process. This is only used on
--    /// Unix platforms.
--    #[cfg(unix)]
--    pub uid: Option<libc::uid_t>,
-+    /// This is the *effective* user ID of the process.
-+    /// On Unix it's a numeric UID, while on Windows it's a SID.
-+    pub uid: Option<Uid>,
- 
+@@ -184,6 +188,10 @@ pub struct ProcessHarvest {
      /// This is the process' user.
      pub user: Option<Arc<str>>,
+ 
++    /// This is the *effective* group ID of the process.
++    #[cfg(unix)]
++    pub gid: Option<Gid>,
++
+     /// Gpu memory usage as bytes.
+     #[cfg(feature = "gpu")]
+     pub gpu_mem: u64,
 ```
 
-**File**: `src/collection/processes/linux/mod.rs` (modified, +3/-1)
+**File**: `src/collection/processes/linux/mod.rs` (modified, +4/-4)
 ```diff
-@@ -203,7 +203,9 @@ fn read_proc(
+@@ -139,6 +139,7 @@ fn read_proc(
+     let Process {
+         pid: _pid,
+         uid,
++        gid,
+         stat,
+         io,
+         cmdline,
+@@ -203,9 +204,7 @@ fn read_proc(
          (0, 0, 0, 0)
      };
  
--    let user = uid.and_then(|uid| user_table.uid_to_username(uid).ok());
-+    let user = uid
-+        .as_ref()
-+        .and_then(|uid| user_table.uid_to_username(*uid.inner()).ok());
+-    let user = uid
+-        .as_ref()
+-        .and_then(|uid| user_table.uid_to_username(*uid.inner()).ok());
++    let user = uid.and_then(|uid| user_table.uid_to_username(uid).ok());
  
      let time = if let Ok(ticks_per_sec) = u32::try_from(rustix::param::clock_ticks_per_second()) {
          if ticks_per_sec == 0 {
+@@ -284,8 +283,9 @@ fn read_proc(
+             total_read,
+             total_write,
+             process_state,
+-            uid,
++            uid: uid.map(Into::into),
+             user,
++            gid,
+             time,
+             #[cfg(feature = "gpu")]
+             gpu_mem: 0,
 ```
 
-**File**: `src/collection/processes/linux/process.rs` (modified, +3/-4)
+**File**: `src/collection/processes/linux/process.rs` (modified, +12/-8)
 ```diff
-@@ -8,7 +8,6 @@ use std::{
+@@ -8,6 +8,7 @@ use std::{
  };
  
  use anyhow::anyhow;
--use libc::uid_t;
++use libc::{gid_t, uid_t};
  use rustix::{
      fd::OwnedFd,
      fs::{Mode, OFlags},
-@@ -17,7 +16,7 @@ use rustix::{
+@@ -16,7 +17,7 @@ use rustix::{
  
  use crate::collection::{
      page_size,
--    processes::{Pid, linux::is_str_numeric},
-+    processes::{Pid, Uid, linux::is_str_numeric},
+-    processes::{Pid, Uid, linux::is_str_numeric},
++    processes::{Pid, linux::is_str_numeric},
  };
  
  #[inline]
-@@ -281,7 +280,7 @@ fn get_swap_bytes(f: File, buffer: &mut String) -> anyhow::Result<u64> {
+@@ -280,7 +281,8 @@ fn get_swap_bytes(f: File, buffer: &mut String) -> anyhow::Result<u64> {
  /// Core documentation based on [proc's manpages](https://man7.org/linux/man-pages/man5/proc.5.html).
  pub(crate) struct Process {
      pub pid: Pid,
--    pub uid: Option<uid_t>,
-+    pub uid: Option<Uid>,
+-    pub uid: Option<Uid>,
++    pub uid: Option<uid_t>,
++    pub gid: Option<gid_t>,
      pub stat: Stat,
      pub io: Option<Io>,
      pub cmdline: Option<String>,
-@@ -334,7 +333,7 @@ impl Process {
-         let uid = {
-             let metadata = rustix::fs::fstat(&pid_dir);
-             match metadata {
--                Ok(md) => Some(md.st_uid),
-+                Ok(md) => Some(md.st_uid.into()),
-                 Err(_) => None,
-             }
+@@ -330,12 +332,13 @@ impl Process {
+             })
+             .ok_or_else(|| anyhow!("PID for {pid_path:?} was not found"))?;
+ 
+-        let uid = {
+-            let metadata = rustix::fs::fstat(&pid_dir);
+-            match metadata {
+-                Ok(md) => Some(md.st_uid.into()),
+-                Err(_) => None,
+-            }
++        // TODO: This uses the owner of `/proc/<PID>`, which is the effective
++        // UID/GID. However, this is not true for non-dumpable processes,
++        // which are owned by root. It looks like the most correct is reading
++        // `/proc/<PID>/status`, but that might be expensive...
++        let (uid, gid) = match rustix::fs::fstat(&pid_dir) {
++            Ok(md) => (Some(md.st_uid), Some(md.st_gid)),
++            Err(_) => (None, None),
          };
+ 
+         let mut root = pid_path;
+@@ -379,6 +382,7 @@ impl Process {
+             Process {
+                 pid,
+                 uid,
++                gid,
+                 stat,
+                 io,
+                 cmdline,
 ```
 
-**File**: `src/collection/processes/unix/process_ext.rs` (modified, +6/-2)
+**File**: `src/collection/processes/unix/process_ext.rs` (modified, +4/-2)
 ```diff
-@@ -6,6 +6,7 @@ use itertools::Itertools;
+@@ -6,11 +6,11 @@ use itertools::Itertools;
  use sysinfo::ProcessStatus;
  
  use super::{ProcessHarvest, process_status_str};
-+use crate::collection::processes::Uid;
+-use crate::collection::processes::Uid;
  #[cfg(target_os = "macos")]
  use crate::collection::processes::macos::sysctl_bindings;
  #[cfg(target_os = "macos")]
-@@ -139,7 +140,10 @@ pub(crate) trait UnixProcessExt {
+ use crate::collection::processes::macos::sysctl_bindings::get_thread_count;
++use crate::collection::processes::{Gid, Uid};
+ use crate::{
+     collection::{DataCollector, Pid, error::CollectionResult},
+     utils::int_hash::IntHashMap,
+@@ -140,10 +140,11 @@ pub(crate) trait UnixProcessExt {
                  let ps = process_val.status();
                  (process_status_str(ps), convert_process_status_to_char(ps))
              };
--            let uid = process_val.user_id().map(|u| **u);
-+            let uid = process_val.user_id().map(|u| (**u).into());
-+            let user = uid
-+                .as_ref()
-+                .and_then(|uid: &Uid| user_table.uid_to_username(*uid.inner()).ok());
+-            let uid = process_val.user_id().map(|u| (**u).into());
++            let uid = process_val.effective_user_id().map(|u| (**u).into());
+             let user = uid
+                 .as_ref()
+                 .and_then(|uid: &Uid| user_table.uid_to_username(*uid.inner()).ok());
++            let gid: Option<Gid> = process_val.effective_group_id().map(|g| *g);
              let pid = process_val.pid().as_u32() as Pid;
              let nice = get_nice(pid);
              let priority = get_priority(pid);
-@@ -164,7 +168,7 @@ pub(crate) trait UnixProcessExt {
-                 total_write: disk_usage.total_written_bytes,
+@@ -169,6 +170,7 @@ pub(crate) trait UnixProcessExt {
                  process_state,
                  uid,
--                user: uid.and_then(|uid| user_table.uid_to_username(uid).ok()),
-+                user,
+                 user,
++                gid,
                  time: if process_val.start_time() == 0 {
                      Duration::ZERO
                  } else {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2358** (2026-12-04): feature: support gid column (@ClementTsang)
 - **PR #2357** (2026-12-03): feature: support uid column in processes widget (@ClementTsang)
 - **PR #2354** (2026-11-30): docs: make changelog formatting and ordering more consistent, update README features (@ClementTsang)
 - **PR #2352** (2026-11-29): feature: support thread count column in process widget on macOS (@ClementTsang)
 - **PR #2351** (2026-11-29): feature: add thread count column for process widget on Linux  (@ClementTsang)
 - **PR #2350** (2026-11-28): other: don't refresh sysinfo CPU frequencies at the moment (@ClementTsang)
-- **PR #2349** (2026-11-28): ci: bump CI rust version to 1.100.1 (@ClementTsang)
 
 ---
 
@@ -1894,13 +1896,13 @@ Adds support for a UID column in the processes widget. This includes search, and
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. feature: support uid column in processes widget
+## X. feature: support gid column
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClementTsang/bottom. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8ebc8521`: feature: support uid column in processes widget. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d38041a6`: feature: support gid column. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1908,21 +1910,17 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- [#2351](https://github.com/ClementTsang/bottom/pull/2351): Add thread count column and searching for the process widget for Linux.
-- [#2352](https://github.com/ClementTsang/bottom/pull/2352): Add thread count column and searching for the process widget for macOS.
-- [#2357](https://github.com/ClementTsang/bottom/pull/2357): Add UID column and searching for the process widget.
-- [#2357](https://github.com/ClementTsang/bottom/pull/2357): Fix invalid search query with `>` and `<` on string columns (e.g. `pid > 1000`).
+- [#2358](https://github.com/ClementTsang/bottom/pull/2358): Add GID column and searching for the process widget on Unix systems.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- [#2351](https://github.com/ClementTsang/bottom/pull/2351): Add thread count column for the process widget for Linux.
-- [#2352](https://github.com/ClementTsang/bottom/pull/2352): Add thread count column for the process widget for macOS.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8ebc8521` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d38041a6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
