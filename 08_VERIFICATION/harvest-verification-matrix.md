@@ -16335,3 +16335,6 @@
 | `CYCLE-20261205-3FJE` | `2026-12-05T08:45:26.762Z` | `encoredev/encore` | Commit diff / Patch analysis | `VERIFIED` | `Rule null, Rule 12392, Rule 12393` | Yes (`812f9d06...`) |
 | `CYCLE-20261205-41TC` | `2026-12-05T08:45:55.632Z` | `rickclephas/KMP-NativeCoroutines` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12394` | Yes (`9773f432...`) |
 | `CYCLE-20261205-4453` | `2026-12-05T08:45:58.647Z` | `Viggle/Qwen-Image-2.1-viggle-turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-viggle-qwen-image-2.1-viggle-turbo-learnings.md` | Yes (`14c9c72d...`) |
+| `CYCLE-20261205-K6WP` | `2026-12-05T08:58:28.729Z` | `crossplane/crossplane` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11374` | Yes (`3dc1d58c...`) |
+| `CYCLE-20261205-K9C1` | `2026-12-05T08:58:31.873Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12395` | Yes (`16eed269...`) |
+| `CYCLE-20261205-L01L` | `2026-12-05T08:59:06.489Z` | `XingChen-AGI/Xing4.0-29B-A4B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12396, Rule 12397, Rule 12398` | Yes (`081aa32a...`) |

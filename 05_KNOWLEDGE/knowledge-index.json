@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T08:46:04.856Z",
+  "last_updated": "2026-12-05T08:59:14.228Z",
   "total_verified_learnings": 9226,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30831,
+  "total_items": 30845,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112569,10 +112569,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-content-information-intelligence-crossplane-crossplane-cor.md",
       "title": "Content & Information Intelligence: crossplane/crossplane Core Invariants",
       "repository": "crossplane/crossplane",
-      "source_version": "a8526600",
-      "content_hash": "3947941a5f702d0c763bfc0d5991423d852fff256ad85b71385ba90e79aa72cb",
+      "source_version": "ced9af6c",
+      "content_hash": "c589d841cd7e29083412dd18e644dd5675caf8722529f7ca3013cc0276f09818",
       "domain_letter": "I",
-      "persisted_at": "2026-12-03T13:38:18.240Z"
+      "persisted_at": "2026-12-05T08:58:29.276Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane",
@@ -112581,10 +112581,10 @@
       "relative_path": "08_VERIFICATION/crossplane-crossplane-verification-protocol-empirical-defect-shield-for-crosspla.md",
       "title": "Verification Protocol: Empirical Defect Shield for crossplane/crossplane",
       "repository": "crossplane/crossplane",
-      "source_version": "a8526600",
-      "content_hash": "3bb2444fb177c53d2a5fa0c1bf1b8d22d5620d4d69734168011bc0f5c82a0c09",
+      "source_version": "ced9af6c",
+      "content_hash": "6dd5cd0f34c6eb5d8729250fe6010fa4502318e4d392c903433bac66c501e800",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T13:38:18.497Z"
+      "persisted_at": "2026-12-05T08:58:29.477Z"
     },
     "candidate_directive-handle-stop_sending-in-raw-quic-mode-8594": {
       "item_id": "candidate_directive-handle-stop_sending-in-raw-quic-mode-8594",
@@ -112690,9 +112690,9 @@
       "title": "Content & Information Intelligence: crossplane-crossplane-learnings Core Invariants",
       "repository": "crossplane-crossplane-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc04965767b419df7623bfd39ab782657f7a6f4bfb6bd115be3fc4dfcf0dcd71",
+      "content_hash": "a274d7c04f531ceb026ff5be30081e5facfdf7983cb939153835fb834627c198",
       "domain_letter": "I",
-      "persisted_at": "2026-12-03T13:38:25.031Z"
+      "persisted_at": "2026-12-05T08:59:13.143Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane-learning",
@@ -112702,9 +112702,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crossplane-crossplane-learnings",
       "repository": "crossplane-crossplane-learnings",
       "source_version": "HEAD",
-      "content_hash": "5b73a5ee1607bbaf481daf9778d522fe7488b58357e65b2e86213ccfcc384998",
+      "content_hash": "427fbdfed5b9eeabf7d98664458078a8057378630a3f01d98cedce4d7a651f26",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T13:38:25.262Z"
+      "persisted_at": "2026-12-05T08:59:13.343Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants",
@@ -224434,8 +224434,8 @@
       "slug": "lioensky-vcptoolbox",
       "platform": "github",
       "source_url": "https://github.com/lioensky/VCPToolBox",
-      "source_version": "834ab0d2",
-      "content_hash": "caafdc169b76cca2400a0a564b0544e6feca52b709205272e3cfd1f557843552",
+      "source_version": "0a7c3cb2",
+      "content_hash": "16eed2697147ace806f7bb7420f4c1efb81cb849a0bfd0258544e4537e9443cb",
       "dossier_path": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "promoted_rules": [
@@ -224528,6 +224528,11 @@
           "number": 11971,
           "title": "decompress HTTP responses, decode charset, and guard against garbled",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12395,
+          "title": "memory-thread,rag): 排除虚拟根索引 Root 并为 getBM25DiaryCandidates 补齐缺失目录 ENOENT 容错",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224535,7 +224540,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T10:19:52.499Z",
+      "verified_at": "2026-12-05T08:58:31.607Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224577,10 +224582,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-technical-construction-intelligence-lioensky-vcptoolbox-core.md",
       "title": "Technical Construction Intelligence: lioensky/VCPToolBox Core Invariants",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "834ab0d2",
-      "content_hash": "e859feefcc2e75532160757f737d4c7aee08eab4e3b2ed79fcb86f36a08e1a6f",
+      "source_version": "0a7c3cb2",
+      "content_hash": "5347bad16bfd9d3ca127873fd701122ff3bd01c3ee48b5b989406489cafbf952",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T10:19:53.618Z"
+      "persisted_at": "2026-12-05T08:58:32.349Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox",
@@ -224589,10 +224594,10 @@
       "relative_path": "08_VERIFICATION/lioensky-vcptoolbox-verification-protocol-empirical-defect-shield-for-lioensky-v.md",
       "title": "Verification Protocol: Empirical Defect Shield for lioensky/VCPToolBox",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "834ab0d2",
-      "content_hash": "2454cd12a4e64aee5bacccec8de8f43a2a3e6d67a54888289d907f63aab89263",
+      "source_version": "0a7c3cb2",
+      "content_hash": "41a9ea904773c004de8f8c56cb47cc53a8b37011061ee054e2a86e3bb426352e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T10:19:53.928Z"
+      "persisted_at": "2026-12-05T08:58:32.549Z"
     },
     "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false": {
       "item_id": "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false",
@@ -256746,9 +256751,9 @@
       "title": "Technical Construction Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "6b917e1c330c10063d8ca24a6116b0d7bf7aec959fc2f7f1e25f57342f751ee1",
+      "content_hash": "d7195c2d50dd1438768a85fc9d5189ff9260f1b688ec3e75e9dd0176fd519942",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T07:26:47.785Z"
+      "persisted_at": "2026-12-05T08:59:14.026Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox-learnings",
@@ -256758,9 +256763,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lioensky-vcptoolbox-learnings",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "72e6eb3e54cf645eedbb232b413e044b6268f8168ea7dd9b75fefa99f4735713",
+      "content_hash": "c5348b25fa01691dc6514afa29df3e25fee46db884ccb6885e8e6187c5abac47",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T13:53:44.375Z"
+      "persisted_at": "2026-12-05T08:59:14.228Z"
     },
     "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf": {
       "learning_id": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
@@ -264015,8 +264020,8 @@
       "slug": "crossplane-crossplane",
       "platform": "github",
       "source_url": "https://github.com/crossplane/crossplane",
-      "source_version": "a8526600",
-      "content_hash": "520580db7e2480be2e4008c57552e528ac36a43054966d93065ac85a4fcede13",
+      "source_version": "ced9af6c",
+      "content_hash": "3dc1d58cdd127980481795f8fc396a81f0cf1c9cb0e1d672bd01b4ce6f245e29",
       "dossier_path": "07_PROJECT_LEARNING/crossplane-crossplane-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crossplane-crossplane-learnings.md",
       "promoted_rules": [
@@ -264061,7 +264066,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T13:38:17.341Z",
+      "verified_at": "2026-12-05T08:58:28.453Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -294538,16 +294543,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
       "source_version": "hf-xingchen-agi-xing4.0-29b-a4b",
-      "content_hash": "887ca5c76c1d7c0091eb80310eacf69ab8ded41dedd3f3991c262c2d1e4438f1",
+      "content_hash": "081aa32afe9ec381fe44fbb8985a014d10b95534c70eaa2558c42e0dd5f670ea",
       "dossier_path": "07_PROJECT_LEARNING/hf-xingchen-agi-xing4.0-29b-a4b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xingchen-agi-xing4.0-29b-a4b-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 12396,
+          "title": "Sinkhorn-Normalized Hyper-Connection Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12397,
+          "title": "Multi-Head Latent Decoupled KV-Decompression Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12398,
+          "title": "Auxiliary-Loss-Free Expert Gating with Sigmoid Normalization",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T14:06:06.219Z",
+      "verified_at": "2026-12-05T08:59:06.196Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -389554,25 +389575,25 @@
       "rule_number": 11374,
       "title": "Empirical Invariant Guard in renovate.yml",
       "source_url": "https://github.com/crossplane/crossplane",
-      "source_version": "a8526600",
+      "source_version": "ced9af6c",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-03T13:38:17.341Z"
+      "verified_at": "2026-12-05T08:58:28.453Z"
     },
     "candidate_directive-empirical-invariant-guard-in-renovate-yml": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-renovate-yml",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-OHHE-empirical-invariant-guard-in-renovate-yml.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-L4ZR-empirical-invariant-guard-in-renovate-yml.md",
       "title": "Empirical Invariant Guard in renovate.yml",
       "repository": "crossplane-crossplane-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5c59355c0f027920569e467c63d85560ceb04bf3e08102274e4cd902c14c327",
+      "content_hash": "b284975ac496b7201374ab5ecde2b6574762052c0aff2ccb96fd101757a14221",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T13:38:24.771Z"
+      "persisted_at": "2026-12-05T08:59:12.904Z"
     },
     "rule-11375": {
       "learning_id": "rule-11375",
@@ -427653,6 +427674,182 @@
       "content_hash": "0366a667e1ffe8a205411525061db9f3911c08196b51665e67efff67f6cbc131",
       "domain_letter": "H",
       "persisted_at": "2026-12-05T08:46:03.041Z"
+    },
+    "rule-12395": {
+      "learning_id": "rule-12395",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12395,
+      "title": "memory-thread,rag): 排除虚拟根索引 Root 并为 getBM25DiaryCandidates 补齐缺失目录 ENOENT 容错",
+      "source_url": "https://github.com/lioensky/VCPToolBox",
+      "source_version": "0a7c3cb2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T08:58:31.607Z"
+    },
+    "candidate_directive-memory-thread-rag-root-getbm25diarycandidates-enoent": {
+      "item_id": "candidate_directive-memory-thread-rag-root-getbm25diarycandidates-enoent",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L5P8-memory-thread-rag-root-getbm25diarycandidates-enoent.md",
+      "title": "memory-thread,rag): 排除虚拟根索引 Root 并为 getBM25DiaryCandidates 补齐缺失目录 ENOENT 容错",
+      "repository": "lioensky-vcptoolbox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e5e6df42f9cb99ff4e5f4eaa68184166ef465d98577932a9c968f28d37a4584a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T08:59:13.826Z"
+    },
+    "rule-12396": {
+      "learning_id": "rule-12396",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12396,
+      "title": "Sinkhorn-Normalized Hyper-Connection Invariant",
+      "source_url": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
+      "source_version": "hf-xingchen-agi-xing4.0-29b-a4b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T08:59:06.196Z"
+    },
+    "rule-12397": {
+      "learning_id": "rule-12397",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12397,
+      "title": "Multi-Head Latent Decoupled KV-Decompression Invariant",
+      "source_url": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
+      "source_version": "hf-xingchen-agi-xing4.0-29b-a4b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T08:59:06.196Z"
+    },
+    "rule-12398": {
+      "learning_id": "rule-12398",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12398,
+      "title": "Auxiliary-Loss-Free Expert Gating with Sigmoid Normalization",
+      "source_url": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
+      "source_version": "hf-xingchen-agi-xing4.0-29b-a4b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T08:59:06.196Z"
+    },
+    "domain_intelligence-architecture-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-xingchen-agi-xing4-0-29b-a4b-architecture-intelligence-xingchen-agi-xing4-0-2.md",
+      "title": "Architecture Intelligence: XingChen-AGI/Xing4.0-29B-A4B Core Invariants",
+      "repository": "XingChen-AGI/Xing4.0-29B-A4B",
+      "source_version": "hf-xingchen-agi-xing4.0-29b-a4b",
+      "content_hash": "334c3047259656c74b1fdbee3f1bcec23e17b4a3d71c3fb6a9e4af27ee10c32b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T08:59:07.052Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-xingchen-agi-xing4-0-29b-a4b": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-xingchen-agi-xing4-0-29b-a4b",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-hf-xingchen-agi-xing4-0-29b-a4b-adr-subsystem-boundary-modular-decoupling-in-xin.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in XingChen-AGI/Xing4.0-29B-A4B",
+      "repository": "XingChen-AGI/Xing4.0-29B-A4B",
+      "source_version": "hf-xingchen-agi-xing4.0-29b-a4b",
+      "content_hash": "581328a220ebe2bc55dce52bb77a72c357cc61224565880ae4b061f01892d6d9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T08:59:07.306Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-xingchen-agi-xing4-0-29b-a4b": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xingchen-agi-xing4-0-29b-a4b",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-xingchen-agi-xing4-0-29b-a4b-verification-protocol-empirical-defect-shield-fo.md",
+      "title": "Verification Protocol: Empirical Defect Shield for XingChen-AGI/Xing4.0-29B-A4B",
+      "repository": "XingChen-AGI/Xing4.0-29B-A4B",
+      "source_version": "hf-xingchen-agi-xing4.0-29b-a4b",
+      "content_hash": "18c883d79475670efdc0ebad09323396dab2f50c15869c40acee51275d1326c3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T08:59:07.493Z"
+    },
+    "candidate_directive-sinkhorn-normalized-hyper-connection-invariant": {
+      "item_id": "candidate_directive-sinkhorn-normalized-hyper-connection-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L3MM-sinkhorn-normalized-hyper-connection-invariant.md",
+      "title": "Sinkhorn-Normalized Hyper-Connection Invariant",
+      "repository": "hf-xingchen-agi-xing4.0-29b-a4b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8c7b5c2fbabc3c8a416080da9290686146e053283d4875f6a386d5aae34e19ac",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T08:59:11.136Z"
+    },
+    "candidate_directive-multi-head-latent-decoupled-kv-decompression-invariant": {
+      "item_id": "candidate_directive-multi-head-latent-decoupled-kv-decompression-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L3MN-multi-head-latent-decoupled-kv-decompression-invariant.md",
+      "title": "Multi-Head Latent Decoupled KV-Decompression Invariant",
+      "repository": "hf-xingchen-agi-xing4.0-29b-a4b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "448f18073547617271de61c1acd319a6206e7fbe21af25ced27728dd32face3f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T08:59:11.377Z"
+    },
+    "candidate_directive-auxiliary-loss-free-expert-gating-with-sigmoid-normalization": {
+      "item_id": "candidate_directive-auxiliary-loss-free-expert-gating-with-sigmoid-normalization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L3MN-auxiliary-loss-free-expert-gating-with-sigmoid-normalization.md",
+      "title": "Auxiliary-Loss-Free Expert Gating with Sigmoid Normalization",
+      "repository": "hf-xingchen-agi-xing4.0-29b-a4b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2e477996d83af6b24aaccb6cd814b43e341beeb77abc4361eda5ff4622ac9355",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T08:59:11.579Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-invaria": {
+      "item_id": "domain_intelligence-architecture-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-invaria",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-xingchen-agi-xing4-0-29b-a4b-learnings-architecture-intelligence-hf-xingchen-.md",
+      "title": "Architecture Intelligence: hf-xingchen-agi-xing4.0-29b-a4b-learnings Core Invariants",
+      "repository": "hf-xingchen-agi-xing4.0-29b-a4b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ecd4da8f6cb7c3ff2ce575ec2ef56fedb6f89ededf5fe7c950338e770bb4b216",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T08:59:11.787Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-xingchen-agi-xing4-0-29b-a4b-lea": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-xingchen-agi-xing4-0-29b-a4b-lea",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-hf-xingchen-agi-xing4-0-29b-a4b-learnings-adr-subsystem-boundary-modular-decoupl.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in hf-xingchen-agi-xing4.0-29b-a4b-learnings",
+      "repository": "hf-xingchen-agi-xing4.0-29b-a4b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c988ac1c9c65b3fb0423ef7a4416cd46eedbf537e0d0ac7a7c0ea05cf07fca41",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T08:59:12.004Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-xingchen-agi-xing4-0-29b-a4": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-xingchen-agi-xing4-0-29b-a4",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-xingchen-agi-xing4-0-29b-a4b-learnings-verification-protocol-empirical-defect.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-xingchen-agi-xing4.0-29b-a4b-learnings",
+      "repository": "hf-xingchen-agi-xing4.0-29b-a4b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fe47af453005a4e71bc07ee530067858b23a66160c4e491fe9dd35c34a57dd86",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T08:59:12.187Z"
     }
   },
   "ai-builder-brain": {

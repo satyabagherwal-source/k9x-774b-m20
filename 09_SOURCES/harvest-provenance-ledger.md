@@ -16368,3 +16368,6 @@ Every entry in this ledger must capture:
 | `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `ed9ea017` | Multi-dimensional audit evidence | 2026-12-05T08:45:26.767Z |
 | `learn-github-rickclephas-kmp-nativecoroutines` | `https://github.com/rickclephas/KMP-NativeCoroutines` | `fb166e0b` | Multi-dimensional audit evidence | 2026-12-05T08:45:55.637Z |
 | `learn-huggingface-viggle-qwen-image-2-1-viggle-turbo` | `https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo` | `hf-viggle-` | Multi-dimensional audit evidence | 2026-12-05T08:45:58.652Z |
+| `learn-github-crossplane-crossplane` | `https://github.com/crossplane/crossplane` | `ced9af6c` | Multi-dimensional audit evidence | 2026-12-05T08:58:28.733Z |
+| `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `0a7c3cb2` | Multi-dimensional audit evidence | 2026-12-05T08:58:31.877Z |
+| `learn-huggingface-xingchen-agi-xing4-0-29b-a4b` | `https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-05T08:59:06.493Z |

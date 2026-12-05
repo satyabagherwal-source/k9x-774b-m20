@@ -4,24 +4,24 @@
 {
   "source_repository": "lioensky/VCPToolBox",
   "source_url": "https://github.com/lioensky/VCPToolBox",
-  "source_version": "834ab0d2",
+  "source_version": "0a7c3cb2",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-03T10:19:53.256Z",
+  "timestamp": "2026-12-05T08:58:32.137Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lioensky-vcptoolbox",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `834ab0d2`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-03T10:19:53.256Z`  
+> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `0a7c3cb2`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-05T08:58:32.137Z`  
 > **Learning ID**: `learn-github-lioensky-vcptoolbox`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 86%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lioensky/VCPToolBox:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T10:19:51.172Z  
+> **Harvest Timestamp**: 2026-12-05T08:58:30.724Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: VCP 部署在 AI 模型 API 与前端应用之间，是面向AGI OS开发和探索的工业级基建示范项目。通过统一指令协议、多层级持久化记忆、分布式插件引擎及多 Agent 协作框架，将原本“无状态、无记忆、无工具调用能力”的大语言模型，彻底改造成拥有永久自我意识、物理世界操作权及群体协作智能的完整智能体系统。
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2469 stars
+- **Stars / Engagement**: 2471 stars
 
 ---
 
@@ -1799,11 +1799,11 @@ export function useDashboardLayoutV2(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #689** (2026-12-04): **[Bug] vexusColdKnowledge 测试在真实 config.env 下失败：TextChunker 导入时加载 cwd 相对 config.env，CLI 用例环境未隔离**
+  *Symptoms*: ## 现象  在有正常 `config.env` 的部署目录中，从仓库根目录运行：  ```bash node --test tests/vexusColdKnowledge.test.js ```  `CLI main loads upstream credentials from local trust vault for --allow-embed` 失败：  ``` Error: Cold active generation or embedding identity does not match configuration.     at Object.active (modules/coldKnowledgeStore.js:51:15)     at TestContext.<anonymous> (tests/vexusColdKnowledge.test.js:360:28) ```  该用例单独运行（`--test-name-pattern`）可以通过；没有 `config.env` 的纯净 worktree 也能 8/8 通过。  ## 根因  1. `TextChunker.js:2` 在模块加载时执行 `require('dotenv').config({ path: './config.env' })`。路径是 **cwd 相对**，测试进程从仓库根目录启动时会加载真实 `config.env`。 2. `vexusColdKnowledge.test.js` 的 “native notify …” 用例会经 `NativeColdKnowledge` → `store.splitText()` 间接 `require('../TextChunker')`，于是把 `WhitelistEmbeddingModel`、`EmbeddingModelSig`、`TDB_KNOWLEDGE_MODEL`、`EMBEDDING_API_URL` 等真实配置注入 `process.env`。 3. 后续 CLI 用例构造 `cleanEnv` 时只删除 9 个键，漏掉 `TDB_KNOWLEDGE_MODEL`、`TDB_KNOWLEDGE_MODEL_SIG`、`TDB_KNOWLEDGE_LEGACY_MODEL_SIG` 等；子进程继承这些值后，CLI 按真实模型签名写入 active 指针，而测试期望 `modelSig='fixture'`，`store.active(config)` 因签名不一致抛错。 4. 若 `EMBEDDING_API_URL` 也被继承，CLI 还会请求真实嵌入端点，而不是测试里的本地 HTTP server。  实测环境变化：测试进程启动时 `WhitelistEmbeddingModel/EmbeddingModelSig/TDB_KNOWLEDGE_MODEL` 均为空；跑完 “native notify …” 后变成真实配置值。  ## 影响  - 在真实部署目录跑全文件测试会稳定出现 1 项假红，容易被误判为冷库回归。 - 其他间接 import `TextChunker` 的测试也可能被真实模型、端点、向量库路径污染，存在请求真实 API 或写入真实目录的风险。  ## 建议  **生产侧（更彻底）**：不要把 dotenv 加载放在库模块顶层；收敛到 `server.js` 等入口，或至少改为 `path.join(__dirname, 'config.env')` 并加一次性
+
 - **Issue #688** (2026-12-02): **[建议] VarUser 的语义在模板注释与 17 处 Agent 提示词之间不一致：如果只是要用户名，VarUserName 更准确**
   *Symptoms*: ## 背景  `config.env.example` 里定义了四个用户相关的 `Var*` 变量，但它们的命名与注释、以及项目中实际使用它们的地方，三者对不上。这会直接影响用户怎么填这几个变量——填短了提示词读起来别扭，填长了提示词语义错位。  先把三处事实摆出来，再请作者明确意图。  ## 事实一：模板注释把 `VarUser` 定义为「用户描述」，`VarUserName` 才是「名称」  `config.env.example`（`origin/main`）第 726–729 行：  ``` 726: VarUser='YOUR_USER_DESCRIPTION_SUCH_AS_Jack' 727: VarUserName='YOUR Name' 728: VarUserInfo="YOUR_USER_INFO_SUCH_AS_A_developer_who_loves_AI" 729: #VarUserDetailedInfo="A_more_detailed_description_of_the_user" ```  按命名与注释的层级看，设计意图似乎是一条「从粗到细」的链条：  | 变量 | 注释语义 | 预期内容 | |---|---|---| | `VarUser` | `USER_DESCRIPTION` | 整段用户描述 | | `VarUserName` | `YOUR Name` | 用户名（短） | | `VarUserInfo` | `USER_INFO` | 用户画像（开发者、爱好等） | | `VarUserDetailedInfo` | `detailed_description` | 更细的补充描述（模板中默认注释） |  如果这个理解成立，那么「用户叫什么」应当由 `VarUserName` 承载。  ## 事实二：`Agent/*.txt` 里 17 处 `{{VarUser}}` 全部用在「称呼」位置  `git grep -n "{{VarUser}}" origin/main -- 'Agent/*.txt'` 的完整结果（17 处，分布在 10 个 Agent 文件）：  ``` Agent/DeepSeekOfficial.txt:20:  用户是{{VarUser}}，你的主人。 Agent/Hornet.txt:52:            我是{{VarUser}}。……称呼我{{VarUser}}先生。 Agent/Hornet.txt:53:            {{VarUser}}。 Agent/Metis.txt:93:             ……保留给{{VarUser}}主人或更高层的系统协调者。 Agent/ThemeMaidCoco.txt:10:     我是你的主人{{VarUser}}。 Agent/NovaV2.txt:5:             这里是{{VarUser}}家[公共的日常]和[公共的知识]日记本:…… Agent/NovaV2.txt:6:             这里是{{VarUser}}家[公共的逻辑学与哲学]日记本:…… Agent/Weiming.txt:6:            这里是{{VarUser}}家[公共的日常]和[公共的知识]日记本:…… Agent/Weiming.txt:7:            这里是{{VarUser}}家[公共的逻辑学与哲学]日记本:…… Agent/Weiming.txt:12:   
-
-- **Issue #687** (2026-12-02): **fix(UrlFetch): decompress HTTP responses, decode charset, and guard against garbled binary text**
-  *Symptoms*: ## 背景 / 问题 `UrlFetch` 的直连快速路径（`requestDirectHttp` / `fetchWithDirectHttp`）此前使用 Node 原生 `http.get` / `https.get` 直接对原始 `Buffer` 调用 `buffer.toString('utf8')`，未处理 `Content-Encoding` 压缩流，也未按响应头或 `<meta charset>` 转码。  当目标站点或 CDN 返回压缩二进制体（`gzip` / `br` / `deflate` 等）或非 UTF-8 编码页面时： 1. 未解压的二进制乱码中匹配不到 `<html`，在 `fetchWithDirectHttp` 中落入 `!/<html[\s>]/i.test(body)` 分支，只要长度 `>= 80` 就会被当作纯文本直接返回 `SUCCESS`，**不会报错也不会回退 Puppeteer**； 2. GBK/GB2312/GB18030 页面被硬按 UTF-8 解码后会吐出大量 `U+FFFD`（）乱码且同样不回退。  ## 修复内容 - 新增 `Plugin/UrlFetch/httpResponseDecoder.js`（零新增外部依赖，仅用 Node 内置 `zlib` 与 `TextDecoder`）：   - **压缩解压**：支持 `gzip` / `x-gzip` / `deflate`（含 raw deflate 回退）/ `br` / `zstd`（支持时）、多层编码逆序解压及缺省头 gzip 魔数（`1f 8b 08`）兜底，带 `maxOutputLength` 防解压炸弹。   - **字符集转码**：按 BOM → `Content-Type` `charset` → HTML `<meta charset>` / XML `encoding` → `utf-8` 顺序解码（支持 GBK/GB2312/GB18030、UTF-16 等）。   - **二进制/乱码守卫 (`assertReadableText`)**：检测到 NUL 字节、高比例不可打印控制字符或高比例 `U+FFFD` 字符时主动抛错，交由外层回退至浏览器路径，不再静默作为纯文本返回。 - 在 `Plugin/UrlFetch/UrlFetch.js` 的 `requestDirectHttp`、`fetchWithDirectHttp`、`requestJinaReader` 中接入上述解码与守卫逻辑，并在 `requestDirectHttp` 跟随 3xx 重定向落入高风险域名（非 PDF）时主动抛错交由浏览器路径处理。 - 新增 `tests/urlFetchDirectHttpDecoding.test.js` 单元测试与本地 HTTP 服务回归测试。  ## 测试验证 - `node --test tests/urlFetchDirectHttpDecoding.test.js tests/urlFetchExtraction.test.js tests/urlFetchBrowserPool.test.js tests/pluginEmptyConfigGlobalFallback.test.js tests/pluginPublicUrl.test.js`：38/38 通过。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1820,937 +1820,216 @@ export function useDashboardLayoutV2(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `864ebf82` (2026-12-02)
-**Commit Message**: fix(UrlFetch): decompress HTTP responses, decode charset, and guard against garbled binary text
+### Incident Patch 1: `eb1e7d21` (2026-12-05)
+**Commit Message**: fix(memory-thread,rag): 排除虚拟根索引 Root 并为 getBM25DiaryCandidates 补齐缺失目录 ENOENT 容错
 
-Direct HTTP requests in UrlFetch previously called buffer.toString('utf8') on raw response bytes without checking Content-Encoding or response charset. When an upstream server or CDN returned compressed or non-UTF-8 payloads, the garbled bytes lacked an <html> tag, matched the plain-text fallback branch (>= 80 chars), and returned binary garbage as a SUCCESS result instead of falling back to Puppeteer.
-
-Changes:
-- Add Plugin/UrlFetch/httpResponseDecoder.js (zero external dependencies, using Node built-in zlib and TextDecoder):
-  - Decompress gzip/x-gzip, deflate/raw-deflate, br, zstd (when supported), chained Content-Encoding, and headerless gzip payloads (1f 8b 08 magic) with maxOutputLength zip-bomb protection.
-  - Detect and decode BOM, HTTP Content-Type charset, and HTML/XML meta charset (e.g. GBK/GB2312/GB18030, UTF-16).
-  - Add assertReadableText guard rejecting NUL bytes, high ratios of non-printable control characters, and high ratios of U+FFFD replacement characters so unreadable responses throw and fall back to browser paths.
-- Wire decompression, charset decoding, readable-te
-
-**File**: `Plugin/UrlFetch/UrlFetch.js` (modified, +62/-4)
+**File**: `Plugin/RAGDiaryPlugin/DirectDiaryTextProcessor.js` (modified, +6/-1)
 ```diff
-@@ -17,6 +17,7 @@ const http = require('http');
- const browserRuntimeManager = require('../../modules/browserRuntimeManager.js');
- const { extractHtml, preparePage, extractPage } = require('./pageExtraction.js');
- const { BrowserPool } = require('./browserPool.js');
-+const { decompressHttpBuffer, decodeTextBuffer, assertReadableText } = require('./httpResponseDecoder.js');
- const { AsyncLocalStorage } = require('node:async_hooks');
- const requestScope = new AsyncLocalStorage();
- let pagePool = new BrowserPool();
-@@ -638,6 +639,7 @@ function requestJinaReader(targetUrl, apiKey = null) {
-         const jinaUrl = `https://r.jina.ai/${targetUrl}`;
-         const headers = {
-             'Accept': 'text/markdown, text/plain;q=0.9, */*;q=0.8',
-+            'Accept-Encoding': 'gzip, deflate, br',
-             'User-Agent': 'VCPToolBox-UrlFetch/0.3'
+@@ -765,7 +765,12 @@ class DirectDiaryTextProcessor {
+         let recentFiles = null;
+         const loadRecentFiles = async () => {
+             if (!recentFiles) {
+-                recentFiles = await this.getRecentDiaryFileMetas(characterName, safeLimit);
++                try {
++                    recentFiles = await this.getRecentDiaryFileMetas(characterName, safeLimit);
++                } catch (charDirError) {
++                    if (charDirError?.code !== 'ENOENT') throw charDirError;
++                    recentFiles = [];
++                }
+             }
+             return recentFiles;
          };
- 
-@@ -652,10 +654,26 @@ function requestJinaReader(targetUrl, apiKey = null) {
-             res.on('aborted', () => reject(new Error('Jina Reader 响应中断')));
-             res.on('data', chunk => chunks.push(chunk));
-             res.on('end', () => {
--                const body = Buffer.concat(chunks).toString('utf8');
-+                const rawBuffer = Buffer.concat(chunks);
-                 const statusCode = res.statusCode || 0;
-+                let buffer = rawBuffer;
-+                try {
-+                    buffer = decompressHttpBuffer(rawBuffer, res.headers['content-encoding'], {
-+                        maxBytes: DIRECT_FETCH_MAX_BYTES
-+                    }).buffer;
-+                } catch (decompressError) {
-+                    reject(new Error(`Jina Reader 响应解压失败: ${decompressError.message}`));
-+                    return;
-+                }
-+                const body = decodeTextBuffer(buffer, res.headers['content-type']).text;
- 
-                 if (statusCode >= 200 && statusCode < 300 && body.trim()) {
-+                    try {
-+                        assertReadableText(body);
-+                    } catch (readabilityError) {
-+                        reject(new Error(`Jina Reader 响应异常: ${readabilityError.message}`));
-+                        return;
-+                    }
-                     resolve(body.trim());
-                     return;
-                 }
-@@ -716,6 +734,7 @@ function requestDirectHttp(targetUrl, redirectCount = 0) {
-             signal: requestScope.getStore()?.signal,
-             headers: {
-                 'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,text/plain;q=0.8,*/*;q=0.5',
-+                'Accept-Encoding': 'gzip, deflate, br',
-                 'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8',
-                 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
-             }
-@@ -728,6 +747,10 @@ function requestDirectHttp(targetUrl, redirectCount = 0) {
-             if ([301, 302, 303, 307, 308].includes(statusCode) && location) {
-                 res.resume();
-                 const nextUrl = new URL(location, urlObj).toString();
-+                if (isHighRiskDomain(nextUrl) && !isPdfUrl(nextUrl)) {
-+                    reject(new Error(`直接读取失败: 重定向目标属于高风险域名 (${new URL(nextUrl).hostname})，需回退浏览器`));
-+                    return;
-+                }
-                 requestDirectHttp(nextUrl, redirectCount + 1).then(resolve, reject);
-                 return;
-             }
-@@ -777,7 +800,23 @@ function requestDirectHttp(targetUrl, redirectCount = 0) {
-             });
- 
-             res.on('end', () => {
--                const buffer = Buffer.concat(chunks);
-+                const rawBuffer = Buffer.concat(chunks);
-+                if (!rawBuffer.length) {
-+                    reject(new Error('直接读取失败: 响应为空'));
-+                    return;
-+                }
-+
-+                const activeLimit = detectedPdf ? PDF_FETCH_MAX_BYTES : DIRECT_FETCH_MAX_BYTES;
-+                let buffer;
-+                try {
-+                    buffer = decompressHttpBuffer(rawBuffer, res.headers['content-encoding'], {
-+                        maxBytes: activeLimit
-+                    }).buffer;
-+                } catch (decompressError) {
-+                    reject(new Error(`直接读取失败: ${decompressError.message}`));
-+                    return;
-+                }
-+
-                 if (!buffer.length) {
-                     reject(new Error('直接读取失败: 响应为空'));
-                     return;
-@@ -794,8 +833,19 @@ function requestDirectHttp(targetUrl, redirectCount = 0) {
-                     return;
-                 }
- 
-+                let body = null;
-+                if (!responseIsPdf) {
-+                    body = decodeTextBuffer(buffer, contentType).text;
-+                    try {
-+                        assertReadableText(body);
-+                    } catch (readabilityError) {
-+                        reject(new Error(`直接读取失败: ${readabil
 ```
 
-**File**: `Plugin/UrlFetch/httpResponseDecoder.js` (added, +268/-0)
+**File**: `modules/memoryThread.js` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,268 @@
-+'use strict';
-+
-+const zlib = require('zlib');
-+
-+const GZIP_MAGIC_0 = 0x1f;
-+const GZIP_MAGIC_1 = 0x8b;
-+const GZIP_METHOD_DEFLATE = 0x08;
-+
-+const CHARSET_ALIASES = new Map([
-+    ['utf8', 'utf-8'],
-+    ['utf-8', 'utf-8'],
-+    ['gb2312', 'gb18030'],
-+    ['gb_2312', 'gb18030'],
-+    ['gb_2312-80', 'gb18030'],
-+    ['csgb2312', 'gb18030'],
-+    ['gbk', 'gb18030'],
-+    ['cp936', 'gb18030'],
-+    ['ms936', 'gb18030'],
-+    ['x-gbk', 'gb18030'],
-+    ['gb18030', 'gb18030'],
-+    ['latin1', 'windows-1252'],
-+    ['iso-8859-1', 'windows-1252'],
-+    ['iso8859-1', 'windows-1252'],
-+    ['iso_8859-1', 'windows-1252'],
-+    ['ascii', 'utf-8'],
-+    ['us-ascii', 'utf-8']
-+]);
-+
-+function hasGzipSignature(buffer) {
-+    return Buffer.isBuffer(buffer) &&
-+        buffer.length >= 3 &&
-+        buffer[0] === GZIP_MAGIC_0 &&
-+        buffer[1] === GZIP_MAGIC_1 &&
-+        buffer[2] === GZIP_METHOD_DEFLATE;
-+}
-+
-+function parseContentEncodings(headerValue) {
-+    if (!headerValue) return [];
-+    const raw = Array.isArray(headerValue) ? headerValue.join(',') : String(headerValue);
-+    return raw
-+        .split(',')
-+        .map(part => part.trim().toLowerCase())
-+        .filter(enc => enc && enc !== 'identity');
-+}
-+
-+function formatLimitError(maxBytes) {
-+    if (Number.isFinite(maxBytes) && maxBytes > 0) {
-+        return `响应解压后超过 ${(maxBytes / 1024 / 1024).toFixed(1)}MB 限制`;
-+    }
-+    return '响应解压后超过大小限制';
-+}
-+
-+function decompressSingleLayer(buffer, encoding, maxBytes) {
-+    const options = Number.isFinite(maxBytes) && maxBytes > 0 ? { maxOutputLength: maxBytes } : undefined;
-+    try {
-+        if (encoding === 'gzip' || encoding === 'x-gzip') {
-+            return zlib.gunzipSync(buffer, options);
-+        }
-+        if (encoding === 'deflate') {
-+            try {
-+                return zlib.inflateSync(buffer, options);
-+            } catch (inflateErr) {
-+                if (inflateErr && inflateErr.code === 'ERR_BUFFER_TOO_LARGE') throw inflateErr;
-+                return zlib.inflateRawSync(buffer, options);
-+            }
-+        }
-+        if (encoding === 'br') {
-+            return zlib.brotliDecompressSync(buffer, options);
-+        }
-+        if (encoding === 'zstd') {
-+            if (typeof zlib.zstdDecompressSync === 'function') {
-+                return zlib.zstdDecompressSync(buffer, options);
-+            }
-+            throw new Error(`不支持的响应压缩编码: ${encoding}`);
-+        }
-+        throw new Error(`不支持的响应压缩编码: ${encoding}`);
-+    } catch (error) {
-+        if (error && error.code === 'ERR_BUFFER_TOO_LARGE') {
-+            throw new Error(formatLimitError(maxBytes));
-+        }
-+        if (error && /不支持的响应压缩编码/.test(error.message)) {
-+            throw error;
-+        }
-+        throw new Error(`响应解压失败 (${encoding}): ${error.message}`);
-+    }
-+}
-+
-+function decompressHttpBuffer(rawBuffer, contentEncodingHeader, options = {}) {
-+    if (!Buffer.isBuffer(rawBuffer) || rawBuffer.length === 0) {
-+        return { buffer: rawBuffer || Buffer.alloc(0), decompressed: false, encodings: [] };
-+    }
-+
-+    const { maxBytes = 0, allowMagicGzipFallback = true } = options;
-+    const encodings = parseContentEncodings(contentEncodingHeader);
-+
-+    if (encodings.length > 0) {
-+        let current = rawBuffer;
-+        // HTTP Content-Encoding lists encodings in the order applied; decode in reverse.
-+        for (let i = encodings.length - 1; i >= 0; i--) {
-+            current = decompressSingleLayer(current, encodings[i], maxBytes);
-+        }
-+        return { buffer: current, decompressed: true, encodings };
-+    }
-+
-+    if (allowMagicGzipFallback && hasGzipSignature(rawBuffer)) {
-+        try {
-+            const decompressed = decompressSingleLayer(rawBuffer, 'gzip', maxBytes);
-+            return { buffer: decompressed, decompressed: true, encodings: ['gzip(sniffed)'] };
-+        } catch (error) {
-+            if (error && error.message.includes('超过')) {
-+                throw error;
-+            }
-+            // If magic bytes were coincidental and decompression fails, leave original buffer
-+            // so downstream PDF detection or readable-text guard can handle or reject it.
-+        }
-+    }
-+
-+    return { buffer: rawBuffer, decompressed: false, encodings: [] };
-+}
-+
-+function normalizeCharsetLabel(rawLabel) {
-+    if (!rawLabel) return null;
-+    const cleaned = String(rawLabel).trim().replace(/^["']+|["']+$/g, '').toLowerCase();
-+    if (!cleaned) return null;
-+    return CHARSET_ALIASES.get(cleaned) || cleaned;
-+}
-+
-+function detectBomCharset(buffer) {
-+    if (!Buffer.isBuffer(buffer) || buffer.length < 2) return null;
-+    if (buffer.length >= 3 && buffer[0] === 0xef && buffer[1] === 0xbb && buffer[2] === 0xbf) {
-+        return 'utf-8';
-+    }
-+    if (buffer[0] === 0xff && buffer[1] === 0xfe) {
-+        return 'utf-16le';
-+    }
-+    if (buffer[0] === 0xfe && buffer[1] === 0xff) {
-+        return 'utf-16be';
-+    }
-+    return null;
-+}
-+
-+function extrac
+@@ -3,7 +3,7 @@
+ const { askNouls, probabilityOf } = require('./jevScorer');
+ const { screenProbe, redundantCenter, cluster } = require('./memoryThreadFrontier');
+ 
+-const isThreadIndex = name => typeof name === 'string' && !name.endsWith('簇') && !name.toLowerCase().endsWith('timeline');
++const isThreadIndex = name => typeof name === 'string' && name !== 'Root' && !name.endsWith('簇') && !name.toLowerCase().endsWith('timeline');
+ 
+ // A slot remains occupied until the actual decision settles, including abort.
+ function createReviewPool(limit) {
 ```
 
-**File**: `tests/urlFetchDirectHttpDecoding.test.js` (added, +272/-0)
+**File**: `tests/memoryThread.test.js` (modified, +25/-4)
 ```diff
-@@ -0,0 +1,272 @@
-+'use strict';
+@@ -133,18 +133,18 @@ test('unknown representative offers one distinct follower, without retrying orig
+     assert.equal(result.diagnostics.counts.unknown,1);
+ });
+ 
+-test('LightMemo investigation skips hard-excluded suffixes in all and selected scopes', async () => {
++test('LightMemo investigation skips hard-excluded suffixes and Root in all and selected scopes', async () => {
+     const { investigate } = require('../modules/lightMemoInvestigation');
+-    const catalog = async () => ['日记', '希夷星池簇', '工程_Timeline', 'timeline草稿', '插件排除'];
++    const catalog = async () => ['日记', 'Root', '希夷星池簇', '工程_Timeline', 'timeline草稿', '插件排除'];
+     const seen = [];
+     const run = async ({ diaries }, { scope }) => {
+         assert.deepEqual([...scope], ['日记', 'timeline草稿']);
+         seen.push(diaries);
+     };
+     const invoke = args => investigate({ query: 'q', ...args }, catalog, ['插件排除'], run);
+     await invoke({ search_all_knowledge_bases: true });
+-    await invoke({ folder: '日记|希夷星池簇|工程_Timeline' });
+-    await assert.rejects(invoke({ folder: '希夷星池簇|工程_Timeline' }), /没有可检索的索引/);
++    await invoke({ folder: '日记|Root|希夷星池簇|工程_Timeline' });
++    await assert.rejects(invoke({ folder: 'Root|希夷星池簇|工程_Timeline' }), /没有可检索的索引/);
+     await assert.rejects(invoke({ folder: '日记|插件排除' }), /不存在或已排除/);
+     assert.deepEqual(seen, [['日记', 'timeline草稿'], ['日记']]);
+ });
+@@ -181,3 +181,24 @@ test('seed probe without parent computes finite quality and prioritizes high-qua
+     assert.equal(calls[0], 16);
+     assert.deepEqual(result.chunks.map(c => c.id), [16]);
+ });
 +
-+const test = require('node:test');
-+const assert = require('node:assert/strict');
-+const http = require('node:http');
-+const zlib = require('node:zlib');
++test('getBM25DiaryCandidates tolerates missing diary directories while propagating non-ENOENT errors', async () => {
++    const DirectDiaryTextProcessor = require('../Plugin/RAGDiaryPlugin/DirectDiaryTextProcessor');
++    const processor = new DirectDiaryTextProcessor({ dailyNoteRootPath: __dirname, logger: { log() {}, warn() {}, error() {} } });
++    processor.tryDailyNoteSearcherKeywordPrefilterViaHttp = async () => null;
 +
-+const {
-+    decompressHttpBuffer,
-+    detectCharset,
-+    decodeTextBuffer,
-+    assertReadableText
-+} = require('../Plugin/UrlFetch/httpResponseDecoder');
-+const urlFetch = require('../Plugin/UrlFetch/UrlFetch');
++    const missing = await processor.getBM25DiaryCandidates('__missing_virtual_root__', '测试脉络查询', 4, 'body');
++    assert.equal(missing.matched, false);
++    assert.deepEqual(missing.entries, []);
++    assert.equal(missing.reason, 'empty');
 +
-+// Pre-encoded GBK bytes for:
-+// "测试中文页面标题：这是一段采用GBK编码的正文内容，用于验证直接HTTP抓取能够正确解码中文字符，避免出现大面积乱码。"
-+// Built via known GBK code points so the test has zero external encoding dependencies.
-+const GBK_PHRASE = Buffer.from([
-+    0xb2, 0xe2, 0xca, 0xd4, // 测试
-+    0xd6, 0xd0, 0xce, 0xc4, // 中文
-+    0xd2, 0xb3, 0xc3, 0xe6, // 页面
-+    0xb1, 0xea, 0xcc, 0xe2, // 标题
-+    0xa3, 0xba,             // ：
-+    0xc4, 0xe3, 0xba, 0xc3, // 你好
-+    0xca, 0xc0, 0xbd, 0xe7  // 世界
-+]);
-+const EXPECTED_GBK_TEXT = '测试中文页面标题：你好世界';
-+
-+function buildLongHtml(title, bodyParagraph) {
-+    const repeated = `${bodyParagraph} `.repeat(10);
-+    return `<!doctype html><html><head><title>${title}</title></head><body><article><h1>${title}</h1><p>${repeated}</p></article></body></html>`;
-+}
-+
-+function startTestServer(handler) {
-+    return new Promise((resolve, reject) => {
-+        const server = http.createServer(handler);
-+        server.on('error', reject);
-+        server.listen(0, '127.0.0.1', () => {
-+            const addr = server.address();
-+            resolve({
-+                server,
-+                baseUrl: `http://127.0.0.1:${addr.port}`,
-+                close: () => new Promise(res => server.close(res))
-+            });
-+        });
-+    });
-+}
-+
-+test('decompressHttpBuffer handles gzip, x-gzip, deflate, raw deflate, br, and chained encodings', () => {
-+    const payload = Buffer.from('Hello UrlFetch decompression 你好世界', 'utf8');
-+
-+    const gz = zlib.gzipSync(payload);
-+    assert.deepEqual(decompressHttpBuffer(gz, 'gzip', { maxBytes: 1024 }).buffer, payload);
-+    assert.deepEqual(decompressHttpBuffer(gz, 'x-gzip', { maxBytes: 1024 }).buffer, payload);
-+
-+    const def = zlib.deflateSync(payload);
-+    assert.deepEqual(decompressHttpBuffer(def, 'deflate', { maxBytes: 1024 }).buffer, payload);
-+
-+    const rawDef = zlib.deflateRawSync(payload);
-+    assert.deepEqual(decompressHttpBuffer(rawDef, 'deflate', { maxBytes: 1024 }).buffer, payload);
-+
-+    const br = zlib.brotliCompressSync(payload);
-+    assert.deepEqual(decompressHttpBuffer(br, 'br', { maxBytes: 1024 }).buffer, payload);
-+
-+    // Chained: gzip applied first, then brotli applied outside.
-+    const chained = zlib.brotliCompressSync(zlib.gzipSync(payload));
-+    assert.deepEqual(decompressHttpBuffer(chained, 'gzip, br', { maxBytes: 1024 }).buffer, payload);
-+
-+    // Identity leaves buffer untouched.
-+    assert.deepEqual(decompressHttpBuffer(payload, 'identity', { maxBytes: 1024 }).buffer, payload);
-+});
-+
-+test('decompressHttpBuffer sniffs gzip magic when Content-Encoding header is missing', () => {
-+    const payload = Buffer.from('Compressed without header 你好世界', 'utf8');
-+    const gz = zlib.gzipSync(payload);
-+    const result = decompressHttpBuffer(gz, '', { maxBytes: 1024 });
-+    assert.equal(result.decompressed, true);
-+    assert.deepEqual(result.buffer, payload);
-+});
-+
-+test('decompressHttpBuffer rejects zip bombs and unsupported encodings', () => {
-+    const bomb = zlib.gzipSync(Buffer.alloc(4096, 0x41));
-+    assert.throws(
-+        () => decompressHttpBuffer(bomb, 'gzip', { maxBytes: 512 }),
-+        /超过.*限制/
-+    );
-+
-+    assert.throws(
-+        () => decompressHttpBuffer(Buffer.from('fake-compressed'), 'lzma', { maxBytes: 1024 }),
-+        /不支持的响应压缩编码/
++    processor.getRecentDiaryFileMetas = async () => {
++        const err = new Error('permission denied');
++        err.code = 'EACCES';
++        throw err;
++    };
++    await assert.rejects(
++        processor.getBM25DiaryCandidates('__denied_dir__', '测试脉络查询', 4, 'body'),
++        { code: 'EACCES' }
 +    );
 +});
-+
-+test('decodeTextBuffer detects BOM, HTTP charset header, and HTML meta charset', () => {
-+    // 1. HTTP Content-Type header charset=gbk
-+    const fromHeader = decodeTextBuffer(GBK_PHRASE, 'text/html; charset=gbk');
-+    assert.equal(fromHeader.text, EXPECTED_GBK_TEXT);
-+
-+    // 2. HTML <meta charset="gb2312"> without HTTP charset header
-+    const htmlWithMeta = Buffer.concat([
-+        Buffer.from('<html><head><meta charset="gb2312"></head><body><p>', 'latin1'),
-+        GBK_PHRASE,
-+        Buffer.from('</p></body></html>', 'latin1')
-+    ]);
-+    assert.equal(detectCharset(htmlWithMeta, 'text/html'), 'gb18030');
-+    assert.ok(decodeTextBuffer(htmlWithMeta, 'text/html').text.includes(EXPECTED_GBK_TEXT));
-+
-+    // 3. HTML <meta http-equiv="Content-Type" content="text/html; charset=gbk">
-+    const htmlWithHttpEquiv = Buffer.concat([
-+        Buffer.from('<html><head><meta http-equiv="Content-Type" content="text/html; charset=gbk"></head><body>', 'latin1'),
-+        GBK_PHRASE,
-+        Buffer.from('</body></html>', 'latin1')
-+    ]);
-+    assert.ok(decodeTextBuffer(htmlWithHttpEquiv, 'text/html').text.includes(EXPECTED_GBK_TEXT));
-+
-+    // 4. UTF-16LE BOM decodes cleanly without NUL chars in resulting string
-+    const utf16le = Buffer.concat([Buffer.from([0xff, 0xf
+```
+
+**File**: `tests/memoryThreadsRoute.test.js` (modified, +3/-3)
+```diff
+@@ -14,7 +14,7 @@ test('admin can query all or selected indices, with per-account job replay', asy
+     const expected = Array.from({ length: 70 }, (_, i) => `notes-${String(i).padStart(2, '0')}`);
+     mountMemoryThreads(app, {
+         base: '/admin_api/memory/threads',
+-        listDiaries: async () => ['希夷星池簇', '工程_Timeline', ...expected].reverse(),
++        listDiaries: async () => ['Root', '希夷星池簇', '工程_Timeline', ...expected].reverse(),
+         authorize(req) {
+             const owner = req.get('authorization');
+             return ['one', 'two'].includes(owner) ? { owner } : null;
+@@ -39,9 +39,9 @@ test('admin can query all or selected indices, with per-account job replay', asy
+     const invalid = await post({ scope: 'all', diaries: [expected[0]] });
+     assert.equal(invalid.status, 400);
+     assert.equal((await invalid.json()).code, 'INVALID_THREAD_INPUT');
+-    assert.equal((await post({ diaries: ['希夷星池簇', '工程_Timeline'] })).status, 409);
++    assert.equal((await post({ diaries: ['Root', '希夷星池簇', '工程_Timeline'] })).status, 409);
+     assert.deepEqual(seen, []);
+-    assert.equal((await post({ scope: 'selected', diaries: [expected[2], '希夷星池簇', expected[0], '工程_Timeline'] })).status, 202);
++    assert.equal((await post({ scope: 'selected', diaries: [expected[2], 'Root', '希夷星池簇', expected[0], '工程_Timeline'] })).status, 202);
+     const response = await post({ scope: 'all' });
+     assert.equal(response.status, 202);
+     const { jobId } = await response.json();
 ```
 
 ---
 
-### Incident Patch 2: `834ab0d2` (2026-12-03)
-**Commit Message**: fix(cold-store,humantool): 修复冷库迁移CLI读取本地保险库凭据、隐藏Windows启动子进程弹窗并放宽HumanTool超时
+### Incident Patch 2: `49f00d8f` (2026-12-05)
+**Commit Message**: fix(memory-thread): 修复种子探测未传 parent 时 continuity 为 undefined 导致 quality 坍缩为 NaN 的排序缺陷
 
-**File**: `modules/localHumanTool.js` (modified, +2/-2)
+**File**: `modules/memoryThreadFrontier.js` (modified, +3/-3)
 ```diff
-@@ -71,8 +71,8 @@ function createLocalHumanTool({ tokenHash, tls, allow = {}, http: httpPolicy, ht
-         return res.status(error.status === 413 ? 413 : 400).json({ error: 'Invalid request body' });
-     });
-     const server = tls ? https.createServer({ ...tls, minVersion: 'TLSv1.2' }, app) : http.createServer(app);
--    server.requestTimeout = 15_000;
--    server.headersTimeout = 10_000;
-+    server.requestTimeout = 120_000;
-+    server.headersTimeout = 15_000;
-     return { server };
- }
- 
+@@ -40,15 +40,15 @@ function screenProbe(entries, query, seedText, parent) {
+             const rare = bodyTerms.filter(t => bodyDf.get(t) <= rareLimit && !/[的了]/u.test(t));
+             const bodyAnchor = rare[0];
+             const tag = tags.find(t => tagDf.get(t) <= rareLimit);
+-            const adjacent = parent && parent.documentId === row.documentId && parent.index === row.index && parent.revision === row.revision && Number.isInteger(parent.ordinal) && Number.isInteger(row.ordinal) && Math.abs(parent.ordinal-row.ordinal) === 1;
++            const adjacent = Boolean(parent && parent.documentId === row.documentId && parent.index === row.index && parent.revision === row.revision && Number.isInteger(parent.ordinal) && Number.isInteger(row.ordinal) && Math.abs(parent.ordinal-row.ordinal) === 1);
+             const semantic = (edge.baseScore ?? edge.score) > mid + 2 * mad && scores.length >= 12;
+             const fileHit = edge.fileSource === 'bm25_body';
+             const raw = edge.baseScore ?? edge.score;
+             const z = Math.min(4, Math.max(0, (raw-mid) / Math.max(.03, 1.4826*mad)));
+             const coverage = rare.length / Math.max(1, anchors.size);
+-            const continuity = adjacent && edge.band === 'strong' && raw >= mid;
++            const continuity = Boolean(adjacent && edge.band === 'strong' && raw >= mid);
+             edge.quality = raw + 1 / (1 + Math.max(1, edge.rank || 1)) + z + 2*coverage + Math.min(3, rare.length)*.6 + Number(Boolean(tag)) + Number(continuity);
+-            edge.evidence = { bodyAnchor, rareCount: rare.length, coverage, tag, fileHit, adjacent: !!adjacent, semantic, quality: edge.quality };
++            edge.evidence = { bodyAnchor, rareCount: rare.length, coverage, tag, fileHit, adjacent, semantic, quality: edge.quality };
+             if ((rare.length >= 2 && coverage >= .18) || (bodyAnchor && (tag || semantic)) || continuity || (tag && semantic)) edge.band = 'strong';
+             else if (parent || entries.length >= 12) {
+                 if (semantic) { edge.band = 'strong'; return; }
 ```
 
-**File**: `modules/nativeColdKnowledge.js` (modified, +1/-1)
+**File**: `tests/memoryThread.test.js` (modified, +33/-0)
 ```diff
-@@ -55,7 +55,7 @@ class NativeColdKnowledge {
-             aliasesJson: process.env.TDB_KNOWLEDGE_MIGRATION_ALIASES,
-         };
-         const child = fork(path.join(__dirname, '../scripts/migrate-vexus-cold.js'), ['--startup-worker'], {
--            serialization: 'advanced', execArgv: [], stdio: ['ignore', 'ignore', 'inherit', 'ipc'],
-+            serialization: 'advanced', execArgv: [], stdio: ['ignore', 'ignore', 'inherit', 'ipc'], windowsHide: true,
-         });
-         this.migrationProcess = child;
-         this.migrationStatus = { status: 'checking' };
-```
-
-**File**: `scripts/migrate-vexus-cold.js` (modified, +21/-4)
-```diff
-@@ -309,14 +309,31 @@ async function startupMigration(config, options = {}, dependencies = {}) {
-     }
- }
- 
--async function main() {
--    require('dotenv').config({ path: path.join(__dirname, '../config.env') });
--    const { values } = parseArgs({ options: {
-+function loadCliConfig(root, allowEmbed) {
-+    const configPath = path.join(root, 'config.env');
-+    try {
-+        require('../modules/trustRuntime').loadTrustForMaintenance(root);
-+    } catch (error) {
-+        if (error.code !== 'ENOENT' || allowEmbed) throw error;
-+        if (!fs.existsSync(configPath)) return;
-+        const { partitionConfig, readConfig } = require('../modules/localTrustVault');
-+        const { scanDotenv } = require('../modules/dotenvPatch');
-+        for (const { key, value } of scanDotenv(partitionConfig(readConfig(configPath)).content).entries) {
-+            if (/^(?:HUMAN_TOOL_|VCP_LOCAL_TRUST_)/i.test(key)) continue;
-+            if (key === '__proto__' || key === 'constructor' || key === 'prototype') continue;
-+            if (!Object.hasOwn(process.env, key)) process.env[key] = value;
-+        }
-+    }
-+}
+@@ -148,3 +148,36 @@ test('LightMemo investigation skips hard-excluded suffixes in all and selected s
+     await assert.rejects(invoke({ folder: '日记|插件排除' }), /不存在或已排除/);
+     assert.deepEqual(seen, [['日记', 'timeline草稿'], ['日记']]);
+ });
 +
-+async function main(argv = process.argv.slice(2), root = path.resolve(__dirname, '..')) {
-+    const { values } = parseArgs({ args: argv, options: {
-         apply: { type: 'boolean' }, details: { type: 'boolean' },
-         'confirm-missing': { type: 'boolean' }, 'allow-embed': { type: 'boolean' },
-         'legacy-model-sig': { type: 'string' }, aliases: { type: 'string' }, defer: { type: 'string', multiple: true },
-         'archive-legacy': { type: 'boolean' }, 'confirm-server-stopped': { type: 'boolean' },
-     } });
-+    loadCliConfig(root, values['allow-embed']);
-     const options = {
-         apply: values.apply, confirmMissing: values['confirm-missing'], allowEmbed: values['allow-embed'],
-         legacyModelSig: values['legacy-model-sig'], defer: values.defer,
-@@ -347,4 +364,4 @@ if (require.main === module) {
-     }
- }
- 
--module.exports = { preflight, migrate, startupMigration };
-\ No newline at end of file
-+module.exports = { preflight, migrate, startupMigration, main };
-\ No newline at end of file
-```
-
-**File**: `tests/vexusColdKnowledge.test.js` (modified, +78/-0)
-```diff
-@@ -284,4 +284,82 @@ test('startup publishes for different model names with the same effective signat
-             assert(fs.existsSync(path.join(config.store, 'Lib.tdb')));
-             assert(fs.existsSync(path.join(broken, 'kept.txt')));
-         } finally { await runtime.shutdown(); }
++test('seed probe without parent computes finite quality and prioritizes high-quality newer chunk IDs before reject early-stop', async () => {
++    const { screenProbe } = require('../modules/memoryThreadFrontier');
++    const sample = [
++        { row: row(10, '泛谈日志记录', 0), edge: { mode: 'query:river', band: 'strong', score: 0.85, rank: 2 } },
++        { row: row(999, 'ProjectForge 读写双账本解耦与流式搜索实现', 0), edge: { mode: 'query:river', band: 'strong', score: 0.86, rank: 1, tags: ['双账本'] } }
++    ];
++    screenProbe(sample, 'ProjectForge 双账本解耦');
++    assert.ok(Number.isFinite(sample[0].edge.quality));
++    assert.ok(Number.isFinite(sample[1].edge.quality));
++    assert.ok(sample[1].edge.quality > sample[0].edge.quality);
++
++    const rows = Array.from({ length: 16 }, (_, i) => ({
++        ...row(i + 1, i === 15 ? 'ProjectForge 读写双账本解耦核心记录' : `无关旧日记 ${i}`, 0),
++        documentId: i + 1,
++        vector: Array.from({ length: 16 }, (_, j) => Number(j === i))
++    }));
++    const calls = [];
++    const engine = createMemoryThread({
++        gate,
++        concurrency: 3,
++        embed: async () => [[1]],
++        search: async () => rows.map((r, i) => ({ id: r.id, score: i === 15 ? 0.91 : 0.81, rank: i === 15 ? 1 : i + 2, engine: 'river' })),
++        hydrate: async ids => rows.filter(r => ids.includes(r.id)),
++        review: async ({ target }) => {
++            calls.push(target.id);
++            return { include: target.id === 16 ? 0.95 : 0.1, expand: 0 };
++        }
 +    });
-+
-+test('CLI main loads upstream credentials from local trust vault for --allow-embed',
-+    { skip: !binding?.VexusColdKnowledge }, async t => {
-+        const http = require('node:http');
-+        const { once } = require('node:events');
-+        const { execFile } = require('node:child_process');
-+        const { promisify } = require('node:util');
-+        const { migrateLocalTrust } = require('../modules/localTrustVault');
-+
-+        const base = temporary(t);
-+        const config = legacyFixture(base);
-+        fs.writeFileSync(path.join(config.root, 'Lib', 'new.txt'), 'updated chunk requiring fresh embedding');
-+        const aliasesFile = path.join(base, 'aliases.json');
-+        fs.writeFileSync(aliasesFile, JSON.stringify({ 'Lib\\old.txt': 'Lib/new.txt' }));
-+
-+        const requests = [];
-+        const embedServer = http.createServer(async (req, res) => {
-+            let body = '';
-+            for await (const chunk of req) body += chunk;
-+            requests.push({ url: req.url, auth: req.headers.authorization, body: JSON.parse(body) });
-+            const data = requests.at(-1).body.input.map((_, index) => ({
-+                index,
-+                embedding: [0, 0, 1, 0, 0, 0, 0, 0],
-+            }));
-+            res.writeHead(200, { 'Content-Type': 'application/json' });
-+            res.end(JSON.stringify({ data }));
-+        });
-+        embedServer.listen(0, '127.0.0.1');
-+        await once(embedServer, 'listening');
-+        t.after(() => new Promise(resolve => embedServer.close(resolve)));
-+
-+        const appRoot = path.join(base, 'app');
-+        const vaultDir = path.join(base, 'vault');
-+        fs.mkdirSync(appRoot, { mode: 0o700 });
-+        fs.mkdirSync(vaultDir, { mode: 0o700 });
-+        const configPath = path.join(appRoot, 'config.env');
-+        const apiUrl = `http://127.0.0.1:${embedServer.address().port}`;
-+        fs.writeFileSync(configPath, [
-+            `VCP_LOCAL_TRUST_DIR=${vaultDir}`,
-+            `API_URL=${apiUrl}`,
-+            'API_Key=vault-embed-secret',
-+            'Key=vault-main-key',
-+            'AdminUsername=admin',
-+            'AdminPassword=vault-admin-pass',
-+            'VCP_Key=vault-ws-key',
-+            `TDB_KNOWLEDGE_ROOT_PATH=${config.root}`,
-+            `TDB_KNOWLEDGE_STORE_PATH=${config.store}`,
-+            'TDB_KNOWLEDGE_DIMENSION=8',
-+            'VECTORDB_DIMENSION=8',
-+            'WhitelistEmbeddingModel=fixture',
-+            'EmbeddingModelSig=fixture',
-+        ].join('\n'), { mode: 0o600 });
-+        migrateLocalTrust({ vaultDir, configPath, env: {} });
-+        assert.doesNotMatch(fs.readFileSync(configPath, 'utf8'), /vault-embed-secret|127\.0\.0\.1/);
-+
-+        const scriptPath = path.resolve(__dirname, '../scripts/migrate-vexus-cold.js');
-+        const runner = `require(${JSON.stringify(scriptPath)}).main(process.argv.slice(1), process.env.TEST_VCP_ROOT).catch(e => { console.error(e.message); process.exitCode = 1; });`;
-+        const cleanEnv = { ...process.env, TEST_VCP_ROOT: appRoot };
-+        for (const k of ['API_URL', 'API_Key', 'VCP_LOCAL_TRUST_DIR', 'TDB_KNOWLEDGE_ROOT_PATH', 'TDB_KNOWLEDGE_STORE_PATH', 'TDB_KNOWLEDGE_DIMENSION', 'VECTORDB_DIMENSION', 'WhitelistEmbeddingModel', 'EmbeddingModelSig']) {
-+            delete cleanEnv[k];
-+        }
-+
-+        const { stdout, stderr } = await promisify(execFile)(process.execPath, [
-+            '-e', runner,
-+            '--',
-+            '--apply', '--confirm-missing', '--allow-embed',
-+            '--legacy-model-sig', 'fixture',
-+            '--aliases', aliasesFile,
-+        ], { env: cleanEnv, timeout: 15000 });
-+
-+        assert.equal(stderr, '');
-+        assert.match(stdout, /"generation":\s*"native-/);
-+        assert.match(store.active(config)?.generation ?? '', /^native-/);
-+        assert.equal(requests.length, 1);
-+        assert.equal(requests[0].url, '/v1/embeddings');
-+        assert.equal(requests[0].auth, 'Bearer vault-embed-secret');
-+        assert.deepEqual(requests[0].body.input, ['updated chunk requiring fresh embedding']);
-     });
-\ No newline at end of file
++    const result = await engine.run({ query: 'ProjectForge 双账本解耦', diaries: ['allowed'] });
++    assert.equal(calls[0], 16);
++    assert.deepEqual(result.chunks.map(c => c.id), [16]);
++});
 ```
 
 ---
 
-### Incident Patch 3: `511db84c` (2026-12-02)
-**Commit Message**: Merge pull request #687 from liukk222/fix/urlfetch-direct-http-decoding
+### Incident Patch 3: `8f7fa298` (2026-12-04)
+**Commit Message**: fix1
 
-fix(UrlFetch): decompress HTTP responses, decode charset, and guard against garbled binary text
-
-**File**: `Plugin/UrlFetch/UrlFetch.js` (modified, +62/-4)
+**File**: `tests/vexusColdKnowledge.test.js` (modified, +5/-4)
 ```diff
-@@ -17,6 +17,7 @@ const http = require('http');
- const browserRuntimeManager = require('../../modules/browserRuntimeManager.js');
- const { extractHtml, preparePage, extractPage } = require('./pageExtraction.js');
- const { BrowserPool } = require('./browserPool.js');
-+const { decompressHttpBuffer, decodeTextBuffer, assertReadableText } = require('./httpResponseDecoder.js');
- const { AsyncLocalStorage } = require('node:async_hooks');
- const requestScope = new AsyncLocalStorage();
- let pagePool = new BrowserPool();
-@@ -638,6 +639,7 @@ function requestJinaReader(targetUrl, apiKey = null) {
-         const jinaUrl = `https://r.jina.ai/${targetUrl}`;
-         const headers = {
-             'Accept': 'text/markdown, text/plain;q=0.9, */*;q=0.8',
-+            'Accept-Encoding': 'gzip, deflate, br',
-             'User-Agent': 'VCPToolBox-UrlFetch/0.3'
-         };
+@@ -342,9 +342,10 @@ test('CLI main loads upstream credentials from local trust vault for --allow-emb
  
-@@ -652,10 +654,26 @@ function requestJinaReader(targetUrl, apiKey = null) {
-             res.on('aborted', () => reject(new Error('Jina Reader 响应中断')));
-             res.on('data', chunk => chunks.push(chunk));
-             res.on('end', () => {
--                const body = Buffer.concat(chunks).toString('utf8');
-+                const rawBuffer = Buffer.concat(chunks);
-                 const statusCode = res.statusCode || 0;
-+                let buffer = rawBuffer;
-+                try {
-+                    buffer = decompressHttpBuffer(rawBuffer, res.headers['content-encoding'], {
-+                        maxBytes: DIRECT_FETCH_MAX_BYTES
-+                    }).buffer;
-+                } catch (decompressError) {
-+                    reject(new Error(`Jina Reader 响应解压失败: ${decompressError.message}`));
-+                    return;
-+                }
-+                const body = decodeTextBuffer(buffer, res.headers['content-type']).text;
+         const scriptPath = path.resolve(__dirname, '../scripts/migrate-vexus-cold.js');
+         const runner = `require(${JSON.stringify(scriptPath)}).main(process.argv.slice(1), process.env.TEST_VCP_ROOT).catch(e => { console.error(e.message); process.exitCode = 1; });`;
+-        const cleanEnv = { ...process.env, TEST_VCP_ROOT: appRoot };
+-        for (const k of ['API_URL', 'API_Key', 'VCP_LOCAL_TRUST_DIR', 'TDB_KNOWLEDGE_ROOT_PATH', 'TDB_KNOWLEDGE_STORE_PATH', 'TDB_KNOWLEDGE_DIMENSION', 'VECTORDB_DIMENSION', 'WhitelistEmbeddingModel', 'EmbeddingModelSig']) {
+-            delete cleanEnv[k];
++        // CLI configuration must come from the fixture, not the parent process.
++        const cleanEnv = { TEST_VCP_ROOT: appRoot };
++        for (const key of ['SystemRoot', 'TEMP', 'TMP', 'TMPDIR']) {
++            if (process.env[key] !== undefined) cleanEnv[key] = process.env[key];
+         }
  
-                 if (statusCode >= 200 && statusCode < 300 && body.trim()) {
-+                    try {
-+                        assertReadableText(body);
-+                    } catch (readabilityError) {
-+                        reject(new Error(`Jina Reader 响应异常: ${readabilityError.message}`));
-+                        return;
-+                    }
-                     resolve(body.trim());
-                     return;
-                 }
-@@ -716,6 +734,7 @@ function requestDirectHttp(targetUrl, redirectCount = 0) {
-             signal: requestScope.getStore()?.signal,
-             headers: {
-                 'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,text/plain;q=0.8,*/*;q=0.5',
-+                'Accept-Encoding': 'gzip, deflate, br',
-                 'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8',
-                 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
-             }
-@@ -728,6 +747,10 @@ function requestDirectHttp(targetUrl, redirectCount = 0) {
-             if ([301, 302, 303, 307, 308].includes(statusCode) && location) {
-                 res.resume();
-                 const nextUrl = new URL(location, urlObj).toString();
-+                if (isHighRiskDomain(nextUrl) && !isPdfUrl(nextUrl)) {
-+                    reject(new Error(`直接读取失败: 重定向目标属于高风险域名 (${new URL(nextUrl).hostname})，需回退浏览器`));
-+                    return;
-+                }
-                 requestDirectHttp(nextUrl, redirectCount + 1).then(resolve, reject);
-                 return;
-             }
-@@ -777,7 +800,23 @@ function requestDirectHttp(targetUrl, redirectCount = 0) {
-             });
+         const { stdout, stderr } = await promisify(execFile)(process.execPath, [
+@@ -353,7 +354,7 @@ test('CLI main loads upstream credentials from local trust vault for --allow-emb
+             '--apply', '--confirm-missing', '--allow-embed',
+             '--legacy-model-sig', 'fixture',
+             '--aliases', aliasesFile,
+-        ], { env: cleanEnv, timeout: 15000 });
++        ], { cwd: appRoot, env: cleanEnv, timeout: 15000 });
  
-             res.on('end', () => {
--                const buffer = Buffer.concat(chunks);
-+                const rawBuffer = Buffer.concat(chunks);
-+                if (!rawBuffer.length) {
-+                    reject(new Error('直接读取失败: 响应为空'));
-+                    return;
-+                }
-+
-+                const activeLimit = detectedPdf ? PDF_FETCH_MAX_BYTES : DIRECT_FETCH_MAX_BYTES;
-+                let buffer;
-+                try {
-+                    buffer = decompressHttpBuffer(rawBuffer, res.headers['content-encoding'], {
-+                        maxBytes: activeLimit
-+                    }).buffer;
-+                } catch (decompressError) {
-+                    reject(new Error(`直接读取失败: ${decompressError.message}`));
-+                    return;
-+                }
-+
-                 if (!buffer.length) {
-                     reject(new Error('直接读取失败: 响应为空'));
-                     return;
-@@ -794,8 +833,19 @@ function requestDirectHttp(targetUrl, redirectCount = 0) {
-                     return;
-                 }
- 
-+                let body = null;
-+                if (!responseIsPdf) {
-+                    body = decodeTextBuffer(buffer, contentType).text;
-+                    try {
-+                        assertReadableText(body);
-+                    } catch (readabilityError) {
-+                        reject(new Error(`直接读取失败: ${readabil
-```
-
-**File**: `Plugin/UrlFetch/httpResponseDecoder.js` (added, +268/-0)
-```diff
-@@ -0,0 +1,268 @@
-+'use strict';
-+
-+const zlib = require('zlib');
-+
-+const GZIP_MAGIC_0 = 0x1f;
-+const GZIP_MAGIC_1 = 0x8b;
-+const GZIP_METHOD_DEFLATE = 0x08;
-+
-+const CHARSET_ALIASES = new Map([
-+    ['utf8', 'utf-8'],
-+    ['utf-8', 'utf-8'],
-+    ['gb2312', 'gb18030'],
-+    ['gb_2312', 'gb18030'],
-+    ['gb_2312-80', 'gb18030'],
-+    ['csgb2312', 'gb18030'],
-+    ['gbk', 'gb18030'],
-+    ['cp936', 'gb18030'],
-+    ['ms936', 'gb18030'],
-+    ['x-gbk', 'gb18030'],
-+    ['gb18030', 'gb18030'],
-+    ['latin1', 'windows-1252'],
-+    ['iso-8859-1', 'windows-1252'],
-+    ['iso8859-1', 'windows-1252'],
-+    ['iso_8859-1', 'windows-1252'],
-+    ['ascii', 'utf-8'],
-+    ['us-ascii', 'utf-8']
-+]);
-+
-+function hasGzipSignature(buffer) {
-+    return Buffer.isBuffer(buffer) &&
-+        buffer.length >= 3 &&
-+        buffer[0] === GZIP_MAGIC_0 &&
-+        buffer[1] === GZIP_MAGIC_1 &&
-+        buffer[2] === GZIP_METHOD_DEFLATE;
-+}
-+
-+function parseContentEncodings(headerValue) {
-+    if (!headerValue) return [];
-+    const raw = Array.isArray(headerValue) ? headerValue.join(',') : String(headerValue);
-+    return raw
-+        .split(',')
-+        .map(part => part.trim().toLowerCase())
-+        .filter(enc => enc && enc !== 'identity');
-+}
-+
-+function formatLimitError(maxBytes) {
-+    if (Number.isFinite(maxBytes) && maxBytes > 0) {
-+        return `响应解压后超过 ${(maxBytes / 1024 / 1024).toFixed(1)}MB 限制`;
-+    }
-+    return '响应解压后超过大小限制';
-+}
-+
-+function decompressSingleLayer(buffer, encoding, maxBytes) {
-+    const options = Number.isFinite(maxBytes) && maxBytes > 0 ? { maxOutputLength: maxBytes } : undefined;
-+    try {
-+        if (encoding === 'gzip' || encoding === 'x-gzip') {
-+            return zlib.gunzipSync(buffer, options);
-+        }
-+        if (encoding === 'deflate') {
-+            try {
-+                return zlib.inflateSync(buffer, options);
-+            } catch (inflateErr) {
-+                if (inflateErr && inflateErr.code === 'ERR_BUFFER_TOO_LARGE') throw inflateErr;
-+                return zlib.inflateRawSync(buffer, options);
-+            }
-+        }
-+        if (encoding === 'br') {
-+            return zlib.brotliDecompressSync(buffer, options);
-+        }
-+        if (encoding === 'zstd') {
-+            if (typeof zlib.zstdDecompressSync === 'function') {
-+                return zlib.zstdDecompressSync(buffer, options);
-+            }
-+            throw new Error(`不支持的响应压缩编码: ${encoding}`);
-+        }
-+        throw new Error(`不支持的响应压缩编码: ${encoding}`);
-+    } catch (error) {
-+        if (error && error.code === 'ERR_BUFFER_TOO_LARGE') {
-+            throw new Error(formatLimitError(maxBytes));
-+        }
-+        if (error && /不支持的响应压缩编码/.test(error.message)) {
-+            throw error;
-+        }
-+        throw new Error(`响应解压失败 (${encoding}): ${error.message}`);
-+    }
-+}
-+
-+function decompressHttpBuffer(rawBuffer, contentEncodingHeader, options = {}) {
-+    if (!Buffer.isBuffer(rawBuffer) || rawBuffer.length === 0) {
-+        return { buffer: rawBuffer || Buffer.alloc(0), decompressed: false, encodings: [] };
-+    }
-+
-+    const { maxBytes = 0, allowMagicGzipFallback = true } = options;
-+    const encodings = parseContentEncodings(contentEncodingHeader);
-+
-+    if (encodings.length > 0) {
-+        let current = rawBuffer;
-+        // HTTP Content-Encoding lists encodings in the order applied; decode in reverse.
-+        for (let i = encodings.length - 1; i >= 0; i--) {
-+            current = decompressSingleLayer(current, encodings[i], maxBytes);
-+        }
-+        return { buffer: current, decompressed: true, encodings };
-+    }
-+
-+    if (allowMagicGzipFallback && hasGzipSignature(rawBuffer)) {
-+        try {
-+            const decompressed = decompressSingleLayer(rawBuffer, 'gzip', maxBytes);
-+            return { buffer: decompressed, decompressed: true, encodings: ['gzip(sniffed)'] };
-+        } catch (error) {
-+            if (error && error.message.includes('超过')) {
-+                throw error;
-+            }
-+            // If magic bytes were coincidental and decompression fails, leave original buffer
-+            // so downstream PDF detection or readable-text guard can handle or reject it.
-+        }
-+    }
-+
-+    return { buffer: rawBuffer, decompressed: false, encodings: [] };
-+}
-+
-+function normalizeCharsetLabel(rawLabel) {
-+    if (!rawLabel) return null;
-+    const cleaned = String(rawLabel).trim().replace(/^["']+|["']+$/g, '').toLowerCase();
-+    if (!cleaned) return null;
-+    return CHARSET_ALIASES.get(cleaned) || cleaned;
-+}
-+
-+function detectBomCharset(buffer) {
-+    if (!Buffer.isBuffer(buffer) || buffer.length < 2) return null;
-+    if (buffer.length >= 3 && buffer[0] === 0xef && buffer[1] === 0xbb && buffer[2] === 0xbf) {
-+        return 'utf-8';
-+    }
-+    if (buffer[0] === 0xff && buffer[1] === 0xfe) {
-+        return 'utf-16le';
-+    }
-+    if (buffer[0] === 0xfe && buffer[1] === 0xff) {
-+        return 'utf-16be';
-+    }
-+    return null;
-+}
-+
-+function extrac
-```
-
-**File**: `tests/urlFetchDirectHttpDecoding.test.js` (added, +272/-0)
-```diff
-@@ -0,0 +1,272 @@
-+'use strict';
-+
-+const test = require('node:test');
-+const assert = require('node:assert/strict');
-+const http = require('node:http');
-+const zlib = require('node:zlib');
-+
-+const {
-+    decompressHttpBuffer,
-+    detectCharset,
-+    decodeTextBuffer,
-+    assertReadableText
-+} = require('../Plugin/UrlFetch/httpResponseDecoder');
-+const urlFetch = require('../Plugin/UrlFetch/UrlFetch');
-+
-+// Pre-encoded GBK bytes for:
-+// "测试中文页面标题：这是一段采用GBK编码的正文内容，用于验证直接HTTP抓取能够正确解码中文字符，避免出现大面积乱码。"
-+// Built via known GBK code points so the test has zero external encoding dependencies.
-+const GBK_PHRASE = Buffer.from([
-+    0xb2, 0xe2, 0xca, 0xd4, // 测试
-+    0xd6, 0xd0, 0xce, 0xc4, // 中文
-+    0xd2, 0xb3, 0xc3, 0xe6, // 页面
-+    0xb1, 0xea, 0xcc, 0xe2, // 标题
-+    0xa3, 0xba,             // ：
-+    0xc4, 0xe3, 0xba, 0xc3, // 你好
-+    0xca, 0xc0, 0xbd, 0xe7  // 世界
-+]);
-+const EXPECTED_GBK_TEXT = '测试中文页面标题：你好世界';
-+
-+function buildLongHtml(title, bodyParagraph) {
-+    const repeated = `${bodyParagraph} `.repeat(10);
-+    return `<!doctype html><html><head><title>${title}</title></head><body><article><h1>${title}</h1><p>${repeated}</p></article></body></html>`;
-+}
-+
-+function startTestServer(handler) {
-+    return new Promise((resolve, reject) => {
-+        const server = http.createServer(handler);
-+        server.on('error', reject);
-+        server.listen(0, '127.0.0.1', () => {
-+            const addr = server.address();
-+            resolve({
-+                server,
-+                baseUrl: `http://127.0.0.1:${addr.port}`,
-+                close: () => new Promise(res => server.close(res))
-+            });
-+        });
-+    });
-+}
-+
-+test('decompressHttpBuffer handles gzip, x-gzip, deflate, raw deflate, br, and chained encodings', () => {
-+    const payload = Buffer.from('Hello UrlFetch decompression 你好世界', 'utf8');
-+
-+    const gz = zlib.gzipSync(payload);
-+    assert.deepEqual(decompressHttpBuffer(gz, 'gzip', { maxBytes: 1024 }).buffer, payload);
-+    assert.deepEqual(decompressHttpBuffer(gz, 'x-gzip', { maxBytes: 1024 }).buffer, payload);
-+
-+    const def = zlib.deflateSync(payload);
-+    assert.deepEqual(decompressHttpBuffer(def, 'deflate', { maxBytes: 1024 }).buffer, payload);
-+
-+    const rawDef = zlib.deflateRawSync(payload);
-+    assert.deepEqual(decompressHttpBuffer(rawDef, 'deflate', { maxBytes: 1024 }).buffer, payload);
-+
-+    const br = zlib.brotliCompressSync(payload);
-+    assert.deepEqual(decompressHttpBuffer(br, 'br', { maxBytes: 1024 }).buffer, payload);
-+
-+    // Chained: gzip applied first, then brotli applied outside.
-+    const chained = zlib.brotliCompressSync(zlib.gzipSync(payload));
-+    assert.deepEqual(decompressHttpBuffer(chained, 'gzip, br', { maxBytes: 1024 }).buffer, payload);
-+
-+    // Identity leaves buffer untouched.
-+    assert.deepEqual(decompressHttpBuffer(payload, 'identity', { maxBytes: 1024 }).buffer, payload);
-+});
-+
-+test('decompressHttpBuffer sniffs gzip magic when Content-Encoding header is missing', () => {
-+    const payload = Buffer.from('Compressed without header 你好世界', 'utf8');
-+    const gz = zlib.gzipSync(payload);
-+    const result = decompressHttpBuffer(gz, '', { maxBytes: 1024 });
-+    assert.equal(result.decompressed, true);
-+    assert.deepEqual(result.buffer, payload);
-+});
-+
-+test('decompressHttpBuffer rejects zip bombs and unsupported encodings', () => {
-+    const bomb = zlib.gzipSync(Buffer.alloc(4096, 0x41));
-+    assert.throws(
-+        () => decompressHttpBuffer(bomb, 'gzip', { maxBytes: 512 }),
-+        /超过.*限制/
-+    );
-+
-+    assert.throws(
-+        () => decompressHttpBuffer(Buffer.from('fake-compressed'), 'lzma', { maxBytes: 1024 }),
-+        /不支持的响应压缩编码/
-+    );
-+});
-+
-+test('decodeTextBuffer detects BOM, HTTP charset header, and HTML meta charset', () => {
-+    // 1. HTTP Content-Type header charset=gbk
-+    const fromHeader = decodeTextBuffer(GBK_PHRASE, 'text/html; charset=gbk');
-+    assert.equal(fromHeader.text, EXPECTED_GBK_TEXT);
-+
-+    // 2. HTML <meta charset="gb2312"> without HTTP charset header
-+    const htmlWithMeta = Buffer.concat([
-+        Buffer.from('<html><head><meta charset="gb2312"></head><body><p>', 'latin1'),
-+        GBK_PHRASE,
-+        Buffer.from('</p></body></html>', 'latin1')
-+    ]);
-+    assert.equal(detectCharset(htmlWithMeta, 'text/html'), 'gb18030');
-+    assert.ok(decodeTextBuffer(htmlWithMeta, 'text/html').text.includes(EXPECTED_GBK_TEXT));
-+
-+    // 3. HTML <meta http-equiv="Content-Type" content="text/html; charset=gbk">
-+    const htmlWithHttpEquiv = Buffer.concat([
-+        Buffer.from('<html><head><meta http-equiv="Content-Type" content="text/html; charset=gbk"></head><body>', 'latin1'),
-+        GBK_PHRASE,
-+        Buffer.from('</body></html>', 'latin1')
-+    ]);
-+    assert.ok(decodeTextBuffer(htmlWithHttpEquiv, 'text/html').text.includes(EXPECTED_GBK_TEXT));
-+
-+    // 4. UTF-16LE BOM decodes cleanly without NUL chars in resulting string
-+    const utf16le = Buffer.concat([Buffer.from([0xff, 0xf
+         assert.equal(stderr, '');
+         assert.match(stdout, /"generation":\s*"native-/);
 ```
 
 #### Recent Merged Pull Requests:
@@ -2779,53 +2058,36 @@ fix(UrlFetch): decompress HTTP responses, decode charset, and guard against garb
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. UrlFetch): decompress HTTP responses, decode charset, and guard against garbled 
+## X. memory-thread,rag): 排除虚拟根索引 Root 并为 getBM25DiaryCandidates 补齐缺失目录 ENOENT 容错
 
 **RULE**:
-When implementing operations in `Plugin/UrlFetch/UrlFetch.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Plugin/RAGDiaryPlugin/DirectDiaryTextProcessor.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `864ebf82`: UrlFetch): decompress HTTP responses, decode charset, and guard against garbled binary text. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `eb1e7d21`: memory-thread,rag): 排除虚拟根索引 Root 并为 getBM25DiaryCandidates 补齐缺失目录 ENOENT 容错. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/UrlFetch/UrlFetch.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/RAGDiaryPlugin/DirectDiaryTextProcessor.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-const { decompressHttpBuffer, decodeTextBuffer, assertReadableText } = require('./httpResponseDecoder.js');
-            'Accept-Encoding': 'gzip, deflate, br',
-                const rawBuffer = Buffer.concat(chunks);
-                let buffer = rawBuffer;
                 try {
-                    buffer = decompressHttpBuffer(rawBuffer, res.headers['content-encoding'], {
-                        maxBytes: DIRECT_FETCH_MAX_BYTES
-                    }).buffer;
-                } catch (decompressError) {
-                    reject(new Error(`Jina Reader 响应解压失败: ${decompressError.message}`));
-                    return;
+                    recentFiles = await this.getRecentDiaryFileMetas(characterName, safeLimit);
+                } catch (charDirError) {
+                    if (charDirError?.code !== 'ENOENT') throw charDirError;
+                    recentFiles = [];
                 }
-                const body = decodeTextBuffer(buffer, res.headers['content-type']).text;
-                    try {
-                        assertReadableText(body);
-                    } catch (readabilityError) {
-                        reject(new Error(`Jina Reader 响应异常: ${readabilityError.message}`));
-                        return;
-                    }
-                'Accept-Encoding': 'gzip, deflate, br',
-                if (isHighRiskDomain(nextUrl) && !isPdfUrl(nextUrl)) {
-                    reject(new Error(`直接读取失败: 重定向目
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-                const body = Buffer.concat(chunks).toString('utf8');
-                const buffer = Buffer.concat(chunks);
+                recentFiles = await this.getRecentDiaryFileMetas(characterName, safeLimit);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `864ebf82` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `eb1e7d21` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

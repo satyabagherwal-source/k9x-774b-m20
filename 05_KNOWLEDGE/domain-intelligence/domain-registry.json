@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T08:46:04.455Z",
-  "total_records": 3395,
+  "last_updated": "2026-12-05T08:59:14.026Z",
+  "total_records": 3397,
   "domains": {
     "A": {
       "total": 34,
@@ -1487,7 +1487,7 @@
       ]
     },
     "G": {
-      "total": 550,
+      "total": 552,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2038,7 +2038,9 @@
         "domain_intelligence-architecture-intelligence-meshtastic-meshtastic-android-core-invariants",
         "domain_intelligence-architecture-intelligence-meshtastic-meshtastic-android-learnings-core-invariant",
         "domain_intelligence-architecture-intelligence-outsourc-e-hermes-workspace-core-invariants",
-        "domain_intelligence-architecture-intelligence-outsourc-e-hermes-workspace-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-outsourc-e-hermes-workspace-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
+        "domain_intelligence-architecture-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-invaria"
       ]
     },
     "H": {
@@ -9378,8 +9380,8 @@
       "title": "Content & Information Intelligence: crossplane/crossplane Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-content-information-intelligence-crossplane-crossplane-cor.md",
       "repository": "crossplane/crossplane",
-      "content_hash": "3947941a5f702d0c763bfc0d5991423d852fff256ad85b71385ba90e79aa72cb",
-      "created_at": "2026-12-03T13:38:18.240Z"
+      "content_hash": "c589d841cd7e29083412dd18e644dd5675caf8722529f7ca3013cc0276f09818",
+      "created_at": "2026-12-05T08:58:29.276Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-core-invariants",
@@ -9456,8 +9458,8 @@
       "title": "Content & Information Intelligence: crossplane-crossplane-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-learnings-content-information-intelligence-crossplane-cros.md",
       "repository": "crossplane-crossplane-learnings",
-      "content_hash": "dc04965767b419df7623bfd39ab782657f7a6f4bfb6bd115be3fc4dfcf0dcd71",
-      "created_at": "2026-12-03T13:38:25.031Z"
+      "content_hash": "a274d7c04f531ceb026ff5be30081e5facfdf7983cb939153835fb834627c198",
+      "created_at": "2026-12-05T08:59:13.143Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants",
@@ -13653,8 +13655,8 @@
       "title": "Technical Construction Intelligence: lioensky/VCPToolBox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-technical-construction-intelligence-lioensky-vcptoolbox-core.md",
       "repository": "lioensky/VCPToolBox",
-      "content_hash": "e859feefcc2e75532160757f737d4c7aee08eab4e3b2ed79fcb86f36a08e1a6f",
-      "created_at": "2026-12-03T10:19:53.618Z"
+      "content_hash": "5347bad16bfd9d3ca127873fd701122ff3bd01c3ee48b5b989406489cafbf952",
+      "created_at": "2026-12-05T08:58:32.349Z"
     },
     "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-learnings-core-invar": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-learnings-core-invar",
@@ -22773,8 +22775,8 @@
       "title": "Technical Construction Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-learnings-technical-construction-intelligence-lioensky-vcpto.md",
       "repository": "lioensky-vcptoolbox-learnings",
-      "content_hash": "6b917e1c330c10063d8ca24a6116b0d7bf7aec959fc2f7f1e25f57342f751ee1",
-      "created_at": "2026-11-30T07:26:47.785Z"
+      "content_hash": "d7195c2d50dd1438768a85fc9d5189ff9260f1b688ec3e75e9dd0176fd519942",
+      "created_at": "2026-12-05T08:59:14.026Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-core-i",
@@ -58684,6 +58686,24 @@
       "repository": "rickclephas-kmp-nativecoroutines-learnings",
       "content_hash": "0366a667e1ffe8a205411525061db9f3911c08196b51665e67efff67f6cbc131",
       "created_at": "2026-12-05T08:46:03.041Z"
+    },
+    "domain_intelligence-architecture-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: XingChen-AGI/Xing4.0-29B-A4B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-xingchen-agi-xing4-0-29b-a4b-architecture-intelligence-xingchen-agi-xing4-0-2.md",
+      "repository": "XingChen-AGI/Xing4.0-29B-A4B",
+      "content_hash": "334c3047259656c74b1fdbee3f1bcec23e17b4a3d71c3fb6a9e4af27ee10c32b",
+      "created_at": "2026-12-05T08:59:07.052Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-invaria": {
+      "record_id": "domain_intelligence-architecture-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-invaria",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: hf-xingchen-agi-xing4.0-29b-a4b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-xingchen-agi-xing4-0-29b-a4b-learnings-architecture-intelligence-hf-xingchen-.md",
+      "repository": "hf-xingchen-agi-xing4.0-29b-a4b-learnings",
+      "content_hash": "ecd4da8f6cb7c3ff2ce575ec2ef56fedb6f89ededf5fe7c950338e770bb4b216",
+      "created_at": "2026-12-05T08:59:11.787Z"
     }
   }
 }

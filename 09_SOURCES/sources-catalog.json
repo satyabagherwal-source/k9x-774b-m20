@@ -385,8 +385,8 @@
     "sourceUrl": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
     "sourceVersion": "hf-xingchen-agi-xing4.0-29b-a4b",
     "license": "Open-Source",
-    "contentHash": "887ca5c76c1d7c0091eb80310eacf69ab8ded41dedd3f3991c262c2d1e4438f1",
-    "lastHarvestedAt": "2026-12-01T14:06:06.608Z",
+    "contentHash": "081aa32afe9ec381fe44fbb8985a014d10b95534c70eaa2558c42e0dd5f670ea",
+    "lastHarvestedAt": "2026-12-05T08:59:06.493Z",
     "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b"
   },
   "hf-supersoniclabs-julia-1": {
@@ -2993,10 +2993,10 @@
     "repository": "lioensky/VCPToolBox",
     "platform": "github",
     "sourceUrl": "https://github.com/lioensky/VCPToolBox",
-    "sourceVersion": "834ab0d2",
+    "sourceVersion": "0a7c3cb2",
     "license": "NOASSERTION",
-    "contentHash": "caafdc169b76cca2400a0a564b0544e6feca52b709205272e3cfd1f557843552",
-    "lastHarvestedAt": "2026-12-03T10:19:52.858Z",
+    "contentHash": "16eed2697147ace806f7bb7420f4c1efb81cb849a0bfd0258544e4537e9443cb",
+    "lastHarvestedAt": "2026-12-05T08:58:31.877Z",
     "learningId": "learn-github-lioensky-vcptoolbox"
   },
   "megabit-blazorise": {
@@ -4963,10 +4963,10 @@
     "repository": "crossplane/crossplane",
     "platform": "github",
     "sourceUrl": "https://github.com/crossplane/crossplane",
-    "sourceVersion": "a8526600",
+    "sourceVersion": "ced9af6c",
     "license": "Apache-2.0",
-    "contentHash": "520580db7e2480be2e4008c57552e528ac36a43054966d93065ac85a4fcede13",
-    "lastHarvestedAt": "2026-12-03T13:38:17.636Z",
+    "contentHash": "3dc1d58cdd127980481795f8fc396a81f0cf1c9cb0e1d672bd01b4ce6f245e29",
+    "lastHarvestedAt": "2026-12-05T08:58:28.733Z",
     "learningId": "learn-github-crossplane-crossplane"
   },
   "apple-foundationdb": {

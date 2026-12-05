@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T08:46:01.649Z",
-    "lastVerified": "2026-12-05T08:46:01.649Z",
+    "lastChecked": "2026-12-05T08:59:10.663Z",
+    "lastVerified": "2026-12-05T08:59:10.663Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -133,8 +133,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T07:56:06.290Z",
-    "lastVerified": "2026-12-05T07:56:06.290Z",
+    "lastChecked": "2026-12-05T08:58:28.976Z",
+    "lastVerified": "2026-12-05T08:58:28.976Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -838,9 +838,9 @@
   "chrispybacon-dev-dockflare": {
     "name": "DockFlare",
     "officialUrl": "https://github.com/ChrispyBacon-dev/DockFlare",
-    "lastChecked": "2026-12-05T03:34:56.768Z",
+    "lastChecked": "2026-12-05T08:58:23.894Z",
     "revisionIdentifier": "9c7bed82",
-    "lastVerified": "2026-12-05T03:34:56.768Z"
+    "lastVerified": "2026-12-05T08:58:23.894Z"
   },
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
@@ -1668,13 +1668,13 @@
     "officialUrl": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T14:06:05.599Z",
-    "lastVerified": "2026-12-01T14:06:05.599Z",
+    "lastChecked": "2026-12-05T08:58:16.856Z",
+    "lastVerified": "2026-12-05T08:58:16.856Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
-    "contentHash": "887ca5c76c1d7c0091eb80310eacf69ab8ded41dedd3f3991c262c2d1e4438f1",
-    "promotedRulesCount": 0,
+    "contentHash": "081aa32afe9ec381fe44fbb8985a014d10b95534c70eaa2558c42e0dd5f670ea",
+    "promotedRulesCount": 3,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
@@ -3179,22 +3179,21 @@
     "lastVerified": "2026-12-05T02:45:30.478Z"
   },
   "lioensky-vcptoolbox": {
-    "name": "VCPToolBox",
+    "name": "lioensky/VCPToolBox",
     "officialUrl": "https://github.com/lioensky/VCPToolBox",
     "sourceType": "github",
     "technology": "JavaScript",
-    "lastChecked": "2026-12-04T06:57:25.085Z",
-    "lastVerified": "2026-12-04T06:57:25.085Z",
+    "lastChecked": "2026-12-05T08:58:30.724Z",
+    "lastVerified": "2026-12-05T08:58:30.724Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-lioensky-vcptoolbox",
-    "contentHash": "caafdc169b76cca2400a0a564b0544e6feca52b709205272e3cfd1f557843552",
+    "contentHash": "16eed2697147ace806f7bb7420f4c1efb81cb849a0bfd0258544e4537e9443cb",
     "promotedRulesCount": 1,
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "834ab0d2"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "o2sh-onefetch": {
     "name": "o2sh/onefetch",
@@ -3835,9 +3834,9 @@
   "vi-websocat": {
     "name": "websocat",
     "officialUrl": "https://github.com/vi/websocat",
-    "lastChecked": "2026-12-04T00:43:54.454Z",
+    "lastChecked": "2026-12-05T08:58:13.864Z",
     "revisionIdentifier": "c8d91850",
-    "lastVerified": "2026-12-04T00:43:54.454Z"
+    "lastVerified": "2026-12-05T08:58:13.864Z"
   },
   "hf-google-t5-t5-small": {
     "name": "google-t5/t5-small",
@@ -5175,22 +5174,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "crossplane-crossplane": {
-    "name": "crossplane",
+    "name": "crossplane/crossplane",
     "officialUrl": "https://github.com/crossplane/crossplane",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T09:10:07.660Z",
-    "lastVerified": "2026-12-04T09:10:07.660Z",
+    "lastChecked": "2026-12-05T08:58:24.991Z",
+    "lastVerified": "2026-12-05T08:58:24.991Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-crossplane-crossplane",
-    "contentHash": "520580db7e2480be2e4008c57552e528ac36a43054966d93065ac85a4fcede13",
+    "contentHash": "3dc1d58cdd127980481795f8fc396a81f0cf1c9cb0e1d672bd01b4ce6f245e29",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "a8526600"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sfu-db-connector-x": {
     "name": "connector-x",
@@ -9952,9 +9950,9 @@
   "android-kotlin-multiplatform-samples": {
     "name": "kotlin-multiplatform-samples",
     "officialUrl": "https://github.com/android/kotlin-multiplatform-samples",
-    "lastChecked": "2026-12-02T20:27:07.568Z",
+    "lastChecked": "2026-12-05T08:58:18.915Z",
     "revisionIdentifier": "6c1890ea",
-    "lastVerified": "2026-12-02T20:27:07.568Z"
+    "lastVerified": "2026-12-05T08:58:18.915Z"
   },
   "aliarifsoydas-sitemap-checker": {
     "name": "sitemap-checker",

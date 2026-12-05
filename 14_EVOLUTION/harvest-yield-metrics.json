@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T08:45:58.657Z",
-  "total_cycles_completed": 15468,
-  "total_learnings_persisted": 15468,
-  "total_rules_promoted": 13426,
+  "last_updated": "2026-12-05T08:59:06.497Z",
+  "total_cycles_completed": 15471,
+  "total_learnings_persisted": 15471,
+  "total_rules_promoted": 13431,
   "history": [
-    {
-      "timestamp": "2026-12-04T19:08:28.946Z",
-      "repository": "zama-ai/tfhe-rs",
-      "learningId": "learn-github-zama-ai-tfhe-rs",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T19:08:31.739Z",
-      "repository": "StarRocks/starrocks",
-      "learningId": "learn-github-starrocks-starrocks",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T19:31:04.868Z",
-      "repository": "thejagstudio/tessera-small",
-      "learningId": "learn-huggingface-thejagstudio-tessera-small",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T19:31:16.364Z",
       "repository": "sigstore/cosign",
@@ -1403,6 +1382,27 @@
       "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
       "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T08:58:28.737Z",
+      "repository": "crossplane/crossplane",
+      "learningId": "learn-github-crossplane-crossplane",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T08:58:31.881Z",
+      "repository": "lioensky/VCPToolBox",
+      "learningId": "learn-github-lioensky-vcptoolbox",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T08:59:06.497Z",
+      "repository": "XingChen-AGI/Xing4.0-29B-A4B",
+      "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

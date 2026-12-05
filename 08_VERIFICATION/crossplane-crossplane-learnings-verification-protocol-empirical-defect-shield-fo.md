@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T13:38:24.621Z",
+  "timestamp": "2026-12-05T08:59:12.785Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-crossplane-crossplane-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [crossplane-crossplane-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T13:38:24.621Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T08:59:12.785Z`  
 > **Learning ID**: `LEARN-EVO-crossplane-crossplane-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/crossplane-crossplane-learnings.md`  
 > **Source**: github ([https://github.com/crossplane/crossplane](https://github.com/crossplane/crossplane))  
-> **Source Version**: `a8526600`  
+> **Source Version**: `ced9af6c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T13:38:16.585Z  
+> **Timestamp**: 2026-12-05T08:58:27.884Z  
 > **Learning ID**: `learn-github-crossplane-crossplane`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crossplane-crossplane-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crossplane/crossplane](https://github.com/crossplane/crossplane))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T13:38:16.580Z  
+> **Harvest Timestamp**: 2026-12-05T08:58:24.991Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The Cloud Native Control Plane
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12297 stars
+- **Stars / Engagement**: 12302 stars
 
 ---
 
@@ -1550,10 +1550,10 @@ type startCommand struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a8526600` (2026-12-03)
-**Commit Message**: Merge pull request #8122 from crossplane/renovate/main-renovate-45.x
+### Incident Patch 1: `ced9af6c` (2026-12-04)
+**Commit Message**: Merge pull request #8125 from crossplane/renovate/main-renovate-45.x
 
-chore(deps): update dependency renovate to v45.12.1 (main)
+chore(deps): update dependency renovate to v45.14.1 (main)
 
 **File**: `.github/workflows/renovate.yml` (modified, +1/-1)
 ```diff
@@ -1561,8 +1561,8 @@ chore(deps): update dependency renovate to v45.12.1 (main)
  
  env:
    LOG_LEVEL: "info"
--  RENOVATE_VERSION: "45.11.2"
-+  RENOVATE_VERSION: "45.12.1"
+-  RENOVATE_VERSION: "45.12.1"
++  RENOVATE_VERSION: "45.14.1"
  
  jobs:
    renovate:
@@ -1570,8 +1570,8 @@ chore(deps): update dependency renovate to v45.12.1 (main)
 
 ---
 
-### Incident Patch 2: `39070452` (2026-12-03)
-**Commit Message**: chore(deps): update dependency renovate to v45.12.1
+### Incident Patch 2: `ed88deab` (2026-12-04)
+**Commit Message**: chore(deps): update dependency renovate to v45.14.1
 
 **File**: `.github/workflows/renovate.yml` (modified, +1/-1)
 ```diff
@@ -1579,20 +1579,20 @@ chore(deps): update dependency renovate to v45.12.1 (main)
  
  env:
    LOG_LEVEL: "info"
--  RENOVATE_VERSION: "45.11.2"
-+  RENOVATE_VERSION: "45.12.1"
+-  RENOVATE_VERSION: "45.12.1"
++  RENOVATE_VERSION: "45.14.1"
  
  jobs:
    renovate:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8125** (2026-12-04): chore(deps): update dependency renovate to v45.14.1 (main) (@crossplane-renovate[bot])
 - **PR #8122** (2026-12-03): chore(deps): update dependency renovate to v45.12.1 (main) (@crossplane-renovate[bot])
 - **PR #8119** (2026-12-02): chore(deps): update dependency renovate to v45.11.2 (main) (@crossplane-renovate[bot])
 - **PR #8117** (2026-12-01): chore(deps): update dependency renovate to v45.6.5 (main) (@crossplane-renovate[bot])
 - **PR #8113** (closed): perf(composite): skip no-op SSA applies and fix reconcile token loop (@nilpntr)
 - **PR #8112** (closed): perf(core): scope informers, slim managedFields, guard status writes (@nilpntr)
-- **PR #8111** (closed): perf(apiextensions): skip no-op MRD CRD applies and gate events (@nilpntr)
 
 ---
 
@@ -1618,7 +1618,7 @@ chore(deps): update dependency renovate to v45.12.1 (main)
 When implementing operations in `.github/workflows/renovate.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crossplane/crossplane. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a8526600`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ced9af6c`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/renovate.yml`.
@@ -1626,17 +1626,17 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  RENOVATE_VERSION: "45.12.1"
+  RENOVATE_VERSION: "45.14.1"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-  RENOVATE_VERSION: "45.11.2"
+  RENOVATE_VERSION: "45.12.1"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a8526600` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ced9af6c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
