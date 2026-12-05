@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T11:34:33.034Z",
-  "total_records": 3427,
+  "last_updated": "2026-12-05T11:47:58.661Z",
+  "total_records": 3429,
   "domains": {
     "A": {
       "total": 34,
@@ -3444,7 +3444,7 @@
       ]
     },
     "L": {
-      "total": 42,
+      "total": 44,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -3487,7 +3487,9 @@
         "DOM-L-16BC2142",
         "domain_intelligence-deployment-operations-intelligence-volcengine-openviking-core-invariants",
         "domain_intelligence-deployment-operations-intelligence-diggerhq-digger-core-invariants",
-        "domain_intelligence-deployment-operations-intelligence-diggerhq-digger-learnings-core-invariants"
+        "domain_intelligence-deployment-operations-intelligence-diggerhq-digger-learnings-core-invariants",
+        "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-core-invariants",
+        "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-learnings-core-invariants"
       ]
     },
     "M": {
@@ -10265,8 +10267,8 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/Ming-Image-0.1-Design Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-ming-image-0-1-design-research-knowledge-intelligence-inclusionai.md",
       "repository": "inclusionAI/Ming-Image-0.1-Design",
-      "content_hash": "0754fee675264b136f61174689005f006c0f778d2dffad1cc54381af6d01b54a",
-      "created_at": "2026-12-01T16:07:57.946Z"
+      "content_hash": "0865e731e8de15cca38adbe7631480e24cc677a0e98789bc36b1c29292376930",
+      "created_at": "2026-12-05T11:47:42.991Z"
     },
     "domain_intelligence-product-intelligence-pimalaya-himalaya-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-pimalaya-himalaya-core-invariants",
@@ -10349,8 +10351,8 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-ming-image-0.1-design-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-ming-image-0-1-design-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-inclusionai-ming-image-0.1-design-learnings",
-      "content_hash": "2cf65223d55eff27acaab0ab9edf557c1d009549487a1a775398e9d8cc16efdf",
-      "created_at": "2026-12-01T16:08:16.559Z"
+      "content_hash": "05cb05f9a20841f866a084ade36e400ab8be0e58c500df20ef2026bbbfd39c57",
+      "created_at": "2026-12-05T11:47:57.321Z"
     },
     "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-core-invariants",
@@ -24931,8 +24933,8 @@
       "title": "Content & Information Intelligence: mikepenz/multiplatform-markdown-renderer Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mikepenz-multiplatform-markdown-renderer-content-information-intelligence-mikepe.md",
       "repository": "mikepenz/multiplatform-markdown-renderer",
-      "content_hash": "c8bd0ede3c6882c382fdc549457f26d918528d9a7e60b597425ccb52f81034ed",
-      "created_at": "2026-12-02T22:37:18.175Z"
+      "content_hash": "3f21e3fac6ad82c20781bc597340df40a7c3a2f0283b7a861824b956cd9a2763",
+      "created_at": "2026-12-05T11:47:50.323Z"
     },
     "domain_intelligence-content-information-intelligence-mikepenz-multiplatform-markdown-renderer-learni": {
       "record_id": "domain_intelligence-content-information-intelligence-mikepenz-multiplatform-markdown-renderer-learni",
@@ -24940,8 +24942,8 @@
       "title": "Content & Information Intelligence: mikepenz-multiplatform-markdown-renderer-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mikepenz-multiplatform-markdown-renderer-learnings-content-information-intellige.md",
       "repository": "mikepenz-multiplatform-markdown-renderer-learnings",
-      "content_hash": "2ece4e654a08db9f6d95a797e8b306300c404f3fe552027c71a430ad1ccfabb1",
-      "created_at": "2026-12-02T22:37:27.610Z"
+      "content_hash": "70069e5617b4902ccf674ebd7c50d75daf47062309a447fd83102b120b299168",
+      "created_at": "2026-12-05T11:47:58.661Z"
     },
     "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-learnings-core-invariants",
@@ -59342,6 +59344,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-05T11:34:30.679Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-core-invariants": {
+      "record_id": "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-core-invariants",
+      "domain_letter": "L",
+      "title": "Deployment & Operations Intelligence: mtkennerly/ludusavi Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-deployment-operations-intelligence-mtkennerly-ludusavi-core-.md",
+      "repository": "mtkennerly/ludusavi",
+      "content_hash": "72d44664b5bd0c584173440783648d7630299118c63786a858eff30412adda68",
+      "created_at": "2026-12-05T11:47:44.017Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-learnings-core-invariants": {
+      "record_id": "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-learnings-core-invariants",
+      "domain_letter": "L",
+      "title": "Deployment & Operations Intelligence: mtkennerly-ludusavi-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-learnings-deployment-operations-intelligence-mtkennerly-ludu.md",
+      "repository": "mtkennerly-ludusavi-learnings",
+      "content_hash": "428d0389f2c0887f20e0a45bb9e1deedcec39b6c61fcf1ff5f5f856a574c881c",
+      "created_at": "2026-12-05T11:47:55.977Z"
     }
   }
 }

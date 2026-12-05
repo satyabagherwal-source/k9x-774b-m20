@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T11:33:54.537Z",
-  "total_cycles_completed": 15498,
-  "total_learnings_persisted": 15498,
-  "total_rules_promoted": 13463,
+  "last_updated": "2026-12-05T11:47:49.608Z",
+  "total_cycles_completed": 15501,
+  "total_learnings_persisted": 15501,
+  "total_rules_promoted": 13465,
   "history": [
-    {
-      "timestamp": "2026-12-04T21:08:57.823Z",
-      "repository": "Sentinel7/h3",
-      "learningId": "learn-huggingface-sentinel7-h3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T21:09:03.019Z",
-      "repository": "meta/folly",
-      "learningId": "learn-github-meta-folly",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T21:09:09.556Z",
-      "repository": "gardener/gardener",
-      "learningId": "learn-github-gardener-gardener",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T21:09:15.823Z",
       "repository": "ytsaurus/ytsaurus",
@@ -1403,6 +1382,27 @@
       "repository": "Checkmarx/kics",
       "learningId": "learn-github-checkmarx-kics",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T11:47:42.604Z",
+      "repository": "inclusionAI/Ming-Image-0.1-Design",
+      "learningId": "learn-huggingface-inclusionai-ming-image-0-1-design",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T11:47:43.259Z",
+      "repository": "mtkennerly/ludusavi",
+      "learningId": "learn-github-mtkennerly-ludusavi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T11:47:49.608Z",
+      "repository": "mikepenz/multiplatform-markdown-renderer",
+      "learningId": "learn-github-mikepenz-multiplatform-markdown-renderer",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

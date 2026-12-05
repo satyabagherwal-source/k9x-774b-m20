@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T11:02:27.991Z",
+  "updated_at": "2026-12-05T11:47:57.832Z",
   "stats": {
-    "total_discovered": 14517,
-    "approved_pending_harvest": 13794,
+    "total_discovered": 14524,
+    "approved_pending_harvest": 13801,
     "harvested_count": 0,
     "rejected_count": 723,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13796,
+      "COMMUNITY_AND_EXPERT": 13803,
       "OFFICIAL_DOCUMENTATION": 415,
       "STANDARDS_AND_SPECIFICATIONS": 189,
       "ENGINEERING_BLOGS": 8,
@@ -314343,6 +314343,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/minglink-dsh-infinite-gen-5-learnings.md",
         "fileName": "minglink-dsh-infinite-gen-5-learnings.md"
+      }
+    },
+    "SRC-0DF337DE5267": {
+      "id": "SRC-0DF337DE5267",
+      "url": "https://github.com/mtkennerly/ludusavi",
+      "title": "https://github.com/mtkennerly/ludusavi",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T11:47:54.392Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
+        "fileName": "mtkennerly-ludusavi-learnings.md"
+      }
+    },
+    "SRC-F2B23490E7EC": {
+      "id": "SRC-F2B23490E7EC",
+      "url": "https://github.com/console-rs/dialoguer/issues/287",
+      "title": "https://github.com/console-rs/dialoguer/issues/287",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T11:47:54.546Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
+        "fileName": "mtkennerly-ludusavi-learnings.md"
+      }
+    },
+    "SRC-FD59D48BCA5A": {
+      "id": "SRC-FD59D48BCA5A",
+      "url": "https://www.pcgamingwiki.com/wiki/Metal_Gear_Rising:_Revengeance",
+      "title": "https://www.pcgamingwiki.com/wiki/Metal_Gear_Rising:_Revengeance",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T11:47:54.700Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
+        "fileName": "mtkennerly-ludusavi-learnings.md"
+      }
+    },
+    "SRC-038FEE3588D7": {
+      "id": "SRC-038FEE3588D7",
+      "url": "https://github.blog/changelog/2026-10-01-github-actions-macos-14-runner-image-retirement",
+      "title": "https://github.blog/changelog/2026-10-01-github-actions-macos-14-runner-image-retirement",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T11:47:54.855Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
+        "fileName": "mtkennerly-ludusavi-learnings.md"
+      }
+    },
+    "SRC-F3609BF4B698": {
+      "id": "SRC-F3609BF4B698",
+      "url": "https://github.com/mtkennerly/ludusavi/pull/641",
+      "title": "https://github.com/mtkennerly/ludusavi/pull/641",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T11:47:55.006Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
+        "fileName": "mtkennerly-ludusavi-learnings.md"
+      }
+    },
+    "SRC-E81EACDCE789": {
+      "id": "SRC-E81EACDCE789",
+      "url": "https://github.com/mtkennerly/ludusavi/pull/645",
+      "title": "https://github.com/mtkennerly/ludusavi/pull/645",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T11:47:55.158Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
+        "fileName": "mtkennerly-ludusavi-learnings.md"
+      }
+    },
+    "SRC-033278A99381": {
+      "id": "SRC-033278A99381",
+      "url": "https://example.com/map",
+      "title": "https://example.com/map",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T11:47:57.832Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mikepenz-multiplatform-markdown-renderer-learnings.md",
+        "fileName": "mikepenz-multiplatform-markdown-renderer-learnings.md"
       }
     }
   }

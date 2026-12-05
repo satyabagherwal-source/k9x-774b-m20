@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-VI8Z",
-    "timestamp": "2026-12-03T21:11:46.211Z",
-    "repository": "callstack/react-native-paper",
-    "learningId": "learn-github-callstack-react-native-paper",
-    "contentHash": "f6fe75677c27a18ed46042cd2bce258195b9bcfe031c4f3fb1ccb172e333e223",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-VK9O",
-    "timestamp": "2026-12-03T21:11:48.828Z",
-    "repository": "kube-rs/kube",
-    "learningId": "learn-github-kube-rs-kube",
-    "contentHash": "91911c98963c0f258891dfc078fe7ab62d6982d5335b3c583553382317f39b45",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-VP6T",
-    "timestamp": "2026-12-03T21:11:55.205Z",
-    "repository": "genkit-ai/genkit",
-    "learningId": "learn-github-genkit-ai-genkit",
-    "contentHash": "d912df4ad6b98140b1914d6c27b99be163dfc0065243fee29474374b168706d8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-93R9",
     "timestamp": "2026-12-03T21:22:20.613Z",
     "repository": "LiquidAI/LFM3-1.7B",
@@ -7492,6 +7447,51 @@
     "contentHash": "8243f4a6c9502bc43b11afc4965164bd6ee03eff317bc197f98a692d67122f4e",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-LTOF",
+    "timestamp": "2026-12-05T11:47:42.591Z",
+    "repository": "inclusionAI/Ming-Image-0.1-Design",
+    "learningId": "learn-huggingface-inclusionai-ming-image-0-1-design",
+    "contentHash": "77fea10175ca41347e9a4f4becca2458ebdb6a3cbcc7c9c165c87ed1be8af1b2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-LU6M",
+    "timestamp": "2026-12-05T11:47:43.246Z",
+    "repository": "mtkennerly/ludusavi",
+    "learningId": "learn-github-mtkennerly-ludusavi",
+    "contentHash": "175e38f4f9ec50e2c92fd52763f0bc5cd0676a253e073d996477230710337b8c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-LZ30",
+    "timestamp": "2026-12-05T11:47:49.596Z",
+    "repository": "mikepenz/multiplatform-markdown-renderer",
+    "learningId": "learn-github-mikepenz-multiplatform-markdown-renderer",
+    "contentHash": "b8d71a520b14853667859d5e8a6c7059a9bc03480f51d32b62d4b0c78f85dcc7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

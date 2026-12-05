@@ -505,8 +505,8 @@
     "sourceUrl": "https://huggingface.co/inclusionAI/Ming-Image-0.1-Design",
     "sourceVersion": "hf-inclusionai-ming-image-0.1-design",
     "license": "Open-Source",
-    "contentHash": "595265037166310f185d1ffaa50734b45af0fded6f04f33bb9998e9289b3130a",
-    "lastHarvestedAt": "2026-12-01T16:07:57.683Z",
+    "contentHash": "77fea10175ca41347e9a4f4becca2458ebdb6a3cbcc7c9c165c87ed1be8af1b2",
+    "lastHarvestedAt": "2026-12-05T11:47:42.597Z",
     "learningId": "learn-huggingface-inclusionai-ming-image-0-1-design"
   },
   "hf-deepseek-ai-deepseek-v4.1-flash": {
@@ -4943,10 +4943,10 @@
     "repository": "mtkennerly/ludusavi",
     "platform": "github",
     "sourceUrl": "https://github.com/mtkennerly/ludusavi",
-    "sourceVersion": "c4c2ca99",
+    "sourceVersion": "d4d72396",
     "license": "MIT",
-    "contentHash": "e1520115dcffa366a7669d69d0fa17e538cd180201dd0f626ce489923602ae2c",
-    "lastHarvestedAt": "2026-11-09T12:29:37.327Z",
+    "contentHash": "175e38f4f9ec50e2c92fd52763f0bc5cd0676a253e073d996477230710337b8c",
+    "lastHarvestedAt": "2026-12-05T11:47:43.252Z",
     "learningId": "learn-github-mtkennerly-ludusavi"
   },
   "nativewind-nativewind": {
@@ -8833,10 +8833,10 @@
     "repository": "mikepenz/multiplatform-markdown-renderer",
     "platform": "github",
     "sourceUrl": "https://github.com/mikepenz/multiplatform-markdown-renderer",
-    "sourceVersion": "5ff425ae",
+    "sourceVersion": "014997b0",
     "license": "Apache-2.0",
-    "contentHash": "5c4b32fa4adc56a524f55bf9b91c82a3d927c6b7cd5afd412955dfeb5b914f44",
-    "lastHarvestedAt": "2026-12-02T22:37:17.457Z",
+    "contentHash": "b8d71a520b14853667859d5e8a6c7059a9bc03480f51d32b62d4b0c78f85dcc7",
+    "lastHarvestedAt": "2026-12-05T11:47:49.601Z",
     "learningId": "learn-github-mikepenz-multiplatform-markdown-renderer"
   },
   "kamgurgul-cpu-info": {

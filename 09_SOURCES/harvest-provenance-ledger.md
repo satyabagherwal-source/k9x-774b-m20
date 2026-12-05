@@ -16410,3 +16410,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b` | `https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B` | `hf-xiaomim` | Multi-dimensional audit evidence | 2026-12-05T11:33:45.589Z |
 | `learn-github-checkmarx-kics` | `https://github.com/Checkmarx/kics` | `79706294` | Multi-dimensional audit evidence | 2026-12-05T11:33:54.530Z |
 | `learn-dom-d-e106ddee` | `project://checkmarx-kics` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/checkmarx-kics-learnings.md` | 2026-12-05T11:34:30.731Z |
+| `learn-huggingface-inclusionai-ming-image-0-1-design` | `https://huggingface.co/inclusionAI/Ming-Image-0.1-Design` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-05T11:47:42.597Z |
+| `learn-github-mtkennerly-ludusavi` | `https://github.com/mtkennerly/ludusavi` | `d4d72396` | Multi-dimensional audit evidence | 2026-12-05T11:47:43.252Z |
+| `learn-github-mikepenz-multiplatform-markdown-renderer` | `https://github.com/mikepenz/multiplatform-markdown-renderer` | `014997b0` | Multi-dimensional audit evidence | 2026-12-05T11:47:49.601Z |
