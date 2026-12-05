@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T00:36:24.460Z",
-  "total_verified_learnings": 9221,
+  "last_updated": "2026-12-05T00:46:42.656Z",
+  "total_verified_learnings": 9222,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30647,
+  "total_items": 30653,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213781,8 +213781,8 @@
       "slug": "zama-ai-tfhe-rs",
       "platform": "github",
       "source_url": "https://github.com/zama-ai/tfhe-rs",
-      "source_version": "2b0b5654",
-      "content_hash": "8a4578a5286a9d129079d1db5f1b85a6ccb490144303a4c7c5f37514a8cb3ee5",
+      "source_version": "27ccb85d",
+      "content_hash": "303ce8c3495c81cdf4d8e3b78e719863bb5d27eec31a86b64fdd00fa405687fe",
       "dossier_path": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "promoted_rules": [
@@ -213950,6 +213950,11 @@
           "number": 12275,
           "title": "finish migration of addition tests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12331,
+          "title": "squash and compress the one time pad mask",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213957,7 +213962,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T19:08:28.662Z",
+      "verified_at": "2026-12-05T00:46:09.255Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213999,10 +214004,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "2b0b5654",
-      "content_hash": "7982dcc5c9aa11a0a5a32791bf3324a1110537d03f547f6e140c3e811f7b89f9",
+      "source_version": "27ccb85d",
+      "content_hash": "351c6141825233653e153b83b9501c628122b9eb0bc89afd78a5f9894bad523c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T19:08:29.482Z"
+      "persisted_at": "2026-12-05T00:46:10.070Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs",
@@ -214011,10 +214016,10 @@
       "relative_path": "08_VERIFICATION/zama-ai-tfhe-rs-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-r.md",
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai/tfhe-rs",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "2b0b5654",
-      "content_hash": "33a66ef7e91d58b3a9588d4caf5d07041774430a285d7bacdd140c711db932e5",
+      "source_version": "27ccb85d",
+      "content_hash": "ca7473180ad14ae3631971034b092d51c07f3bf2e165d26eaf8735aafb41aa42",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T19:08:29.692Z"
+      "persisted_at": "2026-12-05T00:46:10.297Z"
     },
     "learn-github-tursodatabase-turso": {
       "learning_id": "learn-github-tursodatabase-turso",
@@ -283872,9 +283877,9 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "9022da9ba5aa86fc6ea994481a21b9660ef2c7f924e03473cfd2b876240a86c4",
+      "content_hash": "6a344b65756e554b507fc9add8a8c791366cebc2a476ad0a2cfee9761e5c7384",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T12:13:08.240Z"
+      "persisted_at": "2026-12-05T00:46:42.396Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings",
@@ -283884,9 +283889,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai-tfhe-rs-learnings",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "abc88ec4d23fbf76e02c0e532dff56c34ea0cd402259f3815dce8b50b837178e",
+      "content_hash": "d0a95a3000f5c102903ac85673ac941450de219fc0a251b3e816b4b33129eff0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T12:13:08.587Z"
+      "persisted_at": "2026-12-05T00:46:42.656Z"
     },
     "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6": {
       "learning_id": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
@@ -349458,7 +349463,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/orcarouter/Inkling-2-Mini-abliterated-GGUF",
       "source_version": "hf-orcarouter-inkling-2-mini-abliterated-gguf",
-      "content_hash": "84d6426bc730b73884fc2fbb709bda120b4bef2d53157624dde2ed7cde915f0f",
+      "content_hash": "5fbb5a445d29ce7904c829f1af3ee9d9aa5599d0201a58214846b711fd1b5f85",
       "dossier_path": "07_PROJECT_LEARNING/hf-orcarouter-inkling-2-mini-abliterated-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-orcarouter-inkling-2-mini-abliterated-gguf-learnings.md",
       "promoted_rules": [],
@@ -349467,7 +349472,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T04:48:00.849Z",
+      "verified_at": "2026-12-05T00:45:57.670Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -349484,9 +349489,9 @@
       "title": "Research & Knowledge Intelligence: orcarouter/Inkling-2-Mini-abliterated-GGUF Core Invariants",
       "repository": "orcarouter/Inkling-2-Mini-abliterated-GGUF",
       "source_version": "hf-orcarouter-inkling-2-mini-abliterated-gguf",
-      "content_hash": "6d10672b9e85dbe2ee45a37c63baf329d8f8ef1ec147741fe56deda388569d80",
+      "content_hash": "9bd52f15073eda783e67d23900295acd86a9465658586b1315d35edae28a1447",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T04:48:01.409Z"
+      "persisted_at": "2026-12-05T00:45:58.240Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-inkling-2-mini-abliterated-gguf-le": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-inkling-2-mini-abliterated-gguf-le",
@@ -349496,9 +349501,9 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-inkling-2-mini-abliterated-gguf-learnings Core Invariants",
       "repository": "hf-orcarouter-inkling-2-mini-abliterated-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "652f50c398aab7e9df77d925bb961ad8739238ffc22b348a66eced99b5c772ca",
+      "content_hash": "31ee1093d79ffaf631a49f90d21939cfd2da801a371adbd847d55dd3dd9b817e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T04:48:53.962Z"
+      "persisted_at": "2026-12-05T00:46:41.382Z"
     },
     "learn-github-dembrandt-dembrandt": {
       "learning_id": "learn-github-dembrandt-dembrandt",
@@ -424918,6 +424923,95 @@
       "content_hash": "ce3f06676f029ea9aca03b9544dfcae3b473c4653266f5c68615e3561beb9f52",
       "domain_letter": "H",
       "persisted_at": "2026-12-05T00:36:23.955Z"
+    },
+    "learn-huggingface-ai-coustics-quail-voice-focus": {
+      "learning_id": "learn-huggingface-ai-coustics-quail-voice-focus",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "ai-coustics/quail-voice-focus",
+      "repository": "ai-coustics/quail-voice-focus",
+      "slug": "hf-ai-coustics-quail-voice-focus",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/ai-coustics/quail-voice-focus",
+      "source_version": "hf-ai-coustics-quail-voice-focus",
+      "content_hash": "f76822fc0b7b963f178875e48a59c27a4346bab4a72ef74a2dccdb2a8882f6ed",
+      "dossier_path": "07_PROJECT_LEARNING/hf-ai-coustics-quail-voice-focus-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-ai-coustics-quail-voice-focus-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-05T00:45:55.176Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-ai-coustics-quail-voice-focus-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-ai-coustics-quail-voice-focus-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ai-coustics-quail-voice-focus-research-knowledge-intelligence-ai-coustics-qua.md",
+      "title": "Research & Knowledge Intelligence: ai-coustics/quail-voice-focus Core Invariants",
+      "repository": "ai-coustics/quail-voice-focus",
+      "source_version": "hf-ai-coustics-quail-voice-focus",
+      "content_hash": "b6089e1223f71748c82437e5c5cebd45c977ebb4630e5ec7d0331f4d7f717741",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-05T00:45:55.750Z"
+    },
+    "rule-12331": {
+      "learning_id": "rule-12331",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12331,
+      "title": "squash and compress the one time pad mask",
+      "source_url": "https://github.com/zama-ai/tfhe-rs",
+      "source_version": "27ccb85d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T00:46:09.255Z"
+    },
+    "candidate_directive-squash-and-compress-the-one-time-pad-mask": {
+      "item_id": "candidate_directive-squash-and-compress-the-one-time-pad-mask",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z2JT-squash-and-compress-the-one-time-pad-mask.md",
+      "title": "squash and compress the one time pad mask",
+      "repository": "zama-ai/tfhe-rs",
+      "source_version": "27ccb85d",
+      "content_hash": "360e9a92fa99ef9f4ee87ff9509ae1701661c33bcea1defb1f860874bd79e510",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T00:46:09.837Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-ai-coustics-quail-voice-focus-learnings-core-": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ai-coustics-quail-voice-focus-learnings-core-",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ai-coustics-quail-voice-focus-learnings-research-knowledge-intelligence-hf-ai.md",
+      "title": "Research & Knowledge Intelligence: hf-ai-coustics-quail-voice-focus-learnings Core Invariants",
+      "repository": "hf-ai-coustics-quail-voice-focus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2aee91f881e249cc17afac4d9b4f9e58aada7214ffaacade9b2444f53f6b1c95",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-05T00:46:40.770Z"
+    },
+    "candidate_directive-gpu-squash-and-compress-the-one-time-pad-mask": {
+      "item_id": "candidate_directive-gpu-squash-and-compress-the-one-time-pad-mask",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZRGU-gpu-squash-and-compress-the-one-time-pad-mask.md",
+      "title": "gpu): squash and compress the one time pad mask",
+      "repository": "zama-ai-tfhe-rs-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5a97c30e5583b650dcc5e08a5d9932770a0b14287ecc3b615a2d151507f1386e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T00:46:42.137Z"
     }
   },
   "ai-builder-brain": {

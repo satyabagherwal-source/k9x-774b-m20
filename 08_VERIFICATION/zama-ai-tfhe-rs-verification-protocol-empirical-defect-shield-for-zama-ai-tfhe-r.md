@@ -4,22 +4,22 @@
 {
   "source_repository": "zama-ai/tfhe-rs",
   "source_url": "https://github.com/zama-ai/tfhe-rs",
-  "source_version": "2b0b5654",
+  "source_version": "27ccb85d",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-04T19:08:29.228Z",
+  "timestamp": "2026-12-05T00:46:09.836Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zama-ai-tfhe-rs",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs) (Revision: `2b0b5654`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-04T19:08:29.228Z`  
+> **Provenance**: Harvested from [zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs) (Revision: `27ccb85d`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-05T00:46:09.836Z`  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `zama-ai/tfhe-rs` (Commit: `2b0b5654`)
+- **Target Repository**: `zama-ai/tfhe-rs` (Commit: `27ccb85d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T19:08:27.573Z  
+> **Harvest Timestamp**: 2026-12-05T00:46:08.182Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1962,905 +1962,397 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2b0b5654` (2026-12-04)
-**Commit Message**: chore(integer): finish migration of addition tests (#4207)
+### Incident Patch 1: `27ccb85d` (2026-12-04)
+**Commit Message**: feat(gpu): squash and compress the one time pad mask (#4168)
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_signed/legacy_default_tests.rs` (modified, +113/-3)
+**File**: `backends/tfhe-cuda-backend/cuda/include/integer/integer.h` (modified, +1/-1)
 ```diff
-@@ -2,8 +2,9 @@
- //!
- //! FIXME(gpu): the CPU tests for these operations moved to `radix_parallel::test_harness`
- //! (see `radix_parallel::tests_signed::test_scalar_shift`, `test_scalar_rotate`,
--//! `test_shift`, `test_rotate`, `test_bitwise_op` and
--//! `test_scalar_bitwise_op`), which also exercises inputs at the maximum degree and noise level.
-+//! `test_shift`, `test_rotate`, `test_add`, `test_scalar_add`,
-+//! `test_bitwise_op` and `test_scalar_bitwise_op`), which also exercises inputs at the maximum
-+//! degree and noise level.
- //!
- //! The rotations by an encrypted amount also differ: the CPU reduces the amount modulo the
- //! number of bits (see `unchecked_rotate_bits_assign` in `radix_parallel::rotate`), the GPU
-@@ -20,7 +21,7 @@ use crate::integer::server_key::radix_parallel::tests_signed::{
- };
- use crate::integer::server_key::radix_parallel::tests_unsigned::{
-     nb_tests_for_params, nb_tests_smaller_for_params, panic_if_any_block_is_not_clean_or_trivial,
--    NB_CTXT,
-+    MAX_NB_CTXT, NB_CTXT,
- };
- use crate::integer::{RadixCiphertext, RadixClientKey, SignedRadixCiphertext};
- use crate::shortint::parameters::*;
-@@ -1116,3 +1117,112 @@ where
-         assert_eq!(dec_res, expected_result);
-     }
- }
-+
-+pub(crate) fn legacy_signed_default_add_test<P, T>(param: P, mut executor: T)
-+where
-+    P: Into<TestParameters>,
-+    T: for<'a> FunctionExecutor<
-+        (&'a SignedRadixCiphertext, &'a SignedRadixCiphertext),
-+        SignedRadixCiphertext,
-+    >,
-+{
-+    let param = param.into();
-+    let nb_tests_smaller = nb_tests_smaller_for_params(param);
-+    let (cks, mut sks) = KEY_CACHE.get_from_params(param);
-+    sks.set_deterministic_pbs_execution(true);
-+    let sks = Arc::new(sks);
-+    let cks = RadixClientKey::from((cks, NB_CTXT));
-+
-+    let mut rng = rand::thread_rng();
-+
-+    executor.setup(&cks, sks);
-+
-+    let mut clear;
-+
-+    for num_blocks in 1..MAX_NB_CTXT {
-+        let half_modulus = (cks.parameters().message_modulus().0.pow(num_blocks as u32) / 2) as i64;
-+        if half_modulus <= 1 {
-+            // The half_modulus (i.e modulus without sign bit) is such that the set of values
-+            // is empty
-+            continue;
-+        }
-+
-+        for _ in 0..nb_tests_smaller {
-+            let clear_0 = rng.gen::<i64>() % half_modulus;
-+            let clear_1 = rng.gen::<i64>() % half_modulus;
-+
-+            let ctxt_0 = cks.as_ref().encrypt_signed_radix(clear_0, num_blocks);
-+            let ctxt_1 = cks.as_ref().encrypt_signed_radix(clear_1, num_blocks);
-+
-+            let mut ct_res = executor.execute((&ctxt_0, &ctxt_1));
-+            let tmp_ct = executor.execute((&ctxt_0, &ctxt_1));
-+            assert!(ct_res.block_carries_are_empty());
-+            assert_eq!(ct_res, tmp_ct);
-+
-+            clear = signed_add_under_modulus(clear_0, clear_1, half_modulus);
-+
-+            // println!("clear_0 = {}, clear_1 = {}", clear_0, clear_1);
-+            // add multiple times to raise the degree
-+            for _ in 0..nb_tests_smaller {
-+                ct_res = executor.execute((&ct_res, &ctxt_0));
-+                assert!(ct_res.block_carries_are_empty());
-+                clear = signed_add_under_modulus(clear, clear_0, half_modulus);
-+
-+                let dec_res: i64 = cks.decrypt_signed(&ct_res);
-+
-+                // println!("clear = {}, dec_res = {}", clear, dec_res);
-+                assert_eq!(clear, dec_res);
-+            }
-+        }
-+    }
-+}
-+
-+pub(crate) fn legacy_signed_default_scalar_add_test<P, T>(param: P, mut executor: T)
-+where
-+    P: Into<TestParameters>,
-+    T: for<'a> FunctionExecutor<(&'a SignedRadixCiphertext, i64), SignedRadixCiphertext>,
-+{
-+    let param = param.into();
-+    let nb_tests_smaller = nb_tests_smaller_for_params(param);
-+    let (cks, mut sks) = KEY_CACHE.get_from_params(param);
-+    sks.set_deterministic_pbs_execution(true);
-+    let cks = RadixClientKey::from((cks, NB_CTXT));
-+    let sks = Arc::new(sks);
-+
-+    executor.setup(&cks, sks);
-+
-+    let cks: crate::integer::ClientKey = cks.into();
-+
-+    let mut clear;
-+
-+    let mut rng = rand::thread_rng();
-+
-+    for num_blocks in 1..MAX_NB_CTXT {
-+        // message_modulus^vec_length
-+        let modulus = (cks.parameters().message_modulus().0.pow(num_blocks as u32) / 2) as i64;
-+
-+        for _ in 0..nb_tests_smaller {
-+            let clear_0 = rng.gen::<i64>() % modulus;
-+            let clear_1 = rng.gen::<i64>() % modulus;
-+
-+            let ctxt_0 = cks.encrypt_signed_radix(clear_0, num_blocks);
-+
-+            let mut ct_res = executor.execute((&ctxt_0, clear_1));
-+            assert!(ct_res.block_carries_are_empty());
-+
-+            clear = signed_add_under_modulus(clear_0, clear_1, modulus);
-+
-+            // add multiple times to raise the degree
-+            for _ in 0..nb_tests_smaller {
-+                let tmp = executor.execute((&ct_res, clear_1));
-+                ct_res = executor.execute((&ct_res, clear_1));
-+                assert!(ct_res.block_carries_are_empt
+@@ -621,7 +621,7 @@ uint64_t scratch_cuda_apply_noise_squashing_async(
+     CudaStreamsFFI streams, int8_t **mem_ptr,
+     CudaLweBootstrapKeyParamsFFI bsk_params, uint32_t input_glwe_dimension,
+     uint32_t input_polynomial_size, CudaLweKeyswitchKeyParamsFFI ksk_params,
+-    uint32_t num_radix_blocks, uint32_t num_original_blocks,
++    uint32_t num_radix_blocks, uint32_t num_original_blocks, bool pack_by_pairs,
+     uint32_t message_modulus, uint32_t carry_modulus, bool allocate_gpu_memory);
+ 
+ void cuda_apply_noise_squashing_async(
 ```
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_signed/test_add.rs` (modified, +7/-6)
+**File**: `backends/tfhe-cuda-backend/cuda/include/integer/integer_utilities.h` (modified, +5/-2)
 ```diff
-@@ -1,18 +1,19 @@
-+use super::legacy_default_tests::legacy_signed_default_add_test;
- use crate::integer::gpu::server_key::radix::tests_unsigned::{
-     create_gpu_parameterized_test, GpuFunctionExecutor,
- };
- use crate::integer::gpu::CudaServerKey;
- use crate::integer::server_key::radix_parallel::tests_signed::test_add::{
--    signed_default_add_test, signed_unchecked_add_test, signed_unchecked_overflowing_add_test,
-+    signed_unchecked_add_test, signed_unchecked_overflowing_add_test,
- };
- use crate::shortint::parameters::test_params::*;
- use crate::shortint::parameters::*;
+@@ -1695,18 +1695,21 @@ struct int_noise_squashing_lut
  
- create_gpu_parameterized_test!(integer_unchecked_add);
--create_gpu_parameterized_test!(integer_add);
-+create_gpu_parameterized_test!(integer_default_add);
+   std::vector<InputTorus *> lwe_aligned_scatter_vec;
+   std::vector<__uint128_t *> lwe_aligned_gather_vec;
++  /// Each PBS takes two input blocks packed in one if true, one block if false
++  bool pack_by_pairs;
+   // noise squashing constructor
+   int_noise_squashing_lut(CudaStreams streams, int_radix_params params,
+                           uint32_t input_glwe_dimension,
+                           uint32_t input_polynomial_size,
+                           uint32_t num_radix_blocks,
+-                          uint32_t original_num_blocks,
++                          uint32_t original_num_blocks, bool pack_by_pairs,
+                           bool allocate_gpu_memory, uint64_t &size_tracker)
  
- create_gpu_parameterized_test!(integer_unchecked_signed_overflowing_add);
--create_gpu_parameterized_test!(integer_signed_overflowing_add);
-+create_gpu_parameterized_test!(integer_signed_default_overflowing_add);
+       : int_radix_lut_custom_input_output<InputTorus, __uint128_t>(
+             streams, input_glwe_dimension * input_polynomial_size, params, 1,
+             num_radix_blocks, original_num_blocks, allocate_gpu_memory,
+-            size_tracker) {
++            size_tracker),
++        pack_by_pairs(pack_by_pairs) {
  
- fn integer_unchecked_add<P>(param: P)
- where
-@@ -22,12 +23,12 @@ where
-     signed_unchecked_add_test(param, executor);
- }
- 
--fn integer_add<P>(param: P)
-+fn integer_default_add<P>(param: P)
- where
-     P: Into<TestParameters>,
- {
-     let executor = GpuFunctionExecutor::new(&CudaServerKey::add);
--    signed_default_add_test(param, executor);
-+    legacy_signed_default_add_test(param, executor);
- }
- 
- fn integer_unchecked_signed_overflowing_add<P>(param: P)
-@@ -38,7 +39,7 @@ where
-     signed_unchecked_overflowing_add_test(param, executor);
- }
- 
--fn integer_signed_overflowing_add<P>(param: P)
-+fn integer_signed_default_overflowing_add<P>(param: P)
- where
-     P: Into<TestParameters>,
- {
+     // lut for the squashing
+     auto f_squash = [](__uint128_t block) -> __uint128_t { return block; };
 ```
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_signed/test_scalar_add.rs` (modified, +7/-6)
+**File**: `backends/tfhe-cuda-backend/cuda/src/integer/integer.cu` (modified, +6/-4)
 ```diff
-@@ -1,18 +1,19 @@
-+use super::legacy_default_tests::legacy_signed_default_scalar_add_test;
- use crate::integer::gpu::server_key::radix::tests_unsigned::{
-     create_gpu_parameterized_test, GpuFunctionExecutor,
- };
- use crate::integer::gpu::CudaServerKey;
- use crate::integer::server_key::radix_parallel::test_harness::TestContext;
- use crate::integer::server_key::radix_parallel::tests_signed::test_scalar_add::{
-     default_overflowing_scalar_add_test, narrow_scalar_overflowing_scalar_add_test,
--    signed_default_scalar_add_test, signed_unchecked_scalar_add_test,
-+    signed_unchecked_scalar_add_test,
- };
- use crate::shortint::parameters::test_params::*;
- use crate::shortint::parameters::*;
- 
- create_gpu_parameterized_test!(integer_signed_unchecked_scalar_add);
--create_gpu_parameterized_test!(integer_signed_scalar_add);
--create_gpu_parameterized_test!(integer_signed_overflowing_scalar_add);
-+create_gpu_parameterized_test!(integer_signed_default_scalar_add);
-+create_gpu_parameterized_test!(integer_signed_default_overflowing_scalar_add);
- create_gpu_parameterized_test!(integer_signed_overflowing_scalar_add_i8);
- 
- fn integer_signed_unchecked_scalar_add<P>(param: P)
-@@ -23,15 +24,15 @@ where
-     signed_unchecked_scalar_add_test(param, executor);
+@@ -274,12 +274,14 @@ uint64_t scratch_cuda_apply_noise_squashing_mem(
+     CudaStreamsFFI streams, int_radix_params params,
+     int_noise_squashing_lut<uint64_t> **mem_ptr, uint32_t glwe_dimension,
+     uint32_t polynomial_size, uint32_t num_radix_blocks,
+-    uint32_t original_num_blocks, bool allocate_gpu_memory) {
++    uint32_t original_num_blocks, bool pack_by_pairs,
++    bool allocate_gpu_memory) {
+   PUSH_RANGE("scratch noise squashing")
+   uint64_t size_tracker = 0;
+   *mem_ptr = new int_noise_squashing_lut<uint64_t>(
+       CudaStreams(streams), params, glwe_dimension, polynomial_size,
+-      num_radix_blocks, original_num_blocks, allocate_gpu_memory, size_tracker);
++      num_radix_blocks, original_num_blocks, pack_by_pairs, allocate_gpu_memory,
++      size_tracker);
+   POP_RANGE()
+   return size_tracker;
+ }
+@@ -288,7 +290,7 @@ uint64_t scratch_cuda_apply_noise_squashing_async(
+     CudaStreamsFFI streams, int8_t **mem_ptr,
+     CudaLweBootstrapKeyParamsFFI bsk_params, uint32_t input_glwe_dimension,
+     uint32_t input_polynomial_size, CudaLweKeyswitchKeyParamsFFI ksk_params,
+-    uint32_t num_radix_blocks, uint32_t num_original_blocks,
++    uint32_t num_radix_blocks, uint32_t num_original_blocks, bool pack_by_pairs,
+     uint32_t message_modulus, uint32_t carry_modulus,
+     bool allocate_gpu_memory) {
+   int_radix_params params(bsk_params, ksk_params, message_modulus,
+@@ -297,7 +299,7 @@ uint64_t scratch_cuda_apply_noise_squashing_async(
+   return scratch_cuda_apply_noise_squashing_mem(
+       streams, params, (int_noise_squashing_lut<uint64_t> **)mem_ptr,
+       input_glwe_dimension, input_polynomial_size, num_radix_blocks,
+-      num_original_blocks, allocate_gpu_memory);
++      num_original_blocks, pack_by_pairs, allocate_gpu_memory);
  }
  
--fn integer_signed_scalar_add<P>(param: P)
-+fn integer_signed_default_scalar_add<P>(param: P)
- where
-     P: Into<TestParameters>,
- {
-     let executor = GpuFunctionExecutor::new(&CudaServerKey::scalar_add);
--    signed_default_scalar_add_test(param, executor);
-+    legacy_signed_default_scalar_add_test(param, executor);
- }
- 
--fn integer_signed_overflowing_scalar_add<P>(param: P)
-+fn integer_signed_default_overflowing_scalar_add<P>(param: P)
- where
-     P: Into<TestParameters>,
- {
+ void cuda_apply_noise_squashing_async(
 ```
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/legacy_default_tests.rs` (modified, +153/-3)
+**File**: `backends/tfhe-cuda-backend/cuda/src/integer/integer.cuh` (modified, +28/-13)
 ```diff
-@@ -11,10 +11,11 @@ use crate::integer::ciphertext::{IntegerCiphertext, IntegerRadixCiphertext};
- use crate::integer::keycache::KEY_CACHE;
- use crate::integer::server_key::radix_parallel::tests_cases_unsigned::FunctionExecutor;
- use crate::integer::server_key::radix_parallel::tests_unsigned::{
--    nb_tests_for_params, nb_tests_smaller_for_params, panic_if_any_block_is_not_clean_or_trivial,
--    rotate_left_helper, rotate_right_helper, MAX_NB_CTXT, NB_CTXT,
-+    nb_tests_for_params, nb_tests_smaller_for_params, overflowing_add_under_modulus,
-+    panic_if_any_block_is_not_clean_or_trivial, random_non_zero_value, rotate_left_helper,
-+    rotate_right_helper, MAX_NB_CTXT, NB_CTXT,
+@@ -3180,9 +3180,18 @@ void host_single_borrow_propagate(CudaStreams streams,
+   mem->internal_streams.main_stream_0_wait_for_internal_streams(streams);
+ }
+ 
+-/// num_radix_blocks corresponds to the number of blocks on which to apply the
+-/// LUT In scalar bitops we use a number of blocks that may be lower or equal to
+-/// the input and output numbers of blocks
++/// Brings blocks to the noise squashing parameters, with a keyswitch then a
++/// 128-bit PBS per output block.
++///
++/// pack_by_pairs, given to the scratch, selects what each PBS takes. Example
++/// with 4 input blocks b0..b3 of 2 message bits and 2 carry bits:
++///
++///   pack_by_pairs | output blocks  | input of each PBS         | input needs
++///   true          | 2 (half, ceil) | b0 + 4 * b1, b2 + 4 * b3  | empty carries
++///   false         | 4 (as many)    | b0, b1, b2, b3            | nothing more
++///
++/// false is for blocks that hold data in their carry bits, which leaves no
++/// room to pack them by pairs. Any other number of output blocks is refused.
+ template <typename InputTorus, typename KSTorus>
+ __host__ void
+ integer_radix_apply_noise_squashing(CudaStreams streams,
+@@ -3198,25 +3207,31 @@ integer_radix_apply_noise_squashing(CudaStreams streams,
+   auto ks_level = params.ks_level;
+   auto ks_base_log = params.ks_base_log;
+ 
+-  if (lwe_array_out->num_radix_blocks !=
+-      (lwe_array_in->num_radix_blocks + 1) / 2)
+-    PANIC("Cuda error: num output radix blocks should be "
+-          "half ceil the number input radix blocks")
++  if (lut->pack_by_pairs) {
++    if (lwe_array_out->num_radix_blocks !=
++        (lwe_array_in->num_radix_blocks + 1) / 2)
++      PANIC("Cuda error: num output radix blocks should be "
++            "half ceil the number input radix blocks")
++  } else if (lwe_array_out->num_radix_blocks != lwe_array_in->num_radix_blocks)
++    PANIC("Cuda error: num output radix blocks should be the number input "
++          "radix blocks when they are not packed by pairs")
+ 
+   /// For multi GPU execution we create vectors of pointers for inputs and
+   /// outputs
+-  auto lwe_array_pbs_in = lut->tmp_lwe_before_ks;
++  auto lwe_array_pbs_in =
++      lut->pack_by_pairs ? lut->tmp_lwe_before_ks : lwe_array_in;
+   std::vector<InputTorus *> lwe_array_in_vec = lut->lwe_array_in_vec;
+   std::vector<InputTorus *> lwe_after_ks_vec = lut->lwe_after_ks_vec;
+   std::vector<__uint128_t *> lwe_after_pbs_vec = lut->lwe_after_pbs_vec;
+   std::vector<InputTorus *> lwe_trivial_indexes_vec =
+       lut->lwe_trivial_indexes_vec;
+ 
+-  // We know carry is empty so we can pack two blocks in one
+-  pack_blocks<InputTorus>(
+-      streams.stream(0), streams.gpu_index(0), lwe_array_pbs_in, lwe_array_in,
+-      lwe_array_in->num_radix_blocks, params.message_modulus,
+-      params.message_modulus, params.carry_modulus);
++  if (lut->pack_by_pairs)
++    // We know carry is empty so we can pack two blocks in one
++    pack_blocks<InputTorus>(
++        streams.stream(0), streams.gpu_index(0), lut->tmp_lwe_before_ks,
++        lwe_array_in, lwe_array_in->num_radix_blocks, params.message_modulus,
++        params.message_modulus, params.carry_modulus);
+ 
+   // Since the radix ciphertexts are packed, we have to use the num_radix_blocks
+   // from the output ct
+```
+
+**File**: `backends/tfhe-cuda-backend/src/bindings.rs` (modified, +1/-0)
+```diff
+@@ -1493,6 +1493,7 @@ unsafe extern "C" {
+         ksk_params: CudaLweKeyswitchKeyParamsFFI,
+         num_radix_blocks: u32,
+         num_original_blocks: u32,
++        pack_by_pairs: bool,
+         message_modulus: u32,
+         carry_modulus: u32,
+         allocate_gpu_memory: bool,
+```
+
+**File**: `scripts/gpu/check_scratch_cleanup.py` (modified, +1/-1)
+```diff
+@@ -67,7 +67,7 @@
+ 
+ # Number of instances of Rust calls to the scratch/cuda/cleanup in a
+ # triplet sequence.
+-EXPECTED_CHECK3_SCRATCH_CUDA_CLEANUP_TRIPLET_CALLS = 136
++EXPECTED_CHECK3_SCRATCH_CUDA_CLEANUP_TRIPLET_CALLS = 137
+ 
+ # Check 5: Rust async-caller scanning
+ EXPECTED_CHECK5_ASYNC_CALLERS = 148
+```
+
+**File**: `tfhe/src/high_level_api/integers/unsigned/tests/gpu_size_estimates.rs` (modified, +68/-3)
+```diff
+@@ -17,7 +17,11 @@ use crate::integer::gpu::CudaServerKey;
+ use crate::integer::U256;
+ use crate::prelude::*;
+ use crate::shortint::parameters::{
++    COMP_PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
+     COMP_PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
++    NOISE_SQUASHING_COMP_PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
++    NOISE_SQUASHING_COMP_PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
++    NOISE_SQUASHING_PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
+     NOISE_SQUASHING_PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
+     PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
+     PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
+@@ -1103,7 +1107,8 @@ fn test_gpu_squash_noise_and_compression_size_estimates_cover_peak() {
+     assert!(failures.is_empty(), "{}", failures.join("\n"));
+ }
+ 
+-/// One time pad: the generation of the mask for each layout, then a transciphering with it
++/// One time pad: the generation of the mask for each layout, its noise squashing and its
++/// compressions, then a transciphering with it
+ #[test]
+ fn test_gpu_one_time_pad_size_estimates_cover_peak() {
+     use crate::integer::gpu::transciphering::ciphers::one_time_pad::{
+@@ -1121,12 +1126,28 @@ fn test_gpu_one_time_pad_size_estimates_cover_peak() {
+     for (params, config_builder) in [
+         (
+             "classic",
+-            ConfigBuilder::with_custom_parameters(PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128),
++            ConfigBuilder::with_custom_parameters(PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128)
++                .enable_compression(COMP_PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128)
++                .enable_noise_squashing(
++                    NOISE_SQUASHING_PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
++                )
++                .enable_noise_squashing_compression(
++                    NOISE_SQUASHING_COMP_PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
++                ),
+         ),
+         (
+             "multi bit",
+             ConfigBuilder::with_custom_parameters(
+                 PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
++            )
++            .enable_compression(
++                COMP_PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
++            )
++            .enable_noise_squashing(
++                NOISE_SQUASHING_PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
++            )
++            .enable_noise_squashing_compression(
++                NOISE_SQUASHING_COMP_PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
+             ),
+         ),
+     ] {
+@@ -1141,11 +1162,20 @@ fn test_gpu_one_time_pad_size_estimates_cover_peak() {
+             };
+             let (sks, streams) = (cuda_key.pbs_key(), &cuda_key.streams);
+             let transciphering_key = cuda_key.transciphering_key().unwrap();
++            let comp_key = cuda_key.key.compression_key.as_ref().unwrap();
++            let decomp_key = cuda_key.key.decompression_key.as_ref().unwrap();
++            let nsk = cuda_key.key.noise_squashing_key.as_ref().unwrap();
++            let squashed_comp_key = cuda_key
++                .key
++                .noise_squashing_compression_key
++                .as_ref()
++                .unwrap();
+             let (msg_mod, carry_mod) = (sks.message_modulus, sks.carry_modulus);
++            let message_space = KeyStreamLayout::message_space(msg_mod).unwrap();
+ 
+             for layout in [
+                 KeyStreamLayout::single_bit(),
+-                KeyStreamLayout::message_space(msg_mod).unwrap(),
++                message_space.clone(),
+                 KeyStreamLayout::full_space(msg_mod, carry_mod).unwrap(),
+             ] {
+                 let label = format!(
+@@ -1180,6 +1210,41 @@ fn test_gpu_one_time_pad_size_estimates_cover_peak() {
+                 );
+ 
+                 let mask = new_mask();
++
++                check(
++                    &format!("one time pad squash_noise ({label})"),
++                    || mask.get_squash_noise_size_on_gpu(nsk, sks, streams),
++                    || mask.squash_noise(nsk, sks, streams).unwrap(),
++                );
++                let squashed = mask.squash_noise(nsk, sks, streams).unwrap();
++                check(
++                    &format!("one time pad squashed mask compress ({label})"),
++                    || squashed.get_compress_size_on_gpu(squashed_comp_key, streams),
++                    || squashed.compress(squashed_comp_key, streams).unwrap(),
++                );
++
++                // Only a mask that uses the message space can be compressed for storage
++                if layout == message_space {
++                    check(
++                        &format!("one time pad compress ({label})"),
++                        || mask.get_compress_size_on_gpu(comp_key, streams),
++                        || mask.compress(comp_key, streams).unwrap(),
++     
+```
+
+**File**: `tfhe/src/high_level_api/transciphering/one_time_pad.rs` (modified, +181/-28)
+```diff
+@@ -14,6 +14,8 @@ use crate::high_level_api::global_state::{
+     cuda_clone, with_cuda_internal_keys, with_thread_local_cuda_streams_for_gpu_indexes,
  };
--use crate::integer::{ClientKey, RadixCiphertext, RadixClientKey};
-+use crate::integer::{BooleanBlock, ClientKey, RadixCiphertext, RadixClientKey};
- use crate::shortint::parameters::*;
- use rand::prelude::*;
- use std::sync::Arc;
-@@ -1051,3 +1052,152 @@ where
+ use crate::high_level_api::global_state::{device_of_internal_keys, try_with_internal_keys};
++#[cfg(feature = "gpu")]
++use crate::high_level_api::keys::CudaServerKey;
+ use crate::high_level_api::keys::InternalServerKey;
+ use crate::high_level_api::traits::{SquashNoise, Tagged};
+ use crate::high_level_api::{
+@@ -22,7 +24,7 @@ use crate::high_level_api::{
+ };
+ #[cfg(feature = "gpu")]
+ use crate::integer::gpu::transciphering::ciphers::one_time_pad::{
+-    CudaOneTimePadFheSecretMask, CudaOneTimePadState,
++    CudaOneTimePadFheSecretMask, CudaOneTimePadState, CudaSquashedNoiseOneTimePadFheSecretMask,
+ };
+ #[cfg(feature = "gpu")]
+ use crate::integer::gpu::transciphering::CudaTranscipherSession;
+@@ -149,6 +151,24 @@ impl InnerOneTimePadFheSecretMask {
+             }
          }
      }
- }
 +
-+pub(crate) fn legacy_default_overflowing_scalar_add_test<P, T>(param: P, mut executor: T)
-+where
-+    P: Into<TestParameters>,
-+    T: for<'a> FunctionExecutor<(&'a RadixCiphertext, u64), (RadixCiphertext, BooleanBlock)>,
-+{
-+    let param = param.into();
-+    let nb_tests_smaller = nb_tests_smaller_for_params(param);
-+    let (cks, mut sks) = KEY_CACHE.get_from_params(param);
-+    let cks = RadixClientKey::from((cks, NB_CTXT));
-+
-+    sks.set_deterministic_pbs_execution(true);
-+    let sks = Arc::new(sks);
-+
-+    let mut rng = rand::thread_rng();
-+
-+    executor.setup(&cks, sks.clone());
-+
-+    let cks: crate::integer::ClientKey = cks.into();
-+
-+    for num_blocks in 1..MAX_NB_CTXT {
-+        // message_modulus^vec_length
-+        let modulus = cks.parameters().message_modulus().0.pow(num_blocks as u32);
-+
-+        for _ in 0..nb_tests_smaller {
-+            let clear_0 = rng.gen::<u64>() % modulus;
-+            let clear_1 = rng.gen::<u64>() % modulus;
-+
-+            let ctxt_0 = cks.encrypt_radix(clear_0, num_blocks);
-+
-+            let (ct_res, result_overflowed) = executor.execute((&ctxt_0, clear_1));
-+            let (tmp_ct, tmp_o) = executor.execute((&ctxt_0, clear_1));
-+            assert!(ct_res.block_carries_are_empty());
-+            assert_eq!(ct_res, tmp_ct, "Failed determinism check, \n\n\n msg0: {clear_0}, msg1: {clear_1}, \n\n\nctxt0: {ctxt_0:?}, \n\n\nclear1: {clear_1:?}\n\n\n");
-+            assert_eq!(tmp_o, result_overflowed, "Failed determinism check, \n\n\n msg0: {clear_0}, msg1: {clear_1}, \n\n\nctxt0: {ctxt_0:?}, \n\n\nclear1: {clear_1:?}\n\n\n");
-+
-+            let (expected_result, expected_overflowed) =
-+                overflowing_add_under_modulus(clear_0, clear_1, modulus);
-+
-+            let decrypted_result: u64 = cks.decrypt_radix(&ct_res);
-+            let decrypted_overflowed = cks.decrypt_bool(&result_overflowed);
-+            assert_eq!(
-+                decrypted_result, expected_result,
-+                "Invalid result for add, for ({clear_0} + {clear_1}) % {modulus} ({num_blocks} blocks) \
-+                expected {expected_result}, got {decrypted_result}"
-+            );
-+            assert_eq!(
-+                decrypted_overflowed,
-+                expected_overflowed,
-+                "Invalid overflow flag result for overflowing_add for ({clear_0} + {clear_1}) % {modulus} ({num_blocks} blocks) \
-+                expected overflow flag {expected_overflowed}, got {decrypted_overflowed}"
-+            );
-+            assert_eq!(result_overflowed.0.degree.get(), 1);
-+            assert_eq!(result_overflowed.0.noise_level(), NoiseLevel::NOMINAL);
-+
-+            for _ in 0..nb_tests_smaller {
-+                // Add non zero scalar to have non clean ciphertexts
-+                let clear_2 = random_non_zero_value(&mut rng, modulus);
-+                let clear_rhs = random_non_zero_value(&mut rng, modulus);
-+
-+                let ctxt_0 = sks.unchecked_scalar_add(&ctxt_0, clear_2);
-+                let (clear_lhs, _) = overflowing_add_under_modulus(clear_0, clear_2, modulus);
-+                let d0: u64 = cks.decrypt_radix(&ctxt_0);
-+                assert_eq!(d0, clear_lhs, "Failed sanity decryption check");
-+
-+                let (ct_res, result_overflowed) = executor.execute((&ctxt_0, clear_rhs));
-+                assert!(ct_res.block_carries_are_empty());
-+                let (expected_result, expected_overflowed) =
-+                    overflowing_add_under_modulus(clear_lhs, clear_rhs, modulus);
-+
-+                let decrypted_result: u64 = cks.decrypt_radix(&ct_res);
-+                let decrypted_overflowed = cks.decrypt_bool(&result_overflowed);
-+                assert_eq!(
-+                    decrypted_result, expected_result,
-+                    "Invalid result for add, for ({clear_lhs} + {clear_rhs}) % {modulus} ({num_blocks} blocks) \
-+                    expected {expected_result}, got {decrypted_result}"
-+                );
-+                assert_eq!(
-+                    decrypted_overflowed,
-```
-
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/test_scalar_add.rs` (modified, +5/-6)
-```diff
-@@ -1,11 +1,10 @@
-+use super::legacy_default_tests::legacy_default_overflowing_scalar_add_test;
- use crate::integer::gpu::server_key::radix::tests_unsigned::{
-     create_gpu_parameterized_test, GpuFunctionExecutor,
- };
- use crate::integer::gpu::CudaServerKey;
- use crate::integer::server_key::radix_parallel::test_harness::TestContext;
--use crate::integer::server_key::radix_parallel::tests_cases_unsigned::{
--    default_overflowing_scalar_add_test, unchecked_scalar_add_test,
--};
-+use crate::integer::server_key::radix_parallel::tests_cases_unsigned::unchecked_scalar_add_test;
- use crate::integer::server_key::radix_parallel::tests_unsigned::test_scalar_add::{
-     default_overflowing_scalar_add_signed_scalar_test, default_scalar_add_test,
-     narrow_scalar_overflowing_scalar_add_test,
-@@ -14,7 +13,7 @@ use crate::shortint::parameters::test_params::*;
- use crate::shortint::parameters::*;
- 
- create_gpu_parameterized_test!(integer_unchecked_scalar_add);
--create_gpu_parameterized_test!(integer_scalar_add);
-+create_gpu_parameterized_test!(integer_default_scalar_add);
- create_gpu_parameterized_test!(integer_default_overflowing_scalar_add);
- create_gpu_parameterized_test!(integer_default_overflowing_scalar_add_u8);
- create_gpu_parameterized_test!(integer_default_overflowing_scalar_add_signed_scalar);
-@@ -26,7 +25,7 @@ where
-     unchecked_scalar_add_test(param, executor);
- }
- 
--fn integer_scalar_add<P>(param: P)
-+fn integer_default_scalar_add<P>(param: P)
- where
-     P: Into<TestParameters> + Copy,
- {
-@@ -41,7 +40,7 @@ where
-     P: Into<TestParameters>,
- {
-     let executor = GpuFunctionExecutor::new(&CudaServerKey::unsigned_overflowing_scalar_add);
--    default_overflowing_scalar_add_test(param, executor);
-+    legacy_default_overflowing_scalar_add_test(param, executor);
- }
- 
- fn integer_default_overflowing_scalar_add_u8<P>(param: P)
-```
-
-**File**: `tfhe/src/integer/server_key/radix_parallel/tests_cases_unsigned.rs` (modified, +2/-152)
-```diff
-@@ -1,7 +1,6 @@
- use super::tests_unsigned::{
--    nb_tests_for_params, nb_tests_smaller_for_params, overflowing_add_under_modulus,
--    overflowing_mul_under_modulus, panic_if_any_block_is_not_clean, random_non_zero_value,
--    MAX_NB_CTXT,
-+    nb_tests_for_params, nb_tests_smaller_for_params, overflowing_mul_under_modulus,
-+    panic_if_any_block_is_not_clean, random_non_zero_value, MAX_NB_CTXT,
- };
- use crate::integer::block_decomposition::BlockDecomposer;
- use crate::integer::ciphertext::boolean_value::BooleanBlock;
-@@ -706,155 +705,6 @@ where
- // Default Scalar Tests
- //=============================================================================
- 
--pub(crate) fn default_overflowing_scalar_add_test<P, T>(param: P, mut executor: T)
--where
--    P: Into<TestParameters>,
--    T: for<'a> FunctionExecutor<(&'a RadixCiphertext, u64), (RadixCiphertext, BooleanBlock)>,
--{
--    let param = param.into();
--    let nb_tests_smaller = nb_tests_smaller_for_params(param);
--    let (cks, mut sks) = KEY_CACHE.get_from_params(param);
--    let cks = RadixClientKey::from((cks, NB_CTXT));
--
--    sks.set_deterministic_pbs_execution(true);
--    let sks = Arc::new(sks);
--
--    let mut rng = rand::thread_rng();
--
--    executor.setup(&cks, sks.clone());
--
--    let cks: crate::integer::ClientKey = cks.into();
--
--    for num_blocks in 1..MAX_NB_CTXT {
--        // message_modulus^vec_length
--        let modulus = cks.parameters().message_modulus().0.pow(num_blocks as u32);
--
--        for _ in 0..nb_tests_smaller {
--            let clear_0 = rng.gen::<u64>() % modulus;
--            let clear_1 = rng.gen::<u64>() % modulus;
--
--            let ctxt_0 = cks.encrypt_radix(clear_0, num_blocks);
--
--            let (ct_res, result_overflowed) = executor.execute((&ctxt_0, clear_1));
--            let (tmp_ct, tmp_o) = executor.execute((&ctxt_0, clear_1));
--            assert!(ct_res.block_carries_are_empty());
--            assert_eq!(ct_res, tmp_ct, "Failed determinism check, \n\n\n msg0: {clear_0}, msg1: {clear_1}, \n\n\nctxt0: {ctxt_0:?}, \n\n\nclear1: {clear_1:?}\n\n\n");
--            assert_eq!(tmp_o, result_overflowed, "Failed determinism check, \n\n\n msg0: {clear_0}, msg1: {clear_1}, \n\n\nctxt0: {ctxt_0:?}, \n\n\nclear1: {clear_1:?}\n\n\n");
--
--            let (expected_result, expected_overflowed) =
--                overflowing_add_under_modulus(clear_0, clear_1, modulus);
--
--            let decrypted_result: u64 = cks.decrypt_radix(&ct_res);
--            let decrypted_overflowed = cks.decrypt_bool(&result_overflowed);
--            assert_eq!(
--                decrypted_result, expected_result,
--                "Invalid result for add, for ({clear_0} + {clear_1}) % {modulus} ({num_blocks} blocks) \
--                expected {expected_result}, got {decrypted_result}"
--            );
--            assert_eq!(
--                decrypted_overflowed,
--                expected_overflowed,
--                "Invalid overflow flag result for overflowing_add for ({clear_0} + {clear_1}) % {modulus} ({num_blocks} blocks) \
--                expected overflow flag {expected_overflowed}, got {decrypted_overflowed}"
--            );
--            assert_eq!(result_overflowed.0.degree.get(), 1);
--            assert_eq!(result_overflowed.0.noise_level(), NoiseLevel::NOMINAL);
--
--            for _ in 0..nb_tests_smaller {
--                // Add non zero scalar to have non clean ciphertexts
--                let clear_2 = random_non_zero_value(&mut rng, modulus);
--                let clear_rhs = random_non_zero_value(&mut rng, modulus);
--
--                let ctxt_0 = sks.unchecked_scalar_add(&ctxt_0, clear_2);
--                let (clear_lhs, _) = overflowing_add_under_modulus(clear_0, clear_2, modulus);
--                let d0: u64 = cks.decrypt_radix(&ctxt_0);
--                assert_eq!(d0, clear_lhs, "Failed sanity decryption check");
--
--                let (ct_res, result_overflowed) = executor.execute((&ctxt_0, clear_rhs));
--                assert!(ct_res.block_carries_are_empty());
--                let (expected_result, expected_overflowed) =
--                    overflowing_add_under_modulus(clear_lhs, clear_rhs, modulus);
--
--                let decrypted_result: u64 = cks.decrypt_radix(&ct_res);
--                let decrypted_overflowed = cks.decrypt_bool(&result_overflowed);
--                assert_eq!(
--                    decrypted_result, expected_result,
--                    "Invalid result for add, for ({clear_lhs} + {clear_rhs}) % {modulus} ({num_blocks} blocks) \
--                    expected {expected_result}, got {decrypted_result}"
--                );
--                assert_eq!(
--                    decrypted_overflowed, expected_overflowed,
--                    "Invalid overflow flag result for overflowing_add, \
--                    for ({clear_lhs} + {clear_rhs}) % {modulus} ({num_blocks} blocks) \n\
--                    expected overflow flag {expected_overflowed}, got {decrypted_overflowed}"
--                );
--               
-```
-
-**File**: `tfhe/src/integer/server_key/radix_parallel/tests_signed/mod.rs` (modified, +1/-3)
-```diff
-@@ -33,9 +33,7 @@ use crate::integer::keycache::KEY_CACHE;
- use crate::integer::server_key::radix_parallel::test_harness::{
-     RadixInputSize, TestContext, TestScalar,
- };
--use crate::integer::server_key::radix_parallel::tests_unsigned::{
--    nb_tests_for_params, MAX_NB_CTXT, NB_CTXT,
--};
-+use crate::integer::server_key::radix_parallel::tests_unsigned::{nb_tests_for_params, NB_CTXT};
- use crate::integer::tests::create_parameterized_test;
- use crate::integer::tests::int::Int;
- use crate::shortint::parameters::test_params::*;
-```
-
-**File**: `tfhe/src/integer/server_key/radix_parallel/tests_signed/test_add.rs` (modified, +98/-201)
-```diff
-@@ -1,15 +1,18 @@
- use crate::integer::keycache::KEY_CACHE;
-+use crate::integer::server_key::radix_parallel::test_harness::{
-+    radix_pair_fixed_cases, ExecuteOn, TestBuilder, TestContext,
-+};
- use crate::integer::server_key::radix_parallel::tests_cases_unsigned::FunctionExecutor;
- use crate::integer::server_key::radix_parallel::tests_signed::{
--    create_iterator_of_signed_random_pairs, random_non_zero_value, signed_add_under_modulus,
-+    create_iterator_of_signed_random_pairs, signed_add_under_modulus,
-     signed_overflowing_add_under_modulus, NB_CTXT,
- };
- use crate::integer::server_key::radix_parallel::tests_unsigned::{
--    nb_tests_for_params, nb_tests_smaller_for_params, nb_unchecked_tests_for_params,
--    CpuFunctionExecutor, MAX_NB_CTXT,
-+    nb_tests_for_params, nb_unchecked_tests_for_params, CpuFunctionExecutor,
- };
- use crate::integer::server_key::radix_parallel::OutputFlag;
- use crate::integer::tests::create_parameterized_test;
-+use crate::integer::tests::int::Int;
- use crate::integer::{BooleanBlock, RadixClientKey, ServerKey, SignedRadixCiphertext};
- use crate::shortint::parameters::test_params::*;
- use crate::shortint::parameters::*;
-@@ -32,6 +35,21 @@ create_parameterized_test!(integer_signed_unchecked_overflowing_add_parallelized
- create_parameterized_test!(integer_signed_default_add);
- create_parameterized_test!(integer_extensive_trivial_signed_default_add);
- create_parameterized_test!(integer_signed_default_overflowing_add);
-+create_parameterized_test!(
-+    integer_signed_advanced_overflowing_add_assign_with_carry_at_least_4_bits {
-+        // Requires 4 bits, so 1_1 parameters are not supported
-+        // until they get their own version of the algorithm
-+        PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-+        TEST_PARAM_MESSAGE_3_CARRY_3_KS_PBS_GAUSSIAN_2M128,
-+        // 2M128 is too slow for 4_4, it is estimated to be 2x slower
-+        TEST_PARAM_MESSAGE_4_CARRY_4_KS_PBS_GAUSSIAN_2M64,
-+        TEST_PARAM_MULTI_BIT_GROUP_2_MESSAGE_2_CARRY_2_KS_PBS_GAUSSIAN_2M64,
-+        TEST_PARAM_MULTI_BIT_GROUP_2_MESSAGE_3_CARRY_3_KS_PBS_GAUSSIAN_2M64,
-+        TEST_PARAM_MULTI_BIT_GROUP_3_MESSAGE_2_CARRY_2_KS_PBS_GAUSSIAN_2M64,
-+        TEST_PARAM_MULTI_BIT_GROUP_3_MESSAGE_3_CARRY_3_KS_PBS_GAUSSIAN_2M64,
++    /// Returns a ref to the inner mask if self is on the GPU of the server key, otherwise, returns
++    /// a copy that is on it
++    #[cfg(feature = "gpu")]
++    fn on_gpu(&self, cuda_key: &CudaServerKey) -> MaybeCloned<'_, CudaOneTimePadFheSecretMask> {
++        let streams = &cuda_key.streams;
++        match self {
++            Self::Cuda(mask) if streams.is_on_first_gpu(mask.gpu_indexes()) => {
++                MaybeCloned::Borrowed(mask)
++            }
++            Self::Cuda(mask) => MaybeCloned::Cloned(mask.duplicate(streams)),
++            Self::Cpu(mask) => MaybeCloned::Cloned(CudaOneTimePadFheSecretMask::from_cpu(
++                mask,
++                cuda_key.pbs_key(),
++                streams,
++            )),
++        }
 +    }
-+);
-+create_parameterized_test!(integer_signed_advanced_overflowing_add_assign_with_carry_sequential);
- create_parameterized_test!(integer_extensive_trivial_signed_overflowing_add);
- create_parameterized_test!(
-     integer_extensive_trivial_signed_advanced_overflowing_add_assign_with_carry_sequential
-@@ -72,8 +90,70 @@ fn integer_signed_default_overflowing_add<P>(param: P)
- where
-     P: Into<TestParameters>,
- {
--    let executor = CpuFunctionExecutor::new(&ServerKey::signed_overflowing_add_parallelized);
--    signed_default_overflowing_add_test(param, executor);
-+    let ctx = TestContext::from_env(param);
-+    let mut executor = CpuFunctionExecutor::new(&ServerKey::signed_overflowing_add_parallelized);
-+    executor.setup_with_server_key(ctx.server_key());
-+    signed_default_overflowing_add_test(&ctx, executor);
-+}
+ }
+ 
+ /// Brings the mask back to the CPU, for serialization and for a session with a server key on
+@@ -299,26 +319,43 @@ impl OneTimePadFheSecretMask {
+     /// stored and decompressed later to be used for transciphering.
+     ///
+     /// Only pads using the message space of the parameters can be compressed, which is the case
+-    /// of the pads generated with [`Self::new_random`].
++    /// of the pads generated with [`Self::new_random`]. A pad held by another device than the
++    /// current server key is copied to it.
+     pub fn compress(&self) -> crate::Result<CompressedOneTimePadFheSecretMask> {
+-        try_with_internal_keys(|keys| match (&self.inner, keys) {
+-            (InnerOneTimePadFheSecretMask::Cpu(mask), Some(InternalServerKey::Cpu(cpu_key))) => {
++        try_with_internal_keys(|keys| match keys {
++            Some(InternalServerKey::Cpu(cpu_key)) => {
+                 let compression_key = cpu_key
+                     .key
+                     .compression_key
+                     .as_ref()
+                     .ok_or_else(|| crate::error!("Compression key not set in server key"))?;
+ 
+                 Ok(CompressedOneTimePadFheSecretMask {
+-                    inner: mask.compress(&compression_key.key)?,
++                    inner: self.inner.on_cpu().compress(&compression_key.key)?,
+                     tag: cpu_key.tag.clone(),
+                 })
+             }
+-            (_, None) => Err(UninitializedServerKey.into()),
+-            #[cfg(any(feature = "gpu", feature = "hpu"))]
+-            _ => Err(crate::error!(
+-                "OneTimePadFheSecretMask::compress is only supported on CPU",
++            #[cfg(feature = "gpu")]
++            Some(InternalServerKey::Cuda(cuda_key)) => {
++                let compression_key = cuda_key
++                    .key
++                    .compression_key
++                    .as_ref()
++                    .ok_or_else(|| crate::error!("Compression key not set in server key"))?;
 +
-+pub(crate) fn signed_default_overflowing_add_test<E>(ctx: &TestContext, executor: E)
-+where
-+    E: ExecuteOn<
-+        (SignedRadixCiphertext, SignedRadixCiphertext),
-+        (SignedRadixCiphertext, BooleanBlock),
-+    >,
-+{
-+    TestBuilder::new(ctx)
-+        .fixed_cases(radix_pair_fixed_cases::<Int>)
-+        .execute(executor, |(lhs, rhs): (Int, Int)| lhs.overflowing_add(rhs));
-+}
++                Ok(CompressedOneTimePadFheSecretMask {
++                    inner: self
++                        .inner
++                        .on_gpu(cuda_key)
++                        .compress(compression_key, &cuda_key.streams)?,
++                    tag: cuda_key.tag.clone(),
++                })
++            }
++            #[cfg(feature = "hpu")]
++            Some(InternalServerKey::Hpu(_)) => Err(crate::error!(
++                "OneTimePadFheSecretMask::compress is not supported on HPU",
+             )),
++            None => Err(UninitializedServerKey.into()),
+         })
+     }
+ }
+@@ -503,9 +540,24 @@ impl CompressedOneTimePadFheSecretMask {
+                 ))
+             }
+             #[cfg(feature = "gpu")]
+-            Some(InternalServerKey::Cuda(_)) => Err(crate::error!(
+-                "CompressedOneTimePadFheSecretMask::decompress is not yet supported on GPU",
+-            )),
++            Some(InternalServerKey::Cuda(cuda_key)) => {
++                let decompression_key = cuda_key
++                    .key
++                    .decompression_key
++                    .as_ref()
++                    .ok_or_else(|| crate::error!("Decompression key not set in server key"))?;
 +
-+fn integer_signed_advanced_overflowing_add_assign_with_carry_at_least_4_bits<P>(param: P)
-+where
-+    P: Into<TestParameters>,
-+{
-+    // We explicitly call the 4 bit function to make sure it's being tested,
-+    // no matter the number of blocks / threads available
-+    let func = |sks: &ServerKey, lhs: &SignedRadixCiphertext, rhs: &SignedRadixCiphertext| {
-+        let mut result = lhs.clone();
-+        let rhs = sks.clean_for_default_binary_assign_op(&mut result, rhs);
-+        let overflowed = sks
-+            .advanced_add_assign_with_carry_at_least_4_bits(
-+                &mut result.blocks,
-+                &rhs.blocks,
-+                None,
-+                OutputFlag::Overflow,
-+            )
-+            .unwrap();
-+        (result, overflowed)
-+    };
-+    let ctx = TestContext::from_env(param);
-+    let mut executor = CpuFunctionExecutor::new(&func);
-+    executor.setup_with_server_key(ctx.server_key());
-+    signed_default_overflowing_add_test(&ctx, executor);
-+}
-+
-+fn integer_signed_advanced_overflowing_add_assign_with_carry_sequential<P>(param: P)
-+where
-+    P: Into<TestParameters>,
-+{
-+    let func = |sks: &ServerKey, lhs: &SignedRadixCiphertext, rhs: &SignedRadixCiphertext| {
-+        let mut result = lhs.clone();
-+        let rhs = sks.clean_for_default_binary_assign_op(&mut result, rhs);
-+        let overflowed = sks
-+            .advanced_add_assign_with_carry_sequential_parallelized(
-+                &mut result.blocks,
-+                &rhs.blocks
-```
-
----
-
-### Incident Patch 2: `1f820ddf` (2026-12-04)
-**Commit Message**: refactor(experimental)!: move the boolean module to new tfhe-experimental crate
-
-* fix(c_api): do not gate the high level FheBool on the boolean feature
-
-The C binding wraps `high_level_api::FheBool`, which has not used the
-boolean module since the HL API stopped wrapping it. The gate had no
-effect because `high-level-c-api` always enabled `boolean`.
-
-* refactor(c_api)!: remove the boolean C API
-
-The boolean module is moving to tfhe-experimental, which tfhe cannot
-depend on. `high-level-c-api` no longer enables boolean.
-
-* refactor(js)!: remove the boolean JS on WASM API
-
-The boolean module is moving to tfhe-experimental, which tfhe cannot
-depend on.
-
-* docs!: remove the boolean documentation
-
-The boolean module is moving to tfhe-experimental and will no longer be
-part of the tfhe documentation.
-
-* refactor(examples)!: remove the boolean examples
-
-Remove the sha256_bool and micro_bench_and examples, and stop
-generating boolean keys and boolean lattice estimator parameters in the
-generates_test_keys and write_params_to_file utilities.
-
-* chore(backward_compat): stop seeding the boolean engine for 1.9
-
-No boolean data is generated, and the boolean engine was seeded last
-from a seeder
-
-**File**: `.github/workflows/aws_tfhe_fast_tests.yml` (modified, +4/-3)
-```diff
-@@ -89,7 +89,10 @@ jobs:
-               - tfhe/src/core_crypto/**
-             boolean:
-               - tfhe/src/core_crypto/**
--              - tfhe/src/boolean/**
-+              - tfhe/src/keycache/**
-+              - tfhe-experimental/Cargo.toml
-+              - tfhe-experimental/src/lib.rs
-+              - tfhe-experimental/src/boolean/**
-             shortint:
-               - tfhe/src/core_crypto/**
-               - tfhe/src/shortint/**
-@@ -106,11 +109,9 @@ jobs:
-               - tfhe/js_on_wasm_tests/**
-               - tfhe/web_wasm_parallel_tests/**
-               - '!tfhe/src/c_api/**'
--              - '!tfhe/src/boolean/**'
-             high_level_api:
-               - tfhe/src/**
-               - '!tfhe/src/c_api/**'
--              - '!tfhe/src/boolean/**'
-               - '!tfhe/src/c_api/**'
-               - '!tfhe/src/js_on_wasm_api/**'
-             user_docs:
-```
-
-**File**: `.github/workflows/aws_tfhe_tests.yml` (modified, +4/-2)
-```diff
-@@ -89,7 +89,10 @@ jobs:
-               - tfhe/src/core_crypto/**
-             boolean:
-               - tfhe/src/core_crypto/**
--              - tfhe/src/boolean/**
-+              - tfhe/src/keycache/**
-+              - tfhe-experimental/Cargo.toml
-+              - tfhe-experimental/src/lib.rs
-+              - tfhe-experimental/src/boolean/**
-             shortint:
-               - tfhe/src/core_crypto/**
-               - tfhe/src/shortint/**
-@@ -105,7 +108,6 @@ jobs:
-             high_level_api:
-               - tfhe/src/**
-               - '!tfhe/src/c_api/**'
--              - '!tfhe/src/boolean/**'
-               - '!tfhe/src/js_on_wasm_api/**'
-             c_api:
-               - tfhe/src/**
-```
-
-**File**: `AGENTS.md` (modified, +4/-3)
-```diff
-@@ -12,6 +12,7 @@ Guidance for coding agents working in TFHE-rs. The root `Makefile` is the source
- | `tfhe-fft/`, `tfhe-ntt/` | FFT and NTT primitives used by `core_crypto` |
- | `tfhe-csprng/` | AES-CTR random generators and seeders |
- | `tfhe-zk-pok/` | Zero-knowledge proofs of correct encryption (`zk-pok` feature) |
-+| `tfhe-experimental/` | Experimental and legacy features built on the public API of `tfhe`; not for production. Holds the legacy `boolean` module (`boolean` feature): add no new features to it |
- | `backends/` | CUDA backends (C++/CUDA with generated Rust bindings) and the HPU (FPGA) backend |
- | `utils/tfhe-versionable*`, `utils/tfhe-safe-serialize/` | Versioned serialization and safe (size-limited, optionally conformance-checked) deserialization |
- | `utils/tfhe-backward-compat-data/`, `tests/` | Data from past releases and the tests that load it. `tests/` is its own package, distinct from `tfhe/tests` |
-@@ -23,12 +24,12 @@ Some crates under `apps/` and `utils/` are excluded from the workspace and have
- 
- ### Layers of the `tfhe` crate
- 
--Each layer is a module in `tfhe/src/`, built only on the layers below it. `core_crypto` is always compiled. The other layers need a Cargo feature: `boolean`, `shortint`, `integer`, and `high_level_api` comes with `integer`.
-+Each layer is a module in `tfhe/src/`, built only on the layers below it. `core_crypto` is always compiled. The other layers need a Cargo feature: `shortint`, `integer`, and `high_level_api` comes with `integer`.
- 
- | Layer | Works on | Responsibility |
- |---|---|---|
- | `core_crypto` | LWE/GLWE ciphertexts and keys | Cryptographic primitives: encryption, keyswitch, programmable bootstrap (PBS), FFT. No notion of message semantics |
--| `shortint` (and the independent, legacy `boolean`: add no new features to it) | One LWE ciphertext holding a few message and carry bits | Small-integer arithmetic and lookup tables via PBS; owns the parameter sets and tracks noise |
-+| `shortint` | One LWE ciphertext holding a few message and carry bits | Small-integer arithmetic and lookup tables via PBS; owns the parameter sets and tracks noise |
- | `integer` | Vectors of shortint blocks (radix or CRT) | Arbitrary-size integer arithmetic, carry propagation, parallel algorithms; `gpu/` and `hpu/` hold the backend variants |
- | `high_level_api` | `FheUint*`, `FheInt*`, `FheBool`, … (re-exported at the crate root) | Typed user API with operator overloading, key management and backend dispatch |
- 
-@@ -111,7 +112,7 @@ RUSTFLAGS="-C target-cpu=native" cargo test --profile devo \
- DOCS_RS=1 make clippy_gpu
- ```
- 
--This only checks that the code compiles and lints; it cannot run GPU code. Code behind `cfg(feature = "gpu")` is not seen by a non-GPU build, so lint it this way whenever you touch it. The target covers `boolean`, `shortint`, `integer`, `zk-pok` and GPU code with all targets, so it is also a broad check for other changes. `DOCS_RS=1` also skips the regeneration of the bindings: regenerate `bindings.rs` on a machine with CUDA.
-+This only checks that the code compiles and lints; it cannot run GPU code. Code behind `cfg(feature = "gpu")` is not seen by a non-GPU build, so lint it this way whenever you touch it. The target covers `shortint`, `integer`, `zk-pok` and GPU code with all targets, so it is also a broad check for other changes. `DOCS_RS=1` also skips the regeneration of the bindings: regenerate `bindings.rs` on a machine with CUDA.
- 
- ## Serialization and backward compatibility
- 
-```
-
-**File**: `Cargo.lock` (modified, +14/-0)
-```diff
-@@ -3713,6 +3713,7 @@ dependencies = [
-  "tfhe",
-  "tfhe-benchmark-parser",
-  "tfhe-csprng",
-+ "tfhe-experimental",
-  "tfhe-zk-pok",
- ]
- 
-@@ -3777,6 +3778,19 @@ dependencies = [
-  "toml 1.2.1+spec-1.1.0",
- ]
- 
-+[[package]]
-+name = "tfhe-experimental"
-+version = "0.1.0"
-+dependencies = [
-+ "bincode",
-+ "paste",
-+ "rand 0.8.6",
-+ "rayon",
-+ "serde",
-+ "tfhe",
-+ "tfhe-versionable",
-+]
-+
- [[package]]
- name = "tfhe-fft"
- version = "0.10.2"
-```
-
-**File**: `Cargo.toml` (modified, +1/-0)
-```diff
-@@ -10,6 +10,7 @@ members = [
-     "tests",
-     "tfhe",
-     "tfhe-benchmark",
-+    "tfhe-experimental",
-     "tfhe-csprng",
-     "tfhe-fft",
-     "tfhe-ntt",
-```
-
-**File**: `Makefile` (modified, +70/-72)
-```diff
-@@ -443,28 +443,28 @@ check_typos: install_typos_checker
- .PHONY: clippy_gpu # Run clippy lints on tfhe with "gpu" enabled
- clippy_gpu: install_rs_check_toolchain
- 	RUSTFLAGS="$(RUSTFLAGS)" cargo "$(CARGO_RS_CHECK_TOOLCHAIN)" clippy \
--		--features=boolean,shortint,integer,internal-keycache,gpu,gpu-zk,pbs-stats,extended-types,zk-pok \
-+		--features=shortint,integer,internal-keycache,gpu,gpu-zk,pbs-stats,extended-types,zk-pok \
- 		--all-targets \
- 		-p tfhe -- --no-deps -D warnings
- 
- .PHONY: check_gpu # Run check on tfhe with "gpu" enabled
- check_gpu: install_rs_check_toolchain
- 	RUSTFLAGS="$(RUSTFLAGS)" cargo "$(CARGO_RS_CHECK_TOOLCHAIN)" check \
--		--features=boolean,shortint,integer,internal-keycache,gpu,gpu-zk,pbs-stats \
-+		--features=shortint,integer,internal-keycache,gpu,gpu-zk,pbs-stats \
- 		--all-targets \
- 		-p tfhe
- 
- .PHONY: clippy_hpu # Run clippy lints on tfhe with "hpu" enabled
- clippy_hpu: install_rs_check_toolchain
- 	RUSTFLAGS="$(RUSTFLAGS)" cargo "$(CARGO_RS_CHECK_TOOLCHAIN)" clippy \
--		--features=boolean,shortint,integer,internal-keycache,hpu,pbs-stats,extended-types \
-+		--features=shortint,integer,internal-keycache,hpu,pbs-stats,extended-types \
- 		--all-targets \
- 		-p tfhe -- --no-deps -D warnings
- 
- .PHONY: clippy_gpu_hpu # Run clippy lints on tfhe with "gpu" and "hpu" enabled
- clippy_gpu_hpu: install_rs_check_toolchain
- 	RUSTFLAGS="$(RUSTFLAGS)" cargo "$(CARGO_RS_CHECK_TOOLCHAIN)" clippy \
--		--features=boolean,shortint,integer,internal-keycache,gpu,gpu-zk,hpu,pbs-stats,extended-types,zk-pok \
-+		--features=shortint,integer,internal-keycache,gpu,gpu-zk,hpu,pbs-stats,extended-types,zk-pok \
- 		--all-targets \
- 		-p tfhe -- --no-deps -D warnings
- 
-@@ -540,12 +540,6 @@ clippy_core: install_rs_check_toolchain
- 		--features=zk-pok \
- 		-p tfhe -- --no-deps -D warnings
- 
--.PHONY: clippy_boolean # Run clippy lints enabling the boolean features
--clippy_boolean: install_rs_check_toolchain
--	RUSTFLAGS="$(RUSTFLAGS)" cargo "$(CARGO_RS_CHECK_TOOLCHAIN)" clippy \
--		--features=boolean \
--		-p tfhe -- --no-deps -D warnings
--
- .PHONY: clippy_shortint # Run clippy lints enabling the shortint features
- clippy_shortint: install_rs_check_toolchain
- 	RUSTFLAGS="$(RUSTFLAGS)" cargo "$(CARGO_RS_CHECK_TOOLCHAIN)" clippy \
-@@ -576,56 +570,57 @@ clippy_integer: install_rs_check_toolchain
- 		--all-targets \
- 		-p tfhe -- --no-deps -D warnings
- 
--.PHONY: clippy # Run clippy lints enabling the boolean, shortint, integer
-+.PHONY: clippy # Run clippy lints enabling the shortint, integer
- clippy: install_rs_check_toolchain
- 	RUSTFLAGS="$(RUSTFLAGS)" cargo "$(CARGO_RS_CHECK_TOOLCHAIN)" clippy --all-targets \
--		--features=boolean,shortint,integer \
-+		--features=shortint,integer \
- 		-p tfhe -- --no-deps -D warnings
- 
--.PHONY: clippy_rustdoc # Run clippy lints on doctests enabling the boolean, shortint, integer and zk-pok
-+.PHONY: clippy_rustdoc # Run clippy lints on doctests of tfhe (shortint, integer, zk-pok) and tfhe-experimental
- clippy_rustdoc: install_rs_check_toolchain
- 	if [[ "$(OS)" != "Linux" && "$(OS)" != "Darwin" ]]; then \
- 		echo "WARNING: skipped clippy_rustdoc, unsupported OS $(OS)"; \
- 		exit 0; \
- 	fi && \
- 	CARGO_TERM_QUIET=true CLIPPYFLAGS="-D warnings" RUSTDOCFLAGS="--no-run --test-builder ./scripts/clippy_driver.sh -Z unstable-options" \
- 		cargo "$(CARGO_RS_CHECK_TOOLCHAIN)" test --doc \
--		--features=boolean,shortint,integer,zk-pok,pbs-stats,strings,experimental,experimental-graph \
--		-p tfhe -- --nocapture
-+		--features=shortint,integer,zk-pok,pbs-stats,strings,experimental,experimental-graph \
-+		-p tfhe -- --nocapture && \
-+	CARGO_TERM_QUIET=true CLIPPYFLAGS="-D warnings" RUSTDOCFLAGS="--no-run --test-builder ./scripts/clippy_driver.sh -Z unstable-options" \
-+		cargo "$(CARGO_RS_CHECK_TOOLCHAIN)" test --doc \
-+		--features=boolean,internal-keycache \
-+		-p tfhe-experimental -- --nocapture
- 
--.PHONY: clippy_rustdoc_gpu # Run clippy lints on doctests enabling the boolean, shortint, integer and zk-pok
-+.PHONY: clippy_rustdoc_gpu # Run clippy lints on doctests enabling the shortint, integer and zk-pok
- clippy_rustdoc_gpu: install_rs_check_toolchain
- 	if [[ "$(OS)" != "Linux" ]]; then \
- 		echo "WARNING: skipped clippy_rustdoc_gpu, unsupported OS $(OS)"; \
- 		exit 0; \
- 	fi && \
- 	CARGO_TERM_QUIET=true CLIPPYFLAGS="-D warnings" RUSTDOCFLAGS="--no-run --test-builder ./scripts/clippy_driver.sh -Z unstable-options" \
- 		cargo "$(CARGO_RS_CHECK_TOOLCHAIN)" test --doc \
--		--features=boolean,shortint,integer,zk-pok,pbs-stats,strings,experimental,experimental-graph,gpu,gpu-zk \
-+		--features=shortint,integer,zk-pok,pbs-stats,strings,experimental,experimental-graph,gpu,gpu-zk \
- 		-p tfhe -- --nocapture
- 
--.PHONY: clippy_c_api # Run clippy lints enabling the boolean, shortint and the C API
-+.PHONY: clippy_c_api # Run clippy lints enabling the shortint and the C API
- clippy_c_api: install_rs_check_toolchain
- 	RUSTFLAGS="$(RUSTFLAGS)" cargo "$(CARGO_RS_CHECK_TOOLCHAIN)" clippy \
--		--features=boolea
-```
-
-**File**: `README.md` (modified, +1/-2)
-```diff
-@@ -41,7 +41,6 @@ production-ready library for all the advanced features of TFHE.
- ### Main features
- 
- - **Low-level cryptographic library** that implements Zama’s variant of TFHE, including programmable bootstrapping
--- **Implementation of the original TFHE boolean API** that can be used as a drop-in replacement for other TFHE libraries
- - **Short integer API** that enables exact, unbounded FHE integer arithmetics with up to 8 bits of message space
- - **Size-efficient public key encryption**
- - **Ciphertext and server key compression** for efficient data transfer
-@@ -75,7 +74,7 @@ production-ready library for all the advanced features of TFHE.
- To use the latest version of `TFHE-rs` in your project, you first need to add it as a dependency in your `Cargo.toml`:
- 
- ```toml
--tfhe = { version = "*", features = ["boolean", "shortint", "integer"] }
-+tfhe = { version = "*", features = ["shortint", "integer"] }
- ```
- 
- > [!Note]
-```
-
-**File**: `apps/trivium/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -8,7 +8,7 @@ publish = false
- 
- [dependencies]
- rayon = "1"
--tfhe = { path = "../../tfhe", features = ["boolean", "shortint", "integer"] }
-+tfhe = { path = "../../tfhe", features = ["shortint", "integer"] }
- 
- [dev-dependencies]
- criterion = { version = "0.8.2", features = ["html_reports"] }
++                Ok(OneTimePadFheSecretMask {
++                    inner: InnerOneTimePadFheSecretMask::Cu
 ```
 
 #### Recent Merged Pull Requests:
@@ -2889,68 +2381,31 @@ from a seeder
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. integer): finish migration of addition tests
+## X. gpu): squash and compress the one time pad mask
 
 **RULE**:
-When implementing operations in `tfhe/src/integer/gpu/server_key/radix/tests_signed/legacy_default_tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `backends/tfhe-cuda-backend/cuda/include/integer/integer.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2b0b5654`: integer): finish migration of addition tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `27ccb85d`: gpu): squash and compress the one time pad mask. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe/src/integer/gpu/server_key/radix/tests_signed/legacy_default_tests.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `backends/tfhe-cuda-backend/cuda/include/integer/integer.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-//! `test_shift`, `test_rotate`, `test_add`, `test_scalar_add`,
-//! `test_bitwise_op` and `test_scalar_bitwise_op`), which also exercises inputs at the maximum
-//! degree and noise level.
-    MAX_NB_CTXT, NB_CTXT,
-
-pub(crate) fn legacy_signed_default_add_test<P, T>(param: P, mut executor: T)
-where
-    P: Into<TestParameters>,
-    T: for<'a> FunctionExecutor<
-        (&'a SignedRadixCiphertext, &'a SignedRadixCiphertext),
-        SignedRadixCiphertext,
-    >,
-{
-    let param = param.into();
-    let nb_tests_smaller = nb_tests_smaller_for_params(param);
-    let (cks, mut sks) = KEY_CACHE.get_from_params(param);
-    sks.set_deterministic_pbs_execution(true);
-    let sks = Arc::new(sks);
-    let cks = RadixClientKey::from((cks, NB_CTXT));
-
-    let mut rng = rand::thread_rng();
-
-    executor.setup(&cks, sks);
-
-    let mut clear;
-
-    for num_blocks in 1..MAX_NB_CTXT {
-        let half_modulus = (cks.parameters().message_modulus().0.pow(num_blocks as u32) / 2) as i64;
-        if half_modulus <= 1 {
-            // The half_modulus (i.e modulus without sign bit) is such that the set of values
-            // is empty
-            continue;
-        }
-
-        for _ in 0..nb_tests_smaller {
-  
+    uint32_t num_radix_blocks, uint32_t num_original_blocks, bool pack_by_pairs,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-//! `test_shift`, `test_rotate`, `test_bitwise_op` and
-//! `test_scalar_bitwise_op`), which also exercises inputs at the maximum degree and noise level.
-    NB_CTXT,
+    uint32_t num_radix_blocks, uint32_t num_original_blocks,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2b0b5654` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `27ccb85d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

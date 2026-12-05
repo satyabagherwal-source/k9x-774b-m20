@@ -5692,3 +5692,7 @@ https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8
 # --- Automatically Discovered by AI Scout Engine [2026-12-04T22:22:28.999Z] ---
 # [AI-AGENTS] outsourc-e/hermes-workspace (4101 score) - Native web workspace for Hermes Agent — chat, terminal, memory, skills, inspecto
 https://github.com/outsourc-e/hermes-workspace
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-05T00:45:49.207Z] ---
+# [HUGGINGFACE-AI-MODELS] ai-coustics/quail-voice-focus (2300 score) - Verified Hugging Face Model: ai-coustics/quail-voice-focus (30 likes, 9613568 do
+https://huggingface.co/ai-coustics/quail-voice-focus

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T00:36:16.738Z",
+  "last_updated": "2026-12-05T00:46:09.555Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5046,14 +5046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zama-ai-tfhe-rs",
-      "content_hash": "8a4578a5286a9d129079d1db5f1b85a6ccb490144303a4c7c5f37514a8cb3ee5",
-      "verified_at": "2026-12-04T19:08:28.949Z",
+      "content_hash": "303ce8c3495c81cdf4d8e3b78e719863bb5d27eec31a86b64fdd00fa405687fe",
+      "verified_at": "2026-12-05T00:46:09.554Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T19:08:28.949Z"
+      "last_updated": "2026-12-05T00:46:09.554Z"
     },
     "doobidoo/mcp-memory-service": {
       "repository": "doobidoo/mcp-memory-service",
@@ -20211,14 +20211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-orcarouter-inkling-2-mini-abliterated-gguf",
-      "content_hash": "84d6426bc730b73884fc2fbb709bda120b4bef2d53157624dde2ed7cde915f0f",
-      "verified_at": "2026-11-28T04:48:01.170Z",
+      "content_hash": "5fbb5a445d29ce7904c829f1af3ee9d9aa5599d0201a58214846b711fd1b5f85",
+      "verified_at": "2026-12-05T00:45:57.972Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T04:48:01.170Z"
+      "last_updated": "2026-12-05T00:45:57.972Z"
     },
     "dembrandt/dembrandt": {
       "repository": "dembrandt/dembrandt",
@@ -21464,6 +21464,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-05T00:14:33.685Z"
+    },
+    "ai-coustics/quail-voice-focus": {
+      "repository": "ai-coustics/quail-voice-focus",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-ai-coustics-quail-voice-focus",
+      "content_hash": "f76822fc0b7b963f178875e48a59c27a4346bab4a72ef74a2dccdb2a8882f6ed",
+      "verified_at": "2026-12-05T00:45:55.485Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-05T00:45:55.485Z"
     }
   },
   "repos": {

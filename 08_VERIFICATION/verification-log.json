@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-12EX",
-    "timestamp": "2026-12-03T13:48:11.769Z",
-    "repository": "meshery/meshery",
-    "learningId": "learn-github-meshery-meshery",
-    "contentHash": "9ac54fa8c2d1c98cc4df5f614aace38b667149c9e8da2c7a693bdb189d4c04d8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-16TS",
-    "timestamp": "2026-12-03T13:48:17.488Z",
-    "repository": "MaterializeInc/materialize",
-    "learningId": "learn-github-materializeinc-materialize",
-    "contentHash": "5399b22f7b24c4875bc8bb422882a6011ea10626dd1a9bfe93af9b90ce9436d9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-G3DW",
-    "timestamp": "2026-12-03T13:59:52.868Z",
-    "repository": "Jarvis322/macos-sysdata",
-    "learningId": "learn-github-jarvis322-macos-sysdata",
-    "contentHash": "401fff18edecb3e441a4cc21c3408c59e2f9d9394360db5acc7d6cc8bcae7829",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-G8BJ",
     "timestamp": "2026-12-03T13:59:59.263Z",
     "repository": "HelixDB/helix-db",
@@ -7490,6 +7445,51 @@
     "repository": "authzed/spicedb",
     "learningId": "learn-github-authzed-spicedb",
     "contentHash": "482306b212d332ab1a6d5a4d47e1f1a0f8a4bdaeaa62d08dd73dacfc512156fa",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-YRGW",
+    "timestamp": "2026-12-05T00:45:55.472Z",
+    "repository": "ai-coustics/quail-voice-focus",
+    "learningId": "learn-huggingface-ai-coustics-quail-voice-focus",
+    "contentHash": "f76822fc0b7b963f178875e48a59c27a4346bab4a72ef74a2dccdb2a8882f6ed",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-YTDZ",
+    "timestamp": "2026-12-05T00:45:57.959Z",
+    "repository": "orcarouter/Inkling-2-Mini-abliterated-GGUF",
+    "learningId": "learn-huggingface-orcarouter-inkling-2-mini-abliterated-gguf",
+    "contentHash": "5fbb5a445d29ce7904c829f1af3ee9d9aa5599d0201a58214846b711fd1b5f85",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-Z2BP",
+    "timestamp": "2026-12-05T00:46:09.541Z",
+    "repository": "zama-ai/tfhe-rs",
+    "learningId": "learn-github-zama-ai-tfhe-rs",
+    "contentHash": "303ce8c3495c81cdf4d8e3b78e719863bb5d27eec31a86b64fdd00fa405687fe",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

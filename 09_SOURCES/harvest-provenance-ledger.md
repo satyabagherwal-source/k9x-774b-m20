@@ -16251,3 +16251,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-atomicchat-inkling-2-mini-gguf` | `https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-05T00:36:06.080Z |
 | `learn-github-tableproapp-tablepro` | `https://github.com/TableProApp/TablePro` | `91294ab1` | Multi-dimensional audit evidence | 2026-12-05T00:36:14.027Z |
 | `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `a9eb7c35` | Multi-dimensional audit evidence | 2026-12-05T00:36:16.729Z |
+| `learn-huggingface-ai-coustics-quail-voice-focus` | `https://huggingface.co/ai-coustics/quail-voice-focus` | `hf-ai-cous` | Multi-dimensional audit evidence | 2026-12-05T00:45:55.477Z |
+| `learn-huggingface-orcarouter-inkling-2-mini-abliterated-gguf` | `https://huggingface.co/orcarouter/Inkling-2-Mini-abliterated-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-05T00:45:57.964Z |
+| `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `27ccb85d` | Multi-dimensional audit evidence | 2026-12-05T00:46:09.545Z |
+| `learn-dom-e-2813242a` | `project://hf-ai-coustics-quail-voice-focus` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ai-coustics-quail-voice-focus-learnings.md` | 2026-12-05T00:46:40.360Z |

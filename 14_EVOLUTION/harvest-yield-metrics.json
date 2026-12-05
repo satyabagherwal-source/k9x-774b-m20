@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T00:36:16.735Z",
-  "total_cycles_completed": 15357,
-  "total_learnings_persisted": 15357,
-  "total_rules_promoted": 13355,
+  "last_updated": "2026-12-05T00:46:09.551Z",
+  "total_cycles_completed": 15360,
+  "total_learnings_persisted": 15360,
+  "total_rules_promoted": 13356,
   "history": [
-    {
-      "timestamp": "2026-12-04T07:27:31.139Z",
-      "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
-      "learningId": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T07:27:32.647Z",
-      "repository": "kubearmor/KubeArmor",
-      "learningId": "learn-github-kubearmor-kubearmor",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T07:27:38.653Z",
-      "repository": "callstack/agent-device",
-      "learningId": "learn-github-callstack-agent-device",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T07:27:40.259Z",
       "repository": "aquasecurity/trivy",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-05T00:36:16.735Z",
       "repository": "authzed/spicedb",
       "learningId": "learn-github-authzed-spicedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T00:45:55.483Z",
+      "repository": "ai-coustics/quail-voice-focus",
+      "learningId": "learn-huggingface-ai-coustics-quail-voice-focus",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T00:45:57.970Z",
+      "repository": "orcarouter/Inkling-2-Mini-abliterated-GGUF",
+      "learningId": "learn-huggingface-orcarouter-inkling-2-mini-abliterated-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T00:46:09.551Z",
+      "repository": "zama-ai/tfhe-rs",
+      "learningId": "learn-github-zama-ai-tfhe-rs",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -23260,5 +23260,17 @@
     "qualityScore": 4101,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-04T22:18:52.632Z"
+  },
+  {
+    "name": "ai-coustics/quail-voice-focus",
+    "fullName": "ai-coustics/quail-voice-focus",
+    "url": "https://huggingface.co/ai-coustics/quail-voice-focus",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: ai-coustics/quail-voice-focus (30 likes, 9613568 downloads)",
+    "likes": 30,
+    "downloads": 9613568,
+    "qualityScore": 2300,
+    "discoveredAt": "2026-12-05T00:43:41.275Z"
   }
 ]

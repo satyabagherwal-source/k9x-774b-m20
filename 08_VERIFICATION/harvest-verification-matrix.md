@@ -16218,3 +16218,7 @@
 | `CYCLE-20261205-M4OQ` | `2026-12-05T00:36:06.074Z` | `AtomicChat/Inkling-2-Mini-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-inkling-2-mini-gguf-learnings.md` | Yes (`0ead9eae...`) |
 | `CYCLE-20261205-MATH` | `2026-12-05T00:36:14.021Z` | `TableProApp/TablePro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12329` | Yes (`de3ca69d...`) |
 | `CYCLE-20261205-MCWK` | `2026-12-05T00:36:16.724Z` | `authzed/spicedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12330` | Yes (`482306b2...`) |
+| `CYCLE-20261205-YRGW` | `2026-12-05T00:45:55.472Z` | `ai-coustics/quail-voice-focus` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ai-coustics-quail-voice-focus-learnings.md` | Yes (`f76822fc...`) |
+| `CYCLE-20261205-YTDZ` | `2026-12-05T00:45:57.959Z` | `orcarouter/Inkling-2-Mini-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-inkling-2-mini-abliterated-gguf-learnings.md` | Yes (`5fbb5a44...`) |
+| `CYCLE-20261205-Z2BP` | `2026-12-05T00:46:09.541Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12331` | Yes (`303ce8c3...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T00:46:40.360Z` | `hf-ai-coustics-quail-voice-focus` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-E-2813242A` [Domain E] | Yes (`628ac886...`) |

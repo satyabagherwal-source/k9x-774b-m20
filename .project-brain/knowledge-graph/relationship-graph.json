@@ -2,10 +2,10 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-05T00:15:54.423Z",
+  "updated_at": "2026-12-05T00:46:40.356Z",
   "statistics": {
-    "total_nodes": 739,
-    "total_edges": 287,
+    "total_nodes": 740,
+    "total_edges": 289,
     "domain_distribution": {
       "D": 427,
       "M": 1,
@@ -16,13 +16,13 @@
       "G": 1,
       "F": 43,
       "B": 6,
-      "E": 2,
+      "E": 3,
       "I": 17,
       "C": 1,
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 280,
+      "CONSTRAINED_BY_ARCHITECTURE": 282,
       "VERIFIED_BY_TEST": 3,
       "STYLED_BY_DESIGN": 4
     }
@@ -16491,6 +16491,30 @@
       ],
       "created_at": "2026-12-05T00:15:54.423Z",
       "updated_at": "2026-12-05T00:15:54.423Z"
+    },
+    "DOM-E-2813242A": {
+      "id": "DOM-E-2813242A",
+      "domain": "E",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): ai-coustics/quail-voice-focus",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ai-coustics-quail-voice-focus-learnings.md`  \n> **Source**: huggingface ([https:/ -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ai-coustics-quail-voice-focus-learnings.md`  \n> **Source**: huggingface ([https:/",
+      "confidence": 0.71,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-ai-coustics-quail-voice-focus/hf-ai-coustics-quail-voice-focus-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T00:46:13.185Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ai-coustics-quail-voice-focus)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "E",
+        "Creative Intelligence",
+        "M",
+        "D"
+      ],
+      "created_at": "2026-12-05T00:46:40.356Z",
+      "updated_at": "2026-12-05T00:46:40.356Z"
     }
   },
   "edges": [
@@ -19363,6 +19387,26 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-3283F486 [D] with Domain M",
       "created_at": "2026-12-05T00:15:19.612Z"
+    },
+    {
+      "id": "EDGE-FC1EB36C6C20",
+      "sourceId": "DOM-E-2813242A",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-E-2813242A [E] with Domain M",
+      "created_at": "2026-12-05T00:46:40.356Z"
+    },
+    {
+      "id": "EDGE-245286944C52",
+      "sourceId": "DOM-E-2813242A",
+      "targetId": "NODE-D-domain-bridge-d",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-E-2813242A [E] with Domain D",
+      "created_at": "2026-12-05T00:46:40.356Z"
     }
   ]
 }

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T00:36:23.534Z",
+  "updated_at": "2026-12-05T00:46:40.420Z",
   "stats": {
-    "total_discovered": 14373,
-    "approved_pending_harvest": 13662,
+    "total_discovered": 14374,
+    "approved_pending_harvest": 13663,
     "harvested_count": 0,
     "rejected_count": 711,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13659,
+      "COMMUNITY_AND_EXPERT": 13660,
       "OFFICIAL_DOCUMENTATION": 413,
       "STANDARDS_AND_SPECIFICATIONS": 184,
       "ENGINEERING_BLOGS": 8,
@@ -311259,6 +311259,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
         "fileName": "authzed-spicedb-learnings.md"
+      }
+    },
+    "SRC-0D9D0E9A5DCE": {
+      "id": "SRC-0D9D0E9A5DCE",
+      "url": "https://huggingface.co/ai-coustics/quail-voice-focus",
+      "title": "https://huggingface.co/ai-coustics/quail-voice-focus",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T00:46:40.420Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ai-coustics-quail-voice-focus-learnings.md",
+        "fileName": "hf-ai-coustics-quail-voice-focus-learnings.md"
       }
     }
   }

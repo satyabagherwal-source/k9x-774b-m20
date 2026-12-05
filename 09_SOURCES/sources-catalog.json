@@ -3283,10 +3283,10 @@
     "repository": "zama-ai/tfhe-rs",
     "platform": "github",
     "sourceUrl": "https://github.com/zama-ai/tfhe-rs",
-    "sourceVersion": "2b0b5654",
+    "sourceVersion": "27ccb85d",
     "license": "NOASSERTION",
-    "contentHash": "8a4578a5286a9d129079d1db5f1b85a6ccb490144303a4c7c5f37514a8cb3ee5",
-    "lastHarvestedAt": "2026-12-04T19:08:28.941Z",
+    "contentHash": "303ce8c3495c81cdf4d8e3b78e719863bb5d27eec31a86b64fdd00fa405687fe",
+    "lastHarvestedAt": "2026-12-05T00:46:09.545Z",
     "learningId": "learn-github-zama-ai-tfhe-rs"
   },
   "doobidoo-mcp-memory-service": {
@@ -13395,8 +13395,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/Inkling-2-Mini-abliterated-GGUF",
     "sourceVersion": "hf-orcarouter-inkling-2-mini-abliterated-gguf",
     "license": "Open-Source",
-    "contentHash": "84d6426bc730b73884fc2fbb709bda120b4bef2d53157624dde2ed7cde915f0f",
-    "lastHarvestedAt": "2026-11-28T04:48:01.161Z",
+    "contentHash": "5fbb5a445d29ce7904c829f1af3ee9d9aa5599d0201a58214846b711fd1b5f85",
+    "lastHarvestedAt": "2026-12-05T00:45:57.964Z",
     "learningId": "learn-huggingface-orcarouter-inkling-2-mini-abliterated-gguf"
   },
   "dembrandt-dembrandt": {
@@ -14188,5 +14188,15 @@
     "contentHash": "8e2216f288c75883dab15c9c0f48ea6156ac98dcfdc4fe4e8836538076821033",
     "lastHarvestedAt": "2026-12-04T22:22:34.222Z",
     "learningId": "learn-github-outsourc-e-hermes-workspace"
+  },
+  "hf-ai-coustics-quail-voice-focus": {
+    "repository": "ai-coustics/quail-voice-focus",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/ai-coustics/quail-voice-focus",
+    "sourceVersion": "hf-ai-coustics-quail-voice-focus",
+    "license": "Open-Source",
+    "contentHash": "f76822fc0b7b963f178875e48a59c27a4346bab4a72ef74a2dccdb2a8882f6ed",
+    "lastHarvestedAt": "2026-12-05T00:45:55.477Z",
+    "learningId": "learn-huggingface-ai-coustics-quail-voice-focus"
   }
 }
