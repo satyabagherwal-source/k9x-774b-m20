@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T05:05:13.839Z",
-    "lastVerified": "2026-12-05T05:05:13.839Z",
+    "lastChecked": "2026-12-05T05:15:09.516Z",
+    "lastVerified": "2026-12-05T05:15:09.516Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -169,12 +169,12 @@
     "officialUrl": "https://huggingface.co/Edge0/Audio8-ASR-Infinite",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T10:56:17.770Z",
-    "lastVerified": "2026-12-01T10:56:17.770Z",
+    "lastChecked": "2026-12-05T05:14:50.290Z",
+    "lastVerified": "2026-12-05T05:14:50.290Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-edge0-audio8-asr-infinite",
-    "contentHash": "04e97ba6420b0beaf630b2ceda66f516885bfba5ac155eb1776e2c8023ca86b8",
+    "contentHash": "a57560b9b0879b2a9e881e65070ea52b84bb0172e58dbce9d9817f1eced78591",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -223,9 +223,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-05T04:31:17.115Z",
+    "lastChecked": "2026-12-05T05:15:02.397Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-05T04:31:17.115Z"
+    "lastVerified": "2026-12-05T05:15:02.397Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1489,9 +1489,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-05T00:14:39.958Z",
+    "lastChecked": "2026-12-05T05:14:57.511Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-05T00:14:39.958Z"
+    "lastVerified": "2026-12-05T05:14:57.511Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -1830,14 +1830,14 @@
     "officialUrl": "https://github.com/langchain4j/langchain4j",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-04T03:44:36.667Z",
-    "lastVerified": "2026-12-04T03:44:36.667Z",
+    "lastChecked": "2026-12-05T05:15:04.610Z",
+    "lastVerified": "2026-12-05T05:15:04.610Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-langchain4j-langchain4j",
-    "contentHash": "ff29dec8ba75dbdb05302ee493c337806b63e2fef85b9a7c0e6705a7ad28a75d",
+    "contentHash": "188613534d17a683c86041d001db35e125aa9edb5bb9d86868724e9120ddaa28",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2694,9 +2694,9 @@
   "ratatui-ratatui": {
     "name": "ratatui",
     "officialUrl": "https://github.com/ratatui/ratatui",
-    "lastChecked": "2026-12-03T21:42:34.934Z",
+    "lastChecked": "2026-12-05T05:14:47.442Z",
     "revisionIdentifier": "9ecdde77",
-    "lastVerified": "2026-12-03T21:42:34.934Z"
+    "lastVerified": "2026-12-05T05:14:47.442Z"
   },
   "hf-akatz-ai-minimax-h3-character-swap-lora": {
     "name": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
@@ -4003,8 +4003,8 @@
     "officialUrl": "https://github.com/krakend/krakend-ce",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T05:15:48.098Z",
-    "lastVerified": "2026-12-04T05:15:48.098Z",
+    "lastChecked": "2026-12-05T05:14:54.913Z",
+    "lastVerified": "2026-12-05T05:14:54.913Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-krakend-krakend-ce",
@@ -9588,9 +9588,9 @@
   "swiftwebui-swiftwebui": {
     "name": "SwiftWebUI",
     "officialUrl": "https://github.com/SwiftWebUI/SwiftWebUI",
-    "lastChecked": "2026-12-02T17:14:20.287Z",
+    "lastChecked": "2026-12-05T05:14:52.527Z",
     "revisionIdentifier": "b0b6be06",
-    "lastVerified": "2026-12-02T17:14:20.287Z"
+    "lastVerified": "2026-12-05T05:14:52.527Z"
   },
   "logiover-website-seo-audit-crawler": {
     "name": "website-seo-audit-crawler",

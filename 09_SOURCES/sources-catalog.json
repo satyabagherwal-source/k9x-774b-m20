@@ -125,8 +125,8 @@
     "sourceUrl": "https://huggingface.co/Edge0/Audio8-ASR-Infinite",
     "sourceVersion": "hf-edge0-audio8-asr-infinite",
     "license": "Open-Source",
-    "contentHash": "04e97ba6420b0beaf630b2ceda66f516885bfba5ac155eb1776e2c8023ca86b8",
-    "lastHarvestedAt": "2026-12-01T10:56:25.004Z",
+    "contentHash": "a57560b9b0879b2a9e881e65070ea52b84bb0172e58dbce9d9817f1eced78591",
+    "lastHarvestedAt": "2026-12-05T05:14:51.179Z",
     "learningId": "learn-huggingface-edge0-audio8-asr-infinite"
   },
   "hf-abenzerps-qwen-image-2.1-uncensored-gguf": {
@@ -7353,10 +7353,10 @@
     "repository": "langchain4j/langchain4j",
     "platform": "github",
     "sourceUrl": "https://github.com/langchain4j/langchain4j",
-    "sourceVersion": "0f1c7f13",
+    "sourceVersion": "94929cc1",
     "license": "Apache-2.0",
-    "contentHash": "ff29dec8ba75dbdb05302ee493c337806b63e2fef85b9a7c0e6705a7ad28a75d",
-    "lastHarvestedAt": "2026-12-04T03:44:38.372Z",
+    "contentHash": "188613534d17a683c86041d001db35e125aa9edb5bb9d86868724e9120ddaa28",
+    "lastHarvestedAt": "2026-12-05T05:15:06.017Z",
     "learningId": "learn-github-langchain4j-langchain4j"
   },
   "railwayapp-nixpacks": {

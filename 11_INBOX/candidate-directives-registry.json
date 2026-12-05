@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T05:05:16.937Z",
+  "last_updated": "2026-12-05T05:15:12.555Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54518,11 +54518,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-TWUT",
+      "id": "CD-L2CR",
       "directive_title": "Bump version number",
-      "source_repo": "zoontek-react-native-permissions-learnings",
+      "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-TWUT-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-L2CR-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-05",
@@ -108624,6 +108624,35 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-3C5E17-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-L1CU",
+      "directive_title": "Build(deps): bump dompurify from 3.4.16 to 3.5.1 in /docs",
+      "source_repo": "langchain4j-langchain4j-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-L1CU-build-deps-bump-dompurify-from-3-4-16-to-3-5-1-in-docs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-175D29",
+      "directive_title": "Build(deps): bump dompurify from 3.4.16 to 3.5.1 in /docs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "langchain4j-langchain4j",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-175D29-build-deps-bump-dompurify-from-3-4-16-to.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-REV-79D160",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-79D160-bump-version-number.md",
       "staged_date": "2026-12-05"
     }
   ]

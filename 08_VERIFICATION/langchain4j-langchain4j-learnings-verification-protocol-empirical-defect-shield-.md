@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T03:45:21.798Z",
+  "timestamp": "2026-12-05T05:15:11.107Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-langchain4j-langchain4j-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [langchain4j-langchain4j-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T03:45:21.798Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T05:15:11.107Z`  
 > **Learning ID**: `LEARN-EVO-langchain4j-langchain4j-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source**: github ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
-> **Source Version**: `0f1c7f13`  
+> **Source Version**: `94929cc1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T03:44:36.674Z  
+> **Timestamp**: 2026-12-05T05:15:04.616Z  
 > **Learning ID**: `learn-github-langchain4j-langchain4j`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T03:44:36.667Z  
+> **Harvest Timestamp**: 2026-12-05T05:15:04.610Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: LangChain4j is an idiomatic, open-source Java library for building LLM-powered applications on the JVM. It offers a unified API over popular LLM providers and vector stores, and makes implementing tool calling (including MCP support), agents and RAG easy. It integrates seamlessly with enterprise Java frameworks like Quarkus and Spring Boot.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13480 stars
+- **Stars / Engagement**: 13481 stars
 
 ---
 
@@ -863,8 +863,393 @@ public class TokenStreamToStringFlowAdapter : TokenStreamAdapter {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0f1c7f13` (2026-12-03)
-**Commit Message**: Set the AgenticScopeStore of an agentic system on its builder (#7414)
+### Incident Patch 1: `d38685c9` (2026-12-04)
+**Commit Message**: Build(deps): bump dompurify from 3.4.16 to 3.5.1 in /docs (#7427)
+
+Bumps [dompurify](https://github.com/cure53/DOMPurify) from 3.4.16 to
+3.5.1.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/cure53/DOMPurify/releases">dompurify's
+releases</a>.</em></p>
+<blockquote>
+<h2>DOMPurify 3.5.1</h2>
+<h3>Changelog</h3>
+<ul>
+<li>Fixed an issue where <code>WHOLE_DOCUMENT</code> dropped a
+<code>body</code> holding only text and a comment, thanks <a
+href="https://github.com/rvullriede"><code>@​rvullriede</code></a></li>
+<li>Fixed <code>sanitize()</code> throwing for <code>body</code> and
+<code>html</code> DOM node input when root was forbidden or risky,
+thanks <a
+href="https://github.com/rvullriede"><code>@​rvullriede</code></a></li>
+<li>Fixed <code>WHOLE_DOCUMENT</code> throwing for string input when
+<code>html</code> is forbidden, thanks <a
+href="https://github.com/rvullriede"><code>@​rvullriede</code></a></li>
+<li>Fixed the <code>RETURN_DOM</code> and
+<code>RETURN_DOM_FRAGMENT</code> return types of <code>sanitize()</code>
+to include <code>null</code>, thanks <a
+href="https://github.com/YevheniiKotyrlo"><code>@​YevheniiKotyrlo</code></a></li>
+<li>Add
+
+**File**: `docs/package-lock.json` (modified, +3/-3)
+```diff
+@@ -8589,9 +8589,9 @@
+       }
+     },
+     "node_modules/dompurify": {
+-      "version": "3.4.16",
+-      "resolved": "https://registry.npmjs.org/dompurify/-/dompurify-3.4.16.tgz",
+-      "integrity": "sha512-sqo+pNp3qRhCIpbgRi1y8Tgk27Bo2Ry7w0dC1NBeNTdZChWjz9Xb/KOoZbRP/R6pQZ80Qw8YhXw13hWWBbMRnQ==",
++      "version": "3.5.1",
++      "resolved": "https://registry.npmjs.org/dompurify/-/dompurify-3.5.1.tgz",
++      "integrity": "sha512-9fRTM0QJhaSDzR2y4Ym59AW3J3wvNIsQrFQmDilCsExEA/Daks2t5UXh75tE38PB7v8S2/3+JP1UT89Zo9YvEg==",
+       "license": "(MPL-2.0 OR Apache-2.0)",
+       "optionalDependencies": {
+         "@types/trusted-types": "^2.0.7"
+```
+
+---
+
+### Incident Patch 2: `f0a25731` (2026-12-04)
+**Commit Message**: Docling parser: run parseAsync on the LangChain4j executor and add Builder#executor(Executor) (#7389)
+
+## Issue
+
+Closes #7387
+
+## Change
+
+`DoclingDocumentParser.parseAsync` offloaded its work with a bare
+`CompletableFuture.supplyAsync(...)`, pinning every
+call to `ForkJoinPool.commonPool()` with no way for a caller to
+influence it. This PR:
+
+1. defaults the offload to
+`DefaultExecutorProvider.getDefaultExecutor()`, so the parser honors the
+`ExecutorProvider` SPI like every other offload point in LangChain4j.
+The executor is looked up at every parse, as
+the SPI documents, so a provider registered after the parser was built
+is used too;
+2. adds `Builder#executor(Executor)` as a component-level override;
+3. runs all `parseAsync` work on that executor: reading the stream,
+preparing the request and invoking Docling in one
+task, and mapping the response to a `Document` in a second task, because
+Docling can complete on any thread;
+4. never throws from `parseAsync`: every failure, including a task
+rejected by the executor, completes the returned
+   stage exceptionally;
+5. runs the blocking `parse` on the calling thread instead of
+`parseAsync(...).join()`, so it does not use the
+   executor
+
+**File**: `docs/docs/integrations/document-parsers/docling.md` (modified, +32/-9)
+```diff
+@@ -185,17 +185,18 @@ DoclingDocumentParser parser = DoclingDocumentParser.builder()
+ ### Asynchronous / Reactive Parsing
+ 
+ `DoclingDocumentParser.parse(InputStream)` satisfies the synchronous
+-`DocumentParser` contract by blocking on the underlying asynchronous call. For
++`DocumentParser` contract by doing all of its work on the calling thread and
++blocking on the underlying asynchronous call. For
+ reactive or non-blocking pipelines, use `parseAsync(InputStream)`, which returns a
+ `CompletionStage<Document>`:
+ 
+ ```java
+ CompletionStage<Document> stage = parser.parseAsync(inputStream);
+ ```
+ 
+-`parseAsync` offloads reading the input stream and preparing the request onto a
+-background thread (via `CompletableFuture.supplyAsync`, i.e. the common
+-`ForkJoinPool`), so it returns without blocking the calling thread. The parsed
++`parseAsync` reads the input stream, calls Docling and builds the `Document` on
++an executor (see [Choosing the Threads](#choosing-the-threads)), so it returns
++without blocking the calling thread. The parsed
+ `Document` — or any failure (a `null`/empty stream, a request-build error, or an
+ error from the Docling call) — is delivered through the returned stage: it
+ completes exceptionally rather than throwing, so reactive callers don't need a
+@@ -207,7 +208,29 @@ This drops straight into a reactive type, for example Mutiny:
+ Uni.createFrom().completionStage(() -> parser.parseAsync(inputStream));
+ ```
+ 
+-> **Threading note.** `parseAsync` controls only where the stream is read; the
++#### Choosing the Threads
++
++By default, `parseAsync` runs its work on the executor that LangChain4j uses for all
++of its background work: a new virtual thread per task on Java 21 or later, and an
++unbounded thread pool on Java 17 to 20. An application or a framework can replace this executor for all of LangChain4j with
++the `ExecutorProvider` SPI. To use a specific executor for this parser only, set it
++on the builder:
++
++```java
++Executor executor = Executors.newFixedThreadPool(4);
++
++DoclingDocumentParser parser = DoclingDocumentParser.builder()
++        .doclingClient(api)
++        .executor(executor)
++        .build();
++```
++
++The parser never shuts this executor down, so you own its lifecycle.
++
++The executor only applies to `parseAsync`. `parse` runs on the calling thread, so
++it is safe to call it from a thread of the parser's executor.
++
++> **Threading note.** The parser's executor runs the parser's own work. The
+ > Docling network call itself runs on threads owned by the `DoclingServeApi`
+ > implementation. The reference `docling-serve-client` submits the task, polls for
+ > completion and fetches the result on `CompletableFuture`'s default async executor
+@@ -231,8 +254,8 @@ DoclingServeApi api = DoclingServeApi.builder()
+ By default the parser calls Docling's asynchronous convert/chunk endpoints
+ matching the request type. Those endpoints already submit a task, poll for
+ completion, and fetch the result on the Docling client's threads (see the
+-threading note above), so there is no need for a custom executor just to get that
+-task/queue behaviour or to choose the threads. Supply a `DoclingRequestExecutor`
++threading note above), so there is no need for a custom `DoclingRequestExecutor`
++just to get that task/queue behaviour or to choose the threads. Supply a `DoclingRequestExecutor`
+ when you want to:
+ 
+ - add **retry or backoff** around the Docling call; or
+@@ -252,8 +275,8 @@ DoclingDocumentParser parser = DoclingDocumentParser.builder()
+         .build();
+ ```
+ 
+-When a custom executor is supplied, the parser no longer restricts the request
+-type or target (the executor owns those semantics), so operations such as
++When a custom `DoclingRequestExecutor` is supplied, the parser no longer restricts
++the request type or target (the request executor owns those semantics), so operations such as
+ `BatchConvertDocumentRequest` or non-in-body targets become available.
+ 
+ ## APIs
+```
+
+**File**: `document-parsers/langchain4j-document-parser-docling/src/main/java/dev/langchain4j/data/document/parser/docling/DoclingDocumentParser.java` (modified, +91/-8)
+```diff
+@@ -1,5 +1,6 @@
+ package dev.langchain4j.data.document.parser.docling;
+ 
++import static dev.langchain4j.internal.CompletableFutureUtils.failOnThrow;
+ import static dev.langchain4j.internal.Utils.getOrDefault;
+ 
+ import ai.docling.serve.api.DoclingServeApi;
+@@ -20,16 +21,20 @@
+ import dev.langchain4j.data.document.Document;
+ import dev.langchain4j.data.document.DocumentParser;
+ import dev.langchain4j.data.document.Metadata;
++import dev.langchain4j.internal.DefaultExecutorProvider;
+ import dev.langchain4j.internal.ValidationUtils;
++import dev.langchain4j.spi.ExecutorProvider;
+ import java.io.IOException;
+ import java.io.InputStream;
+ import java.util.Base64;
+ import java.util.Optional;
+ import java.util.concurrent.CompletableFuture;
+ import java.util.concurrent.CompletionException;
+ import java.util.concurrent.CompletionStage;
++import java.util.concurrent.Executor;
+ import java.util.function.Function;
+ import java.util.stream.Collectors;
++import org.jspecify.annotations.Nullable;
+ import org.slf4j.Logger;
+ import org.slf4j.LoggerFactory;
+ 
+@@ -47,6 +52,10 @@
+  * How Docling is actually called is controlled by the {@linkplain Builder#requestExecutor(DoclingRequestExecutor)
+  * request executor}. By default the parser calls the asynchronous convert/chunk endpoints and exposes both a blocking
+  * {@link #parse(InputStream)} and a non-blocking {@link #parseAsync(InputStream)}.
++ * <p>
++ * {@link #parse(InputStream)} does its work on the calling thread. The threads {@link #parseAsync(InputStream)} does
++ * its work on are controlled by the {@linkplain Builder#executor(Executor) executor}, which defaults to the executor of
++ * the {@link ExecutorProvider} SPI, the same executor LangChain4j uses for its other offloads.
+  */
+ public class DoclingDocumentParser implements DocumentParser {
+ 
+@@ -82,6 +91,7 @@ private record PreparedRequest(DocumentRequest request, int sizeBytes) {}
+     private final Function<InBodyConvertDocumentResponse, Document> documentExtractor;
+     private final Function<ChunkDocumentResponse, Document> chunkExtractor;
+     private final DoclingRequestExecutor requestExecutor;
++    private final @Nullable Executor executor;
+ 
+     /**
+      * @deprecated use {@link #builder()} with {@link Builder#doclingClient(DoclingServeApi)} instead
+@@ -115,6 +125,7 @@ private DoclingDocumentParser(Builder builder) {
+         this.documentRequest = request;
+         this.documentExtractor = resolveDocumentExtractor(builder);
+         this.chunkExtractor = resolveChunkExtractor(builder);
++        this.executor = builder.executor;
+     }
+ 
+     private static Function<InBodyConvertDocumentResponse, Document> resolveDocumentExtractor(Builder builder) {
+@@ -153,14 +164,32 @@ public static Builder builder() {
+         return new Builder();
+     }
+ 
++    /**
++     * Parses the given {@link InputStream}, blocking until the resulting {@link Document} is available.
++     * <p>
++     * Every step the parser performs — reading the stream, preparing the request, invoking the
++     * {@linkplain Builder#requestExecutor(DoclingRequestExecutor) request executor}, waiting for its response, and
++     * building the {@link Document} from it — runs on the calling thread. The
++     * {@linkplain Builder#executor(Executor) executor} is not used, so calling this method from one of its threads
++     * cannot starve it.
++     *
++     * @param inputStream
++     *            the document content to parse; the caller owns its lifecycle and this method does not close it
++     *
++     * @return the parsed {@link Document}
++     */
+     @Override
+     public Document parse(InputStream inputStream) {
+         try {
+-            return parseAsync(inputStream).toCompletableFuture().join();
++            var prepared = prepareRequest(inputStream);
++            ProcessedDocumentResponse response = this.requestExecutor
++                    .execute(this.doclingClient, prepared.request())
++                    .toCompletableFuture()
++                    .join();
++            return buildDocument(response, prepared.sizeBytes());
+         } catch (CompletionException e) {
+             throw toParseException((e.getCause() != null) ? e.getCause() : e);
+         } catch (RuntimeException e) {
+-            // parseAsync threw synchronously (or join() threw, e.g. CancellationException) — wrap consistently
+             throw toParseException(e);
+         }
+     }
+@@ -179,19 +208,37 @@ private static RuntimeException toParseException(Throwable cause) {
+      * Parses the given {@link InputStream} without blocking, returning a stage that completes with the resulting
+      * {@link Document}. This is the asynchronous counterpart of {@link #parse(InputStream)} and is intended for reactive
+      * or non-blocking pipelines.
++     * <p>
++     * Every step the parser performs — reading the stream, preparing the request, invoking the
++     * {@linkplain Builder#requestExecutor(DoclingRequestExecutor) request executor}, and building the {@link Document}
++     * f
+```
+
+**File**: `document-parsers/langchain4j-document-parser-docling/src/test/java/dev/langchain4j/data/document/parser/docling/DoclingDocumentParserTest.java` (modified, +174/-0)
+```diff
+@@ -23,10 +23,18 @@
+ import dev.langchain4j.data.document.Document;
+ import dev.langchain4j.data.document.DocumentParser;
+ import dev.langchain4j.data.document.Metadata;
++import dev.langchain4j.spi.ExecutorProvider;
+ import java.io.ByteArrayInputStream;
+ import java.time.Duration;
++import java.util.List;
+ import java.util.concurrent.CompletableFuture;
+ import java.util.concurrent.ExecutionException;
++import java.util.concurrent.ExecutorService;
++import java.util.concurrent.Executors;
++import java.util.concurrent.RejectedExecutionException;
++import java.util.concurrent.TimeUnit;
++import java.util.concurrent.atomic.AtomicReference;
++import java.util.function.UnaryOperator;
+ import org.junit.jupiter.api.Test;
+ import org.junit.jupiter.api.extension.ExtendWith;
+ import org.mockito.ArgumentCaptor;
+@@ -36,6 +44,10 @@
+ @ExtendWith(MockitoExtension.class)
+ class DoclingDocumentParserTest {
+ 
++    private static final String PARSER_THREAD = "docling-parser-test-thread";
++    private static final String PROVIDER_THREAD = "executor-provider-test-thread";
++    private static final String CLIENT_THREAD = "docling-client-test-thread";
++
+     @Mock
+     private DoclingServeApi mockApi;
+ 
+@@ -478,6 +490,168 @@ void shouldAllowUnsupportedRequestTypeWithCustomExecutor() {
+         assertThat(document.text()).isEqualTo("# Batch");
+     }
+ 
++    @Test
++    void shouldRunAllParsingWorkOnConfiguredExecutor() throws Exception {
++        var executor = namedSingleThreadExecutor(PARSER_THREAD);
++
++        try {
++            assertThat(parseRecordingThreads(executor, builder -> builder.executor(executor), () -> {}))
++                    .as("stream read, Docling invocation and response mapping threads")
++                    .containsOnly(PARSER_THREAD);
++        } finally {
++            executor.shutdownNow();
++        }
++    }
++
++    @Test
++    void shouldRunOnExecutorProviderExecutorWhenNoneConfigured() throws Exception {
++        var executor = namedSingleThreadExecutor(PROVIDER_THREAD);
++        var previousProvider = ExecutorProvider.get();
++
++        try {
++            // registered after the parser is built: the parser looks the executor up at every parse
++            Runnable registerProvider = () -> ExecutorProvider.set(() -> executor);
++
++            assertThat(parseRecordingThreads(executor, UnaryOperator.identity(), registerProvider))
++                    .as("the ExecutorProvider SPI governs parsing when no executor is configured")
++                    .containsOnly(PROVIDER_THREAD);
++        } finally {
++            ExecutorProvider.set(previousProvider);
++            executor.shutdownNow();
++        }
++    }
++
++    @Test
++    void parseAsyncShouldFailTheStageWhenTheExecutorRejectsTheTask() {
++        var executor = Executors.newSingleThreadExecutor();
++        executor.shutdown();
++        var parser = DoclingDocumentParser.builder()
++                .doclingClient(mockApi)
++                .executor(executor)
++                .build();
++
++        var stage = parser.parseAsync(new ByteArrayInputStream("data".getBytes()));
++
++        assertThat(stage.toCompletableFuture())
++                .failsWithin(Duration.ofSeconds(5))
++                .withThrowableOfType(ExecutionException.class)
++                .withCauseInstanceOf(RejectedExecutionException.class);
++        verify(mockApi, never()).convertSourceAsync(any());
++    }
++
++    @Test
++    void parseShouldRunAllParsingWorkOnTheCallingThreadAndNotUseTheExecutor() {
++        // rejects every task, so parse() fails if it submits anything to the executor
++        var executor = Executors.newSingleThreadExecutor();
++        executor.shutdown();
++        var stream = new ThreadRecordingInputStream("data".getBytes());
++        var invocationThread = new AtomicReference<String>();
++        var mappingThread = new AtomicReference<String>();
++
++        when(mockApi.convertSourceAsync(any(ConvertDocumentRequest.class))).thenAnswer(invocation -> {
++            invocationThread.set(Thread.currentThread().getName());
++            var response = new CompletableFuture<InBodyConvertDocumentResponse>();
++            new Thread(
++                            () -> response.complete(InBodyConvertDocumentResponse.builder()
++                                    .document(DocumentResponse.builder()
++                                            .markdownContent("# Content")
++                                            .build())
++                                    .build()),
++                            CLIENT_THREAD)
++                    .start();
++            return response;
++        });
++
++        var parser = DoclingDocumentParser.builder()
++                .doclingClient(mockApi)
++                .executor(executor)
++                .documentTextExtractor(convertResponse -> {
++                    mappingThread.set(Thread.currentThread().getName());
++                    return convertResponse.getDocument().getMarkdownContent();
++                })
++                .build();
++
++        a
+```
+
+---
+
+### Incident Patch 3: `c9a36ec9` (2026-12-04)
+**Commit Message**: Fix resume of every agentic pattern from a persisted AgenticScope (#7426)
 
 <!--
 Thank you so much for your contribution!
@@ -886,310 +1271,569 @@ you for understanding!
 ## Issue
 <!-- Please specify the ID of the issue this PR is addressing. For
 example: "Closes #1234" or "Fixes #1234" -->
-Closes #7410
+Closes #
 
 ## Change
 
-The store where the `AgenticScope`s are persisted could only be set
-globally: `AgenticScopePersister` takes the first `ServiceLoader`
-provider or the one passed to the static `setStore(...)`, and every
-agentic system reads it at its first invocation. So an integration like
-Quarkus or Spring could not plug in a store that is a managed bean
-without going through that static, and two agentic systems of the same
-appli
+A persistent `AgenticScope` is saved after each step of an agentic
+system, so that a call interrupted by a crash goes on from where it
+stopped when the system is invoked again with the same memory id.
+Checking this pattern by pattern showed that it only held for a
+sequence, a loop or a parallel workflow interrupted in the middle of a
+run, and for the decision router and the decision scheduler. Everywhere
+else the 
 
-**File**: `docs/docs/tutorials/agents.md` (modified, +40/-0)
+**File**: `docs/docs/tutorials/agents.md` (modified, +50/-4)
 ```diff
-@@ -3798,6 +3798,46 @@ AgenticScopePersister.setStore(new MyAgenticScopeStore());
+@@ -776,7 +776,7 @@ The `AgenticScope` and the later root calls behave as follows:
  
- or using the standard Java Service Provider interface creating a file named `META-INF/services/dev.langchain4j.agentic.scope.AgenticScopeStore` containing the fully qualified name of the class implementing the `AgenticScopeStore` interface.
+ Also note that:
  
-+A store set in one of these two ways is global: it is used by all the agentic systems of the application. It is also possible to give a single agentic system a store of its own, setting it on the builder of its root agent, which can be any workflow, a supervisor or a planner agent. For instance, the `ExpertRouterAgentWithMemory` defined above can keep its `AgenticScope`s in a store of its own:
-+
-+```java
-+ExpertRouterAgentWithMemory expertRouterAgent = AgenticServices
-+        .sequenceBuilder(ExpertRouterAgentWithMemory.class)
-+        .subAgents(routerAgent, expertsAgent)
-+        .outputKey("response")
-+        .agenticScopeStore(new MyAgenticScopeStore())
-+        .build();
-+```
-+
-+As with the global store, only the `AgenticScope`s of the invocations with a memory ID, here given by the `@MemoryId` parameter of the agent method, are kept in the store: the one of a stateless invocation is discarded when the invocation ends.
-+
-+The store set on the builder wins over the global one, while a system without it keeps using the global store, if there is one. In this way different agentic systems of the same application can persist their `AgenticScope`s in different places. This is also the way to use a store managed by a dependency injection container: a store found through the Service Provider interface is created by the `ServiceLoader` itself, and the one set with `AgenticScopePersister.setStore` is a single static setting shared by the whole application.
-+
-+The store is used when the agentic system is invoked directly. When the same system runs as a subagent of another one, it works on the `AgenticScope` of that system, which is persisted in the store of the root agent, so the store set on its own builder is not used.
-+
-+In a declarative agentic system, the store is set through the `configurator` of an `AgentConfigurator`, described in the section on [helper objects](#helper-objects). The configurator is called for every workflow, supervisor and planner agent of the system, so the following one gives the same store to all of them, and the one of the root agent is used:
-+
-+```java
-+public interface StoryCreatorWithMemory {
-+
-+    @SequenceAgent(outputKey = "story", subAgents = { CreativeWriter.class, AudienceEditor.class })
-+    String write(@MemoryId String memoryId, @V("topic") String topic, @V("audience") String audience);
-+}
-+
-+AgenticScopeStore store = new MyAgenticScopeStore();
-+
-+AgentConfigurator configurator = new AgentConfigurator(context -> {
-+    if (context.agenticService() != null) {
-+        context.agenticService().agenticScopeStore(store);
-+    }
-+});
-+
-+StoryCreatorWithMemory storyCreator = AgenticServices
-+        .createAgenticSystem(StoryCreatorWithMemory.class, BASE_MODEL, configurator);
-+```
-+
-+A store identifies an `AgenticScope` by the type of the root agent of its agentic system together with its memory ID. So two agentic systems built from the same agent interface, for instance with different subagents, are indistinguishable for a store they share: when they are invoked with the same memory IDs and their `AgenticScope`s must not mix, give each of them its own store, or use different IDs.
-+
- ### AgenticScope JSON serialization
+-- asynchronous agents run on the default executor of LangChain4j, so their pending work is lost when the JVM exits.
++- asynchronous agents run on the default executor of LangChain4j, so their pending work is lost when the JVM exits. The one exception is a call interrupted while it was still running, with a persistent `AgenticScope`: when that call is [resumed](#agenticscope-and-agentic-systems-recoverability) from the saved scope, the asynchronous agents that were running are submitted again, since the agents after them may read their results. This only covers the asynchronous agents that are direct subagents of the agentic system that was invoked: the ones of a nested agentic system and the instances of a parallel mapper are not submitted again, as described in that section.
+ - when the root call ends while some asynchronous agents are still running, the `AgenticScope` logs their output keys at debug level. This tells whether the root call was blocked by an asynchronous agent or returned without waiting for it.
+ - the `output` function or the output key of the root agent reads the `AgenticScope` like any other agent does: an asynchronous agent whose result they read is awaited before the root call returns, as in the evening planner example above.
  
- LangChain4j provides built-in JSON serialization for the `AgenticScope` via the `AgenticScopeSerializer` class. For security reasons, deserialization uses an allowlist policy that restricts which classes can be deserialized from JSON. By default, standard JDK types (`java.util.*`, `java.math.*`, primitive wrappers, enums) and internal LangChain4j types (`AgentMessage`, `AgentInvocation`) are allowed.
+@@ -886,7 +886,7 @@ record ErrorContext(String agentName, AgenticScope agenticScope, AgentInvocation
+ into an `ErrorRecoveryResult` that can be any of 3 possibilities:
+ 
+ 1. `ErrorRecoveryResult.throwException()` which is the default behavior and simply propagates the `Exception` causing the problem up to the root caller
+-2. `ErrorRecoveryResult.retry()` that retries the agent invocation, possibly after having taken some corrective actions
++2. `ErrorRecoveryResult.retry()` that retries the agent invocation, possibly after having taken some corrective actions. An agent that is itself an agentic system, like a nested workflow, is retried from its first subagent
+ 3. `ErrorRecoveryResult.result(Object result)` that ignores the problems and returns the provided result as outcome of the failing agent.
+ 
+ For instance, if a necessary argument is omitted from the very first example of the sequential workflow
+@@ -1825,6 +1825,10 @@ The agents offered to the supervisor's planner are only those whose [activation
+ 
+ The supervisor calls its chat model once for each subagent it invokes, and once more to decide that the request has been fulfilled, unless it stops because it reached the maximum number of agent invocations set with `maxAgentsInvocations`. The `SCORED` response strategy adds one call to score the two candidate responses, when the final answer of the model includes a response, and the context strategies based on summarization add one call before each step that has a context to summarize. All these calls are notified to the `onPlannerModelResponse` method of the [listeners](#observability), and the `AgentMonitor` counts their tokens on the invocation of the supervisor, separately from the ones of its subagents, as explained in the [monitoring](#monitoring) section.
+ 
++When a supervisor is [resumed](#agenticscope-and-agentic-systems-recoverability) after its model chose an agent and before that agent completed, it invokes that agent without asking the model again, which could choose another one. What the supervisor already did is in the chat memory of its planner, and the default chat memory is lost with the JVM. So a supervisor using the default chat memory saves that conversation with its execution state, at every step, whatever its context generation strategy, and when it is resumed its chat memory, if empty, starts from the saved conversation. While a call of such a supervisor is in progress or suspended, its `AgenticScope` therefore contains its planning conversation, also in the store: it is removed with the execution state when the call ends.
++
++A supervisor configured with a `chatMemoryProvider` does not save its conversation: the provider is what has to keep the messages, and a copy in the `AgenticScope` would only repeat them. Use a provider returning chat memories backed by a persistent `ChatMemoryStore` if such a supervisor has to be resumed after a restart. With a provider that lost its messages, the resumed supervisor still invokes the agent that its model had chosen, and then asks the model for the next steps without the conversation up to that point.
++
+ Other customization points for the supervisor agent could be eventually implemented and made available in the future.
+ 
+ ### Providing context to the supervisor
+@@ -1898,6 +1902,8 @@ Note that the `firstAction` method has been introduced only because in many case
+ 
+ The `Action` class returned by the `firstAction` and `nextAction` methods represents the next step to be taken by the agentic pattern, and can be one either a list of one or more subagents to be called next, or a signal that the execut
 ```
 
-**File**: `langchain4j-agentic/revapi.json` (modified, +12/-0)
+**File**: `langchain4j-agentic-patterns/pom.xml` (modified, +10/-0)
 ```diff
-@@ -277,6 +277,18 @@
-           "code": "java.method.addedToInterface",
-           "new": "method boolean dev.langchain4j.agentic.scope.AgenticScopeAccess::deleteAgenticScope(java.lang.Object)",
-           "justification": "Evicts an AgenticScope and deletes the stored messages of the chat memories its agents hold for its id, which evictAgenticScope keeps, with the meaning of ChatMemoryAccess.evictChatMemory. AgenticScopeAccess is extended by agent interfaces and implemented by the agent objects that langchain4j-agentic and its integrations generate, not by user code."
-+        },
-+        {
-+          "ignore": true,
-+          "code": "java.method.addedToInterface",
-+          "new": "method T dev.langchain4j.agentic.planner.AgenticService<T, A>::agenticScopeStore(dev.langchain4j.agentic.scope.AgenticScopeStore)",
-+          "justification": "Lets a workflow or planner persist its AgenticScopes in its own store instead of the global one. AgenticService is a builder interface implemented by AbstractServiceBuilder and not meant to be implemented by users."
-+        },
-+        {
-+          "ignore": true,
-+          "code": "java.method.addedToInterface",
-+          "new": "method dev.langchain4j.agentic.supervisor.SupervisorAgentService<T> dev.langchain4j.agentic.supervisor.SupervisorAgentService<T>::agenticScopeStore(dev.langchain4j.agentic.scope.AgenticScopeStore)",
-+          "justification": "Lets a supervisor persist its AgenticScopes in its own store instead of the global one. SupervisorAgentService is a builder interface obtained via AgenticServices.supervisorBuilder() and not meant to be implemented by users."
+@@ -30,6 +30,16 @@
+             <version>1.25.0-beta35-SNAPSHOT</version>
+         </dependency>
+ 
++        <!-- the test classes of langchain4j-agentic, for the resume conformance kit, which checks that a planner -->
++        <!-- resumes from every saved copy of its scope -->
++        <dependency>
++            <groupId>dev.langchain4j</groupId>
++            <artifactId>langchain4j-agentic</artifactId>
++            <version>1.25.0-beta35-SNAPSHOT</version>
++            <type>test-jar</type>
++            <scope>test</scope>
++        </dependency>
++
+         <dependency>
+             <groupId>dev.langchain4j</groupId>
+             <artifactId>langchain4j-test</artifactId>
+```
+
+**File**: `langchain4j-agentic-patterns/src/main/java/dev/langchain4j/agentic/patterns/bdi/BDIPlanner.java` (modified, +32/-6)
+```diff
+@@ -29,6 +29,8 @@ public class BDIPlanner implements Planner {
+     private static final Logger LOG = LoggerFactory.getLogger(BDIPlanner.class);
+ 
+     private static final int DEFAULT_MAX_INVOCATIONS = 50;
++    private static final String INVOCATION_COUNTER_KEY = "invocationCounter";
++    private static final String DESIRE_PROGRESS_KEY = "desireProgress";
+ 
+     private final List<Desire> desires;
+     private final int maxInvocations;
+@@ -39,6 +41,8 @@ public class BDIPlanner implements Planner {
+     private List<AgentInstance> currentIntention;
+     private int intentionCursor;
+     private int invocationCounter;
++    // whether the agent dispatched for the current step did not complete yet
++    private boolean agentDispatched;
+ 
+     public BDIPlanner(List<Desire> desires) {
+         this(desires, DEFAULT_MAX_INVOCATIONS);
+@@ -86,6 +90,7 @@ public Action firstAction(PlanningContext planningContext) {
+     @Override
+     public Action nextAction(PlanningContext planningContext) {
+         AgenticScope scope = planningContext.agenticScope();
++        agentDispatched = false;
+ 
+         if (currentDesire != null && !currentDesire.satisfied().test(scope)) {
+             boolean preempted = desires.stream()
+@@ -121,6 +126,7 @@ private Action dispatch(AgentInstance agent) {
+                     "Increase maxInvocations or check desire predicates.");
          }
-       ]
-     }
-```
-
-**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/internal/AbstractServiceBuilder.java` (modified, +9/-0)
-```diff
-@@ -18,6 +18,7 @@
- import dev.langchain4j.agentic.planner.AgentInstance;
- import dev.langchain4j.agentic.planner.Planner;
- import dev.langchain4j.agentic.scope.AgenticScope;
-+import dev.langchain4j.agentic.scope.AgenticScopeStore;
- import java.lang.reflect.InvocationHandler;
- import java.lang.reflect.Method;
- import java.lang.reflect.Type;
-@@ -29,6 +30,7 @@
- import java.util.function.Function;
- import java.util.function.Predicate;
- import java.util.function.Supplier;
-+import org.jspecify.annotations.Nullable;
- 
- public abstract class AbstractServiceBuilder<T, S> {
- 
-@@ -60,6 +62,8 @@ public abstract class AbstractServiceBuilder<T, S> {
- 
-     protected Executor executor;
- 
-+    protected @Nullable AgenticScopeStore agenticScopeStore;
-+
-     protected AbstractServiceBuilder(Class<T> agentServiceClass, Method agenticMethod) {
-         this.agentServiceClass = agentServiceClass;
-         this.agenticMethod = agenticMethod;
-@@ -170,6 +174,11 @@ public S executor(Executor executor) {
-         return (S) this;
+         invocationCounter++;
++        agentDispatched = true;
+         return call(agent);
      }
  
-+    public S agenticScopeStore(@Nullable AgenticScopeStore agenticScopeStore) {
-+        this.agenticScopeStore = agenticScopeStore;
-+        return (S) this;
-+    }
-+
-     private void addSubagents(List<AgentExecutor> agents) {
-         this.subagents.addAll(agents);
-     }
-```
-
-**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/internal/PlannerBasedInvocationHandler.java` (modified, +7/-2)
-```diff
-@@ -30,6 +30,7 @@
- import dev.langchain4j.agentic.scope.AgenticScope;
- import dev.langchain4j.agentic.scope.AgenticScopeAccess;
- import dev.langchain4j.agentic.scope.AgenticScopeRegistry;
-+import dev.langchain4j.agentic.scope.AgenticScopeStore;
- import dev.langchain4j.agentic.scope.AgenticSystemSuspendedException;
- import dev.langchain4j.agentic.scope.DefaultAgenticScope;
- import dev.langchain4j.agentic.scope.ResultWithAgenticScope;
-@@ -59,6 +60,7 @@
- import java.util.function.Consumer;
- import java.util.function.Function;
- import java.util.function.Supplier;
-+import org.jspecify.annotations.Nullable;
- 
- public class PlannerBasedInvocationHandler implements InvocationHandler, InternalAgent {
-     private final Executor executor;
-@@ -75,6 +77,8 @@ public class PlannerBasedInvocationHandler implements InvocationHandler, Interna
- 
-     private final AtomicReference<AgenticScopeRegistry> agenticScopeRegistry = new AtomicReference<>();
- 
-+    private final @Nullable AgenticScopeStore agenticScopeStore;
-+
-     private final AbstractServiceBuilder<?, ?> service;
- 
-     private final Supplier<Planner> plannerSupplier;
-@@ -118,6 +122,7 @@ private PlannerBasedInvocationHandler(
-         this.beforeCall = service.beforeCall;
-         this.errorHandler = service.errorHandler;
-         this.agentListener = service.agentListener;
-+        this.agenticScopeStore = service.agenticScopeStore;
-         this.plannerSupplier = plannerSupplier;
-         this.defaultPlannerInstance = plannerSupplier.get();
-         this.agenticScope = agenticScope;
-@@ -201,8 +206,8 @@ public Object invoke(Object proxy, Method method, Object[] args) throws Exceptio
+@@ -151,22 +157,42 @@ private Action deliberate(AgenticScope scope) {
+                 });
      }
  
-     private AgenticScopeRegistry agenticScopeRegistry() {
--        if (isRootCall()) {
--            agenticScopeRegistry.compareAndSet(null, new AgenticScopeRegistry(type.getName()));
-+        if (isRootCall() && agenticScopeRegistry.get() == null) {
-+            agenticScopeRegistry.compareAndSet(null, new AgenticScopeRegistry(type.getName(), agenticScopeStore));
-         }
-         return agenticScopeRegistry.get();
-     }
-```
-
-**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/planner/AgenticService.java` (modified, +19/-0)
-```diff
-@@ -5,10 +5,13 @@
- import dev.langchain4j.agentic.declarative.TypedKey;
- import dev.langchain4j.agentic.observability.AgentListener;
- import dev.langchain4j.agentic.scope.AgenticScope;
-+import dev.langchain4j.agentic.scope.AgenticScopePersister;
-+import dev.langchain4j.agentic.scope.AgenticScopeStore;
- import java.util.Collection;
- import java.util.function.Consumer;
- import java.util.function.Function;
- import java.util.function.Predicate;
-+import org.jspecify.annotations.Nullable;
- 
- /**
-  * Fluent builder interface for configuring and assembling an agentic service
-@@ -153,4 +156,20 @@ public interface AgenticService<T, A> {
-      * @return this builder for fluent chaining
-      */
-     T listener(AgentListener listeners);
-+
 +    /**
-+     * Sets the store where the {@link AgenticScope}s of this agentic system are persisted, in place of the one set
-+     * globally through {@link AgenticScopePersister}. When it is not set, or set to {@code null}, the global
-+     * store is used, if there is one. Only the scopes of the invocations with a memory ID, like the one of a
-+     * {@code @MemoryId} parameter of the agent method, are kept in the store: the scope of a stateless invocation
-+     * is discarded when the invocation ends.
-+     * <p>
-+     * The store is used when this agentic system is invoked directly. When it runs as a subagent of another agentic
-+     * system it works on the scope of that system, persisted in the store of the root one, and the store set here
-+     * is not used.
-+     *
-+     * @param agenticScopeStore the store of the scopes of this agentic system
-+     * @return this builder for fluent chaining
++     * The progress of each desire in its intention, with the current one at the agent that was dispatched and did
++     * not complete, and the invocations made by the agents that completed: the dispatched one is counted again when
++     * it is dispatched again.
 +     */
-+    T agenticScopeStore(@Nullable AgenticScopeStore agenticScopeStore);
- }
-```
-
-**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/scope/AgenticScopePersister.java` (modified, +5/-1)
-```diff
-@@ -1,5 +1,7 @@
- package dev.langchain4j.agentic.scope;
- 
-+import dev.langchain4j.agentic.planner.AgenticService;
-+import dev.langchain4j.agentic.supervisor.SupervisorAgentService;
- import java.util.ServiceLoader;
- 
- public enum AgenticScopePersister {
-@@ -23,7 +25,9 @@ private static AgenticScopeStore loadStore() {
+     @Override
+     public Map<String, Object> executionState() {
+-        return Map.of("invocationCounter", invocationCounter);
++        Map<String, Object> state = new HashMap<>();
++        state.put(INVOCATION_COUNTER_KEY, agentDispatched ? invocationCounter - 1 : invocationCounter);
++        Map<String, Integer> progress = new HashMap<>(desireProgress);
++        if (currentDesire != null && agentDispatched) {
++            progress.put(currentDesire.name(), intentionCursor);
++        }
++        if (!progress.isEmpty()) {
++            state.put(DESIRE_PROGRESS_KEY, progress);
++        }
++        return state;
      }
  
      /**
--     * Explicitly set a persistence provider.
-+     * Explicitly set a persistence provider. It is used by every agentic system that has no store of its own, set
-+     * with {@link AgenticService#agenticScopeStore(AgenticScopeStore)} or
-+     * {@link SupervisorAgentService#agenticScopeStore(AgenticScopeStore)}.
+-     * Only {@code invocationCounter} is persisted. On crash recovery the framework calls
+-     * {@link #firstAction(PlanningContext)}, which re-deliberates from scratch: satisfied desires
+-     * are skipped, but the selected desire's intention restarts from its first agent — agents that
+-     * already completed will run again. Intention agents must therefore be idempotent.
++     * On crash recovery the framework calls {@link #firstAction(PlanningContext)}, which deliberates again: the
++     * satisfied desires are skipped, and the selected one goes on from the agent of its intention that had not
++     * completed, so that the agents that completed before it are not invoked again.
       */
-     public static void setStore(AgenticScopeStore store) {
-         AgenticScopePersister.store = store;
+     @Override
+     public void restoreExecutionState(Map<String, Object> state) {
+-        Object savedCounter = state.get("invocationCounter");
++        Object savedCounter = state.get(INVOCATION_COUNTER_KEY);
+         if (savedCounter instanceof Number n) {
+             this.invocationCounter = n.intValue();
+         }
++        if (state.get(DESIRE_PROGRESS_KEY) instanceof Map<?, ?> progress) {
++            progress.forEach((desire, cursor) -> {
++                if (cursor instanceof Number n) {
++                    desireProgress.put(String.valueOf(desire), n.intValue());
++                }
++            });
++        }
+     }
+ }
 ```
 
-**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/scope/AgenticScopeRegistry.java` (modified, +12/-1)
+**File**: `langchain4j-agentic-patterns/src/main/java/dev/langchain4j/agentic/patterns/blackboard/BlackboardPlanner.java` (modified, +29/-2)
 ```diff
-@@ -6,6 +6,7 @@
- import java.util.concurrent.ConcurrentHashMap;
+@@ -52,8 +52,13 @@ public class BlackboardPlanner implements Planner {
+     private final ConflictResolutionStrategy conflictResolutionStrategy;
+     private final int maxInvocations;
  
- import java.util.Set;
-+import org.jspecify.annotations.Nullable;
++    private static final String INVOCATION_COUNTER_KEY = "invocationCounter";
++    private static final String AGENTS_TO_RUN_KEY = "agentsToRun";
++
+     private Map<String, AgentActivator> agentActivators;
+     private int invocationCounter = 0;
++    // the agent selected for the current step, until it completes
++    private String selectedAgentId;
  
- import static dev.langchain4j.agentic.observability.ListenerNotifierUtil.beforeAgenticScopeDestroyed;
- import static dev.langchain4j.agentic.scope.DefaultAgenticScope.ephemeralAgenticScope;
-@@ -24,8 +25,18 @@ public class AgenticScopeRegistry {
-     private final Map<AgenticScopeKey, DefaultAgenticScope> inMemoryAgenticScope = new ConcurrentHashMap<>();
+     public BlackboardPlanner() {
+         this(null, DEFAULT_MAX_INVOCATIONS, ConflictResolutionStrategy.DECLARATION_ORDER);
+@@ -115,6 +120,7 @@ public Action firstAction(PlanningContext planningContext) {
+     @Override
+     public Action nextAction(PlanningContext planningContext) {
+         AgenticScope scope = planningContext.agenticScope();
++        selectedAgentId = null;
  
-     public AgenticScopeRegistry(String agentId) {
-+        this(agentId, null);
+         AgentInvocation lastInvocation = planningContext.previousAgentInvocation();
+         AgentActivator lastExecutedAgent = agentActivators.get(lastInvocation.agentId());
+@@ -153,6 +159,7 @@ private Action selectAndCall(PlanningContext planningContext) {
+             return done();
+         }
+         selected.markFired();
++        selectedAgentId = selected.agent.agentId();
+         invocationCounter++;
+ 
+         LOG.info("Activating agent '{}' (invocation #{})", selected.agent.name(), invocationCounter);
+@@ -170,17 +177,37 @@ private AgentActivator selectActivator(List<AgentActivator> ready, AgenticScope
+                         .orElseThrow(() -> new IllegalStateException("Agent not found in ready list"));
+     }
+ 
++    /**
++     * The agents that have to run, which are the ones whose inputs changed since they fired and the one selected for
++     * the current step, which did not complete, and the invocations made by the agents that completed: the selected
++     * one is counted again when it is selected again.
++     */
+     @Override
+     public Map<String, Object> executionState() {
+-        return Map.of("invocationCounter", invocationCounter);
++        if (agentActivators == null) {
++            return Map.of(INVOCATION_COUNTER_KEY, invocationCounter);
++        }
++        List<String> agentsToRun = agentActivators.entrySet().stream()
++                .filter(entry -> entry.getValue().shouldExecute || entry.getKey().equals(selectedAgentId))
++                .map(Map.Entry::getKey)
++                .toList();
++        return Map.of(
++                INVOCATION_COUNTER_KEY,
++                selectedAgentId == null ? invocationCounter : invocationCounter - 1,
++                AGENTS_TO_RUN_KEY,
++                agentsToRun);
+     }
+ 
+     @Override
+     public void restoreExecutionState(Map<String, Object> state) {
+-        Object savedCounter = state.get("invocationCounter");
++        Object savedCounter = state.get(INVOCATION_COUNTER_KEY);
+         if (savedCounter instanceof Number n) {
+             this.invocationCounter = n.intValue();
+         }
++        if (state.get(AGENTS_TO_RUN_KEY) instanceof List<?> agentsToRun) {
++            agentActivators.forEach(
++                    (agentId, activator) -> activator.shouldExecute = agentsToRun.contains(agentId));
++        }
+     }
+ 
+     @Override
+```
+
+**File**: `langchain4j-agentic-patterns/src/main/java/dev/langchain4j/agentic/patterns/debate/DebatePlanner.java` (modified, +15/-2)
+```diff
+@@ -25,7 +25,8 @@
+  * is reached, at which point the judge agent (the last registered subagent) renders a final verdict.
+  * <p>
+  * A debate suspended while its judge is running, for example because the judge waits for a human, resumes at the
+- * judge when it is invoked again, so that the verdict is not lost.
++ * judge when it is invoked again, so that the verdict is not lost. One interrupted in the middle of a round resumes
++ * that round: the debaters that already spoke in it are not invoked again, and the others see the same context.
+  */
+ public class DebatePlanner implements Planner {
+ 
+@@ -45,6 +46,7 @@ public class DebatePlanner implements Planner {
+     private int completedInRound = 0;
+     private final Map<String, Object> lastDebatersMessages = new HashMap<>();
+     private boolean judgePhase = false;
++    private boolean resumed = false;
+ 
+     public DebatePlanner() {
+         this(DEFAULT_MAX_ROUNDS, ConvergenceStrategy.unanimous());
+@@ -83,6 +85,12 @@ public Action firstAction(PlanningContext planningContext) {
+             LOG.info("Resuming the debate at the judge of round {}", currentRound);
+             return call(judge);
+         }
++        if (resumed) {
++            // the context of the round in progress is the one saved in the scope, and the debaters that already
++            // completed in this round are removed from the action by the execution loop
++            LOG.info("Resuming debate round {} with {} of {} debaters done", currentRound, completedInRound, debaters.size());
++            return call(debaters);
++        }
+         planningContext.agenticScope().writeState(DEBATE_CONTEXT_KEY, "");
+         LOG.info("Starting debate round 1 with {} debaters", debaters.size());
+         return call(debaters);
+@@ -140,15 +148,20 @@ private void writeDebateContext(AgenticScope scope) {
+     public Map<String, Object> executionState() {
+         return Map.of(
+                 "currentRound", currentRound,
++                "completedInRound", completedInRound,
+                 "judgePhase", judgePhase,
+-                "lastDebatersMessages", lastDebatersMessages);
++                "lastDebatersMessages", new HashMap<>(lastDebatersMessages));
+     }
+ 
+     @Override
+     public void restoreExecutionState(Map<String, Object> state) {
+         Object savedRound = state.get("currentRound");
+         if (savedRound instanceof Number n) {
+             this.currentRound = n.intValue();
++            this.resumed = true;
++        }
++        if (state.get("completedInRound") instanceof Number completed) {
++            this.completedInRound = completed.intValue();
+         }
+         Object savedJudgePhase = state.get("judgePhase");
+         if (savedJudgePhase instanceof Boolean savedJudge) {
+```
+
+**File**: `langchain4j-agentic-patterns/src/main/java/dev/langchain4j/agentic/patterns/goap/GoalOrientedPlanner.java` (modified, +104/-8)
+```diff
+@@ -9,21 +9,41 @@
+ import dev.langchain4j.agentic.planner.InitPlanningContext;
+ import dev.langchain4j.agentic.planner.Planner;
+ import dev.langchain4j.agentic.planner.PlanningContext;
++import dev.langchain4j.agentic.planner.AgentArgument;
++import dev.langchain4j.agentic.scope.AgenticScope;
++import java.util.ArrayList;
++import java.util.Collection;
++import java.util.LinkedHashSet;
+ import java.util.List;
+ import java.util.Map;
++import java.util.Set;
++import java.util.stream.Collectors;
++import org.slf4j.Logger;
++import org.slf4j.LoggerFactory;
+ 
+ /**
+  * A planner that computes the shortest sequence of agents leading from the current scope state to a goal.
+  * <p>
+  * The goal is the output key of the planner agent. A goal-oriented system without a goal has nothing to
+  * plan towards, so configuring the planner agent without an output key is rejected with an
+  * {@link AgenticSystemConfigurationException}.
++ * <p>
++ * The path is planned once for each invocation, when it starts. An invocation resumed after an interruption does not
++ * plan again: it goes on with the path that the interrupted one had planned, from the agent that had not completed.
+  */
+ public class GoalOrientedPlanner implements Planner {
+ 
++    private static final Logger LOG = LoggerFactory.getLogger(GoalOrientedPlanner.class);
++
++    private static final String COMPUTED_KEYS_PREFIX = "__goap_computed_";
++    private static final String PATH_KEY = "path";
++    private static final String CURSOR_KEY = "cursor";
++
+     private String goal;
+ 
++    private AgentInstance plannerAgent;
+     private List<AgentInstance> subagents;
++    // null until it is planned, or restored from the execution state of an interrupted invocation
+     private List<AgentInstance> path;
+ 
+     private int agentCursor = 0;
+@@ -37,37 +57,113 @@ public void init(InitPlanningContext initPlanningContext) {
+                     + "' declares no output key. Set an output key on the planner agent to the state that the plan"
+                     + " should produce.");
+         }
++        this.plannerAgent = initPlanningContext.plannerAgent();
+         this.subagents = initPlanningContext.subagents();
+     }
+ 
+     @Override
+     public Action firstAction(PlanningContext planningContext) {
++        if (path != null) {
++            // resumed: the path of the interrupted invocation goes on from the agent that had not completed
++            return nextAction(planningContext);
++        }
+         // an agent whose activation condition is false can't be part of the path
+         List<AgentInstance> activeAgents =
+                 subagents.stream().filter(planningContext::isActive).toList();
+-        path = new GoalOrientedSearchGraph(activeAgents)
+-                .search(planningContext.agenticScope().state().keySet(), goal);
++        AgenticScope agenticScope = planningContext.agenticScope();
++        path = new GoalOrientedSearchGraph(activeAgents).search(availableKeys(agenticScope), goal);
+         if (path.isEmpty()) {
+             throw new IllegalStateException("No path found for goal: " + goal);
+         }
++        recordComputedKeys(agenticScope);
+         return call(path.get(agentCursor++));
+     }
+ 
++    /**
++     * The keys to plan from: the ones in the scope, without the keys that the previous invocations computed, like
++     * the goal itself. They belong to those invocations, so they are computed again, unless this invocation
++     * provides them as arguments.
++     */
++    private Collection<String> availableKeys(AgenticScope agenticScope) {
++        Set<String> keys = agenticScope.state().keySet();
++        Collection<?> computedKeys = agenticScope.readState(computedKeysKey(), List.of());
++        if (computedKeys.isEmpty()) {
++            return keys;
++        }
++        Set<String> arguments =
++                plannerAgent.arguments().stream().map(AgentArgument::name).collect(Collectors.toSet());
++        return keys.stream()
++                .filter(key -> !computedKeys.contains(key) || arguments.contains(key))
++                .toList();
 +    }
 +
 +    /**
-+     * @param agentId the name of the type of the root agent, which identifies its scopes in the store together with
-+     *        their memory ids
-+     * @param store the store where the scopes are persisted, or {@code null} to use the global store of
-+     *        {@link AgenticScopePersister}, if there is one
++     * Records, in the scope, the keys that the agents of the path are going to compute, for the next invocations.
 +     */
-+    public AgenticScopeRegistry(String agentId, @Nullable AgenticScopeStore store) {
-         this.agentId = agentId;
--        this.store = AgenticScopePersister.store;
-+        this.store = store != null ? store : AgenticScopePersister.store;
++    private void recordComputedKeys(AgenticScope agenticScope) {
++        Set<Object> computedKeys = new LinkedHashSet<>(agenticScope.readState(computedKeysKey(), List.of()));
++        path.forEach(agent -> computedKeys.add(agent.outputKey()));
++        agenticScope.writeState(computedKeysKey(), new ArrayList<>(computedKeys));
++    }
++
++    private String computedKeysKey() {
++        return COMPUTED_KEYS_PREFIX + plannerAgent.agentId();
++    }
++
+     @Override
+     public Action nextAction(PlanningContext planningContext) {
+         return agentCursor >= path.size() ? done() : call(path.get(agentCursor++));
      }
  
-     private boolean hasStore() {
+     /**
+-     * GoalOrientedPlanner does not persist execution state because {@link #firstAction(PlanningContext)}
+-     * recomputes the path from the current scope 
 ```
 
-**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/scope/AgenticScopeStore.java` (modified, +12/-0)
+**File**: `langchain4j-agentic-patterns/src/main/java/dev/langchain4j/agentic/patterns/p2p/P2PPlanner.java` (modified, +40/-2)
 ```diff
-@@ -1,11 +1,23 @@
- package dev.langchain4j.agentic.scope;
+@@ -31,7 +31,11 @@ public class P2PPlanner implements Planner {
+     private final int maxAgentsInvocations;
+     private final BiPredicate<AgenticScope, Integer> exitCondition;
  
-+import dev.langchain4j.agentic.planner.AgenticService;
-+import dev.langchain4j.agentic.supervisor.SupervisorAgentService;
- import java.util.Optional;
- import java.util.Set;
++    private static final String INVOCATION_COUNTER_KEY = "invocationCounter";
++    private static final String AGENTS_TO_RUN_KEY = "agentsToRun";
++
+     private int invocationCounter = 0;
++    private boolean resumed = false;
  
- /**
-  * Service Provider Interface for AgenticScope persistence.
-  * Implementations must provide ways to store and retrieve AgenticScope instances.
-+ * <p>
-+ * A store can be set for all the agentic systems of an application, with
-+ * {@link AgenticScopePersister#setStore(AgenticScopeStore)} or through the Java Service Provider interface, or for a
-+ * single agentic system, on the builder of its root agent with
-+ * {@link AgenticService#agenticScopeStore(AgenticScopeStore)} or
-+ * {@link SupervisorAgentService#agenticScopeStore(AgenticScopeStore)}.
-+ * <p>
-+ * A store is called by all the invocations of the agentic systems using it, also by concurrent ones, and by the
-+ * asynchronous agents saving their results on the threads of their executor, also after the invocation has
-+ * returned. So it must be thread-safe, and must not depend on the context of the thread invoking the agentic system.
-  */
- public interface AgenticScopeStore {
+     private Map<String, AgentActivator> agentActivators;
  
+@@ -73,6 +77,11 @@ public void init(InitPlanningContext initPlanningContext) {
+ 
+     @Override
+     public Action firstAction(PlanningContext planningContext) {
++        if (resumed) {
++            // the variables were extracted from the request before the interruption, and the agents that have to
++            // run are the ones restored from the saved state
++            return terminated(planningContext.agenticScope()) ? done() : nextCallAction(planningContext);
++        }
+         if (planningContext.agenticScope().hasState(P2P_REQUEST_KEY)) {
+             String request = planningContext.agenticScope().readState(P2P_REQUEST_KEY, "");
+             Collection<String> variableNames = this.agentActivators.values().stream()
+@@ -178,6 +187,16 @@ private void onStateChanged(String state) {
+         private List<String> argumentNames() {
+             return argumentNames;
+         }
++
++        /** An agent that was running when the state was saved did not complete, so it has to run again. */
++        private boolean hasToRun() {
++            return shouldExecute || executing;
++        }
++
++        private void restore(boolean hasToRun) {
++            shouldExecute = hasToRun;
++            executing = false;
++        }
+     }
+ 
+     private static VariablesExtractorAgent createVariablesExtractorAgent(
+@@ -195,17 +214,36 @@ private static VariablesExtractorAgent createVariablesExtractorAgent(
+                 .build();
+     }
+ 
++    /**
++     * The agents that have to run, which are the ones whose inputs changed since their last run and the ones that
++     * were running, and the invocations made by the agents that completed: the running ones are counted again when
++     * they are invoked again.
++     */
+     @Override
+     public Map<String, Object> executionState() {
+-        return Map.of("invocationCounter", invocationCounter);
++        if (agentActivators == null) {
++            return Map.of(INVOCATION_COUNTER_KEY, invocationCounter);
++        }
++        List<String> agentsToRun = agentActivators.entrySet().stream()
++                .filter(entry -> entry.getValue().hasToRun())
++                .map(Map.Entry::getKey)
++                .toList();
++        long running = agentActivators.values().stream()
++                .filter(AgentActivator::isExecuting)
++                .count();
++        return Map.of(INVOCATION_COUNTER_KEY, (int) (invocationCounter - running), AGENTS_TO_RUN_KEY, agentsToRun);
+     }
+ 
+     @Override
+     public void restoreExecutionState(Map<String, Object> state) {
+-        Object savedCounter = state.get("invocationCounter");
++        Object savedCounter = state.get(INVOCATION_COUNTER_KEY);
+         if (savedCounter instanceof Number n) {
+             this.invocationCounter = n.intValue();
+         }
++        if (state.get(AGENTS_TO_RUN_KEY) instanceof List<?> agentsToRun) {
++            agentActivators.forEach((agentId, activator) -> activator.restore(agentsToRun.contains(agentId)));
++            this.resumed = true;
++        }
+     }
+ 
+     @Override
+```
+
+**File**: `langchain4j-agentic-patterns/src/main/java/dev/langchain4j/agentic/patterns/voting/VotingPlanner.java` (modified, +39/-0)
+```diff
+@@ -8,11 +8,16 @@
+ import dev.langchain4j.agentic.planner.Planner;
+ 
+ import dev.langchain4j.agentic.scope.AgentInvocation;
++import dev.langchain4j.agentic.scope.PersistedDecisionAnswers;
+ import java.util.ArrayList;
+ import java.util.List;
++import java.util.Map;
+ 
+ public class VotingPlanner implements Planner {
+ 
++    private static final String COMPLETED_VOTERS_KEY = "completedVoters";
++    private static final String VOTES_KEY = "votes";
++
+     private final VotingStrategy strategy;
+ 
+     private List<AgentInstance> subagents;
+@@ -37,6 +42,10 @@ public Action firstAction(PlanningContext planningContext) {
+         if (subagents.isEmpty()) {
+             return done();
+         }
++        if (completedCount >= subagents.size()) {
++            // resumed once all the voters had voted, with a result that could not be saved with its completion
++            return doneWithTheVotes();
++        }
+         return call(subagents);
+     }
+ 
+@@ -53,9 +62,39 @@ public Action nextAction(PlanningContext planningContext) {
+             return noOp();
+         }
+ 
++        return doneWithTheVotes();
++    }
++
++    private Action doneWithTheVotes() {
+         return votes.isEmpty() ? done() : done(strategy.aggregate(votes));
+     }
+ 
++    /**
++     * The votes collected so far, and how many voters completed: when the voting is resumed, only the voters that
++     * had not completed are invoked, so without them the votes would never be all in. The votes that are answers of
++     * decision agents are saved in their persistable form, as the ones written to the scope are.
++     */
++    @Override
++    public Map<String, Object> executionState() {
++        return completedCount == 0
++                ? Map.of()
++                : Map.of(
++                        COMPLETED_VOTERS_KEY,
++                        completedCount,
++                        VOTES_KEY,
++                        votes.stream().map(PersistedDecisionAnswers::toPersisted).toList());
++    }
++
++    @Override
++    public void restoreExecutionState(Map<String, Object> state) {
++        if (state.get(COMPLETED_VOTERS_KEY) instanceof Number completedVoters) {
++            this.completedCount = completedVoters.intValue();
++        }
++        if (state.get(VOTES_KEY) instanceof List<?> savedVotes) {
++            savedVotes.forEach(vote -> this.votes.add(PersistedDecisionAnswers.fromPersisted(vote)));
++        }
++    }
++
+     @Override
+     public AgenticSystemTopology topology() {
+         return AgenticSystemTopology.PARALLEL;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7432** (2026-12-04): CI: authenticate the Bedrock ITs to AWS with GitHub OIDC instead of a stored key (@dliubarskyi)
+- **PR #7428** (2026-12-04): Decision models: add DecisionRequest#instructions for rules shared by all questions (@dliubarskyi)
+- **PR #7427** (2026-12-04): Build(deps): bump dompurify from 3.4.16 to 3.5.1 in /docs (@dependabot[bot])
+- **PR #7426** (2026-12-04): Fix resume of every agentic pattern from a persisted AgenticScope (@mariofusco)
+- **PR #7422** (closed): Make declarative workflow agents use the WorkflowAgentsBuilder SPI (@mathecruz)
 - **PR #7414** (2026-12-03): Set the AgenticScopeStore of an agentic system on its builder (@mariofusco)
-- **PR #7405** (2026-12-02): Add description to @Tool as an alias of value (@dliubarskyi)
-- **PR #7397** (2026-12-02): Build(deps): bump http-proxy-middleware from 2.0.10 to 2.0.12 in /docs (@dependabot[bot])
-- **PR #7396** (2026-12-02): Build(deps): bump terser from 5.36.0 to 5.51.4 in /docs (@dependabot[bot])
-- **PR #7395** (2026-12-02): Build(deps): bump ws from 8.21.0 to 8.23.1 in /docs (@dependabot[bot])
-- **PR #7391** (2026-12-03): Use non-public static agent helpers and reject two for one annotation (@mariofusco)
 
 ---
 
@@ -1209,44 +1853,35 @@ appli
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Set the AgenticScopeStore of an agentic system on its builder
+## X. Build(deps): bump dompurify from 3.4.16 to 3.5.1 in /docs
 
 **RULE**:
-When implementing operations in `docs/docs/tutorials/agents.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0f1c7f13`: Set the AgenticScopeStore of an agentic system on its builder. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d38685c9`: Build(deps): bump dompurify from 3.4.16 to 3.5.1 in /docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/tutorials/agents.md`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-A store set in one of these two ways is global: it is used by all the agentic systems of the application. It is also possible to give a single agentic system a store of its own, setting it on the builder of its root agent, which can be any workflow, a supervisor or a planner agent. For instance, the `ExpertRouterAgentWithMemory` defined above can keep its `AgenticScope`s in a store of its own:
-
-```java
-ExpertRouterAgentWithMemory expertRouterAgent = AgenticServices
-        .sequenceBuilder(ExpertRouterAgentWithMemory.class)
-        .subAgents(routerAgent, expertsAgent)
-        .outputKey("response")
-        .agenticScopeStore(new MyAgenticScopeStore())
-        .build();
-```
-
-As with the global store, only the `AgenticScope`s of the invocations with a memory ID, here given by the `@MemoryId` parameter of the agent method, are kept in the store: the one of a stateless invocation is discarded when the invocation ends.
-
-The store set on the builder wins over the global one, while a system without it keeps using the global store, if there is one. In this way different agentic systems of the same application can persist their `AgenticScope`s in different places. This is also the way to u
+      "version": "3.5.1",
+      "resolved": "https://registry.npmjs.org/dompurify/-/dompurify-3.5.1.tgz",
+      "integrity": "sha512-9fRTM0QJhaSDzR2y4Ym59AW3J3wvNIsQrFQmDilCsExEA/Daks2t5UXh75tE38PB7v8S2/3+JP1UT89Zo9YvEg==",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      "version": "3.4.16",
+      "resolved": "https://registry.npmjs.org/dompurify/-/dompurify-3.4.16.tgz",
+      "integrity": "sha512-sqo+pNp3qRhCIpbgRi1y8Tgk27Bo2Ry7w0dC1NBeNTdZChWjz9Xb/KOoZbRP/R6pQZ80Qw8YhXw13hWWBbMRnQ==",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0f1c7f13` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d38685c9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

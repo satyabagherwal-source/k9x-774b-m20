@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Edge0/Audio8-ASR-Infinite",
   "source_version": "hf-edge0-audio8-asr-infinite",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T10:56:25.350Z",
+  "timestamp": "2026-12-05T05:14:51.449Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-edge0-audio8-asr-infinite",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Edge0/Audio8-ASR-Infinite](https://huggingface.co/Edge0/Audio8-ASR-Infinite) (Revision: `hf-edge0-a`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T10:56:25.350Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T05:14:51.449Z`  
 > **Learning ID**: `learn-huggingface-edge0-audio8-asr-infinite`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Edge0/Audio8-ASR-Infinite](https://huggingface.co/Edge0/Audio8-ASR-Infinite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T10:56:17.770Z  
+> **Harvest Timestamp**: 2026-12-05T05:14:50.290Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: automatic-speech-recognition
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 376 downloads | 877 likes
+- **Stars / Engagement**: 360 downloads | 535 likes
 
 ---
 

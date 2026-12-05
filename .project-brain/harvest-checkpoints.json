@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T05:05:09.950Z",
+  "last_updated": "2026-12-05T05:15:06.026Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -52,14 +52,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-edge0-audio8-asr-infinite",
-      "content_hash": "04e97ba6420b0beaf630b2ceda66f516885bfba5ac155eb1776e2c8023ca86b8",
-      "verified_at": "2026-12-01T10:56:25.016Z",
+      "content_hash": "a57560b9b0879b2a9e881e65070ea52b84bb0172e58dbce9d9817f1eced78591",
+      "verified_at": "2026-12-05T05:14:51.187Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T10:56:25.016Z"
+      "last_updated": "2026-12-05T05:14:51.187Z"
     },
     "abenzerps/Qwen-Image-2.1-Uncensored-GGUF": {
       "repository": "abenzerps/Qwen-Image-2.1-Uncensored-GGUF",
@@ -11076,14 +11076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-langchain4j-langchain4j",
-      "content_hash": "ff29dec8ba75dbdb05302ee493c337806b63e2fef85b9a7c0e6705a7ad28a75d",
-      "verified_at": "2026-12-04T03:44:38.382Z",
+      "content_hash": "188613534d17a683c86041d001db35e125aa9edb5bb9d86868724e9120ddaa28",
+      "verified_at": "2026-12-05T05:15:06.025Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T03:44:38.382Z"
+      "last_updated": "2026-12-05T05:15:06.025Z"
     },
     "railwayapp/nixpacks": {
       "repository": "railwayapp/nixpacks",

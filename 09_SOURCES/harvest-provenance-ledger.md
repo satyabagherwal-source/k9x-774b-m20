@@ -16316,3 +16316,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-baidu-unlimited-svg` | `https://huggingface.co/baidu/Unlimited-SVG` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-12-05T04:53:51.295Z |
 | `learn-huggingface-harness-hub-inkling-2-mini-pi-adapted` | `https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted` | `hf-harness` | Multi-dimensional audit evidence | 2026-12-05T05:04:56.166Z |
 | `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `19b6ad83` | Multi-dimensional audit evidence | 2026-12-05T05:05:09.938Z |
+| `learn-huggingface-edge0-audio8-asr-infinite` | `https://huggingface.co/Edge0/Audio8-ASR-Infinite` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-12-05T05:14:51.179Z |
+| `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `94929cc1` | Multi-dimensional audit evidence | 2026-12-05T05:15:06.017Z |

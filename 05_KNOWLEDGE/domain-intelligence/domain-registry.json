@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T05:05:17.259Z",
+  "last_updated": "2026-12-05T05:15:12.813Z",
   "total_records": 3377,
   "domains": {
     "A": {
@@ -11838,8 +11838,8 @@
       "title": "Technical Construction Intelligence: langchain4j/langchain4j Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-technical-construction-intelligence-langchain4j-langchai.md",
       "repository": "langchain4j/langchain4j",
-      "content_hash": "7b245a991465d7d06775603e94e83dbc1832ec6f038ccd74e6dc5cdea84599e3",
-      "created_at": "2026-12-04T03:44:39.074Z"
+      "content_hash": "1380761c090b2037be97927fae9b70c8ab10b722795e16520d666810e90c91e5",
+      "created_at": "2026-12-05T05:15:06.547Z"
     },
     "DOM-D-9936936B": {
       "record_id": "DOM-D-9936936B",
@@ -16168,8 +16168,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "b80c283e2b7f309232c83ef64c19c7d99be7c8fb56124e260641e8cac52ab9f6",
-      "created_at": "2026-12-05T04:54:04.437Z"
+      "content_hash": "7418813254f53edce9aaa1ffa5a069cd7cdea2ca04cd158d5aba4fc9fa464dee",
+      "created_at": "2026-12-05T05:15:12.813Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -29919,8 +29919,8 @@
       "title": "Technical Construction Intelligence: langchain4j-langchain4j-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-learnings-technical-construction-intelligence-langchain4.md",
       "repository": "langchain4j-langchain4j-learnings",
-      "content_hash": "80cab7e36c9ef9a42cf7952bd480278e49f1cb9bb6e5e8233829110488a5eec8",
-      "created_at": "2026-12-04T03:45:22.312Z"
+      "content_hash": "57fadcd8950299207e8d50c31094d622152ddc2e89276df3ce5c7db46d86db75",
+      "created_at": "2026-12-05T05:15:11.535Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastvideo-fasth3-omni-comfy-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fastvideo-fasth3-omni-comfy-core-invariants",
@@ -30090,8 +30090,8 @@
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-ASR-Infinite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-asr-infinite-research-knowledge-intelligence-edge0-audio8-asr-in.md",
       "repository": "Edge0/Audio8-ASR-Infinite",
-      "content_hash": "64d392b76a563e89c62710b79daaa8a337445813572baeaaeb9cf7cbad77e8ff",
-      "created_at": "2026-12-01T10:56:25.351Z"
+      "content_hash": "07d91d5c5be505547024e224fc6d1024f3d9ad33f587a662ed99a035ed4d7c8e",
+      "created_at": "2026-12-05T05:14:51.450Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-asr-infinite-learnings-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-asr-infinite-learnings-core-inva",
@@ -30099,8 +30099,8 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-asr-infinite-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-asr-infinite-learnings-research-knowledge-intelligence-hf-edge0-.md",
       "repository": "hf-edge0-audio8-asr-infinite-learnings",
-      "content_hash": "45285ff3fbdb10663250e0cfa65fb0c34534b5b52fd8269ffe297eaf4dc58246",
-      "created_at": "2026-12-01T10:56:32.828Z"
+      "content_hash": "dc4ad66a625e90496f79e7755fa18e94c63d48a5fc54b8c8f17a5f8173063cbf",
+      "created_at": "2026-12-05T05:15:10.012Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-gguf-lear": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-gguf-lear",

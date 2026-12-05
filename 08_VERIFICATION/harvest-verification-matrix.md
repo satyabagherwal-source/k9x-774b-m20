@@ -16283,3 +16283,5 @@
 | `CYCLE-20261205-TLQ2` | `2026-12-05T04:53:51.290Z` | `baidu/Unlimited-SVG` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-svg-learnings.md` | Yes (`f630f516...`) |
 | `CYCLE-20261205-7UQP` | `2026-12-05T05:04:56.161Z` | `harness-hub/Inkling-2-Mini-pi-adapted` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md` | Yes (`4899e46f...`) |
 | `CYCLE-20261205-85D9` | `2026-12-05T05:05:09.933Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12360` | Yes (`e3245efe...`) |
+| `CYCLE-20261205-KLUT` | `2026-12-05T05:14:51.173Z` | `Edge0/Audio8-ASR-Infinite` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md` | Yes (`a57560b9...`) |
+| `CYCLE-20261205-KXB0` | `2026-12-05T05:15:06.012Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12361` | Yes (`18861353...`) |
