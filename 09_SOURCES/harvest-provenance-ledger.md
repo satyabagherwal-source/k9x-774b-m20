@@ -16475,3 +16475,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-comfy-org-minimax-h3` | `https://huggingface.co/Comfy-Org/MiniMax-H3` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-05T17:01:29.687Z |
 | `learn-github-louis-cfm-coucou` | `https://github.com/Louis-CFM/coucou` | `ff88a078` | Multi-dimensional audit evidence | 2026-12-05T17:01:35.375Z |
 | `learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k` | `https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k` | `hf-timm-mo` | Multi-dimensional audit evidence | 2026-12-05T17:11:26.759Z |
+| `learn-huggingface-compvis-stable-diffusion-v1-4` | `https://huggingface.co/CompVis/stable-diffusion-v1-4` | `hf-compvis` | Multi-dimensional audit evidence | 2026-12-05T17:21:28.583Z |
+| `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `bf43c03c` | Multi-dimensional audit evidence | 2026-12-05T17:21:30.951Z |
+| `learn-github-kubernetes-sigs-aws-load-balancer-controller` | `https://github.com/kubernetes-sigs/aws-load-balancer-controller` | `c589078a` | Multi-dimensional audit evidence | 2026-12-05T17:21:39.103Z |
+| `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `83b126ae` | Multi-dimensional audit evidence | 2026-12-05T17:21:44.404Z |

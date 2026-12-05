@@ -16442,3 +16442,7 @@
 | `CYCLE-20261205-TCR6` | `2026-12-05T17:01:29.682Z` | `Comfy-Org/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-learnings.md` | Yes (`443c91dd...`) |
 | `CYCLE-20261205-TH56` | `2026-12-05T17:01:35.370Z` | `Louis-CFM/coucou` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md` | Yes (`bf3f5158...`) |
 | `CYCLE-20261205-65GI` | `2026-12-05T17:11:26.754Z` | `timm/mobilenetv3_small_100.lamb_in1k` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-timm-mobilenetv3_small_100.lamb_in1k-learnings.md` | Yes (`80d515fb...`) |
+| `CYCLE-20261205-J1TT` | `2026-12-05T17:21:28.577Z` | `CompVis/stable-diffusion-v1-4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-compvis-stable-diffusion-v1-4-learnings.md` | Yes (`9493eed4...`) |
+| `CYCLE-20261205-J3NM` | `2026-12-05T17:21:30.946Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12461` | Yes (`4d96f78a...`) |
+| `CYCLE-20261205-J9Y1` | `2026-12-05T17:21:39.097Z` | `kubernetes-sigs/aws-load-balancer-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12462` | Yes (`b9d891ee...`) |
+| `CYCLE-20261205-JE1A` | `2026-12-05T17:21:44.398Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12463` | Yes (`b2fa06ee...`) |

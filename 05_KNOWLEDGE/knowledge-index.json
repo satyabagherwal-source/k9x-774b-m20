@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T17:11:41.357Z",
+  "last_updated": "2026-12-05T17:21:51.558Z",
   "total_verified_learnings": 9229,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31046,
+  "total_items": 31053,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220708,7 +220708,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/CompVis/stable-diffusion-v1-4",
       "source_version": "hf-compvis-stable-diffusion-v1-4",
-      "content_hash": "e0d69bd7b04239d3fce6899939a9bda58f93e21de437186db3bc8f7f76d6c290",
+      "content_hash": "9493eed425e4648d425dc60cb63735086b8dd02d22173594e6f3b07ab46d42aa",
       "dossier_path": "07_PROJECT_LEARNING/hf-compvis-stable-diffusion-v1-4-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-compvis-stable-diffusion-v1-4-learnings.md",
       "promoted_rules": [
@@ -220733,7 +220733,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T20:09:36.239Z",
+      "verified_at": "2026-12-05T17:21:28.244Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237580,8 +237580,8 @@
       "slug": "apple-foundationdb",
       "platform": "github",
       "source_url": "https://github.com/apple/foundationdb",
-      "source_version": "99201952",
-      "content_hash": "a661229a20383e43a827930b361da8dce9f44825615f08e4f3cf42cb7863ac59",
+      "source_version": "83b126ae",
+      "content_hash": "b2fa06ee249e2187d073baf748e2422fb89692d21e3f809b5ba9f06d9dcf3710",
       "dossier_path": "07_PROJECT_LEARNING/apple-foundationdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apple-foundationdb-learnings.md",
       "promoted_rules": [
@@ -237659,6 +237659,11 @@
           "number": 12262,
           "title": "getInt rejecting complete ints followed by 128+ bytes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12463,
+          "title": "versionstamp offset overflow",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237666,7 +237671,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T17:52:25.920Z",
+      "verified_at": "2026-12-05T17:21:44.113Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237708,10 +237713,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apple-foundationdb-quality-verification-intelligence-apple-foundationdb-core-inv.md",
       "title": "Quality & Verification Intelligence: apple/foundationdb Core Invariants",
       "repository": "apple/foundationdb",
-      "source_version": "99201952",
-      "content_hash": "e336397c9ec8b1d6ccbd1bd5737ce41b044da2318c5ba96f67110dc266d405e1",
+      "source_version": "83b126ae",
+      "content_hash": "4d23ccf777a5eaf0dc4f4555d516e429e7cc74a6cd18b29414fac0b5295b96ec",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T17:52:26.716Z"
+      "persisted_at": "2026-12-05T17:21:44.924Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apple-foundationdb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apple-foundationdb",
@@ -237720,10 +237725,10 @@
       "relative_path": "08_VERIFICATION/apple-foundationdb-verification-protocol-empirical-defect-shield-for-apple-found.md",
       "title": "Verification Protocol: Empirical Defect Shield for apple/foundationdb",
       "repository": "apple/foundationdb",
-      "source_version": "99201952",
-      "content_hash": "07fd01a922b02578f5fc36aeac034caa44259d4ffa8e1e299d61f4db960a0e87",
+      "source_version": "83b126ae",
+      "content_hash": "166642e0a0663047881274e00510e4f45171f0145ab8125b499c54cbd0451b75",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T17:52:26.945Z"
+      "persisted_at": "2026-12-05T17:21:45.152Z"
     },
     "candidate_directive-tailwind-locate-classes-in-unquoted-object-keys-correctly": {
       "item_id": "candidate_directive-tailwind-locate-classes-in-unquoted-object-keys-correctly",
@@ -237781,9 +237786,9 @@
       "title": "Quality & Verification Intelligence: apple-foundationdb-learnings Core Invariants",
       "repository": "apple-foundationdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "16909650ecac7217db8677b157e6f1834f854a120d592285ff7e3e72427a877b",
+      "content_hash": "4670079926f4cc4f813762623719b6ff2d576a3822881bbb340077c5b56e852e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T20:38:28.700Z"
+      "persisted_at": "2026-12-05T17:21:51.324Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apple-foundationdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apple-foundationdb-learnings",
@@ -237793,9 +237798,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apple-foundationdb-learnings",
       "repository": "apple-foundationdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a84ad992c0c8ac78aa44bd2a99e73f6a0ffe9b325fa958c5c79614dc5e44467",
+      "content_hash": "4a25eb6350c2190989160e9d3a41b58a557029f0078e45e9003a0bb49b5bfa2f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T20:38:29.006Z"
+      "persisted_at": "2026-12-05T17:21:51.558Z"
     },
     "learn-huggingface-baai-bge-large-en-v1-5": {
       "learning_id": "learn-huggingface-baai-bge-large-en-v1-5",
@@ -260377,8 +260382,8 @@
       "slug": "dicklesworthstone-destructive_command_guard",
       "platform": "github",
       "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
-      "source_version": "7c042d71",
-      "content_hash": "aed0d60985156c960d719022ac9d94d477103ff513fc53d89b2a5739cdebe361",
+      "source_version": "bf43c03c",
+      "content_hash": "4d96f78a104730c28adcee3b31fbb8c6128ec429a4e624f6ccabf9d4176721f9",
       "dossier_path": "07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
       "promoted_rules": [
@@ -260436,6 +260441,11 @@
           "number": 11908,
           "title": "fail consistently when custom packs cannot load",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12461,
+          "title": "judge wrapped and header-tail heredoc pipelines [skip ci]",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -260443,7 +260453,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T07:39:55.627Z",
+      "verified_at": "2026-12-05T17:21:30.642Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260485,34 +260495,34 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-architecture-intelligence-dickleswor.md",
       "title": "Architecture Intelligence: Dicklesworthstone/destructive_command_guard Core Invariants",
       "repository": "Dicklesworthstone/destructive_command_guard",
-      "source_version": "7c042d71",
-      "content_hash": "510c55f428c78405c8dd102f289b8107d9fdc0b068fb7abfb4ee43c72b52e84c",
+      "source_version": "bf43c03c",
+      "content_hash": "bb2d989decda4a67771edcc0b53a5e8519ef01f398b19a86b42f2bf73291c97f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T07:39:56.897Z"
+      "persisted_at": "2026-12-05T17:21:31.500Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-dicklesworthstone-destructive_comma": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-dicklesworthstone-destructive_comma",
       "artifact_type": "architecture_decision",
       "target_folder": "12_DECISIONS",
-      "relative_path": "12_DECISIONS/ADR-dicklesworthstone-destructive_command_guard-learnings-adr-subsystem-boundary-mod.md",
-      "title": "ADR: Subsystem Boundary & Modular Decoupling in dicklesworthstone-destructive_command_guard-learnings",
-      "repository": "dicklesworthstone-destructive_command_guard-learnings",
-      "source_version": "HEAD",
-      "content_hash": "844962a56a3b1fc40914d5dbcd1ddf5dc8ae45374030d601295accc5d2ac097d",
+      "relative_path": "12_DECISIONS/ADR-dicklesworthstone-destructive_command_guard-adr-subsystem-boundary-modular-decou.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in Dicklesworthstone/destructive_command_guard",
+      "repository": "Dicklesworthstone/destructive_command_guard",
+      "source_version": "bf43c03c",
+      "content_hash": "9323b74255f9f784d3557eb6b2fdcfddc748c4f3950fabf97b9c9845c9f6a4b3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T07:40:14.933Z"
+      "persisted_at": "2026-12-05T17:21:31.742Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dicklesworthstone-destructive_": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dicklesworthstone-destructive_",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dicklesworthstone-destructive_command_guard-learnings-verification-protocol-empi.md",
-      "title": "Verification Protocol: Empirical Defect Shield for dicklesworthstone-destructive_command_guard-learnings",
-      "repository": "dicklesworthstone-destructive_command_guard-learnings",
-      "source_version": "HEAD",
-      "content_hash": "f017e70055100c1e4d5f95ed9e558b68fff5f218d79388ffd55e1d7795240817",
+      "relative_path": "08_VERIFICATION/dicklesworthstone-destructive_command_guard-verification-protocol-empirical-defe.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Dicklesworthstone/destructive_command_guard",
+      "repository": "Dicklesworthstone/destructive_command_guard",
+      "source_version": "bf43c03c",
+      "content_hash": "8b9303c9509ef665dabb0b748cf97adc0c810de3b5c7b661a48cb0a14425e35f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T07:40:15.217Z"
+      "persisted_at": "2026-12-05T17:21:31.960Z"
     },
     "rule-8661": {
       "learning_id": "rule-8661",
@@ -299626,8 +299636,8 @@
       "slug": "kubernetes-sigs-aws-load-balancer-controller",
       "platform": "github",
       "source_url": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
-      "source_version": "2cd44631",
-      "content_hash": "2dd13f9479edef568cd6f2e2429052864d5375a318b98ac30ff98d924a116f75",
+      "source_version": "c589078a",
+      "content_hash": "b9d891eee1908fd082d439c799e9ab88cc636a046b3372b2b5efb8fc590fe6ea",
       "dossier_path": "07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md",
       "promoted_rules": [
@@ -299665,6 +299675,11 @@
           "number": 11437,
           "title": "Empirical Invariant Guard in listener_manager.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12462,
+          "title": "Empirical Invariant Guard in gateway_feature_flags.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -299672,7 +299687,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T11:32:18.637Z",
+      "verified_at": "2026-12-05T17:21:38.805Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -299727,9 +299742,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kubernetes-sigs-aws-load-balancer-controller-learnings",
       "repository": "kubernetes-sigs-aws-load-balancer-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b714ac81de35a7a9f6ede824d5da694c4f1c250834fb35bede697b4b790d9e8",
+      "content_hash": "79dfc05fcb2ca0a4e40518a9f1a6925efff327e516489e28dc5e26295b2e0ecf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T11:32:33.527Z"
+      "persisted_at": "2026-12-05T17:21:50.238Z"
     },
     "rule-9194": {
       "learning_id": "rule-9194",
@@ -299903,9 +299918,9 @@
       "title": "Architecture Intelligence: kubernetes-sigs-aws-load-balancer-controller-learnings Core Invariants",
       "repository": "kubernetes-sigs-aws-load-balancer-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "32f349ef7c68ab8365af009632fc239861013c48a16d67f02b35313b6f9121dc",
+      "content_hash": "7632330c35f5d0f55f004bd9ec66f2b35de954ce11f3f0f5aed2d71fc2224ef0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T11:32:33.271Z"
+      "persisted_at": "2026-12-05T17:21:49.990Z"
     },
     "rule-9198": {
       "learning_id": "rule-9198",
@@ -303470,9 +303485,9 @@
       "title": "Research & Knowledge Intelligence: CompVis/stable-diffusion-v1-4 Core Invariants",
       "repository": "CompVis/stable-diffusion-v1-4",
       "source_version": "hf-compvis-stable-diffusion-v1-4",
-      "content_hash": "0b5c87d543007ff64882e0797a845260301b121a3980bfe32d6a854ffdfdc13b",
+      "content_hash": "e27eb691c1b8883a748d72accde602ed742c0707cec704e1552988061f47a0b7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T20:09:36.808Z"
+      "persisted_at": "2026-12-05T17:21:28.858Z"
     },
     "learn-github-erkamyaman-rust-anything": {
       "learning_id": "learn-github-erkamyaman-rust-anything",
@@ -303675,9 +303690,9 @@
       "title": "Research & Knowledge Intelligence: hf-compvis-stable-diffusion-v1-4-learnings Core Invariants",
       "repository": "hf-compvis-stable-diffusion-v1-4-learnings",
       "source_version": "HEAD",
-      "content_hash": "a9eb63391249f0e1171292fee1b487118334e622f125bc4ed146e62eedc939f0",
+      "content_hash": "2d037204d6500a4cf1cd0837711def46395b10f7590986d2d6fe087fa204d82a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T20:09:57.861Z"
+      "persisted_at": "2026-12-05T17:21:48.366Z"
     },
     "candidate_directive-iceberg-honor-s3-iam_role_arn-in-the-storage-catalog": {
       "item_id": "candidate_directive-iceberg-honor-s3-iam_role_arn-in-the-storage-catalog",
@@ -430759,6 +430774,96 @@
       "content_hash": "9fe0156585490396adff941d4ade2fb32e524ab2fd171665705b8cb2fbb4fe71",
       "domain_letter": "G",
       "persisted_at": "2026-12-05T17:01:43.387Z"
+    },
+    "rule-12461": {
+      "learning_id": "rule-12461",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12461,
+      "title": "judge wrapped and header-tail heredoc pipelines [skip ci]",
+      "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
+      "source_version": "bf43c03c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T17:21:30.642Z"
+    },
+    "candidate_directive-judge-wrapped-and-header-tail-heredoc-pipelines-skip-ci": {
+      "item_id": "candidate_directive-judge-wrapped-and-header-tail-heredoc-pipelines-skip-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J3VY-judge-wrapped-and-header-tail-heredoc-pipelines-skip-ci.md",
+      "title": "judge wrapped and header-tail heredoc pipelines [skip ci]",
+      "repository": "Dicklesworthstone/destructive_command_guard",
+      "source_version": "bf43c03c",
+      "content_hash": "592e529cf78048b9504ebc50ca0eef32ac7af7e976349295cd9d84aa8c048963",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T17:21:31.251Z"
+    },
+    "rule-12462": {
+      "learning_id": "rule-12462",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12462,
+      "title": "Empirical Invariant Guard in gateway_feature_flags.go",
+      "source_url": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
+      "source_version": "c589078a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T17:21:38.805Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-gateway_feature_flags-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-gateway_feature_flags-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JI5S-empirical-invariant-guard-in-gateway_feature_flags-go.md",
+      "title": "Empirical Invariant Guard in gateway_feature_flags.go",
+      "repository": "kubernetes-sigs-aws-load-balancer-controller-learnings",
+      "source_version": "HEAD",
+      "content_hash": "97de2d30fb5cb05b7e4fbe1d8099e638fa63efe3e3984bdb031ca25f373f371b",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-05T17:21:49.748Z"
+    },
+    "domain_intelligence-product-intelligence-kubernetes-sigs-aws-load-balancer-controller-core-invariant": {
+      "item_id": "domain_intelligence-product-intelligence-kubernetes-sigs-aws-load-balancer-controller-core-invariant",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-kubernetes-sigs-aws-load-balancer-controller-product-intelligence-kubernetes-sig.md",
+      "title": "Product Intelligence: kubernetes-sigs/aws-load-balancer-controller Core Invariants",
+      "repository": "kubernetes-sigs/aws-load-balancer-controller",
+      "source_version": "c589078a",
+      "content_hash": "8a2dfad8a8e501c2d47a6a110ed90801327d79fb78948df12923f90aaf79b201",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-05T17:21:39.648Z"
+    },
+    "rule-12463": {
+      "learning_id": "rule-12463",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12463,
+      "title": "versionstamp offset overflow",
+      "source_url": "https://github.com/apple/foundationdb",
+      "source_version": "83b126ae",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T17:21:44.113Z"
+    },
+    "candidate_directive-versionstamp-offset-overflow": {
+      "item_id": "candidate_directive-versionstamp-offset-overflow",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JJ6Y-versionstamp-offset-overflow.md",
+      "title": "versionstamp offset overflow",
+      "repository": "apple-foundationdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "81e10bc2830aa5fb35687fe932dfb4e4a15dd6e1080ea05be6a97e084e77841d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T17:21:51.083Z"
     }
   },
   "ai-builder-brain": {

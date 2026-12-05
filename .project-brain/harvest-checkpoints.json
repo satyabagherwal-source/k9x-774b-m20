@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T17:11:26.768Z",
+  "last_updated": "2026-12-05T17:21:44.413Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1040,14 +1040,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-compvis-stable-diffusion-v1-4",
-      "content_hash": "e0d69bd7b04239d3fce6899939a9bda58f93e21de437186db3bc8f7f76d6c290",
-      "verified_at": "2026-12-01T20:09:36.559Z",
+      "content_hash": "9493eed425e4648d425dc60cb63735086b8dd02d22173594e6f3b07ab46d42aa",
+      "verified_at": "2026-12-05T17:21:28.591Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T20:09:36.559Z"
+      "last_updated": "2026-12-05T17:21:28.591Z"
     },
     "meta-llama/Meta-Llama-3-8B": {
       "repository": "meta-llama/Meta-Llama-3-8B",
@@ -7581,14 +7581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apple-foundationdb",
-      "content_hash": "a661229a20383e43a827930b361da8dce9f44825615f08e4f3cf42cb7863ac59",
-      "verified_at": "2026-12-04T17:52:26.212Z",
+      "content_hash": "b2fa06ee249e2187d073baf748e2422fb89692d21e3f809b5ba9f06d9dcf3710",
+      "verified_at": "2026-12-05T17:21:44.412Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T17:52:26.212Z"
+      "last_updated": "2026-12-05T17:21:44.412Z"
     },
     "kucherenko/jscpd": {
       "repository": "kucherenko/jscpd",
@@ -9336,14 +9336,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dicklesworthstone-destructive_command_guard",
-      "content_hash": "aed0d60985156c960d719022ac9d94d477103ff513fc53d89b2a5739cdebe361",
-      "verified_at": "2026-12-04T07:39:56.157Z",
+      "content_hash": "4d96f78a104730c28adcee3b31fbb8c6128ec429a4e624f6ccabf9d4176721f9",
+      "verified_at": "2026-12-05T17:21:30.959Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T07:39:56.157Z"
+      "last_updated": "2026-12-05T17:21:30.959Z"
     },
     "xinthink/react-native-material-kit": {
       "repository": "xinthink/react-native-material-kit",
@@ -10116,14 +10116,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
-      "content_hash": "2dd13f9479edef568cd6f2e2429052864d5375a318b98ac30ff98d924a116f75",
-      "verified_at": "2026-12-01T11:32:18.953Z",
+      "content_hash": "b9d891eee1908fd082d439c799e9ab88cc636a046b3372b2b5efb8fc590fe6ea",
+      "verified_at": "2026-12-05T17:21:39.111Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T11:32:18.953Z"
+      "last_updated": "2026-12-05T17:21:39.111Z"
     },
     "qdrant/qdrant": {
       "repository": "qdrant/qdrant",

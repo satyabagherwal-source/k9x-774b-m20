@@ -956247,3 +956247,288 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `2123441a` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12461. judge wrapped and header-tail heredoc pipelines [skip ci] (Harvested from Dicklesworthstone/destructive_command_guard)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "judge wrapped and header-tail heredoc pipelines [skip ci]",
+  "source": "Dicklesworthstone/destructive_command_guard",
+  "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
+  "source_version": "bf43c03c",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-05T17:21:30.224Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-dicklesworthstone-destructive_command_guard",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard) (Revision: `bf43c03c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/evaluator.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `bf43c03c`: heredoc): judge wrapped and header-tail heredoc pipelines [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/evaluator.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    // the shell runs the same way. A subshell or command substitution closed
+    // on the header line (`(cat <<'EOF' | python3)`, then the body) loses its
+    // consumer the same way; it is read again closed after the terminator.
+    // Deny wins, and what the user authorized as written stays authorized, as
+    // for the view above. Headers past the bound are not read, so they cannot
+    // count as checked.
+        let continuation = crate::heredoc::heredoc_pipeline_views(command);
+            // A heredoc pipeline that the script continues after a terminator,
+            // or closes on its header line, is visible only in the whole
+            // script: split into commands, the heredoc and its consumer are
+            // judged apart. The whole script is read once more, as its text is
+            // at top level, where the evaluator reads those pipelines' views.
+            let pipeline_source_context = per_command_pass
+                && content.content.contains("<<")
+                && content.content.contains('|')
+                && {
+                    let views = crate::heredoc::heredoc_pipeline_views(&content.content);
+                    views.truncated || !views.vie
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    // the shell runs the same way. Deny wins, and what the user authorized as
+    // written stays authorized, as for the view above. Headers past the bound
+    // are not read, so they cannot count as checked.
+        let continuation = crate::heredoc::heredoc_pipeline_continuation_views(command);
+            if destination_source_context {
+                    || (destination_source_context && index == 0)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `bf43c03c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12462. Empirical Invariant Guard in gateway_feature_flags.go (Harvested from kubernetes-sigs/aws-load-balancer-controller)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Empirical Invariant Guard in gateway_feature_flags.go",
+  "source": "kubernetes-sigs/aws-load-balancer-controller",
+  "source_url": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
+  "source_version": "c589078a",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-05T17:21:38.394Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [kubernetes-sigs/aws-load-balancer-controller](https://github.com/kubernetes-sigs/aws-load-balancer-controller) (Revision: `c589078a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `pkg/gateway/crddetect/gateway_feature_flags.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubernetes-sigs/aws-load-balancer-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c589078a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/gateway/crddetect/gateway_feature_flags.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+// MissingGatewayCRDs returns, per gateway feature gate, the "group/version Kind" entries the API server does not
+// serve. It does not modify feature gates, so callers can use it to explain why a gate is off.
+func MissingGatewayCRDs(client k8s.DiscoveryClient) (map[config.Feature][]string, error) {
+	availableResources, err := k8s.DetectCRDs(client, sets.New(GatewayV1GroupVersion, LBCGatewayGroupVersion))
+	if err != nil {
+		return nil, err
+	}
+	return map[config.Feature][]string{
+		config.ALBGatewayAPI:      missingKinds(albKinds, availableResources),
+		config.NLBGatewayAPI:      missingKinds(nlbKinds, availableResources),
+		config.GatewayListenerSet: missingKinds(listenerSetKinds, availableResources),
+	}, nil
+}
+
+// missingKinds returns the desired kinds not served, as "group/version Kind" so a kind served only at another
+// version (e.g. TCPRoute at v1alpha2 on Gateway API < 1.6) is distinguishable from one that is absent.
+			if !availableResources[apiVersion].Has(kind) {
+				missing = append(missing, apiVersion+" "+kind)
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+		var ok bool
+		var availableKinds sets.Set[string]
+		if availableKinds, ok = availableResources[apiVersion]; !ok {
+			missing = append(missing, kinds...)
+			continue
+		}
+			if !availableKinds.Has(kind) {
+				missing = append(missing, kind)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c589078a` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12463. versionstamp offset overflow (Harvested from apple/foundationdb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "versionstamp offset overflow",
+  "source": "apple/foundationdb",
+  "source_url": "https://github.com/apple/foundationdb",
+  "source_version": "83b126ae",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-05T17:21:43.700Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-apple-foundationdb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [apple/foundationdb](https://github.com/apple/foundationdb) (Revision: `83b126ae`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `fdbclient/Atomic.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `83b126ae`: versionstamp offset overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `fdbclient/Atomic.cpp`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+#include "fdbclient/SystemData.h"
+TEST_CASE("/Atomic/VersionstampOffsetBounds") {
+	for (int payloadSize : { 0, 9, 10, 11, 31 }) {
+		for (int32_t offset : { std::numeric_limits<int32_t>::min(),
+		                        -1,
+		                        0,
+		                        1,
+		                        21,
+		                        22,
+		                        std::numeric_limits<int32_t>::max() - 9,
+		                        std::numeric_limits<int32_t>::max() }) {
+			Arena arena;
+			StringRef encoded = makeString(payloadSize + 4, arena);
+			memset(mutateString(encoded), 'x', encoded.size());
+			int32_t littleEndianOffset = littleEndian32(offset);
+			memcpy(mutateString(encoded) + payloadSize, &littleEndianOffset, sizeof(littleEndianOffset));
+			const bool valid = offset >= 0 && int64_t(offset) + 10 <= payloadSize;
+			bool rangeRejected = false;
+			try {
+				getVersionstampKeyRange(arena, encoded, Optional<Version>(), allKeys.end);
+			} catch (Error& e) {
+				ASSERT_EQ(e.code(), error_code_client_invalid_operation);
+				rangeRejected = true;
+			}
+			ASSERT_EQ(rangeRejected, !valid);
+
+			StringRef key(arena, encoded);
+			bool keyRejected = false;
+			try {
+				transformVersionst
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+// TODO: Add more unit tests for atomic operations defined in Atomic.h
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `83b126ae` are properly handled with clean fallback behavior.

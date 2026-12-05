@@ -805,8 +805,8 @@
     "sourceUrl": "https://huggingface.co/CompVis/stable-diffusion-v1-4",
     "sourceVersion": "hf-compvis-stable-diffusion-v1-4",
     "license": "Open-Source",
-    "contentHash": "e0d69bd7b04239d3fce6899939a9bda58f93e21de437186db3bc8f7f76d6c290",
-    "lastHarvestedAt": "2026-12-01T20:09:36.550Z",
+    "contentHash": "9493eed425e4648d425dc60cb63735086b8dd02d22173594e6f3b07ab46d42aa",
+    "lastHarvestedAt": "2026-12-05T17:21:28.583Z",
     "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4"
   },
   "hf-meta-llama-meta-llama-3-8b": {
@@ -4973,10 +4973,10 @@
     "repository": "apple/foundationdb",
     "platform": "github",
     "sourceUrl": "https://github.com/apple/foundationdb",
-    "sourceVersion": "99201952",
+    "sourceVersion": "83b126ae",
     "license": "Apache-2.0",
-    "contentHash": "a661229a20383e43a827930b361da8dce9f44825615f08e4f3cf42cb7863ac59",
-    "lastHarvestedAt": "2026-12-04T17:52:26.204Z",
+    "contentHash": "b2fa06ee249e2187d073baf748e2422fb89692d21e3f809b5ba9f06d9dcf3710",
+    "lastHarvestedAt": "2026-12-05T17:21:44.404Z",
     "learningId": "learn-github-apple-foundationdb"
   },
   "kucherenko-jscpd": {
@@ -6143,10 +6143,10 @@
     "repository": "Dicklesworthstone/destructive_command_guard",
     "platform": "github",
     "sourceUrl": "https://github.com/Dicklesworthstone/destructive_command_guard",
-    "sourceVersion": "7c042d71",
+    "sourceVersion": "bf43c03c",
     "license": "NOASSERTION",
-    "contentHash": "aed0d60985156c960d719022ac9d94d477103ff513fc53d89b2a5739cdebe361",
-    "lastHarvestedAt": "2026-12-04T07:39:56.066Z",
+    "contentHash": "4d96f78a104730c28adcee3b31fbb8c6128ec429a4e624f6ccabf9d4176721f9",
+    "lastHarvestedAt": "2026-12-05T17:21:30.951Z",
     "learningId": "learn-github-dicklesworthstone-destructive_command_guard"
   },
   "xinthink-react-native-material-kit": {
@@ -6703,10 +6703,10 @@
     "repository": "kubernetes-sigs/aws-load-balancer-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
-    "sourceVersion": "2cd44631",
+    "sourceVersion": "c589078a",
     "license": "Apache-2.0",
-    "contentHash": "2dd13f9479edef568cd6f2e2429052864d5375a318b98ac30ff98d924a116f75",
-    "lastHarvestedAt": "2026-12-01T11:32:18.944Z",
+    "contentHash": "b9d891eee1908fd082d439c799e9ab88cc636a046b3372b2b5efb8fc590fe6ea",
+    "lastHarvestedAt": "2026-12-05T17:21:39.103Z",
     "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller"
   },
   "qdrant-qdrant": {

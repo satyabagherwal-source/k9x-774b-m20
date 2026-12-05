@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T17:11:41.119Z",
-  "total_records": 3440,
+  "last_updated": "2026-12-05T17:21:51.324Z",
+  "total_records": 3441,
   "domains": {
     "A": {
       "total": 34,
@@ -44,7 +44,7 @@
       ]
     },
     "B": {
-      "total": 40,
+      "total": 41,
       "record_ids": [
         "DOM-B-44DC921B",
         "DOM-B-1CC83E41",
@@ -85,7 +85,8 @@
         "domain_intelligence-product-intelligence-biomejs-biome-core-invariants",
         "domain_intelligence-product-intelligence-biomejs-biome-learnings-core-invariants",
         "DOM-B-9019B0B4",
-        "DOM-B-BA45EA75"
+        "DOM-B-BA45EA75",
+        "domain_intelligence-product-intelligence-kubernetes-sigs-aws-load-balancer-controller-core-invariant"
       ]
     },
     "C": {
@@ -17464,8 +17465,8 @@
       "title": "Quality & Verification Intelligence: apple/foundationdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apple-foundationdb-quality-verification-intelligence-apple-foundationdb-core-inv.md",
       "repository": "apple/foundationdb",
-      "content_hash": "e336397c9ec8b1d6ccbd1bd5737ce41b044da2318c5ba96f67110dc266d405e1",
-      "created_at": "2026-12-04T17:52:26.716Z"
+      "content_hash": "4d23ccf777a5eaf0dc4f4555d516e429e7cc74a6cd18b29414fac0b5295b96ec",
+      "created_at": "2026-12-05T17:21:44.924Z"
     },
     "DOM-F-0C4992D6": {
       "record_id": "DOM-F-0C4992D6",
@@ -17566,8 +17567,8 @@
       "title": "Quality & Verification Intelligence: apple-foundationdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apple-foundationdb-learnings-quality-verification-intelligence-apple-foundationd.md",
       "repository": "apple-foundationdb-learnings",
-      "content_hash": "16909650ecac7217db8677b157e6f1834f854a120d592285ff7e3e72427a877b",
-      "created_at": "2026-12-02T20:38:28.700Z"
+      "content_hash": "4670079926f4cc4f813762623719b6ff2d576a3822881bbb340077c5b56e852e",
+      "created_at": "2026-12-05T17:21:51.324Z"
     },
     "domain_intelligence-research-knowledge-intelligence-baai-bge-large-en-v1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-baai-bge-large-en-v1-5-core-invariants",
@@ -23871,8 +23872,8 @@
       "title": "Architecture Intelligence: Dicklesworthstone/destructive_command_guard Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-architecture-intelligence-dickleswor.md",
       "repository": "Dicklesworthstone/destructive_command_guard",
-      "content_hash": "510c55f428c78405c8dd102f289b8107d9fdc0b068fb7abfb4ee43c72b52e84c",
-      "created_at": "2026-12-04T07:39:56.897Z"
+      "content_hash": "bb2d989decda4a67771edcc0b53a5e8519ef01f398b19a86b42f2bf73291c97f",
+      "created_at": "2026-12-05T17:21:31.500Z"
     },
     "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants",
@@ -32278,8 +32279,8 @@
       "title": "Architecture Intelligence: kubernetes-sigs-aws-load-balancer-controller-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kubernetes-sigs-aws-load-balancer-controller-learnings-architecture-intelligence.md",
       "repository": "kubernetes-sigs-aws-load-balancer-controller-learnings",
-      "content_hash": "32f349ef7c68ab8365af009632fc239861013c48a16d67f02b35313b6f9121dc",
-      "created_at": "2026-12-01T11:32:33.271Z"
+      "content_hash": "7632330c35f5d0f55f004bd9ec66f2b35de954ce11f3f0f5aed2d71fc2224ef0",
+      "created_at": "2026-12-05T17:21:49.990Z"
     },
     "domain_intelligence-content-information-intelligence-projectcontour-contour-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-projectcontour-contour-core-invariants",
@@ -33142,8 +33143,8 @@
       "title": "Research & Knowledge Intelligence: CompVis/stable-diffusion-v1-4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-compvis-stable-diffusion-v1-4-research-knowledge-intelligence-compvis-stable-.md",
       "repository": "CompVis/stable-diffusion-v1-4",
-      "content_hash": "0b5c87d543007ff64882e0797a845260301b121a3980bfe32d6a854ffdfdc13b",
-      "created_at": "2026-12-01T20:09:36.808Z"
+      "content_hash": "e27eb691c1b8883a748d72accde602ed742c0707cec704e1552988061f47a0b7",
+      "created_at": "2026-12-05T17:21:28.858Z"
     },
     "domain_intelligence-content-information-intelligence-erkamyaman-rust-anything-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-erkamyaman-rust-anything-core-invariants",
@@ -33211,8 +33212,8 @@
       "title": "Research & Knowledge Intelligence: hf-compvis-stable-diffusion-v1-4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-compvis-stable-diffusion-v1-4-learnings-research-knowledge-intelligence-hf-co.md",
       "repository": "hf-compvis-stable-diffusion-v1-4-learnings",
-      "content_hash": "a9eb63391249f0e1171292fee1b487118334e622f125bc4ed146e62eedc939f0",
-      "created_at": "2026-12-01T20:09:57.861Z"
+      "content_hash": "2d037204d6500a4cf1cd0837711def46395b10f7590986d2d6fe087fa204d82a",
+      "created_at": "2026-12-05T17:21:48.366Z"
     },
     "domain_intelligence-architecture-intelligence-agent-field-agentfield-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-field-agentfield-core-invariants",
@@ -59571,6 +59572,15 @@
       "repository": "dosco-deeporg-learnings",
       "content_hash": "6180d44593af56069719e8a7ae9828cfc29c34ca2b12504b8a698368fc952f25",
       "created_at": "2026-12-05T16:25:10.848Z"
+    },
+    "domain_intelligence-product-intelligence-kubernetes-sigs-aws-load-balancer-controller-core-invariant": {
+      "record_id": "domain_intelligence-product-intelligence-kubernetes-sigs-aws-load-balancer-controller-core-invariant",
+      "domain_letter": "B",
+      "title": "Product Intelligence: kubernetes-sigs/aws-load-balancer-controller Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-kubernetes-sigs-aws-load-balancer-controller-product-intelligence-kubernetes-sig.md",
+      "repository": "kubernetes-sigs/aws-load-balancer-controller",
+      "content_hash": "8a2dfad8a8e501c2d47a6a110ed90801327d79fb78948df12923f90aaf79b201",
+      "created_at": "2026-12-05T17:21:39.648Z"
     }
   }
 }

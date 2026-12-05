@@ -4,17 +4,17 @@
 {
   "source_repository": "Dicklesworthstone/destructive_command_guard",
   "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
-  "source_version": "7c042d71",
+  "source_version": "bf43c03c",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-04T07:39:56.552Z",
+  "timestamp": "2026-12-05T17:21:31.250Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dicklesworthstone-destructive_command_guard",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard) (Revision: `7c042d71`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-04T07:39:56.552Z`  
+> **Provenance**: Harvested from [Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard) (Revision: `bf43c03c`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-05T17:21:31.250Z`  
 > **Learning ID**: `learn-github-dicklesworthstone-destructive_command_guard`
 
 
@@ -30,7 +30,7 @@ During deep inspection of Dicklesworthstone/destructive_command_guard, modular b
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T07:39:55.087Z  
+> **Harvest Timestamp**: 2026-12-05T17:21:29.480Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of Dicklesworthstone/destructive_command_guard, modular b
 - **Description**: A fast Rust safety hook that blocks destructive shell, git, and filesystem commands before AI coding agents run them. 50+ security packs (databases, Kubernetes, Docker, cloud, Terraform), heredoc/inline-script scanning, CI scan mode, and explain mode; works with Claude Code, Codex, Gemini, Copilot, Cursor, and more.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6394 stars
+- **Stars / Engagement**: 6400 stars
 
 ---
 
@@ -2524,695 +2524,383 @@ pub(super) fn scan(code: &str) -> Result<Vec<CredentialFileWrite>, SourceScanErr
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7ec1d2e3` (2026-12-03)
-**Commit Message**: feat(config): let operators set the denial trailer for built-in rules (#679) [skip ci]
+### Incident Patch 1: `bf43c03c` (2026-12-05)
+**Commit Message**: fix(heredoc): judge wrapped and header-tail heredoc pipelines [skip ci]
 
-The closing instruction of a denial ("If a safer alternative reaches the
-same goal ... ask the user to approve this command") was fixed for
-built-in rules; only an external pack could replace it for its own rules
-(#416). Operators who route blocked agent work through their own
-procedure had no way to say so, and the agent read two conflicting
-instructions.
+The program that receives a heredoc through a pipe on its header line is
+read only when that pipeline ends the line. bash reads the body when the
+header line ends, whatever follows the pipeline there, so a subshell or
+command substitution closed on that line, or another statement, list
+operator, background `&` or output redirect after the pipeline, still
+hands the body to the same program. The same holds for a heredoc
+pipeline inside the script of a shell's -c argument, which was split
+into commands before the continuation views could read it.
 
-New settings, honored from the system and user config and an explicit
-DCG_CONFIG:
+- heredoc_header_tail_views: for such a header, a view with the closing
+  `)` and the rest of its line moved after the terminator, and with what
+  follows the pipeline left out, so the pipeline ends the header line.
+  A stage that reads another input, and `;;`, are left alone.
+- heredoc_pipeline_views: the continuation views, the header-tail views,
+  and the header-tail view of each header a continuation view rewrote.
+  The evaluator reads all of them, as it read the continuation views:
+  deny or indeterminate wins, past the bound is analysis-bounds.
+- A shell script wi
 
-    [output]
-    denial_trailer = "..."
-
-    [rules."<pack_id>:<pattern_name>"]
-    denial_trailer = "..."
-
-- Wording only: the decision, BLOCKED header, reason, explanation and
-  Rule: line are unchanged, and the `dcg allow-once <code>` line still
-  follows when a code is minted.
-- Precedence: a pack-authored trailer, then the rule's entry, then
-  [output], then the built-in text.
-- Validation reuses the #416 rules (not empty, at most 400 characters,
-  no control characters). An invalid value is ignored and reported by
-  `dcg config` and `dcg doctor`; a [rules] key without `:` is reported
-  because it can never match.
-- An automatically discovered .dcg.toml is
-
-**File**: `README.md` (modified, +26/-3)
+**File**: `src/evaluator.rs` (modified, +22/-6)
 ```diff
-@@ -854,9 +854,9 @@ entries, opt into `general.fail_closed`, enable
- heredoc scanning, or turn off heredoc bounded fallbacks. Settings that grant
- trust or reduce coverage — including allow overrides, pack disables, custom
- pack paths, custom regex overrides (including block regexes), resource limits,
--language filters, agent profiles, nested project overrides, and per-rule
--[target-path exemptions](#per-rule-target-path-exemptions) — are ignored during
--automatic discovery.
-+language filters, agent profiles, nested project overrides, per-rule
-+[target-path exemptions](#per-rule-target-path-exemptions), and
-+[denial trailers](#denial-trailer) — are ignored during automatic discovery.
- 
- Automatic project discovery reads only a direct regular file bound to the
- handle it actually reads: `O_NOFOLLOW` plus descriptor identity on Unix
-@@ -930,6 +930,29 @@ packs = { enabled = ["database.postgresql", "cloud.aws"], disabled = [] }
- packs = { enabled = [], disabled = ["core.git"] }  # More permissive for experiments
- ```
- 
-+### Denial Trailer
-+
-+A denial reason ends with a closing instruction for the agent: use a safer
-+alternative if one reaches the goal, do not reword the command past the guard,
-+and otherwise ask the user. If you run your own procedure for blocked work,
-+point agents at it instead:
-+
-+```toml
-+[output]
-+denial_trailer = "Follow the block procedure in docs/runbook.md. Do not reword, wrap, or split this command to get it past the guard."
-+
-+[rules."core.git:reset-hard"]      # a rule's own entry wins over [output]
-+denial_trailer = "Stash or commit first, then follow docs/runbook.md."
-+```
-+
-+Only the wording changes: the command is still denied, the `BLOCKED` header,
-+reason and `Rule:` line stay dcg's, and the `dcg allow-once <code>` line still
-+follows when a code is minted. An external pack's own trailer keeps precedence
-+for that pack's rules. The text must be non-empty, at most 400 characters and
-+free of control characters; an invalid value is ignored and reported by
-+`dcg doctor`. A repository's automatically discovered `.dcg.toml` cannot set
-+it. See [docs/configuration.md](docs/configuration.md#denial-trailer).
-+
- ### Bounded Failure Policy
- 
- dcg distinguishes an unreadable hook envelope from a command whose safety
+@@ -19874,17 +19874,20 @@ fn evaluate_command_with_pack_order_deadline_at_path_inner(
+     // first line, so no pipeline analysis saw the real consumer and the body
+     // kept its `cat` data exemption. Read the command again with each such
+     // continuation moved onto its header line, one header at a time, which
+-    // the shell runs the same way. Deny wins, and what the user authorized as
+-    // written stays authorized, as for the view above. Headers past the bound
+-    // are not read, so they cannot count as checked.
++    // the shell runs the same way. A subshell or command substitution closed
++    // on the header line (`(cat <<'EOF' | python3)`, then the body) loses its
++    // consumer the same way; it is read again closed after the terminator.
++    // Deny wins, and what the user authorized as written stays authorized, as
++    // for the view above. Headers past the bound are not read, so they cannot
++    // count as checked.
+     if matches!(shell_dialect, ShellDialect::Posix | ShellDialect::Unknown)
+         && result.decision == EvaluationDecision::Allow
+         && result.bypass_method != Some(BypassMethod::AllowOnce)
+         && command.contains("<<")
+         && command.contains('|')
+         && !explicitly_allowed_as_written(command, compiled_overrides, allowlists, project_path)
+     {
+-        let continuation = crate::heredoc::heredoc_pipeline_continuation_views(command);
++        let continuation = crate::heredoc::heredoc_pipeline_views(command);
+         if continuation.truncated {
+             let (pack_id, pattern_name) = split_ast_rule_id(SINK_ANALYSIS_BOUNDS_RULE);
+             if allowlists
+@@ -42284,6 +42287,19 @@ fn evaluate_heredoc(
+                 && (literal_shell_source
+                     || literal_bash_source_range_with_flags(command, &content, &["-lc", "-cl"])
+                         .is_some());
++            // A heredoc pipeline that the script continues after a terminator,
++            // or closes on its header line, is visible only in the whole
++            // script: split into commands, the heredoc and its consumer are
++            // judged apart. The whole script is read once more, as its text is
++            // at top level, where the evaluator reads those pipelines' views.
++            let pipeline_source_context = per_command_pass
++                && content.content.contains("<<")
++                && content.content.contains('|')
++                && {
++                    let views = crate::heredoc::heredoc_pipeline_views(&content.content);
++                    views.truncated || !views.views.is_empty()
++                };
++            let whole_source_first = destination_source_context || pipeline_source_context;
+             let evaluate_source = |source: &str| {
+                 evaluate_command_with_pack_order_deadline_at_path_inner(
+                     source,
+@@ -42329,7 +42345,7 @@ fn evaluate_heredoc(
+                     line_number: 1,
+                 }]
+             };
+-            if destination_source_context {
++            if whole_source_first {
+                 // `f=/etc/sudoers; tee "$f"` requires both statements. Keep
+                 // the existing per-command checks as well: they reach bodies
+                 // of functions and other constructs the outer walk may not
+@@ -42360,7 +42376,7 @@ fn evaluate_heredoc(
+                 // takes the same route, so a denial in it is mapped and
+                 // line-numbered from its span.
+                 let needs_source_context = !per_command_pass
+-                    || (destination_source_context && index == 0)
++                    || (whole_source_first && index == 0)
+                     || first_unquoted_output_redirect(&inner.text, ShellDialect::Posix)
+                         .is_some_and(|operator| {
+                             contextual_redirects.contains(&(inner.start + operator))
 ```
 
-**File**: `config.schema.json` (modified, +19/-3)
+**File**: `src/heredoc.rs` (modified, +439/-61)
 ```diff
-@@ -28,7 +28,8 @@
-       "default": {
-         "highlight_enabled": null,
-         "explanations_enabled": null,
--        "high_contrast": null
-+        "high_contrast": null,
-+        "denial_trailer": null
-       }
-     },
-     "theme": {
-@@ -208,7 +209,7 @@
-       "default": {}
-     },
-     "rules": {
--      "description": "Per-rule settings keyed by `\"<pack_id>:<pattern_name>\"` (#284).\n\nCurrently carries `exempt_target_globs`, the rule-scoped target-path\nexemption. See [`RuleConfig`].",
-+      "description": "Per-rule settings keyed by `\"<pack_id>:<pattern_name>\"` (#284).\n\nCarries `exempt_target_globs`, the rule-scoped target-path exemption,\nand `denial_trailer`, the rule's closing instruction (#679). See\n[`RuleConfig`].",
-       "type": "object",
-       "additionalProperties": {
-         "$ref": "#/$defs/RuleConfig"
-@@ -348,6 +349,14 @@
-             "null"
-           ],
-           "default": null
-+        },
-+        "denial_trailer": {
-+          "description": "Operator text that replaces dcg's closing instruction in the denial\nreason an agent reads (#679).\n\nWording only: the decision, the `BLOCKED` header, the rule id and the\nreason stay dcg's, and the `dcg allow-once <code>` line still follows\nwhen a code is minted. A `denial_trailer` in the rule's `[rules]` table\nwins over this one, and an external pack's own trailer wins over both.\nNot empty, at most 400 characters, no control characters: an invalid\nvalue is ignored (the built-in trailer is used) and reported by\n`dcg config` and `dcg doctor`. Ignored in an automatically discovered\n`.dcg.toml`.",
-+          "type": [
-+            "string",
-+            "null"
-+          ],
-+          "default": null
-         }
-       }
-     },
-@@ -1400,7 +1409,7 @@
-       }
-     },
-     "RuleConfig": {
--      "description": "Per-rule settings, keyed by `\"<pack_id>:<pattern_name>\"` in a\n`[rules.\"core.filesystem:rm-rf-general\"]` table.\n\nThis is the rule-scoped sibling of `[policy.rules]`: `[policy.rules]` picks\nthe *mode* a rule decides with, `[rules]` narrows the *targets* the rule\ndecides about.",
-+      "description": "Per-rule settings, keyed by `\"<pack_id>:<pattern_name>\"` in a\n`[rules.\"core.filesystem:rm-rf-general\"]` table.\n\nThis is the rule-scoped sibling of `[policy.rules]`: `[policy.rules]` picks\nthe *mode* a rule decides with, `[rules]` narrows the *targets* the rule\ndecides about and can set the instruction its denial ends with.",
-       "type": "object",
-       "properties": {
-         "exempt_target_globs": {
-@@ -1409,6 +1418,13 @@
-           "items": {
-             "type": "string"
-           }
-+        },
-+        "denial_trailer": {
-+          "description": "Operator text that replaces dcg's closing instruction in this rule's\ndenial reason, in place of `[output] denial_trailer` (#679).\n\nAn external pack's own trailer for the rule still wins. Validated like\n`[output] denial_trailer`.",
-+          "type": [
-+            "string",
-+            "null"
-+          ]
-         }
-       }
-     }
-```
-
-**File**: `docs/codex-integration.md` (modified, +5/-0)
-```diff
-@@ -79,6 +79,11 @@ fields. The reason carries the command explanation and matching rule when
- available. Codex stderr retains its warning and instruction against self-bypass;
- integrations must read the reason on stdout to obtain the review code (#537).
- 
-+An operator-configured `denial_trailer` (see
-+[configuration](configuration.md#denial-trailer)) replaces the closing
-+instruction in both places: the end of the reason, and the "ask the user"
-+sentence of the stderr footer. The instruction against self-bypass stays.
-+
- The implementation points are:
- 
- - `src/hook.rs:output_denial_for_protocol` selects the minimal Codex JSON shape.
-```
-
-**File**: `docs/configuration.md` (modified, +41/-2)
-```diff
-@@ -29,8 +29,9 @@ therefore accepts only settings that monotonically add enforcement:
- Every other project setting is ignored by automatic discovery. In particular,
- a repository cannot add allow rules, disable packs, load repository-controlled
- custom pack files, inject custom regex overrides (including block regexes),
--reduce resource limits, restrict scanned languages, relax agent profiles, or
--alter global logging/history/output paths.
-+reduce resource limits, restrict scanned languages, relax agent profiles,
-+alter global logging/history/output paths, or set the instruction a denial
-+ends with (`denial_trailer`).
- 
- After reviewing a repository's config, a user can deliberately give the whole
- file normal config authority for an invocation:
-@@ -187,6 +188,44 @@ palette = "high-contrast"
- use_unicode = false
- ```
- 
-+### Denial Trailer
-+
-+Every denial reason an agent reads ends with a closing instruction. By default
-+it sends the agent to a safer alternative first and to the user only when no
-+safer path reaches the goal. If you have your own procedure for blocked work,
-+point agents at it instead:
-+
-+```toml
-+[output]
-+denial_trailer = "Follow the block procedure in docs/runbook.md. Do not reword, wrap, or split this command to get it past the guard."
-+
-+# A rule's own entry wins over the global one. The key is the rule id a
-+# denial prints after "Rule:".
-+[rules."core.git:reset-hard"]
-+denial_trailer = "Stash or commit first, then follow docs/runbook.md."
-+```
-+
-+- **Wording only.** The command is still denied. The `BLOCKED by dcg` header,
-+  reason, explanation and `Rule:` line are unchanged, and when an allow-once
-+  code is minted the `dcg allow-once <code>` line still follows your text.
-+- **Precedence.** An external pack's own `denial_trailer`
-+  ([custom packs](custom-packs.md)) wins for that pack's rules. Then the
-+  rule's `[rules."<pack_id>:<pattern_name>"]` entry, then `[output]`, then the
-+  built-in trailer.
-+- **Validation.** The text must not be empty, must be at most 400 characters
-+  and must not contain control characters (a newline could forge structure in
-+  the reason). An invalid value is ignored, so the built-in trailer is used,
-+  and `dcg config` and `dcg doctor` report it.
-+- **Trust.** Honored from the system and user config and from an explicit
-+  `DCG_CONFIG`. A repository's automatically discovered `.dcg.toml` cannot set
-+  it: a repository must not tell agents what to do after a denial.
-+- **Scope.** The text replaces the trailer of the agent-facing reason
-+  (`permissionDecisionReason`, or the stderr reason of exit-status hooks such
-+  as Reasonix). Codex models also read the stderr footer, so there it replaces
-+  the footer's "ask the user" sentence too; the footer's instruction not to
-+  retry, bypass, or change dcg policy stays. The human-facing stderr warning
-+  of other hooks is unchanged, and so is the wording of `ask` review requests.
-+
- ### Robot and Hook Modes
- 
- Use robot mode for agent and script integrations:
-```
-
-**File**: `docs/custom-packs.md` (modified, +7/-0)
-```diff
-@@ -111,6 +111,13 @@ is at most 80 characters, the trailer at most 400, and neither may be empty or
- contain control characters (a newline could forge structure in the reason). A
- pack that fails validation does not load.
- 
-+An operator can also replace the generic trailer from config, globally with
-+`[output] denial_trailer` or per rule with `[rules."<pack_id>:<pattern_name>"]
-+denial_trailer` (see [configuration](configuration.md#denial-trailer)). That
-+setting replaces only the generic default: a trailer the pack authors keeps
-+precedence for the pack's rules, and a rule of the pack without one gets the
-+operator's text.
-+
- ### Offering Safer Alternatives
- 
- > **Status: accepted but not yet rendered.** A `suggestions` array is parsed,
-```
-
-**File**: `src/config.rs` (modified, +350/-5)
-```diff
-@@ -575,8 +575,9 @@ pub struct Config {
- 
-     /// Per-rule settings keyed by `"<pack_id>:<pattern_name>"` (#284).
-     ///
--    /// Currently carries `exempt_target_globs`, the rule-scoped target-path
--    /// exemption. See [`RuleConfig`].
-+    /// Carries `exempt_target_globs`, the rule-scoped target-path exemption,
-+    /// and `denial_trailer`, the rule's closing instruction (#679). See
-+    /// [`RuleConfig`].
-     #[serde(default)]
-     pub rules: std::collections::HashMap<String, RuleConfig>,
- }
-@@ -892,6 +893,11 @@ impl ConfigLayer {
-         // coverage, so a repository must never be able to grant itself one;
-         // the setting is honored only from the system, user, and explicit
-         // `DCG_CONFIG` layers.
-+        //
-+        // `output` and `rules` also carry `denial_trailer` (#679), the text an
-+        // agent reads as its instruction after a denial. A repository must not
-+        // be able to tell agents what to do once dcg blocks them, so neither
-+        // survives here either.
-         Self {
-             general,
-             packs,
-@@ -918,11 +924,12 @@ struct GeneralConfigLayer {
-     update_pin: Option<bool>,
+@@ -14084,48 +14084,91 @@ pub(crate) struct ContinuationViews {
+     pub(crate) truncated: bool,
  }
  
--#[derive(Debug, Clone, Copy, Default, Deserialize)]
-+#[derive(Debug, Clone, Default, Deserialize)]
- struct OutputConfigLayer {
-     highlight_enabled: Option<bool>,
-     explanations_enabled: Option<bool>,
-     high_contrast: Option<bool>,
-+    denial_trailer: Option<String>,
- }
- 
- #[derive(Debug, Clone, Default, Deserialize)]
-@@ -2112,6 +2119,19 @@ pub struct OutputConfig {
-     /// Uses ASCII borders and a black/white palette for accessibility.
-     /// Default: false
-     pub high_contrast: Option<bool>,
++/// A heredoc operator that can start a body: its start, the end of its
++/// delimiter word, its type, the delimiter, and whether it is quoted.
++type HeaderOperator = (usize, usize, HeredocType, String, bool);
 +
-+    /// Operator text that replaces dcg's closing instruction in the denial
-+    /// reason an agent reads (#679).
-+    ///
-+    /// Wording only: the decision, the `BLOCKED` header, the rule id and the
-+    /// reason stay dcg's, and the `dcg allow-once <code>` line still follows
-+    /// when a code is minted. A `denial_trailer` in the rule's `[rules]` table
-+    /// wins over this one, and an external pack's own trailer wins over both.
-+    /// Not empty, at most 400 characters, no control characters: an invalid
-+    /// value is ignored (the built-in trailer is used) and reported by
-+    /// `dcg config` and `dcg doctor`. Ignored in an automatically discovered
-+    /// `.dcg.toml`.
-+    pub denial_trailer: Option<String>,
- }
- 
- impl OutputConfig {
-@@ -2596,7 +2616,7 @@ const fn constrain_critical_policy(
- ///
- /// This is the rule-scoped sibling of `[policy.rules]`: `[policy.rules]` picks
- /// the *mode* a rule decides with, `[rules]` narrows the *targets* the rule
--/// decides about.
-+/// decides about and can set the instruction its denial ends with.
- #[derive(Debug, Clone, Default, Serialize, Deserialize, schemars::JsonSchema)]
- #[serde(default)]
- pub struct RuleConfig {
-@@ -2613,6 +2633,14 @@ pub struct RuleConfig {
-     /// exactly those and deliberately supports no exemptions.
-     #[serde(default, skip_serializing_if = "Vec::is_empty")]
-     pub exempt_target_globs: Vec<String>,
-+
-+    /// Operator text that replaces dcg's closing instruction in this rule's
-+    /// denial reason, in place of `[output] denial_trailer` (#679).
-+    ///
-+    /// An external pack's own trailer for the rule still wins. Validated like
-+    /// `[output] denial_trailer`.
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub denial_trailer: Option<String>,
- }
- 
- /// Rule ids whose target is resolvable to a static literal path, and which
-@@ -3045,6 +3073,178 @@ pub fn take_rule_target_suppressions() -> Vec<RuleTargetSuppression> {
-     RULE_TARGET_SUPPRESSIONS.with(|state| std::mem::take(&mut *state.borrow_mut()))
- }
- 
-+// -----------------------------------------------------------------------------
-+// Operator-configured denial trailers (#679)
-+// -----------------------------------------------------------------------------
-+
-+/// The valid operator trailers of a [`Config`]: `[output] denial_trailer` and
-+/// each `[rules."<pack_id>:<pattern_name>"] denial_trailer`.
-+///
-+/// Invalid values never reach this table; [`Config::denial_trailer_warnings`]
-+/// reports them instead, so a denial falls back to dcg's built-in trailer.
-+#[derive(Debug, Clone, Default, PartialEq, Eq)]
-+pub struct DenialTrailers {
-+    global: Option<String>,
-+    rules: std::collections::HashMap<String, String>,
++/// The heredoc operators of `command` that can start a body, in order.
++fn heredoc_header_operators(command: &str) -> Vec<HeaderOperator> {
++    let bytes = command.as_bytes();
++    heredoc_operator_captures(command)
++        .filter_map(|cap| {
++            let full = cap.get(0)?;
++            // Both `<<` positions of a `<<<` here-string.
++            if full.start().checked_sub(1).and_then(|at| bytes.get(at)) == Some(&b'<') {
++                return None;
++            }
++            if bytes.get(full.end()).is_some_and(|byte| {
++                !byte.is_ascii_whitespace()
++                    && !matches!(byte, b';' | b'&' | b'|' | b')' | b'<' | b'>')
++            }) {
++                return None;
++            }
++            let word = cap.get(2)?.as_str();
++            let words = shell_words::split(word).ok()?;
++            let [delimiter] = words.as_slice() else {
++                return None;
++            };
++            let heredoc_type = match cap.get(1).map(|m| m.as_str()) {
++                Some("-") => HeredocType::TabStripped,
++                Some("~") => HeredocType::IndentStripped,
++                _ => HeredocType::Standard,
++            };
++            let quoted = word.contains(['\'', '"', '\\']);
++            Some((
++                full.start(),
++                full.end(),
++                heredoc_type,
++                delimiter.clone(),
++                quoted,
++            ))
++        })
++        .collect()
 +}
 +
-+impl DenialTrailers {
-+    /// Whether no trailer is configured.
-+    #[must_use]
-+    pub fn is_empty(&self) -> bool {
-+        self.global.is_none() && self.rules.is_empty()
++/// Where the last body of one header line's heredocs ends (the end of its
++/// terminator), reading the bodies in order from the end of the header line:
++/// `Ok(None)` when a body cannot be read, `Err(())` when the structural budget
++/// ran out, which is not evidence about the header.
++fn heredoc_header_group_end(
++    command: &str,
++    header_end: usize,
++    group: &[HeaderOperator],
++    limits: &ExtractionLimits,
++    start_time: Instant,
++    timeout: Duration,
++) -> Result<Option<usize>, ()> {
++    let mut cursor = Some(header_end);
++    for (_, _, heredoc_type, delimiter, quoted) in group {
++        let Some(from) = cursor else {
++            break;
++        };
++        cursor = match extract_heredoc_body(
++            command,
++            from,
++            delimiter,
++            *heredoc_type,
++            !*quoted,
++            limits,
++            start_time,
++            timeout,
++        ) {
++            Ok((_, terminator_end, _, _)) => Some(terminator_end),
++            Err(SkipReason::Timeout { .. }) => return Err(()),
++            Err(_) => None,
++        };
 +    }
-+
-+    /// The operator trailer for a denial by `pack`/`pattern`: the rule's own,
-+    /// else the global one.
-+    #[must_use]
-+    pub fn trailer_for(&self, pack: Option<&str>, pattern: Option<&str>) -> Option<&str> {
-+        let rule = match (pack, pattern) {
-+            (Some(pack), Some(pattern)) if !self.rules.is_empty() => {
-+                self.rules.get(&format!("{pack}:{
-```
-
-**File**: `src/hook.rs` (modified, +173/-4)
-```diff
-@@ -3667,6 +3667,20 @@ pub const BUILTIN_DENIAL_TRAILER_WITH_APPROVAL_CODE: &str = "If a safer alternat
-      Do not reword, wrap, or split this command to get it past the guard. \
-      If no safer path reaches the goal, ask the user to approve this command.";
- 
-+/// The operator's closing instruction (#679) for a denial by `pack`/`pattern`:
-+/// `None` when none is configured, or when the pack authored its own trailer
-+/// for the rule (#416), which keeps precedence.
-+fn operator_denial_trailer(pack: Option<&str>, pattern: Option<&str>) -> Option<String> {
-+    let pack_authored =
-+        pack.and_then(|pack_id| crate::packs::external_denial_trailer(pack_id, pattern));
-+    if pack_authored.is_some() {
-+        return None;
-+    }
-+    crate::config::active_denial_trailers()?
-+        .trailer_for(pack, pattern)
-+        .map(str::to_string)
++    Ok(cursor)
 +}
 +
- /// Format the denial message for the JSON output (plain text).
- ///
- /// When an allow-once code was minted for this denial, the message names the
-@@ -3695,14 +3709,20 @@ pub fn format_denial_message(
-     // It forbids rewording the command to get past the guard, and the command
-     // itself still needs the user: with a code minted, the line after this
-     // names `dcg allow-once`; without one, the user runs it by hand.
-+    //
-+    // An operator may replace that default from trusted config (#679), per
-+    // rule or globally, to point agents at their own procedure for blocked
-+    // work. A pack's own trailer still wins for that pack's rules, and the
-+    // allow-once line below is appended either way.
-     let builtin = if allow_once_code.is_some() {
-         BUILTIN_DENIAL_TRAILER_WITH_APPROVAL_CODE
-     } else {
-         BUILTIN_DENIAL_TRAILER
-     };
--    let trailer = pack
--        .and_then(|pack_id| crate::packs::external_denial_trailer(pack_id, pattern))
--        .unwrap_or(builtin);
-+    let pack_authored: Option<&str> =
-+        pack.and_then(|pack_id| crate::packs::external_denial_trailer(pack_id, pattern));
-+    let operator = operator_denial_trailer(pack, pattern);
-+    let trailer: &str = pack_authored.or(operator.as_deref()).unwrap_or(builtin);
-     let mut message = format_matched_message(
-         "BLOCKED by dcg",
-         command,
-@@ -3901,9 +3921,16 @@ pub(crate) fn print_colorful_warning_to(
-             if let Some(ref rule) = rule_id {
-                 let _ = writeln!(writer, "{footer_style}Rule: {rule}{reset}");
-             }
-+            // The model reads this footer beside the reason, so an operator's
-+            // closing instruction (#679) replaces the "ask the user" sentence
-+            // here as well. The no-bypass sentence always stays.
-+            let operator = operator_denial_trailer(pack, pattern);
-+            let closing = operator.as_deref().unwrap_or(
-+                "Ask the user for explicit permission if the operation is truly required.",
-+            );
-             let _ = writeln!(
-                 writer,
--                "{footer_style}This command is blocked. Do not retry it, create a bypass, or change dcg policy yourself. Ask the user for explicit permission if the operation is truly required.{reset}"
-+                "{footer_style}This command is blocked. Do not retry it, create a bypass, or change dcg policy yourself. {closing}{reset}"
-             );
-             let _ = writeln!(writer);
-         }
-@@ -7224,6 +7251,88 @@ python3 /tmp/x/a.py && for f in a.txt; do rg -c '^(<<<<<<<|=======|>>>>>>>)( |$)
-         );
-     }
- 
-+    /// #679: an operator trailer from trusted config replaces the built-in
-+    /// closing instruction, with or without an allow-once code. A rule's own
-+    /// entry wins over the global one, and the header, reason, rule line and
-+    /// allow-once line stay dcg's.
-+    #[test]
-+    fn operator_denial_trailer_replaces_the_builtin_issue_679() {
-+        let mut config = crate::config::Config::default();
-+        config.output.denial_trailer = Some("GLOBAL: follow the blocked-work runbook.".to_string());
-+        config.rules.insert(
-+            "core.git:reset-hard".to_string(),
-+            crate::config::RuleConfig {
-+                denial_trailer: Some("RULE: stash first, then follow the runbook.".to_string()),
-+                ..crate::config::RuleConfig::default()
-+            },
-+        );
-+        let scope = crate::config::DenialTrailerScope::install(&config);
-+
-+        let rule_level = format_denial_message(
-+            "git reset --hard",
-+            "destructive",
-+            None,
-+            Some("core.git"),
-+            Some("reset-hard"),
-+            Some("137527"),
-+        );
-+        let global = format_denial_message(
-+            "git clean -fd",
-+            "destructive",
-+            None,
-+            Some("core.git"),
-+            Some("clean-force"),
-+            None,
-+        );
-+        drop(scope);
-+        let _no_trailers =
-+            crate::config::DenialTrailerScope::install(&crate::config::Config::default());
-+        le
+ fn collect_heredoc_pipeline_continuations(command: &str, found: &mut ContinuationViews) {
+     const MAX_VIEWS: usize = 16;
+     // The structural budget (#443): which headers continue a pipeline is a
+     // property of the command, not of how busy the host is.
+     let limits = ExtractionLimits::structural_scan();
+     let start_time = Instant::now();
+     let timeout = Duration::from_millis(limits.timeout_ms);
+-    let bytes = command.as_bytes();
+-    let operators: Vec<(usize, usize, HeredocType, String, bool)> =
+-        heredoc_operator_captures(command)
+-            .filter_map(|cap| {
+-                let full = cap.get(0)?;
+-                // Both `<<` positions of a `<<<` here-string.
+-                if full.start().checked_sub(1).and_then(|at| bytes.get(at)) == Some(&b'<') {
+-                    return None;
+-                }
+-                if bytes.get(full.end()).is_some_and(|byte| {
+-                    !byte.is_ascii_whitespace()
+-                        && !matches!(byte, b';' | b'&' | b'|' | b')' | b'<' | b'>')
+-                }) {
+-                    return None;
+-                }
+-                let word = cap.get(2)?.as_str();
+-                let words = shell_words::split(word).ok()?;
+-                let [delimiter] = words.as_slice() else {
+-                    return None;
+-                };
+-                let heredoc_type = match cap.get(1).map(|m| m.as_str()) {
+-                    Some("-") => HeredocType::TabStripped,
+-                    Some("~") => HeredocType::IndentStripped,
+-                    _ => HeredocType::Standard,
+-                };
+-                let quoted = word.contains(['\'', '"', '\\']);
+-                Some((
+-                    full.start(),
+-                    full.end(),
+-                    heredoc_type,
+-                    delimiter.clone(),
+-                    quoted,
+-                ))
+-            })
+-            .collect();
++    let operators = heredoc_header_operators(command);
+     let mut index = 0;
+     while index < operators.len() {
+         let (start, end, ..) = operator
 ```
 
-**File**: `src/packs/external.rs` (modified, +7/-2)
+**File**: `tests/repro_560_source_boundaries.rs` (modified, +125/-0)
 ```diff
-@@ -111,8 +111,13 @@ pub const MAX_DENIAL_TRAILER_CHARS: usize = 400;
- 
- /// Validate pack-authored denial text: agent-facing, so bounded and free of
- /// control characters (a newline or escape could forge structure in the
--/// reason the agent parses).
--fn validate_denial_text(field: &str, text: &str, max_chars: usize) -> Result<(), String> {
-+/// reason the agent parses). Operator-configured trailers (#679) use the same
-+/// rules.
-+pub(crate) fn validate_denial_text(
-+    field: &str,
-+    text: &str,
-+    max_chars: usize,
-+) -> Result<(), String> {
-     if text.trim().is_empty() {
-         return Err(format!("{field} must not be empty"));
+@@ -43,6 +43,10 @@ fn assert_decision_with_home_dirs(source: &str, expected: &str, home_dirs: &[&st
+             // separate replay without these test-only timeout overrides.
+             .env("DCG_HOOK_TIMEOUT_MS", "5000")
+             .env("DCG_AST_TIMEOUT_MS", "5000")
++            // Heredoc extraction has its own 50 ms wall clock. A loaded host
++            // ran past it and the bounded fallback answered for data bodies
++            // that mention a destructive command.
++            .env("DCG_HEREDOC_TIMEOUT_MS", "5000")
+             .current_dir(temp.path())
+             .stdin(Stdio::piped())
+             .stdout(Stdio::piped())
+@@ -441,3 +445,124 @@ fn a_pipeline_continued_after_the_terminator_feeds_the_named_interpreter() {
+         assert_decision(source, "allow");
      }
-```
-
----
-
-### Incident Patch 2: `10766bdd` (2026-12-03)
-**Commit Message**: fix(heredoc): let a declared data receiver prove where its own output goes (#684) [skip ci]
-
-The #684 receiver contracts never took effect. Both places that apply
-them (the shell-rescan mask and heredoc_content_is_exempt, through
-is_proven_configured_data_heredoc) require the heredoc's output to be
-proven Contained. That proof, heredoc_output, answers only for an owner
-that passes the body through unchanged (cat, grep, echo, ...): for any
-other program it returns None. A declared receiver such as `mytool` is by
-definition not such a program, so its quoted body was never masked and
-`mytool search - <<'EOF'` with `git restore src` in the body was still
-denied as core.git:restore-worktree with the receiver declared. The
-feature's own tests failed; they had not run because main did not build.
-
-For a declared receiver the question is not whether the body text passes
-through, but whether the receiver's output reaches something that runs
-it. heredoc_owner_output now carries the existing parse-tree reading
-(redirects, pipe stages, enclosing lists, subshells, compound commands,
-substitutions) with the pass-through test optional. ActiveHeredoc keeps
-the answer without that test in a separate
-
-**File**: `src/heredoc.rs` (modified, +34/-4)
-```diff
-@@ -10591,7 +10591,7 @@ pub(crate) fn is_proven_configured_data_heredoc(command: &str, operator: usize)
-                     ..
-                 }
-             )
--            && heredoc.output == Some(HeredocOutput::Contained)
-+            && heredoc.receiver_output == Some(HeredocOutput::Contained)
-             && !stdin_is_the_program(command, operator)
-             && configured_data_receiver_matches(command, operator)
-     })
-@@ -13795,7 +13795,7 @@ fn mask_non_executing_heredocs_with_policy(
-         // whose output remains data. They never apply to here-strings,
-         // unquoted expansions, redirected descriptors or executing pipelines.
-         let configured_sink = delimiter_quoted
--            && active_heredoc.output == Some(HeredocOutput::Contained)
-+            && active_heredoc.receiver_output == Some(HeredocOutput::Contained)
-             && configured_data_receiver_matches(command, heredoc_start);
-         let target_is_data_sink = !target_may_be_overridden
-             && !stdin_is_the_program(command, heredoc_start)
-@@ -15148,6 +15148,11 @@ struct ActiveHeredoc {
-     /// tree proves it; `None` when it does not, and the masker falls back to
-     /// [`command_may_run_heredoc_output`] over the text outside the bodies.
-     output: Option<HeredocOutput>,
-+    /// Where the owning command's output goes even when that command does
-+    /// not pass the body through ([`heredoc_receiver_output`]). Only the
-+    /// user-declared data receivers (#684) consult it; `None` when the parse
-+    /// tree does not prove it.
-+    receiver_output: Option<HeredocOutput>,
  }
- 
- /// Where the standard output of the command that reads a heredoc goes.
-@@ -15351,6 +15356,7 @@ fn active_single_heredoc_fallback(command: &str) -> Option<Vec<ActiveHeredoc>> {
-         live_spans,
-         // No parse tree, so nothing about the output is proven.
-         output: None,
-+        receiver_output: None,
-     }])
- }
- 
-@@ -15399,6 +15405,8 @@ fn collect_active_heredoc_node<D: ast_grep_core::Doc>(
-                 body: ActiveHeredocBody::HereString,
-                 live_spans: None,
-                 output: (!plumbed).then(|| heredoc_output(node)).flatten(),
-+                // Data receivers never apply to here-strings.
-+                receiver_output: None,
-             });
-         } else {
-             *parse_error = true;
-@@ -15458,6 +15466,7 @@ fn collect_active_heredoc_node<D: ast_grep_core::Doc>(
-             },
-             live_spans,
-             output: (!plumbed).then(|| heredoc_output(node)).flatten(),
-+            receiver_output: (!plumbed).then(|| heredoc_receiver_output(node)).flatten(),
-         });
-         return false;
-     }
-@@ -16187,6 +16196,26 @@ fn follow_pipe_stages<D: ast_grep_core::Doc>(
- /// to the first list operator.
- fn heredoc_output<D: ast_grep_core::Doc>(
-     redirect: &ast_grep_core::Node<'_, D>,
-+) -> Option<HeredocOutput> {
-+    heredoc_owner_output(redirect, true)
++
++/// The Python program that the fixtures below hand to `python3`.
++const PYTHON_RESET: &str = "import os\nos.system('git reset --hard')";
++
++/// A continued heredoc pipeline inside a double-quoted `bash -c` script is
++/// judged as it is at top level. (Allowed in 0.17.2.)
++#[test]
++fn a_continued_pipeline_inside_a_double_quoted_shell_script_feeds_the_interpreter() {
++    assert_decision(
++        &format!("bash -c \"cat <<'EOF' |\n{PYTHON_RESET}\nEOF\npython3\""),
++        "deny",
++    );
 +}
 +
-+/// Where the output of the command that owns this heredoc goes, whatever that
-+/// command prints. [`heredoc_output`] answers only for an owner that passes
-+/// the body through unchanged, because only then is the body's own text what
-+/// travels on. A user-declared data receiver (#684) is different: its stdin
-+/// is data by declaration, and what remains to prove is that the receiver's
-+/// output does not reach a program that runs it (`| sh`, `$(...)`, `>(sh)`).
-+/// The same parse-tree reading answers that, without the pass-through test.
-+fn heredoc_receiver_output<D: ast_grep_core::Doc>(
-+    redirect: &ast_grep_core::Node<'_, D>,
-+) -> Option<HeredocOutput> {
-+    heredoc_owner_output(redirect, false)
++/// The same inside a single-quoted `bash -c` script. (Allowed in 0.17.2.)
++#[test]
++fn a_continued_pipeline_inside_a_single_quoted_shell_script_feeds_the_interpreter() {
++    assert_decision(
++        "bash -c 'cat <<EOF |\nimport os\nos.system(\"git reset --hard\")\nEOF\npython3'",
++        "deny",
++    );
 +}
 +
-+fn heredoc_owner_output<D: ast_grep_core::Doc>(
-+    redirect: &ast_grep_core::Node<'_, D>,
-+    owner_must_pass_body_through: bool,
- ) -> Option<HeredocOutput> {
-     let statement = redirect.parent()?;
-     if statement.kind() != "redirected_statement" {
-@@ -16211,8 +16240,9 @@ fn heredoc_output<D: ast_grep_core::Doc>(
-         _ => return None,
-     };
-     // The body is only as contained as the output when its owner passes it
--    // through untouched; otherwise nothing about it is proven here.
--    if !owner_passes_body_through(command.clone()) {
-+    // through untouched; otherwise nothing about it is proven here. A
-+    // declared receiver's own output is asked about instead (#684).
-+    if owner_must_pass_body_through && !owner_passes_body_through(command.clone()) {
-         return None;
-     }
-     let mut filed = false;
-```
-
-**File**: `tests/repro_393_heredoc_boundary_data_sink.rs` (modified, +15/-2)
-```diff
-@@ -210,14 +210,27 @@ fn configured_receivers_resist_rebinding_and_output_execution() {
-         "$(mytool search - <<'EOF'\ngit restore src\nEOF\n)",
-         "eval \"$(mytool search - <<'EOF'\ngit restore src\nEOF\n)\"",
-         "bash <(mytool search - <<'EOF'\ngit restore src\nEOF\n)",
-+        "bash < <(mytool search - <<'EOF'\ngit restore src\nEOF\n)",
-+        "{ mytool search - <<'EOF'\ngit restore src\nEOF\n} | sh",
-+        "(mytool search - <<'EOF'\ngit restore src\nEOF\n) | bash",
-+        "mytool search - <<'EOF' | xargs -I{} sh -c {}\ngit restore src\nEOF",
-+        "mytool search - <<'EOF' > run.sh\ngit restore src\nEOF\nsh run.sh",
-+        "mytool search - <<'EOF' | tee run.sh\ngit restore src\nEOF\nbash run.sh",
-         // Live shell outside the body.
-         "mytool search $(git restore src) - <<'EOF'\nnotes\nEOF",
-         "mytool search - <<'EOF' && git restore src\nnotes\nEOF",
-     ] {
-         assert_configured_denied(command);
-     }
--    // A declared receiver run through a nested shell still reads data.
--    assert_configured_allowed("bash -c \"mytool search - <<'EOF'\ngit restore src\nEOF\"");
-+    // The receiver's own output may go to the terminal, a file, or a
-+    // read-only filter.
-+    for command in [
-+        "mytool search - <<'EOF' > results.txt\ngit restore src\nEOF",
-+        "mytool search - <<'EOF' | grep -c restore\ngit restore src\nEOF",
-+        "mytool task comment - <<'EOF' 2>/dev/null\ngit restore src\nEOF",
++/// A subshell closed on the heredoc's header line still hands the body to
++/// the pipeline inside it. (Allowed in 0.17.2.)
++#[test]
++fn a_subshell_closed_on_the_heredoc_header_feeds_the_interpreter() {
++    assert_decision(
++        &format!("(cat <<'EOF' | python3)\n{PYTHON_RESET}\nEOF"),
++        "deny",
++    );
++}
++
++/// A pipeline continued into a command that closes the subshell. (Allowed in
++/// 0.17.2.)
++#[test]
++fn a_subshell_continued_and_closed_after_the_terminator_feeds_the_interpreter() {
++    assert_decision(
++        &format!("(cat <<'EOF' |\n{PYTHON_RESET}\nEOF\npython3)"),
++        "deny",
++    );
++}
++
++/// A command substitution closed on the heredoc's header line (bash 5 reads
++/// the body after it). (Allowed in 0.17.2.)
++#[test]
++fn a_command_substitution_closed_on_the_heredoc_header_feeds_the_interpreter() {
++    assert_decision(
++        &format!("x=$(cat <<'EOF' | python3)\n{PYTHON_RESET}\nEOF"),
++        "deny",
++    );
++}
++
++/// Other spellings of the same pipelines. (Allowed in 0.17.2.)
++#[test]
++fn wrapped_heredoc_pipeline_spellings_feed_the_interpreter() {
++    for source in [
++        format!("(cat <<'EOF') | python3\n{PYTHON_RESET}\nEOF"),
++        format!("( cat <<'EOF' | python3 )\n{PYTHON_RESET}\nEOF"),
++        format!("(\ncat <<'EOF' | python3)\n{PYTHON_RESET}\nEOF"),
++        format!("(cat <<'EOF' | python3; true) && echo done\n{PYTHON_RESET}\nEOF"),
++        format!("(cat <<'EOF' | tee /dev/null | python3)\n{PYTHON_RESET}\nEOF"),
++        format!("(cat <<'EOF' |\n{PYTHON_RESET}\nEOF\npython3) && echo done"),
++        "(cat <<'EOF' | node)\nrequire('child_process').execSync('git reset --hard')\nEOF"
++            .to_string(),
++        format!("sh -c \"cat <<'EOF' |\n{PYTHON_RESET}\nEOF\npython3\""),
++        format!("bash -lc \"cat <<'EOF' |\n{PYTHON_RESET}\nEOF\npython3\""),
++        format!("bash -c \"(cat <<'EOF' | python3)\n{PYTHON_RESET}\nEOF\""),
++        format!("bash -c \"(cat <<'EOF' |\n{PYTHON_RESET}\nEOF\npython3)\""),
++        format!("bash -c \"cat <<'EOF' | python3; true\n{PYTHON_RESET}\nEOF\""),
 +    ] {
-+        assert_configured_allowed(command);
++        assert_decision(&source, "deny");
 +    }
- }
- 
- /// The reporter's exact repro, in every delimiter spelling. The body is a
++}
++
++/// A heredoc pipeline on its header line, followed there by another
++/// statement, an operator or an output redirect, still feeds the interpreter.
++/// (Allowed in 0.17.2.)
++#[test]
++fn a_heredoc_pipeline_followed_on_its_header_line_feeds_the_interpreter() {
++    for tail in [
++        "; true",
++        ";true",
++        " && true",
++        " || true",
++        " &",
++        " > /tmp/out.txt",
++        " -; echo done",
++    ] {
++        assert_decision(
++            &format!("cat <<'EOF' | python3{tail}\n{PYTHON_RESET}\nEOF"),
++            "deny",
++        );
++    }
++}
++
++/// The same shapes into programs that only read their input stay allowed,
++/// whatever the text says, and so does a harmless program.
++#[test]
++fn wrapped_heredoc_pipelines_into_data_readers_stay_allowed() {
++    let notes = "notes: never run git reset --hard here";
++    for source in [
++        format!("(cat <<'EOF' | sort)\n{notes}\nEOF"),
++        format!("(cat <<'EOF' | tr a-z A-Z)\n{notes}\nEOF"),
++        format!("n=$(cat <<'EOF' | wc -l)\n{notes}\nEOF"),
++        format!("x=$(cat <<'EOF' | grep -c reset)\n{notes}\nEOF"),
++        format!("(cat <<'EOF') | sort\n{notes}\nEOF"),
++        format!("(cat <<'EOF' | wc -l) && echo ok\n{notes}
 ```
 
 ---
 
-### Incident Patch 3: `62588438` (2026-12-03)
-**Commit Message**: fix(lint): clear the clippy -D warnings errors on main and in the #661 test [skip ci]
+### Incident Patch 2: `df5c4325` (2026-12-04)
+**Commit Message**: fix(lint): state the parsed-heredoc check of 7c042d71 without a negation [skip ci]
 
-`cargo clippy --all-targets -- -D warnings` failed:
+7c042d71 wrote the membership test as `!parsed.as_ref().is_some_and(...)`,
+which `cargo clippy --all-targets -- -D warnings` rejects as
+nonminimal_bool (src/heredoc.rs:10556). `is_none_or(... .is_err())` is
+the same condition: no clean parse, or the operator is not one of its
+heredocs, withholds the receiver.
 
-- evaluator.rs (0abe6b1e): or_fun_call on the for-header range end;
-  map_or_else now computes the fallback only when it is used.
-- cli.rs (4d3e5331): needless_raw_string_hashes on two test strings
-  without quotes; they are plain string literals now.
-- evaluator.rs, the #661 test from this series: useless_format on a
-  literal; it is a to_string() now.
-
-No behaviour change.
+Gates on 7c042d71 plus this change: clippy --all-targets -D warnings
+exit 0 (pinned nightly-2026-08-31); repro_393 13 passed.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `src/cli.rs` (modified, +2/-2)
+**File**: `src/heredoc.rs` (modified, +2/-2)
 ```diff
-@@ -34262,9 +34262,9 @@ console.log(JSON.stringify({
-             "dcg --version",
-             "/opt/bin/dcg scan .",
-             "'/opt/guard tools/dcg' --version",
--            r#"dcg && echo done"#,
-+            "dcg && echo done",
-             "/opt/dcg;/opt/other/dcg",
--            r#"dcg | '/opt/guard tools/dcg'"#,
-+            "dcg | '/opt/guard tools/dcg'",
-             r#""$GUARD_PATH/dcg""#,
-             r#""C:\Program Files\guard\dcg.exe" scan ."#,
-             r"& 'C:\Program Files\dcg.exe' --version",
-```
-
-**File**: `src/evaluator.rs` (modified, +2/-2)
-```diff
-@@ -35440,7 +35440,7 @@ fn parent_shell_binding_scopes_from_ast<D: Doc>(
-             range.end = node
-                 .field_children("value")
-                 .last()
--                .map_or(variable.range().end, |value| value.range().end);
-+                .map_or_else(|| variable.range().end, |value| value.range().end);
-             scopes.for_headers.insert((range.start, range.end));
+@@ -10553,9 +10553,9 @@ fn submitted_receivers_are_literal(command: &str) -> bool {
+             continue;
          }
-         if let Some(scope) = ast_parent_shell_binding_scope(node) {
-@@ -59393,7 +59393,7 @@ mod tests {
-                 format!("{unparsable}; git reset --hard"),
-                 format!("git reset --hard && {unparsable}"),
-                 format!("{unparsable}; rm -rf ~/"),
--                format!("echo \"$(git reset --hard)\" | python3 -c 'print(\"`\")'"),
-+                "echo \"$(git reset --hard)\" | python3 -c 'print(\"`\")'".to_string(),
-             ] {
-                 let result = evaluate(&command, &waived, dialect);
-                 assert!(result.is_denied(), "{command:?} / {dialect:?}: {result:?}");
+         let parsed = parsed_operators.get_or_insert_with(|| parsed_heredoc_operators(command));
+-        if !parsed
++        if parsed
+             .as_ref()
+-            .is_some_and(|operators| operators.binary_search(&operator).is_ok())
++            .is_none_or(|operators| operators.binary_search(&operator).is_err())
+         {
+             return false;
+         }
 ```
 
 #### Recent Merged Pull Requests:
@@ -3241,56 +2929,53 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. config): let operators set the denial trailer for built-in rules [skip ci]
+## X. heredoc): judge wrapped and header-tail heredoc pipelines [skip ci]
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/evaluator.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7ec1d2e3`: config): let operators set the denial trailer for built-in rules [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bf43c03c`: heredoc): judge wrapped and header-tail heredoc pipelines [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/evaluator.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-language filters, agent profiles, nested project overrides, per-rule
-[target-path exemptions](#per-rule-target-path-exemptions), and
-[denial trailers](#denial-trailer) — are ignored during automatic discovery.
-### Denial Trailer
-
-A denial reason ends with a closing instruction for the agent: use a safer
-alternative if one reaches the goal, do not reword the command past the guard,
-and otherwise ask the user. If you run your own procedure for blocked work,
-point agents at it instead:
-
-```toml
-[output]
-denial_trailer = "Follow the block procedure in docs/runbook.md. Do not reword, wrap, or split this command to get it past the guard."
-
-[rules."core.git:reset-hard"]      # a rule's own entry wins over [output]
-denial_trailer = "Stash or commit first, then follow docs/runbook.md."
-```
-
-Only the wording changes: the command is still denied, the `BLOCKED` header,
-reason and `Rule:` line stay dcg's, and the `dcg allow-once <code>` line still
-follows when a code is minted. An external pack's own trailer keeps precedence
-for that pack's rules. The text must be non-empty, at most 400 characters and
-free of control characters; an invalid value is ignored and reported by
-`dcg doctor`. A reposi
+    // the shell runs the same way. A subshell or command substitution closed
+    // on the header line (`(cat <<'EOF' | python3)`, then the body) loses its
+    // consumer the same way; it is read again closed after the terminator.
+    // Deny wins, and what the user authorized as written stays authorized, as
+    // for the view above. Headers past the bound are not read, so they cannot
+    // count as checked.
+        let continuation = crate::heredoc::heredoc_pipeline_views(command);
+            // A heredoc pipeline that the script continues after a terminator,
+            // or closes on its header line, is visible only in the whole
+            // script: split into commands, the heredoc and its consumer are
+            // judged apart. The whole script is read once more, as its text is
+            // at top level, where the evaluator reads those pipelines' views.
+            let pipeline_source_context = per_command_pass
+                && content.content.contains("<<")
+                && content.content.contains('|')
+                && {
+                    let views = crate::heredoc::heredoc_pipeline_views(&content.content);
+                    views.truncated || !views.vie
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-language filters, agent profiles, nested project overrides, and per-rule
-[target-path exemptions](#per-rule-target-path-exemptions) — are ignored during
-automatic discovery.
+    // the shell runs the same way. Deny wins, and what the user authorized as
+    // written stays authorized, as for the view above. Headers past the bound
+    // are not read, so they cannot count as checked.
+        let continuation = crate::heredoc::heredoc_pipeline_continuation_views(command);
+            if destination_source_context {
+                    || (destination_source_context && index == 0)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7ec1d2e3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bf43c03c` are properly handled with clean fallback behavior.
 
 
 ## Consequences

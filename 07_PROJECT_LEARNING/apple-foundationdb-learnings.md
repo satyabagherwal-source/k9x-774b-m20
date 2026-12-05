@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  
 > **Source**: github ([https://github.com/apple/foundationdb](https://github.com/apple/foundationdb))  
-> **Source Version**: `99201952`  
+> **Source Version**: `83b126ae`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T17:52:24.830Z  
+> **Timestamp**: 2026-12-05T17:21:42.983Z  
 > **Learning ID**: `learn-github-apple-foundationdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apple/foundationdb](https://github.com/apple/foundationdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T17:52:24.825Z  
+> **Harvest Timestamp**: 2026-12-05T17:21:42.978Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: FoundationDB - the open source, distributed, transactional key-value store
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 16895 stars
+- **Stars / Engagement**: 16894 stars
 
 ---
 
@@ -1950,158 +1950,198 @@ constexpr std::string_view to_string(WaitState st) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f603214d` (2026-12-03)
-**Commit Message**: Fix Tuple::getInt rejecting complete ints followed by 128+ bytes
+### Incident Patch 1: `83b126ae` (2026-12-05)
+**Commit Message**: Fix versionstamp offset overflow (#14678)
 
-Tuple::getInt() computed how many of an int's bytes are present with
-std::min<int8_t>(len, data.size() - offsets[index] - 1). The second
-argument is the number of bytes left after the int's type code, which
-includes every later element. Narrowing it to int8_t made any count of
-128 or more wrap negative, so a complete int looked truncated and failed
-ASSERT(len == presentLen || allow_incomplete) with internal_error.
+* Fix versionstamp offset overflow
 
-A file restore hit this and could not make progress: restore_dispatch
-decodes the restore's file set as RestoreFile tuples (version, fileName,
-isRange, fileSize, blockSize, endVersion, tagId, totalTags), with the
-version first. For tuples more than 128 bytes, every dispatch reading it
-would fail. The solution is to compare as size_t instead.
+* Align versionstamp fuzz checks and document invalid-offset fallback
 
-**File**: `fdbclient/Tuple.cpp` (modified, +47/-2)
+---------
+
+Co-authored-by: Master <[REDACTED_EMAIL]>
+
+**File**: `fdbclient/Atomic.cpp` (modified, +54/-1)
 ```diff
-@@ -375,8 +375,10 @@ int64_t Tuple::getInt(size_t index, bool allow_incomplete) const {
- 	}
+@@ -19,6 +19,7 @@
+  */
  
- 	memset(&swap, neg ? '\xff' : 0, 8 - len);
--	// presentLen is how many of len bytes are actually present, it will be < len if the encoded tuple was truncated
--	int presentLen = std::min<int8_t>(len, data.size() - offsets[index] - 1);
-+	// presentLen is how many of len bytes are actually present, it will be < len if the encoded tuple was truncated.
-+	// Compare as size_t: the bytes remaining after this element can be more than int8_t holds, e.g. an int followed
-+	// by a long string, and narrowing them would make a complete int look truncated.
-+	int presentLen = std::min<size_t>(len, data.size() - offsets[index] - 1);
- 	ASSERT(len == presentLen || allow_incomplete);
- 	memcpy(((uint8_t*)&swap) + 8 - len, data.begin() + offsets[index] + 1, presentLen);
- 	if (presentLen < len) {
-@@ -626,3 +628,46 @@ TEST_CASE("/fdbclient/Tuple/versionstampBinaryLayout") {
+ #include "fdbclient/Atomic.h"
++#include "fdbclient/SystemData.h"
+ #include "flow/Arena.h"
+ #include "flow/UnitTest.h"
  
+@@ -44,4 +45,56 @@ TEST_CASE("/Atomic/DoAppendIfFits") {
  	return Void();
  }
+ 
+-// TODO: Add more unit tests for atomic operations defined in Atomic.h
++TEST_CASE("/Atomic/VersionstampOffsetBounds") {
++	for (int payloadSize : { 0, 9, 10, 11, 31 }) {
++		for (int32_t offset : { std::numeric_limits<int32_t>::min(),
++		                        -1,
++		                        0,
++		                        1,
++		                        21,
++		                        22,
++		                        std::numeric_limits<int32_t>::max() - 9,
++		                        std::numeric_limits<int32_t>::max() }) {
++			Arena arena;
++			StringRef encoded = makeString(payloadSize + 4, arena);
++			memset(mutateString(encoded), 'x', encoded.size());
++			int32_t littleEndianOffset = littleEndian32(offset);
++			memcpy(mutateString(encoded) + payloadSize, &littleEndianOffset, sizeof(littleEndianOffset));
++			const bool valid = offset >= 0 && int64_t(offset) + 10 <= payloadSize;
++			bool rangeRejected = false;
++			try {
++				getVersionstampKeyRange(arena, encoded, Optional<Version>(), allKeys.end);
++			} catch (Error& e) {
++				ASSERT_EQ(e.code(), error_code_client_invalid_operation);
++				rangeRejected = true;
++			}
++			ASSERT_EQ(rangeRejected, !valid);
 +
-+TEST_CASE("/fdbclient/Tuple/getIntInLongTuple") {
-+	// Ints before and after a string longer than 128 bytes.
-+	std::string longString(130, 'x');
-+	Tuple longTuple = Tuple::makeTuple(
-+	    int64_t(103191934605383), StringRef(longString), int64_t(1), int64_t(20023944), int64_t(-1), int64_t(-1));
-+	Standalone<StringRef> packed = longTuple.pack();
-+	Tuple decoded = Tuple::unpack(packed);
-+	ASSERT_EQ(decoded.getInt(0), 103191934605383);
-+	ASSERT(decoded.getString(1) == longTuple.getString(1));
-+	ASSERT_EQ(decoded.getInt(3), 20023944);
-+	ASSERT_EQ(decoded.getInt(5), -1);
++			StringRef key(arena, encoded);
++			bool keyRejected = false;
++			try {
++				transformVersionstampKey(key, 100, 7);
++			} catch (Error& e) {
++				ASSERT_EQ(e.code(), error_code_client_invalid_operation);
++				keyRejected = true;
++			}
++			ASSERT_EQ(keyRejected, !valid);
 +
-+	// An int before and after strings of many lengths, around the counts where int8_t used to wrap (128, 256).
-+	for (int paddingLength : { 0, 1, 120, 126, 127, 128, 129, 200, 254, 255, 256, 257, 300, 1000 }) {
-+		std::string padding(paddingLength, 'x');
-+		for (int64_t value : { int64_t(0),
-+		                       int64_t(1),
-+		                       int64_t(-1),
-+		                       int64_t(103191934605383),
-+		                       int64_t(-103191934605383),
-+		                       int64_t(INT64_MAX),
-+		                       int64_t(-INT64_MAX) }) {
-+			Tuple before = Tuple::unpack(Tuple::makeTuple(value, StringRef(padding)).pack());
-+			ASSERT_EQ(before.getInt(0), value);
-+			Tuple after = Tuple::unpack(Tuple::makeTuple(StringRef(padding), value).pack());
-+			ASSERT_EQ(after.getInt(1), value);
++			for (auto param : { &MutationRef::param1, &MutationRef::param2 }) {
++				MutationRef mutation(
++				    MutationRef::SetVersionstampedKey, StringRef(arena, encoded), StringRef(arena, encoded));
++				transformVersionstampMutation(mutation, param, 100, 7);
++				StringRef expected = makeString(payloadSize, arena);
++				memset(mutateString(expected), 'x', payloadSize);
++				if (valid) {
++					placeVersionstamp(mutateString(expected) + offset, 100, 7);
++					ASSERT_EQ(key.substr(0, payloadSize), expected);
++					ASSERT_EQ(key.substr(payloadSize), encoded.substr(payloadSize));
++				}
++				ASSERT_EQ(mutation.type, MutationRef::SetValue);
++				ASSERT_EQ(mutation.*param, expected);
++			}
 +		}
 +	}
-+
-+	// A truncated int is still decoded as truncated when allow_incomplete is set: 0x112233 missing its last byte
-+	// reads as 0x112200, both on its own and after a long string.
-+	for (int paddingLength : { 0, 200 }) {
-+		std::string padding(paddingLength, 'x');
-+		Tuple full = paddingLength ? Tuple::makeTuple(StringRef(padding), int64_t(0x112233))
-+		                           : Tuple::makeTuple(int64_t(0x112233));
-+		Standalone<StringRef> fullPacked = full.pack();
-+		Tuple truncated = Tuple::unpack(fullPacked.substr(0, fullPacked.size() - 1));
-+		ASSERT_EQ(truncated.getInt(truncated.size() - 1, true), 0x112200);
-+	}
-+
 +	return Void();
 +}
 ```
 
----
-
-### Incident Patch 2: `f593cf04` (2026-12-03)
-**Commit Message**: Trace the phases of an SST-ingest bulkload fetch (#14612)
-
-* Trace the phases of an SST-ingest bulkload fetch
-
-Only ingestSSTFiles is timed today. The clear and wait for durability, the
-two forced compactions around the ingest, and sample-file processing are not,
-so there is no way to see where the rest of the per-task time goes.
-
-Emit one SSBulkLoadTaskIngestPhases event per ingest with the duration of
-each step.
-
-* Update fdbserver/storageserver/storageserver.cpp
-
-Co-authored-by: Kostia Nosovskyi <[REDACTED_EMAIL]>
-
-**File**: `fdbserver/storageserver/storageserver.cpp` (modified, +16/-0)
+**File**: `fdbclient/ReadYourWrites.cpp` (modified, +37/-1)
 ```diff
-@@ -8094,13 +8094,16 @@ Future<Void> fetchKeys(StorageServer* data, AddingShard* shard) {
- 					    .detail("FKID", fetchKeysID);
- 					// Clear the key range before ingestion. This mirrors the replaceRange done in the case were
- 					// we do not ingest SST files.
-+					const double phasesStartTime = g_network->timer();
- 					data->storage.getKeyValueStore()->clear(keys);
+@@ -2235,7 +2235,7 @@ void ReadYourWritesTransaction::atomicOp(const KeyRef& key, const ValueRef& oper
+ 		int32_t pos;
+ 		memcpy(&pos, v.end() - sizeof(int32_t), sizeof(int32_t));
+ 		pos = littleEndian32(pos);
+-		if (pos < 0 || pos + 10 > v.size() - 4)
++		if (pos < 0 || pos > v.size() - 4 - 10)
+ 			throw client_invalid_operation();
+ 	}
  
- 					// Now wait on the durableVersion to be updated so clear has been committed.
- 					co_await data->durableVersion.whenAtLeast(data->storageVersion() + 1);
-+					const double clearDurableTime = g_network->timer();
+@@ -2782,6 +2782,42 @@ void ReadYourWritesTransaction::debugPrint(std::string const& message) {
+ 	debugMessages.push_back(message);
+ }
  
- 					// Compact the range before ingestion to optimize storage
- 					co_await data->storage.getKeyValueStore()->compactRange(keys);
-+					const double preCompactTime = g_network->timer();
- 
- 					// Ingest the SST files.
- 					// Measure duration at this level so we capture the inter-thread handoff time.
-@@ -8109,12 +8112,25 @@ Future<Void> fetchKeys(StorageServer* data, AddingShard* shard) {
- 					const double ingestDuration = g_network->timer() - ingestStartTime;
- 					data->counters.ingestDurationLatencySample->addMeasurement(ingestDuration);
- 
-+					const double ingestEndTime = ingestStartTime + ingestDuration;
- 					// Compact the range after ingestion to avoid accumulating compaction overtime
- 					co_await data->storage.getKeyValueStore()->compactRange(keys);
-+					const double postCompactTime = g_network->timer();
- 
- 					// Process sample files after SST ingestion
- 					co_await processSampleFiles(data, keys, ownedBulkLoadFileSets, readOptions);
- 
-+					TraceEvent(bulkLoadPerfEventSev(), "SSBulkLoadTaskIngestPhases", data->thisServerID)
-+					    .detail("DataMoveId", dataMoveId.toString())
-+					    .detail("Range", keys)
-+					    .detail("FKID", fetchKeysID)
-+					    .detail("FileSets", ownedBulkLoadFileSets->size())
-+					    .detail("ClearDurable", clearDurableTime - phasesStartTime)
-+					    .detail("PreCompact", preCompactTime - clearDurableTime)
-+					    .detail("Ingest", ingestDuration)
-+					    .detail("PostCompact", postCompactTime - ingestEndTime)
-+					    .detail("SampleFiles", g_network->timer() - postCompactTime);
++TEST_CASE("/fdbclient/ReadYourWrites/versionstampOffsetBounds") {
++	auto db = DatabaseContext::create(
++	    makeReference<AsyncVar<ClientDBInfo>>(), Never(), LocalityData(), EnableLocalityLoadBalance::False);
++	for (bool disableRyw : { false, true }) {
++		for (auto type : { MutationRef::SetVersionstampedKey, MutationRef::SetVersionstampedValue }) {
++			for (int32_t offset : { std::numeric_limits<int32_t>::min(),
++			                        -1,
++			                        0,
++			                        1,
++			                        std::numeric_limits<int32_t>::max() - 9,
++			                        std::numeric_limits<int32_t>::max() }) {
++				ReadYourWritesTransaction tr(db);
++				if (disableRyw) {
++					tr.setOption(FDBTransactionOptions::READ_YOUR_WRITES_DISABLE);
++				}
++				Arena arena;
++				StringRef encoded = makeString(14, arena);
++				memset(mutateString(encoded), 'x', encoded.size());
++				int32_t littleEndianOffset = littleEndian32(offset);
++				memcpy(mutateString(encoded) + 10, &littleEndianOffset, sizeof(littleEndianOffset));
++				bool rejected = false;
++				try {
++					tr.atomicOp(type == MutationRef::SetVersionstampedKey ? encoded : "k"_sr,
++					            type == MutationRef::SetVersionstampedValue ? encoded : "v"_sr,
++					            type);
++				} catch (Error& e) {
++					ASSERT_EQ(e.code(), error_code_client_invalid_operation);
++					rejected = true;
++				}
++				ASSERT_EQ(rejected, offset != 0);
++			}
++		}
++	}
++	return Void();
++}
 +
- 					// NOTICE: We break the 'fetchKeys' loop here if we successfully ingest the SST files.
- 					// EARLY EXIT FROM 'fetchKeys' LOOP!!!
- 					break;
+ TEST_CASE("/fdbclient/ReadYourWrites/writeConflictRangesAfterVersionstampedKey") {
+ 	auto db = DatabaseContext::create(
+ 	    makeReference<AsyncVar<ClientDBInfo>>(), Never(), LocalityData(), EnableLocalityLoadBalance::False);
+```
+
+**File**: `fdbclient/include/fdbclient/Atomic.h` (modified, +4/-3)
+```diff
+@@ -286,7 +286,7 @@ inline KeyRangeRef getVersionstampKeyRange(Arena& arena,
+ 	end = end.substr(0, end.size() - 3);
+ 	mutateString(end)[end.size() - 1] = 0;
+ 
+-	if (pos < 0 || pos + 10 > begin.size())
++	if (pos < 0 || pos > begin.size() - 10)
+ 		throw client_invalid_operation();
+ 
+ 	placeVersionstamp(mutateString(begin) + pos, readVersion.map([](Version v) { return v + 1; }).orDefault(0), 0);
+@@ -300,7 +300,7 @@ inline void transformVersionstampKey(StringRef& key, Version version, uint16_t t
+ 		throw client_invalid_operation();
+ 
+ 	int32_t pos = parseVersionstampOffset(key);
+-	if (pos < 0 || pos + 10 > key.size())
++	if (pos < 0 || pos > key.size() - 4 - 10)
+ 		throw client_invalid_operation();
+ 
+ 	placeVersionstamp(mutateString(key) + pos, version, transactionNumber);
+@@ -315,7 +315,8 @@ inline void transformVersionstampMutation(MutationRef& mutation,
+ 		int32_t pos = parseVersionstampOffset(mutation.*param);
+ 		mutation.*param = (mutation.*param).substr(0, (mutation.*param).size() - 4);
+ 
+-		if (pos >= 0 && pos + 10 <= (mutation.*param).size()) {
++		// For compatibility with older clients, invalid offsets leave the payload unstamped.
++		if (pos >= 0 && pos <= (mutation.*param).size() - 10) {
+ 			placeVersionstamp(mutateString(mutation.*param) + pos, version, transactionNumber);
+ 		}
+ 	}
+```
+
+**File**: `fdbserver/workloads/FuzzApiCorrectness.cpp` (modified, +2/-2)
+```diff
+@@ -1121,9 +1121,9 @@ struct FuzzApiCorrectnessWorkload : TestWorkload {
+ 				                        ExceptionContract::requiredIf((key >= workload->getMaxKey(tr)))),
+ 				         std::make_pair(error_code_client_invalid_operation,
+ 				                        ExceptionContract::requiredIf((op == MutationRef::SetVersionstampedKey &&
+-				                                                       (pos < 0 || pos + 10 > key.size() - 4)) ||
++				                                                       (pos < 0 || pos > key.size() - 4 - 10)) ||
+ 				                                                      (op == MutationRef::SetVersionstampedValue &&
+-				                                                       (pos < 0 || pos + 10 > value.size() - 4)))) };
++				                                                       (pos < 0 || pos > value.size() - 4 - 10)))) };
+ 		}
+ 
+ 		void callback(Reference<ITransaction> tr) override { tr->atomicOp(key, value, (FDBMutationTypes::Option)op); }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14740** (2026-12-05): [release-7.4] Release notes 7.4.11 (@spraza)
+- **PR #14738** (2026-12-05): [release-7.4] Revert RocksDB from 8.11.5 to 8.11.4 for 7.4.11 (@akshay-v-kaushik)
+- **PR #14737** (2026-12-05): Select every log file of a window in the partitioned restore dispatch (@nos-a)
+- **PR #14734** (2026-12-04): [release-7.4] Fix Tuple::getInt rejecting complete ints followed by 128+ bytes (@kumarnitin15)
 - **PR #14733** (2026-12-04): Fix Tuple::getInt rejecting complete ints followed by 128+ bytes (@kumarnitin15)
 - **PR #14725** (closed): Tuple get int length fix 7.4.9 (@neethuhaneesha)
-- **PR #14705** (2026-12-04): [release-7.4] Backup per-URL overwrite_via_delete (ovd) blobstore parameter (#14694) (@kumarnitin15)
-- **PR #14704** (2026-12-04): [release-7.4] Add optional round-robin address choice for blob store connections (#14698) (@kumarnitin15)
-- **PR #14698** (2026-12-04): Add optional round-robin address choice for blob store connections (@kumarnitin15)
-- **PR #14694** (2026-12-03): Backup per-URL overwrite_via_delete (ovd) blobstore parameter (@kumarnitin15)
 
 ---
 
@@ -2121,48 +2161,57 @@ Co-authored-by: Kostia Nosovskyi <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Tuple::getInt rejecting complete ints followed by 128+ bytes
+## X. versionstamp offset overflow
 
 **RULE**:
-When implementing operations in `fdbclient/Tuple.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `fdbclient/Atomic.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f603214d`: Tuple::getInt rejecting complete ints followed by 128+ bytes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `83b126ae`: versionstamp offset overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `fdbclient/Tuple.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `fdbclient/Atomic.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-	// presentLen is how many of len bytes are actually present, it will be < len if the encoded tuple was truncated.
-	// Compare as size_t: the bytes remaining after this element can be more than int8_t holds, e.g. an int followed
-	// by a long string, and narrowing them would make a complete int look truncated.
-	int presentLen = std::min<size_t>(len, data.size() - offsets[index] - 1);
+#include "fdbclient/SystemData.h"
+TEST_CASE("/Atomic/VersionstampOffsetBounds") {
+	for (int payloadSize : { 0, 9, 10, 11, 31 }) {
+		for (int32_t offset : { std::numeric_limits<int32_t>::min(),
+		                        -1,
+		                        0,
+		                        1,
+		                        21,
+		                        22,
+		                        std::numeric_limits<int32_t>::max() - 9,
+		                        std::numeric_limits<int32_t>::max() }) {
+			Arena arena;
+			StringRef encoded = makeString(payloadSize + 4, arena);
+			memset(mutateString(encoded), 'x', encoded.size());
+			int32_t littleEndianOffset = littleEndian32(offset);
+			memcpy(mutateString(encoded) + payloadSize, &littleEndianOffset, sizeof(littleEndianOffset));
+			const bool valid = offset >= 0 && int64_t(offset) + 10 <= payloadSize;
+			bool rangeRejected = false;
+			try {
+				getVersionstampKeyRange(arena, encoded, Optional<Version>(), allKeys.end);
+			} catch (Error& e) {
+				ASSERT_EQ(e.code(), error_code_client_invalid_operation);
+				rangeRejected = true;
+			}
+			ASSERT_EQ(rangeRejected, !valid);
 
-TEST_CASE("/fdbclient/Tuple/getIntInLongTuple") {
-	// Ints before and after a string longer than 128 bytes.
-	std::string longString(130, 'x');
-	Tuple longTuple = Tuple::makeTuple(
-	    int64_t(103191934605383), StringRef(longString), int64_t(1), int64_t(20023944), int64_t(-1), int64_t(-1));
-	Standalone<StringRef> packed = longTuple.pack();
-	Tuple decoded = Tuple::unpack(packed);
-	ASSERT_EQ(decoded.getInt(0), 103191934605383);
-	ASSERT(decoded.getString(1) == longTuple.getString(1));
-	ASSERT_EQ(decoded.getInt(3), 20023944);
-	ASSERT_EQ(decoded.getInt(5), -1);
-
-	// An int before and after strings of many lengths, around the counts where int8_t used to wrap (128, 256).
-	for (int paddingLength : { 0, 1, 120, 126, 127, 128, 129, 200, 254, 255, 256, 257, 300, 1000 }) {
-		std::string padding(paddingLength, 'x'
+			StringRef key(arena, encoded);
+			bool keyRejected = false;
+			try {
+				transformVersionst
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-	// presentLen is how many of len bytes are actually present, it will be < len if the encoded tuple was truncated
-	int presentLen = std::min<int8_t>(len, data.size() - offsets[index] - 1);
+// TODO: Add more unit tests for atomic operations defined in Atomic.h
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f603214d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `83b126ae` are properly handled with clean fallback behavior.
