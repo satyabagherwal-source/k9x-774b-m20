@@ -16259,3 +16259,5 @@
 | `CYCLE-20261205-AM67` | `2026-12-05T03:15:06.559Z` | `ai-sage/GigaChat4-37B-A4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ai-sage-gigachat4-37b-a4b-learnings.md` | Yes (`55cb8eb1...`) |
 | `CYCLE-20261205-AT2Y` | `2026-12-05T03:15:15.514Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12348` | Yes (`4e200683...`) |
 | `CYCLE-20261205-AX7Q` | `2026-12-05T03:15:20.870Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12349` | Yes (`c9bba57a...`) |
+| `CYCLE-20261205-NDLY` | `2026-12-05T03:25:01.990Z` | `AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings.md` | Yes (`92d794be...`) |
+| `CYCLE-20261205-NIW7` | `2026-12-05T03:25:08.839Z` | `modelcontextprotocol/kotlin-sdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12350` | Yes (`7e9f4956...`) |

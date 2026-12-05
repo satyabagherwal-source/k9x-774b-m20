@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T03:15:20.884Z",
+  "last_updated": "2026-12-05T03:25:08.853Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -12336,14 +12336,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-modelcontextprotocol-kotlin-sdk",
-      "content_hash": "5ac1cd43e69f17d96ff4432ae6066f6110f0aaf3dd596e6e1a642cd450771861",
-      "verified_at": "2026-12-01T05:28:37.398Z",
+      "content_hash": "7e9f4956a3f3dbe8de840bac4e724063312b26e7e113a6164cf5433e56c4a84b",
+      "verified_at": "2026-12-05T03:25:08.852Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T05:28:37.398Z"
+      "last_updated": "2026-12-05T03:25:08.852Z"
     },
     "ivanvorobei/SwiftUI": {
       "repository": "ivanvorobei/SwiftUI",
@@ -20676,14 +20676,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf",
-      "content_hash": "ee8222cdbadc73d0bac551c538403f585fee5ea6554b87d7b2069af8942a8b22",
-      "verified_at": "2026-11-29T22:50:38.109Z",
+      "content_hash": "92d794be68228cdb8fe8f7431b5fb0eec2a2b03f86670d556f7ad80b5d1a0ee1",
+      "verified_at": "2026-12-05T03:25:02.004Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T22:50:38.109Z"
+      "last_updated": "2026-12-05T03:25:02.004Z"
     },
     "ai-sage/GigaAM-v4": {
       "repository": "ai-sage/GigaAM-v4",

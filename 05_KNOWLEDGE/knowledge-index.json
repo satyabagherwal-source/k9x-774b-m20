@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T03:15:27.258Z",
+  "last_updated": "2026-12-05T03:25:16.779Z",
   "total_verified_learnings": 9223,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30703,
+  "total_items": 30706,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -243563,9 +243563,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "3384c7bc6843dfc36d317f41fcff59418c6b1beaad9fded4e53b332b64101282",
+      "content_hash": "f014adc9d6b9f183ebf397bd5306e421fe1888d8ef011c28cacf987d64a81932",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T02:35:42.096Z"
+      "persisted_at": "2026-12-05T03:25:16.779Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -258936,8 +258936,8 @@
       "slug": "modelcontextprotocol-kotlin-sdk",
       "platform": "github",
       "source_url": "https://github.com/modelcontextprotocol/kotlin-sdk",
-      "source_version": "8a70f583",
-      "content_hash": "5ac1cd43e69f17d96ff4432ae6066f6110f0aaf3dd596e6e1a642cd450771861",
+      "source_version": "9e3a4eed",
+      "content_hash": "7e9f4956a3f3dbe8de840bac4e724063312b26e7e113a6164cf5433e56c4a84b",
       "dossier_path": "07_PROJECT_LEARNING/modelcontextprotocol-kotlin-sdk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/modelcontextprotocol-kotlin-sdk-learnings.md",
       "promoted_rules": [
@@ -258960,6 +258960,11 @@
           "number": 11516,
           "title": "name speedPriority in its validation error",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12350,
+          "title": "fix flaky ClientDisconnectIntegrationTest",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -258967,7 +258972,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T05:28:37.123Z",
+      "verified_at": "2026-12-05T03:25:08.544Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259009,10 +259014,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-modelcontextprotocol-kotlin-sdk-architecture-intelligence-modelcontextprotocol-k.md",
       "title": "Architecture Intelligence: modelcontextprotocol/kotlin-sdk Core Invariants",
       "repository": "modelcontextprotocol/kotlin-sdk",
-      "source_version": "8a70f583",
-      "content_hash": "d4bb2d3b3385e6838629e711a63c66e59afe8655b716cd5f2af0b491696d5af3",
+      "source_version": "9e3a4eed",
+      "content_hash": "e7be3ba25686abcaeb17c565cf464fb60147922ae26d4c8533592fd2af79809e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T05:28:37.874Z"
+      "persisted_at": "2026-12-05T03:25:09.376Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-modelcontextprotocol-kotlin-sd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-modelcontextprotocol-kotlin-sd",
@@ -259022,9 +259027,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for modelcontextprotocol-kotlin-sdk-learnings",
       "repository": "modelcontextprotocol-kotlin-sdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "a86a134c5c0d34de162a1a540267083b06fbbddf6e4ee2c3fe936ff3bec56317",
+      "content_hash": "fc68acdd82d142011a9cc2758a584895077f8493eca2b1c4f2c5c23d53e8cb7e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T05:28:44.393Z"
+      "persisted_at": "2026-12-05T03:25:15.049Z"
     },
     "rule-8647": {
       "learning_id": "rule-8647",
@@ -259084,9 +259089,9 @@
       "title": "Architecture Intelligence: modelcontextprotocol-kotlin-sdk-learnings Core Invariants",
       "repository": "modelcontextprotocol-kotlin-sdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "17fe1d0ec3dc9e97f91b52d3ac39546146c2e8bee292f30c35f28a8b0a58f276",
+      "content_hash": "8548e68495127d121b0a69bc8dcc1e83063e61c469b88d2f40b181b01b83e29d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T05:28:44.190Z"
+      "persisted_at": "2026-12-05T03:25:14.795Z"
     },
     "candidate_directive-ci-nightly-fixes-2026-11-13": {
       "item_id": "candidate_directive-ci-nightly-fixes-2026-11-13",
@@ -386100,7 +386105,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
       "source_version": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf",
-      "content_hash": "ee8222cdbadc73d0bac551c538403f585fee5ea6554b87d7b2069af8942a8b22",
+      "content_hash": "92d794be68228cdb8fe8f7431b5fb0eec2a2b03f86670d556f7ad80b5d1a0ee1",
       "dossier_path": "07_PROJECT_LEARNING/hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings.md",
       "promoted_rules": [],
@@ -386109,7 +386114,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T22:50:37.798Z",
+      "verified_at": "2026-12-05T03:25:01.668Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -386126,9 +386131,9 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF Core Invariants",
       "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
       "source_version": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf",
-      "content_hash": "73f42b2207391450be49c00eb9a6fc591940a0fb9fbcaac35f68f40f75ad3c35",
+      "content_hash": "4df256634cde97322cc82142f901e56843cfa32aad65e94c62a21901ca50cbcf",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T22:50:38.356Z"
+      "persisted_at": "2026-12-05T03:25:02.269Z"
     },
     "rule-11292": {
       "learning_id": "rule-11292",
@@ -386164,9 +386169,9 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings Core Invariants",
       "repository": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "2451d68fcada0f8cda7066e16fb30f2c8845b984634047b3556fc777ea96e587",
+      "content_hash": "74507b6bc9f814b3e5e6afedc58480e0a95f6f2c28cc2eb345f94c830167f805",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T22:50:54.595Z"
+      "persisted_at": "2026-12-05T03:25:13.835Z"
     },
     "rule-11293": {
       "learning_id": "rule-11293",
@@ -425759,6 +425764,44 @@
       "content_hash": "a1b74666b7aa1291e897e784b725c0ba6f0c19e1e8077d01b87d7fb7adb6c55c",
       "domain_letter": "G",
       "persisted_at": "2026-12-05T03:15:26.754Z"
+    },
+    "rule-12350": {
+      "learning_id": "rule-12350",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12350,
+      "title": "fix flaky ClientDisconnectIntegrationTest",
+      "source_url": "https://github.com/modelcontextprotocol/kotlin-sdk",
+      "source_version": "9e3a4eed",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T03:25:08.544Z"
+    },
+    "candidate_directive-fix-flaky-clientdisconnectintegrationtest": {
+      "item_id": "candidate_directive-fix-flaky-clientdisconnectintegrationtest",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NJ44-fix-flaky-clientdisconnectintegrationtest.md",
+      "title": "fix flaky ClientDisconnectIntegrationTest",
+      "repository": "modelcontextprotocol/kotlin-sdk",
+      "source_version": "9e3a4eed",
+      "content_hash": "ccb309032880dd246b86f002fe7ca088a3b444fb273d998a26bd2efae701ee62",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T03:25:09.125Z"
+    },
+    "candidate_directive-test-fix-flaky-clientdisconnectintegrationtest": {
+      "item_id": "candidate_directive-test-fix-flaky-clientdisconnectintegrationtest",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NNAL-test-fix-flaky-clientdisconnectintegrationtest.md",
+      "title": "test: fix flaky ClientDisconnectIntegrationTest",
+      "repository": "modelcontextprotocol-kotlin-sdk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dae8611efe308f89d501f0d6dafc69f6a21a99b0422155989f7ffb67dc4302ec",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T03:25:14.542Z"
     }
   },
   "ai-builder-brain": {

@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-05T02:45:37.973Z",
+    "lastChecked": "2026-12-05T03:25:13.317Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-05T02:45:37.973Z"
+    "lastVerified": "2026-12-05T03:25:13.317Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T03:15:24.423Z",
-    "lastVerified": "2026-12-05T03:15:24.423Z",
+    "lastChecked": "2026-12-05T03:25:13.325Z",
+    "lastVerified": "2026-12-05T03:25:13.325Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -737,8 +737,8 @@
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T22:34:18.817Z",
-    "lastVerified": "2026-12-04T22:34:18.817Z",
+    "lastChecked": "2026-12-05T03:25:08.334Z",
+    "lastVerified": "2026-12-05T03:25:08.334Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
@@ -989,9 +989,9 @@
   "influxdata-influxdb": {
     "name": "influxdb",
     "officialUrl": "https://github.com/influxdata/influxdb",
-    "lastChecked": "2026-12-04T02:04:18.747Z",
+    "lastChecked": "2026-12-05T03:25:11.034Z",
     "revisionIdentifier": "185688a5",
-    "lastVerified": "2026-12-04T02:04:18.747Z"
+    "lastVerified": "2026-12-05T03:25:11.034Z"
   },
   "burntsushi-ripgrep": {
     "name": "ripgrep",
@@ -1845,9 +1845,9 @@
   "michael-a-kuykendall-shimmy": {
     "name": "shimmy",
     "officialUrl": "https://github.com/Michael-A-Kuykendall/shimmy",
-    "lastChecked": "2026-12-03T19:26:23.473Z",
+    "lastChecked": "2026-12-05T03:24:58.352Z",
     "revisionIdentifier": "9f6d996e",
-    "lastVerified": "2026-12-03T19:26:23.473Z"
+    "lastVerified": "2026-12-05T03:24:58.352Z"
   },
   "hf-apple-lensvlm-9b": {
     "name": "apple/LensVLM-9B",
@@ -3383,8 +3383,8 @@
     "officialUrl": "https://github.com/okteto/okteto",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T03:33:14.057Z",
-    "lastVerified": "2026-12-04T03:33:14.057Z",
+    "lastChecked": "2026-12-05T03:25:05.876Z",
+    "lastVerified": "2026-12-05T03:25:05.876Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-okteto-okteto",
@@ -9422,11 +9422,21 @@
     "lastVerified": "2026-12-02T15:28:16.968Z"
   },
   "modelcontextprotocol-kotlin-sdk": {
-    "name": "kotlin-sdk",
+    "name": "modelcontextprotocol/kotlin-sdk",
     "officialUrl": "https://github.com/modelcontextprotocol/kotlin-sdk",
-    "lastChecked": "2026-12-02T15:28:19.629Z",
-    "revisionIdentifier": "8a70f583",
-    "lastVerified": "2026-12-02T15:28:19.629Z"
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-05T03:25:07.415Z",
+    "lastVerified": "2026-12-05T03:25:07.415Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-modelcontextprotocol-kotlin-sdk",
+    "contentHash": "7e9f4956a3f3dbe8de840bac4e724063312b26e7e113a6164cf5433e56c4a84b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "turbopress-x-seo-auditing-software": {
     "name": "seo-auditing-software",
@@ -15522,6 +15532,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ai-sage-gigachat4-37b-a4b",
     "contentHash": "55cb8eb14aa5ed31f491db2a4bcf2780490b49fe34bd5ef5b17b84726b7c9e5f",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf": {
+    "name": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+    "officialUrl": "https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-05T03:25:01.179Z",
+    "lastVerified": "2026-12-05T03:25:01.179Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf",
+    "contentHash": "92d794be68228cdb8fe8f7431b5fb0eec2a2b03f86670d556f7ad80b5d1a0ee1",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

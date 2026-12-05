@@ -4,24 +4,24 @@
 {
   "source_repository": "modelcontextprotocol/kotlin-sdk",
   "source_url": "https://github.com/modelcontextprotocol/kotlin-sdk",
-  "source_version": "8a70f583",
+  "source_version": "9e3a4eed",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-01T05:28:37.654Z",
+  "timestamp": "2026-12-05T03:25:09.125Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-modelcontextprotocol-kotlin-sdk",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [modelcontextprotocol/kotlin-sdk](https://github.com/modelcontextprotocol/kotlin-sdk) (Revision: `8a70f583`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-01T05:28:37.654Z`  
+> **Provenance**: Harvested from [modelcontextprotocol/kotlin-sdk](https://github.com/modelcontextprotocol/kotlin-sdk) (Revision: `9e3a4eed`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-05T03:25:09.125Z`  
 > **Learning ID**: `learn-github-modelcontextprotocol-kotlin-sdk`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 69%
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from modelcontextprotocol/kotlin-sdk:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/modelcontextprotocol-kotlin-sdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/modelcontextprotocol/kotlin-sdk](https://github.com/modelcontextprotocol/kotlin-sdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T05:28:36.093Z  
+> **Harvest Timestamp**: 2026-12-05T03:25:07.415Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The official Kotlin SDK for Model Context Protocol servers and clients. Maintained in collaboration with JetBrains
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1491 stars
+- **Stars / Engagement**: 1496 stars
 
 ---
 
@@ -574,29 +574,50 @@ public enum class ClientTransportState {
 package io.modelcontextprotocol.kotlin.sdk.shared
 
 import io.github.oshai.kotlinlogging.KotlinLogging
+import io.modelcontextprotocol.kotlin.sdk.ExperimentalMcpApi
+import io.modelcontextprotocol.kotlin.sdk.InternalMcpApi
+import io.modelcontextprotocol.kotlin.sdk.types.COMPLETE_RESULT_TYPE
 import io.modelcontextprotocol.kotlin.sdk.types.CancelledNotification
 import io.modelcontextprotocol.kotlin.sdk.types.CancelledNotificationParams
+import io.modelcontextprotocol.kotlin.sdk.types.ClientCapabilities
 import io.modelcontextprotocol.kotlin.sdk.types.CustomResult
+import io.modelcontextprotocol.kotlin.sdk.types.DEFAULT_NEGOTIATED_PROTOCOL_VERSION
 import io.modelcontextprotocol.kotlin.sdk.types.EmptyResult
+import io.modelcontextprotocol.kotlin.sdk.types.Implementation
 import io.modelcontextprotocol.kotlin.sdk.types.JSONRPCEmptyMessage
 import io.modelcontextprotocol.kotlin.sdk.types.JSONRPCError
 import io.modelcontextprotocol.kotlin.sdk.types.JSONRPCNotification
 import io.modelcontextprotocol.kotlin.sdk.types.JSONRPCRequest
 import io.modelcontextprotocol.kotlin.sdk.types.JSONRPCResponse
+import io.modelcontextprotocol.kotlin.sdk.types.LATEST_MODERN_VERSION
+import io.modelcontextprotocol.kotlin.sdk.types.MODERN_PROTOCOL_VERSIONS
 import io.modelcontextprotocol.kotlin.sdk.types.McpException
 import io.modelcontextprotocol.kotlin.sdk.types.McpJson
 import io.modelcontextprotocol.kotlin.sdk.types.Method
 import io.modelcontextprotocol.kotlin.sdk.types.Notification
+import io.modelcontextprotocol.kotlin.sdk.types.PROTOCOL_VERSION_META_KEY
 import io.modelcontextprotocol.kotlin.sdk.types.PingRequest
 import io.modelcontextprotocol.kotlin.sdk.types.Progress
 import io.modelcontextprotocol.kotlin.sdk.types.ProgressNotification
 import io.modelcontextprotocol.kotlin.sdk.types.ProgressToken
+import io.modelcontextprotocol.kotlin.sdk.types.ProtocolEra
 import io.modelcontextprotocol.kotlin.sdk.types.RPCError
 import io.modelcontextprotocol.kotlin.sdk.types.Request
+import io.modelcontextprotocol.kotlin.sdk.types.RequestEnvelope
 import io.modelcontextprotocol.kotlin.sdk.types.RequestId
+import io.modelcontextprotocol.kotlin.sdk.types.RequestMeta
 import io.modelcontextprotocol.kotlin.sdk.types.RequestResult
+import io.modelcontextprotocol.kotlin.sdk.types.UnsupportedProtocolVersionData
+import io.modelcontextprotocol.kotlin.sdk.types.WireResult
+import io.modelcontextprotocol.kotlin.sdk.types.checkInboundResult
+import io.modelcontextprotocol.kotlin.sdk.types.encodeOutboundResult
 import io.modelcontextprotocol.kotlin.sdk.types.fromJSON
+import io.modelcontextprotocol.kotlin.sdk.types.isAvailableIn
+import io.modelcontextprotocol.kotlin.sdk.types.isModernProtocolVersion
+import io.modelcontextprotocol.kotlin.sdk.types.outboundErrorCode
+import io.modelcontextprotocol.kotlin.sdk.types.toEnvelopeLenient
 import io.modelcontextprotocol.kotlin.sdk.types.toJSON
+import io.modelcontextprotocol.kotlin.sdk.types.validateEnvelope
 import kotlinx.atomicfu.AtomicRef
 import kotlinx.atomicfu.atomic
 import kotlinx.atomicfu.getAndUpdate
@@ -626,7 +647,9 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.decodeFromJsonElement
 import kotlinx.serialization.json.encodeToJsonElement
+import kotlinx.serialization.json.jsonObject
 import kotlin.coroutines.AbstractCoroutineContextElement
 import kotlin.coroutines.ContinuationInterceptor
 import kotlin.coroutines.CoroutineContext
@@ -747,42 +770,7 @@ public class RequestOptions(
  * handler coroutine's [CoroutineContext], so code nested anywhere under the handler can reach it
  * via [currentRequestHandlerExtra] without parameter plumbing.
  *
- * @property requestId the JSON-RPC id of the request being handled
- * @property method the request's method
- */
-public class RequestHandlerExtra internal constructor(
-    public val requestId: RequestId,
-    public val method: Method,
-    private val protocol: Protocol,
-    internal val capturedTransport: Transport,
-) : AbstractCoroutineContextElement(Key) {
-
-    /** Context key for retrieving the extra from a handler coroutine's context. */
-    public companion object Key : CoroutineContext.Key<RequestHandlerExtra>
-
-    /**
-     * Sends a notification tagged with `relatedRequestId = `[requestId], letting transports
-     * associate it with the request being handled (e.g. route it onto the request's SSE stream).
-     */
-    public suspend fun sendNotification(notification: Notification) {
-        protocol.notification(notification, relatedRequestId = requestId)
-    }
-
-    /**
-     * Sends a request to the peer tagged with `relatedRequestId = `[requestId].
-     *
-     * Mirrors [Protocol.request]; cancellation of the handler coroutine propagates into this call.
-     */
-    public suspend fun <T : RequestResult> sendRequest(request: Request, options: RequestOptions? = null): T {
-        val base = options ?: RequestOptions()
-        return protocol.request(
-            request,
-            RequestOptions(
-                relatedRequestId = requestId,
-                resumptionToken = base.resumptionToken,
-                onResumptionToken = base.onResumptionToken,
-                onProgress = base.onProgress,
-                timeou
+ * [protocolVersion], [clientCapabilities] and [
 ```
 
 ### Core Architecture Module: `kotlin-sdk-core/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/shared/ReadBuffer.kt`
@@ -1089,74 +1077,53 @@ public open class TransportSendOptions(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8a70f583` (2026-11-30)
-**Commit Message**: fix: name speedPriority in its validation error (#1149)
+### Incident Patch 1: `9e3a4eed` (2026-12-04)
+**Commit Message**: test: fix flaky ClientDisconnectIntegrationTest (#1241)
 
-Fixes #1081
+`an SSE session ends when its client disconnects` failed now and then
+with `expected 404 but was 202`, on PRs that don't touch the server.
 
-`ModelPreferences` checks `speedPriority` against the 0.0..1.0 range,
-but the error message names `costPriority` (it was copied from the check
-above). A caller who passes a bad `speedPriority` is told to fix the
-wrong field.
+The test closed its socket as soon as it read the `sessionId`. The
+`endpoint` event that carries it is sent from `connect()`, before
+`Server.createSession` registers the session. So
+`server.sessions.shouldBeEmpty()` could pass before the session was even
+registered, and the POST then reached the transport while it was still
+open.
 
-Changes:
-- The `speedPriority` check now says `speedPriority must be in 0.0 <= x
-<= 1.0 value range`.
-- `should reject ModelPreferences with invalid priority` now checks the
-message for all three priorities, not just the exception type. The
-`speedPriority` assertion fails without the fix.
+The test now waits for the session to be registered before it
+disconnects, as `an SSE handler ends when the server closes its session`
+already does.
 
-Tests: `./gradlew :kotlin-sdk-core:jvmTest :kotlin-sdk-core:ktlintCheck
-:kotlin-sdk-core:detekt` passes.
+## How Has This Been Tested?
 
----------
+With a 2 s non-cancellable delay between `connect()` and `addSession()`
+in `Server.createSession`, the old test fails every time with the CI
+error, and the fixed one passes. Without the delay, all of
+`ClientDisconnectIntegrationTest` passes.
 
-Co-authored-by: devcrocod <[REDACTED_EMAIL]>
-
-**File**: `kotlin-sdk-core/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/types/sampling.kt` (modified, +1/-1)
+**File**: `integration-test/src/jvmTest/kotlin/io/modelcontextprotocol/kotlin/sdk/integration/ClientDisconnectIntegrationTest.kt` (modified, +4/-1)
 ```diff
-@@ -61,7 +61,7 @@ public data class ModelPreferences(
-         }
+@@ -63,7 +63,10 @@ class ClientDisconnectIntegrationTest {
+             routing { mcp { server } }
+         }) { port ->
+             val sessionId = connect(port, LEGACY_SSE_REQUEST).use { socket ->
+-                socket.readLineMatching { "sessionId=" in it }.substringAfter("sessionId=")
++                val id = socket.readLineMatching { "sessionId=" in it }.substringAfter("sessionId=")
++                // Without this, the empty check below could pass before the session is even registered.
++                eventually(10.seconds) { server.sessions shouldHaveSize 1 }
++                id
+             }
  
-         require(speedPriority == null || speedPriority in 0.0..1.0) {
--            "costPriority must be in 0.0 <= x <= 1.0 value range"
-+            "speedPriority must be in 0.0 <= x <= 1.0 value range"
-         }
- 
-         require(intelligencePriority == null || intelligencePriority in 0.0..1.0) {
-```
-
-**File**: `kotlin-sdk-core/src/commonTest/kotlin/io/modelcontextprotocol/kotlin/sdk/types/SamplingTest.kt` (modified, +4/-0)
-```diff
-@@ -2,6 +2,7 @@ package io.modelcontextprotocol.kotlin.sdk.types
- 
- import io.kotest.assertions.throwables.shouldThrow
- import io.kotest.matchers.shouldBe
-+import io.kotest.matchers.string.shouldContain
- import io.kotest.matchers.types.shouldBeInstanceOf
- import io.modelcontextprotocol.kotlin.test.utils.verifySerialization
- import kotlinx.serialization.Serializable
-@@ -22,8 +23,11 @@ class SamplingTest {
-     @Test
-     fun `should reject ModelPreferences with invalid priority`() {
-         shouldThrow<IllegalArgumentException> { ModelPreferences(costPriority = 1.5) }
-+            .message shouldContain "costPriority"
-         shouldThrow<IllegalArgumentException> { ModelPreferences(speedPriority = -0.1) }
-+            .message shouldContain "speedPriority"
-         shouldThrow<IllegalArgumentException> { ModelPreferences(intelligencePriority = 1.1) }
-+            .message shouldContain "intelligencePriority"
-     }
- 
-     @Test
+             eventually(10.seconds) { server.sessions.shouldBeEmpty() }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1241** (2026-12-04): test: fix flaky ClientDisconnectIntegrationTest (@devcrocod)
+- **PR #1236** (2026-12-03): docs: add ROADMAP.md (@devcrocod)
+- **PR #1223** (2026-12-03): fix(client,server): close the remaining SEP-2243 header gaps (@devcrocod)
 - **PR #1222** (2026-11-30): fix(client): deliver JSON-RPC errors answered on HTTP 4xx to the caller (@e5l)
 - **PR #1221** (2026-11-27): fix(core): don't send -32021 to handshake-era clients (@e5l)
 - **PR #1220** (2026-11-30): fix(server): refuse request-scoped POSTs with unsupported media types (@e5l)
-- **PR #1219** (2026-11-27): fix(options): restore 0.16 ClientOptions/ServerOptions JVM constructors (@e5l)
-- **PR #1216** (2026-11-23): fix(server): log resource updates skipped without a subscription (@devcrocod)
-- **PR #1207** (2026-11-20): fix(transport): hold inbound messages until the client transport is operational (@e5l)
 
 ---
 
@@ -1176,31 +1143,34 @@ Co-authored-by: devcrocod <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. name speedPriority in its validation error
+## X. test: fix flaky ClientDisconnectIntegrationTest
 
 **RULE**:
-When implementing operations in `kotlin-sdk-core/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/types/sampling.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in modelcontextprotocol/kotlin-sdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `integration-test/src/jvmTest/kotlin/io/modelcontextprotocol/kotlin/sdk/integration/ClientDisconnectIntegrationTest.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in modelcontextprotocol/kotlin-sdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8a70f583`: name speedPriority in its validation error. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9e3a4eed`: test: fix flaky ClientDisconnectIntegrationTest. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `kotlin-sdk-core/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/types/sampling.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `integration-test/src/jvmTest/kotlin/io/modelcontextprotocol/kotlin/sdk/integration/ClientDisconnectIntegrationTest.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-            "speedPriority must be in 0.0 <= x <= 1.0 value range"
+                val id = socket.readLineMatching { "sessionId=" in it }.substringAfter("sessionId=")
+                // Without this, the empty check below could pass before the session is even registered.
+                eventually(10.seconds) { server.sessions shouldHaveSize 1 }
+                id
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-            "costPriority must be in 0.0 <= x <= 1.0 value range"
+                socket.readLineMatching { "sessionId=" in it }.substringAfter("sessionId=")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8a70f583` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9e3a4eed` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

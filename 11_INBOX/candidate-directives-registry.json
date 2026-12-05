@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T03:15:26.754Z",
+  "last_updated": "2026-12-05T03:25:15.287Z",
   "directives": [
     {
       "id": "CD-001",
@@ -108291,6 +108291,46 @@
       "source_repo": "weaviate-weaviate",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-FE0D99-drop-every-queue-and-index-of-a-shard-ev.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-NJ44",
+      "directive_title": "fix flaky ClientDisconnectIntegrationTest",
+      "source_repo": "modelcontextprotocol/kotlin-sdk",
+      "source_commit": "9e3a4eed",
+      "staged_file": "11_INBOX/candidate-directives/CD-NJ44-fix-flaky-clientdisconnectintegrationtest.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-05",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-4ECC29",
+      "directive_title": "Forensic Learning Record (Deep Inspection): AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4ECC29-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-NNAL",
+      "directive_title": "test: fix flaky ClientDisconnectIntegrationTest",
+      "source_repo": "modelcontextprotocol-kotlin-sdk-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NNAL-test-fix-flaky-clientdisconnectintegrationtest.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-2B34B3",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2B34B3-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-05"
     }
   ]

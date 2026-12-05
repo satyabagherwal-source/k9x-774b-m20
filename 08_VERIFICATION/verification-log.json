@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-MSAA",
-    "timestamp": "2026-12-03T15:57:03.538Z",
-    "repository": "abue-ammar/tinycast",
-    "learningId": "learn-github-abue-ammar-tinycast",
-    "contentHash": "f4d41ebb1c02afeb271f5edf4474f77ae8f7586133d5c26a84a8cc43e4fe7f46",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-7OM2",
-    "timestamp": "2026-12-03T16:13:18.554Z",
-    "repository": "mistralai/Timestral-209M",
-    "learningId": "learn-huggingface-mistralai-timestral-209m",
-    "contentHash": "a92b8a8394fb165dab820931f5d18f2929f0fc7c4db770957a2dafcebaaa1a2f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-7T4P",
     "timestamp": "2026-12-03T16:13:24.409Z",
     "repository": "sxyazi/yazi",
@@ -7490,6 +7460,36 @@
     "repository": "weaviate/weaviate",
     "learningId": "learn-github-weaviate-weaviate",
     "contentHash": "c9bba57ac232032bf5536bab7f0d7fbf3b2714967c6e07d4f9d5542ffcbe7594",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-NDLY",
+    "timestamp": "2026-12-05T03:25:01.990Z",
+    "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+    "learningId": "learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf",
+    "contentHash": "92d794be68228cdb8fe8f7431b5fb0eec2a2b03f86670d556f7ad80b5d1a0ee1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-NIW7",
+    "timestamp": "2026-12-05T03:25:08.839Z",
+    "repository": "modelcontextprotocol/kotlin-sdk",
+    "learningId": "learn-github-modelcontextprotocol-kotlin-sdk",
+    "contentHash": "7e9f4956a3f3dbe8de840bac4e724063312b26e7e113a6164cf5433e56c4a84b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T03:15:27.471Z",
+  "last_updated": "2026-12-05T03:25:17.024Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T19:31:22.103Z",
@@ -13,7 +13,7 @@
       "staged_for_review": 1
     },
     "zleap-ai-sag-learnings.md": {
-      "processed_at": "2026-12-05T02:35:40.366Z",
+      "processed_at": "2026-12-05T03:25:15.303Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -948,7 +948,7 @@
       "staged_for_review": 1
     },
     "modelcontextprotocol-kotlin-sdk-learnings.md": {
-      "processed_at": "2026-12-01T05:28:43.632Z",
+      "processed_at": "2026-12-05T03:25:14.118Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4098,7 +4098,7 @@
       "staged_for_review": 1
     },
     "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings.md": {
-      "processed_at": "2026-11-29T22:50:54.264Z",
+      "processed_at": "2026-12-05T03:25:13.524Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4418,7 +4418,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7839,
+  "total_dossiers_evaluated": 7842,
   "total_canonical_promoted": 737,
-  "total_staged_for_review": 5885
+  "total_staged_for_review": 5888
 }

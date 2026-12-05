@@ -16292,3 +16292,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ai-sage-gigachat4-37b-a4b` | `https://huggingface.co/ai-sage/GigaChat4-37B-A4B` | `hf-ai-sage` | Multi-dimensional audit evidence | 2026-12-05T03:15:06.565Z |
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `d46f9656` | Multi-dimensional audit evidence | 2026-12-05T03:15:15.520Z |
 | `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `9878f9ba` | Multi-dimensional audit evidence | 2026-12-05T03:15:20.875Z |
+| `learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf` | `https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-05T03:25:01.995Z |
+| `learn-github-modelcontextprotocol-kotlin-sdk` | `https://github.com/modelcontextprotocol/kotlin-sdk` | `9e3a4eed` | Multi-dimensional audit evidence | 2026-12-05T03:25:08.844Z |

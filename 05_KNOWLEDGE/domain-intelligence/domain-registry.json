@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T03:15:27.018Z",
+  "last_updated": "2026-12-05T03:25:16.779Z",
   "total_records": 3377,
   "domains": {
     "A": {
@@ -19027,8 +19027,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "3384c7bc6843dfc36d317f41fcff59418c6b1beaad9fded4e53b332b64101282",
-      "created_at": "2026-12-05T02:35:42.096Z"
+      "content_hash": "f014adc9d6b9f183ebf397bd5306e421fe1888d8ef011c28cacf987d64a81932",
+      "created_at": "2026-12-05T03:25:16.779Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -23409,8 +23409,8 @@
       "title": "Architecture Intelligence: modelcontextprotocol/kotlin-sdk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-modelcontextprotocol-kotlin-sdk-architecture-intelligence-modelcontextprotocol-k.md",
       "repository": "modelcontextprotocol/kotlin-sdk",
-      "content_hash": "d4bb2d3b3385e6838629e711a63c66e59afe8655b716cd5f2af0b491696d5af3",
-      "created_at": "2026-12-01T05:28:37.874Z"
+      "content_hash": "e7be3ba25686abcaeb17c565cf464fb60147922ae26d4c8533592fd2af79809e",
+      "created_at": "2026-12-05T03:25:09.376Z"
     },
     "domain_intelligence-architecture-intelligence-modelcontextprotocol-kotlin-sdk-learnings-core-invaria": {
       "record_id": "domain_intelligence-architecture-intelligence-modelcontextprotocol-kotlin-sdk-learnings-core-invaria",
@@ -23418,8 +23418,8 @@
       "title": "Architecture Intelligence: modelcontextprotocol-kotlin-sdk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-modelcontextprotocol-kotlin-sdk-learnings-architecture-intelligence-modelcontext.md",
       "repository": "modelcontextprotocol-kotlin-sdk-learnings",
-      "content_hash": "17fe1d0ec3dc9e97f91b52d3ac39546146c2e8bee292f30c35f28a8b0a58f276",
-      "created_at": "2026-12-01T05:28:44.190Z"
+      "content_hash": "8548e68495127d121b0a69bc8dcc1e83063e61c469b88d2f40b181b01b83e29d",
+      "created_at": "2026-12-05T03:25:14.795Z"
     },
     "domain_intelligence-architecture-intelligence-materializeinc-materialize-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-materializeinc-materialize-learnings-core-invariants",
@@ -51214,8 +51214,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf-research-knowledge-intellig.md",
       "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
-      "content_hash": "73f42b2207391450be49c00eb9a6fc591940a0fb9fbcaac35f68f40f75ad3c35",
-      "created_at": "2026-11-29T22:50:38.356Z"
+      "content_hash": "4df256634cde97322cc82142f901e56843cfa32aad65e94c62a21901ca50cbcf",
+      "created_at": "2026-12-05T03:25:02.269Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-ternary-bonsai-2-5-27b-uncensored-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-ternary-bonsai-2-5-27b-uncensored-",
@@ -51223,8 +51223,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf-learnings-research-knowledg.md",
       "repository": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings",
-      "content_hash": "2451d68fcada0f8cda7066e16fb30f2c8845b984634047b3556fc777ea96e587",
-      "created_at": "2026-11-29T22:50:54.595Z"
+      "content_hash": "74507b6bc9f814b3e5e6afedc58480e0a95f6f2c28cc2eb345f94c830167f805",
+      "created_at": "2026-12-05T03:25:13.835Z"
     },
     "DOM-D-E4FA6356": {
       "record_id": "DOM-D-E4FA6356",

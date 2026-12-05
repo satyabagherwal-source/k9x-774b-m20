@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T03:15:20.880Z",
-  "total_cycles_completed": 15396,
-  "total_learnings_persisted": 15396,
-  "total_rules_promoted": 13375,
+  "last_updated": "2026-12-05T03:25:08.850Z",
+  "total_cycles_completed": 15398,
+  "total_learnings_persisted": 15398,
+  "total_rules_promoted": 13376,
   "history": [
-    {
-      "timestamp": "2026-12-04T13:21:29.968Z",
-      "repository": "ConceptCountry/qwen-concept-27b",
-      "learningId": "learn-huggingface-conceptcountry-qwen-concept-27b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T13:21:45.095Z",
-      "repository": "trailbaseio/trailbase",
-      "learningId": "learn-github-trailbaseio-trailbase",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T13:35:48.186Z",
       "repository": "Abiray/MiniMax-H3-Image-GGUF",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T03:15:20.880Z",
       "repository": "weaviate/weaviate",
       "learningId": "learn-github-weaviate-weaviate",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T03:25:02.002Z",
+      "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+      "learningId": "learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T03:25:08.850Z",
+      "repository": "modelcontextprotocol/kotlin-sdk",
+      "learningId": "learn-github-modelcontextprotocol-kotlin-sdk",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

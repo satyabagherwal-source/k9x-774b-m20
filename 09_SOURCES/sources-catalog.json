@@ -8203,10 +8203,10 @@
     "repository": "modelcontextprotocol/kotlin-sdk",
     "platform": "github",
     "sourceUrl": "https://github.com/modelcontextprotocol/kotlin-sdk",
-    "sourceVersion": "8a70f583",
+    "sourceVersion": "9e3a4eed",
     "license": "NOASSERTION",
-    "contentHash": "5ac1cd43e69f17d96ff4432ae6066f6110f0aaf3dd596e6e1a642cd450771861",
-    "lastHarvestedAt": "2026-12-01T05:28:37.390Z",
+    "contentHash": "7e9f4956a3f3dbe8de840bac4e724063312b26e7e113a6164cf5433e56c4a84b",
+    "lastHarvestedAt": "2026-12-05T03:25:08.844Z",
     "learningId": "learn-github-modelcontextprotocol-kotlin-sdk"
   },
   "ivanvorobei-swiftui": {
@@ -13675,8 +13675,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
     "sourceVersion": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "ee8222cdbadc73d0bac551c538403f585fee5ea6554b87d7b2069af8942a8b22",
-    "lastHarvestedAt": "2026-11-29T22:50:38.100Z",
+    "contentHash": "92d794be68228cdb8fe8f7431b5fb0eec2a2b03f86670d556f7ad80b5d1a0ee1",
+    "lastHarvestedAt": "2026-12-05T03:25:01.995Z",
     "learningId": "learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf"
   },
   "hf-ai-sage-gigaam-v4": {
