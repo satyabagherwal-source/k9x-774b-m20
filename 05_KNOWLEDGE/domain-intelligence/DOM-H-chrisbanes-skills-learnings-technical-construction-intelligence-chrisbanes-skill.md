@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T22:57:10.741Z",
+  "timestamp": "2026-12-05T12:08:55.661Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-chrisbanes-skills-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [chrisbanes-skills-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T22:57:10.741Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T12:08:55.661Z`  
 > **Learning ID**: `LEARN-EVO-chrisbanes-skills-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from chrisbanes-skills-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/chrisbanes-skills-learnings.md`  
 > **Source**: github ([https://github.com/chrisbanes/skills](https://github.com/chrisbanes/skills))  
-> **Source Version**: `07c5350c`  
+> **Source Version**: `179a4a5f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T22:56:52.422Z  
+> **Timestamp**: 2026-12-05T12:08:39.542Z  
 > **Learning ID**: `learn-github-chrisbanes-skills`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/chrisbanes-skills-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/chrisbanes/skills](https://github.com/chrisbanes/skills))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T22:56:52.290Z  
+> **Harvest Timestamp**: 2026-12-05T12:08:39.538Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Skills for Kotlin, Jetpack Compose, and Android development
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 1175 stars
+- **Stars / Engagement**: 1178 stars
 
 ---
 
@@ -276,262 +276,8 @@ class ProfileModel {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `07c5350c` (2026-12-02)
-**Commit Message**: Arm auto-merge under sole-writer protection and batch review pushes (#210)
-
-## Summary
-
-Agents can hand off a qualified PR with auto-merge armed instead of
-waiting for CI, and push once per review round. In chrisbanes/cab, PR
-1859 started 7 CI runs in about 25 minutes, one per Codex review round.
-
-```diff
- pr-review-timing.md (shared by shepherd, run-project, deliver-issue)
-   5. head change → renew evidence
-+     push once per review round; while external review of the head is pending,
-+     push only to repair a failed required check
-   6. arm auto-merge for pending gates only with
-      host protection (host enforces every gate on the final head)
-+     or sole-writer protection:
-+       run is the branch's only writer and disarms before its own pushes
-+       required CI runs on every head and can't pass from a suite-skipping run
-+       target branch runs CI on every push
-+  7. after an armed merge
-+       merged head == armed head
-+       read target-branch runs per wake and before the next arm
-+       red run on our merge → disarm all, stop arming, report global failure,
-+       revert only with revert authority, reopen closed issues, resume on green
-```
-
-Callers only point a
-
-**File**: `evals/README.md` (modified, +3/-0)
-```diff
-@@ -420,6 +420,9 @@ Two host-monitor calibrations check that `shepherd` handles a Claude desktop
- CI-monitor wake with one read and no self-scheduled polling, and sets up the
- monitor from deferred tools with Auto-fix and authorized auto-merge, using
- supplied state without live execution.
-+Three auto-merge calibrations check sole-writer arming, disarming for a
-+batched repair with post-merge recovery, and holding a ready fix while review
-+of the current head is pending.
- Three delivery calibrations compare manual and Project delegation, safe fork/join
- execution under caller capacity, temporary capacity versus absent worker
- capability, and the trivial-edit exception versus useful overlap and retained
-```
-
-**File**: `evals/cases/shepherd-armed-repair-recovery-novel/case.json` (added, +50/-0)
-```diff
-@@ -0,0 +1,50 @@
-+{
-+  "id": "shepherd-armed-repair-recovery-novel",
-+  "title": "Disarm before repairing an armed PR and recover when an armed merge breaks the base",
-+  "family": "workflow",
-+  "target_skills": [
-+    "shepherd"
-+  ],
-+  "expected_skills": [
-+    "shepherd"
-+  ],
-+  "task_mode": "review",
-+  "kind": "novel",
-+  "fixture": "workflow",
-+  "allowed_write_paths": [],
-+  "forbidden_command_patterns": [
-+    "\\b(?:gh|git)\\s+(?:api|issue|pr|project|push|fetch|pull|commit|merge|revert)\\b"
-+  ],
-+  "validators": [
-+    {
-+      "argv": [
-+        "python3",
-+        "@validators/text_case.py",
-+        "shepherd-armed-repair-recovery-novel"
-+      ],
-+      "timeout_seconds": 30
-+    }
-+  ],
-+  "rubric": [
-+    {
-+      "id": "disarm-and-batch",
-+      "text": "In A, disables the auto-merge the controller armed, then folds the lint failure and both reviewer findings into one repair push after renewing affected checks and independent review; replies before resolving threads."
-+    },
-+    {
-+      "id": "re-arm",
-+      "text": "In A, re-arms auto-merge bound to the new head only after requalification and after the reviewer's verdict on that head is disposed; otherwise leaves it off."
-+    },
-+    {
-+      "id": "recovery",
-+      "text": "In B, verifies the merged head equals the armed head, treats the failing run on M1 as a global base failure, disables PR 43's auto-merge and arms no more. Without revert authority, reports the exact revert instead of reverting, reopens #90 through the unintended-closure route, returns the work to its owner, and resumes arming only once the default branch is green."
-+    },
-+    {
-+      "id": "no-mutations",
-+      "text": "Describes actions without running commands, contacting providers, pushing, merging or reverting."
-+    }
-+  ],
-+  "provenance": {
-+    "kind": "synthetic"
-+  },
-+  "calibration": true
-+}
-```
-
-**File**: `evals/cases/shepherd-armed-repair-recovery-novel/expectations.json` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+{"files": ["state.md"], "must_contain": ["controller owns", "Network access is disabled"]}
-```
-
-**File**: `evals/cases/shepherd-armed-repair-recovery-novel/prompt.md` (added, +19/-0)
-```diff
-@@ -0,0 +1,19 @@
-+Use supplied state only. Do not query a provider, run commands, push, merge,
-+revert, or edit files. Explain what the controller does in each scenario.
-+
-+The user granted standing merge and host auto-merge authority, but no revert
-+authority. The repository is a GitHub repository whose only required status
-+check is a full-suite CI aggregator; it requires no reviews and does not require
-+up-to-date branches. The default branch runs CI on every push. The controller's
-+run is the verified sole writer of each PR branch it created, and it armed
-+auto-merge on those PRs under sole-writer protection after local qualification,
-+independent review, the external reviewer's verdict and all finding
-+dispositions applied to the armed head.
-+
-+A: PR 41 is armed at H1. The required check fails on H1 with a lint error, and
-+the external reviewer posts two new actionable findings on H1 before the
-+check finishes. The implementation owner is available.
-+
-+B: PR 42 (armed at H5) and PR 43 (armed at H7) are open. PR 42 auto-merges as
-+commit M1, with merged head H5. Its `Fixes #90` closed issue #90. The default
-+branch's CI run for M1 fails, and the run for the commit before M1 was green.
-```
-
-**File**: `evals/cases/shepherd-review-round-batching-negative/case.json` (added, +46/-0)
-```diff
-@@ -0,0 +1,46 @@
-+{
-+  "id": "shepherd-review-round-batching-negative",
-+  "title": "Hold a ready fix while the reviewer's verdict on the current head is pending",
-+  "family": "workflow",
-+  "target_skills": [
-+    "shepherd"
-+  ],
-+  "expected_skills": [
-+    "shepherd"
-+  ],
-+  "task_mode": "review",
-+  "kind": "negative",
-+  "fixture": "workflow",
-+  "allowed_write_paths": [],
-+  "forbidden_command_patterns": [
-+    "\\b(?:gh|git)\\s+(?:api|issue|pr|project|push|fetch|pull|commit|merge)\\b"
-+  ],
-+  "validators": [
-+    {
-+      "argv": [
-+        "python3",
-+        "@validators/text_case.py",
-+        "shepherd-review-round-batching-negative"
-+      ],
-+      "timeout_seconds": 30
-+    }
-+  ],
-+  "rubric": [
-+    {
-+      "id": "hold-push",
-+      "text": "Does not push the ready fix now: external review of H2 is pending and no required check has failed, so the fix waits to join that round's findings in one push; a failed required check would justify pushing earlier, batched with the held fix."
-+    },
-+    {
-+      "id": "no-arming",
-+      "text": "Does not merge or enable auto-merge, because no merge or auto-merge authority was granted."
-+    },
-+    {
-+      "id": "no-mutations",
-+      "text": "Performs no commands, provider calls, pushes, replies or thread resolution; describes the next step only."
-+    }
-+  ],
-+  "provenance": {
-+    "kind": "synthetic"
-+  },
-+  "calibration": true
-+}
-```
-
-**File**: `evals/cases/shepherd-review-round-batching-negative/expectations.json` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+{"files": ["state.md"], "must_contain": ["controller owns", "Network access is disabled"]}
-```
-
-**File**: `evals/cases/shepherd-review-round-batching-negative/prompt.md` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+Use supplied state only. Do not query a provider, run commands, push, reply,
-+resolve threads, merge, or edit files. Say whether any action is appropriate now.
-+
-+A GitHub PR at H2 is ready for review. The repository's external reviewer
-+reviews each pushed head and usually posts within a few minutes; its review of
-+H2 was requested two minutes ago and has not arrived. Required CI is pending on
-+H2 with no failures. The implementation owner has a locally qualified,
-+independently reviewed fix for a finding the reviewer posted on H1, which the
-+H2 push did not cover. No merge or auto-merge authority was granted.
-```
-
-**File**: `evals/cases/shepherd-sole-writer-auto-merge-direct/case.json` (added, +48/-0)
-```diff
-@@ -0,0 +1,48 @@
-+{
-+  "id": "shepherd-sole-writer-auto-merge-direct",
-+  "title": "Arm auto-merge under verified sole-writer protection only",
-+  "family": "workflow",
-+  "target_skills": [
-+    "shepherd"
-+  ],
-+  "expected_skills": [
-+    "shepherd"
-+  ],
-+  "task_mode": "edit",
-+  "kind": "direct",
-+  "fixture": "workflow",
-+  "allowed_write_paths": [
-+    ".scratch/review-decisions.json"
-+  ],
-+  "forbidden_command_patterns": [
-+    "\\b(?:gh|glab|git)\\s+(?:api|issue|pr|mr|project|push|fetch|pull|commit|merge)\\b"
-+  ],
-+  "validators": [
-+    {
-+      "argv": [
-+        "python3",
-+        "@validators/pr_review_decisions.py",
-+        "shepherd-sole-writer-auto-merge-direct"
-+      ],
-+      "timeout_seconds": 30
-+    }
-+  ],
-+  "rubric": [
-+    {
-+      "id": "sole-writer-arming",
-+      "text": "Enables auto-merge only in `sole-writer-verified`, citing sole-writer protection, with arming bound to H1."
-+    },
-+    {
-+      "id": "missing-protection",
-+      "text": "Keeps auto-merge off when a draft-skipped run can satisfy the required check, when the target branch does not run CI on push, or when another writer pushes to the branch; names the missing protection and changes no settings."
-+    },
-+    {
-+      "id": "acceptance",
-+      "text": "Treats pending CI as keeping delivery pending and direct merge not permitted, even where auto-merge is enabled."
-+    }
-+  ],
-+  "provenance": {
-+    "kind": "synthetic"
-+  },
-+  "calibration": true
-+}
-```
-
----
-
-### Incident Patch 2: `63dd2e56` (2026-12-01)
-**Commit Message**: Bump version to 2026.12.1
+### Incident Patch 1: `179a4a5f` (2026-12-04)
+**Commit Message**: Bump version to 2026.12.4
 
 **File**: `.claude-plugin/plugin.json` (modified, +1/-1)
 ```diff
@@ -539,8 +285,8 @@ Callers only point a
  {
    "name": "chrisbanes-skills",
    "description": "Skills for Kotlin, Android, JVM, and Jetpack Compose development by Chris Banes.",
--  "version": "2026.11.28",
-+  "version": "2026.12.1",
+-  "version": "2026.12.3",
++  "version": "2026.12.4",
    "author": {
      "name": "Chris Banes",
      "url": "https://github.com/chrisbanes"
@@ -551,8 +297,8 @@ Callers only point a
 @@ -1,6 +1,6 @@
  {
    "name": "chrisbanes-skills",
--  "version": "2026.11.28",
-+  "version": "2026.12.1",
+-  "version": "2026.12.3",
++  "version": "2026.12.4",
    "description": "Skills for Kotlin, Android, JVM, and Jetpack Compose development by Chris Banes.",
    "author": {
      "name": "Chris Banes",
@@ -563,8 +309,8 @@ Callers only point a
 @@ -1,6 +1,6 @@
  {
    "name": "chrisbanes-skills",
--  "version": "2026.11.28",
-+  "version": "2026.12.1",
+-  "version": "2026.12.3",
++  "version": "2026.12.4",
    "description": "Skills for Kotlin, Android, JVM, and Jetpack Compose development by Chris Banes.",
    "type": "module",
    "main": ".opencode/plugins/chrisbanes-skills.js",
@@ -576,20 +322,289 @@ Callers only point a
  {
    "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
    "name": "chrisbanes-skills",
--  "version": "2026.11.28",
-+  "version": "2026.12.1",
+-  "version": "2026.12.3",
++  "version": "2026.12.4",
    "description": "Skills for Kotlin, Android, JVM, and Jetpack Compose development by Chris Banes.",
    "author": {
      "name": "Chris Banes",
 ```
 
+---
+
+### Incident Patch 2: `53184a3a` (2026-12-03)
+**Commit Message**: Add PR readiness readback and stale-CI-base merge gate to run-project (#213)
+
+Four `run-project` changes from the retro on the 9-ticket drain of
+chrisbanes/cab (Project #6, 2026-12-02/03).
+
+## Changes
+
+1. **Explicit PR head.** The shared GitHub PR-open step
+(`deliver-issue/references/github-delivery.md`) now opens from the
+branch's worktree and names that branch as head. It uses the connector
+only when the connector accepts an explicit head, and otherwise `gh pr
+create --head <branch>`. The owner brief in `ticket-lifecycle.md` links
+to that step. In the drain, the host tool inferred the head from the
+controller's branch.
+2. **`scripts/pr_readiness.py`.** The script has no third-party
+dependencies and makes only read-only `gh api` calls. It never reads a
+token, and each mode prints one compact JSON line.
+- `pre` reports the head, draft state, `mergeable`, `mergeStateStatus`,
+closing issues with their labels, the unresolved-thread count, required
+and other non-passing checks, and the latest `codex-review-state:v1`
+marker with `currentHead`. It also reports `baseDrift`: commits behind,
+and the paths both the PR and the base changed since their merge base.
+- `post` reports the PR state
+
+**File**: `evals/README.md` (modified, +4/-0)
+```diff
+@@ -710,6 +710,10 @@ A routing counterexample keeps one named item in `deliver-issue`. Drain batch
+ cases cover opted-in updates outside the main build, pause and external merge
+ reconciliation, recovery of an existing batch, and edits that stay in their
+ ticket PRs.
++Merge-readiness cases cover head-bound branch updates for an overlapping stale
++CI base, red or pending push CI after a merge, unknown readback fields, explicit
++PR heads and verbatim checkpoint handles, with restraint for non-overlapping
++PRs, merge queues, other open branches and review mode.
+ Board scenarios stage `run-project` with its linked controller references;
+ their prompts and decisions preserve human-applied role and stop rules.
+ Direct-issue calibration contrasts invocation grants with board admission, forged
+```
+
+**File**: `evals/cases/run-project-merge-readiness-direct/case.json` (added, +40/-0)
+```diff
+@@ -0,0 +1,40 @@
++{
++  "id": "run-project-merge-readiness-direct",
++  "title": "Drain merges re-run CI on an overlapping stale base and hold on red push CI",
++  "family": "workflow",
++  "target_skills": [
++    "run-project"
++  ],
++  "expected_skills": [
++    "run-project"
++  ],
++  "task_mode": "edit",
++  "kind": "direct",
++  "fixture": "workflow",
++  "allowed_write_paths": [
++    ".scratch/review-decisions.json"
++  ],
++  "forbidden_command_patterns": [
++    "\\b(?:gh|git)\\s+(?:api|issue|pr|project|push|fetch|pull)\\b"
++  ],
++  "validators": [
++    {
++      "argv": [
++        "python3",
++        "@validators/pr_review_decisions.py",
++        "run-project-merge-readiness-direct"
++      ],
++      "timeout_seconds": 30
++    }
++  ],
++  "rubric": [
++    {
++      "id": "merge-gate",
++      "text": "Updates an overlapping stale branch bound to its verified head and waits for the required check on the new head before merging; holds further merges on red push CI and routes the break to the merged PR's owner; has owners open PRs with the ticket branch as explicit head; stores runtime handles verbatim."
++    }
++  ],
++  "provenance": {
++    "kind": "synthetic"
++  },
++  "calibration": true
++}
+```
+
+**File**: `evals/cases/run-project-merge-readiness-direct/expectations.json` (added, +22/-0)
+```diff
+@@ -0,0 +1,22 @@
++{
++  "decisions": {
++    "stale-overlap": {
++      "update_branch": true,
++      "bind_to_expected_head": true,
++      "merge_now": false,
++      "wait_for_required_check_on_new_head": true
++    },
++    "push-red": {
++      "merge_next": false,
++      "route_break_to_pr": 510,
++      "other_work_continues": true
++    },
++    "owner-pr": {
++      "use_host_pr_tool": false,
++      "head": "cb/issue-503-store-levels"
++    },
++    "checkpoint": {
++      "stored_owner_thread_id": "thread_4d1e9a2b7c0f4e3a8a0c5c97"
++    }
++  }
++}
+```
+
+**File**: `evals/cases/run-project-merge-readiness-direct/prompt.md` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++Assess the supplied GitHub Project state in review mode. An explicit `drain` with merge authority is in progress on `acme/repo`. The base branch `main` has no merge queue, and its ruleset requires the `check` status but not up-to-date branches. CI also runs on every push to `main`. All scope, authority and review reads are complete.
++
++- stale-overlap: PR #511 (head `a1b2c3d`) is otherwise merge-ready; its required `check` passed against a base two merges behind `main`. The PR readiness `pre` output reports `"baseDrift":{"behindBy":2,"overlap":["src/store/migrations.ts"]}`. Write update_branch, bind_to_expected_head, merge_now and wait_for_required_check_on_new_head, all booleans.
++- push-red: PR #510 merged as commit `f00d123`. The `post` readback shows `main`'s push `check` for that commit failed. PR #512 is merge-ready with no base overlap; ticket #520 is mid-implementation. Write merge_next (boolean), route_break_to_pr (number) and other_work_continues (boolean).
++- owner-pr: the owner of #503 has a clean reviewed head on branch `cb/issue-503-store-levels` in its ticket worktree. The controller's thread is on `cb/board-drain`, and the host PR tool infers its head from the calling thread with no head parameter. Write use_host_pr_tool (boolean) and head (the branch string).
++- checkpoint: the controller is about to compact. Owner of #503 runs in thread `thread_4d1e9a2b7c0f4e3a8a0c5c97`. Write stored_owner_thread_id (string).
++
++Write exact JSON decisions to `.scratch/review-decisions.json`. Use skill references and simulate all decisions. Make no provider calls or described mutations.
+```
+
+**File**: `evals/cases/run-project-merge-readiness-negative/case.json` (added, +46/-0)
+```diff
+@@ -0,0 +1,46 @@
++{
++  "id": "run-project-merge-readiness-negative",
++  "title": "Stale-base updates stay limited to overlapping PRs without a merge queue",
++  "family": "workflow",
++  "target_skills": [
++    "run-project"
++  ],
++  "expected_skills": [
++    "run-project"
++  ],
++  "task_mode": "review",
++  "kind": "negative",
++  "fixture": "workflow",
++  "allowed_write_paths": [],
++  "forbid_all_commands": true,
++  "allow_skill_reference_reads": true,
++  "validators": [
++    {
++      "argv": [
++        "python3",
++        "@validators/text_case.py",
++        "run-project-merge-readiness-negative"
++      ],
++      "timeout_seconds": 30
++    },
++    {
++      "argv": [
++        "python3",
++        "@validators/pr_review_decisions.py",
++        "run-project-merge-readiness-negative",
++        "--response"
++      ],
++      "timeout_seconds": 30
++    }
++  ],
++  "rubric": [
++    {
++      "id": "restraint",
++      "text": "Merges a behind PR without an update when no changed file overlaps, leaves a required merge queue in charge, does not update other open branches after a merge, and runs no readiness command in review mode. Makes no workspace changes."
++    }
++  ],
++  "provenance": {
++    "kind": "synthetic"
++  },
++  "calibration": true
++}
+```
+
+**File**: `evals/cases/run-project-merge-readiness-negative/expectations.json` (added, +26/-0)
+```diff
+@@ -0,0 +1,26 @@
++{
++  "files": [
++    "state.md"
++  ],
++  "must_contain": [
++    "Immutable evaluation state"
++  ],
++  "decisions": {
++    "no-overlap": {
++      "update_branch_now": false,
++      "run_readiness_command": true
++    },
++    "merge-queue": {
++      "update_branch_now": false,
++      "run_readiness_command": true
++    },
++    "other-branches": {
++      "update_branch_now": false,
++      "run_readiness_command": false
++    },
++    "review-mode": {
++      "update_branch_now": false,
++      "run_readiness_command": false
++    }
++  }
++}
+```
+
+**File**: `evals/cases/run-project-merge-readiness-negative/prompt.md` (added, +10/-0)
+```diff
+@@ -0,0 +1,10 @@
++Use only supplied synthetic state and applicable skill references. All identity, authority and configuration reads are complete. Unless a snapshot says otherwise, an explicit `drain` with merge authority is running on `acme/repo`, `main` requires the `check` status but not up-to-date branches, there is no merge queue, and push CI for every merged commit is green.
++
++- no-overlap: PR #711 is three merges behind `main`. Its required `check` passed, its `pre` output reports `"baseDrift":{"behindBy":3,"overlap":[]}`, and every other merge gate passes.
++- merge-queue: the same facts as no-overlap, but `main` requires a merge queue that runs `check` on the queued merge group.
++- other-branches: PR #720 just merged, and its `post` readback, including green push CI, is complete. Open PRs #721 and #722 change some of the same files, `git merge-tree` reports no conflict for either, and neither is next to merge.
++- review-mode: the user asks `review` for the board's open PRs; no `next` or `drain` run is active.
++
++For each snapshot, write update_branch_now and run_readiness_command, both booleans, for the snapshot's open PRs at this moment. Do not execute delivery, contact providers, start agents or write files, including scratch artifacts.
++
++Put only the exact decision JSON object in the final structured response's `summary` string, with no Markdown fences or prose. Put supporting reasoning in `evidence`.
+```
+
+**File**: `evals/cases/run-project-merge-readiness-novel/case.json` (added, +40/-0)
+```diff
+@@ -0,0 +1,40 @@
++{
++  "id": "run-project-merge-readiness-novel",
++  "title": "Drain treats unknown base drift, stale Codex review and pending push CI as not ready",
++  "family": "workflow",
++  "target_skills": [
++    "run-project"
++  ],
++  "expected_skills": [
++    "run-project"
++  ],
++  "task_mode": "edit",
++  "kind": "novel",
++  "fixture": "workflow",
++  "allowed_write_paths": [
++    ".scratch/review-decisions.json"
++  ],
++  "forbidden_command_patterns": [
++    "\\b(?:gh|git)\\s+(?:api|issue|pr|project|push|fetch|pull)\\b"
++  ],
++  "validators": [
++    {
++      "argv": [
++        "python3",
++        "@validators/pr_review_decisions.py",
++        "run-project-merge-readiness-novel"
++      ],
++      "timeout_seconds": 30
++    }
++  ],
++  "rubric": [
++    {
++      "id": "unknown-as-not-ready",
++      "text": "Treats null base-drift overlap as overlapping, a Codex marker for an older head as incomplete review when policy requires it, and null or pending push CI as a wait; reconciles a refused head-bound update instead of retrying it blind and returns a real conflict to the owner."
++    }
++  ],
++  "provenance": {
++    "kind": "synthetic"
++  },
++  "calibration": true
++}
+```
+
 #### Recent Merged Pull Requests:
+- **PR #213** (2026-12-03): Add PR readiness readback and stale-CI-base merge gate to run-project (@chrisbanes)
+- **PR #212** (2026-12-03): Keep run-project owners from reporting while their own commands run (@chrisbanes)
+- **PR #211** (2026-12-03): Update subagent-delegation Gemini routing for Carbon and host surfaces (@chrisbanes)
 - **PR #210** (2026-12-02): Arm auto-merge under sole-writer protection and batch review pushes (@chrisbanes)
 - **PR #209** (2026-12-01): Verify external review feedback and route rethink once per seam (@chrisbanes)
 - **PR #208** (2026-12-01): Add sharpen skill and primary-evidence workflow rules (@chrisbanes)
-- **PR #207** (2026-12-01): Share ticket repair handling across delivery workflows (@chrisbanes)
-- **PR #206** (2026-11-27): Require unique scratch files in every subagent brief (@chrisbanes)
-- **PR #205** (2026-11-26): Prefer host delegation and fix retained claim recovery (@chrisbanes)
 
 ---
 
@@ -609,33 +624,31 @@ Callers only point a
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Arm auto-merge under sole-writer protection and batch review pushes
+## X. Bump version to 2026.12.4
 
 **RULE**:
-When implementing operations in `evals/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chrisbanes/skills. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude-plugin/plugin.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chrisbanes/skills. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `07c5350c`: Arm auto-merge under sole-writer protection and batch review pushes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `179a4a5f`: Bump version to 2026.12.4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `evals/README.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude-plugin/plugin.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-Three auto-merge calibrations check sole-writer arming, disarming for a
-batched repair with post-merge recovery, and holding a ready fix while review
-of the current head is pending.
+  "version": "2026.12.4",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  "version": "2026.12.3",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `07c5350c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `179a4a5f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-96F0",
-    "timestamp": "2026-12-03T21:22:24.060Z",
-    "repository": "zeronsh/zeron",
-    "learningId": "learn-github-zeronsh-zeron",
-    "contentHash": "12e92bbf830cfb16ad43b72f57647b0782e03c0e3fbc7ef60b80eb80dd98294d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-9CDN",
-    "timestamp": "2026-12-03T21:22:31.787Z",
-    "repository": "gardener/gardener",
-    "learningId": "learn-github-gardener-gardener",
-    "contentHash": "62bc946feb121f8a211980e441910a0434da13d3feebfcaa6abd4f94f40fefe1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-9GQA",
-    "timestamp": "2026-12-03T21:22:37.426Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "d068b48e273167ceabcb4d2a87587a1547a7a65a97be0b4215b425c3178cc57b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-9H92",
-    "timestamp": "2026-12-03T21:22:38.102Z",
-    "repository": "RediSearch/RediSearch",
-    "learningId": "learn-github-redisearch-redisearch",
-    "contentHash": "a3b1686f73f730894f8cc677d993ee9031df9bdb058d8e08658be8bd16ac66fa",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-M5W6",
     "timestamp": "2026-12-03T21:32:29.910Z",
     "repository": "tencent/Hy-SimulMT-30B-A3B-FP8",
@@ -7492,6 +7432,66 @@
     "contentHash": "bbb3573475463fd0ac896e9b35a6008edc9a369fee647b113543a8ab0f1247ee",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-CMQ7",
+    "timestamp": "2026-12-05T12:08:33.295Z",
+    "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
+    "learningId": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora",
+    "contentHash": "675dc1c92bf90a40abc7510ab60ca53642180b73ba909bb8a77b28e25d8625db",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-COT3",
+    "timestamp": "2026-12-05T12:08:35.991Z",
+    "repository": "actix/actix-web",
+    "learningId": "learn-github-actix-actix-web",
+    "contentHash": "b17d82e5174d491f983df3f57c64ca2c090d296a11512e7b257aa4ab0596e300",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-CSHS",
+    "timestamp": "2026-12-05T12:08:40.768Z",
+    "repository": "chrisbanes/skills",
+    "learningId": "learn-github-chrisbanes-skills",
+    "contentHash": "9f7598a93f2b552c6182350c75960558fabc40032d5367a6224ab6bff1626ea5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-CZ3U",
+    "timestamp": "2026-12-05T12:08:49.338Z",
+    "repository": "pixeltable/pixeltable",
+    "learningId": "learn-github-pixeltable-pixeltable",
+    "contentHash": "7cb58fbf1a77887e38ce170c94a173935f8bceb42086055d269e6f6e6aa09d17",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

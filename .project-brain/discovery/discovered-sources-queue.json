@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T11:47:57.832Z",
+  "updated_at": "2026-12-05T12:08:53.417Z",
   "stats": {
-    "total_discovered": 14524,
-    "approved_pending_harvest": 13801,
+    "total_discovered": 14525,
+    "approved_pending_harvest": 13802,
     "harvested_count": 0,
     "rejected_count": 723,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13803,
+      "COMMUNITY_AND_EXPERT": 13804,
       "OFFICIAL_DOCUMENTATION": 415,
       "STANDARDS_AND_SPECIFICATIONS": 189,
       "ENGINEERING_BLOGS": 8,
@@ -314497,6 +314497,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mikepenz-multiplatform-markdown-renderer-learnings.md",
         "fileName": "mikepenz-multiplatform-markdown-renderer-learnings.md"
+      }
+    },
+    "SRC-82BD4AC7C15C": {
+      "id": "SRC-82BD4AC7C15C",
+      "url": "https://app.codspeed.io/actix/actix-web/branches/t3%2Frename-crate-labels",
+      "title": "https://app.codspeed.io/actix/actix-web/branches/t3%2Frename-crate-labels",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T12:08:53.417Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actix-actix-web-learnings.md",
+        "fileName": "actix-actix-web-learnings.md"
       }
     }
   }

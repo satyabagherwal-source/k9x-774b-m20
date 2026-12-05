@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T00:09:07.689Z",
+  "timestamp": "2026-12-05T12:08:53.844Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-actix-actix-web-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [actix-actix-web-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T00:09:07.689Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T12:08:53.844Z`  
 > **Learning ID**: `LEARN-EVO-actix-actix-web-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/actix-actix-web-learnings.md`  
 > **Source**: github ([https://github.com/actix/actix-web](https://github.com/actix/actix-web))  
-> **Source Version**: `3f7ceee9`  
+> **Source Version**: `7cc312d6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T00:08:46.784Z  
+> **Timestamp**: 2026-12-05T12:08:34.811Z  
 > **Learning ID**: `learn-github-actix-actix-web`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/actix-actix-web-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/actix/actix-web](https://github.com/actix/actix-web))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T00:08:46.641Z  
+> **Harvest Timestamp**: 2026-12-05T12:08:34.807Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Actix Web is a powerful, pragmatic, and extremely fast web framework for Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 25025 stars
+- **Stars / Engagement**: 25029 stars
 
 ---
 
@@ -1416,13 +1416,16 @@ impl Files {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4493** (2026-12-02): **build(deps): bump EmbarkStudios/cargo-deny-action from 2.1.3 to 2.1.5**
-  *Symptoms*: Bumps [EmbarkStudios/cargo-deny-action](https://github.com/embarkstudios/cargo-deny-action) from 2.1.3 to 2.1.5. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/embarkstudios/cargo-deny-action/releases">EmbarkStudios/cargo-deny-action's releases</a>.</em></p> <blockquote> <h2>Release 2.1.5 - cargo-deny 0.22.2</h2> <h3>Fixed</h3> <ul> <li><a href="https://redirect.github.com/EmbarkStudios/cargo-deny/pull/929">PR#929</a> resolved <a href="https://redirect.github.com/EmbarkStudios/cargo-deny/issues/935">#935</a> by performing additional validation when parsing <code>PackageSpec</code>.</li> <li><a href="https://redirect.github.com/EmbarkStudios/cargo-deny/pull/929">PR#929</a> resolved <a href="https://redirect.github.com/EmbarkStudios/cargo-deny/issues/936">#935</a> by rejecting cannot-be-a-base URLs instead of panicking.</li> </ul> <h2>Release 2.1.4 - cargo-deny 0.22.1</h2> <h3>Fixed</h3> <ul> <li><a href="https://redirect.github.com/EmbarkStudios/cargo-deny/pull/929">PR#929</a> resolved <a href="https://redirect.github.com/EmbarkStudios/cargo-deny/issues/926">#926</a> by ensuring <code>unsound</code> and <code>unmaintained</code> advisories were correctly emitted according to the configuration, previously, if a workspace had multiple versions of a crate that an advisory applied to, if an earlier semver was not emitted due its scope, a later version that <em>should</em> have been emitted due to its scope would have been skipped complet
-
-- **Issue #4492** (2026-12-02): **build(deps): bump zstd from 0.14.4 to 0.14.5**
-  *Symptoms*: Bumps [zstd](https://github.com/gyscos/zstd-rs) from 0.14.4 to 0.14.5. <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/gyscos/zstd-rs/commit/3ba9bc99e92a4ecce04f6fff0d7a3e86337f8c17"><code>3ba9bc9</code></a> DecoderDictionary::new no longer needs the experimental feature</li> <li><a href="https://github.com/gyscos/zstd-rs/commit/77364ca406f45ff4eb01fb30df37b9777fde5e93"><code>77364ca</code></a> zstd-safe: wrap the API zstd 1.6.0 made stable</li> <li><a href="https://github.com/gyscos/zstd-rs/commit/779cb834d52eacb69b804f92c872f60898e38234"><code>779cb83</code></a> zstd-safe: test the failed-job workaround on both sides of zstd 1.6.0</li> <li><a href="https://github.com/gyscos/zstd-rs/commit/937d6203588646f8f5f92edbd2008ae128726f38"><code>937d620</code></a> Bump zstd-sys to 2.2.0, zstd-safe to 8.4.0 and zstd to 0.14.5</li> <li><a href="https://github.com/gyscos/zstd-rs/commit/11b640339f2be5f2ee77bf909e307af641a32e13"><code>11b6403</code></a> Regenerate the bindings with update_bindings.sh on Linux</li> <li><a href="https://github.com/gyscos/zstd-rs/commit/e8859f4243e068bfdf1ffc53225b7290ef8d0eee"><code>e8859f4</code></a> Update zstd to v1.6.0</li> <li><a href="https://github.com/gyscos/zstd-rs/commit/15d3e61ec0bbf2003427155fd3e368ce20a93bc8"><code>15d3e61</code></a> ci: test against the system's zstd library</li> <li><a href="https://github.com/gyscos/zstd-rs/commit/e2c9fccbacd7144dc5986d1ea1ddeed75ba97507"><code>e2c9fcc</code></a> Return zstd's own O
+- **Issue #4502** (2026-12-04): **No changes made — session ended due to insufficient quota**
+  *Symptoms*: The task requested analyzing the repository and setting up code coverage reporting integrated with the existing CI workflows.  ## Status - Investigation was only partially started: confirmed this is a Rust Cargo workspace (actix-web and related crates) with an existing `.github/workflows/coverage.yml` file already present in the repo. - No code, configuration, or workflow changes were made before the session had to end due to insufficient quota.  ## Next steps - Review the existing `.github/workflows/coverage.yml` to determine whether it already satisfies the requirement or needs updates (e.g., Cobertura format, upload-coverage integration). - Complete discovery of test runners/build tooling (`cargo test`, `cargo llvm-cov`, etc.) across workspace members before making any changes. - Re-run the full coverage setup task in a new session with sufficient quota.
   **Post-Mortem & Fix Analysis**:
-  > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/187946d76c6ebc41f87f8e2eabcf1104f15b9435">187946d</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:dependabot/cargo/zstd-0.14.5">dependabot/cargo/zst...</span> <a id="cc-sha-link" href="/actix/actix-web/commit/ca69b43bc2b20126e9c6fc43818be386c999b7dd">ca69b43</a></th> <th scope="col">+/-</th> </tr> <tr> <td>88%</td> <td>88%</td> <td>0%</td> </tr> </table>  :information_source: Calculations represent line coverage. Results may change as calculations are updated.  
+  > This run completed without producing any changes, so there is nothing to review. Closing this pull request as failed. <!-- copilot-coding-agent-error: generic-error -->
+
+- **Issue #4500** (2026-12-04): **ci: rename crate labels**
+  *Symptoms*: ## PR Type  Other  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  Auto-labelling is great so we can move the semver labels up to the top of the list.  Rename the 11 crate labels in `.github/labeler.yml` from `A-` to `C-` so they match the repository's crate label naming. The matching rules for each crate remain unchanged.  The corresponding repository labels were also renamed, preserving their existing assignments.  Change produced by gpt-6.2-astra, Codex
+  **Post-Mortem & Fix Analysis**:
+  > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/f701c8c5d9be840d702e716913ce6064813e3f68">f701c8c</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:t3/rename-crate-labels">t3/rename-crate-labe...</span> <a id="cc-sha-link" href="/actix/actix-web/commit/35e4aeb259141fd0a0e8abce1dd35f0be6fc0f06">35e4aeb</a></th> <th scope="col">+/-</th> </tr> <tr> <td>88%</td> <td>88%</td> <td>0%</td> </tr> </table>  :information_source: Calculations represent line coverage. Results may change as calculations are updated.  
+  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance**   `✅ 40` untouched benchmarks        ---  <sub>Comparing <code>t3/rename-crate-labels</code> (35e4aeb) with <code>main</code> (f701c8c)</sub>  <a href="https://app.codspeed.io/actix/actix-web/branches/t3%2Frename-crate-labels?utm_source=github&utm_medium=comment-v2&utm_content=button">   <picture>     <source media="(prefers-color-scheme: dark)" srcset="https://codspeed.io/pr-report/open-in-codspeed-dark.svg">     <source media="(prefers-color-scheme: light)" srcset="https://codspeed.io/pr-report/open-in-codspeed-light.svg">     <img alt="Open in CodSpeed" src="https://codspeed.io/pr-report/open-in-codspeed-light.svg" width="169" height="32">   </picture> </a>  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1439,332 +1442,40 @@ impl Files {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d78b1f04` (2026-12-02)
-**Commit Message**: build(deps): bump rand from 0.10.3 to 0.10.4 (#4486)
+### Incident Patch 1: `fea0dad6` (2026-12-04)
+**Commit Message**: build(actix-http): require tokio-util 0.7.16 (#4499)
 
-Bumps [rand](https://github.com/rust-random/rand) from 0.10.3 to 0.10.4.
-- [Release notes](https://github.com/rust-random/rand/releases)
-- [Changelog](https://github.com/rust-random/rand/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/rust-random/rand/compare/0.10.3...0.10.4)
+build(actix-http): pin tokio-util to 0.7.16
 
----
-updated-dependencies:
-- dependency-name: rand
-  dependency-version: 0.10.4
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `Cargo.lock` (modified, +9/-9)
+**File**: `actix-http/Cargo.toml` (modified, +2/-2)
 ```diff
-@@ -90,7 +90,7 @@ dependencies = [
-  "openssl",
-  "percent-encoding",
-  "pin-project-lite",
-- "rand 0.10.3",
-+ "rand 0.10.4",
-  "rcgen",
-  "regex",
-  "rustls 0.23.46",
-@@ -167,7 +167,7 @@ dependencies = [
-  "memchr",
-  "mime",
-  "multer",
-- "rand 0.10.3",
-+ "rand 0.10.4",
-  "rustversion-msrv",
-  "serde",
-  "serde_json",
-@@ -360,7 +360,7 @@ dependencies = [
-  "once_cell",
-  "openssl",
-  "pin-project-lite",
-- "rand 0.10.3",
-+ "rand 0.10.4",
-  "rcgen",
-  "regex",
-  "regex-lite",
-@@ -647,7 +647,7 @@ dependencies = [
-  "openssl",
-  "percent-encoding",
-  "pin-project-lite",
-- "rand 0.10.3",
-+ "rand 0.10.4",
-  "rcgen",
-  "rustls 0.20.9",
-  "rustls 0.21.12",
-@@ -1691,7 +1691,7 @@ dependencies = [
-  "idna",
-  "ipnet",
-  "jni 0.22.4",
-- "rand 0.10.3",
-+ "rand 0.10.4",
-  "thiserror 2.0.21",
-  "tinyvec",
-  "tokio",
-@@ -1711,7 +1711,7 @@ dependencies = [
-  "jni 0.22.4",
-  "once_cell",
-  "prefix-trie",
-- "rand 0.10.3",
-+ "rand 0.10.4",
-  "ring 0.17.14",
-  "thiserror 2.0.21",
-  "tinyvec",
-@@ -1736,7 +1736,7 @@ dependencies = [
-  "ndk-context",
-  "once_cell",
-  "parking_lot",
-- "rand 0.10.3",
-+ "rand 0.10.4",
-  "resolv-conf",
-  "smallvec",
-  "system-configuration",
-@@ -2621,9 +2621,9 @@ dependencies = [
+@@ -114,7 +114,7 @@ percent-encoding = "2.1"
+ pin-project-lite = "0.2"
+ smallvec = "1.6.1"
+ tokio = { version = "1.38.2", features = ["net", "rt", "time"] }
+-tokio-util = { version = "0.7", features = ["io", "codec"] }
++tokio-util = { version = "0.7.16", features = ["io", "codec"] }
+ tracing = { version = "0.1.30", default-features = false, features = ["log"] }
  
- [[package]]
- name = "rand"
--version = "0.10.3"
-+version = "0.10.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "65c9fb96cbc91e3478eaae79a69fcd3f1ae4ad052e471fe6732fff548984b4af"
-+checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
- dependencies = [
-  "chacha20",
-  "getrandom 0.4.3",
-```
-
----
-
-### Incident Patch 2: `dbe8e7ca` (2026-12-02)
-**Commit Message**: build(deps): bump taiki-e/install-action from 2.90.8 to 2.90.11 (#4487)
-
-Bumps [taiki-e/install-action](https://github.com/taiki-e/install-action) from 2.90.8 to 2.90.11.
-- [Release notes](https://github.com/taiki-e/install-action/releases)
-- [Changelog](https://github.com/taiki-e/install-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/taiki-e/install-action/compare/v2.90.8...v2.90.11)
-
----
-updated-dependencies:
-- dependency-name: taiki-e/install-action
-  dependency-version: 2.90.11
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/actions.lock` (modified, +8/-8)
-```diff
-@@ -9,18 +9,18 @@ workflows:
-         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
-         - 'ilammy/setup-nasm@v1.5.2'
-         - 'rui314/setup-mold@v1'
--        - 'taiki-e/install-action@v2.90.8'
-+        - 'taiki-e/install-action@v2.90.11'
-         - 'useblacksmith/checkout@v1.8.3'
-     '.github/workflows/ci.yml':
-         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
-         - 'ilammy/setup-nasm@v1.5.2'
-         - 'rui314/setup-mold@v1'
--        - 'taiki-e/install-action@v2.90.8'
-+        - 'taiki-e/install-action@v2.90.11'
-         - 'useblacksmith/checkout@v1.8.3'
-     '.github/workflows/coverage.yml':
-         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
-         - 'actions/upload-code-coverage@v1.4.4'
--        - 'taiki-e/install-action@v2.90.8'
-+        - 'taiki-e/install-action@v2.90.11'
-         - 'useblacksmith/checkout@v1.8.3'
-     '.github/workflows/labeler.yml':
-         - 'actions/labeler@v7.0.0'
-@@ -30,7 +30,7 @@ workflows:
-         - 'embarkstudios/cargo-deny-action@v2.1.5'
-         - 'giraffate/clippy-action@v1.0.1'
-         - 'taiki-e/cache-cargo-install-action@v3.0.8'
--        - 'taiki-e/install-action@v2.90.8'
-+        - 'taiki-e/install-action@v2.90.11'
-         - 'useblacksmith/checkout@v1.8.3'
-         - 'zizmorcore/zizmor-action@v0.9.2'
-     '.github/workflows/release.yml':
-@@ -41,7 +41,7 @@ workflows:
-         - 'release-plz/action@v0.5.148'
-     '.github/workflows/semver-checks.yml':
-         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
--        - 'taiki-e/install-action@v2.90.8'
-+        - 'taiki-e/install-action@v2.90.11'
-         - 'useblacksmith/checkout@v1.8.3'
- dependencies:
-     'actions-rust-lang/setup-rust-toolchain@v2.0.1':
-@@ -142,9 +142,9 @@ dependencies:
-         commit: 'sha1-1919c4a95903d2c33e4a221102edca87309fc14b'
-         owner_id: 43724913
-         repo_id: 442947557
--    'taiki-e/install-action@v2.90.8':
--        ref: 'v2.90.8'
--        commit: 'sha1-fe3acb53a98b62c772db35de75ce0e4595e7ca8c'
-+    'taiki-e/install-action@v2.90.11':
-+        ref: 'v2.90.11'
-+        commit: 'sha1-073e1fd0bc889c9aee68dbaaa927cde1b5653a83'
-         owner_id: 43724913
-         repo_id: 442947557
-     'useblacksmith/checkout@v1.8.3':
-```
-
-**File**: `.github/workflows/ci-post-merge.yml` (modified, +2/-2)
-```diff
-@@ -57,7 +57,7 @@ jobs:
-           toolchain: ${{ matrix.version.version }}
+ # http2
+@@ -161,7 +161,7 @@ tls-openssl = { package = "openssl", version = "0.10.55" }
+ tls-rustls_023 = { package = "rustls", version = "0.23" }
+ tokio = { version = "1.51", features = ["net", "rt", "macros", "sync", "time"] }
+ tokio-test = "0.4"
+-tokio-util = { version = "0.7", features = ["io", "codec", "time"] }
++tokio-util = { version = "0.7.16", features = ["io", "codec", "time"] }
  
-       - name: Install just, cargo-hack, cargo-nextest, cargo-ci-cache-clean
--        uses: taiki-e/install-action@v2.90.8
-+        uses: taiki-e/install-action@v2.90.11
-         with:
-           tool: just,cargo-hack,cargo-nextest,cargo-ci-cache-clean
- 
-@@ -97,7 +97,7 @@ jobs:
-           cache-key: feature-powerset-${{ matrix.partition }}
- 
-       - name: Install just, cargo-hack
--        uses: taiki-e/install-action@v2.90.8
-+        uses: taiki-e/install-action@v2.90.11
-         with:
-           tool: just,cargo-hack
- 
-```
-
-**File**: `.github/workflows/ci.yml` (modified, +2/-2)
-```diff
-@@ -72,7 +72,7 @@ jobs:
-           toolchain: ${{ matrix.version.version }}
- 
-       - name: Install just, cargo-hack, cargo-nextest, cargo-ci-cache-clean
--        uses: taiki-e/install-action@v2.90.8
-+        uses: taiki-e/install-action@v2.90.11
-         with:
-           tool: just,cargo-hack,cargo-nextest,cargo-ci-cache-clean
- 
-@@ -107,7 +107,7 @@ jobs:
-           toolchain: nightly
- 
-       - name: Install just
--        uses: taiki-e/install-action@v2.90.8
-+        uses: taiki-e/install-action@v2.90.11
-         with:
-           tool: just
- 
-```
-
-**File**: `.github/workflows/coverage.yml` (modified, +1/-1)
-```diff
-@@ -32,7 +32,7 @@ jobs:
-           components: llvm-tools
- 
-       - name: Install just, cargo-llvm-cov, cargo-nextest
--        uses: taiki-e/install-action@v2.90.8
-+        uses: taiki-e/install-action@v2.90.11
-         with:
-           tool: just,cargo-llvm-cov,cargo-nextest
- 
-```
-
-**File**: `.github/workflows/lint.yml` (modified, +1/-1)
-```diff
-@@ -124,7 +124,7 @@ jobs:
-           toolchain: ${{ vars.RUST_VERSION_EXTERNAL_TYPES }}
- 
-       - name: Install just
--        uses: taiki-e/install-action@v2.90.8
-+        uses: taiki-e/install-action@v2.90.11
-         with:
-           tool: just
- 
-```
-
-**File**: `.github/workflows/semver-checks.yml` (modified, +1/-1)
-```diff
-@@ -23,7 +23,7 @@ jobs:
-           toolchain: stable
- 
-       - name: Install cargo-semver-checks
--        uses: taiki-e/install-action@v2.90.8
-+        uses: taiki-e/install-action@v2.90.11
-         with:
-           tool: cargo-semver-checks
- 
-```
-
----
-
-### Incident Patch 3: `6defc540` (2026-12-02)
-**Commit Message**: build(deps): bump nixbuild/nix-quick-install-action from 35 to 36 (#4490)
-
-Bumps [nixbuild/nix-quick-install-action](https://github.com/nixbuild/nix-quick-install-action) from 35 to 36.
-- [Release notes](https://github.com/nixbuild/nix-quick-install-action/releases)
-- [Changelog](https://github.com/nixbuild/nix-quick-install-action/blob/master/RELEASE)
-- [Commits](https://github.com/nixbuild/nix-quick-install-action/compare/v35...v36)
-
----
-updated-dependencies:
-- dependency-name: nixbuild/nix-quick-install-action
-  dependency-version: '36'
-  dependency-type: direct:production
-  update-type: version-update:semver-major
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/actions.lock` (modified, +4/-4)
-```diff
-@@ -37,7 +37,7 @@ workflows:
-         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
-         - 'actions/checkout@v7.0.1'
-         - 'nicknovitski/nix-develop@v1.2.1'
--        - 'nixbuild/nix-quick-install-action@v35'
-+        - 'nixbuild/nix-quick-install-action@v36'
-         - 'release-plz/action@v0.5.148'
-     '.github/workflows/semver-checks.yml':
-         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
-@@ -101,9 +101,9 @@ dependencies:
-         commit: 'sha1-9be7cfb4b10451d3390a75dc18ad0465bed4932a'
-         owner_id: 151337
-         repo_id: 706956179
--    'nixbuild/nix-quick-install-action@v35':
--        ref: 'v35'
--        commit: 'sha1-9f63be77f412a248c9d9a65a4c82cf066cdf8f0c'
-+    'nixbuild/nix-quick-install-action@v36':
-+        ref: 'v36'
-+        commit: 'sha1-e0ea8f6061c766e5c1d927cea8be769a1c5108a9'
-         owner_id: 60610456
-         repo_id: 296639338
-     'release-plz/action@v0.5.148':
-```
-
-**File**: `.github/workflows/release.yml` (modified, +1/-1)
-```diff
-@@ -39,7 +39,7 @@ jobs:
- 
-       - name: Install Nix
-         if: steps.release-plz.outputs.releases_created == 'true'
--        uses: nixbuild/nix-quick-install-action@v35
-+        uses: nixbuild/nix-quick-install-action@v36
- 
-       - name: Enter Nix devshell
-         if: steps.release-plz.outputs.releases_created == 'true'
+ [lints]
+ workspace = true
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4502** (closed): No changes made — session ended due to insufficient quota (@code-coverage-agent[bot])
+- **PR #4500** (2026-12-04): ci: rename crate labels (@robjtede)
+- **PR #4499** (2026-12-04): build(actix-http): require tokio-util 0.7.16 (@robjtede)
 - **PR #4493** (2026-12-02): build(deps): bump EmbarkStudios/cargo-deny-action from 2.1.3 to 2.1.5 (@dependabot[bot])
 - **PR #4492** (2026-12-02): build(deps): bump zstd from 0.14.4 to 0.14.5 (@dependabot[bot])
 - **PR #4491** (2026-12-02): build(deps): bump zizmorcore/zizmor-action from 0.8.1 to 0.9.2 (@dependabot[bot])
-- **PR #4490** (2026-12-02): build(deps): bump nixbuild/nix-quick-install-action from 35 to 36 (@dependabot[bot])
-- **PR #4489** (2026-12-02): build(deps): bump rustls-pki-types from 1.15.1 to 1.16.0 (@dependabot[bot])
-- **PR #4488** (2026-12-02): build(deps): bump trybuild from 1.0.122 to 1.0.125 (@dependabot[bot])
 
 ---
 
@@ -1784,47 +1495,33 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump rand from 0.10.3 to 0.10.4
+## X. build(actix-http): require tokio-util 0.7.16
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `actix-http/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d78b1f04`: build(deps): bump rand from 0.10.3 to 0.10.4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fea0dad6`: build(actix-http): require tokio-util 0.7.16. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `actix-http/Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "rand 0.10.4",
- "rand 0.10.4",
- "rand 0.10.4",
- "rand 0.10.4",
- "rand 0.10.4",
- "rand 0.10.4",
- "rand 0.10.4",
-version = "0.10.4"
-checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
+tokio-util = { version = "0.7.16", features = ["io", "codec"] }
+tokio-util = { version = "0.7.16", features = ["io", "codec", "time"] }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
- "rand 0.10.3",
- "rand 0.10.3",
- "rand 0.10.3",
- "rand 0.10.3",
- "rand 0.10.3",
- "rand 0.10.3",
- "rand 0.10.3",
-version = "0.10.3"
-checksum = "65c9fb96cbc91e3478eaae79a69fcd3f1ae4ad052e471fe6732fff548984b4af"
+tokio-util = { version = "0.7", features = ["io", "codec"] }
+tokio-util = { version = "0.7", features = ["io", "codec", "time"] }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d78b1f04` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fea0dad6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

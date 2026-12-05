@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T11:59:15.566Z",
+  "last_updated": "2026-12-05T12:08:56.260Z",
   "total_verified_learnings": 9227,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30966,
+  "total_items": 30972,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114238,9 +114238,9 @@
       "title": "Research & Knowledge Intelligence: akatz-ai/MiniMax-H3-Character-Swap-LoRA Core Invariants",
       "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
       "source_version": "hf-akatz-ai-minimax-h3-character-swap-lora",
-      "content_hash": "88429546a8216c5451e5e7c672ec503e3237e5f00b09e6462fa4a2c0c2b1a8c9",
+      "content_hash": "e803182a3b02bc43535b19af7764214b520a6cb2ed559ead12cbd37fc57be390",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T16:29:28.970Z"
+      "persisted_at": "2026-12-05T12:08:33.558Z"
     },
     "candidate_directive-ecosystem-qa-redact-the-run-result-in-a-step-of-its-own-also-after-a-crash": {
       "item_id": "candidate_directive-ecosystem-qa-redact-the-run-result-in-a-step-of-its-own-also-after-a-crash",
@@ -114298,9 +114298,9 @@
       "title": "Research & Knowledge Intelligence: hf-akatz-ai-minimax-h3-character-swap-lora-learnings Core Invariants",
       "repository": "hf-akatz-ai-minimax-h3-character-swap-lora-learnings",
       "source_version": "HEAD",
-      "content_hash": "65eb094357846aac1342546e93f559ca6715aea9cfab55890e5b4bf34e9ba96b",
+      "content_hash": "f93af7f5b26f8b3e04f5d8a1d163d79b6cd9c68ba22599eb367b6889f7e6b610",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T16:29:47.566Z"
+      "persisted_at": "2026-12-05T12:08:54.896Z"
     },
     "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-learnings-core-invaria",
@@ -114945,10 +114945,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-technical-construction-intelligence-actix-actix-web-core-invaria.md",
       "title": "Technical Construction Intelligence: actix/actix-web Core Invariants",
       "repository": "actix/actix-web",
-      "source_version": "3f7ceee9",
-      "content_hash": "0a40ef2a0e8a6b5b2e26f2ce8a2954af34fa6fc75dd2958c98cf1d0803ac0ef4",
+      "source_version": "7cc312d6",
+      "content_hash": "1b2ce67494ef8ff57fd394964f04ffd8786c085b9e89b4587babade20d2833f3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T00:08:49.215Z"
+      "persisted_at": "2026-12-05T12:08:36.456Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web",
@@ -114957,10 +114957,10 @@
       "relative_path": "08_VERIFICATION/actix-actix-web-verification-protocol-empirical-defect-shield-for-actix-actix-we.md",
       "title": "Verification Protocol: Empirical Defect Shield for actix/actix-web",
       "repository": "actix/actix-web",
-      "source_version": "3f7ceee9",
-      "content_hash": "66baa18da529641c8f4c7f9d455ade55615e05a904d7293c277497b640ab20e0",
+      "source_version": "7cc312d6",
+      "content_hash": "1d2a6bdfb3a51fc5a209afbbb5b450faa74f9036f2721115cc7f6e4c86cfe0c5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T00:08:49.544Z"
+      "persisted_at": "2026-12-05T12:08:36.656Z"
     },
     "candidate_directive-update-yt-music-now-a-native-swiftui-app-2523": {
       "item_id": "candidate_directive-update-yt-music-now-a-native-swiftui-app-2523",
@@ -115042,9 +115042,9 @@
       "title": "Technical Construction Intelligence: actix-actix-web-learnings Core Invariants",
       "repository": "actix-actix-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d0a05096825c77465eb42f9fc6083ece68b4d7ef90ffa88ec63b560d81b696f",
+      "content_hash": "7bd0f7add25c53c3de3337db69348b822cd587736a226429e88bb2eddfce7b85",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T00:09:08.206Z"
+      "persisted_at": "2026-12-05T12:08:54.184Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web-learnings",
@@ -115054,9 +115054,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for actix-actix-web-learnings",
       "repository": "actix-actix-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "b83ee6c0e563d6f0899ad75340c5f28d87ae7095377d1252a8ff0d19fd956aac",
+      "content_hash": "23c4e64600497b0fb29ed797c25abd3985691d12426e8a7751a22e2f5661d73d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T00:09:08.508Z"
+      "persisted_at": "2026-12-05T12:08:54.413Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i",
@@ -229385,8 +229385,8 @@
       "slug": "pixeltable-pixeltable",
       "platform": "github",
       "source_url": "https://github.com/pixeltable/pixeltable",
-      "source_version": "04150041",
-      "content_hash": "8cc8eb0a510ac17ddbd22b66a22725fbdf8695706ade1f2f0dfd458d0e81645f",
+      "source_version": "b0ce34c4",
+      "content_hash": "7cb58fbf1a77887e38ce170c94a173935f8bceb42086055d269e6f6e6aa09d17",
       "dossier_path": "07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
       "promoted_rules": [
@@ -229479,6 +229479,11 @@
           "number": 12206,
           "title": "count thinking tokens in the output token metric",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12434,
+          "title": "use async client in embeddings UDF",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229486,7 +229491,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T11:12:52.153Z",
+      "verified_at": "2026-12-05T12:08:49.057Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229540,10 +229545,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/pixeltable-pixeltable-agent-contract-pixeltable-pixeltable-autonomous-specialist.md",
       "title": "Agent Contract: pixeltable/pixeltable Autonomous Specialist Persona",
       "repository": "pixeltable/pixeltable",
-      "source_version": "04150041",
-      "content_hash": "ffb0435beb2359fcd56b141dd04184be076d8e5670f8da63006199abd91f4f96",
+      "source_version": "b0ce34c4",
+      "content_hash": "35c20b57c7f0722de7beed7c5e09015dfc21f7d77cff6f720ecd817c5c1a26cf",
       "domain_letter": "I",
-      "persisted_at": "2026-12-04T11:12:53.165Z"
+      "persisted_at": "2026-12-05T12:08:50.105Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable",
@@ -229552,10 +229557,10 @@
       "relative_path": "08_VERIFICATION/pixeltable-pixeltable-verification-protocol-empirical-defect-shield-for-pixeltab.md",
       "title": "Verification Protocol: Empirical Defect Shield for pixeltable/pixeltable",
       "repository": "pixeltable/pixeltable",
-      "source_version": "04150041",
-      "content_hash": "a78f63beb61868811152b3ff73d6c274a89670dac01571a057e8b38bafdba777",
+      "source_version": "b0ce34c4",
+      "content_hash": "810756f6940d7626d75495ca4223fbfc7bdebc93663537a940d6a2ae2cdc8ec7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T11:12:53.364Z"
+      "persisted_at": "2026-12-05T12:08:50.285Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-aleph-alpha-kolibri-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-aleph-alpha-kolibri-1-learnings-core-invarian",
@@ -257527,8 +257532,8 @@
       "slug": "actix-actix-web",
       "platform": "github",
       "source_url": "https://github.com/actix/actix-web",
-      "source_version": "3f7ceee9",
-      "content_hash": "2083ecfa604d3a3044cf96ba0f46f570a370878bb309efeb0dd60cc364d24465",
+      "source_version": "7cc312d6",
+      "content_hash": "b17d82e5174d491f983df3f57c64ca2c090d296a11512e7b257aa4ab0596e300",
       "dossier_path": "07_PROJECT_LEARNING/actix-actix-web-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/actix-actix-web-learnings.md",
       "promoted_rules": [
@@ -257581,6 +257586,11 @@
           "number": 11860,
           "title": "build(deps): bump rand from 0.10.3 to 0.10.4",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12432,
+          "title": "build(actix-http): require tokio-util 0.7.16",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -257588,7 +257598,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T00:08:48.108Z",
+      "verified_at": "2026-12-05T12:08:35.753Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258780,10 +258790,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-content-information-intelligence-pixeltable-pixeltable-cor.md",
       "title": "Content & Information Intelligence: pixeltable/pixeltable Core Invariants",
       "repository": "pixeltable/pixeltable",
-      "source_version": "04150041",
-      "content_hash": "2847a6a8ac952e3fe09ae2ebbfb5bc65a4c303d0585a91be3257a89f7277c1c1",
+      "source_version": "b0ce34c4",
+      "content_hash": "449ec4a1dbd944f4073da19db9af4564f0f984951988bd981dfa5b3da1337aff",
       "domain_letter": "I",
-      "persisted_at": "2026-12-04T11:12:52.943Z"
+      "persisted_at": "2026-12-05T12:08:49.905Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants",
@@ -265453,8 +265463,8 @@
       "slug": "chrisbanes-skills",
       "platform": "github",
       "source_url": "https://github.com/chrisbanes/skills",
-      "source_version": "07c5350c",
-      "content_hash": "31508976c6e2c95b266e2927aad959b14327f066b1c976078f81b08cd37384cb",
+      "source_version": "179a4a5f",
+      "content_hash": "9f7598a93f2b552c6182350c75960558fabc40032d5367a6224ab6bff1626ea5",
       "dossier_path": "07_PROJECT_LEARNING/chrisbanes-skills-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/chrisbanes-skills-learnings.md",
       "promoted_rules": [
@@ -265487,6 +265497,11 @@
           "number": 11850,
           "title": "Arm auto-merge under sole-writer protection and batch review pushes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12433,
+          "title": "Bump version to 2026.12.4",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -265494,7 +265509,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T22:56:53.818Z",
+      "verified_at": "2026-12-05T12:08:40.479Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265536,10 +265551,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chrisbanes-skills-technical-construction-intelligence-chrisbanes-skills-core-inv.md",
       "title": "Technical Construction Intelligence: chrisbanes/skills Core Invariants",
       "repository": "chrisbanes/skills",
-      "source_version": "07c5350c",
-      "content_hash": "e2dc722577906550ec2680760280e270f13ac479bce28b1f67b5fc5c3b92fc35",
+      "source_version": "179a4a5f",
+      "content_hash": "c23bc262d29ed44b4c01ff040f930a99e51c7ce3e2e32a686d74ea6332943f30",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T22:56:55.014Z"
+      "persisted_at": "2026-12-05T12:08:41.226Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-chrisbanes-skills": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-chrisbanes-skills",
@@ -265548,10 +265563,10 @@
       "relative_path": "08_VERIFICATION/chrisbanes-skills-verification-protocol-empirical-defect-shield-for-chrisbanes-s.md",
       "title": "Verification Protocol: Empirical Defect Shield for chrisbanes/skills",
       "repository": "chrisbanes/skills",
-      "source_version": "07c5350c",
-      "content_hash": "abb2e641ae590e9c98d419ed00ba1da11e556cd5cb75215d8293b5e7f48f2997",
+      "source_version": "179a4a5f",
+      "content_hash": "a3bcba148eeecadb4fa7a0506e994a072b704488fddf550bb8ae89845191d979",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T22:56:55.356Z"
+      "persisted_at": "2026-12-05T12:08:41.426Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-learnings-core-invariants",
@@ -265561,9 +265576,9 @@
       "title": "Technical Construction Intelligence: chrisbanes-skills-learnings Core Invariants",
       "repository": "chrisbanes-skills-learnings",
       "source_version": "HEAD",
-      "content_hash": "9323056ee1b79c3599c0f5dd8abb29bd5e4828f5cd6647dd3b789df6ebfc4ddf",
+      "content_hash": "5af7c5d62d07c820ffda06b45da2050edf9d86ce030285caa0bca6d60e1fb1a0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T22:57:11.258Z"
+      "persisted_at": "2026-12-05T12:08:56.045Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-chrisbanes-skills-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-chrisbanes-skills-learnings",
@@ -265573,9 +265588,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for chrisbanes-skills-learnings",
       "repository": "chrisbanes-skills-learnings",
       "source_version": "HEAD",
-      "content_hash": "88e5401ee610a44105fe4ded1e63eb674b5da570c323b771f00fcea113e14225",
+      "content_hash": "9ca90bc18920ec2cfdac42d4556e11e3304b54849d6398f28d745d49e725915c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T22:57:11.567Z"
+      "persisted_at": "2026-12-05T12:08:56.260Z"
     },
     "rule-8717": {
       "learning_id": "rule-8717",
@@ -296320,7 +296335,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA",
       "source_version": "hf-akatz-ai-minimax-h3-character-swap-lora",
-      "content_hash": "283c6726f8817eaedd70dcaa28a6c1f89f15ed4bf8ef8530f8a773ee04eabb59",
+      "content_hash": "675dc1c92bf90a40abc7510ab60ca53642180b73ba909bb8a77b28e25d8625db",
       "dossier_path": "07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md",
       "promoted_rules": [],
@@ -296329,7 +296344,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T16:29:28.404Z",
+      "verified_at": "2026-12-05T12:08:33.036Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -429555,6 +429570,84 @@
       "content_hash": "523ca8d2e6d409f3e50b0559721d39fac3615d8bb155e852802f4cb8b8788db0",
       "domain_letter": "F",
       "persisted_at": "2026-12-05T11:47:58.331Z"
+    },
+    "rule-12432": {
+      "learning_id": "rule-12432",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12432,
+      "title": "build(actix-http): require tokio-util 0.7.16",
+      "source_url": "https://github.com/actix/actix-web",
+      "source_version": "7cc312d6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T12:08:35.753Z"
+    },
+    "candidate_directive-build-actix-http-require-tokio-util-0-7-16": {
+      "item_id": "candidate_directive-build-actix-http-require-tokio-util-0-7-16",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D2O8-build-actix-http-require-tokio-util-0-7-16.md",
+      "title": "build(actix-http): require tokio-util 0.7.16",
+      "repository": "actix-actix-web-learnings",
+      "source_version": "HEAD",
+      "content_hash": "980da5c40510c10478964855effa029984941ec5e17d1361664b075e2e1e977f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T12:08:53.961Z"
+    },
+    "rule-12433": {
+      "learning_id": "rule-12433",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12433,
+      "title": "Bump version to 2026.12.4",
+      "source_url": "https://github.com/chrisbanes/skills",
+      "source_version": "179a4a5f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T12:08:40.479Z"
+    },
+    "candidate_directive-bump-version-to-2026-12-4": {
+      "item_id": "candidate_directive-bump-version-to-2026-12-4",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D42P-bump-version-to-2026-12-4.md",
+      "title": "Bump version to 2026.12.4",
+      "repository": "chrisbanes-skills-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b0c1a8d26b738088a13e06e26b6b8191a24aa649490353f00599ad53312bb8e5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T12:08:55.777Z"
+    },
+    "rule-12434": {
+      "learning_id": "rule-12434",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12434,
+      "title": "use async client in embeddings UDF",
+      "source_url": "https://github.com/pixeltable/pixeltable",
+      "source_version": "b0ce34c4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T12:08:49.057Z"
+    },
+    "candidate_directive-use-async-client-in-embeddings-udf": {
+      "item_id": "candidate_directive-use-async-client-in-embeddings-udf",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CZB6-use-async-client-in-embeddings-udf.md",
+      "title": "use async client in embeddings UDF",
+      "repository": "pixeltable/pixeltable",
+      "source_version": "b0ce34c4",
+      "content_hash": "3cc194094e08a2d69f0ff4f60a19ef71d197b97d3a39cf8b7ba1de565688d08d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T12:08:49.603Z"
     }
   },
   "ai-builder-brain": {

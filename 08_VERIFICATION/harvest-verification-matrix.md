@@ -16381,3 +16381,7 @@
 | `CYCLE-20261205-LU6M` | `2026-12-05T11:47:43.246Z` | `mtkennerly/ludusavi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`175e38f4...`) |
 | `CYCLE-20261205-LZ30` | `2026-12-05T11:47:49.596Z` | `mikepenz/multiplatform-markdown-renderer` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12431` | Yes (`b8d71a52...`) |
 | `CYCLE-20261205-0CT5` | `2026-12-05T11:59:00.569Z` | `deepseek-ai/DeepSeek-V4.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-learnings.md` | Yes (`bbb35734...`) |
+| `CYCLE-20261205-CMQ7` | `2026-12-05T12:08:33.295Z` | `akatz-ai/MiniMax-H3-Character-Swap-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md` | Yes (`675dc1c9...`) |
+| `CYCLE-20261205-COT3` | `2026-12-05T12:08:35.991Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12432` | Yes (`b17d82e5...`) |
+| `CYCLE-20261205-CSHS` | `2026-12-05T12:08:40.768Z` | `chrisbanes/skills` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12433` | Yes (`9f7598a9...`) |
+| `CYCLE-20261205-CZ3U` | `2026-12-05T12:08:49.338Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12434` | Yes (`7cb58fbf...`) |

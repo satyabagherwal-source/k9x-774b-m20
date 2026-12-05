@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T11:59:15.226Z",
+  "last_updated": "2026-12-05T12:08:56.045Z",
   "total_records": 3429,
   "domains": {
     "A": {
@@ -10525,8 +10525,8 @@
       "title": "Research & Knowledge Intelligence: akatz-ai/MiniMax-H3-Character-Swap-LoRA Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-akatz-ai-minimax-h3-character-swap-lora-research-knowledge-intelligence-akatz.md",
       "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
-      "content_hash": "88429546a8216c5451e5e7c672ec503e3237e5f00b09e6462fa4a2c0c2b1a8c9",
-      "created_at": "2026-12-01T16:29:28.970Z"
+      "content_hash": "e803182a3b02bc43535b19af7764214b520a6cb2ed559ead12cbd37fc57be390",
+      "created_at": "2026-12-05T12:08:33.558Z"
     },
     "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-core-invariants",
@@ -10585,8 +10585,8 @@
       "title": "Research & Knowledge Intelligence: hf-akatz-ai-minimax-h3-character-swap-lora-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-akatz-ai-minimax-h3-character-swap-lora-learnings-research-knowledge-intellig.md",
       "repository": "hf-akatz-ai-minimax-h3-character-swap-lora-learnings",
-      "content_hash": "65eb094357846aac1342546e93f559ca6715aea9cfab55890e5b4bf34e9ba96b",
-      "created_at": "2026-12-01T16:29:47.566Z"
+      "content_hash": "f93af7f5b26f8b3e04f5d8a1d163d79b6cd9c68ba22599eb367b6889f7e6b610",
+      "created_at": "2026-12-05T12:08:54.896Z"
     },
     "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-learnings-core-invaria",
@@ -10945,8 +10945,8 @@
       "title": "Technical Construction Intelligence: actix/actix-web Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-technical-construction-intelligence-actix-actix-web-core-invaria.md",
       "repository": "actix/actix-web",
-      "content_hash": "0a40ef2a0e8a6b5b2e26f2ce8a2954af34fa6fc75dd2958c98cf1d0803ac0ef4",
-      "created_at": "2026-12-03T00:08:49.215Z"
+      "content_hash": "1b2ce67494ef8ff57fd394964f04ffd8786c085b9e89b4587babade20d2833f3",
+      "created_at": "2026-12-05T12:08:36.456Z"
     },
     "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-core-invariants",
@@ -11014,8 +11014,8 @@
       "title": "Technical Construction Intelligence: actix-actix-web-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-learnings-technical-construction-intelligence-actix-actix-web-le.md",
       "repository": "actix-actix-web-learnings",
-      "content_hash": "5d0a05096825c77465eb42f9fc6083ece68b4d7ef90ffa88ec63b560d81b696f",
-      "created_at": "2026-12-03T00:09:08.206Z"
+      "content_hash": "7bd0f7add25c53c3de3337db69348b822cd587736a226429e88bb2eddfce7b85",
+      "created_at": "2026-12-05T12:08:54.184Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i",
@@ -23338,8 +23338,8 @@
       "title": "Content & Information Intelligence: pixeltable/pixeltable Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-content-information-intelligence-pixeltable-pixeltable-cor.md",
       "repository": "pixeltable/pixeltable",
-      "content_hash": "2847a6a8ac952e3fe09ae2ebbfb5bc65a4c303d0585a91be3257a89f7277c1c1",
-      "created_at": "2026-12-04T11:12:52.943Z"
+      "content_hash": "449ec4a1dbd944f4073da19db9af4564f0f984951988bd981dfa5b3da1337aff",
+      "created_at": "2026-12-05T12:08:49.905Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants",
@@ -24960,8 +24960,8 @@
       "title": "Technical Construction Intelligence: chrisbanes/skills Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chrisbanes-skills-technical-construction-intelligence-chrisbanes-skills-core-inv.md",
       "repository": "chrisbanes/skills",
-      "content_hash": "e2dc722577906550ec2680760280e270f13ac479bce28b1f67b5fc5c3b92fc35",
-      "created_at": "2026-12-02T22:56:55.014Z"
+      "content_hash": "c23bc262d29ed44b4c01ff040f930a99e51c7ce3e2e32a686d74ea6332943f30",
+      "created_at": "2026-12-05T12:08:41.226Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-learnings-core-invariants",
@@ -24969,8 +24969,8 @@
       "title": "Technical Construction Intelligence: chrisbanes-skills-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chrisbanes-skills-learnings-technical-construction-intelligence-chrisbanes-skill.md",
       "repository": "chrisbanes-skills-learnings",
-      "content_hash": "9323056ee1b79c3599c0f5dd8abb29bd5e4828f5cd6647dd3b789df6ebfc4ddf",
-      "created_at": "2026-12-02T22:57:11.258Z"
+      "content_hash": "5af7c5d62d07c820ffda06b45da2050edf9d86ce030285caa0bca6d60e1fb1a0",
+      "created_at": "2026-12-05T12:08:56.045Z"
     },
     "domain_intelligence-content-information-intelligence-kamgurgul-cpu-info-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kamgurgul-cpu-info-core-invariants",

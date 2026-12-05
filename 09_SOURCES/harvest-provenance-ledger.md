@@ -16414,3 +16414,7 @@ Every entry in this ledger must capture:
 | `learn-github-mtkennerly-ludusavi` | `https://github.com/mtkennerly/ludusavi` | `d4d72396` | Multi-dimensional audit evidence | 2026-12-05T11:47:43.252Z |
 | `learn-github-mikepenz-multiplatform-markdown-renderer` | `https://github.com/mikepenz/multiplatform-markdown-renderer` | `014997b0` | Multi-dimensional audit evidence | 2026-12-05T11:47:49.601Z |
 | `learn-huggingface-deepseek-ai-deepseek-v4-1-flash` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-05T11:59:00.575Z |
+| `learn-huggingface-akatz-ai-minimax-h3-character-swap-lora` | `https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA` | `hf-akatz-a` | Multi-dimensional audit evidence | 2026-12-05T12:08:33.298Z |
+| `learn-github-actix-actix-web` | `https://github.com/actix/actix-web` | `7cc312d6` | Multi-dimensional audit evidence | 2026-12-05T12:08:35.995Z |
+| `learn-github-chrisbanes-skills` | `https://github.com/chrisbanes/skills` | `179a4a5f` | Multi-dimensional audit evidence | 2026-12-05T12:08:40.772Z |
+| `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `b0ce34c4` | Multi-dimensional audit evidence | 2026-12-05T12:08:49.342Z |

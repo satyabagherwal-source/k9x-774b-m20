@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T11:59:00.587Z",
+  "last_updated": "2026-12-05T12:08:49.349Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -650,14 +650,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora",
-      "content_hash": "283c6726f8817eaedd70dcaa28a6c1f89f15ed4bf8ef8530f8a773ee04eabb59",
-      "verified_at": "2026-12-01T16:29:28.725Z",
+      "content_hash": "675dc1c92bf90a40abc7510ab60ca53642180b73ba909bb8a77b28e25d8625db",
+      "verified_at": "2026-12-05T12:08:33.305Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T16:29:28.725Z"
+      "last_updated": "2026-12-05T12:08:33.305Z"
     },
     "unsloth/Qwen-Image-2.1-GGUF": {
       "repository": "unsloth/Qwen-Image-2.1-GGUF",
@@ -5691,14 +5691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pixeltable-pixeltable",
-      "content_hash": "8cc8eb0a510ac17ddbd22b66a22725fbdf8695706ade1f2f0dfd458d0e81645f",
-      "verified_at": "2026-12-04T11:12:52.443Z",
+      "content_hash": "7cb58fbf1a77887e38ce170c94a173935f8bceb42086055d269e6f6e6aa09d17",
+      "verified_at": "2026-12-05T12:08:49.349Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T11:12:52.443Z"
+      "last_updated": "2026-12-05T12:08:49.349Z"
     },
     "honojs/hono": {
       "repository": "honojs/hono",
@@ -7911,14 +7911,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-actix-actix-web",
-      "content_hash": "2083ecfa604d3a3044cf96ba0f46f570a370878bb309efeb0dd60cc364d24465",
-      "verified_at": "2026-12-03T00:08:48.488Z",
+      "content_hash": "b17d82e5174d491f983df3f57c64ca2c090d296a11512e7b257aa4ab0596e300",
+      "verified_at": "2026-12-05T12:08:36.002Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T00:08:48.488Z"
+      "last_updated": "2026-12-05T12:08:36.002Z"
     },
     "wix/react-native-ui-lib": {
       "repository": "wix/react-native-ui-lib",
@@ -13356,14 +13356,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-chrisbanes-skills",
-      "content_hash": "31508976c6e2c95b266e2927aad959b14327f066b1c976078f81b08cd37384cb",
-      "verified_at": "2026-12-02T22:56:54.200Z",
+      "content_hash": "9f7598a93f2b552c6182350c75960558fabc40032d5367a6224ab6bff1626ea5",
+      "verified_at": "2026-12-05T12:08:40.778Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T22:56:54.200Z"
+      "last_updated": "2026-12-05T12:08:40.779Z"
     },
     "joreilly/Confetti": {
       "repository": "joreilly/Confetti",
