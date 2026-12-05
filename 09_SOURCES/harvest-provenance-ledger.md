@@ -16547,3 +16547,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-sentence-transformers-all-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/all-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-05T22:54:09.066Z |
 | `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `d0293b49` | Multi-dimensional audit evidence | 2026-12-05T22:54:11.045Z |
 | `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `1ba89eaf` | Multi-dimensional audit evidence | 2026-12-05T22:54:23.293Z |
+| `learn-huggingface-baai-bge-reranker-v2-m3` | `https://huggingface.co/BAAI/bge-reranker-v2-m3` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-05T23:07:30.238Z |
+| `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `94cd9fbb` | Multi-dimensional audit evidence | 2026-12-05T23:07:45.091Z |

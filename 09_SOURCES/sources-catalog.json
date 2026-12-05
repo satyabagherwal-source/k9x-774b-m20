@@ -1115,8 +1115,8 @@
     "sourceUrl": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
     "sourceVersion": "hf-baai-bge-reranker-v2-m3",
     "license": "Open-Source",
-    "contentHash": "aa7074f2a12b1b25d3646350e9e24cfee205987fc169a553beb24630b1ee62a3",
-    "lastHarvestedAt": "2026-12-02T01:06:43.971Z",
+    "contentHash": "de2c1ae97665a7c3884c53e9454ff9da94d0bc383f063eafc2c8baf45a8aa6fd",
+    "lastHarvestedAt": "2026-12-05T23:07:30.238Z",
     "learningId": "learn-huggingface-baai-bge-reranker-v2-m3"
   },
   "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese": {
@@ -11963,10 +11963,10 @@
     "repository": "apache/pinot",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/pinot",
-    "sourceVersion": "fbf1cf6e",
+    "sourceVersion": "94cd9fbb",
     "license": "Apache-2.0",
-    "contentHash": "bb80cf9a76af7e21f170ea92f227bb65ae55c78b46e97c1223979a0347508b7b",
-    "lastHarvestedAt": "2026-12-05T00:26:12.300Z",
+    "contentHash": "27953b6b996e50e26749572037e03579ef72ca0f758805c835c0d83313a24693",
+    "lastHarvestedAt": "2026-12-05T23:07:45.091Z",
     "learningId": "learn-github-apache-pinot"
   },
   "n1neman-sapper-v2": {

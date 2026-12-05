@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-SRZA",
-    "timestamp": "2026-12-04T05:05:32.326Z",
-    "repository": "infiniflow/infinity",
-    "learningId": "learn-github-infiniflow-infinity",
-    "contentHash": "c9a1c3aa9c4c097c7f99c10597fd8a9817d274392f0a3eb80f1cf35accdaf935",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-5VWL",
-    "timestamp": "2026-12-04T05:15:43.941Z",
-    "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
-    "learningId": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic",
-    "contentHash": "30748092284965201cbdcef796779c4d113b2291afc28bdd9b5cc3983ba8b501",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-IDNU",
     "timestamp": "2026-12-04T05:25:26.826Z",
     "repository": "NousResearch/Arete-27B",
@@ -7490,6 +7460,36 @@
     "repository": "volcengine/OpenViking",
     "learningId": "learn-github-volcengine-openviking",
     "contentHash": "06f67ed19ec92adf5ef98b39c78674a7eb3a67e199b1318efb71def3b762f189",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-W1MG",
+    "timestamp": "2026-12-05T23:07:30.232Z",
+    "repository": "BAAI/bge-reranker-v2-m3",
+    "learningId": "learn-huggingface-baai-bge-reranker-v2-m3",
+    "contentHash": "de2c1ae97665a7c3884c53e9454ff9da94d0bc383f063eafc2c8baf45a8aa6fd",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-WD32",
+    "timestamp": "2026-12-05T23:07:45.086Z",
+    "repository": "apache/pinot",
+    "learningId": "learn-github-apache-pinot",
+    "contentHash": "27953b6b996e50e26749572037e03579ef72ca0f758805c835c0d83313a24693",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

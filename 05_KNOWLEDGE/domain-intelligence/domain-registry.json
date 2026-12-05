@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T22:54:34.154Z",
+  "last_updated": "2026-12-05T23:07:52.526Z",
   "total_records": 3454,
   "domains": {
     "A": {
@@ -10187,8 +10187,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "e65f653e7aea0d4a79acf4ec3779c633eed5a486f54ce3bb5c35da431646cf42",
-      "created_at": "2026-12-05T21:07:21.910Z"
+      "content_hash": "03fe6f348122d56bcba86b06ee89010c0f8d9d5e5e87794d4e8c595917e71cb4",
+      "created_at": "2026-12-05T23:07:52.526Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -18249,8 +18249,8 @@
       "title": "Content & Information Intelligence: apache/pinot Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-pinot-content-information-intelligence-apache-pinot-core-invariants.md",
       "repository": "apache/pinot",
-      "content_hash": "6f9c6b73b868b4ac179315dc833931e05a1c815dc45542e2123ca12410d1a1df",
-      "created_at": "2026-12-05T00:26:12.840Z"
+      "content_hash": "f575a16fcf1874c2a84e672fc6e67651325cc167980f0c8c43499fa299ca60c6",
+      "created_at": "2026-12-05T23:07:45.802Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants",
@@ -28378,8 +28378,8 @@
       "title": "Content & Information Intelligence: apache-pinot-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-pinot-learnings-content-information-intelligence-apache-pinot-learnings-c.md",
       "repository": "apache-pinot-learnings",
-      "content_hash": "855cf0a3fcac217082bd0a4a008bd41e9099b0caa98c62c050a1fa463bce679d",
-      "created_at": "2026-12-05T00:26:19.666Z"
+      "content_hash": "d0299ec7554362962042471bf22a2647b03bb0ee4bfa50da98b0690e7a5fcbe6",
+      "created_at": "2026-12-05T23:07:51.075Z"
     },
     "domain_intelligence-research-knowledge-intelligence-speridlabs-idol-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-speridlabs-idol-core-invariants",
@@ -33792,8 +33792,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-reranker-v2-m3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-reranker-v2-m3-research-knowledge-intelligence-baai-bge-reranker-v2-.md",
       "repository": "BAAI/bge-reranker-v2-m3",
-      "content_hash": "41fdbff72b8a70659b954a04077b53606c6f319f720b536ef998911bdca98349",
-      "created_at": "2026-12-02T01:06:44.277Z"
+      "content_hash": "8eaab2054d5b7e3fa35baa19b516e16a978646b5f7c0f6ced1e562b1eb59ca41",
+      "created_at": "2026-12-05T23:07:30.582Z"
     },
     "domain_intelligence-technical-construction-intelligence-octodns-octodns-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-octodns-octodns-core-invariants",
@@ -33852,8 +33852,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-reranker-v2-m3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-reranker-v2-m3-learnings-research-knowledge-intelligence-hf-baai-bge.md",
       "repository": "hf-baai-bge-reranker-v2-m3-learnings",
-      "content_hash": "266b4c2b6864a5796beb7d5fb6bd3f05e96eb11b994d36cb7a090fceda59d893",
-      "created_at": "2026-12-02T01:06:57.228Z"
+      "content_hash": "18a4cb44812c691f57dbc35a76011aa280fb08248768c76e4a630f8eac9b8f66",
+      "created_at": "2026-12-05T23:07:49.550Z"
     },
     "domain_intelligence-architecture-intelligence-nezhahq-nezha-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nezhahq-nezha-core-invariants",

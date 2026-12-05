@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T22:54:33.831Z",
+  "last_updated": "2026-12-05T23:07:52.195Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68061,11 +68061,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-LJDZ",
+      "id": "CD-WIKF",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-LJDZ-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-WIKF-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-05",
@@ -111588,6 +111588,35 @@
       "source_repo": "volcengine-openviking",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D19DAF-docs-onboarding-simplify-team-onboarding.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-WHEF",
+      "directive_title": "Bound archive extraction for controller segment uploads",
+      "source_repo": "apache-pinot-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WHEF-bound-archive-extraction-for-controller-segment-uploads.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-158ABC",
+      "directive_title": "Bound archive extraction for controller segment uploads",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "apache-pinot",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-158ABC-bound-archive-extraction-for-controller-.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-REV-AD9353",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AD9353-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-05"
     }
   ]

@@ -16514,3 +16514,5 @@
 | `CYCLE-20261205-EVFP` | `2026-12-05T22:54:09.061Z` | `sentence-transformers/all-mpnet-base-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-all-mpnet-base-v2-learnings.md` | Yes (`3a58ed84...`) |
 | `CYCLE-20261205-EWYN` | `2026-12-05T22:54:11.039Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12489` | Yes (`9678210c...`) |
 | `CYCLE-20261205-F6EV` | `2026-12-05T22:54:23.287Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12490` | Yes (`06f67ed1...`) |
+| `CYCLE-20261205-W1MG` | `2026-12-05T23:07:30.232Z` | `BAAI/bge-reranker-v2-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-reranker-v2-m3-learnings.md` | Yes (`de2c1ae9...`) |
+| `CYCLE-20261205-WD32` | `2026-12-05T23:07:45.086Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12491` | Yes (`27953b6b...`) |

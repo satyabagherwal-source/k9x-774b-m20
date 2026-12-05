@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T22:54:23.304Z",
+  "last_updated": "2026-12-05T23:07:45.102Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1475,14 +1475,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-reranker-v2-m3",
-      "content_hash": "aa7074f2a12b1b25d3646350e9e24cfee205987fc169a553beb24630b1ee62a3",
-      "verified_at": "2026-12-02T01:06:43.981Z",
+      "content_hash": "de2c1ae97665a7c3884c53e9454ff9da94d0bc383f063eafc2c8baf45a8aa6fd",
+      "verified_at": "2026-12-05T23:07:30.248Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T01:06:43.981Z"
+      "last_updated": "2026-12-05T23:07:30.248Z"
     },
     "jonatasgrosman/wav2vec2-large-xlsr-53-japanese": {
       "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
@@ -18006,14 +18006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-pinot",
-      "content_hash": "bb80cf9a76af7e21f170ea92f227bb65ae55c78b46e97c1223979a0347508b7b",
-      "verified_at": "2026-12-05T00:26:12.309Z",
+      "content_hash": "27953b6b996e50e26749572037e03579ef72ca0f758805c835c0d83313a24693",
+      "verified_at": "2026-12-05T23:07:45.102Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T00:26:12.309Z"
+      "last_updated": "2026-12-05T23:07:45.102Z"
     },
     "N1nEmAn/sapper-v2": {
       "repository": "N1nEmAn/sapper-v2",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T00:26:19.226Z",
+  "timestamp": "2026-12-05T23:07:50.490Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apache-pinot-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apache-pinot-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T00:26:19.226Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T23:07:50.490Z`  
 > **Learning ID**: `LEARN-EVO-apache-pinot-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apache-pinot-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source**: github ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
-> **Source Version**: `fbf1cf6e`  
+> **Source Version**: `94cd9fbb`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T00:26:10.839Z  
+> **Timestamp**: 2026-12-05T23:07:43.407Z  
 > **Learning ID**: `learn-github-apache-pinot`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T00:26:10.834Z  
+> **Harvest Timestamp**: 2026-12-05T23:07:43.401Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Apache Pinot: a real-time analytics database for low-latency SQL and vector search, serving user-facing and agent-facing applications
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 6181 stars
+- **Stars / Engagement**: 6180 stars
 
 ---
 
@@ -2024,491 +2024,874 @@ const syncTableSchemaData = (data, showFieldType) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fbf1cf6e` (2026-12-05)
-**Commit Message**: Validate segment upload source URIs (#20427)
+### Incident Patch 1: `94cd9fbb` (2026-12-05)
+**Commit Message**: Bound archive extraction for controller segment uploads (#20458)
 
-* Validate segment upload source URIs
+* Bound batch segment metadata archive extraction
 
-Use one source policy for segment uploads, validate configured staging prefixes on startup, and exercise the supported upload modes with the focused authorization and ingestion suites.
+* Honor inclusive batch metadata limits
 
-* Preserve HDFS staging support for metadata uploads
+Check the entry count independently from byte accounting and size the batch default for wide tables. TarCompressionUtilsTest exercises a normal metadata archive at and immediately above the byte limit.
 
-**File**: `pinot-common/src/main/java/org/apache/pinot/common/utils/FileUploadDownloadClient.java` (modified, +8/-0)
+* Apply archive limits to controller segment uploads
+
+Use separate metadata and full-segment limits, validate them at startup, and document HTTP 413 across the upload routes.
+
+**File**: `pinot-common/src/main/java/org/apache/pinot/common/utils/TarCompressionUtils.java` (modified, +67/-8)
 ```diff
-@@ -1039,6 +1039,14 @@ public int downloadFile(URI uri, File dest, AuthProvider authProvider, List<Head
-     return _httpClient.downloadFile(uri, connectionRequestTimeoutMs, socketTimeoutMs, dest, authProvider, httpHeaders);
+@@ -44,6 +44,7 @@
+ import org.apache.commons.compress.compressors.CompressorException;
+ import org.apache.commons.compress.compressors.CompressorStreamFactory;
+ import org.apache.commons.io.IOUtils;
++import org.apache.commons.io.input.BoundedInputStream;
+ import org.apache.commons.lang3.StringUtils;
+ import org.apache.pinot.common.compression.Lz4CompressorStreamProvider;
+ 
+@@ -199,7 +200,25 @@ public static List<File> untar(File inputFile, File outputDir)
+   public static List<File> untar(File inputFile, File outputDir, @Nullable ArchivePathBudget pathBudget)
+       throws IOException {
+     try (InputStream fileIn = Files.newInputStream(inputFile.toPath())) {
+-      return untarWithRateLimiter(fileIn, outputDir, NO_DISK_WRITE_RATE_LIMIT, pathBudget);
++      return untar(fileIn, outputDir, NO_DISK_WRITE_RATE_LIMIT, -1, -1, pathBudget);
++    }
++  }
++
++  /// Extracts a compressed TAR with positive limits on decompressed bytes and file/directory entries.
++  /// The byte limit applies to both the TAR stream and the total size of the extracted files.
++  public static List<File> untarWithLimits(File inputFile, File outputDir, long maxExpandedBytes, int maxEntries)
++      throws IOException {
++    return untarWithLimits(inputFile, outputDir, maxExpandedBytes, maxEntries, null);
++  }
++
++  /// Extracts a compressed TAR with byte and entry limits and an optional shared path budget.
++  public static List<File> untarWithLimits(File inputFile, File outputDir, long maxExpandedBytes, int maxEntries,
++      @Nullable ArchivePathBudget pathBudget)
++      throws IOException {
++    Preconditions.checkArgument(maxExpandedBytes > 0, "Archive byte limit must be positive");
++    Preconditions.checkArgument(maxEntries > 0, "Archive entry limit must be positive");
++    try (InputStream fileIn = Files.newInputStream(inputFile.toPath())) {
++      return untar(fileIn, outputDir, NO_DISK_WRITE_RATE_LIMIT, maxExpandedBytes, maxEntries, pathBudget);
+     }
    }
  
-+  /// Download a file without following redirects, using the configured transport and authentication.
-+  public int downloadFileWithoutRedirects(URI uri, File dest, AuthProvider authProvider, List<Header> httpHeaders,
-+      int connectionRequestTimeoutMs, int socketTimeoutMs)
-+      throws IOException, HttpErrorStatusException {
-+    return _httpClient.downloadFile(uri, connectionRequestTimeoutMs, socketTimeoutMs, dest, authProvider, httpHeaders,
-+        false);
-+  }
-+
-   /// Download and untar a file in a streamed way with rate limit
-   ///
-   /// @param uri URI
-```
-
-**File**: `pinot-common/src/main/java/org/apache/pinot/common/utils/fetcher/HttpSegmentFetcher.java` (modified, +53/-8)
-```diff
-@@ -22,6 +22,8 @@
- import com.google.common.net.InetAddresses;
- import java.io.File;
- import java.io.IOException;
-+import java.net.Inet4Address;
-+import java.net.InetAddress;
- import java.net.URI;
- import java.util.LinkedList;
- import java.util.List;
-@@ -79,16 +81,31 @@ protected void doInit(PinotConfiguration config) {
-   @Override
-   public void fetchSegmentToLocal(URI downloadURI, File dest)
-       throws Exception {
-+    fetchSegmentToLocal(downloadURI, dest, false);
-+  }
-+
-+  void fetchSegmentToLocalForUpload(URI downloadURI, File dest)
-+      throws Exception {
-+    fetchSegmentToLocal(downloadURI, dest, true);
-+  }
-+
-+  private void fetchSegmentToLocal(URI downloadURI, File dest, boolean forUpload)
-+      throws Exception {
-     // Create a RoundRobinURIProvider to round robin IP addresses when retry uploading. Otherwise may always try to
-     // download from a same broken host as: 1) DNS may not RR the IP addresses 2) OS cache the DNS resolution result.
-     RoundRobinURIProvider uriProvider = new RoundRobinURIProvider(List.of(downloadURI), true);
-+    if (forUpload) {
-+      validateUploadAddresses(downloadURI.getHost(), uriProvider);
-+    }
+@@ -217,24 +236,38 @@ public static List<File> untar(InputStream inputStream, File outputDir)
+   /// For security reason, the untarred files must reside in the output directory.
+   public static List<File> untarWithRateLimiter(InputStream inputStream, File outputDir, long maxStreamRateInByte)
+       throws IOException {
+-    return untarWithRateLimiter(inputStream, outputDir, maxStreamRateInByte, null);
++    return untar(inputStream, outputDir, maxStreamRateInByte, -1, -1, null);
+   }
  
-     int retryCount = getRetryCount(uriProvider);
- 
-     _logger.info("Retry downloading for {} times. retryCount from pinot server config: {}, number of IP addresses for "
--        + "download URI: {}", retryCount, _retryCount, uriProvider.numAddresses());
-+        + "download source {}", retryCount, _retryCount, uriProvider.numAddresses(),
-+        forUpload ? downloadURI.getHost() : downloadURI);
-     RetryPolicies.exponentialBackoffRetryPolicy(retryCount, _retryWaitMs, _retryDelayScaleFactor).attempt(() -> {
-       URI uri = uriProvider.next();
-+      Object source = forUpload ? downloadURI.getHost() : uri;
-       try {
-         String hostName = downloadURI.getHost();
-         int port = downloadURI.getPort();
-@@ -99,9 +116,12 @@ public void fetchSegmentToLocal(URI downloadURI, File dest)
-         if (!InetAddresses.isInetAddress(hostName)) {
-           httpHeaders.add(new BasicHeader(HttpHeaders.HOST, hostName + ":" + port));
-         }
--        int statusCode = _httpClient.downloadFile(uri, dest, _authProvider, httpHeaders, _connectionRequestTimeoutMs,
--            _socketTimeoutMs);
--        _logger.info("Downloaded segment from: {} to: {} of size: {}; Response status code: {}", uri, dest,
-+        int statusCode = forUpload
-+            ? _httpClient.downloadFileWithoutRedirects(uri, dest, _authProvider, httpHeaders,
-+                _connectionRequestTimeoutMs, _socketTimeoutMs)
-+            : _httpClient.downloadFile(uri, dest, _authProvider, httpHeaders, _connectionRequestTimeoutMs,
-+                _socketTimeoutMs);
-+        _logger.info("Downloaded segment from: {} to: {} of size: {}; Response status code: {}", source, dest,
-             dest.length(), statusCode);
-         return true;
-       } catch (HttpErrorStatusException e) {
-@@ -110,22 +130,47 @@ public void fetchSegmentToLocal(URI downloadURI, File dest)
-           // Temporary exception
-           // 404 is treated as a temporary exception, as the downloadURI may be backed by multiple hosts,
-           // if singe host is down, can retry with another host.
--          _logger.warn("Got temporary error status code: {} while downloading segment from: {} to: {}", statusCode, uri,
--              dest, e);
-+          _logger.warn("Got temporary error status code: {} while downloading segment from: {} to: {}", statusCode,
-+              source, dest, e);
-           return false;
-         } else {
-           // Permanent exception
-           _logger.error("Got permanent error status code: {} while downloading segment from: {} to: {}, won't retry",
--              statusCode, uri, dest, e);
-+              statusCode, source, dest, e);
-           throw e;
-         }
-       } catch (Exception e) {
--        _logger.warn("Caught exception while downloading segment from: {} to: {}", uri, dest, e);
-+        if (forUpload) {
-+          _logger.warn("Could not download segment from {}: {}", source, e.getClass().getSimpleName());
-+        } else {
-+          _logger.warn("Caught exception while downloading segment from: {} to: {}", source, dest, e);
+-  private static List<File> untarWithRateLimiter(InputStream inputStream, File outputDir, long maxStreamRateInByte,
+-      @Nullable ArchivePathBudget pathBudget)
++  private static List<File> untar(InputStream inputStream, File outputDir, long maxStreamRateInByte,
++      long maxExpandedBytes, int maxEntries, @Nullable ArchivePathBudget pathBudget)
+       throws IOException {
+     String outputDirCanonicalPath = outputDir.getCanonicalPath();
+     // Prevent partial path traversal
+     if (!outputDirCanonicalPath.endsWith(File.separator)) {
+       outputDirCanonicalPath += File.separator;
+     }
+     List<File> untarredFiles = new ArrayList<>();
++    long remainingFileBytes = maxExpandedBytes;
+     try (InputStream bufferedIn = new BufferedInputStream(inputStream);
+         InputStream compressorIn = COMPRESSOR_STREAM_FACTORY.createCompressorInputStream(bufferedIn);
+-        TarArchiveInputStream tarIn = pathBudget == null ? new TarArchiveInputStream(compressorIn)
+-            : new PathBudgetTarInputStream(compressorIn, pathBudget)) {
+-      ArchiveEntry entry;
++        TarArchiveInputStream tarIn = newTarInputStream(compressorIn, maxExpandedBytes, pathBudget)) {
++      TarArchiveEntry entry;
+       while ((entry = tarIn.getNextEntry()) != null) {
++        if (maxEntries > 0 && untarredFiles.size() == maxEntries) {
++          throw new ArchiveExtractionLimitException("Archive exceeds the entry limit");
 +        }
-         return false;
-       }
-     });
++        if (maxExpandedBytes > 0) {
++          // The logical size can exceed the TAR stream size for sparse files.
++          long fileBytes = entry.getRealSize();
++          if (fileBytes < 0) {
++            throw new IOException("Invalid archive entry size");
++          }
++          if (fileBytes > remainingFileBytes) {
++            throw new ArchiveExtractionLimitException("Archive exceeds the expanded byte limit");
++          }
++          remainingFileBytes -= fileBytes;
++        }
+         String entryName = entry.getName();
+         if (pathBudget != null) {
+           pathBudget.charge(entryName);
+@@ -287,6 +320,32 @@ private static List<File> untarWithRateLimiter(InputStream inputStream, File out
+     return untarredFiles;
    }
  
-+  private static void validateUploadAddresses(String host, RoundRobinURIProvider uriProvider) {
-+    // The caller approves the URI's origin. A loopback address is usable only as a literal in that origin.
-+    boolean literalHost = InetAddresses.isUriInetAddress(host);
-+    for (int i = 0; i < uriProvider.numAddresses(); i++) {
-+      InetAddress address = InetAddresses.forUriString(uriProvider.next().getHost());
-+      if (address.isAnyLocalAddress() || address.isLinkLocalAddress() || address.isMulticastAddress()
-+          || (address.isLoopbackAddress() && !literalHost) || isReservedIPv4Address(address)) {
-+        throw new IllegalArgumentException("HTTP upload source resolves to a restricted ad
++  private static TarArchiveInputStream newTarInputStream(InputStream inputStream, long maxExpandedBytes,
++      @Nullable ArchivePathBudget pathBudget)
++      throws IOException {
++    InputStream tarStream = inputStream;
++    if (maxExpandedBytes > 0) {
++      tarStream = BoundedInputStream.builder().setInputStream(inputStream).setMaxCount(maxExpand
 ```
 
-**File**: `pinot-common/src/main/java/org/apache/pinot/common/utils/fetcher/SegmentFetcherFactory.java` (modified, +21/-0)
+**File**: `pinot-common/src/test/java/org/apache/pinot/common/utils/TarCompressionUtilsTest.java` (modified, +21/-0)
 ```diff
-@@ -22,6 +22,7 @@
- import java.net.URI;
- import java.util.HashMap;
- import java.util.List;
-+import java.util.Locale;
- import java.util.Map;
- import java.util.concurrent.atomic.AtomicInteger;
- import java.util.function.Supplier;
-@@ -124,6 +125,26 @@ public static void fetchSegmentToLocal(URI uri, File dest)
-     getSegmentFetcher(uri.getScheme()).fetchSegmentToLocal(uri, dest);
-   }
- 
-+  /// Fetches a segment for an upload after the caller validates the source against its upload policy.
-+  /// HTTP(S) uploads require a built-in fetcher so the transport can enforce destination checks and disable redirects.
-+  public static void fetchSegmentToLocalForUpload(URI uri, File dest)
-+      throws Exception {
-+    String scheme = uri.getScheme();
-+    if (CommonConstants.HTTP_PROTOCOL.equalsIgnoreCase(scheme)
-+        || CommonConstants.HTTPS_PROTOCOL.equalsIgnoreCase(scheme)) {
-+      if (uri.getHost() == null || uri.getRawUserInfo() != null) {
-+        throw new IllegalArgumentException("Invalid HTTP upload source");
-+      }
-+      SegmentFetcher fetcher = getSegmentFetcher(scheme.toLowerCase(Locale.ROOT));
-+      if (fetcher.getClass() != HttpSegmentFetcher.class && fetcher.getClass() != HttpsSegmentFetcher.class) {
-+        throw new IllegalArgumentException("HTTP uploads require a built-in segment fetcher");
-+      }
-+      ((HttpSegmentFetcher) fetcher).fetchSegmentToLocalForUpload(uri, dest);
-+    } else {
-+      fetchSegmentToLocal(uri, dest);
-+    }
-+  }
-+
-   /// Fetches a segment from URI location to local.
-   public static void fetchSegmentToLocal(String uri, File dest)
-       throws Exception {
-```
-
-**File**: `pinot-common/src/main/java/org/apache/pinot/common/utils/http/HttpClient.java` (modified, +11/-2)
-```diff
-@@ -394,18 +394,27 @@ public SimpleHttpResponse sendMultipartPutRequest(String url, String body, @Null
-   public int downloadFile(URI uri, int connectionRequestTimeoutMs, int socketTimeoutMs, File dest,
-       AuthProvider authProvider, List<Header> httpHeaders)
-       throws IOException, HttpErrorStatusException {
-+    return downloadFile(uri, connectionRequestTimeoutMs, socketTimeoutMs, dest, authProvider, httpHeaders, true);
-+  }
-+
-+  /// Download a file with an explicit redirect policy for this request.
-+  public int downloadFile(URI uri, int connectionRequestTimeoutMs, int socketTimeoutMs, File dest,
-+      AuthProvider authProvider, List<Header> httpHeaders, boolean followRedirects)
-+      throws IOException, HttpErrorStatusException {
-     ClassicHttpRequest request = getDownloadFileRequest(uri, authProvider, httpHeaders);
- 
-     RequestConfig requestConfig =
-         RequestConfig.custom().setConnectionRequestTimeout(Timeout.ofMilliseconds(connectionRequestTimeoutMs))
--            .setResponseTimeout(Timeout.ofMilliseconds(socketTimeoutMs)).build();
-+            .setResponseTimeout(Timeout.ofMilliseconds(socketTimeoutMs)).setRedirectsEnabled(followRedirects).build();
-     HttpClientContext clientContext = HttpClientContext.create();
-     clientContext.setRequestConfig(requestConfig);
- 
-     try (CloseableHttpResponse response = _httpClient.execute(request, clientContext)) {
-       int statusCode = response.getCode();
-       if (statusCode >= 300) {
--        throw new HttpErrorStatusException(HttpClient.getErrorMessage(request, response), statusCode);
-+        String message = followRedirects ? HttpClient.getErrorMessage(request, response)
-+            : "Unexpected HTTP download status: " + statusCode;
-+        throw new HttpErrorStatusException(message, statusCode);
-       }
- 
-       HttpEntity entity = response.getEntity();
-```
-
-**File**: `pinot-common/src/test/java/org/apache/pinot/common/utils/fetcher/HttpSegmentFetcherTest.java` (modified, +43/-0)
-```diff
-@@ -18,16 +18,22 @@
-  */
- package org.apache.pinot.common.utils.fetcher;
- 
-+import com.sun.net.httpserver.HttpServer;
- import java.io.File;
- import java.io.IOException;
-+import java.net.InetSocketAddress;
- import java.net.URI;
-+import java.nio.file.Files;
- import java.util.List;
- import java.util.concurrent.ThreadLocalRandom;
- import java.util.function.Supplier;
- import org.apache.commons.io.FileUtils;
-+import org.apache.hc.core5.http.HttpStatus;
-+import org.apache.pinot.common.exception.HttpErrorStatusException;
- import org.apache.pinot.common.utils.FileUploadDownloadClient;
- import org.apache.pinot.spi.env.PinotConfiguration;
- import org.apache.pinot.spi.utils.retry.AttemptsExceededException;
-+import org.apache.pinot.spi.utils.retry.RetriableOperationException;
- import org.testng.Assert;
- import org.testng.annotations.BeforeClass;
- import org.testng.annotations.Test;
-@@ -130,6 +136,43 @@ public void testFetchSegmentToLocalFailureWithNoPeerServers()
-     segmentFetcher.fetchSegmentToLocal(SEGMENT_NAME, () -> uris, SEGMENT_FILE);
+@@ -113,6 +113,27 @@ public void testFile(String compressedTarFileExtension)
+     assertEquals(FileUtils.readFileToString(untarredFile, StandardCharsets.UTF_8), fileContent);
    }
  
 +  @Test
-+  public void testUploadFetchDoesNotFollowRedirects()
-+      throws Exception {
-+    HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
-+    File dest = Files.createTempFile("upload-segment", ".tar.gz").toFile();
-+    try (FileUploadDownloadClient client = new FileUploadDownloadClient()) {
-+      server.createContext("/redirect", exchange -> {
-+        exchange.getResponseHeaders().set("Location", "/segment");
-+        exchange.sendResponseHeaders(HttpStatus.SC_MOVED_TEMPORARILY, -1);
-+        exchange.close();
-+      });
-+      server.createContext("/segment", exchange -> {
-+        exchange.sendResponseHeaders(HttpStatus.SC_OK, 1);
-+        exchange.getResponseBody().write(0);
-+        exchange.close();
-+      });
-+      server.start();
-+      HttpSegmentFetcher fetcher = new HttpSegmentFetcher();
-+      fetcher.setHttpClient(client);
-+      fetcher.init(_fetcherConfig);
-+      URI redirect = URI.create("http://127.0.0.1:" + server.getAddress().getPort() + "/redirect");
++  public void testExpandedByteLimitIsInclusive()
++      throws IOException, CompressorException {
++    File metadata = new File(DATA_DIR, "metadata.properties");
++    FileUtils.writeStringToFile(metadata, "segment.name=testSegment", StandardCharsets.UTF_8);
++    for (String extension : TarCompressionUtils.COMPRESSOR_NAME_BY_FILE_EXTENSIONS.keySet()) {
++      File archive = new File(TAR_DIR, "metadata" + extension);
++      TarCompressionUtils.createCompressedTarFile(metadata, archive);
++      long expandedBytes;
++      try (InputStream bufferedIn = new BufferedInputStream(Files.newInputStream(archive.toPath()));
++          InputStream in = COMPRESSOR_STREAM_FACTORY.createCompressorInputStream(bufferedIn)) {
++        expandedBytes = in.transferTo(OutputStream.nullOutputStream());
++      }
 +
-+      RetriableOperationException exception = Assert.expectThrows(RetriableOperationException.class,
-+          () -> fetcher.fetchSegmentToLocalForUpload(redirect, dest));
-+      Assert.assertTrue(exception.getCause() instanceof HttpErrorStatusException);
-+      Assert.assertEquals(((HttpErrorStatusException) exception.getCause()).getStatusCode(),
-+          HttpStatus.SC_MOVED_TEMPORARILY);
-+      Assert.assertEquals(dest.length(), 0L);
++      assertEquals(TarCompressionUtils.untarWithLimits(archive, UNTAR_DIR, expandedBytes, 1),
++          List.of(new File(UNTAR_DIR, metadata.getName())));
++      expectThrows(TarCompressionUtils.ArchiveExtractionLimitException.class,
++          () -> TarCompressionUtils.untarWithLimits(archive, UNTAR_DIR, expandedBytes - 1, 1));
++    }
++  }
 +
-+      fetcher.fetchSegmentToLocal(redirect, dest);
-+      Assert.assertEquals(dest.length(), 1L);
-+    } finally {
-+      server.stop(0);
-+      FileUtils.deleteQuietly(dest);
+   @DataProvider(name = "lz4Implementations")
+   public Object[][] lz4Implementations() {
+     return new Object[][]{{CompressorStreamFactory.LZ4_FRAMED}, {LZ4_FAST}, {LZ4_HC}};
+```
+
+**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/BaseControllerStarter.java` (modified, +1/-1)
+```diff
+@@ -266,7 +266,7 @@ public void init(PinotConfiguration pinotConfiguration)
+         ControllerConf.DEFAULT_DISABLE_GROOVY);
+     applyCustomConfigs(_config);
+     _config.validateSegmentMetadataEntryLimits();
+-    _config.validateSegmentUploadArchivePathLimits();
++    _config.validateSegmentUploadArchiveLimits();
+     SegmentUploadSourcePolicy.validateConfiguredSources(_config);
+     _config.setClusterIngestionGroovyDisabled(ingestionGroovyDisabled);
+ 
+```
+
+**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/ControllerConf.java` (modified, +73/-8)
+```diff
+@@ -28,9 +28,11 @@
+ import java.util.Random;
+ import java.util.concurrent.ConcurrentHashMap;
+ import java.util.concurrent.TimeUnit;
++import java.util.function.LongSupplier;
+ import java.util.stream.Collectors;
+ import javax.annotation.Nullable;
+ import org.apache.commons.configuration2.Configuration;
++import org.apache.commons.configuration2.ex.ConversionException;
+ import org.apache.commons.lang3.StringUtils;
+ import org.apache.helix.controller.rebalancer.strategy.AutoRebalanceStrategy;
+ import org.apache.pinot.common.protocols.SegmentCompletionProtocol;
+@@ -383,6 +385,26 @@ public static long getRandomInitialDelayInSeconds() {
+   /// Match the stored raw table name exactly, including case, even when table lookup is case-insensitive.
+   /// Percent-encode commas in directory URI paths as %2C.
+   public static final String SEGMENT_UPLOAD_ALLOWED_SOURCES = "controller.segment.upload.allowedSources";
++  /// Maximum bytes for both the expanded metadata TAR (including framing) and the total extracted file size of
++  /// each batch segment upload. Defaults to 512 MiB. Larger batches return HTTP 413 and must be submitted as smaller
++  /// jobs or use a higher controller limit.
++  public static final String BATCH_SEGMENT_METADATA_MAX_EXPANDED_BYTES =
++      "controller.segment.upload.batch.metadata.max.expanded.bytes";
++  /// Maximum number of files and directories in each batch upload metadata TAR. Defaults to 100,000.
++  public static final String BATCH_SEGMENT_METADATA_MAX_ENTRIES =
++      "controller.segment.upload.batch.metadata.max.entries";
++  /// Maximum bytes for both the expanded TAR (including framing) and the total extracted file size of a single
++  /// metadata archive, including reingest and per-segment metadata within a batch. Defaults to 512 MiB.
++  public static final String SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES =
++      "controller.segment.upload.metadata.max.expanded.bytes";
++  /// Maximum number of files and directories in each single segment metadata TAR. Defaults to 100,000.
++  public static final String SEGMENT_UPLOAD_METADATA_MAX_ENTRIES = "controller.segment.upload.metadata.max.entries";
++  /// Maximum bytes for both the expanded TAR (including framing) and the total extracted file size of a full
++  /// segment archive in SEGMENT or URI mode. Defaults to 16 GiB. Increase it if valid uploads return HTTP 413.
++  public static final String SEGMENT_UPLOAD_ARCHIVE_MAX_EXPANDED_BYTES =
++      "controller.segment.upload.archive.max.expanded.bytes";
++  /// Maximum number of files and directories in each full segment TAR. Defaults to 100,000.
++  public static final String SEGMENT_UPLOAD_ARCHIVE_MAX_ENTRIES = "controller.segment.upload.archive.max.entries";
+   /// Positive maximum number of path components in a segment upload archive entry.
+   public static final String SEGMENT_UPLOAD_ARCHIVE_MAX_PATH_DEPTH =
+       "controller.segment.upload.archive.max.path.depth";
+@@ -454,6 +476,12 @@ public static long getRandomInitialDelayInSeconds() {
+   public static final String DEFAULT_REBALANCE_PRE_CHECKER =
+       "org.apache.pinot.controller.helix.core.rebalance.DefaultRebalancePreChecker";
+   public static final long DEFAULT_SEGMENT_UPLOAD_TIMEOUT_IN_MILLIS = 600_000L; // 10 minutes
++  public static final long DEFAULT_BATCH_SEGMENT_METADATA_MAX_EXPANDED_BYTES = 512L * 1024 * 1024;
++  public static final int DEFAULT_BATCH_SEGMENT_METADATA_MAX_ENTRIES = 100_000;
++  public static final long DEFAULT_SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES = 512L * 1024 * 1024;
++  public static final int DEFAULT_SEGMENT_UPLOAD_METADATA_MAX_ENTRIES = 100_000;
++  public static final long DEFAULT_SEGMENT_UPLOAD_ARCHIVE_MAX_EXPANDED_BYTES = 16L * 1024 * 1024 * 1024;
++  public static final int DEFAULT_SEGMENT_UPLOAD_ARCHIVE_MAX_ENTRIES = 100_000;
+   public static final int DEFAULT_SEGMENT_UPLOAD_ARCHIVE_MAX_PATH_DEPTH = 32;
+   public static final int DEFAULT_SEGMENT_UPLOAD_ARCHIVE_MAX_ENTRY_NAME_LENGTH = 4_096;
+   public static final long DEFAULT_SEGMENT_UPLOAD_ARCHIVE_MAX_PATH_WORK = 64L * 1024 * 1024;
+@@ -1311,6 +1339,30 @@ public long getSegmentUploadTimeoutInMillis() {
+     return getProperty(SEGMENT_UPLOAD_TIMEOUT_IN_MILLIS, DEFAULT_SEGMENT_UPLOAD_TIMEOUT_IN_MILLIS);
+   }
+ 
++  public long getBatchSegmentMetadataMaxExpandedBytes() {
++    return getProperty(BATCH_SEGMENT_METADATA_MAX_EXPANDED_BYTES, DEFAULT_BATCH_SEGMENT_METADATA_MAX_EXPANDED_BYTES);
++  }
++
++  public int getBatchSegmentMetadataMaxEntries() {
++    return getProperty(BATCH_SEGMENT_METADATA_MAX_ENTRIES, DEFAULT_BATCH_SEGMENT_METADATA_MAX_ENTRIES);
++  }
++
++  public long getSegmentUploadMetadataMaxExpandedBytes() {
++    return getProperty(SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES, DEFAULT_SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES);
++  }
++
++  public int getSegmentUploadMetadataMaxEntries() {
++    return getProperty(SEGMENT_UPLOAD_METADATA_MAX_ENTRIES, DEFAULT_SEGMENT_UPLOAD_METADATA_MAX_ENTRIES);
++  }
++
++  public long getSegmentUploadArchiveMaxExpandedByte
+```
+
+**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/api/resources/PinotSegmentUploadDownloadRestletResource.java` (modified, +35/-16)
+```diff
+@@ -83,8 +83,8 @@
+ import org.apache.pinot.common.utils.FileUploadDownloadClient;
+ import org.apache.pinot.common.utils.FileUploadDownloadClient.FileUploadType;
+ import org.apache.pinot.common.utils.TarCompressionUtils;
++import org.apache.pinot.common.utils.TarCompressionUtils.ArchiveExtractionLimitException;
+ import org.apache.pinot.common.utils.TarCompressionUtils.ArchivePathBudget;
+-import org.apache.pinot.common.utils.TarCompressionUtils.ArchivePathLimitException;
+ import org.apache.pinot.common.utils.URIUtils;
+ import org.apache.pinot.common.utils.UploadedRealtimeSegmentName;
+ import org.apache.pinot.common.utils.fetcher.SegmentFetcherFactory;
+@@ -150,6 +150,7 @@ public class PinotSegmentUploadDownloadRestletResource {
+   private static final Logger LOGGER = LoggerFactory.getLogger(PinotSegmentUploadDownloadRestletResource.class);
+   private static final String TMP_DIR_PREFIX = "tmp-";
+   private static final String ENCRYPTED_SUFFIX = "_encrypted";
++  private static final String ARCHIVE_LIMIT_RESPONSE = "Upload archive exceeds a configured byte, entry, or path limit";
+ 
+   @Inject
+   PinotHelixResourceManager _pinotHelixResourceManager;
+@@ -354,7 +355,7 @@ private SuccessResponse uploadSegment(@Nullable String tableName, TableType tabl
+         decryptFile(crypterClassNameInHeader, tempEncryptedFile, tempDecryptedFile);
+       }
+ 
+-      SegmentMetadata segmentMetadata = getSegmentMetadata(tempDecryptedFile, tempSegmentDir);
++      SegmentMetadata segmentMetadata = getSegmentMetadata(tempDecryptedFile, tempSegmentDir, uploadType);
+ 
+       // Fetch segment name
+       String segmentName = segmentMetadata.getName();
+@@ -514,7 +515,7 @@ private SuccessResponse uploadReingestedSegment(String tableName, FormDataMultiP
+       tempSegmentDir = new File(provider.getUntarredFileTempDir(), tempFileName);
+ 
+       createSegmentFileFromMultipart(multiPart, tempTarFile);
+-      SegmentMetadata segmentMetadata = getSegmentMetadata(tempTarFile, tempSegmentDir);
++      SegmentMetadata segmentMetadata = getSegmentMetadata(tempTarFile, tempSegmentDir, FileUploadType.METADATA);
+       String segmentName = segmentMetadata.getName();
+ 
+       String clientAddress = InetAddress.getByName(request.getRemoteAddr()).getHostName();
+@@ -608,7 +609,7 @@ private SuccessResponse uploadSegments(String tableName, TableType tableType, Fo
+     try {
+       ArchivePathBudget pathBudget = newArchivePathBudget();
+       Map<String, SegmentMetadataInfo> segmentsMetadataInfoMap =
+-          createSegmentsMetadataInfoMap(multiPart, tempFiles, pathBudget);
++          createSegmentsMetadataInfoMap(multiPart, tempFiles, _controllerConf, pathBudget);
+       LOGGER.info("Uploading segments in batch mode of size: {}", segmentsMetadataInfoMap.size());
+       boolean copySegmentToFinalLocation = Boolean.parseBoolean(
+           extractHttpHeader(headers, FileUploadDownloadClient.CustomHeaders.COPY_SEGMENT_TO_DEEP_STORE));
+@@ -646,7 +647,7 @@ private SuccessResponse uploadSegments(String tableName, TableType tableType, Fo
+           decryptFile(crypterClassNameInHeader, tempEncryptedFile, tempDecryptedFile);
+         }
+ 
+-        SegmentMetadata segmentMetadata = getSegmentMetadata(tempDecryptedFile, tempSegmentDir, pathBudget);
++        SegmentMetadata segmentMetadata = getSegmentMetadata(tempDecryptedFile, tempSegmentDir, uploadType, pathBudget);
+         String segmentMetadataTableName =
+             normalizeTableName(segmentMetadata.getTableName(), tableType, headers, "segment metadata table name");
+         validateMatchingTableName(rawTableName, segmentMetadataTableName, "segment metadata table name");
+@@ -924,20 +925,31 @@ private ArchivePathBudget newArchivePathBudget() {
+   }
+ 
+   @VisibleForTesting
+-  SegmentMetadata getSegmentMetadata(File archive, File tempSegmentDir)
++  SegmentMetadata getSegmentMetadata(File archive, File tempSegmentDir, FileUploadType uploadType)
+       throws Exception {
+-    return getSegmentMetadata(archive, tempSegmentDir, newArchivePathBudget());
++    return getSegmentMetadata(archive, tempSegmentDir, uploadType, newArchivePathBudget());
+   }
+ 
+-  private static SegmentMetadata getSegmentMetadata(File archive, File tempSegmentDir, ArchivePathBudget pathBudget)
++  private SegmentMetadata getSegmentMetadata(File archive, File tempSegmentDir, FileUploadType uploadType,
++      ArchivePathBudget pathBudget)
+       throws Exception {
++    boolean metadataOnly = uploadType == FileUploadType.METADATA;
++    long maxExpandedBytes = metadataOnly ? _controllerConf.getSegmentUploadMetadataMaxExpandedBytes()
++        : _controllerConf.getSegmentUploadArchiveMaxExpandedBytes();
++    int maxEntries = metadataOnly ? _controllerConf.getSegmentUploadMetadataMaxEntries()
++        : _controllerConf.getSegmentUploadArchiveMaxEntries();
+     try {
+-      return new DefaultMetadataExtractor().extractMetadata(archive, tempSegmentDir, pathBudget);
+-    } catch (ArchivePathLimitException e) {
+-      throw new ControllerApplicationException
+```
+
+**File**: `pinot-controller/src/test/java/org/apache/pinot/controller/ControllerConfTest.java` (modified, +32/-0)
+```diff
+@@ -335,6 +335,38 @@ public void testSegmentMetadataMaxEntryLimitBelowDefault() {
+     expectThrows(IllegalStateException.class, conf::validateSegmentMetadataEntryLimits);
+   }
+ 
++  @Test
++  public void testSegmentUploadArchiveLimitDefaults() {
++    ControllerConf conf = new ControllerConf();
++    conf.validateSegmentUploadArchiveLimits();
++    Assert.assertEquals(conf.getSegmentUploadMetadataMaxExpandedBytes(), 512L * 1024 * 1024);
++    Assert.assertEquals(conf.getSegmentUploadMetadataMaxEntries(), 100_000);
++    Assert.assertEquals(conf.getSegmentUploadArchiveMaxExpandedBytes(), 16L * 1024 * 1024 * 1024);
++    Assert.assertEquals(conf.getSegmentUploadArchiveMaxEntries(), 100_000);
++  }
++
++  @Test
++  public void testSegmentUploadArchiveLimitValidation() {
++    for (String key : List.of(ControllerConf.BATCH_SEGMENT_METADATA_MAX_EXPANDED_BYTES,
++        ControllerConf.BATCH_SEGMENT_METADATA_MAX_ENTRIES, ControllerConf.SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES,
++        ControllerConf.SEGMENT_UPLOAD_METADATA_MAX_ENTRIES, ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_EXPANDED_BYTES,
++        ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_ENTRIES, ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_PATH_DEPTH,
++        ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_ENTRY_NAME_LENGTH,
++        ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_PATH_WORK)) {
++      ControllerConf conf = new ControllerConf(Map.of(key, 0));
++      IllegalStateException zero = expectThrows(IllegalStateException.class, conf::validateSegmentUploadArchiveLimits);
++      assertTrue(zero.getMessage().startsWith(key), zero.getMessage());
++
++      conf.setProperty(key, "invalid");
++      IllegalStateException malformed =
++          expectThrows(IllegalStateException.class, conf::validateSegmentUploadArchiveLimits);
++      assertTrue(malformed.getMessage().startsWith(key), malformed.getMessage());
++
++      conf.setProperty(key, 1);
++      conf.validateSegmentUploadArchiveLimits();
 +    }
 +  }
 +
    @Test
-   public void testFetchUntarSegmentToLocalStreamedSucceedAtFirstAttempt()
-       throws Exception {
+   public void testSegmentUploadRejectOutOfRetentionDefault() {
+     ControllerConf conf = new ControllerConf();
 ```
 
-**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/BaseControllerStarter.java` (modified, +2/-0)
+**File**: `pinot-controller/src/test/java/org/apache/pinot/controller/api/PinotSegmentUploadAuthorizationTest.java` (modified, +52/-0)
 ```diff
-@@ -101,6 +101,7 @@
- import org.apache.pinot.controller.api.events.MetadataEventNotifierFactory;
- import org.apache.pinot.controller.api.resources.ControllerFilePathProvider;
- import org.apache.pinot.controller.api.resources.InvalidControllerConfigException;
-+import org.apache.pinot.controller.api.upload.SegmentUploadSourcePolicy;
- import org.apache.pinot.controller.helix.RealtimeConsumerMonitor;
- import org.apache.pinot.controller.helix.SegmentStatusChecker;
- import org.apache.pinot.controller.helix.core.PinotHelixResourceManager;
-@@ -266,6 +267,7 @@ public void init(PinotConfiguration pinotConfiguration)
-     applyCustomConfigs(_config);
-     _config.validateSegmentMetadataEntryLimits();
-     _config.validateSegmentUploadArchivePathLimits();
-+    SegmentUploadSourcePolicy.validateConfiguredSources(_config);
-     _config.setClusterIngestionGroovyDisabled(ingestionGroovyDisabled);
- 
-     PinotInsecureMode.setPinotInInsecureMode(_config.getProperty(CommonConstants.CONFIG_OF_PINOT_INSECURE_MODE, false));
-```
-
-**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/ControllerConf.java` (modified, +12/-1)
-```diff
-@@ -1343,14 +1343,25 @@ public void setSegmentUploadTimeoutInMillis(long segmentUploadTimeoutInMillis) {
+@@ -290,6 +290,58 @@ databaseHeaders, uploadParameters(DATABASE_TABLE_NAME), HttpClient.DEFAULT_SOCKE
+     }
    }
  
-   public List<String> getSegmentUploadAllowedSources(@Nullable String rawTableName) {
-+    return getSegmentUploadAllowedSources(rawTableName, false);
-+  }
++  @Test
++  public void testArchiveLimitsReturnHttp413()
++      throws Exception {
++    String baseUrl = getControllerBaseApiUrl();
++    HttpServer segmentServer = startSegmentServer(Map.of(SEGMENT_A, _segmentA), new AtomicInteger());
++    String httpSegmentUri = segmentUrl(segmentServer, SEGMENT_A);
++    String stagingSegmentUri = _segmentA.toURI().toString();
++    Response.Status limitStatus = Response.Status.REQUEST_ENTITY_TOO_LARGE;
++    _controllerConfig.setProperty(ControllerConf.SEGMENT_UPLOAD_ALLOWED_SOURCES,
++        segmentUrl(segmentServer, "") + "," + _testDir.toURI());
++    _controllerConfig.setProperty(ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_EXPANDED_BYTES, 1L);
++    _controllerConfig.setProperty(ControllerConf.SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES, 1L);
++    try (FileUploadDownloadClient client = new FileUploadDownloadClient()) {
++      URI uploadUri = URI.create(baseUrl + "/segments");
++      URI v2UploadUri = URI.create(baseUrl + "/v2/segments");
++      for (URI uri : List.of(uploadUri, v2UploadUri)) {
++        assertHttpStatus(limitStatus, () -> uploadMultipart(client, uri, _segmentA, TABLE_A, List.of()));
++      }
++      assertHttpStatus(Response.Status.BAD_REQUEST,
++          () -> uploadJson(client, uploadUri, httpSegmentUri, TABLE_A, List.of()));
++      assertHttpStatus(limitStatus, () -> uploadJson(client, v2UploadUri, httpSegmentUri, TABLE_A, List.of()));
++      _controllerConfig.clearProperty(ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_EXPANDED_BYTES);
 +
-+  /// Returns every configured source prefix for startup validation, regardless of table scope.
-+  public List<String> getAllSegmentUploadAllowedSources() {
-+    return getSegmentUploadAllowedSources(null, true);
-+  }
-+
-+  private List<String> getSegmentUploadAllowedSources(@Nullable String rawTableName, boolean includeAllTables) {
-     List<String> allowed = new ArrayList<>();
-     for (String entry : getCommaSeparatedList(SEGMENT_UPLOAD_ALLOWED_SOURCES, List.of())) {
-       // An equals sign after the URI scheme is part of the URI, not a table selector.
-       int selector = entry.indexOf('=');
-       int scheme = entry.indexOf(':');
-       if (selector < 0 || (scheme >= 0 && scheme < selector)) {
-         allowed.add(entry);
--      } else if (rawTableName != null && entry.substring(0, selector).equals(rawTableName)) {
-+      } else if (selector == 0) {
-+        throw new IllegalArgumentException("Empty table name in " + SEGMENT_UPLOAD_ALLOWED_SOURCES);
-+      } else if (includeAllTables || entry.substring(0, selector).equals(rawTableName)) {
-         allowed.add(entry.substring(selector + 1));
-       }
-     }
-```
-
-**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/api/resources/PinotSegmentUploadDownloadRestletResource.java` (modified, +85/-70)
-```diff
-@@ -38,6 +38,7 @@
- import java.io.OutputStream;
- import java.net.InetAddress;
- import java.net.URI;
-+import java.net.URISyntaxException;
- import java.net.UnknownHostException;
- import java.nio.charset.StandardCharsets;
- import java.nio.file.Files;
-@@ -71,6 +72,7 @@
- import org.apache.commons.lang3.StringUtils;
- import org.apache.commons.lang3.tuple.ImmutablePair;
- import org.apache.commons.lang3.tuple.Pair;
-+import org.apache.pinot.common.metadata.segment.SegmentZKMetadata;
- import org.apache.pinot.common.metrics.ControllerGauge;
- import org.apache.pinot.common.metrics.ControllerMeter;
- import org.apache.pinot.common.metrics.ControllerMetrics;
-@@ -94,6 +96,8 @@
- import org.apache.pinot.controller.api.exception.ControllerApplicationException;
- import org.apache.pinot.controller.api.upload.SegmentMetadataInfo;
- import org.apache.pinot.controller.api.upload.SegmentUploadMetadata;
-+import org.apache.pinot.controller.api.upload.SegmentUploadSourcePolicy;
-+import org.apache.pinot.controller.api.upload.SegmentUploadSourcePolicy.Mode;
- import org.apache.pinot.controller.api.upload.SegmentValidationUtils;
- import org.apache.pinot.controller.api.upload.ZKOperator;
- import org.apache.pinot.controller.helix.core.PinotHelixResourceManager;
-@@ -288,7 +292,7 @@ private SuccessResponse uploadSegment(@Nullable String tableName, TableType tabl
-       boolean uploadedSegmentIsEncrypted = StringUtils.isNotEmpty(crypterClassNameInHeader);
-       FileUploadType uploadType = getUploadType(uploadTypeStr);
-       File destFile = uploadedSegmentIsEncrypted ? tempEncryptedFile : tempDecryptedFile;
--      long segmentSizeInBytes = -1;
-+      long segmentSizeInBytes;
-       switch (uploadType) {
-         case SEGMENT:
-           if (multiPart == null) {
-@@ -311,7 +315,15 @@ private SuccessResponse uploadSegment(@Nullable String tableName, TableType tabl
-                 "Source download URI is required in header field 'DOWNLOAD_URI' for URI upload mode",
-                 Response.Status.BAD_REQUEST);
-           }
--          downloadSegmentFileFromURI(sourceDownloadURIStr, destFile, requestedTableName);
-+          if (requestedTableName != null) {
-+            ResourceUtils.checkPermissionAndAccess(requestedTableName, request, headers, AccessType.CREATE,
-+                Actions.Table.UPLOAD_SEGMENT, _accessControlFactory, LOGGER);
-+          }
-+          URI source = validateSource(provider, sourceDownloadURIStr, requestedTableName,
-+              copySegmentToFinalLocation ? Mode.URI_COPY : Mode.URI_REFERENCE);
-+          sourceDownloadURIStr = source.toString();
-+          segmentDownloadURIStr = sourceDownloadURIStr;
-+          fetchUploadSource(source, destFile);
-           segmentSizeInBytes = destFile.length();
-           break;
-         case METADATA:
-@@ -331,6 +343,7 @@ private SuccessResponse uploadSegment(@Nullable String tableName, TableType tabl
-               extractHttpHeader(headers, FileUploadDownloadClient.CustomHeaders.COPY_SEGMENT_TO_DEEP_STORE);
-           copySegmentToFinalLocation = Boolean.parseBoolean(copySegmentToDeepStore);
-           createSegmentFileFromMultipart(multiPart, destFile);
-+          segmentSizeInBytes = -1;
-           break;
-         default:
-           throw new ControllerApplicationException(LOGGER, "Unsupported upload type: " + uploadType,
-@@ -356,6 +369,17 @@ private SuccessResponse uploadSegment(@Nullable String tableName, TableType tabl
-       ResourceUtils.checkPermissionAndAccess(rawTableName, request, headers, AccessType.CREATE,
-           Actions.Table.UPLOAD_SEGMENT, _accessControlFactory, LOGGER);
- 
-+      if (uploadType == FileUploadType.METADATA) {
-+        URI source = validateMetadataSource(provider, sourceDownloadURIStr, rawTableName,
-+            tableNameWithType, segmentName, copySegmentToFinalLocation);
-+        sourceDownloadURIStr = source.toString();
-+        segmentDownloadURIStr = sourceDownloadURIStr;
-+        segmentSizeInBytes = SegmentValidationUtils.getSegmentSizeFromFile(source);
-+      } else if (uploadType == FileUploadType.SEGMENT && !copySegmentToFinalLocation) {
-+        segmentDownloadURIStr =
-+            validateSource(provider, sourceDownloadURIStr, rawTableName, Mode.SEGMENT_REFERENCE).toString();
++      List<Header> metadataHeaders = List.of(
++          new BasicHeader(FileUploadDownloadClient.CustomHeaders.UPLOAD_TYPE, "METADATA"),
++          new BasicHeader(FileUploadDownloadClient.CustomHeaders.DOWNLOAD_URI, stagingSegmentUri),
++          new BasicHeader(FileUploadDownloadClient.CustomHeaders.COPY_SEGMENT_TO_DEEP_STORE, "true"));
++      for (String path : List.of("/v2/segments", "/segments/reingested")) {
++        assertHttpStatus(limitStatus,
++            () -> client.uploadSegmentMetadata(URI.create(baseUrl + path), SEGMENT_A, _segmentA, metadataHeaders,
++                uploadParameters(TABLE_A), HttpClient.DEFAULT_SOCKET_TIMEOUT_MS));
 +      }
 +
-       if (UploadedRealtimeSegmentName.isUploadedRealtimeSegmentName(segmentName) && tableType != TableType.REALTIME) {
-         throw new ControllerApplicationException(LOGGER, "Cannot upload segment: " + segmentName
-             + " to OFFLINE table as this format is reserved for uploaded real-time segment",
-@@ -378,12 +402,6 @@ private SuccessResponse uploadSegment(@Nullable String tableName, TableType tabl
-       SegmentValidationUtils.validateUpsertSegmentPartitionMetadata(segmentMetadata, tableConfig);
-       SegmentValidationUtils.rejectUploadIfOutOfRetention(segmentMetadata, tableConfig, System.currentTimeMillis(),
-           _controllerConf.isSegmentUploadRejectOutOfRetention(), _controllerMetrics);
--      if (uploadType == FileUploadType.ME
++      File batchTar = createBatchMetadataTar(_segmentA, SEGMENT_A, stagingSegmentUri);
++      URI batchUri = URI.create(baseUrl + "/segments/batchUpload");
++      List<Header> batchHeaders = List.of(new BasicHeader(FileUploadDownloadClient.CustomHeaders.UPLOAD_TYPE,
++          "METADATA"));
++      assertHttpStatus(limitStatus, () -> client.uploadSegmentMetadata(batchUri, batchTar.getName(), batchTar,
++          batchHeaders, uploadParameters(TABLE_A), HttpClient.DEFAULT_SOCKET_TIMEOUT_MS));
++      _controllerConfig.clearProperty(ControllerConf.SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES);
++      _controllerConfig.setProperty(ControllerConf.BATCH_SEGMENT_METADATA_MAX_EXPANDED_BYTES, 1L);
++      assertHttpStatus(limitStatus, () -> client.uploadSegmentMetadata(batchUri, batchTar.getName(), batchTar,
++          batchHeaders, uploadParameters(TABLE_A), HttpClient.DEFAULT_SOCKET_TIMEOUT_MS));
++    } finally {
++      _controllerConfig.clearProperty(ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_EXPANDED_BYTES);
++      _controllerConfig.clearProperty(ControllerConf.SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES);
++      _controllerConfig.clearProperty(ControllerConf.BATCH_SEGMENT_METADATA_MAX_EXPANDED_BYTES);
++      _controllerConfig.clearProperty(ControllerConf.SEGMENT_UPLOAD_ALLOWED_SOURCES);
++      segmentServer.stop(0);
++    }
++  }
++
+   private void addTable(String tableName)
+       throws Exception {
+     Schema schema = new Schema.SchemaBuilder().setSchemaName(tableName)
+```
+
+**File**: `pinot-controller/src/test/java/org/apache/pinot/controller/api/resources/PinotSegmentUploadDownloadRestletResourceTest.java` (modified, +96/-29)
+```diff
+@@ -24,8 +24,11 @@
+ import java.io.FileReader;
+ import java.io.IOException;
+ import java.io.InputStream;
++import java.io.OutputStream;
+ import java.lang.reflect.Method;
+ import java.net.URI;
++import java.nio.charset.StandardCharsets;
++import java.nio.file.Files;
+ import java.util.ArrayList;
+ import java.util.Arrays;
+ import java.util.HashMap;
+@@ -34,10 +37,12 @@
+ import java.util.Set;
+ import java.util.UUID;
+ import java.util.stream.Collectors;
++import java.util.zip.GZIPInputStream;
+ import javax.ws.rs.core.HttpHeaders;
+ import javax.ws.rs.core.Response;
+ import org.apache.commons.io.FileUtils;
+ import org.apache.commons.lang3.tuple.Pair;
++import org.apache.pinot.common.utils.FileUploadDownloadClient.FileUploadType;
+ import org.apache.pinot.common.utils.TarCompressionUtils;
+ import org.apache.pinot.common.utils.TarCompressionUtils.ArchivePathBudget;
+ import org.apache.pinot.controller.ControllerConf;
+@@ -60,6 +65,7 @@
+ import org.testng.annotations.AfterMethod;
+ import org.testng.annotations.BeforeClass;
+ import org.testng.annotations.BeforeMethod;
++import org.testng.annotations.DataProvider;
+ import org.testng.annotations.Test;
+ 
+ import static org.mockito.Mockito.doAnswer;
+@@ -263,15 +269,77 @@ public void testGetSegmentMetadataRejectsArchiveAboveConfiguredPathDepth()
+         new ControllerConf(Map.of(ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_PATH_DEPTH, "2"));
+ 
+     ControllerApplicationException failure = expectThrows(ControllerApplicationException.class,
+-        () -> resource.getSegmentMetadata(archive, outputDir));
++        () -> resource.getSegmentMetadata(archive, outputDir, FileUploadType.SEGMENT));
+     assertEquals(failure.getResponse().getStatus(), Response.Status.REQUEST_ENTITY_TOO_LARGE.getStatusCode());
+     File allowedDir = new File(outputDir, "segment/index");
+     Assert.assertTrue(allowedDir.isDirectory());
+     Assert.assertFalse(new File(allowedDir, "column").exists());
+   }
+ 
+-  @Test
+-  public void testCreateSegmentsMetadataInfoMapRegistersTempFilesForCleanup()
++  @DataProvider
++  public Object[][] segmentArchiveLimits() {
++    return new Object[][]{
++        {FileUploadType.METADATA, ControllerConf.SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES,
++            ControllerConf.SEGMENT_UPLOAD_METADATA_MAX_ENTRIES},
++        {FileUploadType.SEGMENT, ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_EXPANDED_BYTES,
++            ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_ENTRIES},
++        {FileUploadType.URI, ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_EXPANDED_BYTES,
++            ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_ENTRIES}
++    };
++  }
++
++  @Test(dataProvider = "segmentArchiveLimits")
++  public void testGetSegmentMetadataUsesUploadTypeArchiveLimits(FileUploadType uploadType, String bytesKey,
++      String entriesKey)
++      throws Exception {
++    File segmentDir = new File(_tempDir, SEGMENT_NAME);
++    FileUtils.writeStringToFile(new File(segmentDir, "metadata.properties"),
++        "segment.name=" + SEGMENT_NAME + "\nsegment.total.docs=0\n", StandardCharsets.UTF_8);
++    File archive = new File(_tempDir, "segment.tar.gz");
++    TarCompressionUtils.createCompressedTarFile(segmentDir, archive);
++    long expandedBytes;
++    try (InputStream input = new GZIPInputStream(Files.newInputStream(archive.toPath()))) {
++      expandedBytes = input.transferTo(OutputStream.nullOutputStream());
++    }
++
++    PinotSegmentUploadDownloadRestletResource resource = new PinotSegmentUploadDownloadRestletResource();
++    resource._controllerConf = new ControllerConf(Map.of(
++        ControllerConf.SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES, 1,
++        ControllerConf.SEGMENT_UPLOAD_METADATA_MAX_ENTRIES, 1,
++        ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_EXPANDED_BYTES, 1,
++        ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_ENTRIES, 1));
++    resource._controllerConf.setProperty(bytesKey, expandedBytes);
++    resource._controllerConf.setProperty(entriesKey, 2);
++    assertEquals(resource.getSegmentMetadata(archive, new File(_tempDir, "accepted"), uploadType).getName(),
++        SEGMENT_NAME);
++
++    resource._controllerConf.setProperty(bytesKey, expandedBytes - 1);
++    ControllerApplicationException byteFailure = expectThrows(ControllerApplicationException.class,
++        () -> resource.getSegmentMetadata(archive, new File(_tempDir, "bytesRejected"), uploadType));
++    assertEquals(byteFailure.getResponse().getStatus(), Response.Status.REQUEST_ENTITY_TOO_LARGE.getStatusCode());
++    Assert.assertTrue(byteFailure.getMessage().contains("byte limit"), byteFailure.getMessage());
++
++    resource._controllerConf.setProperty(bytesKey, expandedBytes);
++    resource._controllerConf.setProperty(entriesKey, 1);
++    ControllerApplicationException entryFailure = expectThrows(ControllerApplicationException.class,
++        () -> resource.getSegmentMetadata(archive, new File(_tempDir, "entriesRejected"), uploadType));
++    assertEquals(entryFailure.getResponse().getStatus(), Response.Status.REQUEST_ENTITY_TOO_LARGE.getStatus
 ```
 
 ---
 
-### Incident Patch 2: `21659399` (2026-12-04)
-**Commit Message**: Wait for query server readiness in failure detector test (#20454)
+### Incident Patch 2: `2567a0c2` (2026-12-05)
+**Commit Message**: Validate configured extension types before initialization (#20455)
 
-**File**: `pinot-broker/src/test/java/org/apache/pinot/broker/requesthandler/SingleConnectionBrokerRequestHandlerFailureDetectorTest.java` (modified, +24/-10)
+* Validate configured extension types before initialization
+
+* Remove unused parser lookups and cover extension type checks
+
+* Validate analyzer argument types and cover custom extension construction
+
+* Validate realtime offset reset handler types before initialization
+
+**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/validation/RealtimeOffsetAutoResetManager.java` (modified, +9/-5)
 ```diff
-@@ -70,6 +70,7 @@
- import static org.mockito.Mockito.mock;
- import static org.mockito.Mockito.when;
- import static org.testng.Assert.assertEquals;
-+import static org.testng.Assert.assertFalse;
- import static org.testng.Assert.assertTrue;
- 
- 
-@@ -205,15 +206,15 @@ private ServerInstance startStuckQueryEngineServer() {
- 
-   /// Starts a server that answers queries straight away.
-   private ServerInstance startRespondingServer(int port) {
--    DataTable dataTable = DataTableBuilderFactory.getEmptyDataTable();
--    dataTable.getMetadata().put(MetadataKey.REQUEST_ID.getName(), Long.toString(REQUEST_ID));
--    DataBuffer response;
--    try {
--      response = dataTable.toDataBuffer();
--    } catch (IOException e) {
--      throw new RuntimeException(e);
--    }
--    return startQueryServer(port, queryRequest -> Futures.immediateFuture(response));
-+    return startQueryServer(port, queryRequest -> {
-+      DataTable dataTable = DataTableBuilderFactory.getEmptyDataTable();
-+      dataTable.getMetadata().put(MetadataKey.REQUEST_ID.getName(), Long.toString(queryRequest.getRequestId()));
+@@ -38,6 +38,7 @@
+ import org.apache.pinot.spi.config.table.TableConfig;
+ import org.apache.pinot.spi.stream.StreamConfig;
+ import org.apache.pinot.spi.utils.IngestionConfigUtils;
++import org.apache.pinot.spi.utils.PinotReflectionUtils;
+ import org.apache.pinot.spi.utils.builder.TableNameBuilder;
+ import org.slf4j.Logger;
+ import org.slf4j.LoggerFactory;
+@@ -212,21 +213,24 @@ private RealtimeOffsetAutoResetHandler getOrConstructHandler(TableConfig tableCo
+       return null;
+     }
+     try {
+-      Class<?> clazz = Class.forName(className);
+-      if (!RealtimeOffsetAutoResetHandler.class.isAssignableFrom(clazz)) {
++      Class<? extends RealtimeOffsetAutoResetHandler> clazz;
 +      try {
-+        return Futures.immediateFuture(dataTable.toDataBuffer());
-+      } catch (IOException e) {
-+        return Futures.immediateFailedFuture(e);
-+      }
-+    });
++        clazz = PinotReflectionUtils.loadClassWithoutInitializing(className, RealtimeOffsetAutoResetHandler.class,
++            RealtimeOffsetAutoResetManager.class.getClassLoader());
++      } catch (ClassCastException e) {
+         throw new ReflectiveOperationException("Custom handler must implement "
+-            + RealtimeOffsetAutoResetHandler.class.getCanonicalName());
++            + RealtimeOffsetAutoResetHandler.class.getCanonicalName(), e);
+       }
+       try {
+         // Preferred: no-arg constructor + explicit init()
+-        handler = (RealtimeOffsetAutoResetHandler) clazz.getConstructor().newInstance();
++        handler = clazz.getConstructor().newInstance();
+         handler.init(_llcRealtimeSegmentManager, _pinotHelixResourceManager);
+       } catch (NoSuchMethodException e) {
+         // Backward-compatibility fallback: 2-arg constructor (deprecated SPI contract).
+         // Handlers compiled against the previous contract called init() from their own constructor.
+         LOGGER.warn("Handler class {} has no no-arg constructor; falling back to deprecated 2-arg constructor. "
+             + "Please migrate to a no-arg constructor + init() pattern.", className);
+-        handler = (RealtimeOffsetAutoResetHandler) clazz.getConstructor(
++        handler = clazz.getConstructor(
+             PinotLLCRealtimeSegmentManager.class, PinotHelixResourceManager.class)
+             .newInstance(_llcRealtimeSegmentManager, _pinotHelixResourceManager);
+       }
+```
+
+**File**: `pinot-controller/src/test/java/org/apache/pinot/controller/validation/RealtimeOffsetAutoResetManagerTest.java` (modified, +23/-0)
+```diff
+@@ -74,6 +74,8 @@ public class RealtimeOffsetAutoResetManagerTest {
+   @Mock
+   private RealtimeOffsetAutoResetHandler _mockHandler;
+ 
++  private static boolean _unrelatedHandlerTypeInitialized;
++
+   private AutoCloseable _mocks;
+   private RealtimeOffsetAutoResetManager _realtimeOffsetAutoResetManager;
+   private ControllerConf _controllerConf;
+@@ -178,6 +180,20 @@ public void testProcessTableWithRealtimeTableInvalidHandlerClass() {
+     Assert.assertNull(handler);
    }
  
-   private ServerInstance startQueryServer(int port,
-@@ -244,7 +245,13 @@ private static TableRouteInfo offlineRouteTo(ServerInstance... servers) {
- 
-   private SingleConnectionBrokerRequestHandler.ScatterResult scatter(TableRouteInfo route)
-       throws Exception {
--    return _requestHandler.doScatter(REQUEST_ID, RAW_TABLE_NAME, route, QUERY_TIMEOUT_MS,
-+    return scatter(REQUEST_ID, route, QUERY_TIMEOUT_MS);
++  @Test
++  public void testRejectsAnUnrelatedHandlerTypeBeforeInitialization() {
++    TableConfig tableConfig = createTableConfigWithoutHandlerClass();
++    tableConfig.getIngestionConfig().getStreamIngestionConfig()
++        .setRealtimeOffsetAutoResetHandlerClass(UnrelatedHandlerType.class.getName());
++    when(_pinotHelixResourceManager.getTableConfig(REALTIME_TABLE_NAME)).thenReturn(tableConfig);
++
++    _realtimeOffsetAutoResetManager.processTable(REALTIME_TABLE_NAME,
++        _realtimeOffsetAutoResetManager.preprocess(new Properties()));
++
++    Assert.assertNull(_realtimeOffsetAutoResetManager.getTableHandler(REALTIME_TABLE_NAME));
++    Assert.assertFalse(_unrelatedHandlerTypeInitialized);
 +  }
 +
-+  private SingleConnectionBrokerRequestHandler.ScatterResult scatter(long requestId, TableRouteInfo route,
-+      long timeoutMs)
-+      throws Exception {
-+    return _requestHandler.doScatter(requestId, RAW_TABLE_NAME, route, timeoutMs,
-         new BaseSingleStageBrokerRequestHandler.ServerStats());
+   @Test
+   public void testProcessTableWithRealtimeTableValidHandler() {
+     RealtimeOffsetAutoResetManager.Context context = _realtimeOffsetAutoResetManager.preprocess(_properties);
+@@ -332,6 +348,13 @@ private TableConfig createTableConfigWithLegacyHandlerClass() {
+     return tableConfig;
    }
  
-@@ -439,6 +446,13 @@ public void testEveryFrozenServerIsTakenOutOfRouting()
-     ServerInstance frozenServer2 = startFrozenServer();
-     ServerInstance respondingServer = startRespondingServer(0);
- 
-+    // Binding the socket does not warm up the query path. Complete a setup query before testing the short deadline,
-+    // using a separate request ID so a late setup response cannot satisfy the query under test.
-+    SingleConnectionBrokerRequestHandler.ScatterResult warmup =
-+        scatter(REQUEST_ID + 1, offlineRouteTo(respondingServer), 10_000L);
-+    assertFalse(warmup.isTimedOut());
-+    assertEquals(warmup.getDataTableMap().size(), 1);
++  /// Records initialization without implementing the handler interface.
++  private static class UnrelatedHandlerType {
++    static {
++      _unrelatedHandlerTypeInitialized = true;
++    }
++  }
 +
-     SingleConnectionBrokerRequestHandler.ScatterResult result =
-         scatter(offlineRouteTo(frozenServer1, frozenServer2, respondingServer));
-     assertTrue(result.isTimedOut());
+   /// Test implementation of RealtimeOffsetAutoResetHandler for testing purposes
+   public static class TestRealtimeOffsetAutoResetHandler implements RealtimeOffsetAutoResetHandler {
+ 
+```
+
+**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/dedup/TableDedupMetadataManagerFactory.java` (modified, +4/-2)
+```diff
+@@ -28,6 +28,7 @@
+ import org.apache.pinot.spi.data.Schema;
+ import org.apache.pinot.spi.env.PinotConfiguration;
+ import org.apache.pinot.spi.utils.CommonConstants.Server.Dedup;
++import org.apache.pinot.spi.utils.PinotReflectionUtils;
+ import org.slf4j.Logger;
+ import org.slf4j.LoggerFactory;
+ 
+@@ -55,8 +56,9 @@ public static TableDedupMetadataManager create(PinotConfiguration instanceDedupC
+       LOGGER.info("Creating TableDedupMetadataManager with class: {} for table: {}", metadataManagerClass,
+           tableNameWithType);
+       try {
+-        metadataManager =
+-            (TableDedupMetadataManager) Class.forName(metadataManagerClass).getConstructor().newInstance();
++        metadataManager = PinotReflectionUtils.loadClassWithoutInitializing(metadataManagerClass,
++                TableDedupMetadataManager.class, TableDedupMetadataManagerFactory.class.getClassLoader())
++            .getConstructor().newInstance();
+       } catch (Exception e) {
+         throw new RuntimeException(
+             String.format("Caught exception while constructing TableDedupMetadataManager with class: %s for table: %s",
+```
+
+**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/realtime/impl/invertedindex/MultiColumnRealtimeLuceneTextIndex.java` (modified, +0/-21)
+```diff
+@@ -395,27 +395,6 @@ private MutableRoaringBitmap getPinotDocIds(IndexSearcher indexSearcher, Mutable
+     return actualDocIDs;
+   }
+ 
+-  private Constructor<QueryParserBase> getQueryParserWithStringAndAnalyzerTypeConstructor(String queryParserClassName)
+-      throws ReflectiveOperationException {
+-    // Fail-fast if the query parser is specified class is not QueryParseBase class
+-    final Class<?> queryParserClass = Class.forName(queryParserClassName);
+-    if (!QueryParserBase.class.isAssignableFrom(queryParserClass)) {
+-      throw new ReflectiveOperationException("The specified lucene query parser class " + queryParserClassName
+-          + " is not assignable from " + QueryParserBase.class.getName());
+-    }
+-    // Fail-fast if the query parser does not have the required constructor used by this class
+-    try {
+-      queryParserClass.getConstructor(String.class, Analyzer.class);
+-    } catch (NoSuchMethodException ex) {
+-      throw new NoSuchMethodException("The specified lucene query parser class " + queryParserClassName
+-          + " is not assignable because the class does not have the required constructor method with parameter "
+-          + "type [String.class, Analyzer.class]"
+-      );
+-    }
+-
+-    return (Constructor<QueryParserBase>) queryParserClass.getConstructor(String.class, Analyzer.class);
+-  }
+-
+   public void commit() {
+     if (!_reuseMutableIndex) {
+       return;
+```
+
+**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/realtime/impl/invertedindex/RealtimeLuceneTextIndex.java` (modified, +0/-21)
+```diff
+@@ -360,27 +360,6 @@ private MutableRoaringBitmap getPinotDocIds(IndexSearcher indexSearcher, Mutable
+     return actualDocIDs;
+   }
+ 
+-  private Constructor<QueryParserBase> getQueryParserWithStringAndAnalyzerTypeConstructor(String queryParserClassName)
+-          throws ReflectiveOperationException {
+-    // Fail-fast if the query parser is specified class is not QueryParseBase class
+-    final Class<?> queryParserClass = Class.forName(queryParserClassName);
+-    if (!QueryParserBase.class.isAssignableFrom(queryParserClass)) {
+-      throw new ReflectiveOperationException("The specified lucene query parser class " + queryParserClassName
+-              + " is not assignable from " + QueryParserBase.class.getName());
+-    }
+-    // Fail-fast if the query parser does not have the required constructor used by this class
+-    try {
+-      queryParserClass.getConstructor(String.class, Analyzer.class);
+-    } catch (NoSuchMethodException ex) {
+-      throw new NoSuchMethodException("The specified lucene query parser class " + queryParserClassName
+-              + " is not assignable because the class does not have the required constructor method with parameter "
+-              + "type [String.class, Analyzer.class]"
+-      );
+-    }
+-
+-    return (Constructor<QueryParserBase>) queryParserClass.getConstructor(String.class, Analyzer.class);
+-  }
+-
+   @Override
+   public void commit() {
+     if (!_reuseMutableIndex) {
+```
+
+**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/segment/store/TextIndexUtils.java` (modified, +31/-36)
+```diff
+@@ -64,6 +64,7 @@
+ import org.apache.pinot.spi.config.table.FieldConfig;
+ import org.apache.pinot.spi.env.CommonsConfigurationUtils;
+ import org.apache.pinot.spi.utils.CommonConstants;
++import org.apache.pinot.spi.utils.PinotReflectionUtils;
+ import org.slf4j.Logger;
+ import org.slf4j.LoggerFactory;
+ 
+@@ -381,16 +382,17 @@ private static Analyzer getCustomAnalyzer(List<String> luceneAnalyzerClassArgs,
+       argValues.add(parseSupportedTypeValues(luceneAnalyzerClassArgs.get(i), argClasses.get(i)));
+     }
+ 
+-    // Initialize the custom analyzer class with custom analyzer args
+-    Class<?> luceneAnalyzerClass = Class.forName(luceneAnalyzerClassName);
+-    if (!Analyzer.class.isAssignableFrom(luceneAnalyzerClass)) {
++    Class<? extends Analyzer> luceneAnalyzerClass;
++    try {
++      luceneAnalyzerClass = PinotReflectionUtils.loadClassWithoutInitializing(luceneAnalyzerClassName, Analyzer.class,
++          TextIndexUtils.class.getClassLoader());
++    } catch (ClassCastException e) {
+       String exceptionMessage = "Custom analyzer must be a child of " + Analyzer.class.getCanonicalName();
+       LOGGER.error(exceptionMessage);
+-      throw new ReflectiveOperationException(exceptionMessage);
++      throw new ReflectiveOperationException(exceptionMessage, e);
+     }
+ 
+-    // Return a new instance of custom lucene analyzer class
+-    return (Analyzer) luceneAnalyzerClass.getConstructor(argClasses.toArray(new Class<?>[0]))
++    return luceneAnalyzerClass.getConstructor(argClasses.toArray(new Class<?>[0]))
+         .newInstance(argValues.toArray(new Object[0]));
+   }
+ 
+@@ -402,38 +404,31 @@ private static <T> T firstNotNull(T v1, T v2) {
+     return v2;
+   }
+ 
+-  /// Parse the Java value type specified in the type string
+-  /// @param valueTypeString FQCN of the value type class or the name of the primitive value type
+-  /// @return Class object of the value type
++  /// Resolves the supported analyzer constructor argument type names.
++  /// @param valueTypeString Fully qualified class name for String or a boxed primitive, or a primitive's TYPE name
+   /// @throws ClassNotFoundException when the value type is not supported
+   public static Class<?> parseSupportedTypes(String valueTypeString)
+       throws ClassNotFoundException {
+-    try {
+-      // Support both primitive types + class
+-      switch (valueTypeString) {
+-        case "java.lang.Byte.TYPE":
+-          return Byte.TYPE;
+-        case "java.lang.Short.TYPE":
+-          return Short.TYPE;
+-        case "java.lang.Integer.TYPE":
+-          return Integer.TYPE;
+-        case "java.lang.Long.TYPE":
+-          return Long.TYPE;
+-        case "java.lang.Float.TYPE":
+-          return Float.TYPE;
+-        case "java.lang.Double.TYPE":
+-          return Double.TYPE;
+-        case "java.lang.Boolean.TYPE":
+-          return Boolean.TYPE;
+-        case "java.lang.Character.TYPE":
+-          return Character.TYPE;
+-        default:
+-          return Class.forName(valueTypeString);
+-      }
+-    } catch (ClassNotFoundException ex) {
+-      LOGGER.error("Analyzer argument class type not found: " + valueTypeString);
+-      throw ex;
+-    }
++    return switch (valueTypeString) {
++      case "java.lang.String" -> String.class;
++      case "java.lang.Byte" -> Byte.class;
++      case "java.lang.Short" -> Short.class;
++      case "java.lang.Integer" -> Integer.class;
++      case "java.lang.Long" -> Long.class;
++      case "java.lang.Float" -> Float.class;
++      case "java.lang.Double" -> Double.class;
++      case "java.lang.Boolean" -> Boolean.class;
++      case "java.lang.Character" -> Character.class;
++      case "java.lang.Byte.TYPE" -> byte.class;
++      case "java.lang.Short.TYPE" -> short.class;
++      case "java.lang.Integer.TYPE" -> int.class;
++      case "java.lang.Long.TYPE" -> long.class;
++      case "java.lang.Float.TYPE" -> float.class;
++      case "java.lang.Double.TYPE" -> double.class;
++      case "java.lang.Boolean.TYPE" -> boolean.class;
++      case "java.lang.Character.TYPE" -> char.class;
++      default -> throw new ClassNotFoundException("Unsupported analyzer argument type: " + valueTypeString);
++    };
+   }
+ 
+   /// Attempt to coerce string into supported value type
+@@ -506,7 +501,7 @@ public static Constructor<QueryParserBase> getQueryParserWithStringAndAnalyzerTy
+       String queryParserClassName)
+       throws ReflectiveOperationException {
+     // Fail-fast if the query parser is specified class is not QueryParseBase class
+-    Class<?> queryParserClass = Class.forName(queryParserClassName);
++    Class<?> queryParserClass = Class.forName(queryParserClassName, false, TextIndexUtils.class.getClassLoader());
+     if (queryParserClass == QueryParser.class) {
+       queryParserClass = BoundedRegexpQueryParser.class;
+     } else if (queryParserClass == ComplexPhraseQueryParser.class) {
+```
+
+**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/upsert/TableUpsertMetadataManagerFactory.java` (modified, +4/-2)
+```diff
+@@ -27,6 +27,7 @@
+ import org.apache.pinot.spi.data.Schema;
+ import org.apache.pinot.spi.env.PinotConfiguration;
+ import org.apache.pinot.spi.utils.CommonConstants.Server.Upsert;
++import org.apache.pinot.spi.utils.PinotReflectionUtils;
+ import org.slf4j.Logger;
+ import org.slf4j.LoggerFactory;
+ 
+@@ -54,8 +55,9 @@ public static TableUpsertMetadataManager create(PinotConfiguration instanceUpser
+       LOGGER.info("Creating TableUpsertMetadataManager with class: {} for table: {}", metadataManagerClass,
+           tableNameWithType);
+       try {
+-        metadataManager =
+-            (TableUpsertMetadataManager) Class.forName(metadataManagerClass).getConstructor().newInstance();
++        metadataManager = PinotReflectionUtils.loadClassWithoutInitializing(metadataManagerClass,
++                TableUpsertMetadataManager.class, TableUpsertMetadataManagerFactory.class.getClassLoader())
++            .getConstructor().newInstance();
+       } catch (Exception e) {
+         throw new RuntimeException(
+             String.format("Caught exception while constructing TableUpsertMetadataManager with class: %s for table: %s",
+```
+
+**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/upsert/merger/PartialUpsertMergerFactory.java` (modified, +4/-2)
+```diff
+@@ -21,6 +21,7 @@
+ import java.util.List;
+ import org.apache.commons.lang3.StringUtils;
+ import org.apache.pinot.spi.config.table.UpsertConfig;
++import org.apache.pinot.spi.utils.PinotReflectionUtils;
+ 
+ 
+ public class PartialUpsertMergerFactory {
+@@ -34,8 +35,9 @@ public static PartialUpsertMerger getPartialUpsertMerger(List<String> primaryKey
+     // If a custom implementation is provided in config, initialize an implementation and return.
+     if (StringUtils.isNotBlank(customMergerClassName)) {
+       try {
+-        Class<?> partialUpsertMergerClass = Class.forName(customMergerClassName);
+-        return (PartialUpsertMerger) partialUpsertMergerClass.getConstructor(List.class, List.class, UpsertConfig.class)
++        return PinotReflectionUtils.loadClassWithoutInitializing(customMergerClassName, PartialUpsertMerger.class,
++                PartialUpsertMergerFactory.class.getClassLoader())
++            .getConstructor(List.class, List.class, UpsertConfig.class)
+             .newInstance(primaryKeyColumns, comparisonColumns, upsertConfig);
+       } catch (Exception e) {
+         throw new RuntimeException(
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #20463** (2026-12-04): Bump org.json:json from 20260719 to 20260814 (@dependabot[bot])
 - **PR #20461** (2026-12-04): Bump software.amazon.awssdk:bom from 2.59.13 to 2.59.14 (@dependabot[bot])
+- **PR #20458** (2026-12-05): Bound archive extraction for controller segment uploads (@xiangfu0)
+- **PR #20455** (2026-12-05): Validate configured extension types before initialization (@xiangfu0)
 - **PR #20454** (2026-12-04): Wait for query server readiness in failure detector test (@Jackie-Jiang)
 - **PR #20453** (2026-12-03): Bump com.puppycrawl.tools:checkstyle from 14.4.0 to 14.5.0 (@dependabot[bot])
-- **PR #20452** (2026-12-03): Bump software.amazon.awssdk:bom from 2.59.11 to 2.59.13 (@dependabot[bot])
-- **PR #20451** (2026-12-03): Bump org.codehaus.mojo:exec-maven-plugin from 3.7.0 to 3.8.0 (@dependabot[bot])
 
 ---
 
@@ -2528,38 +2911,56 @@ Use one source policy for segment uploads, validate configured staging prefixes 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Validate segment upload source URIs
+## X. Bound archive extraction for controller segment uploads
 
 **RULE**:
-When implementing operations in `pinot-common/src/main/java/org/apache/pinot/common/utils/FileUploadDownloadClient.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pinot-common/src/main/java/org/apache/pinot/common/utils/TarCompressionUtils.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fbf1cf6e`: Validate segment upload source URIs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `94cd9fbb`: Bound archive extraction for controller segment uploads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-common/src/main/java/org/apache/pinot/common/utils/FileUploadDownloadClient.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-common/src/main/java/org/apache/pinot/common/utils/TarCompressionUtils.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-  /// Download a file without following redirects, using the configured transport and authentication.
-  public int downloadFileWithoutRedirects(URI uri, File dest, AuthProvider authProvider, List<Header> httpHeaders,
-      int connectionRequestTimeoutMs, int socketTimeoutMs)
-      throws IOException, HttpErrorStatusException {
-    return _httpClient.downloadFile(uri, connectionRequestTimeoutMs, socketTimeoutMs, dest, authProvider, httpHeaders,
-        false);
+import org.apache.commons.io.input.BoundedInputStream;
+      return untar(fileIn, outputDir, NO_DISK_WRITE_RATE_LIMIT, -1, -1, pathBudget);
+    }
   }
 
+  /// Extracts a compressed TAR with positive limits on decompressed bytes and file/directory entries.
+  /// The byte limit applies to both the TAR stream and the total size of the extracted files.
+  public static List<File> untarWithLimits(File inputFile, File outputDir, long maxExpandedBytes, int maxEntries)
+      throws IOException {
+    return untarWithLimits(inputFile, outputDir, maxExpandedBytes, maxEntries, null);
+  }
+
+  /// Extracts a compressed TAR with byte and entry limits and an optional shared path budget.
+  public static List<File> untarWithLimits(File inputFile, File outputDir, long maxExpandedBytes, int maxEntries,
+      @Nullable ArchivePathBudget pathBudget)
+      throws IOException {
+    Preconditions.checkArgument(maxExpandedBytes > 0, "Archive byte limit must be positive");
+    Preconditions.checkArgument(maxEntries > 0, "Archive entry limit must be positive");
+    try (InputStream fileIn = Files.newInputStream(inputFile.toPath())) {
+      return untar(fileIn, outputDir, NO_DISK_WRITE_RATE_LIMIT, maxExpandedBytes
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      return untarWithRateLimiter(fileIn, outputDir, NO_DISK_WRITE_RATE_LIMIT, pathBudget);
+    return untarWithRateLimiter(inputStream, outputDir, maxStreamRateInByte, null);
+  private static List<File> untarWithRateLimiter(InputStream inputStream, File outputDir, long maxStreamRateInByte,
+      @Nullable ArchivePathBudget pathBudget)
+        TarArchiveInputStream tarIn = pathBudget == null ? new TarArchiveInputStream(compressorIn)
+            : new PathBudgetTarInputStream(compressorIn, pathBudget)) {
+      ArchiveEntry entry;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fbf1cf6e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `94cd9fbb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

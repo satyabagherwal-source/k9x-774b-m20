@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T22:54:23.299Z",
-  "total_cycles_completed": 15627,
-  "total_learnings_persisted": 15627,
-  "total_rules_promoted": 13529,
+  "last_updated": "2026-12-05T23:07:45.098Z",
+  "total_cycles_completed": 15629,
+  "total_learnings_persisted": 15629,
+  "total_rules_promoted": 13530,
   "history": [
-    {
-      "timestamp": "2026-12-05T05:47:36.801Z",
-      "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
-      "learningId": "learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T05:47:38.372Z",
-      "repository": "Orange-OpenSource/hurl",
-      "learningId": "learn-github-orange-opensource-hurl",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T05:58:50.824Z",
       "repository": "BAAI/bge-small-en-v1.5",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T22:54:23.299Z",
       "repository": "volcengine/OpenViking",
       "learningId": "learn-github-volcengine-openviking",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T23:07:30.245Z",
+      "repository": "BAAI/bge-reranker-v2-m3",
+      "learningId": "learn-huggingface-baai-bge-reranker-v2-m3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T23:07:45.098Z",
+      "repository": "apache/pinot",
+      "learningId": "learn-github-apache-pinot",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
