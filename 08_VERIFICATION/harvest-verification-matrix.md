@@ -16349,3 +16349,5 @@
 | `CYCLE-20261205-1FV9` | `2026-12-05T09:39:53.109Z` | `fastino/GLiNER2.5-Decide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12409, Rule 12410` | Yes (`3e93c190...`) |
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T09:40:29.099Z` | `hf-fastino-gliner2.5-decide` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-747113E6` [Domain H] | Yes (`0147fa5f...`) |
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T09:41:09.382Z` | `simonschubert-kai` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-380DECD7` [Domain K] | Yes (`1097feca...`) |
+| `CYCLE-20261205-G60V` | `2026-12-05T09:51:20.191Z` | `HemmingwayAI/Hemmingway-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-altworld-hemmingway-1-learnings.md` | Yes (`36b40688...`) |
+| `CYCLE-20261205-GFSQ` | `2026-12-05T09:51:32.858Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12411` | Yes (`e1329383...`) |

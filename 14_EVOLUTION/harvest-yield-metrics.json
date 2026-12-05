@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T09:39:53.120Z",
-  "total_cycles_completed": 15478,
-  "total_learnings_persisted": 15478,
-  "total_rules_promoted": 13443,
+  "last_updated": "2026-12-05T09:51:32.866Z",
+  "total_cycles_completed": 15480,
+  "total_learnings_persisted": 15480,
+  "total_rules_promoted": 13444,
   "history": [
-    {
-      "timestamp": "2026-12-04T19:55:08.062Z",
-      "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
-      "learningId": "learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T19:55:10.534Z",
-      "repository": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
-      "learningId": "learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T19:55:19.902Z",
       "repository": "projectdiscovery/nuclei",
@@ -1403,6 +1389,20 @@
       "repository": "fastino/GLiNER2.5-Decide",
       "learningId": "learn-huggingface-fastino-gliner2-5-decide",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T09:51:20.199Z",
+      "repository": "HemmingwayAI/Hemmingway-1",
+      "learningId": "learn-huggingface-altworld-hemmingway-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T09:51:32.866Z",
+      "repository": "gocd/gocd",
+      "learningId": "learn-github-gocd-gocd",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

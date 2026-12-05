@@ -16382,3 +16382,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-fastino-gliner2-5-decide` | `https://huggingface.co/fastino/GLiNER2.5-Decide` | `hf-fastino` | Multi-dimensional audit evidence | 2026-12-05T09:39:53.114Z |
 | `learn-dom-h-747113e6` | `project://hf-fastino-gliner2.5-decide` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-fastino-gliner2.5-decide-learnings.md` | 2026-12-05T09:40:29.099Z |
 | `learn-dom-k-380decd7` | `project://simonschubert-kai` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/simonschubert-kai-learnings.md` | 2026-12-05T09:41:09.382Z |
+| `learn-huggingface-altworld-hemmingway-1` | `https://huggingface.co/Altworld/Hemmingway-1` | `hf-altworl` | Multi-dimensional audit evidence | 2026-12-05T09:51:20.195Z |
+| `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `5c2666f5` | Multi-dimensional audit evidence | 2026-12-05T09:51:32.862Z |

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T09:28:39.010Z",
+  "updated_at": "2026-12-05T09:51:37.507Z",
   "stats": {
-    "total_discovered": 14507,
-    "approved_pending_harvest": 13785,
+    "total_discovered": 14510,
+    "approved_pending_harvest": 13788,
     "harvested_count": 0,
     "rejected_count": 722,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13786,
+      "COMMUNITY_AND_EXPERT": 13789,
       "OFFICIAL_DOCUMENTATION": 415,
       "STANDARDS_AND_SPECIFICATIONS": 189,
       "ENGINEERING_BLOGS": 8,
@@ -314130,6 +314130,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shifthackz-stable-diffusion-kmp-learnings.md",
         "fileName": "shifthackz-stable-diffusion-kmp-learnings.md"
+      }
+    },
+    "SRC-12A024DCA458": {
+      "id": "SRC-12A024DCA458",
+      "url": "https://github.com/jaxen-xpath/jaxen",
+      "title": "https://github.com/jaxen-xpath/jaxen",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T09:51:37.335Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md",
+        "fileName": "gocd-gocd-learnings.md"
+      }
+    },
+    "SRC-7464F4C80E06": {
+      "id": "SRC-7464F4C80E06",
+      "url": "https://github.com/jaxen-xpath/jaxen/releases",
+      "title": "https://github.com/jaxen-xpath/jaxen/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T09:51:37.421Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md",
+        "fileName": "gocd-gocd-learnings.md"
+      }
+    },
+    "SRC-9FB7E8EB6758": {
+      "id": "SRC-9FB7E8EB6758",
+      "url": "https://github.com/jaxen-xpath/jaxen/compare/v2.0.6...v2.1.0",
+      "title": "https://github.com/jaxen-xpath/jaxen/compare/v2.0.6...v2.1.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T09:51:37.507Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md",
+        "fileName": "gocd-gocd-learnings.md"
       }
     }
   }

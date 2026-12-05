@@ -415,8 +415,8 @@
     "sourceUrl": "https://huggingface.co/Altworld/Hemmingway-1",
     "sourceVersion": "hf-altworld-hemmingway-1",
     "license": "Open-Source",
-    "contentHash": "38936e984f975e5ff1c60469a6b6fbe67864b1baf8baffe13300af7112636bf2",
-    "lastHarvestedAt": "2026-12-01T14:45:25.723Z",
+    "contentHash": "36b40688f4d0021817e59c791933e742a4f5da21856451a6b7bd723f18c9b7db",
+    "lastHarvestedAt": "2026-12-05T09:51:20.195Z",
     "learningId": "learn-huggingface-altworld-hemmingway-1"
   },
   "hf-fastino-gliner2.5-decide": {
@@ -5163,10 +5163,10 @@
     "repository": "gocd/gocd",
     "platform": "github",
     "sourceUrl": "https://github.com/gocd/gocd",
-    "sourceVersion": "19a665fe",
+    "sourceVersion": "5c2666f5",
     "license": "Apache-2.0",
-    "contentHash": "5489a4243acd934e83f7163f84ac10ab31ef19e41e6d2e4229c0869e5795fe97",
-    "lastHarvestedAt": "2026-12-04T10:39:56.349Z",
+    "contentHash": "e1329383608e3d008a71c406cf354280aaee3e041f95ccefcf2d7a1c1e7107a3",
+    "lastHarvestedAt": "2026-12-05T09:51:32.862Z",
     "learningId": "learn-github-gocd-gocd"
   },
   "citusdata-citus": {
