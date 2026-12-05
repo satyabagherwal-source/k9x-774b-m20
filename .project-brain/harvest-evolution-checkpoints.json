@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T21:07:22.536Z",
+  "last_updated": "2026-12-05T21:18:55.308Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-05T19:30:49.018Z",
+      "processed_at": "2026-12-05T21:18:53.887Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -958,7 +958,7 @@
       "staged_for_review": 1
     },
     "redisearch-redisearch-learnings.md": {
-      "processed_at": "2026-12-03T00:18:25.645Z",
+      "processed_at": "2026-12-05T21:18:52.742Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2423,8 +2423,8 @@
       "staged_for_review": 0
     },
     "hf-aleph-alpha-kolibri-1-learnings.md": {
-      "processed_at": "2026-12-01T23:35:20.939Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-05T21:18:52.024Z",
+      "promoted_canonical": 1,
       "staged_for_review": 0
     },
     "builderio-builder-learnings.md": {
@@ -4463,7 +4463,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 8103,
-  "total_canonical_promoted": 758,
-  "total_staged_for_review": 6050
+  "total_dossiers_evaluated": 8106,
+  "total_canonical_promoted": 759,
+  "total_staged_for_review": 6052
 }

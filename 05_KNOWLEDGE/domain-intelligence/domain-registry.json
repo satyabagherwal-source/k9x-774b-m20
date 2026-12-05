@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T21:07:21.910Z",
-  "total_records": 3449,
+  "last_updated": "2026-12-05T21:18:54.838Z",
+  "total_records": 3451,
   "domains": {
     "A": {
       "total": 34,
@@ -99,7 +99,7 @@
       ]
     },
     "D": {
-      "total": 1233,
+      "total": 1235,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1333,7 +1333,9 @@
         "domain_intelligence-research-knowledge-intelligence-hf-obliteratus-qwen4-35b-a3b-obliterated-learnin",
         "domain_intelligence-research-knowledge-intelligence-sliderforthewin-looped-qwen4-35b-a3b-core-invari",
         "DOM-D-62FDB942",
-        "domain_intelligence-research-knowledge-intelligence-hf-sliderforthewin-looped-qwen4-35b-a3b-learning"
+        "domain_intelligence-research-knowledge-intelligence-hf-sliderforthewin-looped-qwen4-35b-a3b-learning",
+        "domain_intelligence-research-knowledge-intelligence-aleph-alpha-bienenelfe-1-core-invariants",
+        "DOM-D-27420174"
       ]
     },
     "E": {
@@ -15199,8 +15201,8 @@
       "title": "Research & Knowledge Intelligence: hf-aleph-alpha-kolibri-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-aleph-alpha-kolibri-1-learnings-research-knowledge-intelligence-hf-aleph-alph.md",
       "repository": "hf-aleph-alpha-kolibri-1-learnings",
-      "content_hash": "c4917dd1073c6c265f25bbd817e487d6673622a6a270805379c66cf2927b8b3b",
-      "created_at": "2026-12-01T23:35:21.243Z"
+      "content_hash": "6261032cee578f7723fba418bc9185ed240647c4647b5f1508015cc913ffd0a9",
+      "created_at": "2026-12-05T21:18:52.400Z"
     },
     "domain_intelligence-architecture-intelligence-builderio-builder-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-builderio-builder-learnings-core-invariants",
@@ -29000,8 +29002,8 @@
       "title": "Architecture Intelligence: RediSearch/RediSearch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-architecture-intelligence-redisearch-redisearch-core-invar.md",
       "repository": "RediSearch/RediSearch",
-      "content_hash": "fa169cc07aaf09fbb7428d2e78f9e373bc96d5dfb760d056e27791c32258d989",
-      "created_at": "2026-12-03T00:17:56.986Z"
+      "content_hash": "37327f59ef93cd863ddf5e0d9d89f3f0ff63221e77bf2cee19821f13d3c9aa4e",
+      "created_at": "2026-12-05T21:18:21.891Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autogluon-chronos-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autogluon-chronos-2-core-invariants",
@@ -37125,8 +37127,8 @@
       "title": "Architecture Intelligence: redisearch-redisearch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-learnings-architecture-intelligence-redisearch-redisearch-.md",
       "repository": "redisearch-redisearch-learnings",
-      "content_hash": "c8146520a8653720cd351fe7ea438a8003f9a5e2ccb9e2fb29ed01099e27def2",
-      "created_at": "2026-12-03T00:18:26.427Z"
+      "content_hash": "a6bd954d63730c9d2404678997eab49797c305d052b3c78ba0246b7dfeb57bf8",
+      "created_at": "2026-12-05T21:18:53.376Z"
     },
     "DOM-J-FBEC7580": {
       "record_id": "DOM-J-FBEC7580",
@@ -47396,8 +47398,8 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zulip-zulip-learnings-content-information-intelligence-zulip-zulip-learnings-cor.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "8529ea18b762c98921e2bb0604ba6a18e2e53f549956874a4d7f850bde6e93bd",
-      "created_at": "2026-12-05T19:30:49.888Z"
+      "content_hash": "3e3a5e72c3a1886b2ee1d61e3fd5a596650800c96eab3e8ff492650179db2e58",
+      "created_at": "2026-12-05T21:18:54.838Z"
     },
     "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants",
@@ -59727,6 +59729,57 @@
       "repository": "chaos-mesh-chaos-mesh-learnings",
       "content_hash": "ef59a6a5c61db5482d6a463456314364158edbfe9bfd8aad46215e0e3ecd8342",
       "created_at": "2026-12-05T21:07:20.349Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-aleph-alpha-bienenelfe-1-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-aleph-alpha-bienenelfe-1-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: Aleph-Alpha/Bienenelfe-1 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-aleph-alpha-kolibri-1-research-knowledge-intelligence-aleph-alpha-bienenelfe-.md",
+      "repository": "Aleph-Alpha/Bienenelfe-1",
+      "content_hash": "79bfefe63c0a33f7bf2aeef8a92627ae4a61edf16bb60853c1ccf92419bf405c",
+      "created_at": "2026-12-05T21:18:07.557Z"
+    },
+    "DOM-D-27420174": {
+      "record_id": "DOM-D-27420174",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): Aleph-Alpha/Bienenelfe-1",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/Aleph-Alpha/Kolibri-1](https://huggingface.co/Aleph-Alpha/Kolibri-1))  \n> **Source Version**: `hf-aleph-alp`  \n> **License**: Open-Source  \n> **Synthesi",
+      "content_hash": "f34ebce8f6947954204d6827d08d9c6deffa6b83de90b3a6b4a086b8e49d3c09",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1-learnings.md`  \n> **Source**: huggingface ([https://hugging -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1-learnings.md`  \n> **Source**: huggingface ([https://hugging",
+      "provenance": {
+        "source_uri": "project://hf-aleph-alpha-kolibri-1/hf-aleph-alpha-kolibri-1-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T21:18:25.020Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-aleph-alpha-kolibri-1)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-aleph-alpha-kolibri-1"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-05T21:18:51.976Z"
     }
   }
 }

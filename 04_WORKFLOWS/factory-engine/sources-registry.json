@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-05T20:32:38.069Z",
+    "lastChecked": "2026-12-05T21:18:18.456Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-05T20:32:38.069Z"
+    "lastVerified": "2026-12-05T21:18:18.456Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T21:07:17.750Z",
-    "lastVerified": "2026-12-05T21:07:17.750Z",
+    "lastChecked": "2026-12-05T21:18:24.878Z",
+    "lastVerified": "2026-12-05T21:18:24.878Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1045,9 +1045,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-05T15:47:56.955Z",
+    "lastChecked": "2026-12-05T21:18:13.503Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-05T15:47:56.955Z"
+    "lastVerified": "2026-12-05T21:18:13.503Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -2226,9 +2226,9 @@
   "kubeedge-kubeedge": {
     "name": "kubeedge",
     "officialUrl": "https://github.com/kubeedge/kubeedge",
-    "lastChecked": "2026-12-05T00:14:37.418Z",
+    "lastChecked": "2026-12-05T21:18:11.027Z",
     "revisionIdentifier": "116fd32b",
-    "lastVerified": "2026-12-05T00:14:37.418Z"
+    "lastVerified": "2026-12-05T21:18:11.027Z"
   },
   "mitmproxy-mitmproxy": {
     "name": "mitmproxy",
@@ -5308,16 +5308,16 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-aleph-alpha-kolibri-1": {
-    "name": "Aleph-Alpha/Kolibri-1",
+    "name": "Aleph-Alpha/Bienenelfe-1",
     "officialUrl": "https://huggingface.co/Aleph-Alpha/Kolibri-1",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T23:34:59.364Z",
-    "lastVerified": "2026-12-01T23:34:59.364Z",
+    "lastChecked": "2026-12-05T21:18:06.430Z",
+    "lastVerified": "2026-12-05T21:18:06.430Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-aleph-alpha-kolibri-1",
-    "contentHash": "1ed7d2e7c7001764c195c617bfa1e419d9575906603449bdacb086e6e8fd7e99",
+    "contentHash": "83eea088c674097045a0a3f055eb5ef073b6a803dcf44771efc889bacbf0f5d5",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -6865,22 +6865,21 @@
     "revisionIdentifier": "fdc841b6"
   },
   "redisearch-redisearch": {
-    "name": "RediSearch",
+    "name": "RediSearch/RediSearch",
     "officialUrl": "https://github.com/RediSearch/RediSearch",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T22:43:26.938Z",
-    "lastVerified": "2026-12-04T22:43:26.938Z",
+    "lastChecked": "2026-12-05T21:18:20.103Z",
+    "lastVerified": "2026-12-05T21:18:20.103Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-redisearch-redisearch",
-    "contentHash": "a3b1686f73f730894f8cc677d993ee9031df9bdb058d8e08658be8bd16ac66fa",
+    "contentHash": "6dc2c5869d8a3437d605b5929e93adfa2d29778972d305d1781db989efa725ed",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "ccb1c859"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "dalance-procs": {
     "name": "procs",
@@ -7550,9 +7549,9 @@
   "arxanas-git-branchless": {
     "name": "git-branchless",
     "officialUrl": "https://github.com/arxanas/git-branchless",
-    "lastChecked": "2026-12-04T14:34:13.313Z",
+    "lastChecked": "2026-12-05T21:18:03.474Z",
     "revisionIdentifier": "425e7c52",
-    "lastVerified": "2026-12-04T14:34:13.313Z"
+    "lastVerified": "2026-12-05T21:18:03.474Z"
   },
   "hf-liquidai-d1-3b": {
     "name": "LiquidAI/d1-3B",
@@ -11198,12 +11197,12 @@
     "lastVerified": "2026-12-03T06:43:46.248Z"
   },
   "sozercan-kaset": {
-    "name": "sozercan/kaset",
+    "name": "kaset",
     "officialUrl": "https://github.com/sozercan/kaset",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-03T06:43:52.812Z",
-    "lastVerified": "2026-12-03T06:43:52.812Z",
+    "lastChecked": "2026-12-05T21:18:08.526Z",
+    "lastVerified": "2026-12-05T21:18:08.526Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sozercan-kaset",
@@ -11212,7 +11211,8 @@
     "recentFixesCount": 10,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "5e0b1e1b"
   },
   "goose3-goose3": {
     "name": "goose3",

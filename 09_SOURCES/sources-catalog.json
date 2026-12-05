@@ -1010,13 +1010,13 @@
     "learningId": "learn-huggingface-baidu-unlimited-ocr"
   },
   "hf-aleph-alpha-kolibri-1": {
-    "repository": "Aleph-Alpha/Kolibri-1",
+    "repository": "Aleph-Alpha/Bienenelfe-1",
     "platform": "huggingface",
     "sourceUrl": "https://huggingface.co/Aleph-Alpha/Kolibri-1",
     "sourceVersion": "hf-aleph-alpha-kolibri-1",
     "license": "Open-Source",
-    "contentHash": "1ed7d2e7c7001764c195c617bfa1e419d9575906603449bdacb086e6e8fd7e99",
-    "lastHarvestedAt": "2026-12-01T23:35:00.138Z",
+    "contentHash": "83eea088c674097045a0a3f055eb5ef073b6a803dcf44771efc889bacbf0f5d5",
+    "lastHarvestedAt": "2026-12-05T21:18:07.298Z",
     "learningId": "learn-huggingface-aleph-alpha-kolibri-1"
   },
   "hf-speridlabs-iris-3b": {
@@ -6023,10 +6023,10 @@
     "repository": "RediSearch/RediSearch",
     "platform": "github",
     "sourceUrl": "https://github.com/RediSearch/RediSearch",
-    "sourceVersion": "ccb1c859",
+    "sourceVersion": "944895be",
     "license": "NOASSERTION",
-    "contentHash": "a3b1686f73f730894f8cc677d993ee9031df9bdb058d8e08658be8bd16ac66fa",
-    "lastHarvestedAt": "2026-12-03T21:22:38.107Z",
+    "contentHash": "6dc2c5869d8a3437d605b5929e93adfa2d29778972d305d1781db989efa725ed",
+    "lastHarvestedAt": "2026-12-05T21:18:21.378Z",
     "learningId": "learn-github-redisearch-redisearch"
   },
   "taiga-family-taiga-ui": {

@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-05T20:43:26.044Z",
+  "updated_at": "2026-12-05T21:18:52.020Z",
   "statistics": {
-    "total_nodes": 762,
-    "total_edges": 292,
+    "total_nodes": 763,
+    "total_edges": 293,
     "domain_distribution": {
-      "D": 433,
+      "D": 434,
       "M": 1,
       "H": 159,
       "J": 23,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 285,
+      "CONSTRAINED_BY_ARCHITECTURE": 286,
       "VERIFIED_BY_TEST": 3,
       "STYLED_BY_DESIGN": 4
     }
@@ -17002,6 +17002,29 @@
       ],
       "created_at": "2026-12-05T20:43:26.044Z",
       "updated_at": "2026-12-05T20:43:26.044Z"
+    },
+    "DOM-D-27420174": {
+      "id": "DOM-D-27420174",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): Aleph-Alpha/Bienenelfe-1",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1-learnings.md`  \n> **Source**: huggingface ([https://hugging -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1-learnings.md`  \n> **Source**: huggingface ([https://hugging",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-aleph-alpha-kolibri-1/hf-aleph-alpha-kolibri-1-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T21:18:25.020Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-aleph-alpha-kolibri-1)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence",
+        "M"
+      ],
+      "created_at": "2026-12-05T21:18:52.020Z",
+      "updated_at": "2026-12-05T21:18:52.020Z"
     }
   },
   "edges": [
@@ -19924,6 +19947,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-K-0FDB6FAB [K] with Domain F",
       "created_at": "2026-12-05T09:14:08.971Z"
+    },
+    {
+      "id": "EDGE-D48383147DF1",
+      "sourceId": "DOM-D-27420174",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-D-27420174 [D] with Domain M",
+      "created_at": "2026-12-05T21:18:52.020Z"
     }
   ]
 }

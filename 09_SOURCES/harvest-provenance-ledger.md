@@ -16521,3 +16521,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-google-cellgemma-e4b` | `https://huggingface.co/google/cellgemma-e4b` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-05T20:55:54.625Z |
 | `learn-huggingface-baidu-unlimited-ocr` | `https://huggingface.co/baidu/Unlimited-OCR` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-12-05T21:07:03.931Z |
 | `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `a266c91e` | Multi-dimensional audit evidence | 2026-12-05T21:07:13.808Z |
+| `learn-huggingface-aleph-alpha-kolibri-1` | `https://huggingface.co/Aleph-Alpha/Kolibri-1` | `hf-aleph-a` | Multi-dimensional audit evidence | 2026-12-05T21:18:07.298Z |
+| `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `944895be` | Multi-dimensional audit evidence | 2026-12-05T21:18:21.378Z |
+| `learn-dom-d-27420174` | `project://hf-aleph-alpha-kolibri-1` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1-learnings.md` | 2026-12-05T21:18:52.023Z |

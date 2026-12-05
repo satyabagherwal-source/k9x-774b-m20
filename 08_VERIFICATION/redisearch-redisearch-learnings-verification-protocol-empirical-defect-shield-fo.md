@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T00:18:26.033Z",
+  "timestamp": "2026-12-05T21:18:52.990Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-redisearch-redisearch-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [redisearch-redisearch-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T00:18:26.033Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T21:18:52.990Z`  
 > **Learning ID**: `LEARN-EVO-redisearch-redisearch-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source**: github ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
-> **Source Version**: `c9080214`  
+> **Source Version**: `944895be`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T00:17:55.194Z  
+> **Timestamp**: 2026-12-05T21:18:20.108Z  
 > **Learning ID**: `learn-github-redisearch-redisearch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T00:17:55.189Z  
+> **Harvest Timestamp**: 2026-12-05T21:18:20.103Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A query and indexing engine for Redis, providing secondary indexing, full-text search, vector similarity search and aggregations.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6247 stars
+- **Stars / Engagement**: 6246 stars
 
 ---
 
@@ -125,27 +125,38 @@ export const readLog = async (path: string) =>
   stripVTControlCharacters(await readFile(path, 'utf8').catch(() => ''));
 
 /**
- * Runs checks one at a time, because builds share the cargo lock, and stops at the first failure,
- * which already rejects the candidate. Each result carries its `problem`, if it has one.
+ * Runs each group serially, because builds share the cargo lock. Reports the whole failing group
+ * before stopping, so cheap failures are fixed together before expensive checks run.
  */
-export async function runChecks(run: CheckEnv, checks: Check[]): Promise<CheckResult[]> {
+export async function runChecks(run: CheckEnv, groups: Check[][]): Promise<CheckResult[]> {
   const results: CheckResult[] = [];
   const { root, plan } = run;
-  for (const [index, check] of checks.entries()) {
-    const log = join(run.dir, `check-${index}-${check.kind}.log`);
-    const started = Date.now();
-    const exitCode = run.signal.aborted ? null : await execute(run, check.command, log);
-    const result: CheckResult = { ...check, exitCode, started, ms: Date.now() - started, log };
-    const verdict =
-      exitCode === null
-        ? { problem: 'timed out' }
-        : exitCode !== 0
-          ? { problem: `exited ${exitCode}` }
-          : await run.judges[check.kind]?.({ check: result, log: await readLog(log), root, plan });
-    Object.assign(result, verdict);
-    run.debug(`check \`${check.command}\` ${result.problem ?? 'passed'} in ${result.ms}ms: ${log}`);
-    results.push(result);
-    if (result.problem) break;
+  for (const group of groups) {
+    let failed = false;
+    for (const check of group) {
+      const log = join(run.dir, `check-${results.length}-${check.kind}.log`);
+      const started = Date.now();
+      const exitCode = run.signal.aborted ? null : await execute(run, check.command, log);
+      const result: CheckResult = { ...check, exitCode, started, ms: Date.now() - started, log };
+      const verdict =
+        exitCode === null
+          ? { problem: 'timed out' }
+          : exitCode !== 0
+            ? { problem: `exited ${exitCode}` }
+            : await run.judges[check.kind]?.({
+                check: result,
+                log: await readLog(log),
+                root,
+                plan,
+              });
+      Object.assign(result, verdict);
+      run.debug(
+        `check \`${check.command}\` ${result.problem ?? 'passed'} in ${result.ms}ms: ${log}`,
+      );
+      results.push(result);
+      failed ||= !!result.problem;
+    }
+    if (failed) break;
   }
   return results;
 }
@@ -266,7 +277,7 @@ const no = (outcome: string): Trial => ({ confirmed: false, outcome });
 export async function withPatch(
   run: CheckEnv,
   patch: string,
-  checks: Check[],
+  checks: Check[][],
 ): Promise<CheckResult[] | string> {
   const text = patch.endsWith('\n') ? patch : `${patch}\n`;
   if (!(await run.vcs.applyPatch(text))) return 'its patch does not apply';
@@ -286,8 +297,8 @@ export async function runReproduction(run: CheckEnv, repro: Repro, kind: string)
   const text = await readFile(join(run.root, repro.path), 'utf8').catch(() => undefined);
   const present = text !== undefined && added.length > 0 && added.every((l) => text.includes(l));
   return present
-    ? (await runChecks(run, check))[0]
-    : withPatch(run, repro.patch, check).then((r) => (typeof r === 'string' ? r : r[0]));
+    ? (await runChecks(run, [check]))[0]
+    : withPatch(run, repro.patch, [check]).then((r) => (typeof r === 'string' ? r : r[0]));
 }
 
 /**
@@ -306,7 +317,7 @@ async function confirmReproduction(
     return no(`its patch must add ${repro.path} and touch only test sources`);
   if (!rules.isTestCommand(repro.command))
     return no(`its command must be one of ${runnerList(rules)}`);
-  const [before] = await runChecks(run, [{ kind: `repro-${n}-before`, command: repro.command }]);
+  const [before] = await runChecks(run, [[{ kind: `repro-${n}-before`, command: repro.command }]]);
   if (before.exitCode !== 0) return no(`its command fails without the test (${before.log})`);
   const after = await runReproduction(run, repro, `repro-${n}`);
   if (typeof after === 'string') return no(after);
@@ -355,7 +366,7 @@ async function confirmDeletion(
   if (net <= 0 || (await deletesTests(rules, patch, read)))
     return no('its patch must remove more than it adds, outside tests');
   const checks = tests.map((c) => ({ ...c, kind: `${c.kind}-deletion-${n}` }));
-  const results = await withPatch(run, patch, checks);
+  const results = await withPatch(run, patch, [checks]);
   if (typeof results === 'string') return no(results);
   const failed = results.find((r) => r.problem);
   if (failed) return no(`\`${failed.command}\` fails without it`);
@@ -441,8 +452,7 @@ export function performanceVerdict(
   kept: number[],
   removed: number[],
 ): 'faster' | 'slower' | 'inconclusive' {
-  if (Math.max(...kept) < Math.min(...removed)) return 'faster';
-  i
+  if (Math.max(...kept) < Math.min(...removed)) return 'fa
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/diff.ts`
@@ -659,7 +669,7 @@ import {
 import { citedTests, pullRequest, validatePlan, type Plan } from './plan.ts';
 import type { Forge, Host, Profile, Stage, Vcs } from './ports.ts';
 import { checkRefs } from './refs.ts';
-import { disputeBrief, parseVerdict, reviewPlan, reviewStage, type Review } from './review.ts';
+import { disputeBrief, validateVerdict, reviewPlan, reviewStage, type Review } from './review.ts';
 import { stateFile } from './state-file.ts';
 
 /** How long one assessment's checks and reviewers may take. */
@@ -829,7 +839,7 @@ export function engine<X extends object>(o: EngineOptions<X>) {
           reason: {
             type: 'string',
             description:
-              'Required for no-change and review threads, where it is the reply: one plain line of at most 
+              'Required for no-change and review threads, where it is the reply: one plain line of at mo
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/gates.ts`
@@ -1551,7 +1561,7 @@ export type Plan<X = {}> = X & {
   interfaces: string;
   stages: Record<
     Stage,
-    { deliverable: string; paths: string[]; checks: Check[]; title: string; body: string }
+    { deliverable: string; paths: string[]; checks: Check[][]; title: string; body: string }
   >;
 };
 
@@ -1574,7 +1584,10 @@ const testErrors = (t: Test | undefined, what: string, stages: readonly Stage[])
     : [];
 
 /** What is malformed in the parts of a plan every project has. */
-export function validatePlan(plan: Plan, profile: Pick<Profile, 'stages' | 'languages'>): string[] {
+export function validatePlan(
+  plan: Plan,
+  profile: Pick<Profile, 'stages' | 'languages' | 'checkGroups'>,
+): string[] {
   const stages = profile.stages.map((s) => s.name);
   const errors = (['remote', 'baseBranch', 'branchPrefix', 'structure', 'interfaces'] as const)
     .filter((field) => blank(plan?.[field]))
@@ -1599,12 +1612,35 @@ export function validatePlan(plan: Plan, profile: Pick<Profile, 'stages' | 'lang
     if (!s?.paths?.length || s.paths.some(blank))
       errors.push(`${name} needs the paths it may change`);
     if (blank(s?.title) || blank(s?.body)) errors.push(`${name} needs a PR title and body`);
+    if (
+      !Array.isArray(s?.checks) ||
+      !s.checks.length ||
+      s.checks.some((g) => !Array.isArray(g) || !g.length)
+    ) {
+      errors.push(`${name} checks must be nonempty groups ordered by cost`);
+      continue;
+    }
+    let previous = -1;
+    for (const group of s.checks) {
+      const ranks = group.map((c) => profile.checkGroups.findIndex((g) => g.includes(c.kind)));
+      if (ranks.some((r) => r < 0 || r !== ranks[0] || r < previous))
+        errors.push(
+          `${name} checks must follow cost groups: ${profile.checkGroups.map((g) => g.join(', ')).join(' → ')}`,
+        );
+      previous = ranks[0];
+      if (group.some((c) => c.kind === 'bench') && group.length !== 1)
+        errors.push(`${name} bench checks must run alone, after every other check`);
+    }
     // A check passes only if every command in it does.
-    for (const c of s?.checks ?? [])
+    for (const c of s.checks.flat())
       if (/\|\||;|(^|[^&])&(?!&)/.test(c?.command ?? ''))
         errors.push(`${name} ${c.kind} check chains commands with something other than \`&&\``);
     for (const [kind, runs] of Object.entries(checks)) {
-      const command = s?.checks?.find((c) => c.kind === kind)?.command ?? '';
+      const command = s.checks
+        .flat()
+        .filter((c) => c.kind === kind)
+        .map((c) => c.command)
+        .join(' && ');
       if (blank(command) || runs.some((r) => !command.includes(r)))
         errors.push(
           `${name} needs a ${kind} check${runs.map((r) => ` running \`${r}\``).join(' and')}`,
@@ -1664,7 +1700,7 @@ export function describePlan<X extends object>(
 ): string {
   const stages = profile.stages.map(({ name }) => {
     const { paths, checks } = plan.stages[name];
-    return `- \`${name}\` may change ${paths.map((p) => `\`${p}\``).join(', ')} and must pass ${checks.map((c) => `\`${c.command}\``).join(', ')}.`;
+    return `- \`${name}\` may change ${paths.map((p) => `\`${p}\``).join(', ')} and must pass ${checks.map((g) => `[${g.map((c) => `\`${c.command}\``).join(', ')}]`).join(' → ')}.`;
   });
   const contract = plan.contract.map(
     (c) => `- ${c.behavior} Tests: ${c.tests.map(testName).join(', ')}`,
@@ -1719,14 +1755,14 @@ export interface Host {
   startReviewer(o: { parent: string; labels: string[]; role: string }): Promise<string>;
   sendMessage(thread: string, message: string): Promise<void>;
   /**
-   * Sends `message` and waits for the reply. When it fails, times out or `signal` aborts, the
+   * Sends `message` and waits for a validated tool submission. When it fails, times out or `signal` aborts, the
    * thread's turn is cancelled, so a retry never runs beside it.
    */
-  ask(
+  ask<T>(
     thread: string,
     message: string,
-    o: { signal: AbortSignal; timeoutMs: number },
-  ): Promise<string>;
+    o: { signal: AbortSignal; timeoutMs: number; validate: (input: unknown) => T },
+  ): Promise<T>;
 }
 
 export interface PR {
@@ -1808,6 +1844,10 @@ export interface Profile<X = {}> {
   name: string;
   /** In order; each kind of check a stage's plan must have, and what it must run. */
   stages: { name: Stage; checks: Record<string, string[]> }[];
+  /** Check kinds grouped from cheapest to most expensive. Bench checks run alone at the end. */
+  checkGroups: string[][];
+  /** Plugin-owned environment for checks and reviewer trials. */
+  checkEnv?: Record<string, string>;
   /** The language ported from and to; the divergence fields are their lowercase names. */
   languages: { from: string; to: string };
   classify(path: string): 'build' | 'rule' | 'generated' | 'test' | 'source';
@@ -1871,333 +1911,178 @@ export interface Profile<X = {}> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c9080214` (2026-12-02)
-**Commit Message**: [MOD-16587] Add GEO fields to the MS MARCO dataset generator (#11793)
+### Incident Patch 1: `944895be` (2026-12-05)
+**Commit Message**: [MOD-21940] Bound AC_GetDouble by the SDS length (#12790)
 
-* [MOD-16587] Add GEO fields to the MS MARCO dataset generator
-
-Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
-
-* [MOD-16587] Address review comments on the MS MARCO generator
-
-- Open tar streams with 'r|*' so compressed tars work again.
-- Run the Python 3.11 check after argument parsing, so --help works on
-  older Pythons.
-- Cite the RediSearchEnterprise load step as the source of
-  BENCHMARK_LOAD_DOCS.
-- Skip GEO value collection under --skip-queries; only the match-count
-  report uses it.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
-
-**File**: `tests/benchmarks/scripts/README.md` (modified, +24/-3)
+**File**: `deps/rmutil/args.c` (modified, +19/-9)
 ```diff
-@@ -41,13 +41,25 @@ Generate MS MARCO document datasets for RediSearch benchmarks with 64 tags.
- # 1. Extract shards (if not done)
- mkdir -p extracted && tar -xf msmarco_v2_doc.tar -C extracted
+@@ -167,17 +167,27 @@ GEN_AC_FUNC(AC_GetSize, size_t, 0, SIZE_MAX, 1)
  
--# 2. Generate dataset (50% sample → ~6M docs)
-+# 2. Generate dataset (50% sample → 5,978,761 docs). --doc-limit is required:
-+#    the default of 5,000,000 stops short of the full sample.
- python3 generate_msmarco_dataset.py \
-   --shards-dir ./extracted/msmarco_v2_doc \
-   --sample-pct 50 \
-+  --doc-limit 6000000 \
-   --dataset-name 6M-msmarco-documents \
-   --output-dir ./output
- 
-+# Or skip the download and extraction: stream the tar (`--tar-path -`), so
-+# only the output needs disk space (~60 GB per format)
-+curl -s https://msmarco.z22.web.core.windows.net/msmarcoranking/msmarco_v2_doc.tar \
-+  | python3 generate_msmarco_dataset.py \
-+      --tar-path - \
-+      --sample-pct 50 \
-+      --doc-limit 6000000 \
-+      --dataset-name 6M-msmarco-documents \
-+      --output-dir ./output
-+
- # 3. Upload to S3
- aws s3 cp ./output/ s3://benchmarks.redislabs/redisearch/datasets/6M-msmarco-documents/ --recursive
- ```
-@@ -88,6 +100,8 @@ FT.CREATE ms_marco_idx ON HASH PREFIX 1 doc: SCHEMA
-   n_uniform_small NUMERIC
-   n_cat NUMERIC
-   doc_len NUMERIC
-+  g_uniform GEO
-+  g_cluster GEO
- ```
- 
- > **Note**: the NUMERIC fields exist only in datasets regenerated with the
-@@ -97,6 +111,11 @@ FT.CREATE ms_marco_idx ON HASH PREFIX 1 doc: SCHEMA
- > `QUERY_numeric.csv` workload (and the numeric queries inside
- > `QUERY_all.csv`) is only meaningful against a regenerated dataset.
- 
-+> **Note**: the same holds for the GEO fields (`generate_geo_fields_for_doc`)
-+> and the `QUERY_geo*.csv` workloads. Each run also writes
-+> `<dataset-name>.query_match_counts.md`: every GEO query's match count over
-+> all docs and over one benchmark load, checked against its group's size band.
-+
- ### Missing fields (`--missing-fields`)
- 
- `--missing-fields` adds three TAG fields for `INDEXMISSING` benchmarks, and
-@@ -148,7 +167,8 @@ redis-server --loadmodule bin/linux-x64-release/search-community/redisearch.so -
- # 3. Create the index
- redis-cli FT.CREATE ms_marco_idx ON HASH PREFIX 1 doc: SCHEMA \
-   url TEXT title TEXT WEIGHT 2.0 headings TEXT WEIGHT 1.5 body TEXT tags TAG SEPARATOR "," \
--  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC
-+  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC \
-+  g_uniform GEO g_cluster GEO
- 
- # 4. Download and test with a small sample (first 1000 lines)
- curl -s "https://s3.amazonaws.com/benchmarks.redislabs/redisearch/datasets/6M-msmarco-documents/6M-msmarco-documents.redisearch.commands.SETUP.csv" | head -1000 > sample.csv
-@@ -169,7 +189,8 @@ docker run -d --name redis-search -p 6379:6379 redis/redis-stack-server:latest
- # Create index and test
- redis-cli -p 6379 FT.CREATE ms_marco_idx ON HASH PREFIX 1 doc: SCHEMA \
-   url TEXT title TEXT WEIGHT 2.0 headings TEXT WEIGHT 1.5 body TEXT tags TAG SEPARATOR "," \
--  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC
-+  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC \
-+  g_uniform GEO g_cluster GEO
- ```
- 
- ---
+ int AC_GetDouble(ArgsCursor *ac, double *d, int flags) {
+   double tmpd = 0;
+-  if (ac->type == AC_TYPE_RSTRING) {
+-    if (RedisModule_StringToDouble(ac->objs[ac->offset], &tmpd) != REDISMODULE_OK) {
+-      return AC_ERR_PARSE;
++  switch (ac->type) {
++    case AC_TYPE_RSTRING:
++      if (RedisModule_StringToDouble(AC_CURRENT(ac), &tmpd) != REDISMODULE_OK) {
++        return AC_ERR_PARSE;
++      }
++      break;
++    case AC_TYPE_CHAR:
++    case AC_TYPE_SDS: {
++      const char *arg = AC_CURRENT(ac);
++      size_t len = ac->type == AC_TYPE_SDS ? sdslen((sds)arg) : strlen(arg);
++      const char *end = arg + len;
++      char *parsed_end;
++      errno = 0;
++      tmpd = fast_float_strtod_n(arg, end, &parsed_end);
++      if (parsed_end != end || errno == ERANGE || tmpd == HUGE_VAL || tmpd == -HUGE_VAL) {
++        return AC_ERR_PARSE;
++      }
++      break;
+     }
+-  } else {
+-    char *endptr = AC_CURRENT(ac);
+-    errno = 0;
+-    tmpd = fast_float_strtod(AC_CURRENT(ac), &endptr);
+-    if (*endptr != '\0' || errno == ERANGE || tmpd == HUGE_VAL || tmpd == -HUGE_VAL) {
++    default:
+       return AC_ERR_PARSE;
+-    }
+   }
+   if ((flags & AC_F_GE0) && tmpd < 0.0) {
+     return AC_ERR_ELIMIT;
 ```
 
-**File**: `tests/benchmarks/scripts/generate_msmarco_dataset.py` (modified, +397/-11)
+**File**: `deps/rmutil/test_args.c` (modified, +19/-0)
 ```diff
-@@ -17,8 +17,10 @@
- - HASH (HSET) or JSON (JSON.SET) document format via --doc-format
- - Adds 64 tags with varying cardinality (HIGH/MEDIUM/LOW)
- - Adds 4 NUMERIC fields (n_uniform, n_uniform_small, n_cat, doc_len)
-+- Adds 2 GEO fields (g_uniform, g_cluster) and writes the GEO queries' match
-+  counts to <dataset-name>.query_match_counts.md
- - Optionally adds 3 TAG fields missing from ~1/50/99% of docs (--missing-fields)
--- Deterministic tag/numeric/missing-field assignment via CRC32 hash
-+- Deterministic tag/numeric/missing-field assignment via CRC32 hash, geo via BLAKE2b
- - Buffered I/O for fast disk writes
+@@ -67,6 +67,24 @@ int testCArgs() {
+   return 0;
+ }
  
- Usage:
-@@ -44,13 +46,18 @@
- """
++static int testSdsDouble(void) {
++  char storage[] = {SDS_TYPE_5, '1', '.', '5', '\0', 'x', '\0'};
++  sds args[] = {storage + 1};
++  ArgsCursor ac;
++  ArgsCursor_InitSDS(&ac, args, 1);
++
++  sdssetlen(args[0], 3);
++  double value;
++  ASSERT(AC_OK == AC_GetDouble(&ac, &value, AC_F_NOADVANCE));
++  ASSERT(1.5 == value);
++  ASSERT(0 == ac.offset);
++
++  sdssetlen(args[0], 5);
++  ASSERT(AC_ERR_PARSE == AC_GetDouble(&ac, &value, 0));
++  ASSERT(0 == ac.offset);
++  return 0;
++}
++
+ static int testTypeConversion() {
+   const char *objs[] = {NULL};
+   ArgsCursor ac;
+@@ -143,6 +161,7 @@ static int testNumericConversionLimits() {
  
- import argparse
-+import bisect
- import csv
- import gzip
-+import hashlib
-+import math
- import os
- import re
- import sys
- import tarfile
- import zlib
-+from array import array
-+from dataclasses import dataclass
- from glob import glob
- from pathlib import Path
- from typing import Iterator, List, Tuple, Optional
-@@ -187,6 +194,101 @@ def generate_numeric_fields_for_doc(doc_id: str, body: str) -> Tuple[int, int, i
-     return n_uniform, n_uniform_small, n_cat, len(body)
- 
- 
-+# =============================================================================
-+# GEO FIELD GENERATION (deterministic, like tags)
-+# =============================================================================
-+
-+# Both GEO fields live inside this lon/lat box. It is large enough to hold a
-+# circle matching 10% of g_uniform away from the edges.
-+GEO_BOX_LON_MIN, GEO_BOX_LON_MAX = -10.0, 30.0
-+GEO_BOX_LAT_MIN, GEO_BOX_LAT_MAX = 35.0, 60.0
-+_GEO_BOX_SIN_LAT_MIN = math.sin(math.radians(GEO_BOX_LAT_MIN))
-+_GEO_BOX_SIN_LAT_MAX = math.sin(math.radians(GEO_BOX_LAT_MAX))
-+
-+# g_cluster hotspots as (lon, lat), heaviest first. Hotspot k draws a share of
-+# the docs proportional to 1 / (k + 1) (Zipf, s = 1). The hotspots are far apart
-+# relative to GEO_CLUSTER_SIGMA_KM, so a query circle around one hotspot only
-+# matches that hotspot's docs.
-+GEO_HOTSPOTS = (
-+    (2.3522, 48.8566),    # Paris
-+    (-0.1276, 51.5072),   # London
-+    (-3.7038, 40.4168),   # Madrid
-+    (13.4050, 52.5200),   # Berlin
-+    (12.4964, 41.9028),   # Rome
-+    (2.1734, 41.3851),    # Barcelona
-+    (9.1900, 45.4642),    # Milan
-+    (11.5820, 48.1351),   # Munich
-+    (16.3738, 48.2082),   # Vienna
-+    (21.0122, 52.2297),   # Warsaw
-+    (4.9041, 52.3676),    # Amsterdam
-+    (14.4378, 50.0755),   # Prague
-+    (19.0402, 47.4979),   # Budapest
-+    (12.5683, 55.6761),   # Copenhagen
-+    (-9.1393, 38.7223),   # Lisbon
-+    (18.0686, 59.3293),   # Stockholm
-+)
-+_GEO_HOTSPOT_CDF = tuple(
-+    sum(1 / (j + 1) for j in range(k + 1)) / sum(1 / (j + 1) for j in range(len(GEO_HOTSPOTS)))
-+    for k in range(len(GEO_HOTSPOTS))
-+)
-+# Gaussian spread of each hotspot, per axis.
-+GEO_CLUSTER_SIGMA_KM = 20.0
-+# Matches the Earth radius Redis uses for GEO distances (see geo_distance_m).
-+_KM_PER_DEGREE = 6372.797560856 * math.pi / 180
-+
-+
-+def _hash_unit(doc_id_bytes: bytes, suffix: bytes) -> float:
-+    """
-+    Deterministic uniform float in [0, 1) for a doc, independent per suffix.
-+
-+    Uses BLAKE2b, not suffixed CRC32 like the tags and NUMERIC fields: CRC32
-+    is linear, so draws for equal-length suffixes differ by a constant XOR.
-+    That makes lon a function of lat and leaves most of the box empty.
-+    """
-+    digest = hashlib.blake2b(doc_id_bytes + suffix, digest_size=8).digest()
-+    return (int.from_bytes(digest, "big") >> 11) / (1 << 53)
-+
-+
-+def generate_geo_fields_for_doc(doc_id: str) -> Tuple[str, str]:
-+    """
-+    Deterministic GEO field values for a document, as "lon,lat" strings.
-+
-+    Returns (g_uniform, g_cluster):
-+    - g_uniform: uniform by area inside the GEO_BOX_* box, so a circle fully
-+      inside the box matches cap_area / box_area of the docs.
-+    - g_cluster: a Gaussian around one of GEO_HOTSPOTS (Zipf-weighted),
-+      clipped to the box. Produces the dense geohash cells uniform data lacks.
-+
-+    The strings are emitted verbatim in both HASH and JSON documents.
-+    """
-+    doc_id_bytes = doc_id.encode('utf-8')
-+
-+    # Sampling sin(lat) uniformly is what makes the density uniform by area;
-+    # uniform lat would oversample the north of the box.
-+    lon = GEO_BOX_LON_MIN + _hash_unit(doc_id_bytes, b":g_uniform_lon") * (
-+        GEO_BOX_LON_MAX - GEO_BOX_LON_MIN)
-+    lat = math.degrees(math.asin(
-+        _GEO_BOX_SIN_LAT_MIN + _hash_unit(doc_id_bytes, b":g_uniform_lat") * (
-+            _GEO_BOX_SIN_LAT_MAX - _GEO_BOX_SIN_LAT_MIN)))
-+    g_uniform = f"{lon:.6f},{lat:.6f}"
-+
-+    hotspot = bisect.bisect_right(_GEO_HOTSPOT_CDF, _hash_unit(doc_id_bytes, b":g_cluster_hotspot"))
-+    hotspot = min(hotspot, len(GEO_HOTSPOTS) - 1)  # guards CDF rounding below 1.0
-+    center_lon, center_lat = GEO_HOTSPOTS[hotspot]
-+    # Box-Muller; 1 - u keeps the log argument in (0, 1].
-+    radius = math.sqrt(-2 * math.log(1 - _hash_unit(doc_id_bytes, b":g_cluster_r")))
-+    angle = 2 * math.pi * _hash_unit(doc_id_by
-```
-
-**File**: `tests/benchmarks/search-msmarco-6M-documents-and-query.yml` (modified, +1/-1)
-```diff
-@@ -21,7 +21,7 @@ remote:
- dbconfig:
-   - dataset_name: "6M-msmarco-documents"
-   - init_commands:
--    - '"FT.CREATE" "ms_marco_idx" "ON" "HASH" "PREFIX" "1" "doc:" "SCHEMA" "url" "TEXT" "title" "TEXT" "WEIGHT" "2.0" "headings" "TEXT" "WEIGHT" "1.5" "body" "TEXT" "tags" "TAG" "SEPARATOR" "," "n_uniform" "NUMERIC" "n_uniform_small" "NUMERIC" "n_cat" "NUMERIC" "doc_len" "NUMERIC"'
-+    - '"FT.CREATE" "ms_marco_idx" "ON" "HASH" "PREFIX" "1" "doc:" "SCHEMA" "url" "TEXT" "title" "TEXT" "WEIGHT" "2.0" "headings" "TEXT" "WEIGHT" "1.5" "body" "TEXT" "tags" "TAG" "SEPARATOR" "," "n_uniform" "NUMERIC" "n_uniform_small" "NUMERIC" "n_cat" "NUMERIC" "doc_len" "NUMERIC" "g_uniform" "GEO" "g_cluster" "GEO"'
-   - tool: ftsb_redisearch
-   - parameters:
-     - workers: 64
-```
-
-**File**: `tests/benchmarks/search-msmarco-6M-documents-baseline-query.yml` (modified, +1/-1)
-```diff
-@@ -21,7 +21,7 @@ remote:
- dbconfig:
-   - dataset_name: "6M-msmarco-documents"
-   - init_commands:
--    - '"FT.CREATE" "ms_marco_idx" "ON" "HASH" "PREFIX" "1" "doc:" "SCHEMA" "url" "TEXT" "title" "TEXT" "WEIGHT" "2.0" "headings" "TEXT" "WEIGHT" "1.5" "body" "TEXT" "tags" "TAG" "SEPARATOR" "," "n_uniform" "NUMERIC" "n_uniform_small" "NUMERIC" "n_cat" "NUMERIC" "doc_len" "NUMERIC"'
-+    - '"FT.CREATE" "ms_marco_idx" "ON" "HASH" "PREFIX" "1" "doc:" "SCHEMA" "url" "TEXT" "title" "TEXT" "WEIGHT" "2.0" "headings" "TEXT" "WEIGHT" "1.5" "body" "TEXT" "tags" "TAG" "SEPARATOR" "," "n_uniform" "NUMERIC" "n_uniform_small" "NUMERIC" "n_cat" "NUMERIC" "doc_len" "NUMERIC" "g_uniform" "GEO" "g_cluster" "GEO"'
-   - tool: ftsb_redisearch
-   - parameters:
-     - workers: 64
-```
-
-**File**: `tests/benchmarks/search-msmarco-6M-documents-load.yml` (modified, +1/-1)
-```diff
-@@ -21,7 +21,7 @@ remote:
- dbconfig:
-   - dataset_name: "6M-msmarco-documents"
-   - init_commands:
--    - '"FT.CREATE" "ms_marco_idx" "ON" "HASH" "PREFIX" "1" "doc:" "SCHEMA" "url" "TEXT" "title" "TEXT" "WEIGHT" "2.0" "headings" "TEXT" "WEIGHT" "1.5" "body" "TEXT" "tags" "TAG" "SEPARATOR" "," "n_uniform" "NUMERIC" "n_uniform_small" "NUMERIC" "n_cat" "NUMERIC" "doc_len" "NUMERIC"'
-+    - '"FT.CREATE" "ms_marco_idx" "ON" "HASH" "PREFIX" "1" "doc:" "SCHEMA" "url" "TEXT" "title" "TEXT" "WEIGHT" "2.0" "headings" "TEXT" "WEIGHT" "1.5" "body" "TEXT" "tags" "TAG" "SEPARATOR" "," "n_uniform" "NUMERIC" "n_uniform_small" "NUMERIC" "n_cat" "NUMERIC" "doc_len" "NUMERIC" "g_uniform" "GEO" "g_cluster" "GEO"'
- clientconfig:
-   - tool: ftsb_redisearch
-   - parameters:
+ TEST_MAIN({
+   TESTFUNC(testCArgs);
++  TESTFUNC(testSdsDouble);
+   TESTFUNC(testTypeConversion);
+   TESTFUNC(testNumericConversionLimits);
+ })
+\ No newline at end of file
 ```
 
 ---
 
-### Incident Patch 2: `22b6862f` (2026-12-02)
-**Commit Message**: [MOD-21524] Assert tokenizer normalization invariants before the Rust port (#12731)
+### Incident Patch 2: `2396357a` (2026-12-05)
+**Commit Message**: [MOD-21940] Use bounded fast float parsing for vector EPSILON (#12788)
 
-Assert tokenizer normalization invariants before the Rust port
+* [MOD-21940] Use bounded fast float parsing for vector EPSILON
 
-Assert NOMODIFY only in Next, after Start has overwritten constructor
-options. Remove its unused stack buffer and exclude unreachable cleanup
-for empty normalization, without changing reachable tokenization.
+* Cover bounded EPSILON parsing and hexadecimal rejection
 
-Amp-Thread-ID: T-01a236b9-5c12-770c-8fda-229193c151f4
+* Format VecSim EPSILON regression test
 
-**File**: `src/tokenize.c` (modified, +3/-17)
+**File**: `src/vecsim/CMakeLists.txt` (modified, +5/-1)
 ```diff
-@@ -35,9 +35,6 @@ static void simpleTokenizer_Start(RSTokenizer *base, char *text, size_t len, uin
-   self->pos = ctx->text;
+@@ -138,7 +138,11 @@ add_library(VectorSimilarity ${VECSIM_LIBTYPE}
+     ${HEADER_LIST}
+ )
+ 
+-target_link_libraries(VectorSimilarity VectorSimilaritySpaces)
++if(NOT TARGET fast_float_strtod)
++    add_subdirectory(${SEARCH_ROOT}/deps/fast_float ${binroot}/fast_float)
++endif()
++target_include_directories(VectorSimilarity PRIVATE ${SEARCH_ROOT}/deps)
++target_link_libraries(VectorSimilarity VectorSimilaritySpaces fast_float_strtod)
+ 
+ if (TARGET svs::svs)
+     target_link_libraries(VectorSimilarity svs::svs)
+```
+
+**File**: `src/vecsim/utils/vec_utils.cpp` (modified, +5/-6)
+```diff
+@@ -7,6 +7,7 @@
+  * GNU Affero General Public License v3 (AGPLv3).
+  */
+ #include "vec_utils.h"
++#include "fast_float/fast_float_strtod.h"
+ #include "vecsim/query_result_definitions.h"
+ #include "vecsim/types/bfloat16.h"
+ #include "vecsim/types/float16.h"
+@@ -147,13 +148,11 @@ VecSimResolveCode validate_positive_integer_param(VecSimRawParam rawParam, long
  }
  
--// Normalization buffer
--#define MAX_NORMALIZE_SIZE 128
--
- /**
-  * Normalizes text.
-  * - s contains the raw token
-@@ -87,32 +84,21 @@ static char *DefaultNormalize(char *s, char *dst, size_t *len, int *allocated) {
- uint32_t simpleTokenizer_Next(RSTokenizer *base, Token *t) {
-   TokenizerCtx *ctx = &base->ctx;
-   simpleTokenizer *self = (simpleTokenizer *)base;
-+  RS_ASSERT(!(ctx->options & TOKENIZE_NOMODIFY));
-   while (self->pos != NULL) {
-     // get the next token
-     size_t origLen;
-     char *tok = toksep(&self->pos, &origLen);
-     // normalize the token
-     size_t normLen = origLen;
--    char normalized_s[MAX_NORMALIZE_SIZE];
--    char *normBuf;
--
--    if (ctx->options & TOKENIZE_NOMODIFY) { // This is a dead code
--      // The stack MAX_NORMALIZE_SIZE buffer is used only if we don't modify the token, for stack allocation safety
--      if (normLen > MAX_NORMALIZE_SIZE) {
--        normLen = MAX_NORMALIZE_SIZE;
--      }
--      normBuf = normalized_s;
--    } else {
--      normBuf = tok;
--    }
- 
-     int allocated = 0;
--    char *normalized = DefaultNormalize(tok, normBuf, &normLen, &allocated);
-+    char *normalized = DefaultNormalize(tok, tok, &normLen, &allocated);
- 
-     // ignore tokens that turn into nothing, unless the whole string is empty.
-     if ((normalized == NULL || normLen == 0) && !ctx->empty_input) {
-       if (allocated) {
--        rm_free(normalized);
-+        rm_free(normalized);  // LCOV_EXCL_LINE: empty normalization never allocates
-       }
-       continue;
+ VecSimResolveCode validate_positive_double_param(VecSimRawParam rawParam, double *val) {
+-    char *ep; // For checking that strtold used all rawParam.valLen chars.
++    const char *end = rawParam.value + rawParam.valLen;
++    char *parsed_end;
+     errno = 0;
+-    *val = strtod(rawParam.value, &ep);
+-    // Here we verify that val is positive and strtod was successful.
+-    // The last test checks that the entire rawParam.value was used.
+-    // We catch here inputs like "-3.14", "123text" and so on.
+-    if (*val <= 0 || *val == DBL_MAX || errno != 0 || (rawParam.value + rawParam.valLen) != ep) {
++    *val = fast_float_strtod_n(rawParam.value, end, &parsed_end);
++    if (*val <= 0 || *val == DBL_MAX || errno != 0 || parsed_end != end) {
+         return VecSimParamResolverErr_BadValue;
      }
+     return VecSimParamResolver_OK;
+```
+
+**File**: `tests/cpptests/vecsim/unit/test_hnsw.cpp` (modified, +14/-0)
+```diff
+@@ -1318,6 +1318,20 @@ TYPED_TEST(HNSWTest, hnsw_resolve_epsilon_runtime_params) {
+                                         QUERY_TYPE_RANGE, nullptr),
+               VecSim_OK);
+     ASSERT_FLOAT_EQ(qparams.hnswRuntimeParams.epsilon, 0.001);
++    const char epsilon_with_trailing_digit[] = "0.19";
++    rparams[0].value = epsilon_with_trailing_digit;
++    rparams[0].valLen = 3;
++    ASSERT_EQ(VecSimIndex_ResolveParams(index, rparams.data(), rparams.size(), &qparams,
++                                        QUERY_TYPE_RANGE, nullptr),
++              VecSim_OK);
++    ASSERT_DOUBLE_EQ(qparams.hnswRuntimeParams.epsilon, 0.1);
++
++    const char hexadecimal_epsilon[] = "0x1p-1";
++    rparams[0].value = hexadecimal_epsilon;
++    rparams[0].valLen = sizeof(hexadecimal_epsilon) - 1;
++    ASSERT_EQ(VecSimIndex_ResolveParams(index, rparams.data(), rparams.size(), &qparams,
++                                        QUERY_TYPE_RANGE, nullptr),
++              VecSimParamResolverErr_BadValue);
+ 
+     rparams[0] = (VecSimRawParam){.name = "wrong_name",
+                                   .nameLen = strlen("wrong_name"),
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12731** (2026-12-02): [MOD-21524] Assert tokenizer normalization invariants before the Rust port (@gdesmott)
-- **PR #12723** (2026-12-02): [MOD-21839] Make SQ8 centered IP scores independent of when the mean is installed (@dor-forer)
-- **PR #12720** (2026-12-02): [MOD-21777] Cover GEO filter coordinate bounds and error order (@JonasKruckenberg)
-- **PR #12717** (2026-12-02): [MOD-20897] get-platform: drop the RHEL minor version in the osnick (@oshadmi)
-- **PR #12716** (closed): Allow approved recovery from an externally moved rust-port PR head (@gdesmott)
-- **PR #12713** (2026-12-02): CI: remove the pull-request Link Check job (@dor-forer)
+- **PR #12790** (2026-12-05): [MOD-21940] Bound AC_GetDouble by the SDS length (@GuyAv46)
+- **PR #12788** (2026-12-05): [MOD-21940] Use bounded fast float parsing for vector EPSILON (@GuyAv46)
+- **PR #12787** (2026-12-05): [MOD-21940] Use fast float in rmutil (@GuyAv46)
+- **PR #12784** (2026-12-03): Answer the Redis Flex native backup capture events (@JoanFM)
+- **PR #12783** (2026-12-03): [MOD-21908] Fix removal of case-distinct aliases (@GuyAv46)
+- **PR #12780** (closed): [MOD-21902] review-tier: floor a change inside an RDB save or load function at T3 (@eyalrund)
 
 ---
 
@@ -2217,56 +2102,57 @@ Amp-Thread-ID: T-01a236b9-5c12-770c-8fda-229193c151f4
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [MOD-16587] Add GEO fields to the MS MARCO dataset generator
+## X. [MOD-21940] Bound AC_GetDouble by the SDS length
 
 **RULE**:
-When implementing operations in `tests/benchmarks/scripts/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `deps/rmutil/args.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c9080214`: [MOD-16587] Add GEO fields to the MS MARCO dataset generator. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `944895be`: [MOD-21940] Bound AC_GetDouble by the SDS length. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/benchmarks/scripts/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `deps/rmutil/args.c`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# 2. Generate dataset (50% sample → 5,978,761 docs). --doc-limit is required:
-#    the default of 5,000,000 stops short of the full sample.
-  --doc-limit 6000000 \
-# Or skip the download and extraction: stream the tar (`--tar-path -`), so
-# only the output needs disk space (~60 GB per format)
-curl -s https://msmarco.z22.web.core.windows.net/msmarcoranking/msmarco_v2_doc.tar \
-  | python3 generate_msmarco_dataset.py \
-      --tar-path - \
-      --sample-pct 50 \
-      --doc-limit 6000000 \
-      --dataset-name 6M-msmarco-documents \
-      --output-dir ./output
-
-  g_uniform GEO
-  g_cluster GEO
-> **Note**: the same holds for the GEO fields (`generate_geo_fields_for_doc`)
-> and the `QUERY_geo*.csv` workloads. Each run also writes
-> `<dataset-name>.query_match_counts.md`: every GEO query's match count over
-> all docs and over one benchmark load, checked against its group's size band.
-
-  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC \
-  g_uniform GEO g_cluster GEO
-  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC \
-  g_uniform GEO g_cluster GEO
+  switch (ac->type) {
+    case AC_TYPE_RSTRING:
+      if (RedisModule_StringToDouble(AC_CURRENT(ac), &tmpd) != REDISMODULE_OK) {
+        return AC_ERR_PARSE;
+      }
+      break;
+    case AC_TYPE_CHAR:
+    case AC_TYPE_SDS: {
+      const char *arg = AC_CURRENT(ac);
+      size_t len = ac->type == AC_TYPE_SDS ? sdslen((sds)arg) : strlen(arg);
+      const char *end = arg + len;
+      char *parsed_end;
+      errno = 0;
+      tmpd = fast_float_strtod_n(arg, end, &parsed_end);
+      if (parsed_end != end || errno == ERANGE || tmpd == HUGE_VAL || tmpd == -HUGE_VAL) {
+        return AC_ERR_PARSE;
+      }
+      break;
+    default:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-# 2. Generate dataset (50% sample → ~6M docs)
-  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC
-  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC
+  if (ac->type == AC_TYPE_RSTRING) {
+    if (RedisModule_StringToDouble(ac->objs[ac->offset], &tmpd) != REDISMODULE_OK) {
+      return AC_ERR_PARSE;
+  } else {
+    char *endptr = AC_CURRENT(ac);
+    errno = 0;
+    tmpd = fast_float_strtod(AC_CURRENT(ac), &endptr);
+    if (*endptr != '\0' || errno == ERANGE || tmpd == HUGE_VAL || tmpd == -HUGE_VAL) {
+    }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c9080214` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `944895be` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

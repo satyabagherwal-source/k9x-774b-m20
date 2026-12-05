@@ -16488,3 +16488,6 @@
 | `CYCLE-20261205-6TBW` | `2026-12-05T20:55:54.620Z` | `google/cellgemma-e4b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-cellgemma-e4b-learnings.md` | Yes (`fdd0b880...`) |
 | `CYCLE-20261205-L5RP` | `2026-12-05T21:07:03.925Z` | `baidu/Unlimited-OCR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-learnings.md` | Yes (`d2fbfd24...`) |
 | `CYCLE-20261205-LDE3` | `2026-12-05T21:07:13.803Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12479` | Yes (`4c34c276...`) |
+| `CYCLE-20261205-ZDMM` | `2026-12-05T21:18:07.294Z` | `Aleph-Alpha/Bienenelfe-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1-learnings.md` | Yes (`83eea088...`) |
+| `CYCLE-20261205-ZOHO` | `2026-12-05T21:18:21.372Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12480` | Yes (`6dc2c586...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T21:18:52.023Z` | `hf-aleph-alpha-kolibri-1` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-27420174` [Domain D] | Yes (`f34ebce8...`) |
