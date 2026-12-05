@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T23:39:21.682Z",
+  "last_updated": "2026-12-05T23:49:32.753Z",
   "total_verified_learnings": 9231,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112413,10 +112413,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "f8accbe3",
-      "content_hash": "a2a3633f3ebfbfd282058b52d753eaec103681607bd466d15aea26af9eecb010",
+      "source_version": "5bab2a00",
+      "content_hash": "67822dec9373226b1a5d8b0101c68ddd05f6ed323400b78786a8e8bccae89713",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T20:25:03.961Z"
+      "persisted_at": "2026-12-05T23:49:26.348Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale",
@@ -112425,10 +112425,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "057cb155",
-      "content_hash": "1a0156bdd5d0ea733be98167095e868061d9fa7f4f8628d5dc7b83e692c2d5fd",
+      "source_version": "5bab2a00",
+      "content_hash": "857db005d22550b471ce3c8022ca4977888ec9f83b5c3f4b2780d3aba3aa5892",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T12:41:07.784Z"
+      "persisted_at": "2026-12-05T23:49:26.591Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -226581,8 +226581,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "057cb155",
-      "content_hash": "646798bf27a264d4a5cfcbc5caea4f5b6a9a97eb58ffe8ce5ab6b6e8b422e54c",
+      "source_version": "5bab2a00",
+      "content_hash": "52861a019d330b372e8a37b35e5267c27a39f4ec174e646ccad3301bd7e3fc6e",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -226634,7 +226634,7 @@
         {
           "number": 9127,
           "title": "go.mod: bump github.com/tailscale/wireguard-go",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 9233,
@@ -226882,7 +226882,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T12:41:06.250Z",
+      "verified_at": "2026-12-05T23:49:25.499Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226973,9 +226973,9 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "185fa2552e8e8291fa8b0b6fb24a675ed04ea11b3ed13a3b4cf5c457a15b54f5",
+      "content_hash": "5887e09c2e5d31a5d8c35608a78c73346030d019a8d6c3ac7cfc242026b31738",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T13:36:08.391Z"
+      "persisted_at": "2026-12-05T23:49:32.501Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings",
@@ -226985,9 +226985,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tailscale-tailscale-learnings",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "aa4c20a2ab194b50b149ac9ec87353d67a2b1159f864f86df57e0a13c3e362ca",
+      "content_hash": "6225f274d81eb3a4ba400e72d8731a61cfbdde5c47c5884426af3ca9c0908c30",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T12:41:16.071Z"
+      "persisted_at": "2026-12-05T23:49:32.753Z"
     },
     "learn-huggingface-stabilityai-stable-diffusion-3-medium": {
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
@@ -233642,7 +233642,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
       "source_version": "hf-qwen-qwen3-vl-8b-instruct",
-      "content_hash": "7cc7a986df1d41eb74192c09495066d7906bc10a8e4586e6398e964354f9b126",
+      "content_hash": "9d29ff83f112377b56d19aad896bb6ed147e7d752611d14f003928e8eb2043fd",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md",
       "promoted_rules": [],
@@ -233651,7 +233651,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T01:50:35.327Z",
+      "verified_at": "2026-12-05T23:49:13.917Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233668,9 +233668,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-VL-8B-Instruct Core Invariants",
       "repository": "Qwen/Qwen3-VL-8B-Instruct",
       "source_version": "hf-qwen-qwen3-vl-8b-instruct",
-      "content_hash": "6f791733d07c25923cf9f2ca4f3d43eb9df7cc06534611d2d80b396478a578bf",
+      "content_hash": "e37032f3905255eefd6c232b69e7136d4639506c32bc87fd291a02af38b754d2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T01:50:35.897Z"
+      "persisted_at": "2026-12-05T23:49:14.550Z"
     },
     "learn-github-zenbu-labs-terminal-browser": {
       "learning_id": "learn-github-zenbu-labs-terminal-browser",
@@ -234736,9 +234736,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-vl-8b-instruct-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-vl-8b-instruct-learnings",
       "source_version": "HEAD",
-      "content_hash": "5f9708f31bbff583183ea6d274d3ca72ba383239662be7595e4849653d3cb6f8",
+      "content_hash": "e727496f1f7a22a1d8543a18da7161cb022331fa2387ff5f391836606fa5ecd9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T01:50:48.969Z"
+      "persisted_at": "2026-12-05T23:49:31.480Z"
     },
     "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants",
@@ -236661,13 +236661,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "slug": "hmbown-codewhale",
+      "slug": "codewhale-hq-codewhale",
       "platform": "github",
-      "source_url": "https://github.com/Hmbown/Codewhale",
-      "source_version": "c5a140af",
-      "content_hash": "d2945747ffafee1c28180a6b210f7df62538b4a08bfdd0f5f60f71ff943fac66",
-      "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+      "source_url": "https://github.com/codewhale-hq/Codewhale",
+      "source_version": "50b841d0",
+      "content_hash": "4c7a8b7742ba252270019c6cf6dc3ee58eb019b0792f24fcff90a36d010091dd",
+      "dossier_path": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
       "promoted_rules": [
         {
           "number": 8492,
@@ -236822,7 +236822,7 @@
         {
           "number": 12344,
           "title": "resolve integration review bugs in wake sweeper, thread origin, and tes",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236830,7 +236830,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T02:24:42.670Z",
+      "verified_at": "2026-12-05T23:49:15.867Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236869,37 +236869,37 @@
       "item_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "c5a140af",
-      "content_hash": "0c44757754ccaa5d3db038be6d9615c4c37040efb4306a8293f63948676195c2",
+      "source_version": "50b841d0",
+      "content_hash": "12b443593cb7eebe62cc5dd83a92d9aff805a734175744aa01ffd897de14bec1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T02:24:43.510Z"
+      "persisted_at": "2026-12-05T23:49:16.752Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/codewhale-hq-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-speciali.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "c5a140af",
-      "content_hash": "0e92bf816c1065de735f93c9dae6349bead04def0abe20bbf5fedac266c09f93",
+      "source_version": "50b841d0",
+      "content_hash": "3176566344266b306a6ecf5e820a76e4b987842f96ba8e8abdd37c3aa9c3a4ac",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T02:24:43.748Z"
+      "persisted_at": "2026-12-05T23:49:16.998Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
+      "relative_path": "08_VERIFICATION/codewhale-hq-codewhale-verification-protocol-empirical-defect-shield-for-codewha.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "c5a140af",
-      "content_hash": "6eadff1564ed5c446d920036e5b54b868693f6d3ce6d5f088523af6138c5780c",
+      "source_version": "50b841d0",
+      "content_hash": "fae243fc2e2c50b8eadaaf5c3304a192f8498e250d2f1babd4c8d91cca611c12",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T02:24:43.963Z"
+      "persisted_at": "2026-12-05T23:49:17.216Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -236921,9 +236921,9 @@
       "title": "Architecture Intelligence: codewhale-hq-codewhale-learnings Core Invariants",
       "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "f0210329a605b6116e1ee4a3d3bb9bf0c7f9aa4b3f4b8c4e85b4ec9d04218e4d",
+      "content_hash": "0f35d95d8db2b14fb1fd3e788307f4636e9c7b210a072cd7923d14404325a5ec",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T17:52:31.197Z"
+      "persisted_at": "2026-12-05T23:49:30.458Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-learnings-autonomous-specialist-persona",
@@ -236933,9 +236933,9 @@
       "title": "Agent Contract: codewhale-hq-codewhale-learnings Autonomous Specialist Persona",
       "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "3d53175be5791e07b86eb03359ec99e1af8eff28e58bddbc80bbd0970c645d63",
+      "content_hash": "2aef1012d8e93d25646e4b78c180316b6fb1ccd299f01e37f76e0771d2c6fb71",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T17:52:31.633Z"
+      "persisted_at": "2026-12-05T23:49:30.700Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale-learnin",
@@ -236945,9 +236945,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq-codewhale-learnings",
       "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee3c7274f8bf54835cd9dddef44f343241b74f11a5e666e485eb344ced6463b3",
+      "content_hash": "628a7adadc969e33d4c7ea1f1a20062c679253ba8e2682d1d761c5c8134fd566",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T17:52:31.852Z"
+      "persisted_at": "2026-12-05T23:49:30.914Z"
     },
     "learn-huggingface-bingsu-adetailer": {
       "learning_id": "learn-huggingface-bingsu-adetailer",
@@ -296388,25 +296388,25 @@
       "rule_number": 9127,
       "title": "go.mod: bump github.com/tailscale/wireguard-go",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "075e6403",
+      "source_version": "5bab2a00",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-18T04:57:26.770Z"
+      "verified_at": "2026-12-05T23:49:25.499Z"
     },
     "candidate_directive-go-mod-bump-github-com-tailscale-wireguard-go": {
       "item_id": "candidate_directive-go-mod-bump-github-com-tailscale-wireguard-go",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GQWM-go-mod-bump-github-com-tailscale-wireguard-go.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-E3MI-go-mod-bump-github-com-tailscale-wireguard-go.md",
       "title": "go.mod: bump github.com/tailscale/wireguard-go",
-      "repository": "tailscale/tailscale",
-      "source_version": "075e6403",
-      "content_hash": "867919f854ef7c4d8753096049963b261879a070180f1c25ed015fc946904716",
+      "repository": "tailscale-tailscale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4c0078f092a45ab66594278ca3aec1b855d12b043ef8536d3d91c1617e1a24fc",
       "domain_letter": "G",
-      "persisted_at": "2026-11-18T04:57:27.095Z"
+      "persisted_at": "2026-12-05T23:49:32.250Z"
     },
     "domain_intelligence-design-intelligence-unhappychoice-gitlogue-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-unhappychoice-gitlogue-learnings-core-invariants",
@@ -426213,38 +426213,38 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 12344,
       "title": "resolve integration review bugs in wake sweeper, thread origin, and tes",
-      "source_url": "https://github.com/Hmbown/Codewhale",
-      "source_version": "c5a140af",
+      "source_url": "https://github.com/codewhale-hq/Codewhale",
+      "source_version": "50b841d0",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-05T02:24:42.670Z"
+      "verified_at": "2026-12-05T23:49:15.867Z"
     },
     "candidate_directive-resolve-integration-review-bugs-in-wake-sweeper-thread-origin-and-tes": {
       "item_id": "candidate_directive-resolve-integration-review-bugs-in-wake-sweeper-thread-origin-and-tes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-HTDR-resolve-integration-review-bugs-in-wake-sweeper-thread-origin-and-tes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DRGT-resolve-integration-review-bugs-in-wake-sweeper-thread-origin-and-tes.md",
       "title": "resolve integration review bugs in wake sweeper, thread origin, and tes",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "c5a140af",
-      "content_hash": "32373a279a85ff56f73af8d4ace93814e9bde3c34894dd4b2ec095dc58b3f2ad",
+      "source_version": "50b841d0",
+      "content_hash": "be2964132c3b4024dd4bf3d3cea4d081246c75d8493d84cef6296e2c131376e3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T02:24:43.267Z"
+      "persisted_at": "2026-12-05T23:49:16.497Z"
     },
     "candidate_directive-engine-resolve-integration-review-bugs-in-wake-sweeper-thread-origin-and-tes": {
       "item_id": "candidate_directive-engine-resolve-integration-review-bugs-in-wake-sweeper-thread-origin-and-tes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-I2CC-engine-resolve-integration-review-bugs-in-wake-sweeper-thread-origin-and-tes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-E20X-engine-resolve-integration-review-bugs-in-wake-sweeper-thread-origin-and-tes.md",
       "title": "engine): resolve integration review bugs in wake sweeper, thread origin, and tes",
-      "repository": "hmbown-codewhale-learnings",
+      "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "684dde0a9ee5d82492c091b3cfc80c4ea487e82f3364fbbe28d126762e2ce832",
+      "content_hash": "185fc82fc8eec70a83075b2f6e707b803279af547220e3476c247718d4e57c54",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T02:24:54.881Z"
+      "persisted_at": "2026-12-05T23:49:30.182Z"
     },
     "learn-github-igorescodro-alkaa": {
       "learning_id": "learn-github-igorescodro-alkaa",

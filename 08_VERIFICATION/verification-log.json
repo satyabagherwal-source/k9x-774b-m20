@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-VG0P",
-    "timestamp": "2026-12-04T05:35:36.409Z",
-    "repository": "Ontos-AI/knowhere",
-    "learningId": "learn-github-ontos-ai-knowhere",
-    "contentHash": "d3611a1527d83dc4f33a071e7e102ed08a1d93e7d20cb5925f34a80271ce16b4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-7ONY",
-    "timestamp": "2026-12-04T05:45:07.486Z",
-    "repository": "NVIDIA/cuda-rust",
-    "learningId": "learn-github-nvidia-cuda-rust",
-    "contentHash": "0fabbbdb1373fcec64678186927e39064d3563891dee0aef0b973cf0524e2e9f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-7XME",
-    "timestamp": "2026-12-04T05:45:19.094Z",
-    "repository": "giancarloerra/SocratiCode",
-    "learningId": "learn-github-giancarloerra-socraticode",
-    "contentHash": "71458f0e1b61c9d2de86296f2f8149dc2cabf4efb223485d4303d0b411f1c5ff",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-KORZ",
     "timestamp": "2026-12-04T05:55:14.159Z",
     "repository": "lingodotdev/lingo.dev",
@@ -7490,6 +7445,51 @@
     "repository": "kividbio/kividb",
     "learningId": "learn-github-kividbio-kividb",
     "contentHash": "6bf01a65ee7f190179448b1d993dddc285461244226e201a7b7992c4d879715f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-DPQT",
+    "timestamp": "2026-12-05T23:49:14.261Z",
+    "repository": "Qwen/Qwen3-VL-8B-Instruct",
+    "learningId": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
+    "contentHash": "9d29ff83f112377b56d19aad896bb6ed147e7d752611d14f003928e8eb2043fd",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-DR7U",
+    "timestamp": "2026-12-05T23:49:16.170Z",
+    "repository": "codewhale-hq/Codewhale",
+    "learningId": "learn-github-codewhale-hq-codewhale",
+    "contentHash": "4c7a8b7742ba252270019c6cf6dc3ee58eb019b0792f24fcff90a36d010091dd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-DYNE",
+    "timestamp": "2026-12-05T23:49:25.802Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "52861a019d330b372e8a37b35e5267c27a39f4ec174e646ccad3301bd7e3fc6e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T23:38:48.046Z",
-    "lastVerified": "2026-12-05T23:38:48.046Z",
+    "lastChecked": "2026-12-05T23:49:29.340Z",
+    "lastVerified": "2026-12-05T23:49:29.340Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -223,9 +223,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-05T23:07:41.515Z",
+    "lastChecked": "2026-12-05T23:49:25.523Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-05T23:07:41.515Z"
+    "lastVerified": "2026-12-05T23:49:25.523Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -2158,22 +2158,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "tailscale-tailscale": {
-    "name": "tailscale",
+    "name": "tailscale/tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T18:39:38.032Z",
-    "lastVerified": "2026-12-05T18:39:38.032Z",
+    "lastChecked": "2026-12-05T23:49:24.803Z",
+    "lastVerified": "2026-12-05T23:49:24.803Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "646798bf27a264d4a5cfcbc5caea4f5b6a9a97eb58ffe8ce5ab6b6e8b422e54c",
+    "contentHash": "52861a019d330b372e8a37b35e5267c27a39f4ec174e646ccad3301bd7e3fc6e",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "057cb155"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "oceanbase-oceanbase": {
     "name": "oceanbase",
@@ -3183,9 +3182,9 @@
   "cdk-team-cdk": {
     "name": "CDK",
     "officialUrl": "https://github.com/cdk-team/CDK",
-    "lastChecked": "2026-12-05T02:45:30.478Z",
+    "lastChecked": "2026-12-05T23:49:18.146Z",
     "revisionIdentifier": "69da22ad",
-    "lastVerified": "2026-12-05T02:45:30.478Z"
+    "lastVerified": "2026-12-05T23:49:18.146Z"
   },
   "lioensky-vcptoolbox": {
     "name": "lioensky/VCPToolBox",
@@ -6158,12 +6157,12 @@
     "officialUrl": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-02T01:50:34.869Z",
-    "lastVerified": "2026-12-02T01:50:34.869Z",
+    "lastChecked": "2026-12-05T23:49:13.412Z",
+    "lastVerified": "2026-12-05T23:49:13.412Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
-    "contentHash": "7cc7a986df1d41eb74192c09495066d7906bc10a8e4586e6398e964354f9b126",
+    "contentHash": "9d29ff83f112377b56d19aad896bb6ed147e7d752611d14f003928e8eb2043fd",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -7699,12 +7698,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "oracle-devrel-oracle-ai-developer-hub": {
-    "name": "oracle-devrel/oracle-ai-developer-hub",
+    "name": "oracle-ai-developer-hub",
     "officialUrl": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
     "sourceType": "github",
     "technology": "Jupyter Notebook",
-    "lastChecked": "2026-12-05T01:08:17.232Z",
-    "lastVerified": "2026-12-05T01:08:17.232Z",
+    "lastChecked": "2026-12-05T23:49:23.039Z",
+    "lastVerified": "2026-12-05T23:49:23.039Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
@@ -7713,7 +7712,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "440232a3"
   },
   "bgreenwell-doxx": {
     "name": "doxx",
@@ -8183,14 +8183,14 @@
     "officialUrl": "https://github.com/codewhale-hq/Codewhale",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T17:52:11.958Z",
-    "lastVerified": "2026-12-04T17:52:11.958Z",
+    "lastChecked": "2026-12-05T23:49:15.118Z",
+    "lastVerified": "2026-12-05T23:49:15.118Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "ab7a09f492507d5dbfd639e289a66f4dab5569317eb0b8f7a0962d68b4c577b7",
+    "contentHash": "4c7a8b7742ba252270019c6cf6dc3ee58eb019b0792f24fcff90a36d010091dd",
     "promotedRulesCount": 1,
-    "recentFixesCount": 10,
+    "recentFixesCount": 13,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11562,9 +11562,9 @@
   "exyte-chat": {
     "name": "Chat",
     "officialUrl": "https://github.com/exyte/Chat",
-    "lastChecked": "2026-12-03T09:27:16.519Z",
+    "lastChecked": "2026-12-05T23:49:15.683Z",
     "revisionIdentifier": "a1191692",
-    "lastVerified": "2026-12-03T09:27:16.519Z"
+    "lastVerified": "2026-12-05T23:49:15.683Z"
   },
   "preactjs-preact": {
     "name": "preactjs/preact",

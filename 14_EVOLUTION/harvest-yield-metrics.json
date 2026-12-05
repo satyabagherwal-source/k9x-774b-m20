@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T23:38:44.517Z",
-  "total_cycles_completed": 15635,
-  "total_learnings_persisted": 15635,
-  "total_rules_promoted": 13533,
+  "last_updated": "2026-12-05T23:49:25.813Z",
+  "total_cycles_completed": 15638,
+  "total_learnings_persisted": 15638,
+  "total_rules_promoted": 13535,
   "history": [
-    {
-      "timestamp": "2026-12-05T06:20:46.735Z",
-      "repository": "paradedb/paradedb",
-      "learningId": "learn-github-paradedb-paradedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T06:30:33.177Z",
-      "repository": "deepseek-ai/DeepSeek-R1",
-      "learningId": "learn-huggingface-deepseek-ai-deepseek-r1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T06:30:34.013Z",
-      "repository": "ClementTsang/bottom",
-      "learningId": "learn-github-clementtsang-bottom",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T06:40:40.468Z",
       "repository": "moonshotai/Kimi-K3",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-05T23:38:44.517Z",
       "repository": "kividbio/kividb",
       "learningId": "learn-github-kividbio-kividb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T23:49:14.273Z",
+      "repository": "Qwen/Qwen3-VL-8B-Instruct",
+      "learningId": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T23:49:16.181Z",
+      "repository": "codewhale-hq/Codewhale",
+      "learningId": "learn-github-codewhale-hq-codewhale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T23:49:25.813Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

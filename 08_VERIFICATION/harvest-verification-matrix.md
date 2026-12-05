@@ -16523,3 +16523,6 @@
 | `CYCLE-20261205-ZWZP` | `2026-12-05T23:38:30.469Z` | `openai-community/gpt2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-community-gpt2-learnings.md` | Yes (`0805697a...`) |
 | `CYCLE-20261205-07TL` | `2026-12-05T23:38:44.505Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12494` | Yes (`6bf01a65...`) |
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T23:39:19.072Z` | `kividbio-kividb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-4F509766` [Domain H] | Yes (`5c1d8b06...`) |
+| `CYCLE-20261205-DPQT` | `2026-12-05T23:49:14.261Z` | `Qwen/Qwen3-VL-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md` | Yes (`9d29ff83...`) |
+| `CYCLE-20261205-DR7U` | `2026-12-05T23:49:16.170Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12344` | Yes (`4c7a8b77...`) |
+| `CYCLE-20261205-DYNE` | `2026-12-05T23:49:25.802Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9127` | Yes (`52861a01...`) |

@@ -1155,8 +1155,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
     "sourceVersion": "hf-qwen-qwen3-vl-8b-instruct",
     "license": "Open-Source",
-    "contentHash": "7cc7a986df1d41eb74192c09495066d7906bc10a8e4586e6398e964354f9b126",
-    "lastHarvestedAt": "2026-12-02T01:50:35.640Z",
+    "contentHash": "9d29ff83f112377b56d19aad896bb6ed147e7d752611d14f003928e8eb2043fd",
+    "lastHarvestedAt": "2026-12-05T23:49:14.267Z",
     "learningId": "learn-huggingface-qwen-qwen3-vl-8b-instruct"
   },
   "hf-nomic-ai-nomic-embed-text-v1.5": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "057cb155",
+    "sourceVersion": "5bab2a00",
     "license": "BSD-3-Clause",
-    "contentHash": "646798bf27a264d4a5cfcbc5caea4f5b6a9a97eb58ffe8ce5ab6b6e8b422e54c",
-    "lastHarvestedAt": "2026-12-05T12:41:06.661Z",
+    "contentHash": "52861a019d330b372e8a37b35e5267c27a39f4ec174e646ccad3301bd7e3fc6e",
+    "lastHarvestedAt": "2026-12-05T23:49:25.807Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -7803,10 +7803,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/codewhale-hq/Codewhale",
-    "sourceVersion": "0c95c032",
+    "sourceVersion": "50b841d0",
     "license": "MIT",
-    "contentHash": "ab7a09f492507d5dbfd639e289a66f4dab5569317eb0b8f7a0962d68b4c577b7",
-    "lastHarvestedAt": "2026-12-04T17:52:13.368Z",
+    "contentHash": "4c7a8b7742ba252270019c6cf6dc3ee58eb019b0792f24fcff90a36d010091dd",
+    "lastHarvestedAt": "2026-12-05T23:49:16.175Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "meshtastic-meshtastic-android": {

@@ -16556,3 +16556,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openai-community-gpt2` | `https://huggingface.co/openai-community/gpt2` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-05T23:38:30.475Z |
 | `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `5da74c98` | Multi-dimensional audit evidence | 2026-12-05T23:38:44.510Z |
 | `learn-dom-h-4f509766` | `project://kividbio-kividb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kividbio-kividb-learnings.md` | 2026-12-05T23:39:19.072Z |
+| `learn-huggingface-qwen-qwen3-vl-8b-instruct` | `https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-05T23:49:14.267Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `50b841d0` | Multi-dimensional audit evidence | 2026-12-05T23:49:16.175Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `5bab2a00` | Multi-dimensional audit evidence | 2026-12-05T23:49:25.807Z |

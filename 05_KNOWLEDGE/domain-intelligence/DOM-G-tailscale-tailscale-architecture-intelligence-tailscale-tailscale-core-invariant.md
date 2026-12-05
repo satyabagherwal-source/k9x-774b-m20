@@ -4,24 +4,24 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "f8accbe3",
+  "source_version": "5bab2a00",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-04T20:25:03.593Z",
+  "timestamp": "2026-12-05T23:49:26.094Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `f8accbe3`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-04T20:25:03.593Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `5bab2a00`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-05T23:49:26.094Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale/tailscale:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T20:25:01.447Z  
+> **Harvest Timestamp**: 2026-12-05T23:49:24.803Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40265 stars
+- **Stars / Engagement**: 40335 stars
 
 ---
 
@@ -814,11 +814,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #22877** (2026-12-04): **util/linuxfw: “chain mangle not found in table OUTPUT”**
-  *Symptoms*: In nftables, when a chain was not found, Tailscale would report:  	chain mangle not found in table OUTPUT  for the OUTPUT chain in the mangle table.  _Wait a minute. Strike that. Reverse it._
+- **Issue #22939** (2026-12-05): **wgengine/magicsock: nil pointer dereference in (*Conn).updateRelayServersSet during LocalBackend shutdown**
+  *Symptoms*: From go/panics: ``` 2026-12-04T05:37:07Z    panic: runtime error: invalid memory address or nil pointer dereference 2026-12-04T05:37:07Z    [signal SIGSEGV: segmentation violation code=0x2 addr=0x0 pc=0x1030f4db0] 2026-12-04T05:37:07Z 2026-12-04T05:37:07Z    goroutine 235 [running]: 2026-12-04T05:37:07Z    tailscale.com/tailcfg.NodeView.ID(...) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/tailcfg/tailcfg_view.go:178 2026-12-04T05:37:07Z    tailscale.com/wgengine/magicsock.(*Conn).updateRelayServersSet(0x5b828aac3b08, 0x5b828a8ee820, {0x1?}, {0x0, 0x0, 0x0}) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/wgengine/magicsock/magicsock.go:2981 +0xf0 2026-12-04T05:37:07Z    tailscale.com/wgengine/magicsock.(*Conn).SetFilter(0x5b828aac3b08, 0x5b828a8ee820) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/wgengine/magicsock/magicsock.go:2943 +0x1fc 2026-12-04T05:37:07Z    tailscale.com/ipn/ipnlocal.(*LocalBackend).setFilter(0x5b828a918608, 0x5b828a8ee820) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/ipn/ipnlocal/local.go:3607 +0x68 2026-12-04T05:37:07Z    tailscale.com/ipn/ipnlocal.(*LocalBackend).updateFilterLocked(0x5b828a918608, {0x5b828ab5a960?}) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/ipn/ipnlocal/local.go:3551 +0x524 2026-12-04T05:37:07Z    tailscale.com/ipn/ipnlocal.(*LocalBackend).setControlClientStatusLocked(0x5b828a918608, {0x104323320, 0x5b828a8c6160}, {{}, {0x0, 0x0}, {0x0, 0x0}, 0x1, 0x1, ...}) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/ipn/ipnlocal/local.g
 
-- **Issue #22852** (2026-12-04): **Windows: Application popup: tailscale-ipn.exe - Fail Fast Exception : A fail fast exception occurred. Exception handlers will not be invoked and the process will be terminated immediately.**
-  *Symptoms*: ### What is the issue?  During installation a window pops up "fast fail exception", but the installation completes. Afterwards, when right clicking exit on the taskbar, the window reappears.  The required windows services seem to run. How to troubleshoot this? I added `reg add "HKLM\SOFTWARE\Tailscale IPN" /v HideWindowedUI /t REG_DWORD /d 1 /f` to the registry and the popup no longer appears.   ### Steps to reproduce  install on windows  ### Are there any recent changes that introduced the issue?  _No response_  ### OS  win10 enterprise x64  ### OS version  10 22h2  ### Tailscale version  `1.106.3`  ### Other software  _No response_  ### Bug report  Application popup: tailscale-ipn.exe - Fail Fast Exception : A fail fast exception occurred. Exception handlers will not be invoked and the process will be terminated immediately.
+- **Issue #22933** (2026-12-05): **Android 1.106.4 with Headscale: DISCO ping works, but TSMP, ICMP and exit nodes fail. Downgrading to 1.104.7 restores connectivity.**
+  *Symptoms*: <h2><span>Describe the bug</span></h2><p><span>Tailscale for Android version 1.106.4 establishes a VPN connection successfully but fails to transmit normal network traffic to tailnet peers or through exit nodes when connected to a self-hosted Headscale 0.26.1 server.</span></p><p><span>The built-in Tailscale ping works, including direct peer-to-peer connections over the local network. However, TSMP and regular ICMP traffic fail, and remote services are inaccessible.</span></p><p><span>Other Tailscale devices connected to the same Headscale server continue to work normally. Other VPN applications on the affected Android device also work normally.</span></p><p><span>Uninstalling Tailscale 1.106.4 and installing version 1.104.7 restored connectivity without any changes to the Headscale server, ACL configuration, exit nodes, or network infrastructure.</span></p><h2><span>Environment</span></h2><ul><li><p><span>Device: HONOR Win</span></p></li><li><p><span>Android version: 17</span></p></li><li><p><span>MagicOS version: 11</span></p></li><li><p><span>Affected Android Tailscale version: 1.106.4-t88274021a-g4c5748e93</span></p></li><li><p><span>Working Android Tailscale version: 1.104.7</span></p></li><li><p><span>Coordination server: self-hosted Headscale 0.26.1</span></p></li><li><p><span>Linux test client: Manjaro Linux</span></p></li><li><p><span>Linux Tailscale version: 1.104.7</span></p></li><li><p><span>Linux Tailscale commit: fb3b9b2964ace04490fbd65d4f26a0eaf362131f-dirty</s
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -835,400 +835,168 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f8accbe3` (2026-12-04)
-**Commit Message**: wgengine/router: accept loopback traffic from Service VIPs (#22702)
+### Incident Patch 1: `5bab2a00` (2026-12-05)
+**Commit Message**: go.mod: bump github.com/tailscale/wireguard-go
 
-In TUN mode the VIPs of a Tailscale Service have to be on a local
-interface, so a connection from the node to its own Service runs over
-lo with a VIP as both source and destination. ts-input accepts loopback
-traffic only from the node's own addresses, so over IPv4 these packets
-hit the CGNAT anti-spoofing DROP, and the node cannot reach its own
-Service. IPv6 has no such drop and works.
+* github.com/tailscale/wireguard-go: https://github.com/tailscale/wireguard-go/compare/5d2f71d36889...fa9c992be7d8
 
-Have the Linux router keep an "-i lo -s <vip> -j ACCEPT" rule for each
-address in router.Config.ServiceAddrs, like it does for LocalAddrs,
-re-adding them when the netfilter mode changes. The rule matches only
-packets that enter on lo, so it has no effect unless the VIP is a local
-address.
+Triggered by @bradfitz via the bumpdep workflow.
 
-Fixes #22701
+Updates #22937
 
-Change-Id: I94563d2b3b989f29a737de1e377ab59f9e25fc2c
+Signed-off-by: Dep Updater <[REDACTED_EMAIL]>
 
-Signed-off-by: Roman Nazarkin <[REDACTED_EMAIL]>
-Signed-off-by: Brendan Creane <[REDACTED_EMAIL]>
-Co-authored-by: Roman Nazarkin <[REDACTED_EMAIL]>
-
-**File**: `wgengine/router/osrouter/router_linux.go` (modified, +25/-0)
+**File**: `flake.nix` (modified, +1/-1)
 ```diff
-@@ -102,6 +102,7 @@ type linuxRouter struct {
- 	mu                sync.Mutex
- 	addrs             map[netip.Prefix]bool
- 	lastScanAddrs     set.Set[netip.Prefix] // desired addrs at the last successful orphan scan; nil until the first scan
-+	serviceAddrs      map[netip.Prefix]bool // service addresses with a loopback rule
- 	routes            map[netip.Prefix]bool
- 	localRoutes       map[netip.Prefix]bool
- 	snatSubnetRoutes  bool
-@@ -486,6 +487,12 @@ func (r *linuxRouter) Set(cfg *router.Config) error {
- 	}
- 	r.addrs = newAddrs
- 
-+	newServiceAddrs, err := cidrDiff("serviceAddr", r.serviceAddrs, cfg.ServiceAddrs, r.addServiceAddr, r.delServiceAddr, r.logf)
-+	if err != nil {
-+		errs = append(errs, err)
-+	}
-+	r.serviceAddrs = newServiceAddrs
-+
- 	// r.addrs only tracks what this instance configured, so it misses
- 	// Tailscale addresses a previous instance left on a persistent tailscale0.
- 	// After the reconcile above (so our own addresses and their loopback rules
-@@ -906,6 +913,11 @@ func (r *linuxRouter) setNetfilterModeLocked(mode preftype.NetfilterMode) error
- 			return fmt.Errorf("error adding loopback rule: %w", err)
- 		}
- 	}
-+	for cidr := range r.serviceAddrs {
-+		if err := r.addLoopbackRule(cidr.Addr()); err != nil {
-+			return fmt.Errorf("error adding service loopback rule: %w", err)
-+		}
-+	}
- 
- 	// Re-add the CGNAT rules if we had any set.
- 	// This does not call [linuxRouter.setCGNATDropModeLocked] because that
-@@ -1191,6 +1203,19 @@ func (r *linuxRouter) addLoopbackRule(addr netip.Addr) error {
- 	return nil
+@@ -172,4 +172,4 @@
+     });
+   };
  }
- 
-+// addServiceAddr permits loopback traffic from the address of a
-+// Tailscale Service this node hosts. Unlike [linuxRouter.addAddress],
-+// it does not assign the address: in TUN mode the operator puts it on a
-+// local interface, and in the default mode netstack terminates it.
-+func (r *linuxRouter) addServiceAddr(addr netip.Prefix) error {
-+	return r.addLoopbackRule(addr.Addr())
-+}
-+
-+// delServiceAddr removes the rule added by [linuxRouter.addServiceAddr].
-+func (r *linuxRouter) delServiceAddr(addr netip.Prefix) error {
-+	return r.delLoopbackRule(addr.Addr())
-+}
-+
- // delLoopbackRule removes the firewall rule permitting loopback
- // traffic to a Tailscale IP.
- func (r *linuxRouter) delLoopbackRule(addr netip.Addr) error {
+-# nix-direnv cache busting line: sha256-o/qFbff3o7PvNxNotnkw3FRz6iPSyOYW36Us1KMNda4=
++# nix-direnv cache busting line: sha256-LYHh0YE8KVl11M0LL7Lx0+eMjLX2r8kankOyHvd2SSw=
 ```
 
-**File**: `wgengine/router/osrouter/router_linux_test.go` (modified, +84/-0)
+**File**: `flakehashes.json` (modified, +2/-2)
 ```diff
-@@ -28,6 +28,7 @@ import (
- 	"tailscale.com/tsconst"
- 	"tailscale.com/tstest"
- 	"tailscale.com/types/logger"
-+	"tailscale.com/types/preftype"
- 	"tailscale.com/util/eventbus"
- 	"tailscale.com/util/eventbus/eventbustest"
- 	"tailscale.com/util/linuxfw"
-@@ -38,6 +39,89 @@ import (
- 
- type Config = router.Config
- 
-+// TestRouterServiceAddrs tests that the router keeps exactly one loopback
-+// accept rule for each address of the Services the node hosts. It checks
-+// that across netfilter mode changes, Service changes, and both in the
-+// same Set.
-+func TestRouterServiceAddrs(t *testing.T) {
-+	lr, fake := newTestLinuxRouter(t)
-+
-+	// Two dual-stack Services, A and B.
-+	const (
-+		a4 = "100.101.102.105"
-+		a6 = "fd7a:115c:a1e0::5"
-+		b4 = "100.101.102.106"
-+		b6 = "fd7a:115c:a1e0::6"
-+	)
-+	svcA := []string{a4, a6}
-+	svcB := []string{b4, b6}
-+	both := slices.Concat(svcA, svcB)
-+
-+	config := func(mode preftype.NetfilterMode, vips []string) *Config {
-+		var addrs []netip.Prefix
-+		for _, vip := range vips {
-+			ip := netip.MustParseAddr(vip)
-+			addrs = append(addrs, netip.PrefixFrom(ip, ip.BitLen()))
-+		}
-+		return &Config{
-+			LocalAddrs:    mustCIDRs("100.101.102.104/10"),
-+			Routes:        addrs,
-+			ServiceAddrs:  addrs,
-+			NetfilterMode: mode,
-+		}
-+	}
-+	loopbackRule := func(vip string) string {
-+		family := "v4"
-+		if netip.MustParseAddr(vip).Is6() {
-+			family = "v6"
-+		}
-+		return family + "/filter/ts-input -i lo -s " + vip + " -j ACCEPT"
-+	}
-+
-+	steps := []struct {
-+		name string
-+		mode preftype.NetfilterMode
-+		vips []string // Service addresses in the config
-+		want []string // Service addresses that must have a rule
-+	}{
-+		{"both services", netfilterOn, both, both},
-+		{"netfilter off", netfilterOff, both, nil},
-+		{"netfilter back on", netfilterOn, both, both},
-+		{"nodivert", netfilterNoDivert, both, both},
-+		{"back to on", netfilterOn, both, both},
-+		{"remove B", netfilterOn, svcA, svcA},
-+		{"add B back", netfilterOn, both, both},
-+		{"off with both", netfilterOff, both, nil},
-+		{"on while removing B", netfilterOn, svcA, svcA},
-+		{"off with A", netfilterOff, svcA, nil},
-+		{"on while adding B", netfilterOn, both, both},
-+		{"services gone", netfilterOn, nil, nil},
-+	}
-+	for _, step := range steps {
-+		if err := lr.Set(config(step.mode, step.vips)); err != nil {
-+			t.Fatalf("%s: Set: %v", step.name, err)
-+		}
-+		got := fake.String()
-+		lines := strings.Split(got, "\n")
-+		for _, vip := range both {
-+			want := 0
-+			if slices.Contains(step.want, vip) {
-+				want = 1
-+			}
-+			rule := loopbackRule(vip)
-+			n := 0
-+			for _, line := range lines {
-+				if line == rule {
-+					n++
-+				}
-+			}
-+			if n != want {
-+				t.Errorf("%s: %d copies of rule %q; want %d\n%s", step.name, n, rule, want, got)
-+			}
-+		}
-+	}
-+}
-+
- func TestRouterStates(t *testing.T) {
- 	basic := `
- ip rule add -4 pref 5210 fwmark 0x80000/0xff0000 table main
+@@ -4,7 +4,7 @@
+     "sri": "sha256-Qmy06FkeFkjqCo1FLSD9dO7hTvdo/gC2VACJniuiQBU="
+   },
+   "vendor": {
+-    "goModSum": "sha256-wy9n+PKwfi/Oy2MHm2VpX1lWs63p1CE9nORdb5t4o00=",
+-    "sri": "sha256-o/qFbff3o7PvNxNotnkw3FRz6iPSyOYW36Us1KMNda4="
++    "goModSum": "sha256-lfsbRWqd2R9eaD6QlpEffCUdWsZdNnWsgdfZ9DXSDPQ=",
++    "sri": "sha256-LYHh0YE8KVl11M0LL7Lx0+eMjLX2r8kankOyHvd2SSw="
+   }
+ }
 ```
 
-**File**: `wgengine/router/router.go` (modified, +10/-3)
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -133,9 +133,16 @@ type Config struct {
- 
- 	// ServiceAddrs are the addresses of the Tailscale Services (VIP
- 	// services) this node hosts. The router does not assign them to the
--	// tunnel interface. Only Linux uses them: an operator serving a
--	// Service in TUN mode may assign them to the tunnel interface, and
--	// the router must not remove them as stale addresses.
-+	// tunnel interface. Only Linux uses them, in two ways.
-+	//
-+	// An operator serving a Service in TUN mode has to assign its
-+	// addresses to a local interface, which may be the tunnel interface.
-+	// The router must not remove them as stale addresses.
-+	//
-+	// A connection from this node to its own TUN-mode Service runs over
-+	// lo with a Service address as both source and destination.
-+	// Netfilter accepts loopback traffic from these addresses, as it
-+	// does for LocalAddrs.
- 	ServiceAddrs []netip.Prefix
- 
- 	// SNATSubnetRoutes enables SNAT for traffic to local subnets.
+@@ -126,7 +126,7 @@ require (
+ 	github.com/tailscale/ts-gokrazy v0.0.0-20260630224145-b83088f2e52e
+ 	github.com/tailscale/web-client-prebuilt v0.0.0-20260917222731-e0ed2d0d0fea
+ 	github.com/tailscale/wf v0.0.0-20240214030419-6fbb0a674ee6
+-	github.com/tailscale/wireguard-go v0.0.0-20261204003109-5d2f71d36889
++	github.com/tailscale/wireguard-go v0.0.0-20261205212735-fa9c992be7d8
+ 	github.com/tailscale/xnet v0.0.0-20240729143630-8497ac4dab2e
+ 	github.com/tc-hib/winres v0.3.1
+ 	github.com/tcnksm/go-httpstat v0.2.0
+```
+
+**File**: `go.sum` (modified, +2/-2)
+```diff
+@@ -840,8 +840,8 @@ github.com/tailscale/web-client-prebuilt v0.0.0-20260917222731-e0ed2d0d0fea h1:a
+ github.com/tailscale/web-client-prebuilt v0.0.0-20260917222731-e0ed2d0d0fea/go.mod h1:agQPE6y6ldqCOui2gkIh7ZMztTkIQKH049tv8siLuNQ=
+ github.com/tailscale/wf v0.0.0-20240214030419-6fbb0a674ee6 h1:l10Gi6w9jxvinoiq15g8OToDdASBni4CyJOdHY1Hr8M=
+ github.com/tailscale/wf v0.0.0-20240214030419-6fbb0a674ee6/go.mod h1:ZXRML051h7o4OcI0d3AaILDIad/Xw0IkXaHM17dic1Y=
+-github.com/tailscale/wireguard-go v0.0.0-20261204003109-5d2f71d36889 h1:+09PwX5hiw7SSqiZfQ186I4e/UGLeml0ocuyd1F84xQ=
+-github.com/tailscale/wireguard-go v0.0.0-20261204003109-5d2f71d36889/go.mod h1:Hl7pyu83xNjc1LY5e9apq2mWm8Hl76wRtJbwZ2XISqY=
++github.com/tailscale/wireguard-go v0.0.0-20261205212735-fa9c992be7d8 h1:pHS2ceub2syCAl80uUc74fMT002UKVRhVqi7Dr3/FHo=
++github.com/tailscale/wireguard-go v0.0.0-20261205212735-fa9c992be7d8/go.mod h1:Hl7pyu83xNjc1LY5e9apq2mWm8Hl76wRtJbwZ2XISqY=
+ github.com/tailscale/xnet v0.0.0-20240729143630-8497ac4dab2e h1:zOGKqN5D5hHhiYUp091JqK7DPCqSARyUfduhGUY8Bek=
+ github.com/tailscale/xnet v0.0.0-20240729143630-8497ac4dab2e/go.mod h1:orPd6JZXXRyuDusYilywte7k094d7dycXXU5YnWsrwg=
+ github.com/tc-hib/winres v0.3.1 h1:CwRjEGrKdbi5CvZ4ID+iyVhgyfatxFoizjPhzez9Io4=
+```
+
+**File**: `shell.nix` (modified, +1/-1)
+```diff
+@@ -16,4 +16,4 @@
+ ) {
+   src =  ./.;
+ }).shellNix
+-# nix-direnv cache busting line: sha256-o/qFbff3o7PvNxNotnkw3FRz6iPSyOYW36Us1KMNda4=
++# nix-direnv cache busting line: sha256-LYHh0YE8KVl11M0LL7Lx0+eMjLX2r8kankOyHvd2SSw=
 ```
 
 ---
 
-### Incident Patch 2: `f53a1c7b` (2026-12-04)
-**Commit Message**: util/linuxfw: correct swapped table and chain names in error message (#22878)
+### Incident Patch 2: `f1f5ef11` (2026-12-05)
+**Commit Message**: wgengine/magicsock: ignore netmap updates on a closed Conn
 
-In nftables, when a chain was not found, Tailscale would report:
+setNetworkMapInternal set relayClientEnabled from the new self node
+even when updateNodes had ignored the update because the Conn was closed.
+If no self node had been stored yet, a following SetFilter call passed
+an invalid self node to updateRelayServersSet, which panicked.
 
-	chain mangle not found in table OUTPUT
+Return before touching any state when the Conn is closed.
 
-for the OUTPUT chain in the mangle table.
+Fixes #22939
 
-This patch strikes that and reverses it.
+Signed-off-by: Nick Khyl <[REDACTED_EMAIL]>
 
-It also adds types/structs.RequireKeyedLiterals to prevent this from
-happening again to this struct.
-
-Fixes #22877
-
-Change-Id: I930b1c2d66dc658e0486400fd7dc2c93591c3984
-
-Signed-off-by: Simon Law <[REDACTED_EMAIL]>
-
-**File**: `types/structs/structs.go` (modified, +5/-1)
+**File**: `wgengine/magicsock/magicsock.go` (modified, +6/-4)
 ```diff
-@@ -1,7 +1,7 @@
- // Copyright (c) Tailscale Inc & contributors
- // SPDX-License-Identifier: BSD-3-Clause
+@@ -3188,12 +3188,17 @@ func (c *Conn) setNetworkMapInternal(self tailcfg.NodeView, peers []tailcfg.Node
+ 	udpOffloadKnobsChanged := false
+ 	var curGRO, curGSO bool
+ 	c.mu.Lock()
++	if c.closed {
++		// Nothing to do here, the conn is closed and the update is no longer relevant.
++		// The updateNodes call above ignored the update too.
++		c.mu.Unlock()
++		return
++	}
+ 	relayClientChanged := c.relayClientEnabled != relayClientEnabled
+ 	c.relayClientEnabled = relayClientEnabled
+ 	filt := c.filt
+ 	selfView := c.self
+ 	peersSnap := c.peerSnapshotLocked()
+-	isClosed := c.closed
+ 	c.usingCachedNetmap.Store(isCached)
+ 	if !self.Valid() {
+ 		c.initializedAt = mono.Now() // the netmap is being reset
+@@ -3210,9 +3215,6 @@ func (c *Conn) setNetworkMapInternal(self tailcfg.NodeView, peers []tailcfg.Node
+ 	}
+ 	c.mu.Unlock() // release c.mu before potentially calling c.updateRelayServersSet which is O(m * n)
  
--// Package structs contains the Incomparable type.
-+// Package structs contains types used to define structs with special behaviors.
- package structs
- 
- // Incomparable is a zero-width incomparable type. If added as the
-@@ -13,3 +13,7 @@ package structs
- // people from using ==), but also you can shrink generated binaries,
- // as the compiler can omit equality funcs from the binary.
- type Incomparable [0]func()
+-	if isClosed {
+-		return // nothing to do here, the conn is closed and the update is no longer relevant
+-	}
+ 	if self.Valid() && !selfWasValid {
+ 		// Reaching here, we have our first "real" netmap (self is valid, and
+ 		// the previous netmap was unset or reset), so record the latency from reset.
+```
+
+**File**: `wgengine/magicsock/magicsock_test.go` (modified, +18/-0)
+```diff
+@@ -37,6 +37,7 @@ import (
+ 	"github.com/tailscale/wireguard-go/device"
+ 	"github.com/tailscale/wireguard-go/tun/tuntest"
+ 	"go4.org/mem"
++	"go4.org/netipx"
+ 	"golang.org/x/net/icmp"
+ 	"golang.org/x/net/ipv4"
+ 	extwgconn "golang.zx2c4.com/wireguard/conn"
+@@ -5447,3 +5448,20 @@ func TestUnambiguousNodeKeyOfPingLocked(t *testing.T) {
+ 		}
+ 	})
+ }
 +
-+// RequireKeyedLiterals is a zero-width type. As the first field in a struct,
-+// it forces its literals to specify the named key for each field value.
-+type RequireKeyedLiterals struct{}
-```
-
-**File**: `util/linuxfw/nftables_for_svcs.go` (modified, +5/-5)
-```diff
-@@ -73,10 +73,10 @@ func (n *nftablesRunner) DeletePortMapRuleForSvc(svc, tun string, targetIP netip
- 		return nil
- 	}
- 	ch, err := getChainFromTable(n.conn, t, svc)
--	if err != nil && !errors.Is(err, errorChainNotFound{t.Name, svc}) {
-+	if err != nil && !errors.Is(err, errorChainNotFound{table: t.Name, chain: svc}) {
- 		return fmt.Errorf("error checking if chain %s exists: %w", svc, err)
- 	}
--	if errors.Is(err, errorChainNotFound{t.Name, svc}) {
-+	if errors.Is(err, errorChainNotFound{table: t.Name, chain: svc}) {
- 		return nil // service chain does not exist, so neither does the portmapping rule
- 	}
- 	meta := svcPortMapRuleMeta(svc, targetIP, pm)
-@@ -108,10 +108,10 @@ func (n *nftablesRunner) DeleteSvc(svc, tun string, targetIPs []netip.Addr, pm [
- 			return nil
- 		}
- 		ch, err := getChainFromTable(n.conn, t, svc)
--		if err != nil && !errors.Is(err, errorChainNotFound{t.Name, svc}) {
-+		if err != nil && !errors.Is(err, errorChainNotFound{table: t.Name, chain: svc}) {
- 			return fmt.Errorf("error checking if chain %s exists: %w", svc, err)
- 		}
--		if errors.Is(err, errorChainNotFound{t.Name, svc}) {
-+		if errors.Is(err, errorChainNotFound{table: t.Name, chain: svc}) {
- 			return nil
- 		}
- 		n.conn.DelChain(ch)
-@@ -156,7 +156,7 @@ func (n *nftablesRunner) DeleteDNATRuleForSvc(svcName string, origDst, dst netip
- 		return nil
- 	}
- 	ch, err := getChainFromTable(n.conn, t, "PREROUTING")
--	if errors.Is(err, errorChainNotFound{tableName: "nat", chainName: "PREROUTING"}) {
-+	if errors.Is(err, errorChainNotFound{table: "nat", chain: "PREROUTING"}) {
- 		return nil
- 	}
- 	if err != nil {
-```
-
-**File**: `util/linuxfw/nftables_runner.go` (modified, +12/-10)
-```diff
-@@ -20,6 +20,7 @@ import (
- 	"golang.org/x/sys/unix"
- 	"tailscale.com/net/tsaddr"
- 	"tailscale.com/types/logger"
-+	"tailscale.com/types/structs"
- )
- 
- const (
-@@ -424,12 +425,13 @@ func createTableIfNotExist(c *nftables.Conn, family nftables.TableFamily, name s
- }
- 
- type errorChainNotFound struct {
--	chainName string
--	tableName string
-+	structs.RequireKeyedLiterals
-+	table string
-+	chain string
- }
- 
- func (e errorChainNotFound) Error() string {
--	return fmt.Sprintf("chain %s not found in table %s", e.chainName, e.tableName)
-+	return fmt.Sprintf("chain %s not found in table %s", e.chain, e.table)
- }
- 
- // getChainFromTable returns the chain with the given name from the given table.
-@@ -450,7 +452,7 @@ func getChainFromTable(c *nftables.Conn, table *nftables.Table, name string) (*n
- 		}
- 	}
- 
--	return nil, errorChainNotFound{table.Name, name}
-+	return nil, errorChainNotFound{table: table.Name, chain: name}
- }
- 
- // isTSChain reports whether `name` begins with "ts-" (and is thus a
-@@ -468,7 +470,7 @@ func createChainIfNotExist(c *nftables.Conn, cinfo chainInfo) error {
- 
- func getOrCreateChain(c *nftables.Conn, cinfo chainInfo) (*nftables.Chain, error) {
- 	chain, err := getChainFromTable(c, cinfo.table, cinfo.name)
--	if err != nil && !errors.Is(err, errorChainNotFound{cinfo.table.Name, cinfo.name}) {
-+	if err != nil && !errors.Is(err, errorChainNotFound{table: cinfo.table.Name, chain: cinfo.name}) {
- 		return nil, fmt.Errorf("get chain: %w", err)
- 	} else if err == nil {
- 		// The chain already exists. If it is a TS chain, check the
-@@ -1017,7 +1019,7 @@ func (n *nftablesRunner) createDummyPostroutingChains() (retErr error) {
- // deleteChainIfExists deletes a chain if it exists.
- func deleteChainIfExists(c *nftables.Conn, table *nftables.Table, name string) error {
- 	chain, err := getChainFromTable(c, table, name)
--	if err != nil && !errors.Is(err, errorChainNotFound{table.Name, name}) {
-+	if err != nil && !errors.Is(err, errorChainNotFound{table: table.Name, chain: name}) {
- 		return fmt.Errorf("get chain: %w", err)
- 	} else if err != nil {
- 		// If the chain doesn't exist, we don't need to delete it.
-@@ -2391,16 +2393,16 @@ func (n *nftablesRunner) DelConnmarkSaveRule() error {
- func cleanupChain(logf logger.Logf, conn *nftables.Conn, table *nftables.Table, hookChainName, tsChainName string) {
- 	// remove the jump first, before removing the jump destination.
- 	defaultChain, err := getChainFromTable(conn, table, hookChainName)
--	if err != nil && !errors.Is(err, errorChainNotFound{table.Name, hookChainName}) {
-+	if err != nil && !errors.Is(err, errorChainNotFound{table: table.Name, chain: hookChainName}) {
- 		logf("cleanup: did not find default chain: %s", err)
- 	}
--	if !errors.Is(err, errorChainNotFound{table.Name, hookChainName}) {
-+	if !errors.Is(err, errorChainNotFound{table: table.Name, chain: hookChainName}) {
- 		// delete hook in convention chain
- 		_ = delHookRule(conn, table, defaultChain, tsChainName)
- 	}
- 
- 	tsChain, err := getChainFromTable(conn, table, tsChainName)
--	if err != nil && !errors.Is(err, errorChainNotFound{table.Name, tsChainName}) {
-+	if err != nil && !errors.Is(err, errorChainNotFound{table: table.Name, chain: tsChainName}) {
- 		logf("cleanup: did not find ts-chain: %s", err)
- 	}
- 
-@@ -2454,7 +2456,7 @@ func cleanupIncompatibleMangleOutputChain(logf logger.Logf, conn *nftables.Conn,
- 	}
- 	chain, err := getChainFromTable(conn, table, "OUTPUT")
- 	if err != nil {
--		if !errors.Is(err, errorChainNotFound{table.Name, "OUTPUT"}) {
-+		if !errors.Is(err, errorChainNotFound{table: table.Name, chain: "OUTPUT"}) {
- 			logf("cleanup: get mangle OUTPUT chain: %s", err)
- 		}
- 		return
-```
-
-**File**: `util/linuxfw/nftables_runner_test.go` (modified, +1/-1)
-```diff
-@@ -1434,7 +1434,7 @@ func TestCleanupIncompatibleMangleOutputChain(t *testing.T) {
- 			cleanupIncompatibleMangleOutputChain(t.Logf, conn, mangle)
- 
- 			_, err := getChainFromTable(conn, mangle, "OUTPUT")
--			if deleted := errors.Is(err, errorChainNotFound{"mangle", "OUTPUT"}); deleted != tt.wantDeleted {
-+			if deleted := errors.Is(err, errorChainNotFound{table: "mangle", chain: "OUTPUT"}); deleted != tt.wantDeleted {
- 				t.Errorf("deleted = %v (err %v), want %v", deleted, err, tt.wantDeleted)
- 			}
- 		})
++// Tests that a netmap and a filter set on a closed [Conn] are ignored
++// rather than leaving it with the relay client enabled and no self node.
++func TestSetNetworkMapAndFilterAfterClose(t *testing.T) {
++	c := newTestConn(t)
++	c.Close()
++
++	self := (&tailcfg.Node{ID: 1, Key: randNodeKey()}).View()
++	c.SetNetworkMap(self, nil)
++	c.SetFilter(filter.NewAllowNone(t.Logf, new(netipx.IPSet)))
++
++	c.mu.Lock()
++	defer c.mu.Unlock()
++	if c.relayClientEnabled {
++		t.Error("relay client enabled on a closed Conn")
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #22902** (2026-12-04): wgengine/magicsock: send CallMeMaybe to peers whose endpoints we don't know (@mikeodr)
-- **PR #22898** (2026-12-04): control/tsp: let SendMapUpdate send endpoints (@mikeodr)
-- **PR #22892** (closed): feature/taildrop: resolve symlinked QNAP and Unraid share dirs (@locker95)
-- **PR #22891** (2026-12-04): ipn/ipn{state,local},cmd/tailscale/cli: report the protocol of the last WireGuard session (@nickkhyl)
-- **PR #22890** (2026-12-04): ipn/ipnlocal: report client metrics for PQ vs classic Serve TLS handshakes (@raggi)
-- **PR #22889** (2026-12-04): cmd/derper: report TLS PQ key exchange request and active connection metrics (@raggi)
+- **PR #22944** (2026-12-05): go.mod: bump github.com/tailscale/wireguard-go (@tailscale-code-updater[bot])
+- **PR #22941** (2026-12-05): wgengine/magicsock: ignore netmap updates on a closed Conn (@nickkhyl)
+- **PR #22940** (2026-12-05): ipn/ipnlocal: reset the control client on shutdown (@nickkhyl)
+- **PR #22932** (2026-12-05): ipn/store/kubestore,feature/acme: refresh shared ACME account key on read (@raggi)
+- **PR #22931** (2026-12-05): feature/acme: rotate existing P-256 ACME account keys to P-384 (@raggi)
+- **PR #22930** (2026-12-05): feature/acme: generate ECDSA P-384 keys for ACME certificates and accounts (@raggi)
 
 ---
 
@@ -1248,55 +1016,31 @@ Signed-off-by: Simon Law <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. wgengine/router: accept loopback traffic from Service VIPs
+## X. go.mod: bump github.com/tailscale/wireguard-go
 
 **RULE**:
-When implementing operations in `wgengine/router/osrouter/router_linux.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flake.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f8accbe3`: wgengine/router: accept loopback traffic from Service VIPs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5bab2a00`: go.mod: bump github.com/tailscale/wireguard-go. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `wgengine/router/osrouter/router_linux.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flake.nix`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	serviceAddrs      map[netip.Prefix]bool // service addresses with a loopback rule
-	newServiceAddrs, err := cidrDiff("serviceAddr", r.serviceAddrs, cfg.ServiceAddrs, r.addServiceAddr, r.delServiceAddr, r.logf)
-	if err != nil {
-		errs = append(errs, err)
-	}
-	r.serviceAddrs = newServiceAddrs
-
-	for cidr := range r.serviceAddrs {
-		if err := r.addLoopbackRule(cidr.Addr()); err != nil {
-			return fmt.Errorf("error adding service loopback rule: %w", err)
-		}
-	}
-// addServiceAddr permits loopback traffic from the address of a
-// Tailscale Service this node hosts. Unlike [linuxRouter.addAddress],
-// it does not assign the address: in TUN mode the operator puts it on a
-// local interface, and in the default mode netstack terminates it.
-func (r *linuxRouter) addServiceAddr(addr netip.Prefix) error {
-	return r.addLoopbackRule(addr.Addr())
-}
-
-// delServiceAddr removes the rule added by [linuxRouter.addServiceAddr].
-func (r *linuxRouter) delServiceAddr(addr netip.Prefix) error {
-	return r.delLoopbackRule(addr.Addr())
-}
-
+# nix-direnv cache busting line: sha256-LYHh0YE8KVl11M0LL7Lx0+eMjLX2r8kankOyHvd2SSw=
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+# nix-direnv cache busting line: sha256-o/qFbff3o7PvNxNotnkw3FRz6iPSyOYW36Us1KMNda4=
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f8accbe3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5bab2a00` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

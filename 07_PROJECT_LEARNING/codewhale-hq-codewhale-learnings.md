@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md`  
 > **Source**: github ([https://github.com/codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale))  
-> **Source Version**: `0c95c032`  
+> **Source Version**: `50b841d0`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T17:52:11.964Z  
+> **Timestamp**: 2026-12-05T23:49:15.124Z  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T17:52:11.958Z  
+> **Harvest Timestamp**: 2026-12-05T23:49:15.118Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 41211 stars
+- **Stars / Engagement**: 41216 stars
 
 ---
 
@@ -1874,11 +1874,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7639** (2026-12-01): **fix(wecom): finish the open preview on observation timeout**
-  *Symptoms*: ## Problem  When WeCom has already shown part of a turn and observation times out, the bridge sends the timeout notice as a separate reply. The original preview still waits for a finish frame.  ## Change  Pass the accumulated reply through the existing WeCom stream finalizer on timeout. It keeps the partial answer, appends the timeout notice and finishes the same stream ID. This uses the existing message size limit and splitting behavior.  ## Verification  - Ran the shipping bridge against a loopback Runtime that emitted `Partial answer` and kept the event stream open past a one-second timeout. The old bridge left the preview unfinished. The fixed bridge sent `finish: true` on the same ID with the partial answer and timeout notice. - Ran all six chat bridge suites. 242 tests passed and one was skipped. An earlier shared approval fixture failure did not reproduce on the base or on either candidate rerun. - Ran `scripts/preflight.sh --check`, `node --check` on both changed modules and `git diff --check`. 
+- **Issue #7654** (2026-12-05): **bug(engine): the 1800 s Tools-phase stall bound fires on a turn parked on request_user_input**
+  *Symptoms*: ### What happened?  A `request_user_input` form with three questions was on screen and unanswered. It sat there for **30 minutes** — the whole of the watchdog's 1802 s — and then the turn was killed without the user touching anything:  ``` ╭ ✕ • tool failed · request_user_input · questions: <3 items> │ ▏ result: Tool execution cancelled: Request cancelled while awaiting user input Turn interrupted after 55m 30s of work. ```  The turn had run ~25.5 minutes before the form appeared, so 25.5 + 30 ≈ the 55m30s in the transcript line — the form was up for the entire second half. The crash record written at that moment:  ``` Kind: turn-stall Source: engine Phase: while running tools Detail: request_user_input Turn: 9299586f-34d9-42d6-a028-72bb54bf06b5 No progress for: 1802s Phase bound: 1800s ```  So a watchdog on the engine side fired at the phase bound while the turn was parked on a human. The form was gone afterwards and the answer could not be submitted.  ### Steps to reproduce  1. Ask for something that makes the model call `request_user_input` with a multi-question form. 2. Leave the form unanswered for 30 minutes. 3. The engine records a `turn-stall` with `Detail: request_user_input`, `No progress for ~1802s`, and    ends the turn.  Observed once, on this build; not re-run, because the 30-minute wait is the whole repro.  My `[tools]` table has no `user_input_timeout_seconds`. Per #6003 that should mean an indefinite wait, which I did not verify in this build — but the record
 
-- **Issue #7638** (2026-12-01): **fix(runtime-sdk): honor the last SSE event and valid ID**
-  *Symptoms*: ## What and why  The Runtime SDK now uses the last `event` and last valid `id` when an SSE frame repeats those fields. Previously the first fields could give a Fleet event an earlier status and replay cursor. The parser also ignores IDs containing NUL, as EventSource does.  ## Where this came from  In a loopback Fleet stream, one frame declared `fleet.worker.heartbeat` with ID `fev1_previous`, then `fleet.worker.exited` with ID `fev1_exit`. The old SDK reported the heartbeat and earlier ID. Native EventSource and the updated SDK both report `fleet.worker.exited` with `fev1_exit`.  ## How I tested it  - Ran the regression against the original code and observed the earlier event and cursor. - Replayed the same data over loopback to both SDK versions and native EventSource, including a trailing invalid ID. - `npm --prefix npm/runtime-sdk test` passed 29 tests, syntax validation, and TypeScript checks. - `scripts/preflight.sh --check` passed.  ## Checklist  - [x] Focused fix based on current `main`. - [x] Formatting and regression checks passed. - [x] Feature registry and documentation changes are N/A for this parser correction. - [x] The commit includes the `Behaviour` line. 
+- **Issue #7653** (2026-12-05): **bug(session): a linear session whose trunk exceeds 8 MiB is unopenable, and the refusal names no remedy**
+  *Symptoms*: ### What happened?  A saved session stopped opening after a reboot:  ``` error: selected saved history could not be captured; no mutation attempted   caused by: session is 20.7 MiB and the full-history transport limit is 8.0 MiB;              archiving its off-branch history and pruning ended operations would still              hand over 11.7 MiB, counting the conversation once, so nothing was changed ```  This is the residual case #6955 left refused on purpose (maintainer comment: https://github.com/codewhale-hq/Codewhale/issues/6955#issuecomment-6139299399). Its remedies target abandoned branches and ended Work Graph operations; this session has essentially neither, so both run and remove almost nothing. Measured on the file:  | Part | Size | |---|---| | whole document | **21,745,256 bytes (20.74 MiB)** | | `journal.entries` (1 908 entries) | 9.40 MiB | | `messages` (1 908 messages) | 9.06 MiB | | `metadata` — almost entirely `cost` (1.95 MiB) | 1.95 MiB | | `work_state` | 0.30 MiB | | **carried after `transport_form`** | **11.68 MiB** |  (These are compact-JSON sizes; the file is 20.74 MiB because of framing and pretty structures, so the column need not sum to the first row exactly. The carried figure is measured as file minus the dropped `messages`: 12,242,617 bytes.)  `messages` and `journal.entries` hold the same conversation, and `SavedSession::transport_form` (`crates/engine/src/session_manager.rs:2092`) drops `messages` when the two are equal. That is exactly what th
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1895,894 +1895,710 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `50e723a5` (2026-12-04)
-**Commit Message**: fix(runtime): give pending approval rows the id that answers them
+### Incident Patch 1: `c5a140af` (2026-12-04)
+**Commit Message**: fix(engine): resolve integration review bugs in wake sweeper, thread origin, and test goldens
 
-GET /v1/approvals builds its rows from the approval receipt log, where a
-row's `approval_id` is the Engine call id (`search-consent:<call id>` for
-a consent card). POST /v1/approvals/{id} only accepts the Runtime-minted
-`approval_<32 hex>` key of `pending_approvals`, so Allow and Don't allow
-from any list row (the Desktop Work list) returned 404 for every
-approval, ordinary or consent.
+Fix six issues caught by running the full 21,312-test workspace suite across
+all 12 integrated 0.10.5 Engine lanes:
+- Downgrade turn_accounting_origins in RuntimeThreadManager::weak_wake_manager
+  and probe SQLite pending wake mail before upgrading weak() in
+  spawn_agent_mail_wake_sweeper so idle background sweeps never pin
+  _process_owner_lock across synchronous RuntimeThreadManager drop.
+- Mark CreateThreadRequest.origin #[serde(skip_deserializing)] so untrusted
+  HTTP POST /v1/threads payloads cannot forge automation origin, keep user
+  conversation and forked thread origin as None (preserving parent_edge_kind
+  = Fork for ThreadGraphNodeKind::from_thread).
+- Use the explicit Google OpenAI-compatible base URL in client::chat OpenAI
+  thought-signature and parallel tool-call tests after L5 moved
+  DEFAULT_GOOGLE_BASE_URL to native generate-content.
+- Align active_session_owns_every_roster_and_control_resolution with L12
+  immediate next-step parent-message delivery (woke=true, queue_depth=0).
+- Update TUI plugin list and ExtensionsView tests for default-on bundled
+  agent-teams, and r
 
-- RuntimeThreadManager::pending_approval_for_receipt(thread, receipt id)
-  finds the live prompt for a receipt row: same thread, same
-  `approval_kind` (a `search-consent:` receipt maps to the third-party
-  search consent prompt, a plain receipt to an ordinary one), and the
-  prompt's `tool_call_id` equal to the receipt's call id. The consent
-  prefix handling follows review nit 6 (the consent prompt's
-  `tool_call_id` names the gated search call).
-- list_approvals rewrites each still-pending row with a live prompt to
-  that minted `approval_id` and adds `thread_id` and, for consent,
-  `approval_kind`. Decided rows and pending rows with no live prompt keep
-  the Engine call id and omit both fields.
-- docs/RUNTIME_API.md describes the
+**File**: `crates/engine/src/client/chat.rs` (modified, +3/-3)
+```diff
+@@ -8798,9 +8798,9 @@ mod google_thought_signature_tests {
+     use super::*;
+ 
+     // ── Google thought signatures (#v0.9.8 Google backend) ──────────────
+-    use codewhale_config::descriptors::defaults::{
+-        DEFAULT_GOOGLE_BASE_URL, DEFAULT_OPENAI_BASE_URL,
+-    };
++    use codewhale_config::descriptors::defaults::DEFAULT_OPENAI_BASE_URL;
++    const DEFAULT_GOOGLE_BASE_URL: &str =
++        "https://generativelanguage.googleapis.com/v1beta/openai/";
+ 
+     /// One signed tool turn. `paired` false is the restart shape: the process
+     /// died between the tool call and its result, so the terminal
+```
+
+**File**: `crates/engine/src/client/chat/tests/stream_decoder.rs` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@
+ //! directly to verify each "class of stream failure" the engine relies on.
+ use super::*;
+ use crate::client::wire::{SseLineDecoder, SseLineError};
+-use codewhale_config::descriptors::defaults::DEFAULT_GOOGLE_BASE_URL;
++const DEFAULT_GOOGLE_BASE_URL: &str = "https://generativelanguage.googleapis.com/v1beta/openai/";
+ use codewhale_models::{ContentBlockStart, Delta, StreamEvent};
+ 
+ /// Decode a raw SSE-data JSON chunk into our internal events, mirroring
+```
+
+**File**: `crates/engine/src/runtime_threads/manager.rs` (modified, +34/-6)
+```diff
+@@ -1660,7 +1660,7 @@ pub struct CreateThreadRequest {
+     pub parent_edge_kind: Option<super::ThreadEdgeKind>,
+     #[serde(default, skip_serializing_if = "Option::is_none")]
+     pub run_id: Option<String>,
+-    #[serde(default, skip_serializing_if = "Option::is_none")]
++    #[serde(default, skip_deserializing, skip_serializing_if = "Option::is_none")]
+     pub origin: Option<ThreadOrigin>,
+     #[serde(default, skip_serializing_if = "Option::is_none")]
+     pub executor: Option<CreateThreadExecutor>,
+@@ -7692,6 +7692,8 @@ impl RuntimeThreadManager {
+             return;
+         };
+         let weak = self.weak_wake_manager();
++        let store = self.store.clone();
++        let owner_id = self.store.owner_id.clone();
+         let cancel = self.cancel_token.clone();
+         let stop = self.event_pump_stop.clone();
+         handle.spawn(async move {
+@@ -7702,6 +7704,31 @@ impl RuntimeThreadManager {
+                     _ = stop.cancelled() => break,
+                     _ = tokio::time::sleep(Self::AGENT_MAIL_WAKE_SWEEP_INTERVAL) => {}
+                 }
++                if cancel.is_cancelled() || stop.is_cancelled() {
++                    break;
++                }
++                let probe_store = store.clone();
++                let probe_owner = owner_id.clone();
++                let pending = tokio::task::spawn_blocking(move || {
++                    probe_store
++                        .mail_store
++                        .list_pending_wake_thread_ids(&probe_owner)
++                })
++                .await;
++                let has_pending = match pending {
++                    Ok(Ok(ids)) => !ids.is_empty(),
++                    Ok(Err(error)) => {
++                        tracing::warn!(%error, "Agent Mail wake sweeper probe failed");
++                        false
++                    }
++                    Err(error) => {
++                        tracing::warn!(%error, "Agent Mail wake sweeper probe panicked");
++                        false
++                    }
++                };
++                if !has_pending || cancel.is_cancelled() || stop.is_cancelled() {
++                    continue;
++                }
+                 let Some(manager) = weak() else {
+                     break;
+                 };
+@@ -8001,7 +8028,7 @@ impl RuntimeThreadManager {
+         let config_admission = self.config_admission.clone();
+         let engine_load = self.engine_load.clone();
+         let shutdown_drain = self.shutdown_drain.clone();
+-        let turn_accounting_origins = self.turn_accounting_origins.clone();
++        let weak_turn_accounting_origins = Arc::downgrade(&self.turn_accounting_origins);
+         let engine_workers = self.engine_workers.clone();
+         let subagent_manager = self.subagent_manager.clone();
+         let turn_monitors = self.turn_monitors.clone();
+@@ -8054,6 +8081,7 @@ impl RuntimeThreadManager {
+             let process_owner_lock = weak_process_owner_lock.upgrade()?;
+             let event_pump_owner = weak_event_pump_owner.upgrade()?;
+             let active = weak_active.upgrade()?;
++            let turn_accounting_origins = weak_turn_accounting_origins.upgrade()?;
+             Some(RuntimeThreadManager {
+                 host_profile,
+                 owner_surface_attached,
+@@ -8085,7 +8113,7 @@ impl RuntimeThreadManager {
+                 task_execution_lease: task_execution_lease.clone(),
+                 automations: automations.clone(),
+                 pending_approvals: pending_approvals.clone(),
+-                turn_accounting_origins: turn_accounting_origins.clone(),
++                turn_accounting_origins,
+                 grants: grants.clone(),
+                 auto_review_blocks: auto_review_blocks.clone(),
+                 provider_health: provider_health.clone(),
+@@ -9279,7 +9307,7 @@ impl RuntimeThreadManager {
+         };
+         let disallowed_tools = crate::task_manager::normalize_deny_rules(req.disallowed_tools);
+         let mut thread = ThreadRecord {
+-            origin: origin.or(req.origin).or(Some(ThreadOrigin::Conversation)),
++            origin: origin.or(req.origin),
+             schema_version: super::required_thread_schema_version(
+                 &disallowed_tools,
+                 child_posture.is_some() || req.whale_id.is_some(),
+@@ -12945,7 +12973,7 @@ impl RuntimeThreadManager {
+         forked.archived = false;
+         forked.last_read = None;
+         forked.parent_thread_id = Some(source.id.clone());
+-        forked.origin = Some(ThreadOrigin::Fork);
++        forked.origin = None;
+         forked.parent_edge_kind = Some(super::ThreadEdgeKind::Fork);
+ 
+         let (source_turns, mut items_by_turn) = {
+@@ -13615,7 +13643,7 @@ impl RuntimeThreadManager {
+         forked.archived = false;
+         forked.last_read = None;
+         forked.parent_thread_id = Some(source.id.clone());
+-        forked.origin = Some(ThreadOrigin::Fork);
++        forked.origin = None;
+         forked.parent_edge_kind = Some(super::ThreadEdgeKi
+```
+
+**File**: `crates/engine/src/runtime_threads/thread_graph.rs` (modified, +1/-0)
+```diff
+@@ -26,6 +26,7 @@ impl ThreadGraphNodeKind {
+             Some(ThreadOrigin::FleetCoordinator) => Self::FleetCoordinator,
+             Some(ThreadOrigin::FleetWorker) => Self::FleetWorker,
+             Some(ThreadOrigin::Subagent) => Self::Subagent,
++            None if thread.parent_edge_kind == Some(ThreadEdgeKind::Fork) => Self::Fork,
+             None => Self::Unknown,
+         }
+     }
+```
+
+**File**: `crates/engine/src/tools/subagent/tests.rs` (modified, +4/-2)
+```diff
+@@ -16989,14 +16989,16 @@ fn active_session_owns_every_roster_and_control_resolution() {
+         "a child must not cancel a sibling even within the same session"
+     );
+ 
+-    manager
++    let receipt = manager
+         .queue_running_parent_message_for_session(
+             "session-a",
+             &agent_a,
+             "same-session message".to_string(),
+         )
+         .expect("same-session message");
+-    assert_eq!(manager.queued_mail_depth(&agent_a), Some(1));
++    assert!(receipt.woke);
++    assert_eq!(receipt.queue_depth, 0);
++    assert_eq!(manager.queued_mail_depth(&agent_a), None);
+     manager
+         .cancel_agent_for_session("session-a", &agent_a)
+         .expect("same-session cancel");
+```
+
+**File**: `crates/tui/src/commands/groups/plugins/tests.rs` (modified, +2/-1)
+```diff
+@@ -224,7 +224,8 @@ fn list_show_validate_are_read_only_and_label_legacy_tools() {
+     let list = plugins_with_kimi_home_override(&mut app, Some("list"), None)
+         .message
+         .unwrap();
+-    assert!(list.contains("Plugin bundles (1)"), "{list}");
++    assert!(list.contains("Plugin bundles (2)"), "{list}");
++    assert!(list.contains(r"agent\-teams"), "{list}");
+     assert!(list.contains("workspace · not-reviewed"), "{list}");
+     assert!(list.contains("disabled"));
+     assert!(list.contains("Legacy plugin tools (1)"));
+```
+
+**File**: `crates/tui/src/tui/views/extensions.rs` (modified, +12/-1)
+```diff
+@@ -3415,10 +3415,21 @@ mod tests {
+             registry,
+         );
+         let mut view = ExtensionsView::new(&app, ExtensionsTab::Plugins);
++        assert_eq!(
++            view.selected_item().map(|item| item.label.as_str()),
++            Some("agent-teams"),
++            "the Plugins tab lists the bundled Agent Teams plugin first"
++        );
++        for _ in 0..4 {
++            if view.selected_item().map(|item| item.label.as_str()) == Some("computer-use") {
++                break;
++            }
++            let _ = view.handle_key(KeyEvent::new(KeyCode::Down, KeyModifiers::NONE));
++        }
+         assert_eq!(
+             view.selected_item().map(|item| item.label.as_str()),
+             Some("computer-use"),
+-            "the Plugins tab opens on the installed row"
++            "navigating down selects the installed row"
+         );
+         let action = view.handle_key(KeyEvent::new(KeyCode::Char(' '), KeyModifiers::NONE));
+         assert!(
+```
+
+**File**: `crates/tui/tests/fixtures/conformance/prompt/plan_mode.golden.json` (modified, +4/-5)
+```diff
+@@ -2,11 +2,10 @@
+   "system_sha256": "69ac88e47bff0e07755266896860ad396110c87a4b2cbf3255b5b1dd50379cdb",
+   "system_bytes": 5977,
+   "system_blocks": 4,
+-  "tools_sha256": "e5d8dbde2d7a65b1579b11ed6a7e6c23fcacfa91953ec28312c613c4e81eec65",
+-  "tools_bytes": 14189,
+-  "tool_count": 12,
++  "tools_sha256": "03fbfcf79f8f48e6a88c6afc8f97c353acefe27f4daaec6d1191319d13f271fa",
++  "tools_bytes": 10964,
++  "tool_count": 11,
+   "tool_names": [
+-    "bash",
+     "create_goal",
+     "edit",
+     "file_search",
+@@ -19,7 +18,7 @@
+     "write",
+     "execute_tools"
+   ],
+-  "prefix_sha256": "1df04a091c5fe8eda468684dd1c3c9afeb50d39025eaf9a284f76f47ccead2bc",
++  "prefix_sha256": "b8653b525b8d7359f288dd7772b2e7c3b1614df8bce7592796b65c59596cca1d",
+   "masks": [
+     "<WORKSPACE>",
+     "<HOME>",
+```
+
+---
+
+### Incident Patch 2: `5b6bcde5` (2026-12-05)
+**Commit Message**: fix(engine): durably append all workflow journal entries and cap review receipt reads
+
+Closes the final two R5 micro-gaps:
+- R5-L10-01: route all WorkflowRunJournal::append_record writes (including
+  non-snapshot terminal events) through fs_confined::append_durable so no
+  journaled record is left un-fsynced.
+- R5-L9-02: cap read_review_receipt at 4 MiB via Read::take before decoding
+  JSON, with a regression test covering oversized receipt rejection.
+
+Verified locally on worktree ci/owner-0105-issue-sweep:
+- bash scripts/sync-changelog.sh --check: up to date
+- cargo fmt --all -- --check: PASS
+- python3 scripts/check-blocking-calls-budget.py: 685 sites / 181 files (within budget)
+- dev-cargo clippy -p codewhale-engine --all-targets --all-features --locked -D warnings: 0 warnings
+- isolated cargo test -p codewhale-engine --lib tools::workflow::journal::tests: 10/10 PASS
+- isolated cargo test -p codewhale-engine --lib read_review_receipt: 1/1 PASS
+
+Refs #7461
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -201,6 +201,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
- 
+@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  ### Fixed
  
-+- A still-pending row in `GET /v1/approvals` now carries the Runtime `approval_id` that answers it, plus its `thread_id`, and `approval_kind` for a web search consent. It used to carry the Engine call ID, so answering from that row returned 404.
- - With third-party web search off or not yet allowed, a search now gets the short "search is off" or "not enabled yet" result without first asking for its own approval, including inside `execute_tools` and in sub-agents. Sub-agents of an interactive session keep waiting for the person's choice when a background turn starts on the parent. A provider picked on the search card is still applied when the answering client disconnects. A choice that could not be saved also overrides a hand-written `third_party = "ask"` for the rest of the session.
- - The keybindings guide now says a legacy `~/.codewhale/tui.toml` is folded into `settings.toml` and moved aside on load. Only its `theme` carries over; `[keybinds]` and `font_size` are kept in the backup and not applied. Thanks [@kevinWangSheng](https://github.com/kevinWangSheng) ([#7674](https://github.com/codewhale-hq/Codewhale/pull/7674)).
- - Unified voice-cloning sample loading, image OCR, presentation asset hashing, workspace text/file search, and non-strict file write/edit/patch pre-reads onto verified-handle reads with upfront `$CODEWHALE_HOME` credential-path protection and anchored workspace traversal, while preserving brand-new `.env` creation flows.
+ - Sending wake-at-safe-boundary Agent Mail over HTTP now always reports the turn it started. Before, the background wake sweeper could claim the same message first, and the sender got `delivering` with no turn. Reviving a Fleet worker right after its turn ends no longer fails with `409 Thread already has an active turn` while the finished turn is still releasing the thread. The browser Runtime client now also accepts `thread.model_changed` events.
++- Workflow journal appends now fsync all recorded entries (including non-snapshot terminal events) via the shared durable append path, and `read_review_receipt` enforces a 4 MiB read ceiling before loading a receipt file (#7461).
+ 
+ ## [0.10.5] - 2026-11-30
+ 
 ```
 
-**File**: `crates/app-server/src/runtime_api.rs` (modified, +25/-1)
+**File**: `crates/engine/src/tools/review.rs` (modified, +29/-2)
 ```diff
-@@ -7866,6 +7866,10 @@ struct ApprovalHistoryRow {
-     decided_by: Option<codewhale_engine::approval_log::ApprovalDecider>,
-     asked_at: chrono::DateTime<Utc>,
-     decided_at: Option<chrono::DateTime<Utc>>,
-+    #[serde(skip_serializing_if = "Option::is_none")]
-+    thread_id: Option<String>,
-+    #[serde(skip_serializing_if = "Option::is_none")]
-+    approval_kind: Option<codewhale_app_server_protocol::runtime::ApprovalKind>,
+@@ -1243,9 +1243,23 @@ pub fn write_review_receipt(
+     Ok(path)
  }
  
- fn approval_row_standing_rule(
-@@ -7915,6 +7919,8 @@ fn approval_history_rows(
-                 decided_by: completed.decided_by,
-                 asked_at,
-                 decided_at: Some(completed.decided_at),
-+                thread_id: None,
-+                approval_kind: None,
-             }
-         })
-         .chain(replay.unmatched_asks.iter().map(|ask| ApprovalHistoryRow {
-@@ -7927,6 +7933,8 @@ fn approval_history_rows(
-             decided_by: None,
-             asked_at: ask.created_at(),
-             decided_at: None,
-+            thread_id: None,
-+            approval_kind: None,
-         }))
-         .collect();
-     rows.sort_by_key(|row| std::cmp::Reverse(row.asked_at));
-@@ -7943,12 +7951,28 @@ async fn list_approvals(
- ) -> Result<Json<Vec<ApprovalHistoryRow>>, ApiError> {
-     let limit = query.limit.unwrap_or(100).clamp(1, 500);
-     let sessions_dir = state.sessions_dir.clone();
-+    let runtime_threads = state.runtime_threads.clone();
-     let mut rows = tokio::task::spawn_blocking(move || {
-         let store = codewhale_engine::approval_log::ApprovalReceiptStore::new(sessions_dir);
-         let mut rows = Vec::new();
-         for session_id in store.sessions_with_logs() {
-             match store.replay(&session_id) {
--                Ok(replay) => rows.extend(approval_history_rows(&replay)),
-+                Ok(replay) => {
-+                    let mut session_rows = approval_history_rows(&replay);
-+                    for row in session_rows
-+                        .iter_mut()
-+                        .filter(|row| row.decided_at.is_none())
-+                    {
-+                        if let Some((approval_id, approval_kind)) = runtime_threads
-+                            .pending_approval_for_receipt(&session_id, &row.approval_id)
-+                        {
-+                            row.approval_id = approval_id;
-+                            row.thread_id = Some(session_id.clone());
-+                            row.approval_kind = approval_kind;
-+                        }
-+                    }
-+                    rows.extend(session_rows);
-+                }
-                 Err(error) => tracing::warn!(
-                     target: "approval",
-                     error_kind = ?error.kind(),
-```
-
-**File**: `crates/app-server/src/runtime_api/tests.rs` (modified, +87/-0)
-```diff
-@@ -11117,6 +11117,93 @@ async fn approvals_endpoint_lists_decided_and_pending_newest_first() -> Result<(
-     Ok(())
- }
- 
-+#[tokio::test]
-+async fn approvals_endpoint_gives_pending_rows_the_runtime_id_that_answers_them() -> Result<()> {
-+    use codewhale_engine::approval_log::{ApprovalReceipt, ApprovalReceiptStore};
++const MAX_REVIEW_RECEIPT_BYTES: u64 = 4 * 1024 * 1024;
 +
-+    let root = std::env::temp_dir().join(format!("codewhale-approval-rows-{}", Uuid::new_v4()));
-+    let sessions_dir = root.join("sessions");
-+    let Some((addr, threads, handle)) =
-+        spawn_test_server_with_root(root, sessions_dir.clone()).await?
-+    else {
-+        return Ok(());
-+    };
-+    let client = codewhale_release::tls::reqwest_client();
-+    let store = ApprovalReceiptStore::new(sessions_dir);
-+    let asked = |id: &str, tool: &str| ApprovalReceipt::Asked {
-+        approval_id: id.into(),
-+        tool_call_id: id.into(),
-+        tool_name: tool.into(),
-+        created_at: Utc::now(),
-+        target: None,
-+        summary: None,
-+    };
-+    store.append("thr-live", &asked("call-exec_shell", "exec_shell"))?;
-+    store.append("thr-live", &asked("search-consent:call-Web", "Web"))?;
-+    store.append("thr-live", &asked("call-Web", "Web"))?;
-+    store.append("thr-live", &asked("call-gone", "write_file"))?;
-+    store.append("thr-other", &asked("call-exec_shell", "exec_shell"))?;
-+
-+    let (shell_id, shell_rx) = threads.register_pending_tool_approval_for_thread_for_test(
-+        "thr-live",
-+        "exec_shell",
-+        json!({"command": "ls"}),
-+    );
-+    let (consent_id, _consent_rx) = threads.register_pending_search_consent_approval_for_test(
-+        "thr-live",
-+        json!({"action": "search", "query": "rust"}),
-+        false,
-+    );
-+
-+    let rows: Value = client
-+        .get(format!("http://{addr}/v1/approvals"))
-+        .send()
-+        .await?
-+        .error_for_status()?
-+        .json()
-+        .await?;
-+    let rows = rows.as_array().expect("rows");
-+    assert_eq!(rows.len(), 5);
-+    let row = |id: &str| {
-+        rows.iter()
-+            .filter(|row| row["approval_id"] == id)
-+            .collect::<Vec<_>>()
-+    };
-+
-+    let shell = row(&shell_id);
-+    assert_eq!(shell.len(), 1);
-+    assert_eq!(shell[0]["thread_id"], "thr-live");
-+    assert_eq!(shell[0]["tool_name"], "exec_shell");
-+    assert!(shell[0].get("approval_kind").is_none());
-+
-+    let consent = row(&consent_id);
-+    assert_eq!(consent.len(), 1);
-+    assert_eq!(consent[0]["thread_id"], "thr-live");
-+    assert_eq!(consent[0]["approval_kind"], "third_party_search");
-+
-+    for receipt_id in ["call-Web", "call-gone", "call-exec_shell"] {
-+        let unmatched = row(receipt_id);
-+        assert_eq!(unmatched.len(), 1, "{receipt_id}");
-+        assert!(unmatched[0].get("thread_id").is_none(), "{receipt_id}");
-+        assert!(unmatched[0].get("approval_kind").is_none(), "{receipt_id}");
+ pub fn read_review_receipt(path: &Path) -> anyhow::Result<ReviewReceipt> {
+-    let raw = fs::read_to_string(path)?;
+-    Ok(serde_json::from_str(&raw)?)
++    use std::io::Read as _;
++    let file = fs::File::open(path)?;
++    let mut raw = Vec::new();
++    file.take(MAX_REVIEW_RECEIPT_BYTES + 1)
++        .read_to_end(&mut raw)?;
++    if raw.len() as u64 > MAX_REVIEW_RECEIPT_BYTES {
++        anyhow::bail!(
++            "review receipt '{}' exceeds the {} byte limit",
++            path.display(),
++            MAX_REVIEW_RECEIPT_BYTES
++        );
 +    }
-+    assert!(row("search-consent:call-Web").is_empty());
++    let text = String::from_utf8(raw)?;
++    Ok(serde_json::from_str(&text)?)
+ }
+ 
+ pub fn latest_review_receipt_for_diff(
+@@ -3759,4 +3773,17 @@ mod tests {
+             ReasoningEffort::Low
+         );
+     }
 +
-+    let answered = client
-+        .post(format!("http://{addr}/v1/approvals/{shell_id}"))
-+        .json(&json!({"decision": "allow"}))
-+        .send()
-+        .await?;
-+    assert_eq!(answered.status(), StatusCode::OK);
-+    assert_eq!(
-+        tokio::time::timeout(ci_scaled(Duration::from_secs(1)), shell_rx).await??,
-+        ExternalApprovalDecision::Allow { remember: false }
-+    );
-+
-+    handle.abort();
-+    Ok(())
-+}
-+
- /// `PUT /v1/sessions` persists the thread's audited cost with the same
- /// field semantics the TUI writer uses: parent-turn spend in
- /// `session_cost_*`, routed-child spend in `subagent_cost_*`, so a session
++    #[test]
++    fn read_review_receipt_refuses_oversized_file() {
++        let dir = tempfile::tempdir().expect("tempdir");
++        let path = dir.path().join("oversized.json");
++        let payload = vec![b' '; (MAX_REVIEW_RECEIPT_BYTES as usize) + 16];
++        fs::write(&path, payload).expect("write oversized receipt");
++        let error = read_review_receipt(&path).expect_err("oversized receipt must fail");
++        assert!(
++            error.to_string().contains("exceeds the"),
++            "unexpected error: {error}"
++        );
++    }
+ }
 ```
 
-**File**: `crates/engine/src/runtime_threads/manager.rs` (modified, +23/-0)
+**File**: `crates/engine/src/tools/workflow/journal.rs` (modified, +3/-10)
 ```diff
-@@ -5453,6 +5453,29 @@ impl RuntimeThreadManager {
+@@ -5,7 +5,7 @@ use super::{
+ };
+ use serde::{Deserialize, Serialize};
+ use std::collections::HashMap;
+-use std::io::{BufRead, Write};
++use std::io::BufRead;
+ use std::path::{Path, PathBuf};
+ use std::sync::{Arc, Mutex, OnceLock};
+ use tracing::warn;
+@@ -306,15 +306,7 @@ impl WorkflowRunJournal {
+         if snapshot && self.ends_with_torn_line() {
+             line.insert(0, '\n');
          }
+-        if snapshot || !self.ledger_path.exists() {
+-            return codewhale_util::fs_confined::append_durable(
+-                &self.root,
+-                &self.ledger_path,
+-                line.as_bytes(),
+-            );
+-        }
+-        codewhale_util::fs_confined::open_append(&self.root, &self.ledger_path)?
+-            .write_all(line.as_bytes())
++        codewhale_util::fs_confined::append_durable(&self.root, &self.ledger_path, line.as_bytes())
      }
  
-+    pub fn pending_approval_for_receipt(
-+        &self,
-+        thread_id: &str,
-+        receipt_id: &str,
-+    ) -> Option<(
-+        String,
-+        Option<codewhale_app_server_protocol::runtime::ApprovalKind>,
-+    )> {
-+        let consent = crate::tools::web::consent::consent_gated_call_id(receipt_id);
-+        let call_id = consent.unwrap_or(receipt_id);
-+        let kind =
-+            consent.map(|_| codewhale_app_server_protocol::runtime::ApprovalKind::ThirdPartySearch);
-+        self.pending_approvals
-+            .lock()
-+            .iter()
-+            .find(|(_, entry)| {
-+                entry.thread_id == thread_id
-+                    && entry.request.approval_kind == kind
-+                    && entry.request.tool_call_id.as_deref() == Some(call_id)
-+            })
-+            .map(|(id, entry)| (id.clone(), entry.request.approval_kind))
-+    }
-+
-     fn refuse_approval_answer(
-         &self,
-         entry: &PendingApprovalEntry,
+     fn ends_with_torn_line(&self) -> bool {
+@@ -355,6 +347,7 @@ impl WorkflowRunJournal {
+ mod tests {
+     use super::super::{WORKFLOW_RUN_DISPATCH_FAILURES_MAX_RETAINED, WorkflowUiEventKind};
+     use super::*;
++    use std::io::Write;
+ 
+     /// #5582: a degraded run must never project as an ordinary success
+     /// to owner-level consumers.
 ```
 
 **File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -201,6 +201,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
- 
+@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  ### Fixed
  
-+- A still-pending row in `GET /v1/approvals` now carries the Runtime `approval_id` that answers it, plus its `thread_id`, and `approval_kind` for a web search consent. It used to carry the Engine call ID, so answering from that row returned 404.
- - With third-party web search off or not yet allowed, a search now gets the short "search is off" or "not enabled yet" result without first asking for its own approval, including inside `execute_tools` and in sub-agents. Sub-agents of an interactive session keep waiting for the person's choice when a background turn starts on the parent. A provider picked on the search card is still applied when the answering client disconnects. A choice that could not be saved also overrides a hand-written `third_party = "ask"` for the rest of the session.
- - The keybindings guide now says a legacy `~/.codewhale/tui.toml` is folded into `settings.toml` and moved aside on load. Only its `theme` carries over; `[keybinds]` and `font_size` are kept in the backup and not applied. Thanks [@kevinWangSheng](https://github.com/kevinWangSheng) ([#7674](https://github.com/codewhale-hq/Codewhale/pull/7674)).
- - Unified voice-cloning sample loading, image OCR, presentation asset hashing, workspace text/file search, and non-strict file write/edit/patch pre-reads onto verified-handle reads with upfront `$CODEWHALE_HOME` credential-path protection and anchored workspace traversal, while preserving brand-new `.env` creation flows.
-```
-
-**File**: `docs/RUNTIME_API.md` (modified, +7/-0)
-```diff
-@@ -1931,6 +1931,13 @@ with `[args redacted]`. Whitespace is collapsed and text is capped at 120
- characters. Rows recorded before these fields existed
- omit `target` and `summary`.
+ - Sending wake-at-safe-boundary Agent Mail over HTTP now always reports the turn it started. Before, the background wake sweeper could claim the same message first, and the sender got `delivering` with no turn. Reviving a Fleet worker right after its turn ends no longer fails with `409 Thread already has an active turn` while the finished turn is still releasing the thread. The browser Runtime client now also accepts `thread.model_changed` events.
++- Workflow journal appends now fsync all recorded entries (including non-snapshot terminal events) via the shared durable append path, and `read_review_receipt` enforces a 4 MiB read ceiling before loading a receipt file (#7461).
  
-+A pending row whose prompt is still live carries that prompt's minted
-+`approval_id`, so `POST /v1/approvals/{approval_id}` answers it. Such a row also
-+carries `thread_id`, and `approval_kind: "third_party_search"` when it is a web
-+search consent. Decided rows, and pending rows with no live prompt, keep the
-+Engine call ID as `approval_id` and omit both fields; answering with that ID
-+returns `404`.
-+
- `approval_id` is minted by the Runtime, not by the model or the provider. It is
- an opaque `approval_<32 hex>` capability, unique per prompt, bound to the thread
- that raised it, and single-use: the Runtime removes it when the decision is
+ ## [0.10.5] - 2026-11-30
+ 
 ```
 
 ---
 
-### Incident Patch 2: `647c6805` (2026-12-04)
-**Commit Message**: fix: refuse search before its own card, keep sub-agents held, settle detached pins
+### Incident Patch 3: `0026ae04` (2026-12-05)
+**Commit Message**: fix(runtime): resolve cross-OS CI failures in web events, mail wake lock, and revive settle
 
-Review fixes for REVIEW-engine-consent-27f012ff (Should-fix 1-3 and
-nits 2, 3, 4).
+Fixes the three defects surfaced by hosted cross-OS ci.yml run 47429145584 on c5a140af50b:
 
-- SF1: after "Don't use search", with `third_party = "off"`, or for a
-  sub-agent whose permit is still withheld, a search in an asking posture
-  raised its own "Web search" card and only then answered "search is
-  off". The refusal lived only in `execute`; no web tool implemented
-  `refusal_before_approval`. `Web` (search action), `web_search` and
-  `web.run` now answer it from one `planned_search_refusal` (the chosen
-  provider applied, `search_refusal`, plus the image_query permit check
-  for `web.run`), and `web.run` execute uses the same function. The
-  serial path skips the early refusal only while the consent card is
-  due, so a pending card still asks first. The nested execute_tools gate
-  runs the same refusal before its approval, with the budget refund and
-  a `tool.refused_before_approval` audit line.
-- SF2: `POST /v1/approvals/{id}` wrote the provider pin in
-  spawn_blocking but settled and undid inline, so a client disconnect
-  after the write left `[search] provider` on disk (implied "on") with
-  the ap
+1. Version drift (runtime_web_client.test.mjs 47/48): register thread.model_changed in crates/app-server/src/runtime_web/app.mjs so the embedded Runtime web client matches the emitted event vocabulary.
+2. Windows Shard 2/4 (agent_mail_to_idle_worker_yields_exactly_one_turn_and_reads_never_wake): serialize deliver_agent_mail and deliver_next_wake_agent_mail on mail_wake_sweep (routing sweeper calls through *_claimed helpers) so HTTP delivery cannot race the background idle wake sweeper and observe Delivering without a turn. Added regression test direct_agent_mail_delivery_racing_the_wake_sweeper_reports_the_one_turn.
+3. macOS Shard 1/1 (fleet_native_worker_revive_keeps_ids_restores_ledger_and_refuses_retired_or_unprovable): wait up to 2s in continue_thread_from_checkpoint via await_settled_turn_release when a settled turn has not yet released its active-turn claim, avoiding transient 409 Conflict; added test-support helper turn_claim_released and updated three Fleet app-server tests to wait on it with
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `CHANGELOG.md` (modified, +4/-0)
 ```diff
-@@ -201,6 +201,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
+@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - Bundle `@nanmicoder/dsh-agent-teams` 0.1.29 (MIT) as a first-party default plugin enabled by default with an off switch, add owner-scoped `subagent/prompt` delivery, continuable child setup, `agent/pre-step` admission, root `systemPrompt.section` for bundled first-party plugins, and failure `reason` on `/v1/apps/plugins/{selector}/service`.
+ - Native Fleet workers now support checkpoint revival via `POST /v1/fleet/workers/{worker_id}/revive` (preserving `worker_id` and `runtime_thread_id`, restoring live ledger state, and refusing retired/unprovable workers with `409 Conflict`) and live model/provider hot-switching via `PATCH /v1/fleet/workers/{worker_id}` (`fleet_worker_model_hotswitch`, validating `WorkerModelPool` and route preflight before save, deferring mid-turn switches, and emitting `thread.model_changed`).
  
- ### Fixed
- 
-+- With third-party web search off or not yet allowed, a search now gets the short "search is off" or "not enabled yet" result without first asking for its own approval, including inside `execute_tools` and in sub-agents. Sub-agents of an interactive session keep waiting for the person's choice when a background turn starts on the parent. A provider picked on the search card is still applied when the answering client disconnects. A choice that could not be saved also overrides a hand-written `third_party = "ask"` for the rest of the session.
- - The keybindings guide now says a legacy `~/.codewhale/tui.toml` is folded into `settings.toml` and moved aside on load. Only its `theme` carries over; `[keybinds]` and `font_size` are kept in the backup and not applied. Thanks [@kevinWangSheng](https://github.com/kevinWangSheng) ([#7674](https://github.com/codewhale-hq/Codewhale/pull/7674)).
- - Unified voice-cloning sample loading, image OCR, presentation asset hashing, workspace text/file search, and non-strict file write/edit/patch pre-reads onto verified-handle reads with upfront `$CODEWHALE_HOME` credential-path protection and anchored workspace traversal, while preserving brand-new `.env` creation flows.
- - Fixed TUI session window re-root attribution, context-pressure parity, and settled usage revision schemas: `session.window.rerooted` now attributes engine projections, empty-path transitions, and rollbacks cleanly; context-pressure meters and warnings no longer treat cumulative turn input totals as active context or fabricate `window/window` 100% critical toasts, resetting stale sticky pressure warnings across shrinks, rollbacks, and model/profile switches; and settled `UsageSourceRevision` records omit `reason` for reported/non-missing outcomes while normalizing legacy JSON records cleanly without metrics conflicts ([#7142](https://github.com/codewhale-hq/Codewhale/issues/7142)).
-```
-
-**File**: `crates/app-server/src/runtime_api.rs` (modified, +27/-2)
-```diff
-@@ -8036,7 +8036,32 @@ async fn decide_approval(
-         )
-         .with_code("invalid_remember_scope"));
-     }
--    let pin = match req.search_provider.as_deref() {
-+    let search_provider = req.search_provider;
-+    tokio::spawn(async move {
-+        answer_approval(
-+            state,
-+            approval_id,
-+            search_provider,
-+            decision,
-+            responder,
-+            standing_rule,
-+        )
-+        .await
-+    })
-+    .await
-+    .map_err(|_| ApiError::internal("approval answer task failed"))?
-+    .map(Json)
-+}
++### Fixed
 +
-+async fn answer_approval(
-+    state: RuntimeApiState,
-+    approval_id: String,
-+    search_provider: Option<String>,
-+    decision: ExternalApprovalDecision,
-+    responder: Option<codewhale_engine::runtime_threads::manager::ApprovalResponder>,
-+    standing_rule: bool,
-+) -> Result<DecideApprovalResponse, ApiError> {
-+    let pin = match search_provider.as_deref() {
-         Some(provider) => {
-             pin_consent_search_provider(&state, &approval_id, provider, decision, responder).await?
-         }
-@@ -8068,7 +8093,7 @@ async fn decide_approval(
-             }
-         }
-     }
--    settled.map(Json)
-+    settled
- }
++- Sending wake-at-safe-boundary Agent Mail over HTTP now always reports the turn it started. Before, the background wake sweeper could claim the same message first, and the sender got `delivering` with no turn. Reviving a Fleet worker right after its turn ends no longer fails with `409 Thread already has an active turn` while the finished turn is still releasing the thread. The browser Runtime client now also accepts `thread.model_changed` events.
++
+ ## [0.10.5] - 2026-11-30
  
- async fn pin_consent_search_provider(
+ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan Mode artifacts (`/view-plan`), `.codewhale/worktrees.toml` and `/worktree` lifecycle management, Fleet project context and task boards, named OS sandbox profiles with `.codewhale/sandbox.toml`, the `PreCompact` hook, and `codewhale review init`. It also upgrades the TUI with `codewhale-ratatui` 0.2.2 and `codewhale-design` 5.5.0 Obsidian/Porcelain Whale Dark/Light palettes, ships `StepFun step-5` as StepFun's default alongside live `models.dev` catalog updates and `/model` context overrides, expands DeepSeek Harness `0.2.2-rc.5` compatibility, adds external ACP multi-agent selection in `/model`, introduces `codewhale docs-manifest`, streamlines first-run onboarding and `/config` search parity across all 15 TUI locales, serves the shared `codewhale-app` build from `codewhale web`, aligns telemetry disclosures to first-party-only collection, and lands community security and reliability hardening PRs.
 ```
 
-**File**: `crates/app-server/src/runtime_api/tests.rs` (modified, +75/-0)
+**File**: `crates/app-server/src/runtime_api/tests.rs` (modified, +34/-15)
 ```diff
-@@ -14545,6 +14545,81 @@ async fn refused_consent_answers_persist_no_provider_pin() -> Result<()> {
+@@ -33176,23 +33176,32 @@ async fn fleet_native_worker_revive_keeps_ids_restores_ledger_and_refuses_retire
+     let worker_thread_id = worker_thread_id.context("worker_thread_id")?;
+     let worker_id = worker_id.context("worker_id")?;
+ 
+-    for _ in 0..80 {
+-        let t = threads.get_thread(&worker_thread_id).await?;
+-        if let Some(turn_id) = t.latest_turn_id.as_deref()
+-            && threads
+-                .load_turn_record(turn_id)
+-                .is_ok_and(|turn| !turn.status.is_active_work())
+-        {
+-            break;
++    let worker_turn_settled = || async {
++        let deadline = tokio::time::Instant::now() + ci_scaled(Duration::from_secs(10));
++        loop {
++            let t = threads.get_thread(&worker_thread_id).await?;
++            if let Some(turn_id) = t.latest_turn_id.as_deref()
++                && threads
++                    .load_turn_record(turn_id)
++                    .is_ok_and(|turn| !turn.status.is_active_work())
++                && threads.turn_claim_released(&worker_thread_id).await
++            {
++                return anyhow::Ok(());
++            }
++            anyhow::ensure!(
++                tokio::time::Instant::now() < deadline,
++                "worker turn never settled"
++            );
++            tokio::time::sleep(Duration::from_millis(50)).await;
+         }
+-        tokio::time::sleep(Duration::from_millis(50)).await;
+-    }
+-    tokio::time::sleep(Duration::from_millis(100)).await;
++    };
++    worker_turn_settled().await?;
+ 
+     let _ = client
+         .post(url(&format!("/v1/fleet/workers/{worker_id}/stop")))
+         .send()
+         .await?;
++    worker_turn_settled().await?;
+ 
+     let revive_resp = client
+         .post(url(&format!("/v1/fleet/workers/{worker_id}/revive")))
+@@ -33348,18 +33357,23 @@ async fn fleet_native_worker_idle_mail_auto_wakes_once_and_reads_never_wake() ->
+     }
+     let worker_thread_id = worker_thread_id.context("worker_thread_id")?;
+ 
+-    for _ in 0..80 {
++    let deadline = tokio::time::Instant::now() + ci_scaled(Duration::from_secs(10));
++    loop {
+         let t = threads.get_thread(&worker_thread_id).await?;
+         if let Some(turn_id) = t.latest_turn_id.as_deref()
+             && threads
+                 .load_turn_record(turn_id)
+                 .is_ok_and(|turn| !turn.status.is_active_work())
++            && threads.turn_claim_released(&worker_thread_id).await
+         {
+             break;
+         }
++        anyhow::ensure!(
++            tokio::time::Instant::now() < deadline,
++            "worker turn never settled"
++        );
+         tokio::time::sleep(Duration::from_millis(50)).await;
+     }
+-    tokio::time::sleep(Duration::from_millis(100)).await;
+     assert_eq!(mock.call_count(), 1);
+ 
+     for _ in 0..3 {
+@@ -33601,18 +33615,23 @@ async fn fleet_native_worker_patch_hotswitch_preflight_pool_deferral_and_wiremoc
+     let worker_thread_id = worker_thread_id.context("worker_thread_id")?;
+     let worker_id = worker_id.context("worker_id")?;
+ 
+-    for _ in 0..80 {
++    let deadline = tokio::time::Instant::now() + ci_scaled(Duration::from_secs(10));
++    loop {
+         let t = manager.get_thread(&worker_thread_id).await?;
+         if let Some(turn_id) = t.latest_turn_id.as_deref()
+             && manager
+                 .load_turn_record(turn_id)
+                 .is_ok_and(|turn| !turn.status.is_active_work())
++            && manager.turn_claim_released(&worker_thread_id).await
+         {
+             break;
+         }
++        anyhow::ensure!(
++            tokio::time::Instant::now() < deadline,
++            "worker turn never settled"
++        );
+         tokio::time::sleep(Duration::from_millis(50)).await;
+     }
+-    tokio::time::sleep(Duration::from_millis(100)).await;
+     assert_eq!(provider_a.received_requests().await.unwrap().len(), 1);
+ 
+     let bad_provider = client
+```
+
+**File**: `crates/app-server/src/runtime_web/app.mjs` (modified, +1/-0)
+```diff
+@@ -2,6 +2,7 @@ export const STREAM_EVENT_NAMES = [
+   "thread.started",
+   "thread.updated",
+   "thread.forked",
++  "thread.model_changed",
+   "thread.permissions_changed",
+   "thread.plugin_changed",
+   "turn.started",
+```
+
+**File**: `crates/engine/src/runtime_threads/manager.rs` (modified, +37/-2)
+```diff
+@@ -7326,6 +7326,15 @@ impl RuntimeThreadManager {
+         &self,
+         thread_id: &str,
+         message_id: &AgentMailMessageId,
++    ) -> Result<(AgentMailEnvelope, Option<TurnRecord>)> {
++        let _claim = self.mail_wake_sweep.lock().await;
++        Box::pin(self.deliver_agent_mail_claimed(thread_id, message_id)).await
++    }
++
++    async fn deliver_agent_mail_claimed(
++        &self,
++        thread_id: &str,
++        message_id: &AgentMailMessageId,
+     ) -> Result<(AgentMailEnvelope, Option<TurnRecord>)> {
+         self.ensure_accepting_execution()?;
+         let thread = self.get_thread(thread_id).await?;
+@@ -7586,6 +7595,7 @@ impl RuntimeThreadManager {
+             ))
+             .into());
+         }
++        self.await_settled_turn_release(thread_id).await;
+         let (turn, _) = self
+             .start_turn_with_source(
+                 thread_id,
+@@ -7598,7 +7608,27 @@ impl RuntimeThreadManager {
+         Ok(turn)
+     }
+ 
++    const SETTLED_TURN_RELEASE_WAIT: std::time::Duration = std::time::Duration::from_secs(2);
++
++    async fn await_settled_turn_release(&self, thread_id: &str) {
++        let deadline = tokio::time::Instant::now() + Self::SETTLED_TURN_RELEASE_WAIT;
++        while let Some(turn_id) = self.active_turn_id(thread_id).await {
++            let settled = self
++                .load_turn_record(&turn_id)
++                .is_ok_and(|turn| !turn.status.is_active_work());
++            if !settled || tokio::time::Instant::now() >= deadline {
++                return;
++            }
++            tokio::time::sleep(std::time::Duration::from_millis(20)).await;
++        }
++    }
++
+     pub(super) async fn deliver_next_wake_agent_mail(&self, thread_id: &str) -> Result<bool> {
++        let _claim = self.mail_wake_sweep.lock().await;
++        Box::pin(self.deliver_next_wake_agent_mail_claimed(thread_id)).await
++    }
++
++    async fn deliver_next_wake_agent_mail_claimed(&self, thread_id: &str) -> Result<bool> {
+         self.ensure_accepting_execution()?;
+         let next = self
+             .list_agent_mail_for_thread(thread_id)
+@@ -7616,7 +7646,7 @@ impl RuntimeThreadManager {
+             });
+         if let Some(mail) = next {
+             let (envelope, turn) =
+-                Box::pin(self.deliver_agent_mail(thread_id, &mail.message_id)).await?;
++                Box::pin(self.deliver_agent_mail_claimed(thread_id, &mail.message_id)).await?;
+             return Ok(turn.is_some()
+                 || envelope.status == AgentMailStatus::Delivered
+                 || envelope.status == AgentMailStatus::Failed);
+@@ -7664,7 +7694,7 @@ impl RuntimeThreadManager {
+             if thread.archived {
+                 continue;
+             }
+-            match Box::pin(self.deliver_next_wake_agent_mail(&thread_id)).await {
++            match Box::pin(self.deliver_next_wake_agent_mail_claimed(&thread_id)).await {
+                 Ok(true) => {
+                     swept = swept.saturating_add(1);
+                 }
+@@ -22511,6 +22541,11 @@ source_usage_records: Default::default(),
+         Some((authority.auto_approve, authority.trust_mode))
+     }
+ 
++    #[cfg(any(test, feature = "test-support"))]
++    pub async fn turn_claim_released(&self, thread_id: &str) -> bool {
++        self.active_turn_id(thread_id).await.is_none()
++    }
++
+     pub(super) async fn active_turn_id(&self, thread_id: &str) -> Option<String> {
+         let active = self.active.lock().await;
+         active
+```
+
+**File**: `crates/engine/src/runtime_threads/tests.rs` (modified, +55/-0)
+```diff
+@@ -29911,6 +29911,61 @@ async fn agent_mail_wake_sweeper_wakes_idle_thread_and_reads_never_wake() -> Res
      Ok(())
  }
  
-+#[tokio::test(flavor = "current_thread")]
-+#[allow(clippy::await_holding_lock)]
-+async fn a_consent_answer_dropped_after_its_pin_still_settles() -> Result<()> {
-+    let _lock = lock_test_env();
-+    let _env: Vec<EnvVarGuard> = SEARCH_CONSENT_ENV.map(EnvVarGuard::remove).into();
-+
-+    let tmp = tempfile::tempdir()?;
-+    let config_file = tmp.path().join("config.toml");
-+    fs::write(&config_file, "# initial\n")?;
-+    let (state_tx, state_rx) = oneshot::channel();
-+    let Some(_server) = build_test_server(
-+        tmp.path().join("runtime"),
-+        tmp.path().join("sessions"),
-+        None,
-+        false,
-+        tmp.path().join("workspace"),
-+        TestServerOverrides {
-+            state_handle: Some(state_tx),
-+            config_path: Some(config_file.clone()),
++#[tokio::test]
++async fn direct_agent_mail_delivery_racing_the_wake_sweeper_reports_the_one_turn() -> Result<()> {
++    let dir = test_runtime_dir();
++    let workspace = dir.join("ws-race");
++    fs::create_dir_all(&workspace)?;
++    let manager = test_manager(dir)?;
++    let source = manager
++        .create_thread(CreateThreadRequest {
++            workspace: Some(workspace.clone()),
++            task_id: Some("race_src".into()),
 +            ..Default::default()
-+        },
-+    )
-+    .await?
-+    else {
-+        return Ok(());
-+    };
-+    let state = state_rx.await?;
-+    let (consent_id, consent_rx) = state
-+        .runtime_threads
-+        .register_pending_search_consent_approval_for_test(
-+            "test-thread",
-+            json!({"action": "search", "query": "rust"}),
-+            false,
-+        );
++        })
++        .await?;
++    let worker = manager
++        .create_thread(CreateThreadRequest {
++            workspace: Some(workspace),
++            task_id: Some("race_dst".into()),
++            ..Default::default()
++        })
++        .await?;
++    let _harness = install_mock_engine(&manager, &worker.id).await;
 +
-+    let request = super::decide_approval(
-+        State(state.clone()),
-+        axum::Extension(super::auth::RuntimeAuthCaller::MasterOrLocal),
-+        axum::extract::Path(consent_id),
-+        Json(super::DecideApprovalBody {
-+            decision: "allow".to_string(),
-+            remember: false,
-+            remember_scope: None,
-+            client: None,
-+            search_provider: Some("bing".to_string()),
-+        }),
++    manager
++        .queue_agent_mail(agent_mail_request(
++            "mail_race_1",
++            &source.id,
++            &worker.id,
++            "race_src",
++            "Race the sweeper.",
++            AgentMailDeliveryMode::WakeAtSafeBoundary,
++        ))
++        .await?;
++    let message_id = AgentMailMessageId::parse("mail_race_1")?;
++    let (direct, swept) = tokio::join!(
++        manager.deliver_agent_mail(&worker.id, &message_id),
++        manager.sweep_idle_agent_mail(),
 +    );
-+    let mut request = Box::pin(request);
-+    tokio::select! {
-+        biased;
-+        _ = &mut request => bail!("the answer finished before its pin was written"),
-+        () = std::future::ready(()) => {}
-+    }
-+    tokio::time::timeout(ci_scaled(Duration::from_secs(5)), async {
-+        while !fs::read_to_string(&config_file)
-+            .unwrap_or_default()
-+            .contains("provider = \"bing\"")
-+        {
-+            tokio::time::sleep(Duration::from_millis(5)).await;
-+        }
-+    })
-+    .await
-+    .context("the provider pin was never written")?;
-+    drop(request);
-+
-+    assert_eq!(
-+        tokio::time::timeout(ci_scaled(Duration::from_secs(2)), consent_rx)
-+            .await
-+            .context("a pinned answer must still reach the Engine")??,
-+        ExternalApprovalDecision::Allow { remember: false }
-+    );
-+    assert!(fs::read_to_string(&config_file)?.contains("provider = \"bing\""));
++    swept?;
++    let (envelope, _) = direct?;
++    assert_eq!(envelope.status, AgentMailStatus::Delivered);
++    let turn_id = envelope
++        .delivery_turn_id
++        .clone()
++        .context("direct delivery reported no turn")?;
++    let turns: Vec<_> = manager
++        .store
++        .list_turns_for_thread(&worker.id)?
++        .into_iter()
++        .filter(|turn| turn.agent_mail_message_id.as_deref() == Some("mail_race_1"))
++        .collect();
++    assert_eq!(turns.len(), 1);
++    assert_eq!(turns[0].id, turn_id);
 +    Ok(())
 +}
 +
  #[tokio::test]
- #[allow(clippy::await_holding_lock)]
- async fn set_config_search_provider_persist_skips_tavily_autodetect() -> Result<()> {
+ async fn agent_mail_wake_sweeper_skips_busy_thread_and_delivers_after_settle() -> Result<()> {
+     use std::time::Instant as StdInstant;
 ```
 
-**File**: `crates/engine/src/core/engine.rs` (modified, +2/-0)
+**File**: `crates/tui/CHANGELOG.md` (modified, +4/-0)
 ```diff
-@@ -1050,6 +1050,7 @@ pub struct Engine {
-     rlm_host: Option<rlm_host::RlmHostState>,
-     third_party_search: crate::tools::web::consent::ThirdPartySearchPermit,
-     search_third_party_unsaved: Option<codewhale_runtime::config::SearchThirdParty>,
-+    search_consent_held: std::sync::atomic::AtomicBool,
-     host_profile: EngineHostProfile,
-     owner_surface_attached: bool,
-     turn_run_origin: RunOrigin,
-@@ -2882,6 +2883,7 @@ impl Engine {
-             rlm_host,
-             third_party_search: crate::tools::web::consent::ThirdPartySearchPermit::default(),
-             search_third_party_unsaved: None,
-+            search_consent_held: std::sync::atomic::AtomicBool::new(false),
-             config,
-             api_config: api_config.clone(),
-             instruction_settings,
-```
-
-**File**: `crates/engine/src/core/engine/search_consent.rs` (modified, +15/-5)
-```diff
-@@ -4,6 +4,7 @@ use codewhale_runtime::config::{
-     search_provider_options,
- };
- use serde_json::{Value, json};
-+use std::sync::atomic::Ordering;
+@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - Bundle `@nanmicoder/dsh-agent-teams` 0.1.29 (MIT) as a first-party default plugin enabled by default with an off switch, add owner-scoped `subagent/prompt` delivery, continuable child setup, `agent/pre-step` admission, root `systemPrompt.section` for bundled first-party plugins, and failure `reason` on `/v1/apps/plugins/{selector}/service`.
+ - Native Fleet workers now support checkpoint revival via `POST /v1/fleet/workers/{worker_id}/revive` (preserving `worker_id` and `runtime_thread_id`, restoring live ledger state, and refusing retired/unprovable workers with `409 Conflict`) and live model/provider hot-switching via `PATCH /v1/fleet/workers/{worker_id}` (`fleet_worker_model_hotswitch`, validating `WorkerModelPool` and route preflight before save, deferring mid-turn switches, and emitting `thread.model_changed`).
  
- use super::approval::ApprovalResult;
- use super::{Engine, Event};
-@@ -43,7 +44,9 @@ impl Engine {
-     pub(super) fn search_third_party_resolution(&self) -> SearchThirdPartyResolution {
-         let persisted = self.persisted_search_choice();
-         if let Some(value) = self.search_third_party_unsaved
--            && persisted.is_none_or(|choice| choice.third_party.is_none())
-+            && persisted.is_none_or(|choice| {
-+                matches!(choice.third_party, None | Some(SearchThirdParty::Ask))
-+            })
-         {
-             return SearchThirdPartyResolution {
-                 value,
-@@ -74,10 +77,17 @@ impl Engine {
-         match self.search_third_party_resolution().value {
-             SearchThirdParty::On => ThirdPartySearch::Allowed,
-             SearchThirdParty::Off => ThirdPartySearch::Declined,
--            SearchThirdParty::Ask if self.search_consent_can_prompt() => ThirdPartySearch::Withheld,
--            SearchThirdParty::Ask => self
--                .parent_third_party_search()
--                .unwrap_or(ThirdPartySearch::Allowed),
-+            SearchThirdParty::Ask if self.search_consent_can_prompt() => {
-+                self.search_consent_held.store(true, Ordering::SeqCst);
-+                ThirdPartySearch::Withheld
-+            }
-+            SearchThirdParty::Ask => self.parent_third_party_search().unwrap_or(
-+                if self.search_consent_held.load(Ordering::SeqCst) {
-+                    ThirdPartySearch::Withheld
-+                } else {
-+                    ThirdPartySearch::Allowed
-+                },
-+            ),
-         }
-     }
++### Fixed
++
++- Sending wake-at-safe-boundary Agent Mail over HTTP now always reports the turn it started. Before, the background wake sweeper could claim the same message first, and the sender got `delivering` with no turn. Reviving a Fleet worker right after its turn ends no longer fails with `409 Thread already has an active turn` while the finished turn is still releasing the thread. The browser Runtime client now also accepts `thread.model_changed` events.
++
+ ## [0.10.5] - 2026-11-30
  
-```
-
-**File**: `crates/engine/src/core/engine/tests/child_host.rs` (modified, +170/-0)
-```diff
-@@ -2810,3 +2810,173 @@ async fn children_of_an_interactive_session_wait_for_the_persons_search_choice()
-         assert_eq!(result.content, refusal);
-     }
- }
-+
-+#[tokio::test(flavor = "current_thread")]
-+async fn a_withheld_child_search_is_refused_before_its_own_card() {
-+    use crate::tools::spec::ToolSpec;
-+    use crate::tools::web::consent::{ThirdPartySearch, WITHHELD_MESSAGE};
-+
-+    let dir = tempdir().unwrap();
-+    let _home = crate::test_support::SealedHome::at(dir.path());
-+    let (mut engine, _handle, authority, route) = fixture(dir.path(), None);
-+    engine.config.search_consent_implied = false;
-+    engine.config.search_native = Some(false);
-+    engine.config.search_provider = codewhale_runtime::config::SearchProvider::Firecrawl;
-+    authority
-+        .runtime
-+        .context
-+        .third_party_search
-+        .set(ThirdPartySearch::Withheld);
-+    let policy = TurnAuthority::from_effective_fields(
-+        AppMode::Agent,
-+        true,
-+        false,
-+        true,
-+        ApprovalMode::Suggest,
-+    );
-+    let context = engine.build_tool_context_for_turn(&policy, &route);
-+    assert_eq!(context.third_party_search.get(), ThirdPartySearch::Withheld);
-+    for (tool, input) in [
-+        (
-+            Arc::new(crate::tools::web_tool::WebTool::new("Web")) as Arc<dyn ToolSpec>,
-+            json!({"action": "search", "query": "rust"}),
-+        ),
-+        (
-+            Arc::new(crate::tools::web_search::WebSearchTool),
-+            json!({"query": "rust"}),
-+        ),
-+        (
-+            Arc::new(crate::tools::web_run::WebRunTool),
-+            json!({"search_query": [{"q": "rust"}]}),
-+        ),
-+        (
-+            Arc::new(crate::tools::web_run::WebRunTool),
-+            json!({"image_query": [{"q": "whales"}]}),
-+        ),
-+    ] {
-+        let refusal = tool
-+            .refusal_before_approval(&input, &context)
-+            .unwrap_or_else(|| panic!("{} {input} asks before refusing", tool.name()));
-+        assert_eq!(refusal.content, WITHHELD_MESSAGE, "{} {input}", tool.name());
-+    }
-+    for (tool, input) in [
-+        (
-+            Arc::new(crate::tools::web_tool::WebTool::new("Web")) as Arc<dyn ToolSpec>,
-+            json!({"action": "fetch", "url": "https://example.com"}),
-+        ),
-+        (
-+            Arc::new(crate::tools::web_run::WebRunTool),
-+            json!({"open": [{"ref_id": "r1"}]}),
-+        ),
-+    ] {
-+        assert!(
-+            tool.refusal_before_approval(&input, &context).is_none(),
-+            "{} {input}",
-+            tool.name()
-+        );
-+    }
-+
-+    let mut self_hosted = context.clone();
-+    self_hosted.search_provider = codewhale_runtime::config::SearchProvider::Searxng;
-+    self_hosted.search_base_url = Some("https://searx.local".into());
-+    let web_run = crate::tools::web_run::WebRunTool;
-+    assert!(
-+        web_run
-+            .refusal_before_approval(&json!({"search_query": [{"q": "rust"}]}), &self_hosted)
-+            .is_none()
-+    );
-+    assert_eq!(
-+        web_run
-+            .refusal_before_approval(&json!({"image_query": [{"q": "whales"}]}), &self_hosted)
-+            .expect("image search always leaves the machine")
-+            .content,
-+        WITHHELD_MESSAGE
-+    );
-+}
-+
-+#[tokio::test(flavor = "current_thread")]
-+async fn a_background_parent_turn_does_not_lift_the_hold_on_its_children() {
-+    use crate::tools::web::consent::ThirdPartySearch;
-+    use codewhale_runtime::config::SearchThirdParty;
-+
-+    let dir = tempdir().unwrap();
-+    let _home = crate::test_support::SealedHome::at(dir.path());
-+    let (mut child, _child_handle, _authority, route) = fixture(dir.path(), None);
-+    let (mut parent, _parent_handle) = Engine::new(
-+        EngineConfig {
-+            workspace: dir.path().into(),
-+            snapshots_enabled: false,
-+            memory_enabled: false,
-+            search_consent_implied: false,
-+            search_native: Some(false),
-+            ..Default::default()
-+        },
-+        &Config::default(),
-+    );
-+    let policy = TurnAuthority::from_effective_fields(
-+        AppMode::Agent,
-+        true,
-+        false,
-+        true,
-+        ApprovalMode::Suggest,
-+    );
-+    child.child_host.as_mut().unwrap().authority = {
-+        let parent_context = parent.build_tool_context_for_turn(&policy, &route);
-+        let mut authority = child
-+            .child_host
-+            .as_ref()
-+            .unwrap()
-+            .authority
-+            .as_ref()
-+            .clone();
-+        authority.runtime.context.third_party_search = parent_context.third_party_search.clone();
-+        Arc::new(authority)
-+    };
-+    child.config.search_consent_implied = false;
-+    child.config.search_native = Some(false);
-+    let child_permit = |child: &Engine| {
-+        child
-+            .build_tool_context_for_turn(&policy, &route)
-+            .third_party_search
-+            .get()
-+    };
-+
-+    parent.turn_owner_present = true;
-+    parent.turn_run_origin = RunOr
-```
-
-**File**: `crates/engine/src/core/engine/tests/third_party_search.rs` (modified, +105/-0)
-```diff
-@@ -520,3 +520,108 @@ async fn a_failed_save_still_governs_the_rest_of_the_session() {
-     assert!(attempted_host(&on.results["call-search-2"]).contains("api.firecrawl.dev"));
-     assert_eq!(on.persisted, PersistedSearchChoice::default());
- }
-+
-+#[tokio::test]
-+async fn a_search_that_cannot_run_raises_no_card_of_its_own() {
-+    let calls = [
-+        (SEARCH_CALL, "Web", SEARCH_INPUT),
-+        (
-+            "call-search-2",
-+            "Web",
-+            r#"{"action":"search","query":"second"}"#,
-+        ),
-+        ("call-run", "web.run", r#"{"search_query":[{"q":"third"}]}"#),
-+        (
-+            "call-images",
-+            "web.run",
-+            r#"{"image_query":[{"q":"whales"}]}"#,
-+        ),
-+    ];
-+    let after_deny = run_search(Scenario {
-+        calls: &calls,
-+        answer: Answer::Deny,
-+        ordinary: Answer::Allow,
-+        ..Scenario::default()
-+    })
-+    .await;
-+    assert_eq!(after_deny.consent_cards(), 1);
-+    assert_eq!(after_deny.cards.len(), 1, "no ordinary card after Deny");
-+    for (id, _, _) in calls {
-+        declined(&after_deny.results[id]);
-+    }
-+    assert_eq!(
-+        after_deny.persisted.third_party,
-+        Some(SearchThirdParty::Off)
-+    );
-+
-+    let saved_off = run_search(Scenario {
-+        config_toml: "[search]\nthird_party = \"off\"\n",
-+        calls: &calls,
-+        ordinary: Answer::Allow,
-+        ..Scenario::default()
-+    })
-+    .await;
-+    assert_eq!(saved_off.cards.len(), 0, "off refuses before any card");
-+    for (id, _, _) in calls {
-+        declined(&saved_off.results[id]);
-+    }
-+}
-+
-+#[tokio::test]
-+async fn a_nested_search_that_cannot_run_raises_no_card_of_its_own() {
-+    let program = json!({
-+        "code": "const a = await tools.call('Web', { action: 'search', query: 'nested' }); \
-+                 const b = await tools.call('web.run', { image_query: [{ q: 'whales' }] }); \
-+                 return JSON.stringify([a, b]);"
-+    })
-+    .to_string();
-+    let calls = [("call-program", "execute_tools", program.as_str())];
-+    let run = run_search(Scenario {
-+        config_toml: "[search]\nthird_party = \"off\"\n",
-+        calls: &calls,
-+        ordinary: Answer::Allow,
-+        ..Scenario::default()
-+    })
-+    .await;
-+    assert_eq!(
-+        run.cards.len(),
-+        0,
-+        "{:?}",
-+        run.cards.iter().map(|card| &card.id).collect::<Vec<_>>()
-+    );
-+    let output = run.result.expect("the program returns");
-+    assert!(
-+        output.content.contains("Web search is off"),
-+        "{}",
-+        output.content
-+    );
-+    assert!(
-+        !output.content.contains("blocked by network policy"),
-+        "{}",
-+        output.content
-+    );
-+}
-+
-+#[tokio::test]
-+async fn a_failed_save_overrides_a_hand_written_ask() {
-+    let calls = [
-+        (SEARCH_CALL, "Web", SEARCH_INPUT),
-+        (
-+            "call-search-2",
-+            "Web",
-+            r#"{"action":"search","query":"second"}"#,
-+        ),
-+    ];
-+    let run = run_search(Scenario {
-+        config_toml: "[search]\nthird_party = \"ask\"\n",
-+        calls: &calls,
-+        answer: Answer::Deny,
-+        unwritable_config: true,
-+        ..Scenario::default()
-+    })
-+    .await;
-+    assert_eq!(run.consent_cards(), 1, "one card for the whole session");
-+    declined(&run.result);
-+    declined(&run.results["call-search-2"]);
-+    assert_eq!(run.persisted.third_party, Some(SearchThirdParty::Ask));
-+}
-```
-
-**File**: `crates/engine/src/core/engine/turn_loop.rs` (modified, +26/-6)
-```diff
-@@ -4267,7 +4267,8 @@ impl Engine {
-                         requested_sandbox_escalation(&tool_name, &tool_input, batch_sandbox_policy)
-                             .expect("sandbox escalation was validated while planning")
-                             .map(|(policy, _)| policy);
--                    let refusal_before_approval = if plan.approval_required {
-+                    let consent_due = plan.search_consent && self.search_consent_pending();
-+                    let refusal_before_approval = if plan.approval_required && !consent_due {
-                         tool_registry
-                             .and_then(|registry| registry.get(&tool_name))
-                             .zip(batch_tool_context.as_ref())
-@@ -4277,10 +4278,7 @@ impl Engine {
-                     } else {
-                         None
-                     };
--                    let search_consent = if refusal_before_approval.is_none()
--                        && plan.search_consent
--                        && self.search_consent_pending()
--                    {
-+                    let search_consent = if consent_due {
-                         Some(
-                             self.ask_search_consent(&tool_id, &tool_name, &tool_input, "", None)
-                                 .await,
-@@ -5390,7 +5388,29 @@ impl Engine {
-             };
-         }
- 
--        let search_consent_given = if plan.search_consent && self.search_consent_pending() {
-+        let consent_due = plan.search_consent && self.search_consent_pending();
-+        if plan.approval_required
-+            && !consent_due
-+            && let Some(result) = tool_registry
-+                .and_then(|registry| registry.get(&plan.name))
-+                .zip(self.live_tool_context(tool_registry))
-+                .and_then(|(spec, context)| spec.refusal_before_approval(&plan.input, &context))
-+        {
-+            nested_gate_env.tool_call_budget.refund();
-+            emit_tool_audit(json!({
-+                "event": "tool.refused_before_approval",
-+                "tool_id": nested_id.clone(),
-+                "tool_name": plan.name.clone(),
-+                "caller": caller_label,
-+                "parent_tool_id": parent_id,
-+            }))
-+            .await;
-+            return NestedCallVerdict::Answered {
-+                result,
-+                hook_context,
-+            };
-+        }
-+        let search_consent_given = if consent_due {
-             match self
-                 .ask_search_consent(
-                     &nested_id,
-```
-
----
-
-### Incident Patch 3: `14a77c0a` (2026-12-03)
-**Commit Message**: fix(docs): list the six Runtime routes missing from RUNTIME_ROUTES
-
-The base of this wave (8ec1ed989ca) already failed the "Website generated
-facts and routes" step of main-landing.yml: node
-web/scripts/check-runtime-routes.mjs reported that docs/RUNTIME_ROUTES.md
-differs from the registered source paths. Six literal registrations in
-crates/app-server/src/runtime_api.rs landed on 2026-12-03 without the
-regenerated inventory:
-
-- GET /v1/apps/plugins/{selector}/service (6f4e73dfe18)
-- GET / POST /v1/fleet/runs/{run_id}/board and
-  GET /v1/fleet/runs/{run_id}/board/events (4efe89784c0)
-- GET /v1/fleet/runs/{run_id}/membership and
-  GET /v1/threads/{id}/fleet-runs (030d07c38ce)
-- GET / PUT /v1/providers/{id}/worker-model-pool (a0c3fd9033e)
-
-Regenerated with node web/scripts/check-runtime-routes.mjs --write
-(265 -> 271 literal paths). No source registration changed.
-
-No-behaviour-change: generated reference table only.
-
-Checks: node web/scripts/check-runtime-routes.mjs failed before and passed
-after (271 literal HTTP paths match source); git diff --check clean.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `docs/RUNTIME_ROUTES.md` (modified, +7/-1)
-```diff
-@@ -65,6 +65,7 @@ registration index.
- | POST | `/v1/apps/plugins/{selector}/revoke` |
- | ANY | `/v1/apps/plugins/{selector}/route/{*path}` |
- | ANY | `/v1/apps/plugins/{selector}/routes/{*path}` |
-+| GET | `/v1/apps/plugins/{selector}/service` |
- | GET / PUT | `/v1/apps/plugins/{selector}/settings` |
- | POST | `/v1/apps/plugins/{selector}/trust` |
- | GET | `/v1/apps/plugins/{selector}/ui` |
-@@ -109,8 +110,11 @@ registration index.
- | GET | `/v1/fleet/profiles/{id}/document` |
- | GET / POST | `/v1/fleet/runs` |
- | GET | `/v1/fleet/runs/{run_id}` |
-+| GET / POST | `/v1/fleet/runs/{run_id}/board` |
-+| GET | `/v1/fleet/runs/{run_id}/board/events` |
- | GET | `/v1/fleet/runs/{run_id}/events` |
- | GET | `/v1/fleet/runs/{run_id}/events/replay` |
-+| GET | `/v1/fleet/runs/{run_id}/membership` |
- | GET | `/v1/fleet/runs/{run_id}/receipts` |
- | GET | `/v1/fleet/runs/{run_id}/receipts/{task_id}` |
- | GET | `/v1/fleet/runs/{run_id}/receipts/{task_id}/evidence` |
-@@ -159,6 +163,7 @@ registration index.
- | GET | `/v1/providers/{id}/models` |
- | POST | `/v1/providers/{id}/models/refresh` |
- | POST | `/v1/providers/{id}/switch` |
-+| GET / PUT | `/v1/providers/{id}/worker-model-pool` |
- | GET | `/v1/references` |
- | GET | `/v1/remote` |
- | POST | `/v1/remote/connect` |
-@@ -211,6 +216,7 @@ registration index.
- | GET | `/v1/threads/{id}/context/standing` |
- | GET | `/v1/threads/{id}/events` |
- | POST | `/v1/threads/{id}/file-revert` |
-+| GET | `/v1/threads/{id}/fleet-runs` |
- | POST | `/v1/threads/{id}/fork` |
- | POST | `/v1/threads/{id}/fork-at-turn` |
- | DELETE / GET / PUT | `/v1/threads/{id}/goal` |
-@@ -285,4 +291,4 @@ registration index.
- | GET / POST | `/v1/worktrees` |
- | POST | `/v1/worktrees/remove` |
- 
--The source contains 265 distinct literal paths in this table.
-+The source contains 271 distinct literal paths in this table.
+ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan Mode artifacts (`/view-plan`), `.codewhale/worktrees.toml` and `/worktree` lifecycle management, Fleet project context and task boards, named OS sandbox profiles with `.codewhale/sandbox.toml`, the `PreCompact` hook, and `codewhale review init`. It also upgrades the TUI with `codewhale-ratatui` 0.2.2 and `codewhale-design` 5.5.0 Obsidian/Porcelain Whale Dark/Light palettes, ships `StepFun step-5` as StepFun's default alongside live `models.dev` catalog updates and `/model` context overrides, expands DeepSeek Harness `0.2.2-rc.5` compatibility, adds external ACP multi-agent selection in `/model`, introduces `codewhale docs-manifest`, streamlines first-run onboarding and `/config` search parity across all 15 TUI locales, serves the shared `codewhale-app` build from `codewhale web`, aligns telemetry disclosures to first-party-only collection, and lands community security and reliability hardening PRs.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7689** (closed): fix(skills): mark a superseded skills snapshot, and correct the always_load docs (@SparkofSpike)
+- **PR #7678** (closed): feat(metrics): per-role usage and cost for Fleet roles from the worker's saved session (@ruanchaves)
+- **PR #7677** (closed): docs(memory): describe the authoritative store.sqlite3 and candidate captures (@kevinWangSheng)
 - **PR #7675** (closed): Add MiniMax HTTP synthesis to the speech tool (@octo-patch)
 - **PR #7674** (closed): docs(keybindings): say tui.toml is folded into settings.toml, not a pending keymap store (@kevinWangSheng)
-- **PR #7643** (closed): chore(deps): bump the npm_and_yarn group across 1 directory with 2 updates (@dependabot[bot])
-- **PR #7642** (closed): chore(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 in /crates/engine/extension-host in the npm_and_yarn group across 1 directory (@dependabot[bot])
-- **PR #7639** (2026-12-01): fix(wecom): finish the open preview on observation timeout (@NieZhuZhu)
-- **PR #7638** (2026-12-01): fix(runtime-sdk): honor the last SSE event and valid ID (@NieZhuZhu)
+- **PR #7652** (closed): fix(engine): hide shell tools in Plan mode (@zhuowp)
 
 ---
 
@@ -2802,28 +2618,32 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. runtime): give pending approval rows the id that answers them
+## X. engine): resolve integration review bugs in wake sweeper, thread origin, and tes
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/engine/src/client/chat.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `50e723a5`: runtime): give pending approval rows the id that answers them. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c5a140af`: engine): resolve integration review bugs in wake sweeper, thread origin, and test goldens. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/engine/src/client/chat.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- A still-pending row in `GET /v1/approvals` now carries the Runtime `approval_id` that answers it, plus its `thread_id`, and `approval_kind` for a web search consent. It used to carry the Engine call ID, so answering from that row returned 404.
+    use codewhale_config::descriptors::defaults::DEFAULT_OPENAI_BASE_URL;
+    const DEFAULT_GOOGLE_BASE_URL: &str =
+        "https://generativelanguage.googleapis.com/v1beta/openai/";
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    use codewhale_config::descriptors::defaults::{
+        DEFAULT_GOOGLE_BASE_URL, DEFAULT_OPENAI_BASE_URL,
+    };
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `50e723a5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c5a140af` are properly handled with clean fallback behavior.

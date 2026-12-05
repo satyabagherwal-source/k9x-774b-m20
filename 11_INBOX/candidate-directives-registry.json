@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T23:39:21.109Z",
+  "last_updated": "2026-12-05T23:49:32.250Z",
   "directives": [
     {
       "id": "CD-001",
@@ -27409,14 +27409,14 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-GQWM",
+      "id": "CD-E3MI",
       "directive_title": "go.mod: bump github.com/tailscale/wireguard-go",
-      "source_repo": "tailscale/tailscale",
-      "source_commit": "075e6403",
-      "staged_file": "11_INBOX/candidate-directives/CD-GQWM-go-mod-bump-github-com-tailscale-wireguard-go.md",
-      "status": "STAGED_FOR_REVIEW",
-      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-      "date_staged": "2026-11-18",
+      "source_repo": "tailscale-tailscale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-E3MI-go-mod-bump-github-com-tailscale-wireguard-go.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
       "domain_letter": "G"
     },
     {
@@ -108116,22 +108116,22 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-HTDR",
+      "id": "CD-DRGT",
       "directive_title": "resolve integration review bugs in wake sweeper, thread origin, and tes",
       "source_repo": "codewhale-hq/Codewhale",
-      "source_commit": "c5a140af",
-      "staged_file": "11_INBOX/candidate-directives/CD-HTDR-resolve-integration-review-bugs-in-wake-sweeper-thread-origin-and-tes.md",
+      "source_commit": "50b841d0",
+      "staged_file": "11_INBOX/candidate-directives/CD-DRGT-resolve-integration-review-bugs-in-wake-sweeper-thread-origin-and-tes.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
       "date_staged": "2026-12-05",
       "domain_letter": "G"
     },
     {
-      "id": "CD-I2CC",
+      "id": "CD-E20X",
       "directive_title": "engine): resolve integration review bugs in wake sweeper, thread origin, and tes",
-      "source_repo": "hmbown-codewhale-learnings",
+      "source_repo": "codewhale-hq-codewhale-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-I2CC-engine-resolve-integration-review-bugs-in-wake-sweeper-thread-origin-and-tes.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-E20X-engine-resolve-integration-review-bugs-in-wake-sweeper-thread-origin-and-tes.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-05",
@@ -111715,6 +111715,24 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7ACD4C-bump-version-number.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-REV-25C1DC",
+      "directive_title": "engine): resolve integration review bugs in wake sweeper, thread origin, and tes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "codewhale-hq-codewhale",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-25C1DC-engine-resolve-integration-review-bugs-i.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-REV-BB65E3",
+      "directive_title": "go.mod: bump github.com/tailscale/wireguard-go",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tailscale-tailscale",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BB65E3-go-mod-bump-github-com-tailscale-wiregua.md",
       "staged_date": "2026-12-05"
     }
   ]

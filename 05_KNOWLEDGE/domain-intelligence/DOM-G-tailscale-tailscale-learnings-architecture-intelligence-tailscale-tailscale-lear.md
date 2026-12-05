@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T13:36:07.881Z",
+  "timestamp": "2026-12-05T23:49:32.097Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tailscale-tailscale-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tailscale-tailscale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T13:36:07.881Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T23:49:32.097Z`  
 > **Learning ID**: `LEARN-EVO-tailscale-tailscale-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale-tailscale-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `82ba6c36`  
+> **Source Version**: `5bab2a00`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T13:35:59.472Z  
+> **Timestamp**: 2026-12-05T23:49:24.807Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T13:35:59.467Z  
+> **Harvest Timestamp**: 2026-12-05T23:49:24.803Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40249 stars
+- **Stars / Engagement**: 40335 stars
 
 ---
 
@@ -828,11 +828,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #22845** (2026-12-03): **Latest version has removed right-click -> about... in Windows taskbar tray**
-  *Symptoms*: ### What is the issue?  Prior versions allowed you to do a version check by right clicking tailscale then selecting "about..." in the dropdown menu. This allowed for a fast 2 click update check. In the latest version, you right-click, then you have to click settings and scroll down and expand the version drop-down and it might appear here instead.   PLEASE REVERT THIS, OR SIMPLY RE-ADD THE "ABOUT..." OPTION TO THE RIGHT CLICK MENU ON WINDOWS  ### Steps to reproduce  Right click the tray icon, and notice that "about..." is no longer an option.   ### Are there any recent changes that introduced the issue?  version 1.106.3 has this issue, version 1.104.7 does not have this issue.   ### OS  Windows  ### OS version  Windows 11 26H2  ### Tailscale version  1.106.3  ### Other software  _No response_  ### Bug report  _No response_
+- **Issue #22939** (2026-12-05): **wgengine/magicsock: nil pointer dereference in (*Conn).updateRelayServersSet during LocalBackend shutdown**
+  *Symptoms*: From go/panics: ``` 2026-12-04T05:37:07Z    panic: runtime error: invalid memory address or nil pointer dereference 2026-12-04T05:37:07Z    [signal SIGSEGV: segmentation violation code=0x2 addr=0x0 pc=0x1030f4db0] 2026-12-04T05:37:07Z 2026-12-04T05:37:07Z    goroutine 235 [running]: 2026-12-04T05:37:07Z    tailscale.com/tailcfg.NodeView.ID(...) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/tailcfg/tailcfg_view.go:178 2026-12-04T05:37:07Z    tailscale.com/wgengine/magicsock.(*Conn).updateRelayServersSet(0x5b828aac3b08, 0x5b828a8ee820, {0x1?}, {0x0, 0x0, 0x0}) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/wgengine/magicsock/magicsock.go:2981 +0xf0 2026-12-04T05:37:07Z    tailscale.com/wgengine/magicsock.(*Conn).SetFilter(0x5b828aac3b08, 0x5b828a8ee820) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/wgengine/magicsock/magicsock.go:2943 +0x1fc 2026-12-04T05:37:07Z    tailscale.com/ipn/ipnlocal.(*LocalBackend).setFilter(0x5b828a918608, 0x5b828a8ee820) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/ipn/ipnlocal/local.go:3607 +0x68 2026-12-04T05:37:07Z    tailscale.com/ipn/ipnlocal.(*LocalBackend).updateFilterLocked(0x5b828a918608, {0x5b828ab5a960?}) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/ipn/ipnlocal/local.go:3551 +0x524 2026-12-04T05:37:07Z    tailscale.com/ipn/ipnlocal.(*LocalBackend).setControlClientStatusLocked(0x5b828a918608, {0x104323320, 0x5b828a8c6160}, {{}, {0x0, 0x0}, {0x0, 0x0}, 0x1, 0x1, ...}) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/ipn/ipnlocal/local.g
 
-- **Issue #22842** (2026-12-03): **Synology stable package 1.106.3 on DS-920+ is broken**
-  *Symptoms*: ### What is the issue?  ### What is the issue? After upgrading the Synology DSM 7 package from `1.104.7` to `1.106.3`, `tailscale0` comes up with `qdisc mq` instead of `qdisc pfifo_fast`, and 100% of outbound IP traffic over `tailscale0` is dropped (even though `tailscale ping` succeeds and `tailscale0` is `UP` with the correct IP/routes). Downgrading back to `1.104.7` immediately restores connectivity.  ### Steps to reproduce  ### Steps to reproduce 1. Install Tailscale `1.106.3` SPK on Synology DSM 7 (Kernel `4.4.302+`). 2. Run `tailscale configure-host` (verifying `cap_net_admin,cap_net_raw+eip` on `tailscaled`) and restart `pkgctl-Tailscale.service`. 3. Verify `tailscale0` is `UP` with `100.64.0.1/32` and `/run/xtables.lock` is writable (`0666`). 4. Run `ping 100.64.0.3` → 100% packet loss (`tailscale ping 100.64.0.3` works).   ### Are there any recent changes that introduced the issue?  ### Key difference observed - **1.104.7 (working):**   `tailscale0: <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1280 qdisc pfifo_fast state UNKNOWN` - **1.106.3 (broken, 100% packet loss):**   `tailscale0: <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1280 qdisc mq state UNKNOWN`   ### OS  Synology  ### OS version  Synology DSM 7.4 (x86_64)  ### Tailscale version  1.106.3 broken / 1.104.7 working  ### Other software  ### Environment - **Control plane:** Headscale  ### Bug report  _No response_
+- **Issue #22933** (2026-12-05): **Android 1.106.4 with Headscale: DISCO ping works, but TSMP, ICMP and exit nodes fail. Downgrading to 1.104.7 restores connectivity.**
+  *Symptoms*: <h2><span>Describe the bug</span></h2><p><span>Tailscale for Android version 1.106.4 establishes a VPN connection successfully but fails to transmit normal network traffic to tailnet peers or through exit nodes when connected to a self-hosted Headscale 0.26.1 server.</span></p><p><span>The built-in Tailscale ping works, including direct peer-to-peer connections over the local network. However, TSMP and regular ICMP traffic fail, and remote services are inaccessible.</span></p><p><span>Other Tailscale devices connected to the same Headscale server continue to work normally. Other VPN applications on the affected Android device also work normally.</span></p><p><span>Uninstalling Tailscale 1.106.4 and installing version 1.104.7 restored connectivity without any changes to the Headscale server, ACL configuration, exit nodes, or network infrastructure.</span></p><h2><span>Environment</span></h2><ul><li><p><span>Device: HONOR Win</span></p></li><li><p><span>Android version: 17</span></p></li><li><p><span>MagicOS version: 11</span></p></li><li><p><span>Affected Android Tailscale version: 1.106.4-t88274021a-g4c5748e93</span></p></li><li><p><span>Working Android Tailscale version: 1.104.7</span></p></li><li><p><span>Coordination server: self-hosted Headscale 0.26.1</span></p></li><li><p><span>Linux test client: Manjaro Linux</span></p></li><li><p><span>Linux Tailscale version: 1.104.7</span></p></li><li><p><span>Linux Tailscale commit: fb3b9b2964ace04490fbd65d4f26a0eaf362131f-dirty</s
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -849,217 +849,168 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `82ba6c36` (2026-12-04)
-**Commit Message**: cmd/k8s-nameserver: return NOERROR for A queries on IPv6-only names (#22366)
+### Incident Patch 1: `5bab2a00` (2026-12-05)
+**Commit Message**: go.mod: bump github.com/tailscale/wireguard-go
 
-The A branch of handleFunc returned NXDOMAIN whenever a name had no
-IPv4 records, without checking IPv6. A name with only AAAA records
-therefore both existed and did not exist depending on the query type,
-and resolvers that treat NXDOMAIN as final (musl, busybox) failed to
-resolve IPv6-only names at all.
+* github.com/tailscale/wireguard-go: https://github.com/tailscale/wireguard-go/compare/5d2f71d36889...fa9c992be7d8
 
-Mirror the AAAA branch: only return NXDOMAIN when the name has
-neither A nor AAAA records; when only IPv6 records exist, return
-NOERROR with no A answers, per RFC 4074.
+Triggered by @bradfitz via the bumpdep workflow.
 
-Fixes #22358
+Updates #22937
 
-Signed-off-by: Navid Khan (Ali) <[REDACTED_EMAIL]>
+Signed-off-by: Dep Updater <[REDACTED_EMAIL]>
 
-**File**: `cmd/k8s-nameserver/main.go` (modified, +9/-4)
+**File**: `flake.nix` (modified, +1/-1)
 ```diff
-@@ -106,7 +106,8 @@ func main() {
- 
- // handleFunc is a DNS query handler that can respond to A and AAAA record queries from
- // the nameserver's in-memory records.
--//   - For A queries: returns IPv4 addresses if available, NXDOMAIN if the name doesn't exist
-+//   - For A queries: returns IPv4 addresses if available, NOERROR with no data if only
-+//     IPv6 exists (per RFC 4074), or NXDOMAIN if the name doesn't exist at all
- //   - For AAAA queries: returns IPv6 addresses if available, NOERROR with no data if only
- //     IPv4 exists (per RFC 4074), or NXDOMAIN if the name doesn't exist at all
- //   - For invalid domain names: returns Format Error
-@@ -138,18 +139,22 @@ func (n *nameserver) handleFunc() func(w dns.ResponseWriter, r *dns.Msg) {
- 			m.RecursionAvailable = false
- 
- 			ips := n.lookupIP4(fqdn)
--			if len(ips) == 0 {
-+			// Also check if we have IPv6 records to determine correct response code.
-+			// If the name exists (has AAAA records) but no A records, we return NOERROR
-+			// per RFC 4074. If the name doesn't exist at all, we return NXDOMAIN.
-+			ip6s := n.lookupIP6(fqdn)
-+			if len(ips) == 0 && len(ip6s) == 0 {
- 				// As we are the authoritative nameserver for MagicDNS
--				// names, if we do not have a record for this MagicDNS
-+				// names, if we do not have any record for this MagicDNS
- 				// name, it does not exist.
- 				m = m.SetRcode(r, dns.RcodeNameError)
- 				return
- 			}
- 			for _, ip := range ips {
- 				rr := &dns.A{Hdr: dns.RR_Header{Name: q, Rrtype: dns.TypeA, Class: dns.ClassINET, Ttl: defaultTTL}, A: ip}
--				m.SetRcode(r, dns.RcodeSuccess)
- 				m.Answer = append(m.Answer, rr)
- 			}
-+			m.SetRcode(r, dns.RcodeSuccess)
- 		case dns.TypeAAAA:
- 			q := r.Question[0].Name
- 			fqdn, err := dnsname.ToFQDN(q)
+@@ -172,4 +172,4 @@
+     });
+   };
+ }
+-# nix-direnv cache busting line: sha256-o/qFbff3o7PvNxNotnkw3FRz6iPSyOYW36Us1KMNda4=
++# nix-direnv cache busting line: sha256-LYHh0YE8KVl11M0LL7Lx0+eMjLX2r8kankOyHvd2SSw=
 ```
 
-**File**: `cmd/k8s-nameserver/main_test.go` (modified, +17/-0)
+**File**: `flakehashes.json` (modified, +2/-2)
 ```diff
-@@ -79,6 +79,23 @@ func TestNameserver(t *testing.T) {
- 					Opcode:   dns.OpcodeQuery,
- 				}},
- 		},
-+		{
-+			name: "A-query-AAAA-record-exists",
-+			ip6:  map[dnsname.FQDN][]net.IP{dnsname.FQDN("foo.bar.com."): {net.ParseIP("2001:db8::1")}},
-+			query: &dns.Msg{
-+				Question: []dns.Question{{Name: "foo.bar.com", Qtype: dns.TypeA}},
-+				MsgHdr:   dns.MsgHdr{Id: 1},
-+			},
-+			wantResp: &dns.Msg{
-+				Question: []dns.Question{{Name: "foo.bar.com", Qtype: dns.TypeA}},
-+				MsgHdr: dns.MsgHdr{
-+					Id:            1,
-+					Rcode:         dns.RcodeSuccess,
-+					Response:      true,
-+					Opcode:        dns.OpcodeQuery,
-+					Authoritative: true,
-+				}},
-+		},
- 		{
- 			name: "AAAA-query-A-record-exists",
- 			ip4:  map[dnsname.FQDN][]net.IP{dnsname.FQDN("foo.bar.com."): {{1, 2, 3, 4}}},
+@@ -4,7 +4,7 @@
+     "sri": "sha256-Qmy06FkeFkjqCo1FLSD9dO7hTvdo/gC2VACJniuiQBU="
+   },
+   "vendor": {
+-    "goModSum": "sha256-wy9n+PKwfi/Oy2MHm2VpX1lWs63p1CE9nORdb5t4o00=",
+-    "sri": "sha256-o/qFbff3o7PvNxNotnkw3FRz6iPSyOYW36Us1KMNda4="
++    "goModSum": "sha256-lfsbRWqd2R9eaD6QlpEffCUdWsZdNnWsgdfZ9DXSDPQ=",
++    "sri": "sha256-LYHh0YE8KVl11M0LL7Lx0+eMjLX2r8kankOyHvd2SSw="
+   }
+ }
+```
+
+**File**: `go.mod` (modified, +1/-1)
+```diff
+@@ -126,7 +126,7 @@ require (
+ 	github.com/tailscale/ts-gokrazy v0.0.0-20260630224145-b83088f2e52e
+ 	github.com/tailscale/web-client-prebuilt v0.0.0-20260917222731-e0ed2d0d0fea
+ 	github.com/tailscale/wf v0.0.0-20240214030419-6fbb0a674ee6
+-	github.com/tailscale/wireguard-go v0.0.0-20261204003109-5d2f71d36889
++	github.com/tailscale/wireguard-go v0.0.0-20261205212735-fa9c992be7d8
+ 	github.com/tailscale/xnet v0.0.0-20240729143630-8497ac4dab2e
+ 	github.com/tc-hib/winres v0.3.1
+ 	github.com/tcnksm/go-httpstat v0.2.0
+```
+
+**File**: `go.sum` (modified, +2/-2)
+```diff
+@@ -840,8 +840,8 @@ github.com/tailscale/web-client-prebuilt v0.0.0-20260917222731-e0ed2d0d0fea h1:a
+ github.com/tailscale/web-client-prebuilt v0.0.0-20260917222731-e0ed2d0d0fea/go.mod h1:agQPE6y6ldqCOui2gkIh7ZMztTkIQKH049tv8siLuNQ=
+ github.com/tailscale/wf v0.0.0-20240214030419-6fbb0a674ee6 h1:l10Gi6w9jxvinoiq15g8OToDdASBni4CyJOdHY1Hr8M=
+ github.com/tailscale/wf v0.0.0-20240214030419-6fbb0a674ee6/go.mod h1:ZXRML051h7o4OcI0d3AaILDIad/Xw0IkXaHM17dic1Y=
+-github.com/tailscale/wireguard-go v0.0.0-20261204003109-5d2f71d36889 h1:+09PwX5hiw7SSqiZfQ186I4e/UGLeml0ocuyd1F84xQ=
+-github.com/tailscale/wireguard-go v0.0.0-20261204003109-5d2f71d36889/go.mod h1:Hl7pyu83xNjc1LY5e9apq2mWm8Hl76wRtJbwZ2XISqY=
++github.com/tailscale/wireguard-go v0.0.0-20261205212735-fa9c992be7d8 h1:pHS2ceub2syCAl80uUc74fMT002UKVRhVqi7Dr3/FHo=
++github.com/tailscale/wireguard-go v0.0.0-20261205212735-fa9c992be7d8/go.mod h1:Hl7pyu83xNjc1LY5e9apq2mWm8Hl76wRtJbwZ2XISqY=
+ github.com/tailscale/xnet v0.0.0-20240729143630-8497ac4dab2e h1:zOGKqN5D5hHhiYUp091JqK7DPCqSARyUfduhGUY8Bek=
+ github.com/tailscale/xnet v0.0.0-20240729143630-8497ac4dab2e/go.mod h1:orPd6JZXXRyuDusYilywte7k094d7dycXXU5YnWsrwg=
+ github.com/tc-hib/winres v0.3.1 h1:CwRjEGrKdbi5CvZ4ID+iyVhgyfatxFoizjPhzez9Io4=
+```
+
+**File**: `shell.nix` (modified, +1/-1)
+```diff
+@@ -16,4 +16,4 @@
+ ) {
+   src =  ./.;
+ }).shellNix
+-# nix-direnv cache busting line: sha256-o/qFbff3o7PvNxNotnkw3FRz6iPSyOYW36Us1KMNda4=
++# nix-direnv cache busting line: sha256-LYHh0YE8KVl11M0LL7Lx0+eMjLX2r8kankOyHvd2SSw=
 ```
 
 ---
 
-### Incident Patch 2: `5610fe6b` (2026-12-04)
-**Commit Message**: cmd/k8s-operator: restrict load-balancer status to LoadBalancer Services (#22712)
+### Incident Patch 2: `f1f5ef11` (2026-12-05)
+**Commit Message**: wgengine/magicsock: ignore netmap updates on a closed Conn
 
-The API server rejects load-balancer ingress status on ClusterIP and
-NodePort Services. Writing it alongside the configured condition caused
-reconciliation to fail once an ingress ProxyGroup backend advertised the
-Tailscale Service, so the condition could never become ready.
+setNetworkMapInternal set relayClientEnabled from the new self node
+even when updateNodes had ignored the update because the Conn was closed.
+If no self node had been stored yet, a following SetFilter call passed
+an invalid self node to updateRelayServersSet, which panicked.
 
-Only publish load-balancer ingress for LoadBalancer Services. Continue
-updating the configured condition for every exposed Service type.
+Return before touching any state when the Conn is closed.
 
-Test the unready, advertising and withdrawn states for all three Service
-types, with a fake-client interceptor enforcing the API server's status
-validation.
+Fixes #22939
 
-Fixes #22028
+Signed-off-by: Nick Khyl <[REDACTED_EMAIL]>
 
-Change-Id: I57f0309cb2fce61eef0373641580bf8a3354da61
-
-Signed-off-by: Jeremy Schoemaker <[REDACTED_EMAIL]>
-
-**File**: `cmd/k8s-operator/svc-for-pg.go` (modified, +3/-1)
+**File**: `wgengine/magicsock/magicsock.go` (modified, +6/-4)
 ```diff
-@@ -430,7 +430,9 @@ func (r *HAServiceReconciler) maybeProvision(ctx context.Context, hostname strin
- 	}
- 
- 	tsoperator.SetServiceCondition(svc, conditionType, conditionStatus, conditionReason, conditionMessage, r.clock, logger)
--	svc.Status.LoadBalancer.Ingress = lbs
-+	if svc.Spec.Type == corev1.ServiceTypeLoadBalancer {
-+		svc.Status.LoadBalancer.Ingress = lbs
+@@ -3188,12 +3188,17 @@ func (c *Conn) setNetworkMapInternal(self tailcfg.NodeView, peers []tailcfg.Node
+ 	udpOffloadKnobsChanged := false
+ 	var curGRO, curGSO bool
+ 	c.mu.Lock()
++	if c.closed {
++		// Nothing to do here, the conn is closed and the update is no longer relevant.
++		// The updateNodes call above ignored the update too.
++		c.mu.Unlock()
++		return
 +	}
+ 	relayClientChanged := c.relayClientEnabled != relayClientEnabled
+ 	c.relayClientEnabled = relayClientEnabled
+ 	filt := c.filt
+ 	selfView := c.self
+ 	peersSnap := c.peerSnapshotLocked()
+-	isClosed := c.closed
+ 	c.usingCachedNetmap.Store(isCached)
+ 	if !self.Valid() {
+ 		c.initializedAt = mono.Now() // the netmap is being reset
+@@ -3210,9 +3215,6 @@ func (c *Conn) setNetworkMapInternal(self tailcfg.NodeView, peers []tailcfg.Node
+ 	}
+ 	c.mu.Unlock() // release c.mu before potentially calling c.updateRelayServersSet which is O(m * n)
  
- 	return svcsChanged, nil
- }
+-	if isClosed {
+-		return // nothing to do here, the conn is closed and the update is no longer relevant
+-	}
+ 	if self.Valid() && !selfWasValid {
+ 		// Reaching here, we have our first "real" netmap (self is valid, and
+ 		// the previous netmap was unset or reset), so record the latency from reset.
 ```
 
-**File**: `cmd/k8s-operator/svc-for-pg_test.go` (modified, +66/-0)
+**File**: `wgengine/magicsock/magicsock_test.go` (modified, +18/-0)
 ```diff
-@@ -23,6 +23,7 @@ import (
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 	"k8s.io/apimachinery/pkg/runtime/schema"
- 	"k8s.io/apimachinery/pkg/types"
-+	"k8s.io/apimachinery/pkg/util/validation/field"
- 	"k8s.io/client-go/tools/record"
- 	"sigs.k8s.io/controller-runtime/pkg/client"
- 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
-@@ -756,3 +757,68 @@ func TestServicePGReconciler_LoadBalancerAddressFamilies(t *testing.T) {
- 		})
- 	}
+@@ -37,6 +37,7 @@ import (
+ 	"github.com/tailscale/wireguard-go/device"
+ 	"github.com/tailscale/wireguard-go/tun/tuntest"
+ 	"go4.org/mem"
++	"go4.org/netipx"
+ 	"golang.org/x/net/icmp"
+ 	"golang.org/x/net/ipv4"
+ 	extwgconn "golang.zx2c4.com/wireguard/conn"
+@@ -5447,3 +5448,20 @@ func TestUnambiguousNodeKeyOfPingLocked(t *testing.T) {
+ 		}
+ 	})
  }
 +
-+func TestServicePGReconciler_ServiceStatus(t *testing.T) {
-+	for _, svcType := range []corev1.ServiceType{corev1.ServiceTypeLoadBalancer, corev1.ServiceTypeClusterIP, corev1.ServiceTypeNodePort} {
-+		t.Run(string(svcType), func(t *testing.T) {
-+			r, state, fc, _, _ := setupServiceTest(t)
-+			svc, _ := setupTestService(t, "status-test", "", "10.0.0.1", fc, state)
-+			mustUpdate(t, fc, svc.Namespace, svc.Name, func(s *corev1.Service) {
-+				s.Spec.Type = svcType
-+				if svcType != corev1.ServiceTypeLoadBalancer {
-+					s.Spec.LoadBalancerClass = nil
-+					mak.Set(&s.Annotations, AnnotationExpose, "true")
-+				}
-+			})
-+			// The fake client does not validate Service status. Match the API
-+			// server's rejection of load-balancer ingress on other Service types.
-+			r.Client = interceptor.NewClient(fc.(client.WithWatch), interceptor.Funcs{
-+				SubResourceUpdate: func(ctx context.Context, c client.Client, subresource string, obj client.Object, opts ...client.SubResourceUpdateOption) error {
-+					if s, ok := obj.(*corev1.Service); ok && subresource == "status" && s.Spec.Type != corev1.ServiceTypeLoadBalancer && len(s.Status.LoadBalancer.Ingress) != 0 {
-+						return apierrors.NewInvalid(corev1.SchemeGroupVersion.WithKind("Service").GroupKind(), s.Name, field.ErrorList{
-+							field.Forbidden(field.NewPath("status", "loadBalancer", "ingress"), "may only be used when spec.type is LoadBalancer"),
-+						})
-+					}
-+					return c.SubResource(subresource).Update(ctx, obj, opts...)
-+				},
-+			})
-+			for _, advertising := range []bool{false, true, false} {
-+				prefs := tailscaled.Prefs{}
-+				prefs.Config.NodeID = "status-test"
-+				prefs.Config.UserProfile.LoginName = "proxy.test.ts.net"
-+				if advertising {
-+					prefs.AdvertiseServices = []string{"svc:default-status-test"}
-+				}
-+				profile, err := json.Marshal(prefs)
-+				if err != nil {
-+					t.Fatal(err)
-+				}
-+				mustUpdate(t, fc, state.Namespace, state.Name, func(s *corev1.Secret) {
-+					s.Labels = pgSecretLabels("test-pg", kubetypes.LabelSecretTypeState)
-+					mak.Set(&s.Data, string(ipn.CurrentProfileStateKey), []byte("status-profile"))
-+					mak.Set(&s.Data, "status-profile", profile)
-+				})
-+				expectReconciled(t, r, svc.Namespace, svc.Name)
-+				got := new(corev1.Service)
-+				if err := fc.Get(t.Context(), client.ObjectKeyFromObject(svc), got); err != nil {
-+					t.Fatal(err)
-+				}
-+				wantStatus := metav1.ConditionFalse
-+				if advertising {
-+					wantStatus = metav1.ConditionTrue
-+				}
-+				cond := tsoperator.GetServiceCondition(got, tsapi.IngressSvcConfigured)
-+				if cond == nil || cond.Status != wantStatus {
-+					t.Fatalf("advertising=%v: configured condition = %v, want %s", advertising, cond, wantStatus)
-+				}
-+				if advertising && svcType == corev1.ServiceTypeLoadBalancer {
-+					if len(got.Status.LoadBalancer.Ingress) != 1 || got.Status.LoadBalancer.Ingress[0].IP != vipTestIP || got.Status.LoadBalancer.Ingress[0].Hostname == "" {
-+						t.Fatalf("advertising=%v: load-balancer ingress = %v, want hostname and IP %s", advertising, got.Status.LoadBalancer.Ingress, vipTestIP)
-+					}
-+				} else if len(got.Status.LoadBalancer.Ingress) != 0 {
-+					t.Fatalf("advertising=%v: unexpected load-balancer ingress: %v", advertising, got.Status.LoadBalancer.Ingress)
-+				}
-+			}
-+		})
++// Tests that a netmap and a filter set on a closed [Conn] are ignored
++// rather than leaving it with the relay client enabled and no self node.
++func TestSetNetworkMapAndFilterAfterClose(t *testing.T) {
++	c := newTestConn(t)
++	c.Close()
++
++	self := (&tailcfg.Node{ID: 1, Key: randNodeKey()}).View()
++	c.SetNetworkMap(self, nil)
++	c.SetFilter(filter.NewAllowNone(t.Logf, new(netipx.IPSet)))
++
++	c.mu.Lock()
++	defer c.mu.Unlock()
++	if c.relayClientEnabled {
++		t.Error("relay client enabled on a closed Conn")
 +	}
 +}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #22891** (2026-12-04): ipn/ipn{state,local},cmd/tailscale/cli: report the protocol of the last WireGuard session (@nickkhyl)
-- **PR #22890** (2026-12-04): ipn/ipnlocal: report client metrics for PQ vs classic Serve TLS handshakes (@raggi)
-- **PR #22889** (2026-12-04): cmd/derper: report TLS PQ key exchange request and active connection metrics (@raggi)
-- **PR #22888** (2026-12-04): derp/derpserver: report TLS PQ metrics for DERP and WebSocket connections (@raggi)
-- **PR #22887** (2026-12-04): derp/derphttp: report client metrics for PQ vs classic TLS connections (@raggi)
-- **PR #22886** (2026-12-04): net/tlsdial, control/controlhttp: export IsPQCurve and CurveName helpers (@raggi)
+- **PR #22944** (2026-12-05): go.mod: bump github.com/tailscale/wireguard-go (@tailscale-code-updater[bot])
+- **PR #22941** (2026-12-05): wgengine/magicsock: ignore netmap updates on a closed Conn (@nickkhyl)
+- **PR #22940** (2026-12-05): ipn/ipnlocal: reset the control client on shutdown (@nickkhyl)
+- **PR #22932** (2026-12-05): ipn/store/kubestore,feature/acme: refresh shared ACME account key on read (@raggi)
+- **PR #22931** (2026-12-05): feature/acme: rotate existing P-256 ACME account keys to P-384 (@raggi)
+- **PR #22930** (2026-12-05): feature/acme: generate ECDSA P-384 keys for ACME certificates and accounts (@raggi)
 
 ---
 
@@ -1079,42 +1030,31 @@ Signed-off-by: Jeremy Schoemaker <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cmd/k8s-nameserver: return NOERROR for A queries on IPv6-only names
+## X. go.mod: bump github.com/tailscale/wireguard-go
 
 **RULE**:
-When implementing operations in `cmd/k8s-nameserver/main.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flake.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `82ba6c36`: cmd/k8s-nameserver: return NOERROR for A queries on IPv6-only names. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5bab2a00`: go.mod: bump github.com/tailscale/wireguard-go. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/k8s-nameserver/main.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flake.nix`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-//   - For A queries: returns IPv4 addresses if available, NOERROR with no data if only
-//     IPv6 exists (per RFC 4074), or NXDOMAIN if the name doesn't exist at all
-			// Also check if we have IPv6 records to determine correct response code.
-			// If the name exists (has AAAA records) but no A records, we return NOERROR
-			// per RFC 4074. If the name doesn't exist at all, we return NXDOMAIN.
-			ip6s := n.lookupIP6(fqdn)
-			if len(ips) == 0 && len(ip6s) == 0 {
-				// names, if we do not have any record for this MagicDNS
-			m.SetRcode(r, dns.RcodeSuccess)
+# nix-direnv cache busting line: sha256-LYHh0YE8KVl11M0LL7Lx0+eMjLX2r8kankOyHvd2SSw=
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-//   - For A queries: returns IPv4 addresses if available, NXDOMAIN if the name doesn't exist
-			if len(ips) == 0 {
-				// names, if we do not have a record for this MagicDNS
-				m.SetRcode(r, dns.RcodeSuccess)
+# nix-direnv cache busting line: sha256-o/qFbff3o7PvNxNotnkw3FRz6iPSyOYW36Us1KMNda4=
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `82ba6c36` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5bab2a00` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

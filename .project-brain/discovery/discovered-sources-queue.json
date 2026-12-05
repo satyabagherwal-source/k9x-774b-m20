@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T23:27:55.959Z",
+  "updated_at": "2026-12-05T23:49:31.920Z",
   "stats": {
-    "total_discovered": 14694,
-    "approved_pending_harvest": 13962,
+    "total_discovered": 14696,
+    "approved_pending_harvest": 13964,
     "harvested_count": 0,
     "rejected_count": 732,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13965,
+      "COMMUNITY_AND_EXPERT": 13967,
       "OFFICIAL_DOCUMENTATION": 422,
       "STANDARDS_AND_SPECIFICATIONS": 190,
       "ENGINEERING_BLOGS": 8,
@@ -318174,6 +318174,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rafsoh-dimeapp-learnings.md",
         "fileName": "rafsoh-dimeapp-learnings.md"
+      }
+    },
+    "SRC-ADFAB72F96D3": {
+      "id": "SRC-ADFAB72F96D3",
+      "url": "https://github.com/codewhale-hq/Codewhale/issues/6955",
+      "title": "https://github.com/codewhale-hq/Codewhale/issues/6955",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T23:49:29.728Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+        "fileName": "codewhale-hq-codewhale-learnings.md"
+      }
+    },
+    "SRC-8DB1DA7776B0": {
+      "id": "SRC-8DB1DA7776B0",
+      "url": "https://github.com/tailscale/wireguard-go/compare/5d2f71d36889...fa9c992be7d8",
+      "title": "https://github.com/tailscale/wireguard-go/compare/5d2f71d36889...fa9c992be7d8",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T23:49:31.919Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
+        "fileName": "tailscale-tailscale-learnings.md"
       }
     }
   }
