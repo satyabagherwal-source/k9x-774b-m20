@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T07:03:04.838Z",
+  "updated_at": "2026-12-05T07:35:54.345Z",
   "stats": {
-    "total_discovered": 14488,
-    "approved_pending_harvest": 13767,
+    "total_discovered": 14491,
+    "approved_pending_harvest": 13770,
     "harvested_count": 0,
     "rejected_count": 721,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13772,
+      "COMMUNITY_AND_EXPERT": 13775,
       "OFFICIAL_DOCUMENTATION": 415,
       "STANDARDS_AND_SPECIFICATIONS": 184,
       "ENGINEERING_BLOGS": 8,
@@ -313719,6 +313719,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ehpanda-team-ehpanda-learnings.md",
         "fileName": "ehpanda-team-ehpanda-learnings.md"
+      }
+    },
+    "SRC-98FBCEFB3E7D": {
+      "id": "SRC-98FBCEFB3E7D",
+      "url": "https://github.com/rainbow-me/rainbow/blob/jin/shared-swap-controller/docs/solana-review/controller-boundaries.md",
+      "title": "https://github.com/rainbow-me/rainbow/blob/jin/shared-swap-controller/docs/solana-review/controller-boundaries.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T07:35:54.054Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-8F76CC8F9914": {
+      "id": "SRC-8F76CC8F9914",
+      "url": "https://github.com/user-attachments/assets/ea6dd286-20a4-42ff-8b23-3dd126e72dda",
+      "title": "https://github.com/user-attachments/assets/ea6dd286-20a4-42ff-8b23-3dd126e72dda",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T07:35:54.200Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
+      }
+    },
+    "SRC-1488B871D22A": {
+      "id": "SRC-1488B871D22A",
+      "url": "https://github.com/user-attachments/assets/773c",
+      "title": "https://github.com/user-attachments/assets/773c",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T07:35:54.345Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
       }
     }
   }

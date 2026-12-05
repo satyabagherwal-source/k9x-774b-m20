@@ -16350,3 +16350,5 @@ Every entry in this ledger must capture:
 | `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `7a76d99d` | Multi-dimensional audit evidence | 2026-12-05T07:14:08.276Z |
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `7d1948db` | Multi-dimensional audit evidence | 2026-12-05T07:14:21.493Z |
 | `learn-huggingface-rightnowai-duplex-v0` | `https://huggingface.co/RightNowAI/duplex-v0` | `hf-rightno` | Multi-dimensional audit evidence | 2026-12-05T07:23:12.977Z |
+| `learn-huggingface-qwen-qwen-image-2-1` | `https://huggingface.co/Qwen/Qwen-Image-2.1` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-05T07:35:41.286Z |
+| `learn-github-rainbow-me-rainbow` | `https://github.com/rainbow-me/rainbow` | `e5ee9401` | Multi-dimensional audit evidence | 2026-12-05T07:35:48.994Z |

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T07:23:24.249Z",
-    "lastVerified": "2026-12-05T07:23:24.249Z",
+    "lastChecked": "2026-12-05T07:35:52.871Z",
+    "lastVerified": "2026-12-05T07:35:52.871Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -291,8 +291,8 @@
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-05T02:35:32.968Z",
-    "lastVerified": "2026-12-05T02:35:32.968Z",
+    "lastChecked": "2026-12-05T07:35:46.928Z",
+    "lastVerified": "2026-12-05T07:35:46.928Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -316,8 +316,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T06:52:33.429Z",
-    "lastVerified": "2026-12-05T06:52:33.429Z",
+    "lastChecked": "2026-12-05T07:35:52.100Z",
+    "lastVerified": "2026-12-05T07:35:52.100Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1170,12 +1170,12 @@
     "officialUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T13:03:18.504Z",
-    "lastVerified": "2026-12-01T13:03:18.504Z",
+    "lastChecked": "2026-12-05T07:35:40.149Z",
+    "lastVerified": "2026-12-05T07:35:40.149Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-qwen-qwen-image-2-1",
-    "contentHash": "1f90d8c8397085053ee27fce57f19b45c8d9e44ef4b1cf3acb7c5bf365562734",
+    "contentHash": "32305b2f0b625cd0fb72aaca51111095d0bda727c376f9cc02734cacadd97fb0",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -2819,9 +2819,9 @@
   "zilliztech-attu": {
     "name": "attu",
     "officialUrl": "https://github.com/zilliztech/attu",
-    "lastChecked": "2026-12-04T05:55:17.056Z",
+    "lastChecked": "2026-12-05T07:35:49.644Z",
     "revisionIdentifier": "d51e1c78",
-    "lastVerified": "2026-12-04T05:55:17.056Z"
+    "lastVerified": "2026-12-05T07:35:49.644Z"
   },
   "rigellute-spotify-tui": {
     "name": "spotify-tui",
@@ -3442,9 +3442,9 @@
   "ekzhang-bore": {
     "name": "bore",
     "officialUrl": "https://github.com/ekzhang/bore",
-    "lastChecked": "2026-12-03T23:48:35.348Z",
+    "lastChecked": "2026-12-05T07:35:36.949Z",
     "revisionIdentifier": "00a735a8",
-    "lastVerified": "2026-12-03T23:48:35.348Z"
+    "lastVerified": "2026-12-05T07:35:36.949Z"
   },
   "hf-cloudflare-clef-flash": {
     "name": "Cloudflare/clef-flash",
@@ -4783,12 +4783,12 @@
     "lastVerified": "2026-12-04T04:55:45.486Z"
   },
   "aquasecurity-trivy": {
-    "name": "aquasecurity/trivy",
+    "name": "trivy",
     "officialUrl": "https://github.com/aquasecurity/trivy",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T07:27:38.754Z",
-    "lastVerified": "2026-12-04T07:27:38.754Z",
+    "lastChecked": "2026-12-05T07:35:44.691Z",
+    "lastVerified": "2026-12-05T07:35:44.691Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aquasecurity-trivy",
@@ -4797,7 +4797,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "4670659f"
   },
   "amrdeveloper-gql": {
     "name": "GQL",
@@ -9820,14 +9821,14 @@
     "officialUrl": "https://github.com/rainbow-me/rainbow",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-02T19:24:40.267Z",
-    "lastVerified": "2026-12-02T19:24:40.267Z",
+    "lastChecked": "2026-12-05T07:35:47.130Z",
+    "lastVerified": "2026-12-05T07:35:47.130Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rainbow-me-rainbow",
-    "contentHash": "31de0326918848219349ba10adc33f1da2fa7901434013827fca36bbb258543b",
+    "contentHash": "05c4f89bb424299ba0c4bc938431a4936faf73284b6437007c42bef4a5821a03",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

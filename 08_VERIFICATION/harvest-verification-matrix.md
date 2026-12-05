@@ -16317,3 +16317,5 @@
 | `CYCLE-20261205-U0B3` | `2026-12-05T07:14:08.271Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12375` | Yes (`d82e579d...`) |
 | `CYCLE-20261205-UAI8` | `2026-12-05T07:14:21.488Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12376` | Yes (`073f7940...`) |
 | `CYCLE-20261205-5OLP` | `2026-12-05T07:23:12.973Z` | `RightNowAI/duplex-v0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-rightnowai-duplex-v0-learnings.md` | Yes (`33e47934...`) |
+| `CYCLE-20261205-LQ00` | `2026-12-05T07:35:41.280Z` | `Qwen/Qwen-Image-2.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-learnings.md` | Yes (`32305b2f...`) |
+| `CYCLE-20261205-LVY4` | `2026-12-05T07:35:48.988Z` | `rainbow-me/rainbow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12377` | Yes (`05c4f89b...`) |

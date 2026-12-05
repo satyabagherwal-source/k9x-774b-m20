@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T07:23:27.718Z",
+  "last_updated": "2026-12-05T07:35:57.000Z",
   "total_verified_learnings": 9225,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30775,
+  "total_items": 30777,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "408d2708234890de2750b30198beb57dc84d76b4da240d8cb8e73f2ff02f95ee",
+      "content_hash": "5eb63501ff4960287fdd6e2a8d05074f450c54eead0faa97fd4d461d07aa9396",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T05:59:05.966Z"
+      "persisted_at": "2026-12-05T07:35:56.668Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "787a8a0fbf2d342828a75f0802f40ee1fd5ad0397b941b7ee71701b239dafb97",
+      "content_hash": "90292f0412fb3c78951650c1b2d2a8594c0ae6f77bc7f9bb3f0fd1350bc7ffb2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T05:59:06.308Z"
+      "persisted_at": "2026-12-05T07:35:57.000Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -262136,8 +262136,8 @@
       "slug": "rainbow-me-rainbow",
       "platform": "github",
       "source_url": "https://github.com/rainbow-me/rainbow",
-      "source_version": "69fb4d0a",
-      "content_hash": "31de0326918848219349ba10adc33f1da2fa7901434013827fca36bbb258543b",
+      "source_version": "e5ee9401",
+      "content_hash": "05c4f89bb424299ba0c4bc938431a4936faf73284b6437007c42bef4a5821a03",
       "dossier_path": "07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
       "promoted_rules": [
@@ -262160,6 +262160,11 @@
           "number": 11828,
           "title": "`react-native-interaction-primitives` and `react-native-blur-view`",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12377,
+          "title": "use the underlying stock's icon in the wallet list and the token sheet's Balance",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -262167,7 +262172,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T19:24:41.599Z",
+      "verified_at": "2026-12-05T07:35:48.605Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262209,10 +262214,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rainbow-me-rainbow-architecture-intelligence-rainbow-me-rainbow-core-invariants.md",
       "title": "Architecture Intelligence: rainbow-me/rainbow Core Invariants",
       "repository": "rainbow-me/rainbow",
-      "source_version": "69fb4d0a",
-      "content_hash": "580cc338c1a2c05320e795e4bc6d7585ca1363b23bdb6ba2ec192609aca32d1a",
+      "source_version": "e5ee9401",
+      "content_hash": "6ddaf655ad131db060fbea4fede8d1491bbcf3fa27514490e112fa40880d110e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T19:24:42.619Z"
+      "persisted_at": "2026-12-05T07:35:49.767Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rainbow-me-rainbow": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rainbow-me-rainbow",
@@ -262221,10 +262226,10 @@
       "relative_path": "08_VERIFICATION/rainbow-me-rainbow-verification-protocol-empirical-defect-shield-for-rainbow-me-.md",
       "title": "Verification Protocol: Empirical Defect Shield for rainbow-me/rainbow",
       "repository": "rainbow-me/rainbow",
-      "source_version": "69fb4d0a",
-      "content_hash": "3a777f066997cf3b65cff09862c346ab5d888f2c0405bc0d62d94d0e631d8799",
+      "source_version": "e5ee9401",
+      "content_hash": "b82848291901757de2dfdb104a804c8c56cf6b80b48f27d29142991a4b0e7e90",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T19:24:42.929Z"
+      "persisted_at": "2026-12-05T07:35:50.072Z"
     },
     "candidate_directive-rnbw-staking-read-the-exit-fee-in-its-own-store": {
       "item_id": "candidate_directive-rnbw-staking-read-the-exit-fee-in-its-own-store",
@@ -262246,9 +262251,9 @@
       "title": "Architecture Intelligence: rainbow-me-rainbow-learnings Core Invariants",
       "repository": "rainbow-me-rainbow-learnings",
       "source_version": "HEAD",
-      "content_hash": "2f4e294fc8bfdbe722f9c80974bfc2d568960ff01e906bdba89b4284daee68b6",
+      "content_hash": "e8037de940163e59ff6e61f6692e37d5855317a35c60612a9478358c1d9ffa58",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T19:25:29.563Z"
+      "persisted_at": "2026-12-05T07:35:55.118Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rainbow-me-rainbow-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rainbow-me-rainbow-learnings",
@@ -262258,9 +262263,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rainbow-me-rainbow-learnings",
       "repository": "rainbow-me-rainbow-learnings",
       "source_version": "HEAD",
-      "content_hash": "6bd7acfaae1577e7c33f9dc3755f4849b766ed7035bef0e448a4c1601b8876a6",
+      "content_hash": "8e67a17afb3b89a0e1d621f29bd593162876048c395b0d377efcd24c69731d65",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T19:25:29.985Z"
+      "persisted_at": "2026-12-05T07:35:55.425Z"
     },
     "rule-8678": {
       "learning_id": "rule-8678",
@@ -293261,7 +293266,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen-Image-2.1",
       "source_version": "hf-qwen-qwen-image-2.1",
-      "content_hash": "1f90d8c8397085053ee27fce57f19b45c8d9e44ef4b1cf3acb7c5bf365562734",
+      "content_hash": "32305b2f0b625cd0fb72aaca51111095d0bda727c376f9cc02734cacadd97fb0",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-learnings.md",
       "promoted_rules": [
@@ -293286,7 +293291,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T13:03:18.878Z",
+      "verified_at": "2026-12-05T07:35:40.868Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -300413,9 +300418,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen-Image-2.1 Core Invariants",
       "repository": "Qwen/Qwen-Image-2.1",
       "source_version": "hf-qwen-qwen-image-2.1",
-      "content_hash": "2d2554f457286e062a298a968a169848a3c83c9fbba75853a7196e2474164610",
+      "content_hash": "1a8c7598e4ff2e24882472f94ef507cd0830bb1c70982f9c6af05ccb0c8ddb70",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T13:03:19.487Z"
+      "persisted_at": "2026-12-05T07:35:41.689Z"
     },
     "rule-9214": {
       "learning_id": "rule-9214",
@@ -300451,9 +300456,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen-image-2.1-learnings Core Invariants",
       "repository": "hf-qwen-qwen-image-2.1-learnings",
       "source_version": "HEAD",
-      "content_hash": "1962e75fc877648024287f40761a1f825711feb84609c46d9312a45495186a1f",
+      "content_hash": "10c09922610c4e5b082790f5b119f42e41520c559361f26e23c626e19421d3dc",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T13:04:15.023Z"
+      "persisted_at": "2026-12-05T07:35:53.519Z"
     },
     "candidate_directive-br-fix-cdc-changefeed-conflicts-error-message": {
       "item_id": "candidate_directive-br-fix-cdc-changefeed-conflicts-error-message",
@@ -368333,13 +368338,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5I0E-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-M1M7-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d1c4030d8b4ebee12a0ca5d89f756933ba16d91a438bba829285a52852d72fec",
+      "content_hash": "0837359e014f489b3b7d51bd47eab23bcbd674e907d5de02c063ad91c3749c10",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T05:59:05.590Z"
+      "persisted_at": "2026-12-05T07:35:56.340Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -426847,6 +426852,32 @@
       "content_hash": "cd2def4150c2e600686e47001da72411097fd1af5f9296537d8ed9142cbfceaa",
       "domain_letter": "G",
       "persisted_at": "2026-12-05T07:14:26.127Z"
+    },
+    "rule-12377": {
+      "learning_id": "rule-12377",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12377,
+      "title": "use the underlying stock's icon in the wallet list and the token sheet's Balance",
+      "source_url": "https://github.com/rainbow-me/rainbow",
+      "source_version": "e5ee9401",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T07:35:48.605Z"
+    },
+    "candidate_directive-use-the-underlying-stock-s-icon-in-the-wallet-list-and-the-token-sheet-s-balance": {
+      "item_id": "candidate_directive-use-the-underlying-stock-s-icon-in-the-wallet-list-and-the-token-sheet-s-balance",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M0EU-use-the-underlying-stock-s-icon-in-the-wallet-list-and-the-token-sheet-s-balance.md",
+      "title": "use the underlying stock's icon in the wallet list and the token sheet's Balance",
+      "repository": "rainbow-me-rainbow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fb46bca22d24e5ea06344eb5b51304be994f6fda97db3f4b698159fc20a0ed1f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T07:35:54.774Z"
     }
   },
   "ai-builder-brain": {

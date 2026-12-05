@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T07:23:12.985Z",
+  "last_updated": "2026-12-05T07:35:49.011Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -365,14 +365,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen-image-2-1",
-      "content_hash": "1f90d8c8397085053ee27fce57f19b45c8d9e44ef4b1cf3acb7c5bf365562734",
-      "verified_at": "2026-12-01T13:03:19.199Z",
+      "content_hash": "32305b2f0b625cd0fb72aaca51111095d0bda727c376f9cc02734cacadd97fb0",
+      "verified_at": "2026-12-05T07:35:41.298Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T13:03:19.199Z"
+      "last_updated": "2026-12-05T07:35:41.298Z"
     },
     "Contrastive-LM/CLM-v0.1-8B": {
       "repository": "Contrastive-LM/CLM-v0.1-8B",
@@ -12801,14 +12801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rainbow-me-rainbow",
-      "content_hash": "31de0326918848219349ba10adc33f1da2fa7901434013827fca36bbb258543b",
-      "verified_at": "2026-12-02T19:24:41.963Z",
+      "content_hash": "05c4f89bb424299ba0c4bc938431a4936faf73284b6437007c42bef4a5821a03",
+      "verified_at": "2026-12-05T07:35:49.010Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T19:24:41.963Z"
+      "last_updated": "2026-12-05T07:35:49.010Z"
     },
     "zoontek/react-native-permissions": {
       "repository": "zoontek/react-native-permissions",

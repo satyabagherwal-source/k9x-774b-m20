@@ -315,8 +315,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
     "sourceVersion": "hf-qwen-qwen-image-2.1",
     "license": "Open-Source",
-    "contentHash": "1f90d8c8397085053ee27fce57f19b45c8d9e44ef4b1cf3acb7c5bf365562734",
-    "lastHarvestedAt": "2026-12-01T13:03:19.190Z",
+    "contentHash": "32305b2f0b625cd0fb72aaca51111095d0bda727c376f9cc02734cacadd97fb0",
+    "lastHarvestedAt": "2026-12-05T07:35:41.286Z",
     "learningId": "learn-huggingface-qwen-qwen-image-2-1"
   },
   "hf-contrastive-lm-clm-v0.1-8b": {
@@ -8503,10 +8503,10 @@
     "repository": "rainbow-me/rainbow",
     "platform": "github",
     "sourceUrl": "https://github.com/rainbow-me/rainbow",
-    "sourceVersion": "69fb4d0a",
+    "sourceVersion": "e5ee9401",
     "license": "GPL-3.0",
-    "contentHash": "31de0326918848219349ba10adc33f1da2fa7901434013827fca36bbb258543b",
-    "lastHarvestedAt": "2026-12-02T19:24:41.953Z",
+    "contentHash": "05c4f89bb424299ba0c4bc938431a4936faf73284b6437007c42bef4a5821a03",
+    "lastHarvestedAt": "2026-12-05T07:35:48.994Z",
     "learningId": "learn-github-rainbow-me-rainbow"
   },
   "zoontek-react-native-permissions": {

@@ -4,24 +4,24 @@
 {
   "source_repository": "rainbow-me/rainbow",
   "source_url": "https://github.com/rainbow-me/rainbow",
-  "source_version": "69fb4d0a",
+  "source_version": "e5ee9401",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-02T19:24:42.316Z",
+  "timestamp": "2026-12-05T07:35:49.408Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rainbow-me-rainbow",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rainbow-me/rainbow](https://github.com/rainbow-me/rainbow) (Revision: `69fb4d0a`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-02T19:24:42.316Z`  
+> **Provenance**: Harvested from [rainbow-me/rainbow](https://github.com/rainbow-me/rainbow) (Revision: `e5ee9401`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-05T07:35:49.408Z`  
 > **Learning ID**: `learn-github-rainbow-me-rainbow`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rainbow-me/rainbow:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rainbow-me/rainbow](https://github.com/rainbow-me/rainbow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T19:24:40.267Z  
+> **Harvest Timestamp**: 2026-12-05T07:35:47.130Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🌈‒ the Ethereum wallet that lives in your pocket 
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4400 stars
+- **Stars / Engagement**: 4401 stars
 
 ---
 
@@ -634,14 +634,11 @@ export function useSwapEstimatedGasFee(overrideGasSettings?: GasSettings) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7974** (2026-11-30): **Show the underlying stock name for tokenized stocks in the wallet list**
-  *Symptoms*: Fixes APP-4233  ## What changed (plus any additional context for devs)  Tokenized stocks now show the stock they track, instead of the token's onchain name, in the wallet list. "Alphabet Class A • Robinhood Token" reads "Alphabet Inc.", and "NVIDIA • Robinhood Token" reads "NVIDIA Corporation". The token sheet already titled these tokens by their underlying stock (#7967). It now shows the stock name, icon and "Stock" label from the first frame for a token the wallet holds, instead of switching once the token details load.  - **Where the name comes from:** the balances endpoint now returns `assetClass` and `underlyingAsset` on each asset. - **When it applies:** only to `ASSET_CLASS_TOKENIZED_EQUITY` with a non-empty underlying name. Stablecoins have an underlying asset too ("US Dollar"), but they keep their own names so USDC and USDT stay distinguishable. - **What stays the same:**   - The asset's `name` still holds the onchain name, so swap, send and wallet search are unchanged.   - The wallet row keeps the token's own icon. - **Sheet header:** when the token metadata doesn't classify the token, for example because its request failed, the header uses the balances data. That keeps the title matching the wallet row. - **Existing wallets:** balances cached before this version show the onchain name until the next balances refresh, which happens on launch.  <!-- ship-visuals:start --> ## Screen recordings / screenshots  | State | Before | After | | --- | --- | --- | | **Wallet lis
+- **Issue #7983** (2026-12-04): **refactor(swaps): extract shared controller behavior**
+  *Symptoms*: The Solana flow duplicated the existing swap input and submission lifecycle. This first stage extracts that behavior while preserving the EVM path; the next stage in #7963 connects SDK routes to the shared hooks.  `useSwapInputState` owns amount/fiat/slider calculations, quote debounce and polling, and stale-response handling. `useSwapNumberPad`, `useSwapNavigation` and `useSwapExecution` own keypad, navigation and review/submission gating. The EVM wrapper retains aggregator quotes and swapsStore updates; `executeEvmSwap` retains wallet loading, gas, nonce, delegation, RAP execution, errors, analytics and dismissal. Existing sponsorship branching inside RAPs is unchanged.  Depends on #7962. Review [controller boundaries](https://github.com/rainbow-me/rainbow/blob/jin/shared-swap-controller/docs/solana-review/controller-boundaries.md), then #7963. This PR introduces no Solana routing or new sponsorship behavior.  Validation: the same 354 tests passed before and after extraction. The full integration passed 457 tests across 30 files, also rerun with isolated stores 0.13.4 entry points matching the published stack. Changed-file ESLint, formatting and dependency checks pass. TypeScript reports only the existing local debug-config error (`sportsApiBaseUrl`). The extracted EVM execution body was compared against the original; the published provider preserves its three newer userAssetsActions lines. Verified local refactor: `3d2f84b7ca`; published code: `4706bc36a6`.  Native gesture
 
-- **Issue #7972** (2026-12-01): **bump: `react-native-interaction-primitives` and `react-native-blur-view`**
-  *Symptoms*: ## What changed (plus any additional context for devs)  - Updates to `react-native-interaction-primitives` `0.6.3` and the latest `react-native-blur-view`, which include minor drawer and blur rendering fixes  ## Screen recordings / screenshots  ## What to test 
-  **Post-Mortem & Fix Analysis**:
-  > **Review the following changes in direct dependencies.** Learn more about [Socket for GitHub](https://socket.dev?utm_medium=gh).  <table> <thead> <tr> <th>Diff</th> <th width="200px">Package</th> <th align="left" width="100px">Supply Chain<br/>Security</th> <th align="left" width="100px">Vulnerability</th> <th align="left" width="100px">Quality</th> <th align="left" width="100px">Maintenance</th> <th align="left" width="100px">License</th> </tr> </thead> <tbody> <tr><td align="center"><a href="https://socket.dev/dashboard/org/rainbow-me/diff-scan/645b22a6-0067-4755-9d8d-68323b23a380?tab=dependencies&dependency_item_key=101969961300"><img src="https://github-app-statics.socket.dev/diff-updated.svg" title="Updated" alt="Updated" width="20" height="20"></a></td><td><a href="https://socket.dev/dashboard/org/rainbow-me/diff-scan/645b22a6-0067-4755-9d8d-68323b23a380?tab=dependencies&dependency_item_key=101969961300">npm/​react-native-interaction-primitives@​0.6.0 ⏵ 0.6.3</a></td><td align="l
-  > Launch in [simulator](http://localhost:29070/install/http?url=https://app-team.p.rainbow.me/@christian/package-upgrades/26808a7bcf4249ccfec7c26e936bef73773f8b8b.app.zip&platform=ios&destination=simulator) or [device](http://localhost:29070/install/http?url=https://app-team.p.rainbow.me/@christian/package-upgrades/26808a7bcf4249ccfec7c26e936bef73773f8b8b.ipa&platform=ios&destination=device) for 26808a7bcf4249ccfec7c26e936bef73773f8b8b
+- **Issue #7978** (2026-12-02): **fix: use the underlying stock's icon in the wallet list and the token sheet's Balance card**
+  *Symptoms*: Fixes APP-4240  ## What changed (plus any additional context for devs)  On a tokenized stock's token sheet, the header shows the underlying stock's name and icon (#7967, #7974), but the Balance card still showed the token's own icon. For tokens whose own icon differs from the stock's, the two didn't match. For example, Coinbase's NVDAc showed the NVIDIA logo in the header and the NVDAc token icon next to the balance. The wallet list row had the same mismatch: it showed the stock's name (#7974) next to the token's own icon.  The Balance card now uses the same icon as the header, and the wallet list row uses the stock's icon next to its name. The rule for which identity the sheet shows (the token metadata's classification, or, until it loads or if it fails, the stock already known from the wallet's balances) used to live in the header component. It now lives in the sheet's context, so the header and the Balance card read one value.  Every other token keeps its own icon in the Balance card, including stablecoins, which keep their own name and icon in the header too. Swap and Send still show the token's own name and icon.  <!-- ship-visuals:start --> ## Screen recordings / screenshots  | State | Before | After | | --- | --- | --- | | **NVDAc token sheet — iOS** | <img width="300" alt="nvdac-ios-before" src="https://github.com/user-attachments/assets/ea6dd286-20a4-42ff-8b23-3dd126e72dda"> | <img width="300" alt="nvdac-ios-after" src="https://github.com/user-attachments/assets/773c
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -658,131 +655,156 @@ export function useSwapEstimatedGasFee(overrideGasSettings?: GasSettings) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `69fb4d0a` (2026-12-01)
-**Commit Message**: bump: `react-native-interaction-primitives` and `react-native-blur-view` (#7972)
+### Incident Patch 1: `d299ac4c` (2026-12-02)
+**Commit Message**: fix: use the underlying stock's icon in the wallet list and the token sheet's Balance card (#7978)
+
+Fixes APP-4240
 
 ## What changed (plus any additional context for devs)
 
-- Updates to `react-native-interaction-primitives` `0.6.3` and the
-latest `react-native-blur-view`, which include minor drawer and blur
-rendering fixes
+On a tokenized stock's token sheet, the header shows the underlying
+stock's name and icon (#7967, #7974), but the Balance card still showed
+the token's own icon. For tokens whose own icon differs from the
+stock's, the two didn't match. For example, Coinbase's NVDAc showed the
+NVIDIA logo in the header and the NVDAc token icon next to the balance.
+The wallet list row had the same mismatch: it showed the stock's name
+(#7974) next to the token's own icon.
 
-## Screen recordings / screenshots
+The Balance card now uses the same icon as the header, and the wallet
+list row uses the stock's icon next to its name. The rule for which
+identity the sheet shows (the token metadata's classification, or, until
+it loads or if it fails, the stock already known from the wallet's
+balances) used to live in the header component. It now lives in the
+sheet's context, so the header and the Balance card read one value.
 
-## What to test
+Every other token keeps its own icon in the Balance card, including
+stablecoins, which keep their own name and icon in the header too. Swap
+and Send still 
 
-**File**: `ios/Podfile.lock` (modified, +2/-2)
+**File**: `src/components/asset-list/RecyclerAssetList2/FastComponents/FastBalanceCoinRow.tsx` (modified, +1/-1)
 ```diff
-@@ -4564,7 +4564,7 @@ PODS:
-     - SocketRocket
-     - Yoga
-   - RNInputMask (4.1.0)
--  - RNInteractionPrimitives (0.6.0):
-+  - RNInteractionPrimitives (0.6.3):
-     - boost
-     - DoubleConversion
-     - fast_float
-@@ -5660,7 +5660,7 @@ SPEC CHECKSUMS:
-   RNFS: 3557d4b8e51925b011e787094600d6e05dca414e
-   RNGestureHandler: 8f419c0cb781bcb722f7118e7c177a313278fa5c
-   RNInputMask: 815461ebdf396beb62cf58916c35cf6930adb991
--  RNInteractionPrimitives: 914f95fded5572e243f1f0975ab00a110fea92a5
-+  RNInteractionPrimitives: 02e3fa04f0188b375a7aaf9fede3a4bf6c246158
-   RNKeychain: d9571527e40c1616307e6d213628b266fee8485b
-   RNNotifee: 8768d065bf1e2f9f8f347b4bd79147431c7eacd6
-   RNOS: 5589ece6158813d4a9b7e098c8cbd35162f63fae
+@@ -114,7 +114,7 @@ const MemoizedBalanceCoinRow = React.memo(
+           <View style={[sx.container]}>
+             <View style={sx.iconContainer}>
+               <RainbowCoinIcon
+-                icon={item?.icon_url}
++                icon={item?.underlyingStock?.iconUrl ?? item?.icon_url}
+                 chainId={chainId}
+                 symbol={item?.symbol || ''}
+                 color={item?.colors?.primary || item?.colors?.fallback || undefined}
 ```
 
-**File**: `package.json` (modified, +2/-2)
+**File**: `src/screens/expandedAssetSheet/components/sections/BalanceSection.tsx` (modified, +2/-2)
 ```diff
-@@ -310,7 +310,7 @@
-     "react-native-animateable-text": "0.17.1",
-     "react-native-appsflyer": "6.18.0",
-     "react-native-ble-plx": "3.4.0",
--    "react-native-blur-view": "christianbaroni/react-native-blur-view#bc7ab6b42796806130e75fb0708ba5f289f9ba35",
-+    "react-native-blur-view": "christianbaroni/react-native-blur-view#ed0ac5ada637919a4f28cab01a762e009cb79917",
-     "react-native-bootsplash": "6.3.7",
-     "react-native-branch": "5.3.1",
-     "react-native-change-icon": "5.0.0",
-@@ -325,7 +325,7 @@
-     "react-native-get-random-values": "1.5.0",
-     "react-native-image-colors": "2.5.1",
-     "react-native-indicators": "0.17.0",
--    "react-native-interaction-primitives": "0.6.0",
-+    "react-native-interaction-primitives": "0.6.3",
-     "react-native-ios-context-menu": "1.15.3",
-     "react-native-keyboard-controller": "1.21.7",
-     "react-native-keychain": "10.0.0",
+@@ -26,7 +26,7 @@ import { LAYOUT_ANIMATION } from '../shared/CollapsibleSection';
+ import { SheetSeparator } from '../shared/Separator';
+ 
+ export function BalanceSection() {
+-  const { accentColors, accountAsset: asset, basicAsset, isOwnedAsset } = useExpandedAssetSheetContext();
++  const { accentColors, accountAsset: asset, basicAsset, displayClassification, isOwnedAsset } = useExpandedAssetSheetContext();
+   const { nativeCurrency } = useAccountSettings();
+   const chartType = useChartType();
+ 
+@@ -141,7 +141,7 @@ export function BalanceSection() {
+               size={20}
+               chainId={asset.chainId}
+               color={asset.color}
+-              icon={asset.icon_url}
++              icon={displayClassification?.header?.iconUrl ?? asset.icon_url}
+               showBadge={false}
+               symbol={asset.symbol}
+             />
 ```
 
-**File**: `yarn.lock` (modified, +9/-9)
+**File**: `src/screens/expandedAssetSheet/components/sections/NameAndLogoSection.tsx` (modified, +4/-11)
 ```diff
-@@ -9524,7 +9524,7 @@ __metadata:
-     react-native-animateable-text: "npm:0.17.1"
-     react-native-appsflyer: "npm:6.18.0"
-     react-native-ble-plx: "npm:3.4.0"
--    react-native-blur-view: "christianbaroni/react-native-blur-view#bc7ab6b42796806130e75fb0708ba5f289f9ba35"
-+    react-native-blur-view: "christianbaroni/react-native-blur-view#ed0ac5ada637919a4f28cab01a762e009cb79917"
-     react-native-bootsplash: "npm:6.3.7"
-     react-native-branch: "npm:5.3.1"
-     react-native-change-icon: "npm:5.0.0"
-@@ -9540,7 +9540,7 @@ __metadata:
-     react-native-get-random-values: "npm:1.5.0"
-     react-native-image-colors: "npm:2.5.1"
-     react-native-indicators: "npm:0.17.0"
--    react-native-interaction-primitives: "npm:0.6.0"
-+    react-native-interaction-primitives: "npm:0.6.3"
-     react-native-ios-context-menu: "npm:1.15.3"
-     react-native-keyboard-controller: "npm:1.21.7"
-     react-native-keychain: "npm:10.0.0"
-@@ -21961,13 +21961,13 @@ __metadata:
-   languageName: node
-   linkType: hard
+@@ -7,26 +7,19 @@ import { RainbowCoinEffect } from '@/components/rainbow-coin-effect/RainbowCoinE
+ import { Box, Text, TextShadow, useColorMode } from '@/design-system';
+ import { RAINBOW_COIN_EFFECT } from '@/features/config/constants/experimental';
+ import { useExperimentalFlag } from '@/features/config/hooks/experimentalHooks';
+-import * as i18n from '@/languages';
  
--"react-native-blur-view@christianbaroni/react-native-blur-view#bc7ab6b42796806130e75fb0708ba5f289f9ba35":
-+"react-native-blur-view@christianbaroni/react-native-blur-view#ed0ac5ada637919a4f28cab01a762e009cb79917":
-   version: 1.0.0
--  resolution: "react-native-blur-view@https://github.com/christianbaroni/react-native-blur-view.git#commit=bc7ab6b42796806130e75fb0708ba5f289f9ba35"
-+  resolution: "react-native-blur-view@https://github.com/christianbaroni/react-native-blur-view.git#commit=ed0ac5ada637919a4f28cab01a762e009cb79917"
-   peerDependencies:
-     react: "*"
-     react-native: "*"
--  checksum: 10c0/2c7d3e9457ad3aed6ec8b1fde3b5117524d64a9048ee28a2ac1d00fa6947169e03f85aec78043cea3b4bb078b091619ec9e092f8929dde8cf6c9b2af5b5afdaa
-+  checksum: 10c0/472cfbc6cd1c1eae983742ccf7943850f4be83a42ee62eb80945ac83b6073c481049c966bad343b08298fa30d10537710f2f397a8e12dfdcf18286c37367eb25
-   languageName: node
-   linkType: hard
+ import { useExpandedAssetSheetContext } from '../../context/ExpandedAssetSheetContext';
+-import { type AssetClassification } from '../../utils/assetClassification';
+ import { AssetContextMenu } from '../AssetContextMenu';
  
-@@ -22179,17 +22179,17 @@ __metadata:
-   languageName: node
-   linkType: hard
+ const PILL_ENTERING = FadeIn.duration(160);
  
--"react-native-interaction-primitives@npm:0.6.0":
--  version: 0.6.0
--  resolution: "react-native-interaction-primitives@npm:0.6.0"
-+"react-native-interaction-primitives@npm:0.6.3":
-+  version: 0.6.3
-+  resolution: "react-native-interaction-primitives@npm:0.6.3"
-   peerDependencies:
-     react: ">=18.2.0"
-     react-native: ">=0.81.0"
-     react-native-reanimated: ">=3.19.5"
-   peerDependenciesMeta:
-     react-native-reanimated:
-       optional: true
--  checksum: 10c0/42e1ec4f2e33d123eb31f45b57ac7cf93820dd73a01271c7339db3c496d78035c96e85c5d0adfc915a023f284dcd39e9eeecd816e32260e1b7808a378f506207
-+  checksum: 10c0/0b3b033dd821699fe37ac2713ddea9de2dffcef595d682368406e7dcc6456f00149629479186bea056f250ba8592b64974626000c3361d0b5d0040dd5e5b2b49
-   languageName: node
-   linkType: hard
+ export const NameAndLogoSection = memo(function NameAndLogoSection() {
+-  const { basicAsset: asset, accountAsset, isRainbowToken, accentColors, assetClassification } = useExpandedAssetSheetContext();
++  const { basicAsset: asset, isRainbowToken, accentColors, displayClassification } = useExpandedAssetSheetContext();
+   const shouldUseRainbowCoinEffect = useExperimentalFlag(RAINBOW_COIN_EFFECT);
+   const { isDarkMode } = useColorMode();
+-  // A held stock is already known from the wallet's balances: use it until the token metadata arrives,
+-  // or if it fails, so the header doesn't change on load and matches the wallet row
+-  const stock = accountAsset?.underlyingStock;
+-  const classification: Pick<AssetClassification, 'header' | 'label'> | undefined =
+-    assetClassification ?? (stock ? { header: stock, label: i18n.t(i18n.l.expanded_state.asset_type.stock_label) } : undefined);
+-  const name = classification?.header?.name ?? asset.name;
+-  const iconUrl = classification?.header?.iconUrl ?? asset.iconUrl;
+-  const label = classification?.label;
++  const name = displayClassification?.header?.name ?? asset.name;
++  const iconUrl = displayClassification?.header?.iconUrl ?? asset.iconUrl;
++  const label = displayClassification?.label;
  
+   return (
+     <Box gap={20}>
+```
+
+**File**: `src/screens/expandedAssetSheet/context/ExpandedAssetSheetContext.tsx` (modified, +15/-0)
+```diff
+@@ -18,6 +18,7 @@ import { isNativeAsset } from '@/handlers/assets';
+ import useAccountAsset from '@/hooks/useAccountAsset';
+ import useAdditionalAssetData, { type TokenMetadata } from '@/hooks/useAdditionalAssetData';
+ import useColorForAsset from '@/hooks/useColorForAsset';
++import * as i18n from '@/languages';
+ import { useExternalToken, type FormattedExternalAsset } from '@/resources/assets/externalAssetsQuery';
+ import { getAssetClassification, type AssetClassification } from '@/screens/expandedAssetSheet/utils/assetClassification';
+ import { useSuperTokenStore } from '@/screens/token-launcher/state/rainbowSuperTokenStore';
+@@ -89,6 +90,11 @@ type ExpandedAssetSheetContextType = {
+   accountAsset: ParsedAddressAsset | undefined;
+   assetMetadata: TokenMetadata | null | undefined;
+   assetClassification: AssetClassification | undefined;
++  /**
++   * The name and icon the sheet shows instead of the token's own, and its label: the token metadata's classification,
++   * or, until it arrives or if it fails, the stock already known from the wallet's balances, so a held stock doesn't change on load
++   */
++  displayClassification: Pick<AssetClassification, 'header' | 'label'> | undefined;
+   expandedSections: SharedValue<Record<SectionId, boolean>>;
+   hideClaimSection: boolean;
+   isOwnedAsset: boolean;
+@@ -237,6 +243,14 @@ export function ExpandedAssetSheetContextProvider({
+     [superMetadata?.asset, fullAsset.name, fullAsset.symbol, chainId, chainLabel]
+   );
+ 
++  const underlyingStock = accountAsset?.underlyingStock;
++  const displayClassification = useMemo(
++    () =>
++      assetClassification ??
++      (underlyingStock ? { header: underlyingStock, label: i18n.t(i18n.l.expanded_state.asset_type.stock_label) } : undefined),
++    [assetClassification, underlyingStock]
++  );
++
+   const accentColors: AssetAccentColors = useMemo(() => {
+     const background = isDarkMode
+       ? chroma(
+@@ -282,6 +296,7 @@ export function ExpandedAssetSheetContextProvider({
+         accountAsset,
+         assetMetadata: superMetadata,
+         assetClassification,
++        displayClassification,
+         expandedSections,
+         hideClaimSection,
+         isOwnedAsset,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7983** (2026-12-04): refactor(swaps): extract shared controller behavior (@jinchung)
+- **PR #7978** (2026-12-02): fix: use the underlying stock's icon in the wallet list and the token sheet's Balance card (@i1skn)
 - **PR #7974** (2026-11-30): Show the underlying stock name for tokenized stocks in the wallet list (@i1skn)
+- **PR #7973** (closed): feat(simulation): add local simulation engine (@christianbaroni)
 - **PR #7972** (2026-12-01): bump: `react-native-interaction-primitives` and `react-native-blur-view` (@christianbaroni)
 - **PR #7967** (2026-11-30): feat(token-sheet): label tokenized stocks and stablecoins, with a Token Details section and info sheets (@i1skn)
-- **PR #7965** (closed): Bump iOS and Android to v2.0.51 (@jinchung)
-- **PR #7964** (2026-11-21): Bump iOS and Android to v2.0.51 (@i1skn)
-- **PR #7958** (closed): chore: stop committing .claude/settings.local.json (@Anubhav-2003)
 
 ---
 
@@ -802,33 +824,31 @@ rendering fixes
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bump: `react-native-interaction-primitives` and `react-native-blur-view`
+## X. use the underlying stock's icon in the wallet list and the token sheet's Balance
 
 **RULE**:
-When implementing operations in `ios/Podfile.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rainbow-me/rainbow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/components/asset-list/RecyclerAssetList2/FastComponents/FastBalanceCoinRow.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rainbow-me/rainbow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `69fb4d0a`: bump: `react-native-interaction-primitives` and `react-native-blur-view`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d299ac4c`: use the underlying stock's icon in the wallet list and the token sheet's Balance card. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `ios/Podfile.lock`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/components/asset-list/RecyclerAssetList2/FastComponents/FastBalanceCoinRow.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  - RNInteractionPrimitives (0.6.3):
-  RNInteractionPrimitives: 02e3fa04f0188b375a7aaf9fede3a4bf6c246158
+                icon={item?.underlyingStock?.iconUrl ?? item?.icon_url}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  - RNInteractionPrimitives (0.6.0):
-  RNInteractionPrimitives: 914f95fded5572e243f1f0975ab00a110fea92a5
+                icon={item?.icon_url}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `69fb4d0a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d299ac4c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

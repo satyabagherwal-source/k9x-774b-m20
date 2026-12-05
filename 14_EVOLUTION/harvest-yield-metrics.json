@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T07:23:12.982Z",
-  "total_cycles_completed": 15453,
-  "total_learnings_persisted": 15453,
-  "total_rules_promoted": 13406,
+  "last_updated": "2026-12-05T07:35:49.006Z",
+  "total_cycles_completed": 15455,
+  "total_learnings_persisted": 15455,
+  "total_rules_promoted": 13407,
   "history": [
-    {
-      "timestamp": "2026-12-04T18:11:29.106Z",
-      "repository": "arangodb/arangodb",
-      "learningId": "learn-github-arangodb-arangodb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T18:25:09.950Z",
-      "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",
-      "learningId": "learn-huggingface-akhaliq-minimax-h3-image-character-swap",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T18:25:13.653Z",
       "repository": "biomejs/biome",
@@ -1403,6 +1389,20 @@
       "repository": "RightNowAI/duplex-v0",
       "learningId": "learn-huggingface-rightnowai-duplex-v0",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T07:35:41.294Z",
+      "repository": "Qwen/Qwen-Image-2.1",
+      "learningId": "learn-huggingface-qwen-qwen-image-2-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T07:35:49.006Z",
+      "repository": "rainbow-me/rainbow",
+      "learningId": "learn-github-rainbow-me-rainbow",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
