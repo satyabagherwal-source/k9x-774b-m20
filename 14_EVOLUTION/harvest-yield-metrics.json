@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T06:52:35.515Z",
-  "total_cycles_completed": 15444,
-  "total_learnings_persisted": 15444,
-  "total_rules_promoted": 13401,
+  "last_updated": "2026-12-05T07:02:36.618Z",
+  "total_cycles_completed": 15449,
+  "total_learnings_persisted": 15449,
+  "total_rules_promoted": 13404,
   "history": [
-    {
-      "timestamp": "2026-12-04T17:52:11.349Z",
-      "repository": "briaai/RMBG-3.0",
-      "learningId": "learn-huggingface-briaai-rmbg-3-0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T17:52:13.374Z",
-      "repository": "codewhale-hq/Codewhale",
-      "learningId": "learn-github-codewhale-hq-codewhale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T17:52:19.522Z",
-      "repository": "microsoft/react-native-windows",
-      "learningId": "learn-github-microsoft-react-native-windows",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T17:52:21.478Z",
-      "repository": "k3s-io/k3s",
-      "learningId": "learn-github-k3s-io-k3s",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T17:52:26.209Z",
-      "repository": "apple/foundationdb",
-      "learningId": "learn-github-apple-foundationdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T18:11:12.534Z",
       "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
@@ -1402,6 +1367,41 @@
       "timestamp": "2026-12-05T06:52:35.515Z",
       "repository": "CaviraOSS/LongMemory",
       "learningId": "learn-github-caviraoss-longmemory",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T07:02:20.101Z",
+      "repository": "black-forest-labs/flung-8b",
+      "learningId": "learn-huggingface-black-forest-labs-flung-8b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T07:02:22.491Z",
+      "repository": "meta-llama/Llama-3.1-8B-Instruct",
+      "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T07:02:30.614Z",
+      "repository": "EhPanda-Team/EhPanda",
+      "learningId": "learn-github-ehpanda-team-ehpanda",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T07:02:34.034Z",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "learningId": "learn-github-aleo-labs-protocol-snarkos",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T07:02:36.618Z",
+      "repository": "crate/crate",
+      "learningId": "learn-github-crate-crate",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

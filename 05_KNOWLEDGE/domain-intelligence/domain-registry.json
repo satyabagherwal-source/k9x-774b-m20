@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T06:52:43.015Z",
-  "total_records": 3379,
+  "last_updated": "2026-12-05T07:03:05.461Z",
+  "total_records": 3382,
   "domains": {
     "A": {
       "total": 34,
@@ -96,7 +96,7 @@
       ]
     },
     "D": {
-      "total": 1220,
+      "total": 1223,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1317,7 +1317,10 @@
         "DOM-D-3283F486",
         "domain_intelligence-research-knowledge-intelligence-ai-coustics-quail-voice-focus-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-hf-ai-coustics-quail-voice-focus-learnings-core-",
-        "DOM-D-1274D420"
+        "DOM-D-1274D420",
+        "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flung-8b-core-invariants",
+        "DOM-D-D60D1B95",
+        "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flung-8b-learnings-core-inv"
       ]
     },
     "E": {
@@ -9483,10 +9486,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "5f49149ac4287e87bfe8f4b4446abac2be9324b9fe954c8473598a135a9be1d0",
-      "created_at": "2026-12-05T04:20:01.673Z"
+      "content_hash": "e16f49f563f18257f5f1c18027e85c6481f39b8dc8123c2892cb5558d7295e91",
+      "created_at": "2026-12-05T07:02:34.527Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -24133,8 +24136,8 @@
       "title": "Architecture Intelligence: EhPanda-Team/EhPanda Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ehpanda-team-ehpanda-architecture-intelligence-ehpanda-team-ehpanda-core-invaria.md",
       "repository": "EhPanda-Team/EhPanda",
-      "content_hash": "d9cdcbc8cdfb450e57691386087a5fd886ea6fd5ffb9c099c133a5b2198d74ca",
-      "created_at": "2026-12-01T08:45:04.961Z"
+      "content_hash": "41db996ef812d3091b4ee46d4e0e1c5bc37b97bc6b748f1c3d568f5db0c9bca8",
+      "created_at": "2026-12-05T07:02:31.168Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apache-shardingsphere-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-apache-shardingsphere-core-invariants",
@@ -24160,8 +24163,8 @@
       "title": "Architecture Intelligence: ehpanda-team-ehpanda-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ehpanda-team-ehpanda-learnings-architecture-intelligence-ehpanda-team-ehpanda-le.md",
       "repository": "ehpanda-team-ehpanda-learnings",
-      "content_hash": "2674fbc16552c361cb469f4e6e3a2d4530bdeb2629be5611b06de6dabdb6dcb7",
-      "created_at": "2026-12-01T08:45:16.834Z"
+      "content_hash": "f997366b572b7755edf0d913e6f3933e640d825b5a2fdd8330bf7d936421becd",
+      "created_at": "2026-12-05T07:03:05.461Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apache-shardingsphere-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-apache-shardingsphere-learnings-core-invariants",
@@ -30532,8 +30535,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-3.1-8B-Instruct Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-3-1-8b-instruct-research-knowledge-intelligence-meta-llama-l.md",
       "repository": "meta-llama/Llama-3.1-8B-Instruct",
-      "content_hash": "7e2221c7764f309092c79a60af4decdffe26375e71c961d91a2bebac4f9a6ce1",
-      "created_at": "2026-12-01T12:43:21.910Z"
+      "content_hash": "3ca502407063cf964c10920a6ca6a197bf9342225339290e64efc489bf80d345",
+      "created_at": "2026-12-05T07:02:22.744Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learnings-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learnings-co",
@@ -30541,8 +30544,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-3.1-8b-instruct-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-3-1-8b-instruct-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-meta-llama-llama-3.1-8b-instruct-learnings",
-      "content_hash": "24868f237313e0245d666067ba505356174ddc18cef64c75ca3945df5b95f45b",
-      "created_at": "2026-12-01T12:43:33.868Z"
+      "content_hash": "d9629a1785442e11be259174df53bf4b517551b502c429649033e947e89a24e2",
+      "created_at": "2026-12-05T07:03:04.326Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-teleocr-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-teleocr-core-invariants",
@@ -53427,8 +53430,8 @@
       "title": "Content & Information Intelligence: crate/crate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crate-crate-content-information-intelligence-crate-crate-core-invariants.md",
       "repository": "crate/crate",
-      "content_hash": "e594ee9388c1ab286848cecf592c01e4a4775d2c03b94ecb13617eb9bb86f4a8",
-      "created_at": "2026-12-01T16:08:13.124Z"
+      "content_hash": "07e22ae74e62f386eff82affa6b8f14e0fff5accbb230d6709b3161916504e81",
+      "created_at": "2026-12-05T07:02:37.098Z"
     },
     "domain_intelligence-content-information-intelligence-crate-crate-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-crate-crate-learnings-core-invariants",
@@ -58416,6 +58419,66 @@
       "repository": "neuralnomadsai-codenomad-learnings",
       "content_hash": "44db11059a43941e7174aadb3d46b0aea498fb1aaac566a30790621cc6689956",
       "created_at": "2026-12-05T05:59:03.750Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flung-8b-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flung-8b-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: black-forest-labs/flung-8b Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flung-8b-research-knowledge-intelligence-black-forest-labs-.md",
+      "repository": "black-forest-labs/flung-8b",
+      "content_hash": "13f87ae1bfd54d26b1aa9fe438c492f5306fbac150843b40a7437101555623ba",
+      "created_at": "2026-12-05T07:02:20.347Z"
+    },
+    "DOM-D-D60D1B95": {
+      "record_id": "DOM-D-D60D1B95",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): black-forest-labs/flung-8b",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-black-forest-labs-flung-8b-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/black-forest-labs/flung-8b](https://huggingface.co/black-forest-labs/flung-8b))  \n> **Source Version**: `hf-black-for`  \n> **License**: Open-Source",
+      "content_hash": "b22dc27630e24608f021c55e523b0a758bcebd38c1d2736c3e4b913ef304d851",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-black-forest-labs-flung-8b-learnings.md`  \n> **Source**: huggingface ([https://hu -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-black-forest-labs-flung-8b-learnings.md`  \n> **Source**: huggingface ([https://hu",
+      "provenance": {
+        "source_uri": "project://hf-black-forest-labs-flung-8b/hf-black-forest-labs-flung-8b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T07:02:40.263Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-black-forest-labs-flung-8b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-black-forest-labs-flung-8b"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-05T07:03:03.298Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flung-8b-learnings-core-inv": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flung-8b-learnings-core-inv",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flung-8b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flung-8b-learnings-research-knowledge-intelligence-hf-black.md",
+      "repository": "hf-black-forest-labs-flung-8b-learnings",
+      "content_hash": "1ae77e82f050a21a4acbb9b48c5b99340ac02b1b9f43fa15c0cb2cb0ce82a33f",
+      "created_at": "2026-12-05T07:03:03.740Z"
     }
   }
 }

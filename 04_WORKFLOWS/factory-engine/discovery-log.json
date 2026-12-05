@@ -23287,5 +23287,17 @@
     "qualityScore": 1662,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-05T05:56:08.715Z"
+  },
+  {
+    "name": "black-forest-labs/flung-8b",
+    "fullName": "black-forest-labs/flung-8b",
+    "url": "https://huggingface.co/black-forest-labs/flung-8b",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: black-forest-labs/flung-8b (124 likes, 223 downloads)",
+    "likes": 124,
+    "downloads": 223,
+    "qualityScore": 1463,
+    "discoveredAt": "2026-12-05T07:00:05.547Z"
   }
 ]

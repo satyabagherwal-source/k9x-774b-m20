@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T06:52:43.367Z",
-  "total_verified_learnings": 9224,
+  "last_updated": "2026-12-05T07:03:05.698Z",
+  "total_verified_learnings": 9225,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30763,
+  "total_items": 30770,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112818,25 +112818,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "1c437cb9",
-      "content_hash": "5f49149ac4287e87bfe8f4b4446abac2be9324b9fe954c8473598a135a9be1d0",
+      "content_hash": "e16f49f563f18257f5f1c18027e85c6481f39b8dc8123c2892cb5558d7295e91",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T04:20:01.673Z"
+      "persisted_at": "2026-12-05T07:02:34.527Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
+      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "1c437cb9",
-      "content_hash": "0273bb4cc910bd49c454a5169ac417892bf9f7baa72b07f55bf9f8c18fa1f97a",
+      "content_hash": "56e39754b6bf0cdcea98e1f408398480c211888611ac73dac327d67bfc7d42d4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T04:20:02.005Z"
+      "persisted_at": "2026-12-05T07:02:34.741Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -216983,13 +216983,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "provablehq-snarkos",
+      "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
       "source_version": "1c437cb9",
-      "content_hash": "e4e613f689f7c039ece1dfd5012d795cefd164995303e2187bf46bc21c65b1f7",
-      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "content_hash": "f2bfc31c9f00dbc7018a79286e0e7fa15834f5f6dc14fd0812f9f2b349eaefb8",
+      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -217114,7 +217114,7 @@
         {
           "number": 10818,
           "title": "Empirical Invariant Guard in release-version",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 10837,
@@ -217192,7 +217192,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T04:20:00.491Z",
+      "verified_at": "2026-12-05T07:02:33.768Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221121,8 +221121,8 @@
       "slug": "crate-crate",
       "platform": "github",
       "source_url": "https://github.com/crate/crate",
-      "source_version": "870b5721",
-      "content_hash": "e9f45a9796ecf42b7907fd5c0d03bcc0b2aa12349fe0f9b9c871c185e6e51b15",
+      "source_version": "84f73329",
+      "content_hash": "c2e631d075548d733c5db03a49f65a893d7866cb485cca2d17feb50b1959b047",
       "dossier_path": "07_PROJECT_LEARNING/crate-crate-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crate-crate-learnings.md",
       "promoted_rules": [
@@ -221200,6 +221200,11 @@
           "number": 12179,
           "title": "NPE on UPDATE when OBJECT with generated sub-col is NULL",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12374,
+          "title": "Normalize URI scheme to lower case in COPY FROM",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221207,7 +221212,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T05:25:41.764Z",
+      "verified_at": "2026-12-05T07:02:36.305Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221261,10 +221266,10 @@
       "relative_path": "08_VERIFICATION/crate-crate-verification-protocol-empirical-defect-shield-for-crate-crate.md",
       "title": "Verification Protocol: Empirical Defect Shield for crate/crate",
       "repository": "crate/crate",
-      "source_version": "870b5721",
-      "content_hash": "ea814e108dc304dc68816078553aa5df0c34f1603a6459a0fd45b6b76368f64e",
+      "source_version": "84f73329",
+      "content_hash": "528ccb765656bd433cec3ff9ac7f84db5b6c305e509b4c6cfe49a93a709b1bb4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T05:25:42.819Z"
+      "persisted_at": "2026-12-05T07:02:37.362Z"
     },
     "candidate_directive-ci-add-risc-v-64-kernel-and-ovmf-binaries-docker-push-action": {
       "item_id": "candidate_directive-ci-add-risc-v-64-kernel-and-ovmf-binaries-docker-push-action",
@@ -261443,8 +261448,8 @@
       "slug": "ehpanda-team-ehpanda",
       "platform": "github",
       "source_url": "https://github.com/EhPanda-Team/EhPanda",
-      "source_version": "3b2ab842",
-      "content_hash": "051201e110e98076278224984678ce8ad27a217167904c914bfb6b958d3582a3",
+      "source_version": "e8c08208",
+      "content_hash": "29662f95497aac7cfaa052435fe938315da9bf35976e857d88dacfec810b0858",
       "dossier_path": "07_PROJECT_LEARNING/ehpanda-team-ehpanda-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ehpanda-team-ehpanda-learnings.md",
       "promoted_rules": [
@@ -261462,6 +261467,11 @@
           "number": 11537,
           "title": "ci(20-15): tag the release once on the built commit",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12373,
+          "title": "publish the deltas an update's PAL ADP lists",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -261469,7 +261479,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T08:45:03.909Z",
+      "verified_at": "2026-12-05T07:02:30.373Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261511,10 +261521,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ehpanda-team-ehpanda-architecture-intelligence-ehpanda-team-ehpanda-core-invaria.md",
       "title": "Architecture Intelligence: EhPanda-Team/EhPanda Core Invariants",
       "repository": "EhPanda-Team/EhPanda",
-      "source_version": "3b2ab842",
-      "content_hash": "d9cdcbc8cdfb450e57691386087a5fd886ea6fd5ffb9c099c133a5b2198d74ca",
+      "source_version": "e8c08208",
+      "content_hash": "41db996ef812d3091b4ee46d4e0e1c5bc37b97bc6b748f1c3d568f5db0c9bca8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T08:45:04.961Z"
+      "persisted_at": "2026-12-05T07:02:31.168Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ehpanda-team-ehpanda": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ehpanda-team-ehpanda",
@@ -261523,10 +261533,10 @@
       "relative_path": "08_VERIFICATION/ehpanda-team-ehpanda-verification-protocol-empirical-defect-shield-for-ehpanda-t.md",
       "title": "Verification Protocol: Empirical Defect Shield for EhPanda-Team/EhPanda",
       "repository": "EhPanda-Team/EhPanda",
-      "source_version": "3b2ab842",
-      "content_hash": "09c72e5df9daab9a3ea79a0d9571b28668ba56e3e23b5f03838db2ef0757f03b",
+      "source_version": "e8c08208",
+      "content_hash": "40644479c0a191038f3c2d48b1c4ec6634b515012ac81539875a38c9db7f64f0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T08:45:05.245Z"
+      "persisted_at": "2026-12-05T07:02:31.387Z"
     },
     "learn-github-apache-shardingsphere": {
       "learning_id": "learn-github-apache-shardingsphere",
@@ -261745,9 +261755,9 @@
       "title": "Architecture Intelligence: ehpanda-team-ehpanda-learnings Core Invariants",
       "repository": "ehpanda-team-ehpanda-learnings",
       "source_version": "HEAD",
-      "content_hash": "2674fbc16552c361cb469f4e6e3a2d4530bdeb2629be5611b06de6dabdb6dcb7",
+      "content_hash": "f997366b572b7755edf0d913e6f3933e640d825b5a2fdd8330bf7d936421becd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T08:45:16.834Z"
+      "persisted_at": "2026-12-05T07:03:05.461Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ehpanda-team-ehpanda-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ehpanda-team-ehpanda-learnings",
@@ -261757,9 +261767,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ehpanda-team-ehpanda-learnings",
       "repository": "ehpanda-team-ehpanda-learnings",
       "source_version": "HEAD",
-      "content_hash": "704cfcd18dc3a20eb2110bb57d20e68d1ccb4079e78c7cc83f0b572ba89f9c48",
+      "content_hash": "07e40fe4db3c5b250602e5a07f527445e55c6b3f437d8e5bfc0136df13f668e3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T08:45:17.133Z"
+      "persisted_at": "2026-12-05T07:03:05.698Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apache-shardingsphere-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-apache-shardingsphere-learnings-core-invariants",
@@ -293023,7 +293033,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
       "source_version": "hf-meta-llama-llama-3.1-8b-instruct",
-      "content_hash": "8b9b5d90a594696405b9630d18929c86a91c36e00c493763448eeeb6f61ff5d1",
+      "content_hash": "c1e3ee5159c4f358d76ac81e8d7b1c71fccad4b08afa31fac3bdfff41a1351d5",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md",
       "promoted_rules": [],
@@ -293032,7 +293042,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T12:43:21.369Z",
+      "verified_at": "2026-12-05T07:02:22.196Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -293049,9 +293059,9 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-3.1-8B-Instruct Core Invariants",
       "repository": "meta-llama/Llama-3.1-8B-Instruct",
       "source_version": "hf-meta-llama-llama-3.1-8b-instruct",
-      "content_hash": "7e2221c7764f309092c79a60af4decdffe26375e71c961d91a2bebac4f9a6ce1",
+      "content_hash": "3ca502407063cf964c10920a6ca6a197bf9342225339290e64efc489bf80d345",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T12:43:21.910Z"
+      "persisted_at": "2026-12-05T07:02:22.744Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learnings-co": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learnings-co",
@@ -293061,9 +293071,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-3.1-8b-instruct-learnings Core Invariants",
       "repository": "hf-meta-llama-llama-3.1-8b-instruct-learnings",
       "source_version": "HEAD",
-      "content_hash": "24868f237313e0245d666067ba505356174ddc18cef64c75ca3945df5b95f45b",
+      "content_hash": "d9629a1785442e11be259174df53bf4b517551b502c429649033e947e89a24e2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T12:43:33.868Z"
+      "persisted_at": "2026-12-05T07:03:04.326Z"
     },
     "learn-huggingface-xingchen-agi-teleocr": {
       "learning_id": "learn-huggingface-xingchen-agi-teleocr",
@@ -368718,25 +368728,25 @@
       "rule_number": 10818,
       "title": "Empirical Invariant Guard in release-version",
       "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "27da81ce",
+      "source_version": "1c437cb9",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-27T03:35:20.835Z"
+      "verified_at": "2026-12-05T07:02:33.768Z"
     },
     "candidate_directive-empirical-invariant-guard-in-release-version": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-release-version",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-HYI2-empirical-invariant-guard-in-release-version.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-F4U6-empirical-invariant-guard-in-release-version.md",
       "title": "Empirical Invariant Guard in release-version",
-      "repository": "aleo-labs-protocol-snarkos-learnings",
-      "source_version": "HEAD",
-      "content_hash": "9fd8f19445f581857fb4fb8411e9af54b50a945b3d5701c6edcd4da92e096e92",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "source_version": "1c437cb9",
+      "content_hash": "6991eb5b93071b950e7db4984eb3227aadbfd2866e2589f40d6988e41e4f041c",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T03:35:26.959Z"
+      "persisted_at": "2026-12-05T07:02:34.308Z"
     },
     "rule-10819": {
       "learning_id": "rule-10819",
@@ -398152,10 +398162,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crate-crate-content-information-intelligence-crate-crate-core-invariants.md",
       "title": "Content & Information Intelligence: crate/crate Core Invariants",
       "repository": "crate/crate",
-      "source_version": "c5ab2bca",
-      "content_hash": "e594ee9388c1ab286848cecf592c01e4a4775d2c03b94ecb13617eb9bb86f4a8",
+      "source_version": "84f73329",
+      "content_hash": "07e22ae74e62f386eff82affa6b8f14e0fff5accbb230d6709b3161916504e81",
       "domain_letter": "I",
-      "persisted_at": "2026-12-01T16:08:13.124Z"
+      "persisted_at": "2026-12-05T07:02:37.098Z"
     },
     "domain_intelligence-content-information-intelligence-crate-crate-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-crate-crate-learnings-core-invariants",
@@ -426660,6 +426670,109 @@
       "content_hash": "ceb3a1c4cb27a6b5be215936e10086917a6dbe5b907357f3ea4bfcf02e02b758",
       "domain_letter": "F",
       "persisted_at": "2026-12-05T06:52:40.274Z"
+    },
+    "learn-huggingface-black-forest-labs-flung-8b": {
+      "learning_id": "learn-huggingface-black-forest-labs-flung-8b",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "black-forest-labs/flung-8b",
+      "repository": "black-forest-labs/flung-8b",
+      "slug": "hf-black-forest-labs-flung-8b",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/black-forest-labs/flung-8b",
+      "source_version": "hf-black-forest-labs-flung-8b",
+      "content_hash": "22276e6251ef41fb092c77986a9a5c1e1fd2aefba75bbf36d52c4ae5713855df",
+      "dossier_path": "07_PROJECT_LEARNING/hf-black-forest-labs-flung-8b-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-black-forest-labs-flung-8b-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-05T07:02:19.803Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flung-8b-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flung-8b-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flung-8b-research-knowledge-intelligence-black-forest-labs-.md",
+      "title": "Research & Knowledge Intelligence: black-forest-labs/flung-8b Core Invariants",
+      "repository": "black-forest-labs/flung-8b",
+      "source_version": "hf-black-forest-labs-flung-8b",
+      "content_hash": "13f87ae1bfd54d26b1aa9fe438c492f5306fbac150843b40a7437101555623ba",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-05T07:02:20.347Z"
+    },
+    "rule-12373": {
+      "learning_id": "rule-12373",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12373,
+      "title": "publish the deltas an update's PAL ADP lists",
+      "source_url": "https://github.com/EhPanda-Team/EhPanda",
+      "source_version": "e8c08208",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T07:02:30.373Z"
+    },
+    "candidate_directive-publish-the-deltas-an-update-s-pal-adp-lists": {
+      "item_id": "candidate_directive-publish-the-deltas-an-update-s-pal-adp-lists",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FSNI-publish-the-deltas-an-update-s-pal-adp-lists.md",
+      "title": "publish the deltas an update's PAL ADP lists",
+      "repository": "ehpanda-team-ehpanda-learnings",
+      "source_version": "HEAD",
+      "content_hash": "87950169f67a068a3a2f6bba0f17078ca4c972b3d9d47786bced1b8ce99f577f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T07:03:05.180Z"
+    },
+    "rule-12374": {
+      "learning_id": "rule-12374",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12374,
+      "title": "Normalize URI scheme to lower case in COPY FROM",
+      "source_url": "https://github.com/crate/crate",
+      "source_version": "84f73329",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T07:02:36.305Z"
+    },
+    "candidate_directive-normalize-uri-scheme-to-lower-case-in-copy-from": {
+      "item_id": "candidate_directive-normalize-uri-scheme-to-lower-case-in-copy-from",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F6TT-normalize-uri-scheme-to-lower-case-in-copy-from.md",
+      "title": "Normalize URI scheme to lower case in COPY FROM",
+      "repository": "crate/crate",
+      "source_version": "84f73329",
+      "content_hash": "9d3b650dcb83efca8c0e1b68445bb230cb2f3b4aedabf54784cfbf6d4d3cfdad",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-05T07:02:36.882Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flung-8b-learnings-core-inv": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flung-8b-learnings-core-inv",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flung-8b-learnings-research-knowledge-intelligence-hf-black.md",
+      "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flung-8b-learnings Core Invariants",
+      "repository": "hf-black-forest-labs-flung-8b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1ae77e82f050a21a4acbb9b48c5b99340ac02b1b9f43fa15c0cb2cb0ce82a33f",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-05T07:03:03.740Z"
     }
   },
   "ai-builder-brain": {

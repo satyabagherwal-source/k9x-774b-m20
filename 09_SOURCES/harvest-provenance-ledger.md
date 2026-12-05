@@ -16340,3 +16340,9 @@ Every entry in this ledger must capture:
 | `learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0` | `https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-05T06:52:22.283Z |
 | `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `13ee3a2b` | Multi-dimensional audit evidence | 2026-12-05T06:52:23.269Z |
 | `learn-github-caviraoss-longmemory` | `https://github.com/CaviraOSS/LongMemory` | `022886df` | Multi-dimensional audit evidence | 2026-12-05T06:52:35.507Z |
+| `learn-huggingface-black-forest-labs-flung-8b` | `https://huggingface.co/black-forest-labs/flung-8b` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-05T07:02:20.096Z |
+| `learn-huggingface-meta-llama-llama-3-1-8b-instruct` | `https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-05T07:02:22.487Z |
+| `learn-github-ehpanda-team-ehpanda` | `https://github.com/EhPanda-Team/EhPanda` | `e8c08208` | Multi-dimensional audit evidence | 2026-12-05T07:02:30.610Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `1c437cb9` | Multi-dimensional audit evidence | 2026-12-05T07:02:34.030Z |
+| `learn-github-crate-crate` | `https://github.com/crate/crate` | `84f73329` | Multi-dimensional audit evidence | 2026-12-05T07:02:36.613Z |
+| `learn-dom-d-d60d1b95` | `project://hf-black-forest-labs-flung-8b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-black-forest-labs-flung-8b-learnings.md` | 2026-12-05T07:03:03.330Z |

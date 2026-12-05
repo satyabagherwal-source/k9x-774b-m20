@@ -5700,3 +5700,7 @@ https://huggingface.co/ai-coustics/quail-voice-focus
 # --- Automatically Discovered by AI Scout Engine [2026-12-05T05:58:41.025Z] ---
 # [HIGH-PERF-SYSTEMS] NeuralNomadsAI/CodeNomad (1662 score) - CodeNomad: The command center that puts AI coding on steroids.
 https://github.com/NeuralNomadsAI/CodeNomad
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-05T07:02:13.572Z] ---
+# [HUGGINGFACE-AI-MODELS] black-forest-labs/flung-8b (1463 score) - Verified Hugging Face Model: black-forest-labs/flung-8b (124 likes, 223 download
+https://huggingface.co/black-forest-labs/flung-8b

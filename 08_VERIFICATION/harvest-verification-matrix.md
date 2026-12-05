@@ -16307,3 +16307,9 @@
 | `CYCLE-20261205-20LH` | `2026-12-05T06:52:22.277Z` | `stabilityai/stable-diffusion-xl-base-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-stabilityai-stable-diffusion-xl-base-1.0-learnings.md` | Yes (`19c6a978...`) |
 | `CYCLE-20261205-21CV` | `2026-12-05T06:52:23.263Z` | `o2sh/onefetch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12372` | Yes (`100cc93b...`) |
 | `CYCLE-20261205-2AST` | `2026-12-05T06:52:35.501Z` | `CaviraOSS/LongMemory` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`08569ac5...`) |
+| `CYCLE-20261205-ETVG` | `2026-12-05T07:02:20.092Z` | `black-forest-labs/flung-8b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flung-8b-learnings.md` | Yes (`22276e62...`) |
+| `CYCLE-20261205-EVPV` | `2026-12-05T07:02:22.483Z` | `meta-llama/Llama-3.1-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md` | Yes (`c1e3ee51...`) |
+| `CYCLE-20261205-F1ZI` | `2026-12-05T07:02:30.606Z` | `EhPanda-Team/EhPanda` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12373` | Yes (`29662f95...`) |
+| `CYCLE-20261205-F4MI` | `2026-12-05T07:02:34.026Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 10818` | Yes (`f2bfc31c...`) |
+| `CYCLE-20261205-F6M9` | `2026-12-05T07:02:36.609Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12374` | Yes (`c2e631d0...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T07:03:03.330Z` | `hf-black-forest-labs-flung-8b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-D60D1B95` [Domain D] | Yes (`b22dc276...`) |

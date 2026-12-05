@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T06:41:00.746Z",
+  "updated_at": "2026-12-05T07:03:04.838Z",
   "stats": {
-    "total_discovered": 14486,
-    "approved_pending_harvest": 13765,
+    "total_discovered": 14488,
+    "approved_pending_harvest": 13767,
     "harvested_count": 0,
     "rejected_count": 721,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13770,
+      "COMMUNITY_AND_EXPERT": 13772,
       "OFFICIAL_DOCUMENTATION": 415,
       "STANDARDS_AND_SPECIFICATIONS": 184,
       "ENGINEERING_BLOGS": 8,
@@ -313675,6 +313675,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
         "fileName": "infiniflow-infinity-learnings.md"
+      }
+    },
+    "SRC-E92152ECB59A": {
+      "id": "SRC-E92152ECB59A",
+      "url": "https://huggingface.co/black-forest-labs/flung-8b",
+      "title": "https://huggingface.co/black-forest-labs/flung-8b",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T07:03:03.387Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-black-forest-labs-flung-8b-learnings.md",
+        "fileName": "hf-black-forest-labs-flung-8b-learnings.md"
+      }
+    },
+    "SRC-8FD16FAABA3D": {
+      "id": "SRC-8FD16FAABA3D",
+      "url": "https://github.com/%7B",
+      "title": "https://github.com/%7B",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T07:03:04.838Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ehpanda-team-ehpanda-learnings.md",
+        "fileName": "ehpanda-team-ehpanda-learnings.md"
       }
     }
   }

@@ -4,22 +4,22 @@
 {
   "source_repository": "crate/crate",
   "source_url": "https://github.com/crate/crate",
-  "source_version": "870b5721",
+  "source_version": "84f73329",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T05:25:42.339Z",
+  "timestamp": "2026-12-05T07:02:36.881Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-crate-crate",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [crate/crate](https://github.com/crate/crate) (Revision: `870b5721`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T05:25:42.339Z`  
+> **Provenance**: Harvested from [crate/crate](https://github.com/crate/crate) (Revision: `84f73329`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T07:02:36.881Z`  
 > **Learning ID**: `learn-github-crate-crate`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `crate/crate` (Commit: `870b5721`)
+- **Target Repository**: `crate/crate` (Commit: `84f73329`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crate-crate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crate/crate](https://github.com/crate/crate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T05:25:40.641Z  
+> **Harvest Timestamp**: 2026-12-05T07:02:35.395Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -566,573 +566,115 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2ce140e9` (2026-12-03)
-**Commit Message**: Fix NPE on UPDATE when OBJECT with generated sub-col is NULL
+### Incident Patch 1: `84f73329` (2026-12-04)
+**Commit Message**: Normalize URI scheme to lower case in COPY FROM
 
-When an `OBJECT` column isn't part of the `UPDATE` assignments, its
-current value is taken from the stored doc and its generated
-sub-columns are removed so that they are re-generated while indexing.
-If the object value was `NULL`, `Maps.removeByPath` was called with a
-null map, resulting in a `NullPointerException`.
+URI schemes are case-insensitive (RFC 3986), but COPY FROM handled
+them case-sensitively in a few places:
 
-Skip removing generated sub-columns when the object value is `NULL`, so
-that the column stays `NULL`.
+- The `FileInputFactory` lookup used the scheme as written, so e.g.
+  `S3://` or `FILE://` didn't use their registered factory and fell
+  back to the JDK URL handlers.
+- `LocalFsFileInput` only detected and expanded globs for a lower
+  case `file:` scheme, so `FILE:///tmp/*.json` wasn't expanded.
+- The `file://host/...` validation in `toURI` only applied to a
+  lower case `file` scheme.
 
-Fixes: #20752
+Normalize the scheme to lower case once in `FileReadingIterator.toURI`
+so that all later checks and lookups see a consistent scheme.
 
-**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +12/-0)
+**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +4/-0)
 ```diff
-@@ -152,3 +152,15 @@ Fixes
+@@ -46,6 +46,10 @@ series.
+ Fixes
+ =====
  
-   With the fix, all shards are searched instead of only the shard the filter
-   value is routed to, which may result in slower queries.
++- Fixed an issue that caused :ref:`COPY FROM <sql-copy-from>` to ignore globs
++  or to not use the dedicated handler (e.g. for ``s3://``) when the URI scheme
++  was not written in lower case, e.g. ``FILE:///tmp/*.json``.
 +
-+- Fixed an issue that caused ``UPDATE`` statements to fail with a
-+  ``NullPointerException`` on rows where an ``OBJECT`` column with a generated
-+  sub-column is ``NULL``, e.g.::
-+
-+      CREATE TABLE t (
-+        id INTEGER PRIMARY KEY,
-+        v INTEGER,
-+        o OBJECT AS (t TEXT GENERATED ALWAYS AS gen_random_text_uuid())
-+      );
-+      INSERT INTO t (id, v, o) VALUES (1, 1, NULL);
-+      UPDATE t SET v = 2 WHERE id = 1;
+ - Fixed an issue that caused ``UPDATE`` statements changing object columns and
+   adding a new subcolumn as part of the update to only affect the first row
+   instead of all matching rows.
 ```
 
-**File**: `server/src/main/java/io/crate/execution/dml/UpdateToInsert.java` (modified, +1/-1)
+**File**: `server/src/main/java/io/crate/execution/engine/collect/files/FileReadingIterator.java` (modified, +8/-2)
 ```diff
-@@ -253,7 +253,7 @@ public IndexItem convert(Doc doc, Symbol[] updateAssignments, Object[] excludedV
-             } else {
-                 insertValues[i] = ref.accept(eval, values).value();
-                 // object columns' generated sub-columns' values are removed such that they can be re-generated while indexing.
--                if (ref.valueType().id() == ObjectType.ID) {
-+                if (ref.valueType().id() == ObjectType.ID && insertValues[i] != null) {
-                     for (var child : table.getLeafReferences(ref)) {
-                         if (!(child instanceof GeneratedReference genRef)) {
-                             continue;
-```
-
-**File**: `server/src/test/java/io/crate/execution/dml/upsert/UpdateToInsertTest.java` (modified, +26/-4)
-```diff
-@@ -23,10 +23,10 @@
- 
- 
- import static io.crate.testing.Asserts.assertThat;
--import static org.assertj.core.api.Assertions.assertThat;
- import static org.assertj.core.api.Assertions.assertThatThrownBy;
- 
- import java.util.Arrays;
-+import java.util.HashMap;
+@@ -37,6 +37,7 @@
+ import java.util.Collection;
+ import java.util.Iterator;
  import java.util.List;
++import java.util.Locale;
  import java.util.Map;
- 
-@@ -160,9 +160,7 @@ public void test_generated_columns_are_excluded() throws Exception {
- 
-     @Test
-     public void test_checks_are_ignored() throws Exception {
--        /**
--         * Checks can be ignored because the index operation afterwards will run them.
--         **/
-+        // Checks can be ignored because the index operation afterwards will run them.
-         SQLExecutor e = SQLExecutor.of(clusterService)
-             .addTable("create table tbl (x int check (x > 10))");
-         DocTableInfo table = e.resolveTableInfo("tbl");
-@@ -445,4 +443,28 @@ primary key (x, y)
-         assertThat(item.pkValues()).containsExactly("1", "10");
-         assertThat(item.insertValues()).containsExactly(1, 20, 10);
-     }
-+
-+    @Test
-+    public void test_update_with_null_object_having_generated_sub_column() throws Exception {
-+        SQLExecutor e = SQLExecutor.of(clusterService)
-+            .addTable("create table tbl (x int, o object as (a int, t text generated always as gen_random_text_uuid()))");
-+        DocTableInfo table = e.resolveTableInfo("tbl");
-+        UpdateToInsert updateToInsert = new UpdateToInsert(
-+            e.nodeCtx,
-+            new CoordinatorTxnCtx(e.getSessionSettings()),
-+            table,
-+            new String[] { "x" },
-+            null
-+        );
-+        Map<String, Object> source = new HashMap<>();
-+        source.put("x", 1);
-+        source.put("o", null);
-+        Doc doc = doc(UUIDs.randomBase64UUID(), List.of(), source);
-+        IndexItem item = updateToInsert.convert(
-+            doc,
-+            new Symbol[] { Literal.of(2) },
-+            new Object[] {}
-+        );
-+        assertThat(item.insertValues()).containsExactly(2, null);
-+    }
- }
-```
-
-**File**: `server/src/test/java/io/crate/integrationtests/UpdateIntegrationTest.java` (modified, +50/-11)
-```diff
-@@ -28,7 +28,6 @@
- import static io.crate.testing.Asserts.assertThat;
- import static io.crate.testing.TestingHelpers.printedTable;
- import static io.netty.handler.codec.http.HttpResponseStatus.BAD_REQUEST;
--import static org.assertj.core.api.Assertions.assertThat;
- import static org.assertj.core.api.Assertions.assertThatThrownBy;
- import static org.assertj.core.api.Fail.fail;
- 
-@@ -46,7 +45,7 @@
- 
- public class UpdateIntegrationTest extends IntegTestCase {
- 
--    private Setup setup = new Setup(sqlExecutor);
-+    private final Setup setup = new Setup(sqlExecutor);
- 
-     @Test
-     public void testUpdate() throws Exception {
-@@ -1293,6 +1292,7 @@ b int default round(random() * 10),
-     public void test_can_assign_object_containing_default_sub_columns_to_null() {
-         execute("""
-             create table t (
-+                id int primary key,
-                 a int default -1,
-                 b int default round(random() * 10),
-                 i int,
-@@ -1309,23 +1309,36 @@ b int default round(random() * 10),
-                 c int
-             )
-             """);
--        execute("insert into t values (1, 2, 3, {a=4, b=5, i=6, o={a=7, b=8, i=9}}, 10)");
-+        execute("insert into t values (1, 1, 2, 3, {a=4, b=5, i=6, o={a=7, b=8, i=9}}, 10)");
-+        execute("insert into t (id, o, c) values (2, null, 20), (3, {a=null, b=null, i=6, o={a=null, b=null, i=9}}, 30)");
-         execute("refresh table t");
--        execute("select * from t");
--        assertThat(response).hasRows("1| 2| 3| {a=4, b=5, i=6, o={a=7, b=8, i=9}}| 10");
-+        execute("select id, a, b, i, o, c from t where id = 1");
-+        assertThat(response).hasRows("1| 1| 2| 3| {a=4, b=5, i=6, o={a=7, b=8, i=9}}| 10");
- 
--        execute("update t set o['o']=null");
-+        // Updating an unrelated column must keep NULL objects and NULL default sub-columns as NULL
-+        execute("update t set c = c + 1 where id = 2");
-+        assertThat(response).hasRowCount(1);
-+        execute("update t set c = c + 1 where id > 2");
-+        assertThat(response).hasRowCount(1);
-         execute("refresh table t");
--        execute("select o['o']['a'], o['o']['b'], o['o']['i'] from t");
-+        execute("select id, o, c from t where id > 1 order by id");
-+        assertThat(response).hasRows(
-+            "2| NULL| 21",
-+            "3| {a=NULL, b=NULL, i=6, o={a=NULL, b=NULL, i=9}}| 31"
-+        );
-+
-+        execute("update t set o['o']=null where id = 1");
-+        execute("refresh table t");
-+        execute("select o['o']['a'], o['o']['b'], o['o']['i'] from t where id = 1");
-         assertThat(response).hasRows("NULL| NULL| NULL");
--        execute("select a, b, i, o['a'], o['b'], o['i'] from t");
-+        execute("select a, b, i, o['a'], o['b'], o['i'] from t where id = 1");
-         assertThat(response).hasRows("1| 2| 3| 4| 5| 6"); // unchanged
- 
--        execute("update t set o=null");
-+        execute("update t set o=null where id = 1");
-         execute("refresh table t");
--        execute("select o['a'], o['b'], o['i'], o['o']['a'], o['o']['b'], o['o']['i'] from t");
-+        execute("select o['a'], o['b'], o['i'], o['o']['a'], o['o']['b'], o['o']['i'] from t where id = 1");
-         assertThat(response).hasRows("NULL| NULL| NULL| NULL| NULL| NULL");
--        execute("select a, b, i from t");
-+        execute("select a, b, i from t where id = 1");
-         assertThat(response).hasRows("1| 2| 3"); // unchanged
-     }
- 
-@@ -1643,4 +1656,30 @@ public void test_update_dynamic_object_adding_column_updates_all_rows() throws E
-             "3| {x=10, y=10}"
-         );
-     }
-+
-+    @Test
-+    public void test_update_row_with_null_object_having_generated_sub_column() {
-+        execute("""
-+            CREATE TABLE tbl (
-+                id INTEGER PRIMARY KEY,
-+                v INTEGER,
-+                o OBJECT AS (a INTEGER, t TEXT GENERATED ALWAYS AS gen_random_text_uuid())
-+            ) WITH (number_of_replicas = 0)
-+            """);
-+        execute("INSERT INTO tbl (id, v, o) VALUES (1, 1, NULL), (2, 2, NULL), (3, 1, {a=1})");
-+        execute("REFRESH TABLE tbl");
-+
-+        execute("UPDATE tbl SET v = 3 WHERE id = 1");
-+        assertThat(response).hasRowCount(1);
-+        execute("UPDATE tbl SET v = 4 WHERE v = 2");
-+        assertThat(response).hasRowCount(1);
-+        execute("REFRESH TABLE tbl");
-+
-+        execute("SELECT id, v, o IS NULL, o['t'] IS NOT NULL FROM tbl ORDER BY id");
-+        assertThat(response).hasRows(
-+            "1| 3| true| false",
-+            "2| 4| true| false",
-+            "3| 1| false| true"
-+        );
-+    }
- }
-```
-
----
-
-### Incident Patch 2: `870b5721` (2026-12-02)
-**Commit Message**: Exclude dropped null valued subcolumns when reading stored objects
-
-**File**: `docs/appendices/release-notes/6.6.0.rst` (modified, +3/-0)
-```diff
-@@ -139,6 +139,9 @@ Administration and Operations
- - Changed :ref:`ALTER USER <ref-alter-user>` to require the ``AL`` privilege
-   when setting or resetting their own :ref:`JWT properties <auth_jwt>`.
- 
-+- Improved handling of dropped null-valued object sub-columns when reading
-+  their parent object.
-+
- Client interfaces
- -----------------
- 
-```
-
-**File**: `server/src/main/java/io/crate/expression/reference/doc/lucene/SourceParser.java` (modified, +2/-0)
-```diff
-@@ -43,6 +43,7 @@
- import org.elasticsearch.common.xcontent.XContentParser;
- import org.elasticsearch.common.xcontent.XContentParser.Token;
- import org.elasticsearch.common.xcontent.XContentType;
-+import org.jspecify.annotations.Nullable;
- 
- import io.crate.metadata.ColumnIdent;
- import io.crate.metadata.doc.SysColumns;
-@@ -102,6 +103,7 @@ public SourceParser(UnaryOperator<String> lookupNameBySourceKey,
-         this.strictMode = strictMode;
-     }
- 
-+    @Nullable
-     public String storageIdentToDisplayIdent(String storageIdent) {
-         return this.lookupNameBySourceKey.apply(storageIdent);
-     }
-```
-
-**File**: `server/src/main/java/io/crate/types/ObjectType.java` (modified, +15/-4)
-```diff
-@@ -110,10 +110,21 @@ public ValueIndexer<Map<String, Object>> valueIndexer(RelationName table,
-         public Map<String, Object> decode(ColumnIdent column, SourceParser sourceParser, Version tableVersion, byte[] bytes) {
-             try (StreamInput in = new ByteBufferStreamInput(ByteBuffer.wrap(bytes))) {
-                 in.setVersion(tableVersion);
--                return in.readMap(streamInput -> tableVersion.onOrAfter(Version.V_6_6_0) ?
--                        sourceParser.storageIdentToDisplayIdent(streamInput.readString()) :
--                        streamInput.readString(),
--                    StreamInput::readGenericValue);
-+                Map<String, Object> storedValues = in.readMap(
-+                    StreamInput::readString,
-+                    StreamInput::readGenericValue
-+                );
-+                if (tableVersion.before(Version.V_6_6_0)) {
-+                    return storedValues;
-+                }
-+                Map<String, Object> values = HashMap.newHashMap(storedValues.size());
-+                for (var entry : storedValues.entrySet()) {
-+                    String displayName = sourceParser.storageIdentToDisplayIdent(entry.getKey());
-+                    if (displayName != null) {
-+                        values.put(displayName, entry.getValue());
-+                    }
-+                }
-+                return values;
-             } catch (IOException e) {
-                 throw new UncheckedIOException(e);
+ import java.util.Objects;
+ import java.util.concurrent.CompletableFuture;
+@@ -416,10 +417,15 @@ public static URI toURI(String fileUri) {
+             return Paths.get(fileUri).toUri();
+         } else {
+             URI uri = URI.create(fileUri);
+-            if (uri.getScheme() == null) {
++            String scheme = uri.getScheme();
++            if (scheme == null) {
+                 throw new IllegalArgumentException("relative fileURIs are not allowed");
              }
-```
-
-**File**: `server/src/test/java/io/crate/integrationtests/AlterTableIntegrationTest.java` (modified, +20/-0)
-```diff
-@@ -136,6 +136,26 @@ public void test_alter_table_drop_leaf_subcolumn() {
-             .hasMessageContaining("Column o['oo']['b'] unknown");
-     }
- 
-+    @Test
-+    public void test_drop_null_valued_subcolumns_from_stored_object() {
-+        execute("create table t (id int primary key, o object as (a int, b int, c int)) "
-+            + "with (number_of_replicas = 0)");
-+        execute("insert into t (id, o) values (1, {a=null, b=null, c=null})");
-+        execute("refresh table t");
-+
-+        execute("alter table t drop column o['a'], drop column o['b']");
-+
-+        execute("select o from t");
-+        assertThat(response).hasRows("{c=NULL}");
-+
-+        execute("alter table t add column o['a'] int");
-+        execute("insert into t (id, o) values (2, {a=null, b=null})");
-+        execute("refresh table t");
-+
-+        execute("select id, o from t order by id");
-+        assertThat(response).hasRows("1| {c=NULL}", "2| {a=NULL, b=NULL}");
-+    }
-+
-     @Test
-     public void test_alter_table_drop_leaf_subcolumn_with_parent_object_array() {
-         // Use same names for sub-cols at different level of nesting
-```
-
----
-
-### Incident Patch 3: `da374167` (2026-11-25)
-**Commit Message**: Use column OIDs as storage keys for null-valued subcolumns
-
-Display names instead of OIDs used as storage keys broke null-valued
-subcolumns after column renames.
-
-Use column OIDs for known subcolumns and `_u_<column_name>` for unknown
-subcolumns. This ensures a one-to-one mapping between storage keys and
-display names. Also, OID based storage keys for known subcolumns enable
-null-valued subcolumn renames.
-
-Enable the new storage format only for tables created on 6.6.0 or later.
-
-Fixes https://github.com/crate/crate/issues/20653
-
-**File**: `docs/appendices/release-notes/6.6.0.rst` (modified, +5/-0)
-```diff
-@@ -57,6 +57,11 @@ Changes
- SQL Statements
- --------------
- 
-+- Improved :ref:`RENAME COLUMN <sql-alter-table-rename-column>` to preserve
-+  null-valued object sub-columns when they are renamed. This applies to tables
-+  created on CrateDB 6.6.0 or later. Tables created on earlier versions retain
-+  the old name for null-valued sub-columns after a rename.
-+
- SQL Standard and PostgreSQL Compatibility
- -----------------------------------------
- 
-```
-
-**File**: `server/src/main/java/io/crate/execution/dml/ObjectIndexer.java` (modified, +24/-8)
-```diff
-@@ -127,14 +127,29 @@ public void indexValue(Map<String, Object> value, IndexDocumentBuilder docBuilde
-             String k = entry.getKey();
-             Object v = entry.getValue();
-             try {
--                if (children.containsKey(k) == false) {
--                    translogWriter.writeFieldName(this.unknownColumnPrefix + k);
--                    translogWriter.writeValue(v);
--                    columnsToStore.put(k, v);
--                } else if (v == null) {
--                    translogWriter.writeFieldName(k);
--                    translogWriter.writeValue(null);
--                    columnsToStore.put(k, null);
-+                if (docBuilder.getTableVersionCreated().onOrAfter(Version.V_6_6_0)) {
-+                    Child child = children.get(k);
-+                    if (child == null) {
-+                        String storageIdentFoUnknownCol = this.unknownColumnPrefix + k;
-+                        translogWriter.writeFieldName(storageIdentFoUnknownCol);
-+                        translogWriter.writeValue(v);
-+                        columnsToStore.put(storageIdentFoUnknownCol, v);
-+                    } else if (v == null) {
-+                        String childName = child.reference.storageIdentLeafName();
-+                        translogWriter.writeFieldName(childName);
-+                        translogWriter.writeValue(null);
-+                        columnsToStore.put(childName, null);
-+                    }
-+                } else {
-+                    if (children.containsKey(k) == false) {
-+                        translogWriter.writeFieldName(this.unknownColumnPrefix + k);
-+                        translogWriter.writeValue(v);
-+                        columnsToStore.put(k, v);
-+                    } else if (v == null) {
-+                        translogWriter.writeFieldName(k);
-+                        translogWriter.writeValue(null);
-+                        columnsToStore.put(k, null);
-+                    }
-                 }
-             } catch (IOException e) {
-                 throw new UncheckedIOException(e);
-@@ -161,6 +176,7 @@ public void indexValue(Map<String, Object> value, IndexDocumentBuilder docBuilde
-         translogWriter.endObject();
-     }
- 
-+    // All keys in 'v' must be in storage key format
-     public static BytesReference toBytes(Map<String, Object> v, Version version) {
-         try (BytesStreamOutput out = new BytesStreamOutput()) {
-             out.setVersion(version);
-```
-
-**File**: `server/src/main/java/io/crate/expression/reference/doc/lucene/SourceParser.java` (modified, +4/-0)
-```diff
-@@ -102,6 +102,10 @@ public SourceParser(UnaryOperator<String> lookupNameBySourceKey,
-         this.strictMode = strictMode;
-     }
- 
-+    public String storageIdentToDisplayIdent(String storageIdent) {
-+        return this.lookupNameBySourceKey.apply(storageIdent);
-+    }
-+
-     public void register(ColumnIdent docColumn, DataType<?> type) {
-         assert docColumn.name().equals(SysColumns.DOC.name()) && docColumn.path().size() > 0
-             : "All columns registered for sourceParser must start with _doc";
-```
-
-**File**: `server/src/main/java/io/crate/types/ObjectType.java` (modified, +4/-1)
-```diff
-@@ -110,7 +110,10 @@ public ValueIndexer<Map<String, Object>> valueIndexer(RelationName table,
-         public Map<String, Object> decode(ColumnIdent column, SourceParser sourceParser, Version tableVersion, byte[] bytes) {
-             try (StreamInput in = new ByteBufferStreamInput(ByteBuffer.wrap(bytes))) {
-                 in.setVersion(tableVersion);
--                return in.readMap(StreamInput::readString, StreamInput::readGenericValue);
-+                return in.readMap(streamInput -> tableVersion.onOrAfter(Version.V_6_6_0) ?
-+                        sourceParser.storageIdentToDisplayIdent(streamInput.readString()) :
-+                        streamInput.readString(),
-+                    StreamInput::readGenericValue);
-             } catch (IOException e) {
-                 throw new UncheckedIOException(e);
+-            if (uri.getScheme().equals("file") && !uri.getSchemeSpecificPart().startsWith("///")) {
++            String lowerCaseScheme = scheme.toLowerCase(Locale.ROOT);
++            if (scheme.equals(lowerCaseScheme) == false) {
++                uri = URI.create(lowerCaseScheme + fileUri.substring(scheme.length()));
++            }
++            if (lowerCaseScheme.equals(LocalFsFileInputFactory.NAME) && !uri.getSchemeSpecificPart().startsWith("///")) {
+                 throw new IllegalArgumentException("Invalid fileURI");
              }
+             return uri;
 ```
 
-**File**: `server/src/test/java/io/crate/execution/dml/IndexerTest.java` (modified, +2/-3)
+**File**: `server/src/test/java/io/crate/execution/engine/collect/files/FileReadingCollectorTest.java` (modified, +23/-0)
 ```diff
-@@ -1589,10 +1589,9 @@ o object as (a int, b int as o['a']+1, c int)
-         ParsedDocument parsedDocument = indexer.index(item(MapBuilder.newMapBuilder().put("a", null).put("c", 1).map()));
-         assertThat(source(parsedDocument, table)).isEqualTo("{\"o\":{\"a\":null,\"b\":null,\"c\":1}}");
- 
--        // notice null valued sub-columns and non-null sub-columns are persisted differently
-         Map<String, Object> storedValue = new HashMap<>();
--        storedValue.put("a", null);
--        storedValue.put("b", null);
-+        storedValue.put("2", null); // "2" is the oid for 'a'
-+        storedValue.put("3", null); // "3" is the oid for 'b'
-         assertThat(parsedDocument.doc().getField("1").binaryValue()) // "1" is the oid for 'o'
-             .isEqualTo(ObjectIndexer.toBytes(storedValue, Version.CURRENT).toBytesRef());
-         assertThat(parsedDocument.doc().getField("4").numericValue()).isEqualTo(1); // "4" is the oid for 'c'
-```
-
-**File**: `server/src/test/java/io/crate/execution/dml/MixedVersionStorageTest.java` (modified, +53/-0)
-```diff
-@@ -27,6 +27,7 @@
- import java.util.HashMap;
- import java.util.List;
- import java.util.Map;
-+import java.util.concurrent.atomic.AtomicLong;
- 
- import org.elasticsearch.Version;
- import org.junit.Test;
-@@ -38,6 +39,58 @@
- 
- public class MixedVersionStorageTest extends CrateDummyClusterServiceUnitTest {
+@@ -136,12 +136,35 @@ public void testRelativeImport() throws Throwable {
+             .hasMessage("relative fileURIs are not allowed");
+     }
  
 +    @Test
-+    public void test_object_storage_format_from_6_6() throws Exception {
-+        var oid = new AtomicLong();
-+        var builder = new QueryTester.Builder(
-+            THREAD_POOL,
-+            clusterService,
-+            Version.V_6_6_0,
-+            "create table t (o object(ignored) as (a int))",
-+            oid::incrementAndGet
-+        );
-+        Map<String, Object> value = new HashMap<>();
-+        value.put("a", null);
-+        value.put("unknown", 20);
-+        var parsedDocument = builder.indexValuesAndGetDocument(List.of("o"), value);
-+        Map<String, Object> storedValue = new HashMap<>();
-+        storedValue.put("2", null); // OID of o['a']
-+        storedValue.put("_u_unknown", 20);
-+        assertThat(parsedDocument.doc().getField("1").binaryValue())
-+            .isEqualTo(ObjectIndexer.toBytes(storedValue, Version.V_6_6_0).toBytesRef());
-+
-+        try (var tester = builder.build()) {
-+            assertThat(tester.runQuery("o", "true")).isEqualTo(List.of(value));
-+            IndexerTest.assertTranslogParses(parsedDocument, tester.tableInfo(), Version.V_6_6_0);
-+        }
++    public void test_to_uri_normalizes_only_the_scheme_to_lower_case() {
++        assertThat(FileReadingIterator.toURI("HTTPS://Example.com/Some/Path.json"))
++            .hasToString("https://Example.com/Some/Path.json");
++        assertThat(FileReadingIterator.toURI("File:///Some/Path.json"))
++            .hasToString("file:///Some/Path.json");
 +    }
 +
 +    @Test
-+    public void test_object_storage_format_before_6_6() throws Exception {
-+        var oid = new AtomicLong();
-+        var builder = new QueryTester.Builder(
-+            THREAD_POOL,
-+            clusterService,
-+            Version.V_5_10_0,
-+            "create table t (o object(ignored) as (a int))",
-+            oid::incrementAndGet
-+        );
-+        Map<String, Object> value = new HashMap<>();
-+        value.put("a", null);
-+        value.put("unknown", 20);
-+        var parsedDocument = builder.indexValuesAndGetDocument(List.of("o"), value);
-+        Map<String, Object> storedValue = new HashMap<>();
-+        storedValue.put("a", null);
-+        storedValue.put("unknown", 20);
-+        assertThat(parsedDocument.doc().getField("1").binaryValue())
-+            .isEqualTo(ObjectIndexer.toBytes(storedValue, Version.V_5_10_0).toBytesRef());
-+
-+        try (var tester = builder.build()) {
-+            assertThat(tester.runQuery("o", "true")).isEqualTo(List.of(value));
-+            IndexerTest.assertTranslogParses(parsedDocument, tester.tableInfo(), Version.V_5_10_0);
++    public void test_file_uri_without_triple_slash_is_rejected_regardless_of_scheme_case() {
++        for (String scheme : List.of("file", "FILE", "File")) {
++            assertThatThrownBy(() -> collect(scheme + "://host/some/path.json"))
++                .isExactlyInstanceOf(IllegalArgumentException.class)
++                .hasMessage("Invalid fileURI");
 +        }
 +    }
 +
      @Test
-     public void test_reading_5_9_tables_with_raw() throws Exception {
- 
-```
-
-**File**: `server/src/test/java/io/crate/integrationtests/AlterTableIntegrationTest.java` (modified, +25/-0)
-```diff
-@@ -345,6 +345,31 @@ CONSTRAINT c_1 CHECK("o2"['a22'] < ("a2" + "c"))
-         assertThat(response).hasRows("a2", "o2", "o2['a22']", "o2['b']", "c");
+     public void testCollectFromUriWithGlob() throws Throwable {
+         List<LineCursor> result = collect(fileToURI(tmpFile.getParentFile()) + "file*.json");
+         assertThat(result).containsExactly(expectedResult(tmpFile));
      }
  
-+    // https://github.com/crate/crate/issues/20653
 +    @Test
-+    public void test_rename_null_valued_object_subcolumn() {
-+        execute("create table t (id int, o object as (x int))");
-+        execute("insert into t values (1, {x=1}), (2, {x=null})");
-+        execute("refresh table t");
-+
-+        execute("alter table t rename column o['x'] to o['z']");
-+
-+        execute("select id, o from t order by id");
-+        assertThat(response).hasRows("1| {z=1}", "2| {z=NULL}");
-+    }
-+
-+    @Test
-+    public void test_rename_nested_null_valued_object_subcolumn() {
-+        execute("create table t (id int, o object as (a object as (b int)))");
-+        execute("insert into t values (1, {a={b=1}}), (2, {a={b=null}})");
-+        execute("refresh table t");
-+
-+        execute("alter table t rename column o['a']['b'] to o['a']['c']");
-+
-+        execute("select id, o from t order by id");
-+        assertThat(response).hasRows("1| {a={c=1}}", "2| {a={c=NULL}}");
++    public void test_collect_from_uri_with_glob_and_upper_case_scheme() throws Throwable {
++        String globUri = fileToURI(tmpFile.getParentFile()).toString().replaceFirst("^file:", "FILE:") + "file*.json";
++        assertThat(collect(globUri)).containsExactly(expectedResult(tmpFile));
 +    }
 +
      @Test
-     public void test_add_sub_column_to_ignored_parent_if_table_is_not_empty_logs_warning() throws Exception {
-         execute("CREATE TABLE t1 (obj object(ignored))");
-```
-
-**File**: `server/src/test/java/io/crate/integrationtests/ObjectColumnTest.java` (modified, +1/-1)
-```diff
-@@ -499,7 +499,7 @@ public void test_add_sub_column_with_numeric_name_into_ignored_object() {
-         execute("refresh table t");
-         execute("SELECT _raw FROM t");
-         assertThat(response).hasRows(
--            "{\"1\":\"[1 1 32 1 0 0 0 2]\",\"2\":1}"
-+            "{\"1\":\"[1 4 5f 75 5f 32 1 0 0 0 2]\",\"2\":1}"
-         );
- 
-         execute("SELECT * FROM t");
+     public void testCollectFromDirectory() throws Throwable {
+         List<LineCursor> result = collect(fileToURI(tmpFile.getParentFile()) + "*");
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #20776** (2026-12-04): Normalize URI scheme to lower case in COPY FROM (backport #20775) (@mergify[bot])
+- **PR #20775** (2026-12-04): Normalize URI scheme to lower case in COPY FROM (@matriv)
 - **PR #20774** (2026-12-03): Fix inserting arrays into undefined object sub-columns (backport #20714) (@mergify[bot])
 - **PR #20764** (2026-12-03): Fix NPE on UPDATE when OBJECT with generated sub-col is NULL (backport #20763) (@mergify[bot])
 - **PR #20763** (2026-12-03): Fix NPE on UPDATE when OBJECT with generated sub-col is NULL (@matriv)
 - **PR #20762** (2026-12-03): Fix Maps.removeByPath (backport #20760) (@mergify[bot])
-- **PR #20761** (2026-12-03): Fix: missing rows when filtering on OBJECT CLUSTERED BY col (backport #20759) (@mergify[bot])
-- **PR #20760** (2026-12-03): Fix Maps.removeByPath (@matriv)
 
 ---
 
@@ -1152,13 +694,13 @@ Fixes https://github.com/crate/crate/issues/20653
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NPE on UPDATE when OBJECT with generated sub-col is NULL
+## X. Normalize URI scheme to lower case in COPY FROM
 
 **RULE**:
 When implementing operations in `docs/appendices/release-notes/6.5.3.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate/crate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2ce140e9`: NPE on UPDATE when OBJECT with generated sub-col is NULL. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `84f73329`: Normalize URI scheme to lower case in COPY FROM. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/appendices/release-notes/6.5.3.rst`.
@@ -1166,18 +708,10 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
+- Fixed an issue that caused :ref:`COPY FROM <sql-copy-from>` to ignore globs
+  or to not use the dedicated handler (e.g. for ``s3://``) when the URI scheme
+  was not written in lower case, e.g. ``FILE:///tmp/*.json``.
 
-- Fixed an issue that caused ``UPDATE`` statements to fail with a
-  ``NullPointerException`` on rows where an ``OBJECT`` column with a generated
-  sub-column is ``NULL``, e.g.::
-
-      CREATE TABLE t (
-        id INTEGER PRIMARY KEY,
-        v INTEGER,
-        o OBJECT AS (t TEXT GENERATED ALWAYS AS gen_random_text_uuid())
-      );
-      INSERT INTO t (id, v, o) VALUES (1, 1, NULL);
-      UPDATE t SET v = 2 WHERE id = 1;
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1187,7 +721,7 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2ce140e9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `84f73329` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

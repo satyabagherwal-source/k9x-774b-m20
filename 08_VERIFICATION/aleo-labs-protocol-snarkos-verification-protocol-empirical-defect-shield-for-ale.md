@@ -4,22 +4,22 @@
 {
   "source_repository": "aleo-labs-protocol/snarkOS",
   "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-  "source_version": "b8d52708",
+  "source_version": "1c437cb9",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-05T02:02:49.271Z",
+  "timestamp": "2026-12-05T07:02:34.308Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aleo-labs-protocol-snarkos",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS) (Revision: `b8d52708`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T02:02:49.271Z`  
+> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS) (Revision: `1c437cb9`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T07:02:34.308Z`  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `aleo-labs-protocol/snarkOS` (Commit: `b8d52708`)
+- **Target Repository**: `aleo-labs-protocol/snarkOS` (Commit: `1c437cb9`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T02:02:47.116Z  
+> **Harvest Timestamp**: 2026-12-05T07:02:33.192Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1834,364 +1834,803 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `187aaad3` (2026-12-04)
-**Commit Message**: Stop the metrics exporter on every exit, and require a clean shutdown
+### Incident Patch 1: `1c437cb9` (2026-12-05)
+**Commit Message**: Merge pull request #4863 from aleo-labs-protocol/ci/merge-release/v5.1-into-staging
 
-The exporter's thread outlives the runtime that `Start::parse` builds,
-so a startup that failed after metrics started left the exporter
-listening in a process that embeds the CLI. `parse` now holds a guard
-that stops it however startup or the node ends, and
-`shut_down_metrics` only acts on its first call. If the recorder can't
-be installed, `initialize_metrics` stops the exporter it started before
-it panics.
+Merge release/v5.1 into staging
 
-`stop_node` falls back to SIGKILL, after which validator 0's log shows
-no shutdown, so the full upgrade test could pass without one. It now
-fails unless validator 0 exits cleanly.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01UYfmmNiFXgL3xQEDqFA8LB
-
-**File**: `.ci/test_full_upgrade.sh` (modified, +7/-0)
+**File**: `.cargo/release-version` (modified, +1/-1)
 ```diff
-@@ -643,7 +643,14 @@ log "Upgrade test passed: all nodes upgraded to PR snarkos, the network kept adv
- surplus_tasks="There are [0-9]+ surplus live tasks"
- 
- # Stop upgraded validator 0, so that the checks below cover how this build shuts down with metrics.
-+# `stop_node` falls back to SIGKILL, after which the log shows no shutdown at all, so require the
-+# node to exit cleanly.
-+validator_0_pid=${PIDS[0]}
- stop_node 0
-+if ! wait "$validator_0_pid"; then
-+  log "❌ Test failed! Upgraded validator 0 did not shut down cleanly."
-+  exit 1
-+fi
- 
- # Only the release binary may log the certificate sync race error or the surplus task error. Clients
- # do not sync certificates.
+@@ -1 +1 @@
+-v5.0.0
+\ No newline at end of file
++v5.1.0
+\ No newline at end of file
 ```
 
-**File**: `cli/src/commands/start.rs` (modified, +5/-0)
+**File**: `Cargo.lock` (modified, +22/-22)
 ```diff
-@@ -488,6 +488,11 @@ impl Start {
-         #[cfg(all(feature = "cuda", target_arch = "x86_64"))]
-         log_msm_cutoff("CUDA", snarkvm::algorithms::msm::CUDA_MIN_BASES_VAR, VariableBase::cuda_min_bases())?;
+@@ -5693,7 +5693,7 @@ dependencies = [
  
-+        // The metrics exporter runs on a thread of its own, which outlives this runtime, so stop it
-+        // however startup or the node ends.
-+        #[cfg(feature = "metrics")]
-+        let _metrics_shutdown = metrics::MetricsShutdownGuard;
-+
-         // Initialize the runtime.
-         let runtime = Self::runtime();
-         let handle = runtime.handle().clone();
+ [[package]]
+ name = "snarkos"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "built",
+  "clap",
+@@ -5716,15 +5716,15 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-account"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "colored",
+  "snarkvm",
+ ]
+ 
+ [[package]]
+ name = "snarkos-cli"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anstyle",
+  "anyhow",
+@@ -5765,7 +5765,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-display"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "crossterm",
+@@ -5779,7 +5779,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-ledger-distribution"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -5807,7 +5807,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -5850,7 +5850,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-bft"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "async-recursion",
+@@ -5902,7 +5902,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-bft-events"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "bytes",
+@@ -5925,7 +5925,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-bft-ledger-service"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -5943,7 +5943,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-bft-storage-service"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "bytes",
+@@ -5956,7 +5956,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-cdn"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "bincode",
+@@ -5977,7 +5977,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-consensus"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "cfg-if",
+@@ -6003,7 +6003,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-metrics"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "built",
+  "metrics-exporter-prometheus",
+@@ -6017,7 +6017,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-network"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "built",
+@@ -6038,7 +6038,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-rest"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "axum",
+@@ -6078,7 +6078,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-router"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -6111,7 +6111,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-router-messages"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "bytes",
+  "indexmap 2.14.2",
+@@ -6129,7 +6129,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-sync"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -6157,7 +6157,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-sync-communication-service"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "async-trait",
+  "shuttle-tokio-impl",
+@@ -6166,7 +6166,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-sync-locators"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "indexmap 2.14.2",
+@@ -6177,7 +6177,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-tcp"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -6195,7 +6195,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-utilities"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "parking_lot",
 ```
 
-**File**: `node/metrics/src/lib.rs` (modified, +24/-4)
+**File**: `Cargo.toml` (modified, +21/-21)
 ```diff
-@@ -35,7 +35,7 @@ use std::{
-     sync::{
-         Arc,
-         OnceLock,
--        atomic::{AtomicUsize, Ordering},
-+        atomic::{AtomicBool, AtomicUsize, Ordering},
-         mpsc,
-     },
-     thread,
-@@ -45,6 +45,8 @@ use tokio::sync::Notify;
+@@ -1,6 +1,6 @@
+ [package]
+ name = "snarkos"
+-version = "5.0.0"
++version = "5.1.0"
+ authors = [ "The Aleo Team <hello@aleo.org>" ]
+ description = "A decentralized operating system"
+ homepage = "https://aleo.org"
+@@ -196,84 +196,84 @@ version = "0.2"
  
- /// Stops the metrics exporter; see [`shut_down_metrics`].
- static EXPORTER_STOP: OnceLock<Arc<Notify>> = OnceLock::new();
-+/// Whether [`shut_down_metrics`] has stopped the metrics exporter.
-+static EXPORTER_STOPPED: AtomicBool = AtomicBool::new(false);
+ [workspace.dependencies.snarkos-account]
+ path = "account"
+-version = "=5.0.0"
++version = "=5.1.0"
  
- /// Initializes the metrics and starts the metrics exporter.
- ///
-@@ -124,7 +126,11 @@ pub fn initialize_metrics(ip: Option<SocketAddr>) {
-         .recv()
-         .expect("the metrics exporter's thread stopped")
-         .expect("can't build the prometheus exporter");
--    metrics::set_global_recorder(recorder).expect("can't install the prometheus recorder");
-+    if let Err(error) = metrics::set_global_recorder(recorder) {
-+        // Nothing else holds this exporter's stop handle, so stop it here.
-+        stop.notify_one();
-+        panic!("can't install the prometheus recorder: {error:?}");
-+    }
-     if EXPORTER_STOP.set(stop).is_err() {
-         // Note: unreachable in practice, as installing the recorder twice fails above.
-         tracing::warn!("The metrics exporter was already initialized");
-@@ -148,15 +154,29 @@ pub fn initialize_metrics(ip: Option<SocketAddr>) {
-     set_build_info();
- }
+ [workspace.dependencies.snarkos-cli]
+ path = "cli"
+-version = "=5.0.0"
++version = "=5.1.0"
  
--/// Stops the metrics exporter, if one was started.
-+/// Stops the metrics exporter, if one was started. Calls after the first do nothing.
- pub fn shut_down_metrics() {
--    if let Some(stop) = EXPORTER_STOP.get() {
-+    if let Some(stop) = EXPORTER_STOP.get()
-+        && !EXPORTER_STOPPED.swap(true, Ordering::Relaxed)
-+    {
-         tracing::info!("Shutting down the metrics exporter...");
-         // Note: `notify_one` stores a permit, so the exporter stops even if it is not waiting yet.
-         stop.notify_one();
-     }
- }
+ [workspace.dependencies.snarkos-display]
+ path = "display"
+-version = "=5.0.0"
++version = "=5.1.0"
  
-+/// Stops the metrics exporter when dropped; see [`shut_down_metrics`].
-+///
-+/// The exporter runs on a thread of its own, which outlives the runtime that started the node. A caller
-+/// holds this guard so that the exporter stops however the node's startup or run ends.
-+pub struct MetricsShutdownGuard;
-+
-+impl Drop for MetricsShutdownGuard {
-+    fn drop(&mut self) {
-+        shut_down_metrics();
-+    }
-+}
-+
- pub fn update_block_metrics<N: Network>(block: &Block<N>) {
-     use snarkvm::ledger::ConfirmedTransaction;
+ [workspace.dependencies.snarkos-node]
+ path = "node"
+-version = "=5.0.0"
++version = "=5.1.0"
  
+ [workspace.dependencies.snarkos-node-bft]
+ path = "node/bft"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node-bft-events]
+ path = "node/bft/events"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node-bft-storage-service]
+ path = "node/bft/storage-service"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node-bft-ledger-service]
+ path = "node/bft/ledger-service"
+-version = "=5.0.0"
++version = "=5.1.0"
+ default-features = false
+ 
+ [workspace.dependencies.snarkos-node-consensus]
+ path = "node/consensus"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node-cdn]
+ path = "node/cdn"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node-metrics]
+ path = "node/metrics"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node-network]
+ path = "node/network"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node-router]
+ path = "node/router"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node-router-messages]
+ path = "node/router/messages"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node-rest]
+ path = "node/rest"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node-sync]
+ path = "node/sync"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node-sync-communication-service]
+ path = "node/sync/communication-service"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node-sync-locators]
+ path = "node/sync/locators"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node-tcp]
+ path = "node/tcp"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-utilities]
+ path = "utilities"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [[bin]]
+ name = "snarkos"
+```
+
+**File**: `account/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "snarkos-account"
+-version = "5.0.0"
++version = "5.1.0"
+ authors = [ "The Aleo Team <hello@aleo.org>" ]
+ description = "Account for a decentralized operating system"
+ homepage = "https://aleo.org"
+```
+
+**File**: `cli/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "snarkos-cli"
+-version = "5.0.0"
++version = "5.1.0"
+ authors = [ "The Aleo Team <hello@aleo.org>" ]
+ description = "Command-line interface for snarkOS"
+ homepage = "https://aleo.org"
+```
+
+**File**: `display/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "snarkos-display"
+-version = "5.0.0"
++version = "5.1.0"
+ authors = [ "The Aleo Team <hello@aleo.org>" ]
+ description = "A display for a decentralized operating system"
+ homepage = "https://aleo.org"
+```
+
+**File**: `ledger-distribution/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "snarkos-ledger-distribution"
+-version = "5.0.0"
++version = "5.1.0"
+ authors = [ "The Aleo Team <hello@aleo.org>" ]
+ description = "Uploads the ledger's blocks to the bucket that serves the snarkOS block CDN"
+ homepage = "https://aleo.org"
+```
+
+**File**: `node/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "snarkos-node"
+-version = "5.0.0"
++version = "5.1.0"
+ authors = [ "The Aleo Team <hello@aleo.org>" ]
+ description = "A node for a decentralized operating system"
+ homepage = "https://aleo.org"
 ```
 
 ---
 
-### Incident Patch 2: `5378434c` (2026-12-04)
-**Commit Message**: Revert "Accept the refused activation block in the partial upgrade test"
+### Incident Patch 2: `cb85ad61` (2026-12-05)
+**Commit Message**: Merge release/v5.1 into staging
 
-The partial upgrade test is restructured instead, so that no node
-forks or needs its ledger reset.
+Changed by `.github/merge-fixup.sh`:
+    Cargo.lock
+    Cargo.toml
 
-Co-Authored-By: Claude Fable 5.1 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01UYfmmNiFXgL3xQEDqFA8LB
-
-**File**: `.ci/test_partial_upgrade.sh` (modified, +1/-14)
+**File**: `.cargo/release-version` (modified, +1/-1)
 ```diff
-@@ -301,20 +301,7 @@ upgrade_stop="Validators holding at least a third of the stake run ConsensusVers
- outdated_peer="The peer's consensus version for height [0-9]+ is behind ours"
- # The release binary leaves a task running when it shuts down this way.
- surplus_tasks="There are [0-9]+ surplus live tasks"
--# The penultimate node keeps the ledger that the release binary extended past the activation
--# height. If the new version changes the finalize root at activation, as V24 does, the new version
--# derives a different block at that height from the same certificates, so the last node refuses
--# the penultimate node's block there and derives its own.
--stale_activation_block="Finalize root is incorrect in block ${new_consensus_height} \\("
--expected_errors="$upgrade_stop|$outdated_peer|$surplus_tasks|$stale_activation_block|$RELEASE_CERTIFICATE_SYNC_RACE_ERROR"
--
--# Only the last node syncs from the penultimate node's stale ledger.
--for ((node_index = 0; node_index < last_node; node_index++)); do
--  if grep -E "ERROR.*$stale_activation_block" "$log_dir/validator-$node_index.log"; then
--    log "❌ Test failed! Validator #${node_index} refused a block for its finalize root."
--    exit 1
--  fi
--done
-+expected_errors="$upgrade_stop|$outdated_peer|$surplus_tasks|$RELEASE_CERTIFICATE_SYNC_RACE_ERROR"
- 
- # Only the release validators may log the surplus task error, and only the release binary may log
- # the certificate sync race error.
+@@ -1 +1 @@
+-v5.0.0
+\ No newline at end of file
++v5.1.0
+\ No newline at end of file
 ```
 
----
-
-### Incident Patch 3: `5c16fb11` (2026-12-04)
-**Commit Message**: Merge pull request #4854 from aleo-labs-protocol/fix/wait-rejected-transaction
-
-Fail `--wait` when the transaction is rejected
-
-**File**: `.ci/test_devnet.sh` (modified, +10/-3)
+**File**: `Cargo.lock` (modified, +22/-22)
 ```diff
-@@ -334,10 +334,17 @@ if [ -z "$recipient" ] || [ "$recipient" = "null" ]; then
-   exit 1
- fi
+@@ -5693,7 +5693,7 @@ dependencies = [
  
--rejected_execute_result=$(snarkos developer execute --dev-key 0 --network "$network_id" \
-+# With `--wait`, the CLI fails on a rejected transaction, and its error names the transaction.
-+if rejected_execute_result=$(snarkos developer execute --dev-key 0 --network "$network_id" \
-   --broadcast --endpoint="http://$localhost:3030" --wait --timeout 60 \
--  credits.aleo transfer_public "$recipient" 18446744073709551615u64)
--rejected_tx=$(echo "$rejected_execute_result" | tail -n 1)
-+  credits.aleo transfer_public "$recipient" 18446744073709551615u64 2>&1); then
-+  log "❌ Test failed! Expected --wait to fail on a rejected transaction, but it succeeded: $rejected_execute_result"
-+  exit 1
-+fi
-+if ! rejected_tx=$(grep -oE 'Execution at1[0-9a-z]+ was rejected' <<< "$rejected_execute_result" | awk '{print $2}'); then
-+  log "❌ Test failed! Expected --wait to report the rejected transaction, but it printed: $rejected_execute_result"
-+  exit 1
-+fi
+ [[package]]
+ name = "snarkos"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "built",
+  "clap",
+@@ -5716,15 +5716,15 @@ dependencies = [
  
- rest_rejected=$(curl -s "http://$localhost:3030/v2/$network_name/transaction/confirmed/$rejected_tx")
- rest_status=$(jq --raw-output '.status' <<< "$rest_rejected")
+ [[package]]
+ name = "snarkos-account"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "colored",
+  "snarkvm",
+ ]
+ 
+ [[package]]
+ name = "snarkos-cli"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anstyle",
+  "anyhow",
+@@ -5765,7 +5765,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-display"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "crossterm",
+@@ -5779,7 +5779,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-ledger-distribution"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -5807,7 +5807,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -5850,7 +5850,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-bft"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "async-recursion",
+@@ -5902,7 +5902,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-bft-events"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "bytes",
+@@ -5925,7 +5925,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-bft-ledger-service"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -5943,7 +5943,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-bft-storage-service"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "bytes",
+@@ -5956,7 +5956,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-cdn"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "bincode",
+@@ -5977,7 +5977,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-consensus"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "cfg-if",
+@@ -6003,7 +6003,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-metrics"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "built",
+  "metrics-exporter-prometheus",
+@@ -6017,7 +6017,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-network"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "built",
+@@ -6038,7 +6038,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-rest"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "axum",
+@@ -6078,7 +6078,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-router"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -6111,7 +6111,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-router-messages"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "bytes",
+  "indexmap 2.14.2",
+@@ -6129,7 +6129,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-sync"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -6157,7 +6157,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-sync-communication-service"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "async-trait",
+  "shuttle-tokio-impl",
+@@ -6166,7 +6166,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-sync-locators"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "indexmap 2.14.2",
+@@ -6177,7 +6177,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-node-tcp"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "async-trait",
+@@ -6195,7 +6195,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "snarkos-utilities"
+-version = "5.0.0"
++version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "parking_lot",
 ```
 
-**File**: `cli/src/commands/developer/deployment_freeze.rs` (modified, +3/-23)
+**File**: `Cargo.toml` (modified, +21/-21)
 ```diff
-@@ -17,7 +17,7 @@ use super::{DEFAULT_ENDPOINT, Developer, Execute, ExecuteOptions};
- use crate::commands::aleo_literal_to_fields;
+@@ -1,6 +1,6 @@
+ [package]
+ name = "snarkos"
+-version = "5.0.0"
++version = "5.1.0"
+ authors = [ "The Aleo Team <hello@aleo.org>" ]
+ description = "A decentralized operating system"
+ homepage = "https://aleo.org"
+@@ -196,84 +196,84 @@ version = "0.2"
  
- use snarkvm::{
--    ledger::{block::ConfirmedTransaction, committee::Committee},
-+    ledger::committee::Committee,
-     prelude::{Address, Literal, Network, Plaintext, Signature, Value},
-     synthesizer::process::aleo_protocol_controls::{
-         ACTION_FREEZE,
-@@ -150,20 +150,15 @@ impl DeploymentFreeze {
-                     "{report}\nThe signatures do not reach the quorum threshold; nothing was submitted"
-                 );
-                 let inputs = submission_inputs(&tally)?;
--                let (wait, endpoint) = (options.wait, options.endpoint.clone());
-+                // With `--wait`, this fails if the vote was rejected and only its fee was paid (for
-+                // example, when another vote changed the nonce first).
-                 let execution = Execute::new(
-                     PROTOCOL_CONTROLS_PROGRAM_ID.to_string(),
-                     SUBMIT_VOTES_FUNCTION.to_string(),
-                     inputs,
-                     *options,
-                 )
-                 .parse::<N>()?;
--                // `--wait` returns once the transaction is in a block, which is also the case when the
--                // execution was rejected and only its fee was paid (for example, when another vote
--                // changed the nonce first). Fail unless the vote was accepted.
--                if wait {
--                    ensure_accepted::<N>(&endpoint, &execution)?;
--                }
-                 Ok(format!("{report}\n{execution}"))
-             }
-         }
-@@ -396,21 +391,6 @@ fn ensure_submissions_accepted<N: Network>(endpoint: &str) -> Result<()> {
-     Ok(())
- }
+ [workspace.dependencies.snarkos-account]
+ path = "account"
+-version = "=5.0.0"
++version = "=5.1.0"
  
--/// Fails unless the confirmed transaction `transaction_id` was accepted.
--fn ensure_accepted<N: Network>(endpoint: &str, transaction_id: &str) -> Result<()> {
--    let endpoint = endpoint_uri::<N>(endpoint)?;
--    let confirmed = Developer::http_get_json::<N, ConfirmedTransaction<N>>(
--        &endpoint,
--        &format!("transaction/confirmed/{transaction_id}"),
--    )?
--    .ok_or_else(|| anyhow!("The node returned 404 for the confirmed transaction {transaction_id}"))?;
--    ensure!(
--        confirmed.is_accepted(),
--        "The vote in transaction {transaction_id} was rejected, and only its fee was paid. Check the nonce with `status`; if a vote changed it, collect signatures on a new payload"
--    );
--    Ok(())
--}
--
- /// Prints the freeze, the nonce, and the committee's quorum threshold.
- fn status<N: Network>(endpoint: &str) -> Result<String> {
-     let endpoint = endpoint_uri::<N>(endpoint)?;
+ [workspace.dependencies.snarkos-cli]
+ path = "cli"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-display]
+ path = "display"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node]
+ path = "node"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node-bft]
+ path = "node/bft"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node-bft-events]
+ path = "node/bft/events"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node-bft-storage-service]
+ path = "node/bft/storage-service"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node-bft-ledger-service]
+ path = "node/bft/ledger-service"
+-version = "=5.0.0"
++version = "=5.1.0"
+ default-features = false
+ 
+ [workspace.dependencies.snarkos-node-consensus]
+ path = "node/consensus"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node-cdn]
+ path = "node/cdn"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node-metrics]
+ path = "node/metrics"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node-network]
+ path = "node/network"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node-router]
+ path = "node/router"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node-router-messages]
+ path = "node/router/messages"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node-rest]
+ path = "node/rest"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node-sync]
+ path = "node/sync"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node-sync-communication-service]
+ path = "node/sync/communication-service"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node-sync-locators]
+ path = "node/sync/locators"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-node-tcp]
+ path = "node/tcp"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [workspace.dependencies.snarkos-utilities]
+ path = "utilities"
+-version = "=5.0.0"
++version = "=5.1.0"
+ 
+ [[bin]]
+ name = "snarkos"
 ```
 
-**File**: `cli/src/commands/developer/mod.rs` (modified, +86/-18)
+**File**: `account/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -37,7 +37,7 @@ use crate::helpers::{
- };
- 
- use snarkvm::{
--    ledger::store::helpers::memory::BlockMemory,
-+    ledger::{block::ConfirmedTransaction, store::helpers::memory::BlockMemory},
-     package::Package,
-     prelude::{query::Query, *},
-     utilities::{VmHalt, try_vm_runtime},
-@@ -422,22 +422,15 @@ impl Developer {
-         }
-     }
- 
--    /// Helper function to send a GET request to an endpoint and await the response.
--    fn http_get<N: Network>(base_url: &http::Uri, route: &str) -> Result<Option<ureq::Body>> {
--        let (endpoint, _api_version) = Self::build_endpoint::<N>(base_url, route)?;
--        debug!("Issuing GET request to \"{endpoint}\"");
--
--        let result = ureq::get(&endpoint).config().http_status_as_error(false).build().call().map_err(|err| err.into());
--
--        Self::handle_ureq_result(result).with_context(|| format!("HTTP GET request to {endpoint} failed"))
--    }
--
--    /// Wait for a transaction to be confirmed by the network.
-+    /// Waits for a transaction to be confirmed in a block, and returns the confirmed transaction.
-+    ///
-+    /// For a rejected transaction, `transaction/confirmed/{id}` with the original ID returns the
-+    /// confirmed transaction with a rejected type.
-     fn wait_for_transaction_confirmation<N: Network>(
-         endpoint: &Uri,
-         transaction_id: &N::TransactionID,
-         timeout_seconds: u64,
--    ) -> Result<()> {
-+    ) -> Result<ConfirmedTransaction<N>> {
-         // The polled URL, not the broadcast URL, decides how a response is read.
-         let api_version = api_version_of(endpoint.path()).context("The endpoint URL must end in an API version")?;
-         let start_time = Instant::now();
-@@ -446,11 +439,14 @@ impl Developer {
- 
-         while start_time.elapsed() < timeout_duration {
-             // Check if transaction exists in a confirmed block
--            let result = Self::http_get::<N>(endpoint, &format!("transaction/{transaction_id}"));
-+            let result = Self::http_get_json::<N, ConfirmedTransaction<N>>(
-+                endpoint,
-+                &format!("transaction/confirmed/{transaction_id}"),
-+            );
- 
-             match api_version {
-                 ApiVersion::V1 => match result {
--                    Ok(Some(_)) => return Ok(()),
-+                    Ok(Some(confirmed)) => return Ok(confirmed),
-                     Ok(None) => {
-                         // Transaction not found yet, continue polling.
-                     }
-@@ -462,7 +458,7 @@ impl Developer {
-                 ApiVersion::V2 => {
-                     // With the V2 API, we can differentiate between benign errors and fatal errors.
-                     match result.with_context(|| "Failed to check transaction status")? {
--                        Some(_) => return Ok(()),
-+                        Some(confirmed) => return Ok(confirmed),
-                         None => {
-                             // Transaction not found yet, continue polling.
-                         }
-@@ -477,6 +473,24 @@ impl Developer {
-         bail!("❌ Transaction {transaction_id} was not confirmed within {timeout_seconds} seconds");
-     }
- 
-+    /// Fails if the confirmed transaction was rejected.
-+    ///
-+    /// A rejected deployment or execution is still included in a block, but only its fee is applied.
-+    fn ensure_accepted<N: Network>(
-+        confirmed: &ConfirmedTransaction<N>,
-+        transaction_id: &N::TransactionID,
-+    ) -> Result<()> {
-+        match confirmed {
-+            ConfirmedTransaction::AcceptedDeploy(..) | ConfirmedTransaction::AcceptedExecute(..) => Ok(()),
-+            ConfirmedTransaction::RejectedDeploy(..) => {
-+                bail!("❌ Deployment {transaction_id} was rejected, and only its fee was paid")
-+            }
-+            ConfirmedTransaction::RejectedExecute(..) => {
-+                bail!("❌ Execution {transaction_id} was rejected, and only its fee was paid")
-+            }
-+        }
-+    }
-+
-     /// Gets the latest eidtion of an Aleo program.
-     fn get_latest_edition<N: Network>(endpoint: &Uri, program_id: &ProgramID<N>) -> Result<u16> {
-         match Self::http_get_json::<N, _>(endpoint, &format!("program/{program_id}/latest_edition"))? {
-@@ -610,7 +624,9 @@ impl Developer {
-                         let endpoint = endpoint
-                             .context("Cannot wait for confirmation of a transaction built from a static query")?;
-                         println!("⏳ Waiting for transaction confirmation (timeout: {timeout}s)...");
--                        Self::wait_for_transaction_confirmation::<N>(endpoint, &transaction_id, timeout)?;
-+                        let confirmed =
-+                            Self::wait_for_transaction_confirmation::<N>(endpoint, &transaction_id, timeout)?;
-+                        Self::ensure_accepted(&confirmed, &transaction_id)?;
- 
-                         match transaction {
-                             Transaction::Deploy(..) => {
-@@ -655,7 +671,17 @
+@@ -1,6 +1,6 @@
+ [package]
+ name = "snarkos-account"
+-version = "5.0.0"
++version = "5.1.0"
+ authors = [ "The Aleo Team <hello@aleo.org>" ]
+ description = "Account for a decentralized operating system"
+ homepage = "https://aleo.org"
+```
+
+**File**: `cli/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "snarkos-cli"
+-version = "5.0.0"
++version = "5.1.0"
+ authors = [ "The Aleo Team <hello@aleo.org>" ]
+ description = "Command-line interface for snarkOS"
+ homepage = "https://aleo.org"
+```
+
+**File**: `display/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "snarkos-display"
+-version = "5.0.0"
++version = "5.1.0"
+ authors = [ "The Aleo Team <hello@aleo.org>" ]
+ description = "A display for a decentralized operating system"
+ homepage = "https://aleo.org"
+```
+
+**File**: `ledger-distribution/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "snarkos-ledger-distribution"
+-version = "5.0.0"
++version = "5.1.0"
+ authors = [ "The Aleo Team <hello@aleo.org>" ]
+ description = "Uploads the ledger's blocks to the bucket that serves the snarkOS block CDN"
+ homepage = "https://aleo.org"
+```
+
+**File**: `node/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "snarkos-node"
+-version = "5.0.0"
++version = "5.1.0"
+ authors = [ "The Aleo Team <hello@aleo.org>" ]
+ description = "A node for a decentralized operating system"
+ homepage = "https://aleo.org"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4863** (2026-12-05): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
 - **PR #4862** (2026-12-04): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
 - **PR #4861** (2026-12-04): Bump snarkVM to aleo-labs-protocol/snarkVM@69cdbe12c (@aleo-labs-merge-bot[bot])
 - **PR #4859** (2026-12-05): Do not lose the first message behind the router handshake (@cbeck88)
 - **PR #4857** (2026-12-04): Stop the metrics exporter's tasks on shutdown, and fix the upgrade test against v5.0.0 (@cbeck88)
 - **PR #4855** (2026-12-04): Use one check for a serialized deployment (@cbeck88)
-- **PR #4854** (2026-12-04): Fail `--wait` when the transaction is rejected (@cbeck88)
 
 ---
 
@@ -2211,37 +2650,31 @@ Fail `--wait` when the transaction is rejected
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Stop the metrics exporter on every exit, and require a clean shutdown
+## X. Empirical Invariant Guard in release-version
 
 **RULE**:
-When implementing operations in `.ci/test_full_upgrade.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.cargo/release-version`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `187aaad3`: Stop the metrics exporter on every exit, and require a clean shutdown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1c437cb9`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.ci/test_full_upgrade.sh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.cargo/release-version`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# `stop_node` falls back to SIGKILL, after which the log shows no shutdown at all, so require the
-# node to exit cleanly.
-validator_0_pid=${PIDS[0]}
-if ! wait "$validator_0_pid"; then
-  log "❌ Test failed! Upgraded validator 0 did not shut down cleanly."
-  exit 1
-fi
+v5.1.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+v5.0.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `187aaad3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1c437cb9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
