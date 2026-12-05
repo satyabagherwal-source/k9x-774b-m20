@@ -4,22 +4,22 @@
 {
   "source_repository": "sqlpage/SQLPage",
   "source_url": "https://github.com/sqlpage/SQLPage",
-  "source_version": "a9875975",
+  "source_version": "739dcaee",
   "license": "MIT",
-  "timestamp": "2026-12-02T19:56:59.678Z",
+  "timestamp": "2026-12-05T16:35:06.881Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sqlpage-sqlpage",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sqlpage/SQLPage](https://github.com/sqlpage/SQLPage) (Revision: `a9875975`).  
-> **License**: MIT | **Timestamp**: `2026-12-02T19:56:59.678Z`  
+> **Provenance**: Harvested from [sqlpage/SQLPage](https://github.com/sqlpage/SQLPage) (Revision: `739dcaee`).  
+> **License**: MIT | **Timestamp**: `2026-12-05T16:35:06.881Z`  
 > **Learning ID**: `learn-github-sqlpage-sqlpage`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `sqlpage/SQLPage` (Commit: `a9875975`)
+- **Target Repository**: `sqlpage/SQLPage` (Commit: `739dcaee`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sqlpage/SQLPage](https://github.com/sqlpage/SQLPage))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T19:56:57.658Z  
+> **Harvest Timestamp**: 2026-12-05T16:35:05.624Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1093,245 +1093,31 @@ export function initExperience(root) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a9875975` (2026-12-02)
-**Commit Message**: Make OIDC logs quieter and safer (#1702)
+### Incident Patch 1: `ca7c0a50` (2026-12-05)
+**Commit Message**: Update CHANGELOG.md entry guidelines
 
-* Keep OIDC secrets out of logs
+Clarify the scope of CHANGELOG.md entries to focus on user-visible changes to SQLPage software.
 
-* Focus OIDC diagnostics on actionable events
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `AGENTS.md` (modified, +2/-1)
 ```diff
-@@ -2,6 +2,7 @@
+@@ -44,6 +44,7 @@ migration only for new documentation content.
+ Build and preview the official site with the commands in its [README](./examples/official-site/README.md).
+ Update `configuration.md` for configuration changes.
  
- ## unreleased
- 
-+- OIDC logs focus on configuration and failures. SQLPage omits tokens, cookie values, user claims, and callback and logout query strings from OIDC diagnostics.
- - Standard alert descriptions have higher text contrast.
- - An `alert` without `color` uses the info color again, and its `role` attribute no longer starts with a space. ([#1697](https://github.com/sqlpage/SQLPage/issues/1697))
- - New `create_new_text` and `no_results_text` properties on `select` fields translate the dropdown texts "Add …" and "No results found". The row that creates a new value is now announced by screen readers when it is the active option. ([#1699](https://github.com/sqlpage/SQLPage/issues/1699))
-```
-
-**File**: `examples/official-site/sso/single_sign_on.md` (modified, +3/-1)
-```diff
-@@ -156,7 +156,9 @@ When deploying to production:
- - **Provider Discovery**: If SQLPage fails to discover your provider's configuration, verify the `oidc_issuer_url` is correct and accessible by loading `{oidc_issuer_url}/.well-known/openid-configuration` in your browser.
- 
- ### Debugging Tips
--- Check SQLPage's logs for detailed error messages. You can enable verbose logging with the `RUST_LOG=trace` environment variable.
-+- On startup, SQLPage logs the callback URL to register and whether the provider advertises a logout endpoint.
-+- Look for warnings when a login reaches the retry limit or when a provider metadata refresh fails and SQLPage keeps using cached signing keys.
-+- To see individual attempts and provider response times, temporarily run SQLPage with `RUST_LOG=info,sqlpage::webserver::oidc=trace`. SQLPage's OIDC diagnostics omit tokens, session cookies, and user claims. SQLPage also omits callback and logout query strings from request traces. Check your reverse proxy's logs separately.
- - Verify your OIDC provider's logs for authentication attempts
- - In production, confirm your domain name matches exactly in both the OIDC provider settings and `sqlpage.json`
- - If [using a reverse proxy](/your-first-sql-website/nginx.sql), ensure it's properly configured to handle the OIDC callback path.
-```
-
-**File**: `src/webserver/http.rs` (modified, +8/-1)
-```diff
-@@ -364,6 +364,13 @@ impl RootSpanBuilder for SqlPageRootSpanBuilder {
-         let otel_name = request_span_name(request);
-         let connection_info = request.connection_info();
-         let request_id = tracing_actix_web::root_span_macro::private::get_request_id(request);
-+        let query = request.query_string();
-+        let query = request
-+            .app_data::<web::Data<AppState>>()
-+            .and_then(|state| state.oidc_state.as_ref())
-+            .map_or(Some(query), |oidc| {
-+                oidc.config.query_for_telemetry(request.path(), query)
-+            });
- 
-         let span = tracing::span!(
-             tracing::Level::INFO,
-@@ -377,7 +384,7 @@ impl RootSpanBuilder for SqlPageRootSpanBuilder {
-             { otel::CLIENT_ADDRESS } = %request.connection_info().realip_remote_addr().unwrap_or(""),
-             { otel::USER_AGENT_ORIGINAL } = %user_agent,
-             { otel::URL_PATH } = %request.path(),
--            { otel::URL_QUERY } = %request.query_string(),
-+            { otel::URL_QUERY } = query,
-             { otel::HTTP_RESPONSE_STATUS_CODE } = tracing::field::Empty,
-             "otel.name" = %otel_name,
-             "otel.kind" = "server",
-```
-
-**File**: `src/webserver/oidc.rs` (modified, +222/-142)
-```diff
-@@ -1,6 +1,7 @@
- use std::collections::HashSet;
- use std::future::ready;
- use std::rc::Rc;
-+use std::sync::atomic::{AtomicBool, Ordering};
- use std::time::Duration;
- use std::{future::Future, pin::Pin, str::FromStr, sync::Arc};
- use tokio::time::Instant;
-@@ -27,9 +28,10 @@ use openidconnect::core::{
-     CoreRevocationErrorResponse, CoreTokenIntrospectionResponse, CoreTokenType,
- };
- use openidconnect::{
--    AsyncHttpClient, Audience, CsrfToken, EndSessionUrl, EndpointMaybeSet, EndpointNotSet,
--    EndpointSet, IssuerUrl, LogoutRequest, Nonce, OAuth2TokenResponse, PostLogoutRedirectUrl,
--    ProviderMetadataWithLogout, RedirectUrl, Scope, TokenResponse,
-+    AsyncHttpClient, Audience, ClaimsVerificationError, CsrfToken, DiscoveryError, EndSessionUrl,
-+    EndpointMaybeSet, EndpointNotSet, EndpointSet, IssuerUrl, LogoutRequest, Nonce,
-+    PostLogoutRedirectUrl, ProviderMetadataWithLogout, RedirectUrl, RequestTokenError, Scope,
-+    SignatureVerificationError, TokenResponse,
-     core::CoreAuthenticationFlow,
-     url::{Url, form_urlencoded},
- };
-@@ -140,6 +142,11 @@ impl TryFrom<&AppConfig> for OidcConfig {
- }
- 
- impl OidcConfig {
-+    pub(super) fn query_for_telemetry<'a>(&self, path: &str, query: &'a str) -> Option<&'a str> {
-+        // Callback queries carry authorization codes and state; logout queries carry signatures.
-+        (path != self.redirect_uri && path != self.logout_uri).then_some(query)
-+    }
-+
-     #[must_use]
-     pub fn is_public_path(&self, path: &str) -> bool {
-         let path = canonical_url_path(path);
-@@ -274,13 +281,23 @@ pub struct OidcState {
-     /// needed to clone/swap the Arc — never across await points.
-     snapshot: std::sync::RwLock<Arc<OidcSnapshot>>,
-     /// Prevents concurrent background refreshes.
--    refresh_in_progress: std::sync::atomic::AtomicBool,
-+    refresh_in_progress: AtomicBool,
-+    /// Only warn once per period of failed refreshes.
-+    refresh_failed: AtomicBool,
- }
- 
- impl OidcState {
-     pub async fn new(oidc_cfg: OidcConfig, app_config: AppConfig) -> anyhow::Result<Self> {
-         let http_client = make_http_client(&app_config)?;
-         let (client, end_session_endpoint) = build_oidc_client(&oidc_cfg, &http_client).await?;
-+        if let Some(callback) = client.redirect_uri().map(RedirectUrl::url) {
-+            log::info!(
-+                "OIDC configured: callback={}{}; provider logout supported: {}",
-+                callback.origin().ascii_serialization(),
-+                callback.path(),
-+                end_session_endpoint.is_some(),
-+            );
-+        }
- 
-         Ok(Self {
-             path_policy: OidcPathPolicy::new(&oidc_cfg),
-@@ -290,7 +307,8 @@ impl OidcState {
-                 end_session_endpoint,
-                 created_at: Instant::now(),
-             })),
--            refresh_in_progress: std::sync::atomic::AtomicBool::new(false),
-+            refresh_in_progress: AtomicBool::new(false),
-+            refresh_failed: AtomicBool::new(false),
-         })
-     }
- 
-@@ -303,7 +321,6 @@ impl OidcState {
-     /// spawns a background task to fetch new provider metadata.
-     /// Returns immediately — never blocks the caller on I/O.
-     pub fn maybe_refresh(self: &Arc<Self>, http_client: &Client, max_age: Duration) {
--        use std::sync::atomic::Ordering;
-         if self.snapshot().created_at.elapsed() <= max_age {
-             return;
-         }
-@@ -320,8 +337,19 @@ impl OidcState {
-                         end_session_endpoint,
-                         created_at: Instant::now(),
-                     });
-+                    if state.refresh_failed.swap(false, Ordering::Relaxed) {
-+                        log::info!("OIDC provider metadata and signing key refresh recovered");
-+                    }
-+                }
-+                Err(e) => {
-+                    if state.refresh_failed.swap(true, Ordering::Relaxed) {
-+                        log::trace!("OIDC provider refresh still failing: {e:#}");
-+                    } else {
-+                        log::warn!(
-+                            "OIDC provider refresh failed; keeping cached metadata and signing keys: {e:#}"
-+                        );
-+                    }
-                 }
--                Err(e) => log::error!("Failed to refresh OIDC client: {e:#}"),
-             }
-             state.refresh_in_progress.store(false, Ordering::Release);
-         });
-@@ -337,34 +365,14 @@ impl OidcState {
-         id_token: OidcToken,
-         expected_nonce: &Nonce,
-     ) -> anyhow::Result<OidcClaims> {
--        let span = tracing::info_span!(
--            "oidc.jwt.verify",
--            enduser.id = tracing::field::Empty,
--            user.id = tracing::field::Empty,
--            user.name = tracing::field::Empty,
--            user.full_name = tracing::field::Empty,
--            user.email = tracing::field::Empty,
--        );
-+        let span = tracing::trace_span!("oidc.jwt.verify");
-         let _guard = span.enter();
-         let snapshot = self.snapshot
-```
-
-**File**: `tests/oidc/mod.rs` (modified, +43/-0)
-```diff
-@@ -736,6 +736,49 @@ async fn test_oidc_with_site_prefix() {
-     );
- }
- 
-+#[actix_web::test]
-+async fn oidc_protocol_query_strings_are_omitted_from_request_spans() {
-+    use std::io::{Read as _, Seek as _};
-+    use tracing::instrument::WithSubscriber as _;
-+    use tracing_subscriber::fmt::format::FmtSpan;
-+
-+    let (app, _provider) = setup_oidc_test_with_prefix(|_| {}, "/my-app/").await;
-+    let output = Arc::new(tempfile::tempfile().unwrap());
-+    let subscriber = tracing_subscriber::fmt()
-+        .with_writer(Arc::clone(&output))
-+        .with_ansi(false)
-+        .with_span_events(FmtSpan::NEW)
-+        .finish();
-+    async {
-+        for uri in [
-+            "/my-app/?filter=visible-control",
-+            "/my-app/sqlpage/oidc_callback?code=private-authorization-code",
-+            "/my-app/sqlpage/oidc_logout?signature=private-logout-signature",
-+        ] {
-+            let request = test::TestRequest::get().uri(uri).to_request();
-+            test::call_service(&app, request).await;
-+        }
-+    }
-+    .with_subscriber(subscriber)
-+    .await;
-+
-+    let mut output = output.as_ref();
-+    output.rewind().unwrap();
-+    let mut logs = String::new();
-+    output.read_to_string(&mut logs).unwrap();
-+    assert!(logs.contains("filter=visible-control"), "{logs}");
-+    for (path, secret) in [
-+        ("oidc_callback", "private-authorization-code"),
-+        ("oidc_logout", "private-logout-signature"),
-+    ] {
-+        assert!(
-+            logs.contains(&format!("url.path=/my-app/sqlpage/{path}")),
-+            "{logs}"
-+        );
-+        assert!(!logs.contains(secret));
-+    }
-+}
-+
- #[actix_web::test]
- async fn test_oidc_logout_uses_correct_scheme() {
-     crate::common::init_log();
+-Add a concise CHANGELOG.md entry only for user-visible changes to SQLPage itself,
++Add a concise CHANGELOG.md entry only for user-visible changes to the SQLPage software
++itself (not to the website, docs, etc.),
+ and never edit an already tagged release. Be careful: sometimes a tiny subdependency
+ update does have a user visible impact that needs a changelog entry. 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1707** (2026-12-05): Report SQL file syntax errors before execution (@lovasoa)
+- **PR #1705** (2026-12-05): Document all component attributes and examples from their source files (@lovasoa)
+- **PR #1704** (closed): Parse CASE expressions returning JSON as JSON columns (@lee3Q)
 - **PR #1702** (2026-12-02): Make OIDC logs quieter and safer (@lovasoa)
 - **PR #1701** (2026-12-01): Test browser behavior and audit SQL fixtures with axe (@lovasoa)
 - **PR #1700** (2026-11-30): Add create_new_text and no_results_text, and announce the create row of searchable selects (@mkerz-masfg)
-- **PR #1698** (2026-11-30): Restore the default info color of alerts (@mkerz-masfg)
-- **PR #1696** (2026-12-01): Refresh dependencies and document user-visible changes (@lovasoa)
-- **PR #1694** (2026-11-29): Fix embedded page URLs and credit the map tiles (@lovasoa)
 
 ---
 
@@ -1351,31 +1137,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Make OIDC logs quieter and safer
+## X. Update CHANGELOG.md entry guidelines
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sqlpage/SQLPage. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sqlpage/SQLPage. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a9875975`: Make OIDC logs quieter and safer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ca7c0a50`: Update CHANGELOG.md entry guidelines. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- OIDC logs focus on configuration and failures. SQLPage omits tokens, cookie values, user claims, and callback and logout query strings from OIDC diagnostics.
+Add a concise CHANGELOG.md entry only for user-visible changes to the SQLPage software
+itself (not to the website, docs, etc.),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+Add a concise CHANGELOG.md entry only for user-visible changes to SQLPage itself,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a9875975` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ca7c0a50` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

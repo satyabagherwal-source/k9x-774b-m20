@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T16:25:12.370Z",
+  "last_updated": "2026-12-05T16:35:13.181Z",
   "total_verified_learnings": 9229,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -219340,7 +219340,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google-t5/t5-small",
       "source_version": "hf-google-t5-t5-small",
-      "content_hash": "ad0be4999e47c07b74bf246b0c9c7c6e96d315e4979db0f70169d0a5e99bca46",
+      "content_hash": "32b34bc8eae06121c755d16f386e2ed6152203935beac67d7b838a08bf745f49",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-t5-t5-small-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-t5-t5-small-learnings.md",
       "promoted_rules": [
@@ -219360,7 +219360,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T19:29:42.855Z",
+      "verified_at": "2026-12-05T16:34:52.422Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219377,9 +219377,9 @@
       "title": "Research & Knowledge Intelligence: google-t5/t5-small Core Invariants",
       "repository": "google-t5/t5-small",
       "source_version": "hf-google-t5-t5-small",
-      "content_hash": "cf6270532a3a3843ea505811bd645887ee357e1fbb5a8f7c32e8f562b23cf333",
+      "content_hash": "3b2d873a653bbc1f3d64af9763a4a0344efa3076e64961157ff788fc6dbb8ba3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T19:29:43.370Z"
+      "persisted_at": "2026-12-05T16:34:53.006Z"
     },
     "domain_intelligence-architecture-intelligence-ntex-rs-ntex-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ntex-rs-ntex-learnings-core-invariants",
@@ -219413,9 +219413,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-t5-t5-small-learnings Core Invariants",
       "repository": "hf-google-t5-t5-small-learnings",
       "source_version": "HEAD",
-      "content_hash": "07f3dae905f50e6deeecae3055902aeec54fa426a44ae135037b7f3c23b8d6b3",
+      "content_hash": "68459cc458f11bbb62f903395f825c3243608305b4537005e626a785fe3a9c29",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T19:30:00.728Z"
+      "persisted_at": "2026-12-05T16:35:10.562Z"
     },
     "domain_intelligence-design-intelligence-callstack-react-native-paper-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-callstack-react-native-paper-learnings-core-invariants",
@@ -268972,8 +268972,8 @@
       "slug": "stakater-reloader",
       "platform": "github",
       "source_url": "https://github.com/stakater/Reloader",
-      "source_version": "83a6848c",
-      "content_hash": "87e16f5ac29a8cf25f7eae26dda492489f539f1c7e56301d7161e3511358c2cd",
+      "source_version": "772c4337",
+      "content_hash": "4ddb0c39edc3b763671d57a595ec01495851da132c205b21d081c80eed17d471",
       "dossier_path": "07_PROJECT_LEARNING/stakater-reloader-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/stakater-reloader-learnings.md",
       "promoted_rules": [
@@ -268981,6 +268981,11 @@
           "number": 8759,
           "title": "Empirical Invariant Guard in podmonitor.yaml",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 8879,
+          "title": "Empirical Invariant Guard in go.mod",
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 9010,
@@ -269008,7 +269013,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T19:08:25.200Z",
+      "verified_at": "2026-12-05T16:35:01.799Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -269062,10 +269067,10 @@
       "relative_path": "08_VERIFICATION/stakater-reloader-verification-protocol-empirical-defect-shield-for-stakater-rel.md",
       "title": "Verification Protocol: Empirical Defect Shield for stakater/Reloader",
       "repository": "stakater/Reloader",
-      "source_version": "83a6848c",
-      "content_hash": "6065d5152ea7e3301d0f0fbb5cbaff401ae68f7cce88c983e1f023ea6fc8575b",
+      "source_version": "772c4337",
+      "content_hash": "d0891b2ce6aa6fa283a6368c94deb5e9d6aa450ed47867289302c43d381a939e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T19:08:26.171Z"
+      "persisted_at": "2026-12-05T16:35:02.829Z"
     },
     "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf": {
       "learning_id": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
@@ -269138,9 +269143,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for stakater-reloader-learnings",
       "repository": "stakater-reloader-learnings",
       "source_version": "HEAD",
-      "content_hash": "e7eadde47b7edb517488a077d91816e28db0d9d5c486c170cd61019846cc5210",
+      "content_hash": "d7da9b3989e0f5ff32dd980972046f65bd23417fe15ddef3363bf0a757417d45",
       "domain_letter": "K",
-      "persisted_at": "2026-11-23T18:16:06.180Z"
+      "persisted_at": "2026-12-05T16:35:11.752Z"
     },
     "learn-huggingface-liquidai-lfm3-audio-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-audio-2b",
@@ -279230,26 +279235,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8879,
       "title": "Empirical Invariant Guard in go.mod",
-      "source_url": "https://github.com/krakend/krakend-ce",
-      "source_version": "c7ad5ee1",
+      "source_url": "https://github.com/stakater/Reloader",
+      "source_version": "772c4337",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-01T20:00:14.625Z"
+      "verified_at": "2026-12-05T16:35:01.799Z"
     },
     "candidate_directive-empirical-invariant-guard-in-go-mod": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-go-mod",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-G1M1-empirical-invariant-guard-in-go-mod.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VIUR-empirical-invariant-guard-in-go-mod.md",
       "title": "Empirical Invariant Guard in go.mod",
-      "repository": "krakend-krakend-ce-learnings",
+      "repository": "stakater-reloader-learnings",
       "source_version": "HEAD",
-      "content_hash": "61c90900066d529f4af8befb5cbdaa51f20a4083bd6830c0a4fcfea1065c81ea",
+      "content_hash": "4536909d14a01e977713f782103479e2c1997805693a3af8db5d06631ced88e3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T20:00:25.131Z"
+      "persisted_at": "2026-12-05T16:35:11.283Z"
     },
     "domain_intelligence-architecture-intelligence-krakend-krakend-ce-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-krakend-krakend-ce-core-invariants",
@@ -288359,10 +288364,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-stakater-reloader-architecture-intelligence-stakater-reloader-core-invariants.md",
       "title": "Architecture Intelligence: stakater/Reloader Core Invariants",
       "repository": "stakater/Reloader",
-      "source_version": "83a6848c",
-      "content_hash": "e5168b30126a4f8ba1bc14f9ae0114c2ffa9d3555fd09b87788ba426bd88d47d",
+      "source_version": "772c4337",
+      "content_hash": "6f901d3db1199b8cab7fca54e4f8daaa34d56fb7a69b37055c7696e52365e103",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T19:08:25.960Z"
+      "persisted_at": "2026-12-05T16:35:02.607Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sensenova-sensenova-loop-9b-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sensenova-sensenova-loop-9b-learnings-core-in",
@@ -297253,8 +297258,8 @@
       "slug": "sqlpage-sqlpage",
       "platform": "github",
       "source_url": "https://github.com/sqlpage/SQLPage",
-      "source_version": "a9875975",
-      "content_hash": "e40ed9a123dc7ca890bd76bca11302050dfe97e1e50cd4d2b0fa967510f488c4",
+      "source_version": "739dcaee",
+      "content_hash": "65c8dd257394b6e86a415287f600d54fd62ffe3530dd3c9487e2cea078fa3ab4",
       "dossier_path": "07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
       "promoted_rules": [
@@ -297296,7 +297301,7 @@
         {
           "number": 11152,
           "title": "Update CHANGELOG.md entry guidelines",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 11280,
@@ -297324,7 +297329,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T19:56:58.957Z",
+      "verified_at": "2026-12-05T16:35:06.305Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297366,10 +297371,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqlpage-sqlpage-architecture-intelligence-sqlpage-sqlpage-core-invariants.md",
       "title": "Architecture Intelligence: sqlpage/SQLPage Core Invariants",
       "repository": "sqlpage/SQLPage",
-      "source_version": "a9875975",
-      "content_hash": "5cf066d83cc0608aa2a64e07b2b1bc526a75383256ecba303c5c64d9b234cd6f",
+      "source_version": "739dcaee",
+      "content_hash": "e6c2a2547b153655e7015db83448c14971682a8956b8adb89baa13569839447c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T19:57:00.025Z"
+      "persisted_at": "2026-12-05T16:35:07.121Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpage": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpage",
@@ -297378,10 +297383,10 @@
       "relative_path": "08_VERIFICATION/sqlpage-sqlpage-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpag.md",
       "title": "Verification Protocol: Empirical Defect Shield for sqlpage/SQLPage",
       "repository": "sqlpage/SQLPage",
-      "source_version": "a9875975",
-      "content_hash": "51cb38cbff03cd220b85b6d9a2598f44477a11376bf3debd3ebbc2b74d5d9299",
+      "source_version": "739dcaee",
+      "content_hash": "89bff2e5351522fa4ed08c7d6263656b21034554a28b294671a6e5e3ee6debb8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T19:57:00.321Z"
+      "persisted_at": "2026-12-05T16:35:07.347Z"
     },
     "rule-9143": {
       "learning_id": "rule-9143",
@@ -297517,9 +297522,9 @@
       "title": "Architecture Intelligence: sqlpage-sqlpage-learnings Core Invariants",
       "repository": "sqlpage-sqlpage-learnings",
       "source_version": "HEAD",
-      "content_hash": "98528496c4bc05bc53dd00ba48b98752e4d8b5bde38a5a32cd019a3b5eeddc66",
+      "content_hash": "c4a5ca074908417d400ef2155b330435e3f0c1ec395a4f23fbf4875c5357f03c",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T21:31:47.508Z"
+      "persisted_at": "2026-12-05T16:35:12.953Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpage-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpage-learnings",
@@ -297529,9 +297534,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sqlpage-sqlpage-learnings",
       "repository": "sqlpage-sqlpage-learnings",
       "source_version": "HEAD",
-      "content_hash": "fbe24797e16914538a03cc7b98617d8469c96ae8311432839d9eb099404e3229",
+      "content_hash": "bf210a1775a80c078be6b9cb3f5d5adc267e95e16eb1b41fc8c7940d4c1a3165",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T21:31:47.783Z"
+      "persisted_at": "2026-12-05T16:35:13.181Z"
     },
     "rule-9146": {
       "learning_id": "rule-9146",
@@ -339736,9 +339741,9 @@
       "title": "Architecture Intelligence: stakater-reloader-learnings Core Invariants",
       "repository": "stakater-reloader-learnings",
       "source_version": "HEAD",
-      "content_hash": "2cd15a5c3c05b7ae51c28dc9cf77493549ca7b8d24281c292722329ad1768386",
+      "content_hash": "2faa31114eb82d4579000eaa9841d3da7bf0b5f37ae6b4060e97616dc492e75a",
       "domain_letter": "G",
-      "persisted_at": "2026-11-23T18:16:06.003Z"
+      "persisted_at": "2026-12-05T16:35:11.528Z"
     },
     "rule-10091": {
       "learning_id": "rule-10091",
@@ -381647,25 +381652,25 @@
       "rule_number": 11152,
       "title": "Update CHANGELOG.md entry guidelines",
       "source_url": "https://github.com/sqlpage/SQLPage",
-      "source_version": "b503e9ae",
+      "source_version": "739dcaee",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-28T21:39:21.050Z"
+      "verified_at": "2026-12-05T16:35:06.305Z"
     },
     "candidate_directive-update-changelog-md-entry-guidelines": {
       "item_id": "candidate_directive-update-changelog-md-entry-guidelines",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-NV56-update-changelog-md-entry-guidelines.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VJY8-update-changelog-md-entry-guidelines.md",
       "title": "Update CHANGELOG.md entry guidelines",
       "repository": "sqlpage-sqlpage-learnings",
       "source_version": "HEAD",
-      "content_hash": "c806af2111f5a4aba206941c3c2e156844d0ff2917d11ddb2c22b62808214a2d",
+      "content_hash": "8eecb400855ed86a7f093b3c57b4f48103fb4a0225c08ddcec99a8fe3a887b16",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T21:39:27.979Z"
+      "persisted_at": "2026-12-05T16:35:12.704Z"
     },
     "rule-11153": {
       "learning_id": "rule-11153",

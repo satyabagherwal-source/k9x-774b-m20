@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T16:25:12.107Z",
+  "last_updated": "2026-12-05T16:35:12.953Z",
   "total_records": 3440,
   "domains": {
     "A": {
@@ -12438,8 +12438,8 @@
       "title": "Research & Knowledge Intelligence: google-t5/t5-small Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-t5-t5-small-research-knowledge-intelligence-google-t5-t5-small-core-in.md",
       "repository": "google-t5/t5-small",
-      "content_hash": "cf6270532a3a3843ea505811bd645887ee357e1fbb5a8f7c32e8f562b23cf333",
-      "created_at": "2026-12-01T19:29:43.370Z"
+      "content_hash": "3b2d873a653bbc1f3d64af9763a4a0344efa3076e64961157ff788fc6dbb8ba3",
+      "created_at": "2026-12-05T16:34:53.006Z"
     },
     "domain_intelligence-architecture-intelligence-ntex-rs-ntex-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ntex-rs-ntex-learnings-core-invariants",
@@ -12498,8 +12498,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-t5-t5-small-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-t5-t5-small-learnings-research-knowledge-intelligence-hf-google-t5-t5-.md",
       "repository": "hf-google-t5-t5-small-learnings",
-      "content_hash": "07f3dae905f50e6deeecae3055902aeec54fa426a44ae135037b7f3c23b8d6b3",
-      "created_at": "2026-12-01T19:30:00.728Z"
+      "content_hash": "68459cc458f11bbb62f903395f825c3243608305b4537005e626a785fe3a9c29",
+      "created_at": "2026-12-05T16:35:10.562Z"
     },
     "domain_intelligence-design-intelligence-callstack-react-native-paper-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-callstack-react-native-paper-learnings-core-invariants",
@@ -29483,8 +29483,8 @@
       "title": "Architecture Intelligence: stakater/Reloader Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-stakater-reloader-architecture-intelligence-stakater-reloader-core-invariants.md",
       "repository": "stakater/Reloader",
-      "content_hash": "e5168b30126a4f8ba1bc14f9ae0114c2ffa9d3555fd09b87788ba426bd88d47d",
-      "created_at": "2026-12-04T19:08:25.960Z"
+      "content_hash": "6f901d3db1199b8cab7fca54e4f8daaa34d56fb7a69b37055c7696e52365e103",
+      "created_at": "2026-12-05T16:35:02.607Z"
     },
     "DOM-D-66A27B84": {
       "record_id": "DOM-D-66A27B84",
@@ -31363,8 +31363,8 @@
       "title": "Architecture Intelligence: sqlpage/SQLPage Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqlpage-sqlpage-architecture-intelligence-sqlpage-sqlpage-core-invariants.md",
       "repository": "sqlpage/SQLPage",
-      "content_hash": "5cf066d83cc0608aa2a64e07b2b1bc526a75383256ecba303c5c64d9b234cd6f",
-      "created_at": "2026-12-02T19:57:00.025Z"
+      "content_hash": "e6c2a2547b153655e7015db83448c14971682a8956b8adb89baa13569839447c",
+      "created_at": "2026-12-05T16:35:07.121Z"
     },
     "domain_intelligence-technical-construction-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-",
@@ -31390,8 +31390,8 @@
       "title": "Architecture Intelligence: sqlpage-sqlpage-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqlpage-sqlpage-learnings-architecture-intelligence-sqlpage-sqlpage-learnings-co.md",
       "repository": "sqlpage-sqlpage-learnings",
-      "content_hash": "98528496c4bc05bc53dd00ba48b98752e4d8b5bde38a5a32cd019a3b5eeddc66",
-      "created_at": "2026-11-29T21:31:47.508Z"
+      "content_hash": "c4a5ca074908417d400ef2155b330435e3f0c1ec395a4f23fbf4875c5357f03c",
+      "created_at": "2026-12-05T16:35:12.953Z"
     },
     "domain_intelligence-architecture-intelligence-orange-opensource-hurl-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-orange-opensource-hurl-core-invariants",
@@ -41906,8 +41906,8 @@
       "title": "Architecture Intelligence: stakater-reloader-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-stakater-reloader-learnings-architecture-intelligence-stakater-reloader-learning.md",
       "repository": "stakater-reloader-learnings",
-      "content_hash": "2cd15a5c3c05b7ae51c28dc9cf77493549ca7b8d24281c292722329ad1768386",
-      "created_at": "2026-11-23T18:16:06.003Z"
+      "content_hash": "2faa31114eb82d4579000eaa9841d3da7bf0b5f37ae6b4060e97616dc492e75a",
+      "created_at": "2026-12-05T16:35:11.528Z"
     },
     "DOM-I-981FC0DE": {
       "record_id": "DOM-I-981FC0DE",

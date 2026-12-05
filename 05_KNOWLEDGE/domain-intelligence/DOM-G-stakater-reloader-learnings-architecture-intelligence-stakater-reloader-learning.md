@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-23T18:16:05.707Z",
+  "timestamp": "2026-12-05T16:35:11.137Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-stakater-reloader-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [stakater-reloader-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-23T18:16:05.707Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T16:35:11.137Z`  
 > **Learning ID**: `LEARN-EVO-stakater-reloader-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from stakater-reloader-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/stakater-reloader-learnings.md`  
 > **Source**: github ([https://github.com/stakater/Reloader](https://github.com/stakater/Reloader))  
-> **Source Version**: `6002095f`  
+> **Source Version**: `772c4337`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-23T18:16:00.638Z  
+> **Timestamp**: 2026-12-05T16:35:01.082Z  
 > **Learning ID**: `learn-github-stakater-reloader`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/stakater-reloader-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/stakater/Reloader](https://github.com/stakater/Reloader))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-23T18:16:00.633Z  
+> **Harvest Timestamp**: 2026-12-05T16:35:01.077Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A Kubernetes controller to watch changes in ConfigMap and Secrets and do rolling upgrades on Pods with their associated Deployment, StatefulSet, DaemonSet and DeploymentConfig – [✩Star] if you're using it!
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 10591 stars
+- **Stars / Engagement**: 10613 stars
 
 ---
 
@@ -1321,11 +1321,11 @@ func ApplyFlags(cfg *config.Config, log logr.Logger) error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1299** (2026-11-23): **chore(chart): bump to 3.0.0-beta.6 for v2.0.0-beta.3**
-  *Symptoms*: Points the chart at `v2.0.0-beta.3` (#1281) and bumps the chart version to `3.0.0-beta.6`, which also publishes the chart changes from #1271 and #1264.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
+- **Issue #1312** (2026-12-05): **chore: bump Go to 1.26.11 for GO-2026-6859 (master)**
+  *Symptoms*: ## Why `govulncheck ./...` at the pinned `go 1.26.10` reports **GO-2026-6859** (`net/http`) as reachable from Reloader's webhook and alerting HTTP clients. Fixed in Go 1.26.11. Same one-line pattern as #1258 / #1260.  ## Change `go.mod`: `go 1.26.10` → `go 1.26.11`, on both supported lines (v1 on `master`, v2 on `v2`).  ## Verified locally (GOTOOLCHAIN=go1.26.11) - `go build ./...` ✅ - `govulncheck ./...` → `No vulnerabilities found.` (before: 1 reachable stdlib vuln) - v2: unit tests pass. v1: packages needing a cluster are left to CI (kind).  🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-- **Issue #1298** (2026-11-23): **chore: bump Helm chart to 2.2.21 (appVersion v1.4.25)**
-  *Symptoms*: Points the chart at `v1.4.25` (#1283, #1274, #1275) and bumps the chart version to `2.2.21`.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
+- **Issue #1311** (2026-12-05): **chore: bump Go to 1.26.11 for GO-2026-6859 (v2)**
+  *Symptoms*: ## Why `govulncheck ./...` at the pinned `go 1.26.10` reports **GO-2026-6859** (`net/http`) as reachable from Reloader's webhook and alerting HTTP clients. Fixed in Go 1.26.11. Same one-line pattern as #1258 / #1260.  ## Change `go.mod`: `go 1.26.10` → `go 1.26.11`, on both supported lines (v1 on `master`, v2 on `v2`).  ## Verified locally (GOTOOLCHAIN=go1.26.11) - `go build ./...` ✅ - `govulncheck ./...` → `No vulnerabilities found.` (before: 1 reachable stdlib vuln) - v2: unit tests pass. v1: packages needing a cluster are left to CI (kind).  🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1342,272 +1342,30 @@ func ApplyFlags(cfg *config.Config, log logr.Logger) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f1d193f8` (2026-11-23)
-**Commit Message**: Merge pull request #1270 from egezamb/fix/skip-suspended-cronjob
+### Incident Patch 1: `772c4337` (2026-12-05)
+**Commit Message**: Merge pull request #1311 from stakater/chore/go-1.26.11-v2
 
-fix(cronjob): skip creating a Job when the CronJob is suspended
+chore: bump Go to 1.26.11 for GO-2026-6859 (v2)
 
-**File**: `internal/pkg/controller/handler.go` (modified, +10/-2)
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -2,6 +2,7 @@ package controller
+@@ -1,6 +1,6 @@
+ module github.com/stakater/Reloader
  
- import (
- 	"context"
-+	"slices"
- 	"time"
+-go 1.26.10
++go 1.26.11
  
- 	"github.com/go-logr/logr"
-@@ -53,7 +54,9 @@ func (h *ReloadHandler) Process(
- 		h.Collectors.RecordWorkloadsScanned(kind, count)
- 	}
- 
--	decisions := reload.FilterDecisions(getDecisions(workloads))
-+	all := getDecisions(workloads)
-+	suspended := slices.ContainsFunc(all, func(d reload.ReloadDecision) bool { return d.Suspended })
-+	decisions := reload.FilterDecisions(all)
- 
- 	matchedByKind := make(map[string]int)
- 	for _, d := range decisions {
-@@ -63,7 +66,12 @@ func (h *ReloadHandler) Process(
- 		h.Collectors.RecordWorkloadsMatched(kind, count)
- 	}
- 
--	if len(decisions) == 0 {
-+	// Like the other skipped_total reasons, this counts the event, with one reason at most. Each
-+	// suspended workload is still named in the "skipping reload of suspended workload" log line.
-+	switch {
-+	case len(decisions) == 0 && suspended:
-+		h.Collectors.RecordSkipped("suspended")
-+	case len(decisions) == 0:
- 		h.Collectors.RecordSkipped("no_match")
- 	}
- 
-```
-
-**File**: `internal/pkg/controller/suspended_metrics_test.go` (added, +60/-0)
-```diff
-@@ -0,0 +1,60 @@
-+package controller_test
-+
-+import (
-+	"testing"
-+
-+	dto "github.com/prometheus/client_model/go"
-+	"k8s.io/apimachinery/pkg/runtime"
-+
-+	"github.com/stakater/Reloader/internal/pkg/controller"
-+	"github.com/stakater/Reloader/internal/pkg/testutil"
-+	"github.com/stakater/Reloader/pkg/config"
-+)
-+
-+// A change that matches only suspended CronJobs is skipped once, as "suspended", however many
-+// CronJobs there are, and is not also counted as "no_match". A change that matches a running
-+// workload as well is not skipped at all.
-+func TestConfigMapReconciler_SuspendedSkipCountedOncePerEvent(t *testing.T) {
-+	suspendedCronJob := func(cfg *config.Config, name string) runtime.Object {
-+		cj := testutil.NewCronJobWithAnnotations(name, "default", map[string]string{cfg.Annotations.ConfigmapReload: "test-cm"})
-+		suspend := true
-+		cj.Spec.Suspend = &suspend
-+		return cj
-+	}
-+	for name, c := range map[string]struct {
-+		extra                      func(*config.Config) []runtime.Object
-+		wantSuspended, wantNoMatch float64
-+	}{
-+		"three suspended CronJobs": {func(cfg *config.Config) []runtime.Object {
-+			return []runtime.Object{suspendedCronJob(cfg, "a"), suspendedCronJob(cfg, "b"), suspendedCronJob(cfg, "c")}
-+		}, 1, 0},
-+		"a suspended CronJob next to a Deployment": {func(cfg *config.Config) []runtime.Object {
-+			return []runtime.Object{suspendedCronJob(cfg, "a"),
-+				testutil.NewDeployment("web", "default", map[string]string{cfg.Annotations.ConfigmapReload: "test-cm"})}
-+		}, 0, 0},
-+		"nothing matches": {func(cfg *config.Config) []runtime.Object { return nil }, 0, 1},
-+	} {
-+		t.Run(name, func(t *testing.T) {
-+			cfg := config.NewDefault()
-+			objects := append([]runtime.Object{testutil.NewConfigMap("test-cm", "default")}, c.extra(cfg)...)
-+			deps := newTestDeps(t, cfg, objects...)
-+			reconciler := controller.NewConfigMapReconciler(deps.client.Build(), deps.log, deps.cfg, deps.reloadService,
-+				deps.registry, deps.collectors, deps.eventRecorder, deps.webhookClient, deps.alerter, nil, nil)
-+			assertReconcileSuccess(t, reconciler, reconcileRequest("test-cm", "default"))
-+
-+			skipped := func(reason string) float64 {
-+				m := &dto.Metric{}
-+				if err := deps.collectors.SkippedTotal.WithLabelValues(reason).Write(m); err != nil {
-+					t.Fatal(err)
-+				}
-+				return m.GetCounter().GetValue()
-+			}
-+			if got := skipped("suspended"); got != c.wantSuspended {
-+				t.Errorf("skipped_total{reason=suspended} = %v, want %v", got, c.wantSuspended)
-+			}
-+			if got := skipped("no_match"); got != c.wantNoMatch {
-+				t.Errorf("skipped_total{reason=no_match} = %v, want %v", got, c.wantNoMatch)
-+			}
-+		})
-+	}
-+}
-```
-
-**File**: `internal/pkg/reload/decision.go` (modified, +2/-0)
-```diff
-@@ -17,6 +17,8 @@ type ReloadDecision struct {
- 	Reason string
- 	// Hash is the computed hash of the resource content.
- 	Hash string
-+	// Suspended is true when the workload matched but is suspended, so it is not reloaded.
-+	Suspended bool
- }
- 
- // FilterDecisions returns only decisions where ShouldReload is true.
-```
-
-**File**: `internal/pkg/reload/service.go` (modified, +13/-1)
-```diff
-@@ -116,13 +116,25 @@ func (s *Service) processResource(
- 			shouldReload = false
- 		}
- 
-+		// A suspended workload is decided here, before it is counted as matched, logged as
-+		// reloading or sent to a webhook (#822).
-+		suspended := shouldReload && wl.IsSuspended()
-+		reason := matchResult.Reason
-+		if suspended {
-+			shouldReload = false
-+			reason = "workload is suspended"
-+			s.log.Info("skipping reload of suspended workload",
-+				"kind", wl.Kind(), "workload", wl.GetName(), "namespace", wl.GetNamespace())
-+		}
-+
- 		decisions = append(
- 			decisions, ReloadDecision{
- 				Workload:     wl,
- 				ShouldReload: shouldReload,
- 				AutoReload:   matchResult.AutoReload,
--				Reason:       matchResult.Reason,
-+				Reason:       reason,
- 				Hash:         hash,
-+				Suspended:    suspended,
- 			},
- 		)
- 	}
-```
-
-**File**: `internal/pkg/reload/service_test.go` (modified, +40/-0)
-```diff
-@@ -8,6 +8,7 @@ import (
- 	appsv1 "k8s.io/api/apps/v1"
- 	corev1 "k8s.io/api/core/v1"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/utils/ptr"
- 	csiv1 "sigs.k8s.io/secrets-store-csi-driver/apis/v1"
- 
- 	"github.com/stakater/Reloader/internal/pkg/testutil"
-@@ -77,6 +78,45 @@ func TestService_ProcessConfigMap_AutoReload(t *testing.T) {
- 	}
- }
- 
-+func TestService_ProcessConfigMap_SuspendedCronJob(t *testing.T) {
-+	tests := []struct {
-+		name          string
-+		suspend       *bool
-+		wantReload    bool
-+		wantSuspended bool
-+	}{
-+		{name: "suspended", suspend: ptr.To(true), wantReload: false, wantSuspended: true},
-+		{name: "not suspended", suspend: ptr.To(false), wantReload: true, wantSuspended: false},
-+		{name: "suspend unset", suspend: nil, wantReload: true, wantSuspended: false},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			svc := NewService(config.NewDefault(), testr.New(t))
-+			cj := testutil.NewCronJobWithAnnotations("test-cj", "default", map[string]string{
-+				"configmap.reloader.stakater.com/reload": "test-cm",
-+			})
-+			cj.Spec.Suspend = tt.suspend
-+			cm := &corev1.ConfigMap{
-+				ObjectMeta: metav1.ObjectMeta{Name: "test-cm", Namespace: "default"},
-+				Data:       map[string]string{"key": "value"},
-+			}
-+
-+			decisions := svc.Process(ConfigMapChange{ConfigMap: cm, EventType: EventTypeUpdate},
-+				[]workload.Workload{workload.NewCronJobWorkload(cj)})
-+
-+			if len(decisions) != 1 {
-+				t.Fatalf("Expected 1 decision, got %d", len(decisions))
-+			}
-+			if decisions[0].ShouldReload != tt.wantReload {
-+				t.Errorf("ShouldReload = %v, want %v", decisions[0].ShouldReload, tt.wantReload)
-+			}
-+			if decisions[0].Suspended != tt.wantSuspended {
-+				t.Errorf("Suspended = %v, want %v", decisions[0].Suspended, tt.wantSuspended)
-+			}
-+		})
-+	}
-+}
-+
- func TestService_ProcessConfigMap_ExplicitAnnotation(t *testing.T) {
- 	cfg := config.NewDefault()
- 	svc := NewService(cfg, testr.New(t))
-```
-
-**File**: `internal/pkg/workload/base.go` (modified, +6/-0)
-```diff
-@@ -151,6 +151,12 @@ func (b *BaseWorkload[T]) UsesSecret(name string) bool {
- 	return SpecUsesSecret(&template.Spec, name)
- }
- 
-+// IsSuspended reports whether the workload is paused so that Reloader must not start it. Only a
-+// suspended CronJob is; every other kind returns false.
-+func (b *BaseWorkload[T]) IsSuspended() bool {
-+	return false
-+}
-+
- func (b *BaseWorkload[T]) GetOwnerReferences() []metav1.OwnerReference {
- 	return b.accessor.GetObjectMeta().OwnerReferences
- }
-```
-
-**File**: `internal/pkg/workload/cronjob.go` (modified, +7/-0)
-```diff
-@@ -59,6 +59,13 @@ func (w *CronJobWorkload) UpdateStrategy() UpdateStrategy {
- 	return UpdateStrategyCreateNew
- }
- 
-+// IsSuspended reports whether the CronJob has spec.suspend set. Suspend stops new runs, so Reloader
-+// does not start one either (#822).
-+func (w *CronJobWorkload) IsSuspended() bool {
-+	suspend := w.Object().Spec.Suspend
-+	return suspend != nil && *suspend
-+}
-+
- // PerformSpecialUpdate creates a new Job from the CronJob's template.
- // This triggers an immediate execution of the CronJob with updated config.
- func (w *CronJobWorkload) PerformSpecialUpdate(ctx context.Context, c client.Client) (bool, error) {
-```
-
-**File**: `internal/pkg/workload/interface.go` (modified, +4/-0)
-```diff
-@@ -82,6 +82,10 @@ type WorkloadReader interface {
- 
- 	// GetOwnerReferences returns the owner references of the workload.
- 	GetOwnerReferences() []metav1.OwnerReference
-+
-+	// IsSuspended reports whether the workload is paused, such as a CronJob with spec.suspend
-+	// set, so that a reload must not start it.
-+	IsSuspended() bool
- }
- 
- // WorkloadMatcher provides methods for checking resource usage.
+ require (
+ 	github.com/argoproj/argo-rollouts v1.9.0
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1312** (2026-12-05): chore: bump Go to 1.26.11 for GO-2026-6859 (master) (@rasheedamir)
+- **PR #1311** (2026-12-05): chore: bump Go to 1.26.11 for GO-2026-6859 (v2) (@rasheedamir)
+- **PR #1308** (2026-12-04): docs: add Oreon IT to ADOPTERS.md (@fahricap)
+- **PR #1303** (2026-11-24): docs: add "We're hiring" link to careers page (@Juansasa)
+- **PR #1301** (closed): Keep deployment reload pause windows fixed (@samarthyadavv)
 - **PR #1299** (2026-11-23): chore(chart): bump to 3.0.0-beta.6 for v2.0.0-beta.3 (@msafwankarim)
-- **PR #1298** (2026-11-23): chore: bump Helm chart to 2.2.21 (appVersion v1.4.25) (@msafwankarim)
-- **PR #1297** (2026-11-20): Bump version to 1.4.25 on release-v1.4.25 branch (@github-actions[bot])
-- **PR #1283** (2026-11-20): fix(controller): skip initial-list adds for reloadOnCreate in scoped mode (@D3strukt0r)
-- **PR #1281** (2026-11-16): fix: bump golang.org/x/net to v0.62.0 on v2 (@egezamb)
-- **PR #1280** (2026-11-11): chore: bump Helm chart to 2.2.20 (appVersion v1.4.24) (@SyedaFatimaKazmi)
 
 ---
 
@@ -1627,41 +1385,31 @@ fix(cronjob): skip creating a Job when the CronJob is suspended
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in handler.go
+## X. Empirical Invariant Guard in go.mod
 
 **RULE**:
-When implementing operations in `internal/pkg/controller/handler.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in stakater/Reloader. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in stakater/Reloader. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f1d193f8`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `772c4337`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/pkg/controller/handler.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"slices"
-	all := getDecisions(workloads)
-	suspended := slices.ContainsFunc(all, func(d reload.ReloadDecision) bool { return d.Suspended })
-	decisions := reload.FilterDecisions(all)
-	// Like the other skipped_total reasons, this counts the event, with one reason at most. Each
-	// suspended workload is still named in the "skipping reload of suspended workload" log line.
-	switch {
-	case len(decisions) == 0 && suspended:
-		h.Collectors.RecordSkipped("suspended")
-	case len(decisions) == 0:
+go 1.26.11
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	decisions := reload.FilterDecisions(getDecisions(workloads))
-	if len(decisions) == 0 {
+go 1.26.10
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f1d193f8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `772c4337` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-25PE",
-    "timestamp": "2026-12-04T00:32:53.858Z",
-    "repository": "sigstore/cosign",
-    "learningId": "learn-github-sigstore-cosign",
-    "contentHash": "3456db0fb3b890f76c965af4df6d2c7d05abec6516f848cf2ada6d268a7b24e1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-2934",
-    "timestamp": "2026-12-04T00:32:58.240Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "5c0c9d3cb1af67bc26f9405a0fc8de5eaf2de1e012180502af6167bee47c0e6a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-GHIC",
-    "timestamp": "2026-12-04T00:44:02.340Z",
-    "repository": "Edge0/Audio8-TTS-Realistic-Air",
-    "learningId": "learn-huggingface-edge0-audio8-tts-realistic-0-6b",
-    "contentHash": "f6fbe91955b2f6629cc2e23d4258f73588dddf8a931376ff44043e47bce717db",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-GNBY",
     "timestamp": "2026-12-04T00:44:09.886Z",
     "repository": "authzed/spicedb",
@@ -7490,6 +7445,51 @@
     "repository": "freenet/freenet-core",
     "learningId": "learn-github-freenet-freenet-core",
     "contentHash": "9f2bbbe19ddb3032410fb64ab175e166117a9d8613f0138b946c0a9b3bc27792",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-V4JB",
+    "timestamp": "2026-12-05T16:34:52.727Z",
+    "repository": "google-t5/t5-small",
+    "learningId": "learn-huggingface-google-t5-t5-small",
+    "contentHash": "32b34bc8eae06121c755d16f386e2ed6152203935beac67d7b838a08bf745f49",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-VBR1",
+    "timestamp": "2026-12-05T16:35:02.077Z",
+    "repository": "stakater/Reloader",
+    "learningId": "learn-github-stakater-reloader",
+    "contentHash": "4ddb0c39edc3b763671d57a595ec01495851da132c205b21d081c80eed17d471",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-VF86",
+    "timestamp": "2026-12-05T16:35:06.582Z",
+    "repository": "sqlpage/SQLPage",
+    "learningId": "learn-github-sqlpage-sqlpage",
+    "contentHash": "65c8dd257394b6e86a415287f600d54fd62ffe3530dd3c9487e2cea078fa3ab4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

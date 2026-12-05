@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T16:25:05.334Z",
-  "total_cycles_completed": 15551,
-  "total_learnings_persisted": 15551,
-  "total_rules_promoted": 13494,
+  "last_updated": "2026-12-05T16:35:06.593Z",
+  "total_cycles_completed": 15554,
+  "total_learnings_persisted": 15554,
+  "total_rules_promoted": 13496,
   "history": [
-    {
-      "timestamp": "2026-12-05T00:25:57.129Z",
-      "repository": "baidu/ERNIE-5.5-Flash-Preview",
-      "learningId": "learn-huggingface-baidu-ernie-5-5-flash-preview",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T00:26:04.457Z",
-      "repository": "github/CopilotForXcode",
-      "learningId": "learn-github-github-copilotforxcode",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T00:26:12.306Z",
-      "repository": "apache/pinot",
-      "learningId": "learn-github-apache-pinot",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T00:36:06.087Z",
       "repository": "AtomicChat/Inkling-2-Mini-GGUF",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-05T16:25:05.334Z",
       "repository": "freenet/freenet-core",
       "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T16:34:52.737Z",
+      "repository": "google-t5/t5-small",
+      "learningId": "learn-huggingface-google-t5-t5-small",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T16:35:02.088Z",
+      "repository": "stakater/Reloader",
+      "learningId": "learn-github-stakater-reloader",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T16:35:06.593Z",
+      "repository": "sqlpage/SQLPage",
+      "learningId": "learn-github-sqlpage-sqlpage",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

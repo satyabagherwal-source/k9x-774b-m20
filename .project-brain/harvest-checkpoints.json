@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T16:25:05.339Z",
+  "last_updated": "2026-12-05T16:35:06.597Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -965,14 +965,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-t5-t5-small",
-      "content_hash": "ad0be4999e47c07b74bf246b0c9c7c6e96d315e4979db0f70169d0a5e99bca46",
-      "verified_at": "2026-12-01T19:29:43.126Z",
+      "content_hash": "32b34bc8eae06121c755d16f386e2ed6152203935beac67d7b838a08bf745f49",
+      "verified_at": "2026-12-05T16:34:52.740Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T19:29:43.126Z"
+      "last_updated": "2026-12-05T16:34:52.740Z"
     },
     "maxrave-dev/kotlin-footguns": {
       "repository": "maxrave-dev/kotlin-footguns",
@@ -7206,14 +7206,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sqlpage-sqlpage",
-      "content_hash": "e40ed9a123dc7ca890bd76bca11302050dfe97e1e50cd4d2b0fa967510f488c4",
-      "verified_at": "2026-12-02T19:56:59.319Z",
+      "content_hash": "65c8dd257394b6e86a415287f600d54fd62ffe3530dd3c9487e2cea078fa3ab4",
+      "verified_at": "2026-12-05T16:35:06.596Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T19:56:59.319Z"
+      "last_updated": "2026-12-05T16:35:06.596Z"
     },
     "DouyinFE/semi-design": {
       "repository": "DouyinFE/semi-design",
@@ -9861,14 +9861,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-stakater-reloader",
-      "content_hash": "87e16f5ac29a8cf25f7eae26dda492489f539f1c7e56301d7161e3511358c2cd",
-      "verified_at": "2026-12-04T19:08:25.479Z",
+      "content_hash": "4ddb0c39edc3b763671d57a595ec01495851da132c205b21d081c80eed17d471",
+      "verified_at": "2026-12-05T16:35:02.091Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T19:08:25.479Z"
+      "last_updated": "2026-12-05T16:35:02.091Z"
     },
     "amir1376/ab-download-manager": {
       "repository": "amir1376/ab-download-manager",

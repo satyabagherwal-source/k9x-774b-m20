@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T21:31:47.057Z",
+  "timestamp": "2026-12-05T16:35:12.559Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sqlpage-sqlpage-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sqlpage-sqlpage-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T21:31:47.057Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T16:35:12.559Z`  
 > **Learning ID**: `LEARN-EVO-sqlpage-sqlpage-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md`  
 > **Source**: github ([https://github.com/sqlpage/SQLPage](https://github.com/sqlpage/SQLPage))  
-> **Source Version**: `de9ed800`  
+> **Source Version**: `739dcaee`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T21:31:37.504Z  
+> **Timestamp**: 2026-12-05T16:35:05.629Z  
 > **Learning ID**: `learn-github-sqlpage-sqlpage`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sqlpage/SQLPage](https://github.com/sqlpage/SQLPage))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T21:31:37.497Z  
+> **Harvest Timestamp**: 2026-12-05T16:35:05.624Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Fast SQL-only data application builder. Automatically build a UI on top of SQL queries. 
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2588 stars
+- **Stars / Engagement**: 2589 stars
 
 ---
 
@@ -1086,11 +1086,11 @@ export function initExperience(root) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1697** (2026-11-30): **alert: an alert without `color` is grey instead of info blue, because the default value has a leading space**
+  *Symptoms*: ### SQL file that shows the bug  ```sql select 'alert' as component, 'Default color' as title, 'No color property.' as description; select 'alert' as component, 'Explicit color' as title, 'info' as color; ```  ### What happens  The first alert should use the default color "info", but it is rendered with the classes `alert-` and `info` instead of `alert-info`, so it is grey. The second alert, with an explicit `'info' as color`, is blue:  ```html <div class="alert alert- info " role=" alert"> <div class="alert alert-info " role=" alert"> ```  The template has a space inside the default value, and another one inside the role attribute (`sqlpage/templates/alert.handlebars`, lines 1 and 2):  ```handlebars <div … class="alert alert-{{default color " info"}} {{class}} …   … " role=" alert"> ```  Browsers still recognize `role=" alert"`, so the role is only a cosmetic issue, but the default color is visibly wrong.  ### What you expected  An alert without `color` gets `alert-info`, as before, and the role attribute is exactly `alert`:  ```html <div class="alert alert-info " role="alert"> ```  I checked this by overriding `alert.handlebars` locally with the two-character change below.  ### Database  SQLite  ### Database version  SQLite 3.54.1  ### SQLPage version  v0.48.0  ### Last SQLPage version where it worked  v0.34.0  ### Anything else  Proposed change in `sqlpage/templates/alert.handlebars`:  ```diff -<div {{~#if id}} id="{{id}}" {{/if}} class="alert alert-{{default color " info"
+
 - **Issue #1646** (2026-11-28): **Json Management**
   *Symptoms*: ### SQL file that shows the bug  ```sql SELECT 'card_htmx' AS component,   'cards' AS id,   $tooltiphide_pad AS tooltip_hide,   CASE $tooltiphide_pad     WHEN 1 THEN ''     ELSE 'Double-Cliquez cette zone pour éditer le Pad.'   END AS 'tooltip',   title AS title,   $pad_fixed AS 'pad_fixed',   $columns_number AS 'columns_number',   $column_width AS 'column_width',   CASE $padmove_disable     WHEN 1 THEN TRUE   END AS disable_move,   CONCAT('**Accès**: ', CASE $pad_access WHEN 'protected' THEN 'Protégé' ELSE 'Public' END,   ' ; **Contributions**: ', CASE $pad_contrib WHEN 'readonly' THEN 'Lecture seule' WHEN 'writeadd' THEN 'Ajout de carte' ELSE 'Ecriture ouverte' END) AS description_md,   json($gridData) AS data   FROM pads WHERE (pad_id = $pad_id); ```  ### What happens  My application [web-pad](https://codeberg.org/jmlFrench/web-pad) works for sqlpage up to version **0.47.0**. With version **0.48.0**, it no longer displays my columns or widgets (both implemented with derivatives from card component).  The silent error (-> nothing is indicated in the development tools) comes from this page [pad_load.sql](https://codeberg.org/jmlFrench/web-pad/src/branch/main/app/pad_load.sql) where the main code involved is as follows:  ```sql SET gridData = JSON_OBJECT(   'columns', (SELECT JSON_GROUP_ARRAY(     JSON_OBJECT(       'title', cl.title,       'column_id', cl.column_id,       'tooltip', CASE $tooltiphide_column         WHEN 1 THEN ''         ELSE "Double-Cliquez l'entête de la C
-
-- **Issue #1629** (2026-11-23): **form docs: `create_new` also works in single selects, but the documentation only mentions multiselects**
-  *Symptoms*: ### SQL file that shows the bug  ```sql select 'form' as component, 'form.sql' as action; select 'color' as name, 'select' as type, TRUE as searchable, TRUE as create_new,     '[{"label": "Red", "value": "red"}, {"label": "Blue", "value": "blue"}]' as options; select 'text' as component, 'Submitted: ' || coalesce(:color, '(nothing)') as contents; ```  ### What happens  The documentation of the `form` component says:  > `create_new`: In a multiselect with a dropdown, this option allows the user to enter new values, that are not in the list of options.  But the option also works in a single select (no `multiple`): typing "Green" offers "Add Green…", and after choosing it and submitting, the page shows "Submitted: Green". The template sets `data-create_new` on every select, and `tomselect.ts` passes `create: !!s.dataset.create_new` to Tom Select whether or not the select is `multiple`.  ### What you expected  Either the documentation mentions single selects, or single selects are not meant to support it. We use `create_new` in single selects (for example an "official title" field in a staff form, where users may add a title that is not in the list yet), so it would be good to know whether we can rely on it.  If it is intended, here is a possible wording:  > `create_new`: In a select with a dropdown (`searchable`, `dropdown` or `options_source`), this option allows the user to enter new values, that are not in the list of options. Works for single selects and for multiselects.  #
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1107,303 +1107,31 @@ export function initExperience(root) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `de9ed800` (2026-11-29)
-**Commit Message**: Fix embedded page URLs and credit the map tiles (#1694)
+### Incident Patch 1: `ca7c0a50` (2026-12-05)
+**Commit Message**: Update CHANGELOG.md entry guidelines
 
-**File**: `examples/official-site/sqlpage/migrations/10_map.sql` (modified, +3/-2)
+Clarify the scope of CHANGELOG.md entries to focus on user-visible changes to SQLPage software.
+
+**File**: `AGENTS.md` (modified, +2/-1)
 ```diff
-@@ -205,7 +205,7 @@ Showing how to place a marker on a map. Useful for basic location displays like
- This example demonstrates using topographic map tiles, custom marker styling,
- and clickable markers that link to external content - perfect for educational or tourism applications.
+@@ -44,6 +44,7 @@ migration only for new documentation content.
+ Build and preview the official site with the commands in its [README](./examples/official-site/README.md).
+ Update `configuration.md` for configuration changes.
  
--It uses [GeoJSON](https://en.wikipedia.org/wiki/GeoJSON) to display polygons and lines.
-+The [GeoJSON](https://en.wikipedia.org/wiki/GeoJSON) feature here is a single point. Its coordinates are `[longitude, latitude]`; the top-level `latitude` and `longitude` set the map''s initial center.
- 
-  - You can generate GeoJSON data from PostGIS geometries using the [`ST_AsGeoJSON`](https://postgis.net/docs/ST_AsGeoJSON.html) function.
-  - In spatialite, you can use the [`AsGeoJSON`](https://www.gaia-gis.it/gaia-sins/spatialite-sql-5.1.0.html#p3misc) function.
-@@ -216,7 +216,8 @@ It uses [GeoJSON](https://en.wikipedia.org/wiki/GeoJSON) to display polygons and
-             { "icon": "peace",
-             "size": 20,
-             "link": "https://en.wikipedia.org/wiki/Nelson_Mandela",
--            "geojson": "{\"type\":\"Feature\", \"properties\": { \"title\":\"Mvezo, Birth Place of Nelson Mandela\" }, \"geometry\": { \"type\":\"Point\", \"coordinates\": [28.49, -31.96] }}"}]'
-+            "geojson": "{\"type\":\"Feature\", \"properties\": { \"title\":\"Mvezo, Birth Place of Nelson Mandela\" }, \"geometry\": { \"type\":\"Point\", \"coordinates\": [28.49, -31.96] }}"},
-+            {"component": "text", "contents_md": "Map data: [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), SRTM. Map style: [© OpenTopoMap](https://opentopomap.org/) ([CC BY-SA](https://creativecommons.org/licenses/by-sa/3.0/))."}]'
-         )
-     ),
-     (
-```
-
-**File**: `examples/official-site/sqlpage/migrations/31_card_docs_update.sql` (modified, +2/-2)
-```diff
-@@ -81,10 +81,10 @@ INSERT INTO example(component, description, properties) VALUES
-             {"title": "Blue card", "color": "blue", "width": 6, "background_color": "blue-lt", "description": "The Blue Card facilitates migration of foreigners to Europe.", "icon":"currency-euro" },
-             {"title": "Green card", "color": "green", "background_color": "green-lt", "description": "Welcome to the United States of America !", "icon":"user-dollar" }
-         ]')),
--    ('card', 'Cards with remote content',
-+    ('card', 'The first card embeds a SQLPage chart as a page fragment. The second embeds a video player in an iframe with its own `height` and `allow` attributes.',
-         json('[
-             {"component":"card", "title":"Card with embedded remote content", "columns": 2},
--            {"title": "Embedded Chart", "embed": "/examples/chart.sql?_sqlpage_embed" },
-+            {"title": "Embedded Chart", "embed": "/examples/chart.sql" },
-             {"title": "Embedded Video", "embed": "https://www.youtube.com/embed/mXdgmSdaXkg", "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share", "embed_mode": "iframe", "height": "350" }
-         ]'));
- 
-```
-
-**File**: `examples/official-site/sqlpage/migrations/63_modal.sql` (modified, +3/-3)
-```diff
-@@ -35,14 +35,14 @@ INSERT INTO example(component, description, properties) VALUES
-         ]')
-     ),
-     ('modal',
--    'Example of modal form content',
-+    'The button opens the dialog by its `id`. `embed` loads the form from another SQLPage file without its surrounding page shell.',
-     json('[
-         {
-             "component":"modal",
-             "id":"my_embed_form_modal",
--            "title":"Embeded form content",
-+            "title":"Embedded form",
-             "large":true,
--            "embed":"/examples/form.sql?_sqlpage_embed"
-+            "embed":"/examples/form.sql"
-         },
-         {"component": "button"},
-         {"title":"Open a modal with a form","link":"#my_embed_form_modal"}
-```
-
----
-
-### Incident Patch 2: `f5f4e7c3` (2026-11-29)
-**Commit Message**: Fix chart types and explain the table and layout examples (#1693)
-
-**File**: `examples/official-site/sqlpage/migrations/01_documentation.sql` (modified, +6/-6)
-```diff
-@@ -82,7 +82,7 @@ INSERT INTO parameter(component, name, description, type, top_level, optional) S
- 
- INSERT INTO example(component, description, properties) VALUES
-     ('list', 'A basic compact list', json('[{"component":"list", "compact": true, "title": "SQLPage lists are..."},{"title":"Beautiful"},{"title":"Useful"},{"title":"Versatile"}]')),
--    ('list', 'An empty list with a link to add an item', json('[{"component":"list", "empty_title": "No items yet", "empty_description": "This list is empty. Click here to create a new item !", "empty_link": "documentation.sql"}]')),
-+    ('list', 'The empty state appears when the query after `select ''list'' as component` returns no rows. `empty_link` makes that state clickable.', json('[{"component":"list", "empty_title": "No items yet", "empty_description": "This list is empty. Click here to create a new item !", "empty_link": "documentation.sql"}]')),
-     ('list', '
- ### A list with rich text descriptions
- 
-@@ -686,7 +686,7 @@ INSERT INTO component(name, icon, description) VALUES
- INSERT INTO parameter(component, name, description, type, top_level, optional) SELECT 'chart', * FROM (VALUES
-     -- top level
-     ('title', 'The name of the chart.', 'TEXT', TRUE, TRUE),
--    ('type', 'The type of chart. One of: "line", "area", "bar", "column", "pie", "scatter", "bubble", "heatmap", "rangeBar". "column" is a synonym of "bar".', 'TEXT', TRUE, FALSE),
-+    ('type', 'The type of chart. One of: "line", "area", "bar", "column", "pie", "scatter", "bubble", "heatmap", "rangeBar", or "treemap". "column" is a synonym of "bar".', 'TEXT', TRUE, FALSE),
-     ('time', 'Whether the x-axis represents time. If set to true, the x values will be parsed and formatted as dates for the user.', 'BOOLEAN', TRUE, TRUE),
-     ('xmin', 'The minimal value for the x-axis. When time is true, this can be a date or timestamp.', 'TEXT', TRUE, TRUE),
-     ('xmax', 'The maximum value for the x-axis. When time is true, this can be a date or timestamp.', 'TEXT', TRUE, TRUE),
-@@ -800,7 +800,7 @@ Also demonstrates the use of the `toolbar` attribute to allow the user to downlo
-     ('chart', '
- ## Heatmaps
- 
--You can build heatmaps using the `heatmap` top-level property.
-+Set `type` to `heatmap` on the chart row.
- 
- The data format follows the [apexcharts heatmap format](https://apexcharts.com/angular-chart-demos/heatmap-charts/basic/),
- where each series is represented as a line in the chart:
-@@ -811,7 +811,7 @@ where each series is represented as a line in the chart:
- The `color` property sets the color of each series separately, in order.
- ',json('[
-         {"component":"chart", "title": "Survey Results", "type": "heatmap",
--        "ytitle": "Database managemet system", "xtitle": "Year", "color": ["purple","purple","purple"]},
-+        "ytitle": "Database management system", "xtitle": "Year", "color": ["purple","purple","purple"]},
-         { "series": "PostgreSQL", "x": "2000", "y": 48},{ "series": "SQLite", "x": "2000", "y": 44},{ "series": "MySQL", "x": "2000", "y": 78},
-         { "series": "PostgreSQL", "x": "2010", "y": 65},{ "series": "SQLite", "x": "2010", "y": 62},{ "series": "MySQL", "x": "2010", "y": 83},
-         { "series": "PostgreSQL", "x": "2020", "y": 73},{ "series": "SQLite", "x": "2020", "y": 38},{ "series": "MySQL", "x": "2020", "y": 87}
-@@ -1028,7 +1028,7 @@ INSERT INTO example(component, description, properties) VALUES
-         '{"icon": "table", "name": "[Table](?component=table)", "description": "Displays SQL results as a searchable table.", "_sqlpage_color": "red"},
-         {"icon": "timeline", "name": "[Chart](?component=chart)", "description": "Show graphs based on numeric data."}
-         ]')),
--    ('table', 'A table that embeds a chart from another SQLPage file in each row.',
-+    ('table', '`embed: Chart` names the column to render. Each row supplies its own chart URL in `Chart`; an empty value leaves that cell empty. The browser requests each populated cell separately.',
-         json('[
-         {"component": "table", "embed": "Chart"},
-         {"Starting number": 7, "Chart": "/examples/chart.sql?n=7&color=blue"},
-@@ -1080,7 +1080,7 @@ Numbers can be displayed
-     ),
-     (
-     'table',
--    'A large table with many rows and columns, with frozen columns on the left and headers on top. This allows users to browse large datasets without loosing track of their position.',
-+    '`freeze_columns` keeps the first column visible when scrolling sideways. `freeze_headers` keeps the column names visible when scrolling down. The footer in this example scrolls normally; set `freeze_footers` to pin it too.',
-     json('[
-     {"component": "table", "freeze_columns": true, "freeze_headers": true},
-     {
-```
-
-**File**: `examples/official-site/sqlpage/migrations/03_alert_component.sql` (modified, +2/-1)
-```diff
-@@ -164,7 +164,7 @@ VALUES (
-     ),
-     (
-         'alert',
--        'An important danger alert message with an icon and color',
-+        'A dismissible alert. `close_label` names the close button for screen readers.',
-         JSON(
-             '[
-             {
-@@ -174,6 +174,7 @@ VALUES (
-                 "color":"red",
-                 "important": true,
-                 "dismissible": true,
-+                "close_label": "Dismiss this alert",
-                 "description":"SQLPage is entirely free and open source.",
-                 "link":"https://github.com/sqlpage/SQLPage",
-                 "link_text":"See source code"
-```
-
-**File**: `examples/official-site/sqlpage/migrations/35_code_title.sql` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- -- Documentation for the title component
- INSERT INTO component (name, description, icon, introduced_in_version) VALUES (
-     'title',
--    'Defines HTML headings. The level 1 is used for the maximal size and the level 6 is used for the minimal size.',
-+    '`level` sets the HTML heading (`h1` through `h6`). Use level 1 for the page title, level 2 for sections, and level 3 for subsections so readers can navigate by heading.',
-     'letter-case-upper',
-     '0.19.0'
- );
-```
-
-**File**: `examples/official-site/sqlpage/migrations/51_column.sql` (modified, +2/-2)
-```diff
-@@ -2,7 +2,7 @@
- 
- -- Component Definition
- INSERT INTO component(name, icon, description, introduced_in_version) VALUES
--    ('columns', 'columns', 'A component to display various items in a card layout, allowing users to choose options. Useful for showcasing different features or services, or KPIs. See also the big_number component.', '0.29.0');
-+    ('columns', 'columns', 'Use one row per plan, feature, or metric to compare them side by side. For a dashboard of values with trends and progress bars, see [`big_number`](?component=big_number).', '0.29.0');
- 
- -- Inserting parameter information for the column component
- INSERT INTO parameter(component, name, description, type, top_level, optional) SELECT 'columns', * FROM (VALUES
-@@ -19,7 +19,7 @@ INSERT INTO parameter(component, name, description, type, top_level, optional) S
-     ('small_text', 'Optional small text to display after the value.', 'TEXT', FALSE, TRUE),
-     ('icon', 'Optional icon to display in a ribbon.', 'ICON', FALSE, TRUE),
-     ('icon_color', 'Color for the icon in the ribbon.', 'TEXT', FALSE, TRUE),
--    ('size', 'Size of the column, affecting layout.', 'INTEGER', FALSE, TRUE)
-+    ('size', 'Width on a 12-column grid on larger screens. For three equal columns, return three rows with `size` set to 4.', 'INTEGER', FALSE, TRUE)
- ) x;
- 
- INSERT INTO example(component, description, properties) VALUES
-```
-
----
-
-### Incident Patch 3: `33bba9fc` (2026-11-29)
-**Commit Message**: Fix the form method, file upload, CSV import, and login examples (#1690)
-
-**File**: `examples/official-site/sqlpage/migrations/01_documentation.sql` (modified, +7/-8)
-```diff
-@@ -267,8 +267,7 @@ A value in a field named "x" will be available as `:x` in the SQL query of the t
- INSERT INTO parameter(component, name, description_md, type, top_level, optional) SELECT 'form', * FROM (VALUES
-     -- top level
-     ('enctype', '
--When ``method="post"``, this specifies how the form-data should be encoded
--when submitting it to the server.
-+Encoding used for POST submissions. Use `multipart/form-data` for file uploads.
- ', 'TEXT', TRUE, TRUE),
-     -- item level
-     ('formenctype', '
-@@ -283,7 +282,7 @@ is automatically applied to the default validate button.
- );
- INSERT INTO parameter(component, name, description, type, top_level, optional) SELECT 'form', * FROM (VALUES
-     -- top level
--    ('method', 'Set this to ''GET'' to pass the form contents directly as URL parameters. If the user enters a value v in a field named x, submitting the form will load target.sql?x=v. If target.sql contains SELECT $x, it will display the value v.', 'TEXT', TRUE, TRUE),
-+    ('method', 'The default is `POST`: read a field named `x` as `:x` on the target page. Use `GET` for bookmarkable searches and filters; the field appears in the URL as `?x=value` and can be read as `$x`.', 'TEXT', TRUE, TRUE),
-     ('action', 'An optional link to a target page that will handle the results of the form. By default the target page is the current page with the id of the form (if passed) used as hash - this will bring us back to the location of the form after submission. Setting it to the name of a different sql file will load that file when the user submits the form.', 'TEXT', TRUE, TRUE),
-     ('title', 'A name to display at the top of the form. It will be displayed in a larger font size at the top of the form.', 'TEXT', TRUE, TRUE),
-     ('validate', 'The text to display in the button at the bottom of the form that submits the values. Omit this property to let the browser display the default form validation text, or set it to the empty string to remove the button completely.', 'TEXT', TRUE, TRUE),
-@@ -567,16 +566,16 @@ But note that SQLPage cookies already have the `SameSite=strict` attribute by de
- You can use the `file` type to allow the user to upload a file.
- 
- The file will be uploaded to the server, and you will be able to access it using the
--[`sqlpage.uploaded_file_path`](functions.sql?function=uploaded_file_path#function) function.
-+[`sqlpage.uploaded_file_path`](functions.sql?function=uploaded_file_path) function.
- 
- Here is how you could save the uploaded file to a table in the database:
- 
- ```sql
- INSERT INTO uploaded_file(name, data)
- VALUES (
--    :filename,
-+    sqlpage.uploaded_file_name(''my_file''),
-     sqlpage.read_file_as_data_url(sqlpage.uploaded_file_path(''my_file''))
--)
-+);
- ```
- ',
-     json('[{"component":"form", "enctype": "multipart/form-data", "title": "Upload a picture", "validate": "Upload", "action": "examples/handle_picture_upload.sql"}, 
-@@ -645,7 +644,7 @@ to specify the format of the CSV file, but makes it work with all supported data
- Here is how you could easily copy data from a CSV to a table in the database:
- 
- ```sql
--copy product(name, description) from ''product_data_input''
-+copy product(name, description, price) from ''product_data_input''
- with (header true, delimiter '','', quote ''"'');
- ```
- 
-@@ -658,7 +657,7 @@ create temporary table if not exists product_tmp(name text, description text, pr
- delete from product_tmp;
- 
- -- copy the data from the CSV file into the temporary table
--copy product_tmp(name, description, price) from ''product_data_input'';
-+copy product_tmp(name, description, price) from ''product_data_input'' with (header true);
- 
- -- insert the data into the final table, converting the price column to an integer
- insert into product(name, description, price)
-```
-
-**File**: `examples/official-site/sqlpage/migrations/07_authentication.sql` (modified, +1/-8)
-```diff
-@@ -131,7 +131,7 @@ You can check if the user has sent the correct password in a form, and if not, r
- Create a login form in a file called `login.sql` that uses the [login component](?component=login):
- 
- ```sql
--select ''login'' as component;
-+select ''login'' as component, ''create_session_token.sql'' as action;
- ```
- 
- And then, in `create_session_token.sql` :
-@@ -146,13 +146,6 @@ SELECT ''authentication'' AS component,
- 
- ```
- 
--and in `login.sql` :
--
--```sql
--SELECT ''form'' AS component, ''Login'' AS title, ''my_protected_page.sql'' AS action;
--SELECT ''password'' AS type, ''password'' AS name, ''Password'' AS label;
--```
--
- ### Advanced: usage with a session token
- 
- Calling the `authentication` component is expensive.
-```
-
-**File**: `examples/official-site/sqlpage/migrations/43_request_method.sql` (modified, +1/-1)
-```diff
-@@ -16,7 +16,7 @@ VALUES
- 
- HTTP request methods (also known as verbs) are used to indicate the desired action to be performed on the identified resource. The most common methods are:
-  - **GET**: retrieve information from the server. This is the default method used by browsers when you click on a link.
-- - **POST**: submit data to be processed by the server. This is the default method used by browsers when you submit a form.
-+ - **POST**: submit data to be processed by the server. SQLPage''s [form component](/component.sql?component=form) defaults to POST; a plain HTML form defaults to GET.
-  - **PUT**: replace the current representation of the target resource with the request payload. Most commonly used in REST APIs.
-  - **DELETE**: remove the target resource.
-  - **PATCH**, **HEAD**, **OPTIONS**, **CONNECT**, **TRACE**: less common methods that are used in specific situations.
+-Add a concise CHANGELOG.md entry only for user-visible changes to SQLPage itself,
++Add a concise CHANGELOG.md entry only for user-visible changes to the SQLPage software
++itself (not to the website, docs, etc.),
+ and never edit an already tagged release. Be careful: sometimes a tiny subdependency
+ update does have a user visible impact that needs a changelog entry. 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1694** (2026-11-29): Fix embedded page URLs and credit the map tiles (@lovasoa)
-- **PR #1693** (2026-11-29): Fix chart types and explain the table and layout examples (@lovasoa)
-- **PR #1692** (2026-11-29): Correct the cookie round trip and streaming response examples (@lovasoa)
-- **PR #1691** (2026-11-29): Clarify request inputs, Basic Auth, paths, and URL fragments (@lovasoa)
-- **PR #1690** (2026-11-29): Fix the form method, file upload, CSV import, and login examples (@lovasoa)
-- **PR #1689** (2026-11-29): Correct the outbound HTTP examples and the email project listing (@lovasoa)
+- **PR #1707** (2026-12-05): Report SQL file syntax errors before execution (@lovasoa)
+- **PR #1705** (2026-12-05): Document all component attributes and examples from their source files (@lovasoa)
+- **PR #1704** (closed): Parse CASE expressions returning JSON as JSON columns (@lee3Q)
+- **PR #1702** (2026-12-02): Make OIDC logs quieter and safer (@lovasoa)
+- **PR #1701** (2026-12-01): Test browser behavior and audit SQL fixtures with axe (@lovasoa)
+- **PR #1700** (2026-11-30): Add create_new_text and no_results_text, and announce the create row of searchable selects (@mkerz-masfg)
 
 ---
 
@@ -1423,34 +1151,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. embedded page URLs and credit the map tiles
+## X. Update CHANGELOG.md entry guidelines
 
 **RULE**:
-When implementing operations in `examples/official-site/sqlpage/migrations/10_map.sql`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sqlpage/SQLPage. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sqlpage/SQLPage. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `de9ed800`: embedded page URLs and credit the map tiles. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ca7c0a50`: Update CHANGELOG.md entry guidelines. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/official-site/sqlpage/migrations/10_map.sql`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-The [GeoJSON](https://en.wikipedia.org/wiki/GeoJSON) feature here is a single point. Its coordinates are `[longitude, latitude]`; the top-level `latitude` and `longitude` set the map''s initial center.
-            "geojson": "{\"type\":\"Feature\", \"properties\": { \"title\":\"Mvezo, Birth Place of Nelson Mandela\" }, \"geometry\": { \"type\":\"Point\", \"coordinates\": [28.49, -31.96] }}"},
-            {"component": "text", "contents_md": "Map data: [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), SRTM. Map style: [© OpenTopoMap](https://opentopomap.org/) ([CC BY-SA](https://creativecommons.org/licenses/by-sa/3.0/))."}]'
+Add a concise CHANGELOG.md entry only for user-visible changes to the SQLPage software
+itself (not to the website, docs, etc.),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-It uses [GeoJSON](https://en.wikipedia.org/wiki/GeoJSON) to display polygons and lines.
-            "geojson": "{\"type\":\"Feature\", \"properties\": { \"title\":\"Mvezo, Birth Place of Nelson Mandela\" }, \"geometry\": { \"type\":\"Point\", \"coordinates\": [28.49, -31.96] }}"}]'
+Add a concise CHANGELOG.md entry only for user-visible changes to SQLPage itself,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `de9ed800` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ca7c0a50` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

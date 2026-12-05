@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T16:25:09.183Z",
-    "lastVerified": "2026-12-05T16:25:09.183Z",
+    "lastChecked": "2026-12-05T16:35:10.078Z",
+    "lastVerified": "2026-12-05T16:35:10.078Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -91,12 +91,12 @@
     "officialUrl": "https://github.com/stakater/Reloader",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T19:08:24.504Z",
-    "lastVerified": "2026-12-04T19:08:24.504Z",
+    "lastChecked": "2026-12-05T16:35:01.077Z",
+    "lastVerified": "2026-12-05T16:35:01.077Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-stakater-reloader",
-    "contentHash": "87e16f5ac29a8cf25f7eae26dda492489f539f1c7e56301d7161e3511358c2cd",
+    "contentHash": "4ddb0c39edc3b763671d57a595ec01495851da132c205b21d081c80eed17d471",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -315,8 +315,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T15:36:58.548Z",
-    "lastVerified": "2026-12-05T15:36:58.548Z",
+    "lastChecked": "2026-12-05T16:35:04.186Z",
+    "lastVerified": "2026-12-05T16:35:04.186Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1322,9 +1322,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-05T10:19:20.569Z",
+    "lastChecked": "2026-12-05T16:34:59.121Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-05T10:19:20.569Z"
+    "lastVerified": "2026-12-05T16:34:59.121Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -3842,12 +3842,12 @@
     "officialUrl": "https://huggingface.co/google-t5/t5-small",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T19:29:42.303Z",
-    "lastVerified": "2026-12-01T19:29:42.303Z",
+    "lastChecked": "2026-12-05T16:34:51.940Z",
+    "lastVerified": "2026-12-05T16:34:51.940Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-google-t5-t5-small",
-    "contentHash": "ad0be4999e47c07b74bf246b0c9c7c6e96d315e4979db0f70169d0a5e99bca46",
+    "contentHash": "32b34bc8eae06121c755d16f386e2ed6152203935beac67d7b838a08bf745f49",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -5267,22 +5267,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "sqlpage-sqlpage": {
-    "name": "SQLPage",
+    "name": "sqlpage/SQLPage",
     "officialUrl": "https://github.com/sqlpage/SQLPage",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T16:57:36.721Z",
-    "lastVerified": "2026-12-04T16:57:36.721Z",
+    "lastChecked": "2026-12-05T16:35:05.624Z",
+    "lastVerified": "2026-12-05T16:35:05.624Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sqlpage-sqlpage",
-    "contentHash": "e40ed9a123dc7ca890bd76bca11302050dfe97e1e50cd4d2b0fa967510f488c4",
+    "contentHash": "65c8dd257394b6e86a415287f600d54fd62ffe3530dd3c9487e2cea078fa3ab4",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "a9875975"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "salvo-rs-salvo": {
     "name": "salvo-rs/salvo",
@@ -6007,9 +6006,9 @@
   "gotham-rs-gotham": {
     "name": "gotham",
     "officialUrl": "https://github.com/gotham-rs/gotham",
-    "lastChecked": "2026-12-04T06:57:12.412Z",
+    "lastChecked": "2026-12-05T16:34:49.052Z",
     "revisionIdentifier": "53fe844b",
-    "lastVerified": "2026-12-04T06:57:12.412Z"
+    "lastVerified": "2026-12-05T16:34:49.052Z"
   },
   "hf-facebookai-xlm-roberta-base": {
     "name": "FacebookAI/xlm-roberta-base",
@@ -10689,9 +10688,9 @@
   "pointfreeco-isowords": {
     "name": "isowords",
     "officialUrl": "https://github.com/pointfreeco/isowords",
-    "lastChecked": "2026-12-03T02:28:07.211Z",
+    "lastChecked": "2026-12-05T16:34:54.171Z",
     "revisionIdentifier": "c727d3a7",
-    "lastVerified": "2026-12-03T02:28:07.211Z"
+    "lastVerified": "2026-12-05T16:34:54.171Z"
   },
   "fb55-htmlparser2": {
     "name": "htmlparser2",

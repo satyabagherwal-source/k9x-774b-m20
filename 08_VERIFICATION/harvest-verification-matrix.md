@@ -16433,3 +16433,6 @@
 | `CYCLE-20261205-IADZ` | `2026-12-05T16:24:53.783Z` | `Qwen/Qwen3-0.6B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md` | Yes (`e30ed8a1...`) |
 | `CYCLE-20261205-IHD3` | `2026-12-05T16:25:02.823Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12457` | Yes (`a9406519...`) |
 | `CYCLE-20261205-IJAH` | `2026-12-05T16:25:05.321Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12458` | Yes (`9f2bbbe1...`) |
+| `CYCLE-20261205-V4JB` | `2026-12-05T16:34:52.727Z` | `google-t5/t5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-t5-t5-small-learnings.md` | Yes (`32b34bc8...`) |
+| `CYCLE-20261205-VBR1` | `2026-12-05T16:35:02.077Z` | `stakater/Reloader` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8879` | Yes (`4ddb0c39...`) |
+| `CYCLE-20261205-VF86` | `2026-12-05T16:35:06.582Z` | `sqlpage/SQLPage` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11152` | Yes (`65c8dd25...`) |

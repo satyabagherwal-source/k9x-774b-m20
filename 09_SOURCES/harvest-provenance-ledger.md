@@ -16466,3 +16466,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-0-6b` | `https://huggingface.co/Qwen/Qwen3-0.6B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-05T16:24:53.788Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `9975503b` | Multi-dimensional audit evidence | 2026-12-05T16:25:02.828Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `9d1d496e` | Multi-dimensional audit evidence | 2026-12-05T16:25:05.326Z |
+| `learn-huggingface-google-t5-t5-small` | `https://huggingface.co/google-t5/t5-small` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-05T16:34:52.732Z |
+| `learn-github-stakater-reloader` | `https://github.com/stakater/Reloader` | `772c4337` | Multi-dimensional audit evidence | 2026-12-05T16:35:02.083Z |
+| `learn-github-sqlpage-sqlpage` | `https://github.com/sqlpage/SQLPage` | `739dcaee` | Multi-dimensional audit evidence | 2026-12-05T16:35:06.588Z |

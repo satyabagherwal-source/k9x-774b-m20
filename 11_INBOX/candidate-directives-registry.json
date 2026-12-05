@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T16:25:11.751Z",
+  "last_updated": "2026-12-05T16:35:12.704Z",
   "directives": [
     {
       "id": "CD-001",
@@ -22262,14 +22262,14 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-G1M1",
+      "id": "CD-VIUR",
       "directive_title": "Empirical Invariant Guard in go.mod",
-      "source_repo": "krakend-krakend-ce-learnings",
+      "source_repo": "stakater-reloader-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-G1M1-empirical-invariant-guard-in-go-mod.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-VIUR-empirical-invariant-guard-in-go-mod.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-01",
+      "date_staged": "2026-12-05",
       "domain_letter": "D"
     },
     {
@@ -77757,14 +77757,14 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-NV56",
+      "id": "CD-VJY8",
       "directive_title": "Update CHANGELOG.md entry guidelines",
       "source_repo": "sqlpage-sqlpage-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-NV56-update-changelog-md-entry-guidelines.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-VJY8-update-changelog-md-entry-guidelines.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-28",
+      "date_staged": "2026-12-05",
       "domain_letter": "G"
     },
     {
@@ -110574,6 +110574,24 @@
       "source_repo": "freenet-freenet-core",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-264E7C-retry-a-put-whose-payload-stream-the-tra.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-REV-0FA44C",
+      "directive_title": "Empirical Invariant Guard in go.mod",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "stakater-reloader",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0FA44C-empirical-invariant-guard-in-go-mod.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-REV-541F42",
+      "directive_title": "Update CHANGELOG.md entry guidelines",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sqlpage-sqlpage",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-541F42-update-changelog-md-entry-guidelines.md",
       "staged_date": "2026-12-05"
     }
   ]
