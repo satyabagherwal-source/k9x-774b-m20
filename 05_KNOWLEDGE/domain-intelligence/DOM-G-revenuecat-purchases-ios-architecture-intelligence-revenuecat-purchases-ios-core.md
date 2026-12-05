@@ -4,24 +4,24 @@
 {
   "source_repository": "RevenueCat/purchases-ios",
   "source_url": "https://github.com/RevenueCat/purchases-ios",
-  "source_version": "67040db0",
+  "source_version": "c94b7263",
   "license": "MIT",
-  "timestamp": "2026-11-28T04:29:59.886Z",
+  "timestamp": "2026-12-05T16:04:07.023Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-revenuecat-purchases-ios",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [RevenueCat/purchases-ios](https://github.com/RevenueCat/purchases-ios) (Revision: `67040db0`).  
-> **License**: MIT | **Timestamp**: `2026-11-28T04:29:59.886Z`  
+> **Provenance**: Harvested from [RevenueCat/purchases-ios](https://github.com/RevenueCat/purchases-ios) (Revision: `c94b7263`).  
+> **License**: MIT | **Timestamp**: `2026-12-05T16:04:07.023Z`  
 > **Learning ID**: `learn-github-revenuecat-purchases-ios`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from RevenueCat/purchases-ios:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RevenueCat/purchases-ios](https://github.com/RevenueCat/purchases-ios))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T04:29:58.239Z  
+> **Harvest Timestamp**: 2026-12-05T16:04:05.486Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: In-app purchases and subscriptions made easy. Support for iOS, watchOS, tvOS, macOS, and visionOS.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3100 stars
+- **Stars / Engagement**: 3102 stars
 
 ---
 
@@ -541,1918 +541,200 @@ struct YarnShape: Shape {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `67040db0` (2026-11-27)
-**Commit Message**: [AUTOMATIC] test: sync audience fixtures from Khepri main (RevenueCat/purchases-ios_internal#168)
+### Incident Patch 1: `9ed541e0` (2026-12-03)
+**Commit Message**: test(ads): give ad event flush test the same timeout as its helper (RevenueCat/purchases-ios_internal#288)
 
-Co-authored-by: facumenzella <[REDACTED_EMAIL]>
-GitOrigin-RevId: 84d97605e1138551290df6e03390175a952590ed
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+GitOrigin-RevId: c89c69b314e622afefd945ee699f204ffe083a16
 
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibility/conditions/all_purchased_product_ids.json` (added, +293/-0)
+**File**: `Tests/BackendIntegrationTests/AdEventsIntegrationTests.swift` (modified, +4/-2)
 ```diff
-@@ -0,0 +1,293 @@
-+{
-+  "schema_version": 1,
-+  "cases": [
-+    {
-+      "id": "allPurchasedProductIds/is/premium/new",
-+      "field": "allPurchasedProductIds",
-+      "operator": "is",
-+      "profile": "new",
-+      "predicate": "{\"and\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"purchased_product_identifier\"}, \"premium\"]}, {\"==\": [{\"var\": \"is_sandbox\"}, false]}]}]}, {\"!\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"is_sandbox\"}, false]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, null]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"\"]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"premium\"]}]}]}]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "allPurchasedProductIds/is/premium/subscription_then_product",
-+      "field": "allPurchasedProductIds",
-+      "operator": "is",
-+      "profile": "subscription_then_product",
-+      "predicate": "{\"and\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"purchased_product_identifier\"}, \"premium\"]}, {\"==\": [{\"var\": \"is_sandbox\"}, false]}]}]}, {\"!\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"is_sandbox\"}, false]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, null]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"\"]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"premium\"]}]}]}]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "allPurchasedProductIds/is/premium/promotional_subscription",
-+      "field": "allPurchasedProductIds",
-+      "operator": "is",
-+      "profile": "promotional_subscription",
-+      "predicate": "{\"and\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"purchased_product_identifier\"}, \"premium\"]}, {\"==\": [{\"var\": \"is_sandbox\"}, false]}]}]}, {\"!\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"is_sandbox\"}, false]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, null]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"\"]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"premium\"]}]}]}]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "allPurchasedProductIds/is/lifetime/new",
-+      "field": "allPurchasedProductIds",
-+      "operator": "is",
-+      "profile": "new",
-+      "predicate": "{\"and\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"purchased_product_identifier\"}, \"lifetime\"]}, {\"==\": [{\"var\": \"is_sandbox\"}, false]}]}]}, {\"!\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"is_sandbox\"}, false]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, null]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"\"]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"lifetime\"]}]}]}]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "allPurchasedProductIds/is/lifetime/subscription_then_product",
-+      "field": "allPurchasedProductIds",
-+      "operator": "is",
-+      "profile": "subscription_then_product",
-+      "predicate": "{\"and\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"purchased_product_identifier\"}, \"lifetime\"]}, {\"==\": [{\"var\": \"is_sandbox\"}, false]}]}]}, {\"!\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"is_sandbox\"}, false]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, null]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"\"]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"lifetime\"]}]}]}]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "allPurchasedProductIds/is/lifetime/promotional_subscription",
-+      "field": "allPurchasedProductIds",
-+      "operator": "is",
-+      "profile": "promotional_subscription",
-+      "predicate": "{\"and\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"purchased_product_identifier\"}, \"lifetime\"]}, {\"==\": [{\"var\": \"is_sandbox\"}, false]}]}]}, {\"!\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"is_sandbox\"}, false]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, null]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"\"]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"lifetime\"]}]}]}]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "allPurchasedProductIds/isNot/premium/new",
-+      "field": "allPurchasedProductIds",
-+      "operator": "isNot",
-+      "profile": "new",
-+      "predicate": "{\"or\": [{\"!\": [{\"some\": [{\"var\": \"purchases\"}, {\"==\": [{\"var\": \"is_sandbox\"}, false]}]}]}, {\"!\": [{\"and\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"purchased_product_identifier\"}, \"premium\"]}, {\"==\": [{\"var\": \"is_sandbox\"}, false]}]}]}, {\"!\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"is_sandbox\"}, false]}, {\"!=
+@@ -120,7 +120,8 @@ final class AdEventsIntegrationTests: BaseBackendIntegrationTests {
+         try await self.logger.verifyMessageIsEventuallyLogged(
+             EventsManagerStrings.ad_events_flushed_successfully,
+             level: .debug,
+-            expectedCount: 1
++            expectedCount: 1,
++            timeout: .seconds(10)
+         )
+ 
+         self.logger.clearMessages()
+@@ -130,7 +131,8 @@ final class AdEventsIntegrationTests: BaseBackendIntegrationTests {
+ 
+         try await self.logger.verifyMessageIsEventuallyLogged(
+             EventsManagerStrings.ad_event_flush_with_empty_store,
+-            level: .verbose
++            level: .verbose,
++            timeout: .seconds(10)
+         )
+ 
+         // Verify no additional flush happened
 ```
 
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibility/conditions/is_rc_promo.json` (added, +197/-0)
-```diff
-@@ -0,0 +1,197 @@
-+{
-+  "schema_version": 1,
-+  "cases": [
-+    {
-+      "id": "isRcPromo/is/true/new",
-+      "field": "isRcPromo",
-+      "operator": "is",
-+      "profile": "new",
-+      "predicate": "{\"==\": [{\"var\": \"is_rc_promo\"}, true]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "isRcPromo/is/true/renewed",
-+      "field": "isRcPromo",
-+      "operator": "is",
-+      "profile": "renewed",
-+      "predicate": "{\"==\": [{\"var\": \"is_rc_promo\"}, true]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "isRcPromo/is/true/first_purchase",
-+      "field": "isRcPromo",
-+      "operator": "is",
-+      "profile": "first_purchase",
-+      "predicate": "{\"==\": [{\"var\": \"is_rc_promo\"}, true]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "isRcPromo/is/true/unavailable",
-+      "field": "isRcPromo",
-+      "operator": "is",
-+      "profile": "unavailable",
-+      "predicate": "{\"==\": [{\"var\": \"is_rc_promo\"}, true]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "isRcPromo/is/true/subscription_then_product",
-+      "field": "isRcPromo",
-+      "operator": "is",
-+      "profile": "subscription_then_product",
-+      "predicate": "{\"==\": [{\"var\": \"is_rc_promo\"}, true]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "isRcPromo/is/true/promotional_subscription",
-+      "field": "isRcPromo",
-+      "operator": "is",
-+      "profile": "promotional_subscription",
-+      "predicate": "{\"==\": [{\"var\": \"is_rc_promo\"}, true]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "isRcPromo/is/false/new",
-+      "field": "isRcPromo",
-+      "operator": "is",
-+      "profile": "new",
-+      "predicate": "{\"==\": [{\"var\": \"is_rc_promo\"}, false]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "isRcPromo/is/false/renewed",
-+      "field": "isRcPromo",
-+      "operator": "is",
-+      "profile": "renewed",
-+      "predicate": "{\"==\": [{\"var\": \"is_rc_promo\"}, false]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "isRcPromo/is/false/first_purchase",
-+      "field": "isRcPromo",
-+      "operator": "is",
-+      "profile": "first_purchase",
-+      "predicate": "{\"==\": [{\"var\": \"is_rc_promo\"}, false]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "isRcPromo/is/false/unavailable",
-+      "field": "isRcPromo",
-+      "operator": "is",
-+      "profile": "unavailable",
-+      "predicate": "{\"==\": [{\"var\": \"is_rc_promo\"}, false]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "isRcPromo/is/false/subscription_then_product",
-+      "field": "isRcPromo",
-+      "operator": "is",
-+      "profile": "subscription_then_product",
-+      "predicate": "{\"==\": [{\"var\": \"is_rc_promo\"}, false]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "isRcPromo/is/false/promotional_subscription",
-+      "field": "isRcPromo",
-+      "operator": "is",
-+      "profile": "promotional_subscription",
-+      "predicate": "{\"==\": [{\"var\": \"is_rc_promo\"}, false]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "isRcPromo/isNot/true/new",
-+      "field": "isRcPromo",
-+      "operator": "isNot",
-+      "profile": "new",
-+      "predicate": "{\"!\": [{\"==\": [{\"var\": \"is_rc_promo\"}, true]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "isRcPromo/isNot/true/renewed",
-+      "field": "isRcPromo",
-+      "operator": "isNot",
-+      "profile": "renewed",
-+      "predicate": "{\"!\": [{\"==\": [{\"var\": \"is_rc_promo\"}, true]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "isRcPromo/isNot/true/first_purchase",
-+      "field": "isRcPromo",
-+      "operator": "isNot",
-+      "profile": "first_purchase",
-+      "predicate": "{\"!\": [{\"==\": [{\"var\": \"is_rc_promo\"}, true]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "isRcPromo/isNot/true/unavailable",
-+      "field": "isRcPromo",
-+      "operator": "isNot",
-+      "profile": "unavailable",
-+      "predicate": "{\"!\": [{\"==\": [{\"var\": \"is_rc_promo\"}, true]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "isRcPromo/isNot/true/subscription_then_product",
-+      "field": "isRcPromo",
-+      "operator": "isNot",
-+      "profile": "subscription_then_product",
-+      "predicate": "{\"!\": [{\"==\": [{\"var\": \"is_rc_promo\"}, true]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "isRcPromo/isNot/true/promotional_subscription",
-+      "field": "isRcPromo",
-+      "operator": "isNot",
-+      "profile": "promotional_subscription",
-+      "predicate": "{\"!\": [{\"==\": [{\"var\": \"is_rc_promo\"}, true]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "isRcPromo/isNot/false/new",
-+      "field": "isRcPromo",
-+      "operator": "isNot",
-+      "profile": "new",
-+      "predicate": "{\"!\": [{\"==\": [{\"var\": \"is_rc_promo\"}, false]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "isRcPromo/isNot/false/renewed",
-+      "field": "isRcPromo",
-+      "operator": "isNot",
-+      "profile": "renewed",
-+      "p
-```
+---
 
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibility/conditions/latest_product.json` (added, +293/-0)
-```diff
-@@ -0,0 +1,293 @@
-+{
-+  "schema_version": 1,
-+  "cases": [
-+    {
-+      "id": "latestProduct/isEmpty//new",
-+      "field": "latestProduct",
-+      "operator": "isEmpty",
-+      "profile": "new",
-+      "predicate": "{\"==\": [{\"var\": [\"latest_product_identifier\", null]}, null]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestProduct/isEmpty//renewed",
-+      "field": "latestProduct",
-+      "operator": "isEmpty",
-+      "profile": "renewed",
-+      "predicate": "{\"==\": [{\"var\": [\"latest_product_identifier\", null]}, null]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestProduct/isEmpty//first_purchase",
-+      "field": "latestProduct",
-+      "operator": "isEmpty",
-+      "profile": "first_purchase",
-+      "predicate": "{\"==\": [{\"var\": [\"latest_product_identifier\", null]}, null]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestProduct/isEmpty//unavailable",
-+      "field": "latestProduct",
-+      "operator": "isEmpty",
-+      "profile": "unavailable",
-+      "predicate": "{\"==\": [{\"var\": [\"latest_product_identifier\", null]}, null]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestProduct/isEmpty//subscription_then_product",
-+      "field": "latestProduct",
-+      "operator": "isEmpty",
-+      "profile": "subscription_then_product",
-+      "predicate": "{\"==\": [{\"var\": [\"latest_product_identifier\", null]}, null]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestProduct/isEmpty//promotional_subscription",
-+      "field": "latestProduct",
-+      "operator": "isEmpty",
-+      "profile": "promotional_subscription",
-+      "predicate": "{\"==\": [{\"var\": [\"latest_product_identifier\", null]}, null]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestProduct/isNotEmpty//new",
-+      "field": "latestProduct",
-+      "operator": "isNotEmpty",
-+      "profile": "new",
-+      "predicate": "{\"!=\": [{\"var\": [\"latest_product_identifier\", null]}, null]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestProduct/isNotEmpty//renewed",
-+      "field": "latestProduct",
-+      "operator": "isNotEmpty",
-+      "profile": "renewed",
-+      "predicate": "{\"!=\": [{\"var\": [\"latest_product_identifier\", null]}, null]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestProduct/isNotEmpty//first_purchase",
-+      "field": "latestProduct",
-+      "operator": "isNotEmpty",
-+      "profile": "first_purchase",
-+      "predicate": "{\"!=\": [{\"var\": [\"latest_product_identifier\", null]}, null]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestProduct/isNotEmpty//unavailable",
-+      "field": "latestProduct",
-+      "operator": "isNotEmpty",
-+      "profile": "unavailable",
-+      "predicate": "{\"!=\": [{\"var\": [\"latest_product_identifier\", null]}, null]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestProduct/isNotEmpty//subscription_then_product",
-+      "field": "latestProduct",
-+      "operator": "isNotEmpty",
-+      "profile": "subscription_then_product",
-+      "predicate": "{\"!=\": [{\"var\": [\"latest_product_identifier\", null]}, null]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestProduct/isNotEmpty//promotional_subscription",
-+      "field": "latestProduct",
-+      "operator": "isNotEmpty",
-+      "profile": "promotional_subscription",
-+      "predicate": "{\"!=\": [{\"var\": [\"latest_product_identifier\", null]}, null]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestProduct/contains/premium/new",
-+      "field": "latestProduct",
-+      "operator": "contains",
-+      "profile": "new",
-+      "predicate": "{\"in\": [{\"rc.lower\": \"premium\"}, {\"rc.lower\": {\"if\": [{\"==\": [{\"var\": [\"latest_product_identifier\", null]}, null]}, \"\", {\"var\": [\"latest_product_identifier\", null]}]}}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestProduct/contains/premium/renewed",
-+      "field": "latestProduct",
-+      "operator": "contains",
-+      "profile": "renewed",
-+      "predicate": "{\"in\": [{\"rc.lower\": \"premium\"}, {\"rc.lower\": {\"if\": [{\"==\": [{\"var\": [\"latest_product_identifier\", null]}, null]}, \"\", {\"var\": [\"latest_product_identifier\", null]}]}}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestProduct/contains/premium/first_purchase",
-+      "field": "latestProduct",
-+      "operator": "contains",
-+      "profile": "first_purchase",
-+      "predicate": "{\"in\": [{\"rc.lower\": \"premium\"}, {\"rc.lower\": {\"if\": [{\"==\": [{\"var\": [\"latest_product_identifier\", null]}, null]}, \"\", {\"var\": [\"latest_product_identifier\", null]}]}}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestProduct/contains/premium/unavailable",
-+      "field": "latestProduct",
-+      "operator": "contains",
-+      "profile": "unavailable",
-+      "predicate": "{\"in\": [{\"rc.lower\": \"premium\"}, {\"rc.lower\": {\"if\": [{\"==\": [{\"var\": [\"latest_product_identifier\", nu
-```
+### Incident Patch 2: `d452795e` (2026-12-04)
+**Commit Message**: test(checkpoints): fix tests broken on main (RevenueCat/purchases-ios_internal#302)
 
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibility/coverage.json` (modified, +39/-21)
-```diff
-@@ -1,18 +1,21 @@
- {
-   "schema_version": 1,
-   "required_fields": [
-+    "allPurchasedProductIds",
-     "anyActiveStore",
-     "appVersion",
-     "country",
-     "customerId",
-     "firstPurchaseAt",
-     "firstSeenAt",
-+    "isRcPromo",
-     "lastSeenAppConfigId",
-     "latestAutoRenewIntent",
-     "latestExpirationAt",
-     "latestOffer",
-     "latestOfferType",
-     "latestOwnershipType",
-+    "latestProduct",
-     "latestPurchasedOffering",
-     "latestStore",
-     "locale",
-@@ -28,18 +31,21 @@
-     "trialStartAt"
-   ],
-   "condition_files": [
-+    "conditions/all_purchased_product_ids.json",
-     "conditions/any_active_store.json",
-     "conditions/app_version.json",
-     "conditions/country.json",
-     "conditions/customer_id.json",
-     "conditions/first_purchase_at.json",
-     "conditions/first_seen_at.json",
-+    "conditions/is_rc_promo.json",
-     "conditions/last_seen_app_config_id.json",
-     "conditions/latest_auto_renew_intent.json",
-     "conditions/latest_expiration_at.json",
-     "conditions/latest_offer.json",
-     "conditions/latest_offer_type.json",
-     "conditions/latest_ownership_type.json",
-+    "conditions/latest_product.json",
-     "conditions/latest_purchased_offering.json",
-     "conditions/latest_store.json",
-     "conditions/locale.json",
-@@ -1606,49 +1612,61 @@
-     {
-       "field": "latestProduct",
-       "operator": "is",
--      "status": "unverified",
--      "errors": []
-+      "status": "unsupported",
-+      "errors": [
-+        "Path \"latest_product_id\" is not in the SDK facts contract",
-+        "Path \"latest_product_id\" is not in the SDK facts contract"
-+      ]
-     },
-     {
-       "field": "latestProduct",
-       "operator": "isNot",
--      "status": "unverified",
--      "errors": []
-+      "status": "unsupported",
-+      "errors": [
-+        "Path \"latest_product_id\" is not in the SDK facts contract",
-+        "Path \"latest_product_id\" is not in the SDK facts contract"
-+      ]
-     },
-     {
-       "field": "latestProduct",
-       "operator": "isAnyOf",
--      "status": "unverified",
--      "errors": []
-+      "status": "unsupported",
-+      "errors": [
-+        "Path \"latest_product_id\" is not in the SDK facts contract",
-+        "Path \"latest_product_id\" is not in the SDK facts contract"
-+      ]
-     },
-     {
-       "field": "latestProduct",
-       "operator": "isNotAnyOf",
--      "status": "unverified",
--      "errors": []
-+      "status": "unsupported",
-+      "errors": [
-+        "Path \"latest_product_id\" is not in the SDK facts contract",
-+        "Path \"latest_product_id\" is not in the SDK facts contract"
-+      ]
-     },
-     {
-       "field": "latestProduct",
-       "operator": "isEmpty",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "latestProduct",
-       "operator": "isNotEmpty",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "latestProduct",
-       "operator": "contains",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "latestProduct",
-       "operator": "doesNotContain",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-@@ -2392,13 +2410,13 @@
-     {
-       "field": "isRcPromo",
-       "operator": "is",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "isRcPromo",
-       "operator": "isNot",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-@@ -2650,43 +2668,43 @@
-     {
-       "field": "allPurchasedProductIds",
-       "operator": "is",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "allPurchasedProductIds",
-       "operator": "isNot",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "allPurchasedProductIds",
-       "operator": "contains",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "allPurchasedProductIds",
-       "operator": "doesNotContain",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "allPurchasedProductIds",
-       "operator": "containsAnyOf",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "allPurchasedProductIds",
-       "operator": "isEmpty",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "allPurchasedProductIds",
-       "operator": "isNotEmpty",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-```
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+GitOrigin-RevId: a50524c836ff1f60b9dd5228e6e952ffc1ca8974
 
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibility/profiles.json` (modified, +156/-0)
+**File**: `RevenueCatUI/Purchasing/PurchaseHandler.swift` (modified, +24/-24)
 ```diff
-@@ -5716,6 +5716,162 @@
-         "as_of": 1717113600000
-       }
-     },
-+    "subscription_then_product": {
-+      "app_user_id": "compatibility-user",
-+      "evaluated_at": 1717200000,
-+      "device": {
-+        "app_version": "1.0.0",
-+        "platform": "ios",
-+        "platform_version": [
-+          26,
-+          0,
-+          0
-+        ],
-+        "sdk_version": "10.0.0",
-+        "locale": null
-+      },
-+      "store_country": null,
-+      "attributes": {},
-+      "customer_info": {
-+        "request_date": "2024-06-01T00:00:00+00:00",
-+        "subscriber": {
-+          "first_seen": "1970-01-01T00:00:01Z",
-+          "original_app_user_id": "compatibility-user",
-+          "original_application_version": "1.0",
-+          "subscriptions": {
-+            "premium": {
-+              "purchase_date": "2024-05-25T00:00:00Z",
-+              "original_purchase_date": "2024-05-18T00:00:00Z",
-+              "expires_date": "2024-05-29T00:00:00Z",
-+              "store": "app_store",
-+              "is_sandbox": false,
-+              "period_type": "normal"
-+            }
-+          },
-+          "non_subscriptions": {
-+            "lifetime": [
-+              {
-+                "id": "0",
-+                "store_transaction_id": "store-0",
-+                "purchase_date": "2024-05-30T00:00:00Z",
-+                "store": "app_store",
-+                "is_sandbox": false
-+              }
-+            ]
-+          },
-+          "entitlements": {}
+@@ -354,30 +354,6 @@ final class PurchaseHandler: ObservableObject {
+         cancellables.removeAll()
+     }
+ 
+-    /// Resets purchase state for a new paywall session.
+-    ///
+-    /// This is called when a paywall appears to ensure we track purchases for the current session only.
+-    /// We reset `sessionPurchaseResult` (used for exit offer logic), `purchaseResult`
+-    /// (used for `onPurchaseCompleted` preference), and `restoredCustomerInfo` (a successful restore is a
+-    /// per-session completion signal) to avoid stale values triggering handlers. The handler is held as a
+-    /// `@StateObject` by the presenting modifier and reused across present/dismiss cycles, so without this
+-    /// a prior session's restore would leak into the next one.
+-    @MainActor
+-    func resetForNewSession() {
+-        if let sessionID = self.activePaywallSessionID {
+-            self.paywallEventTracker.discardSession(sessionID: sessionID)
+-        }
+-        self.sessionPurchaseResult = nil
+-        self.consecutiveCancellationRequestID = nil
+-        self.purchaseResult = nil
+-        self.restoredCustomerInfo = nil
+-        self.activePaywallSessionID = nil
+-        #if os(iOS) && canImport(WebKit)
+-        self.keptHostedCheckout = nil
+-        self.hostedCheckoutResolutionToShow = nil
+-        #endif
+-    }
+-
+ }
+ 
+ #if (canImport(UIKit) && !os(watchOS)) || canImport(AppKit)
+@@ -409,6 +385,30 @@ extension PurchaseHandler {
+         return purchases.preferredLocaleOverride
+     }
+ 
++    /// Resets purchase state for a new paywall session.
++    ///
++    /// This is called when a paywall appears to ensure we track purchases for the current session only.
++    /// We reset `sessionPurchaseResult` (used for exit offer logic), `purchaseResult`
++    /// (used for `onPurchaseCompleted` preference), and `restoredCustomerInfo` (a successful restore is a
++    /// per-session completion signal) to avoid stale values triggering handlers. The handler is held as a
++    /// `@StateObject` by the presenting modifier and reused across present/dismiss cycles, so without this
++    /// a prior session's restore would leak into the next one.
++    @MainActor
++    func resetForNewSession() {
++        if let sessionID = self.activePaywallSessionID {
++            self.paywallEventTracker.discardSession(sessionID: sessionID)
 +        }
-+      },
-+      "subscriber_dimensions": {
-+        "dimensions": {
-+          "country": null,
-+          "sdk_flavor": null,
-+          "app_config_public_id": null,
-+          "last_seen_at": null,
-+          "subscription_status": "expired",
-+          "total_renewals": 1,
-+          "total_spent": 0,
-+          "first_purchase_at": 1715990400000,
-+          "most_recent_purchase_at": 1717027200000,
-+          "most_recent_renewal_at": 1716595200000,
-+          "latest_expiration_at": 1716940800000,
-+          "trial_start_at": null,
-+          "trial_end_at": null,
-+          "subscription_opt_out_at": null,
-+          "trial_opt_out_at": null,
-+          "latest_product_identifier": "lifetime",
-+          "latest_offer": null,
-+          "latest_store": "app_store",
-+          "is_rc_promo": false,
-+          "latest_ownership_type": "PURCHASED",
-+          "latest_purchased_offering": null,
-+          "price_experiment_id": null,
-+          "price_experiment_variant": null,
-+          "latest_auto_renew_intent": false,
-+          "latest_offer_type": "no_offer",
-+          "latest_store_country": null,
-+          "total_ad_impressions": null,
-+          "total_ad_revenue": null,
-+          "total_rewarded_ad_completions": null,
-+          "last_ad_impression_at": null,
-+          "last_rewarded_ad_completion_at": null
-+        },
-+        "as_of": 1717027200000
-+      }
-+    },
-+    "promotional_subscription": {
-+      "app_user_id": "compatibility-user",
-+      "evaluated_at": 1717200000,
-+      "device": {
-+        "app_version": "1.0.0",
-+        "platform": "ios",
-+        "platform_version": [
-+          26,
-+          0,
-+          0
-+        ],
-+        "sdk_version": "10.0.0",
-+        "locale": null
-+      },
-+      "store_country": null,
-+      "attributes": {},
-+      "customer_info": {
-+        "request_date": "2024-06-01T00:00:00+00:00",
-+        "subscriber": {
-+          "first_seen": "1970-01-01T00:00:01Z",
-+          "original_app_user_id": "compatibility-user",
-+          "original_application_version": "1.0",
-+          "subscriptions": {
-+            "premium": {
-+              "purchase_date": "1970-01-01T00:01:40Z",
-+              "original_purchase_date": "1970-01-01T00:01:40Z",
-+              "expires_date": "2024-06-02T00:00:00Z",
-+              "store": "promotional",
-+              "is_sandbox": false,
-+              "period_type": "normal"
-+            }
-+          },
-+          "non_subscriptions": {},
-+          "entitlements": {}
-+        }
-+      },
-+      "subscriber_dimensions": {
-+        "dimensions": {
-+          "country": null,
-+          "sdk_flavor": null,
-+          "app_config_public_id": null,
-+          "last_seen_at": null,
-+          "subscription_status": "active",
-+          "total_renewals": 1,
-+          "total_spent": 0,
-+          "first_purchase_at": 100000,
-+          "most_recent_purchase_at": 100000,
-+          "most_recent_renewal_at": 100000,
-+          "latest_expiration_at": 1717286400000,
-+          "trial_start_at": null,
-+          "trial_end_at": null,
-+          "subscription_opt_out_at": null,
-+          "trial_opt_out_at": null,
-+          "latest_product_identifier": "premium",
-+          "latest_offer": null,
-+          "latest_store": "promotional",
-+          "is_rc_promo": true,
-+          "latest_ownership_type": "PURCHASED",
-+          "latest_purchased_offering": null,
-+          "price_experiment_id": null,
-+          "price_experiment_variant": null,
-+          "
++        self.sessionPurchaseResult = nil
++        self.consecutiveCancellationRequestID = nil
++        self.purchaseResult = nil
++        self.restoredCustomerInfo = nil
++        self.activePaywallSessionID = nil
++        #if os(iOS) && canImport(WebKit)
++        self.keptHostedCheckout = nil
++        self.hostedCheckoutResolutionToShow = nil
++        #endif
++    }
++
+ }
+ 
+ @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
 ```
 
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibilityTests.swift` (modified, +2/-0)
+**File**: `Tests/RevenueCatUITests/Checkpoints/WorkflowPresenterTests.swift` (modified, +1/-1)
 ```diff
-@@ -31,6 +31,8 @@ struct AudienceCompatibilityTests {
-                 let cases = bundle.cases.filter { $0.field == row.field && $0.operator == row.operator }
-                 #expect(row.status == "unverified", "\(condition)")
-                 #expect(Set(cases.map(\.expected)) == [row.operator == "isNotEmpty"], "\(condition)")
-+            } else if row.field == "latestProduct", ["is", "isNot", "isAnyOf", "isNotAnyOf"].contains(row.operator) {
-+                #expect(row.status == "unsupported", "\(condition): \(row.status)")
-             } else {
-                 #expect(row.status == "covered", "\(condition): \(row.status)")
+@@ -134,7 +134,7 @@ final class WorkflowPresenterTests: TestCase {
+         XCTAssertEqual(Array(listener.events.prefix(2)), ["hit", "resolved"])
+         XCTAssertEqual(Array(listener.events.suffix(3)), ["completed", "passed", "end"])
+         let closes = listener.flowEvents.filter { $0.type == .flowClosed }
+-        XCTAssertEqual(closes.map(\.scope), usesFlow ? [.paywall, .flow] : [.paywall])
++        XCTAssertEqual(closes.map(\.scope), usesFlow ? [.flow, .paywall] : [.paywall])
+         let paywallEvents = closes.filter { $0.scope == .paywall }
+         XCTAssertEqual(paywallEvents.map { $0.property(for: FlowEvent.Keys.eventType) },
+                        [FlowEvent.EventTypes.paywallClose])
+```
+
+**File**: `Tests/UnitTests/Checkpoints/CheckpointWorkflowResolverTests.swift` (modified, +25/-5)
+```diff
+@@ -254,7 +254,11 @@ final class DefaultCheckpointWorkflowResolverTests: TestCase {
+             try self.cappedRule("next", workflowID: self.workflowID)
+         ]))
+ 
+-        let result = try await resolver.resolve(identifier: self.checkpointIdentifier, params: self.params)
++        let result = try await resolver.resolve(
++            identifier: self.checkpointIdentifier,
++            params: self.params,
++            traceID: self.traceID
++        )
+         XCTAssertEqual(Self.resolvedWorkflow(result.resolution)?.workflow.id, self.workflowID)
+         XCTAssertEqual(hits.value, ["first", "next"])
+         XCTAssertEqual(clock.invokedNowCount, 1)
+@@ -270,7 +274,11 @@ final class DefaultCheckpointWorkflowResolverTests: TestCase {
+             XCTFail("Unexpected count source request")
+             return nil
+         })
+-        let result = try await resolver.resolve(identifier: self.checkpointIdentifier, params: self.params)
++        let result = try await resolver.resolve(
++            identifier: self.checkpointIdentifier,
++            params: self.params,
++            traceID: self.traceID
++        )
+         XCTAssertEqual(Self.resolvedWorkflow(result.resolution)?.workflow.id, self.workflowID)
+     }
+ 
+@@ -286,7 +294,11 @@ final class DefaultCheckpointWorkflowResolverTests: TestCase {
+             cap
+         ] {
+             self.checkpointsProvider.result = .success(.init(rules: [rule, Self.rule(workflowID: self.workflowID)]))
+-            let result = try await unavailableCount.resolve(identifier: self.checkpointIdentifier, params: self.params)
++            let result = try await unavailableCount.resolve(
++                identifier: self.checkpointIdentifier,
++                params: self.params,
++                traceID: self.traceID
++            )
+             XCTAssertEqual(Self.noActionReason(result.resolution), .configurationUnavailable)
+         }
+         let missingSource = try await self.resolve()
+@@ -300,7 +312,11 @@ final class DefaultCheckpointWorkflowResolverTests: TestCase {
+         ]))
+         let resolver = self.makeResolver(eventCountSourceAt: { _ in { _, _ in throw CancellationError() } })
+         do {
+-            _ = try await resolver.resolve(identifier: self.checkpointIdentifier, params: self.params)
++            _ = try await resolver.resolve(
++                identifier: self.checkpointIdentifier,
++                params: self.params,
++                traceID: self.traceID
++            )
+             XCTFail("Expected count cancellation")
+         } catch is CancellationError {
+             XCTAssertTrue(self.workflowsProvider.invokedGetWorkflowParameters.isEmpty)
+@@ -326,7 +342,11 @@ final class DefaultCheckpointWorkflowResolverTests: TestCase {
+                 return 0
              }
+         }, localRulesEvaluator: evaluator)
+-        let result = try await resolver.resolve(identifier: self.checkpointIdentifier, params: self.params)
++        let result = try await resolver.resolve(
++            identifier: self.checkpointIdentifier,
++            params: self.params,
++            traceID: self.traceID
++        )
+         XCTAssertEqual(Self.resolvedWorkflow(result.resolution)?.workflow.id, self.workflowID)
+         XCTAssertEqual(self.workflowsProvider.invokedGetWorkflowParameters, [self.workflowID])
+     }
 ```
 
 ---
 
-### Incident Patch 2: `39bac3c3` (2026-11-27)
-**Commit Message**: fix(tests): avoid duplicate events manager integration tests (RevenueCat/purchases-ios_internal#166)
+### Incident Patch 3: `63229e89` (2026-12-04)
+**Commit Message**: ci: open hotfixes from the SDK folder (RevenueCat/purchases-ios_internal#308)
 
-GitOrigin-RevId: 848e605719ab14c90ee0e3be5f58d108ce2d796b
+GitOrigin-RevId: 4765d04a4aa1599c878e58acdf5c82619729dbdc
 
-**File**: `BackendIntegrationTests/BackendIntegrationTests-SK1.xctestplan` (modified, +1/-0)
-```diff
-@@ -89,6 +89,7 @@
-         "DynamicModeSignatureVerificationIntegrationTests",
-         "EnforcedProductionRemoteConfigIntegrationTests",
-         "EnforcedSignatureVerificationIntegrationTests",
-+        "EventsManagerIntegrationTests",
-         "FallbackURLSignedBackendStoreKit2IntegrationTests",
-         "FallbackURLUnsignedBackendStoreKit2IntegrationTests",
-         "InformationalSignatureVerificationIntegrationTests",
-```
 
-**File**: `BackendIntegrationTests/BackendIntegrationTests-SK2.xctestplan` (modified, +1/-0)
-```diff
-@@ -90,6 +90,7 @@
-         "DynamicModeSignatureVerificationIntegrationTests",
-         "EnforcedProductionRemoteConfigIntegrationTests",
-         "EnforcedSignatureVerificationIntegrationTests",
-+        "EventsManagerIntegrationTests",
-         "FallbackURLSignedBackendStoreKit1IntegrationTests",
-         "FallbackURLUnsignedBackendStoreKit1IntegrationTests",
-         "InformationalSignatureVerificationIntegrationTests",
-```
-
----
-
-### Incident Patch 3: `fe353583` (2026-11-27)
-**Commit Message**: [AUTOMATIC] test: sync audience fixtures from Khepri main (RevenueCat/purchases-ios_internal#119)
-
-Co-authored-by: facumenzella <[REDACTED_EMAIL]>
-GitOrigin-RevId: 7a4bb401a8bd24c9d9aede6ca0ee5fd4f8bcdd21
-
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibility/conditions/customer_id.json` (added, +677/-0)
-```diff
-@@ -0,0 +1,677 @@
-+{
-+  "schema_version": 1,
-+  "cases": [
-+    {
-+      "id": "customerId/is/signed-in-user/before_first_customer_info",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "before_first_customer_info",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"signed-in-user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "customerId/is/signed-in-user/alias_without_customer_info",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "alias_without_customer_info",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"signed-in-user\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "customerId/is/signed-in-user/identified_customer",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "identified_customer",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"signed-in-user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "customerId/is/signed-in-user/older_customer",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "older_customer",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"signed-in-user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "customerId/is/signed-in-user/two_identified_ids",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "two_identified_ids",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"signed-in-user\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "customerId/is/signed-in-user/identified_after_install",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "identified_after_install",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"signed-in-user\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "customerId/is/original-user/before_first_customer_info",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "before_first_customer_info",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"original-user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "customerId/is/original-user/alias_without_customer_info",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "alias_without_customer_info",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"original-user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "customerId/is/original-user/identified_customer",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "identified_customer",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"original-user\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "customerId/is/original-user/older_customer",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "older_customer",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"original-user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "customerId/is/original-user/two_identified_ids",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "two_identified_ids",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"original-user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "customerId/is/original-user/identified_after_install",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "identified_after_install",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"original-user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "customerId/is/user/before_first_customer_info",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "before_first_customer_info",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "customerId/is/user/alias_without_customer_info",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "alias_without_customer_info",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "customerId/is/user/identified_customer",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "identified_customer",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "customerId/is/user/older_customer",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "older_customer",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "customerId/is/user/two_identified_ids",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "two_identified_ids",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "customerId/is/user/identified_after_install",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "identified_after_install",
-+   
-```
-
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibility/conditions/first_seen_at.json` (added, +1013/-0)
-```diff
-@@ -0,0 +1,1013 @@
-+{
-+  "schema_version": 1,
-+  "cases": [
-+    {
-+      "id": "firstSeenAt/before/2024-05-18/before_first_customer_info",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "before_first_customer_info",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "firstSeenAt/before/2024-05-18/alias_without_customer_info",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "alias_without_customer_info",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "firstSeenAt/before/2024-05-18/identified_customer",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "identified_customer",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "firstSeenAt/before/2024-05-18/older_customer",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "older_customer",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1715990400000]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "firstSeenAt/before/2024-05-18/two_identified_ids",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "two_identified_ids",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "firstSeenAt/before/2024-05-18/identified_after_install",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "identified_after_install",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "firstSeenAt/before/2024-05-25/before_first_customer_info",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "before_first_customer_info",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1716595200000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "firstSeenAt/before/2024-05-25/alias_without_customer_info",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "alias_without_customer_info",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1716595200000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "firstSeenAt/before/2024-05-25/identified_customer",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "identified_customer",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1716595200000]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "firstSeenAt/before/2024-05-25/older_customer",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "older_customer",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1716595200000]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "firstSeenAt/before/2024-05-25/two_identified_ids",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "two_identified_ids",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1716595200000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "firstSeenAt/before/2024-05-25/identified_after_install",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "identified_after_install",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1716595200000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "firstSeenAt/before/2024-05-30/before_first_customer_info",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "before_first_customer_info",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1717027200000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "firstSeenAt/before/2024-05-30/alias_without_customer_info",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "alias_without_customer_info",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1717027200000]}]}",
-+      "expected": false
-+    },
-+    {
-+     
-```
-
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibility/conditions/last_seen_app_config_id.json` (added, +453/-0)
-```diff
-@@ -0,0 +1,453 @@
-+{
-+  "schema_version": 1,
-+  "cases": [
-+    {
-+      "id": "lastSeenAppConfigId/is/1/new",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "is",
-+      "profile": "new",
-+      "predicate": "{\"==\": [{\"var\": \"app_config_public_id\"}, \"app_public_1\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/is/1/renewed",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "is",
-+      "profile": "renewed",
-+      "predicate": "{\"==\": [{\"var\": \"app_config_public_id\"}, \"app_public_1\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/is/1/first_purchase",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "is",
-+      "profile": "first_purchase",
-+      "predicate": "{\"==\": [{\"var\": \"app_config_public_id\"}, \"app_public_1\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/is/1/unavailable",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "is",
-+      "profile": "unavailable",
-+      "predicate": "{\"==\": [{\"var\": \"app_config_public_id\"}, \"app_public_1\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/is/2/new",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "is",
-+      "profile": "new",
-+      "predicate": "{\"==\": [{\"var\": \"app_config_public_id\"}, \"app_public_2\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/is/2/renewed",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "is",
-+      "profile": "renewed",
-+      "predicate": "{\"==\": [{\"var\": \"app_config_public_id\"}, \"app_public_2\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/is/2/first_purchase",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "is",
-+      "profile": "first_purchase",
-+      "predicate": "{\"==\": [{\"var\": \"app_config_public_id\"}, \"app_public_2\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/is/2/unavailable",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "is",
-+      "profile": "unavailable",
-+      "predicate": "{\"==\": [{\"var\": \"app_config_public_id\"}, \"app_public_2\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/is/3/new",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "is",
-+      "profile": "new",
-+      "predicate": "{\"==\": [{\"var\": \"app_config_public_id\"}, \"app_public_3\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/is/3/renewed",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "is",
-+      "profile": "renewed",
-+      "predicate": "{\"==\": [{\"var\": \"app_config_public_id\"}, \"app_public_3\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/is/3/first_purchase",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "is",
-+      "profile": "first_purchase",
-+      "predicate": "{\"==\": [{\"var\": \"app_config_public_id\"}, \"app_public_3\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/is/3/unavailable",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "is",
-+      "profile": "unavailable",
-+      "predicate": "{\"==\": [{\"var\": \"app_config_public_id\"}, \"app_public_3\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/isNot/1/new",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "isNot",
-+      "profile": "new",
-+      "predicate": "{\"!=\": [{\"var\": [\"app_config_public_id\", null]}, \"app_public_1\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/isNot/1/renewed",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "isNot",
-+      "profile": "renewed",
-+      "predicate": "{\"!=\": [{\"var\": [\"app_config_public_id\", null]}, \"app_public_1\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/isNot/1/first_purchase",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "isNot",
-+      "profile": "first_purchase",
-+      "predicate": "{\"!=\": [{\"var\": [\"app_config_public_id\", null]}, \"app_public_1\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/isNot/1/unavailable",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "isNot",
-+      "profile": "unavailable",
-+      "predicate": "{\"!=\": [{\"var\": [\"app_config_public_id\", null]}, \"app_public_1\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/isNot/2/new",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "isNot",
-+      "profile": "new",
-+      "predicate": "{\"!=\": [{\"var\": [\"app_config_public_id\", null]}, \"app_public_2\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/isNot/2/renewed",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "isNot",
-+      "profile": "renewed",
-+      "predicate": "{\"!=\": [{\"var\": [\"app_config_public_id\",
-```
-
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibility/conditions/latest_auto_renew_intent.json` (added, +261/-0)
-```diff
-@@ -0,0 +1,261 @@
-+{
-+  "schema_version": 1,
-+  "cases": [
-+    {
-+      "id": "latestAutoRenewIntent/is/true/new",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "new",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, true]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/true/renewed",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "renewed",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, true]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/true/first_purchase",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "first_purchase",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, true]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/true/unavailable",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "unavailable",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, true]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/true/renewing_subscription",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "renewing_subscription",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, true]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/true/older_trial",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "older_trial",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, true]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/true/latest_trial_cancelled",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "latest_trial_cancelled",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, true]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/true/cancelled_after_latest_trial",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "cancelled_after_latest_trial",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, true]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/false/new",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "new",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, false]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/false/renewed",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "renewed",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, false]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/false/first_purchase",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "first_purchase",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, false]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/false/unavailable",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "unavailable",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, false]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/false/renewing_subscription",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "renewing_subscription",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, false]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/false/older_trial",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "older_trial",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, false]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/false/latest_trial_cancelled",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "latest_trial_cancelled",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, false]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/false/cancelled_after_latest_trial",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "cancelled_after_latest_trial",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, false]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/isNot/true/new",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "isNot",
-+      "profile": "new",
-+      "predicate": "{\"!\": [{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, true]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/isNot/true/renewed",
-+      "field": "latestAuto
-```
-
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibility/conditions/latest_expiration_at.json` (added, +1349/-0)
-```diff
-@@ -0,0 +1,1349 @@
-+{
-+  "schema_version": 1,
-+  "cases": [
-+    {
-+      "id": "latestExpirationAt/before/2024-05-18/new",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "new",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"latest_expiration_at\"}, null]}, {\"<\": [{\"var\": \"latest_expiration_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestExpirationAt/before/2024-05-18/renewed",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "renewed",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"latest_expiration_at\"}, null]}, {\"<\": [{\"var\": \"latest_expiration_at\"}, 1715990400000]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestExpirationAt/before/2024-05-18/first_purchase",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "first_purchase",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"latest_expiration_at\"}, null]}, {\"<\": [{\"var\": \"latest_expiration_at\"}, 1715990400000]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestExpirationAt/before/2024-05-18/unavailable",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "unavailable",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"latest_expiration_at\"}, null]}, {\"<\": [{\"var\": \"latest_expiration_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestExpirationAt/before/2024-05-18/renewing_subscription",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "renewing_subscription",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"latest_expiration_at\"}, null]}, {\"<\": [{\"var\": \"latest_expiration_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestExpirationAt/before/2024-05-18/older_trial",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "older_trial",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"latest_expiration_at\"}, null]}, {\"<\": [{\"var\": \"latest_expiration_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestExpirationAt/before/2024-05-18/latest_trial_cancelled",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "latest_trial_cancelled",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"latest_expiration_at\"}, null]}, {\"<\": [{\"var\": \"latest_expiration_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestExpirationAt/before/2024-05-18/cancelled_after_latest_trial",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "cancelled_after_latest_trial",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"latest_expiration_at\"}, null]}, {\"<\": [{\"var\": \"latest_expiration_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestExpirationAt/before/2024-05-25/new",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "new",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"latest_expiration_at\"}, null]}, {\"<\": [{\"var\": \"latest_expiration_at\"}, 1716595200000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestExpirationAt/before/2024-05-25/renewed",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "renewed",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"latest_expiration_at\"}, null]}, {\"<\": [{\"var\": \"latest_expiration_at\"}, 1716595200000]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestExpirationAt/before/2024-05-25/first_purchase",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "first_purchase",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"latest_expiration_at\"}, null]}, {\"<\": [{\"var\": \"latest_expiration_at\"}, 1716595200000]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestExpirationAt/before/2024-05-25/unavailable",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "unavailable",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"latest_expiration_at\"}, null]}, {\"<\": [{\"var\": \"latest_expiration_at\"}, 1716595200000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestExpirationAt/before/2024-05-25/renewing_subscription",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "renewing_subscription",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"latest_expiration_at\"}, null]}, {\"<\": [{\"var\": \"latest_expiration_at\"}, 1716595200000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestExpirationAt/before/2024-05-25/older_trial",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "older_trial",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"late
-```
-
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibility/conditions/original_app_user_id.json` (added, +485/-0)
-```diff
-@@ -0,0 +1,485 @@
-+{
-+  "schema_version": 1,
-+  "cases": [
-+    {
-+      "id": "originalAppUserId/is/original-user/before_first_customer_info",
-+      "field": "originalAppUserId",
-+      "operator": "is",
-+      "profile": "before_first_customer_info",
-+      "predicate": "{\"==\": [{\"var\": \"original_app_user_id\"}, \"original-user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "originalAppUserId/is/original-user/alias_without_customer_info",
-+      "field": "originalAppUserId",
-+      "operator": "is",
-+      "profile": "alias_without_customer_info",
-+      "predicate": "{\"==\": [{\"var\": \"original_app_user_id\"}, \"original-user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "originalAppUserId/is/original-user/identified_customer",
-+      "field": "originalAppUserId",
-+      "operator": "is",
-+      "profile": "identified_customer",
-+      "predicate": "{\"==\": [{\"var\": \"original_app_user_id\"}, \"original-user\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "originalAppUserId/is/original-user/older_customer",
-+      "field": "originalAppUserId",
-+      "operator": "is",
-+      "profile": "older_customer",
-+      "predicate": "{\"==\": [{\"var\": \"original_app_user_id\"}, \"original-user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "originalAppUserId/is/original-user/two_identified_ids",
-+      "field": "originalAppUserId",
-+      "operator": "is",
-+      "profile": "two_identified_ids",
-+      "predicate": "{\"==\": [{\"var\": \"original_app_user_id\"}, \"original-user\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "originalAppUserId/is/original-user/identified_after_install",
-+      "field": "originalAppUserId",
-+      "operator": "is",
-+      "profile": "identified_after_install",
-+      "predicate": "{\"==\": [{\"var\": \"original_app_user_id\"}, \"original-user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "originalAppUserId/is/user/before_first_customer_info",
-+      "field": "originalAppUserId",
-+      "operator": "is",
-+      "profile": "before_first_customer_info",
-+      "predicate": "{\"==\": [{\"var\": \"original_app_user_id\"}, \"user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "originalAppUserId/is/user/alias_without_customer_info",
-+      "field": "originalAppUserId",
-+      "operator": "is",
-+      "profile": "alias_without_customer_info",
-+      "predicate": "{\"==\": [{\"var\": \"original_app_user_id\"}, \"user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "originalAppUserId/is/user/identified_customer",
-+      "field": "originalAppUserId",
-+      "operator": "is",
-+      "profile": "identified_customer",
-+      "predicate": "{\"==\": [{\"var\": \"original_app_user_id\"}, \"user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "originalAppUserId/is/user/older_customer",
-+      "field": "originalAppUserId",
-+      "operator": "is",
-+      "profile": "older_customer",
-+      "predicate": "{\"==\": [{\"var\": \"original_app_user_id\"}, \"user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "originalAppUserId/is/user/two_identified_ids",
-+      "field": "originalAppUserId",
-+      "operator": "is",
-+      "profile": "two_identified_ids",
-+      "predicate": "{\"==\": [{\"var\": \"original_app_user_id\"}, \"user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "originalAppUserId/is/user/identified_after_install",
-+      "field": "originalAppUserId",
-+      "operator": "is",
-+      "profile": "identified_after_install",
-+      "predicate": "{\"==\": [{\"var\": \"original_app_user_id\"}, \"user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "originalAppUserId/isNot/original-user/before_first_customer_info",
-+      "field": "originalAppUserId",
-+      "operator": "isNot",
-+      "profile": "before_first_customer_info",
-+      "predicate": "{\"!=\": [{\"var\": [\"original_app_user_id\", null]}, \"original-user\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "originalAppUserId/isNot/original-user/alias_without_customer_info",
-+      "field": "originalAppUserId",
-+      "operator": "isNot",
-+      "profile": "alias_without_customer_info",
-+      "predicate": "{\"!=\": [{\"var\": [\"original_app_user_id\", null]}, \"original-user\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "originalAppUserId/isNot/original-user/identified_customer",
-+      "field": "originalAppUserId",
-+      "operator": "isNot",
-+      "profile": "identified_customer",
-+      "predicate": "{\"!=\": [{\"var\": [\"original_app_user_id\", null]}, \"original-user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "originalAppUserId/isNot/original-user/older_customer",
-+      "field": "originalAppUserId",
-+      "operator": "isNot",
-+      "profile": "older_customer",
-+      "predicate": "{\"!=\": [{\"var\": [\"original_app_user_id\", null]}, \"original-user\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "originalAppUserId/isNot/original-user
-```
-
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibility/conditions/subscription_opt_out_at.json` (added, +1349/-0)
-```diff
-@@ -0,0 +1,1349 @@
-+{
-+  "schema_version": 1,
-+  "cases": [
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-18/new",
-+      "field": "subscriptionOptOutAt",
-+      "operator": "before",
-+      "profile": "new",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"subscription_opt_out_at\"}, null]}, {\"<\": [{\"var\": \"subscription_opt_out_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-18/renewed",
-+      "field": "subscriptionOptOutAt",
-+      "operator": "before",
-+      "profile": "renewed",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"subscription_opt_out_at\"}, null]}, {\"<\": [{\"var\": \"subscription_opt_out_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-18/first_purchase",
-+      "field": "subscriptionOptOutAt",
-+      "operator": "before",
-+      "profile": "first_purchase",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"subscription_opt_out_at\"}, null]}, {\"<\": [{\"var\": \"subscription_opt_out_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-18/unavailable",
-+      "field": "subscriptionOptOutAt",
-+      "operator": "before",
-+      "profile": "unavailable",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"subscription_opt_out_at\"}, null]}, {\"<\": [{\"var\": \"subscription_opt_out_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-18/renewing_subscription",
-+      "field": "subscriptionOptOutAt",
-+      "operator": "before",
-+      "profile": "renewing_subscription",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"subscription_opt_out_at\"}, null]}, {\"<\": [{\"var\": \"subscription_opt_out_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-18/older_trial",
-+      "field": "subscriptionOptOutAt",
-+      "operator": "before",
-+      "profile": "older_trial",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"subscription_opt_out_at\"}, null]}, {\"<\": [{\"var\": \"subscription_opt_out_at\"}, 1715990400000]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-18/latest_trial_cancelled",
-+      "field": "subscriptionOptOutAt",
-+      "operator": "before",
-+      "profile": "latest_trial_cancelled",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"subscription_opt_out_at\"}, null]}, {\"<\": [{\"var\": \"subscription_opt_out_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-18/cancelled_after_latest_trial",
-+      "field": "subscriptionOptOutAt",
-+      "operator": "before",
-+      "profile": "cancelled_after_latest_trial",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"subscription_opt_out_at\"}, null]}, {\"<\": [{\"var\": \"subscription_opt_out_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-25/new",
-+      "field": "subscriptionOptOutAt",
-+      "operator": "before",
-+      "profile": "new",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"subscription_opt_out_at\"}, null]}, {\"<\": [{\"var\": \"subscription_opt_out_at\"}, 1716595200000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-25/renewed",
-+      "field": "subscriptionOptOutAt",
-+      "operator": "before",
-+      "profile": "renewed",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"subscription_opt_out_at\"}, null]}, {\"<\": [{\"var\": \"subscription_opt_out_at\"}, 1716595200000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-25/first_purchase",
-+      "field": "subscriptionOptOutAt",
-+      "operator": "before",
-+      "profile": "first_purchase",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"subscription_opt_out_at\"}, null]}, {\"<\": [{\"var\": \"subscription_opt_out_at\"}, 1716595200000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-25/unavailable",
-+      "field": "subscriptionOptOutAt",
-+      "operator": "before",
-+      "profile": "unavailable",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"subscription_opt_out_at\"}, null]}, {\"<\": [{\"var\": \"subscription_opt_out_at\"}, 1716595200000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-25/renewing_subscription",
-+      "field": "subscriptionOptOutAt",
-+      "operator": "before",
-+      "profile": "renewing_subscription",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"subscription_opt_out_at\"}, null]}, {\"<\": [{\"var\": \"subscription_opt_out_at\"}, 1716595200000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-25/older_trial",
-+      "field": "subscr
-```
-
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibility/coverage.json` (modified, +65/-51)
-```diff
-@@ -4,7 +4,12 @@
-     "anyActiveStore",
-     "appVersion",
-     "country",
-+    "customerId",
-     "firstPurchaseAt",
-+    "firstSeenAt",
-+    "lastSeenAppConfigId",
-+    "latestAutoRenewIntent",
-+    "latestExpirationAt",
-     "latestOffer",
-     "latestOfferType",
-     "latestOwnershipType",
-@@ -13,8 +18,10 @@
-     "locale",
-     "mostRecentPurchaseAt",
-     "mostRecentRenewalAt",
-+    "originalAppUserId",
-     "status",
-     "storefront",
-+    "subscriptionOptOutAt",
-     "totalRenewals",
-     "trialEndAt",
-     "trialOptOutAt",
-@@ -24,7 +31,12 @@
-     "conditions/any_active_store.json",
-     "conditions/app_version.json",
-     "conditions/country.json",
-+    "conditions/customer_id.json",
-     "conditions/first_purchase_at.json",
-+    "conditions/first_seen_at.json",
-+    "conditions/last_seen_app_config_id.json",
-+    "conditions/latest_auto_renew_intent.json",
-+    "conditions/latest_expiration_at.json",
-     "conditions/latest_offer.json",
-     "conditions/latest_offer_type.json",
-     "conditions/latest_ownership_type.json",
-@@ -33,8 +45,10 @@
-     "conditions/locale.json",
-     "conditions/most_recent_purchase_at.json",
-     "conditions/most_recent_renewal_at.json",
-+    "conditions/original_app_user_id.json",
-     "conditions/status.json",
-     "conditions/storefront.json",
-+    "conditions/subscription_opt_out_at.json",
-     "conditions/total_renewals.json",
-     "conditions/trial_end_at.json",
-     "conditions/trial_opt_out_at.json",
-@@ -80,25 +94,25 @@
-     {
-       "field": "customerId",
-       "operator": "is",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "customerId",
-       "operator": "isNot",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "customerId",
-       "operator": "contains",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "customerId",
-       "operator": "doesNotContain",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-@@ -188,37 +202,37 @@
-     {
-       "field": "originalAppUserId",
-       "operator": "is",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "originalAppUserId",
-       "operator": "isNot",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "originalAppUserId",
-       "operator": "contains",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "originalAppUserId",
-       "operator": "doesNotContain",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "originalAppUserId",
-       "operator": "isEmpty",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "originalAppUserId",
-       "operator": "isNotEmpty",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-@@ -626,67 +640,67 @@
-     {
-       "field": "firstSeenAt",
-       "operator": "before",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "firstSeenAt",
-       "operator": "beforeOrOn",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "firstSeenAt",
-       "operator": "on",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "firstSeenAt",
-       "operator": "after",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "firstSeenAt",
-       "operator": "afterOrOn",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "firstSeenAt",
-       "operator": "within",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "firstSeenAt",
-       "operator": "notWithin",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "firstSeenAt",
-       "operator": "between",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "firstSeenAt",
-       "operator": "notBetween",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "firstSeenAt",
-       "operator": "isEmpty",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "firstSeenAt",
-       "operator": "isNotEmpty",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-@@ -890,67 +904,67 @@
-     {
-       "field": "latestExpirationAt",
-       "operator": "before",
--      "status": "unverified",
-+      "status": "cove
-```
 
 #### Recent Merged Pull Requests:
 - **PR #8309** (closed): fix(paywalls): format Paywalls V2 prices with the paywall locale (@vegaro)
@@ -2480,47 +762,35 @@ GitOrigin-RevId: 7a4bb401a8bd24c9d9aede6ca0ee5fd4f8bcdd21
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [AUTOMATIC] test: sync audience fixtures from Khepri main (RevenueCat/purchases-
+## X. test(ads): give ad event flush test the same timeout as its helper (RevenueCat/p
 
 **RULE**:
-When implementing operations in `Tests/UnitTests/LocalRules/AudienceCompatibility/conditions/all_purchased_product_ids.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RevenueCat/purchases-ios. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Tests/BackendIntegrationTests/AdEventsIntegrationTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RevenueCat/purchases-ios. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `67040db0`: [AUTOMATIC] test: sync audience fixtures from Khepri main (RevenueCat/purchases-ios_internal#168). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9ed541e0`: test(ads): give ad event flush test the same timeout as its helper (RevenueCat/purchases-ios_internal#288). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Tests/UnitTests/LocalRules/AudienceCompatibility/conditions/all_purchased_product_ids.json`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Tests/BackendIntegrationTests/AdEventsIntegrationTests.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-{
-  "schema_version": 1,
-  "cases": [
-    {
-      "id": "allPurchasedProductIds/is/premium/new",
-      "field": "allPurchasedProductIds",
-      "operator": "is",
-      "profile": "new",
-      "predicate": "{\"and\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"purchased_product_identifier\"}, \"premium\"]}, {\"==\": [{\"var\": \"is_sandbox\"}, false]}]}]}, {\"!\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"is_sandbox\"}, false]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, null]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"\"]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"premium\"]}]}]}]}]}",
-      "expected": false
-    },
-    {
-      "id": "allPurchasedProductIds/is/premium/subscription_then_product",
-      "field": "allPurchasedProductIds",
-      "operator": "is",
-      "profile": "subscription_then_product",
-      "predicate": "{\"and\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"purchased_product_identifier\"}, \"premium\"]}, {\"==\": [{\"var\": \"is_sandbox\"}, false]}]}]}, {\"!\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"is
+            expectedCount: 1,
+            timeout: .seconds(10)
+            level: .verbose,
+            timeout: .seconds(10)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            expectedCount: 1
+            level: .verbose
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `67040db0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9ed541e0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

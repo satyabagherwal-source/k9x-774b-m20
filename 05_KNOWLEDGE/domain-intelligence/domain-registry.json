@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T15:48:05.024Z",
-  "total_records": 3437,
+  "last_updated": "2026-12-05T16:04:53.158Z",
+  "total_records": 3438,
   "domains": {
     "A": {
       "total": 34,
@@ -3188,7 +3188,7 @@
       ]
     },
     "K": {
-      "total": 259,
+      "total": 260,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3448,7 +3448,8 @@
         "DOM-K-380DECD7",
         "DOM-K-0724AE3F",
         "DOM-K-6422A774",
-        "DOM-K-74213EFA"
+        "DOM-K-74213EFA",
+        "DOM-K-98572027"
       ]
     },
     "L": {
@@ -12156,8 +12157,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-m3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-m3-research-knowledge-intelligence-baai-bge-m3-core-invariants.md",
       "repository": "BAAI/bge-m3",
-      "content_hash": "98a9fe524b131b06d7fc1e750ee87f716646179a25c4ecdd4b2440d39298c46d",
-      "created_at": "2026-12-01T19:11:31.682Z"
+      "content_hash": "4478d0bf17d750e281c001a755d9bd5c4328bf6872e5bf7f2251dcc7fe906fd7",
+      "created_at": "2026-12-05T16:03:59.772Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-core-invariants",
@@ -12252,8 +12253,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-m3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-m3-learnings-research-knowledge-intelligence-hf-baai-bge-m3-learning.md",
       "repository": "hf-baai-bge-m3-learnings",
-      "content_hash": "4e451537a1ee0dedafe19e1749cb41fa617969f5ff211d334e7da2db3fe02305",
-      "created_at": "2026-12-01T19:11:49.829Z"
+      "content_hash": "53e3e7947e80ba0f9649f0b7a1531fdf3e58844b1cf931db7334f152cdceebec",
+      "created_at": "2026-12-05T16:04:21.578Z"
     },
     "domain_intelligence-architecture-intelligence-infinitered-reactotron-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infinitered-reactotron-learnings-core-invariants",
@@ -12408,8 +12409,8 @@
       "title": "Architecture Intelligence: ntex-rs/ntex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-architecture-intelligence-ntex-rs-ntex-core-invariants.md",
       "repository": "ntex-rs/ntex",
-      "content_hash": "a871184a937566576f9f35eafe7244fb5426dd74431471487ce9d6c1f35dc6ba",
-      "created_at": "2026-12-04T06:26:45.610Z"
+      "content_hash": "16f6d4ad41420c032bb405a5925fa6b436804e06e74b616c0dac790c67167acc",
+      "created_at": "2026-12-05T16:04:02.258Z"
     },
     "domain_intelligence-design-intelligence-callstack-react-native-paper-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-callstack-react-native-paper-core-invariants",
@@ -12444,8 +12445,8 @@
       "title": "Architecture Intelligence: ntex-rs-ntex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-learnings-architecture-intelligence-ntex-rs-ntex-learnings-core-inv.md",
       "repository": "ntex-rs-ntex-learnings",
-      "content_hash": "4e3303ec570f015f9d3b8040fc9de0aa8798236a0f1248a1407e75ec505e82e7",
-      "created_at": "2026-12-04T06:26:56.193Z"
+      "content_hash": "ebdb459391ff3e2223ae898978859a567ac20e7ad5a9cf50a4a1c88e5ecbe77d",
+      "created_at": "2026-12-05T16:04:20.796Z"
     },
     "DOM-D-B528111D": {
       "record_id": "DOM-D-B528111D",
@@ -13494,8 +13495,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "4ba0bf720040f29263c8946286b1cb43e5fe9e7f48b633b02ab8d267a699bb40",
-      "created_at": "2026-12-05T15:14:03.682Z"
+      "content_hash": "2e53c56597c27b935d8c6b16d214ef30faf901f7c2d3614664722e3436c9776a",
+      "created_at": "2026-12-05T16:04:16.866Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -25322,8 +25323,8 @@
       "title": "Architecture Intelligence: RevenueCat/purchases-ios Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-revenuecat-purchases-ios-architecture-intelligence-revenuecat-purchases-ios-core.md",
       "repository": "RevenueCat/purchases-ios",
-      "content_hash": "3622387d5956a426fbfc927340fd41911eef0600a7de9db39ff517aebc5f2858",
-      "created_at": "2026-11-28T04:30:00.107Z"
+      "content_hash": "af4c8859e5a56686fb5e9ff766ea26e59c77d4c9b2b452dffa42944b9ed50388",
+      "created_at": "2026-12-05T16:04:07.282Z"
     },
     "domain_intelligence-content-information-intelligence-facebook-folly-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-facebook-folly-learnings-core-invariants",
@@ -25340,8 +25341,8 @@
       "title": "Architecture Intelligence: revenuecat-purchases-ios-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-revenuecat-purchases-ios-learnings-architecture-intelligence-revenuecat-purchase.md",
       "repository": "revenuecat-purchases-ios-learnings",
-      "content_hash": "9ed60605f731c317b8c8083487556d6b8baaefaa1a77a9466304563c76a19d07",
-      "created_at": "2026-12-03T02:09:04.683Z"
+      "content_hash": "fb480ef825f4e416a8a72f4a1b89bf0c6f67e9feb8841e21773a4b88b8d433e9",
+      "created_at": "2026-12-05T16:04:53.158Z"
     },
     "domain_intelligence-architecture-intelligence-qdrant-qdrant-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-qdrant-qdrant-learnings-core-invariants",
@@ -59508,6 +59509,48 @@
       "repository": "hf-obliteratus-qwen4-35b-a3b-obliterated-learnings",
       "content_hash": "ad40e12de391a3aaabc44103bb334aef7fa11d9f750f83a76a8ae6b806918ed1",
       "created_at": "2026-12-05T15:03:51.260Z"
+    },
+    "DOM-K-98572027": {
+      "record_id": "DOM-K-98572027",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "test(ads): give ad event flush test the same timeout as its helper (RevenueCat/p",
+      "content": "When implementing operations in `Tests/BackendIntegrationTests/AdEventsIntegrationTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RevenueCat/purchases-ios. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "1e02319bb99222fa61dc8299eadaf830fae8afea58781eeeff234bf75dbf0628",
+      "summary": "Prevents defects observed in production commit `9ed541e0`: test(ads): give ad event flush test the same timeout as its helper (RevenueCat/pu -> When implementing operations in `Tests/BackendIntegrationTests/AdEventsIntegrationTests.swift`, engineers MUST enforce rigorous boundary val",
+      "provenance": {
+        "source_uri": "project://revenuecat-purchases-ios/revenuecat-purchases-ios-learnings.md",
+        "source_version": "c94b7263",
+        "observed_at": "2026-12-05T16:04:05.490Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (revenuecat-purchases-ios)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of revenuecat-purchases-ios"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.64,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-05T16:04:52.382Z"
     }
   }
 }

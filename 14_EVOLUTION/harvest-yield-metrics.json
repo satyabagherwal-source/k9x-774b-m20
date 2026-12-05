@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T15:47:50.629Z",
-  "total_cycles_completed": 15544,
-  "total_learnings_persisted": 15544,
-  "total_rules_promoted": 13489,
+  "last_updated": "2026-12-05T16:04:16.324Z",
+  "total_cycles_completed": 15548,
+  "total_learnings_persisted": 15548,
+  "total_rules_promoted": 13492,
   "history": [
-    {
-      "timestamp": "2026-12-04T23:54:54.893Z",
-      "repository": "indexable-inc/blaze",
-      "learningId": "learn-github-indexable-inc-blaze",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T23:54:58.283Z",
-      "repository": "momenbasel/PureMac",
-      "learningId": "learn-github-momenbasel-puremac",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T23:55:05.892Z",
-      "repository": "tickernelz/opencode-mem",
-      "learningId": "learn-github-tickernelz-opencode-mem",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T00:05:34.049Z",
-      "repository": "nari-labs/Qwen3.8-27B-NariQ-GGUF",
-      "learningId": "learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T00:05:44.090Z",
       "repository": "chaos-mesh/chaos-mesh",
@@ -1403,6 +1375,34 @@
       "repository": "google-bert/bert-base-uncased",
       "learningId": "learn-huggingface-google-bert-bert-base-uncased",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T16:03:59.497Z",
+      "repository": "BAAI/bge-m3",
+      "learningId": "learn-huggingface-baai-bge-m3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T16:04:01.686Z",
+      "repository": "ntex-rs/ntex",
+      "learningId": "learn-github-ntex-rs-ntex",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T16:04:06.751Z",
+      "repository": "RevenueCat/purchases-ios",
+      "learningId": "learn-github-revenuecat-purchases-ios",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T16:04:16.324Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

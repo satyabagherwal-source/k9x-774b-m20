@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `6ce05be9`  
+> **Source Version**: `7696a59f`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T15:14:01.560Z  
+> **Timestamp**: 2026-12-05T16:04:15.042Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T15:14:01.554Z  
+> **Harvest Timestamp**: 2026-12-05T16:04:15.037Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2279,21 +2279,31 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6ce05be9` (2026-12-05)
-**Commit Message**: ci: ban `ring` with cargo-deny (#5167)
+### Incident Patch 1: `7696a59f` (2026-12-05)
+**Commit Message**: docs(viz): restricted CARTO key works in allow-same-origin frames (#5169)
 
-* ci: ban `ring` with cargo-deny
+* docs(viz): restricted CARTO key works in allow-same-origin frames
 
-ring has no post-quantum TLS support (see the Rust Foundation's "Rust,
-Post-Quantum Cryptography, and You"). No qsv build compiles it today:
-Cargo.lock only lists it as an optional dependency of rustls-webpki and
-quinn-proto. A bans-only cargo-deny job keeps it that way.
+QSV_VIZ_CARTO_KEY docs cited CKAN's Webpage view as the opaque-iframe case
+where a website-restricted key fails. ckanext-webpageviewplus frames
+uploaded schematics with allow-same-origin when the site has a separate
+content origin, so the frame sends a Referer and a restricted key works
+if its allowlist includes the content origin's host. The opaque case
+(no allow-same-origin, e.g. no content origin) is unchanged.
+
+Refs #5059.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* ci(cargo-deny): run on stable Rust
+* docs(env): link ckanext-webpageviewplus in QSV_VIZ_CARTO_KEY [skip ci]
 
-The action's image ships cargo 1.85, older than qsv's MSRV.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* docs(viz): note Referrer-Policy can withhold the Referer for CARTO keys
+
+An allow-same-origin frame sends a Referer only if its Referrer-Policy
+allows it cross-origin; no-referrer or same-origin withholds it and a
+website-restricted CARTO key then fails. Codacy review on #5169.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
@@ -2301,73 +2311,436 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/cargo-deny.yml` (added, +32/-0)
+**File**: `.claude/skills/qsv/qsv-viz.json` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,32 @@
-+name: cargo-deny bans
-+on:
-+  pull_request:
-+    paths:
-+      - 'Cargo.toml'
-+      - 'Cargo.lock'
-+      - 'deny.toml'
-+      - '.github/workflows/cargo-deny.yml'
-+  push:
-+    branches: [master]
-+    paths:
-+      - 'Cargo.toml'
-+      - 'Cargo.lock'
-+      - 'deny.toml'
-+      - '.github/workflows/cargo-deny.yml'
-+  workflow_dispatch:
-+
-+# Least privilege: the job only reads the repo.
-+permissions:
-+  contents: read
-+
-+jobs:
-+  bans:
-+    runs-on: ubuntu-latest
-+    steps:
-+      - uses: actions/checkout@v7
-+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5 (cargo-deny 0.22.2)
-+        with:
-+          command: check bans
-+          # The action's image ships an older cargo than qsv's MSRV; use current stable
-+          # so `cargo metadata` can always parse Cargo.toml.
-+          rust-version: stable
+@@ -405,7 +405,7 @@
+       {
+         "flag": "--style",
+         "type": "string",
+-        "description": "MapLibre basemap style. open-street-map (alias osm, the default) and white-bg need no key. white-bg draws no basemap tiles. The CARTO styles are carto-positron, carto-darkmatter and carto-voyager, each with a label-free -nolabels variant. Both `viz map` and `viz choropleth --map` accept light (Positron), dark (Dark Matter) and basic (Voyager). `viz map` also accepts streets and outdoors as aliases for Voyager. Set QSV_VIZ_CARTO_KEY to use your deployment's public CARTO Basemaps key for CARTO styles, their aliases and smart tile maps. The key is visible in the HTML. Restrict it to your website when the page can identify its host. In a sandboxed iframe without allow-same-origin (e.g. CKAN's Webpage view), Firefox and Chrome send no Referer and a null Origin. CARTO refuses a website-restricted key (403) and the map renders blank. There, leave the key unset to use CARTO's current keyless vector styles, or use an unrestricted Basemaps key that viewers can reuse. satellite and satellite-streets use Esri World Imagery under Esri's terms.",
++        "description": "MapLibre basemap style. open-street-map (alias osm, the default) and white-bg need no key. white-bg draws no basemap tiles. The CARTO styles are carto-positron, carto-darkmatter and carto-voyager, each with a label-free -nolabels variant. Both `viz map` and `viz choropleth --map` accept light (Positron), dark (Dark Matter) and basic (Voyager). `viz map` also accepts streets and outdoors as aliases for Voyager. Set QSV_VIZ_CARTO_KEY to use your deployment's public CARTO Basemaps key for CARTO styles, their aliases and smart tile maps. The key is visible in the HTML. Restrict it to your website when the page can identify its host. A sandboxed iframe with allow-same-origin sends a Referer unless its Referrer-Policy withholds it (no-referrer, same-origin), so a restricted key works if its allowlist includes the frame's host. With ckanext-webpageviewplus and a separate content (uploads) origin, that is the content origin's host, not CKAN's. In a sandboxed iframe without allow-same-origin (e.g. a CKAN site without a content origin), Firefox and Chrome send no Referer and a null Origin. CARTO refuses a website-restricted key (403) and the map renders blank. There, leave the key unset to use CARTO's current keyless vector styles, or use an unrestricted Basemaps key that viewers can reuse. satellite and satellite-streets use Esri World Imagery under Esri's terms.",
+         "default": "open-street-map"
+       },
+       {
 ```
 
-**File**: `deny.toml` (added, +18/-0)
+**File**: `docs/ENVIRONMENT_VARIABLES.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,18 @@
-+# cargo-deny configuration. CI runs only `cargo deny check bans`
-+# (.github/workflows/cargo-deny.yml); advisories are covered by security-audit.yml.
+@@ -75,7 +75,7 @@
+ | `QSV_GEOIP2_FILENAME` | the filename of the GeoIP2 database to use for the `geocode iplookup*` commands. (default: `GeoLite2-City.mmdb`) |
+ | `QSV_GEOCODE_INDEX_FILENAME` | The filename of the Geonames index file to use for the `geocode` command. If not set, the default index file for that qsv version is downloaded and saved to `QSV_CACHE_DIR`. Set this only if you have a custom Geonames index file. |
+ | `QSV_VIZ_MAX_POINTS` | the maximum number of data points `viz smart` embeds per panel (map, time-series, correlated-pair scatter, 3D scatter); above this, points are uniformly downsampled. The violin sample budget derives from this (one-fifth — 30,000 at the default): the fixed 10,000 point-overlay cutoff is unaffected, but the violin "(sampled)" boundary and sample size scale with it. An advanced knob: larger values embed more points for higher fidelity at the cost of a heavier, slower-to-render HTML; smaller values keep the output leaner. A non-numeric or zero value falls back to the default. (default: 150000). Requires the `viz` feature. |
+-| `QSV_VIZ_CARTO_KEY` | Public CARTO Basemaps key for CARTO styles in `viz map`, `viz choropleth --map`, and smart tile maps. The key is visible in generated map HTML. Use your deployment’s own key. Restrict it to your website when the page can identify its host. In an opaque iframe such as CKAN’s Webpage view, CARTO rejects website-restricted keys and the map renders blank. [CARTO Basemaps](https://docs.carto.com/faqs/carto-basemaps) |
++| `QSV_VIZ_CARTO_KEY` | Public CARTO Basemaps key for CARTO styles in `viz map`, `viz choropleth --map`, and smart tile maps. The key is visible in generated map HTML. Use your deployment’s own key. Restrict it to your website when the page can identify its host. With [ckanext-webpageviewplus](https://github.com/dathere/ckanext-webpageviewplus) and a separate content (uploads) origin, schematics are framed with `allow-same-origin`, so a restricted key works if its allowlist includes the content origin’s host, not CKAN’s. In an opaque iframe (no `allow-same-origin`, e.g. a CKAN site without a content origin), CARTO rejects website-restricted keys and the map renders blank: leave the key unset or use an unrestricted key. [CARTO Basemaps](https://docs.carto.com/faqs/carto-basemaps) |
+ | `QSV_VIZ_CDN` | if set, `viz` HTML output loads the plotly.js runtime from the CDN (`<script src="https://cdn.plot.ly/...">`, pinned to the same version qsv would otherwise embed) instead of embedding it. This shrinks a page by ~1.9 MB - a single chart drops to a few KB - but the page then requires network access **when it is viewed**, so the output is no longer offline-capable. Intended for charts published to the web. Governs only the plotly.js bundle: figure payloads still follow `QSV_VIZ_NO_COMPRESS`. Does not affect the size of the qsv binary itself. Requires the `viz` feature. |
+ | `QSV_VIZ_NO_COMPRESS` | if set, `viz` HTML output is fully readable plain text: plotly.js and large map-panel figures embed inline instead of as gzip+base64 payloads inflated in-browser via the native `DecompressionStream` API, and map coordinate/size arrays stay decimal JSON instead of base64 float32 typed arrays. Compression (the default) cuts a self-contained page by ~3 MB (plotly.js 4.8 MB → 1.9 MB) and shrinks map payloads 3-4x, but needs a 2023+ browser and, for strict-CSP embeds, `unsafe-eval`. Set this for old browsers, strict-CSP iframe embeds, or when grepping/debugging the emitted HTML. Note that `QSV_VIZ_CDN` also sidesteps the `unsafe-eval` requirement on its own (there is no bundle to inflate and install), though gzipped map figures still need `DecompressionStream`. Requires the `viz` feature. |
+ | `QSV_CLIENTD_PORT` | the loopback port of the [qsv-clientd](https://github.com/dathere/qsv-client/blob/main/docs/DAEMON.md) daemon that a `viz smart` HTML Data Schematic's bridge script probes (`http://127.0.0.1:<port>/v1/hello`) when the page is opened. Read when the schematic is rendered and baked into the page. A non-numeric or zero value falls back to the default. (default: 14470). See [Live mode](DATA_SCHEMATIC.md#live-mode-optional). Requires the `viz` feature. |
+```
+
+**File**: `docs/help/viz.md` (modified, +1/-1)
+```diff
+@@ -436,7 +436,7 @@ qsv viz --help
+ | &nbsp;`‑‑lon`&nbsp; | string | Longitude column for a map (decimal degrees, -180 to 180). |  |
+ | &nbsp;`‑‑text`&nbsp; | string | Column whose value labels each point on hover. |  |
+ | &nbsp;`‑‑density`&nbsp; | flag | Render a density heatmap (DensityMap) instead of points. Weighted by the --color or --size column when given, else by a uniform weight. Cannot be combined with --series. |  |
+-| &nbsp;`‑‑style`&nbsp; | string | MapLibre basemap style. open-street-map (alias osm, the default) and white-bg need no key. white-bg draws no basemap tiles. The CARTO styles are carto-positron, carto-darkmatter and carto-voyager, each with a label-free -nolabels variant. Both `viz map` and `viz choropleth --map` accept light (Positron), dark (Dark Matter) and basic (Voyager). `viz map` also accepts streets and outdoors as aliases for Voyager. Set QSV_VIZ_CARTO_KEY to use your deployment's public CARTO Basemaps key for CARTO styles, their aliases and smart tile maps. The key is visible in the HTML. Restrict it to your website when the page can identify its host. In a sandboxed iframe without allow-same-origin (e.g. CKAN's Webpage view), Firefox and Chrome send no Referer and a null Origin. CARTO refuses a website-restricted key (403) and the map renders blank. There, leave the key unset to use CARTO's current keyless vector styles, or use an unrestricted Basemaps key that viewers can reuse. satellite and satellite-streets use Esri World Imagery under Esri's terms. | `open-street-map` |
++| &nbsp;`‑‑style`&nbsp; | string | MapLibre basemap style. open-street-map (alias osm, the default) and white-bg need no key. white-bg draws no basemap tiles. The CARTO styles are carto-positron, carto-darkmatter and carto-voyager, each with a label-free -nolabels variant. Both `viz map` and `viz choropleth --map` accept light (Positron), dark (Dark Matter) and basic (Voyager). `viz map` also accepts streets and outdoors as aliases for Voyager. Set QSV_VIZ_CARTO_KEY to use your deployment's public CARTO Basemaps key for CARTO styles, their aliases and smart tile maps. The key is visible in the HTML. Restrict it to your website when the page can identify its host. A sandboxed iframe with allow-same-origin sends a Referer unless its Referrer-Policy withholds it (no-referrer, same-origin), so a restricted key works if its allowlist includes the frame's host. With ckanext-webpageviewplus and a separate content (uploads) origin, that is the content origin's host, not CKAN's. In a sandboxed iframe without allow-same-origin (e.g. a CKAN site without a content origin), Firefox and Chrome send no Referer and a null Origin. CARTO refuses a website-restricted key (403) and the map renders blank. There, leave the key unset to use CARTO's current keyless vector styles, or use an unrestricted Basemaps key that viewers can reuse. satellite and satellite-streets use Esri World Imagery under Esri's terms. | `open-street-map` |
+ 
+ <a name="geo-options"></a>
+ 
+```
+
+**File**: `src/cmd/viz.rs` (modified, +12/-6)
+```diff
+@@ -374,12 +374,18 @@ map options:
+                            Set QSV_VIZ_CARTO_KEY to use your deployment's public CARTO
+                            Basemaps key for CARTO styles, their aliases and smart tile maps.
+                            The key is visible in the HTML. Restrict it to your website
+-                           when the page can identify its host. In a sandboxed iframe
+-                           without allow-same-origin (e.g. CKAN's Webpage view), Firefox
+-                           and Chrome send no Referer and a null Origin. CARTO refuses a
+-                           website-restricted key (403) and the map renders blank. There,
+-                           leave the key unset to use CARTO's current keyless vector styles,
+-                           or use an unrestricted Basemaps key that viewers can reuse.
++                           when the page can identify its host. A sandboxed iframe with
++                           allow-same-origin sends a Referer unless its Referrer-Policy
++                           withholds it (no-referrer, same-origin), so a restricted key
++                           works if its allowlist includes the frame's host. With
++                           ckanext-webpageviewplus and a separate content (uploads) origin,
++                           that is the content origin's host, not CKAN's. In a sandboxed
++                           iframe without allow-same-origin (e.g. a CKAN site without a
++                           content origin), Firefox and Chrome send no Referer and a null
++                           Origin. CARTO refuses a website-restricted key (403) and the map
++                           renders blank. There, leave the key unset to use CARTO's current
++                           keyless vector styles, or use an unrestricted Basemaps key that
++                           viewers can reuse.
+                            satellite and satellite-streets use Esri World Imagery under
+                            Esri's terms.
+                            [default: open-street-map]
+```
+
+---
+
+### Incident Patch 2: `07ec915b` (2026-12-05)
+**Commit Message**: deps: bump polars to bb50785 (16 commits past b70a8ad) (#5168)
+
+* deps: bump polars to bb50785 (16 past b70a8ad)
+
+New sqlp SQL from pola-rs/polars#31338 and #31367: LATERAL with LIMIT,
+generate_series bounds from an earlier table, unqualified outer names in
+derived tables, and correlated EXISTS in derived tables / LATERAL.
+Each errored on b70a8ad; covered by sqlp_lateral_and_correlated_derived_tables.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* docs(changelog): cite #5168 for the polars bb50785 bump
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* test(sqlp): guard bounded CSV reads and constant-key GROUP BY
+
+Codacy test suggestions on #5168. sqlp_bounded_reads_with_embedded_newlines
+reads LIMIT/OFFSET windows past the 256 KiB first read that
+pola-rs/polars#31364 introduced, over quoted multi-line fields.
+sqlp_group_by_constant_key covers literal GROUP BY keys (pola-rs/polars#31331),
+including the no-surviving-rows case. Both pass on b70a8ad and bb50785.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +2/-1)
+```diff
+@@ -16,14 +16,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `validate --mask-values` writes `value` in place of the field values that JSON Schema validation error messages quote, so the error report and the `--sarif` log don't repeat the data itself (e.g. PII). It covers `dynamicEnum` messages too. The invalid records file still holds the full rows ([#5153](https://github.com/dathere/qsv/pull/5153)).
+ - The curated UCUM unit table gains the mass concentrations `mg/L` and `ug/L` (shown as `µg/L`), so `describegpt --dictionary` can propose them and `viz smart --dictionary` labels water- and air-quality readings with them instead of dropping the unit ([#5160](https://github.com/dathere/qsv/pull/5160)).
+ - `sqlp` SQL from Polars b70a8ad: negative INTERVALs (`d + INTERVAL '-1 day'`), `EXTRACT` of a time part from a DATE, `ERROR`, `ASCII`, `UNICODE`, `FACTORIAL`, `LAST_DAY`, `TIMEZONE` and one-argument `LOG` (base 10), `ORDER BY` inside any aggregate (`FIRST(id ORDER BY ts DESC)`), `[NOT] MATERIALIZED` CTEs, and `CREATE OR REPLACE TABLE` ([#5163](https://github.com/dathere/qsv/pull/5163)).
++- `sqlp` SQL from Polars bb50785: a `LATERAL` subquery with `LIMIT` sees the outer row, `generate_series` in `FROM` can take its bounds from an earlier table (`FROM t, generate_series(1, t.n) AS g(v)`), an unqualified outer column resolves inside a correlated subquery's derived table, and a correlated `EXISTS` works in a derived table of a scalar subquery or in a `LATERAL`. Each of these errored before ([pola-rs/polars#31338](https://github.com/pola-rs/polars/pull/31338), [pola-rs/polars#31367](https://github.com/pola-rs/polars/pull/31367), [#5168](https://github.com/dathere/qsv/pull/5168)).
+ 
+ ### Changed
+ 
+ - CARTO maps keep the OpenStreetMap and CARTO credits visible after panning, including smart dashboards and the gallery, with or without a key ([#5149](https://github.com/dathere/qsv/pull/5149)).
+ - `jsonschema` 0.64: `validate` no longer fails to compile a schema whose `then` or `else` (without an `if`) holds an external `$ref` that can't be fetched, e.g. with `--offline` ([jsonschema#2056](https://github.com/Stranger6667/jsonschema/issues/2056), [#5153](https://github.com/dathere/qsv/pull/5153)).
+ - **Security:** `self_update` 1.3.4 now uses `curve25519-dalek` 5.1.0, which fixes [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620). `cargo audit` no longer ignores that advisory, and the `qsv-nightly` x86_64 builds no longer force `curve25519-dalek`'s serial backend.
+ - **Security:** `rustls` 0.23.48 always prefers post-quantum TLS key exchange. All of qsv's HTTPS requests go through `reqwest` with `rustls` and the `aws-lc-rs` provider, so they use post-quantum key exchange whenever the server supports it. qsv never builds `ring`, which has no post-quantum support. `ring` still appears in `Cargo.lock` because the lockfile also lists dependencies that only optional features would build: `rustls-webpki` (built here with `aws-lc-rs` only) and `quinn-proto` (reqwest's HTTP/3 support, which qsv doesn't enable). See the Rust Foundation's [Rust, Post-Quantum Cryptography, and You](https://rustfoundation.org/media/rust-post-quantum-cryptography-and-you/).
+-- Polars bumped to [b70a8ad](https://github.com/pola-rs/polars/commit/b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c) (69 commits past 4ba28fb); see Breaking Changes for its `CREATE TABLE` change ([#5163](https://github.com/dathere/qsv/pull/5163)).
++- Polars bumped to [b70a8ad](https://github.com/pola-rs/polars/commit/b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c) (69 commits past 4ba28fb); see Breaking Changes for its `CREATE TABLE` change ([#5163](https://github.com/dathere/qsv/pull/5163)), then to [bb50785](https://github.com/pola-rs/polars/commit/bb50785ef016b8eddbf5c637c9ee31761558aab8) (16 more), which brings faster bounded-slice CSV reads, streaming joins and semi/anti joins ([#5168](https://github.com/dathere/qsv/pull/5168)).
+ 
+ ### Fixed
+ 
+```
+
+**File**: `Cargo.lock` (modified, +27/-27)
+```diff
+@@ -6002,7 +6002,7 @@ dependencies = [
+ [[package]]
+ name = "polars"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c#b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c"
++source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
+ dependencies = [
+  "getrandom 0.2.17",
+  "getrandom 0.4.3",
+@@ -6027,7 +6027,7 @@ dependencies = [
+ [[package]]
+ name = "polars-arrow"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c#b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c"
++source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
+ dependencies = [
+  "avro-schema",
+  "bitflags 2.13.2",
+@@ -6070,7 +6070,7 @@ dependencies = [
+ [[package]]
+ name = "polars-async"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c#b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c"
++source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
+ dependencies = [
+  "atomic-waker",
+  "crossbeam-channel",
+@@ -6089,7 +6089,7 @@ dependencies = [
+ [[package]]
+ name = "polars-buffer"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c#b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c"
++source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
+ dependencies = [
+  "bytemuck",
+  "either",
+@@ -6101,7 +6101,7 @@ dependencies = [
+ [[package]]
+ name = "polars-compute"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c#b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c"
++source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
+ dependencies = [
+  "atoi_simd",
+  "bytemuck",
+@@ -6127,7 +6127,7 @@ dependencies = [
+ [[package]]
+ name = "polars-config"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c#b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c"
++source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
+ dependencies = [
+  "polars-error",
+  "serde",
+@@ -6137,7 +6137,7 @@ dependencies = [
+ [[package]]
+ name = "polars-core"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c#b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c"
++source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
+ dependencies = [
+  "atoi_simd",
+  "bitflags 2.13.2",
+@@ -6178,7 +6178,7 @@ dependencies = [
+ [[package]]
+ name = "polars-defs"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c#b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c"
++source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
+ dependencies = [
+  "chrono",
+  "chrono-tz",
+@@ -6193,7 +6193,7 @@ dependencies = [
+ [[package]]
+ name = "polars-descriptions"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c#b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c"
++source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
+ dependencies = [
+  "serde",
+  "strum_macros 0.28.0",
+@@ -6202,7 +6202,7 @@ dependencies = [
+ [[package]]
+ name = "polars-dtype"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c#b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c"
++source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
+ dependencies = [
+  "boxcar",
+  "hashbrown 0.17.1",
+@@ -6216,7 +6216,7 @@ dependencies = [
+ [[package]]
+ name = "polars-error"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c#b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c"
++source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
+ dependencies = [
+  "avro-schema",
+  "parking_lot 0.12.5",
+@@ -6229,7 +6229,7 @@ dependencies = [
+ [[package]]
+ name = "polars-expr"
+ version = "0.55.1"
+-source = "git+https://github.com/pola-rs/polars?rev=b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c#b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c"
++source = "git+https://github.com/pola-rs/polars?rev=bb50785ef016b8eddbf5c637c9ee31761558aab8#bb50785ef016b8eddbf5c637c9ee31761558aab8"
+ dependencies = 
+```
+
+**File**: `Cargo.toml` (modified, +4/-4)
+```diff
+@@ -548,8 +548,8 @@ serial_test = { version = "4.0", features = ["file_locks"] }
+ [patch.crates-io]
+ # polars-readstat-rs depends on these directly; redirect them onto the same git polars
+ # revision qsv pins, otherwise a second, incompatible polars tree resolves from crates.io. (#5021)
+-polars-core  = { git = "https://github.com/pola-rs/polars", rev = "b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c" }
+-polars-arrow = { git = "https://github.com/pola-rs/polars", rev = "b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c" }
++polars-core  = { git = "https://github.com/pola-rs/polars", rev = "bb50785ef016b8eddbf5c637c9ee31761558aab8" }
++polars-arrow = { git = "https://github.com/pola-rs/polars", rev = "bb50785ef016b8eddbf5c637c9ee31761558aab8" }
+ # polars-readstat-rs 0.27.1 calls DataFrame/Series::slice(offset, len), which polars main
+ # replaced with slice(impl Into<Slice>) (pola-rs/polars#30887). Our fork (upstream 0.27.1 plus
+ # one commit) passes the pair as a tuple; upstream can't take it while it builds on crates.io
+@@ -627,9 +627,9 @@ compact_bytes = { git = "https://github.com/jqnatividad/compact_bytes", branch =
+ #      and the commit hash 52ea381)
+ # ================================
+ # Keep the next line bare: build.rs reads everything after `=` into --version.
+-# QSV_POLARS_REV=py-2.2.0:b70a8ad
++# QSV_POLARS_REV=py-2.2.0:bb50785
+ # polars = { git = "https://github.com/pola-rs/polars", tag = "py-2.2.0", optional = true }
+-polars = { git = "https://github.com/pola-rs/polars", rev = "b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c", optional = true }
++polars = { git = "https://github.com/pola-rs/polars", rev = "bb50785ef016b8eddbf5c637c9ee31761558aab8", optional = true }
+ 
+ # Apache DataSketches (t-digest, HLL, Frequent Items) — upstream C++ does not
+ # support big-endian targets, so we exclude the crate on big-endian builds.
+```
+
+**File**: `README.md` (modified, +1/-1)
+```diff
+@@ -116,7 +116,7 @@
+ 🧠: expensive operations are memoized with available inter-session Redis/Disk caching for fetch commands.  
+ 🗄️: [Extended input support](#extended-input-support).  
+ 🗃️: [Limited Extended input support](#limited-extended-input-support).  
+-🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:b70a8ad](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:b70a8ad-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
++🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:bb50785](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:bb50785-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
+ 🤖: command uses Natural Language Processing or Generative AI.  
+ 🏎️: multithreaded and/or faster when an index (📇) is available.  
+ 🚀: multithreaded even without an index.  
+```
+
+**File**: `docs/help/TableOfContents.md` (modified, +1/-1)
+```diff
+@@ -97,7 +97,7 @@
+ 🧠: expensive operations are memoized with available inter-session Redis/Disk caching for fetch commands.  
+ 🗄️: [Extended input support](../../README.md#extended-input-support).  
+ 🗃️: [Limited Extended input support](../../README.md#limited-extended-input-support).  
+-🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:b70a8ad](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:b70a8ad-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
++🐻‍❄️: command powered/accelerated by [![polars 0.55.1 at py-2.2.0:bb50785](https://img.shields.io/badge/polars-0.55.1:py--2.2.0:bb50785-blue?logo=polars)](https://github.com/pola-rs/polars/releases/tag/py-2.2.0) vectorized query engine.  
+ 🤖: command uses Natural Language Processing or Generative AI.  
+ 🏎️: multithreaded and/or faster when an index (📇) is available.  
+ 🚀: multithreaded even without an index.  
+```
+
+**File**: `tests/test_sqlp.rs` (modified, +157/-0)
+```diff
+@@ -9033,3 +9033,160 @@ fn sqlp_aggregate_order_by_and_materialized_cte() {
+     let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
+     assert_eq!(got, vec![svec!["n"], svec!["4"]]);
+ }
 +
-+[graph]
-+# Superset of every qsv binary's feature set (qsv, qsvlite, qsvmcp, qsvdp).
-+# No `targets` list, so every target's dependencies are checked.
-+all-features = true
++// Polars SQL behavior changed between b70a8ad and bb50785.
 +
-+[bans]
-+# Only the explicit deny list below should fail the check.
-+multiple-versions = "allow"
-+wildcards = "allow"
-+deny = [
-+    # Cargo.lock still lists ring as an optional dependency of rustls-webpki and
-+    # quinn-proto (reqwest's http3), but no qsv build compiles it. If this fires,
-+    # switch the dependent crate to its aws-lc-rs feature instead of lifting the ban.
-+    { crate = "ring", reason = "no post-quantum TLS support", use-instead = "aws-lc-rs" },
-+]
++#[test]
++fn sqlp_lateral_and_correlated_derived_tables() {
++    // pola-rs/polars#31338 (fixes #31183, #31185, #31067) and #31367 (fixes #31059): each of
++    // these queries errored before.
++    let wrk = Workdir::new("sqlp_lateral_and_correlated_derived_tables");
++    wrk.create(
++        "t.csv",
++        vec![svec!["a"], svec!["1"], svec!["2"], svec!["3"]],
++    );
++
++    let cases: [(&str, Vec<Vec<String>>); 5] = [
++        // LATERAL with LIMIT sees the outer row
++        (
++            "SELECT o.a, x.v FROM t AS o, LATERAL (SELECT o.a + 1 AS v LIMIT 1) AS x ORDER BY o.a",
++            vec![
++                svec!["a", "v"],
++                svec!["1", "2"],
++                svec!["2", "3"],
++                svec!["3", "4"],
++            ],
++        ),
++        // generate_series in FROM reads the table before it
++        (
++            "SELECT o.a, g.v FROM t AS o, generate_series(1, o.a) AS g(v) ORDER BY o.a, g.v",
++            vec![
++                svec!["a", "v"],
++                svec!["1", "1"],
++                svec!["2", "1"],
++                svec!["2", "2"],
++                svec!["3", "1"],
++                svec!["3", "2"],
++                svec!["3", "3"],
++            ],
++        ),
++        // unqualified outer name inside a correlated subquery's derived table
++        (
++            "SELECT x, (SELECT b.v FROM (SELECT x * 10 AS v) AS b) AS r FROM (SELECT a AS x FROM \
++             t) AS o ORDER BY x",
++            vec![
++                svec!["x", "r"],
++                svec!["1", "10"],
++                svec!["2", "20"],
++                svec!["3", "30"],
++            ],
++        ),
++        // EXISTS in a derived table of a scalar subquery reads the outer row
++        (
++            "SELECT a, (SELECT COUNT(*) FROM (SELECT * FROM t AS m WHERE EXISTS (SELECT 1 FROM t \
++             AS i WHERE i.a = m.a AND i.a = o.a)) AS s) AS n FROM t AS o ORDER BY a",
++            vec![
++                svec!["a", "n"],
++                svec!["1", "1"],
++                svec!["2", "1"],
++                svec!["3", "1"],
++            ],
++        ),
++        // EXISTS in a LATERAL reads the outer row
++        (
++            "SELECT o.a, x.n FROM t AS o, LATERAL (SELECT COUNT(*) AS n FROM t AS m WHERE EXISTS \
++             (SELECT 1 FROM t AS i WHERE i.a = m.a AND i.a <= o.a)) AS x ORDER BY o.a",
++            vec![
++                svec!["a", "n"],
++                svec!["1", "1"],
++                svec!["2", "2"],
++                svec!["3", "3"],
++            ],
++        ),
++    ];
++
++    for (sql, expected) in cases {
++        let mut cmd = wrk.command("sqlp");
++        cmd.arg("t.csv").arg(sql);
++        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++        assert_eq!(got, expected, "query: {sql}");
++    }
++}
++
++#[test]
++fn sqlp_bounded_reads_with_embedded_newlines() {
++    // pola-rs/polars#31364 reads bounded slices of a local CSV progressively, starting with a
++    // 256 KiB read. This ~1.5 MB fixture puts the windows well past that first read, with a
++    // quoted multi-line field every 7th row.
++    let wrk = Workdir::new("sqlp_bounded_reads_with_embedded_newlines");
++    let txt = |i: usize| {
++        if i % 7 == 0 {
++            format!("line1\nline2, \"q\" {i}")
++        } else {
++            format!("plain {i}")
++        }
++    };
++    let mut data = String::from("id,txt\n");
++    for i in 0..60_000 {
++        let t = txt(i);
++        if i % 7 == 0 {
++            data.push_str(&format!("{i},\"{}\"\n", t.replace('"', "\"\"")));
++        } else {
++            data.push_str(&format!("{i},{t}\n"));
++        }
++    }
++    wrk.create_from_string("big.csv", &data);
++
++    let mut cmd = wrk.command("sqlp");
++    cmd.arg("big.csv")
++        .arg("SELECT * FROM big LIMIT 3 OFFSET 41999");
++    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++    let expected: Vec<Vec<String>> = std::iter::once(svec!["id", "txt"])
++        .chain((41_999..42_002).map(|i| vec![i.to_string(), txt(i)]))
++        .collect();
++    assert_eq!(got, expected);
++
++    let mut cmd = wrk.command("sqlp");
++    cmd.arg("big.csv").arg(
++        "SELECT COUNT(*) AS n, MIN(id) AS lo, MAX(id) AS hi FROM (SELECT * FROM big LIMIT 50000 \
++         OFFSET 5)",
++    );
++    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++    assert_eq!(
++        got,
++        vec![svec!["n", "lo", "hi"], svec!["50000", "5", "50004"]]
++    );
++}
++
++#[test]
++fn sqlp_group_by_constant_key() {
++    // pola-rs/polars#31331 fixed group-bys whose key reads no column. A literal key must form
++    // one group over the rows that exist, and none when no rows survive the filter.
++    let wrk = Workdir::new("sqlp_group_by_constant_key");
++
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5169** (2026-12-05): docs(viz): restricted CARTO key works in allow-same-origin frames (@jqnatividad)
+- **PR #5168** (2026-12-05): deps: bump polars to bb50785 (16 commits past b70a8ad) (@jqnatividad)
 - **PR #5167** (2026-12-05): ci: ban `ring` with cargo-deny (@jqnatividad)
 - **PR #5165** (2026-12-04): build(deps): bump anthropics/claude-code-action from 1.0.290 to 1.0.291 (@dependabot[bot])
 - **PR #5164** (2026-12-04): fix(ci): exclude Windows ARM64 from the geosuggest-core dev-dependency (@jqnatividad)
 - **PR #5163** (2026-12-04): deps: bump polars to b70a8ad (69 commits past 4ba28fb) (@jqnatividad)
-- **PR #5162** (2026-12-04): ci(codeql): ignore every generated Data Schematic page (@jqnatividad)
-- **PR #5161** (2026-12-03): ci(codeql): switch to advanced setup and ignore generated viz gallery pages (@jqnatividad)
 
 ---
 
@@ -2387,59 +2760,28 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: ban `ring` with cargo-deny
+## X. docs(viz): restricted CARTO key works in allow-same-origin frames
 
 **RULE**:
-When implementing operations in `.github/workflows/cargo-deny.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/skills/qsv/qsv-viz.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6ce05be9`: ci: ban `ring` with cargo-deny. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7696a59f`: docs(viz): restricted CARTO key works in allow-same-origin frames. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/cargo-deny.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-viz.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-name: cargo-deny bans
-on:
-  pull_request:
-    paths:
-      - 'Cargo.toml'
-      - 'Cargo.lock'
-      - 'deny.toml'
-      - '.github/workflows/cargo-deny.yml'
-  push:
-    branches: [master]
-    paths:
-      - 'Cargo.toml'
-      - 'Cargo.lock'
-      - 'deny.toml'
-      - '.github/workflows/cargo-deny.yml'
-  workflow_dispatch:
-
-# Least privilege: the job only reads the repo.
-permissions:
-  contents: read
-
-jobs:
-  bans:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5 (cargo-deny 0.22.2)
-        with:
-          command: check bans
-          # The action's image ships an older cargo than qsv's MSRV; use current stable
-          # so `cargo metadata` can always parse Cargo.toml.
-          rust-version: stable
+        "description": "MapLibre basemap style. open-street-map (alias osm, the default) and white-bg need no key. white-bg draws no basemap tiles. The CARTO styles are carto-positron, carto-darkmatter and carto-voyager, each with a label-free -nolabels variant. Both `viz map` and `viz choropleth --map` accept light (Positron), dark (Dark Matter) and basic (Voyager). `viz map` also accepts streets and outdoors as aliases for Voyager. Set QSV_VIZ_CARTO_KEY to use your deployment's public CARTO Basemaps key for CARTO styles, their aliases and smart tile maps. The key is visible in the HTML. Restrict it to your website when the page can identify its host. A sandboxed iframe with allow-same-origin sends a Referer unless its Referrer-Policy withholds it (no-referrer, same-origin), so a restricted key works if its allowlist includes the frame's host. With ckanext-webpageviewplus and a separate content (uploads) origin, that is the content origin's host, not CKAN's. In a sandboxed iframe without allow-same-origin (e.g. a CKAN site without a content origin), Firefox and Chrome send no Referer and a null Origin. CARTO refuses a website-restricted key (403) and the map renders blank. There, 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        "description": "MapLibre basemap style. open-street-map (alias osm, the default) and white-bg need no key. white-bg draws no basemap tiles. The CARTO styles are carto-positron, carto-darkmatter and carto-voyager, each with a label-free -nolabels variant. Both `viz map` and `viz choropleth --map` accept light (Positron), dark (Dark Matter) and basic (Voyager). `viz map` also accepts streets and outdoors as aliases for Voyager. Set QSV_VIZ_CARTO_KEY to use your deployment's public CARTO Basemaps key for CARTO styles, their aliases and smart tile maps. The key is visible in the HTML. Restrict it to your website when the page can identify its host. In a sandboxed iframe without allow-same-origin (e.g. CKAN's Webpage view), Firefox and Chrome send no Referer and a null Origin. CARTO refuses a website-restricted key (403) and the map renders blank. There, leave the key unset to use CARTO's current keyless vector styles, or use an unrestricted Basemaps key that viewers can reuse. satellite and satellite-streets use Esri World Imagery under Esri's terms.",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6ce05be9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7696a59f` are properly handled with clean fallback behavior.

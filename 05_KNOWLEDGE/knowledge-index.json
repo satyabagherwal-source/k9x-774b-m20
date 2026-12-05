@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T15:48:05.285Z",
+  "last_updated": "2026-12-05T16:04:53.411Z",
   "total_verified_learnings": 9229,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31026,
+  "total_items": 31032,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112137,10 +112137,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "6ce05be9",
-      "content_hash": "0b595ae7cd6fd56e8fe6de46aa5617172651d355d91361899ff19ddf70a2116c",
+      "source_version": "7696a59f",
+      "content_hash": "0c005e1586903d43196630a81f3c390a3c7b0b994775375d6438d91163d3d1b5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T15:14:03.929Z"
+      "persisted_at": "2026-12-05T16:04:17.083Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -217884,7 +217884,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/BAAI/bge-m3",
       "source_version": "hf-baai-bge-m3",
-      "content_hash": "037a8376f0bca68172eda15e0fdd3f7724d5fca87f6975b00bd940e67bec6ba6",
+      "content_hash": "2877bbd76c26dd8a6ef82be5f71d0692402d1e4d52affe59f2aea4998caa0448",
       "dossier_path": "07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md",
       "promoted_rules": [
@@ -217909,7 +217909,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T19:11:31.194Z",
+      "verified_at": "2026-12-05T16:03:59.188Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217926,9 +217926,9 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-m3 Core Invariants",
       "repository": "BAAI/bge-m3",
       "source_version": "hf-baai-bge-m3",
-      "content_hash": "98a9fe524b131b06d7fc1e750ee87f716646179a25c4ecdd4b2440d39298c46d",
+      "content_hash": "4478d0bf17d750e281c001a755d9bd5c4328bf6872e5bf7f2251dcc7fe906fd7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T19:11:31.682Z"
+      "persisted_at": "2026-12-05T16:03:59.772Z"
     },
     "learn-github-nvidia-cuda-rust": {
       "learning_id": "learn-github-nvidia-cuda-rust",
@@ -218559,9 +218559,9 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-m3-learnings Core Invariants",
       "repository": "hf-baai-bge-m3-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e451537a1ee0dedafe19e1749cb41fa617969f5ff211d334e7da2db3fe02305",
+      "content_hash": "53e3e7947e80ba0f9649f0b7a1531fdf3e58844b1cf931db7334f152cdceebec",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T19:11:49.829Z"
+      "persisted_at": "2026-12-05T16:04:21.578Z"
     },
     "domain_intelligence-architecture-intelligence-infinitered-reactotron-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infinitered-reactotron-learnings-core-invariants",
@@ -218924,8 +218924,8 @@
       "slug": "ntex-rs-ntex",
       "platform": "github",
       "source_url": "https://github.com/ntex-rs/ntex",
-      "source_version": "b76d8a42",
-      "content_hash": "921eef994c5c1eb4ec64ff2f9571ca2929ecf0a564c5ba0b472bedf288aa4383",
+      "source_version": "e450c9bc",
+      "content_hash": "33bb0a69a35bb3872e9b7dda2ea10b317326cb7532f2ecd0ec6a786c76888f4d",
       "dossier_path": "07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
       "promoted_rules": [
@@ -218963,6 +218963,11 @@
           "number": 12188,
           "title": "short timers armed after no timer expired for a while landing on a coarse wheel",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12454,
+          "title": "The I/O timer task expires a timer that is already due when the task runs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218970,7 +218975,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T06:26:44.778Z",
+      "verified_at": "2026-12-05T16:04:01.404Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219012,10 +219017,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-architecture-intelligence-ntex-rs-ntex-core-invariants.md",
       "title": "Architecture Intelligence: ntex-rs/ntex Core Invariants",
       "repository": "ntex-rs/ntex",
-      "source_version": "b76d8a42",
-      "content_hash": "a871184a937566576f9f35eafe7244fb5426dd74431471487ce9d6c1f35dc6ba",
+      "source_version": "e450c9bc",
+      "content_hash": "16f6d4ad41420c032bb405a5925fa6b436804e06e74b616c0dac790c67167acc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T06:26:45.610Z"
+      "persisted_at": "2026-12-05T16:04:02.258Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex",
@@ -219024,10 +219029,10 @@
       "relative_path": "08_VERIFICATION/ntex-rs-ntex-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex.md",
       "title": "Verification Protocol: Empirical Defect Shield for ntex-rs/ntex",
       "repository": "ntex-rs/ntex",
-      "source_version": "b76d8a42",
-      "content_hash": "f07db677f1ed18917656a3d964d7f25ad33d7c571469012f1fdb50572d3535ea",
+      "source_version": "e450c9bc",
+      "content_hash": "0ba057e9d04b8ed532f0c8da751f5f1c98876a9aab3ae5c865d71abede7946da",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T06:26:45.844Z"
+      "persisted_at": "2026-12-05T16:04:02.475Z"
     },
     "learn-github-callstack-react-native-paper": {
       "learning_id": "learn-github-callstack-react-native-paper",
@@ -219384,9 +219389,9 @@
       "title": "Architecture Intelligence: ntex-rs-ntex-learnings Core Invariants",
       "repository": "ntex-rs-ntex-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e3303ec570f015f9d3b8040fc9de0aa8798236a0f1248a1407e75ec505e82e7",
+      "content_hash": "ebdb459391ff3e2223ae898978859a567ac20e7ad5a9cf50a4a1c88e5ecbe77d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T06:26:56.193Z"
+      "persisted_at": "2026-12-05T16:04:20.796Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex-learnings",
@@ -219396,9 +219401,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ntex-rs-ntex-learnings",
       "repository": "ntex-rs-ntex-learnings",
       "source_version": "HEAD",
-      "content_hash": "085c29e159739eb369e7dd98a8f1c3bc0fc78846b19fb6eddc3ee7d37ff4e342",
+      "content_hash": "0f7eaaa8d57f29da62f67050f8ddf804a122e5d3b05ec2e08456f56a3d5b748a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T06:26:56.422Z"
+      "persisted_at": "2026-12-05T16:04:21.074Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-t5-t5-small-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-t5-t5-small-learnings-core-invariants",
@@ -222040,8 +222045,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "6ce05be9",
-      "content_hash": "6d880f8d6cc58d9bf9e6534b46d9a8ab347930c010a9c3f37158d7a390ae4889",
+      "source_version": "7696a59f",
+      "content_hash": "1e15836269a3ca7d24ba38799d172517381cb43e608a91e3ace797a6cde290e2",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -222434,6 +222439,11 @@
           "number": 12451,
           "title": "ban `ring` with cargo-deny",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12456,
+          "title": "docs(viz): restricted CARTO key works in allow-same-origin frames",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222441,7 +222451,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T15:14:02.776Z",
+      "verified_at": "2026-12-05T16:04:15.995Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223823,10 +223833,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "6ce05be9",
-      "content_hash": "4ba0bf720040f29263c8946286b1cb43e5fe9e7f48b633b02ab8d267a699bb40",
+      "source_version": "7696a59f",
+      "content_hash": "2e53c56597c27b935d8c6b16d214ef30faf901f7c2d3614664722e3436c9776a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T15:14:03.682Z"
+      "persisted_at": "2026-12-05T16:04:16.866Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -267706,8 +267716,8 @@
       "slug": "revenuecat-purchases-ios",
       "platform": "github",
       "source_url": "https://github.com/RevenueCat/purchases-ios",
-      "source_version": "3be0cdeb",
-      "content_hash": "b233d5519c305086331b39416c86352272847dee2464826189149b2a0d3672e5",
+      "source_version": "c94b7263",
+      "content_hash": "673725a868f0bff9f1024e52641d3a477b497113dc34148f2afec74e071ab33f",
       "dossier_path": "07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md",
       "promoted_rules": [
@@ -267740,6 +267750,11 @@
           "number": 11886,
           "title": "test(ads): stop ad-event tests deadlocking on iOS 15/16 (RevenueCat/purchases-io",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12455,
+          "title": "test(ads): give ad event flush test the same timeout as its helper (RevenueCat/p",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -267747,7 +267762,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T02:08:49.678Z",
+      "verified_at": "2026-12-05T16:04:06.457Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -267789,10 +267804,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-revenuecat-purchases-ios-architecture-intelligence-revenuecat-purchases-ios-core.md",
       "title": "Architecture Intelligence: RevenueCat/purchases-ios Core Invariants",
       "repository": "RevenueCat/purchases-ios",
-      "source_version": "67040db0",
-      "content_hash": "3622387d5956a426fbfc927340fd41911eef0600a7de9db39ff517aebc5f2858",
+      "source_version": "c94b7263",
+      "content_hash": "af4c8859e5a56686fb5e9ff766ea26e59c77d4c9b2b452dffa42944b9ed50388",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T04:30:00.107Z"
+      "persisted_at": "2026-12-05T16:04:07.282Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-revenuecat-purchases-ios": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-revenuecat-purchases-ios",
@@ -267801,10 +267816,10 @@
       "relative_path": "08_VERIFICATION/revenuecat-purchases-ios-verification-protocol-empirical-defect-shield-for-reven.md",
       "title": "Verification Protocol: Empirical Defect Shield for RevenueCat/purchases-ios",
       "repository": "RevenueCat/purchases-ios",
-      "source_version": "3be0cdeb",
-      "content_hash": "1d6c47f506983fab5f50d87a6b8a929f7adf7f4dfba53a3a5ee2d549c51943e2",
+      "source_version": "c94b7263",
+      "content_hash": "ad0e8212134b5563d420a1ea5810ad2e8ba54bf4670e33708ad1c2f22a728de0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T02:08:51.236Z"
+      "persisted_at": "2026-12-05T16:04:07.497Z"
     },
     "learn-github-qdrant-qdrant": {
       "learning_id": "learn-github-qdrant-qdrant",
@@ -267902,9 +267917,9 @@
       "title": "Architecture Intelligence: revenuecat-purchases-ios-learnings Core Invariants",
       "repository": "revenuecat-purchases-ios-learnings",
       "source_version": "HEAD",
-      "content_hash": "9ed60605f731c317b8c8083487556d6b8baaefaa1a77a9466304563c76a19d07",
+      "content_hash": "fb480ef825f4e416a8a72f4a1b89bf0c6f67e9feb8841e21773a4b88b8d433e9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T02:09:04.683Z"
+      "persisted_at": "2026-12-05T16:04:53.158Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-revenuecat-purchases-ios-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-revenuecat-purchases-ios-learn",
@@ -267914,9 +267929,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for revenuecat-purchases-ios-learnings",
       "repository": "revenuecat-purchases-ios-learnings",
       "source_version": "HEAD",
-      "content_hash": "aba627df1c22f56f033cc8caec31292488244f8417baab00d7be323f80bad314",
+      "content_hash": "94dbceaed2299a7048055cc50fe288fa5daf4e41144146891a3b65ff1d293b79",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T02:09:05.040Z"
+      "persisted_at": "2026-12-05T16:04:53.411Z"
     },
     "domain_intelligence-architecture-intelligence-qdrant-qdrant-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-qdrant-qdrant-learnings-core-invariants",
@@ -430465,6 +430480,84 @@
       "content_hash": "ec6744dacc25c0e94eda7ece12dc5e163454937f0b21476131ef11161c3da358",
       "domain_letter": "H",
       "persisted_at": "2026-12-05T15:27:00.906Z"
+    },
+    "rule-12454": {
+      "learning_id": "rule-12454",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12454,
+      "title": "The I/O timer task expires a timer that is already due when the task runs",
+      "source_url": "https://github.com/ntex-rs/ntex",
+      "source_version": "e450c9bc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T16:04:01.404Z"
+    },
+    "candidate_directive-the-i-o-timer-task-expires-a-timer-that-is-already-due-when-the-task-runs": {
+      "item_id": "candidate_directive-the-i-o-timer-task-expires-a-timer-that-is-already-due-when-the-task-runs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RUSU-the-i-o-timer-task-expires-a-timer-that-is-already-due-when-the-task-runs.md",
+      "title": "The I/O timer task expires a timer that is already due when the task runs",
+      "repository": "ntex-rs-ntex-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0326cb39f27960a9a743e7b9509ba1ec03e566f5addf226b9f0b1c14f671a043",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T16:04:20.527Z"
+    },
+    "rule-12455": {
+      "learning_id": "rule-12455",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12455,
+      "title": "test(ads): give ad event flush test the same timeout as its helper (RevenueCat/p",
+      "source_url": "https://github.com/RevenueCat/purchases-ios",
+      "source_version": "c94b7263",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T16:04:06.457Z"
+    },
+    "candidate_directive-test-ads-give-ad-event-flush-test-the-same-timeout-as-its-helper-revenuecat-p": {
+      "item_id": "candidate_directive-test-ads-give-ad-event-flush-test-the-same-timeout-as-its-helper-revenuecat-p",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SJQM-test-ads-give-ad-event-flush-test-the-same-timeout-as-its-helper-revenuecat-p.md",
+      "title": "test(ads): give ad event flush test the same timeout as its helper (RevenueCat/p",
+      "repository": "revenuecat-purchases-ios-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e56b06f8dc76c14c7524a6eba8b87964680024ab42c6a974966f935d4745f7b3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T16:04:52.847Z"
+    },
+    "rule-12456": {
+      "learning_id": "rule-12456",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12456,
+      "title": "docs(viz): restricted CARTO key works in allow-same-origin frames",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "7696a59f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T16:04:15.995Z"
+    },
+    "candidate_directive-docs-viz-restricted-carto-key-works-in-allow-same-origin-frames": {
+      "item_id": "candidate_directive-docs-viz-restricted-carto-key-works-in-allow-same-origin-frames",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RRRP-docs-viz-restricted-carto-key-works-in-allow-same-origin-frames.md",
+      "title": "docs(viz): restricted CARTO key works in allow-same-origin frames",
+      "repository": "dathere/qsv",
+      "source_version": "7696a59f",
+      "content_hash": "6df61e6a697643db3e8a77570980dfd83dd0dbdba71edebc14665eab8dc91e78",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T16:04:16.604Z"
     }
   },
   "ai-builder-brain": {

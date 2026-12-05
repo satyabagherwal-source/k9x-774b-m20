@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md`  
 > **Source**: github ([https://github.com/RevenueCat/purchases-ios](https://github.com/RevenueCat/purchases-ios))  
-> **Source Version**: `3be0cdeb`  
+> **Source Version**: `c94b7263`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T02:08:48.282Z  
+> **Timestamp**: 2026-12-05T16:04:05.490Z  
 > **Learning ID**: `learn-github-revenuecat-purchases-ios`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RevenueCat/purchases-ios](https://github.com/RevenueCat/purchases-ios))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T02:08:48.272Z  
+> **Harvest Timestamp**: 2026-12-05T16:04:05.486Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -527,655 +527,200 @@ struct YarnShape: Shape {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3be0cdeb` (2026-12-02)
-**Commit Message**: test(ads): stop ad-event tests deadlocking on iOS 15/16 (RevenueCat/purchases-ios_internal#268)
+### Incident Patch 1: `9ed541e0` (2026-12-03)
+**Commit Message**: test(ads): give ad event flush test the same timeout as its helper (RevenueCat/purchases-ios_internal#288)
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-GitOrigin-RevId: 61407c1ee3f844190245610eae9bb85355d83ce0
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+GitOrigin-RevId: c89c69b314e622afefd945ee699f204ffe083a16
 
-**File**: `Tests/UnitTests/Ads/Events/PurchasesAdEventsTests.swift` (modified, +36/-16)
+**File**: `Tests/BackendIntegrationTests/AdEventsIntegrationTests.swift` (modified, +4/-2)
 ```diff
-@@ -27,6 +27,10 @@ class PurchasesAdEventsTests: BasePurchasesTests {
-         try AvailabilityChecks.iOS15APIAvailableOrSkipTest()
- 
-         self.setupPurchases()
-+        // Hold ad-event blocks and run them in order with `invokeAllDispatchedAsyncWorkerThreadBlocks()`.
-+        // Running them inline blocks a Swift concurrency thread, which deadlocks with a single-threaded
-+        // cooperative pool (iOS 15/16 simulators).
-+        self.mockOperationDispatcher.shouldInvokeDispatchOnWorkerThreadBlock = false
-     }
- 
-     func testConcurrentAdTrackerAccessReturnsTheSameInstance() throws {
-@@ -87,7 +91,8 @@ class PurchasesAdEventsTests: BasePurchasesTests {
-         expect(tracker.isEnabled) == true
-         let newEvent = AdDisplayed.random()
-         tracker.trackAdDisplayed(newEvent)
--        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
-+        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
-+        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
-         let events = try await self.mockEventsManager.trackedAdEvents
-         guard case let .displayed(_, data) = events.first else {
-             XCTFail("Expected the event recorded after re-enabling")
-@@ -152,7 +157,8 @@ class PurchasesAdEventsTests: BasePurchasesTests {
- 
-         self.purchases.adTracker.trackAdFailedToLoad(failedData)
- 
--        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
-+        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
-+        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
- 
-         let trackedEvents = try await self.mockEventsManager.trackedAdEvents
- 
-@@ -177,7 +183,8 @@ class PurchasesAdEventsTests: BasePurchasesTests {
- 
-         self.purchases.adTracker.trackRewardedAdPromptShown(promptShownData)
- 
--        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
-+        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
-+        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
- 
-         let trackedEvents = try await self.mockEventsManager.trackedAdEvents
- 
-@@ -201,7 +208,8 @@ class PurchasesAdEventsTests: BasePurchasesTests {
- 
-         self.purchases.adTracker.trackRewardedAdPromptAccepted(promptAcceptedData)
- 
--        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
-+        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
-+        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
- 
-         let trackedEvents = try await self.mockEventsManager.trackedAdEvents
- 
-@@ -228,7 +236,8 @@ class PurchasesAdEventsTests: BasePurchasesTests {
- 
-         self.purchases.adTracker.trackAdLoaded(loadedData)
- 
--        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
-+        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
-+        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
- 
-         let trackedEvents = try await self.mockEventsManager.trackedAdEvents
- 
-@@ -257,7 +266,8 @@ class PurchasesAdEventsTests: BasePurchasesTests {
- 
-         self.purchases.adTracker.trackAdDisplayed(displayedData)
- 
--        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
-+        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
-+        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
- 
-         let trackedEvents = try await self.mockEventsManager.trackedAdEvents
- 
-@@ -286,7 +296,8 @@ class PurchasesAdEventsTests: BasePurchasesTests {
- 
-         self.purchases.adTracker.trackAdOpened(openedData)
- 
--        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
-+        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
-+        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
- 
-         let trackedEvents = try await self.mockEventsManager.trackedAdEvents
- 
-@@ -318,7 +329,8 @@ class PurchasesAdEventsTests: BasePurchasesTests {
- 
-         self.purchases.adTracker.trackAdRevenue(revenueData)
- 
--        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
-+        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
-+        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
- 
-         let trackedEvents = try await self.mockEventsManager.trackedAdEvents
- 
-@@ -351,7 +363,8 @@ class PurchasesAdEventsTests: BasePurchasesTests {
- 
-         self.purchases.adTracker.trackAdRewardEarnedUnverified(data, captureMet
-```
-
-**File**: `Tests/UnitTests/Purchasing/Purchases/PurchasesRewardVerificationTests.swift` (modified, +25/-6)
-```diff
-@@ -42,6 +42,13 @@ final class PurchasesRewardVerificationTests: BasePurchasesTests {
-         )
-     }
- 
-+    /// Holds ad-event blocks so the test runs them in order with `invokeAllDispatchedAsyncWorkerThreadBlocks()`.
-+    /// Running them inline blocks a Swift concurrency thread, which deadlocks with a single-threaded
-+    /// cooperative pool (iOS 15/16 simulators).
-+    private func holdAdEventDispatches() {
-+        self.mockOperationDispatcher.shouldInvokeDispatchOnWorkerThreadBlock = false
-+    }
-+
-     private func pollRewardVerification(
-         clientTransactionID: String,
-         trackingMetadata: RewardedAdTrackingMetadata? = nil,
-@@ -456,6 +463,7 @@ extension PurchasesRewardVerificationTests {
- 
-     func testPollRewardVerificationTracksEarnedUnverifiedEvent() async throws {
-         try AvailabilityChecks.iOS15APIAvailableOrSkipTest()
-+        self.holdAdEventDispatches()
-         let reward = try XCTUnwrap(VirtualCurrencyReward(code: "coins", amount: 3))
-         let poller = self.makeStubPoller(statuses: [.verified(.virtualCurrency(reward))])
- 
-@@ -465,7 +473,8 @@ extension PurchasesRewardVerificationTests {
-             poller: poller
+@@ -120,7 +120,8 @@ final class AdEventsIntegrationTests: BaseBackendIntegrationTests {
+         try await self.logger.verifyMessageIsEventuallyLogged(
+             EventsManagerStrings.ad_events_flushed_successfully,
+             level: .debug,
+-            expectedCount: 1
++            expectedCount: 1,
++            timeout: .seconds(10)
          )
  
--        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(3))
-+        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
-+        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(3))
+         self.logger.clearMessages()
+@@ -130,7 +131,8 @@ final class AdEventsIntegrationTests: BaseBackendIntegrationTests {
  
-         let trackedEvents = try await self.mockEventsManager.trackedAdEvents // earned, verified, granted
-         guard case let .rewardEarnedUnverified(_, eventData) = trackedEvents.first else {
-@@ -482,6 +491,7 @@ extension PurchasesRewardVerificationTests {
- 
-     func testPollRewardVerificationTracksVerifiedAndGrantedEventsOnVirtualCurrencyReward() async throws {
-         try AvailabilityChecks.iOS15APIAvailableOrSkipTest()
-+        self.holdAdEventDispatches()
-         let reward = try XCTUnwrap(VirtualCurrencyReward(code: "coins", amount: 3))
-         let poller = self.makeStubPoller(statuses: [.verified(.virtualCurrency(reward))])
- 
-@@ -491,7 +501,8 @@ extension PurchasesRewardVerificationTests {
-             poller: poller
+         try await self.logger.verifyMessageIsEventuallyLogged(
+             EventsManagerStrings.ad_event_flush_with_empty_store,
+-            level: .verbose
++            level: .verbose,
++            timeout: .seconds(10)
          )
  
--        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(3))
-+        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
-+        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(3))
- 
-         let trackedEvents = try await self.mockEventsManager.trackedAdEvents // earned, verified, granted
-         guard case .rewardVerified = trackedEvents[1] else {
-@@ -506,6 +517,7 @@ extension PurchasesRewardVerificationTests {
- 
-     func testPollRewardVerificationDoesNotTrackGrantedEventOnNoReward() async throws {
-         try AvailabilityChecks.iOS15APIAvailableOrSkipTest()
-+        self.holdAdEventDispatches()
-         let poller = self.makeStubPoller(statuses: [.verified(.noReward)])
- 
-         _ = await self.pollRewardVerification(
-@@ -514,14 +526,16 @@ extension PurchasesRewardVerificationTests {
-             poller: poller
-         )
- 
--        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(2))
-+        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
-+        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(2))
- 
-         let trackedEvents = try await self.mockEventsManager.trackedAdEvents // earned, verified — no granted
-         expect(trackedEvents.contains { if case .rewardGranted = $0 { return true }; return false }) == false
-     }
- 
-     func testPollRewardVerificationTracksOneGrantedEventPerRewardOnMultiGrant() async throws {
-         try AvailabilityChecks.iOS15APIAvailableOrSkipTest()
-+        self.holdAdEventDispatches()
-         let virtualCurrency = try XCTUnwrap(VirtualCurrencyReward(code: "coins", amount: 5))
-         let entitlement = try XCTUnwrap(EntitlementReward(identifier: "pro", expiresAt: Date()))
-         let poller = self.makeStubPoller(statuses: [
-@@ -536,7 +550,8 @@ extension PurchasesRewardVerificationTests {
-             poller: poller
-         )
- 
--        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(4))
-+        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
-+        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(4))
- 
-         let trackedEvents = try await self.mockEventsManager.trackedAdEvents
-         let grantedEvents = trackedEvents.compactMap { event -> AdRewardGranted? in
-@@ -551,6 +566,7 @@ extension PurchasesRewardVerificationTests {
- 
-     func testPollRewardVerificationTracksFailedToVerifyEvent() async throws {
-         try AvailabilityChecks.iOS15APIAvailableOrSkipTest()
-+        self.holdAdEventDispatches()
-         let poller = self.makeStubPoller(statuses: [.failed(reason: "n
+         // Verify no additional flush happened
 ```
 
 ---
 
-### Incident Patch 2: `69b29c0d` (2026-12-02)
-**Commit Message**: fix: measure main-thread CPU for each Continue tap in the workflow benchmark (RevenueCat/purchases-ios_internal#234)
+### Incident Patch 2: `d452795e` (2026-12-04)
+**Commit Message**: test(checkpoints): fix tests broken on main (RevenueCat/purchases-ios_internal#302)
 
-GitOrigin-RevId: 577bebbac400b3a0216ed4a71c19978ff2712d80
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+GitOrigin-RevId: a50524c836ff1f60b9dd5228e6e952ffc1ca8974
 
-**File**: `Contributing/TESTING.md` (modified, +11/-82)
+**File**: `RevenueCatUI/Purchasing/PurchaseHandler.swift` (modified, +24/-24)
 ```diff
-@@ -7,101 +7,30 @@
- | Paywall appearance | Use [RevenueCatUI snapshot tests](../Tests/RevenueCatUITests/) for layout, colors, and text styles. Open **Snapshot Test &#124; Emerge** on the PR to compare images. | Each push starts the PaywallsTester preview job. The full suite also uploads V1 and V2 template screenshots. |
- | Complete app flows | Use [Maestro flows](../Projects/AutomatedSDKTestsApp/maestro/) for purchases, entitlement updates, and workflow navigation. | The full suite runs Maestro. For workflow navigation, comment `@RCGitBot please test run-workflow-maestro-tests`. |
- | Peak memory | Run the [PerformanceTests](../Tests/PerformanceTests/) scheme against its checked-in baseline. See the [local command and baseline procedure](../AGENTS.md#performance-tests). | `performance-tests` runs on each push. |
--| Main-thread CPU during workflow navigation | Run the [workflow CPU benchmark](#workflow-cpu-benchmark) on the same machine before and after the change. | It runs automatically on `main`. For a PR comparison, comment `@RCGitBot please test workflow-instruments`. |
-+| Main-thread CPU during workflow navigation | Use the [workflow CPU benchmark](#workflow-cpu-benchmark) to compare both revisions on one simulator. | CI runs it on `main` for changes to workflow navigation, paywall views, or the benchmark. On a PR, comment `@RCGitBot please test workflow-instruments`. |
+@@ -354,30 +354,6 @@ final class PurchaseHandler: ObservableObject {
+         cancellables.removeAll()
+     }
  
- See [development setup](DEVELOPMENT.md) for local test dependencies. To request the full suite on a PR, comment `@RCGitBot please test`. Check actual VoiceOver speech and focus order manually.
- 
- ## Workflow CPU benchmark
- 
--This benchmark measures sampled main-thread CPU during workflow presentation and two forward actions. Each measurement starts when Maestro begins the tap and ends when Maestro confirms that the destination screen is visible. Use it to compare CPU use before and after an SDK change. It does not measure memory, UI latency, blocked time, or frame delivery.
-+The benchmark measures main-thread CPU time for each of the two Continue taps in the `default_workflows` fixture. The timer starts when the SDK accepts forward navigation. It stops when the SDK completes the transition. Maestro presents the paywall before the first measurement and checks each destination.
- 
--The fixture uses the published configuration for `default_workflows` from the AutomatedSDK project in `AutomatedSDKTestsApp`. The Maestro flow is `Projects/AutomatedSDKTestsApp/maestro/performance/default_workflows.yaml`. It advances through three screens and stops before purchase. Ordinary Maestro tests verify that a flow works. This benchmark adds Instruments captures and a CPU comparison.
-+The job builds the base and candidate with Release optimization. It installs both on the same simulator and checks the SDK binary, workflow revision, and display settings for each run. After one warm-up per build, it measures six pairs. Each build goes first three times.
- 
--### Run locally
--
--The benchmark needs macOS, Xcode with Instruments, the repository tools and Ruby dependencies, Maestro, and an iOS simulator. See [development setup](DEVELOPMENT.md) for the repository tools.
--
--1. Set `REVENUECAT_API_KEY` in the repository's `Local.xcconfig` to the AutomatedSDK Test Store key (`test_...`). Keep this file out of Git.
--2. Generate the workspace from the repository root:
--
--   ```sh
--   bundle install
--   tuist install
--   TUIST_RC_XCODE_PROJECT=true tuist generate AutomatedSDKTestsApp
--   ```
--
--3. Disable Reduce Motion on the simulator. The lane selects the iPhone 17 simulator with iOS 27.0 by default. To select another simulator, add `device:<UDID>` to both commands below.
--
--4. Record a local baseline before the SDK change:
--
--   ```sh
--   bundle exec fastlane ios workflow_trace output:/tmp/workflow-baseline
--   ```
--
--5. Apply the SDK change. Run the comparison on the same machine and simulator:
--
--   ```sh
--   bundle exec fastlane ios workflow_trace output:/tmp/workflow-change baseline:/tmp/workflow-baseline
--   ```
--
--Each command builds the app with Release optimization and DEBUG helpers, then captures six iterations. Each iteration includes a warm-up journey and an app restart before capture. Each run needs a new output directory. A different environment or workflow configuration prevents comparison. A local run needs a local baseline, not a CI baseline.
--
--### Read the results
--
--`comparison.txt` reports the total CPU change and its 99% bootstrap confidence interval. `summary.json` contains the measurements and configuration. The run saves the debug symbols in `symbols/`. Each iteration saves an Instruments trace, action offsets, and a manifest.
--
--The app loads workflow data before capture. The runner checks that the full first-screen context build occurs between the start of the “Present Paywall” tap and confirmation that the first screen is visible.
--
--The total CPU across the three actions controls the result. Individual action medians help locate the cha
-```
-
-**File**: `Dangerfile` (modified, +0/-8)
-```diff
-@@ -7,7 +7,6 @@ end
- 
- require 'pathname'
- require 'set'
--require_relative '.circleci/workflow_benchmark_runner'
- 
- EXCLUDED_SWIFT_PATH_PREFIXES = [
-   'Tests/APITesters/',
-@@ -195,13 +194,6 @@ f, w = pr_size_messages
- all_failures.concat(f)
- all_warnings.concat(w)
- 
--config_path = "#{sdk_folder_prefix}.circleci/default_config.yml"
--if git.modified_files.include?(config_path)
--  diff = git.diff_for_file(config_path)
--  warning = WorkflowBenchmarkRunner.warning(diff.blob(:src).contents, diff.blob(:dst).contents)
--  all_warnings << warning if warning
--end
--
- # Manage a single sticky comment — edit it on each run, delete it when all checks pass
- repo = github.pr_json["base"]["repo"]["full_name"]
- pr_number = github.pr_json["number"]
-```
-
-**File**: `Projects/AutomatedSDKTestsApp/AutomatedSDKTestsApp/Sources/AutomatedSDKTestsApp/WorkflowProfile.swift` (modified, +0/-11)
-```diff
-@@ -1,23 +1,14 @@
- import CryptoKit
--import os
- @_spi(Internal) @testable import RevenueCat
- @_spi(Internal) import RevenueCatUI
- import SwiftUI
- 
- /// Supports the workflow performance benchmark in AutomatedSDKTestsApp.
- /// Loads workflow content before capture and records its configuration and display settings for comparison.
--/// Marks workflow presentation in Instruments.
- enum WorkflowProfile {
- 
-     static var isEnabled: Bool { UserDefaults.standard.bool(forKey: "workflow_profile") }
- 
--    private static let log = OSLog(subsystem: "com.revenuecat.workflow-profile", category: .pointsOfInterest)
--
--    static func present() {
--        guard Self.isEnabled else { return }
--        os_signpost(.event, log: Self.log, name: "Present workflow")
+-    /// Resets purchase state for a new paywall session.
+-    ///
+-    /// This is called when a paywall appears to ensure we track purchases for the current session only.
+-    /// We reset `sessionPurchaseResult` (used for exit offer logic), `purchaseResult`
+-    /// (used for `onPurchaseCompleted` preference), and `restoredCustomerInfo` (a successful restore is a
+-    /// per-session completion signal) to avoid stale values triggering handlers. The handler is held as a
+-    /// `@StateObject` by the presenting modifier and reused across present/dismiss cycles, so without this
+-    /// a prior session's restore would leak into the next one.
+-    @MainActor
+-    func resetForNewSession() {
+-        if let sessionID = self.activePaywallSessionID {
+-            self.paywallEventTracker.discardSession(sessionID: sessionID)
+-        }
+-        self.sessionPurchaseResult = nil
+-        self.consecutiveCancellationRequestID = nil
+-        self.purchaseResult = nil
+-        self.restoredCustomerInfo = nil
+-        self.activePaywallSessionID = nil
+-        #if os(iOS) && canImport(WebKit)
+-        self.keptHostedCheckout = nil
+-        self.hostedCheckoutResolutionToShow = nil
+-        #endif
 -    }
 -
-     @MainActor
-     static func prepare(
-         offering: Offering,
-@@ -49,8 +40,6 @@ enum WorkflowProfile {
-         try JSONSerialization.data(withJSONObject: metadata, options: [.sortedKeys])
-             .write(to: directory.appendingPathComponent("workflow-profile.json"), options: .atomic)
-         return {
--            os_signpost(.begin, log: Self.log, name: "Build workflow context")
--            defer { os_signpost(.end, log: Self.log, name: "Build workflow context") }
-             return try WorkflowPreview.makeContext(
-                 workflow: result.workflow, offerings: offerings, uiConfig: result.uiConfig,
-                 workflowBlobRef: blobRef
-```
-
-**File**: `Projects/AutomatedSDKTestsApp/AutomatedSDKTestsApp/Sources/AutomatedSDKTestsApp/e2e-test-flows/open-workflow.swift` (modified, +0/-1)
-```diff
-@@ -77,7 +77,6 @@ extension E2ETestFlowView {
-                     }
-                 case .loadedWorkflow(let makeContext):
-                     Button("Present Paywall") {
--                        WorkflowProfile.present()
-                         do {
-                             presentedWorkflow = try PresentedWorkflow(context: makeContext())
-                         } catch {
-```
-
-**File**: `RevenueCatUI/Templates/V2/WorkflowPaywallView.swift` (modified, +26/-0)
-```diff
-@@ -14,6 +14,26 @@ import SwiftUI
+ }
  
- #if !os(tvOS)
- 
-+#if RC_CPU_MEASUREMENT
-+@MainActor
-+private enum WorkflowNavigationCPU {
-+    static var start: (destination: String, ns: UInt64)?
-+
-+    static func begin(destination: String) {
-+        precondition(Thread.isMainThread && self.start == nil)
-+        self.start = (destination, clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID))
-+    }
-+
-+    static func end(destination: String?) {
-+        guard let start = self.start, start.destination == destination else { return }
-+        precondition(Thread.isMainThread)
-+        let elapsed = clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID) - start.ns
-+        self.start = nil
-+        FileHandle.standardOutput.write(Data("WORKFLOW_CPU_NS \(start.destination) \(elapsed)\n".utf8))
-+    }
-+}
-+#endif
-+
- struct WorkflowPageTransitionState<Page> {
- 
-     enum Direction {
-@@ -1032,6 +1052,9 @@ struct WorkflowPaywallView: View {
-             return true
-         }
- 
-+        #if RC_CPU_MEASUREMENT
-+        WorkflowNavigationCPU.begin(destination: destination.step.id)
-+        #endif
-         self.enterThroughGate(step: destination.step) {
-             self.navigateForward(to: destination, from: fromStep)
-         }
-@@ -1121,6 +1144,9 @@ struct WorkflowPaywallView: View {
-         }
- 
-         self.transitionState.completeTransition()
-+        #if RC_CPU_MEASUREMENT
-+        WorkflowNavigationCPU.end(destination: self.transitionState.currentPage?.stepId)
-+        #endif
-         self.activeTransitionID = nil
-         self.handlePendingBackNavigationRequest()
+ #if (canImport(UIKit) && !os(watchOS)) || canImport(AppKit)
+@@ -409,6 +385,30 @@ extension PurchaseHandler {
+         return purchases.preferredLocaleOverride
      }
+ 
++    /// Resets purchase state for a new paywall session.
++    ///
++    /// This is called when a paywall appears to ensure we track purchases for the current session only.
++    /// We reset `sessionPurchaseResult` (used for exit offer logic), `purchaseResult`
++    /// (used for `onPurchaseCompleted` preference), and `restoredCustomerInfo` (a successful restore is a
++    /// per-session completion signal) to avoid stale values triggering handlers. The handler is held as a
++    /// `@StateObject` by the presenting modifier and reused across present/dismiss cycles, so without this
++    /// a prior session's restore would leak into the next one.
++    @MainActor
++    func resetForNewSession() {
++        if let sessionID = self.activePaywallSessionID {
++            self.paywallEventTracker.discardSession(sessionID: sessionID)
++        }
++        self.sessionPurchaseResult = nil
++        self.consecutiveCancellationRequestID = nil
++        self.purchaseResult = nil
++        self.restoredCustomerInfo = nil
++        self.activePaywallSessionID = nil
++        #if os(iOS) && canImport(WebKit)
++        self.keptHostedCheckout = nil
++        self.hostedCheckoutResolutionToShow = nil
++        #endif
++    }
++
+ }
+ 
+ @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
 ```
 
-**File**: `fastlane/Fastfile` (modified, +33/-38)
+**File**: `Tests/RevenueCatUITests/Checkpoints/WorkflowPresenterTests.swift` (modified, +1/-1)
 ```diff
-@@ -16,6 +16,7 @@ require_relative 'workflow_trace'
- require 'rexml/document'
- require 'json'
- require 'open3'
-+require 'tmpdir'
+@@ -134,7 +134,7 @@ final class WorkflowPresenterTests: TestCase {
+         XCTAssertEqual(Array(listener.events.prefix(2)), ["hit", "resolved"])
+         XCTAssertEqual(Array(listener.events.suffix(3)), ["completed", "passed", "end"])
+         let closes = listener.flowEvents.filter { $0.type == .flowClosed }
+-        XCTAssertEqual(closes.map(\.scope), usesFlow ? [.paywall, .flow] : [.paywall])
++        XCTAssertEqual(closes.map(\.scope), usesFlow ? [.flow, .paywall] : [.paywall])
+         let paywallEvents = closes.filter { $0.scope == .paywall }
+         XCTAssertEqual(paywallEvents.map { $0.property(for: FlowEvent.Keys.eventType) },
+                        [FlowEvent.EventTypes.paywallClose])
+```
+
+**File**: `Tests/UnitTests/Checkpoints/CheckpointWorkflowResolverTests.swift` (modified, +25/-5)
+```diff
+@@ -254,7 +254,11 @@ final class DefaultCheckpointWorkflowResolverTests: TestCase {
+             try self.cappedRule("next", workflowID: self.workflowID)
+         ]))
  
- default_platform(:ios)
- 
-@@ -1807,49 +1808,43 @@ platform :ios do
-     UI.important "Workflow: #{workflow_url}"
-   end
- 
--  desc "Record and compare workflow CPU traces"
-+  desc "Compare main-thread CPU for each Continue tap against a Git revision"
-   lane :workflow_trace do |options|
--    UI.user_error!("Pass output:DIRECTORY.") unless options[:output]
--    root = File.expand_path('..', __dir__)
-+    UI.user_error!("Pass base:REVISION and output:DIRECTORY.") unless options[:base] && options[:output]
-+    root = WorkflowTrace::ROOT
-     output = File.expand_path(options[:output], root)
-     UI.user_error!("Use a new output directory to preserve previous results.") if File.exist?(output)
--    baseline = File.expand_path(options[:baseline], root) if options[:baseline] && !options[:record_baseline]
--    if baseline && !File.file?(File.join(baseline, 'summary.json'))
--      UI.user_error!("Missing #{baseline}/summary.json. Record a baseline before the comparison.")
--    end
--
--    device = options[:device]
--    unless device
--      devices = JSON.parse(sh('xcrun', 'simctl', 'list', 'devices', 'available', '-j', log: false)).fetch('devices')
--      runtime_devices = devices.fetch('com.apple.CoreSimulator.SimRuntime.iOS-27-0', [])
--      matches = runtime_devices.select { |entry| entry['name'] == 'iPhone 17' }
--      UI.user_error!("Expected one iPhone 17 simulator with iOS 27.0. Found #{matches.size}.") unless matches.one?
--      device = matches.first.fetch('udid')
--    end
--    derived_data = File.expand_path(ENV.fetch('WORKFLOW_TRACE_DERIVED_DATA', '.build/workflow-trace'), root)
- 
--    xcodebuild(
--      build: true,
--      workspace: File.join(root, 'RevenueCat-Tuist.xcworkspace'),
--      scheme: 'AutomatedSDKTestsApp',
--      configuration: 'Release',
--      destination: "platform=iOS Simulator,id=#{device}",
--      derivedDataPath: derived_data,
--      buildlog_path: derived_data,
--      build_settings: {
--        'ENABLE_TESTABILITY' => 'YES', 'CODE_SIGNING_ALLOWED' => 'NO', 'ONLY_ACTIVE_ARCH' => 'YES',
--        'SWIFT_ACTIVE_COMPILATION_CONDITIONS' => '$(inherited) DEBUG',
--        'SWIFT_OPTIMIZATION_LEVEL' => '-O', 'DEBUG_INFORMATION_FORMAT' => 'dwarf-with-dsym'
--      }
--    )
-+    Dir.chdir(root) do
-+      base = sh('git', 'rev-parse', '--verify', '--end-of-options', "#{options[:base]}^{commit}", log: false).strip
-+      candidate = sh('git', 'rev-parse', 'HEAD', log: false).strip
-+      Dir.mkdir(output)
-+      unless WorkflowTrace.base_has_timer?(base)
-+        reason = "The base revision lacks the workflow navigation CPU timer."
-+        File.write(File.join(output, 'summary.json'), JSON.pretty_generate(
-+          status: 'skipped', reason: reason, base: base, candidate: candidate
-+        ) + "\n")
-+        UI.important("Skipped CPU comparison for #{base}. #{reason}")
-+        next
-+      end
- 
--    code = WorkflowTrace.new(
--      device: device, output: output,
--      app: File.join(derived_data, 'Build/Products/Release-iphonesimulator/AutomatedSDKTestsApp.app'),
--      baseline: baseline,
--      iterations: options[:iterations] || WorkflowMetrics::MIN_ITERATIONS
--    ).run
--    UI.user_error!("Workflow benchmark failed. See #{output}/comparison.txt.") unless code.zero?
-+      device = options[:device]
-+      unless device
-+        devices = JSON.parse(sh('xcrun', 'simctl', 'list', 'devices', 'available', '-j', log: false)).fetch('devices')
-+        runtime_devices = devices.fetch('com.apple.CoreSimulator.SimRuntime.iOS-27-0', [])
-+        matches = runtime_devices.select { |entry| entry['name'] == 'iPhone 17' }
-+        UI.user_error!("Expected one iPhone 17 simulator with iOS 27.0. Found #{matches.size}.") unless matches.one?
-+        device = matches.first.fetch('udid')
-+      end
-+      dirty = !sh('git', 'status', '--porcelain', '--untracked-files=normal', log: false).strip.empty?
-+      Dir.mktmpdir('workflow-cpu') do |dir|
-+        build = File.join(dir, 'build')
-+        sh('bash', 'fastlane/build_cpu_measurement.sh', base, device, build)
-+        WorkflowTrace.new(device: device, output: output).run(
-+          build_dir: build, base: base, candidate: dirty ? "#{candidate} (working tree)" : candidate
+-        let result = try await resolver.resolve(identifier: self.checkpointIdentifier, params: self.params)
++        let result = try await resolver.resolve(
++            identifier: self.checkpointIdentifier,
++            params: self.params,
++            traceID: self.traceID
 +        )
-+      end
-+    end
-   end
+         XCTAssertEqual(Self.resolvedWorkflow(result.resolution)?.workflow.id, self.workflowID)
+         XCTAssertEqual(hits.value, ["first", "next"])
+         XCTAssertEqual(clock.invokedNowCount, 1)
+@@ -270,7 +274,11 @@ final class DefaultCheckpointWorkflowResolverTests: TestCase {
+             XCTFail("Unexpected count source request")
+             return nil
+         })
+-        let result = try await resolver.resolve(identifier: self.checkpointIdentifier, params: self.params)
++        let result = try await resolver.resolve(
++            identifier: self.checkpointIdentifier,
++            params: self.params,
++            traceID: self.traceID
++        )
+         XCTAssertEqual(Self.resolvedWorkflow(result.resolution)?.workflow.id, self.workflowID)
+     }
  
-   desc "Push updated performance baselines to the PR branch"
-```
-
-**File**: `fastlane/build_cpu_measurement.sh` (added, +32/-0)
-```diff
-@@ -0,0 +1,32 @@
-+#!/bin/bash
-+set -euo pipefail
-+
-+base_revision=${1:?Pass the base revision}
-+device=${2:?Pass a simulator UDID}
-+build_dir=${3:?Pass a new absolute build directory}
-+sdk=$(pwd -P)
-+prefix=$(git rev-parse --show-prefix)
-+mkdir "$build_dir"
-+git worktree add --detach "$build_dir/base" "$base_revision"
-+cleanup() {
-+    cd "$sdk"
-+    if [[ -d "$build_dir/candidate" ]]; then git worktree remove --force "$build_dir/candidate"; fi
-+    git worktree remove --force "$build_dir/base"
-+}
-+trap cleanup EXIT
-+git worktree add --detach "$build_dir/candidate" HEAD
-+candidate_sdk="$build_dir/candidate/$prefix"
-+git diff --binary HEAD -- . | git -C "$build_dir/candidate" apply --allow-empty
-+git ls-files --others --exclude-standard -z -- . | rsync -a --from0 --files-from=- "$sdk/" "$candidate_sdk/"
-+
-+export TUIST_INCLUDE_TEST_DEPENDENCIES=false TUIST_RC_XCODE_PROJECT=true TUIST_RC_REMOTE=false
-+for variant in base candidate; do
-+    cd "$build_dir/$variant/$prefix"
-+    cp "$sdk/Local.xcconfig" Local.xcconfig
-+    tuist install
-+    tuist generate AutomatedSDKTestsApp --no-open
-+    xcodebuild -quiet build -workspace RevenueCat-Tuist.xcworkspace -scheme AutomatedSDKTestsApp \
-+        -configuration Release -destination "platform=iOS Simulator,id=$device" \
-+        -derivedDataPath "$build_dir/$variant-derived" ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO \
-+        ENABLE_TESTABILITY=YES SWIFT_OPTIMIZATION_LEVEL=-O 'SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) DEBUG RC_CPU_MEASUREMENT'
-+done
-```
-
-**File**: `fastlane/workflow_metrics.rb` (modified, +23/-116)
-```diff
-@@ -1,131 +1,38 @@
--require 'json'
--require 'nokogiri'
--
- module WorkflowMetrics
--  METRIC = 'sampled_main_thread_cpu_ms_per_journey_v2'
--  TOTAL = 'Total journey'
--  MIN_ITERATIONS = 6
--  POLICY = {'confidence' => 0.99, 'resamples' => 10_000, 'minimum_ms' => 10, 'minimum_percent' => 10}.freeze
-+  STEPS = {'9gpLztf' => 'Continue 1/3', 'Ft8jBdN' => 'Continue 2/3'}.freeze
-+  PAIRS = 6
- 
--  def self.measure_cpu(path, target_pid, windows)
--    references = {}
--    samples = windows.to_h { |window| [window.fetch('action'), 0.0] }
--    resolve = lambda do |element|
--      raise 'Missing CPU sample field.' unless element
--      return references.fetch(element['ref']) { raise 'Unresolved Instruments XML reference.' } if element['ref']
--      value = {text: element.text, format: element['fmt']}
--      value[:pid] = resolve.call(element.at_xpath('pid'))[:text] if element.name == 'process'
--      value
-+  def self.readings(stdout)
-+    markers = stdout.lines.grep(/^WORKFLOW_CPU_NS /).map(&:split)
-+    unless markers.map { |marker| marker[1] } == STEPS.keys
-+      raise 'Missing, duplicate or out-of-order forward transition.'
-     end
--    File.open(path) do |file|
--      Nokogiri::XML::Reader(file).each do |node|
--        next unless node.node_type == Nokogiri::XML::Reader::TYPE_ELEMENT && node.name == 'row'
--        row = Nokogiri::XML.fragment(node.outer_xml).at_xpath('row')
--        row.xpath('.//*[@id]').each do |element|
--          references[element['id']] = resolve.call(element) if %w[sample-time thread process pid thread-state weight].include?(element.name)
--        end
--        process = resolve.call(row.at_xpath('process'))
--        pid = process[:pid]
--        thread = resolve.call(row.at_xpath('thread'))[:format].to_s
--        state = resolve.call(row.at_xpath('thread-state'))[:format]
--        next unless pid == target_pid.to_s && thread.start_with?('Main Thread ') && state == 'Running'
--        timestamp = Integer(resolve.call(row.at_xpath('sample-time'))[:text]) / 1e9
--        weight = Integer(resolve.call(row.at_xpath('weight'))[:text]) / 1e6
--        raise 'Invalid CPU sample weight.' unless weight.positive?
--        windows.each do |window|
--          samples[window['action']] += weight if timestamp >= window['start_seconds'] && timestamp < window['end_seconds']
--        end
--      end
-+    markers.to_h do |_, step, ns|
-+      raise 'Invalid main-thread CPU time.' unless ns&.match?(/\A[1-9]\d*\z/)
-+      [STEPS.fetch(step), Integer(ns) / 1e6]
-     end
--    raise 'An action has no main-thread CPU samples.' if samples.empty? || samples.values.any? { |value| value <= 0 }
--    samples
-   end
- 
--  def self.median(values)
--    sorted = values.sort
--    middle = sorted.length / 2
--    sorted.length.odd? ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2.0
-+  def self.orders(random)
-+    ([%w[base candidate], %w[candidate base]] * (PAIRS / 2)).shuffle(random: random)
-   end
- 
--  def self.summarize(manifest, samples)
--    unless manifest['status'] == 'complete' && samples.length >= MIN_ITERATIONS
--      raise "At least #{MIN_ITERATIONS} complete iterations are required."
-+  def self.compare(pairs)
-+    STEPS.values.to_h do |step|
-+      base = pairs.map { |pair| pair.fetch('base').fetch(step) }
-+      candidate = pairs.map { |pair| pair.fetch('candidate').fetch(step) }
-+      deltas = candidate.zip(base).map { |after, before| after - before }
-+      [step, {base_ms: median(base), candidate_ms: median(candidate),
-+              paired_deltas_ms: deltas, median_change_ms: median(deltas)}]
-     end
--    actions = samples.first.keys
--    if actions.empty? || actions.include?(TOTAL) || samples.any? { |sample| sample.keys.sort != actions.sort }
--      raise 'Incomplete action samples.'
--    end
--    statistics = [TOTAL, *actions].to_h do |action|
--      values = samples.map { |sample| action == TOTAL ? sample.values.sum : sample[action] }
--      raise 'Invalid CPU measurement.' unless values.all? { |value| value.is_a?(Numeric) && value.finite? && value.positive? }
--      center = median(values)
--      [action, {'median_ms' => center, 'min_ms' => values.min, 'max_ms' => values.max,
--                'mad_ms' => median(values.map { |value| (value - center).abs })}]
--    end
--    manifest.merge('metric' => METRIC, 'samples' => samples, 'statistics' => statistics, 'policy' => POLICY)
-   end
- 
--  def self.compare(current, baseline)
--    %w[metric policy environment workload].each do |key|
--      if current.fetch(key) != baseline.fetch(key) || (key == 'metric' && current[key] != METRIC)
--        raise "Incompatible benchmark #{key}."
--      end
--    end
--    raise 'Unsupported benchmark policy.' unless current['policy'] == POLICY
--    current = summarize(current, current.fetch('samples'))
--    baseline = summarize(baseline, baseline.fetch('samples'))
--    raise 'Incompatible benchmark actions.' unless current['statistics'].keys.sort == baseline['statistics'].keys.sort
--    before = baseline['samples'].map { |sam
+@@ -286,7 +294,11 @@ final class DefaultCheckpointWorkflowResolverTests: TestCase {
+             cap
+         ] {
+             self.checkpointsProvider.result = .success(.init(rules: [rule, Self.rule(workflowID: self.workflowID)]))
+-            let result = try await unavailableCount.resolve(identifier: self.checkpointIdentifier, params: self.params)
++            let result = try await unavailableCount.resolve(
++                identifier: self.checkpointIdentifier,
++                params: self.params,
++                traceID: self.traceID
++            )
+             XCTAssertEqual(Self.noActionReason(result.resolution), .configurationUnavailable)
+         }
+         let missingSource = try await self.resolve()
+@@ -300,7 +312,11 @@ final class DefaultCheckpointWorkflowResolverTests: TestCase {
+         ]))
+         let resolver = self.makeResolver(eventCountSourceAt: { _ in { _, _ in throw CancellationError() } })
+         do {
+-            _ = try await resolver.resolve(identifier: self.checkpointIdentifier, params: self.params)
++            _ = try await resolver.resolve(
++                identifier: self.checkpointIdentifier,
++                params: self.params,
++                traceID: self.traceID
++            )
+             XCTFail("Expected count cancellation")
+         } catch is CancellationError {
+             XCTAssertTrue(self.workflowsProvider.invokedGetWorkflowParameters.isEmpty)
+@@ -326,7 +342,11 @@ final class DefaultCheckpointWorkflowResolverTests: TestCase {
+                 return 0
+             }
+         }, localRulesEvaluator: evaluator)
+-        let result = try await resolver.resolve(identifier: self.checkpointIdentifier, params: self.params)
++        let result = try await resolver.resolve(
++            identifier: self.checkpointIdentifier,
++            params: self.params,
++            traceID: self.traceID
++        )
+         XCTAssertEqual(Self.resolvedWorkflow(result.resolution)?.workflow.id, self.workflowID)
+         XCTAssertEqual(self.workflowsProvider.invokedGetWorkflowParameters, [self.workflowID])
+     }
 ```
 
 ---
 
-### Incident Patch 3: `01d448b3` (2026-12-02)
-**Commit Message**: fix(test): fix flaky offline integration test (RevenueCat/purchases-ios_internal#267)
+### Incident Patch 3: `63229e89` (2026-12-04)
+**Commit Message**: ci: open hotfixes from the SDK folder (RevenueCat/purchases-ios_internal#308)
 
-GitOrigin-RevId: fe44c682f43f932be098da034098a7b11a59f101
+GitOrigin-RevId: 4765d04a4aa1599c878e58acdf5c82619729dbdc
 
-**File**: `Tests/BackendIntegrationTests/OfflineStoreKitIntegrationTests.swift` (modified, +4/-2)
-```diff
-@@ -390,12 +390,14 @@ class OfflineStoreKit1IntegrationTests: BaseOfflineStoreKitIntegrationTests {
-         // The original transaction can be posted after the renewal, so it can still be in flight
-         // once `Transaction.unfinished` is empty.
-         try await self.logger.verifyMessageIsEventuallyLogged(regexPattern: regex,
--                                                              level: .verbose)
-+                                                              level: .verbose,
-+                                                              timeout: .seconds(15))
- 
-         // 1 POST receipt for the renewal (regex: the cache key does not end with the original transactionId)
-         let regex2 = "Enqueing network operation 'PostReceiptDataOperation' with cache key: (?!.*-\(transactionId)'$).*"
-         try await self.logger.verifyMessageIsEventuallyLogged(regexPattern: regex2,
--                                                              level: .verbose)
-+                                                              level: .verbose,
-+                                                              timeout: .seconds(15))
-     }
- 
-     @available(iOS 15.0, tvOS 15.0, watchOS 8.0, macOS 12.0, *)
-```
+
 
 #### Recent Merged Pull Requests:
 - **PR #8309** (closed): fix(paywalls): format Paywalls V2 prices with the paywall locale (@vegaro)
@@ -1203,48 +748,32 @@ GitOrigin-RevId: fe44c682f43f932be098da034098a7b11a59f101
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(ads): stop ad-event tests deadlocking on iOS 15/16 (RevenueCat/purchases-io
+## X. test(ads): give ad event flush test the same timeout as its helper (RevenueCat/p
 
 **RULE**:
-When implementing operations in `Tests/UnitTests/Ads/Events/PurchasesAdEventsTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RevenueCat/purchases-ios. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Tests/BackendIntegrationTests/AdEventsIntegrationTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RevenueCat/purchases-ios. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3be0cdeb`: test(ads): stop ad-event tests deadlocking on iOS 15/16 (RevenueCat/purchases-ios_internal#268). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9ed541e0`: test(ads): give ad event flush test the same timeout as its helper (RevenueCat/purchases-ios_internal#288). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Tests/UnitTests/Ads/Events/PurchasesAdEventsTests.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Tests/BackendIntegrationTests/AdEventsIntegrationTests.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-        // Hold ad-event blocks and run them in order with `invokeAllDispatchedAsyncWorkerThreadBlocks()`.
-        // Running them inline blocks a Swift concurrency thread, which deadlocks with a single-threaded
-        // cooperative pool (iOS 15/16 simulators).
-        self.mockOperationDispatcher.shouldInvokeDispatchOnWorkerThreadBlock = false
-        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
-        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
-        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
-        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
-        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
-        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
-        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
-        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
-        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
-        await expect { try await self.mockEvent
+            expectedCount: 1,
+            timeout: .seconds(10)
+            level: .verbose,
+            timeout: .seconds(10)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
-        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
-        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
-        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
-        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
-        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
-        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
-        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
+            expectedCount: 1
+            level: .verbose
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3be0cdeb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9ed541e0` are properly handled with clean fallback behavior.

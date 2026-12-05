@@ -16425,3 +16425,8 @@
 | `CYCLE-20261205-FQ9F` | `2026-12-05T15:26:55.155Z` | `duongductrong/Snapzy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12453` | Yes (`9127d18c...`) |
 | `CYCLE-20261205-SF2L` | `2026-12-05T15:36:47.181Z` | `google/electra-base-discriminator` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-electra-base-discriminator-learnings.md` | Yes (`3f68435b...`) |
 | `CYCLE-20261205-6MZC` | `2026-12-05T15:47:50.616Z` | `google-bert/bert-base-uncased` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-bert-bert-base-uncased-learnings.md` | Yes (`845ded8a...`) |
+| `CYCLE-20261205-REKG` | `2026-12-05T16:03:59.488Z` | `BAAI/bge-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md` | Yes (`2877bbd7...`) |
+| `CYCLE-20261205-RG99` | `2026-12-05T16:04:01.677Z` | `ntex-rs/ntex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12454` | Yes (`33bb0a69...`) |
+| `CYCLE-20261205-RK5Y` | `2026-12-05T16:04:06.742Z` | `RevenueCat/purchases-ios` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12455` | Yes (`673725a8...`) |
+| `CYCLE-20261205-RRJV` | `2026-12-05T16:04:16.315Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12456` | Yes (`1e158362...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T16:04:52.429Z` | `revenuecat-purchases-ios` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-98572027` [Domain K] | Yes (`1e02319b...`) |

@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-05T15:03:50.716Z",
+  "updated_at": "2026-12-05T16:04:52.424Z",
   "statistics": {
-    "total_nodes": 759,
+    "total_nodes": 760,
     "total_edges": 292,
     "domain_distribution": {
       "D": 432,
       "M": 1,
       "H": 158,
       "J": 23,
-      "K": 58,
+      "K": 59,
       "L": 12,
       "G": 1,
       "F": 44,
@@ -16936,6 +16936,28 @@
       ],
       "created_at": "2026-12-05T15:03:50.716Z",
       "updated_at": "2026-12-05T15:03:50.716Z"
+    },
+    "DOM-K-98572027": {
+      "id": "DOM-K-98572027",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "test(ads): give ad event flush test the same timeout as its helper (RevenueCat/p",
+      "summary": "Prevents defects observed in production commit `9ed541e0`: test(ads): give ad event flush test the same timeout as its helper (RevenueCat/pu -> When implementing operations in `Tests/BackendIntegrationTests/AdEventsIntegrationTests.swift`, engineers MUST enforce rigorous boundary val",
+      "confidence": 0.64,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://revenuecat-purchases-ios/revenuecat-purchases-ios-learnings.md",
+        "source_version": "c94b7263",
+        "observed_at": "2026-12-05T16:04:05.490Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (revenuecat-purchases-ios)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-05T16:04:52.424Z",
+      "updated_at": "2026-12-05T16:04:52.424Z"
     }
   },
   "edges": [

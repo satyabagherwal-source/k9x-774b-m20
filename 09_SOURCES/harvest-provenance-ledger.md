@@ -16458,3 +16458,8 @@ Every entry in this ledger must capture:
 | `learn-github-duongductrong-snapzy` | `https://github.com/duongductrong/Snapzy` | `297751f2` | Multi-dimensional audit evidence | 2026-12-05T15:26:55.160Z |
 | `learn-huggingface-google-electra-base-discriminator` | `https://huggingface.co/google/electra-base-discriminator` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-05T15:36:47.186Z |
 | `learn-huggingface-google-bert-bert-base-uncased` | `https://huggingface.co/google-bert/bert-base-uncased` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-05T15:47:50.622Z |
+| `learn-huggingface-baai-bge-m3` | `https://huggingface.co/BAAI/bge-m3` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-05T16:03:59.492Z |
+| `learn-github-ntex-rs-ntex` | `https://github.com/ntex-rs/ntex` | `e450c9bc` | Multi-dimensional audit evidence | 2026-12-05T16:04:01.681Z |
+| `learn-github-revenuecat-purchases-ios` | `https://github.com/RevenueCat/purchases-ios` | `c94b7263` | Multi-dimensional audit evidence | 2026-12-05T16:04:06.746Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `7696a59f` | Multi-dimensional audit evidence | 2026-12-05T16:04:16.319Z |
+| `learn-dom-k-98572027` | `project://revenuecat-purchases-ios` | `c94b7263` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md` | 2026-12-05T16:04:52.429Z |
