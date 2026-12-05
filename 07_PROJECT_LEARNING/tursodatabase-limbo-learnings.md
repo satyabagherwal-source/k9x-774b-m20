@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
-> **Source Version**: `1f03b579`  
+> **Source Version**: `0cda97cf`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T23:34:51.856Z  
+> **Timestamp**: 2026-12-05T22:11:33.657Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T23:34:51.851Z  
+> **Harvest Timestamp**: 2026-12-05T22:11:33.653Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25445 stars
+- **Stars / Engagement**: 25452 stars
 
 ---
 
@@ -1432,11 +1432,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13195** (2026-12-04): **postgres: fail with 42601 for a modifier on a type that takes none**
-  *Symptoms*: ## What was wrong  `text(5)`, `uuid(2)` and `date(2)` failed with 0A000 in a column and in a cast. (`int(3)` is not an example: main already gave 42601 `syntax error at or near "("` for it, because `int` is a keyword. `int4(3)` shows the same failure as `text(5)`.) PostgreSQL gives 42601 and `type modifier is not allowed for type "int4"`. The translator refused every modifier that it did not know, because it cannot see `pg_type`.  ## What this does  The frontend gives the translator a check that reads `typmodin` of `pg_type` by the name of the type. When `typmodin` is 0, a modifier in a column, in a cast or in `CREATE DOMAIN` fails with 42601 and PostgreSQL's message. An array is decided by the row of its array: `text(3)[]` reads `_text`, which has `typmodin` 0, and the message names `text[]`, as PostgreSQL does. `CREATE DOMAIN` checks the modifier before it refuses an array base type. For any other type, such as `timestamp(0)` and `bit(8)`, and for a type that `pg_type` does not have, the modifier is refused with 0A000 as before.  The translator gets one new builder method, `with_type_modifier_check`, like the other checks that the frontend passes to it. `postgres/COMPAT.md` has the new row.  ## Tests  `types/type-modifiers.sqltest` is generated from PostgreSQL 18's answers and passes on PostgreSQL 18 and on tursopg. It also checks that `varchar(n)`, `char(n)` and `numeric(p, s)` still take their modifier. The new cases cover arrays in a column and in a cast, a two-dimension
+- **Issue #13255** (2026-12-05): **postgres/catalog: break the dependency on turso_core and read argument defaults**
+  *Symptoms*: ## What was wrong  `turso_pg_catalog` depended on `turso_core` only to build `Value`s for its built-in rows. That made the crate unusable for code that must not depend on the engine. Also, every `pg_proc` row had `pronargdefaults = 0` and no `proargdefaults`, because PostgreSQL's `genbki.pl` does not read `system_functions.sql`, which gives the defaults of 36 built-in functions (`make_interval`, `jsonb_path_query`, ...).  ## What this does  | Commit | Change | |---|---| | `postgres/catalog: write built-in rows to a sink instead of core values` | A built-in row writes its columns to a `RowSink` (`null`, `integer`, `real`, `text`). The generator emits the new calls and the crate drops `turso_core`. The frontend implements `RowSink` for core values, so what its virtual table returns does not change. | | `postgres/catalog: read argument defaults from system_functions.sql` | `update.sh` copies the file from the same tag as `postgres.bki`, and the generator sets `pronargdefaults` and `proargdefaults` by name and argument types. It fails on a missing row, a duplicate row or a default with a comma. |  `proargdefaults` holds the expressions as the file writes them, separated by `, `. PostgreSQL stores them coerced to the argument type. The same 36 functions and counts are in a PostgreSQL 18 server's `pg_proc`.  The two commits do not depend on anything else. They are the first part of a larger series (a crate that types PostgreSQL expressions from the catalog alone), which I will send
 
-- **Issue #13191** (2026-12-04): **postgres/frontend: take the oids of enum labels from the oid counter**
-  *Symptoms*: ## Background  The PostgreSQL frontend gives an oid to each relation, index, row-level security policy and enum label. PostgreSQL has one oid counter for a database, so no two objects have the same oid. [tursodatabase/turso#13175](https://github.com/tursodatabase/turso/pull/13175) adds the oid counter of the frontend, the sequence `__turso_internal_oids`, and gives the oids of relations and policies from it.  ## Problem  An enum label took its oid from the rowids of `pg_enum`, not from the counter. Both started at 16384, so the first table and the first enum label of a database had the same oid. The stored `pg_catalog` tables that will hold the schema identify objects by oid.  ## Solution  The row of a label gets its oid from `CatalogWriter::alloc_row_with_oid`, as a class row does. The code that took the next rowid of `pg_enum` and kept it at or above 16384 is removed.  One behavior changes: a rolled-back statement gives the oid of its label back. The transaction is exclusive, so no other transaction can take an oid in the meantime, and no stored row has the oid.  ## Results  - The test of the counter is now `relations_enum_labels_and_policies_take_their_oids_from_one_counter` (also under MVCC): two tables, an index, three labels and a policy get the oids 16384 to 16390 in the order of creation. - `a_rolled_back_statement_leaves_no_row_with_its_oid` replaces the test that expected a rolled-back oid to be lost. - `cargo test -p turso_pg`, `cargo test -p turso_pg_tests` (895) 
+- **Issue #13249** (2026-12-05): **core/schema: import turso_debug_assert**
+  *Symptoms*: ## Background  `core/schema.rs` on main uses `turso_debug_assert!` at line 1837.  ## Problem  Main does not build: `cannot find macro turso_debug_assert in this scope`. #13248 moved the other uses of the macro to `core/schema/indexes.rs` and removed the import from `core/schema.rs`. #13241 added a new use in `core/schema.rs`. Each PR built alone. Together they do not.  ## Solution  Import `turso_debug_assert` in `core/schema.rs` again.  ## Results  `cargo check -p turso_core` passes.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1453,326 +1453,559 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `45735fc0` (2026-12-04)
-**Commit Message**: Merge 'core: remove the built-in SQLite types' from Glauber Costa
+### Incident Patch 1: `df72d5fd` (2026-12-05)
+**Commit Message**: postgres/catalog: write built-in rows to a sink instead of core values
 
-Stacked on #13114. The base is `pg-varchar`, so the diff shows one
-commit. Retarget to `main` when #13114 merges.
+turso_pg_catalog depended on turso_core only to build `Value`s for the
+built-in rows. That made the crate unusable by code that must not
+depend on the engine, such as a type analysis that works on the
+catalog alone.
 
-## What was wrong
+A built-in row now writes its columns to a `RowSink`, with one call per
+column: null, integer, real, text. The generator emits the new calls.
+The crate keeps no engine types, and its own tests read rows through a
+small in-memory sink.
 
-`core/types/builtin.rs` registered `uuid`, `boolean`, `json`, `jsonb`,
-`smallint`, `bigint` and `bytea` as custom types of SQLite. SQLite
-custom types are deprecated. tursopg registers its own versions of all
-of these in the frontend. `varchar` was the last one that still needed
-the core registration, and #13114 removes that need.
+The frontend implements `RowSink` for a vector of core values and uses
+it when its virtual table reads a built-in row. The values that a
+cursor returns do not change.
 
-## What this does
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-- Deletes `core/types/builtin.rs` and the code that registered its types
-in `schema_builder`.
-- The `expr_type` tests used the built-in `smallint`. They use a small
-test type now.
-
-I did not build or run tests locally before opening this PR. CI is the
-check.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-Closes #13122
-
-**File**: `COMPAT.md` (modified, +1/-1)
+**File**: `Cargo.lock` (modified, +0/-1)
 ```diff
-@@ -303,7 +303,7 @@ PRAGMAs that exist only in Turso and have no SQLite equivalent. Visible via `PRA
- | PRAGMA cipher                           | Reports the immutable open-time encryption cipher. Assignments are rejected.     |
- | PRAGMA hexkey                           | Reports whether the connection has a key, without returning key material. Assignments are rejected. |
- | PRAGMA data_sync_retry                  | Retry policy for disk sync failures (boolean).                                                   |
--| PRAGMA list_types                       | Introspect Turso's type system. Returns `(type, parent, encode, decode, default, operators)`.    |
-+| PRAGMA list_types                       | Introspect Turso's type system. Returns `(type, parent, encode, coerce, default, operators)`.    |
- | PRAGMA mvcc_checkpoint_threshold        | MVCC checkpoint tuning. |
- | PRAGMA require_where                    | Safety: when enabled, refuses `UPDATE`/`DELETE` without a `WHERE` clause.                        |
- | PRAGMA i_am_a_dummy                     | Alias of `require_where` (homage to MySQL).                              |
+@@ -7469,7 +7469,6 @@ name = "turso_pg_catalog"
+ version = "0.9.0-pre.8"
+ dependencies = [
+  "ryu",
+- "turso_core",
+  "turso_pg_catalog_gen",
+ ]
+ 
 ```
 
-**File**: `ast/fmt.rs` (modified, +0/-6)
+**File**: `postgres/catalog/Cargo.toml` (modified, +0/-3)
 ```diff
-@@ -733,7 +733,6 @@ impl WriteSql for Stmt {
-                         base,
-                         encode,
-                         coerce,
--                        decode,
-                         operators,
-                         default,
-                     } => {
-@@ -764,11 +763,6 @@ impl WriteSql for Stmt {
-                             s.text("COERCE")?;
-                             coerce.write_sql(s, context)?;
-                         }
--                        // DECODE
--                        if let Some(ref decode) = decode {
--                            s.text("DECODE")?;
--                            decode.write_sql(s, context)?;
--                        }
-                         // DEFAULT
-                         if let Some(ref default) = default {
-                             s.text("DEFAULT")?;
+@@ -12,9 +12,6 @@ workspace = true
+ 
+ [dependencies]
+ ryu = "1.0.19"
+-# The built-in rows of each catalog write themselves as values of core. A user of this crate
+-# chooses the other features of core. Core does not build without "fs".
+-turso_core = { path = "../../core", version = "0.9.0-pre.8", default-features = false, features = ["fs"] }
+ 
+ [dev-dependencies]
+ turso_pg_catalog_gen = { path = "generator" }
 ```
 
-**File**: `ast/lib.rs` (modified, +3/-5)
+**File**: `postgres/catalog/generator/src/column.rs` (modified, +6/-6)
 ```diff
-@@ -529,7 +529,7 @@ pub enum Expr {
-     Register {
-         /// The register.
-         register: usize,
--        /// The custom type of the decoded column value the register holds, so
-+        /// The custom type of the column value the register holds, so
-         /// that operators on it work as they do on the column.
-         custom_type: Option<Box<Type>>,
-     },
-@@ -766,7 +766,7 @@ pub enum ParameterKind {
-     /// it. A statement binds the parameters of the other kinds, and the
-     /// Variable opcode reads them.
-     CallerColumn {
--        /// The custom type of the decoded column value.
-+        /// The custom type of the column value.
-         custom_type: Option<Box<Type>>,
-         /// The collation of the column. Comparisons of the parameter use it
-         /// like they use a column's collation.
-@@ -1885,7 +1885,7 @@ pub struct DomainConstraint {
- #[derive(Clone, Debug, PartialEq, Eq)]
- #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
- pub enum CreateTypeBody {
--    /// Custom type with encode/decode (e.g., varchar, email)
-+    /// Custom type with encode (e.g., varchar, email)
-     CustomType {
-         /// type parameters, e.g. `(value text, maxlen integer)` for varchar
-         params: Vec<TypeParam>,
-@@ -1897,8 +1897,6 @@ pub enum CreateTypeBody {
-         /// type parameters). Rounds or rejects the encoded `value` to fit the
-         /// type parameters, which only this expression can reference.
-         coerce: Option<Box<Expr>>,
--        /// decode expression (called on read), uses `value` placeholder for input
--        decode: Option<Box<Expr>>,
-         /// operator-to-function mappings
-         operators: Vec<TypeOperator>,
-         /// default expression for columns of this type
-```
-
-**File**: `core/connection.rs` (modified, +0/-24)
-```diff
-@@ -3485,30 +3485,6 @@ impl Connection {
-         }
+@@ -106,9 +106,9 @@ impl<'a> Field<'a> {
+         self.kind.read(token).map(Some)
      }
  
--    /// Each type of the main database as `(name, is built-in, kind of value
--    /// it is declared to read as, kind of value its DECODE gives)`, with the
--    /// kinds in their debug form.
--    #[cfg(feature = "test_helper")]
--    pub fn type_read_kinds(&self) -> std::vec::Vec<(String, bool, String, String)> {
--        let syms = self.syms.read();
--        self.with_schema(MAIN_DB_ID, |schema| {
--            schema
--                .type_registry
--                .iter()
--                .map(|(name, type_def)| {
--                    let decoded =
--                        crate::translate::expr::expr_type::value_type(type_def, schema, &syms);
--                    (
--                        name.clone(),
--                        type_def.is_builtin,
--                        format!("{:?}", Some(type_def.value_type())),
--                        format!("{decoded:?}"),
--                    )
--                })
--                .collect()
--        })
--    }
--
-     /// Clone the shared schema for `database_id`, bypassing the connection-local cache.
-     ///
-     /// Panics if `database_id` is neither main nor an attached database.
-```
-
-**File**: `core/dialect/mod.rs` (modified, +5/-6)
-```diff
-@@ -261,8 +261,8 @@ pub trait Dialect: Send + Sync + 'static {
-     }
- 
-     /// Starts the schema a database of this dialect has before its objects
--    /// are read from the file. The default has the catalog tables and
--    /// built-in types that every dialect has. A dialect with catalog tables
-+    /// are read from the file. The default has the catalog tables that
-+    /// every dialect has. A dialect with catalog tables
-     /// of its own adds them to the default (constructed with
-     /// [`crate::VirtualTable::new_internal`], which requires no connection).
-     ///
-@@ -320,7 +320,7 @@ pub trait Dialect: Send + Sync + 'static {
-         Err(LimboError::ParseError(format!("no such function: {name}")))
-     }
- 
--    /// Whether this dialect needs the custom-type machinery (DECODE/ENCODE,
-+    /// Whether this dialect needs the custom-type machinery (ENCODE,
-     /// affinity metadata) regardless of the experimental database flag.
-     /// A dialect whose type system leans on custom types (e.g. PostgreSQL)
-     /// returns true so its databases never open with the machinery off.
-@@ -793,9 +793,8 @@ pub trait Dialect: Send + Sync + 'static {
-     /// Whether constraint errors report the values that broke the constraint.
-     ///
-     /// PostgreSQL shows them in the error DETAIL, so custom type and array
--    /// values are decoded before the error is raised. SQLite's messages name
--    /// only the columns, so no decode runs, and a DECODE that fails cannot
--    /// replace the constraint error.
-+    /// values are written with their OUTPUT before the error is raised.
-+    /// SQLite's messages name only the columns, so no OUTPUT runs.
-     fn constraint_errors_show_values(&self) -> bool {
-         false
-     }
-```
-
-**File**: `core/function.rs` (modified, +6/-16)
-```diff
-@@ -287,8 +287,7 @@ impl ExtFunc {
- 
- impl ExternalFunc {
-     /// `return_type` is the kind of value the function returns, when it
--    /// declares one, so that the type of a call to it is known, as in a
--    /// custom type's DECODE.
-+    /// declares one, so that the type of a call to it is known.
-     #[allow(clippy::too_many_arguments)]
-     pub fn new_scalar(
-         name: String,
-@@ -1088,7 +1087,6 @@ pub enum ScalarFunc {
-     SequenceWatermark,
-     // Test type functions (for custom type system testing)
-     TestUintEncode,
--    TestUintDecode,
-     /// Test-only: returns a monotonically increasing 64-bit integer on every
-     /// evaluation. Used to verify that the planner does not deduplicate
-     /// equivalent SQL calls that contain nondeterministic functions.
-@@ -1212,9 +1210,7 @@ impl Deterministic for ScalarFunc {
-             ScalarFunc::ConnTxnId => false, // depends on connection state
-             ScalarFunc::IsAutocommit => false, // depends on connection state
-             ScalarFunc::SequenceWatermark => false, // depends on active MVCC transactions
--            ScalarFunc::TestUintEncode | ScalarFunc::TestUintDecode | ScalarFunc::StringReverse => {
--                true
--            }
-+            ScalarFunc::TestUintEncode | ScalarFunc::StringReverse => true,
-             ScalarFunc::Gcd
-             | ScalarFunc::Lcm
-             | ScalarFunc::Repeat
-@@ -1263,8 +1259,7 @@ impl ScalarFunc {
-             Self::Nullif
-             | Self::Likely
-             | Self::Unlikely
--            | Self::Likelihood
--            | Self::TestUintDecode => ResultType::FirstArgument,
-+            | Self::Likelihood => ResultType::FirstArgument,
-             Self::Abs => ResultType::AbsOfTheFirstArgument,
-             // A real for a real argument; see MathFunc::result_type.
-             Self::Round => ResultType::RealForARealArgument,
-@@ -1459,7 +1454,6 @@ impl ScalarFunc {
-             | Self::IsAutocommit
-             | Self::SequenceWatermark
-             | Self::TestUintEncode
--            | Self::TestUintDecode
-             | Self::StringReverse
-             | Self::Gcd
-             | Self::Lcm
-@@ -1582,7 +1576,6 @@ impl Display for ScalarFunc {
-             Self::IsAutocommit => "is_autocommit",
-             Self::SequenceWatermark => "sequence_watermark_experimental",
-             Self::TestUintEncode => "test_uint_encode",
--            Self::TestUintDecode => "test_uint_decode",
-             #[cfg(feature = "test_helper")]
-             Self::TestNondetCounter => "test_nondet_counter",
-             Self::StringReverse => "string_reverse",
-@@ -1753,7 +1746,7 @@ impl ScalarFunc {
-             Self::Gcd | Self::Lcm | Self::Repeat => &[2],
-             Self::Lpad | Self::Rpad => &[2, 3],
-             // Test functions for custom types
--            Self::TestUintEncode | Self::TestUintDecode | Self::StringReverse => &[1],
-+            Self::TestUintEncode | Self::StringReverse => &[1],
-             // Built-in type functions
-             Self::BooleanToInt | Self::IntToBoolean => &[1],
-             Self::EnumInvalidLabel => &[2],
-@@ -2066,8 +2059,7 @@ pub enum ReturnType {
-     Text,
-     Blob,
-     /// A type created with CREATE TYPE, such as `date` or `uuid`. The function
--    /// returns the value the way reading a column of that type gives it, after
--    /// the type's DECODE: a uuid is returned as text, not as its stored blob.
-+    /// returns the value the way reading a column of that type gives it.
-     Custom(&'static str),
-     /// An array. Its elements have the type of the elements of the function's
-     /// array argument.
-@@ -2077,9 +2069,7 @@ pub enum ReturnType {
- /// How the type of a function's result follows from the types of its
- /// arguments. Query typing (`type_of`) and the STRICT CHECK checker
- /// (`resolve_func_return_type`) both read it, so each function states its rule
--/// once. They still read a few rules differently, because a CHECK constraint
--/// sees a custom-type column as its stored value, such as numeric's blob, while
--/// a query sees the decoded value.
-+/// once.
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
- pub enum ResultType {
-     /// Every non-NULL result has this type, whatever the arguments.
-```
-
-**File**: `core/functions/builtin.rs` (modified, +0/-8)
-```diff
-@@ -375,7 +375,6 @@ pub(crate) fn resolve_builtin_function_name(
-         "fts_highlight" => Ok(Some(Func::Fts(FtsFunc::Highlight))),
-         // Test type functions (for custom type system testing)
-         "test_uint_encode" => Ok(Some(Func::Scalar(ScalarFunc::TestUintEncode))),
--        "test_uint_decode" => Ok(Some(Func::Scalar(ScalarFunc::TestUintDecode))),
-         #[cfg(feature = "test_helper")]
-         "test_nondet_counter" => Ok(Some(Func::Scalar(ScalarFunc::TestNondetCounter))),
-         "string_reverse" | "reverse" => Ok(Some(Func::Scalar(ScalarFunc::StringReverse))),
-@@ -990,13 +989,6 @@ pub fn call_builtin_scalar(
-                 }
-             })
-         }
--        ScalarFunc::TestUintDecode => {
--            check_arg_count(args, 1)?;
--            Ok(match args[0].get_value() {
--                Value::Null => Value::Null,
--                other => other.clone(),
--            })
--        }
-         ScalarFunc::StringReverse => {
-             check_arg_count(args, 1)?;
-             Ok(match args[0].get_value() {
-```
-
-**File**: `core/incremental/vdbe_maintenance/binding.rs` (modified, +2/-2)
-```diff
-@@ -115,7 +115,7 @@ pub(super) fn seed_ephemeral_stream_cache<'a>(
-             default: None,
-         });
-         let bound = remap_bound_expr(expr, remap)?;
--        resolver.cache_expr_reg(std::borrow::Cow::Owned(bound), value_reg, false);
-+        resolver.cache_expr_reg(std::borrow::Cow::Owned(bound), value_reg);
-     }
-     turso_assert!(
-         channel.binding_rowid_columns.len() == channel.schema.bindings.len(),
-@@ -149,7 +149,7 @@ pub(super) fn seed_ephemeral_stream_cache<'a>(
-             database: None,
-             table: phase_id,
+-    /// The Rust expression that gives the value of this column as a
+-    /// `turso_core::Value`, for a row in `self`. It calls `value` of the
+-    /// module `builtin_rows` of `turso_pg_catalog`.
++    /// The Rust statement that writes the value of this column of a row in
++    /// `self` to `out`. It calls `put` of the module `builtin_rows` of
++    /// `turso_pg_catalog`.
+     pub(crate) fn value_expression(&self) -> String {
+         let name = self.name;
+         let wrapper = match self.kind {
+@@ -121,9 +121,9 @@ impl<'a> Field<'a> {
+             _ => None,
          };
--        resolver.cache_expr_reg(std::borrow::Cow::Owned(expr), value_reg, false);
-+        resolver.cache_expr_reg(std::borrow::Cow::Owned(expr), value_reg);
+         match (wrapper, self.nullable) {
+-            (None, _) => format!("value(self.{name})"),
+-            (Some(wrapper), false) => format!("value({wrapper}(self.{name}))"),
+-            (Some(wrapper), true) => format!("value(self.{name}.map({wrapper}))"),
++            (None, _) => format!("put(out, self.{name})"),
++            (Some(wrapper), false) => format!("put(out, {wrapper}(self.{name}))"),
++            (Some(wrapper), true) => format!("put(out, self.{name}.map({wrapper}))"),
+         }
      }
-     Ok(())
  }
 ```
 
+**File**: `postgres/catalog/generator/src/emit.rs` (modified, +5/-7)
+```diff
+@@ -13,10 +13,8 @@ pub(crate) const HEADER: &str = "\
+ // Do not edit. To change this file, run postgres/catalog/update.sh or
+ // `cargo run -p turso_pg_catalog_gen`.
+ 
+-use turso_core::Value;
+-
+-use crate::builtin_rows::{value, Array, CatalogRow, CatalogRows, Vector};
+-use crate::builtin_catalog::{CatalogTable, BuiltinRows, BuiltinCatalog};
++use crate::builtin_rows::{put, Array, CatalogRow, CatalogRows, Vector};
++use crate::builtin_catalog::{CatalogTable, BuiltinRows, BuiltinCatalog, RowSink};
+ use crate::Oid;
+ ";
+ 
+@@ -198,8 +196,8 @@ fn emit_builtin_catalog(
+     code.push_str(&format!(
+         "
+ impl CatalogRow for {struct_name} {{
+-    fn write_values(&self, out: &mut Vec<Value>) {{
+-        out.extend([{values}]);
++    fn write_values(&self, out: &mut dyn RowSink) {{
++        {values};
+     }}
+ }}
+ 
+@@ -221,7 +219,7 @@ impl CatalogTable for {struct_name} {{
+     const ROWS: &'static dyn BuiltinRows = {table_name}_CATALOG.rows;
+ }}
+ ",
+-        values = values.join(", "),
++        values = values.join("; "),
+         key_columns = key_columns.join(", "),
+         column_types = column_types.join(", "),
+     ));
+```
+
+**File**: `postgres/catalog/src/builtin_catalog.rs` (modified, +14/-6)
+```diff
+@@ -8,8 +8,6 @@
+ 
+ use std::ops::Range;
+ 
+-use turso_core::Value;
+-
+ use crate::Oid;
+ 
+ /// A system catalog of PostgreSQL: its SQL and its built-in rows. The
+@@ -38,6 +36,16 @@ pub trait CatalogTable: 'static {
+     const ROWS: &'static dyn BuiltinRows;
+ }
+ 
++/// Where a built-in row writes its values, one call for each column in
++/// column order. The user of the crate chooses how a value is stored.
++pub trait RowSink {
++    fn null(&mut self);
++    fn integer(&mut self, value: i64);
++    fn real(&mut self, value: f64);
++    fn text(&mut self, value: &'static str);
++    fn text_owned(&mut self, value: String);
++}
++
+ /// A catalog with its SQL and its built-in rows.
+ pub struct BuiltinCatalog {
+     /// The name of the catalog, such as `pg_proc`.
+@@ -69,10 +77,10 @@ pub trait BuiltinRows: Send + Sync {
+         self.len() == 0
+     }
+ 
+-    /// Writes the values of the row at `index`, in column order, to the end
+-    /// of `out`. The caller gives an empty `out`. When the table has an
+-    /// `INTEGER PRIMARY KEY` column, the value of that column is an integer.
+-    fn row(&self, index: usize, out: &mut Vec<Value>);
++    /// Writes the values of the row at `index`, in column order, to `out`.
++    /// When the table has an `INTEGER PRIMARY KEY` column, the value of that
++    /// column is an integer.
++    fn row(&self, index: usize, out: &mut dyn RowSink);
+ 
+     /// The position of the `INTEGER PRIMARY KEY` column in a row, or None
+     /// when the table has no such column.
+```
+
+**File**: `postgres/catalog/src/builtin_rows.rs` (modified, +76/-70)
+```diff
+@@ -5,9 +5,7 @@
+ //! ([`CatalogRow`]) and a [`CatalogRows`] over its table. The documentation
+ //! of `turso_pg_catalog_gen` gives the value of each type.
+ 
+-use turso_core::Value;
+-
+-use crate::builtin_catalog::BuiltinRows;
++use crate::builtin_catalog::{BuiltinRows, RowSink};
+ 
+ use crate::text_out::{float4_as_f64, push_array, push_vector, Float4};
+ use crate::Oid;
+@@ -16,7 +14,7 @@ use crate::Oid;
+ pub(crate) trait CatalogRow: Sync + 'static {
+     /// Writes the values of the row, in the order of the columns of the
+     /// `CREATE_SQL` of the catalog, to the end of `out`.
+-    fn write_values(&self, out: &mut Vec<Value>);
++    fn write_values(&self, out: &mut dyn RowSink);
+ }
+ 
+ /// The built-in rows of a catalog, over its table.
+@@ -67,7 +65,7 @@ impl<R: CatalogRow> BuiltinRows for CatalogRows<R> {
+         self.rows.len()
+     }
+ 
+-    fn row(&self, index: usize, out: &mut Vec<Value>) {
++    fn row(&self, index: usize, out: &mut dyn RowSink) {
+         self.rows[index].write_values(out);
+     }
+ 
+@@ -117,14 +115,14 @@ impl<R: CatalogRow> BuiltinRows for CatalogRows<R> {
+     }
+ }
+ 
+-/// The value of a column of a row.
+-pub(crate) fn value(value: impl ToValue) -> Value {
+-    value.to_value()
++/// Writes the value of a column of a row to `out`.
++pub(crate) fn put(out: &mut dyn RowSink, value: impl ToValue) {
++    value.write(out);
+ }
+ 
+ /// A field of a row that is a column of the built-in catalog.
+ pub(crate) trait ToValue {
+-    fn to_value(self) -> Value;
++    fn write(self, out: &mut dyn RowSink);
+ }
+ 
+ /// An `oidvector` or `int2vector`, whose text separates the elements with
+@@ -135,110 +133,113 @@ pub(crate) struct Vector<T: 'static>(pub(crate) &'static [T]);
+ pub(crate) struct Array<T: 'static>(pub(crate) &'static [T]);
+ 
+ impl<T: ToValue> ToValue for Option<T> {
+-    fn to_value(self) -> Value {
+-        self.map_or(Value::Null, ToValue::to_value)
++    fn write(self, out: &mut dyn RowSink) {
++        match self {
++            Some(value) => value.write(out),
++            None => out.null(),
++        }
+     }
+ }
+ 
+ /// An oid or an xid.
+ impl ToValue for u32 {
+-    fn to_value(self) -> Value {
+-        Value::from_i64(i64::from(self))
++    fn write(self, out: &mut dyn RowSink) {
++        out.integer(i64::from(self));
+     }
+ }
+ 
+ impl ToValue for i16 {
+-    fn to_value(self) -> Value {
+-        Value::from_i64(i64::from(self))
++    fn write(self, out: &mut dyn RowSink) {
++        out.integer(i64::from(self));
+     }
+ }
+ 
+ impl ToValue for i32 {
+-    fn to_value(self) -> Value {
+-        Value::from_i64(i64::from(self))
++    fn write(self, out: &mut dyn RowSink) {
++        out.integer(i64::from(self));
+     }
+ }
+ 
+ impl ToValue for i64 {
+-    fn to_value(self) -> Value {
+-        Value::from_i64(self)
++    fn write(self, out: &mut dyn RowSink) {
++        out.integer(self);
+     }
+ }
+ 
+ impl ToValue for f32 {
+-    fn to_value(self) -> Value {
+-        Value::from_f64(float4_as_f64(self))
++    fn write(self, out: &mut dyn RowSink) {
++        out.real(float4_as_f64(self));
+     }
+ }
+ 
+ impl ToValue for bool {
+-    fn to_value(self) -> Value {
+-        Value::from_i64(i64::from(self))
++    fn write(self, out: &mut dyn RowSink) {
++        out.integer(i64::from(self));
+     }
+ }
+ 
+ /// A `"char"`, which the generator makes sure is ASCII.
+ impl ToValue for char {
+-    fn to_value(self) -> Value {
++    fn write(self, out: &mut dyn RowSink) {
+         assert!(
+             self.is_ascii(),
+             "a \"char\" of a catalog is ASCII: {self:?}"
+         );
+         let byte = self as usize;
+-        Value::from_text(&ASCII[byte..byte + 1])
++        out.text(&ASCII[byte..byte + 1]);
+     }
+ }
+ 
+ impl ToValue for &'static str {
+-    fn to_value(self) -> Value {
+-        Value::from_text(self)
++    fn write(self, out: &mut dyn RowSink) {
++        out.text(self);
+     }
+ }
+ 
+ impl<T: std::fmt::Display> ToValue for Vector<T> {
+-    fn to_value(self) -> Value {
++    fn write(self, out: &mut dyn RowSink) {
+         let mut text = String::new();
+         push_vector(self.0, &mut text);
+-        Value::from_text(text)
++        out.text_owned(text);
+     }
+ }
+ 
+ impl ToValue for Array<Oid> {
+-    fn to_value(self) -> Value {
+-        array_value(self.0)
++    fn write(self, out: &mut dyn RowSink) {
++        write_array(self.0, out);
+     }
+ }
+ 
+ impl ToValue for Array<i16> {
+-    fn to_value(self) -> Value {
+-        array_value(self.0)
++    fn write(self, out: &mut dyn RowSink) {
++        write_array(self.0, out);
+     }
+ }
+ 
+ impl ToValue for Array<char> {
+-    fn to_value(self) -> Value {
+-        array_value(self.0)
++    fn write(self, out: &mut dyn RowSink) {
++        write_array(self.0, out);
+     }
+ }
+ 
+ impl ToValue for Array<&'static str> {
+-    fn to_value(self) -> Value {
+-        array_value(self.0)
++    fn write(self, out: &mut dyn RowSink) {
++        write_array(self.0, out);
+     }
+ }
+ 
+ /// An array of `float4`, whose elements have the text of `float4out`.
+ impl ToValue for Array<f32> {
+-    fn to
+```
+
+**File**: `postgres/catalog/src/cell.rs` (added, +44/-0)
+```diff
+@@ -0,0 +1,44 @@
++use crate::RowSink;
++
++#[derive(Debug, Clone, PartialEq)]
++pub(crate) enum Cell {
++    Null,
++    Integer(i64),
++    Real(f64),
++    Text(String),
++}
++
++impl Cell {
++    pub(crate) fn text(text: &str) -> Self {
++        Cell::Text(text.to_string())
++    }
++
++    pub(crate) fn as_int(&self) -> Option<i64> {
++        match self {
++            Cell::Integer(integer) => Some(*integer),
++            _ => None,
++        }
++    }
++}
++
++impl RowSink for Vec<Cell> {
++    fn null(&mut self) {
++        self.push(Cell::Null);
++    }
++
++    fn integer(&mut self, value: i64) {
++        self.push(Cell::Integer(value));
++    }
++
++    fn real(&mut self, value: f64) {
++        self.push(Cell::Real(value));
++    }
++
++    fn text(&mut self, value: &'static str) {
++        self.push(Cell::text(value));
++    }
++
++    fn text_owned(&mut self, value: String) {
++        self.push(Cell::Text(value));
++    }
++}
+```
+
+**File**: `postgres/catalog/src/generated.rs` (modified, +130/-132)
+```diff
+@@ -2,10 +2,8 @@
+ // Do not edit. To change this file, run postgres/catalog/update.sh or
+ // `cargo run -p turso_pg_catalog_gen`.
+ 
+-use turso_core::Value;
+-
+-use crate::builtin_rows::{value, Array, CatalogRow, CatalogRows, Vector};
+-use crate::builtin_catalog::{CatalogTable, BuiltinRows, BuiltinCatalog};
++use crate::builtin_rows::{put, Array, CatalogRow, CatalogRows, Vector};
++use crate::builtin_catalog::{CatalogTable, BuiltinRows, BuiltinCatalog, RowSink};
+ use crate::Oid;
+ 
+ /// A row of `pg_aggregate`.
+@@ -217,8 +215,8 @@ impl PgAggregate {
+ }
+ 
+ impl CatalogRow for PgAggregate {
+-    fn write_values(&self, out: &mut Vec<Value>) {
+-        out.extend([value(self.aggfnoid), value(self.aggkind), value(self.aggnumdirectargs), value(self.aggtransfn), value(self.aggfinalfn), value(self.aggcombinefn), value(self.aggserialfn), value(self.aggdeserialfn), value(self.aggmtransfn), value(self.aggminvtransfn), value(self.aggmfinalfn), value(self.aggfinalextra), value(self.aggmfinalextra), value(self.aggfinalmodify), value(self.aggmfinalmodify), value(self.aggsortop), value(self.aggtranstype), value(self.aggtransspace), value(self.aggmtranstype), value(self.aggmtransspace), value(self.agginitval), value(self.aggminitval)]);
++    fn write_values(&self, out: &mut dyn RowSink) {
++        put(out, self.aggfnoid); put(out, self.aggkind); put(out, self.aggnumdirectargs); put(out, self.aggtransfn); put(out, self.aggfinalfn); put(out, self.aggcombinefn); put(out, self.aggserialfn); put(out, self.aggdeserialfn); put(out, self.aggmtransfn); put(out, self.aggminvtransfn); put(out, self.aggmfinalfn); put(out, self.aggfinalextra); put(out, self.aggmfinalextra); put(out, self.aggfinalmodify); put(out, self.aggmfinalmodify); put(out, self.aggsortop); put(out, self.aggtranstype); put(out, self.aggtransspace); put(out, self.aggmtranstype); put(out, self.aggmtransspace); put(out, self.agginitval); put(out, self.aggminitval);
+     }
+ }
+ 
+@@ -275,8 +273,8 @@ impl PgAm {
+ }
+ 
+ impl CatalogRow for PgAm {
+-    fn write_values(&self, out: &mut Vec<Value>) {
+-        out.extend([value(self.oid), value(self.amname), value(self.amhandler), value(self.amtype)]);
++    fn write_values(&self, out: &mut dyn RowSink) {
++        put(out, self.oid); put(out, self.amname); put(out, self.amhandler); put(out, self.amtype);
+     }
+ }
+ 
+@@ -1277,8 +1275,8 @@ impl PgAmop {
+ }
+ 
+ impl CatalogRow for PgAmop {
+-    fn write_values(&self, out: &mut Vec<Value>) {
+-        out.extend([value(self.oid), value(self.amopfamily), value(self.amoplefttype), value(self.amoprighttype), value(self.amopstrategy), value(self.amoppurpose), value(self.amopopr), value(self.amopmethod), value(self.amopsortfamily)]);
++    fn write_values(&self, out: &mut dyn RowSink) {
++        put(out, self.oid); put(out, self.amopfamily); put(out, self.amoplefttype); put(out, self.amoprighttype); put(out, self.amopstrategy); put(out, self.amoppurpose); put(out, self.amopopr); put(out, self.amopmethod); put(out, self.amopsortfamily);
+     }
+ }
+ 
+@@ -2044,8 +2042,8 @@ impl PgAmproc {
+ }
+ 
+ impl CatalogRow for PgAmproc {
+-    fn write_values(&self, out: &mut Vec<Value>) {
+-        out.extend([value(self.oid), value(self.amprocfamily), value(self.amproclefttype), value(self.amprocrighttype), value(self.amprocnum), value(self.amproc)]);
++    fn write_values(&self, out: &mut dyn RowSink) {
++        put(out, self.oid); put(out, self.amprocfamily); put(out, self.amproclefttype); put(out, self.amprocrighttype); put(out, self.amprocnum); put(out, self.amproc);
+     }
+ }
+ 
+@@ -2095,8 +2093,8 @@ impl PgAttrdef {
+ }
+ 
+ impl CatalogRow for PgAttrdef {
+-    fn write_values(&self, out: &mut Vec<Value>) {
+-        out.extend([value(self.oid), value(self.adrelid), value(self.adnum), value(self.adbin)]);
++    fn write_values(&self, out: &mut dyn RowSink) {
++        put(out, self.oid); put(out, self.adrelid); put(out, self.adnum); put(out, self.adbin);
+     }
+ }
+ 
+@@ -2163,8 +2161,8 @@ impl PgAttribute {
+ }
+ 
+ impl CatalogRow for PgAttribute {
+-    fn write_values(&self, out: &mut Vec<Value>) {
+-        out.extend([value(self.attrelid), value(self.attname), value(self.atttypid), value(self.attlen), value(self.attnum), value(self.atttypmod), value(self.attndims), value(self.attbyval), value(self.attalign), value(self.attstorage), value(self.attcompression), value(self.attnotnull), value(self.atthasdef), value(self.atthasmissing), value(self.attidentity), value(self.attgenerated), value(self.attisdropped), value(self.attislocal), value(self.attinhcount), value(self.attcollation), value(self.attstattarget), value(self.attacl.map(Array)), value(self.attoptions.map(Array)), value(self.attfdwoptions.map(Array)), value(self.attmissingval)]);
++    fn write_values(&self, out: &mut dyn RowSink) {
++        put(out, self.attrelid); put(out, self.attname); put(out, self.atttypid); put(out, self.attlen); put(out, self.attnum); put(out, self.atttypmod); put(out, self.attndims); put(out, self.attbyval); put(out, self.attalign); 
+```
+
+---
+
+### Incident Patch 2: `cefc142d` (2026-12-05)
+**Commit Message**: Merge 'core/schema: import turso_debug_assert' from Jussi Saurio
+
+## Background
+
+`core/schema.rs` on main uses `turso_debug_assert!` at line 1837.
+
+## Problem
+
+Main does not build: `cannot find macro turso_debug_assert in this
+scope`. #13248 moved the other uses of the macro to
+`core/schema/indexes.rs` and removed the import from `core/schema.rs`.
+#13241 added a new use in `core/schema.rs`. Each PR built alone.
+Together they do not.
+
+## Solution
+
+Import `turso_debug_assert` in `core/schema.rs` again.
+
+## Results
+
+`cargo check -p turso_core` passes.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+Closes #13249
+
+**File**: `core/schema.rs` (modified, +1/-1)
+```diff
+@@ -17,7 +17,6 @@ use crate::translate::expr::{
+ use crate::translate::index::{resolve_index_method_parameters, resolve_sorted_columns};
+ use crate::translate::planner::ROWID_STRS;
+ use crate::translate::schema::type_def_uses_type;
+-use crate::turso_assert;
+ use crate::type_ordering::TypeOrdering;
+ use crate::types::IOResultOr;
+ use crate::types::StrictType;
+@@ -26,6 +25,7 @@ use crate::types::{IOResult, ImmutableRecord, ImmutableRecordRef};
+ use crate::util::{is_builtin_strict_type, normalize_ident};
+ use crate::vdbe::affinity::Affinity;
+ use crate::vdbe::CursorID;
++use crate::{turso_assert, turso_debug_assert};
+ use smallvec::SmallVec;
+ 
+ /// Simple view structure for non-materialized views
+```
+
+---
+
+### Incident Patch 3: `f5003760` (2026-12-05)
+**Commit Message**: core/schema: import turso_debug_assert
+
+Two PRs merged together: one removed the import and the other added a use of the macro.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `core/schema.rs` (modified, +1/-1)
+```diff
+@@ -17,7 +17,6 @@ use crate::translate::expr::{
+ use crate::translate::index::{resolve_index_method_parameters, resolve_sorted_columns};
+ use crate::translate::planner::ROWID_STRS;
+ use crate::translate::schema::type_def_uses_type;
+-use crate::turso_assert;
+ use crate::type_ordering::TypeOrdering;
+ use crate::types::IOResultOr;
+ use crate::types::StrictType;
+@@ -26,6 +25,7 @@ use crate::types::{IOResult, ImmutableRecord, ImmutableRecordRef};
+ use crate::util::{is_builtin_strict_type, normalize_ident};
+ use crate::vdbe::affinity::Affinity;
+ use crate::vdbe::CursorID;
++use crate::{turso_assert, turso_debug_assert};
+ use smallvec::SmallVec;
+ 
+ /// Simple view structure for non-materialized views
+```
+
 #### Recent Merged Pull Requests:
-- **PR #13195** (2026-12-04): postgres: fail with 42601 for a modifier on a type that takes none (@glommer)
-- **PR #13191** (2026-12-04): postgres/frontend: take the oids of enum labels from the oid counter (@pedrocarlo)
-- **PR #13187** (2026-12-04): docs: clarify PostgreSQL frontend backward-compatibility policy (@pedrocarlo)
-- **PR #13183** (2026-12-04): postgres: type literals and conditions as PostgreSQL types (@glommer)
-- **PR #13182** (2026-12-04): core: remove the BASE form of CREATE TYPE (@glommer)
-- **PR #13180** (2026-12-04): core/translate: bundle the RowSets of a multi-index scan in one type (@LeMikaelF)
+- **PR #13255** (2026-12-05): postgres/catalog: break the dependency on turso_core and read argument defaults (@glommer)
+- **PR #13249** (2026-12-05): core/schema: import turso_debug_assert (@jussisaurio)
+- **PR #13248** (2026-12-05): core/schema: find an index by name with a map (@jussisaurio)
+- **PR #13241** (2026-12-05): core/schema: load indexes and views in the order of SQLite (@jussisaurio)
+- **PR #13227** (2026-12-05): core/schema: hold the view column rename state in one struct (@turso-github-handyman[bot])
+- **PR #13225** (2026-12-05): core: give statement entry points a root bind scope (@jussisaurio)
 
 ---
 
@@ -1786,34 +2019,3 @@ Closes #13122
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Merge 'core: remove the built-in SQLite types' from Glauber Costa
-
-**RULE**:
-When implementing operations in `COMPAT.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `45735fc0`: Merge 'core: remove the built-in SQLite types' from Glauber Costa. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `COMPAT.md`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-| PRAGMA list_types                       | Introspect Turso's type system. Returns `(type, parent, encode, coerce, default, operators)`.    |
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-| PRAGMA list_types                       | Introspect Turso's type system. Returns `(type, parent, encode, decode, default, operators)`.    |
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `45735fc0` are properly handled with clean fallback behavior.

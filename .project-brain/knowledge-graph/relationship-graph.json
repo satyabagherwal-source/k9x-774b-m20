@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-05T21:18:52.020Z",
+  "updated_at": "2026-12-05T22:12:10.107Z",
   "statistics": {
-    "total_nodes": 763,
+    "total_nodes": 764,
     "total_edges": 293,
     "domain_distribution": {
-      "D": 434,
+      "D": 435,
       "M": 1,
       "H": 159,
       "J": 23,
@@ -17025,6 +17025,28 @@
       ],
       "created_at": "2026-12-05T21:18:52.020Z",
       "updated_at": "2026-12-05T21:18:52.020Z"
+    },
+    "DOM-D-78509536": {
+      "id": "DOM-D-78509536",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): tursodatabase/turso",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  \n> **Source**: github ([https://github.com/tursod -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  \n> **Source**: github ([https://github.com/tursod",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://tursodatabase-limbo/tursodatabase-limbo-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T22:11:38.235Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tursodatabase-limbo)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-05T22:12:10.107Z",
+      "updated_at": "2026-12-05T22:12:10.107Z"
     }
   },
   "edges": [

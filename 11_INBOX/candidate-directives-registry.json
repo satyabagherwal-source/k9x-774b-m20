@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T22:01:41.894Z",
+  "last_updated": "2026-12-05T22:12:10.934Z",
   "directives": [
     {
       "id": "CD-001",
@@ -111455,6 +111455,15 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-163E8A-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-REV-3810B9",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3810B9-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-05"
     }
   ]

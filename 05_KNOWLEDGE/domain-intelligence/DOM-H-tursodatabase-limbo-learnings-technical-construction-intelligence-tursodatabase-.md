@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T01:16:35.001Z",
+  "timestamp": "2026-12-05T22:12:10.467Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tursodatabase-limbo-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tursodatabase-limbo-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T01:16:35.001Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T22:12:10.467Z`  
 > **Learning ID**: `LEARN-EVO-tursodatabase-limbo-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 87%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 86%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tursodatabase-limbo-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
-> **Source Version**: `b16c93b1`  
+> **Source Version**: `0cda97cf`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T01:16:26.560Z  
+> **Timestamp**: 2026-12-05T22:11:33.657Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T01:16:26.555Z  
+> **Harvest Timestamp**: 2026-12-05T22:11:33.653Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25428 stars
+- **Stars / Engagement**: 25452 stars
 
 ---
 
@@ -1460,13 +1460,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13012** (2026-12-02): **postgres/tests: unlock the gap test for dropping a foreign key column**
-  *Symptoms*: A merge on main made DROP COLUMN drop the REFERENCES clause with the column. The gap test for E-123 still expected the old SQLSTATE 42601 error, so it failed in CI.  The test is now a normal test. It checks the PostgreSQL result: the drop succeeds, the foreign key is gone, and user 1 can be deleted.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
-  **Post-Mortem & Fix Analysis**:
-  > Closing: this was already fixed elsewhere.
+- **Issue #13255** (2026-12-05): **postgres/catalog: break the dependency on turso_core and read argument defaults**
+  *Symptoms*: ## What was wrong  `turso_pg_catalog` depended on `turso_core` only to build `Value`s for its built-in rows. That made the crate unusable for code that must not depend on the engine. Also, every `pg_proc` row had `pronargdefaults = 0` and no `proargdefaults`, because PostgreSQL's `genbki.pl` does not read `system_functions.sql`, which gives the defaults of 36 built-in functions (`make_interval`, `jsonb_path_query`, ...).  ## What this does  | Commit | Change | |---|---| | `postgres/catalog: write built-in rows to a sink instead of core values` | A built-in row writes its columns to a `RowSink` (`null`, `integer`, `real`, `text`). The generator emits the new calls and the crate drops `turso_core`. The frontend implements `RowSink` for core values, so what its virtual table returns does not change. | | `postgres/catalog: read argument defaults from system_functions.sql` | `update.sh` copies the file from the same tag as `postgres.bki`, and the generator sets `pronargdefaults` and `proargdefaults` by name and argument types. It fails on a missing row, a duplicate row or a default with a comma. |  `proargdefaults` holds the expressions as the file writes them, separated by `, `. PostgreSQL stores them coerced to the argument type. The same 36 functions and counts are in a PostgreSQL 18 server's `pg_proc`.  The two commits do not depend on anything else. They are the first part of a larger series (a crate that types PostgreSQL expressions from the catalog alone), which I will send
 
-- **Issue #13009** (2026-12-02): **fix CI on main: ast-grep rest patterns and stale E-123 gap test**
-  *Symptoms*: ## Background  CI on main runs the ast-grep rules in the clippy job. One rule is `no-rest-in-ast-patterns`. The nextest job runs the PostgreSQL gap tests. A gap test asserts the old, wrong behavior of tursopg.  ## Problem  Run 46949133247 on main (7d38ad9606) failed in two jobs:  * clippy: three `..` patterns on `ast::Expr` in `core/translate/optimizer/constraints.rs` came from the merge of 205ab0f6ad. The rule rejects them. * nextest: `gap_e_123_...drop_of_the_column_of_a_foreign_key_to_another_schema` expects SQLSTATE 42601. Commit 4cfd4a4012 made `DROP COLUMN` drop the `REFERENCES` clause, so the statement now succeeds.  The two merges did not conflict, so each passed CI alone.  ## Solution  * Name every field of `FunctionCall`, `InList` and `SubqueryResult` in the three patterns. No behavior change. * Replace the gap test with a normal test. It drops the column, checks the rows, and deletes user 1 as PostgreSQL does.  ## Results  * `scripts/lint/run.sh`: exit 0. * `cargo fmt --check`: exit 0. * `cargo test -p turso_pg_tests --test integration_tests -- cross_schema_foreign_keys`: 99 passed, 0 failed, and the new test is among them. * Not run: the full nextest suite and clippy.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #13249** (2026-12-05): **core/schema: import turso_debug_assert**
+  *Symptoms*: ## Background  `core/schema.rs` on main uses `turso_debug_assert!` at line 1837.  ## Problem  Main does not build: `cannot find macro turso_debug_assert in this scope`. #13248 moved the other uses of the macro to `core/schema/indexes.rs` and removed the import from `core/schema.rs`. #13241 added a new use in `core/schema.rs`. Each PR built alone. Together they do not.  ## Solution  Import `turso_debug_assert` in `core/schema.rs` again.  ## Results  `cargo check -p turso_core` passes.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1483,376 +1481,559 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5ea6ae88` (2026-12-02)
-**Commit Message**: Merge 'build(deps-dev): bump minimatch from 11.0.4 to 11.0.10 in /serverless/javascript/differential' from app/dependabot
+### Incident Patch 1: `df72d5fd` (2026-12-05)
+**Commit Message**: postgres/catalog: write built-in rows to a sink instead of core values
 
-Bumps [minimatch](https://github.com/isaacs/minimatch) from 11.0.4 to
-11.0.10. <details> <summary>Release notes</summary> <p><em>Sourced from
-<a href="https://github.com/isaacs/minimatch/releases">minimatch's
-releases</a>.</em></p> <blockquote> <h2>v11.0.7</h2> <ul> <li>Quadratic
-compile time for long wildcard patterns (regression in 11.0.0
-<code>mergeRows</code>)</li> </ul> <p>Fixes GHSA-cf2h-pxjq-68xw: <a
-href="https://github.com/isaacs/minimatch/security/advisories/GHSA-cf2h-
-pxjq-68xw">https://github.com/isaacs/minimatch/security/advisories/GHSA-
-cf2h-pxjq-68xw</a></p> </blockquote> </details> <details>
-<summary>Commits</summary> <ul> <li><a href="https://github.com/isaacs/m
-inimatch/commit/07a8e3dd983528cea7f9d7b47757f0e0edd17bc6"><code>07a8e3d<
-/code></a> 11.0.10</li> <li><a href="https://github.com/isaacs/minimatch
-/commit/1c1198638b1df8fa0d688b55380bbfbe59fee908"><code>1c11986</code></
-a> cache: copy options to an object with no prototype</li> <li><a href="
-https://github.com/isaacs/minimatch/commit/fbeb54c948d2e22f9e7d174aa8efe
-878dac54c68"><code>fbeb5
+turso_pg_catalog depended on turso_core only to build `Value`s for the
+built-in rows. That made the crate unusable by code that must not
+depend on the engine, such as a type analysis that works on the
+catalog alone.
 
-**File**: `serverless/javascript/differential/package-lock.json` (modified, +10/-10)
+A built-in row now writes its columns to a `RowSink`, with one call per
+column: null, integer, real, text. The generator emits the new calls.
+The crate keeps no engine types, and its own tests read rows through a
+small in-memory sink.
+
+The frontend implements `RowSink` for a vector of core values and uses
+it when its virtual table reads a built-in row. The values that a
+cursor returns do not change.
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +0/-1)
 ```diff
-@@ -29,10 +29,10 @@
-     },
-     "../../../bindings/javascript/packages/native": {
-       "name": "@tursodatabase/database",
--      "version": "0.9.0-pre.2",
-+      "version": "0.9.0-pre.8",
-       "license": "MIT",
-       "dependencies": {
--        "@tursodatabase/database-common": "^0.9.0-pre.2"
-+        "@tursodatabase/database-common": "^0.9.0-pre.8"
-       },
-       "devDependencies": {
-         "@napi-rs/cli": "^3.1.5",
-@@ -41,7 +41,7 @@
-         "drizzle-kit": "^0.31.4",
-         "drizzle-orm": "^0.45.2",
-         "typescript": "^5.9.2",
--        "vitest": "^4.1.11"
-+        "vitest": "^4.1.12"
-       }
-     },
-     "node_modules/@isaacs/fs-minipass": {
-@@ -58,9 +58,9 @@
-       }
-     },
-     "node_modules/@isaacs/nonrecursive-glob-match": {
--      "version": "1.0.3",
--      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
--      "integrity": "sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==",
-+      "version": "1.1.0",
-+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
-+      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
-       "dev": true,
-       "license": "BlueOak-1.0.0"
-     },
-@@ -1339,13 +1339,13 @@
-       }
-     },
-     "node_modules/minimatch": {
--      "version": "11.0.4",
--      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.4.tgz",
--      "integrity": "sha512-/UJ1dEoVQTjPNDh6SGlUo+ueLMmoHTas4q+8yaAR/5t6nLAIiBDJtoYUh20IYleix7ehiQkgczb84PE3uzHkxg==",
-+      "version": "11.0.10",
-+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
-+      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
-       "dev": true,
-       "license": "BlueOak-1.0.0",
-       "dependencies": {
--        "@isaacs/nonrecursive-glob-match": "^1.0.3",
-+        "@isaacs/nonrecursive-glob-match": "^1.1.0",
-         "brace-expansion": "^5.0.12"
-       },
-       "engines": {
+@@ -7469,7 +7469,6 @@ name = "turso_pg_catalog"
+ version = "0.9.0-pre.8"
+ dependencies = [
+  "ryu",
+- "turso_core",
+  "turso_pg_catalog_gen",
+ ]
+ 
 ```
 
----
-
-### Incident Patch 2: `280ebc4c` (2026-12-02)
-**Commit Message**: Merge 'testing/conformance: override tar to 8 to fix the pax header parser' from Pekka Enberg
-
-## Background
-
-The JavaScript conformance tests in `testing/conformance/javascript` use
-ava as the test runner. ava 6.4.1 depends on `@vercel/nft`, which
-depends on `@mapbox/node-pre-gyp`, which depends on `tar@^7.4.0`. The
-lockfile had tar 7.5.22. `@vercel/nft` uses node-pre-gyp only to find
-the path of a native binary. It does not pack or extract archives.
-
-## Problem
-
-tar 7.x reads a pax extended header one line at a time and does not use
-the record lengths. A file name that contains a newline lets an archive
-drop the real record and inject a forged path, size or linkpath (GHSA-
-rgjp-p5j7-w36x, Dependabot alert #802). Fifteen more tar advisories are
-open for the same lockfile (alerts #787 to #803). tar 8.0.2 is the first
-release that fixes all of them.
-
-Dependabot cannot make the update. No node-pre-gyp release accepts tar
-8, and no ava release removes the dependency. The only update path that
-npm finds is a downgrade of ava from 6.4.1 to 5.3.1.
-
-## Solution
-
-Add an npm override in `testing/conformance/javascript/package.json`
-that replaces tar 7.x with `^8.0.2`. The lockfile now has t
-
-**File**: `testing/conformance/javascript/package-lock.json` (modified, +7/-52)
+**File**: `postgres/catalog/Cargo.toml` (modified, +0/-3)
 ```diff
-@@ -18,10 +18,10 @@
-     },
-     "../../../bindings/javascript/packages/native": {
-       "name": "@tursodatabase/database",
--      "version": "0.9.0-pre.2",
-+      "version": "0.9.0-pre.8",
-       "license": "MIT",
-       "dependencies": {
--        "@tursodatabase/database-common": "^0.9.0-pre.2"
-+        "@tursodatabase/database-common": "^0.9.0-pre.8"
-       },
-       "devDependencies": {
-         "@napi-rs/cli": "^3.1.5",
-@@ -30,7 +30,7 @@
-         "drizzle-kit": "^0.31.4",
-         "drizzle-orm": "^0.45.2",
-         "typescript": "^5.9.2",
--        "vitest": "^4.1.11"
-+        "vitest": "^4.1.12"
-       }
-     },
-     "../../../serverless/javascript": {
-@@ -44,17 +44,6 @@
-         "typescript": "^5.9.2"
-       }
-     },
--    "node_modules/@isaacs/fs-minipass": {
--      "version": "4.0.1",
--      "dev": true,
--      "license": "ISC",
--      "dependencies": {
--        "minipass": "^7.0.4"
--      },
--      "engines": {
--        "node": ">=18.0.0"
--      }
--    },
-     "node_modules/@isaacs/nonrecursive-glob-match": {
-       "version": "1.0.3",
-       "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
-@@ -1673,17 +1662,6 @@
-         "node": ">=16 || 14 >=14.17"
-       }
-     },
--    "node_modules/minizlib": {
--      "version": "3.1.0",
--      "dev": true,
--      "license": "MIT",
--      "dependencies": {
--        "minipass": "^7.1.2"
--      },
--      "engines": {
--        "node": ">= 18"
--      }
--    },
-     "node_modules/mkdirp-classic": {
-       "version": "0.5.3",
-       "license": "MIT"
-@@ -2232,20 +2210,13 @@
-       }
-     },
-     "node_modules/tar": {
--      "version": "7.5.22",
--      "resolved": "https://registry.npmjs.org/tar/-/tar-7.5.22.tgz",
--      "integrity": "sha512-MFO/QzvtAOmJbkhOaCTvbGcFN9L9b+JunIsDwaKljSOdcLMea3NJ1k9Usz/rjdfSXTq4dfzfeS7W4p4YOAAHeA==",
-+      "version": "8.0.5",
-+      "resolved": "https://registry.npmjs.org/tar/-/tar-8.0.5.tgz",
-+      "integrity": "sha512-iYroSHv/iVs5Bfy7uXCZVTye64oecqEETP3jvxksDcJlf8E3hreHYyhT+Qu7b+JgniditLaQbk4ZujNAnPEX9w==",
-       "dev": true,
-       "license": "BlueOak-1.0.0",
--      "dependencies": {
--        "@isaacs/fs-minipass": "^4.0.0",
--        "chownr": "^3.0.0",
--        "minipass": "^7.1.2",
--        "minizlib": "^3.1.0",
--        "yallist": "^5.0.0"
--      },
-       "engines": {
--        "node": ">=18"
-+        "node": ">=22"
-       }
-     },
-     "node_modules/tar-fs": {
-@@ -2274,14 +2245,6 @@
-         "node": ">=6"
-       }
-     },
--    "node_modules/tar/node_modules/chownr": {
--      "version": "3.0.0",
--      "dev": true,
--      "license": "BlueOak-1.0.0",
--      "engines": {
--        "node": ">=18"
--      }
--    },
-     "node_modules/temp-dir": {
-       "version": "3.0.0",
-       "dev": true,
-@@ -2507,14 +2470,6 @@
-         "node": ">=10"
-       }
-     },
--    "node_modules/yallist": {
--      "version": "5.0.0",
--      "dev": true,
--      "license": "BlueOak-1.0.0",
--      "engines": {
--        "node": ">=18"
--      }
--    },
-     "node_modules/yargs": {
-       "version": "17.7.2",
-       "dev": true,
+@@ -12,9 +12,6 @@ workspace = true
+ 
+ [dependencies]
+ ryu = "1.0.19"
+-# The built-in rows of each catalog write themselves as values of core. A user of this crate
+-# chooses the other features of core. Core does not build without "fs".
+-turso_core = { path = "../../core", version = "0.9.0-pre.8", default-features = false, features = ["fs"] }
+ 
+ [dev-dependencies]
+ turso_pg_catalog_gen = { path = "generator" }
 ```
 
-**File**: `testing/conformance/javascript/package.json` (modified, +2/-1)
+**File**: `postgres/catalog/generator/src/column.rs` (modified, +6/-6)
 ```diff
-@@ -22,6 +22,7 @@
-     "@libsql/client": "^0.15.15"
-   },
-   "overrides": {
--    "glob@>=10 <14": "^14.0.3"
-+    "glob@>=10 <14": "^14.0.3",
-+    "tar@>=7 <8": "^8.0.2"
-   }
+@@ -106,9 +106,9 @@ impl<'a> Field<'a> {
+         self.kind.read(token).map(Some)
+     }
+ 
+-    /// The Rust expression that gives the value of this column as a
+-    /// `turso_core::Value`, for a row in `self`. It calls `value` of the
+-    /// module `builtin_rows` of `turso_pg_catalog`.
++    /// The Rust statement that writes the value of this column of a row in
++    /// `self` to `out`. It calls `put` of the module `builtin_rows` of
++    /// `turso_pg_catalog`.
+     pub(crate) fn value_expression(&self) -> String {
+         let name = self.name;
+         let wrapper = match self.kind {
+@@ -121,9 +121,9 @@ impl<'a> Field<'a> {
+             _ => None,
+         };
+         match (wrapper, self.nullable) {
+-            (None, _) => format!("value(self.{name})"),
+-            (Some(wrapper), false) => format!("value({wrapper}(self.{name}))"),
+-            (Some(wrapper), true) => format!("value(self.{name}.map({wrapper}))"),
++            (None, _) => format!("put(out, self.{name})"),
++            (Some(wrapper), false) => format!("put(out, {wrapper}(self.{name}))"),
++            (Some(wrapper), true) => format!("put(out, self.{name}.map({wrapper}))"),
+         }
+     }
  }
 ```
 
+**File**: `postgres/catalog/generator/src/emit.rs` (modified, +5/-7)
+```diff
+@@ -13,10 +13,8 @@ pub(crate) const HEADER: &str = "\
+ // Do not edit. To change this file, run postgres/catalog/update.sh or
+ // `cargo run -p turso_pg_catalog_gen`.
+ 
+-use turso_core::Value;
+-
+-use crate::builtin_rows::{value, Array, CatalogRow, CatalogRows, Vector};
+-use crate::builtin_catalog::{CatalogTable, BuiltinRows, BuiltinCatalog};
++use crate::builtin_rows::{put, Array, CatalogRow, CatalogRows, Vector};
++use crate::builtin_catalog::{CatalogTable, BuiltinRows, BuiltinCatalog, RowSink};
+ use crate::Oid;
+ ";
+ 
+@@ -198,8 +196,8 @@ fn emit_builtin_catalog(
+     code.push_str(&format!(
+         "
+ impl CatalogRow for {struct_name} {{
+-    fn write_values(&self, out: &mut Vec<Value>) {{
+-        out.extend([{values}]);
++    fn write_values(&self, out: &mut dyn RowSink) {{
++        {values};
+     }}
+ }}
+ 
+@@ -221,7 +219,7 @@ impl CatalogTable for {struct_name} {{
+     const ROWS: &'static dyn BuiltinRows = {table_name}_CATALOG.rows;
+ }}
+ ",
+-        values = values.join(", "),
++        values = values.join("; "),
+         key_columns = key_columns.join(", "),
+         column_types = column_types.join(", "),
+     ));
+```
+
+**File**: `postgres/catalog/src/builtin_catalog.rs` (modified, +14/-6)
+```diff
+@@ -8,8 +8,6 @@
+ 
+ use std::ops::Range;
+ 
+-use turso_core::Value;
+-
+ use crate::Oid;
+ 
+ /// A system catalog of PostgreSQL: its SQL and its built-in rows. The
+@@ -38,6 +36,16 @@ pub trait CatalogTable: 'static {
+     const ROWS: &'static dyn BuiltinRows;
+ }
+ 
++/// Where a built-in row writes its values, one call for each column in
++/// column order. The user of the crate chooses how a value is stored.
++pub trait RowSink {
++    fn null(&mut self);
++    fn integer(&mut self, value: i64);
++    fn real(&mut self, value: f64);
++    fn text(&mut self, value: &'static str);
++    fn text_owned(&mut self, value: String);
++}
++
+ /// A catalog with its SQL and its built-in rows.
+ pub struct BuiltinCatalog {
+     /// The name of the catalog, such as `pg_proc`.
+@@ -69,10 +77,10 @@ pub trait BuiltinRows: Send + Sync {
+         self.len() == 0
+     }
+ 
+-    /// Writes the values of the row at `index`, in column order, to the end
+-    /// of `out`. The caller gives an empty `out`. When the table has an
+-    /// `INTEGER PRIMARY KEY` column, the value of that column is an integer.
+-    fn row(&self, index: usize, out: &mut Vec<Value>);
++    /// Writes the values of the row at `index`, in column order, to `out`.
++    /// When the table has an `INTEGER PRIMARY KEY` column, the value of that
++    /// column is an integer.
++    fn row(&self, index: usize, out: &mut dyn RowSink);
+ 
+     /// The position of the `INTEGER PRIMARY KEY` column in a row, or None
+     /// when the table has no such column.
+```
+
+**File**: `postgres/catalog/src/builtin_rows.rs` (modified, +76/-70)
+```diff
+@@ -5,9 +5,7 @@
+ //! ([`CatalogRow`]) and a [`CatalogRows`] over its table. The documentation
+ //! of `turso_pg_catalog_gen` gives the value of each type.
+ 
+-use turso_core::Value;
+-
+-use crate::builtin_catalog::BuiltinRows;
++use crate::builtin_catalog::{BuiltinRows, RowSink};
+ 
+ use crate::text_out::{float4_as_f64, push_array, push_vector, Float4};
+ use crate::Oid;
+@@ -16,7 +14,7 @@ use crate::Oid;
+ pub(crate) trait CatalogRow: Sync + 'static {
+     /// Writes the values of the row, in the order of the columns of the
+     /// `CREATE_SQL` of the catalog, to the end of `out`.
+-    fn write_values(&self, out: &mut Vec<Value>);
++    fn write_values(&self, out: &mut dyn RowSink);
+ }
+ 
+ /// The built-in rows of a catalog, over its table.
+@@ -67,7 +65,7 @@ impl<R: CatalogRow> BuiltinRows for CatalogRows<R> {
+         self.rows.len()
+     }
+ 
+-    fn row(&self, index: usize, out: &mut Vec<Value>) {
++    fn row(&self, index: usize, out: &mut dyn RowSink) {
+         self.rows[index].write_values(out);
+     }
+ 
+@@ -117,14 +115,14 @@ impl<R: CatalogRow> BuiltinRows for CatalogRows<R> {
+     }
+ }
+ 
+-/// The value of a column of a row.
+-pub(crate) fn value(value: impl ToValue) -> Value {
+-    value.to_value()
++/// Writes the value of a column of a row to `out`.
++pub(crate) fn put(out: &mut dyn RowSink, value: impl ToValue) {
++    value.write(out);
+ }
+ 
+ /// A field of a row that is a column of the built-in catalog.
+ pub(crate) trait ToValue {
+-    fn to_value(self) -> Value;
++    fn write(self, out: &mut dyn RowSink);
+ }
+ 
+ /// An `oidvector` or `int2vector`, whose text separates the elements with
+@@ -135,110 +133,113 @@ pub(crate) struct Vector<T: 'static>(pub(crate) &'static [T]);
+ pub(crate) struct Array<T: 'static>(pub(crate) &'static [T]);
+ 
+ impl<T: ToValue> ToValue for Option<T> {
+-    fn to_value(self) -> Value {
+-        self.map_or(Value::Null, ToValue::to_value)
++    fn write(self, out: &mut dyn RowSink) {
++        match self {
++            Some(value) => value.write(out),
++            None => out.null(),
++        }
+     }
+ }
+ 
+ /// An oid or an xid.
+ impl ToValue for u32 {
+-    fn to_value(self) -> Value {
+-        Value::from_i64(i64::from(self))
++    fn write(self, out: &mut dyn RowSink) {
++        out.integer(i64::from(self));
+     }
+ }
+ 
+ impl ToValue for i16 {
+-    fn to_value(self) -> Value {
+-        Value::from_i64(i64::from(self))
++    fn write(self, out: &mut dyn RowSink) {
++        out.integer(i64::from(self));
+     }
+ }
+ 
+ impl ToValue for i32 {
+-    fn to_value(self) -> Value {
+-        Value::from_i64(i64::from(self))
++    fn write(self, out: &mut dyn RowSink) {
++        out.integer(i64::from(self));
+     }
+ }
+ 
+ impl ToValue for i64 {
+-    fn to_value(self) -> Value {
+-        Value::from_i64(self)
++    fn write(self, out: &mut dyn RowSink) {
++        out.integer(self);
+     }
+ }
+ 
+ impl ToValue for f32 {
+-    fn to_value(self) -> Value {
+-        Value::from_f64(float4_as_f64(self))
++    fn write(self, out: &mut dyn RowSink) {
++        out.real(float4_as_f64(self));
+     }
+ }
+ 
+ impl ToValue for bool {
+-    fn to_value(self) -> Value {
+-        Value::from_i64(i64::from(self))
++    fn write(self, out: &mut dyn RowSink) {
++        out.integer(i64::from(self));
+     }
+ }
+ 
+ /// A `"char"`, which the generator makes sure is ASCII.
+ impl ToValue for char {
+-    fn to_value(self) -> Value {
++    fn write(self, out: &mut dyn RowSink) {
+         assert!(
+             self.is_ascii(),
+             "a \"char\" of a catalog is ASCII: {self:?}"
+         );
+         let byte = self as usize;
+-        Value::from_text(&ASCII[byte..byte + 1])
++        out.text(&ASCII[byte..byte + 1]);
+     }
+ }
+ 
+ impl ToValue for &'static str {
+-    fn to_value(self) -> Value {
+-        Value::from_text(self)
++    fn write(self, out: &mut dyn RowSink) {
++        out.text(self);
+     }
+ }
+ 
+ impl<T: std::fmt::Display> ToValue for Vector<T> {
+-    fn to_value(self) -> Value {
++    fn write(self, out: &mut dyn RowSink) {
+         let mut text = String::new();
+         push_vector(self.0, &mut text);
+-        Value::from_text(text)
++        out.text_owned(text);
+     }
+ }
+ 
+ impl ToValue for Array<Oid> {
+-    fn to_value(self) -> Value {
+-        array_value(self.0)
++    fn write(self, out: &mut dyn RowSink) {
++        write_array(self.0, out);
+     }
+ }
+ 
+ impl ToValue for Array<i16> {
+-    fn to_value(self) -> Value {
+-        array_value(self.0)
++    fn write(self, out: &mut dyn RowSink) {
++        write_array(self.0, out);
+     }
+ }
+ 
+ impl ToValue for Array<char> {
+-    fn to_value(self) -> Value {
+-        array_value(self.0)
++    fn write(self, out: &mut dyn RowSink) {
++        write_array(self.0, out);
+     }
+ }
+ 
+ impl ToValue for Array<&'static str> {
+-    fn to_value(self) -> Value {
+-        array_value(self.0)
++    fn write(self, out: &mut dyn RowSink) {
++        write_array(self.0, out);
+     }
+ }
+ 
+ /// An array of `float4`, whose elements have the text of `float4out`.
+ impl ToValue for Array<f32> {
+-    fn to
+```
+
+**File**: `postgres/catalog/src/cell.rs` (added, +44/-0)
+```diff
+@@ -0,0 +1,44 @@
++use crate::RowSink;
++
++#[derive(Debug, Clone, PartialEq)]
++pub(crate) enum Cell {
++    Null,
++    Integer(i64),
++    Real(f64),
++    Text(String),
++}
++
++impl Cell {
++    pub(crate) fn text(text: &str) -> Self {
++        Cell::Text(text.to_string())
++    }
++
++    pub(crate) fn as_int(&self) -> Option<i64> {
++        match self {
++            Cell::Integer(integer) => Some(*integer),
++            _ => None,
++        }
++    }
++}
++
++impl RowSink for Vec<Cell> {
++    fn null(&mut self) {
++        self.push(Cell::Null);
++    }
++
++    fn integer(&mut self, value: i64) {
++        self.push(Cell::Integer(value));
++    }
++
++    fn real(&mut self, value: f64) {
++        self.push(Cell::Real(value));
++    }
++
++    fn text(&mut self, value: &'static str) {
++        self.push(Cell::text(value));
++    }
++
++    fn text_owned(&mut self, value: String) {
++        self.push(Cell::Text(value));
++    }
++}
+```
+
+**File**: `postgres/catalog/src/generated.rs` (modified, +130/-132)
+```diff
+@@ -2,10 +2,8 @@
+ // Do not edit. To change this file, run postgres/catalog/update.sh or
+ // `cargo run -p turso_pg_catalog_gen`.
+ 
+-use turso_core::Value;
+-
+-use crate::builtin_rows::{value, Array, CatalogRow, CatalogRows, Vector};
+-use crate::builtin_catalog::{CatalogTable, BuiltinRows, BuiltinCatalog};
++use crate::builtin_rows::{put, Array, CatalogRow, CatalogRows, Vector};
++use crate::builtin_catalog::{CatalogTable, BuiltinRows, BuiltinCatalog, RowSink};
+ use crate::Oid;
+ 
+ /// A row of `pg_aggregate`.
+@@ -217,8 +215,8 @@ impl PgAggregate {
+ }
+ 
+ impl CatalogRow for PgAggregate {
+-    fn write_values(&self, out: &mut Vec<Value>) {
+-        out.extend([value(self.aggfnoid), value(self.aggkind), value(self.aggnumdirectargs), value(self.aggtransfn), value(self.aggfinalfn), value(self.aggcombinefn), value(self.aggserialfn), value(self.aggdeserialfn), value(self.aggmtransfn), value(self.aggminvtransfn), value(self.aggmfinalfn), value(self.aggfinalextra), value(self.aggmfinalextra), value(self.aggfinalmodify), value(self.aggmfinalmodify), value(self.aggsortop), value(self.aggtranstype), value(self.aggtransspace), value(self.aggmtranstype), value(self.aggmtransspace), value(self.agginitval), value(self.aggminitval)]);
++    fn write_values(&self, out: &mut dyn RowSink) {
++        put(out, self.aggfnoid); put(out, self.aggkind); put(out, self.aggnumdirectargs); put(out, self.aggtransfn); put(out, self.aggfinalfn); put(out, self.aggcombinefn); put(out, self.aggserialfn); put(out, self.aggdeserialfn); put(out, self.aggmtransfn); put(out, self.aggminvtransfn); put(out, self.aggmfinalfn); put(out, self.aggfinalextra); put(out, self.aggmfinalextra); put(out, self.aggfinalmodify); put(out, self.aggmfinalmodify); put(out, self.aggsortop); put(out, self.aggtranstype); put(out, self.aggtransspace); put(out, self.aggmtranstype); put(out, self.aggmtransspace); put(out, self.agginitval); put(out, self.aggminitval);
+     }
+ }
+ 
+@@ -275,8 +273,8 @@ impl PgAm {
+ }
+ 
+ impl CatalogRow for PgAm {
+-    fn write_values(&self, out: &mut Vec<Value>) {
+-        out.extend([value(self.oid), value(self.amname), value(self.amhandler), value(self.amtype)]);
++    fn write_values(&self, out: &mut dyn RowSink) {
++        put(out, self.oid); put(out, self.amname); put(out, self.amhandler); put(out, self.amtype);
+     }
+ }
+ 
+@@ -1277,8 +1275,8 @@ impl PgAmop {
+ }
+ 
+ impl CatalogRow for PgAmop {
+-    fn write_values(&self, out: &mut Vec<Value>) {
+-        out.extend([value(self.oid), value(self.amopfamily), value(self.amoplefttype), value(self.amoprighttype), value(self.amopstrategy), value(self.amoppurpose), value(self.amopopr), value(self.amopmethod), value(self.amopsortfamily)]);
++    fn write_values(&self, out: &mut dyn RowSink) {
++        put(out, self.oid); put(out, self.amopfamily); put(out, self.amoplefttype); put(out, self.amoprighttype); put(out, self.amopstrategy); put(out, self.amoppurpose); put(out, self.amopopr); put(out, self.amopmethod); put(out, self.amopsortfamily);
+     }
+ }
+ 
+@@ -2044,8 +2042,8 @@ impl PgAmproc {
+ }
+ 
+ impl CatalogRow for PgAmproc {
+-    fn write_values(&self, out: &mut Vec<Value>) {
+-        out.extend([value(self.oid), value(self.amprocfamily), value(self.amproclefttype), value(self.amprocrighttype), value(self.amprocnum), value(self.amproc)]);
++    fn write_values(&self, out: &mut dyn RowSink) {
++        put(out, self.oid); put(out, self.amprocfamily); put(out, self.amproclefttype); put(out, self.amprocrighttype); put(out, self.amprocnum); put(out, self.amproc);
+     }
+ }
+ 
+@@ -2095,8 +2093,8 @@ impl PgAttrdef {
+ }
+ 
+ impl CatalogRow for PgAttrdef {
+-    fn write_values(&self, out: &mut Vec<Value>) {
+-        out.extend([value(self.oid), value(self.adrelid), value(self.adnum), value(self.adbin)]);
++    fn write_values(&self, out: &mut dyn RowSink) {
++        put(out, self.oid); put(out, self.adrelid); put(out, self.adnum); put(out, self.adbin);
+     }
+ }
+ 
+@@ -2163,8 +2161,8 @@ impl PgAttribute {
+ }
+ 
+ impl CatalogRow for PgAttribute {
+-    fn write_values(&self, out: &mut Vec<Value>) {
+-        out.extend([value(self.attrelid), value(self.attname), value(self.atttypid), value(self.attlen), value(self.attnum), value(self.atttypmod), value(self.attndims), value(self.attbyval), value(self.attalign), value(self.attstorage), value(self.attcompression), value(self.attnotnull), value(self.atthasdef), value(self.atthasmissing), value(self.attidentity), value(self.attgenerated), value(self.attisdropped), value(self.attislocal), value(self.attinhcount), value(self.attcollation), value(self.attstattarget), value(self.attacl.map(Array)), value(self.attoptions.map(Array)), value(self.attfdwoptions.map(Array)), value(self.attmissingval)]);
++    fn write_values(&self, out: &mut dyn RowSink) {
++        put(out, self.attrelid); put(out, self.attname); put(out, self.atttypid); put(out, self.attlen); put(out, self.attnum); put(out, self.atttypmod); put(out, self.attndims); put(out, self.attbyval); put(out, self.attalign); 
+```
+
 ---
 
-### Incident Patch 3: `7097e838` (2026-12-02)
-**Commit Message**: Merge 'fix CI on main: ast-grep rest patterns and stale E-123 gap test' from Nikita Sivukhin
+### Incident Patch 2: `cefc142d` (2026-12-05)
+**Commit Message**: Merge 'core/schema: import turso_debug_assert' from Jussi Saurio
 
 ## Background
 
-CI on main runs the ast-grep rules in the clippy job. One rule is `no-
-rest-in-ast-patterns`. The nextest job runs the PostgreSQL gap tests. A
-gap test asserts the old, wrong behavior of tursopg.
+`core/schema.rs` on main uses `turso_debug_assert!` at line 1837.
 
 ## Problem
 
-Run 46949133247 on main (7d38ad9606) failed in two jobs:
-
-* clippy: three `..` patterns on `ast::Expr` in
-`core/translate/optimizer/constraints.rs` came from the merge of
-205ab0f6ad. The rule rejects them.
-* nextest:
-`gap_e_123_...drop_of_the_column_of_a_foreign_key_to_another_schema`
-expects SQLSTATE 42601. Commit 4cfd4a4012 made `DROP COLUMN` drop the
-`REFERENCES` clause, so the statement now succeeds.
-
-The two merges did not conflict, so each passed CI alone.
+Main does not build: `cannot find macro turso_debug_assert in this
+scope`. #13248 moved the other uses of the macro to
+`core/schema/indexes.rs` and removed the import from `core/schema.rs`.
+#13241 added a new use in `core/schema.rs`. Each PR built alone.
+Together they do not.
 
 ## Solution
 
-* Name every field of `FunctionCall`, `InList` and `SubqueryResult` in
-the three patterns. No behavior change.
-* Replace the gap test with a normal test. It drops the column, checks
-the rows, and deletes user 1 as PostgreSQL does.
+Import `turso_debug_assert` in `core/schema.rs` again.
 
 ## Results
 
-* `scripts/lint/run.sh`: exit 0.
-* `cargo fmt --check`: exit 0.
-* `cargo test -p turso_pg_tests --test integration_tests --
-cross_schema_foreign_keys`: 99 pa
+`cargo check -p turso_core` passes.
 
-**File**: `core/translate/optimizer/constraints.rs` (modified, +17/-7)
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+Closes #13249
+
+**File**: `core/schema.rs` (modified, +1/-1)
 ```diff
-@@ -1664,11 +1664,17 @@ fn null_test(expr: &ast::Expr) -> Option<(&ast::Expr, bool)> {
- /// Port of SQLite's `sqlite3ExprIsIIF` (expr.c).
- fn iif_condition(expr: &ast::Expr) -> Option<&ast::Expr> {
-     let (condition, otherwise) = match unwrap_parens(expr).unwrap_or(expr) {
--        ast::Expr::FunctionCall { name, args, .. }
--            if matches!(
--                Func::resolve_function(name.as_str(), args.len()),
--                Ok(Some(Func::Scalar(ScalarFunc::Iif)))
--            ) =>
-+        ast::Expr::FunctionCall {
-+            name,
-+            args,
-+            distinctness: _distinctness,
-+            order_by: _order_by,
-+            within_group: _within_group,
-+            filter_over: _filter_over,
-+        } if matches!(
-+            Func::resolve_function(name.as_str(), args.len()),
-+            Ok(Some(Func::Scalar(ScalarFunc::Iif)))
-+        ) =>
-         {
-             match args.as_slice() {
-                 [condition, _] => (condition, None),
-@@ -1729,15 +1735,19 @@ fn expr_implies_not_null(expr: &ast::Expr, operand: &ast::Expr, when_not_null: b
-     match expr {
-         // `x IN (...)` and `x NOT IN (...)` are NULL for a NULL x, unless the
-         // list is empty.
--        ast::Expr::InList { lhs, rhs, .. } => !rhs.is_empty() && implies(lhs, true),
-+        ast::Expr::InList {
-+            lhs,
-+            rhs,
-+            not: _not,
-+        } => !rhs.is_empty() && implies(lhs, true),
+@@ -17,7 +17,6 @@ use crate::translate::expr::{
+ use crate::translate::index::{resolve_index_method_parameters, resolve_sorted_columns};
+ use crate::translate::planner::ROWID_STRS;
+ use crate::translate::schema::type_def_uses_type;
+-use crate::turso_assert;
+ use crate::type_ordering::TypeOrdering;
+ use crate::types::IOResultOr;
+ use crate::types::StrictType;
+@@ -26,6 +25,7 @@ use crate::types::{IOResult, ImmutableRecord, ImmutableRecordRef};
+ use crate::util::{is_builtin_strict_type, normalize_ident};
+ use crate::vdbe::affinity::Affinity;
+ use crate::vdbe::CursorID;
++use crate::{turso_assert, turso_debug_assert};
+ use smallvec::SmallVec;
  
-         // A subquery can return no rows. `x IN (...)` is then FALSE for a
-         // NULL x, and `x NOT IN (...)` is TRUE.
-         ast::Expr::SubqueryResult {
-             lhs: Some(lhs),
-             not_in: false,
-             query_type: ast::SubqueryType::In { .. },
--            ..
-+            subquery_id: _subquery_id,
-         } => !when_not_null && implies(lhs, true),
- 
-         // `x BETWEEN y AND z` can be FALSE when one of its inputs is NULL.
+ /// Simple view structure for non-materialized views
 ```
 
-**File**: `postgres/tests/integration/postgres/cross_schema_foreign_keys/schema_changes.rs` (modified, +6/-14)
+---
+
+### Incident Patch 3: `f5003760` (2026-12-05)
+**Commit Message**: core/schema: import turso_debug_assert
+
+Two PRs merged together: one removed the import and the other added a use of the macro.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `core/schema.rs` (modified, +1/-1)
 ```diff
-@@ -379,26 +379,18 @@ fn gap_e_122_tursopg_returns_wrong_result_alter_table_adds_a_column_that_referen
-     );
- }
+@@ -17,7 +17,6 @@ use crate::translate::expr::{
+ use crate::translate::index::{resolve_index_method_parameters, resolve_sorted_columns};
+ use crate::translate::planner::ROWID_STRS;
+ use crate::translate::schema::type_def_uses_type;
+-use crate::turso_assert;
+ use crate::type_ordering::TypeOrdering;
+ use crate::types::IOResultOr;
+ use crate::types::StrictType;
+@@ -26,6 +25,7 @@ use crate::types::{IOResult, ImmutableRecord, ImmutableRecordRef};
+ use crate::util::{is_builtin_strict_type, normalize_ident};
+ use crate::vdbe::affinity::Affinity;
+ use crate::vdbe::CursorID;
++use crate::{turso_assert, turso_debug_assert};
+ use smallvec::SmallVec;
  
--// E-123: DROP COLUMN of a foreign key column
--// tursopg: SQLSTATE 42601, the column cannot be dropped because the foreign
--// key names it.
--// PostgreSQL: drops the column and its foreign key. After that, user 1 can be
--// deleted.
- #[turso_macros::test]
--fn gap_e_123_tursopg_returns_wrong_result_drop_of_the_column_of_a_foreign_key_to_another_schema(
--    db: TempDatabase,
--) {
-+fn drop_of_the_column_of_a_foreign_key_to_another_schema_drops_the_foreign_key(db: TempDatabase) {
-     // GIVEN: users 1 and 2 in `auth`, and profile 10 of user 1 in `public`.
-     let conn = connect_to_users_and_profiles(&db);
- 
-     // WHEN: the column `user_id` of `profiles` is dropped.
--    let error = conn
--        .execute("ALTER TABLE profiles DROP COLUMN user_id")
--        .unwrap_err();
-+    conn.execute("ALTER TABLE profiles DROP COLUMN user_id")
-+        .unwrap();
- 
--    // THEN: the statement fails, and the column and the foreign key stay.
--    assert_eq!(error.sqlstate, "42601");
--    assert_eq!(rows(&conn, "SELECT id, user_id FROM profiles"), "10|1");
-+    // THEN: the column is gone, and user 1 can be deleted.
-+    assert_eq!(rows(&conn, "SELECT id FROM profiles"), "10");
-+    conn.execute("DELETE FROM auth.users WHERE id = 1").unwrap();
- }
- 
- // E-124: ALTER TABLE SET SCHEMA
+ /// Simple view structure for non-materialized views
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13012** (closed): postgres/tests: unlock the gap test for dropping a foreign key column (@glommer)
-- **PR #13009** (2026-12-02): fix CI on main: ast-grep rest patterns and stale E-123 gap test (@sivukhin)
-- **PR #12991** (2026-12-02): testing/conformance: override tar to 8 to fix the pax header parser (@penberg)
-- **PR #12985** (2026-12-02): core/translate/optimizer: pass the join order search inputs as one struct (@turso-github-handyman[bot])
-- **PR #12984** (2026-12-02): core: make CREATE TABLE AS and view column names unique like a subquery (@LeMikaelF)
-- **PR #12983** (closed): core/io: cut per-I/O heap allocations and unused locks (@jmqd)
+- **PR #13255** (2026-12-05): postgres/catalog: break the dependency on turso_core and read argument defaults (@glommer)
+- **PR #13249** (2026-12-05): core/schema: import turso_debug_assert (@jussisaurio)
+- **PR #13248** (2026-12-05): core/schema: find an index by name with a map (@jussisaurio)
+- **PR #13241** (2026-12-05): core/schema: load indexes and views in the order of SQLite (@jussisaurio)
+- **PR #13227** (2026-12-05): core/schema: hold the view column rename state in one struct (@turso-github-handyman[bot])
+- **PR #13225** (2026-12-05): core: give statement entry points a root bind scope (@jussisaurio)
 
 ---
 
@@ -1866,55 +2047,6 @@ cross_schema_foreign_keys`: 99 pa
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Merge 'build(deps-dev): bump minimatch from 11.0.4 to 11.0.10 in /serverless/jav
-
-**RULE**:
-When implementing operations in `serverless/javascript/differential/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `5ea6ae88`: Merge 'build(deps-dev): bump minimatch from 11.0.4 to 11.0.10 in /serverless/javascript/differential' from app/dependabot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `serverless/javascript/differential/package-lock.json`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-      "version": "0.9.0-pre.8",
-        "@tursodatabase/database-common": "^0.9.0-pre.8"
-        "vitest": "^4.1.12"
-      "version": "1.1.0",
-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
-      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
-      "version": "11.0.10",
-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
-      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
-        "@isaacs/nonrecursive-glob-match": "^1.1.0",
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-      "version": "0.9.0-pre.2",
-        "@tursodatabase/database-common": "^0.9.0-pre.2"
-        "vitest": "^4.1.11"
-      "version": "1.0.3",
-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
-      "integrity": "sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==",
-      "version": "11.0.4",
-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.4.tgz",
-      "integrity": "sha512-/UJ1dEoVQTjPNDh6SGlUo+ueLMmoHTas4q+8yaAR/5t6nLAIiBDJtoYUh20IYleix7ehiQkgczb84PE3uzHkxg==",
-        "@isaacs/nonrecursive-glob-match": "^1.0.3",
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5ea6ae88` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

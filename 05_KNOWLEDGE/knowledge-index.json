@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T22:01:43.425Z",
+  "last_updated": "2026-12-05T22:12:12.889Z",
   "total_verified_learnings": 9231,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -113010,13 +113010,13 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
-      "source_version": "287d936f",
-      "content_hash": "d3a21e60ddbc7cf904faad9d9f224bcd7623b3cb8b6e40299368eb4ed2ea540d",
+      "source_version": "0cda97cf",
+      "content_hash": "0eb3ce3c1d7778d4e64bf2861ee8d931bb72da05edb964c4b4debd2273e0315c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T03:56:09.050Z"
+      "persisted_at": "2026-12-05T22:11:34.699Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
@@ -214046,13 +214046,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "slug": "tursodatabase-turso",
+      "slug": "tursodatabase-limbo",
       "platform": "github",
-      "source_url": "https://github.com/tursodatabase/turso",
-      "source_version": "287d936f",
-      "content_hash": "bb5df7bd2c2e69a077f8b81f2d86781401a8171d74777a7418cf21d607e162ab",
-      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "0cda97cf",
+      "content_hash": "9e5f656577b33242b31acfad0d2bcd19aba36bf0dfc21e8b7b186cddf754c839",
+      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
       "promoted_rules": [
         {
           "number": 8367,
@@ -214205,7 +214205,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T03:56:08.222Z",
+      "verified_at": "2026-12-05T22:11:34.086Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243849,9 +243849,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "6552999eef1cf45ca8dde55ae2f66c5b984ef5defe3bb1466218ff149c59bc5b",
+      "content_hash": "c39454e586d65fdf26f683b2e2aa415132a4335cf2f7a277dbfbfdde82b493f5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T22:01:43.425Z"
+      "persisted_at": "2026-12-05T22:12:12.889Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -266485,9 +266485,9 @@
       "title": "Technical Construction Intelligence: tursodatabase-limbo-learnings Core Invariants",
       "repository": "tursodatabase-limbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "7a2aeafaff5bbd6c304a37961bff529f4f45b64233a6426dbff63c52f862ee4e",
+      "content_hash": "35ad6b6ea5301ea00c2147b80f8f258e9be599f3bfd0d320bd40b94afbe611a4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T01:16:35.354Z"
+      "persisted_at": "2026-12-05T22:12:10.642Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-limbo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-limbo-learnings",
@@ -400715,7 +400715,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Ekam/Libra-TTS",
       "source_version": "hf-ekam-libra-tts",
-      "content_hash": "a3f7bdd78b37631e64cc7e9985633e126e31fab80e5e2087699f4fabf99900b9",
+      "content_hash": "6a223df761ab8a41b1e692b54e2800c8acf7ce44c3c21ef849b53661dd9aa038",
       "dossier_path": "07_PROJECT_LEARNING/hf-ekam-libra-tts-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ekam-libra-tts-learnings.md",
       "promoted_rules": [],
@@ -400724,7 +400724,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T00:25:49.771Z",
+      "verified_at": "2026-12-05T22:11:18.916Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -400741,9 +400741,9 @@
       "title": "Research & Knowledge Intelligence: Ekam/Libra-TTS Core Invariants",
       "repository": "Ekam/Libra-TTS",
       "source_version": "hf-ekam-libra-tts",
-      "content_hash": "a6d854b8d4ebc46b76cda6b401d52917caa774d036aea13055c7f670d0efa27e",
+      "content_hash": "2b5947d981d84c0881856ef38ef0e8392049f7de6bac36a68bcf7f2d2a35c9aa",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T00:25:50.386Z"
+      "persisted_at": "2026-12-05T22:11:19.546Z"
     },
     "rule-11663": {
       "learning_id": "rule-11663",
@@ -400827,9 +400827,9 @@
       "title": "Research & Knowledge Intelligence: hf-ekam-libra-tts-learnings Core Invariants",
       "repository": "hf-ekam-libra-tts-learnings",
       "source_version": "HEAD",
-      "content_hash": "77c1fc84a1f4400ee67f17d47bb0ee82669d4a779aaa5e95014a1c2a87b7c6b0",
+      "content_hash": "63ad7c0bd9edabdc504a6458e34103451ec41756672ce1fd027f06b62f3ddb9b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T00:26:45.855Z"
+      "persisted_at": "2026-12-05T22:11:37.976Z"
     },
     "rule-11664": {
       "learning_id": "rule-11664",

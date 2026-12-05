@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T22:01:27.438Z",
-  "total_cycles_completed": 15615,
-  "total_learnings_persisted": 15615,
+  "last_updated": "2026-12-05T22:11:34.409Z",
+  "total_cycles_completed": 15617,
+  "total_learnings_persisted": 15617,
   "total_rules_promoted": 13524,
   "history": [
-    {
-      "timestamp": "2026-12-05T04:41:22.241Z",
-      "repository": "poseljacob/Inkling-2-Mini-tweet-v5",
-      "learningId": "learn-huggingface-poseljacob-inkling-2-mini-tweet-v5",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T04:41:38.049Z",
-      "repository": "SeaQL/sea-orm",
-      "learningId": "learn-github-seaql-sea-orm",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T04:53:51.303Z",
       "repository": "baidu/Unlimited-SVG",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T22:01:27.438Z",
       "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
       "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T22:11:19.267Z",
+      "repository": "Ekam/Libra-TTS",
+      "learningId": "learn-huggingface-ekam-libra-tts",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T22:11:34.409Z",
+      "repository": "tursodatabase/turso",
+      "learningId": "learn-github-tursodatabase-turso",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

@@ -16500,3 +16500,6 @@
 | `CYCLE-20261205-4ZZT` | `2026-12-05T21:50:29.177Z` | `wzh4869/AppPorts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12484` | Yes (`1fdabdda...`) |
 | `CYCLE-20261205-567Q` | `2026-12-05T21:50:37.238Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12485` | Yes (`4c97299c...`) |
 | `CYCLE-20261205-J3WJ` | `2026-12-05T22:01:27.427Z` | `Venastine-Research/Xing4.0-29B-A4B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md` | Yes (`af1c6eea...`) |
+| `CYCLE-20261205-VSK6` | `2026-12-05T22:11:19.254Z` | `Ekam/Libra-TTS` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ekam-libra-tts-learnings.md` | Yes (`6a223df7...`) |
+| `CYCLE-20261205-W48T` | `2026-12-05T22:11:34.397Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md` | Yes (`9e5f6565...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T22:12:10.111Z` | `tursodatabase-limbo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-78509536` [Domain D] | Yes (`18e9e36e...`) |

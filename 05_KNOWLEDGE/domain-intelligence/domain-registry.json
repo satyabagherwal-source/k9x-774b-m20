@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T22:01:43.425Z",
-  "total_records": 3452,
+  "last_updated": "2026-12-05T22:12:12.889Z",
+  "total_records": 3453,
   "domains": {
     "A": {
       "total": 34,
@@ -99,7 +99,7 @@
       ]
     },
     "D": {
-      "total": 1235,
+      "total": 1236,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1335,7 +1335,8 @@
         "DOM-D-62FDB942",
         "domain_intelligence-research-knowledge-intelligence-hf-sliderforthewin-looped-qwen4-35b-a3b-learning",
         "domain_intelligence-research-knowledge-intelligence-aleph-alpha-bienenelfe-1-core-invariants",
-        "DOM-D-27420174"
+        "DOM-D-27420174",
+        "DOM-D-78509536"
       ]
     },
     "E": {
@@ -9661,10 +9662,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "d3a21e60ddbc7cf904faad9d9f224bcd7623b3cb8b6e40299368eb4ed2ea540d",
-      "created_at": "2026-12-05T03:56:09.050Z"
+      "content_hash": "0eb3ce3c1d7778d4e64bf2861ee8d931bb72da05edb964c4b4debd2273e0315c",
+      "created_at": "2026-12-05T22:11:34.699Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -19102,8 +19103,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "6552999eef1cf45ca8dde55ae2f66c5b984ef5defe3bb1466218ff149c59bc5b",
-      "created_at": "2026-12-05T22:01:43.425Z"
+      "content_hash": "c39454e586d65fdf26f683b2e2aa415132a4335cf2f7a277dbfbfdde82b493f5",
+      "created_at": "2026-12-05T22:12:12.889Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -25124,8 +25125,8 @@
       "title": "Technical Construction Intelligence: tursodatabase-limbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-learnings-technical-construction-intelligence-tursodatabase-.md",
       "repository": "tursodatabase-limbo-learnings",
-      "content_hash": "7a2aeafaff5bbd6c304a37961bff529f4f45b64233a6426dbff63c52f862ee4e",
-      "created_at": "2026-12-03T01:16:35.354Z"
+      "content_hash": "35ad6b6ea5301ea00c2147b80f8f258e9be599f3bfd0d320bd40b94afbe611a4",
+      "created_at": "2026-12-05T22:12:10.642Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-core-invariants",
@@ -53998,8 +53999,8 @@
       "title": "Research & Knowledge Intelligence: Ekam/Libra-TTS Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ekam-libra-tts-research-knowledge-intelligence-ekam-libra-tts-core-invariants.md",
       "repository": "Ekam/Libra-TTS",
-      "content_hash": "a6d854b8d4ebc46b76cda6b401d52917caa774d036aea13055c7f670d0efa27e",
-      "created_at": "2026-12-02T00:25:50.386Z"
+      "content_hash": "2b5947d981d84c0881856ef38ef0e8392049f7de6bac36a68bcf7f2d2a35c9aa",
+      "created_at": "2026-12-05T22:11:19.546Z"
     },
     "domain_intelligence-architecture-intelligence-different-ai-openwork-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-different-ai-openwork-learnings-core-invariants",
@@ -54058,8 +54059,8 @@
       "title": "Research & Knowledge Intelligence: hf-ekam-libra-tts-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ekam-libra-tts-learnings-research-knowledge-intelligence-hf-ekam-libra-tts-le.md",
       "repository": "hf-ekam-libra-tts-learnings",
-      "content_hash": "77c1fc84a1f4400ee67f17d47bb0ee82669d4a779aaa5e95014a1c2a87b7c6b0",
-      "created_at": "2026-12-02T00:26:45.855Z"
+      "content_hash": "63ad7c0bd9edabdc504a6458e34103451ec41756672ce1fd027f06b62f3ddb9b",
+      "created_at": "2026-12-05T22:11:37.976Z"
     },
     "domain_intelligence-research-knowledge-intelligence-oracomputing-inkling-2-mini-ora-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-oracomputing-inkling-2-mini-ora-gguf-core-invari",
@@ -59790,6 +59791,48 @@
       "repository": "clickhouse-clickhouse-learnings",
       "content_hash": "273998b43d7df6e9891cbde4ea86509526ae70522be477899be0be263bab9916",
       "created_at": "2026-12-05T21:50:44.373Z"
+    },
+    "DOM-D-78509536": {
+      "record_id": "DOM-D-78509536",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): tursodatabase/turso",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  \n> **Source**: github ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  \n> **Source Version**: `0cda97cf`  \n> **License**: MIT  \n> **Synthesized By**: zero-clone-structural-sy",
+      "content_hash": "18e9e36e5dffacc6915498e2bc6125dc6041cfda7c66af1ff0d870f6fb96ebb6",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  \n> **Source**: github ([https://github.com/tursod -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  \n> **Source**: github ([https://github.com/tursod",
+      "provenance": {
+        "source_uri": "project://tursodatabase-limbo/tursodatabase-limbo-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T22:11:38.235Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tursodatabase-limbo)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of tursodatabase-limbo"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-05T22:12:10.059Z"
     }
   }
 }

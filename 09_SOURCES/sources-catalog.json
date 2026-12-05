@@ -6263,10 +6263,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/limbo",
-    "sourceVersion": "1f03b579",
+    "sourceVersion": "0cda97cf",
     "license": "MIT",
-    "contentHash": "d735af27f38700360838c7f0b5da8cda957bed92a644a06e1885d3f784319209",
-    "lastHarvestedAt": "2026-12-04T23:34:53.197Z",
+    "contentHash": "9e5f656577b33242b31acfad0d2bcd19aba36bf0dfc21e8b7b186cddf754c839",
+    "lastHarvestedAt": "2026-12-05T22:11:34.403Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "carbon-design-system-carbon": {
@@ -13895,8 +13895,8 @@
     "sourceUrl": "https://huggingface.co/Ekam/Libra-TTS",
     "sourceVersion": "hf-ekam-libra-tts",
     "license": "Open-Source",
-    "contentHash": "a3f7bdd78b37631e64cc7e9985633e126e31fab80e5e2087699f4fabf99900b9",
-    "lastHarvestedAt": "2026-12-02T00:25:50.083Z",
+    "contentHash": "6a223df761ab8a41b1e692b54e2800c8acf7ce44c3c21ef849b53661dd9aa038",
+    "lastHarvestedAt": "2026-12-05T22:11:19.260Z",
     "learningId": "learn-huggingface-ekam-libra-tts"
   },
   "hf-oracomputing-inkling-2-mini-ora-gguf": {

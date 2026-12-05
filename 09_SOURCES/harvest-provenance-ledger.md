@@ -16533,3 +16533,6 @@ Every entry in this ledger must capture:
 | `learn-github-wzh4869-appports` | `https://github.com/wzh4869/AppPorts` | `77590941` | Multi-dimensional audit evidence | 2026-12-05T21:50:29.182Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `ea67c861` | Multi-dimensional audit evidence | 2026-12-05T21:50:37.243Z |
 | `learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf` | `https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF` | `hf-venasti` | Multi-dimensional audit evidence | 2026-12-05T22:01:27.433Z |
+| `learn-huggingface-ekam-libra-tts` | `https://huggingface.co/Ekam/Libra-TTS` | `hf-ekam-li` | Multi-dimensional audit evidence | 2026-12-05T22:11:19.260Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `0cda97cf` | Multi-dimensional audit evidence | 2026-12-05T22:11:34.403Z |
+| `learn-dom-d-78509536` | `project://tursodatabase-limbo` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md` | 2026-12-05T22:12:10.111Z |
