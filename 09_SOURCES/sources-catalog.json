@@ -1145,8 +1145,8 @@
     "sourceUrl": "https://huggingface.co/openai-community/gpt2",
     "sourceVersion": "hf-openai-community-gpt2",
     "license": "Open-Source",
-    "contentHash": "2e7a4c2c31fac3af35670e3459c052d3539c2c249b7267ea96f62c6eba794219",
-    "lastHarvestedAt": "2026-12-02T01:40:21.981Z",
+    "contentHash": "0805697a72c14e6f48cd9a8b573c3e2fba81b2e0123553804b5dce97150b843a",
+    "lastHarvestedAt": "2026-12-05T23:38:30.475Z",
     "learningId": "learn-huggingface-openai-community-gpt2"
   },
   "hf-qwen-qwen3-vl-8b-instruct": {
@@ -13523,10 +13523,10 @@
     "repository": "kividbio/kividb",
     "platform": "github",
     "sourceUrl": "https://github.com/kividbio/kividb",
-    "sourceVersion": "382af66f",
+    "sourceVersion": "5da74c98",
     "license": "AGPL-3.0",
-    "contentHash": "29b31398c81b91e53550d9480cbe497a9c7a00f447885006d05226c526a30f93",
-    "lastHarvestedAt": "2026-12-05T00:56:39.764Z",
+    "contentHash": "6bf01a65ee7f190179448b1d993dddc285461244226e201a7b7992c4d879715f",
+    "lastHarvestedAt": "2026-12-05T23:38:44.510Z",
     "learningId": "learn-github-kividbio-kividb"
   },
   "yetone-magpie": {

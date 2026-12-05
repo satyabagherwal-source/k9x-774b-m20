@@ -16520,3 +16520,6 @@
 | `CYCLE-20261205-9F75` | `2026-12-05T23:17:54.353Z` | `datalevin/datalevin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12492` | Yes (`93a4b96c...`) |
 | `CYCLE-20261205-M1U8` | `2026-12-05T23:27:43.568Z` | `FacebookAI/xlm-roberta-base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebookai-xlm-roberta-base-learnings.md` | Yes (`3a0fe11f...`) |
 | `CYCLE-20261205-M7Q1` | `2026-12-05T23:27:51.193Z` | `rafsoh/dimeApp` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12493` | Yes (`87ba52c4...`) |
+| `CYCLE-20261205-ZWZP` | `2026-12-05T23:38:30.469Z` | `openai-community/gpt2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-community-gpt2-learnings.md` | Yes (`0805697a...`) |
+| `CYCLE-20261205-07TL` | `2026-12-05T23:38:44.505Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12494` | Yes (`6bf01a65...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T23:39:19.072Z` | `kividbio-kividb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-4F509766` [Domain H] | Yes (`5c1d8b06...`) |

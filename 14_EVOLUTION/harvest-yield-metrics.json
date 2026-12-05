@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T23:27:51.204Z",
-  "total_cycles_completed": 15633,
-  "total_learnings_persisted": 15633,
-  "total_rules_promoted": 13532,
+  "last_updated": "2026-12-05T23:38:44.517Z",
+  "total_cycles_completed": 15635,
+  "total_learnings_persisted": 15635,
+  "total_rules_promoted": 13533,
   "history": [
-    {
-      "timestamp": "2026-12-05T06:09:00.725Z",
-      "repository": "databendlabs/databend",
-      "learningId": "learn-github-databendlabs-databend",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T06:20:31.351Z",
-      "repository": "black-forest-labs/FLUX.1-dev",
-      "learningId": "learn-huggingface-black-forest-labs-flux-1-dev",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T06:20:46.735Z",
       "repository": "paradedb/paradedb",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T23:27:51.204Z",
       "repository": "rafsoh/dimeApp",
       "learningId": "learn-github-rafsoh-dimeapp",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T23:38:30.481Z",
+      "repository": "openai-community/gpt2",
+      "learningId": "learn-huggingface-openai-community-gpt2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T23:38:44.517Z",
+      "repository": "kividbio/kividb",
+      "learningId": "learn-github-kividbio-kividb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

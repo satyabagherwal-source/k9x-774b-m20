@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T23:27:57.539Z",
+  "last_updated": "2026-12-05T23:39:21.109Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54518,11 +54518,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-9JRD",
+      "id": "CD-102D",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-9JRD-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-102D-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-05",
@@ -111684,6 +111684,37 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E79A88-cache-add-read-through-helper-with-stale.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-0820",
+      "directive_title": "the replication hub's write buffers are left out whether full or empt",
+      "source_repo": "kividbio/kividb",
+      "source_commit": "5da74c98",
+      "staged_file": "11_INBOX/candidate-directives/CD-0820-the-replication-hub-s-write-buffers-are-left-out-whether-full-or-empt.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-0YYI",
+      "directive_title": "maxmemory: the replication hub's write buffers are left out whether full or empt",
+      "source_repo": "kividbio-kividb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0YYI-maxmemory-the-replication-hub-s-write-buffers-are-left-out-whether-full-or-empt.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-7ACD4C",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7ACD4C-bump-version-number.md",
       "staged_date": "2026-12-05"
     }
   ]

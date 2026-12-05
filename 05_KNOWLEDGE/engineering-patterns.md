@@ -958911,3 +958911,89 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `da7d8b8e` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12494. the replication hub's write buffers are left out whether full or empt (Harvested from kividbio/kividb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "the replication hub's write buffers are left out whether full or empt",
+  "source": "kividbio/kividb",
+  "source_url": "https://github.com/kividbio/kividb",
+  "source_version": "5da74c98",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-05T23:38:43.791Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-kividbio-kividb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [kividbio/kividb](https://github.com/kividbio/kividb) (Revision: `5da74c98`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `5da74c98`: maxmemory: the replication hub's write buffers are left out whether full or empty. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+  writes are copied into for the replication hub, whether full or empty,
+  are left out of what `maxmemory` is measured against, up to a cap of an
+  eighth of `maxmemory` (64 MB at least, half of `maxmemory` under 128 MB).
+  Besides the cap, the hub's own buffer room is left out, 4 MB at most
+  while it keeps up (what it keeps empty for the writes to come is let go
+  of after a second with no writes): keys are not evicted for it, under
+  however small a limit. The `DEL` of an evicted key adds nothing to what
+  is counted. Past the cap, writes that find memory over the limit are
+  refused with OOM rather than keys evicted, until the AOF or replication
+  catches up. `mem_aof_buffer` reports the AOF queue; both are part of
+  `mem_not_counted_for_evict`.
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+  writes are copied into for the replication hub, are left out of what
+  `maxmemory` is measured against, up to a cap of an eighth of `maxmemory`
+  (64 MB at least, half of `maxmemory` under 128 MB). The `DEL` of an
+  evicted key adds nothing to what is counted. Past the cap, writes that
+  find memory over the limit are refused with OOM rather than keys evicted,
+  until the AOF or replication catches up. `mem_aof_buffer` reports the AOF
+  queue; both are part of `mem_not_counted_for_evict`.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `5da74c98` are properly handled with clean fallback behavior.

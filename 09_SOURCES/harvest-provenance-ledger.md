@@ -16553,3 +16553,6 @@ Every entry in this ledger must capture:
 | `learn-github-datalevin-datalevin` | `https://github.com/datalevin/datalevin` | `fc56446e` | Multi-dimensional audit evidence | 2026-12-05T23:17:54.358Z |
 | `learn-huggingface-facebookai-xlm-roberta-base` | `https://huggingface.co/FacebookAI/xlm-roberta-base` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-05T23:27:43.572Z |
 | `learn-github-rafsoh-dimeapp` | `https://github.com/rafsoh/dimeApp` | `060d532a` | Multi-dimensional audit evidence | 2026-12-05T23:27:51.198Z |
+| `learn-huggingface-openai-community-gpt2` | `https://huggingface.co/openai-community/gpt2` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-05T23:38:30.475Z |
+| `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `5da74c98` | Multi-dimensional audit evidence | 2026-12-05T23:38:44.510Z |
+| `learn-dom-h-4f509766` | `project://kividbio-kividb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kividbio-kividb-learnings.md` | 2026-12-05T23:39:19.072Z |

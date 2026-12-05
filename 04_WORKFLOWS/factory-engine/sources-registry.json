@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T23:27:54.969Z",
-    "lastVerified": "2026-12-05T23:27:54.969Z",
+    "lastChecked": "2026-12-05T23:38:48.046Z",
+    "lastVerified": "2026-12-05T23:38:48.046Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -133,8 +133,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T22:54:20.072Z",
-    "lastVerified": "2026-12-05T22:54:20.072Z",
+    "lastChecked": "2026-12-05T23:38:42.168Z",
+    "lastVerified": "2026-12-05T23:38:42.168Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -2079,8 +2079,8 @@
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T18:29:45.003Z",
-    "lastVerified": "2026-12-05T18:29:45.003Z",
+    "lastChecked": "2026-12-05T23:38:37.123Z",
+    "lastVerified": "2026-12-05T23:38:37.123Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
@@ -3127,9 +3127,9 @@
   "sorintlab-stolon": {
     "name": "stolon",
     "officialUrl": "https://github.com/sorintlab/stolon",
-    "lastChecked": "2026-12-05T02:35:30.285Z",
+    "lastChecked": "2026-12-05T23:38:34.611Z",
     "revisionIdentifier": "bcea7a75",
-    "lastVerified": "2026-12-05T02:35:30.285Z"
+    "lastVerified": "2026-12-05T23:38:34.611Z"
   },
   "milvus-io-bootcamp": {
     "name": "bootcamp",
@@ -6092,12 +6092,12 @@
     "officialUrl": "https://huggingface.co/openai-community/gpt2",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-02T01:40:21.196Z",
-    "lastVerified": "2026-12-02T01:40:21.196Z",
+    "lastChecked": "2026-12-05T23:38:29.654Z",
+    "lastVerified": "2026-12-05T23:38:29.654Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-openai-community-gpt2",
-    "contentHash": "2e7a4c2c31fac3af35670e3459c052d3539c2c249b7267ea96f62c6eba794219",
+    "contentHash": "0805697a72c14e6f48cd9a8b573c3e2fba81b2e0123553804b5dce97150b843a",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -7645,14 +7645,14 @@
     "officialUrl": "https://github.com/kividbio/kividb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T00:56:38.287Z",
-    "lastVerified": "2026-12-05T00:56:38.287Z",
+    "lastChecked": "2026-12-05T23:38:43.065Z",
+    "lastVerified": "2026-12-05T23:38:43.065Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kividbio-kividb",
-    "contentHash": "29b31398c81b91e53550d9480cbe497a9c7a00f447885006d05226c526a30f93",
+    "contentHash": "6bf01a65ee7f190179448b1d993dddc285461244226e201a7b7992c4d879715f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8150,9 +8150,9 @@
   "veirt-weathr": {
     "name": "weathr",
     "officialUrl": "https://github.com/Veirt/weathr",
-    "lastChecked": "2026-12-04T17:34:28.790Z",
+    "lastChecked": "2026-12-05T23:38:27.094Z",
     "revisionIdentifier": "7d403a0c",
-    "lastVerified": "2026-12-04T17:34:28.790Z"
+    "lastVerified": "2026-12-05T23:38:27.094Z"
   },
   "hf-speridlabs-iris-3b": {
     "name": "speridlabs/iris-3b",
@@ -11525,12 +11525,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "keyboardkit-keyboardkit": {
-    "name": "KeyboardKit/KeyboardKit",
+    "name": "KeyboardKit",
     "officialUrl": "https://github.com/KeyboardKit/KeyboardKit",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-03T09:17:46.110Z",
-    "lastVerified": "2026-12-03T09:17:46.110Z",
+    "lastChecked": "2026-12-05T23:38:32.233Z",
+    "lastVerified": "2026-12-05T23:38:32.233Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-keyboardkit-keyboardkit",
@@ -11539,7 +11539,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "192a9617"
   },
   "tanstack-query": {
     "name": "TanStack/query",

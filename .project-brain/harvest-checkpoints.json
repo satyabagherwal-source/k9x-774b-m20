@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T23:27:51.207Z",
+  "last_updated": "2026-12-05T23:38:44.520Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1520,14 +1520,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openai-community-gpt2",
-      "content_hash": "2e7a4c2c31fac3af35670e3459c052d3539c2c249b7267ea96f62c6eba794219",
-      "verified_at": "2026-12-02T01:40:21.990Z",
+      "content_hash": "0805697a72c14e6f48cd9a8b573c3e2fba81b2e0123553804b5dce97150b843a",
+      "verified_at": "2026-12-05T23:38:30.484Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T01:40:21.990Z"
+      "last_updated": "2026-12-05T23:38:30.484Z"
     },
     "Qwen/Qwen3-VL-8B-Instruct": {
       "repository": "Qwen/Qwen3-VL-8B-Instruct",
@@ -20406,14 +20406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kividbio-kividb",
-      "content_hash": "29b31398c81b91e53550d9480cbe497a9c7a00f447885006d05226c526a30f93",
-      "verified_at": "2026-12-05T00:56:39.774Z",
+      "content_hash": "6bf01a65ee7f190179448b1d993dddc285461244226e201a7b7992c4d879715f",
+      "verified_at": "2026-12-05T23:38:44.520Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T00:56:39.774Z"
+      "last_updated": "2026-12-05T23:38:44.520Z"
     },
     "yetone/magpie": {
       "repository": "yetone/magpie",

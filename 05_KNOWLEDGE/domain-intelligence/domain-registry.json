@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T23:27:57.764Z",
-  "total_records": 3454,
+  "last_updated": "2026-12-05T23:39:21.400Z",
+  "total_records": 3457,
   "domains": {
     "A": {
       "total": 34,
@@ -2068,7 +2068,7 @@
       ]
     },
     "H": {
-      "total": 848,
+      "total": 851,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2917,7 +2917,10 @@
         "domain_intelligence-technical-construction-intelligence-minglink-dsh-infinite-gen-5-core-invariants",
         "DOM-H-1833D465",
         "domain_intelligence-technical-construction-intelligence-minglink-dsh-infinite-gen-5-learnings-core-i",
-        "DOM-H-9ED8140F"
+        "DOM-H-9ED8140F",
+        "domain_intelligence-technical-construction-intelligence-kividbio-kividb-core-invariants",
+        "DOM-H-4F509766",
+        "domain_intelligence-technical-construction-intelligence-kividbio-kividb-learnings-core-invariants"
       ]
     },
     "I": {
@@ -12845,8 +12848,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "aedbf20af0dcc6f545634561dc547e6ec56b8cd89f906f4b12079df1b0c67b04",
-      "created_at": "2026-12-05T23:18:00.518Z"
+      "content_hash": "1f50604d558eed7336905068a70e8ad80af429bcc8a2136d7f11fa7b737c130a",
+      "created_at": "2026-12-05T23:39:21.400Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -16368,8 +16371,8 @@
       "title": "Research & Knowledge Intelligence: openai-community/gpt2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-community-gpt2-research-knowledge-intelligence-openai-community-gpt2-c.md",
       "repository": "openai-community/gpt2",
-      "content_hash": "cacf1019c5cf3d895cea2f267c450d9d1cad00167941fd3a651bb45c75e1ef41",
-      "created_at": "2026-12-02T01:40:22.242Z"
+      "content_hash": "17fbe18ed194ce42d754d89a08fbe7885b29af410abefa9bc9b7b74b7c303fe5",
+      "created_at": "2026-12-05T23:38:30.764Z"
     },
     "domain_intelligence-architecture-intelligence-skyhook-io-radar-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-skyhook-io-radar-core-invariants",
@@ -16479,8 +16482,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-community-gpt2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-community-gpt2-learnings-research-knowledge-intelligence-hf-openai-com.md",
       "repository": "hf-openai-community-gpt2-learnings",
-      "content_hash": "d31dee3fc81d07179c72761b7673c0ecb0894ccb52edb46037f70fdf934904a1",
-      "created_at": "2026-12-02T01:41:19.952Z"
+      "content_hash": "a74fe6a6783dd86272de3e3ab9ee525d5a15fb0a84bad841506589b69270c75e",
+      "created_at": "2026-12-05T23:38:48.548Z"
     },
     "domain_intelligence-architecture-intelligence-skyhook-io-radar-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-skyhook-io-radar-learnings-core-invariants",
@@ -59876,6 +59879,58 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-05T22:43:02.812Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-kividbio-kividb-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-kividbio-kividb-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: kividbio/kividb Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kividbio-kividb-technical-construction-intelligence-kividbio-kividb-core-invaria.md",
+      "repository": "kividbio/kividb",
+      "content_hash": "20593b8292046827436a1949e2d6c52dd41c30032309b87d7f4b601f3b0b3c55",
+      "created_at": "2026-12-05T23:38:45.058Z"
+    },
+    "DOM-H-4F509766": {
+      "record_id": "DOM-H-4F509766",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "`no`: yes keeps when each key was last used and how often under every maxmemory-p",
+      "content": "`yes` keeps when each key was last used, and how often, under every `maxmemory-policy`, so that `OBJECT IDLETIME`, `OBJECT FREQ` and `RESTORE ... IDLETIME` work under `noeviction` as in Redis. It costs about 1.8 to 3.3% more instructions on a pipelined `GET` or `SET` (2.0% at the median), about 0.7% unpipelined, and no memory. `no` records only under an LRU, LFU or LRM policy. Changeable with `CONFIG SET`",
+      "content_hash": "5c1d8b06fcba9682dc157df143cc5946c042a50c9cce3dc848c94e80ff5aed8c",
+      "summary": "`yes` keeps when each key was last used, and how often, under every `maxmemory-policy`, so that `OBJECT IDLETIME`, `OBJECT FREQ` and `RESTOR -> `yes` keeps when each key was last used, and how often, under every `maxmemory-policy`, so that `OBJECT IDLETIME`, `OBJECT FREQ` and `RESTOR",
+      "provenance": {
+        "source_uri": "project://kividbio-kividb/kividbio-kividb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "`--key-access-tracking <yes\\",
+        "author_or_entity": "AI-Builder-Brain Project Learning (kividbio-kividb)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of kividbio-kividb"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-05T23:39:19.020Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-kividbio-kividb-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-kividbio-kividb-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: kividbio-kividb-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kividbio-kividb-learnings-technical-construction-intelligence-kividbio-kividb-le.md",
+      "repository": "kividbio-kividb-learnings",
+      "content_hash": "a17a75e7c097bae8309a6469784fbb33936679d02165cf53e41f0dddea521338",
+      "created_at": "2026-12-05T23:39:19.968Z"
     }
   }
 }
