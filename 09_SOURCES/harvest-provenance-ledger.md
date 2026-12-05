@@ -16349,3 +16349,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-xingchen-agi-teleocr` | `https://huggingface.co/XingChen-AGI/TeleOCR` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-05T07:14:05.170Z |
 | `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `7a76d99d` | Multi-dimensional audit evidence | 2026-12-05T07:14:08.276Z |
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `7d1948db` | Multi-dimensional audit evidence | 2026-12-05T07:14:21.493Z |
+| `learn-huggingface-rightnowai-duplex-v0` | `https://huggingface.co/RightNowAI/duplex-v0` | `hf-rightno` | Multi-dimensional audit evidence | 2026-12-05T07:23:12.977Z |

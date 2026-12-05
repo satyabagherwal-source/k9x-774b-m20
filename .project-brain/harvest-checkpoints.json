@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T07:14:21.505Z",
+  "last_updated": "2026-12-05T07:23:12.985Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -20901,14 +20901,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-rightnowai-duplex-v0",
-      "content_hash": "4e2c68e5db958db59090cd7cdf32f5c11724a86e8cf1e4e4bcb7f7b3298d8b77",
-      "verified_at": "2026-12-01T13:03:16.687Z",
+      "content_hash": "33e4793414fdb7ac5d9fbb17e96226a2edaffd738cda1246aecbf45da6fc091c",
+      "verified_at": "2026-12-05T07:23:12.985Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T13:03:16.687Z"
+      "last_updated": "2026-12-05T07:23:12.985Z"
     },
     "Ashmotv/H3-Style-Transfer-LoRA": {
       "repository": "Ashmotv/H3-Style-Transfer-LoRA",

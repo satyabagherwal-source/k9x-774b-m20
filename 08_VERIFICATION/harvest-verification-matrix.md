@@ -16316,3 +16316,4 @@
 | `CYCLE-20261205-TXWT` | `2026-12-05T07:14:05.165Z` | `XingChen-AGI/TeleOCR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xingchen-agi-teleocr-learnings.md` | Yes (`9fbf344e...`) |
 | `CYCLE-20261205-U0B3` | `2026-12-05T07:14:08.271Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12375` | Yes (`d82e579d...`) |
 | `CYCLE-20261205-UAI8` | `2026-12-05T07:14:21.488Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12376` | Yes (`073f7940...`) |
+| `CYCLE-20261205-5OLP` | `2026-12-05T07:23:12.973Z` | `RightNowAI/duplex-v0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-rightnowai-duplex-v0-learnings.md` | Yes (`33e47934...`) |

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-2QWO",
-    "timestamp": "2026-12-03T18:57:25.944Z",
-    "repository": "cachix/devenv",
-    "learningId": "learn-github-cachix-devenv",
-    "contentHash": "bd78e180cf129acff96bbf6e21f3cea599152c3dd6c812d2565f480d58039be5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-2WKA",
     "timestamp": "2026-12-03T18:57:33.274Z",
     "repository": "mattermost/mattermost",
@@ -7492,6 +7477,21 @@
     "contentHash": "073f7940000f8fc3e1cd44bc303cd5ab059d18a39cc49afafcdd9f40bd940fe0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-5OLP",
+    "timestamp": "2026-12-05T07:23:12.973Z",
+    "repository": "RightNowAI/duplex-v0",
+    "learningId": "learn-huggingface-rightnowai-duplex-v0",
+    "contentHash": "33e4793414fdb7ac5d9fbb17e96226a2edaffd738cda1246aecbf45da6fc091c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

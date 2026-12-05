@@ -3,7 +3,7 @@
 > **Source Version**: `hf-rightnowa`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T13:03:15.971Z  
+> **Timestamp**: 2026-12-05T07:23:12.364Z  
 > **Learning ID**: `learn-huggingface-rightnowai-duplex-v0`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-rightnowai-duplex-v0-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/RightNowAI/duplex-v0](https://huggingface.co/RightNowAI/duplex-v0))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T13:03:15.784Z  
+> **Harvest Timestamp**: 2026-12-05T07:23:12.225Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: audio-to-audio
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 68 downloads | 95 likes
+- **Stars / Engagement**: 1171 downloads | 244 likes
 
 ---
 

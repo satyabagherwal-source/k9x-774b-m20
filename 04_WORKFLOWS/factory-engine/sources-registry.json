@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T07:14:25.373Z",
-    "lastVerified": "2026-12-05T07:14:25.373Z",
+    "lastChecked": "2026-12-05T07:23:24.249Z",
+    "lastVerified": "2026-12-05T07:23:24.249Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -198,9 +198,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-05T02:24:46.731Z",
+    "lastChecked": "2026-12-05T07:23:19.252Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-05T02:24:46.731Z"
+    "lastVerified": "2026-12-05T07:23:19.252Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -223,9 +223,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-05T06:40:52.073Z",
+    "lastChecked": "2026-12-05T07:23:24.238Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-05T06:40:52.073Z"
+    "lastVerified": "2026-12-05T07:23:24.238Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1153,12 +1153,12 @@
     "officialUrl": "https://huggingface.co/RightNowAI/duplex-v0",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-01T13:03:15.784Z",
-    "lastVerified": "2026-12-01T13:03:15.784Z",
+    "lastChecked": "2026-12-05T07:23:12.225Z",
+    "lastVerified": "2026-12-05T07:23:12.225Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-rightnowai-duplex-v0",
-    "contentHash": "4e2c68e5db958db59090cd7cdf32f5c11724a86e8cf1e4e4bcb7f7b3298d8b77",
+    "contentHash": "33e4793414fdb7ac5d9fbb17e96226a2edaffd738cda1246aecbf45da6fc091c",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -2741,12 +2741,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "giancarloerra-socraticode": {
-    "name": "giancarloerra/SocratiCode",
+    "name": "SocratiCode",
     "officialUrl": "https://github.com/giancarloerra/SocratiCode",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-04T05:45:17.677Z",
-    "lastVerified": "2026-12-04T05:45:17.677Z",
+    "lastChecked": "2026-12-05T07:23:21.709Z",
+    "lastVerified": "2026-12-05T07:23:21.709Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-giancarloerra-socraticode",
@@ -2755,7 +2755,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "9809e8de"
   },
   "1jehuang-jcode": {
     "name": "1jehuang/jcode",
@@ -3309,9 +3310,9 @@
   "imsnif-bandwhich": {
     "name": "bandwhich",
     "officialUrl": "https://github.com/imsnif/bandwhich",
-    "lastChecked": "2026-12-03T23:39:40.378Z",
+    "lastChecked": "2026-12-05T07:23:09.312Z",
     "revisionIdentifier": "1899870c",
-    "lastVerified": "2026-12-03T23:39:40.378Z"
+    "lastVerified": "2026-12-05T07:23:09.312Z"
   },
   "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf": {
     "name": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
@@ -4720,8 +4721,8 @@
     "officialUrl": "https://github.com/hashicorp/terraform",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T07:17:46.905Z",
-    "lastVerified": "2026-12-04T07:17:46.905Z",
+    "lastChecked": "2026-12-05T07:23:16.729Z",
+    "lastVerified": "2026-12-05T07:23:16.729Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-hashicorp-terraform",
@@ -9803,9 +9804,9 @@
   "oliviertassinari-react-swipeable-views": {
     "name": "react-swipeable-views",
     "officialUrl": "https://github.com/oliviertassinari/react-swipeable-views",
-    "lastChecked": "2026-12-02T19:13:30.247Z",
+    "lastChecked": "2026-12-05T07:23:14.368Z",
     "revisionIdentifier": "c637ad7d",
-    "lastVerified": "2026-12-02T19:13:30.247Z"
+    "lastVerified": "2026-12-05T07:23:14.368Z"
   },
   "adobe-structured-data-validator": {
     "name": "structured-data-validator",

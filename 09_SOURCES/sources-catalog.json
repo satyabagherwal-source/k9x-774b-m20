@@ -13825,8 +13825,8 @@
     "sourceUrl": "https://huggingface.co/RightNowAI/duplex-v0",
     "sourceVersion": "hf-rightnowai-duplex-v0",
     "license": "Open-Source",
-    "contentHash": "4e2c68e5db958db59090cd7cdf32f5c11724a86e8cf1e4e4bcb7f7b3298d8b77",
-    "lastHarvestedAt": "2026-12-01T13:03:16.678Z",
+    "contentHash": "33e4793414fdb7ac5d9fbb17e96226a2edaffd738cda1246aecbf45da6fc091c",
+    "lastHarvestedAt": "2026-12-05T07:23:12.977Z",
     "learningId": "learn-huggingface-rightnowai-duplex-v0"
   },
   "hf-ashmotv-h3-style-transfer-lora": {
