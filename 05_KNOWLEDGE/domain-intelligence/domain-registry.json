@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T11:47:58.661Z",
+  "last_updated": "2026-12-05T11:59:15.226Z",
   "total_records": 3429,
   "domains": {
     "A": {
@@ -10369,8 +10369,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4.1-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-research-knowledge-intelligence-deepseek-ai-d.md",
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
-      "content_hash": "3300c3cde019ebe2e25338b0a088f0b7b22a51297f774aa3807dfcd2281f4b29",
-      "created_at": "2026-12-01T16:19:48.721Z"
+      "content_hash": "ecce6137e39d6405f2f75dabdb20f52136eb943f40455a0afcd7c5f54b78875d",
+      "created_at": "2026-12-05T11:59:00.949Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-react-native-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-react-native-core-invariants",
@@ -10438,8 +10438,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4.1-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-deepseek-ai-deepseek-v4.1-flash-learnings",
-      "content_hash": "5b6b9e563b04d761c23f89366e5a401f1a1563c68e093108cd5338f8c82f4a14",
-      "created_at": "2026-12-01T16:20:10.150Z"
+      "content_hash": "5ee37be8b95310b5c34352b49cd0a51293825736a6ade6fb06e462c0adadd473",
+      "created_at": "2026-12-05T11:59:12.162Z"
     },
     "domain_intelligence-research-knowledge-intelligence-efficient-large-model-open-h3-regenerate-2k-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-efficient-large-model-open-h3-regenerate-2k-core",
@@ -12820,8 +12820,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "907f4de678427998b588a593d7cebc109464be3ee92660291ae2a13506f86ec9",
-      "created_at": "2026-12-05T11:19:00.374Z"
+      "content_hash": "3c2d09c01c2c329d215ee77db5ee0578cf9bd1293268c18cc31616484a630df6",
+      "created_at": "2026-12-05T11:59:15.226Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -16220,8 +16220,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "302782cf5c907737c26444b8d41886dbf9494d9b1a3620664f8d08c07355048d",
-      "created_at": "2026-12-05T11:34:33.034Z"
+      "content_hash": "a19f3c2a47c8b809df479052f94a731f6fd07bdd2cf73b11158dd4f246d9a43e",
+      "created_at": "2026-12-05T11:59:13.624Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",

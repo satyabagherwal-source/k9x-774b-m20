@@ -16380,3 +16380,4 @@
 | `CYCLE-20261205-LTOF` | `2026-12-05T11:47:42.591Z` | `inclusionAI/Ming-Image-0.1-Design` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.1-design-learnings.md` | Yes (`77fea101...`) |
 | `CYCLE-20261205-LU6M` | `2026-12-05T11:47:43.246Z` | `mtkennerly/ludusavi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`175e38f4...`) |
 | `CYCLE-20261205-LZ30` | `2026-12-05T11:47:49.596Z` | `mikepenz/multiplatform-markdown-renderer` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12431` | Yes (`b8d71a52...`) |
+| `CYCLE-20261205-0CT5` | `2026-12-05T11:59:00.569Z` | `deepseek-ai/DeepSeek-V4.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-learnings.md` | Yes (`bbb35734...`) |

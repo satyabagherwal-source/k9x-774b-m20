@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T11:47:49.608Z",
-  "total_cycles_completed": 15501,
-  "total_learnings_persisted": 15501,
+  "last_updated": "2026-12-05T11:59:00.582Z",
+  "total_cycles_completed": 15502,
+  "total_learnings_persisted": 15502,
   "total_rules_promoted": 13465,
   "history": [
-    {
-      "timestamp": "2026-12-04T21:09:15.823Z",
-      "repository": "ytsaurus/ytsaurus",
-      "learningId": "learn-github-ytsaurus-ytsaurus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T21:22:21.508Z",
       "repository": "AngelSlim/Hy4-flash-GGUF",
@@ -1403,6 +1396,13 @@
       "repository": "mikepenz/multiplatform-markdown-renderer",
       "learningId": "learn-github-mikepenz-multiplatform-markdown-renderer",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T11:59:00.582Z",
+      "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

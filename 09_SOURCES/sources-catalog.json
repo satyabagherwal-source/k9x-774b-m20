@@ -515,8 +515,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
     "sourceVersion": "hf-deepseek-ai-deepseek-v4.1-flash",
     "license": "Open-Source",
-    "contentHash": "72c0f3efff8182feac4bccaa92bed12860bceca00bdf15c4875ba53d0210f6cb",
-    "lastHarvestedAt": "2026-12-01T16:19:48.362Z",
+    "contentHash": "bbb3573475463fd0ac896e9b35a6008edc9a369fee647b113543a8ab0f1247ee",
+    "lastHarvestedAt": "2026-12-05T11:59:00.575Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash"
   },
   "hf-akatz-ai-minimax-h3-character-swap-lora": {
