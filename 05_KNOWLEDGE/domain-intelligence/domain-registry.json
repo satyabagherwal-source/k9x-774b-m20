@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T03:46:16.575Z",
+  "last_updated": "2026-12-05T03:56:15.231Z",
   "total_records": 3377,
   "domains": {
     "A": {
@@ -9586,10 +9586,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "7c9d5694d4c8ef0e9bd1fd8c068fdb8e6b5007ed3ab69c70f812528d73b64bc8",
-      "created_at": "2026-12-04T23:34:53.709Z"
+      "content_hash": "d3a21e60ddbc7cf904faad9d9f224bcd7623b3cb8b6e40299368eb4ed2ea540d",
+      "created_at": "2026-12-05T03:56:09.050Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -25539,8 +25539,8 @@
       "title": "Technical Construction Intelligence: tursodatabase-turso-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-learnings-technical-construction-intelligence-tursodatabase-.md",
       "repository": "tursodatabase-turso-learnings",
-      "content_hash": "fae1551d488eba7b3f3fbfb0471f860f38a235c4558cc6dd5e1bb68d322b7618",
-      "created_at": "2026-12-03T05:25:24.001Z"
+      "content_hash": "e24a695f375c8d508dfe6a11809c68baa3ac50e0e0ad067bd4a507c33b722f67",
+      "created_at": "2026-12-05T03:56:15.231Z"
     },
     "domain_intelligence-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invariants",
@@ -51529,8 +51529,8 @@
       "title": "Architecture Intelligence: fallow-rs/fallow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fallow-rs-fallow-architecture-intelligence-fallow-rs-fallow-core-invariants.md",
       "repository": "fallow-rs/fallow",
-      "content_hash": "d995013554fcd57173fbf28434ff9005f91e6fd759b8c58776583bc1096ca5b9",
-      "created_at": "2026-11-30T04:36:13.010Z"
+      "content_hash": "58fb9ed833b76b730c0ac037a75c619b41bb0acde83620ee650268c8cd5bae5c",
+      "created_at": "2026-12-05T03:55:56.610Z"
     },
     "domain_intelligence-architecture-intelligence-fallow-rs-fallow-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-fallow-rs-fallow-learnings-core-invariants",
@@ -51538,8 +51538,8 @@
       "title": "Architecture Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fallow-rs-fallow-learnings-architecture-intelligence-fallow-rs-fallow-learnings-.md",
       "repository": "fallow-rs-fallow-learnings",
-      "content_hash": "b0ab9d7740d908fbe67d5bbe127d120886e6c027c9e1751542eb15690a1dc760",
-      "created_at": "2026-11-30T04:36:29.557Z"
+      "content_hash": "efcdaa96633fc4e25408d77162a6176f7e242554165913925b82b6350adbf865",
+      "created_at": "2026-12-05T03:56:13.484Z"
     },
     "domain_intelligence-content-information-intelligence-pingcap-autoflow-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pingcap-autoflow-core-invariants",
@@ -51937,8 +51937,8 @@
       "title": "Research & Knowledge Intelligence: ccore/Inkling-2-Mini-3D-Coder Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-inkling-2-mini-3d-coder-research-knowledge-intelligence-ccore-inkling-2.md",
       "repository": "ccore/Inkling-2-Mini-3D-Coder",
-      "content_hash": "f6dc10eb8518d7c77ad329aad3f67537d4629d8537d27a693fd781e4b63f7d65",
-      "created_at": "2026-11-30T19:24:45.720Z"
+      "content_hash": "c285d4a270ac70db6e0e4979b5dc4f2e32641fab5a7db37b9cc5ea9067aeb5f3",
+      "created_at": "2026-12-05T03:55:54.474Z"
     },
     "DOM-D-B65D5B75": {
       "record_id": "DOM-D-B65D5B75",
@@ -51988,8 +51988,8 @@
       "title": "Research & Knowledge Intelligence: hf-ccore-inkling-2-mini-3d-coder-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-inkling-2-mini-3d-coder-learnings-research-knowledge-intelligence-hf-cc.md",
       "repository": "hf-ccore-inkling-2-mini-3d-coder-learnings",
-      "content_hash": "36dc6576fa06c449b8ee3d8f44366d73250f66fc3153bf7f06664566465eca2a",
-      "created_at": "2026-11-30T19:25:42.472Z"
+      "content_hash": "59657d8c1c609f353748b49c7c7d13816dbe66ec2d58ad174ded0e1fcb3b5e08",
+      "created_at": "2026-12-05T03:56:14.259Z"
     },
     "domain_intelligence-technical-construction-intelligence-tencent-tds-kuiklyui-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tencent-tds-kuiklyui-core-invariants",

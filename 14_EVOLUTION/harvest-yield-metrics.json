@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T03:46:08.845Z",
-  "total_cycles_completed": 15403,
-  "total_learnings_persisted": 15403,
-  "total_rules_promoted": 13379,
+  "last_updated": "2026-12-05T03:56:08.523Z",
+  "total_cycles_completed": 15406,
+  "total_learnings_persisted": 15406,
+  "total_rules_promoted": 13380,
   "history": [
-    {
-      "timestamp": "2026-12-04T14:18:40.019Z",
-      "repository": "IFM/PAN2",
-      "learningId": "learn-huggingface-ifm-pan2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T14:18:56.595Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T14:34:16.739Z",
-      "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
-      "learningId": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T14:34:27.374Z",
       "repository": "kcl-lang/kcl",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-05T03:46:08.845Z",
       "repository": "clockworklabs/SpacetimeDB",
       "learningId": "learn-github-clockworklabs-spacetimedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T03:55:54.200Z",
+      "repository": "ccore/Inkling-2-Mini-3D-Coder",
+      "learningId": "learn-huggingface-ccore-inkling-2-mini-3d-coder",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T03:55:56.072Z",
+      "repository": "fallow-rs/fallow",
+      "learningId": "learn-github-fallow-rs-fallow",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T03:56:08.523Z",
+      "repository": "tursodatabase/turso",
+      "learningId": "learn-github-tursodatabase-turso",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

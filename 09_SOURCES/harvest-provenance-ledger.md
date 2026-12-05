@@ -16299,3 +16299,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4` | `https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-05T03:45:54.691Z |
 | `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `eae2e09b` | Multi-dimensional audit evidence | 2026-12-05T03:46:03.283Z |
 | `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `2b1a6c49` | Multi-dimensional audit evidence | 2026-12-05T03:46:08.838Z |
+| `learn-huggingface-ccore-inkling-2-mini-3d-coder` | `https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder` | `hf-ccore-i` | Multi-dimensional audit evidence | 2026-12-05T03:55:54.194Z |
+| `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `fe6f8a0b` | Multi-dimensional audit evidence | 2026-12-05T03:55:56.009Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `287d936f` | Multi-dimensional audit evidence | 2026-12-05T03:56:08.517Z |

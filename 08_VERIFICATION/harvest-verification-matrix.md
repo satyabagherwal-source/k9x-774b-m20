@@ -16266,3 +16266,6 @@
 | `CYCLE-20261205-E872` | `2026-12-05T03:45:54.686Z` | `XingChen-AGI/Xing4.1-Preview-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xingchen-agi-xing4.1-preview-nvfp4-learnings.md` | Yes (`89ebea0b...`) |
 | `CYCLE-20261205-EETP` | `2026-12-05T03:46:03.277Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12352` | Yes (`ca9b9139...`) |
 | `CYCLE-20261205-EJ41` | `2026-12-05T03:46:08.833Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12353` | Yes (`89afeb76...`) |
+| `CYCLE-20261205-R2RW` | `2026-12-05T03:55:54.188Z` | `ccore/Inkling-2-Mini-3D-Coder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ccore-inkling-2-mini-3d-coder-learnings.md` | Yes (`afefaffd...`) |
+| `CYCLE-20261205-R46C` | `2026-12-05T03:55:56.004Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md` | Yes (`08901e44...`) |
+| `CYCLE-20261205-RDTR` | `2026-12-05T03:56:08.511Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12354` | Yes (`bb5df7bd...`) |

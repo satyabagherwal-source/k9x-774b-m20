@@ -3183,10 +3183,10 @@
     "repository": "fallow-rs/fallow",
     "platform": "github",
     "sourceUrl": "https://github.com/fallow-rs/fallow",
-    "sourceVersion": "397a54fa",
+    "sourceVersion": "fe6f8a0b",
     "license": "MIT",
-    "contentHash": "b2e0c23c0b98151afa259f57843aa0fbb2394cfcc839ee127bc3d6e3d7cad585",
-    "lastHarvestedAt": "2026-12-03T20:03:16.897Z",
+    "contentHash": "08901e442fd761fa9c4fe4d19db6b927876fa6b994fd72ff2361e0c044d9cf29",
+    "lastHarvestedAt": "2026-12-05T03:55:56.009Z",
     "learningId": "learn-github-fallow-rs-fallow"
   },
   "expo-create-react-native-app": {
@@ -7033,10 +7033,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/turso",
-    "sourceVersion": "d54f14fc",
+    "sourceVersion": "287d936f",
     "license": "MIT",
-    "contentHash": "a94ab406618e3b8d03878cea6fec55c14c5a34722d6add594b5f7b5dbf520ea9",
-    "lastHarvestedAt": "2026-12-04T02:32:47.290Z",
+    "contentHash": "bb5df7bd2c2e69a077f8b81f2d86781401a8171d74777a7418cf21d607e162ab",
+    "lastHarvestedAt": "2026-12-05T03:56:08.517Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "flux-iac-tofu-controller": {
@@ -13725,8 +13725,8 @@
     "sourceUrl": "https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder",
     "sourceVersion": "hf-ccore-inkling-2-mini-3d-coder",
     "license": "Open-Source",
-    "contentHash": "2e48c776f9e4c6bfe255c3284eb8cf9c6531ac1af65f75545702969899dd09f9",
-    "lastHarvestedAt": "2026-11-30T19:24:45.461Z",
+    "contentHash": "afefaffd6174da55a5089ede432820af6c2ffb09dc82d64a146eb2f0eac81db5",
+    "lastHarvestedAt": "2026-12-05T03:55:54.194Z",
     "learningId": "learn-huggingface-ccore-inkling-2-mini-3d-coder"
   },
   "hf-sliderforthewin-looped-qwen3.8-27b": {

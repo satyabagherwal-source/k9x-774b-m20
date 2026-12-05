@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source**: github ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
-> **Source Version**: `397a54fa`  
+> **Source Version**: `fe6f8a0b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T20:03:16.013Z  
+> **Timestamp**: 2026-12-05T03:55:55.310Z  
 > **Learning ID**: `learn-github-fallow-rs-fallow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T20:03:16.006Z  
+> **Harvest Timestamp**: 2026-12-05T03:55:55.305Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Codebase intelligence for TypeScript and JavaScript. Health, complexity hotspots, duplication, architecture boundaries, circular dependencies, design-system drift, and unused code, from one graph. CLI, GitHub Action, LSP, MCP, and VS Code. Rust, MIT licensed.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5452 stars
+- **Stars / Engagement**: 5457 stars
 
 ---
 
@@ -411,11 +411,11 @@ export { default as Orphan } from "./Orphan.vue";
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5757** (2026-12-03): **`css-broken-reference` treats Vue class-binding expressions as static class lists**
-  *Symptoms*: Fallow 3.43.2 reports `!disabled -> disabled` for a Vue `:class` expression. `!disabled` is a boolean expression, not a class name. This reproduces without Tailwind, `cn`, `clsx`, or `tailwind-merge`.  ## Reproduction  In an empty Git repository, create a baseline with `git commit --allow-empty -m base`. Then add these files:  **`package.json`**  ```json {"name":"fallow-vue-repro","private":true} ```  **`App.vue`**  ```vue <script setup> defineProps({ disabled: Boolean }) </script> <template>   <button :class="!disabled && 'clickable'" />   <div class="card-tite" /> </template> ```  **`style.css`**  ```css .disabled, .clickable, .card-title { color: red; } ```  ```sh git add -N package.json App.vue style.css fallow audit --base HEAD --gate all --only health --css-deep --format json \   | jq -r '.complexity.styling_findings[] | select(.code == "css-broken-reference") | [.path, .line, .sub_kind, .value] | @tsv' ```  ## Actual  ```text App.vue  5  unresolved-class-reference  !disabled -> disabled App.vue  6  unresolved-class-reference  card-tite -> card-title ```  ## Expected  Only `card-tite -> card-title` should be reported. A conservative fix can skip bound attributes in this static typo check; if the scanner supports bound expressions, it should extract class literals rather than identifiers or operators.  The [static class attribute regex at v3.43.2](https://github.com/fallow-rs/fallow/blob/v3.43.2/crates/extract/src/css_classes.rs#L38-L45) matches `class=` after `:` or `-`
+- **Issue #5818** (2026-12-04): **boundary-violation: a re-export violation names line 1, so its suppress-line comment does not work**
+  *Symptoms*: ### What happens  A `boundary-violation` that a re-export causes names line 1 of the module, not the `export ... from` line. The suggested `suppress-line` action then does not work: a `// fallow-ignore-next-line boundary-violation` comment above the re-export does not suppress the finding.  ### Reproduction  ```sh mkdir -p b/src/ui b/src/db && cd b echo '{"name":"b","private":true,"type":"module","main":"src/index.ts"}' > package.json echo '{"boundaries":{"zones":[{"name":"ui","patterns":["src/ui/**"]},{"name":"db","patterns":["src/db/**"]}],"rules":[{"from":"ui","allow":[]}]}}' > .fallowrc.json printf "export const q = 1\n" > src/db/query.ts printf "export const a = 1\n\n// fallow-ignore-next-line boundary-violation\nexport { q } from '../db/query'\n" > src/ui/view.ts printf "export * from './ui/view'\n" > src/index.ts fallow dead-code --format json --quiet --boundary-violations | jq '.boundary_violations' ```  Result on `main` (1b6673a): one violation from `src/ui/view.ts` at `"line": 1`, with the `suppress-line` action. The comment on line 3 does not suppress it.  Expected: the violation names line 4, and the comment on line 3 suppresses it.  ### Cause  The graph gives a re-export edge an empty `import_span`. `ModuleGraph::outgoing_edge_summaries` returns that offset 0 as `span_start`, and `push_boundary_violation` in `crates/core/src/analyze/boundary.rs` turns it into line 1. #5791 fixed the same cause for security trace hops in `outgoing_edge_summaries_with_exclusions`, 
 
-- **Issue #5756** (2026-12-03): **fallow audit deadlocks with two or fewer threads since 3.50.0 (hangs on 2-vCPU GitHub runners)**
-  *Symptoms*: ## Summary  From 3.50.0, `fallow audit` hangs indefinitely on our repository whenever it runs with two or fewer analysis threads. The default thread count is one per CPU, and GitHub's `ubuntu-latest` runners have two, so the audit job hangs there with no output while finishing in seconds on any laptop. 3.49.0 is fine.  ## Bisection (Linux container pinned to two CPUs, `docker run --cpuset-cpus=0,1`)  | Run | Result | |---|---| | 3.49.0, default threads | passes, 3 s | | 3.50.0, default threads | hangs (killed at 45 s) | | 3.52.0, default threads | hangs | | 3.52.0 `--threads 1` | hangs | | 3.52.0 `--threads 2` | hangs | | 3.52.0 `--threads 3` | passes, 3 s | | 3.52.0 `--threads 4` | passes, 3 s | | 3.52.0 `--no-cache` | hangs | | 3.52.0 without `--coverage` | hangs | | 3.52.0 `dead-code` / `health` / `dupes` alone, `--threads 2` | all complete |  The same happens on a native `linux-x64-gnu` GitHub runner (`ubuntu-latest`, kernel 7.0.0-1020-azure, `nproc` = 2, git 2.56.1) and on `linux-arm64-gnu` in Docker. A minimal two-commit repository does **not** reproduce it, so the deadlock needs a project of some size (ours: a Next.js app, about 1,050 TypeScript files, pnpm, `fetch-depth: 0`).  Invocation (what the GitHub Action builds):  ``` fallow audit --root . --quiet --format json --changed-since <base sha> --gate new-only \   --coverage <abs>/coverage/coverage-final.json --coverage-root <abs> ```  ## What the stuck process looks like  - ~0% CPU; every thread in `futex_wait`; no `
+- **Issue #5779** (2026-12-04): **server-only-import: --gate new misses a re-export from a .server module, because its intermediate hop names line 1**
+  *Symptoms*: ### What happened?  `security --gate new` does not report a `server-only-import` candidate that a change adds by re-exporting from a React Router `.server` module. The ungated run reports the candidate, but its `intermediate` hop names line 1 of the re-exporting module instead of the `export ... from` line. When the change appends the re-export to an existing module, line 1 is unchanged, so the gate passes. A static import of the same module, and a re-export of `node:fs` since #5719, point their hop at the line the change added, so both gate.  | A change appends to an existing helper | Hop in the re-exporting helper | Ungated | `--gate new --changed-since HEAD` | | --- | --- | --- | --- | | `export { getConfig } from './config.server'` (line 5) | `intermediate` at `:1` | candidate | **none** | | `export * from './config.server'` (line 5) | `intermediate` at `:1` | candidate | **none** | | `import { getConfig } from './config.server'` + `export const config = getConfig` (control) | `intermediate` at `:5` | candidate | candidate | | `export { existsSync } from 'node:fs'` (control) | `sink` at `:5`, `callee: "node:fs"` | candidate | candidate |  Related: #5716 and its fix #5719 cover bare server-only modules (`node:fs`) reached through a re-export or `import()`; this is the `.server` path.  ### Reproduction  An empty directory, no config, no `node_modules`:  ```sh mkdir server-reexport-gate && cd server-reexport-gate && git init -q && mkdir -p app/routes app/utils cat > package.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -432,1406 +432,139 @@ export { default as Orphan } from "./Orphan.vue";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7cf13a91` (2026-12-03)
-**Commit Message**: fix(plugins): support Vite+ 1.9 vp run flags and lazyPlugins configs (#5760)
+### Incident Patch 1: `a278d50c` (2026-12-04)
+**Commit Message**: fix(security): skip sink arguments that resolve to constants (#5838)
 
-Skip the new Vite+ 1.9 `vp run` and `vpr` flags (`--remote-cache`, `--log`, `--dry-run`, `--json`, `--fail-if-no-match`, `--ignore-depends-on`, `-vv`, and `-F=<filter>`) before reading the target task name.
+* fix(security): skip sink arguments that resolve to constants
 
-Unwrap `lazyPlugins(...)` callbacks imported from `vite-plus` in Vite plugin option readers, including nullish/logical fallbacks, conditionals, spread elements, and `await import(...)` or `await Promise.all([import(...), ...])` bindings inside async callbacks while respecting lexical shadowing.
+The tainted-sink rows reported values that a syntactic check can prove
+fixed. Examples are a function-scope const that holds
+path.join(process.cwd(), 'logo.png'), and sql.raw(table) inside
+if (table === 'smart_search').
 
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+The visitor now keeps the value of each function and block const in a
+frame next to the nested declaration stack. An inner declaration or a
+catch parameter of the same name hides it. An equality guard fixes the
+name in the consequent. The guard does not apply in the else branch,
+after a write to the name, or in a nested function. A literal-only
+conditional is fixed too.
 
-**File**: `changelog.d/fix-vite-plus-1-9-support.md` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+### Fixed
-+
-+- **Vite+ 1.9 `vp run` flags and `lazyPlugins(...)` configs**: `vp run` and `vpr` script analysis now skips `--remote-cache`, `--log`, `--dry-run`, `--json`, `--fail-if-no-match`, `--ignore-depends-on`, `-vv`, and `-F=<filter>` before reading the target task name. Vite plugin option readers now unwrap `lazyPlugins(...)` callbacks imported from `vite-plus`, including nullish fallbacks, spread elements, and `await import(...)` bindings inside async callbacks. Babel, SWC, React Compiler, Vuetify, and `vite-plugin-pages` options inside `lazyPlugins(...)` stay credited.
-```
+The extraction cache version goes to 522, because the cached sink facts
+change.
 
-**File**: `crates/core/src/plugins/config_parser.rs` (modified, +14/-35)
-```diff
-@@ -982,44 +982,23 @@ const VITE_PLUGIN_OPTION_READERS: &[VitePluginOptionReader] = &[
- const MAX_VITE_PLUGIN_WRAPPER_DEPTH: usize = 3;
- 
- /// Extract package names that known Vite plugins read from their options in a
--/// Vite-style `plugins` array: Babel plugins and presets of
-+/// Vite-style `plugins` list: Babel plugins and presets of
- /// `@vitejs/plugin-react`, SWC plugins of `@vitejs/plugin-react-swc`, and
- /// `babelOptions` of `@wyw-in-js/vite`.
- #[must_use]
- pub(crate) fn extract_vite_plugin_option_dependencies(source: &str, path: &Path) -> Vec<String> {
--    extract_from_source(source, path, |program| {
--        let bindings: Vec<(PluginImportBindings, &VitePluginOptionReader)> =
--            VITE_PLUGIN_OPTION_READERS
--                .iter()
--                .map(|reader| {
--                    (
--                        collect_plugin_import_bindings(program, reader.package),
--                        reader,
--                    )
--                })
--                .filter(|(imports, _)| !imports.is_empty())
--                .collect();
--        if bindings.is_empty() {
--            return None;
--        }
--
--        read_each_config(program, |obj| {
--            let plugins = get_nested_expression(obj, &["plugins"])?;
--            let Expression::ArrayExpression(plugin_array) = plugins else {
--                return None;
--            };
--
--            let mut deps = Vec::new();
--            for element in &plugin_array.elements {
--                if let Some(Expression::CallExpression(call)) = element.as_expression() {
--                    read_vite_plugin_call(call, &bindings, 0, &mut deps);
--                }
--            }
--
--            (!deps.is_empty()).then_some(deps)
--        })
--    })
--    .unwrap_or_default()
-+    let readers: Vec<(&VitePluginOptionReader, &str)> = VITE_PLUGIN_OPTION_READERS
-+        .iter()
-+        .map(|reader| (reader, reader.package))
-+        .collect();
-+    vite_plugin_call::extract_vite_plugin_option_deps(
-+        source,
-+        path,
-+        &readers,
-+        |call, active, deps| {
-+            read_vite_plugin_call(call, active, 0, deps);
-+        },
-+    )
- }
- 
- fn read_vite_plugin_call(
-@@ -2701,7 +2680,7 @@ fn get_nested_object_keys(obj: &ObjectExpression, path: &[&str]) -> Option<Vec<S
- }
- 
- /// Navigate a nested property path and return the raw expression at the end.
--fn get_nested_expression<'a>(
-+pub(super) fn get_nested_expression<'a>(
-     obj: &'a ObjectExpression<'a>,
-     path: &[&str],
- ) -> Option<&'a Expression<'a>> {
-```
-
-**File**: `crates/core/src/plugins/config_parser_vite_plugin_call.rs` (modified, +876/-16)
-```diff
-@@ -1,15 +1,628 @@
--//! Read the options of a known plugin call in a Vite-style `plugins` array.
-+//! Read the options of a known plugin call in a Vite-style `plugins` list,
-+//! including lists wrapped in `lazyPlugins(...)` from `vite-plus`.
- 
- use std::path::Path;
- 
-+use fallow_extract::JsText;
- use oxc_ast::ast::*;
- 
- use super::{
-     MAX_VITE_PLUGIN_WRAPPER_DEPTH, PluginImportBindings, collect_plugin_import_bindings,
-     expression_to_path_string, expression_to_string, extract_from_source, find_property,
--    get_nested_expression,
-+    get_nested_expression, push_unique_string,
- };
- 
-+const VITE_PLUS_PACKAGE: &str = "vite-plus";
-+const LAZY_PLUGINS_EXPORT: &str = "lazyPlugins";
-+const MAX_LAZY_UNWRAP_DEPTH: usize = 16;
-+
-+/// One enclosing `lazyPlugins` callback scope (outer to inner).
-+#[derive(Clone, Copy)]
-+pub struct LazyCallbackScope<'a> {
-+    pub params: &'a FormalParameters<'a>,
-+    pub body: Option<&'a FunctionBody<'a>>,
-+}
-+
-+/// A plugin call extracted from a Vite-style `plugins` expression.
-+pub struct VitePluginCallSite<'a> {
-+    pub call: &'a CallExpression<'a>,
-+    /// Enclosing `lazyPlugins` callback scopes, ordered from outermost to
-+    /// innermost. Empty for calls outside `lazyPlugins`.
-+    pub scopes: Vec<LazyCallbackScope<'a>>,
-+}
-+
-+impl VitePluginCallSite<'_> {
-+    /// Stable pointer key for the innermost enclosing scope, used to reuse
-+    /// merged bindings across sibling calls inside the same callback.
-+    #[must_use]
-+    pub fn scope_key(&self) -> Option<usize> {
-+        self.scopes
-+            .last()
-+            .map(|scope| std::ptr::from_ref(scope.params) as usize)
-+    }
-+}
-+
-+/// Local bindings of `lazyPlugins` imported from `vite-plus`.
-+#[derive(Default)]
-+pub struct LazyPluginsBindings {
-+    callables: Vec<String>,
-+    namespaces: Vec<String>,
-+}
-+
-+impl LazyPluginsBindings {
-+    fn is_empty(&self) -> bool {
-+        self.callables.is_empty() && self.namespaces.is_empty()
-+    }
-+}
-+
-+/// Collect local bindings of `lazyPlugins` imported from `vite-plus`.
-+#[must_use]
-+pub fn collect_lazy_plugins_bindings(program: &Program<'_>) -> LazyPluginsBindings {
-+    let mut bindings = LazyPluginsBindings::default();
-+    for stmt in &program.body {
-+        let Statement::ImportDeclaration(decl) = stmt else {
-+            continue;
-+        };
-+        if decl.import_kind.is_type() || decl.source.value != VITE_PLUS_PACKAGE {
-+            continue;
-+        }
-+        let Some(specifiers) = &decl.specifiers else {
-+            continue;
-+        };
-+        for specifier in specifiers {
-+            match specifier {
-+                ImportDeclarationSpecifier::ImportSpecifier(spec)
-+                    if !spec.import_kind.is_type()
-+                        && spec.imported.name().as_ref() == LAZY_PLUGINS_EXPORT =>
-+                {
-+                    push_unique_string(&mut bindings.callables, spec.local.name.to_string());
-+                }
-+                ImportDeclarationSpecifier::ImportNamespaceSpecifier(spec) => {
-+                    push_unique_string(&mut bindings.namespaces, spec.local.name.to_string());
-+                }
-+                _ => {}
-+            }
-+        }
-+    }
-+    bindings
-+}
-+
-+/// Collect plugin call sites from a Vite-style `plugins` expression using
-+/// precomputed `lazyPlugins` bindings.
-+///
-+/// Unwraps plain arrays, nested plugin arrays, conditionals, logical
-+/// fallbacks such as `lazyPlugins(...) ?? []`, and `lazyPlugins(...)` calls
-+/// imported from `vite-plus` (including spread elements such as
-+/// `...lazyPlugins(...)`).
-+#[must_use]
-+pub fn collect_vite_plugin_calls_with_bindings<'a>(
-+    lazy_bindings: &LazyPluginsBindings,
-+    expr: &'a Expression<'a>,
-+) -> Vec<VitePluginCallSite<'a>> {
-+    let mut sites = Vec::new();
-+    let mut scopes = Vec::new();
-+    collect_plugin_calls_from_list_expr(expr, lazy_bindings, &mut scopes, 0, &mut sites);
-+    sites
-+}
-+
-+fn is_lazy_plugins_call(call: &CallExpression<'_>, bindings: &LazyPluginsBindings) -> bool {
-+    if bindings.is_empty() {
-+        return false;
-+    }
-+    match &call.callee {
-+        Expression::Identifier(id) => bindings
-+            .callables
-+            .iter()
-+            .any(|name| name == id.name.as_str()),
-+        Expression::StaticMemberExpression(member)
-+            if matches!(
-+                &member.object,
-+                Expression::Identifier(object)
-+                    if bindings.namespaces.iter().any(|name| name == object.name.as_str())
-+            ) =>
-+        {
-+            member.property.name == LAZY_PLUGINS_EXPORT
-+        }
-+        _ => false,
-+    }
-+}
-+
-+fn unwrap_ts_and_parens<'a>(mut expr: &'a Expression<'a>) -> &'a Expression<'a> {
-+    loop {
-+        match expr {
-+            Expression::ParenthesizedExpression(paren) => expr = &paren.expression,
-+            Expression::TSSatisfiesExpression(ts_sat) => expr = &ts_sat.expression,
-+            Expression::TSAsExpression(ts_as) => expr = &ts_as.expressi
-```
-
-**File**: `crates/core/src/plugins/react_compiler.rs` (modified, +169/-22)
-```diff
-@@ -10,7 +10,7 @@ const REACT_COMPILER_BABEL_PLUGIN: &str = "babel-plugin-react-compiler";
- const VITE_REACT_PLUGIN_SOURCE: &str = "@vitejs/plugin-react";
- const ROLLDOWN_BABEL_PLUGIN_SOURCE: &str = "@rolldown/plugin-babel";
- 
--#[derive(Default)]
-+#[derive(Clone, Default)]
- #[expect(
-     clippy::struct_field_names,
-     reason = "each field is a distinct list of local binding names; the shared _calls suffix is the shared semantics, not noise"
-@@ -25,11 +25,12 @@ struct ReactCompilerLocals {
-     react_compiler_preset_calls: Vec<String>,
- }
- 
--/// Credit `babel-plugin-react-compiler` when it is wired through a React /
--/// Rolldown babel plugin call located at any of `plugin_array_paths`. Each path
--/// is resolved against the config object via [`nested_array_expression`]: the
--/// Vite plugin passes `&[&["plugins"]]` (top-level `plugins`), the Electron
--/// plugin passes the per-section `<section>.plugins` paths.
-+/// Credit `babel-plugin-react-compiler` when a React or Rolldown babel plugin
-+/// call wires it inside `plugin_array_paths`.
-+///
-+/// The reader accepts plain plugin arrays and `lazyPlugins(...)` callbacks
-+/// from `vite-plus`. The Vite plugin passes `&[&["plugins"]]`, and the
-+/// Electron plugin passes each `<section>.plugins` path.
- pub(super) fn extract_dependencies(
-     source: &str,
-     path: &std::path::Path,
-@@ -38,11 +39,17 @@ pub(super) fn extract_dependencies(
-     config_parser::extract_from_source(source, path, |program| {
-         let config = config_parser::find_config_object(program)?;
-         let locals = collect_locals(program);
-+        let lazy_bindings = config_parser::vite_plugin_call::collect_lazy_plugins_bindings(program);
-         let mut deps = Vec::new();
- 
-         for plugins_path in plugin_array_paths {
--            if let Some(plugins) = nested_array_expression(config, plugins_path) {
--                collect_from_plugins_array(plugins, &locals, &mut deps);
-+            if let Some(plugins_expr) = config_parser::get_nested_expression(config, plugins_path) {
-+                let sites =
-+                    config_parser::vite_plugin_call::collect_vite_plugin_calls_with_bindings(
-+                        &lazy_bindings,
-+                        plugins_expr,
-+                    );
-+                collect_from_plugin_calls(&sites, &locals, &mut deps);
-             }
-         }
- 
-@@ -103,28 +110,80 @@ fn collect_locals(program: &Program<'_>) -> ReactCompilerLocals {
-     locals
- }
- 
--fn collect_from_plugins_array(
--    plugins: &ArrayExpression<'_>,
--    locals: &ReactCompilerLocals,
-+fn collect_from_plugin_calls(
-+    sites: &[config_parser::vite_plugin_call::VitePluginCallSite<'_>],
-+    top_locals: &ReactCompilerLocals,
-     deps: &mut Vec<String>,
- ) {
--    for element in &plugins.elements {
--        let Some(Expression::CallExpression(call)) = element.as_expression() else {
--            continue;
-+    let mut cached_scope: Option<(usize, ReactCompilerLocals)> = None;
-+    for site in sites {
-+        let locals = if let Some(key) = site.scope_key() {
-+            if cached_scope.as_ref().is_none_or(|(k, _)| *k != key) {
-+                &cached_scope
-+                    .insert((key, merge_scoped_locals(top_locals, &site.scopes)))
-+                    .1
-+            } else if let Some((_, cached)) = cached_scope.as_ref() {
-+                cached
-+            } else {
-+                top_locals
-+            }
-+        } else {
-+            top_locals
-         };
- 
--        if is_local_call(call, &locals.react_calls) {
--            credit_plugin_name_strings(call, &["babel", "plugins"], deps);
--            credit_preset_helper_calls(call, &["babel", "presets"], locals, deps);
--        } else if is_local_call(call, &locals.babel_calls) {
--            credit_plugin_name_strings(call, &["plugins"], deps);
--            credit_plugin_name_strings(call, &["babel", "plugins"], deps);
--            credit_preset_helper_calls(call, &["presets"], locals, deps);
--            credit_preset_helper_calls(call, &["babel", "presets"], locals, deps);
-+        if is_local_call(site.call, &locals.react_calls) {
-+            credit_plugin_name_strings(site.call, &["babel", "plugins"], deps);
-+            credit_preset_helper_calls(site.call, &["babel", "presets"], locals, deps);
-+        } else if is_local_call(site.call, &locals.babel_calls) {
-+            credit_plugin_name_strings(site.call, &["plugins"], deps);
-+            credit_plugin_name_strings(site.call, &["babel", "plugins"], deps);
-+            credit_preset_helper_calls(site.call, &["presets"], locals, deps);
-+            credit_preset_helper_calls(site.call, &["babel", "presets"], locals, deps);
-         }
-     }
- }
- 
-+fn merge_scoped_locals(
-+    top: &ReactCompilerLocals,
-+    scopes: &[config_parser::vite_plugin_call::LazyCallbackScope<'_>],
-+) -> ReactCompilerLocals {
-+    let mut locals = top.clone();
-+    for &scope in scopes {
-+        config_parser::vite_plugin_call::visit_scope_shadowed_names(scope, 
-```
-
-**File**: `crates/core/src/scripts/vite_plus.rs` (modified, +11/-3)
-```diff
-@@ -43,16 +43,21 @@ const SUBCOMMAND_TOOLS: &[(&str, &str)] = &[
- const RUN_BOOLEAN_FLAGS: &[&str] = &[
-     "-t",
-     "--transitive",
-+    "--fail-if-no-match",
-+    "--ignore-depends-on",
-     "--parallel",
-     "--cache",
-     "--no-cache",
-+    "--dry-run",
-+    "--json",
-     "-v",
-+    "-vv",
-     "--verbose",
-     "--last-details",
- ];
- 
- /// Flags of `vp run` that take a value and select no package.
--const RUN_VALUE_FLAGS: &[&str] = &["--concurrency-limit"];
-+const RUN_VALUE_FLAGS: &[&str] = &["--concurrency-limit", "--remote-cache", "--log"];
- 
- /// Flags of `vp exec` and `vpx` that take a value and select no package.
- const EXEC_VALUE_FLAGS: &[&str] = &["-p", "--package"];
-@@ -112,9 +117,12 @@ pub(super) fn skip_run_flags(tokens: &[&str], mut idx: usize, location: &mut Run
-             _ if RUN_VALUE_FLAGS.contains(&token) => idx += 1,
-             _ if RUN_BOOLEAN_FLAGS.contains(&token) => {}
-             _ => {
--                if let Some(("--filter", value)) = token.split_once('=') {
-+                if let Some(("-F" | "--filter", value)) = token.split_once('=') {
-                     select_filter(location, Some(value));
--                } else if !token.starts_with("--concurrency-limit=") {
-+                } else if !token
-+                    .split_once('=')
-+                    .is_some_and(|(flag, _)| RUN_VALUE_FLAGS.contains(&flag))
-+                {
-                     break;
-                 }
-             }
-```
-
-**File**: `crates/core/src/scripts/vite_plus_tests.rs` (modified, +22/-0)
-```diff
-@@ -153,8 +153,16 @@ fn run_and_vpr_call_a_declared_script() {
-         "vp run gen",
-         "vp run --cache gen",
-         "vp run --concurrency-limit 2 gen",
-+        "vp run --remote-cache read-write gen",
-+        "vp run --remote-cache=off gen",
-+        "vp run --log grouped gen",
-+        "vp run --log=labeled gen",
-+        "vp run --dry-run gen",
-+        "vp run --dry-run --json gen",
-+        "vp run --fail-if-no-match --ignore-depends-on -vv gen",
-         "vpr gen",
-         "vpr --verbose gen",
-+        "vpr --remote-cache read gen",
-     ] {
-         let names = referenced_package_scripts(command, &catalog);
-         assert!(
-@@ -163,6 +171,20 @@ fn run_and_vpr_call_a_declared_script() {
-         );
-     }
-     assert!(referenced_package_scripts("vp run other", &catalog).is_empty());
-+    assert!(referenced_package_scripts("vp run -F=web gen", &catalog).is_empty());
-+}
-+
-+#[test]
-+fn skip_run_flags_records_short_equals_filter() {
-+    let mut location = super::super::RunLocation::Here;
-+    let next = super::skip_run_flags(&["-F=web", "--remote-cache=read", "gen"], 0, &mut location);
-+    assert_eq!(next, 2);
-+    assert_eq!(
-+        location,
-+        super::super::RunLocation::Packages(vec![super::super::PackageSelector::pnpm_filter(
-+            "web"
-+        )])
-+    );
- }
- 
- fn write_config(source: &str) -> tempfile::TempDir {
-```
-
-**File**: `crates/core/tests/integration_test/vite_plus_plugin.rs` (modified, +91/-0)
-```diff
-@@ -139,3 +139,94 @@ fn vite_plus_conditional_pack_entry_reads_each_branch() {
-         "the files of each branch of the conditional `pack.entry` are entry points"
-     );
- }
-+
-+#[test]
-+fn vite_plus_lazy_plugins_and_remote_cache_flags_credit_dependencies_and_scripts() {
-+    let dir = tempfile::tempdir().expect("tempdir");
-+    let root = dir.path();
-+    std::fs::create_dir_all(root.join("src")).expect("create src");
-+    std::fs::create_dir_all(root.join("scripts")).expect("create scripts");
-+
-+    std::fs::write(
-+        root.join("package.json"),
-+        r#"{
-+            "name": "vite-plus-lazy-test",
-+            "private": true,
-+            "scripts": {
-+                "ci": "vp run --remote-cache read-write --log grouped gen",
-+                "gen": "tsx scripts/gen.ts"
-+            },
-+            "devDependencies": {
-+                "@rolldown/plugin-babel": "0.1.0",
-+                "@vitejs/plugin-react": "6.0.0",
-+                "babel-plugin-custom": "1.0.0",
-+                "babel-plugin-react-compiler": "1.0.0",
-+                "tsx": "4.0.0",
-+                "unused-control": "1.0.0",
-+                "vite-plus": "1.9.0"
-+            }
-+        }"#,
-+    )
-+    .expect("write package.json");
-+    std::fs::write(
-+        root.join("vite.config.ts"),
-+        r"
-+        import { defineConfig, lazyPlugins } from 'vite-plus';
-+
-+        export default defineConfig({
-+            plugins: lazyPlugins(async () => {
-+                const [{ default: react, reactCompilerPreset }, { default: babel }] =
-+                    await Promise.all([
-+                        import('@vitejs/plugin-react'),
-+                        import('@rolldown/plugin-babel'),
-+                    ]);
-+                return [
-+                    react({
-+                        babel: {
-+                            plugins: ['babel-plugin-custom'],
-+                        },
-+                    }),
-+                    babel({
-+                        presets: [reactCompilerPreset()],
-+                    }),
-+                ];
-+            }),
-+        });
-+        ",
-+    )
-+    .expect("write vite.config.ts");
-+    std::fs::write(
-+        root.join("index.html"),
-+        "<script type=\"module\" src=\"/src/main.ts\"></script>\n",
-+    )
-+    .expect("write index.html");
-+    std::fs::write(root.join("src/main.ts"), "export const ok = true;\n").expect("write main.ts");
-+    std::fs::write(root.join("scripts/gen.ts"), "console.log('gen');\n").expect("write gen.ts");
-+
-+    let config = create_config(root.to_path_buf());
-+    let results = fallow_core::analyze(&config).expect("analysis should succeed");
-+
-+    let unused_deps = unused_dev_dependencies(&results);
-+    for credited in [
-+        "@rolldown/plugin-babel",
-+        "@vitejs/plugin-react",
-+        "babel-plugin-custom",
-+        "babel-plugin-react-compiler",
-+        "tsx",
-+        "vite-plus",
-+    ] {
-+        assert!(
-+            !unused_deps.iter().any(|dep| dep == credited),
-+            "{credited} must be credited, got {unused_deps:?}"
-+        );
-+    }
-+    assert!(
-+        unused_deps.iter().any(|dep| dep == "unused-control"),
-+        "control dependency must stay unused, got {unused_deps:?}"
-+    );
-+    let files = unused_files(&results, root);
-+    assert!(
-+        !files.iter().any(|file| file == "scripts/gen.ts"),
-+        "scripts/gen.ts must be reached through `vp run --remote-cache`, got {files:?}"
-+    );
-+}
-```
-
-**File**: `docs/reference/plugin-internals.md` (modified, +3/-1)
-```diff
-@@ -717,7 +717,9 @@ Each block goes to the code that reads the same tool elsewhere:
-   `vite-plus` dependency enables it, so the build inputs, `build.lib.entry`
-   and the default Vite entries count for a project that lists no `vite`.
-   The Vite rule for exports applies too: Vite+ reads only the `default`
--  export of `vite.config.*`, so a named export needs an importer.
-+  export of `vite.config.*`, so a named export needs an importer. Vite
-+  plugin readers also unwrap `lazyPlugins(...)` callbacks from `vite-plus`.
-+  They follow `await import(...)` bindings inside the callback body.
- - `test`: the Vitest plugin. A `vite-plus` dependency enables it.
- - `pack`: the Vite+ plugin. Each `entry` is a runtime entry point. `pack` is
-   one tsdown config or an array of them.
-```
-
----
-
-### Incident Patch 2: `397a54fa` (2026-12-03)
-**Commit Message**: fix(audit): share base-snapshot cache across worktrees and stub binaries (#5775)
-
-* fix(audit): share base-snapshot cache across worktrees and stub binaries
-
-Key reusable audit base-snapshot caches on git_common_dir and
-materialization_scope_key so linked worktrees share one snapshot slot
-per scope instead of duplicating gigabytes per worktree.
-
-- Record git_common_dir in .last-used so sibling worktrees keep the
-  shared cache alive when one worktree is removed.
-- Track applied host overlays (node_modules, .nuxt, .astro, .svelte-kit)
-  in a trusted sibling .overlays sidecar written atomically, clear stale
-  overlays on each run, and fix Windows directory-symlink removal with
-  fs::remove_dir.
-- Isolate mutable base .fallow caches in a sibling .cache directory
-  outside the shared materialized tree.
-- Stub known binary extensions (skipping git cat-file --batch for
-  partial-clone safety) and large (>1 MiB) unknown-extension NUL-byte
-  binaries to 0-byte presence files in unregistered base snapshots,
-  while keeping full binary bytes for fallow audit --staged.
-- Bump SCOPE_RULES_VERSION to rules-3 so existing unstubbed snapshots
-  rebuild cleanly.
-- Reclaim pre-upgrade per-worktree r
-
-**File**: `changelog.d/fix-issue-5754.md` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+### Fixed
-+
-+- **Linked Git worktrees now share one `fallow audit` base-snapshot cache per scope, and binary assets materialize as 0-byte stubs.**
-+  Reusable snapshots key on the common Git directory and materialization scope, and `.last-used` records the common Git directory so sibling worktrees keep the cache alive.
-+  A sibling `.overlays` sidecar tracks applied host overlays (`node_modules`, `.nuxt`, `.astro`, `.svelte-kit`), clears stale overlays on each run, and removes Windows directory symlinks safely.
-+  Base `.fallow` caches now live in a sibling `.cache` directory outside the shared tree.
-+  Unregistered base snapshots stub known binary extensions and large (>1 MiB) NUL-byte binaries to 0 bytes, while `fallow audit --staged` keeps full bytes.
-+  The repository sweep now reclaims pre-upgrade per-worktree caches of sibling worktrees instead of keeping them as live foreign entries, thanks to [@rorybush](https://github.com/rorybush).
-+  (Closes [#5754](https://github.com/fallow-rs/fallow/issues/5754))
-```
-
-**File**: `crates/cli/src/audit_tests.rs` (modified, +12/-14)
-```diff
-@@ -438,9 +438,11 @@ fn write_sidecar_with_age(path: &Path, age: Duration) {
- fn cleanup_reusable_worktree(repo: &Path, path: &Path) {
-     remove_audit_worktree(repo, path);
-     let _ = fs::remove_dir_all(path);
-+    let _ = fs::remove_dir_all(fallow_engine::repo_refs::reusable_worktree_cache_dir(path));
-     let _ = fs::remove_file(reusable_worktree_last_used_path(path));
-     let _ = fs::remove_file(reusable_worktree_sha_path(path));
-     let _ = fs::remove_file(reusable_worktree_lock_path(path));
-+    let _ = fs::remove_file(crate::base_worktree::reusable_worktree_overlays_path(path));
- }
- 
- #[test]
-@@ -454,19 +456,16 @@ fn reusable_cache_identity_is_canonical_root_owned_and_sha_independent() {
-     let alias = first_root.join("../first");
- 
-     let first_path = reusable_audit_worktree_path(&first_root);
--    // Reconstruct the expected identity through the SAME hashing helper the
--    // production path uses. Recomputing it here with `Path::canonicalize` +
--    // `to_string_lossy` bytes diverges on Windows, where std canonicalize keeps
--    // the `\\?\` verbatim prefix (production strips it via dunce) and the path
--    // identity is hashed as UTF-16LE bytes, not UTF-8.
--    let expected_hash = canonical_root_hash(&first_root);
--    let expected_repo_hash = canonical_root_hash(&repo);
-+    let expected_scope = fallow_engine::repo_refs::materialization_scope_key(&first_root);
-+    let expected_common =
-+        fallow_engine::changed_files::resolve_git_common_dir(&first_root).expect("common dir");
-+    let expected_repo_hash = canonical_root_hash(&expected_common);
-     let expected_name =
--        format!("fallow-audit-base-cache-{expected_repo_hash:016x}-root-{expected_hash:016x}");
-+        format!("fallow-audit-base-cache-{expected_repo_hash:016x}-scope-{expected_scope}");
-     assert_eq!(
-         first_path.file_name().and_then(|name| name.to_str()),
-         Some(expected_name.as_str()),
--        "identity must be the canonical requested root hash with no SHA suffix",
-+        "identity must key on git_common_dir + scope with no SHA suffix",
-     );
-     assert_eq!(
-         first_path,
-@@ -1582,13 +1581,12 @@ fn reusable_cache_rebuilds_when_the_sparse_cone_changes_at_the_same_sha() {
-     git(&repo, &["sparse-checkout", "set", "web", "api"]);
-     let second = BaseWorktree::reuse_or_create(&repo, &base_sha, &[])
-         .expect("second reusable worktree should be ready");
--    assert_eq!(second.path(), cache_path);
--    assert!(
--        cache_path.join("api/index.ts").is_file(),
--        "a file of the new cone must be in the reused base snapshot"
--    );
-+    let second_path = second.path().to_path_buf();
-+    assert_ne!(second_path, cache_path);
-+    assert!(second_path.join("api/index.ts").is_file());
-     drop(second);
-     cleanup_reusable_worktree(&repo, &cache_path);
-+    cleanup_reusable_worktree(&repo, &second_path);
- }
- 
- #[test]
-```
-
-**File**: `crates/cli/src/audit_worktree_cache.rs` (modified, +11/-2)
-```diff
-@@ -16,8 +16,14 @@ use std::time::SystemTime;
- const PARSE_CACHE_FILE: &str = "cache.bin";
- 
- /// The cache directory of an analysis root in a temporary audit worktree.
-+///
-+/// Reusable shared base snapshots keep their mutable `.fallow` parse and graph
-+/// caches in a sibling `<cache_path>.cache` directory outside the materialized
-+/// tree so they never pollute the shared directory. Non-reusable worktrees
-+/// (including `--staged`) keep `.fallow` inside the ephemeral tree.
- pub fn cache_dir(worktree_root: &Path) -> PathBuf {
--    worktree_root.join(".fallow")
-+    fallow_engine::repo_refs::reusable_worktree_cache_dir_for_root(worktree_root)
-+        .unwrap_or_else(|| worktree_root.join(".fallow"))
- }
- 
- /// What happens to the lent parse cache after the run.
-@@ -65,7 +71,10 @@ impl WorktreeParseCache {
-         // be a symlink. The copy goes through the symlink check of the cache
-         // target and replaces the file through a rename, and a symlink counts
-         // as an existing entry.
--        if host_stamp.is_some()
-+        let worktree_dir_is_symlink = std::fs::symlink_metadata(&worktree_dir)
-+            .is_ok_and(|metadata| metadata.file_type().is_symlink());
-+        if !worktree_dir_is_symlink
-+            && host_stamp.is_some()
-             && std::fs::symlink_metadata(&worktree_file).is_err()
-             && let Err(error) = std::fs::read(&host_file).and_then(|data| {
-                 fallow_types::path_guard::CacheTarget::new(worktree_root, &worktree_dir)
-```
-
-**File**: `crates/cli/src/base_worktree.rs` (modified, +129/-39)
-```diff
-@@ -13,8 +13,8 @@ pub use fallow_engine::repo_refs::{
-     sweep_orphan_audit_worktrees_in,
- };
- use fallow_engine::repo_refs::{
--    deregister_base_worktree, is_unregistered_gitdir_stub, trusted_base_worktree_admin_dir,
--    unregistered_gitdir_stub, write_unregistered_gitdir_stub,
-+    deregister_base_worktree, is_unregistered_gitdir_stub, reusable_worktree_cache_dir,
-+    trusted_base_worktree_admin_dir, unregistered_gitdir_stub, write_unregistered_gitdir_stub,
- };
- pub use fallow_engine::repo_refs::{
-     is_reusable_audit_worktree_path, list_audit_worktrees, remove_audit_worktree,
-@@ -30,16 +30,23 @@ mod scan;
- pub use scan::SweepScope;
- #[cfg(test)]
- pub use scan::full_sweep_marker_path;
--use scan::{claim_full_sweep, scan_all_reusable_cache_paths, scan_cache_paths_with_hex_suffix};
-+use scan::{
-+    SameRepoScopeMatcher, claim_full_sweep, scan_all_reusable_cache_paths,
-+    scan_cache_paths_with_hex_suffix,
-+};
- 
- #[path = "base_worktree_lock.rs"]
- mod lock;
-+#[path = "base_worktree_overlays.rs"]
-+mod overlays;
- #[path = "base_worktree_sha_sidecar.rs"]
- mod sha_sidecar;
- pub use lock::ReusableWorktreeLock;
- #[cfg(all(test, unix))]
- use lock::lock_file_is_current;
- use lock::{reclaim_lock_only, remove_held_lock_file};
-+pub use overlays::reusable_worktree_overlays_path;
-+use overlays::{REUSABLE_OVERLAYS_SUFFIX, sync_reusable_worktree_overlays};
- pub use sha_sidecar::reusable_worktree_sha_path;
- use sha_sidecar::{
-     legacy_snapshot_identity, read_reusable_sha, reusable_snapshot_identity, write_reusable_sha,
-@@ -124,8 +131,8 @@ impl BaseWorktree {
-                 persistent: true,
-                 _reusable_lock: Some(reusable_lock),
-             };
--            materialize_base_dependency_context(repo_root, worktree.path(), workspace_patterns);
--            record_last_used(worktree.path(), repo_root);
-+            sync_reusable_worktree_overlays(repo_root, worktree.path(), workspace_patterns);
-+            record_last_used(worktree.path(), &cache_owner_path(repo_root));
-             return Some(worktree);
-         }
- 
-@@ -179,9 +186,9 @@ impl BaseWorktree {
-             persistent: true,
-             _reusable_lock: Some(reusable_lock),
-         };
--        materialize_base_dependency_context(repo_root, worktree.path(), workspace_patterns);
-+        sync_reusable_worktree_overlays(repo_root, worktree.path(), workspace_patterns);
-         if readiness_published {
--            record_last_used(worktree.path(), repo_root);
-+            record_last_used(worktree.path(), &cache_owner_path(repo_root));
-         }
-         Some(worktree)
-     }
-@@ -927,32 +934,40 @@ pub fn sweep_reusable_caches_with_report(
-     // deregistered individually so unavailable user worktrees stay registered.
-     legacy_registered_pass(repo_root, &owned_paths, mode, sizes, now, &mut report);
- 
--    // Primary pass: visit this requested root's cache plus legacy SHA-suffixed
--    // entries from the old git-top-level identity. `git worktree list` no
--    // longer sees the deregistered caches.
-+    // Primary pass: visit this requested root's shared scope cache plus its
-+    // pre-upgrade root-owned path (checked in O(1) even under OwnedOnly).
-+    let legacy_root_path = legacy_root_owned_audit_worktree_path(repo_root);
-+    let scan_root_legacy_root_path = legacy_root_path
-+        .file_name()
-+        .map(|name| scan_root.join(name));
-+    let mut owned_set: FxHashSet<PathBuf> = owned_paths.iter().map(|p| p.to_path_buf()).collect();
-     let mut paths: Vec<PathBuf> = owned_paths.iter().map(|path| path.to_path_buf()).collect();
-+    paths.push(legacy_root_path);
-+    if let Some(path) = scan_root_legacy_root_path {
-+        paths.push(path);
-+    }
-+
-+    let mut foreign = Vec::new();
-     if scope == SweepScope::All {
--        paths.extend(scan_legacy_reusable_cache_paths(repo_root, scan_root));
-+        let matcher = SameRepoScopeMatcher::new(repo_root);
-+        let mut seen: FxHashSet<PathBuf> = paths.iter().cloned().collect();
-+        for candidate in scan_all_reusable_cache_paths(scan_root) {
-+            if !seen.insert(candidate.clone()) {
-+                continue;
-+            }
-+            if matcher.is_same_repo_scope(&candidate) {
-+                owned_set.insert(candidate.clone());
-+                paths.push(candidate);
-+            } else if matcher.is_same_repo_legacy(&candidate) {
-+                paths.push(candidate);
-+            } else {
-+                foreign.push(candidate);
-+            }
-+        }
-     }
-     paths.sort();
-     paths.dedup();
- 
--    // Cross-repo pass (issue #2169): every other repo hash accumulates caches
--    // the repo-scoped pass can never see (one per linked git worktree, plus
--    // entries from deleted or moved repos that no surviving sweep covers).
--    // Entries whose recorded owner root still exists are left to that repo's
--    // own sweep, so its `cacheMaxAgeDays` setting, including `0`, governs;
--    // the rest are abandoned and age out under this run's thresh
-```
-
-**File**: `crates/cli/src/base_worktree_overlays.rs` (added, +152/-0)
-```diff
-@@ -0,0 +1,152 @@
-+//! Sidecar tracking for host dependency and generated-context overlays on a
-+//! shared reusable audit base worktree.
-+//!
-+//! When two linked worktrees share one materialized base snapshot, each run
-+//! replaces the host overlays (`node_modules`, `.nuxt`, `.astro`, `.svelte-kit`
-+//! copies) with its own checkout's context. Recording the relative overlay
-+//! paths in a trusted sibling `.overlays` sidecar lets the next run clean up
-+//! overlays that its own checkout does not supply.
-+
-+use std::io::Write;
-+use std::path::{Path, PathBuf};
-+use std::sync::atomic::{AtomicU64, Ordering};
-+
-+use super::{
-+    read_trusted_sidecar, remove_file_if_exists, sidecar_metadata_is_trusted, sidecar_path,
-+};
-+
-+/// Sidecar filename suffix recording applied host overlay relative paths.
-+pub(super) const REUSABLE_OVERLAYS_SUFFIX: &str = ".overlays";
-+
-+/// Maximum trusted `.overlays` sidecar size (256 KiB).
-+const MAX_OVERLAYS_SIDECAR_BYTES: u64 = 256 * 1024;
-+
-+/// Sidecar path recording the relative paths of host overlays currently
-+/// materialized inside `reusable_path`.
-+pub fn reusable_worktree_overlays_path(reusable_path: &Path) -> PathBuf {
-+    sidecar_path(reusable_path, REUSABLE_OVERLAYS_SUFFIX)
-+}
-+
-+/// Synchronize host overlays on a shared reusable base worktree while
-+/// maintaining the trusted `.overlays` sidecar.
-+///
-+/// Atomically persists the union of previous and planned overlays BEFORE
-+/// mutating the tree, so an interrupted run still leaves a cleanup record for
-+/// the next run, then atomically updates the sidecar to the exact set of
-+/// overlays remaining on disk.
-+pub(super) fn sync_reusable_worktree_overlays(
-+    repo_root: &Path,
-+    worktree_path: &Path,
-+    workspace_patterns: &[String],
-+) {
-+    let previous = read_reusable_overlays(worktree_path);
-+    let planned = fallow_engine::repo_refs::planned_base_dependency_overlays(
-+        repo_root,
-+        worktree_path,
-+        workspace_patterns,
-+    );
-+
-+    if !previous.is_empty() || !planned.is_empty() {
-+        let mut union = previous.clone();
-+        union.extend(planned);
-+        union.sort();
-+        union.dedup();
-+        if write_reusable_overlays(worktree_path, &union).is_err() {
-+            // Do not create untracked overlays if the pre-mutation sidecar
-+            // could not be persisted safely.
-+            return;
-+        }
-+    }
-+
-+    let surviving = fallow_engine::repo_refs::sync_base_dependency_context(
-+        repo_root,
-+        worktree_path,
-+        workspace_patterns,
-+        &previous,
-+    );
-+    let _ = write_reusable_overlays(worktree_path, &surviving);
-+}
-+
-+pub(super) fn read_reusable_overlays(reusable_path: &Path) -> Vec<PathBuf> {
-+    let Some(contents) = read_trusted_sidecar(
-+        &reusable_worktree_overlays_path(reusable_path),
-+        MAX_OVERLAYS_SIDECAR_BYTES,
-+    ) else {
-+        return Vec::new();
-+    };
-+    let mut paths: Vec<PathBuf> = contents
-+        .lines()
-+        .map(str::trim)
-+        .filter(|line| !line.is_empty())
-+        .map(PathBuf::from)
-+        .collect();
-+    paths.sort();
-+    paths.dedup();
-+    paths
-+}
-+
-+pub(super) fn write_reusable_overlays(
-+    reusable_path: &Path,
-+    overlays: &[PathBuf],
-+) -> std::io::Result<()> {
-+    static SEQ: AtomicU64 = AtomicU64::new(0);
-+
-+    let sidecar = reusable_worktree_overlays_path(reusable_path);
-+    match std::fs::symlink_metadata(&sidecar) {
-+        Ok(metadata) if sidecar_metadata_is_trusted(&metadata) => {}
-+        Ok(_) => {
-+            return Err(std::io::Error::new(
-+                std::io::ErrorKind::PermissionDenied,
-+                "refusing to replace an untrusted audit cache .overlays sidecar",
-+            ));
-+        }
-+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
-+        Err(error) => return Err(error),
-+    }
-+
-+    let mut body = String::new();
-+    for path in overlays {
-+        let Some(text) = path.to_str() else {
-+            continue;
-+        };
-+        if text.is_empty() || text.contains(['\n', '\r', '\0']) {
-+            continue;
-+        }
-+        body.push_str(&text.replace('\\', "/"));
-+        body.push('\n');
-+    }
-+    if body.is_empty() {
-+        return remove_file_if_exists(&sidecar);
-+    }
-+
-+    let sequence = SEQ.fetch_add(1, Ordering::Relaxed);
-+    let temp_path = sidecar_path(
-+        reusable_path,
-+        &format!(
-+            "{REUSABLE_OVERLAYS_SUFFIX}.tmp-{}-{sequence}",
-+            std::process::id()
-+        ),
-+    );
-+    let result = (|| {
-+        let mut options = std::fs::OpenOptions::new();
-+        options.create_new(true).write(true);
-+        #[cfg(unix)]
-+        {
-+            use std::os::unix::fs::OpenOptionsExt as _;
-+            options.mode(0o600);
-+        }
-+        let mut file = options.open(&temp_path)?;
-+        file.write_all(body.as_bytes())?;
-+        file.sync_all()?;
-+        std::fs::rename(&temp_path, &sidecar)
-+    })();
-+    if let Err(err) = &result 
-```
-
-**File**: `crates/cli/src/base_worktree_scan.rs` (modified, +172/-14)
-```diff
-@@ -4,10 +4,11 @@
- use std::path::{Path, PathBuf};
- use std::time::{Duration, SystemTime};
- 
-+use fallow_engine::repo_refs::{REUSABLE_CACHE_DIR_SUFFIX, parse_worktree_gitdir};
- use rustc_hash::FxHashSet;
- 
- use super::{
--    REUSABLE_LAST_USED_SUFFIX, REUSABLE_LOCK_SUFFIX, REUSABLE_SHA_SUFFIX,
-+    REUSABLE_LAST_USED_SUFFIX, REUSABLE_LOCK_SUFFIX, REUSABLE_OVERLAYS_SUFFIX, REUSABLE_SHA_SUFFIX,
-     open_or_create_owned_sidecar, sidecar_metadata_is_trusted,
- };
- 
-@@ -75,14 +76,49 @@ pub(super) fn claim_full_sweep(scan_root: &Path, now: SystemTime) -> SweepScope
-     SweepScope::All
- }
- 
-+const GLOBAL_CACHE_PREFIX: &str = "fallow-audit-base-cache-";
-+
-+/// Parsed naming shape of a reusable audit base-snapshot cache directory.
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+enum ReusableCacheName<'a> {
-+    /// Current shared format: `<common16>-scope-<scope16>`.
-+    Scope { repo_hash: &'a str },
-+    /// Pre-upgrade per-worktree format: `<toplevel16>-root-<root16>`.
-+    RootOwned { repo_hash: &'a str },
-+    /// Legacy SHA-keyed format: `<toplevel16>-<sha16>`.
-+    LegacySha { repo_hash: &'a str },
-+}
-+
-+fn parse_reusable_cache_name(path: &Path) -> Option<ReusableCacheName<'_>> {
-+    let name = path.file_name()?.to_str()?;
-+    let suffix = name.strip_prefix(GLOBAL_CACHE_PREFIX)?;
-+    parse_reusable_cache_suffix(suffix)
-+}
-+
-+fn parse_reusable_cache_suffix(suffix: &str) -> Option<ReusableCacheName<'_>> {
-+    fn is_hex16(part: &str) -> bool {
-+        part.len() == 16 && part.bytes().all(|byte| byte.is_ascii_hexdigit())
-+    }
-+    if let Some((repo_hash, scope_hash)) = suffix.split_once("-scope-") {
-+        return (is_hex16(repo_hash) && is_hex16(scope_hash))
-+            .then_some(ReusableCacheName::Scope { repo_hash });
-+    }
-+    if let Some((repo_hash, root_hash)) = suffix.split_once("-root-") {
-+        return (is_hex16(repo_hash) && is_hex16(root_hash))
-+            .then_some(ReusableCacheName::RootOwned { repo_hash });
-+    }
-+    let (repo_hash, sha_prefix) = suffix.split_once('-')?;
-+    (is_hex16(repo_hash) && is_hex16(sha_prefix))
-+        .then_some(ReusableCacheName::LegacySha { repo_hash })
-+}
-+
- /// Enumerate every reusable cache entry in the temp dir, regardless of repo
--/// hash, for the cross-repo GC pass. Only names matching the two shapes
--/// fallow has ever minted are accepted: `<repo16>-<sha16>` (legacy) and
--/// `<repo16>-root-<root16>` (current). Sidecar entries fold back to their
--/// owning cache path like the repo-scoped scan.
-+/// hash, for the cross-repo GC pass. Only names matching the three shapes
-+/// fallow has ever minted are accepted: `<repo16>-<sha16>` (legacy),
-+/// `<repo16>-root-<root16>` (pre-upgrade), and `<common16>-scope-<scope16>`
-+/// (current). Sidecar entries fold back to their owning cache path like the
-+/// repo-scoped scan.
- pub(super) fn scan_all_reusable_cache_paths(scan_root: &Path) -> Vec<PathBuf> {
--    const GLOBAL_CACHE_PREFIX: &str = "fallow-audit-base-cache-";
--
-     let Ok(entries) = std::fs::read_dir(scan_root) else {
-         return Vec::new();
-     };
-@@ -109,15 +145,135 @@ pub(super) fn scan_all_reusable_cache_paths(scan_root: &Path) -> Vec<PathBuf> {
- }
- 
- fn cache_hash_suffix_is_valid(suffix: &str) -> bool {
--    fn is_hex16(part: &str) -> bool {
--        part.len() == 16 && part.bytes().all(|byte| byte.is_ascii_hexdigit())
-+    parse_reusable_cache_suffix(suffix).is_some()
-+}
-+
-+/// Collect the 16-hex canonical toplevel hashes of every live Git worktree
-+/// sharing `repo_root`'s common repository, so pre-upgrade `<toplevel16>-root-*`
-+/// and `<toplevel16>-<sha16>` entries from sibling worktrees can be reclaimed
-+/// under this repository's sweep.
-+fn same_repo_toplevel_hashes(repo_root: &Path) -> FxHashSet<String> {
-+    let mut hashes = FxHashSet::default();
-+    if let Some(toplevel) = super::git_toplevel(repo_root) {
-+        hashes.insert(format!("{:016x}", super::canonical_root_hash(&toplevel)));
-     }
--    if let Some((repo, root)) = suffix.split_once("-root-") {
--        return is_hex16(repo) && is_hex16(root);
-+    if let Some(output) = super::git_stdout(repo_root, &["worktree", "list", "--porcelain"]) {
-+        for line in output.lines() {
-+            let Some(wt) = line.strip_prefix("worktree ") else {
-+                continue;
-+            };
-+            let path = Path::new(wt);
-+            if !super::is_reusable_audit_worktree_path(path) {
-+                hashes.insert(format!("{:016x}", super::canonical_root_hash(path)));
-+            }
-+        }
-+    }
-+    hashes
-+}
-+
-+/// Return whether `owner` lies inside a Git worktree whose common Git
-+/// directory resolves to `repo_common_dir`, using bounded filesystem reads only.
-+///
-+/// Stops at the nearest ancestor containing any `.git` entry so a broken or
-+/// symlinked inner `.git` never walks upward into an unrelated outer repository.
-+#[expect(
-+    clippy::filetype_is_file,
-+    reason = "a Git worktree backlink `.git` must be a regular file, not a symlink or 
-```
-
-**File**: `crates/cli/src/base_worktree_tests.rs` (modified, +299/-0)
-```diff
-@@ -175,3 +175,302 @@ fn audit_snapshots_live_in_a_private_directory_of_this_user() {
-     assert_eq!(metadata.uid(), rustix::process::geteuid().as_raw());
-     assert_eq!(metadata.permissions().mode() & 0o777, 0o700);
- }
-+
-+fn run_fixture_git(dir: &Path, args: &[&str]) {
-+    let output = fallow_engine::git_fixture::fixture_git_command(dir)
-+        .args(args)
-+        .output()
-+        .expect("git runs");
-+    assert!(
-+        output.status.success(),
-+        "git {args:?}: {}",
-+        String::from_utf8_lossy(&output.stderr)
-+    );
-+}
-+
-+fn init_fixture_repo(dir: &Path) {
-+    std::fs::create_dir_all(dir.join("src")).expect("create src");
-+    std::fs::write(dir.join("src/index.ts"), "export const v = 1;\n").expect("write source");
-+    run_fixture_git(dir, &["init", "-q", "-b", "main"]);
-+    run_fixture_git(dir, &["add", "."]);
-+    run_fixture_git(
-+        dir,
-+        &[
-+            "-c",
-+            "user.name=Test",
-+            "-c",
-+            "user.email=test@example.com",
-+            "-c",
-+            "commit.gpgsign=false",
-+            "commit",
-+            "-q",
-+            "-m",
-+            "initial",
-+        ],
-+    );
-+}
-+
-+fn add_linked_worktree(main_repo: &Path, linked_wt: &Path, branch: &str) {
-+    run_fixture_git(
-+        main_repo,
-+        &[
-+            "worktree",
-+            "add",
-+            "-q",
-+            "-b",
-+            branch,
-+            linked_wt.to_str().expect("utf8 path"),
-+        ],
-+    );
-+}
-+
-+#[test]
-+fn linked_worktrees_share_one_reusable_cache_slot_and_record_common_dir_owner() {
-+    let tmp = tempfile::tempdir().expect("tempdir");
-+    let main_repo = tmp.path().join("main-repo");
-+    let linked_wt = tmp.path().join("linked-wt");
-+    init_fixture_repo(&main_repo);
-+    add_linked_worktree(&main_repo, &linked_wt, "feature");
-+
-+    assert_eq!(
-+        reusable_audit_worktree_path(&main_repo),
-+        reusable_audit_worktree_path(&linked_wt),
-+        "linked worktrees of the same repository with equal scope must share one cache slot"
-+    );
-+
-+    let base_sha = git_rev_parse(&main_repo, "HEAD").expect("HEAD sha");
-+    let first = BaseWorktree::reuse_or_create(&main_repo, &base_sha, &[])
-+        .expect("main worktree creates shared cache");
-+    let shared_path = first.path().to_path_buf();
-+    drop(first);
-+
-+    let second = BaseWorktree::reuse_or_create(&linked_wt, &base_sha, &[])
-+        .expect("linked worktree reuses shared cache");
-+    assert_eq!(second.path(), shared_path.as_path());
-+    drop(second);
-+
-+    let common_dir =
-+        fallow_engine::changed_files::resolve_git_common_dir(&main_repo).expect("common dir");
-+    assert_eq!(read_last_used_owner(&shared_path), Some(common_dir));
-+
-+    let _ = remove_reusable_audit_caches(&main_repo, false);
-+}
-+
-+#[cfg(unix)]
-+#[test]
-+fn shared_cache_cleans_stale_overlays_across_linked_worktrees() {
-+    let tmp = tempfile::tempdir().expect("tempdir");
-+    let main_repo = tmp.path().join("main-repo");
-+    let linked_wt = tmp.path().join("linked-wt");
-+    init_fixture_repo(&main_repo);
-+    add_linked_worktree(&main_repo, &linked_wt, "feature");
-+
-+    std::fs::create_dir_all(main_repo.join("node_modules/dep")).expect("nm");
-+    std::fs::write(main_repo.join("node_modules/dep/index.js"), "export {};").expect("dep");
-+    std::fs::create_dir_all(main_repo.join(".nuxt")).expect("nuxt");
-+    std::fs::create_dir_all(main_repo.join(".svelte-kit")).expect("svelte-kit");
-+    std::fs::write(
-+        main_repo.join(".svelte-kit/tsconfig.json"),
-+        r#"{"compilerOptions":{}}"#,
-+    )
-+    .expect("svelte tsconfig");
-+
-+    let base_sha = git_rev_parse(&main_repo, "HEAD").expect("HEAD sha");
-+    let first =
-+        BaseWorktree::reuse_or_create(&main_repo, &base_sha, &[]).expect("main creates cache");
-+    let shared_path = first.path().to_path_buf();
-+    assert!(shared_path.join("node_modules").is_dir());
-+    assert!(shared_path.join(".nuxt").is_dir());
-+    assert!(shared_path.join(".svelte-kit/tsconfig.json").is_file());
-+    assert!(reusable_worktree_overlays_path(&shared_path).is_file());
-+    drop(first);
-+
-+    let second =
-+        BaseWorktree::reuse_or_create(&linked_wt, &base_sha, &[]).expect("linked reuses cache");
-+    assert_eq!(second.path(), shared_path.as_path());
-+    assert!(std::fs::symlink_metadata(shared_path.join("node_modules")).is_err());
-+    assert!(std::fs::symlink_metadata(shared_path.join(".nuxt")).is_err());
-+    assert!(std::fs::symlink_metadata(shared_path.join(".svelte-kit")).is_err());
-+    assert!(!reusable_worktree_overlays_path(&shared_path).exists());
-+    assert!(main_repo.join("node_modules/dep/index.js").is_file());
-+    drop(second);
-+
-+    let _ = remove_reusable_audit_caches(&main_repo, false);
-+}
-+
-+#[test]
-+fn pre_upgrade_root_owned_entries_from_sibling_worktrees_reclaim_in_legacy_pass() {
-+    let tmp = tempfile::tempdir().expect("tempdir");
-+    let scan_root = tmp.path().join("scan");
-+    std::fs::create_dir_a
-```
-
-**File**: `crates/cli/src/lib.rs` (modified, +1/-1)
-```diff
-@@ -29,7 +29,7 @@ mod baselines;
- /// Re-exported for integration tests so they hash reusable-cache roots through
- /// the exact production path (`dunce` canonicalization + platform path-identity
- /// bytes) rather than an approximation that diverges on Windows.
--pub use base_worktree::canonical_root_hash;
-+pub use base_worktree::{canonical_root_hash, reusable_audit_worktree_path};
- mod walkthrough_state;
- use fallow_engine::baseline;
- mod agent_install;
-```
-
----
-
-### Incident Patch 3: `28ede57d` (2026-12-03)
-**Commit Message**: fix(extract): recognize programmatic Vite configFile paths (#5773)
-
-Extract static configFile paths from Vite programmatic API calls (build, createServer, preview, resolveConfig, createBuilder) gated on non-type-only imports or requires from vite, rolldown-vite, or vite-plus.
-
-Rewrite relative string literals to root-relative /<path> specifiers so the resolver probes the source directory, nearest package root, and project root. Reuse module_relative_path and drop_path_reference for path.resolve and path.join calls built from __dirname or import.meta.dirname. Emit speculative dynamic imports crediting the default export, restricted to JS/TS config extensions, so unresolvable paths report no unresolved imports.
-
-Bump CACHE_VERSION from 517 to 518 because extraction now produces new dynamic import edges for programmatic Vite configFile calls.
-
-Closes #5751
+Closes #5399
 
 Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
-**File**: `changelog.d/fix-issue-5751.md` (added, +4/-0)
+* fix(security): keep sink candidates for names that the file writes
+
+A function const or an equality guard stayed fixed in three shapes
+where caller input can still reach the sink:
+
+- a nested-block var of the same name in an inner function,
+- a write through a TypeScript wrapper, such as (x as string) = v,
+- a write in a
+
+**File**: `changelog.d/fix-5399-constant-sink-values.md` (added, +12/-0)
 ```diff
-@@ -0,0 +1,4 @@
+@@ -0,0 +1,12 @@
 +### Fixed
 +
-+- **Programmatic Vite `configFile` calls now credit custom config files and their `default` exports.** Fallow extracts static `configFile` paths from `build`, `createServer`, `preview`, `resolveConfig`, and `createBuilder` calls imported from `vite`, `rolldown-vite`, or `vite-plus`. Relative string literals resolve from the package or project root, and `path.resolve`/`path.join` expressions from the module directory upgrade their path reference to credit `default`. Unresolvable paths stay speculative and report no unresolved imports. Programmatic extraction covers graph reachability, `default` export credit, and transitive imports; Vite plugin config parsing stays in the prelude plugin stage. The parse cache version bumps to 518 for the new extracted edges. Thanks [@VariableVince](https://github.com/VariableVince) for the report.
-+  (Closes [#5751](https://github.com/fallow-rs/fallow/issues/5751))
++- **`fallow security` no longer reports a sink argument that resolves to a constant.**
++  Before, the `path-traversal` and `sql-injection` rows reported values such as `fs.readFileSync(logoPath)` after `const logoPath = path.join(process.cwd(), 'public/logo.png')` in a function, and `sql.raw(table)` inside `if (table === 'smart_search')`.
++  Now a `const` in a function or a block keeps its value for the sink checks, as a module-scope `const` did already.
++  A value built only from literals, constants, a literal-only conditional such as `desc ? 'DESC' : 'ASC'`, and trusted path bases is not reported.
++  An `if (name === <literal>)` test fixes `name` in its consequent.
++  The guard does not apply in the `else` branch, in a nested function, or under an inner declaration of the same name.
++  A write to the name anywhere in the file, or a `var` declaration of it, turns off both rules for that name.
++  The change applies to every tainted-sink row, because all rows share the argument check.
++  The extraction cache version goes to 522, so each file is extracted again.
++  (Closes [#5399](https://github.com/fallow-rs/fallow/issues/5399))
 ```
 
-**File**: `crates/core/tests/integration_test.rs` (modified, +2/-0)
+**File**: `crates/core/tests/integration_test/security_catalogue_categories.rs` (modified, +55/-2)
 ```diff
-@@ -963,6 +963,8 @@ mod typescript_content_mapper_plugin;
- mod vite_nested_config_entries;
- #[path = "integration_test/vite_plus_plugin.rs"]
- mod vite_plus_plugin;
-+#[path = "integration_test/vite_programmatic_config.rs"]
-+mod vite_programmatic_config;
- #[path = "integration_test/vite_pwa_assets_generator_config.rs"]
- mod vite_pwa_assets_generator_config;
- #[path = "integration_test/vite_root_entries.rs"]
-```
-
-**File**: `crates/core/tests/integration_test/vite_programmatic_config.rs` (added, +360/-0)
-```diff
-@@ -0,0 +1,360 @@
-+//! End-to-end integration tests for programmatic Vite `configFile` loading
-+//! (`build`, `createServer`, `preview`, `resolveConfig`, `createBuilder`)
-+//! (issue #5751).
-+
-+use std::fs;
-+use std::path::Path;
-+
-+use fallow_config::{FallowConfig, OutputFormat, RulesConfig};
-+
-+use super::common::{create_config, create_production_config};
-+
-+fn write_file(root: &Path, rel: &str, content: &str) {
-+    let path = root.join(rel);
-+    if let Some(parent) = path.parent() {
-+        fs::create_dir_all(parent).expect("create parent dirs");
-+    }
-+    fs::write(path, content).expect("write test file");
-+}
-+
-+fn relative(path: &Path, root: &Path) -> String {
-+    path.strip_prefix(root)
-+        .unwrap_or(path)
-+        .to_string_lossy()
-+        .replace('\\', "/")
-+}
-+
-+fn unused_files(results: &fallow_core::results::AnalysisResults, root: &Path) -> Vec<String> {
-+    let mut files: Vec<String> = results
-+        .unused_files
-+        .iter()
-+        .map(|f| relative(&f.file.path, root))
-+        .collect();
-+    files.sort();
-+    files
-+}
-+
-+fn unused_exports(
-+    results: &fallow_core::results::AnalysisResults,
-+    root: &Path,
-+) -> Vec<(String, String)> {
-+    let mut exports: Vec<(String, String)> = results
-+        .unused_exports
-+        .iter()
-+        .map(|e| (relative(&e.export.path, root), e.export.export_name.clone()))
-+        .collect();
-+    exports.sort();
-+    exports
-+}
-+
-+fn create_config_with_options(
-+    root: std::path::PathBuf,
-+    entry: Vec<String>,
-+    include_entry_exports: bool,
-+) -> fallow_config::ResolvedConfig {
-+    let mut config = FallowConfig {
-+        entry,
-+        include_entry_exports,
-+        rules: RulesConfig::default(),
-+        ..FallowConfig::default()
-+    };
-+    config.production = false.into();
-+    config.resolve(root, OutputFormat::Human, 4, true, true, None)
+@@ -417,6 +417,35 @@ fn sql_injection_literal_does_not_fire() {
+     );
+ }
+ 
++#[test]
++fn sql_injection_constant_fragment_does_not_fire() {
++    let results = analyze_with_security_sink("security-sql-injection");
++    assert!(
++        !anchored_on(&results, "src/constant-fragment.ts"),
++        "a raw fragment that a local const, a literal conditional or an equality guard fixes must not be flagged"
++    );
 +}
 +
 +#[test]
-+fn root_build_script_credits_custom_vite_config_and_default_export() {
-+    let dir = tempfile::tempdir().expect("tempdir");
-+    let root = dir.path();
-+
-+    write_file(
-+        root,
-+        "package.json",
-+        r#"{
-+  "name": "root-vite-programmatic",
-+  "devDependencies": { "vite": "^6.0.0", "tsx": "^4.0.0" },
-+  "scripts": { "build:preview": "tsx scripts/build-preview.ts" }
-+}"#,
++fn sql_injection_value_outside_the_equality_guard_still_fires() {
++    let results = analyze_with_security_sink("security-sql-injection");
++    assert_eq!(
++        anchored_count(&results, "src/guard-escape.ts"),
++        5,
++        "a write in the guard, the else branch, an inequality guard, a closure and a loop head must each fire"
 +    );
-+    write_file(
-+        root,
-+        "scripts/build-preview.ts",
-+        r#"import { build } from "vite";
-+
-+await build({ configFile: "./vite.preview.config.ts" });
-+"#,
-+    );
-+    write_file(
-+        root,
-+        "config/preview-helper.ts",
-+        r#"export const previewOutDir = "dist/preview";
-+"#,
-+    );
-+    write_file(
-+        root,
-+        "vite.preview.config.ts",
-+        r#"import { defineConfig } from "vite";
-+import { previewOutDir } from "./config/preview-helper";
-+
-+export const unusedHelperExport = 42;
-+export default defineConfig({ build: { outDir: previewOutDir } });
-+"#,
-+    );
-+    write_file(
-+        root,
-+        "vite.dead.config.ts",
-+        r#"import { defineConfig } from "vite";
-+
-+export default defineConfig({ build: { outDir: "dist/dead" } });
-+"#,
-+    );
-+
-+    // Exercise both package.json script entry discovery (`entry: []`) and explicit `entry: ["scripts/**"]`
-+    // with `--include-entry-exports` enabled. `config/preview-helper.ts` sits outside `scripts/` so it
-+    // is reachable only through `vite.preview.config.ts`.
-+    for entry in [vec![], vec!["scripts/**".into()]] {
-+        let config = create_config_with_options(root.to_path_buf(), entry, true);
-+        let results = fallow_core::analyze(&config).expect("analysis should succeed");
-+
-+        assert_eq!(
-+            unused_files(&results, root),
-+            vec!["vite.dead.config.ts"],
-+            "referenced config and its transitive helper stay live; unreferenced vite.*.config.ts stays unused"
-+        );
-+        assert_eq!(
-+            unused_exports(&results, root),
-+            vec![(
-+                "vite.preview.config.ts".to_string(),
-+                "unusedHelperExport".to_string()
-+            )],
-+            "default export is credited even with --include-entry-exports, while extra dead exports stay reported"
-+        );
-+        assert!(results.unresolved_imports.is_empty());
-+    }
 +}
 +
 +#[test]
-+fn workspace_build_script_resolves_package_local_vite_config() {
-+    let dir = tempfile::tempdir().expect("tempdir");
-+    let root = dir.path();
++fn sql_injection_writes_outside_the_guard_still_fire() {
++    let results = analyze_with_security_sink("security-sql-injection");
++    assert_eq!(
++        anchored_count(&results, "src/guard-escape-review.ts"),
++        4,
++        "a nested var, a wrapped write, a closure write and a write in the test must each fire"
++    );
++}
 +
-+    write_file(
-+        root,
-+        "package.json",
-+        r#"{
-+  "name": "monorepo",
-+  "private": true,
-+  "workspaces": ["packages/*"],
-+  "devDependencies": { "vite": "^6.0.0" }
-+}"#,
+ #[test]
+ fn sql_injection_parameterized_template_and_object_do_not_fire() {
+     // A bare parameterized `sql`${x}`` tagged template binds safely (no bare-sql
+@@ -533,11 +562,20 @@ fn ssrf_url_authority_boundaries_are_classified() {
+         ("fixedQuery", SecurityUrlShape::FixedOriginDynamicPath),
+         ("fixedFragment", SecurityUrlShape::FixedOriginDynamicPath),
+         ("cookedPath", SecurityUrlShape::FixedOriginDynamicPath),
+-        ("completeOrigin", SecurityUrlShape::FixedOriginDynamicPath),
+         ("pathBackslash", SecurityUrlShape::FixedOriginDynamicPath),
+-        ("completeRoot", SecurityUrlShape::FixedOriginDynamicPath),
+     ];
+     assert_authority_boundary_shapes(&results, "ssrf", &cases);
++    let constant_lines: Vec<u32> = results
++        .security_findings
++        .iter()
++        .filter(|finding| finding.path.ends_with("src/authority-boundaries.ts"))
++        .map(|finding| finding.line)
++        .filter(|line| matches!(line, 32 | 34))
++        .collect();
++    assert!(
++        constant_lines.is_empty(),
++        "a concatenation of constants only (`ORIGIN + \"\"`, `\"/\" + \"\"`) must not be reported: {constant_lines:?}"
 +    );
-+    write_file(
-+        root,
-+        "packages/web/package.json",
-+        r#"{
-+  "name": "@repo/web",
-+  "scripts": { "build:preview": "node scripts/build-preview.mjs" }
-+}"#,
+     assert!(
+         !anchored_on(&results, "src/static-values.ts"),
+         "fully known const and template URLs must remain omitted"
+@@ -698,6 +736,21 @@ fn path_traversal_trusted_module_relative_base_does_not_fire() {
+     );
+ }
+ 
++#[test]
++fn path_traversal_function_scope_trusted_const_does_not_fire() {
++    let results = analyze_with_security_sink("security-path-traversal");
++    assert!(
++        !anchored_on(&results, "src/local-const-root.ts"),
++        "a function-scope const that holds a trusted path must not be flagged"
 +    );
-+    write_file(
-+        root,
-+        "packages/web/scripts/build-preview.mjs",
-+        r#"import { build } from "vite";
++}
 +
-+await build({ configFile: "./vite.preview.config.ts" });
-+"#,
-+    );
-+   
++#[test]
++fn path_traversal_inner_binding_hides_the_trusted_const() {
++    let results = analyze_with_security_sink("security-path-traversal");
++    assert_candidate(&results, "src/local-const-shadow.ts", "path-traversal", 22);
++}
++
+ #[test]
+ fn path_traversal_untrusted_url_against_module_base_still_fires() {
+     let results = analyze_with_security_sink("security-path-traversal");
 ```
 
 **File**: `crates/extract/src/cache/types.rs` (modified, +1/-1)
@@ -1840,229 +573,900 @@ Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
  /// extraction semantics change, and give the reason in the commit message and
  /// the CHANGELOG. A stale version serves old extraction results from a warm
  /// cache. The `assert_cached_type_size!` guards below catch shape changes.
--pub(super) const CACHE_VERSION: u32 = 517;
-+pub(super) const CACHE_VERSION: u32 = 518;
+-pub(super) const CACHE_VERSION: u32 = 521;
++pub(super) const CACHE_VERSION: u32 = 522;
  
  /// Duplication token cache version. Bump it when duplicate tokenization,
  /// normalization, or the on-disk token cache schema changes, and give the
 ```
 
-**File**: `crates/extract/src/tests/js_ts/mod.rs` (modified, +1/-0)
+**File**: `crates/extract/src/visitor/mod.rs` (modified, +3/-0)
 ```diff
-@@ -33,3 +33,4 @@ mod security_sources;
- mod signature_references;
- mod type_only_namespace;
- mod unused_bindings;
-+mod vite_config_file;
+@@ -1238,6 +1238,9 @@ pub(crate) struct ModuleInfoExtractor {
+     module_static_sink_literals: FxHashMap<String, StaticSinkValue>,
+     /// Module-scope `const` locals bound to a trusted module-relative path.
+     module_trusted_path_bindings: FxHashSet<String>,
++    /// Function-scope constants and `if` equality guards for security sink
++    /// arguments.
++    constant_bindings: visit_impl::visit_constant_bindings::ConstantBindings,
+     /// Nested lexical literal allowlist bindings.
+     literal_allowlist_binding_stack: Vec<FxHashMap<String, bool>>,
+     /// Module-scope locals initialized from risky literal regex patterns.
 ```
 
-**File**: `crates/extract/src/tests/js_ts/vite_config_file.rs` (added, +310/-0)
+**File**: `crates/extract/src/visitor/visit_impl.rs` (modified, +5/-0)
 ```diff
-@@ -0,0 +1,310 @@
-+//! Programmatic Vite API calls (`build`, `createServer`, `preview`,
-+//! `resolveConfig`, `createBuilder`) load a custom config file via
-+//! `{ configFile }` and read its default export (issue #5751).
-+
-+use crate::tests::parse_ts as parse_source;
-+
-+fn dynamic_edges(source: &str) -> Vec<(String, Vec<String>, bool)> {
-+    parse_source(source)
-+        .dynamic_imports
-+        .into_iter()
-+        .map(|imp| (imp.source, imp.destructured_names, imp.is_speculative))
-+        .collect()
-+}
-+
-+fn default_edge(specifier: &str) -> (String, Vec<String>, bool) {
-+    (specifier.to_string(), vec!["default".to_string()], true)
-+}
-+
-+#[test]
-+fn esm_build_config_file_literal_emits_speculative_default_import() {
-+    let source = "import { build } from 'vite';\n\
-+         await build({ configFile: './vite.preview.config.ts' });\n";
-+    assert_eq!(
-+        dynamic_edges(source),
-+        vec![default_edge("/vite.preview.config.ts")]
-+    );
-+}
-+
-+#[test]
-+fn esm_bare_relative_and_nested_config_paths_rewrite_to_root_relative() {
-+    let source = "import { build } from 'vite';\n\
-+         await build({ configFile: 'vite.preview.config.ts' });\n\
-+         await build({ configFile: 'configs/vite.preview.config.mts' });\n\
-+         await build({ configFile: `./configs/vite.preview.config.mjs` });\n";
-+    assert_eq!(
-+        dynamic_edges(source),
-+        vec![
-+            default_edge("/vite.preview.config.ts"),
-+            default_edge("/configs/vite.preview.config.mts"),
-+            default_edge("/configs/vite.preview.config.mjs"),
-+        ]
-+    );
-+}
-+
-+#[test]
-+fn esm_aliased_namespace_and_hoisted_imports_are_recognized() {
-+    let source = "export async function run() {\n\
-+           await viteBuild({ configFile: './vite.a.config.ts' });\n\
-+           await vite.createServer({ configFile: './vite.b.config.js' });\n\
-+         }\n\
-+         import { build as viteBuild } from 'vite';\n\
-+         import * as vite from 'vite';\n";
-+    assert_eq!(
-+        dynamic_edges(source),
-+        vec![
-+            default_edge("/vite.a.config.ts"),
-+            default_edge("/vite.b.config.js"),
-+        ]
-+    );
-+}
-+
-+#[test]
-+fn all_supported_vite_packages_and_apis_are_recognized() {
-+    let source = "import { build, createServer } from 'vite';\n\
-+         import { preview, resolveConfig } from 'rolldown-vite';\n\
-+         import { createBuilder } from 'vite-plus';\n\
-+         await build({ configFile: './a.js' });\n\
-+         await createServer({ configFile: './b.mjs' });\n\
-+         await preview({ configFile: './c.cjs' });\n\
-+         await resolveConfig({ configFile: './d.ts' }, 'build');\n\
-+         await createBuilder({ configFile: './e.mts' });\n\
-+         await build({ configFile: './f.cts' } as const);\n";
-+    assert_eq!(
-+        dynamic_edges(source),
-+        vec![
-+            default_edge("/a.js"),
-+            default_edge("/b.mjs"),
-+            default_edge("/c.cjs"),
-+            default_edge("/d.ts"),
-+            default_edge("/e.mts"),
-+            default_edge("/f.cts"),
-+        ]
-+    );
-+}
-+
-+#[test]
-+fn cjs_require_and_import_equals_bindings_are_recognized() {
-+    let source = "const { build, preview: vitePreview } = require('vite');\n\
-+         const vite = require('rolldown-vite');\n\
-+         const buildFromProp = require('vite-plus').build;\n\
-+         const { resolveConfig } = vite;\n\
-+         build({ configFile: './a.config.ts' });\n\
-+         vitePreview({ configFile: './b.config.ts' });\n\
-+         vite.createServer({ configFile: './c.config.ts' });\n\
-+         buildFromProp({ configFile: './d.config.ts' });\n\
-+         resolveConfig({ configFile: './e.config.ts' }, 'build');\n\
-+         require('vite').createBuilder({ configFile: './f.config.ts' });\n";
-+    assert_eq!(
-+        dynamic_edges(source),
-+        vec![
-+            default_edge("/a.config.ts"),
-+            default_edge("/b.config.ts"),
-+            default_edge("/c.config.ts"),
-+            default_edge("/d.config.ts"),
-+            default_edge("/e.config.ts"),
-+            default_edge("/f.config.ts"),
-+        ]
-+    );
-+
-+    let import_equals = "import vite = require('vite');\n\
-+         vite.build({ configFile: './vite.preview.config.ts' });\n";
-+    assert_eq!(
-+        dynamic_edges(import_equals),
-+        vec![default_edge("/vite.preview.config.ts")]
-+    );
-+}
-+
-+#[test]
-+fn awaited_dynamic_import_bindings_are_recognized_within_scope() {
-+    let source = "export async function run(flag: boolean) {\n\
-+           if (flag) {\n\
-+             const { build } = await import('vite');\n\
-+             await build({ configFile: './vite.a.config.ts' });\n\
-+           } else {\n\
-+             const vite = await import('vite');\n\
-+             await vite.createServer({ configFile: './vite.b.config.ts' });\n\
-+           }\n\
-+           const unawaited = import('vite');\n\
-+           unawaited.build({ configFile: './ignored.config.ts' });\n\
-+         }\n";
-
-```
-
-**File**: `crates/extract/src/visitor/visit_impl.rs` (modified, +2/-0)
-```diff
-@@ -83,6 +83,7 @@ mod type_flow;
- mod visit_module_require;
- #[path = "visit_impl_node_runtime.rs"]
- mod visit_node_runtime;
-+pub(in crate::visitor) use visit_node_runtime::ViteBindingKind;
- #[path = "visit_impl_object_bindings.rs"]
- mod visit_object_bindings;
- #[path = "visit_impl_object_helpers.rs"]
-@@ -247,6 +248,7 @@ impl<'a> Visit<'a> for ModuleInfoExtractor {
+@@ -47,6 +47,8 @@ use super::{
+ mod visit_callback_properties;
+ #[path = "visit_impl_chain_names.rs"]
+ mod visit_chain_names;
++#[path = "visit_impl_constant_bindings.rs"]
++pub(super) mod visit_constant_bindings;
+ #[path = "visit_impl_constructor_alternatives.rs"]
+ mod visit_constructor_alternatives;
+ #[path = "visit_impl_di.rs"]
+@@ -245,6 +247,7 @@ impl<'a> Visit<'a> for ModuleInfoExtractor {
+         self.record_local_function_return_types(program);
+         self.preseed_direct_object_binding_targets(&program.body);
+         self.record_module_vars(&program.body);
++        self.record_program_written_names(program);
          self.record_trusted_literal_keys(program);
          self.record_program_local_import_loaders(program);
          self.record_program_component_loader_imports(program);
-+        self.record_program_vite_imports(program);
-         self.walk_program_and_finish_inert_callees(program);
-         self.finish_local_import_loaders();
-         self.finish_promise_import_bindings();
+@@ -1679,7 +1682,9 @@ impl<'a> Visit<'a> for ModuleInfoExtractor {
+         }
+         self.visit_expression(&stmt.test);
+         let values = self.push_conditional_binding_scope(&narrowings);
++        let guards = self.push_equality_guards(&stmt.test);
+         self.visit_statement(&stmt.consequent);
++        self.pop_equality_guards(guards);
+         let consequent = self.pop_conditional_binding_scope(values);
+         let values = self.push_conditional_binding_scope(&[]);
+         if let Some(alternate) = &stmt.alternate {
 ```
 
-**File**: `crates/extract/src/visitor/visit_impl_dynamic_imports.rs` (modified, +13/-2)
+**File**: `crates/extract/src/visitor/visit_impl_constant_bindings.rs` (added, +295/-0)
 ```diff
-@@ -47,6 +47,11 @@ pub(in crate::visitor) struct ConstSpecifierScopes {
-     /// declaration. A binding leaves the map when its frame closes.
-     pub(in crate::visitor) module_paths:
-         FxHashMap<String, (usize, crate::visitor::declarations::ModuleRelativePath)>,
-+    /// Bindings of Vite programmatic APIs or namespaces (`vite`, `rolldown-vite`,
-+    /// `vite-plus`), stored per local name as a stack of `(depth, kind)` entries
-+    /// aligned with `nested_declaration_stack`.
-+    pub(in crate::visitor) vite_api_bindings:
-+        FxHashMap<String, Vec<(usize, super::ViteBindingKind)>>,
- }
- 
- impl ConstSpecifierScopes {
-@@ -56,11 +61,17 @@ impl ConstSpecifierScopes {
- 
-     pub(in crate::visitor) fn pop_frame(&mut self) {
-         self.nested.pop();
-+        let open_frames = self.nested.len();
-         if !self.module_paths.is_empty() {
--            let open_frames = self.nested.len();
-             self.module_paths
-                 .retain(|_, (depth, _)| *depth <= open_frames);
-         }
-+        if !self.vite_api_bindings.is_empty() {
-+            self.vite_api_bindings.retain(|_, entries| {
-+                entries.retain(|(depth, _)| *depth <= open_frames);
-+                !entries.is_empty()
-+            });
+@@ -0,0 +1,295 @@
++//! Function-scope constants and equality guards for security sink arguments
++//! (issue #5399).
++//!
++//! A `const` in a function or a block that holds a static value, or a value
++//! built only from literals and trusted path bases, cannot carry caller input.
++//! Each frame of [`ConstantBindings`] matches one frame of the nested
++//! declaration stack, so the innermost declaration of a name decides its value.
++//!
++//! An `if (name === <static value>)` test fixes `name` in the consequent. The
++//! guard does not apply in the alternate, in a nested function, or under an
++//! inner declaration of the same name.
++//!
++//! A write to a name anywhere in the file, or a `var` declaration of it,
++//! disables both rules for that name. A closure, a hoisted `var` or a call can
++//! change a binding outside the code that reads it, and the visitor has no
++//! symbol identity, so the check uses the name.
++
++use oxc_ast::ast::*;
++use oxc_ast_visit::{Visit, walk};
++use rustc_hash::{FxHashMap, FxHashSet};
++
++use crate::template_usage::StaticSinkValue;
++
++use super::super::ModuleInfoExtractor;
++use super::unwrap_static_expr;
++
++/// The value of a function-scope `const` that cannot carry caller input.
++#[derive(Debug, Clone)]
++pub(in crate::visitor) enum LocalConstValue {
++    /// A value with a known text, or a static string too long to keep.
++    Static(StaticSinkValue),
++    /// A value with no single text, such as `desc ? "DESC" : "ASC"` or
++    /// `path.join(process.cwd(), "logo.png")`. `trusted_base` is `true` when
++    /// the value starts from a trusted path base.
++    Fixed { trusted_base: bool },
++}
++
++/// How the innermost declaration of a name relates to the constant frames.
++pub(in crate::visitor) enum LocalBinding<'s> {
++    /// No function or block scope declares the name.
++    NotLocal,
++    /// A function or block scope declares the name. `None` means that the
++    /// binding can carry caller input.
++    Local(Option<&'s LocalConstValue>),
++}
++
++#[derive(Debug)]
++struct EqualityGuard {
++    name: String,
++    value: StaticSinkValue,
++    declaration_depth: usize,
++    catch_depth: usize,
++    function_depth: u32,
++}
++
++#[derive(Debug, Default)]
++pub(in crate::visitor) struct ConstantBindings {
++    scoped: Vec<FxHashMap<String, LocalConstValue>>,
++    guards: Vec<EqualityGuard>,
++    /// Names that the file writes or declares with `var`.
++    written: FxHashSet<String>,
++}
++
++impl ConstantBindings {
++    pub(in crate::visitor) fn push_frame(&mut self) {
++        self.scoped.push(FxHashMap::default());
++    }
++
++    pub(in crate::visitor) fn pop_frame(&mut self) {
++        self.scoped.pop();
++    }
++}
++
++/// Collects the names that a program writes: an assignment, an update, a
++/// `for...in` or `for...of` head, a destructuring assignment, a write through
++/// a TypeScript wrapper such as `(x as T) = v`, or a `var` declaration.
++struct WrittenNames<'s> {
++    names: &'s mut FxHashSet<String>,
++}
++
++fn wrapped_identifier<'b>(expr: &'b Expression<'_>) -> Option<&'b str> {
++    match unwrap_static_expr(expr) {
++        Expression::Identifier(ident) => Some(ident.name.as_str()),
++        _ => None,
++    }
++}
++
++impl<'a> Visit<'a> for WrittenNames<'_> {
++    fn visit_simple_assignment_target(&mut self, target: &SimpleAssignmentTarget<'a>) {
++        let name = match target {
++            SimpleAssignmentTarget::AssignmentTargetIdentifier(id) => Some(id.name.as_str()),
++            SimpleAssignmentTarget::TSAsExpression(wrapped) => {
++                wrapped_identifier(&wrapped.expression)
++            }
++            SimpleAssignmentTarget::TSSatisfiesExpression(wrapped) => {
++                wrapped_identifier(&wrapped.expression)
++            }
++            SimpleAssignmentTarget::TSNonNullExpression(wrapped) => {
++                wrapped_identifier(&wrapped.expression)
++            }
++            SimpleAssignmentTarget::TSTypeAssertion(wrapped) => {
++                wrapped_identifier(&wrapped.expression)
++            }
++            _ => None,
++        };
++        if let Some(name) = name {
++            self.names.insert(name.to_string());
 +        }
-     }
- }
++        walk::walk_simple_assignment_target(self, target);
++    }
++
++    fn visit_assignment_target_property_identifier(
++        &mut self,
++        property: &AssignmentTargetPropertyIdentifier<'a>,
++    ) {
++        self.names.insert(property.binding.name.to_string());
++        walk::walk_assignment_target_property_identifier(self, property);
++    }
++
++    fn visit_variable_declaration(&mut self, declaration: &VariableDeclaration<'a>) {
++        if declaration.kind == VariableDeclarationKind::Var {
++            for declarator in &declaration.declarations {
++                for id in declarator.id.get_binding_identifiers() {
++                    self.names.insert(id.name.to_string());
++                }
++            }
++        }
++        walk::walk_variable_declaration(self, declaration);
++    }
++}
++
++impl ModuleInfoExtractor {
++    /// Rec
+```
+
+**File**: `crates/extract/src/visitor/visit_impl_scope_bindings.rs` (modified, +30/-10)
+```diff
+@@ -11,6 +11,7 @@ use fallow_types::extract::{SanitizerScope, SinkLiteralValue};
  
-@@ -135,7 +146,7 @@ impl<'a> ModuleInfoExtractor {
-     /// The value of the `const` string that `name` refers to here. A nearer
-     /// declaration of the same name, such as a parameter or a `let`, hides
-     /// it, so the name then gives no specifier.
--    fn const_specifier(&self, name: &str) -> Option<&str> {
-+    pub(in crate::visitor) fn const_specifier(&self, name: &str) -> Option<&str> {
-         // A catch parameter is not in `nested_declaration_stack`, so any
-         // enclosing catch parameter of the same name hides the `const`.
-         if self.namespace_depth > 0 || self.is_catch_param_name(name) {
+ use super::super::helpers::{array_element_type_from_type, map_value_type_from_type};
+ use super::super::{ModuleInfoExtractor, SecurityPathSinkBinding};
++use super::visit_constant_bindings::{LocalBinding, LocalConstValue};
+ use super::{sink_literal_value, static_sink_literal_to_string, unwrap_static_expr};
+ 
+ /// The longest string, in bytes, that a module binding or a folded template
+@@ -25,7 +26,7 @@ const MAX_STATIC_SINK_LITERAL_BYTES: usize = 16 * 1024;
+ 
+ /// `value`, or [`StaticSinkValue::Long`] when it is a string past
+ /// [`MAX_STATIC_SINK_LITERAL_BYTES`].
+-fn capped_static_sink_value(value: SinkLiteralValue) -> StaticSinkValue {
++pub(super) fn capped_static_sink_value(value: SinkLiteralValue) -> StaticSinkValue {
+     match value {
+         SinkLiteralValue::String(text) if text.len() > MAX_STATIC_SINK_LITERAL_BYTES => {
+             StaticSinkValue::Long
+@@ -461,6 +462,7 @@ impl ModuleInfoExtractor {
+         // A string `const` in any scope can also name a dynamic import.
+         self.record_const_specifier(decl, declarator, init);
+         if !self.is_module_scope() {
++            self.record_local_const_value(decl, declarator, init);
+             return;
+         }
+         let BindingPattern::BindingIdentifier(id) = &declarator.id else {
+@@ -548,6 +550,28 @@ impl ModuleInfoExtractor {
+                 .any(|roots| roots.contains(name))
+     }
+ 
++    /// The static value of the binding `name`: an equality guard, then the
++    /// innermost function or block `const`, then a module binding.
++    fn identifier_static_sink_value(&self, name: &str) -> Option<StaticSinkValue> {
++        if let Some(value) = self.equality_guard_value(name) {
++            return Some(value);
++        }
++        match self.local_const_binding(name) {
++            LocalBinding::Local(Some(LocalConstValue::Static(value))) => {
++                return Some(value.clone());
++            }
++            LocalBinding::Local(_) => return None,
++            LocalBinding::NotLocal => {}
++        }
++        if self.sink_literal_name_is_shadowed(name) {
++            return None;
++        }
++        self.module_static_sink_literals
++            .get(name)
++            .or_else(|| self.markup.sink_literal(name, name))
++            .cloned()
++    }
++
+     /// The static value of `expr` with its text, or `None` when `expr` is
+     /// not static or is a static string too long to keep.
+     pub(super) fn static_sink_literal_value(
+@@ -564,15 +588,7 @@ impl ModuleInfoExtractor {
+             return Some(StaticSinkValue::Known(value));
+         }
+         match unwrap_static_expr(expr) {
+-            Expression::Identifier(ident)
+-                if !self.sink_literal_name_is_shadowed(ident.name.as_str()) =>
+-            {
+-                let name = ident.name.as_str();
+-                self.module_static_sink_literals
+-                    .get(name)
+-                    .or_else(|| self.markup.sink_literal(name, name))
+-                    .cloned()
+-            }
++            Expression::Identifier(ident) => self.identifier_static_sink_value(ident.name.as_str()),
+             Expression::StaticMemberExpression(member) => {
+                 self.static_enum_member_value(&member.object, member.property.name.as_str())
+             }
+@@ -852,6 +868,7 @@ impl ModuleInfoExtractor {
+             .map(|name| (name.clone(), None))
+             .collect::<FxHashMap<_, _>>();
+         self.nested_declaration_stack.push(scope);
++        self.constant_bindings.push_frame();
+         self.const_specifiers.push_frame();
+         self.push_scoped_alias_frames();
+         self.scoped_non_instance_bindings.push(non_instance_scope);
+@@ -874,6 +891,7 @@ impl ModuleInfoExtractor {
+     /// Open the nested scope frames of a block. Outside a namespace only.
+     pub(super) fn push_nested_scope_frames(&mut self) {
+         self.nested_declaration_stack.push(FxHashSet::default());
++        self.constant_bindings.push_frame();
+         self.const_specifiers.push_frame();
+         self.push_scoped_alias_frames();
+         self.scoped_non_instance_bindings.push(FxHashSet::default());
+@@ -893,6 +911,7 @@ impl ModuleInfoExtractor {
+     /// Close the frames that [`Self::push_nested_scope_frames`] opened.
+     pub(super) fn pop_nested_scope_frames(&mut self) {
+         self.nested_declaration_stack.pop();
++        self.constant_bindings.pop_frame();
+         self.const_specifiers.pop_frame();
+         self.pop_scoped_alias_frames();
+         self.scoped_non_instance_bindings.pop();
+@@ -939,6 +958,7 @@ impl ModuleInfoExtractor {
+     pub(super) fn pop_function_declaration_scope(&mut self) {
+         if self.namespace_depth == 0 {
+             self.nested_declaration_stack.pop();
++            self.constant_bindings.pop_frame();
+             self.const_specifiers.pop_frame();
+             self.pop_scoped_alias_frames();
+             self.scoped_non_instance_bindings.pop();
+```
+
+**File**: `crates/extract/src/visitor/visit_impl_security_sinks.rs` (modified, +17/-3)
+```diff
+@@ -894,11 +894,11 @@ impl ModuleInfoExtractor {
+         // not a dynamic argument.
+         let arg_is_static = arg_value.is_some();
+         let arg_literal = arg_value.and_then(StaticSinkValue::known);
+-        // A path built only from trusted module-relative bases and literal
+-        // segments is treated like a literal (issue #3711).
++        // A value built only from literals, constants and trusted path bases
++        // is treated like a literal (issues #3711 and #5399).
+         let arg_is_non_literal = !arg_is_static
+             && is_non_literal_arg(arg_expr)
+-            && !self.is_trusted_static_path_expr(arg_expr);
++            && self.fixed_value_trust(arg_expr).is_none();
+         if arg_is_non_literal
+             && should_skip_clamped_resource_amplification_arg(
+                 callee_path,
+@@ -1410,6 +1410,20 @@ impl ModuleInfoExtractor {
+             .any(|names| names.contains(name))
+     }
+ 
++    /// The count of enclosing catch clauses.
++    pub(in crate::visitor) fn catch_scope_depth(&self) -> usize {
++        self.sink_aliases.catch_param_names.len()
++    }
++
++    /// Whether a catch clause inside the first `depth` enclosing ones binds
++    /// `name`.
++    pub(in crate::visitor) fn is_catch_param_name_since(&self, depth: usize, name: &str) -> bool {
++        self.sink_aliases
++            .catch_param_names
++            .get(depth..)
++            .is_some_and(|scopes| scopes.iter().any(|names| names.contains(name)))
++    }
++
+     pub(super) fn pop_catch_clause_scope(&mut self) {
+         self.pop_direct_object_binding_scope();
+         self.sink_aliases.catch_param_names.pop();
+```
+
+---
+
+### Incident Patch 2: `721b5f52` (2026-12-04)
+**Commit Message**: fix(deps): override minimatch to 11.0.10 and glob to 14.0.6 (#5856)
+
+The Dependabot security updates for minimatch and glob fail. Exact
+`overrides` pins hold the old versions, so Dependabot cannot change
+them in `update_files`.
+
+- The publisher packages for the Marketplace and Open VSX now give
+  minimatch 11.0.10 for `minimatch@10`. This fixes GHSA-c859-jr93-m5j4,
+  GHSA-cf2h-pxjq-68xw and GHSA-hqmv-qgp3-jx75.
+- The benchmark package now gives glob 14.0.6 for `glob@13` and
+  minimatch 11.0.10 for `minimatch@10`. This fixes GHSA-c6wh-w8c3-cv3g
+  and GHSA-qxr8-q827-836c.
+- The VS Code extension now gives minimatch 11.0.10 for minimatch 9,
+  10 and 11. This fixes GHSA-3924-r96c-gp9w. The new `minimatch@11`
+  entry covers the direct request of glob 14.
+
+minimatch 11.0.10 is younger than the 7-day `minimumReleaseAge` of the
+VS Code workspace. `minimumReleaseAgeExclude` now allows that one
+version. Remove the entry when the version is 7 days old.
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+**File**: `.github/publishers/marketplace/package-lock.json` (modified, +8/-8)
+```diff
+@@ -191,9 +191,9 @@
+       }
+     },
+     "node_modules/@isaacs/nonrecursive-glob-match": {
+-      "version": "1.0.3",
+-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
+-      "integrity": "sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==",
++      "version": "1.1.0",
++      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
++      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
+       "license": "BlueOak-1.0.0"
+     },
+     "node_modules/@napi-rs/keyring": {
+@@ -1304,16 +1304,16 @@
+       }
+     },
+     "node_modules/minimatch": {
+-      "version": "11.0.3",
+-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.3.tgz",
+-      "integrity": "sha512-iny/40PEGkNJQ5/Pv6z3nm6FbRAby32GeZRjCUJk2WnNDbgPSTcdI+DDvLqsgBdD4cD5sMtMheqPPnehCCa8Nw==",
++      "version": "11.0.10",
++      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
++      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "@isaacs/nonrecursive-glob-match": "^1.0.3",
++        "@isaacs/nonrecursive-glob-match": "^1.1.0",
+         "brace-expansion": "^5.0.12"
+       },
+       "engines": {
+-        "node": "18 || 20 || >=22"
++        "node": "20 || >=22"
+       },
+       "funding": {
+         "url": "https://github.com/sponsors/isaacs"
+```
+
+**File**: `.github/publishers/marketplace/package.json` (modified, +1/-1)
+```diff
+@@ -10,6 +10,6 @@
+   },
+   "overrides": {
+     "@azure/msal-node": "7.1.1",
+-    "minimatch@10": "11.0.3"
++    "minimatch@10": "11.0.10"
+   }
+ }
+```
+
+**File**: `.github/publishers/open-vsx/package-lock.json` (modified, +8/-8)
+```diff
+@@ -525,9 +525,9 @@
+       }
+     },
+     "node_modules/@isaacs/nonrecursive-glob-match": {
+-      "version": "1.0.3",
+-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
+-      "integrity": "sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==",
++      "version": "1.1.0",
++      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
++      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
+       "license": "BlueOak-1.0.0"
+     },
+     "node_modules/@napi-rs/keyring": {
+@@ -2094,16 +2094,16 @@
+       }
+     },
+     "node_modules/minimatch": {
+-      "version": "11.0.3",
+-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.3.tgz",
+-      "integrity": "sha512-iny/40PEGkNJQ5/Pv6z3nm6FbRAby32GeZRjCUJk2WnNDbgPSTcdI+DDvLqsgBdD4cD5sMtMheqPPnehCCa8Nw==",
++      "version": "11.0.10",
++      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
++      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "@isaacs/nonrecursive-glob-match": "^1.0.3",
++        "@isaacs/nonrecursive-glob-match": "^1.1.0",
+         "brace-expansion": "^5.0.12"
+       },
+       "engines": {
+-        "node": "18 || 20 || >=22"
++        "node": "20 || >=22"
+       },
+       "funding": {
+         "url": "https://github.com/sponsors/isaacs"
+```
+
+**File**: `.github/publishers/open-vsx/package.json` (modified, +1/-1)
+```diff
+@@ -11,6 +11,6 @@
+   "overrides": {
+     "@vscode/vsce": "4.1.1",
+     "@azure/msal-node": "7.1.1",
+-    "minimatch@10": "11.0.3"
++    "minimatch@10": "11.0.10"
+   }
+ }
+```
+
+**File**: `benchmarks/package-lock.json` (modified, +4/-4)
+```diff
+@@ -1735,12 +1735,12 @@
+       }
+     },
+     "node_modules/glob": {
+-      "version": "14.0.2",
+-      "resolved": "https://registry.npmjs.org/glob/-/glob-14.0.2.tgz",
+-      "integrity": "sha512-vfMgTR2djMHPUchsJMLpZlYQvtjVL+mHpEr5wPpoCbQs2vr/FBNK+3Gnl9Ara1DSs4Aeg4eG9HiADb5/rkY/ZA==",
++      "version": "14.0.6",
++      "resolved": "https://registry.npmjs.org/glob/-/glob-14.0.6.tgz",
++      "integrity": "sha512-OwXjVP2svY5EyLY75Vek96C8qK43gqrt4xsZ+qSILdnaEiJPXkd62mcfUSNx/TQErQRdu5uM5kF67sfONragKw==",
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "minimatch": "^11.0.0",
++        "minimatch": "^11.0.5",
+         "minipass": "^7.1.3",
+         "path-scurry": "^3.0.0"
+       },
+```
+
+**File**: `benchmarks/package.json` (modified, +2/-2)
+```diff
+@@ -25,7 +25,7 @@
+     "madge": "^8.0.0"
+   },
+   "overrides": {
+-    "glob@13": "14.0.2",
+-    "minimatch@10": "11.0.3"
++    "glob@13": "14.0.6",
++    "minimatch@10": "11.0.10"
+   }
+ }
+```
+
+**File**: `editors/vscode/pnpm-lock.yaml` (modified, +10/-9)
+```diff
+@@ -7,11 +7,12 @@ settings:
+ overrides:
+   '@azure/msal-node': 7.1.1
+   brace-expansion@5: 5.0.12
+-  minimatch@10: 11.0.9
++  minimatch@10: 11.0.10
+   diff@7: 8.0.4
+   serialize-javascript@6: 7.1.4
+   glob@10: 14.0.6
+-  minimatch@9: 11.0.9
++  minimatch@9: 11.0.10
++  minimatch@11: 11.0.10
+ 
+ importers:
+ 
+@@ -1479,8 +1480,8 @@ packages:
+     resolution: {integrity: sha512-VP79XUPxV2CigYP3jWwAUFSku2aKqBH7uTAapFWCBqutsbmDo96KY5o8uh6U+/YSIn5OxJnXp73beVkpqMIGhA==}
+     engines: {node: '>=18'}
+ 
+-  minimatch@11.0.9:
+-    resolution: {integrity: sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==}
++  minimatch@11.0.10:
++    resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
+     engines: {node: 20 || >=22}
+ 
+   minimist@1.2.8:
+@@ -2628,7 +2629,7 @@ snapshots:
+       jsonc-parser: 3.3.1
+       marked: 18.0.14
+       mime: 1.6.0
+-      minimatch: 11.0.9
++      minimatch: 11.0.10
+       parse5: 8.0.1
+       proper-lockfile: 4.1.2
+       read: 1.0.7
+@@ -2864,7 +2865,7 @@ snapshots:
+ 
+   glob@14.0.6:
+     dependencies:
+-      minimatch: 11.0.9
++      minimatch: 11.0.10
+       minipass: 7.1.3
+       path-scurry: 3.0.0
+ 
+@@ -3108,7 +3109,7 @@ snapshots:
+ 
+   mimic-function@5.0.1: {}
+ 
+-  minimatch@11.0.9:
++  minimatch@11.0.10:
+     dependencies:
+       '@isaacs/nonrecursive-glob-match': 1.1.0
+       brace-expansion: 5.0.12
+@@ -3130,7 +3131,7 @@ snapshots:
+       is-path-inside: 3.0.3
+       js-yaml: 4.3.2
+       log-symbols: 4.1.0
+-      minimatch: 11.0.9
++      minimatch: 11.0.10
+       ms: 2.1.3
+       picocolors: 1.1.1
+       serialize-javascript: 7.1.4
+@@ -3497,7 +3498,7 @@ snapshots:
+ 
+   vscode-languageclient@11.0.1:
+     dependencies:
+-      minimatch: 11.0.9
++      minimatch: 11.0.10
+       semver: 7.8.5
+       vscode-languageserver-protocol: 3.18.6
+       vscode-languageserver-textdocument: 1.0.16
+```
+
+**File**: `editors/vscode/pnpm-workspace.yaml` (modified, +9/-3)
+```diff
+@@ -5,20 +5,26 @@ allowBuilds:
+ # Install only package versions that are at least 7 days old (10080 minutes).
+ # The Dependabot cooldown in `.github/dependabot.yml` uses the same age.
+ minimumReleaseAge: 10080
++# Security patches that are younger than the age gate. Remove an entry when its version is 7 days old.
++minimumReleaseAgeExclude:
++  # GHSA-3924-r96c-gp9w is fixed from minimatch 11.0.10.
++  - minimatch@11.0.10
+ 
+ overrides:
+   # Azure Identity still requests MSAL 6; the auth-code fix starts at 7.1.0.
+   "@azure/msal-node": 7.1.1
+   "brace-expansion@5": 5.0.12
+-  # vscode-languageclient 11 requests minimatch 10; GHSA-g3hv-75wg-m249 is fixed from 11.0.1 and GHSA-cf2h-pxjq-68xw from 11.0.7, and the client uses only the Minimatch class, which 11 keeps.
+-  "minimatch@10": 11.0.9
++  # vscode-languageclient 11 requests minimatch 10; GHSA-g3hv-75wg-m249 is fixed from 11.0.1 and GHSA-cf2h-pxjq-68xw from 11.0.7 and GHSA-3924-r96c-gp9w from 11.0.10, and the client uses only the Minimatch class, which 11 keeps.
++  "minimatch@10": 11.0.10
+   # Mocha 11 supports the VS Code host but still requests these older majors.
+   "diff@7": 8.0.4
+   "serialize-javascript@6": 7.1.4
+   # Mocha 11 requests glob 10; GHSA-3g3m-2fjr-6pw4 is fixed from 14.0.2 and GHSA-qxr8-q827-836c from 14.0.6, and glob 14 keeps the `hasMagic`, `sync` and `Glob` API that mocha uses.
+   "glob@10": 14.0.6
+   # Mocha 11 also requests minimatch 9 and uses only the named `minimatch` function, which 11 keeps (GHSA-g3hv-75wg-m249, GHSA-cf2h-pxjq-68xw).
+-  "minimatch@9": 11.0.9
++  "minimatch@9": 11.0.10
++  # glob 14 requests minimatch 11 directly; GHSA-3924-r96c-gp9w is fixed from 11.0.10.
++  "minimatch@11": 11.0.10
+ 
+ supportedArchitectures:
+   os:
+```
+
+---
+
+### Incident Patch 3: `e4526168` (2026-12-04)
+**Commit Message**: fix(boundaries): name the re-export line in a boundary violation (#5833)
+
+* fix(boundaries): name the re-export line in a boundary violation
+
+A boundary violation that a re-export causes named line 1 of the module.
+The graph gives a re-export edge an empty import_span, and
+outgoing_edge_summaries returned that offset 0. A
+fallow-ignore-next-line comment above the re-export did not suppress the
+finding.
+
+outgoing_edge_summaries now gives the start of the export ... from
+declaration for a re-export edge. It uses the same lookup as
+outgoing_edge_summaries_with_exclusions, so both summaries share one
+helper. The security trace hops that read outgoing_edge_summaries now
+also name the re-export line.
+
+Closes #5818
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+* docs(graph): name the specifier as the re-export anchor
+
+The re-export record keeps the span of the re-exported specifier, not of the whole export ... from statement. The docs now say so.
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+* chore(graph): update the cache source pin
+
+The graph sources changed on main and on this branch. The persisted graph holds the same facts, so the cache version stays.
+
+Signed-off-by: B
+
+**File**: `changelog.d/fix-issue-5818.md` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++### Fixed
++
++- **A `boundary-violation` that a re-export causes names the `export ... from` line.** The finding named line 1 of the module. A `// fallow-ignore-next-line boundary-violation` comment above the re-export, which the `suppress-line` action suggests, did not suppress it. The finding now names the line of the re-export, so the comment suppresses it. (Closes [#5818](https://github.com/fallow-rs/fallow/issues/5818))
+```
+
+**File**: `crates/core/tests/integration_test/boundary_violations.rs` (modified, +60/-0)
+```diff
+@@ -1605,3 +1605,63 @@ fn barrel_hop_uses_its_own_import_kind() {
+         pair_set(&[("src/kit/index.ts", "src/core/shape.ts")])
+     );
+ }
++
++/// A re-export edge has an empty `import_span` in the graph. The finding
++/// must name the `export ... from` line, so a `fallow-ignore-next-line`
++/// comment above that line suppresses it (issue #5818).
++#[test]
++fn re_export_violation_names_the_export_from_line() {
++    let root = fixture_path("boundary-reexport-line");
++    let boundaries = BoundaryConfig {
++        zones: vec![
++            BoundaryZone {
++                name: "ui".to_string(),
++                patterns: vec!["src/ui/**".to_string()],
++                auto_discover: vec![],
++                root: None,
++                public_files: vec![],
++            },
++            BoundaryZone {
++                name: "db".to_string(),
++                patterns: vec!["src/db/**".to_string()],
++                auto_discover: vec![],
++                root: None,
++                public_files: vec![],
++            },
++        ],
++        rules: vec![BoundaryRule {
++            from: "ui".to_string(),
++            allow: vec![],
++            allow_type_only: vec![],
++        }],
++        ..BoundaryConfig::default()
++    };
++    let config = create_boundary_config_with_entry(root.clone(), boundaries, "src/index.ts");
++    let results = fallow_core::analyze(&config).expect("analysis should succeed");
++
++    let lines: std::collections::BTreeSet<(String, u32)> = results
++        .boundary_violations
++        .iter()
++        .map(|v| {
++            let path = v
++                .violation
++                .from_path
++                .strip_prefix(&root)
++                .expect("finding path is inside the fixture")
++                .to_string_lossy()
++                .replace('\\', "/");
++            (path, v.violation.line)
++        })
++        .collect();
++    let expected: std::collections::BTreeSet<(String, u32)> = [
++        ("src/ui/named.ts".to_string(), 3),
++        ("src/ui/star.ts".to_string(), 3),
++    ]
++    .into_iter()
++    .collect();
++    assert_eq!(
++        lines, expected,
++        "each re-export finding names its `export ... from` line, and the comment \
++         above the re-export in suppressed.ts suppresses its finding"
++    );
++}
+```
+
+**File**: `crates/graph/src/cache/source_pin.rs` (modified, +1/-1)
+```diff
+@@ -29,7 +29,7 @@ use syn::{Attribute, Meta, Token};
+ use super::GRAPH_CACHE_VERSION;
+ 
+ /// The graph cache version and the source hash that it was decided for.
+-const PIN: (u32, &str) = (141, "47de6cbec0e51e2a");
++const PIN: (u32, &str) = (141, "0839967803c74f87");
+ 
+ #[test]
+ #[cfg_attr(miri, ignore = "the filesystem is blocked by Miri isolation")]
+```
+
+**File**: `crates/graph/src/graph/cycle_edge_span.rs` (modified, +1/-1)
+```diff
+@@ -23,7 +23,7 @@ impl ModuleGraph {
+     /// runtime-cycle diagnostics and line suppressions anchor on the import
+     /// that actually participates in the cycle. With lazy edges skipped, a
+     /// lazy `import()` on a mixed edge is not part of the cycle. An edge that
+-    /// only a re-export makes anchors on the `export ... from` declaration.
++    /// only a re-export makes anchors on the re-exported specifier.
+     /// Returns `None` if no edge exists or the edge has no symbols.
+     #[must_use]
+     pub fn find_import_span_start(&self, source: FileId, target: FileId) -> Option<u32> {
+```
+
+**File**: `crates/graph/src/graph/mod.rs` (modified, +33/-13)
+```diff
+@@ -691,7 +691,8 @@ pub struct OutgoingEdgeSummary<'a> {
+     /// erases the import.
+     pub all_type_only: bool,
+     /// Byte offset of the first value symbol that loads the target, or of
+-    /// the first loading symbol when all of them are type-only.
++    /// the first loading symbol when all of them are type-only. For a
++    /// re-export symbol, the offset of the re-exported specifier.
+     pub span_start: Option<u32>,
+     /// Every symbol of the edge, also the symbols that do not load the
+     /// target. Filter with [`ImportedSymbol::loads_target`].
+@@ -1559,25 +1560,51 @@ impl ModuleGraph {
+     /// line; otherwise a `// fallow-ignore-next-line` above the type-only line
+     /// would silently suppress the real violation.
+     ///
++    /// The span start of a re-export edge is the start of the re-exported
++    /// specifier, not the empty `import_span` of the edge.
++    ///
+     /// Returns an empty iterator for out-of-range file ids.
+     pub fn outgoing_edge_summaries(
+         &self,
+         file_id: FileId,
+     ) -> impl Iterator<Item = OutgoingEdgeSummary<'_>> + '_ {
+         self.outgoing_symbol_edges(file_id)
+-            .filter_map(|(target, symbols)| {
++            .filter_map(move |(target, symbols)| {
+                 let mut loading = symbols.iter().filter(|s| s.loads_target()).peekable();
+                 let first = loading.peek().copied()?;
+                 let value = loading.find(|s| !s.is_type_only);
+                 Some(OutgoingEdgeSummary {
+                     target,
+                     all_type_only: value.is_none(),
+-                    span_start: Some(value.unwrap_or(first).import_span.start),
++                    span_start: Some(self.edge_anchor_span_start(
++                        file_id,
++                        target,
++                        value.unwrap_or(first),
++                    )),
+                     symbols,
+                 })
+             })
+     }
+ 
++    /// Byte offset of the statement that makes `anchor` on the edge from
++    /// `source` to `target`. A re-export symbol has an empty `import_span`,
++    /// so the offset is the start of the re-exported specifier. A re-export
++    /// through an inline loader has no re-export record and keeps offset 0.
++    fn edge_anchor_span_start(
++        &self,
++        source: FileId,
++        target: FileId,
++        anchor: &ImportedSymbol,
++    ) -> u32 {
++        if !anchor.import_span.is_empty() {
++            return anchor.import_span.start;
++        }
++        self.modules
++            .get(source.0 as usize)
++            .and_then(|node| node.re_export_span_start(target, anchor.is_type_only))
++            .unwrap_or(anchor.import_span.start)
++    }
++
+     /// Iterate outgoing edges with the symbols of each edge.
+     ///
+     /// One edge holds every import from `file_id` to one target, so
+@@ -1620,8 +1647,8 @@ impl ModuleGraph {
+     /// leak into a client bundle. Default, namespace, and side-effect imports,
+     /// and names that do not resolve to a type, stay live.
+     ///
+-    /// The span start of a re-export edge is the start of the
+-    /// `export ... from` declaration, not the empty `import_span` of the edge.
++    /// The span start of a re-export edge is the start of the re-exported
++    /// specifier, not the empty `import_span` of the edge.
+     ///
+     /// Returns an empty iterator for out-of-range file ids.
+     pub fn outgoing_edge_summaries_with_exclusions<'a>(
+@@ -1643,14 +1670,7 @@ impl ModuleGraph {
+             };
+             let all_type_only = loading().all(|s| erased(&s));
+             let anchor = loading().find(|s| !erased(s)).unwrap_or(first);
+-            let span = if anchor.import_span.is_empty() {
+-                self.modules
+-                    .get(idx)
+-                    .and_then(|node| node.re_export_span_start(edge.target, anchor.is_type_only))
+-                    .unwrap_or(anchor.import_span.start)
+-            } else {
+-                anchor.import_span.start
+-            };
++            let span = self.edge_anchor_span_start(file_id, edge.target, anchor);
+             // `all_client_only`: there is at least one non-type-only symbol and
+             // every such symbol's import span is in the excluded set. A
+             // non-excluded value symbol keeps the edge live.
+```
+
+**File**: `docs/reference/detection-internals.md` (modified, +9/-2)
+```diff
+@@ -41,6 +41,12 @@ error by suppressing a downstream detector.
+   Reachability does not gate them: a file that only a task runner executes is
+   still real code. Such a file can get an `unused-files` finding and a
+   boundary finding in the same run (issue #2937).
++  An import-rule finding names the line of the imported or re-exported
++  specifier. The graph gives a re-export edge an empty `import_span`, so
++  `ModuleGraph::outgoing_edge_summaries` looks up the re-export record.
++  Without the lookup, the finding names line 1 and a
++  `fallow-ignore-next-line` comment above the re-export does not suppress it
++  (issue #5818).
+   Opt-in `gdp-proof-producer` rule-pack policies also check every analyzed
+   file. They join scope-resolved imported call sites with resolved imports
+   and re-exports to restrict gdp-ts factory creation. Each applicable rule
+@@ -665,9 +671,10 @@ error by suppressing a downstream detector.
+   `import_span` start of its graph edge. A re-export edge starts at 0. A route
+   split and the `next/dynamic` `ssr: false` set skip a load by this offset.
+ - A trace hop names the line where a module loads the next hop.
+-  `ModuleGraph::outgoing_edge_summaries_with_exclusions` gives that offset. A
++  `ModuleGraph::outgoing_edge_summaries_with_exclusions` and
++  `ModuleGraph::outgoing_edge_summaries` give that offset. A
+   re-export edge starts at 0, so the summary gives the start of the
+-  `export ... from` declaration instead. `--gate new` matches a hop line to
++  re-exported specifier instead. `--gate new` matches a hop line to
+   the changed lines, so line 1 would hide a re-export that a change appends.
+ - The text of a `server-only-import` finding follows the origin of its sink.
+   A React Router `.server` sink gets React Router advice: move the call into
+```
+
+**File**: `tests/fixtures/boundary-reexport-line/package.json` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++{
++  "name": "boundary-reexport-line",
++  "private": true,
++  "type": "module",
++  "main": "src/index.ts"
++}
+```
+
+**File**: `tests/fixtures/boundary-reexport-line/src/db/query.ts` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++export const q = 1;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5775** (2026-12-03): fix(audit): share base-snapshot cache across worktrees and stub binaries (@BartWaardenburg)
-- **PR #5773** (2026-12-03): fix(extract): recognize programmatic Vite configFile paths (@BartWaardenburg)
-- **PR #5772** (2026-12-03): fix(hooks): ignore quoted heredoc bodies in the agent gate (@BartWaardenburg)
-- **PR #5769** (2026-12-03): fix(extract): skip bound class attributes in static class scanning (@BartWaardenburg)
-- **PR #5768** (2026-12-03): feat(tls): switch ureq rustls provider from ring to aws-lc-rs (@BartWaardenburg)
-- **PR #5761** (2026-12-03): chore(type-aware): bump experimental tsrs backend pin to 7.1.0-beta.tsrs7 (@BartWaardenburg)
+- **PR #5858** (2026-12-05): feat(api): apply the baselines config section on the typed runners (@BartWaardenburg)
+- **PR #5857** (2026-12-05): feat(mcp): add no_baseline and name the baseline source (@BartWaardenburg)
+- **PR #5856** (2026-12-04): fix(deps): override minimatch to 11.0.10 and glob to 14.0.6 (@BartWaardenburg)
+- **PR #5855** (2026-12-04): feat(output): version each section of the audit and combined JSON (@BartWaardenburg)
+- **PR #5854** (2026-12-04): fix(plugins): read a config that is exported through a conditional (@jafern14)
+- **PR #5852** (2026-12-04): feat(type-aware): add typeAware.apiEntryPoints for the type-coupling scope (@BartWaardenburg)
 
 ---
 
@@ -2082,23 +1486,32 @@ Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. plugins): support Vite+ 1.9 vp run flags and lazyPlugins configs
+## X. security): skip sink arguments that resolve to constants
 
 **RULE**:
-When implementing operations in `changelog.d/fix-vite-plus-1-9-support.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/fix-5399-constant-sink-values.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7cf13a91`: plugins): support Vite+ 1.9 vp run flags and lazyPlugins configs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a278d50c`: security): skip sink arguments that resolve to constants. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/fix-vite-plus-1-9-support.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/fix-5399-constant-sink-values.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
 ### Fixed
 
-- **Vite+ 1.9 `vp run` flags and `lazyPlugins(...)` configs**: `vp run` and `vpr` script analysis now skips `--remote-cache`, `--log`, `--dry-run`, `--json`, `--fail-if-no-match`, `--ignore-depends-on`, `-vv`, and `-F=<filter>` before reading the target task name. Vite plugin option readers now unwrap `lazyPlugins(...)` callbacks imported from `vite-plus`, including nullish fallbacks, spread elements, and `await import(...)` bindings inside async callbacks. Babel, SWC, React Compiler, Vuetify, and `vite-plugin-pages` options inside `lazyPlugins(...)` stay credited.
+- **`fallow security` no longer reports a sink argument that resolves to a constant.**
+  Before, the `path-traversal` and `sql-injection` rows reported values such as `fs.readFileSync(logoPath)` after `const logoPath = path.join(process.cwd(), 'public/logo.png')` in a function, and `sql.raw(table)` inside `if (table === 'smart_search')`.
+  Now a `const` in a function or a block keeps its value for the sink checks, as a module-scope `const` did already.
+  A value built only from literals, constants, a literal-only conditional such as `desc ? 'DESC' : 'ASC'`, and trusted path bases is not reported.
+  An `if (name === <literal>)` test fixes `name` in its consequent.
+  The guard does not apply in the `else` branch, in a nested function, or under an inner declaration of the same name.
+  A write to the name anywhere in the file, or a `var` declaration of it, turns off both rules for that name.
+  The change applies to every tainted-sink row, because all rows share the argument check.
+  The extraction cache version goes to 522, so each file is extracted again.
+  (Closes [#5399](https://github.com/fallow-rs/fallow/issues/5399))
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2108,4 +1521,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7cf13a91` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a278d50c` are properly handled with clean fallback behavior.

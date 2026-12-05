@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder",
   "source_version": "hf-ccore-inkling-2-mini-3d-coder",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T19:24:45.720Z",
+  "timestamp": "2026-12-05T03:55:54.473Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-ccore-inkling-2-mini-3d-coder",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ccore/Inkling-2-Mini-3D-Coder](https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder) (Revision: `hf-ccore-i`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T19:24:45.720Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T03:55:54.473Z`  
 > **Learning ID**: `learn-huggingface-ccore-inkling-2-mini-3d-coder`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-ccore-inkling-2-mini-3d-coder-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder](https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T19:24:44.675Z  
+> **Harvest Timestamp**: 2026-12-05T03:55:53.382Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 23424 downloads | 103 likes
+- **Stars / Engagement**: 97536 downloads | 238 likes
 
 ---
 

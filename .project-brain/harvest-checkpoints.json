@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T03:46:08.849Z",
+  "last_updated": "2026-12-05T03:56:08.526Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4896,14 +4896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fallow-rs-fallow",
-      "content_hash": "b2e0c23c0b98151afa259f57843aa0fbb2394cfcc839ee127bc3d6e3d7cad585",
-      "verified_at": "2026-12-03T20:03:16.980Z",
+      "content_hash": "08901e442fd761fa9c4fe4d19db6b927876fa6b994fd72ff2361e0c044d9cf29",
+      "verified_at": "2026-12-05T03:55:56.075Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T20:03:16.980Z"
+      "last_updated": "2026-12-05T03:55:56.075Z"
     },
     "expo/create-react-native-app": {
       "repository": "expo/create-react-native-app",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "d735af27f38700360838c7f0b5da8cda957bed92a644a06e1885d3f784319209",
-      "verified_at": "2026-12-04T23:34:53.205Z",
+      "content_hash": "bb5df7bd2c2e69a077f8b81f2d86781401a8171d74777a7418cf21d607e162ab",
+      "verified_at": "2026-12-05T03:56:08.526Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T23:34:53.205Z"
+      "last_updated": "2026-12-05T03:56:08.526Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -20751,14 +20751,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ccore-inkling-2-mini-3d-coder",
-      "content_hash": "2e48c776f9e4c6bfe255c3284eb8cf9c6531ac1af65f75545702969899dd09f9",
-      "verified_at": "2026-11-30T19:24:45.470Z",
+      "content_hash": "afefaffd6174da55a5089ede432820af6c2ffb09dc82d64a146eb2f0eac81db5",
+      "verified_at": "2026-12-05T03:55:54.203Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T19:24:45.470Z"
+      "last_updated": "2026-12-05T03:55:54.203Z"
     },
     "sliderforthewin/Looped-Qwen3.8-27B": {
       "repository": "sliderforthewin/Looped-Qwen3.8-27B",

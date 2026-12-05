@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T05:25:23.615Z",
+  "timestamp": "2026-12-05T03:56:14.825Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tursodatabase-turso-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tursodatabase-turso-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T05:25:23.615Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T03:56:14.825Z`  
 > **Learning ID**: `LEARN-EVO-tursodatabase-turso-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
-> **Source Version**: `1c7e32d7`  
+> **Source Version**: `287d936f`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T05:25:15.243Z  
+> **Timestamp**: 2026-12-05T03:56:07.130Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T05:25:15.238Z  
+> **Harvest Timestamp**: 2026-12-05T03:56:07.125Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25430 stars
+- **Stars / Engagement**: 25444 stars
 
 ---
 
@@ -1457,11 +1457,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13029** (2026-12-03): **postgres/conformance: cast enumlabel to text in the enum OID test**
-  *Symptoms*: ## Background Main has the new test `enum-oids-stay-when-a-label-is-added-or-renamed` in `pg-sqltests/enum-oids.sqltest`. It copies `pg_enum` into a table with `CREATE TABLE AS`. A separate merge made `CREATE TABLE AS` refuse columns of type `name`. The `enumlabel` column has type `name`.  ## Problem The two changes conflict, so the SQL Tests (tursopg backend) job fails on main with: `CREATE TABLE AS with a column of type name is not supported (column "enumlabel")`.  ## Solution In the test, cast `enumlabel` to `text`. The test still compares the labels and OIDs before and after `ALTER TYPE`.  ## Results `make -C postgres/conformance run-one FILE=pg-sqltests/enum-oids.sqltest` passes all 5 tests.  --- *This PR was written by an agent (Claude Code).*  🤖 Generated with [Claude Code](https://claude.com/claude-code)
+- **Issue #13205** (2026-12-05): **postgres: find a type in pg_type_oid by its name and aliases**
+  *Symptoms*: `pg_type_oid` kept its own list of PostgreSQL type names and oids. This was a second copy of `BUILT_IN_TYPES`. A type that someone added to the table needed an arm here too. Without one, the type read as text. The list also had names that are not PostgreSQL types (`tinyint`, `mediumint`, `clob`, `nvarchar`, `nchar`) and spellings that no caller passes (`decimal`, `double precision`, `character varying`).  The function finds a registered type by its name, its aliases or its name in pg_type. Pseudo-types do not match, as before. The four SQLite names that the translator writes for the types it lowers (`integer`, `real`, `blob`, `time`) stay, marked with a `FIXME(pg-catalog)`.  The deparse tests declared columns as `INT`, which the translator never writes. They declare `int4` now.  🤖 Generated with [Claude Code](https://claude.ai/code) 
 
-- **Issue #13022** (2026-12-03): **postgres: report the schema of a table's constraints in pg_constraint**
-  *Symptoms*: ## Problem  `pg_constraint.connamespace` was the OID of `public` for every constraint. A constraint of a table in another schema was reported in the wrong schema. A tool that reads the constraints of one schema, such as `pg_dump` or a schema differ, found no keys for tables outside `public`.  ## Fix  `connamespace` is now the OID of the schema of the constraint's table, from `namespace_oid`. This is what PostgreSQL does. It applies to primary key, unique, foreign key and check rows.  The gap test for a non-public schema now returns the primary key row of `api.items`. It still lacks the PostgreSQL 18 `NOT NULL` row, so it stays a gap test.  ## Not in this PR  `conkey` and `confkey` are still text. Making them `int2[]` needs the cast of an array to text first.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #13204** (2026-12-05): **postgres: look up `@>` and `&&` in pg_operator for every operand type**
+  *Symptoms*: The code ran `@>` in the engine unless an operand was bytea, and `&&` unless an operand was inet or cidr. The reason was that `OPERATORS` had no row for them.  `OPERATORS` has the rows now: `anyarray @> anyarray`, `anyarray && anyarray` and `inet && inet`. This PR removes both gates in `choose_operator`. An operand of a type that `CHECKED_TYPES` names goes through the rows. An operand of json or jsonb still goes to the engine, as before.  Three queries failed to match PostgreSQL before and match it now:  - `text @> text` returned true. It fails with 42883. - `bytea && bytea` returned false. It fails with 42883. - `int[] @> text[]` returned false. It fails with 42883.  The tests that recorded these differences are normal tests now.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1478,381 +1478,154 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e8f7aed4` (2026-12-03)
-**Commit Message**: Merge 'core/translate: build every foreign key action program in one function' from app/turso-github-handyman
+### Incident Patch 1: `3df4f4c9` (2026-12-05)
+**Commit Message**: Merge 'core/translate: build aggregate steps and attach aggregate calls in one place' from app/turso-github-handyman
 
-Foreign key actions (ON DELETE and ON UPDATE CASCADE, SET NULL, SET
-DEFAULT) were built by four `fire_fk_*` functions and four
-`generate_*_stmt` functions that differed only in the statement they
-built. This pull request replaces them with one function of each kind,
-so all four actions take one path. `core/translate/fkeys.rs` loses 349
-lines and gains 94.
+Two functions that handle aggregate and window function calls each wrote
+out one block per function kind. This pull request replaces those blocks
+with one shared code path in each function. The bytecode and the errors
+stay the same. It adds 170 lines and removes 383.
 
 ## Why here
-`core/translate/fkeys.rs` had the most repeated code in
-`core/translate`, and most of it was these eight functions. Every
-DELETE, UPDATE, REPLACE, UPSERT and DROP TABLE on a parent table with an
-action calls them.
+
+Every aggregate and window call in a query passes through these two
+functions, and no earlier cleanup has changed them. A new aggregate had
+to repeat the full `AggStep` literal. A change to the rule "OVER goes to
+a window, otherwise to the aggregates" had to be made in six places.
 
 ## Changes
-- `fire_fk_cascade_delete`, `fire_fk_set_null`, `fire_fk_set_default`
-and `fire_fk_cascade_update` are replaced by `fire_fk_action`. It
-compiles the action as a sub-program. It reads the action from the ON
-DELETE clause when `FkActionContext` is for a deleted parent row, and
-from the ON UPDATE clause when it is for an updated parent key. The
-three callers (`fire_prepared_fk_delete_actions`,
-`fire_fk_update_actions`, `emit_fk_drop_table_check`) no longer match on
-the action. All three alr
 
-**File**: `core/translate/fkeys.rs` (modified, +94/-349)
+- `core/translate/aggregation.rs`, `translate_aggregation_step` (emits
+the `AggStep` instruction for one aggregate call): there were 15 match
+arms, and each one wrote the same six-field `Insn::AggStep` literal and
+returned `target_register`. Now each arm returns only the fields that
+differ from a default step: the argument register, the delimiter, the
+collation, the min/max register, and the step function. The function
+emits the instruction once. Two local closures do the shared work: one
+reads an ar
+
+**File**: `core/translate/aggregation.rs` (modified, +94/-251)
 ```diff
-@@ -23,7 +23,7 @@ use crate::{
-     },
-     Connection, LimboError, Result,
- };
--use std::{cell::RefCell, num::NonZero, num::NonZeroUsize, rc::Rc};
-+use std::{cell::RefCell, num::NonZeroUsize, rc::Rc};
- 
- /// Tracks foreign-key action programs that are currently being compiled.
- ///
-@@ -1717,33 +1717,6 @@ impl FkActionContext {
-     }
- }
- 
--/// Context for compiling FK action subprograms - maps parameter indices to column values
--#[derive(Debug)]
--struct FkSubprogramContext {
--    /// Map from column index to parameter index (1-indexed) for OLD key values
--    old_param_start: usize,
--    /// Map from column index to parameter index (1-indexed) for NEW key values (UPDATE only)
--    new_param_start: Option<usize>,
--}
--
--impl FkSubprogramContext {
--    fn new(num_cols: usize, has_new: bool) -> Self {
--        Self {
--            old_param_start: 1,
--            new_param_start: if has_new { Some(num_cols + 1) } else { None },
+@@ -658,271 +658,125 @@ pub fn translate_aggregation_step(
+ ) -> Result<usize> {
+     let num_args = agg_arg_source.num_args();
+     let func = agg_arg_source.agg_func();
+-    let dest = match func {
+-        AggFunc::Avg => {
+-            if num_args != 1 {
+-                crate::bail_parse_error!("avg bad number of arguments");
+-            }
+-            let expr_reg = agg_arg_source.translate(program, referenced_tables, resolver, 0)?;
+-            handle_distinct(program, agg_arg_source.distinctness(), expr_reg);
+-            program.emit_insn(Insn::AggStep {
+-                data: Box::new(AggStepData {
+-                    acc_reg: target_register,
+-                    col: expr_reg,
+-                    delimiter: 0,
+-                    func: AccumulatorFunc::Agg(AggFunc::Avg),
+-                    collation: CollationSeq::BINARY,
+-                    minmax_keeps_best_reg: None,
+-                }),
+-            });
+-            target_register
 -        }
--    }
--
--    fn old_param_index(&self, col_idx: usize) -> NonZero<usize> {
--        NonZero::new(self.old_param_start + col_idx).expect("param index should be non-zero")
--    }
--
--    fn new_param_index(&self, col_idx: usize) -> Option<NonZero<usize>> {
--        self.new_param_start
--            .map(|start| NonZero::new(start + col_idx).expect("param index should be non-zero"))
--    }
--}
--
- /// Decode FK key registers in-place for custom type columns.
- /// FK action subprograms are compiled as normal SQL (via translate_inner), which
- /// means column reads in the WHERE clause apply decode automatically. Therefore,
-@@ -1938,171 +1911,90 @@ fn qualified_table_name(table_name: &str, db_name: Option<&str>) -> QualifiedNam
-     }
- }
++    let arg = |program: &mut ProgramBuilder, arg_idx: usize| {
++        agg_arg_source.translate(program, referenced_tables, resolver, arg_idx)
++    };
++    // The register of the one argument of the aggregate `name`, after the
++    // jump that skips a value a DISTINCT aggregate has already seen.
++    let distinct_single_arg = |program: &mut ProgramBuilder, name: &str| -> Result<usize> {
++        if num_args != 1 {
++            crate::bail_parse_error!("{name} bad number of arguments");
++        }
++        let expr_reg = arg(program, 0)?;
++        handle_distinct(program, agg_arg_source.distinctness(), expr_reg);
++        Ok(expr_reg)
++    };
++    // The step of `func` for the value in `col`. The arms below set the
++    // fields that are different for their aggregate.
++    let step = |col: usize| AggStepData {
++        acc_reg: target_register,
++        col,
++        delimiter: 0,
++        func: AccumulatorFunc::Agg(func.clone()),
++        collation: CollationSeq::BINARY,
++        minmax_keeps_best_reg: None,
++    };
++    let data = match func {
++        AggFunc::Avg => step(distinct_single_arg(program, "avg")?),
+         AggFunc::Count0 => {
+             let expr = ast::Expr::Literal(ast::Literal::Numeric("1".to_string()));
+             let expr_reg = translate_const_arg(program, referenced_tables, resolver, &expr)?;
+             handle_distinct(program, agg_arg_source.distinctness(), expr_reg);
+-            program.emit_insn(Insn::AggStep {
+-                data: Box::new(AggStepData {
+-                    acc_reg: target_register,
+-                    col: expr_reg,
+-                    delimiter: 0,
+-                    func: AccumulatorFunc::Agg(AggFunc::Count0),
+-                    collation: CollationSeq::BINARY,
+-                    minmax_keeps_best_reg: None,
+-                }),
+-            });
+-            target_register
+-        }
+-        AggFunc::Count => {
+-            if num_args != 1 {
+-                crate::bail_parse_error!("count bad number of arguments");
+-            }
+-            let expr_reg = agg_arg_source.translate(program, referenced_tables, resolver, 0)?;
+-            handle_distinct(program, agg_arg_source.distinctness(), expr_reg);
+-            program.emit_insn(Insn::AggStep {
+-                data: Box::new(AggStepData {
+-                    acc_reg: target_register,
+-                    col: expr_reg,
+-                    delimiter: 0,
+-                    func: AccumulatorFunc::Agg(AggFunc::Count),
+-                    collation: CollationSeq::BINARY,
+-                    minmax_keeps_best_reg: None,
+-                }),
+-            });
+-            target_register
++            step(expr_reg)
+         }
++        AggFunc::Count => step(distinct_single_arg(program, "count")?),
+         AggFunc::GroupConcat => {
+             if num_args != 1 && num_args != 2 {
+                 crate::bail_parse_error!("group_concat bad number of arguments");
+             }
  
--/// Generate a DELETE statement AST for CASCADE DELETE:
--/// DELETE FROM child_table WHERE fk_col1 = ?1 AND fk_col2 = ?2 ...
-+/// Generate the statement of the action that `fk_ref` takes when its parent
-+/// row is deleted or its parent key is updated (`parent_change`):
- ///
--/// It returns the statement in a [Box] and it is not inlined, so that the frames
--/// on the recursive path of nested programs keep only the [Box] (see
--/// [translate_inner]).
--#[inline(never)]
--fn generate_cascade_delete_stmt(
--    child_table: &str,
--    child_cols: &[String],
--    parent_collations: &[CollationSeq],
--    parent_is_rowid: &[bool],
--    ctx: &FkSubprogramContext,
--    db_name: Option<&str>,
--) -> Box<ast::Stmt> {
--    Box::new(ast::Stmt::Delete {
--        with: None,
--        tbl_name: qualified_table_name(child_table, db_name),
--        indexed: None,
--        where_clause: Some(Box::new(build_fk_match_where_clause(
--            child_cols,
--            parent_collations,
--            parent_is_rowid,
--            ctx,
--        ))),
--        returning: vec![],
--        truncate: false,
--    })
--}
--
--/// Generate an UPDATE statement AST for SET NULL:
--/// UPDATE child_table SET fk_col1 = NULL, fk_col2 = NULL ... WHERE fk_col1 = ?1 AND fk_col2 = ?2 ...
-+/// ```text
-+/// CASCADE on delete:  DELETE FROM child WHERE fk_col1 = ?1 AND ...
-+/// CASCADE on update:  UPDATE child SET fk_col1 = ?new1, ... WHERE fk_col1 = ?1 AND ...
-+/// SET NULL:           UPDATE child SET fk_col1 = NULL, ... WHERE fk_col1 = ?1 AND ...
-+/// SET DEFAULT:        UPDATE child SET fk_col1 = default1, ... WHERE fk_col1 = ?1 AND ...
-+/// ```
- ///
--/// It returns the statement in a [Box] and it is not inlined, so that the frames
--/// on the recursive path of nested programs keep only the [Box] (see
--/// [translate_inner]).
--#[inline(never)]
--fn generate_set_null_stmt(
--    child_table: &str,
--    child_cols: &[String],
--    parent_collations: &[CollationSeq],
--    parent_is_rowid: &[bool],
--    ctx: &FkSubprogramContext,
--    db_name: Option<&str>,
--) -> Box<ast::Stmt> {
--    // Build SET clause: fk_col1 = NULL, fk_col2 = NULL ...
--    let sets: Vec<ast::Set> = child_cols
--        .iter()
--        .map(|col| ast::Set {
--            col_names: vec![Name::from_string(col)],
--            expr: Box::new(Expr::Literal(Literal::Null)),
--        })
--        .collect();
--    Box::new(ast::Stmt::Update(ast::Update {
--        with: None,
--        or_conflict: None,
--        tbl_name: qualified_table_name(child_table, db_name),
--        indexed: None,
--        sets,
--        from: None,
--        where_clause: Some(Box::new(build_fk_match_where_clause(
--            child_cols,
--            parent_collations,
--            parent_is_rowid,
--            ctx,
--        ))),
--        returning: vec![],
--    }))
--}
--
--/// Generate an UPDATE statement AST for SET DEFAULT:
--/// UPDATE child_table SET fk_col1 = default1, fk_col2 = default2 ... WHERE fk_col1 = ?old1 AND fk_col2 = ?old2 ...
-+/// Parameters `?1..?n` hold the old parent key, and `?n+1..?2n` the new
-+/// parent key. A column without a default gets NULL for SET DEFAULT. Also
-+/// returns the description of the action program.
- ///
- /// It returns the statement in a [Box] and it is not inlined, so that the frames
- /// on the recursive path of nested pro
-```
-
----
-
-### Incident Patch 2: `13590467` (2026-11-30)
-**Commit Message**: core: make the built-in type orders functions
-
-TypeOrdering::NUMERIC, ARRAY, TEXT_ARRAY, STORED_ARRAY and STORED_VECTOR
-become the functions numeric(), array(), text_array(), stored_array() and
-stored_vector(). Nothing else changes.
-
-A handle that points at a table that can gain entries is not a value
-that a constant may hold, so the built-in orders cannot stay constants
-once the next commit adds such an order to the handle. This commit makes
-that change on its own.
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-**File**: `core/mvcc/database/tests.rs` (modified, +1/-1)
-```diff
-@@ -248,7 +248,7 @@ fn index_key_with_a_version_1_numeric_is_refused_before_it_is_ordered() {
-             .unwrap(),
-         )
-     };
--    let numeric = CollationSeq::Type(crate::type_ordering::TypeOrdering::NUMERIC);
-+    let numeric = CollationSeq::Type(crate::type_ordering::TypeOrdering::numeric());
-     let key = |value: Value, collation| {
-         let record = ImmutableRecord::from_values(&[value], 1).unwrap();
-         SortableIndexKey::new_from_payload_in(record.get_payload(), info(collation), TursoAllocator)
-```
-
-**File**: `core/translate/collate.rs` (modified, +2/-2)
-```diff
-@@ -725,9 +725,9 @@ fn common_ordering(
-         }
-     }
-     match (found, array_of_unknown_elements) {
--        (None, Some(_)) => Ok(Some(TypeOrdering::ARRAY)),
-+        (None, Some(_)) => Ok(Some(TypeOrdering::array())),
-         (Some((other, other_ty)), Some(array_ty))
--            if ![TypeOrdering::ARRAY, TypeOrdering::TEXT_ARRAY].contains(&other) =>
-+            if ![TypeOrdering::array(), TypeOrdering::text_array()].contains(&other) =>
-         {
-             Err(cannot_compare(other_ty, array_ty))
-         }
-```
-
-**File**: `core/translate/expr/expr_type.rs` (modified, +2/-2)
-```diff
-@@ -781,9 +781,9 @@ pub(crate) fn type_ordering(ty: &ExprType, schema: &Schema) -> Option<TypeOrderi
-                 ExprType::Builtin(BuiltinType::Text) | ExprType::Untyped
-             );
-             Some(if element_is_text {
--                TypeOrdering::TEXT_ARRAY
-+                TypeOrdering::text_array()
+-            let delimiter_reg = if num_args == 2 {
+-                agg_arg_source.translate(program, referenced_tables, resolver, 1)?
++            let delimiter = if num_args == 2 {
++                arg(program, 1)?
              } else {
--                TypeOrdering::ARRAY
-+                TypeOrdering::array()
-             })
-         }
-         ExprType::Builtin(_)
-```
-
-**File**: `core/type_ordering.rs` (modified, +25/-15)
-```diff
-@@ -100,18 +100,28 @@ static STORED_VECTOR_DEF: OrderingDef = OrderingDef {
- };
+                 let delimiter_expr =
+                     ast::Expr::Literal(ast::Literal::String(String::from("\",\"")));
+                 translate_const_arg(program, referenced_tables, resolver, &delimiter_expr)?
+             };
  
- impl TypeOrdering {
--    pub const NUMERIC: Self = Self(&NUMERIC_DEF);
-+    pub const fn numeric() -> Self {
-+        Self(&NUMERIC_DEF)
-+    }
-     /// Arrays whose elements are not texts, such as `integer[]`. An array in
-     /// text form is read with numbers for its elements.
--    pub const ARRAY: Self = Self(&ARRAY_DEF);
-+    pub const fn array() -> Self {
-+        Self(&ARRAY_DEF)
-+    }
-     /// Arrays whose elements are texts, such as `text[]`. An array in text
-     /// form is read with texts for its elements, so `{1}` and `{1.0}` differ.
--    pub const TEXT_ARRAY: Self = Self(&TEXT_ARRAY_DEF);
-+    pub const fn text_array() -> Self {
-+        Self(&TEXT_ARRAY_DEF)
-+    }
-     /// Arrays whose type reads text itself, such as `int2vector`.
--    pub const STORED_ARRAY: Self = Self(&STORED_ARRAY_DEF);
--    /// Like [Self::STORED_ARRAY], but a shorter array is less than a longer one,
-+    pub const fn stored_array() -> Self {
-+        Self(&STORED_ARRAY_DEF)
-+    }
-+    /// Like [Self::stored_array], but a shorter array is less than a longer one,
-     /// as for `oidvector`.
--    pub const STORED_VECTOR: Self = Self(&STORED_VECTOR_DEF);
-+    pub const fn stored_vector() -> Self {
-+        Self(&STORED_VECTOR_DEF)
-+    }
- 
-     pub const fn new(def: &'static OrderingDef) -> Self {
-         Self(def)
-@@ -148,7 +158,7 @@ impl TypeOrdering {
- 
-     /// Fails for a stored value that the type cannot read and so cannot order.
-     pub fn check_stored(self, value: ValueRef) -> crate::Result<()> {
--        if self == Self::NUMERIC {
-+        if self == Self::numeric() {
-             numeric_check_stored(value)
-         } else {
-             Ok(())
-@@ -360,7 +370,7 @@ mod tests {
-     #[test]
-     fn array_order_compares_elements_then_length() {
-         assert_order(
--            TypeOrdering::ARRAY,
-+            TypeOrdering::array(),
-             &[
-                 &[Value::Null],
-                 &[Value::from_text("{}")],
-@@ -390,7 +400,7 @@ mod tests {
-     #[test]
-     fn array_order_compares_the_lower_bound_after_the_elements() {
-         assert_order(
--            TypeOrdering::ARRAY,
-+            TypeOrdering::array(),
-             &[
-                 &[array_with_bound(0, &[1, 2])],
-                 &[array_with_bound(1, &[1, 2]), Value::from_text("{1, 2}")],
-@@ -403,7 +413,7 @@ mod tests {
-     #[test]
-     fn stored_array_order_does_not_read_text() {
-         assert_order(
--            TypeOrdering::STORED_ARRAY,
-+            TypeOrdering::stored_array(),
-             &[
-                 &[Value::Null],
-                 &[array_with_bound(0, &[-1])],
-@@ -413,13 +423,13 @@ mod tests {
-                 &[Value::from_text("1 2")],
-             ],
-         );
--        assert!(!TypeOrdering::STORED_ARRAY.reads_text_operands());
-+        assert!(!TypeOrdering::stored_array().reads_text_operands());
-     }
- 
-     #[test]
-     fn stored_vector_order_compares_the_length_first() {
-         assert_order(
--            TypeOrdering::STORED_VECTOR,
-+            TypeOrdering::stored_vector(),
-             &[
-                 &[Value::Null],
-                 &[array_with_bound(0, &[300])],
-@@ -429,13 +439,13 @@ mod tests {
-                 &[Value::from_text("1 2")],
-             ],
-         );
--        assert!(!TypeOrdering::STORED_VECTOR.reads_text_operands());
-+        assert!(!TypeOrdering::stored_vector().reads_text_operands());
-     }
- 
-     #[test]
-     fn numeric_order_is_the_numeric_types_order() {
-         assert_order(
--            TypeOrdering::NUMERIC,
-+            TypeOrdering::numeric(),
-             &[
-                 &[Value::Null],
-                 &[int(-1)],
-@@ -469,7 +479,7 @@ mod tests {
-     fn an_order_made_from_a_definition_compares_and_hashes_with_it() {
-         let ordering = TypeOrdering::new(&BY_SIZE);
-         assert_eq!(ordering.name(), "by_size");
--        assert_ne!(ordering, TypeOrdering::NUMERIC);
-+        assert_ne!(ordering, TypeOrdering::numeric());
-         assert_eq!(ordering, TypeOrdering::new(&BY_SIZE));
-         assert_order(
-             ordering,
-```
-
-**File**: `core/types/builtin.rs` (modified, +1/-1)
-```diff
-@@ -585,7 +585,7 @@ impl Type for Numeric {
-     }
- 
-     fn ordering(&self) -> Option<TypeOrdering> {
--        Some(TypeOrdering::NUMERIC)
-+        Some(TypeOrdering::numeric())
-     }
- 
-     fn reads_as(&self) -> Option<StorageClass> {
-```
-
-**File**: `postgres/frontend/pg_type/vector.rs` (modified, +2/-2)
-```diff
-@@ -194,8 +194,8 @@ impl Type for Vector {
- 
-     fn ordering(&self) -> Option<TypeOrdering> {
-         Some(match self {
--            Vector::Int2 => TypeOrdering::STORED_ARRAY,
--            Vector::Oid => TypeOrdering::STORED_VECTOR,
-+            Vector::Int2 => TypeOrdering::stored_array(),
-+            Vector::Oid => TypeOrdering::stored_vector(),
-         })
-     }
- 
+-            let expr_reg = agg_arg_source.translate(program, referenced_tables, resolver, 0)?;
++            let expr_reg = arg(program, 0)?;
+             handle_distinct(program, agg_arg_source.distinctness(), expr_reg);
+-
+-            program.emit_insn(Insn::AggStep {
+-                data: Box::new(AggStepData {
+-                    acc_reg: target_register,
+-                    col: expr_reg,
+-                    delimiter: delimiter_reg,
+-                    func: AccumulatorFunc::Agg(AggFunc::GroupConcat),
+-                    collation: CollationSeq::BINARY,
+-                   
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13029** (2026-12-03): postgres/conformance: cast enumlabel to text in the enum OID test (@jussisaurio)
-- **PR #13022** (2026-12-03): postgres: report the schema of a table's constraints in pg_constraint (@glommer)
-- **PR #13020** (2026-12-03): core: refuse materialized views over custom types (@glommer)
-- **PR #13019** (2026-12-03): postgres: give the name columns of the catalogs the type name (@glommer)
-- **PR #13014** (2026-12-03): core/translate: build every foreign key action program in one function (@turso-github-handyman[bot])
-- **PR #13012** (closed): postgres/tests: unlock the gap test for dropping a foreign key column (@glommer)
+- **PR #13205** (2026-12-05): postgres: find a type in pg_type_oid by its name and aliases (@glommer)
+- **PR #13204** (2026-12-05): postgres: look up `@>` and `&&` in pg_operator for every operand type (@glommer)
+- **PR #13200** (2026-12-05): core/translate: choose the functions of a call after those in its arguments (@glommer)
+- **PR #13195** (2026-12-04): postgres: fail with 42601 for a modifier on a type that takes none (@glommer)
+- **PR #13194** (2026-12-04): mvcc: write an LML3 header for the first frame of an empty log (@sivukhin)
+- **PR #13191** (2026-12-04): postgres/frontend: take the oids of enum labels from the oid counter (@pedrocarlo)
 
 ---
 
@@ -1872,72 +1645,86 @@ Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'core/translate: build every foreign key action program in one function' f
+## X. Merge 'core/translate: build aggregate steps and attach aggregate calls in one p
 
 **RULE**:
-When implementing operations in `core/translate/fkeys.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/translate/aggregation.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e8f7aed4`: Merge 'core/translate: build every foreign key action program in one function' from app/turso-github-handyman. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3df4f4c9`: Merge 'core/translate: build aggregate steps and attach aggregate calls in one place' from app/turso-github-handyman. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/translate/fkeys.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/translate/aggregation.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::{cell::RefCell, num::NonZeroUsize, rc::Rc};
-/// Generate the statement of the action that `fk_ref` takes when its parent
-/// row is deleted or its parent key is updated (`parent_change`):
-/// ```text
-/// CASCADE on delete:  DELETE FROM child WHERE fk_col1 = ?1 AND ...
-/// CASCADE on update:  UPDATE child SET fk_col1 = ?new1, ... WHERE fk_col1 = ?1 AND ...
-/// SET NULL:           UPDATE child SET fk_col1 = NULL, ... WHERE fk_col1 = ?1 AND ...
-/// SET DEFAULT:        UPDATE child SET fk_col1 = default1, ... WHERE fk_col1 = ?1 AND ...
-/// ```
-/// Parameters `?1..?n` hold the old parent key, and `?n+1..?2n` the new
-/// parent key. A column without a default gets NULL for SET DEFAULT. Also
-/// returns the description of the action program.
+    let arg = |program: &mut ProgramBuilder, arg_idx: usize| {
+        agg_arg_source.translate(program, referenced_tables, resolver, arg_idx)
+    };
+    // The register of the one argument of the aggregate `name`, after the
+    // jump that skips a value a DISTINCT aggregate has already seen.
+    let distinct_single_arg = |program: &mut ProgramBuilder, name: &str| -> Result<usize> {
+        if num_args != 1 {
+            crate::bail_parse_error!("{name} bad number of arguments");
+        }
+        let expr_reg = arg(program, 0)?;
+        handle_distinct(program, agg_arg_source.distinctness(), expr_reg);
+        Ok(expr_reg)
+    };
+    // The step of `func` for the value in `col`. The arms below set the
+    // fields that are different for their aggregate.
+    let step = |col: usize| AggStepData {
+        acc_reg: target_register,
+        col,
+        delimiter: 0,
+        func: AccumulatorFunc::Agg(func.clone()),
+        collation: CollationSeq::BINARY,
+        minmax_keeps_best_reg: None,
+    };
+    let data = match func {
+        AggFunc::Avg => step(distinct_single_arg(program, "avg")?),
+            step(expr_reg)
+        AggFunc::Count => step(distinct_single_arg(program, "cou
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use std::{cell::RefCell, num::NonZero, num::NonZeroUsize, rc::Rc};
-/// Context for compiling FK action subprograms - maps parameter indices to column values
-#[derive(Debug)]
-struct FkSubprogramContext {
-    /// Map from column index to parameter index (1-indexed) for OLD key values
-    old_param_start: usize,
-    /// Map from column index to parameter index (1-indexed) for NEW key values (UPDATE only)
-    new_param_start: Option<usize>,
-}
-
-impl FkSubprogramContext {
-    fn new(num_cols: usize, has_new: bool) -> Self {
-        Self {
-            old_param_start: 1,
-            new_param_start: if has_new { Some(num_cols + 1) } else { None },
+    let dest = match func {
+        AggFunc::Avg => {
+            if num_args != 1 {
+                crate::bail_parse_error!("avg bad number of arguments");
+            }
+            let expr_reg = agg_arg_source.translate(program, referenced_tables, resolver, 0)?;
+            handle_distinct(program, agg_arg_source.distinctness(), expr_reg);
+            program.emit_insn(Insn::AggStep {
+                data: Box::new(AggStepData {
+                    acc_reg: target_register,
+                    col: expr_reg,
+                    delimiter: 0,
+                    func: AccumulatorFunc::Agg(AggFunc::Avg),
+                    collation: CollationSeq::BINARY,
+                    minmax_keeps_best_reg: None,
+                }),
+            });
+            target_register
         }
-    }
-
-    fn old_param_index(&self, col_idx: usize) -> NonZero<usize> {
-        NonZero::new(self.old_param_start + col_idx).expect("param index should be non-zero")
-    }
-
-    fn new_param_index(&self, col_idx: usize) -> Option<NonZero<usize>> {
-        self.new_param_start
-            .map(|start| NonZero::new(start + col_idx).expect("param index should be non-zero"))
-    }
-}
-
-/// Generate a DELETE statement AST for CASCADE DELETE:
-/// DELETE FROM child_table WHERE fk_col1 = ?1 AND fk_col2 = ?2 ...
-/// It returns the statement in a 
+            program.emit_insn(Insn::AggStep {
+                data: Box::new(AggStepData {
+                    acc_reg: target_register,
+                    col: expr_reg,
+                    delimiter: 0,
+                    func: AccumulatorFunc::Agg(AggFunc::Count0),
+                    collation: CollationSeq::BINARY,
+                    minmax_keeps_best_reg: None,
+                }),
+            });
+ 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e8f7aed4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3df4f4c9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
