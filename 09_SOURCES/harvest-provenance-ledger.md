@@ -16498,3 +16498,7 @@ Every entry in this ledger must capture:
 | `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `eb1b1699` | Multi-dimensional audit evidence | 2026-12-05T18:52:54.207Z |
 | `learn-huggingface-openai-gpt-oss-120b` | `https://huggingface.co/openai/gpt-oss-120b` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-05T19:05:30.059Z |
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `4c26c83b` | Multi-dimensional audit evidence | 2026-12-05T19:05:46.155Z |
+| `learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b` | `https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B` | `hf-sliderf` | Multi-dimensional audit evidence | 2026-12-05T19:15:39.181Z |
+| `learn-huggingface-meta-llama-meta-llama-3-8b-instruct` | `https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-05T19:15:41.745Z |
+| `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `3427c94f` | Multi-dimensional audit evidence | 2026-12-05T19:15:52.573Z |
+| `learn-dom-d-62fdb942` | `project://hf-sliderforthewin-looped-qwen4-35b-a3b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen4-35b-a3b-learnings.md` | 2026-12-05T19:16:27.746Z |

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T19:05:46.163Z",
-  "total_cycles_completed": 15583,
-  "total_learnings_persisted": 15583,
-  "total_rules_promoted": 13510,
+  "last_updated": "2026-12-05T19:15:52.578Z",
+  "total_cycles_completed": 15586,
+  "total_learnings_persisted": 15586,
+  "total_rules_promoted": 13511,
   "history": [
-    {
-      "timestamp": "2026-12-05T02:14:58.443Z",
-      "repository": "milvus-io/milvus",
-      "learningId": "learn-github-milvus-io-milvus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T02:24:40.090Z",
-      "repository": "kandinskylab/Kandinsky-ImageSR-2.0",
-      "learningId": "learn-huggingface-kandinskylab-kandinsky-imagesr-2-0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T02:24:42.973Z",
-      "repository": "codewhale-hq/Codewhale",
-      "learningId": "learn-github-codewhale-hq-codewhale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T02:35:26.272Z",
       "repository": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-05T19:05:46.163Z",
       "repository": "ydb-platform/ydb",
       "learningId": "learn-github-ydb-platform-ydb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T19:15:39.187Z",
+      "repository": "sliderforthewin/Looped-Qwen4-35B-A3B",
+      "learningId": "learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T19:15:41.751Z",
+      "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
+      "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T19:15:52.578Z",
+      "repository": "zeromicro/go-zero",
+      "learningId": "learn-github-zeromicro-go-zero",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

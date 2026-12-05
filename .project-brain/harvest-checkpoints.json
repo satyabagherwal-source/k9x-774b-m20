@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T19:05:46.167Z",
+  "last_updated": "2026-12-05T19:15:52.582Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1175,14 +1175,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
-      "content_hash": "2ef37d094b43ec2f11109eff42ccadc02b8382de3650239d2d7e1e14abb35da4",
-      "verified_at": "2026-12-01T21:52:15.025Z",
+      "content_hash": "56138ebd10b87b3fc37b8bb6ca00ad568b57b78c9a141fde2527223e1b80f442",
+      "verified_at": "2026-12-05T19:15:41.753Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T21:52:15.025Z"
+      "last_updated": "2026-12-05T19:15:41.753Z"
     },
     "openai/gpt-oss-120b": {
       "repository": "openai/gpt-oss-120b",
@@ -10776,14 +10776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zeromicro-go-zero",
-      "content_hash": "976747ad4e7a2bb59e1ed473d06887e2807e55b8fcc2bb3e1814f0b870231dc4",
-      "verified_at": "2026-12-01T13:13:46.650Z",
+      "content_hash": "6187ea2ac39b185590ad7bc0cd12b3280992f4dfa228d803fbdd83d82b67ddf6",
+      "verified_at": "2026-12-05T19:15:52.581Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T13:13:46.650Z"
+      "last_updated": "2026-12-05T19:15:52.581Z"
     },
     "t8y2/dbx": {
       "repository": "t8y2/dbx",
@@ -21569,6 +21569,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-05T15:02:59.202Z"
+    },
+    "sliderforthewin/Looped-Qwen4-35B-A3B": {
+      "repository": "sliderforthewin/Looped-Qwen4-35B-A3B",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b",
+      "content_hash": "b5efef2cc7471f253ef7e374083de2eabf5433731a39a94ce7705f95da125f4b",
+      "verified_at": "2026-12-05T19:15:39.190Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-05T19:15:39.190Z"
     }
   },
   "repos": {

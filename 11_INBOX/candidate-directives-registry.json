@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T19:05:53.496Z",
+  "last_updated": "2026-12-05T19:16:30.146Z",
   "directives": [
     {
       "id": "CD-001",
@@ -111018,6 +111018,28 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7F5E52-bump-version-number.md",
       "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-M6CG",
+      "directive_title": "bump github.com/go-sql-driver/mysql from 1.10.1 to 1.11.0",
+      "source_repo": "zeromicro/go-zero",
+      "source_commit": "3427c94f",
+      "staged_file": "11_INBOX/candidate-directives/CD-M6CG-bump-github-com-go-sql-driver-mysql-from-1-10-1-to-1-11-0.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-05",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-MZ41",
+      "directive_title": "deps): bump github.com/go-sql-driver/mysql from 1.10.1 to 1.11.0",
+      "source_repo": "zeromicro-go-zero-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MZ41-deps-bump-github-com-go-sql-driver-mysql-from-1-10-1-to-1-11-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "G"
     }
   ]
 }

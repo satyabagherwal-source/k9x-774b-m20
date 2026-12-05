@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T19:05:54.243Z",
-  "total_verified_learnings": 9230,
+  "last_updated": "2026-12-05T19:16:30.712Z",
+  "total_verified_learnings": 9231,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31077,
+  "total_items": 31083,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -224090,8 +224090,8 @@
       "slug": "zeromicro-go-zero",
       "platform": "github",
       "source_url": "https://github.com/zeromicro/go-zero",
-      "source_version": "2dfffdfa",
-      "content_hash": "976747ad4e7a2bb59e1ed473d06887e2807e55b8fcc2bb3e1814f0b870231dc4",
+      "source_version": "3427c94f",
+      "content_hash": "6187ea2ac39b185590ad7bc0cd12b3280992f4dfa228d803fbdd83d82b67ddf6",
       "dossier_path": "07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md",
       "promoted_rules": [
@@ -224119,6 +224119,11 @@
           "number": "EXISTING",
           "title": "bump github/codeql-action from 4.39.4 to 4.39.5",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 12473,
+          "title": "bump github.com/go-sql-driver/mysql from 1.10.1 to 1.11.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224126,7 +224131,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T13:13:46.368Z",
+      "verified_at": "2026-12-05T19:15:52.270Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224168,10 +224173,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-architecture-intelligence-zeromicro-go-zero-core-invariants.md",
       "title": "Architecture Intelligence: zeromicro/go-zero Core Invariants",
       "repository": "zeromicro/go-zero",
-      "source_version": "2dfffdfa",
-      "content_hash": "6b5b9f51ed30a73d04afa96f9fe09fbb20614efedc4f68a48b64e0d71e30c1f6",
+      "source_version": "3427c94f",
+      "content_hash": "e222c30323f5cdeafd569bd9be6bba9a85c733edd50d51ff6064fc177dad4f56",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T13:13:47.155Z"
+      "persisted_at": "2026-12-05T19:15:53.116Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero",
@@ -224180,10 +224185,10 @@
       "relative_path": "08_VERIFICATION/zeromicro-go-zero-verification-protocol-empirical-defect-shield-for-zeromicro-go.md",
       "title": "Verification Protocol: Empirical Defect Shield for zeromicro/go-zero",
       "repository": "zeromicro/go-zero",
-      "source_version": "2dfffdfa",
-      "content_hash": "f8320c96d3f154af5619948cc9cd6a2b06657c1c024c8be7045f4c97a2f6fd3b",
+      "source_version": "3427c94f",
+      "content_hash": "66da7f413b7eaf06c4e00a87fe2a55b369829d4140ce9aca478b82b05640b0b8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T13:13:47.374Z"
+      "persisted_at": "2026-12-05T19:15:53.357Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-8-flash-next-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-8-flash-next-learnings-core-invari",
@@ -224241,9 +224246,9 @@
       "title": "Architecture Intelligence: zeromicro-go-zero-learnings Core Invariants",
       "repository": "zeromicro-go-zero-learnings",
       "source_version": "HEAD",
-      "content_hash": "41552cf47e73778a0f4d70f4f747164f77e888fb60a6bea14c8c8962cbbbf1fb",
+      "content_hash": "9e21fe4c27863997dd0c457589913021093bbc37e5a00b96a505d6d7636372a3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T13:13:57.956Z"
+      "persisted_at": "2026-12-05T19:16:30.435Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero-learnings",
@@ -224253,9 +224258,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zeromicro-go-zero-learnings",
       "repository": "zeromicro-go-zero-learnings",
       "source_version": "HEAD",
-      "content_hash": "eaacc1c33b1f3a1f82940d37fa86c02ed616e7ff3ddb4105c38335dc7023e207",
+      "content_hash": "3e4aca15d3da3c97a64e1e0a5b82ce8537b233fdf939dce02a9d4a8b40dc62e3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T13:13:58.176Z"
+      "persisted_at": "2026-12-05T19:16:30.712Z"
     },
     "learn-huggingface-deepseek-ai-deepseek-v4-pro": {
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
@@ -225134,7 +225139,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
       "source_version": "hf-meta-llama-meta-llama-3-8b-instruct",
-      "content_hash": "2ef37d094b43ec2f11109eff42ccadc02b8382de3650239d2d7e1e14abb35da4",
+      "content_hash": "56138ebd10b87b3fc37b8bb6ca00ad568b57b78c9a141fde2527223e1b80f442",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-instruct-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-instruct-learnings.md",
       "promoted_rules": [],
@@ -225143,7 +225148,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T21:52:14.698Z",
+      "verified_at": "2026-12-05T19:15:41.417Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225160,9 +225165,9 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Meta-Llama-3-8B-Instruct Core Invariants",
       "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
       "source_version": "hf-meta-llama-meta-llama-3-8b-instruct",
-      "content_hash": "a0c76d50156dc6662278ebca4d520c6dcbe8eca8cd25769047d22d1a19bdb1b2",
+      "content_hash": "efcf8a0c76fbc077c9e608c39f15027bf571e7df8cca9784d875ab3912940805",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T21:52:15.279Z"
+      "persisted_at": "2026-12-05T19:15:42.027Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-instruct-learnings": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-instruct-learnings",
@@ -225172,9 +225177,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-meta-llama-3-8b-instruct-learnings Core Invariants",
       "repository": "hf-meta-llama-meta-llama-3-8b-instruct-learnings",
       "source_version": "HEAD",
-      "content_hash": "355023e66c67894a80935ad146fb1834d5e44d5ff9b99c89a1702cf09a7c1f52",
+      "content_hash": "7c12bde22aeba8beb8b6b00b967124fa2c6e95ebd7d8211e13ffb90773d96e86",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T21:52:26.943Z"
+      "persisted_at": "2026-12-05T19:16:28.861Z"
     },
     "learn-huggingface-zai-org-glm-5-2": {
       "learning_id": "learn-huggingface-zai-org-glm-5-2",
@@ -431231,6 +431236,95 @@
       "content_hash": "cd1fdb89a1740328cb3a5d99fd582371639ba3d5fc7b1547d7f7c2a7eb3759c3",
       "domain_letter": "I",
       "persisted_at": "2026-12-05T19:05:51.738Z"
+    },
+    "learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b": {
+      "learning_id": "learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "sliderforthewin/Looped-Qwen4-35B-A3B",
+      "repository": "sliderforthewin/Looped-Qwen4-35B-A3B",
+      "slug": "hf-sliderforthewin-looped-qwen4-35b-a3b",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B",
+      "source_version": "hf-sliderforthewin-looped-qwen4-35b-a3b",
+      "content_hash": "b5efef2cc7471f253ef7e374083de2eabf5433731a39a94ce7705f95da125f4b",
+      "dossier_path": "07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen4-35b-a3b-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen4-35b-a3b-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-05T19:15:38.857Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-sliderforthewin-looped-qwen4-35b-a3b-core-invari": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-sliderforthewin-looped-qwen4-35b-a3b-core-invari",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sliderforthewin-looped-qwen4-35b-a3b-research-knowledge-intelligence-sliderfo.md",
+      "title": "Research & Knowledge Intelligence: sliderforthewin/Looped-Qwen4-35B-A3B Core Invariants",
+      "repository": "sliderforthewin/Looped-Qwen4-35B-A3B",
+      "source_version": "hf-sliderforthewin-looped-qwen4-35b-a3b",
+      "content_hash": "cc384f7176c6b438e667ca1872c36f0e5bdef18887af0a6156c6dc816aa940d7",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-05T19:15:39.461Z"
+    },
+    "rule-12473": {
+      "learning_id": "rule-12473",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12473,
+      "title": "bump github.com/go-sql-driver/mysql from 1.10.1 to 1.11.0",
+      "source_url": "https://github.com/zeromicro/go-zero",
+      "source_version": "3427c94f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T19:15:52.271Z"
+    },
+    "candidate_directive-bump-github-com-go-sql-driver-mysql-from-1-10-1-to-1-11-0": {
+      "item_id": "candidate_directive-bump-github-com-go-sql-driver-mysql-from-1-10-1-to-1-11-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M6CG-bump-github-com-go-sql-driver-mysql-from-1-10-1-to-1-11-0.md",
+      "title": "bump github.com/go-sql-driver/mysql from 1.10.1 to 1.11.0",
+      "repository": "zeromicro/go-zero",
+      "source_version": "3427c94f",
+      "content_hash": "1ca4227d368d2da0c60406c4fa0d8c1586e0e6c90b70f88e27c4785c78540d15",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T19:15:52.865Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-sliderforthewin-looped-qwen4-35b-a3b-learning": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sliderforthewin-looped-qwen4-35b-a3b-learning",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sliderforthewin-looped-qwen4-35b-a3b-learnings-research-knowledge-intelligenc.md",
+      "title": "Research & Knowledge Intelligence: hf-sliderforthewin-looped-qwen4-35b-a3b-learnings Core Invariants",
+      "repository": "hf-sliderforthewin-looped-qwen4-35b-a3b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "504baa031a1b0fffb4aa1b459cdf01fbbca80e5f3063636af926a61fb36cafa9",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-05T19:16:28.199Z"
+    },
+    "candidate_directive-deps-bump-github-com-go-sql-driver-mysql-from-1-10-1-to-1-11-0": {
+      "item_id": "candidate_directive-deps-bump-github-com-go-sql-driver-mysql-from-1-10-1-to-1-11-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MZ41-deps-bump-github-com-go-sql-driver-mysql-from-1-10-1-to-1-11-0.md",
+      "title": "deps): bump github.com/go-sql-driver/mysql from 1.10.1 to 1.11.0",
+      "repository": "zeromicro-go-zero-learnings",
+      "source_version": "HEAD",
+      "content_hash": "958a3a1ad0aed5477c9fa60f52ac0c90476efc65bed6c5a764cfc7bd61e14e06",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T19:16:30.146Z"
     }
   },
   "ai-builder-brain": {

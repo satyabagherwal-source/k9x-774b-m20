@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T19:05:53.903Z",
-  "total_records": 3443,
+  "last_updated": "2026-12-05T19:16:30.435Z",
+  "total_records": 3446,
   "domains": {
     "A": {
       "total": 34,
@@ -99,7 +99,7 @@
       ]
     },
     "D": {
-      "total": 1230,
+      "total": 1233,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1330,7 +1330,10 @@
         "domain_intelligence-research-knowledge-intelligence-hf-strata-engine-qwen4-35b-a3b-strata-learnings-",
         "domain_intelligence-research-knowledge-intelligence-obliteratus-qwen4-35b-a3b-obliterated-core-invar",
         "DOM-D-C0C34CFD",
-        "domain_intelligence-research-knowledge-intelligence-hf-obliteratus-qwen4-35b-a3b-obliterated-learnin"
+        "domain_intelligence-research-knowledge-intelligence-hf-obliteratus-qwen4-35b-a3b-obliterated-learnin",
+        "domain_intelligence-research-knowledge-intelligence-sliderforthewin-looped-qwen4-35b-a3b-core-invari",
+        "DOM-D-62FDB942",
+        "domain_intelligence-research-knowledge-intelligence-hf-sliderforthewin-looped-qwen4-35b-a3b-learning"
       ]
     },
     "E": {
@@ -13596,8 +13599,8 @@
       "title": "Architecture Intelligence: zeromicro/go-zero Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-architecture-intelligence-zeromicro-go-zero-core-invariants.md",
       "repository": "zeromicro/go-zero",
-      "content_hash": "6b5b9f51ed30a73d04afa96f9fe09fbb20614efedc4f68a48b64e0d71e30c1f6",
-      "created_at": "2026-12-01T13:13:47.155Z"
+      "content_hash": "e222c30323f5cdeafd569bd9be6bba9a85c733edd50d51ff6064fc177dad4f56",
+      "created_at": "2026-12-05T19:15:53.116Z"
     },
     "DOM-D-79605CEE": {
       "record_id": "DOM-D-79605CEE",
@@ -13665,8 +13668,8 @@
       "title": "Architecture Intelligence: zeromicro-go-zero-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-learnings-architecture-intelligence-zeromicro-go-zero-learning.md",
       "repository": "zeromicro-go-zero-learnings",
-      "content_hash": "41552cf47e73778a0f4d70f4f747164f77e888fb60a6bea14c8c8962cbbbf1fb",
-      "created_at": "2026-12-01T13:13:57.956Z"
+      "content_hash": "9e21fe4c27863997dd0c457589913021093bbc37e5a00b96a505d6d7636372a3",
+      "created_at": "2026-12-05T19:16:30.435Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-pro-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-pro-core-invariants",
@@ -13977,8 +13980,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Meta-Llama-3-8B-Instruct Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-meta-llama-3-8b-instruct-research-knowledge-intelligence-meta-llam.md",
       "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
-      "content_hash": "a0c76d50156dc6662278ebca4d520c6dcbe8eca8cd25769047d22d1a19bdb1b2",
-      "created_at": "2026-12-01T21:52:15.279Z"
+      "content_hash": "efcf8a0c76fbc077c9e608c39f15027bf571e7df8cca9784d875ab3912940805",
+      "created_at": "2026-12-05T19:15:42.027Z"
     },
     "DOM-J-B241A1ED": {
       "record_id": "DOM-J-B241A1ED",
@@ -14034,8 +14037,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-meta-llama-3-8b-instruct-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-meta-llama-3-8b-instruct-learnings-research-knowledge-intelligence.md",
       "repository": "hf-meta-llama-meta-llama-3-8b-instruct-learnings",
-      "content_hash": "355023e66c67894a80935ad146fb1834d5e44d5ff9b99c89a1702cf09a7c1f52",
-      "created_at": "2026-12-01T21:52:26.943Z"
+      "content_hash": "7c12bde22aeba8beb8b6b00b967124fa2c6e95ebd7d8211e13ffb90773d96e86",
+      "created_at": "2026-12-05T19:16:28.861Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-2-core-invariants",
@@ -59601,6 +59604,66 @@
       "repository": "hmlongco-factory-learnings",
       "content_hash": "0efe1484a0d0d8edf7f17b11ecd193883ede4c020f5fd3cabb40b14ced9e3dde",
       "created_at": "2026-12-05T17:33:37.198Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-sliderforthewin-looped-qwen4-35b-a3b-core-invari": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-sliderforthewin-looped-qwen4-35b-a3b-core-invari",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: sliderforthewin/Looped-Qwen4-35B-A3B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sliderforthewin-looped-qwen4-35b-a3b-research-knowledge-intelligence-sliderfo.md",
+      "repository": "sliderforthewin/Looped-Qwen4-35B-A3B",
+      "content_hash": "cc384f7176c6b438e667ca1872c36f0e5bdef18887af0a6156c6dc816aa940d7",
+      "created_at": "2026-12-05T19:15:39.461Z"
+    },
+    "DOM-D-62FDB942": {
+      "record_id": "DOM-D-62FDB942",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): sliderforthewin/Looped-Qwen4-35B-A3B",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen4-35b-a3b-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B](https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B))  \n> **Source Version**: `hf-sliderfor",
+      "content_hash": "ee0af3af209debcde86105ca8012d5d06702462040df5e290f635ae29e96a9c0",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen4-35b-a3b-learnings.md`  \n> **Source**: huggingface ([ -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen4-35b-a3b-learnings.md`  \n> **Source**: huggingface ([",
+      "provenance": {
+        "source_uri": "project://hf-sliderforthewin-looped-qwen4-35b-a3b/hf-sliderforthewin-looped-qwen4-35b-a3b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T19:15:56.269Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-sliderforthewin-looped-qwen4-35b-a3b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-sliderforthewin-looped-qwen4-35b-a3b"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-05T19:16:27.704Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-sliderforthewin-looped-qwen4-35b-a3b-learning": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-sliderforthewin-looped-qwen4-35b-a3b-learning",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-sliderforthewin-looped-qwen4-35b-a3b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sliderforthewin-looped-qwen4-35b-a3b-learnings-research-knowledge-intelligenc.md",
+      "repository": "hf-sliderforthewin-looped-qwen4-35b-a3b-learnings",
+      "content_hash": "504baa031a1b0fffb4aa1b459cdf01fbbca80e5f3063636af926a61fb36cafa9",
+      "created_at": "2026-12-05T19:16:28.199Z"
     }
   }
 }

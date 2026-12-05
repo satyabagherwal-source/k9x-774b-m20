@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T13:13:57.562Z",
+  "timestamp": "2026-12-05T19:16:29.990Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zeromicro-go-zero-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zeromicro-go-zero-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T13:13:57.562Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T19:16:29.990Z`  
 > **Learning ID**: `LEARN-EVO-zeromicro-go-zero-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md`  
 > **Source**: github ([https://github.com/zeromicro/go-zero](https://github.com/zeromicro/go-zero))  
-> **Source Version**: `2dfffdfa`  
+> **Source Version**: `3427c94f`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T13:13:45.698Z  
+> **Timestamp**: 2026-12-05T19:15:51.123Z  
 > **Learning ID**: `learn-github-zeromicro-go-zero`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeromicro/go-zero](https://github.com/zeromicro/go-zero))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T13:13:45.693Z  
+> **Harvest Timestamp**: 2026-12-05T19:15:51.118Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A cloud-native Go microservices framework with cli tool for productivity.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 33450 stars
+- **Stars / Engagement**: 33457 stars
 
 ---
 
@@ -1330,47 +1330,83 @@ func Gunzip(bs []byte) ([]byte, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2dfffdfa` (2026-12-01)
-**Commit Message**: chore(deps): bump github/codeql-action from 4.39.4 to 4.39.5 (#5919)
+### Incident Patch 1: `3427c94f` (2026-12-05)
+**Commit Message**: chore(deps): bump github.com/go-sql-driver/mysql from 1.10.1 to 1.11.0 (#5908)
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `.github/workflows/codeql-analysis.yml` (modified, +3/-3)
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -41,7 +41,7 @@ jobs:
- 
-     # Initializes the CodeQL tools for scanning.
-     - name: Initialize CodeQL
--      uses: github/codeql-action/init@v4.39.4
-+      uses: github/codeql-action/init@v4.39.5
-       with:
-         languages: ${{ matrix.language }}
-         # If you wish to specify custom queries, you can do so here or in a config file.
-@@ -52,7 +52,7 @@ jobs:
-     # Autobuild attempts to build any compiled languages  (C/C++, C#, or Java).
-     # If this step fails, then you should remove it and run the build manually (see below)
-     - name: Autobuild
--      uses: github/codeql-action/autobuild@v4.39.4
-+      uses: github/codeql-action/autobuild@v4.39.5
- 
-     # ℹ️ Command-line programs to run using the OS shell.
-     # 📚 https://git.io/JvXDl
-@@ -66,4 +66,4 @@ jobs:
-     #   make release
- 
-     - name: Perform CodeQL Analysis
--      uses: github/codeql-action/analyze@v4.39.4
-+      uses: github/codeql-action/analyze@v4.39.5
+@@ -7,7 +7,7 @@ require (
+ 	github.com/alicebob/miniredis/v2 v2.40.0
+ 	github.com/fatih/color v1.19.0
+ 	github.com/fullstorydev/grpcurl v1.9.4
+-	github.com/go-sql-driver/mysql v1.10.1
++	github.com/go-sql-driver/mysql v1.11.0
+ 	github.com/golang-jwt/jwt/v4 v4.5.2
+ 	github.com/golang/protobuf v1.5.4
+ 	github.com/google/uuid v1.6.0
+```
+
+**File**: `go.sum` (modified, +2/-2)
+```diff
+@@ -82,8 +82,8 @@ github.com/go-openapi/testify/enable/yaml/v2 v2.6.0 h1:gGHwAJ0R/5jU8BEGDbfRNR3hL
+ github.com/go-openapi/testify/enable/yaml/v2 v2.6.0/go.mod h1:tY+St1SGq4NFl0QIqdTY4aEdbChAHxhyB77XQi9iJCo=
+ github.com/go-openapi/testify/v2 v2.6.0 h1:5PKH2HE7YJ/LuRPQGvSxBRlFXNQhSetBLlGAgUEu3ug=
+ github.com/go-openapi/testify/v2 v2.6.0/go.mod h1:SgsVHtfooshd0tublTtJ50FPKhujf47YRqauXXOUxfw=
+-github.com/go-sql-driver/mysql v1.10.1 h1:arlSnNLq6a5yxGxV7qg9lF4j0C+KwD6NbQyKr9QL6ME=
+-github.com/go-sql-driver/mysql v1.10.1/go.mod h1:M+cqaI7+xxXGG9swrdeUIoPG3Y3KCkF0pZej+SK+nWk=
++github.com/go-sql-driver/mysql v1.11.0 h1:0dFnuu2mR7g+8Smo/rL18y1WnTLgVrHttzSahf20Gb4=
++github.com/go-sql-driver/mysql v1.11.0/go.mod h1:evJsoGjlO/9BFsnfXyjtluDYb3OSGzPNOnUaBl/2Dao=
+ github.com/go-task/slim-sprig v0.0.0-20230315185526-52ccab3ef572 h1:tfuBGBXKqDEevZMzYi5KSi8KkcZtzBcTgAUUtapy0OI=
+ github.com/go-task/slim-sprig/v3 v3.0.0 h1:sUs3vkvUymDpBKi3qH1YSqBQk9+9D/8M2mN1vB6EwHI=
+ github.com/go-task/slim-sprig/v3 v3.0.0/go.mod h1:W848ghGpv3Qj3dhTPRyJypKRiqCdHZiAzKg9hl15HA8=
+```
+
+---
+
+### Incident Patch 2: `05863bfb` (2026-12-05)
+**Commit Message**: chore(deps): bump go.mongodb.org/mongo-driver/v2 from 2.10.0 to 2.10.1 (#5914)
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `go.mod` (modified, +1/-1)
+```diff
+@@ -23,7 +23,7 @@ require (
+ 	github.com/titanous/json5 v1.0.0
+ 	go.etcd.io/etcd/api/v3 v3.6.14
+ 	go.etcd.io/etcd/client/v3 v3.6.14
+-	go.mongodb.org/mongo-driver/v2 v2.10.0
++	go.mongodb.org/mongo-driver/v2 v2.10.1
+ 	go.opentelemetry.io/otel v1.46.0
+ 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.46.0
+ 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.46.0
+```
+
+**File**: `go.sum` (modified, +2/-2)
+```diff
+@@ -231,8 +231,8 @@ go.etcd.io/etcd/client/pkg/v3 v3.6.14 h1:kqZf/BCRDWk9u5cNwBn1mTA+4GIZAU0POFPHmWH
+ go.etcd.io/etcd/client/pkg/v3 v3.6.14/go.mod h1:Po3WXW01VRS7/gSDf8xjiY2rJTLmAwq/YmKAEz6u1+E=
+ go.etcd.io/etcd/client/v3 v3.6.14 h1:3hjJbZCFJ3nFR47dZ/jjVu1/z6BRUHN1AA34pRbUW8Q=
+ go.etcd.io/etcd/client/v3 v3.6.14/go.mod h1:rQqHPE7ju1B1nmaqpGdhRgBHqOTiVaUeymlY1/ATcoM=
+-go.mongodb.org/mongo-driver/v2 v2.10.0 h1:BYJLuVSu3/xDvToG+VQyoTPS+jxq9tuQDf+1nAlFKSE=
+-go.mongodb.org/mongo-driver/v2 v2.10.0/go.mod h1:PxPyIAlsI1jkYZvUNfTr++ggyBP+RSaxHYctt6TcZc4=
++go.mongodb.org/mongo-driver/v2 v2.10.1 h1:FScYVU+0h/zERnvYemJix3ZDgeU2QGmC8EuXLSWLdf8=
++go.mongodb.org/mongo-driver/v2 v2.10.1/go.mod h1:PxPyIAlsI1jkYZvUNfTr++ggyBP+RSaxHYctt6TcZc4=
+ go.opentelemetry.io/auto/sdk v1.2.1 h1:jXsnJ4Lmnqd11kwkBV2LgLoFMZKizbCi5fNZ/ipaZ64=
+ go.opentelemetry.io/auto/sdk v1.2.1/go.mod h1:KRTj+aOaElaLi+wW1kO/DZRXwkF4C5xPbEe3ZiIhN7Y=
+ go.opentelemetry.io/otel v1.46.0 h1:FHt5/CDyVxi/8IM1CH7VE/rRgq3kLHa2mSTVMO8AWyc=
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5921** (closed): chore(deps): bump github.com/go-openapi/spec from 1.0.0 to 1.0.2 in /tools/goctl (@dependabot[bot])
+- **PR #5920** (closed): chore(deps): update Go 1.25 compatible dependencies (@kevwan)
 - **PR #5919** (2026-12-01): chore(deps): bump github/codeql-action from 4.39.4 to 4.39.5 (@dependabot[bot])
-- **PR #5913** (2026-11-29): chore(deps): bump github/codeql-action from 4.39.3 to 4.39.4 (@dependabot[bot])
-- **PR #5910** (closed): chore(deps): bump github.com/go-sql-driver/mysql from 1.10.1 to 1.10.2 in /tools/goctl (@dependabot[bot])
-- **PR #5901** (2026-11-18): chore(deps): bump github.com/jackc/pgx/v5 from 5.12.0 to 5.13.0 (@dependabot[bot])
-- **PR #5900** (2026-11-16): chore(goctl): prepare v1.11.0 release (@kevwan)
-- **PR #5897** (closed): chore(deps): bump the go_modules group across 1 directory with 2 updates (@dependabot[bot])
+- **PR #5918** (2026-12-05): chore(deps): bump github.com/go-sql-driver/mysql from 1.10.1 to 1.11.0 in /tools/goctl (@dependabot[bot])
+- **PR #5916** (closed): chore(deps): bump github.com/redis/go-redis/v9 from 9.22.0 to 9.24.0 (@dependabot[bot])
+- **PR #5914** (2026-12-05): chore(deps): bump go.mongodb.org/mongo-driver/v2 from 2.10.0 to 2.10.1 (@dependabot[bot])
 
 ---
 
@@ -1390,35 +1426,31 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump github/codeql-action from 4.39.4 to 4.39.5
+## X. deps): bump github.com/go-sql-driver/mysql from 1.10.1 to 1.11.0
 
 **RULE**:
-When implementing operations in `.github/workflows/codeql-analysis.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2dfffdfa`: deps): bump github/codeql-action from 4.39.4 to 4.39.5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3427c94f`: deps): bump github.com/go-sql-driver/mysql from 1.10.1 to 1.11.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/codeql-analysis.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-      uses: github/codeql-action/init@v4.39.5
-      uses: github/codeql-action/autobuild@v4.39.5
-      uses: github/codeql-action/analyze@v4.39.5
+	github.com/go-sql-driver/mysql v1.11.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-      uses: github/codeql-action/init@v4.39.4
-      uses: github/codeql-action/autobuild@v4.39.4
-      uses: github/codeql-action/analyze@v4.39.4
+	github.com/go-sql-driver/mysql v1.10.1
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2dfffdfa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3427c94f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

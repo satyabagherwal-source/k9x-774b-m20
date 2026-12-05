@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-ZSY8",
-    "timestamp": "2026-12-04T02:23:02.480Z",
-    "repository": "beclab/Olares",
-    "learningId": "learn-github-beclab-olares",
-    "contentHash": "fbf3eecfe0301fa02399427af2fc05d6d665a9ee377cf705076dc1cbe4bd5b4e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-ZVME",
-    "timestamp": "2026-12-04T02:23:05.942Z",
-    "repository": "clockworklabs/SpacetimeDB",
-    "learningId": "learn-github-clockworklabs-spacetimedb",
-    "contentHash": "debf5c6e2bec495111c470de791c972b333902d8b2565f3005fc6a519894391f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-BZ3A",
-    "timestamp": "2026-12-04T02:32:30.310Z",
-    "repository": "Qwen/Qwen4-35B-A3B",
-    "learningId": "learn-huggingface-qwen-qwen4-35b-a3b",
-    "contentHash": "a397edc8542f0476b21792f6b2d3fe8bbf7e6c962beff909a0791ae104425580",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-C10G",
     "timestamp": "2026-12-04T02:32:32.800Z",
     "repository": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
@@ -7490,6 +7445,51 @@
     "repository": "ydb-platform/ydb",
     "learningId": "learn-github-ydb-platform-ydb",
     "contentHash": "b7683223ac6d6242374172e662dac34e71eeef87e2219cf1dbbb919743ed85bd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-LVS8",
+    "timestamp": "2026-12-05T19:15:39.176Z",
+    "repository": "sliderforthewin/Looped-Qwen4-35B-A3B",
+    "learningId": "learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b",
+    "contentHash": "b5efef2cc7471f253ef7e374083de2eabf5433731a39a94ce7705f95da125f4b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-LXRG",
+    "timestamp": "2026-12-05T19:15:41.740Z",
+    "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
+    "contentHash": "56138ebd10b87b3fc37b8bb6ca00ad568b57b78c9a141fde2527223e1b80f442",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-M648",
+    "timestamp": "2026-12-05T19:15:52.568Z",
+    "repository": "zeromicro/go-zero",
+    "learningId": "learn-github-zeromicro-go-zero",
+    "contentHash": "6187ea2ac39b185590ad7bc0cd12b3280992f4dfa228d803fbdd83d82b67ddf6",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
