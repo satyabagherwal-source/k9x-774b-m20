@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-05T08:13:55.198Z",
+  "updated_at": "2026-12-05T08:31:56.329Z",
   "statistics": {
-    "total_nodes": 743,
+    "total_nodes": 745,
     "total_edges": 290,
     "domain_distribution": {
       "D": 429,
       "M": 1,
-      "H": 153,
+      "H": 154,
       "J": 23,
-      "K": 52,
+      "K": 53,
       "L": 12,
       "G": 1,
       "F": 44,
@@ -16582,6 +16582,50 @@
       ],
       "created_at": "2026-12-05T08:13:55.198Z",
       "updated_at": "2026-12-05T08:13:55.198Z"
+    },
+    "DOM-H-1835CFD0": {
+      "id": "DOM-H-1835CFD0",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Destructive Start Code Burning on Pre-Flight Link Crawling (BUG-AUTH-OAUTH-02)",
+      "summary": "The backend failed to enforce read-authentication isolation. It used a destructive read operation (`GETDEL`) prior to validating the caller' -> Single-use tokens must only be consumed inside an atomic check-and-delete transaction conditional upon verified caller ownership.",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://nasiko-labs-nasiko/nasiko-labs-nasiko-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T08:30:46.011Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nasiko-labs-nasiko)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-05T08:31:16.714Z",
+      "updated_at": "2026-12-05T08:31:16.714Z"
+    },
+    "DOM-K-63073936": {
+      "id": "DOM-K-63073936",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Mainline llama.cpp Quantization Alignment Assertion Panic (BUG-BONSAI-02)",
+      "summary": "Stock `llama.cpp` `Q2_0` requires block sizes of $32$ elements strictly aligned to $16$-byte boundaries ($1\\text{ block} = 2\\text{ bytes (ha -> Custom quantization formats that alter byte-stride or block-packing density must provide a separate standard GGUF quant type (e.g., `Q2_0`) ",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-prism-ml-ternary-bonsai-2-27b-gguf/hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T08:31:19.498Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-prism-ml-ternary-bonsai-2-27b-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-05T08:31:56.329Z",
+      "updated_at": "2026-12-05T08:31:56.329Z"
     }
   },
   "edges": [

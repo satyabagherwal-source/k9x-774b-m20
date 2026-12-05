@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T08:13:59.466Z",
+  "last_updated": "2026-12-05T08:31:59.642Z",
   "total_verified_learnings": 9226,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30800,
+  "total_items": 30822,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -255471,10 +255471,10 @@
       "relative_path": "08_VERIFICATION/nasiko-labs-nasiko-verification-protocol-empirical-defect-shield-for-nasiko-labs.md",
       "title": "Verification Protocol: Empirical Defect Shield for Nasiko-Labs/nasiko",
       "repository": "Nasiko-Labs/nasiko",
-      "source_version": "b831ab1c",
-      "content_hash": "faa17c501a68c63006bdeff9acaa4e5f673b858e2aac6aac7c01c2d43227d184",
+      "source_version": "983e2188",
+      "content_hash": "4c99bca4561cd41467629904a777063ad66064fb3527597e5dfb0ae601b911a5",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T23:47:57.928Z"
+      "persisted_at": "2026-12-05T08:30:43.080Z"
     },
     "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-nasiko-labs-nasiko-learnings-core-invariants",
@@ -255496,9 +255496,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nasiko-labs-nasiko-learnings",
       "repository": "nasiko-labs-nasiko-learnings",
       "source_version": "HEAD",
-      "content_hash": "0cf182b65650bf5539ba50a8b4b79c561a621b282e27f37ebf5c1ef7b9f9e2bb",
+      "content_hash": "7304f4562d919c9162ebec4d3d4f2960b83a1d2728abfb4a6b5a73ec8669d5ac",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T23:48:15.132Z"
+      "persisted_at": "2026-12-05T08:31:19.252Z"
     },
     "rule-8612": {
       "learning_id": "rule-8612",
@@ -292598,8 +292598,8 @@
       "slug": "xerj-org-xerj",
       "platform": "github",
       "source_url": "https://github.com/xerj-org/xerj",
-      "source_version": "95751de9",
-      "content_hash": "361d330e641a7a8c5e0b836f25395eea74aeca5deabe5dec296c4861d016b95b",
+      "source_version": "6dc137b1",
+      "content_hash": "6efd0e01e9e718a98ca70e23addd68d380eb7f6224d9c6c4d3ae86e3a465fbea",
       "dossier_path": "07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/xerj-org-xerj-learnings.md",
       "promoted_rules": [
@@ -292642,6 +292642,16 @@
           "number": 11238,
           "title": "verify TLS certificates on non-loopback node URLs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12390,
+          "title": "Dynamic Window Step Anchor Rule",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12391,
+          "title": "Padded Activation Volume Ceiling Rule",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -292649,7 +292659,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T13:47:47.830Z",
+      "verified_at": "2026-12-05T08:30:41.367Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -294140,16 +294150,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
       "source_version": "hf-prism-ml-ternary-bonsai-2-27b-gguf",
-      "content_hash": "788f7e418c5fbbd3620270818a0b2ce5d70dfc03a7b68ef9a07a9e12682d6702",
+      "content_hash": "5c1723bb4f6598584d47ba672974844debec86827ee3dcab071dee1d7a200d7f",
       "dossier_path": "07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 12385,
+          "title": "Zero-DRAM-Expansion Invariant for Extreme Quantization",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12386,
+          "title": "High-Order Modulo Arithmetic Look-Up Table (LUT) Elimination in Inner Warp Loops",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12387,
+          "title": "Context Length Projection Parity Invariant under Hybrid Attention",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T13:42:03.100Z",
+      "verified_at": "2026-12-05T08:30:03.410Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -310690,9 +310716,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for xerj-org-xerj-learnings",
       "repository": "xerj-org-xerj-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef8b89431d90f86bdd32ab2e308d77b4dcf79abaeb4852563d84a0551ca343ea",
+      "content_hash": "5eb8ce942a79a11e664dba384ece1e957ddbc55e5fd005d703b615627d5ccf81",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T13:47:55.279Z"
+      "persisted_at": "2026-12-05T08:31:59.642Z"
     },
     "learn-github-herdrdev-herdr": {
       "learning_id": "learn-github-herdrdev-herdr",
@@ -321168,9 +321194,9 @@
       "title": "Technical Construction Intelligence: xerj-org-xerj-learnings Core Invariants",
       "repository": "xerj-org-xerj-learnings",
       "source_version": "HEAD",
-      "content_hash": "da12089b1637fceeed29908b28d3aa4449ad5f029b0373d818cb49f62313152e",
+      "content_hash": "d7c196bb4e0c43e08203aec63aa9ea70980585758b9713c2c1306c2997f648a3",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T13:47:54.708Z"
+      "persisted_at": "2026-12-05T08:31:59.090Z"
     },
     "candidate_directive-fail-with-a-parse-error-instead-of-exhausting-the-native-stack": {
       "item_id": "candidate_directive-fail-with-a-parse-error-instead-of-exhausting-the-native-stack",
@@ -427219,6 +427245,280 @@
       "content_hash": "35a6d6882ff82324fb87ac2f569f5b206b338ab5618be1c888684eec6f00aef0",
       "domain_letter": "H",
       "persisted_at": "2026-12-05T08:13:59.215Z"
+    },
+    "rule-12385": {
+      "learning_id": "rule-12385",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12385,
+      "title": "Zero-DRAM-Expansion Invariant for Extreme Quantization",
+      "source_url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
+      "source_version": "hf-prism-ml-ternary-bonsai-2-27b-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T08:30:03.410Z"
+    },
+    "rule-12386": {
+      "learning_id": "rule-12386",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12386,
+      "title": "High-Order Modulo Arithmetic Look-Up Table (LUT) Elimination in Inner Warp Loops",
+      "source_url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
+      "source_version": "hf-prism-ml-ternary-bonsai-2-27b-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T08:30:03.410Z"
+    },
+    "rule-12387": {
+      "learning_id": "rule-12387",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12387,
+      "title": "Context Length Projection Parity Invariant under Hybrid Attention",
+      "source_url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
+      "source_version": "hf-prism-ml-ternary-bonsai-2-27b-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T08:30:03.410Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-prism-ml-ternary-bonsai-2-27b-gguf-core-inva": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-prism-ml-ternary-bonsai-2-27b-gguf-core-inva",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-prism-ml-ternary-bonsai-2-27b-gguf-technical-construction-intelligence-prism-.md",
+      "title": "Technical Construction Intelligence: prism-ml/Ternary-Bonsai-2-27B-gguf Core Invariants",
+      "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
+      "source_version": "hf-prism-ml-ternary-bonsai-2-27b-gguf",
+      "content_hash": "26e8876e5c25c30600c82986c6113b5afa27a19a2eed1c8d272a2caf17cbaa6d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T08:30:04.351Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-prism-ml-ternary-bonsai-2-27b-": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prism-ml-ternary-bonsai-2-27b-",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-prism-ml-ternary-bonsai-2-27b-gguf-verification-protocol-empirical-defect-shi.md",
+      "title": "Verification Protocol: Empirical Defect Shield for prism-ml/Ternary-Bonsai-2-27B-gguf",
+      "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
+      "source_version": "hf-prism-ml-ternary-bonsai-2-27b-gguf",
+      "content_hash": "2184538b5686d73c0ad13af9fd1de7c04c54e023437450c912b5d14b2e312936",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T08:30:04.634Z"
+    },
+    "rule-12390": {
+      "learning_id": "rule-12390",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12390,
+      "title": "Dynamic Window Step Anchor Rule",
+      "source_url": "https://github.com/xerj-org/xerj",
+      "source_version": "6dc137b1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T08:30:41.367Z"
+    },
+    "rule-12391": {
+      "learning_id": "rule-12391",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12391,
+      "title": "Padded Activation Volume Ceiling Rule",
+      "source_url": "https://github.com/xerj-org/xerj",
+      "source_version": "6dc137b1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T08:30:41.367Z"
+    },
+    "candidate_directive-embedded-ipv6-ssrf-perimeter-verification-invariant": {
+      "item_id": "candidate_directive-embedded-ipv6-ssrf-perimeter-verification-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L8JZ-embedded-ipv6-ssrf-perimeter-verification-invariant.md",
+      "title": "Embedded-IPv6 SSRF Perimeter Verification Invariant",
+      "repository": "nasiko-labs-nasiko-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5ef4c9f1d49479ddde4eb4800d34aad9425a9b471543c7acb7fc36ec4d30c8d0",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T08:31:17.915Z"
+    },
+    "candidate_directive-multi-party-oauth-start-code-non-destructive-spend-invariant": {
+      "item_id": "candidate_directive-multi-party-oauth-start-code-non-destructive-spend-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L8JZ-multi-party-oauth-start-code-non-destructive-spend-invariant.md",
+      "title": "Multi-Party OAuth Start Code Non-Destructive Spend Invariant",
+      "repository": "nasiko-labs-nasiko-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6b866c4bbd5db353533998cc6912f792c9e16dc0d79664774e1a7bbf0e8f406a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T08:31:18.179Z"
+    },
+    "candidate_directive-utf-8-character-boundary-truncation-invariant": {
+      "item_id": "candidate_directive-utf-8-character-boundary-truncation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L8K0-utf-8-character-boundary-truncation-invariant.md",
+      "title": "UTF-8 Character-Boundary Truncation Invariant",
+      "repository": "nasiko-labs-nasiko-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a95a1c6dddf9f1d33da933cce97c14d22aee676a5447a8e22480333b15d67401",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T08:31:18.455Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-nasiko-labs-nasiko-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-nasiko-labs-nasiko-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nasiko-labs-nasiko-technical-construction-intelligence-nasiko-labs-nasiko-core-i.md",
+      "title": "Technical Construction Intelligence: Nasiko-Labs/nasiko Core Invariants",
+      "repository": "Nasiko-Labs/nasiko",
+      "source_version": "983e2188",
+      "content_hash": "0b859d4333e5599e33598fa89d183f8a0aeefc650ae50a7c46c44310fdf8ecff",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T08:30:42.615Z"
+    },
+    "agent_contract-agent-contract-nasiko-labs-nasiko-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-nasiko-labs-nasiko-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/nasiko-labs-nasiko-agent-contract-nasiko-labs-nasiko-autonomous-specialist-perso.md",
+      "title": "Agent Contract: Nasiko-Labs/nasiko Autonomous Specialist Persona",
+      "repository": "Nasiko-Labs/nasiko",
+      "source_version": "983e2188",
+      "content_hash": "7ab3dfa4a11e2a571eaa7e3baa577fbfe939e6dc20f13c190030ba017f3f67ac",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T08:30:42.861Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-nasiko-labs-nasiko-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-nasiko-labs-nasiko-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nasiko-labs-nasiko-learnings-technical-construction-intelligence-nasiko-labs-nas.md",
+      "title": "Technical Construction Intelligence: nasiko-labs-nasiko-learnings Core Invariants",
+      "repository": "nasiko-labs-nasiko-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f54833e739047f9189f6594d545329c135b3b4acf39dba7db543a0bc69855711",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T08:31:18.735Z"
+    },
+    "agent_contract-agent-contract-nasiko-labs-nasiko-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-nasiko-labs-nasiko-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/nasiko-labs-nasiko-learnings-agent-contract-nasiko-labs-nasiko-learnings-autonom.md",
+      "title": "Agent Contract: nasiko-labs-nasiko-learnings Autonomous Specialist Persona",
+      "repository": "nasiko-labs-nasiko-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1cd18072e209340673d8926d351dfba1047a385437405cfeda52c1f51d0fa423",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T08:31:19.005Z"
+    },
+    "candidate_directive-zero-dram-expansion-invariant-for-extreme-quantization": {
+      "item_id": "candidate_directive-zero-dram-expansion-invariant-for-extreme-quantization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M2I7-zero-dram-expansion-invariant-for-extreme-quantization.md",
+      "title": "Zero-DRAM-Expansion Invariant for Extreme Quantization",
+      "repository": "hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7df2e9a01db968e420d3a007619149737f048618c1be01f5669c708e983dfd62",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T08:31:56.720Z"
+    },
+    "candidate_directive-high-order-modulo-arithmetic-look-up-table-lut-elimination-in-inner-warp-loops": {
+      "item_id": "candidate_directive-high-order-modulo-arithmetic-look-up-table-lut-elimination-in-inner-warp-loops",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M2I7-high-order-modulo-arithmetic-look-up-table-lut-elimination-in-inner-warp-loops.md",
+      "title": "High-Order Modulo Arithmetic Look-Up Table (LUT) Elimination in Inner Warp Loops",
+      "repository": "hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4e643a5807000e737ef0df46f32e073b5d237410b93c78f45ec08c4283152e9c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T08:31:57.008Z"
+    },
+    "candidate_directive-context-length-projection-parity-invariant-under-hybrid-attention": {
+      "item_id": "candidate_directive-context-length-projection-parity-invariant-under-hybrid-attention",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M2I8-context-length-projection-parity-invariant-under-hybrid-attention.md",
+      "title": "Context Length Projection Parity Invariant under Hybrid Attention",
+      "repository": "hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7857efb3cfebd7cb807c821ed0cfbe004b9ff3d8cb507b802b61b5d903e37b13",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T08:31:57.295Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-prism-ml-ternary-bonsai-2-27b-gguf-learni": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-prism-ml-ternary-bonsai-2-27b-gguf-learni",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings-technical-construction-intellige.md",
+      "title": "Technical Construction Intelligence: hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings Core Invariants",
+      "repository": "hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "597c77fe905b1344e507b0e56348f3d61d20fed1788163d7f032a4fbb681c466",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T08:31:57.588Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-prism-ml-ternary-bonsai-2-2": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-prism-ml-ternary-bonsai-2-2",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings-verification-protocol-empirical-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings",
+      "repository": "hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cef36dd21861d7fa53d8d9f75bfa503aa4c8a3d5385f4ca3a22891ac0e9aada4",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-05T08:31:57.865Z"
+    },
+    "candidate_directive-dynamic-window-step-anchor-rule": {
+      "item_id": "candidate_directive-dynamic-window-step-anchor-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M3VJ-dynamic-window-step-anchor-rule.md",
+      "title": "Dynamic Window Step Anchor Rule",
+      "repository": "xerj-org-xerj-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b2f3592daf39c79b22cf88bb7901c1dd210154da7d4c040dab4be97cb9fd0cd1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T08:31:58.497Z"
+    },
+    "candidate_directive-padded-activation-volume-ceiling-rule": {
+      "item_id": "candidate_directive-padded-activation-volume-ceiling-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M3VK-padded-activation-volume-ceiling-rule.md",
+      "title": "Padded Activation Volume Ceiling Rule",
+      "repository": "xerj-org-xerj-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f9792c4ff7fb202eaeb66e4cb2fd829f53527277b1fa1043c2daeeb5007afb5c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T08:31:58.794Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-xerj-org-xerj-learnings": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-xerj-org-xerj-learnings",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-xerj-org-xerj-learnings-adr-subsystem-boundary-modular-decoupling-in-xerj-org-xe.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in xerj-org-xerj-learnings",
+      "repository": "xerj-org-xerj-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b91e21c54f8a8b8fb1d9b922917dd84cd542f0617d96db1938ee2c4f798ae771",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-05T08:31:59.380Z"
     }
   },
   "ai-builder-brain": {

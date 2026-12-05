@@ -16360,3 +16360,8 @@ Every entry in this ledger must capture:
 | `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `60c35278` | Multi-dimensional audit evidence | 2026-12-05T08:13:09.815Z |
 | `learn-github-uzairansaruzi-hermex` | `https://github.com/uzairansaruzi/hermex` | `c6ffcabd` | Multi-dimensional audit evidence | 2026-12-05T08:13:18.323Z |
 | `learn-dom-f-85860ecd` | `project://uzairansaruzi-hermex` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/uzairansaruzi-hermex-learnings.md` | 2026-12-05T08:13:55.201Z |
+| `learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf` | `https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf` | `hf-prism-m` | Multi-dimensional audit evidence | 2026-12-05T08:30:03.710Z |
+| `learn-github-nasiko-labs-nasiko` | `https://github.com/Nasiko-Labs/nasiko` | `983e2188` | Multi-dimensional audit evidence | 2026-12-05T08:30:41.545Z |
+| `learn-github-xerj-org-xerj` | `https://github.com/xerj-org/xerj` | `6dc137b1` | Multi-dimensional audit evidence | 2026-12-05T08:30:41.688Z |
+| `learn-dom-h-1835cfd0` | `project://nasiko-labs-nasiko` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nasiko-labs-nasiko-learnings.md` | 2026-12-05T08:31:16.718Z |
+| `learn-dom-k-63073936` | `project://hf-prism-ml-ternary-bonsai-2-27b-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings.md` | 2026-12-05T08:31:56.333Z |

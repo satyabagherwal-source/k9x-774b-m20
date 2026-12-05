@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T08:13:58.403Z",
+  "last_updated": "2026-12-05T08:31:58.794Z",
   "directives": [
     {
       "id": "CD-001",
@@ -109165,6 +109165,83 @@
       "source_repo": "uzairansaruzi-hermex-learnings",
       "source_commit": "HEAD",
       "staged_file": "11_INBOX/candidate-directives/CD-YWDD-guarded-actor-continuation-with-hard-timeout-boundaries.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-L8JZ",
+      "directive_title": "Multi-Party OAuth Start Code Non-Destructive Spend Invariant",
+      "source_repo": "nasiko-labs-nasiko-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-L8JZ-multi-party-oauth-start-code-non-destructive-spend-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-M3VJ",
+      "directive_title": "Dynamic Window Step Anchor Rule",
+      "source_repo": "xerj-org-xerj-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-M3VJ-dynamic-window-step-anchor-rule.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-KGQC",
+      "directive_title": "Multi-Party OAuth Start Code Non-Destructive Spend Invariant",
+      "source_repo": "Nasiko-Labs/nasiko",
+      "source_commit": "983e2188",
+      "staged_file": "11_INBOX/candidate-directives/CD-KGQC-multi-party-oauth-start-code-non-destructive-spend-invariant.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-M3VK",
+      "directive_title": "Padded Activation Volume Ceiling Rule",
+      "source_repo": "xerj-org-xerj-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-M3VK-padded-activation-volume-ceiling-rule.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-L8K0",
+      "directive_title": "UTF-8 Character-Boundary Truncation Invariant",
+      "source_repo": "nasiko-labs-nasiko-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-L8K0-utf-8-character-boundary-truncation-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-M2I7",
+      "directive_title": "High-Order Modulo Arithmetic Look-Up Table (LUT) Elimination in Inner Warp Loops",
+      "source_repo": "hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-M2I7-high-order-modulo-arithmetic-look-up-table-lut-elimination-in-inner-warp-loops.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-M2I8",
+      "directive_title": "Context Length Projection Parity Invariant under Hybrid Attention",
+      "source_repo": "hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-M2I8-context-length-projection-parity-invariant-under-hybrid-attention.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-05",

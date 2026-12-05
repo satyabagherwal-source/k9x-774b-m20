@@ -355,8 +355,8 @@
     "sourceUrl": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
     "sourceVersion": "hf-prism-ml-ternary-bonsai-2-27b-gguf",
     "license": "Open-Source",
-    "contentHash": "788f7e418c5fbbd3620270818a0b2ce5d70dfc03a7b68ef9a07a9e12682d6702",
-    "lastHarvestedAt": "2026-12-01T13:42:03.389Z",
+    "contentHash": "5c1723bb4f6598584d47ba672974844debec86827ee3dcab071dee1d7a200d7f",
+    "lastHarvestedAt": "2026-12-05T08:30:03.710Z",
     "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf"
   },
   "hf-viggle-qwen-image-2.1-viggle-turbo": {
@@ -2763,10 +2763,10 @@
     "repository": "xerj-org/xerj",
     "platform": "github",
     "sourceUrl": "https://github.com/xerj-org/xerj",
-    "sourceVersion": "95751de9",
+    "sourceVersion": "6dc137b1",
     "license": "Apache-2.0",
-    "contentHash": "361d330e641a7a8c5e0b836f25395eea74aeca5deabe5dec296c4861d016b95b",
-    "lastHarvestedAt": "2026-11-29T13:47:48.171Z",
+    "contentHash": "6efd0e01e9e718a98ca70e23addd68d380eb7f6224d9c6c4d3ae86e3a465fbea",
+    "lastHarvestedAt": "2026-12-05T08:30:41.688Z",
     "learningId": "learn-github-xerj-org-xerj"
   },
   "markmead-hyperui": {
@@ -4293,10 +4293,10 @@
     "repository": "Nasiko-Labs/nasiko",
     "platform": "github",
     "sourceUrl": "https://github.com/Nasiko-Labs/nasiko",
-    "sourceVersion": "b831ab1c",
+    "sourceVersion": "983e2188",
     "license": "NOASSERTION",
-    "contentHash": "46558590824ed8009827d10930f7536b42f7ddb5e5cb0f5219d27c6180cc3e03",
-    "lastHarvestedAt": "2026-11-28T23:47:56.991Z",
+    "contentHash": "5838b72ada857dced04b5d7ef4580154ef4e8c91b2d0a64757a8b58ba83fd155",
+    "lastHarvestedAt": "2026-12-05T08:30:41.545Z",
     "learningId": "learn-github-nasiko-labs-nasiko"
   },
   "berty-berty": {

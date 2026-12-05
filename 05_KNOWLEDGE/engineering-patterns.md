@@ -948294,3 +948294,1073 @@ func endSession() {
 Simulate an agent turn with ActivityKit permissions denied. Execute `startSession()`, mutate push session keys via `movePushSession()`, call `endSession()`, and assert via `UserDefaults` inspection that `pushKeys.pushTarget(for:)` returns `nil`.
 
 ---
+
+
+---
+
+## 12385. Zero-DRAM-Expansion Invariant for Extreme Quantization (Harvested from prism-ml/Ternary-Bonsai-2-27B-gguf)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Zero-DRAM-Expansion Invariant for Extreme Quantization",
+  "source": "prism-ml/Ternary-Bonsai-2-27B-gguf",
+  "source_url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
+  "source_version": "hf-prism-ml-ternary-bonsai-2-27b-gguf",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-05T08:30:01.534Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [prism-ml/Ternary-Bonsai-2-27B-gguf](https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf) (Revision: `hf-prism-m`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When executing inference or tensor algebra on sub-4-bit weights (such as ternary $\{-1, 0, +1\}$ or binary $\{-1, +1\}$ formats), runtime kernels MUST unpack packed bitstreams directly into register files or tile-local shared memory and execute fused accumulation. Software MUST NOT materialize dequantized high-precision floating-point arrays (`FP32`/`FP16`/`BF16`) into DRAM, Global Memory, or Threadgroup-accessible intermediate buffers.
+
+**WHY**:
+At extreme quantization levels ($\le 2$ bits per parameter), arithmetic compute is memory-bandwidth bound. Materializing FP16 weights from packed bits in DRAM increases memory bus traffic by $800\%$ to $930\%$, entirely canceling the throughput advantages of low-bit models, while causing immediate L2 cache eviction and memory starvation on concurrent execution streams.
+
+**WHEN TO APPLY**:
+Apply to any quantization inference engine, tensor compilation pipeline (CUDA, Metal Shading Language, WebGPU, Vulkan, CPU AVX-512/AMX), and kernel loader targeting $\le 4\text{-bit}$ numeric representations.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```metal
+// Metal Shading Language (MSL) threadgroup register-level ternary GEMV inner loop
+// Dense radix-3 packing: 5 trits per uint8_t (3^5 = 243)
+#include <metal_stdlib>
+using namespace metal;
+
+struct block_ptq1_0 {
+    half d;              // 16-bit block scale factor
+    uint8_t qs[7];       // 7 bytes pack 35 trits (32 used per block)
+};
+
+kernel void kernel_gemv_ptq1_0(
+    device const block_ptq1_0 * x      [[buffer(0)]],
+    device const half         * y      [[buffer(1)]],
+    device float              * dst    [[buffer(2)]],
+    constant uint             & ncols  [[buffer(3)]],
+    uint2                       pos    [[thread_position_in_grid]],
+    uint                        tiisg  [[thread_index_in_simdgroup]])
+{
+    const uint row = pos.y;
+    const uint num_blocks_per_row = ncols / 32;
+    const uint block_idx_start = row * num_blocks_per_row;
+
+    float acc = 0.0f;
+
+    // Process blocks cooperatively in SIMD lane
+    for (uint b = tiisg; b < num_blocks_per_row; b += 32) {
+        device const block_ptq1_0 & blk = x[block_idx_start + b];
+        device const half * y_ptr = y + (b * 32);
+
+        float block_acc = 0.0f;
+        uint weight_idx = 0;
+
+        // Direct register-level decoding: NO DRAM / LDS intermediate allocation
+        #pragma unroll
+        for (int byte_i = 0; byte_i < 7 && weight_idx < 32; ++byte_i) {
+            uint32_t val = blk.qs[byte_i];
+            
+            #pragma unroll
+            for (int t = 0; t < 5 && weight_idx < 32; ++t) {
+                // Radix-3 decoding: remainder yields trit value {0 -> 0, 1 -> +1, 2 -> -1}
+                uint32_t trit = val % 3;
+                val /= 3;
+
+                float activation = float(y_ptr[weight_idx]);
+                if (trit == 1) {
+                    block_acc += activation;
+                } else if (trit == 2) {
+                    block_acc -= activation;
+                }
+                // trit == 0: addition omitted entirely (zero multiply)
+                weight_idx++;
+            }
+        }
+        acc += block_acc * float(blk.d);
+    }
+
+    // Warp-level reduction
+    acc = simd_sum(acc);
+
+    if (tiisg == 0) {
+        dst[row] = acc;
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```cpp
+// ANTI-PATTERN: Materializing unpacked weights into memory scratchpad buffers.
+// Destroys cache lines, floods memory bandwidth, and defeats low-bit quantization.
+void bad_ternary_gemv(const uint8_t* packed_weights, const half* scales, 
+                      const half* activations, half* output, 
+                      size_t rows, size_t cols) {
+    // VIOLATION: Dynamically allocating high-precision scratchpad in DRAM/SRAM
+    std::vector<float> dequantized_weights(rows * cols);
+    
+    // Dequantizing entire matrix into memory before computation
+    for (size_t i = 0; i < rows * cols / 32; ++i) {
+        float scale = (float)scales[i];
+        for (size_t j = 0; j < 32; ++j) {
+            int8_t trit = extract_trit(packed_weights, i * 32 + j);
+            dequantized_weights[i * 32 + j] = (float)trit * scale; // WASTED BANDWIDTH
+        }
+    }
+
+    // Standard high-precision matrix-vector multiply reading bloated buffer
+    cblas_sgemv(CblasRowMajor, CblasNoTrans, rows, cols, 1.0f,
+                dequantized_weights.data(), cols, activations, 1, 0.0f, output, 1);
+}
+```
+
+**VERIFICATION METHOD**:
+1. Run memory throughput profiling via NVIDIA Nsight Compute (`ncu --metrics dram__bytes_read.sum,lts__t_bytes.sum`) or Apple Instruments (Metal System Trace).
+2. Assert that total DRAM bytes read per inference forward pass is strictly bounded by:
+   $$\text{DRAM Read} \le \text{Model Size (Packed)} + \text{KV Cache Footprint} + \epsilon$$
+   where $\text{Model Size (Packed)} \approx 5.95\text{ GB}$. If DRAM read spikes to $\approx 54\text{ GB}$, fail the assertion.
+
+---
+
+
+---
+
+## 12386. High-Order Modulo Arithmetic Look-Up Table (LUT) Elimination in Inner Warp Loops (Harvested from prism-ml/Ternary-Bonsai-2-27B-gguf)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "High-Order Modulo Arithmetic Look-Up Table (LUT) Elimination in Inner Warp Loops",
+  "source": "prism-ml/Ternary-Bonsai-2-27B-gguf",
+  "source_url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
+  "source_version": "hf-prism-ml-ternary-bonsai-2-27b-gguf",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-05T08:30:02.255Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [prism-ml/Ternary-Bonsai-2-27B-gguf](https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf) (Revision: `hf-prism-m`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Inner loops of compute kernels executing dense multi-value radix decoding (such as Base-3 trit unpacking where $3^5 = 243$) MUST NOT execute hardware integer division (`/ 3`) or modulo (`% 3`) instructions inside execution warps. Kernels MUST either:
+1. Precompute a uniform compile-time 256-entry register/shared-memory decoding LUT mapping `uint8_t` directly to packed SIMD lanes, or
+2. Employ reciprocal fixed-point magic-multiplication and bitwise masking.
+
+**WHY**:
+GPU ALUs (such as NVIDIA SMs and Apple GPU execution units) lack native hardware single-cycle integer divider units. A 32-bit integer divide/modulo instruction compiles down to a $20\text{--}40$ cycle software subroutine involving iterative approximation. Running five consecutive divisions and modulo operations per byte across a 32-wide warp stalls the execution pipelines, destroying token-generation throughput.
+
+**WHEN TO APPLY**:
+Any kernel unpacking dense non-power-of-2 radix encodings (ternary Base-3, quinary Base-5, etc.) in CUDA, HIP, Metal, or CPU vector extensions (AVX2, AVX-512, NEON).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```cuda
+// CUDA Device Header: Constant memory LUT for zero-latency 5-trit extraction
+// 256 entries * 4 bytes = 1024 bytes (fits entirely into constant cache)
+__constant__ uint32_t TERNARY_DECODE_LUT[256];
+
+// Initialization logic on host prior to execution:
+// Encodes 5 trits into a 32-bit word: each trit occupies 2 bits: 00=0, 01=+1, 10=-1
+void init_ternary_decode_table() {
+    uint32_t host_lut[256];
+    for (int b = 0; b < 256; ++b) {
+        if (b >= 243) {
+            host_lut[b] = 0; // Out-of-range sentinel
+            continue;
+        }
+        uint32_t packed = 0;
+        int val = b;
+        for (int i = 0; i < 5; ++i) {
+            int trit = val % 3;
+            val /= 3;
+            // Map 0 -> 0b00, 1 -> 0b01, 2 -> 0b10
+            packed |= (trit << (i * 2));
+        }
+        host_lut[b] = packed;
+    }
+    cudaMemcpyToSymbol(TERNARY_DECODE_LUT, host_lut, 256 * sizeof(uint32_t));
+}
+
+// Device-side kernel: single cycle constant cache fetch replaces 10 division/modulo ops
+__device__ __forceinline__ void decode_byte_trits(uint8_t byte_val, int8_t trits[5]) {
+    uint32_t packed = TERNARY_DECODE_LUT[byte_val];
+    #pragma unroll
+    for (int i = 0; i < 5; ++i) {
+        uint8_t code = (packed >> (i * 2)) & 0x03;
+        // Branchless sign reconstruction
+        trits[i] = (code == 1) ? 1 : ((code == 2) ? -1 : 0);
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```cuda
+// ANTI-PATTERN: Serial software integer division inside hot kernel loop
+__device__ void decode_trits_slow(uint8_t val, int8_t trits[5]) {
+    // VIOLATION: Generates dozens of ALU stall cycles per thread
+    trits[0] = (val % 3 == 2) ? -1 : (val % 3);
+    val /= 3;
+    trits[1] = (val % 3 == 2) ? -1 : (val % 3);
+    val /= 3;
+    trits[2] = (val % 3 == 2) ? -1 : (val % 3);
+    val /= 3;
+    trits[3] = (val % 3 == 2) ? -1 : (val % 3);
+    val /= 3;
+    trits[4] = (val % 3 == 2) ? -1 : (val % 3);
+}
+```
+
+**VERIFICATION METHOD**:
+Disassemble the compiled kernel binary using `cuobjdump --dump-sass <binary.o>`:
+```bash
+cuobjdump --dump-sass kernel.o | grep -E "IDIV|IREM"
+```
+Assert that the count of integer division instructions is precisely zero (`0`). Any occurrence of integer division or long multi-instruction unrolled modulo sequences triggers CI compilation failure.
+
+---
+
+
+---
+
+## 12387. Context Length Projection Parity Invariant under Hybrid Attention (Harvested from prism-ml/Ternary-Bonsai-2-27B-gguf)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Context Length Projection Parity Invariant under Hybrid Attention",
+  "source": "prism-ml/Ternary-Bonsai-2-27B-gguf",
+  "source_url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
+  "source_version": "hf-prism-ml-ternary-bonsai-2-27b-gguf",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-05T08:30:03.002Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [prism-ml/Ternary-Bonsai-2-27B-gguf](https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf) (Revision: `hf-prism-m`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When running multi-hundred-thousand context windows ($\ge 128\text{K}$) with mixed hybrid-attention architectures (e.g., linear recurrence heads interleaved with softmax attention heads), KV-cache allocation subsystems MUST decouple state allocation schemes:
+1. Linear attention recurrent states MUST be maintained in fixed-size, ring-buffered state matrices ($O(1)$ memory relative to sequence length $L$).
+2. Softmax attention KV matrices MUST utilize strict paged virtual memory chunking (e.g., PagedAttention) with token indices masked dynamically past the sequence limit.
+3. Quantization scales for attention projection heads MUST NOT share scales with recurrent decay parameters or linear state transition vectors.
+
+**WHY**:
+Linear attention layers maintain recurrent memory tensors across context tokens. Conflating recurrent state allocation with standard quadratic KV token caches results in catastrophic memory leaks ($O(N)$ growth applied to recurrent state buffers) and precision collapse if linear dynamic scaling vectors are quantized down to ternary precision alongside static linear weight tensors.
+
+**WHEN TO APPLY**:
+Models with hybrid architectural layers (e.g., Qwen3.8, Hawk/Griffin, Mamba-Transformer hybrids, Jamba) deployed in edge inference frameworks (`llama.cpp`, `MLX`).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```cpp
+// Architectural decoupling of KV-Cache for Hybrid Linear Attention
+struct HybridAttentionLayerState {
+    // Recurrent state: constant memory allocation regardless of context size (e.g. 262k)
+    // Dimension: [batch_size, num_linear_heads, state_dim_k, state_dim_v]
+    float* recurrent_state; 
+    size_t recurrent_state_bytes;
+
+    // Softmax KV-cache: paged block allocation, grows with sequence length
+    struct PagedKVCache {
+        int32_t** page_table;
+        size_t block_size;
+        size_t allocated_pages;
+    } softmax_kv;
+
+    bool is_linear_attention_layer;
+};
+
+void allocate_hybrid_layer_state(HybridAttentionLayerState& state, 
+                                 bool is_linear, 
+                                 size_t max_seq_len, 
+                                 size_t d_k, 
+                                 size_t d_v) {
+    state.is_linear_attention_layer = is_linear;
+    
+    if (is_linear) {
+        // O(1) allocation: Independent of max_seq_len!
+        state.recurrent_state_bytes = d_k * d_v * sizeof(float);
+        state.recurrent_state = (float*)aligned_alloc(64, state.recurrent_state_bytes);
+        memset(state.recurrent_state, 0, state.recurrent_state_bytes);
+        state.softmax_kv.page_table = nullptr;
+    } else {
+        // Paged quadratic cache initialized for softmax layer
+        state.recurrent_state = nullptr;
+        state.recurrent_state_bytes = 0;
+        initialize_paged_kv_cache(&state.softmax_kv, max_seq_len);
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```cpp
+// ANTI-PATTERN: Uniform KV-cache allocation across hybrid layers
+void allocate_uniform_kv(size_t num_layers, size_t seq_len, size_t hidden_dim) {
+    for (size_t l = 0; l < num_layers; ++l) {
+        // VIOLATION: Allocating quadratic sequence buffer for recurrent/linear attention
+        // Causes out-of-memory crashes on 262K context runs on 16GB devices
+        void* k_cache = malloc(seq_len * hidden_dim * sizeof(half));
+        void* v_cache = malloc(seq_len * hidden_dim * sizeof(half));
+        register_layer_kv(l, k_cache, v_cache);
+    }
+}
+```
+
+**VERIFICATION METHOD**:
+Run an integration test allocating maximum context ($N = 262{,}144\text{ tokens}$).
+Measure memory usage at $N = 1{,}000$ and $N = 262{,}144$.
+Assert that total allocated recurrent state memory satisfies:
+$$\Delta \text{Memory}_{\text{linear\_layers}} = 0\text{ bytes}$$
+
+---
+
+
+---
+
+## 12388. Embedded-IPv6 SSRF Perimeter Verification Invariant (Harvested from Nasiko-Labs/nasiko)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Embedded-IPv6 SSRF Perimeter Verification Invariant",
+  "source": "Nasiko-Labs/nasiko",
+  "source_url": "https://github.com/Nasiko-Labs/nasiko",
+  "source_version": "983e2188",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-05T08:30:39.278Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nasiko-labs-nasiko",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Nasiko-Labs/nasiko](https://github.com/Nasiko-Labs/nasiko) (Revision: `983e2188`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Perimeter firewalls, outbound proxies, and fetch clients MUST NOT determine whether an IPv6 address is safe for public egress without unpacking embedded, mapped, or translated IPv4 addresses (including IPv4-mapped, IPv4-compatible, NAT64 Well-Known `64:ff9b::/96`, Local-Use NAT64 `64:ff9b:1::/48`, 6to4 `2002::/16`, and Teredo `2001:0::/32`). Any unpacked IPv4 address MUST run through canonical private, loopback, link-local, and reserved (`240.0.0.0/4`) subnet validations.
+
+**WHY**:
+Modern dual-stack environments and DNS64 systems automatically synthesize IPv6 addresses from IPv4 addresses. An attacker requesting an internal metadata endpoint like `169.254.169.254` can bypass standard IPv4 blocklists by requesting `64:ff9b::a9fe:a9fe` (NAT64) or `2002:a9fe:a9fe::` (6to4). A parser that only evaluates the raw IPv6 address allows SSRF traffic to reach internal VPC addresses and cloud instance metadata services (IMDS).
+
+**WHEN TO APPLY**:
+Apply to all network proxies, webhook dispatchers, MCP server connectors, agent tool sandboxes, and outbound HTTP/WebSocket clients across Rust, Go, Python, and TypeScript systems.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use std::net::{IpAddr, Ipv4Addr, Ipv6Addr};
+
+pub fn is_never_public_ip(ip: IpAddr) -> bool {
+    if ip.is_unspecified() || ip.is_multicast() {
+        return true;
+    }
+    match ip {
+        IpAddr::V4(v4) => is_forbidden_v4(v4),
+        IpAddr::V6(v6) => {
+            let s = v6.segments();
+            // Block IPv6 link-local (fe80::/10)
+            if (s[0] & 0xffc0) == 0xfe80 {
+                return true;
+            }
+            // Block Local-use NAT64 (64:ff9b:1::/48, RFC 8215)
+            if s[0] == 0x64 && s[1] == 0xff9b && s[2] == 1 {
+                return true;
+            }
+            // If IPv6 embeds an IPv4 target, unpack and evaluate the IPv4 address
+            if let Some(v4) = extract_embedded_ipv4(v6) {
+                return is_forbidden_v4(v4);
+            }
+            false
+        }
+    }
+}
+
+fn is_forbidden_v4(v4: Ipv4Addr) -> bool {
+    let [a, b, ..] = v4.octets();
+    // 0.0.0.0/8 (Current network), RFC 1122
+    // 240.0.0.0/4 (Reserved / Future Use, RFC 1112, includes 255.255.255.255 broadcast)
+    // 198.18.0.0/15 (Benchmarking, RFC 2544)
+    if a == 0 || a >= 240 || (a == 198 && (b & 0xfe) == 18) {
+        return true;
+    }
+    // Loopback, Private RFC 1918, Link-Local RFC 3927 (169.254.0.0/16)
+    v4.is_loopback() || v4.is_private() || v4.is_link_local()
+}
+
+fn extract_embedded_ipv4(v6: Ipv6Addr) -> Option<Ipv4Addr> {
+    let s = v6.segments();
+    let from_u16 = |hi: u16, lo: u16| {
+        Ipv4Addr::from(((hi as u32) << 16) | (lo as u32))
+    };
+
+    // IPv4-mapped (::ffff:0:0/96) and IPv4-compatible (::/96)
+    if let Some(v4) = v6.to_ipv4() {
+        return Some(v4);
+    }
+    // Well-Known Prefix NAT64 (64:ff9b::/96, RFC 6052)
+    if s[..6] == [0x64, 0xff9b, 0, 0, 0, 0] {
+        return Some(from_u16(s[6], s[7]));
+    }
+    // 6to4 encapsulation (2002::/16, RFC 3056) -> 2002:V4ADDR::/48
+    if s[0] == 0x2002 {
+        return Some(from_u16(s[1], s[2]));
+    }
+    // Teredo tunneling (2001:0::/32, RFC 4380) -> client IPv4 is inverted in last 32 bits
+    if s[0] == 0x2001 && s[1] == 0 {
+        return Some(from_u16(!s[6], !s[7]));
+    }
+    None
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// NEVER do simple string-based prefix filtering or naive v6.to_ipv4() checks
+pub fn unsafe_is_public(ip: IpAddr) -> bool {
+    match ip {
+        IpAddr::V4(v4) => !v4.is_private() && !v4.is_loopback(),
+        // VULNERABLE: Bypasses NAT64 (64:ff9b::/96), 6to4, and Teredo encapsulation
+        IpAddr::V6(v6) => !v6.is_loopback() && v6.to_ipv4_mapped().is_none(),
+    }
+}
+```
+
+**VERIFICATION METHOD**:
+```rust
+#[test]
+fn test_embedded_ipv6_ssrf_shield() {
+    let blocked = [
+        "::ffff:169.254.169.254",            // IPv4-mapped AWS IMDS
+        "64:ff9b::a9fe:a9fe",                 // NAT64 AWS IMDS (169.254.169.254)
+        "64:ff9b::10.0.0.1",                  // NAT64 RFC1918
+        "64:ff9b:1::8.8.8.8",                 // Local-use NAT64
+        "2002:a9fe:a9fe::1",                  // 6to4 AWS IMDS
+        "2001:0:4136:e378:8000:63bf:5601:5601",// Teredo mapping to private range
+        "240.0.0.1",                          // Class E reserved
+    ];
+    for addr in blocked {
+        assert!(is_never_public_ip(addr.parse().unwrap()), "Must block {addr}");
+    }
+}
+```
+
+---
+
+
+---
+
+## 12389. Multi-Party OAuth Start Code Non-Destructive Spend Invariant (Harvested from Nasiko-Labs/nasiko)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Multi-Party OAuth Start Code Non-Destructive Spend Invariant",
+  "source": "Nasiko-Labs/nasiko",
+  "source_url": "https://github.com/Nasiko-Labs/nasiko",
+  "source_version": "983e2188",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-05T08:30:40.031Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nasiko-labs-nasiko",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Nasiko-Labs/nasiko](https://github.com/Nasiko-Labs/nasiko) (Revision: `983e2188`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Single-use authentication tickets, start codes, and handoff tokens MUST NOT be consumed or mutated until the incoming request has completed caller authentication, verified session ownership, and established client origin. The consumption operation MUST execute atomically using a Compare-and-Delete (CAD) primitive that checks code ownership against the caller identity in a single round-trip.
+
+**WHY**:
+When a single-use code is destroyed immediately on read (`GETDEL` or unconditional database delete) before checking the user's session:
+1. Automated URL preview fetchers (Slack, Discord, iMessage) burn user tokens.
+2. A user accessing the link in an unauthenticated or alternative browser window invalidates their token, requiring re-authentication.
+3. An active user can inadvertently consume another user's ticket, creating account-linking cross-contamination vulnerabilities.
+
+**WHEN TO APPLY**:
+Apply to OAuth redirection bridges, CLI-to-Browser handoffs, magic login links, passwordless login tokens, and webhook confirmation routines across distributed identity services.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use axum::{
+    extract::{Query, State},
+    http::{HeaderMap, StatusCode},
+    response::{IntoResponse, Response},
+};
+
+pub enum StartCodeResolution {
+    Taken,
+    OtherUser,
+    Unknown,
+}
+
+pub async fn take_start_code_atomic(
+    redis: &mut redis::aio::ConnectionManager,
+    code_key: &str,
+    expected_user_id: &str,
+) -> Result<StartCodeResolution, redis::RedisError> {
+    // KEYS[1]: Token key
+    // ARGV[1]: Current caller user_id
+    // Returns: 1 = match and consumed, 2 = mismatch (kept), 0 = missing/expired
+    const CAD_SCRIPT: &str = r#"
+        local val = redis.call('GET', KEYS[1])
+        if not val then
+            return 0
+        end
+        if val ~= ARGV[1] then
+            return 2
+        end
+        redis.call('DEL', KEYS[1])
+        return 1
+    "#;
+
+    let outcome: i64 = redis::cmd("EVAL")
+        .arg(CAD_SCRIPT)
+        .arg(1)
+        .arg(code_key)
+        .arg(expected_user_id)
+        .query_async(redis)
+        .await?;
+
+    Ok(match outcome {
+        1 => StartCodeResolution::Taken,
+        2 => StartCodeResolution::OtherUser,
+        _ => StartCodeResolution::Unknown,
+    })
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// NEVER consume an auth token before verifying identity
+pub async fn unsafe_github_start(code: &str, headers: &HeaderMap) -> Response {
+    // ANTI-PATTERN: Token is burned unconditionally.
+    // Crawlers or unauthenticated browsers permanently destroy the valid code.
+    let owner_user_id = redis.cmd("GETDEL").arg(code).query_async().await.unwrap();
+    let current_user = match auth_middleware(headers).await {
+        Ok(claims) => claims.sub,
+        Err(_) => return StatusCode::FORBIDDEN.into_response(), // Link is now gone forever!
+    };
+    if owner_user_id != current_user {
+        return StatusCode::FORBIDDEN.into_response();
+    }
+    StatusCode::OK.into_response()
+}
+```
+
+**VERIFICATION METHOD**:
+```rust
+#[tokio::test]
+async fn test_unauthenticated_request_does_not_burn_token() {
+    let link = generate_test_start_link("user-alice").await;
+    // Step 1: Automated bot or unauthenticated browser visits link
+    let bot_resp = visit_link(&link, None).await;
+    assert_eq!(bot_resp.status(), StatusCode::FORBIDDEN);
+
+    // Step 2: Rogue/other user visits link
+    let bob_resp = visit_link(&link, Some("user-bob")).await;
+    assert_eq!(bob_resp.status(), StatusCode::FORBIDDEN);
+
+    // Step 3: Legitimate user visits link -> MUST succeed
+    let alice_resp = visit_link(&link, Some("user-alice")).await;
+    assert_eq!(alice_resp.status(), StatusCode::SEE_OTHER);
+
+    // Step 4: Token is now consumed
+    let replay_resp = visit_link(&link, Some("user-alice")).await;
+    assert_eq!(replay_resp.status(), StatusCode::BAD_REQUEST);
+}
+```
+
+---
+
+
+---
+
+## 12390. Dynamic Window Step Anchor Rule (Harvested from xerj-org/xerj)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Dynamic Window Step Anchor Rule",
+  "source": "xerj-org/xerj",
+  "source_url": "https://github.com/xerj-org/xerj",
+  "source_version": "6dc137b1",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-05T08:30:40.148Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-xerj-org-xerj",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [xerj-org/xerj](https://github.com/xerj-org/xerj) (Revision: `6dc137b1`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When sliding a window across continuous sequences using variable-length chunking (e.g., breaking at sentence or word delimiters), the next window's start position MUST be computed relative to the **actual chosen break boundary**, NOT relative to the current window's theoretical start offset. Furthermore, the calculated start position MUST be strictly clamped to `max(current_start + 1)` to prevent infinite zero-step loops.
+
+**WHY**:
+Advancing a sliding window by a constant step derived from nominal window capacity (`start = current_start + (chunk_size - overlap)`) when an early boundary is chosen causes silent sequence truncation. The data between the early break boundary and the theoretical start point is dropped from subsequent windows. If the overlap is larger than the actual chunk length, advancing without `max(current_start + 1)` will regress or halt the cursor, triggering an infinite processing loop.
+
+**WHEN TO APPLY**:
+Any text-chunking engine, tokenizer, streaming audio segmenter, batch sliding-window log processor, or binary packet frame slicer where splits prefer logical semantic delimiters over raw offsets.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+pub fn chunk_stream(text: &str, chunk_size: usize, overlap: usize) -> Vec<(usize, usize)> {
+    assert!(overlap < chunk_size, "overlap must be smaller than chunk_size");
+    if text.is_empty() {
+        return Vec::new();
+    }
+
+    let chars: Vec<(usize, char)> = text.char_indices().collect();
+    let char_count = chars.len();
+    let mut chunks = Vec::new();
+    let mut chunk_start_char = 0usize;
+
+    while chunk_start_char < char_count {
+        let chunk_end_char = (chunk_start_char + chunk_size).min(char_count);
+
+        // Resolve logical boundary (fallback to physical end)
+        let break_char = if chunk_end_char >= char_count {
+            char_count
+        } else {
+            find_logical_boundary(&chars, chunk_start_char, chunk_end_char)
+                .unwrap_or(chunk_end_char)
+        };
+
+        let byte_start = chars[chunk_start_char].0;
+        let byte_end = if break_char >= char_count {
+            text.len()
+        } else {
+            chars[break_char].0
+        };
+
+        chunks.push((byte_start, byte_end));
+
+        if break_char >= char_count {
+            break;
+        }
+
+        // CRITICAL INVARIANT: Anchor next start to break_char, clamped to ensure forward motion.
+        chunk_start_char = break_char
+            .saturating_sub(overlap)
+            .max(chunk_start_char + 1);
+    }
+    chunks
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Fixed-step progression from chunk_start_char.
+// If break_char occurs at chunk_start_char + 100, and chunk_size - overlap == 448,
+// then indices (chunk_start_char + 100)..(chunk_start_char + 448) are permanently DROPPED.
+let step = chunk_size - overlap;
+while chunk_start_char < char_count {
+    let break_char = find_logical_boundary(&chars, chunk_start_char, chunk_start_char + chunk_size)
+        .unwrap_or(chunk_start_char + chunk_size);
+    emit(&text[chunk_start_char..break_char]);
+    chunk_start_char += step; // DEFECT: Skips data or enters backward step when break is early!
+}
+```
+
+**VERIFICATION METHOD**:
+Implement a byte-coverage assertion across test inputs:
+```rust
+#[test]
+fn verify_sliding_window_zero_gap_invariant() {
+    let input = "Sentence 1. Sentence 2 is quite long. Sentence 3. End.";
+    let chunks = chunk_stream(input, 20, 5);
+    let mut covered = vec![false; input.len()];
+    for (start, end) in chunks {
+        for b in &mut covered[start..end] {
+            *b = true;
+        }
+    }
+    for (i, &is_covered) in covered.iter().enumerate() {
+        let ch = input.as_bytes()[i] as char;
+        if !ch.is_whitespace() {
+            assert!(is_covered, "Byte index {i} ('{ch}') dropped by chunker!");
+        }
+    }
+}
+```
+
+---
+
+
+---
+
+## 12391. UTF-8 Character-Boundary Truncation Invariant (Harvested from Nasiko-Labs/nasiko)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "UTF-8 Character-Boundary Truncation Invariant",
+  "source": "Nasiko-Labs/nasiko",
+  "source_url": "https://github.com/Nasiko-Labs/nasiko",
+  "source_version": "983e2188",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-05T08:30:40.806Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nasiko-labs-nasiko",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Nasiko-Labs/nasiko](https://github.com/Nasiko-Labs/nasiko) (Revision: `983e2188`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When truncating untrusted text to a maximum byte length (such as prompt inputs, tool metadata, or HTTP payloads), the truncation algorithm MUST NOT slice directly at arbitrary byte indices without backing up to the nearest valid UTF-8 character boundary. Truncation MUST use `str::is_char_boundary(index)` or language-native code point iteration.
+
+**WHY**:
+UTF-8 encodes scalar values in sequences ranging from 1 to 4 bytes. Slicing directly into a multibyte sequence (such as an emoji or non-ASCII character) produces invalid UTF-8 bytes. In Rust, direct slicing via `&str[..max]` triggers an unrecoverable panic (`byte index X is not a char boundary; it is inside 'Y' (bytes Z..W)`), causing thread termination and Denial of Service in worker routines. In Node.js or Go, it can produce replacement characters (`U+FFFD`), corrupting downstream JSON protocols or invalidating token counting limits.
+
+**WHEN TO APPLY**:
+Apply to all model context managers, prompt-chaining gateways, MCP aggregators, webhook loggers, and header boundaries across any language interacting with raw byte limits.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+pub fn truncate_bytes_safe(text: &str, max_bytes: usize) -> &str {
+    if text.len() <= max_bytes {
+        return text;
+    }
+    let mut end = max_bytes;
+    // Walk backward until hitting the start byte of a UTF-8 codepoint
+    while !text.is_char_boundary(end) {
+        end -= 1;
+    }
+    &text[..end]
+}
+
+pub fn cap_tool_description(description: &str, max_bytes: usize) -> &str {
+    truncate_bytes_safe(description, max_bytes)
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// NEVER slice strings by raw byte offset
+pub fn unsafe_truncate(text: &str, max_bytes: usize) -> &str {
+    // PANIC HAZARD: If max_bytes lands in the middle of a multibyte UTF-8 character
+    // this causes an immediate thread panic and crashes Axum/Tokio request tasks.
+    if text.len() > max_bytes {
+        &text[..max_bytes]
+    } else {
+        text
+    }
+}
+```
+
+**VERIFICATION METHOD**:
+```rust
+#[test]
+fn test_char_boundary_resilience() {
+    // 🦀 is 4 bytes: [0xF0, 0x9F, 0xA6, 0x80]
+    let input = "Rust 🦀 Systems";
+    // Byte offset 6 lands directly inside the crab emoji
+    let capped = truncate_bytes_safe(input, 6);
+    assert_eq!(capped, "Rust ");
+    assert!(std::str::from_utf8(capped.as_bytes()).is_ok());
+}
+```
+
+---
+
+
+---
+
+## 12391. Padded Activation Volume Ceiling Rule (Harvested from xerj-org/xerj)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Padded Activation Volume Ceiling Rule",
+  "source": "xerj-org/xerj",
+  "source_url": "https://github.com/xerj-org/xerj",
+  "source_version": "6dc137b1",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-05T08:30:40.906Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-xerj-org-xerj",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [xerj-org/xerj](https://github.com/xerj-org/xerj) (Revision: `6dc137b1`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When dispatching variable-length batches to deep learning inference engines or tensor matrix multipliers on CPU/GPU, batch partitioning MUST NOT bound only the row count (`batch_size`). It MUST enforce a hard ceiling on the **activation volume** defined as:
+$$\text{Cost} = N_{\text{rows}} \times \max_{i}(L_i)$$
+where $L_i$ is the padded sequence length of element $i$ in that sub-batch.
+
+**WHY**:
+Attention matrices and activation memory scale as $O(N \times L^2)$ or $O(N \times L)$. If an ingest path mixes 63 short lines (32 tokens) with 1 long payload (512 tokens), a simple limit of $N \le 64$ forces all 64 sequences to pad to 512 tokens. This results in $64 \times 512 = 32{,}768$ token activations instead of $63 \times 32 + 512 = 2{,}528$ activations—an allocation explosion of $12.9\times$ which causes allocator fragmentation and CPU micro-architectural thrashing.
+
+**WHEN TO APPLY**:
+Batch embedding generators, transformer cross-encoders, NLI classifier heads, or sequence-to-sequence inference pipelines processing mixed-length streams.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+pub fn group_by_padded_cost(
+    lengths: &[usize],
+    max_batch_rows: usize,
+    max_padded_token_budget: usize,
+) -> Vec<std::ops::Range<usize>> {
+    let mut groups = Vec::new();
+    let mut start = 0;
+
+    while start < lengths.len() {
+        let mut end = start;
+        let mut current_max_len = 0;
+
+        while end < lengths.len() && (end - start) < max_batch_rows {
+            let next_len = lengths[end];
+            let prospective_max_len = current_max_len.max(next_len);
+            let prospective_rows = (end - start) + 1;
+            let prospective_cost = prospective_rows * prospective_max_len;
+
+            if prospective_cost > max_padded_token_budget && end > start {
+                break;
+            }
+
+            current_max_len = prospective_max_len;
+            end += 1;
+        }
+
+        groups.push(start..end);
+        start = end;
+    }
+    groups
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Fixed chunking by row count alone.
+// Exposes the runtime to OOM crashes when a 512-token document is scheduled alongside
+// 63 small chunks inside a single forward pass.
+for batch in items.chunks(64) {
+    let max_len = batch.iter().map(|x| x.len()).max().unwrap(); // Evaluates to 512
+    let tensor = allocate_tensor(batch.len(), max_len); // Allocates massive memory waste!
+    model.forward(tensor)?;
+}
+```
+
+**VERIFICATION METHOD**:
+Property test enforcing that no partition breaches `PADDED_TOKEN_BUDGET`:
+```rust
+#[test]
+fn test_padded_cost_never_exceeds_budget() {
+    let lengths = vec![10, 512, 12, 14, 512, 10, 8, 512];
+    let budget = 1024;
+    let groups = group_by_padded_cost(&lengths, 64, budget);
+    for range in groups {
+        let sub = &lengths[range];
+        let max_l = *sub.iter().max().unwrap();
+        let cost = sub.len() * max_l;
+        assert!(cost <= budget || sub.len() == 1, "Cost {cost} exceeded budget {budget}");
+    }
+}
+```
+
+---

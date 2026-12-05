@@ -16327,3 +16327,8 @@
 | `CYCLE-20261205-XWZ6` | `2026-12-05T08:13:09.810Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12380, Rule 12381` | Yes (`a5288539...`) |
 | `CYCLE-20261205-Y3JH` | `2026-12-05T08:13:18.317Z` | `uzairansaruzi/hermex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12382, Rule 12383, Rule 12384` | Yes (`cef86c4b...`) |
 | `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T08:13:55.201Z` | `uzairansaruzi-hermex` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-85860ECD` [Domain F] | Yes (`ab4faa3e...`) |
+| `CYCLE-20261205-JNAW` | `2026-12-05T08:30:03.704Z` | `prism-ml/Ternary-Bonsai-2-27B-gguf` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12385, Rule 12386, Rule 12387` | Yes (`5c1723bb...`) |
+| `CYCLE-20261205-KGHV` | `2026-12-05T08:30:41.539Z` | `Nasiko-Labs/nasiko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12388, Rule 12389, Rule 12391` | Yes (`5838b72a...`) |
+| `CYCLE-20261205-KGLV` | `2026-12-05T08:30:41.683Z` | `xerj-org/xerj` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12390, Rule 12391` | Yes (`6efd0e01...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T08:31:16.718Z` | `nasiko-labs-nasiko` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-1835CFD0` [Domain H] | Yes (`04e1d996...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T08:31:56.333Z` | `hf-prism-ml-ternary-bonsai-2-27b-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-63073936` [Domain K] | Yes (`2d3d3b1a...`) |

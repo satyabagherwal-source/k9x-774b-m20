@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T08:13:18.330Z",
-  "total_cycles_completed": 15462,
-  "total_learnings_persisted": 15462,
-  "total_rules_promoted": 13414,
+  "last_updated": "2026-12-05T08:30:41.694Z",
+  "total_cycles_completed": 15465,
+  "total_learnings_persisted": 15465,
+  "total_rules_promoted": 13422,
   "history": [
-    {
-      "timestamp": "2026-12-04T18:58:31.303Z",
-      "repository": "zed-industries/zed",
-      "learningId": "learn-github-zed-industries-zed",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T18:58:37.807Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T19:08:15.330Z",
-      "repository": "RadixArk/DaisyRose-27B",
-      "learningId": "learn-huggingface-radixark-daisyrose-27b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T19:08:18.229Z",
       "repository": "astral-sh/ruff",
@@ -1403,6 +1382,27 @@
       "repository": "uzairansaruzi/hermex",
       "learningId": "learn-github-uzairansaruzi-hermex",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T08:30:03.715Z",
+      "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
+      "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T08:30:41.551Z",
+      "repository": "Nasiko-Labs/nasiko",
+      "learningId": "learn-github-nasiko-labs-nasiko",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T08:30:41.694Z",
+      "repository": "xerj-org/xerj",
+      "learningId": "learn-github-xerj-org-xerj",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]
