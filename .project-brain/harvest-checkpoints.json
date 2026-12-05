@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T22:32:24.627Z",
+  "last_updated": "2026-12-05T22:42:31.143Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4401,14 +4401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kgateway-dev-kgateway",
-      "content_hash": "adbdae25b7e9ab27f77547d4e9f40054cfa009199cd72f1d3db0ac10a6a1017e",
-      "verified_at": "2026-12-05T01:41:38.468Z",
+      "content_hash": "b9611e0866a987b3fe6b70a732d35630c1729eac3a9eaddaf2765dca20cbf262",
+      "verified_at": "2026-12-05T22:42:31.143Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T01:41:38.468Z"
+      "last_updated": "2026-12-05T22:42:31.143Z"
     },
     "freenet/freenet-core": {
       "repository": "freenet/freenet-core",
@@ -21021,14 +21021,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-oracomputing-inkling-2-mini-ora-gguf",
-      "content_hash": "b84bd4b3774c1dee06dcf9fbc9dea9725d892d089b908099a8a1b0d7782d28a8",
-      "verified_at": "2026-12-02T00:56:25.398Z",
+      "content_hash": "8b7447832875077d6db729fcef2cedbbeb7a10d20e43ad85438c11d803ba410b",
+      "verified_at": "2026-12-05T22:42:21.130Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T00:56:25.398Z"
+      "last_updated": "2026-12-05T22:42:21.130Z"
     },
     "erkamyaman/unslop-anything": {
       "repository": "erkamyaman/unslop-anything",

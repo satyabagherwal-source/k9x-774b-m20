@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T22:32:33.596Z",
+  "last_updated": "2026-12-05T22:43:05.923Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-05T21:18:53.887Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-05T22:01:39.875Z",
+      "processed_at": "2026-12-05T22:43:03.642Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -638,9 +638,9 @@
       "staged_for_review": 1
     },
     "kgateway-dev-kgateway-learnings.md": {
-      "processed_at": "2026-12-05T01:41:45.162Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-05T22:43:02.854Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "gitoxidelabs-gitoxide-learnings.md": {
       "processed_at": "2026-12-05T07:14:25.651Z",
@@ -4228,8 +4228,8 @@
       "staged_for_review": 0
     },
     "hf-oracomputing-inkling-2-mini-ora-gguf-learnings.md": {
-      "processed_at": "2026-12-02T00:57:14.581Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-05T22:42:34.360Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "erkamyaman-unslop-anything-learnings.md": {
@@ -4463,7 +4463,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 8127,
-  "total_canonical_promoted": 760,
-  "total_staged_for_review": 6065
+  "total_dossiers_evaluated": 8130,
+  "total_canonical_promoted": 761,
+  "total_staged_for_review": 6066
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T22:32:33.352Z",
+  "last_updated": "2026-12-05T22:43:05.684Z",
   "total_verified_learnings": 9231,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "4d8cc764c01afa7e1d2f68c5eafd58fb9930961b25058fe7e9061491c57bbb89",
+      "content_hash": "8d3c325d5b73bcae2d0ad934adf0780deed40324cc669ddf1dce1d4389439a56",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T22:01:41.434Z"
+      "persisted_at": "2026-12-05T22:43:05.441Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "01528fe517fb782c27f31ee9d0272be5ad179a550bb44fccefaaa7bb63a30b2c",
+      "content_hash": "d427ed0a460c670842429ce4fc18cbcec5b922884440c8b5ae22810e6118e02a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T22:01:41.651Z"
+      "persisted_at": "2026-12-05T22:43:05.684Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -230863,8 +230863,8 @@
       "slug": "kgateway-dev-kgateway",
       "platform": "github",
       "source_url": "https://github.com/kgateway-dev/kgateway",
-      "source_version": "112724b0",
-      "content_hash": "adbdae25b7e9ab27f77547d4e9f40054cfa009199cd72f1d3db0ac10a6a1017e",
+      "source_version": "48f44ce9",
+      "content_hash": "b9611e0866a987b3fe6b70a732d35630c1729eac3a9eaddaf2765dca20cbf262",
       "dossier_path": "07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
       "promoted_rules": [
@@ -230919,7 +230919,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T01:41:38.141Z",
+      "verified_at": "2026-12-05T22:42:30.839Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263972,9 +263972,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "eea369e0edbb281bb00d2680a0948ae37529afa7d4b7e4d9450f05db07eaa57f",
+      "content_hash": "e8604bd5e702cc12fc3b7d06268c2fb4ecd51dfe73919016ef473ed57ae54f0b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T22:01:41.180Z"
+      "persisted_at": "2026-12-05T22:43:05.168Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -320376,10 +320376,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kgateway-dev-kgateway-technical-construction-intelligence-kgateway-dev-kgateway-.md",
       "title": "Technical Construction Intelligence: kgateway-dev/kgateway Core Invariants",
       "repository": "kgateway-dev/kgateway",
-      "source_version": "c47bc6cf",
-      "content_hash": "1ec6edd31e2d142dc1ac52f466dc0a97c8cf831865a06a8ed74b1ed8b4f540cd",
+      "source_version": "48f44ce9",
+      "content_hash": "c61f2993844416149c77aff3cdb76f7714de9a1eb3a638acf6397b5fc4c61dbc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T01:54:21.921Z"
+      "persisted_at": "2026-12-05T22:42:31.416Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-thinkingmachines-inkling-2-mini-learnings-cor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-thinkingmachines-inkling-2-mini-learnings-cor",
@@ -320413,9 +320413,9 @@
       "title": "Technical Construction Intelligence: kgateway-dev-kgateway-learnings Core Invariants",
       "repository": "kgateway-dev-kgateway-learnings",
       "source_version": "HEAD",
-      "content_hash": "c897e244083d6505265b8982d27379b29d3eaf24ff55be143dbeaec0f8c8093b",
+      "content_hash": "6c6e4be9e78fb7682d7a50decdcf734e15e3c64552950bb202bf10a8967beb67",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T01:54:32.595Z"
+      "persisted_at": "2026-12-05T22:43:03.338Z"
     },
     "rule-9640": {
       "learning_id": "rule-9640",
@@ -400945,7 +400945,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF",
       "source_version": "hf-oracomputing-inkling-2-mini-ora-gguf",
-      "content_hash": "b84bd4b3774c1dee06dcf9fbc9dea9725d892d089b908099a8a1b0d7782d28a8",
+      "content_hash": "8b7447832875077d6db729fcef2cedbbeb7a10d20e43ad85438c11d803ba410b",
       "dossier_path": "07_PROJECT_LEARNING/hf-oracomputing-inkling-2-mini-ora-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-oracomputing-inkling-2-mini-ora-gguf-learnings.md",
       "promoted_rules": [],
@@ -400954,7 +400954,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T00:56:25.113Z",
+      "verified_at": "2026-12-05T22:42:20.781Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -400971,9 +400971,9 @@
       "title": "Research & Knowledge Intelligence: oracomputing/Inkling-2-Mini-Ora-GGUF Core Invariants",
       "repository": "oracomputing/Inkling-2-Mini-Ora-GGUF",
       "source_version": "hf-oracomputing-inkling-2-mini-ora-gguf",
-      "content_hash": "c4442f8a8fc24723b1b13435129ce85b70dc13720209a13d98af29282df64536",
+      "content_hash": "537f67d11ab5a861b0a970b4e228241b8d335c066d8de5c2d3b21baa0580fdf1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T00:56:25.634Z"
+      "persisted_at": "2026-12-05T22:42:21.402Z"
     },
     "rule-11667": {
       "learning_id": "rule-11667",
@@ -401009,9 +401009,9 @@
       "title": "Research & Knowledge Intelligence: hf-oracomputing-inkling-2-mini-ora-gguf-learnings Core Invariants",
       "repository": "hf-oracomputing-inkling-2-mini-ora-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "84bdceccc361e88dae429f45b61c5d1c89cddf73add5c46a02bfe6b6689d2a76",
+      "content_hash": "ddf96cab82cccfb1a5ca90394ab26fe7c35f752fe02ee797078144bcd29bf289",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T00:57:14.931Z"
+      "persisted_at": "2026-12-05T22:42:34.664Z"
     },
     "rule-11668": {
       "learning_id": "rule-11668",
@@ -422031,13 +422031,13 @@
       "item_id": "candidate_directive-bench-drive-embedding-load-with-independent-clients",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JEBJ-bench-drive-embedding-load-with-independent-clients.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-0MYB-bench-drive-embedding-load-with-independent-clients.md",
       "title": "bench): drive embedding load with independent clients",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c18ba9917a51d8f20d9fec1bc128fd205fbdb4cdf290dca1378c924a042cd61a",
+      "content_hash": "b6fe54f2dbba0852c4df18aed46a2816fa8ac1b60a19cb3535a819e037a154fd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T22:01:40.930Z"
+      "persisted_at": "2026-12-05T22:43:04.896Z"
     },
     "rule-12234": {
       "learning_id": "rule-12234",

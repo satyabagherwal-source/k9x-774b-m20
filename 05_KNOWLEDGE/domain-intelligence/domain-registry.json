@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T22:32:33.352Z",
-  "total_records": 3453,
+  "last_updated": "2026-12-05T22:43:05.168Z",
+  "total_records": 3454,
   "domains": {
     "A": {
       "total": 34,
@@ -99,7 +99,7 @@
       ]
     },
     "D": {
-      "total": 1236,
+      "total": 1237,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1336,7 +1336,8 @@
         "domain_intelligence-research-knowledge-intelligence-hf-sliderforthewin-looped-qwen4-35b-a3b-learning",
         "domain_intelligence-research-knowledge-intelligence-aleph-alpha-bienenelfe-1-core-invariants",
         "DOM-D-27420174",
-        "DOM-D-78509536"
+        "DOM-D-78509536",
+        "DOM-D-92A19E17"
       ]
     },
     "E": {
@@ -24624,8 +24625,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "eea369e0edbb281bb00d2680a0948ae37529afa7d4b7e4d9450f05db07eaa57f",
-      "created_at": "2026-12-05T22:01:41.180Z"
+      "content_hash": "e8604bd5e702cc12fc3b7d06268c2fb4ecd51dfe73919016ef473ed57ae54f0b",
+      "created_at": "2026-12-05T22:43:05.168Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -37843,8 +37844,8 @@
       "title": "Technical Construction Intelligence: kgateway-dev/kgateway Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kgateway-dev-kgateway-technical-construction-intelligence-kgateway-dev-kgateway-.md",
       "repository": "kgateway-dev/kgateway",
-      "content_hash": "1ec6edd31e2d142dc1ac52f466dc0a97c8cf831865a06a8ed74b1ed8b4f540cd",
-      "created_at": "2026-12-04T01:54:21.921Z"
+      "content_hash": "c61f2993844416149c77aff3cdb76f7714de9a1eb3a638acf6397b5fc4c61dbc",
+      "created_at": "2026-12-05T22:42:31.416Z"
     },
     "DOM-D-F66E1D4B": {
       "record_id": "DOM-D-F66E1D4B",
@@ -37903,8 +37904,8 @@
       "title": "Technical Construction Intelligence: kgateway-dev-kgateway-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kgateway-dev-kgateway-learnings-technical-construction-intelligence-kgateway-dev.md",
       "repository": "kgateway-dev-kgateway-learnings",
-      "content_hash": "c897e244083d6505265b8982d27379b29d3eaf24ff55be143dbeaec0f8c8093b",
-      "created_at": "2026-12-04T01:54:32.595Z"
+      "content_hash": "6c6e4be9e78fb7682d7a50decdcf734e15e3c64552950bb202bf10a8967beb67",
+      "created_at": "2026-12-05T22:43:03.338Z"
     },
     "domain_intelligence-architecture-intelligence-lancedb-lancedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-lancedb-lancedb-core-invariants",
@@ -54068,8 +54069,8 @@
       "title": "Research & Knowledge Intelligence: oracomputing/Inkling-2-Mini-Ora-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-oracomputing-inkling-2-mini-ora-gguf-research-knowledge-intelligence-oracompu.md",
       "repository": "oracomputing/Inkling-2-Mini-Ora-GGUF",
-      "content_hash": "c4442f8a8fc24723b1b13435129ce85b70dc13720209a13d98af29282df64536",
-      "created_at": "2026-12-02T00:56:25.634Z"
+      "content_hash": "537f67d11ab5a861b0a970b4e228241b8d335c066d8de5c2d3b21baa0580fdf1",
+      "created_at": "2026-12-05T22:42:21.402Z"
     },
     "DOM-D-0C2C90F0": {
       "record_id": "DOM-D-0C2C90F0",
@@ -54119,8 +54120,8 @@
       "title": "Research & Knowledge Intelligence: hf-oracomputing-inkling-2-mini-ora-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-oracomputing-inkling-2-mini-ora-gguf-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-oracomputing-inkling-2-mini-ora-gguf-learnings",
-      "content_hash": "84bdceccc361e88dae429f45b61c5d1c89cddf73add5c46a02bfe6b6689d2a76",
-      "created_at": "2026-12-02T00:57:14.931Z"
+      "content_hash": "ddf96cab82cccfb1a5ca90394ab26fe7c35f752fe02ee797078144bcd29bf289",
+      "created_at": "2026-12-05T22:42:34.664Z"
     },
     "DOM-D-FB0E7299": {
       "record_id": "DOM-D-FB0E7299",
@@ -59833,6 +59834,48 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-05T22:12:10.059Z"
+    },
+    "DOM-D-92A19E17": {
+      "record_id": "DOM-D-92A19E17",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): kgateway-dev/kgateway",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  \n> **Source**: github ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  \n> **Source Version**: `48f44ce9`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-",
+      "content_hash": "31eac099a818fb503d20e3a1145f7c530bd16dcb57e55d09e081b3fbec56dfd1",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  \n> **Source**: github ([https://github.com/kgat -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  \n> **Source**: github ([https://github.com/kgat",
+      "provenance": {
+        "source_uri": "project://kgateway-dev-kgateway/kgateway-dev-kgateway-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-05T22:42:34.901Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (kgateway-dev-kgateway)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of kgateway-dev-kgateway"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-05T22:43:02.812Z"
     }
   }
 }

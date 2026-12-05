@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T22:32:24.624Z",
-  "total_cycles_completed": 15622,
-  "total_learnings_persisted": 15622,
+  "last_updated": "2026-12-05T22:42:31.140Z",
+  "total_cycles_completed": 15624,
+  "total_learnings_persisted": 15624,
   "total_rules_promoted": 13527,
   "history": [
-    {
-      "timestamp": "2026-12-05T05:26:24.246Z",
-      "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T05:26:25.739Z",
-      "repository": "1jehuang/jcode",
-      "learningId": "learn-github-1jehuang-jcode",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T05:37:28.216Z",
       "repository": "sentence-transformers/all-MiniLM-L6-v2",
@@ -1403,6 +1389,20 @@
       "repository": "tickernelz/opencode-mem",
       "learningId": "learn-github-tickernelz-opencode-mem",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T22:42:21.128Z",
+      "repository": "oracomputing/Inkling-2-Mini-Ora-GGUF",
+      "learningId": "learn-huggingface-oracomputing-inkling-2-mini-ora-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T22:42:31.140Z",
+      "repository": "kgateway-dev/kgateway",
+      "learningId": "learn-github-kgateway-dev-kgateway",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

@@ -16541,3 +16541,6 @@ Every entry in this ledger must capture:
 | `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `86e76534` | Multi-dimensional audit evidence | 2026-12-05T22:22:18.505Z |
 | `learn-huggingface-openai-clip-vit-base-patch32` | `https://huggingface.co/openai/clip-vit-base-patch32` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-05T22:32:11.113Z |
 | `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `c608fff7` | Multi-dimensional audit evidence | 2026-12-05T22:32:24.618Z |
+| `learn-huggingface-oracomputing-inkling-2-mini-ora-gguf` | `https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF` | `hf-oracomp` | Multi-dimensional audit evidence | 2026-12-05T22:42:21.121Z |
+| `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `48f44ce9` | Multi-dimensional audit evidence | 2026-12-05T22:42:31.134Z |
+| `learn-dom-d-92a19e17` | `project://kgateway-dev-kgateway` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md` | 2026-12-05T22:43:02.854Z |

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-1R6I",
-    "timestamp": "2026-12-04T04:44:31.578Z",
-    "repository": "paradedb/paradedb",
-    "learningId": "learn-github-paradedb-paradedb",
-    "contentHash": "637489a8605de743dff178e5323d9658084c500d7049b6305ee27b421eb29d84",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-G604",
-    "timestamp": "2026-12-04T04:55:43.972Z",
-    "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
-    "learningId": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
-    "contentHash": "dbdc5fd1f79dbff110a1ed9b42910a8bdbec2eb82edca73b32134e428cebe95d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-SHAW",
     "timestamp": "2026-12-04T05:05:18.488Z",
     "repository": "baidu/ERNIE-5.5-Flash-Base",
@@ -7492,6 +7462,36 @@
     "contentHash": "cb5d4e31d629d6109965d9dc3a9c839943a06de8daa202516d6c5fc3520b5856",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-ZP6K",
+    "timestamp": "2026-12-05T22:42:21.116Z",
+    "repository": "oracomputing/Inkling-2-Mini-Ora-GGUF",
+    "learningId": "learn-huggingface-oracomputing-inkling-2-mini-ora-gguf",
+    "contentHash": "8b7447832875077d6db729fcef2cedbbeb7a10d20e43ad85438c11d803ba410b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-ZWWP",
+    "timestamp": "2026-12-05T22:42:31.129Z",
+    "repository": "kgateway-dev/kgateway",
+    "learningId": "learn-github-kgateway-dev-kgateway",
+    "contentHash": "b9611e0866a987b3fe6b70a732d35630c1729eac3a9eaddaf2765dca20cbf262",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

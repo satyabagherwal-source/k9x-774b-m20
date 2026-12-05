@@ -16508,3 +16508,6 @@
 | `CYCLE-20261205-9X8K` | `2026-12-05T22:22:18.500Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12487` | Yes (`4b7f56aa...`) |
 | `CYCLE-20261205-MMHV` | `2026-12-05T22:32:11.107Z` | `openai/clip-vit-base-patch32` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-clip-vit-base-patch32-learnings.md` | Yes (`0c5631cb...`) |
 | `CYCLE-20261205-MWX1` | `2026-12-05T22:32:24.613Z` | `tickernelz/opencode-mem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12488` | Yes (`cb5d4e31...`) |
+| `CYCLE-20261205-ZP6K` | `2026-12-05T22:42:21.116Z` | `oracomputing/Inkling-2-Mini-Ora-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-oracomputing-inkling-2-mini-ora-gguf-learnings.md` | Yes (`8b744783...`) |
+| `CYCLE-20261205-ZWWP` | `2026-12-05T22:42:31.129Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md` | Yes (`b9611e08...`) |
+| `CYCLE-2026-12-05-PROJ-EVOLVE` | `2026-12-05T22:43:02.854Z` | `kgateway-dev-kgateway` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-92A19E17` [Domain D] | Yes (`31eac099...`) |

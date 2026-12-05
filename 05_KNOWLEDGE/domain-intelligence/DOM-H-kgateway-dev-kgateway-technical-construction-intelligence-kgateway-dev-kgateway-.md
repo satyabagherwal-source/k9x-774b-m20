@@ -4,23 +4,23 @@
 {
   "source_repository": "kgateway-dev/kgateway",
   "source_url": "https://github.com/kgateway-dev/kgateway",
-  "source_version": "c47bc6cf",
+  "source_version": "48f44ce9",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T01:54:21.598Z",
+  "timestamp": "2026-12-05T22:42:31.415Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kgateway-dev-kgateway",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway) (Revision: `c47bc6cf`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T01:54:21.598Z`  
+> **Provenance**: Harvested from [kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway) (Revision: `48f44ce9`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T22:42:31.415Z`  
 > **Learning ID**: `learn-github-kgateway-dev-kgateway`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
 - **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T01:54:19.450Z  
+> **Harvest Timestamp**: 2026-12-05T22:42:30.438Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1116,15 +1116,51 @@ func main() {
 
 ```
 
-### Core Architecture Module: `internal/envoyinit/pkg/utils/conts.go`
+### Core Architecture Module: `hack/utils/releasenotes/check.go`
 ```
-package utils
+package main
 
-const (
-	// SystemCaSecretName is the SDS (Secret Discovery Service) secret name used to
-	// reference the system's trusted certificate authority (CA) bundle.
-	SystemCaSecretName = "SYSTEM_CA_CERT" //nolint:gosec // G101: This is a well-known SDS secret name, not a credential
+import (
+	"fmt"
+	"strings"
 )
+
+// checkPRBody returns every problem with a PR description that would stop the
+// release notes from using it: a missing or empty Description section, a
+// missing or unsupported /kind, a missing or empty release-note block, or a
+// real note on a PR whose kinds never go in release notes.
+func checkPRBody(raw string) []string {
+	body := parsePRBody(raw)
+	supported := strings.Join(supportedKinds(), " ")
+	var problems []string
+
+	if text, hasHeading := body.description(); !hasHeading {
+		problems = append(problems, `No "# Description" section found. Add one, as in the PR template, explaining the change.`)
+	} else if text == "" {
+		problems = append(problems, `The "# Description" section is empty. Explain what the change does and why.`)
+	}
+
+	kinds := body.kinds()
+	if len(kinds) == 0 {
+		problems = append(problems, fmt.Sprintf(`No /kind line found. Add one on its own line, outside the HTML comments, such as "/kind fix". Supported kinds: %s.`, supported))
+	}
+	for _, kind := range kinds {
+		if !strings.Contains(" "+supported+" ", " "+kind+" ") {
+			problems = append(problems, fmt.Sprintf(`Unsupported "/kind %s". Supported kinds: %s.`, kind, supported))
+		}
+	}
+
+	note, hasBlock := body.releaseNote()
+	switch {
+	case !hasBlock:
+		problems = append(problems, "No release-note block found. Add a fenced block that starts with ```release-note, holding one user-facing sentence, or NONE if the change needs no release note.")
+	case note == "":
+		problems = append(problems, "The release-note block is empty. Write one user-facing sentence, or NONE if the change needs no release note.")
+	case !isNone(note) && len(kinds) > 0 && pickSection(kinds) == "" && hasNoNoteKind(kinds):
+		problems = append(problems, fmt.Sprintf("The release note would be dropped: /kind %s PRs do not go in release notes. Use NONE, or add the kind the note belongs under.", strings.Join(noNoteKinds, " ")))
+	}
+	return problems
+}
 
 ```
 
@@ -1134,11 +1170,11 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15129** (2026-12-02): **docs(api): warn that grpcStats.statsForAllMethods stats are unbounded**
-  *Symptoms*: # Description  `grpcStats.statsForAllMethods` maps to Envoy's `stats_for_all_methods`, which Envoy documents as safe only when all clients are trusted. The kgateway field docs didn't carry that warning.  With the option on, every distinct gRPC method name a client sends creates a new set of stats that Envoy never frees, so clients sending made-up method names can grow proxy memory and the `/metrics` output without bound. This adds that to the `statsForAllMethods` field docs, recommends `methodAllowlist` for listeners that untrusted clients can reach, and notes that only routed requests are counted, so GRPCRoutes that match only exact service/method pairs limit stats to those names. The CRD is regenerated. No behaviour change.  There is no separate user guide for `grpcStats` in this repo, so the field docs are the only place to update here.  # Change Type  /kind documentation  # Changelog  ```release-note Documented that `grpcStats.statsForAllMethods` creates stats for every gRPC method name clients send, which Envoy never frees, and is only safe when all clients are trusted. Use `methodAllowlist` on listeners that untrusted clients can reach. ``` 
+- **Issue #15165** (2026-12-04): **ci: declare GITHUB_TOKEN permissions in every workflow, read-only for the merge queue**
+  *Symptoms*: <!-- Thanks for opening a PR! Please delete any sections that don’t apply. -->  # Description  The merge queue runs the queued PR's code as the base repository: with repository secrets and the repository's default `GITHUB_TOKEN` scope, not the read-only token a fork PR gets. `unit`, `e2e`, `lint`, `verify`, `conformance` and `check-labels` all run on `merge_group`, and none of them declared `permissions:`, so a malicious change that got through review would run in the queue with whatever the default scope allows.  This gives each of them a top-level, read-only `permissions:` block:  - `unit`, `e2e`, `lint`, `verify`, `conformance`: `contents: read`, `actions: read`. `prep-go-runner`'s `styfle/cancel-workflow-action` step fails the job if it cannot read the current workflow run. Its cancel calls already only log errors, and each workflow's `concurrency: cancel-in-progress` cancels superseded runs anyway. In `e2e`, `hack/ci/wait-for-e2e-images.sh` lists this run's jobs through the API. - `check-labels`: `contents: read`. It reads labels from the event payload.  Nothing else in these workflows uses the token's scopes. Artifacts and the Actions cache use the runner's own token, and the `ghcr.io` images and build caches are public and pulled without logging in.  The second commit declares permissions in the other workflows that lacked them, so none depends on the repository default:  - `cache-eviction`: `contents: read`, `actions: write`, to delete a closed PR's Actions caches. - 
 
-- **Issue #15128** (2026-12-03): **docs(api): document that local rate limit buckets reset on config reload**
-  *Symptoms*: # Description  The `rateLimit.local.tokenBucket` docs already say how many buckets each target gets and that each Envoy pod keeps its own. They don't say when a bucket starts over.  A bucket lives in the Envoy route configuration of its HTTP port or HTTPS filter chain. It starts full again whenever the pod restarts or Envoy reloads that route configuration, and that happens on any change to any route served there, including another route owner editing their own HTTPRoute on a shared Gateway. Listener changes reload it too.  This adds that to the `tokenBucket` field docs, states that a local limit is not a guarantee against other users of the Gateway or across replicas (`shareAcrossGateway` only divides the rate), and points to `rateLimit.global` for limits that must hold. The CRD is regenerated. No behaviour change.  # Change Type  /kind documentation  # Changelog  ```release-note Documented that `rateLimit.local` token buckets are kept in memory per proxy replica and start full again when the proxy restarts or reloads the route configuration that holds them, which any route change on the same port or HTTPS filter chain causes. Use `rateLimit.global` for limits that must hold across tenants and replicas. ```  # Additional Notes  Builds on the bucket-scope text from #14932. 
+- **Issue #15164** (2026-12-05): **ci: check the PR description on pull_request and rewrite the release-notes script in Go**
+  *Symptoms*: <!-- Thanks for opening a PR! Please delete any sections that don’t apply. -->  # Description  Follow-up to #15141. Since 2026-12-02, GitHub blocks `pull_request_target` on public repositories unless an Actions event policy allows it. As a result, every Labeler run ends in `startup_failure`, and the required `labeler` check never passes. #15141 made the release notes read `/kind` from the PR body, so they no longer need labels. This PR removes the `pull_request_target` trigger rather than waiting for the policy.  - **Labeler runs on `pull_request`.** It has a read-only token and writes no labels. It runs `go run ./hack/utils/releasenotes check`, which fails the PR when:   - the `# Description` section is missing or empty (the old action enforced this too)   - there is no `/kind` line, or a kind is not supported   - the `release-note` block is missing or empty   - the only kinds are `design`, `flake` or `test` and the note is not `NONE`, because the release notes would silently drop that note - **The release-notes script is rewritten in Go.** `hack/generate-release-notes.sh` becomes `go run ./hack/utils/releasenotes generate`, which `make release-notes` and the release workflow call. The generator and the check share one PR-body parser, so they cannot disagree. The tool imports only the standard library, so `go run` downloads no modules. - **Tests.** `hack/utils/releasenotes` has unit tests that run in-process against an `httptest` fake of the GitHub REST API. They compare the
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1155,64 +1191,217 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c47bc6cf` (2026-12-03)
-**Commit Message**: docs(api): document that local rate limit buckets reset on config reload (#15128)
+### Incident Patch 1: `48f44ce9` (2026-12-05)
+**Commit Message**: test(listener): convert gateway listener translator tests to plain Go tests (#15157)
 
 Signed-off-by: omar <[REDACTED_EMAIL]>
 
-**File**: `api/v1alpha1/kgateway/traffic_policy_types.go` (modified, +12/-0)
+**File**: `pkg/kgateway/translator/listener/gateway_listener_translator_suite_test.go` (removed, +0/-13)
 ```diff
-@@ -514,6 +514,18 @@ type LocalRateLimitPolicy struct {
- 	// Gateway. If the Gateway has more than one port or HTTPS filter chain, each
- 	// one enforces the limit separately. To share the bucket across the replicas
- 	// of a Gateway, set shareAcrossGateway.
-+	//
-+	// Buckets are kept in memory by each Envoy pod and are not persisted. A
-+	// bucket starts full, with maxTokens tokens, and starts full again whenever
-+	// the pod restarts or Envoy reloads the configuration that holds the bucket.
-+	// That configuration is the Envoy route configuration of the HTTP port or
-+	// HTTPS filter chain, so any change to any route served there reloads it,
-+	// including a change that another route owner makes to their own HTTPRoute
-+	// on a shared Gateway. Changes to the listener reload it too.
-+	// shareAcrossGateway divides the rate between replicas but does not change
-+	// this. A local rate limit is therefore not a guarantee against other users
-+	// of the Gateway or across replicas. For limits that must hold, use global,
-+	// which counts requests in an external rate limit service.
- 	// +optional
- 	TokenBucket *TokenBucket `json:"tokenBucket,omitempty"`
- 
+@@ -1,13 +0,0 @@
+-package listener_test
+-
+-import (
+-	"testing"
+-
+-	. "github.com/onsi/ginkgo/v2"
+-	. "github.com/onsi/gomega"
+-)
+-
+-func TestListener(t *testing.T) {
+-	RegisterFailHandler(Fail)
+-	RunSpecs(t, "Translator Listener Suite")
+-}
 ```
 
-**File**: `install/helm/kgateway-crds/templates/gateway.kgateway.dev_trafficpolicies.yaml` (modified, +12/-0)
+**File**: `pkg/kgateway/translator/listener/gateway_listener_translator_test.go` (modified, +943/-1062)
 ```diff
-@@ -2027,6 +2027,18 @@ spec:
-                           Gateway. If the Gateway has more than one port or HTTPS filter chain, each
-                           one enforces the limit separately. To share the bucket across the replicas
-                           of a Gateway, set shareAcrossGateway.
+@@ -3,6 +3,7 @@ package listener_test
+ import (
+ 	"context"
+ 	"errors"
++	"testing"
+ 	"time"
+ 
+ 	"github.com/onsi/gomega/types"
+@@ -15,7 +16,6 @@ import (
+ 	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
+ 	gwv1a2 "sigs.k8s.io/gateway-api/apis/v1alpha2"
+ 
+-	. "github.com/onsi/ginkgo/v2"
+ 	. "github.com/onsi/gomega"
+ 
+ 	"github.com/kgateway-dev/kgateway/v2/api/annotations"
+@@ -29,16 +29,130 @@ import (
+ 	"github.com/kgateway-dev/kgateway/v2/pkg/reports"
+ )
+ 
+-var (
++// listenerFixture holds the per-test state: a Gateway with one listener, its
++// reporters, and an empty MergedListeners backed by mock queries.
++type listenerFixture struct {
+ 	ctx              context.Context
+ 	gwListener       gwv1.Listener
+ 	gateway          *gwv1.Gateway
+ 	listenerReporter reporter.ListenerReporter
+ 	statusReporter   reporter.Reporter
+ 	ml               *listener.MergedListeners
+-	ctrl             *gomock.Controller
+ 	queries          *mocks.MockGatewayQueries
+-)
++}
 +
-+                          Buckets are kept in memory by each Envoy pod and are not persisted. A
-+                          bucket starts full, with maxTokens tokens, and starts full again whenever
-+                          the pod restarts or Envoy reloads the configuration that holds the bucket.
-+                          That configuration is the Envoy route configuration of the HTTP port or
-+                          HTTPS filter chain, so any change to any route served there reloads it,
-+                          including a change that another route owner makes to their own HTTPRoute
-+                          on a shared Gateway. Changes to the listener reload it too.
-+                          shareAcrossGateway divides the rate between replicas but does not change
-+                          this. A local rate limit is therefore not a guarantee against other users
-+                          of the Gateway or across replicas. For limits that must hold, use global,
-+                          which counts requests in an external rate limit service.
-                         properties:
-                           fillInterval:
-                             description: |-
++func newListenerFixture(t *testing.T, gwListener gwv1.Listener) *listenerFixture {
++	t.Helper()
++	queries := mocks.NewMockGatewayQueries(gomock.NewController(t))
++	f := &listenerFixture{
++		ctx:        context.Background(),
++		gwListener: gwListener,
++		gateway: &gwv1.Gateway{
++			ObjectMeta: metav1.ObjectMeta{Name: "test-gateway", Namespace: "default"},
++		},
++		queries: queries,
++		ml: &listener.MergedListeners{
++			Listeners: []*listener.MergedListener{},
++			Queries:   queries,
++		},
++	}
++	rm := reports.NewReportMap()
++	f.statusReporter = reports.NewReporter(&rm)
++	f.listenerReporter = f.statusReporter.Gateway(f.gateway).Listener(&f.gwListener)
++	return f
++}
++
++func tcpTestListener() gwv1.Listener {
++	return gwv1.Listener{
++		Name:     "foo-tcp",
++		Protocol: gwv1.TCPProtocolType,
++		Port:     8080,
++	}
++}
++
++func tlsTestListener() gwv1.Listener {
++	return gwv1.Listener{
++		Name:     "foo-tls",
++		Protocol: gwv1.TLSProtocolType,
++		Port:     443,
++		Hostname: new(gwv1.Hostname("example.com")),
++	}
++}
++
++var testTLSSecretRef = gwv1.SecretObjectReference{Name: "test-secret"}
++
++// terminatedTLSTestListener is a TLS listener in Terminate mode, which carries TCPRoutes.
++func terminatedTLSTestListener() gwv1.Listener {
++	return gwv1.Listener{
++		Name:     "foo-tls-tcproute",
++		Protocol: gwv1.TLSProtocolType,
++		Port:     8443,
++		Hostname: new(gwv1.Hostname("example.com")),
++		TLS: &gwv1.ListenerTLSConfig{
++			Mode:            new(gwv1.TLSModeTerminate),
++			CertificateRefs: []gwv1.SecretObjectReference{testTLSSecretRef},
++		},
++	}
++}
++
++func testGatewayParentRefs() []gwv1.ParentReference {
++	return []gwv1.ParentReference{
++		{
++			Name:      gwv1.ObjectName("test-gateway"),
++			Namespace: new(gwv1.Namespace("default")),
++			Kind:      new(gwv1.Kind(wellknown.GatewayKind)),
++		},
++	}
++}
++
++func terminatedTLSBackendRefs() []gwv1.BackendRef {
++	return []gwv1.BackendRef{
++		{
++			BackendObjectReference: gwv1.BackendObjectReference{
++				Name:      "backend-svc1",
++				Namespace: new(gwv1.Namespace("default")),
++				Port:      new(gwv1.PortNumber(3001)),
++			},
++		},
++	}
++}
++
++// expectTLSSecret makes the mock queries return a self-signed certificate for testTLSSecretRef.
++func expectTLSSecret(t *testing.T, queries *mocks.MockGatewayQueries) *gomock.Call {
++	t.Helper()
++	certPEM, keyPEM, err := k8scert.GenerateSelfSignedCertKey("example.com", nil, nil)
++	NewWithT(t).Expect(err).NotTo(HaveOccurred())
++
++	return queries.EXPECT().
++		GetSecretForRef(
++			gomock.Any(),
++			gomock.Any(),
++			wellknown.GatewayGVK.GroupKind(),
++			"default",
++			gomock.Eq(testTLSSecretRef),
++		).
++		Return(&ir.Secret{
++			ObjectSource: ir.ObjectSource{
++				Group:     "",
++				Kind:      "Secret",
++				Namespace: "default",
++				Name:      string(testTLSSecretRef.Name),
++			},
++			Data: map[string][]byte{
++				corev1.TLSCertKey:       certPEM,
++				corev1.TLSPrivateKeyKey: keyPEM,
++			},
++		}, nil)
++}
++
++func findProgrammedCondition(conds []metav1.Condition) *metav1.Condition {
++	for i := range conds {
++		if conds[i].Type == conditions.KgatewayConditionProgrammed {
++			return &conds[i]
++		}
++	}
++	return nil
++}
+ 
+ func lisToIr(l gwv1.Listener) ir.Listener {
+ 	return ir.Listener{
+@@ -104,1195 +218,962 @@ func tlsToIr(tlsRoute *gwv1a2.TLSRoute) *ir.TlsRouteIR {
+ 	return routeir
+ }
+ 
+-var _ = Describe("Translator TCPRoute Listener", func() {
+-	Context("TCP", func() {
+-		BeforeEach(func() {
+-			ctx = context.Background()
+-			ctrl = gomock.NewController(GinkgoT())
+-			queries = mocks.NewMockGatewayQueries(ctrl)
+-
+-			gwListener = gwv1.Listener{
+-				Name:     "foo-tcp",
+-				Protocol: gwv1.TCPProtocolType,
+-				Port:     8080,
+-			}
+-
+-			gateway = &gwv1.Gateway{
+-				ObjectMeta: metav1.ObjectMeta{Name: "test-gateway", Namespace: "default"},
+-			}
+-
+-			rm := reports.NewReportMap()
+-			statusReporter = reports.NewReporter(&rm)
+-			gatewayReporter := statusReporter.Gateway(gateway)
+-			listenerReporter = gatewayReporter.Listener(&gwListener)
+-			ml = &listener.MergedListeners{
+-				Listeners: []*listene
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15129** (2026-12-02): docs(api): warn that grpcStats.statsForAllMethods stats are unbounded (@puertomontt)
-- **PR #15128** (2026-12-03): docs(api): document that local rate limit buckets reset on config reload (@puertomontt)
-- **PR #15121** (2026-11-30): ci(e2e): retry the shared e2e image download when the artifact service lags (@chandler-solo)
-- **PR #15098** (closed): fix(sslutils): format IPv4-compatible IPv6 SANs the way Envoy does (@puertomontt)
-- **PR #15097** (2026-11-24): [2.4] fix(listener): match verify-subject-alt-names against the right SAN type (#14760, #15044) (@puertomontt)
-- **PR #15096** (2026-11-24): [2.5] fix(listener): match verify-subject-alt-names against the right SAN type (#14760, #15044) (@puertomontt)
+- **PR #15165** (2026-12-04): ci: declare GITHUB_TOKEN permissions in every workflow, read-only for the merge queue (@chandler-solo)
+- **PR #15164** (2026-12-05): ci: check the PR description on pull_request and rewrite the release-notes script in Go (@chandler-solo)
+- **PR #15163** (2026-12-04): [2.5] ci: backport TLS fixture and release-note fixes (#15141, #15159) (@chandler-solo)
+- **PR #15162** (2026-12-04): [2.4] ci: backport TLS fixture and release-note fixes (#15141, #15159) (@chandler-solo)
+- **PR #15161** (2026-12-04): [2.3] ci: backport TLS fixture and release-note fixes (#15141, #15159) (@chandler-solo)
+- **PR #15160** (2026-12-04): [2.2] ci: backport TLS fixture and release-note fixes (#15141, #15159) (@chandler-solo)
 
 ---
 
@@ -1226,48 +1415,6 @@ Signed-off-by: omar <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. docs(api): document that local rate limit buckets reset on config reload
-
-**RULE**:
-When implementing operations in `api/v1alpha1/kgateway/traffic_policy_types.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `c47bc6cf`: docs(api): document that local rate limit buckets reset on config reload. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/v1alpha1/kgateway/traffic_policy_types.go`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```go
-// Verified production-grade fix pattern:
-	//
-	// Buckets are kept in memory by each Envoy pod and are not persisted. A
-	// bucket starts full, with maxTokens tokens, and starts full again whenever
-	// the pod restarts or Envoy reloads the configuration that holds the bucket.
-	// That configuration is the Envoy route configuration of the HTTP port or
-	// HTTPS filter chain, so any change to any route served there reloads it,
-	// including a change that another route owner makes to their own HTTPRoute
-	// on a shared Gateway. Changes to the listener reload it too.
-	// shareAcrossGateway divides the rate between replicas but does not change
-	// this. A local rate limit is therefore not a guarantee against other users
-	// of the Gateway or across replicas. For limits that must hold, use global,
-	// which counts requests in an external rate limit service.
-```
-
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c47bc6cf` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
