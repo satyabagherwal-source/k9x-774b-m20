@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-05T22:22:28.027Z",
+  "updated_at": "2026-12-05T22:32:30.722Z",
   "stats": {
-    "total_discovered": 14653,
-    "approved_pending_harvest": 13928,
+    "total_discovered": 14668,
+    "approved_pending_harvest": 13942,
     "harvested_count": 0,
-    "rejected_count": 725,
+    "rejected_count": 726,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13931,
-      "OFFICIAL_DOCUMENTATION": 415,
+      "COMMUNITY_AND_EXPERT": 13945,
+      "OFFICIAL_DOCUMENTATION": 416,
       "STANDARDS_AND_SPECIFICATIONS": 190,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 93,
@@ -317321,6 +317321,329 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
         "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-2AC8D77A9073": {
+      "id": "SRC-2AC8D77A9073",
+      "url": "http://127.0.0.1:4747/api/deduplicate%60",
+      "title": "http://127.0.0.1:4747/api/deduplicate%60",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-05T22:32:29.117Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
+        "fileName": "tickernelz-opencode-mem-learnings.md"
+      }
+    },
+    "SRC-9073C8E608DB": {
+      "id": "SRC-9073C8E608DB",
+      "url": "https://svelte.dev/e/each_key_duplicate%60",
+      "title": "https://svelte.dev/e/each_key_duplicate%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T22:32:29.228Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
+        "fileName": "tickernelz-opencode-mem-learnings.md"
+      }
+    },
+    "SRC-1165A0BF7517": {
+      "id": "SRC-1165A0BF7517",
+      "url": "https://github.com/tickernelz/opencode-mem/pull/541",
+      "title": "https://github.com/tickernelz/opencode-mem/pull/541",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T22:32:29.344Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
+        "fileName": "tickernelz-opencode-mem-learnings.md"
+      }
+    },
+    "SRC-14D3FF552F16": {
+      "id": "SRC-14D3FF552F16",
+      "url": "https://inference-api.worldrouter.ai`/",
+      "title": "https://inference-api.worldrouter.ai`/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T22:32:29.457Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
+        "fileName": "tickernelz-opencode-mem-learnings.md"
+      }
+    },
+    "SRC-FB48C1598A68": {
+      "id": "SRC-FB48C1598A68",
+      "url": "https://www.requesty.ai/",
+      "title": "https://www.requesty.ai/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T22:32:29.588Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
+        "fileName": "tickernelz-opencode-mem-learnings.md"
+      }
+    },
+    "SRC-9EC7A6EDF40F": {
+      "id": "SRC-9EC7A6EDF40F",
+      "url": "https://router.requesty.ai/v1%60",
+      "title": "https://router.requesty.ai/v1%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T22:32:29.698Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
+        "fileName": "tickernelz-opencode-mem-learnings.md"
+      }
+    },
+    "SRC-8DCC872BD0EC": {
+      "id": "SRC-8DCC872BD0EC",
+      "url": "https://router.eu.requesty.ai/v1%60",
+      "title": "https://router.eu.requesty.ai/v1%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T22:32:29.811Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
+        "fileName": "tickernelz-opencode-mem-learnings.md"
+      }
+    },
+    "SRC-D56D91234C09": {
+      "id": "SRC-D56D91234C09",
+      "url": "https://router.requesty.ai`/",
+      "title": "https://router.requesty.ai`/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T22:32:29.929Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
+        "fileName": "tickernelz-opencode-mem-learnings.md"
+      }
+    },
+    "SRC-A48CE4B777AB": {
+      "id": "SRC-A48CE4B777AB",
+      "url": "https://inference-api.worldrouter.ai`./",
+      "title": "https://inference-api.worldrouter.ai`./",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T22:32:30.040Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
+        "fileName": "tickernelz-opencode-mem-learnings.md"
+      }
+    },
+    "SRC-511AF18BF056": {
+      "id": "SRC-511AF18BF056",
+      "url": "https://router.eu.requesty.ai/v1%60%E3%80%82%E7%A4%BA%E4%BE%8B%EF%BC%9A",
+      "title": "https://router.eu.requesty.ai/v1%60%E3%80%82%E7%A4%BA%E4%BE%8B%EF%BC%9A",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T22:32:30.150Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
+        "fileName": "tickernelz-opencode-mem-learnings.md"
+      }
+    },
+    "SRC-F9B51AC76523": {
+      "id": "SRC-F9B51AC76523",
+      "url": "https://router.requesty.ai`./",
+      "title": "https://router.requesty.ai`./",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T22:32:30.279Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
+        "fileName": "tickernelz-opencode-mem-learnings.md"
+      }
+    },
+    "SRC-71D54CFFEA44": {
+      "id": "SRC-71D54CFFEA44",
+      "url": "https://router.requesty.ai/v1",
+      "title": "https://router.requesty.ai/v1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T22:32:30.388Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
+        "fileName": "tickernelz-opencode-mem-learnings.md"
+      }
+    },
+    "SRC-BF7759AA7A15": {
+      "id": "SRC-BF7759AA7A15",
+      "url": "https://app.requesty.ai/api-keys",
+      "title": "https://app.requesty.ai/api-keys",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T22:32:30.500Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
+        "fileName": "tickernelz-opencode-mem-learnings.md"
+      }
+    },
+    "SRC-A6C83B74D076": {
+      "id": "SRC-A6C83B74D076",
+      "url": "https://docs.requesty.ai/",
+      "title": "https://docs.requesty.ai/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T22:32:30.611Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
+        "fileName": "tickernelz-opencode-mem-learnings.md"
+      }
+    },
+    "SRC-4AB77CABED60": {
+      "id": "SRC-4AB77CABED60",
+      "url": "https://router.eu.requesty.ai/v1",
+      "title": "https://router.eu.requesty.ai/v1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-05T22:32:30.722Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
+        "fileName": "tickernelz-opencode-mem-learnings.md"
       }
     }
   }

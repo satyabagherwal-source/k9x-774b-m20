@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-1G0Y",
-    "timestamp": "2026-12-04T04:44:17.122Z",
-    "repository": "webAI-Official/TwIL-8B",
-    "learningId": "learn-huggingface-webai-official-twil-8b",
-    "contentHash": "19bfcbe5ddce1e1ac61a9410f9060e0f2029dfc79a3e52243444cac03d92d408",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-1MDT",
-    "timestamp": "2026-12-04T04:44:25.361Z",
-    "repository": "czy0729/Bangumi",
-    "learningId": "learn-github-czy0729-bangumi",
-    "contentHash": "020072e9c1209bf460f445cabc3c6086ca483cde9afe3d916ee78b8bd73ebe52",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-1R6I",
     "timestamp": "2026-12-04T04:44:31.578Z",
     "repository": "paradedb/paradedb",
@@ -7490,6 +7460,36 @@
     "repository": "Open-Source-Legal/OpenContracts",
     "learningId": "learn-github-open-source-legal-opencontracts",
     "contentHash": "4b7f56aacd2750f1f42c69c47cbd8631bf58bc399b2ec15bfa5d7b4ce584b8f9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-MMHV",
+    "timestamp": "2026-12-05T22:32:11.107Z",
+    "repository": "openai/clip-vit-base-patch32",
+    "learningId": "learn-huggingface-openai-clip-vit-base-patch32",
+    "contentHash": "0c5631cb0ca672d617104456f322a68ab32def1f5cbe5a7d0f037bd65a4ef988",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261205-MWX1",
+    "timestamp": "2026-12-05T22:32:24.613Z",
+    "repository": "tickernelz/opencode-mem",
+    "learningId": "learn-github-tickernelz-opencode-mem",
+    "contentHash": "cb5d4e31d629d6109965d9dc3a9c839943a06de8daa202516d6c5fc3520b5856",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

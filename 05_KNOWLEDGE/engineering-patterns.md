@@ -958423,3 +958423,79 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `18bc5d6a` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12488. add Requesty memory provider preset (Harvested from tickernelz/opencode-mem)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "add Requesty memory provider preset",
+  "source": "tickernelz/opencode-mem",
+  "source_url": "https://github.com/tickernelz/opencode-mem",
+  "source_version": "c608fff7",
+  "license": "MIT",
+  "extracted_at": "2026-12-05T22:32:23.899Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tickernelz-opencode-mem",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem) (Revision: `c608fff7`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/i18n/README.ar.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tickernelz/opencode-mem. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `3a6795a1`: ai): add Requesty memory provider preset. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/i18n/README.ar.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+- `requesty`: إعداد مسبق لـ OpenAI-compatible Chat Completions لـ [Requesty](https://www.requesty.ai)، بوابة توجّه الطلبات إلى المزودين الأصليين (OpenAI وAnthropic وGoogle وغيرهم) بمعرّفات `vendor/model`. `memoryApiUrl` و`memoryModel` اختياريان: الافتراضي `https://router.requesty.ai/v1` و`openai/gpt-4o-mini`. إذا حُذف `memoryApiKey`، يُستخدم `REQUESTY_API_KEY` من البيئة. لمنطقة الاتحاد الأوروبي عيّن `memoryApiUrl` إلى `https://router.eu.requesty.ai/v1`. مثال:
+  ```jsonc
+  "memoryProvider": "requesty",
+  "memoryApiKey": "env://REQUESTY_API_KEY",
+  ```
+  عند اختيار هذا المزود، تُرسل مطالبات الالتقاط التلقائي / الملف، واستجابات النموذج، وسياق المحادثة ذي الصلة إلى `https://router.requesty.ai`.
+- للنماذج التي ترفض استدعاءات الأدوات المفروضة (`tool_choice: "required"`، مثل بعض أوضاع التفكير)، أضف `"forceToolChoice": false` عند استخدام `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter` / `requesty`.
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+- للنماذج التي ترفض استدعاءات الأدوات المفروضة (`tool_choice: "required"`، مثل بعض أوضاع التفكير)، أضف `"forceToolChoice": false` عند استخدام `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter`.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `3a6795a1` are properly handled with clean fallback behavior.

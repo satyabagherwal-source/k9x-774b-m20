@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T22:22:28.366Z",
+  "last_updated": "2026-12-05T22:32:31.816Z",
   "directives": [
     {
       "id": "CD-001",
@@ -111507,6 +111507,37 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-05",
       "domain_letter": "J"
+    },
+    {
+      "id": "CD-MX56",
+      "directive_title": "add Requesty memory provider preset",
+      "source_repo": "tickernelz/opencode-mem",
+      "source_commit": "c608fff7",
+      "staged_file": "11_INBOX/candidate-directives/CD-MX56-add-requesty-memory-provider-preset.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-N1W5",
+      "directive_title": "ai): add Requesty memory provider preset",
+      "source_repo": "tickernelz-opencode-mem-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-N1W5-ai-add-requesty-memory-provider-preset.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-6499C0",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6499C0-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-05"
     }
   ]
 }

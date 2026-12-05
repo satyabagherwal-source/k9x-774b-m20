@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md`  
 > **Source**: github ([https://github.com/tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem))  
-> **Source Version**: `28d743b4`  
+> **Source Version**: `c608fff7`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T23:55:05.079Z  
+> **Timestamp**: 2026-12-05T22:32:23.180Z  
 > **Learning ID**: `learn-github-tickernelz-opencode-mem`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T23:55:05.073Z  
+> **Harvest Timestamp**: 2026-12-05T22:32:23.175Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: OpenCode plugin that gives coding agents persistent memory using local vector database
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 1922 stars
+- **Stars / Engagement**: 1921 stars
 
 ---
 
@@ -1102,1034 +1102,255 @@ console.log("wrote", out, `${resvg.width}x${resvg.height}`);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `70454de3` (2026-12-04)
-**Commit Message**: fix: keep empty-body POSTs alive and detect embedding config mismatches (#545)
+### Incident Patch 1: `3a6795a1` (2026-12-05)
+**Commit Message**: feat(ai): add Requesty memory provider preset (#550)
 
-* fix: keep empty-body POSTs alive and detect embedding config mismatches
+* feat(ai): add Requesty memory provider preset
 
-Empty-body Web UI POSTs no longer attach an unread request stream (#542).
-Shard metadata now stores an embedding config fingerprint so prefix/pooling
-changes trigger re-embed even when dimensions are unchanged (#543).
+* test(ai): cover Requesty preset config resolution
 
-* fix(ci): unblock smoke tests and isolate embedding fingerprint module
+* docs: document the Requesty memory provider preset
 
-Move fingerprint helpers out of embedding.ts so service mocks no longer
-break shard writes. Fix nested OpenCode fixture path and pre-existing
-host/recall/libsql test gaps that fail full `bun test` in package smoke.
+* chore(ai): tidy Requesty preset docs comments
 
-* fix(ci): align package smoke with V2-native plugin export
+Drop duplicate provider-type and forceToolChoice comment lines and the repeated worldrouter id in the config template.
 
-3.0 no longer exposes plugin.server; assert setup instead so pack smoke
-matches the host loader contract tests.
+---------
 
-* fix(ci): point nested fixture at dist/embedding onnxruntime resolve
+Co-authored-by: Thibault Jaigu <[REDACTED_EMAIL]>
 
-Missed one leftover dist/services path after the embedding module move.
-
-* fix(turso): preserve deleted_at when migrating legacy BLOB shards
-
-Soft-deleted memories were re-activated on Legacy→Turso because row
-import never restored deleted_at after insert. Mirror the re-embed path
-and keep t
-
-**File**: `AGENTS.md` (modified, +38/-69)
+**File**: `.github/i18n/README.ar.md` (modified, +7/-1)
 ```diff
-@@ -1,96 +1,65 @@
- # AGENTS.md
+@@ -663,6 +663,12 @@ memory({ mode: "import", inputPath: "./memories.json" });
+   "memoryApiKey": "env://WORLDROUTER_API_KEY",
+   ```
+   عند اختيار هذا المزود، تُرسل مطالبات الالتقاط التلقائي / الملف، واستجابات النموذج، وسياق المحادثة ذي الصلة إلى `https://inference-api.worldrouter.ai`.
++- `requesty`: إعداد مسبق لـ OpenAI-compatible Chat Completions لـ [Requesty](https://www.requesty.ai)، بوابة توجّه الطلبات إلى المزودين الأصليين (OpenAI وAnthropic وGoogle وغيرهم) بمعرّفات `vendor/model`. `memoryApiUrl` و`memoryModel` اختياريان: الافتراضي `https://router.requesty.ai/v1` و`openai/gpt-4o-mini`. إذا حُذف `memoryApiKey`، يُستخدم `REQUESTY_API_KEY` من البيئة. لمنطقة الاتحاد الأوروبي عيّن `memoryApiUrl` إلى `https://router.eu.requesty.ai/v1`. مثال:
++  ```jsonc
++  "memoryProvider": "requesty",
++  "memoryApiKey": "env://REQUESTY_API_KEY",
++  ```
++  عند اختيار هذا المزود، تُرسل مطالبات الالتقاط التلقائي / الملف، واستجابات النموذج، وسياق المحادثة ذي الصلة إلى `https://router.requesty.ai`.
  
--Guidance for coding agents working on **opencode-mem** — a persistent memory plugin for OpenCode (Turso/libSQL vector search, auto-capture, web UI).
-+Persistent memory plugin for OpenCode (Turso vector search, auto-capture, Svelte web UI).
+ استكشاف الأخطاء:
  
--## Stack & layout
-+## Stack
- 
--- Runtime / package manager: **Bun**
--- Language: TypeScript (`src/` by domain: `host`, `memory`, `capture`, `profile`, `embedding`, `storage`, `ai`, `server`, `skills`, `shared`), Svelte UI (`web/` → `dist/web`)
--- Tests: `tests/` via `bun test`
--- Plugin entrypoints: `src/plugin.ts`, `src/host/`, exports in `package.json` (`./tags` → `dist/memory/tags.js`)
-+| Piece     | Details                                                               |
-+| --------- | --------------------------------------------------------------------- |
-+| Runtime   | **Bun** only (`bun` / `bunx`, not npm/npx)                            |
-+| Backend   | TypeScript under `src/` (folders = domains: host, memory, capture, …) |
-+| UI        | Svelte in `web/`, built to `dist/web`                                 |
-+| Plugin    | Entry `src/plugin.ts` + `src/host/`; tags via package export `./tags` |
-+| Platforms | Apple Silicon / Linux / Windows OK — **not** Intel Mac (`darwin/x64`) |
- 
- ## Commands
- 
- ```bash
- bun install
--bun test
-+bun test                         # full suite (~local Quality/smoke gate)
-+bun test path/to/file.test.ts    # targeted
- bun run typecheck
--bun run check          # format + lint + typecheck
-+bun run check                    # format + lint + typecheck (must be green before PR)
- bun run build
--bun run web:dev        # web UI only
-+bun run web:dev                  # UI only (SIM: OPENCODE_MEM_SIM=1)
- ```
- 
--Prefer `bun` over `npm`/`npx`. Use `bunx` when a one-off binary is needed.
-+## Definition of done (local CI)
- 
--## Commits — Conventional Commits only
-+GitHub runs a matrix (Quality / package smoke / embedding / nested fixture). Locally, before you call a code change done:
- 
--All commits **MUST** follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/):
-+1. Touched tests: `bun test <relevant files>`
-+2. Always when code/config changed: `bun run check`
-+3. When touching packaging, plugin exports, or `src/embedding/**`: `bun run build`, then consider `node scripts/smoke-test.mjs` after pack if needed
-+4. Nested OpenCode / real ONNX embedding smokes are heavy — run only when those paths change (`scripts/verify-*.mjs`)
- 
--```
--<type>[optional scope]: <description>
--
--[optional body]
--
--[optional footer(s)]
--```
--
--### Allowed types
--
--| Type       | Use for                                   |
--| ---------- | ----------------------------------------- |
--| `feat`     | New user-facing capability (MINOR)        |
--| `fix`      | Bug fix (PATCH)                           |
--| `docs`     | Docs / README / comments only             |
--| `style`    | Formatting; no logic change               |
--| `refactor` | Internal change; no feat/fix              |
--| `perf`     | Performance improvement                   |
--| `test`     | Tests only                                |
--| `build`    | Build system / bundling                   |
--| `ci`       | CI workflows / hooks                      |
--| `chore`    | Maintenance, deps, release plumbing       |
--| `revert`   | Reverts; reference SHAs in `Refs:` footer |
-+Do **not** claim CI is green from local alone; do claim the gates above passed.
- 
--### Rules
-+## Git — Conventional Commits required
- 
--- Description: imperative, concise, no trailing period (`fix: harden provider discovery`)
--- Scope (optional): area of the change, e.g. `feat(turso):`, `fix(ai):`, `chore(deps):`
--- Breaking changes: `!` after type/scope **or** a `BREAKING CHANGE:` footer
--- One logical change per commit when practical
--- Do **not** invent types outside the table above
--
--Examples from this repo:
-+Use [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) for every commit **and** (with squash-merge) the **PR title**.
- 
- ```
--feat(config): add opencodeVariant for internal LLM calls
--fix(v2): refresh connected providers after late host registration
--chore(deps): bump the minor-and-patch group across 2 directories
-+<type>[optional scope]: <description>
- ```
- 
--## Pull requests
--
--**Cleanest workflow (preferred):** squash-merge. Then only the **PR title** lands on `main` as the commit — so the title **MUST** be a valid Conventional Commit subject (same rules as commits).
--
--| Part     | Format                                                                             |
--| -------- | ---------------------------------------------------------------------------------- |
--| PR title | Conventional Commit subject (`fix(ai): …`, `feat(turso): …`)                       |
--| PR body  | Free-form — use `.github/PULL_REQUEST_TEMPLATE.md` (Summary, Test plan, Checklist) |
-+Allowed types: `feat` `fix` `docs` `style` `refactor` `perf` `test` `build` `ci` `chore` `r
+@@ -705,7 +711,7 @@ memory({ mode: "import", inputPath: "./memories.json" });
+ - إذا أبلغ الالتقاط التلقائي أن مزودًا غير متصل، أكّد اسم المزود بـ `opencode providers list` وأعد ذلك المزود في opencode أولًا.
+ - إذا أعاد وكيل أو مزود مخصص نصًا عاديًا بدل مخرجات منظمة/أدوات، اختر نموذجًا/مزودًا آخر أو استخدم أحد أوضاع المزود اليدوية أعلاه.
+ - للنماذج التي ترفض `temperature`، أضف `"memoryTemperature": false` عند استخدام إعداد API اليدوي.
+-- للنماذج التي ترفض استدعاءات الأدوات المفروضة (`tool_choice: "required"`، مثل بعض أوضاع التفكير)، أضف `"forceToolChoice": false` عند استخدام `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter`.
++- للنماذج التي ترفض استدعاءات الأدوات المفروضة (`tool_choice: "required"`، مثل بعض أوضاع التفكير)، أضف `"forceToolChoice": false` عند استخدام `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter` / `requesty`.
+ - لـ `opencodeProvider` / `opencodeModel` (مثل DeepSeek V4 thinking)، ما زال OpenCode يرسل `tool_choice` مفروضًا للمخرجات المنظمة. يعطّل opencode-mem التفكير على الوكيل الداخلي `opencode-mem-structured` (ويعيده في `chat.params` بعد دمج المتغير) حتى يكتمل الالتقاط التلقائي وتعلّم الملف. وكيل الدردشة التفاعلي لديك دون تغيير. إذا فشل الالتقاط ما زال بخطأ تفكير/`tool_choice`، اختر نموذجًا غير تفكير لـ `opencodeModel` أو أعد رجوعًا يدويًا كاملًا (`memoryModel` + `memoryApiUrl`).
+ - **`opencode-claude-auth` / Claude Code:** يستخدم الالتقاط التلقائي OpenCode مع مزودك `anthropic` المصادق. غالبًا ما يتكرر `format: json_schema` المفروض مع Claude-auth، لذا يستخدم opencode-mem مسار **نص-JSON** يحافظ على المصادقة لـ `opencodeProvider: "anthropic"` (بدون أدوات `StructuredOutput` مفروضة؛ تُحلَّل الرد بـ Zod). ما زال مراقب الخطوات يجهض الجلسات الداخلية الجامحة بعد خطوتين. إذا فشل الالتقاط ما زال، أعد رجوع Anthropic بمفتاح API يدوي كامل (`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`) — لا يمكن إعادة استخدام Claude Pro/Max OAuth خارج OpenCode.
+ - **المنصات غير المدعومة:** Intel Mac (`darwin/x64`) غير مدعوم — `@tursodatabase/database` وإصدارات `onnxruntime-node` الثابتة (المثبّت `1.31.1`) لا توفّر ربطًا أصليًا لـ x64. استخدم Apple Silicon أو Linux أو Windows، أو نقطة نهاية تضمين بعيدة عبر `embeddingApiUrl` + `embeddingApiKey`. MLX غير مدعوم.
 ```
 
-**File**: `docs/MIGRATION-3.0.md` (modified, +11/-11)
+**File**: `.github/i18n/README.de.md` (modified, +7/-1)
 ```diff
-@@ -18,16 +18,16 @@ Deliberate upgrade:
+@@ -682,6 +682,12 @@ Manuelle `memoryProvider`-Modi:
+   "memoryApiKey": "env://WORLDROUTER_API_KEY",
+   ```
+   Wenn dieser Provider gewählt ist, werden Auto-Capture- / Profil-Prompts, Modellantworten und relevanter Gesprächskontext an `https://inference-api.worldrouter.ai` übertragen.
++- `requesty`: OpenAI-kompatibles Chat-Completions-Preset für [Requesty](https://www.requesty.ai), ein Gateway, das an First-Party-Provider (OpenAI, Anthropic, Google und weitere) mit `vendor/model`-IDs weiterleitet. `memoryApiUrl` und `memoryModel` sind optional: sie defaulten auf `https://router.requesty.ai/v1` und `openai/gpt-4o-mini`. Fehlt `memoryApiKey`, wird `REQUESTY_API_KEY` aus der Umgebung verwendet. Für die EU-Region setze `memoryApiUrl` auf `https://router.eu.requesty.ai/v1`. Beispiel:
++  ```jsonc
++  "memoryProvider": "requesty",
++  "memoryApiKey": "env://REQUESTY_API_KEY",
++  ```
++  Wenn dieser Provider gewählt ist, werden Auto-Capture- / Profil-Prompts, Modellantworten und relevanter Gesprächskontext an `https://router.requesty.ai` übertragen.
  
- ## Config removals / renames
+ Fehlerbehebung:
  
--| Before (2.x)                                                                  | After (3.0)                                                                                                          |
--| ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
--| `chatMessage.injectOn`                                                        | Removed — context refreshes on every authored turn                                                                   |
--| `chatMessage.recall: "recent"`                                                | Use `"relevant"` or `"both"` (warns, then falls back to `"relevant"`)                                                |
--| `maxProfileItems`, `userProfileDisplayPreferences` / `Patterns` / `Workflows` | Removed (ignored with a warning)                                                                                     |
--| `memoryProvider: "uberllm"`                                                   | `"martllm"` (or a `memoryProviders` entry)                                                                           |
--| `memoryProvider: "google-gemini"`                                             | Removed — use a protocol / preset / `memoryProviders` entry                                                          |
--| Embedding key via bare `OPENAI_API_KEY`                                       | Set `embeddingApiKey` explicitly (`env://…` / literal / `file://…`)                                                  |
--| `embeddingIdleTimeoutMs` default `0`                                          | Default `600000` (10 minutes)                                                                                        |
--| `embeddingUseTaskPrefixes` default `false`                                    | Default `true` (Nomic). Re-embed after upgrade if you relied on unprefixed vectors; set `false` to keep old behavior |
-+| Before (2.x)                                                                  | After (3.0)                                                                                                                                                     |
-+| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-+| `chatMessage.injectOn`                                                        | Removed — context refreshes on every authored turn                                                                                                              |
-+| `chatMessage.recall: "recent"`                                                | Use `"relevant"` or `"both"` (warns, then falls back to `"relevant"`)                                                                                           |
-+| `maxProfileItems`, `userProfileDisplayPreferences` / `Patterns` / `Workflows` | Removed (ignored with a warning)                                                                                                                                |
-+| `memoryProvider: "uberllm"`                                                   | `"martllm"` (or a `memoryProviders` entry)                                                                                                                      |
-+| `memoryProvider: "google-gemini"`                                             | Removed — use a protocol / preset / `memoryProviders` entry                                                                                                     |
-+| Embedding key via bare `OPENAI_API_KEY`                                       | Set `embeddingApiKey` explicitly (`env://…` / literal / `file://…`)                                                                                             |
-+| `embeddingIdleTimeoutMs` default `0`                                          | Default `600000` (10 minutes)                                                                                                                                   |
-+| `embeddingUseTaskPrefixes` default `false`                                    | Default `true` (Nomic). Web UI detects the prefix/config fingerprint mismatch and offers re-embed; set `false` to keep old unprefixed vectors without migrating |
- 
- `databaseEncryptionEnabled` remains **opt-in** (`false` by default). If you enable encryption on an already-modern Turso store, 3.0 preserves `session_id`, soft-deleted trash (`deleted_at`), and the schema `user_version` watermark. Interrupted encrypt swaps are recovered from a `.encrypt-swap.json` journal on the next startup (same idea as re-embed).
- 
-@@ -77,5 +77,5 @@ Built-in vendor presets remain selectable via `memoryProvider`, but new vendors
-
+@@ -725,7 +731,7 @@ Fehlerbehebung:
+ - Meldet Auto-Capture, dass ein Provider nicht verbunden ist, den Provider-Namen mit `opencode providers list` bestätigen und diesen Provider zuerst in opencode konfigurieren.
+ - Gibt ein Proxy oder Custom-Provider Klartext statt strukturierter/Tool-Ausgabe zurück, ein anderes Modell/einen anderen Provider wählen oder einen der manuellen Provider-Modi oben nutzen.
+ - Für Modelle, die `temperature` ablehnen, bei manueller API-Konfiguration `"memoryTemperature": false` hinzufügen.
+-- Für Modelle, die erzwungene Tool-Calls ablehnen (`tool_choice: "required"`, z. B. manche Thinking-Modi), bei `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter` `"forceToolChoice": false` hinzufügen.
++- Für Modelle, die erzwungene Tool-Calls ablehnen (`tool_choice: "required"`, z. B. manche Thinking-Modi), bei `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter` / `requesty` `"forceToolChoice": false` hinzufügen.
+ - Bei `opencodeProvider` / `opencodeModel` (z. B. DeepSeek V4 Thinking) sendet OpenCode weiterhin erzwungenes `tool_choice` für strukturierte Ausgabe. opencode-mem deaktiviert Thinking auf dem internen Agenten `opencode-mem-structured` (und wendet das in `chat.params` nach Variant-Merge erneut an), damit Auto-Capture und Profil-Lernen abschließen können. Dein interaktiver Chat-Agent bleibt unverändert. Scheitert Capture weiterhin mit einem Thinking-/`tool_choice`-Fehler, für `opencodeModel` ein Non-Thinking-Modell wählen oder einen vollständigen manuellen Fallback konfigurieren (`memoryModel` + `memoryApiUrl`).
+ - **`opencode-claude-auth` / Claude Code:** Auto-Capture nutzt OpenCode mit deinem authentifizierten `anthropic`-Provider. Erzwungenes `format: json_schema` loopt oft mit Claude-Auth, daher nutzt opencode-mem einen Auth-erhaltenden **Text-JSON**-Pfad für `opencodeProvider: "anthropic"` (keine erzwungenen `StructuredOutput`-Tools; Antwort wird mit Zod geparst). Ein Step-Watchdog bricht runaway interne Sitzungen nach 2 Schritten weiterhin ab. Scheitert Capture weiterhin, einen vollständigen manuellen Anthropic-API-Key-Fallback konfigurieren (`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`) — Claude Pro/Max OAuth lässt sich außerhalb von OpenCode nicht wiederverwenden.
+ - **Nicht unterstützte Plattformen:** Intel Mac (`darwin/x64`) wird nicht unterstützt — `@tursodatabase/database` und feste `onnxruntime-node`-Releases (gepinnt `1.31.1`) liefern kein natives x64-Binding. Apple Silicon, Linux oder Windows nutzen, oder einen Remote-Embedding-Endpoint über `embeddingApiUrl` + `embeddingApiKey`. MLX wird nicht unterstützt.
 ```
 
-**File**: `scripts/smoke-test.mjs` (modified, +3/-1)
+**File**: `.github/i18n/README.fr.md` (modified, +7/-1)
 ```diff
-@@ -5,7 +5,9 @@ const tagsModule = await import("opencode-mem/tags");
+@@ -600,6 +600,12 @@ Modes manuels de `memoryProvider` :
+   "memoryApiKey": "env://WORLDROUTER_API_KEY",
+   ```
+   Quand ce fournisseur est choisi, les prompts d'auto-capture / de profil, les réponses du modèle et le contexte de conversation pertinent sont transmis à `https://inference-api.worldrouter.ai`.
++- `requesty` : préréglage Chat Completions compatible OpenAI pour [Requesty](https://www.requesty.ai), une passerelle qui route vers les fournisseurs d'origine (OpenAI, Anthropic, Google et d'autres) avec des identifiants `vendor/model`. `memoryApiUrl` et `memoryModel` sont optionnels: ils valent par défaut `https://router.requesty.ai/v1` et `openai/gpt-4o-mini`. Si `memoryApiKey` est omis, `REQUESTY_API_KEY` de l'environnement est utilisée. Pour la région UE, définissez `memoryApiUrl` sur `https://router.eu.requesty.ai/v1`. Exemple :
++  ```jsonc
++  "memoryProvider": "requesty",
++  "memoryApiKey": "env://REQUESTY_API_KEY",
++  ```
++  Quand ce fournisseur est choisi, les prompts d'auto-capture / de profil, les réponses du modèle et le contexte de conversation pertinent sont transmis à `https://router.requesty.ai`.
  
- assert.equal(typeof pluginModule.default, "object", "default export must be a plugin object");
- assert.equal(pluginModule.default.id, "opencode-mem", "plugin id must match package name");
--assert.equal(typeof pluginModule.default.server, "function", "plugin server must be callable");
-+assert.equal(typeof pluginModule.default.setup, "function", "plugin setup must be callable");
-+// OpenCode V2-native 3.0: no plugin.server entry (web UI starts from setup).
-+assert.equal(pluginModule.default.server, undefined, "plugin must not export server");
+ Dépannage :
  
- assert.equal(typeof tagsModule.getTags, "function", "getTags export must be callable");
- assert.equal(
+@@ -612,7 +618,7 @@ Dépannage :
+ - Si l'auto-capture rapporte qu'un fournisseur n'est pas connecté, confirmez le nom du fournisseur avec `opencode providers list` et configurez d'abord ce fournisseur dans opencode.
+ - Si un proxy ou un fournisseur personnalisé renvoie du texte brut au lieu d'une sortie structurée/par outil, choisissez un autre modèle/fournisseur ou utilisez l'un des modes de fournisseur manuels ci-dessus.
+ - Pour les modèles qui rejettent `temperature`, ajoutez `"memoryTemperature": false` avec la configuration API manuelle.
+-- Pour les modèles qui rejettent les appels d'outils forcés (`tool_choice: "required"`, p. ex. certains modes de réflexion), ajoutez `"forceToolChoice": false` avec `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter`.
++- Pour les modèles qui rejettent les appels d'outils forcés (`tool_choice: "required"`, p. ex. certains modes de réflexion), ajoutez `"forceToolChoice": false` avec `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter` / `requesty`.
+ - Pour `opencodeProvider` / `opencodeModel` (p. ex. DeepSeek V4 thinking), OpenCode envoie toujours un `tool_choice` forcé pour la sortie structurée. opencode-mem désactive la réflexion sur l'agent interne `opencode-mem-structured` (et la ré-applique dans `chat.params` après fusion de variante) pour que l'auto-capture et l'apprentissage du profil puissent aboutir. Votre agent de chat interactif est inchangé. Si la capture échoue encore avec une erreur de réflexion/`tool_choice`, choisissez un modèle sans réflexion pour `opencodeModel` ou configurez un repli manuel complet (`memoryModel` + `memoryApiUrl`).
+ - **`opencode-claude-auth` / Claude Code :** l'auto-capture utilise OpenCode avec votre fournisseur `anthropic` authentifié. Le `format: json_schema` forcé boucle souvent avec Claude-auth, si bien qu'opencode-mem utilise un chemin **texte-JSON** préservant l'authentification pour `opencodeProvider: "anthropic"` (pas d'outils `StructuredOutput` forcés ; la réponse est analysée avec Zod). Un watchdog d'étape interrompt toujours les sessions internes emballées après 2 étapes. Si la capture échoue encore, configurez un repli manuel complet à clé API Anthropic (`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`) — l'OAuth Claude Pro/Max ne peut pas être réutilisé hors d'OpenCode.
+ - **Plateformes non prises en charge :** les Mac Intel (`darwin/x64`) ne sont pas pris en charge — `@tursodatabase/database` et les releases figées d'`onnxruntime-node` (`1.31.1` épinglée) ne livrent pas de binding natif x64. Utilisez Apple Silicon, Linux ou Windows, ou un endpoint d'embedding distant via `embeddingApiUrl` + `embeddingApiKey`. MLX n'est pas pris en charge.
 ```
 
-**File**: `scripts/verify-nested-onnxruntime-fixture.mjs` (modified, +4/-4)
+**File**: `.github/i18n/README.nl.md` (modified, +7/-1)
 ```diff
-@@ -200,7 +200,7 @@ await Bun.build({
-   log(`compiling OpenCode-shaped Bun host -> ${outfile}`);
-   run("bun", ["build.ts"], hostDir);
+@@ -669,6 +669,12 @@ Handmatige `memoryProvider`-modi:
+   "memoryApiKey": "env://WORLDROUTER_API_KEY",
+   ```
+   Wanneer deze provider is geselecteerd, worden auto-capture- / profielprompts, modelantwoorden en relevante conversatiecontext verzonden naar `https://inference-api.worldrouter.ai`.
++- `requesty`: OpenAI-compatibel Chat Completions-preset voor [Requesty](https://www.requesty.ai), een gateway die doorstuurt naar first-party providers (OpenAI, Anthropic, Google en anderen) met `vendor/model`-ids. `memoryApiUrl` en `memoryModel` zijn optioneel: ze defaulten naar `https://router.requesty.ai/v1` en `openai/gpt-4o-mini`. Als `memoryApiKey` wordt weggelaten, wordt `REQUESTY_API_KEY` uit de omgeving gebruikt. Zet voor de EU-regio `memoryApiUrl` op `https://router.eu.requesty.ai/v1`. Voorbeeld:
++  ```jsonc
++  "memoryProvider": "requesty",
++  "memoryApiKey": "env://REQUESTY_API_KEY",
++  ```
++  Wanneer deze provider is geselecteerd, worden auto-capture- / profielprompts, modelantwoorden en relevante conversatiecontext verzonden naar `https://router.requesty.ai`.
  
--  const embeddingEntry = join(pluginRoot, "dist", "services", "embedding.js");
-+  const embeddingEntry = join(pluginRoot, "dist", "embedding", "embedding.js");
-   const pluginEntry = pathToFileURL(embeddingEntry).href;
-   log(`running compiled host against ${pluginEntry}`);
-   const stdout = run(outfile, [], hostDir, {
-@@ -284,7 +284,7 @@ async function main() {
-   const searchRoots = [pluginRoot, fixtureDir];
-   // Diagnostic-only require anchored at the production embedding file. Production
-   // loading must go through loadLocalTransformersBackend() below.
--  const pluginRequire = createRequire(join(pluginRoot, "dist", "services", "embedding.js"));
-+  const pluginRequire = createRequire(join(pluginRoot, "dist", "embedding", "embedding.js"));
+ Probleemoplossing:
  
-   let directNodeEntry;
-   try {
-@@ -335,7 +335,7 @@ async function main() {
- 
-   // Load production prepare + transformers through the real embedding module path.
-   // This exercises createRuntimeRequire(import.meta) instead of a hand-built absolute require.
--  const embeddingUrl = pathToFileURL(join(pluginRoot, "dist", "services", "embedding.js")).href;
-+  const embeddingUrl = pathToFileURL(join(pluginRoot, "dist", "embedding", "embedding.js")).href;
-   const embeddingMod = await import(embeddingUrl);
-   if (typeof embeddingMod.loadLocalTransformersBackend !== "function") {
-     fail("dist/embedding/embedding.js does not export loadLocalTransformersBackend");
-@@ -359,7 +359,7 @@ async function main() {
-   }
- 
-   const resolveUrl = pathToFileURL(
--    join(pluginRoot, "dist", "services", "onnxruntime-resolve.js")
-+    join(pluginRoot, "dist", "embedding", "onnxruntime-resolve.js")
-   ).href;
-   const { getPinnedOnnxruntimePackageRoot } = await import(resolveUrl);
-   const pinnedRoot = getPinnedOnnxruntimePackageRoot();
+@@ -711,7 +717,7 @@ Probleemoplossing:
+ - Als auto-capture meldt dat een provider niet verbonden is, bevestig de providernaam met `opencode providers list` en configureer die provider eerst in opencode.
+ - Als een proxy of custom provider platte tekst teruggeeft in plaats van structured/tool-output, kies een ander model/provider of gebruik een van de handmatige providermodi hierboven.
+ - Voor modellen die `temperature` weigeren, voeg `"memoryTemperature": false` toe bij handmatige API-configuratie.
+-- Voor modellen die geforceerde tool calls weigeren (`tool_choice: "required"`, bijv. sommige thinking-modi), voeg `"forceToolChoice": false` toe bij `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter`.
++- Voor modellen die geforceerde tool calls weigeren (`tool_choice: "required"`, bijv. sommige thinking-modi), voeg `"forceToolChoice": false` toe bij `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter` / `requesty`.
+ - Voor `opencodeProvider` / `opencodeModel` (bijv. DeepSeek V4 thinking) stuurt OpenCode nog steeds geforceerde `tool_choice` voor structured output. opencode-mem schakelt thinking uit op de interne `opencode-mem-structured`-agent (en past dat opnieuw toe in `chat.params` na variant-merge) zodat auto-capture en profiel-leren kunnen voltooien. Je interactieve chatagent blijft ongewijzigd. Als capture nog steeds faalt met een thinking/`tool_choice`-fout, kies een non-thinking model voor `opencodeModel` of configureer een complete handmatige fallback (`memoryModel` + `memoryApiUrl`).
+ - **`opencode-claude-auth` / Claude Code:** auto-capture gebruikt OpenCode met je geauthenticeerde `anthropic`-provider. Geforceerde `format: json_schema` loopt vaak vast met Claude-auth, dus opencode-mem gebruikt een auth-behoudend **text-JSON**-pad voor `opencodeProvider: "anthropic"` (geen geforceerde `StructuredOutput`-tools; antwoord wordt met Zod geparsed). Een step-watchdog breekt runaway interne sessies nog steeds af na 2 stappen. Als capture nog steeds faalt, configureer een complete handmatige Anthropic API-key-fallback (`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`) — Claude Pro/Max OAuth kan niet buiten OpenCode worden hergebruikt.
+ - **Niet-ondersteunde platforms:** Intel Mac (`darwin/x64`) wordt niet ondersteund — `@tursodatabase/database` en vaste `onnxruntime-node`-releases (vastgezet `1.31.1`) leveren geen x64 native binding. Gebruik Apple Silicon, Linux of Windows, of een remote embedding-endpoint via `embeddingApiUrl` + `embeddingApiKey`. MLX wordt niet ondersteund.
 ```
 
-**File**: `src/embedding/embedding-config-fingerprint.ts` (added, +66/-0)
+**File**: `.github/i18n/README.tr.md` (modified, +7/-1)
 ```diff
-@@ -0,0 +1,66 @@
-+import { CONFIG } from "../config.js";
-+
-+/** Fields that define the embedding vector space (persisted + cache key). */
-+export type EmbeddingConfigFingerprintParts = {
-+  model?: string;
-+  pooling?: string;
-+  queryPrefix?: string;
-+  documentPrefix?: string;
-+  useTaskPrefixes?: boolean;
-+  dtype?: string;
-+  dimensions?: number;
-+};
-+
-+export const EMBEDDING_CONFIG_FINGERPRINT_KEY = "embedding_config_fingerprint";
-+
-+/**
-+ * Stable fingerprint for embedding config. Changing any field that alters the
-+ * vector space (model, dims, pooling, prefixes, dtype) invalidates caches and
-+ * triggers shard migration when persisted in `shard_metadata`.
-+ */
-+export function computeEmbeddingConfigFingerprint(
-+  parts: EmbeddingConfigFingerprintParts = {}
-+): string {
-+  return [
-+    parts.model ?? CONFIG.embeddingModel,
-+    parts.pooling ?? CONFIG.embeddingPooling,
-+    parts.queryPrefix ?? CONFIG.embeddingQueryPrefix ?? "",
-+    parts.documentPrefix ?? CONFIG.embeddingDocumentPrefix ?? "",
-+    (parts.useTaskPrefixes ?? CONFIG.embeddingUseTaskPrefixes) ? "1" : "0",
-+    parts.dtype ?? CONFIG.embeddingDtype ?? "",
-+    String(parts.dimensions ?? CONFIG.embeddingDimensions),
-+  ].join("\0");
-+}
-+
-+/**
-+ * Synthesize a 2.x-era fingerprint for shards that never stored one.
-+ * Assumes unprefixed vectors (`useTaskPrefixes: false`, empty custom prefixes)
-+ * while keeping current pooling/dtype so a prefixes-only 3.0 flip is detected
-+ * without forcing re-embed when users keep `embeddingUseTaskPrefixes: false`.
-+ */
-+export function legacyEmbeddingConfigFingerprint(
-+  storedModel: string,
-+  storedDimensions: number
-+): string {
-+  return computeEmbeddingConfigFingerprint({
-+    model: storedModel,
-+    dimensions: storedDimensions,
-+    useTaskPrefixes: false,
-+    queryPrefix: "",
-+    documentPrefix: "",
-+    pooling: CONFIG.embeddingPooling,
-+    dtype: CONFIG.embeddingDtype ?? "",
-+  });
-+}
-+
-+/** Prefer the stored fingerprint; otherwise synthesize the 2.x legacy value. */
-+export function resolveStoredEmbeddingFingerprint(
-+  storedFingerprint: string | null | undefined,
-+  storedModel: string,
-+  storedDimensions: number
-+): string {
-+  if (storedFingerprint != null && storedFingerprint !== "") {
-+    return storedFingerprint;
-+  }
-+  return legacyEmbeddingConfigFingerprint(storedModel, storedDimensions);
-+}
+@@ -667,6 +667,12 @@ Manuel `memoryProvider` modları:
+   "memoryApiKey": "env://WORLDROUTER_API_KEY",
+   ```
+   Bu sağlayıcı seçildiğinde otomatik yakalama / profil prompt’ları, model yanıtları ve ilgili konuşma bağlamı `https://inference-api.worldrouter.ai` adresine iletilir.
++- `requesty`: [Requesty](https://www.requesty.ai) için OpenAI uyumlu Chat Completions ön ayarı; `vendor/model` kimlikleriyle birinci taraf sağlayıcılara (OpenAI, Anthropic, Google ve diğerleri) yönlendiren bir geçittir. `memoryApiUrl` ve `memoryModel` isteğe bağlıdır: varsayılanları `https://router.requesty.ai/v1` ve `openai/gpt-4o-mini`’dir. `memoryApiKey` atlanırsa ortamdan `REQUESTY_API_KEY` kullanılır. AB bölgesi için `memoryApiUrl` değerini `https://router.eu.requesty.ai/v1` olarak ayarlayın. Örnek:
++  ```jsonc
++  "memoryProvider": "requesty",
++  "memoryApiKey": "env://REQUESTY_API_KEY",
++  ```
++  Bu sağlayıcı seçildiğinde otomatik yakalama / profil prompt’ları, model yanıtları ve ilgili konuşma bağlamı `https://router.requesty.ai` adresine iletilir.
+ 
+ Sorun giderme:
+ 
+@@ -712,7 +718,7 @@ Sorun giderme:
+ - Otomatik yakalama bir sağlayıcının bağlı olmadığını bildirirse, sağlayıcı adını `opencode providers list` ile doğrulayın ve önce o sağlayıcıyı opencode’da yapılandırın.
+ - Bir proxy veya özel sağlayıcı yapılandırılmış/araç çıktısı yerine düz metin döndürürse, başka bir model/sağlayıcı seçin veya yukarıdaki manuel sağlayıcı modlarından birini kullanın.
+ - `temperature` reddeden modeller için manuel API yapılandırması kullanırken `"memoryTemperature": false` ekleyin.
+-- Zorlanmış araç çağrılarını (`tool_choice: "required"`, örn. bazı düşünme modları) reddeden modeller için `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter` kullanırken `"forceToolChoice": false` ekleyin.
++- Zorlanmış araç çağrılarını (`tool_choice: "required"`, örn. bazı düşünme modları) reddeden modeller için `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter` / `requesty` kullanırken `"forceToolChoice": false` ekleyin.
+ - `opencodeProvider` / `opencodeModel` için (örn. DeepSeek V4 thinking), OpenCode yapılandırılmış çıktı için hâlâ zorlanmış `tool_choice` gönderir. opencode-mem dahili `opencode-mem-structured` ajanında düşünmeyi devre dışı bırakır (ve varyant birleştirmesinden sonra bunu `chat.params` içinde yeniden uygular); böylece otomatik yakalama ve profil öğrenme tamamlanabilir. Etkileşimli sohbet ajanınız değişmez. Yakalama hâlâ bir thinking/`tool_choice` hatasıyla başarısız olursa, `opencodeModel` için düşünmeyen bir model seçin veya eksiksiz bir manuel yedek yapılandırın (`memoryModel` + `memoryApiUrl`).
+ - **`opencode-claude-auth` / Claude Code:** otomatik yakalama, kimlik doğrulanmış `anthropic` sağlayıcınızla OpenCode kullanır. Zorlanmış `format: json_schema` Claude-auth ile sık sık döngüye girer; bu nedenle opencode-mem `opencodeProvider: "anthropic"` için kimlik doğrulamayı koruyan bir **metin-JSON** yolu kullanır (zorlanmış `StructuredOutput` araçları yok; yanıt Zod ile ayrıştırılır). Bir adım watchdog’u hâlâ 2 adımdan sonra kaçak dahili oturumları iptal eder. Yakalama hâlâ başarısız olursa, eksiksiz bir manuel Anthropic API anahtarı yedeği yapılandırın (`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`) — Claude Pro/Max OAuth OpenCode dışında yeniden kullanılamaz.
+ - **Desteklenmeyen platformlar:** Intel Mac (`darwin/x64`) desteklenmez — `@tursodatabase/database` ve sabit `onnxruntime-node` sürümleri (sabitlenmiş `1.31.1`) x64 yerel bağlayıcı yayınlamaz. Apple Silicon, Linux veya Windows kullanın; ya da `embeddingApiUrl` + `embeddingApiKey` ile uzak bir embedding uç noktası. MLX desteklenmez.
 ```
 
-**File**: `src/embedding/embedding.ts` (modified, +10/-11)
+**File**: `.github/i18n/README.zh.md` (modified, +7/-1)
 ```diff
-@@ -173,16 +173,15 @@ export function applyEmbeddingTaskPrefix(
-   return `${prefix}${text}`;
- }
+@@ -637,6 +637,12 @@ memory({ mode: "import", inputPath: "./memories.json" });
+   "memoryApiKey": "env://WORLDROUTER_API_KEY",
+   ```
+   选择此提供商时，自动捕获 / 画像提示、模型响应与相关对话上下文会传输到 `https://inference-api.worldrouter.ai`。
++- `requesty`：面向 [Requesty](https://www.requesty.ai) 的 OpenAI 兼容 Chat Completions 预设，是一个使用 `vendor/model` 标识路由到第一方提供商（OpenAI、Anthropic、Google 等）的网关。`memoryApiUrl` 与 `memoryModel` 可选，它们默认为 `https://router.requesty.ai/v1` 与 `openai/gpt-4o-mini`。若省略 `memoryApiKey`，则使用环境中的 `REQUESTY_API_KEY`。如需欧盟区域，请将 `memoryApiUrl` 设为 `https://router.eu.requesty.ai/v1`。示例：
++  ```jsonc
++  "memoryProvider": "requesty",
++  "memoryApiKey": "env://REQUESTY_API_KEY",
++  ```
++  选择此提供商时，自动捕获 / 画像提示、模型响应与相关对话上下文会传输到 `https://router.requesty.ai`。
  
--function embeddingCacheFingerprint(): string {
--  return [
--    CONFIG.embeddingModel,
--    CONFIG.embeddingPooling,
--    CONFIG.embeddingQueryPrefix ?? "",
--    CONFIG.embeddingDocumentPrefix ?? "",
--    CONFIG.embeddingUseTaskPrefixes ? "1" : "0",
--    CONFIG.embeddingDtype ?? "",
--  ].join("\0");
--}
-+export {
-+  computeEmbeddingConfigFingerprint,
-+  EMBEDDING_CONFIG_FINGERPRINT_KEY,
-+  legacyEmbeddingConfigFingerprint,
-+  resolveStoredEmbeddingFingerprint,
-+  type EmbeddingConfigFingerprintParts,
-+} from "./embedding-config-fingerprint.js";
-+
-+import { computeEmbeddingConfigFingerprint } from "./embedding-config-fingerprint.js";
+ 故障排除：
  
- type HfTransformers = typeof import("@huggingface/transformers");
- 
-@@ -505,7 +504,7 @@ export class EmbeddingService {
-   }
- 
-   async embed(text: string, options?: EmbedOptions): Promise<Float32Array> {
--    const fingerprint = embeddingCacheFingerprint();
-+    const fingerprint = computeEmbeddingConfigFingerprint();
-     if (this.cachedFingerprint !== fingerprint) {
-       this.clearCache();
-       this.cachedFingerprint = fingerprint;
+@@ -649,7 +655,7 @@ memory({ mode: "import", inputPath: "./memories.json" });
+ - 若自动捕获报告提供商未连接，请用 `opencode providers list` 确认提供商名称，并先在 opencode 中配置该提供商。
+ - 若代理或自定义提供商返回纯文本而非结构化/工具输出，请选择另一模型/提供商，或使用上方手动提供商模式之一。
+ - 对于拒绝 `temperature` 的模型，在使用手动 API 配置时添加 `"memoryTemperature": false`。
+-- 对于拒绝强制工具调用（`tool_choice: "required"`，例如某些思考模式）的模型，在使用 `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter` 时添加 `"forceToolChoice": false`。
++- 对于拒绝强制工具调用（`tool_choice: "required"`，例如某些思考模式）的模型，在使用 `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter` / `requesty` 时添加 `"forceToolChoice": false`。
+ - 对于 `opencodeProvider` / `opencodeModel`（例如 DeepSeek V4 thinking），OpenCode 仍会为结构化输出发送强制的 `tool_choice`。opencode-mem 在内部 `opencode-mem-structured` 代理上禁用思考（并在变体合并后在 `chat.params` 中重新应用），以便自动捕获与画像学习可以完成。你的交互式聊天代理不变。若捕获仍因 thinking/`tool_choice` 错误失败，请为 `opencodeModel` 选择非思考模型，或配置完整的手动回退（`memoryModel` + `memoryApiUrl`）。
+ - **`opencode-claude-auth` / Claude Code：** 自动捕获使用带有你已认证 `anthropic` 提供商的 OpenCode。强制的 `format: json_schema` 常与 Claude-auth 循环，因此 opencode-mem 对 `opencodeProvider: "anthropic"` 使用保留认证的 **text-JSON** 路径（无强制 `StructuredOutput` 工具；用 Zod 解析回复）。步骤看门狗仍会在 2 步后中止失控的内部会话。若捕获仍失败，请配置完整的手动 Anthropic API 密钥回退（`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`）— Claude Pro/Max OAuth 无法在 OpenCode 外重用。
+ - **不支持的平台：** 不支持 Intel Mac（`darwin/x64`） — `@tursodatabase/database` 与固定版本的 `onnxruntime-node` 发行版（固定 `1.31.1`）不提供 x64 原生绑定。请使用 Apple Silicon、Linux 或 Windows，或通过 `embeddingApiUrl` + `embeddingApiKey` 使用远程嵌入端点。不支持 MLX。
 ```
 
-**File**: `src/memory/migration-service.ts` (modified, +111/-27)
+**File**: `README.md` (modified, +7/-1)
 ```diff
-@@ -11,6 +11,11 @@ import { tursoShardManager } from "../storage/turso/shard-manager.js";
- import { tursoConnectionManager } from "../storage/turso/connection-manager.js";
- import { tursoVectorSearch } from "../storage/turso/vector-search.js";
- import { ensureTursoReady } from "../storage/turso/ready.js";
-+import {
-+  computeEmbeddingConfigFingerprint,
-+  EMBEDDING_CONFIG_FINGERPRINT_KEY,
-+  resolveStoredEmbeddingFingerprint,
-+} from "../embedding/embedding-config-fingerprint.js";
- import { embeddingService } from "../embedding/embedding.js";
- import { CONFIG } from "../config.js";
- import { log } from "../shared/logger.js";
-@@ -90,19 +95,28 @@ export async function recoverInterruptedReembedSwaps(): Promise<void> {
-   }
- }
+@@ -762,6 +762,12 @@ Manual `memoryProvider` modes:
+   "memoryApiKey": "env://WORLDROUTER_API_KEY",
+   ```
+   When this provider is selected, auto-capture / profile prompts, model responses, and relevant conversation context are transmitted to `https://inference-api.worldrouter.ai`.
++- `requesty`: OpenAI-compatible Chat Completions preset for [Requesty](https://www.requesty.ai), a gateway that routes to first-party providers (OpenAI, Anthropic, Google and others) with `vendor/model` ids. `memoryApiUrl` and `memoryModel` are optional: they default to `https://router.requesty.ai/v1` and `openai/gpt-4o-mini`. If `memoryApiKey` is omitted, `REQUESTY_API_KEY` from the environment is used. For the EU region set `memoryApiUrl` to `https://router.eu.requesty.ai/v1`. Example:
++  ```jsonc
++  "memoryProvider": "requesty",
++  "memoryApiKey": "env://REQUESTY_API_KEY",
++  ```
++  When this provider is selected, auto-capture / profile prompts, model responses, and relevant conversation context are transmitted to `https://router.requesty.ai`.
  
-+export type EmbeddingMismatchReason = "dimensions" | "embedding_config";
-+
- export interface DimensionMismatch {
-   needsMigration: boolean;
-   configDimensions: number;
-   configModel: string;
-+  configFingerprint: string;
-   shardMismatches: Array<{
-     shardId: number;
-     dbPath: string;
-     storedDimensions: number;
-     storedModel: string;
-+    storedFingerprint: string;
-+    reason: EmbeddingMismatchReason;
-     vectorCount: number;
-   }>;
- }
+ Troubleshooting:
  
-+export interface MigrateToNewModelOptions {
-+  force?: boolean;
-+}
-+
- export interface MigrationProgress {
-   phase: "preparing" | "re-embedding" | "cleanup" | "complete";
-   processed: number;
-@@ -125,36 +139,28 @@ export class MigrationService {
- 
-   async detectDimensionMismatch(): Promise<DimensionMismatch> {
-     await ensureTursoReady();
--    const userShards = await tursoShardManager.getAllShards("user", "");
--    const projectShards = await tursoShardManager.getAllShards("project", "");
--    const allShards = [...userShards, ...projectShards];
--
-+    const allShards = await this.listAllShards();
-+    const configFingerprint = computeEmbeddingConfigFingerprint();
-     const mismatches: DimensionMismatch["shardMismatches"] = [];
- 
-     for (const shard of allShards) {
-       try {
--        const db = await tursoConnectionManager.getConnection(shard.dbPath);
--        const metadataResult = await db.all(
--          `
--          SELECT key, value FROM shard_metadata
--          WHERE key IN ('embedding_dimensions', 'embedding_model')
--        `
--        );
-+        const entry = await this.readShardEmbeddingState(shard);
-+        if (!entry) continue;
- 
--        const metadata = Object.fromEntries(metadataResult.map((row) => [row.key, row.value]));
--        const storedDimensions = parseInt(String(metadata.embedding_dimensions || "0"));
--        const storedModel = String(metadata.embedding_model || "unknown");
--
--        if (storedDimensions !== CONFIG.embeddingDimensions) {
--          const vectorCount = await tursoVectorSearch.countAllVectors(db);
--          mismatches.push({
--            shardId: shard.id,
--            dbPath: shard.dbPath,
--            storedDimensions,
--            storedModel,
--            vectorCount,
--          });
--        }
-+        const dimsMismatch = entry.storedDimensions !== CONFIG.embeddingDimensions;
-+        const fingerprintMismatch = entry.storedFingerprint !== configFingerprint;
-+        if (!dimsMismatch && !fingerprintMismatch) continue;
-+
-+        mismatches.push({
-+          shardId: shard.id,
-+          dbPath: shard.dbPath,
-+          storedDimensions: entry.storedDimensions,
-+          storedModel: entry.storedModel,
-+          storedFingerprint: entry.storedFingerprint,
-+          reason: dimsMismatch ? "dimensions" : "embedding_config",
-+          vectorCount: entry.vectorCount,
-+        });
-       } catch (error) {
-         log("Migration: error checking shard", {
-           shardId: shard.id,
-@@ -167,13 +173,15 @@ export class MigrationService {
-       needsMigration: mismatches.length > 0,
-       configDimensions: CONFIG.embeddingDimensions,
-       configModel: CONFIG.embeddingModel,
-+      configFingerprint,
-       shardMismatches: mismatches,
-     };
-   }
- 
-   async migrateToNewModel(
-     strategy: "fresh-start" | "re-embed",
--    progressCallback?: (progress: MigrationProgress) => void
-+    progressCallback?: (progress: MigrationProgress) => void,
-+    options?: MigrateToNewModelOptions
-   ): Promise<MigrationResult> {
-     if (this.isRunning) {
-       throw new Error("Migration already running");
-@@ -187,9 +195,14 @@ export class MigrationService {
-     try {
-       releaseOperationLock = acquireTursoOperationLock(`dimension-${strategy}`);
-       const heartbeat = releaseOperationLock.heartbeat;
--      const mismatch = await this.detectDimensionMismatch();
-+      let mismatch = await this.detectDimensionMismatch();
-       heartbeat();
- 
-+      if (!mismatch.needsMigration && options?.force) {
-+        mismatch = await this.collectAllShardsForMigration();
-+        heartbeat();
-+      }
-+
-       if (!mismatch.needsMigration) {
-         return {
-           success: true,
-@@ -222,6 +235,77 @@ export class MigrationService {
-     }
-   }
- 
-+  private async listAllShards(): Promise<S
+@@ -804,7 +810,7 @@ Troubleshooting:
+ - If auto-capture reports that a provider is not connected, confirm the provider name with `opencode providers list` and configure that provider in opencode first.
+ - If a proxy or custom provider returns plain text instead of structured/tool output, choose another model/provider or use one of the manual provider modes above.
+ - For models that reject `temperature`, add `"memoryTemperature": false` when using manual API configuration.
+-- For models that reject forced tool calls (`tool_choice: "required"`, e.g. some thinking modes), add `"forceToolChoice": false` when using `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter`.
++- For models that reject forced tool calls (`tool_choice: "required"`, e.g. some thinking modes), add `"forceToolChoice": false` when using `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter` / `requesty`.
+ - For `opencodeProvider` / `opencodeModel` (e.g. DeepSeek V4 thinking), OpenCode still sends forced `tool_choice` for structured output. opencode-mem disables thinking on the internal `opencode-mem-structured` agent (and re-applies that in `chat.params` after variant merge) so auto-capture and profile learning can complete. Your interactive chat agent is unchanged. If capture still fails with a thinking/`tool_choice` error, pick a non-thinking model for `opencodeModel` or configure a complete manual fallback (`memoryModel` + `memoryApiUrl`).
+ - **`opencode-claude-auth` / Claude Code:** auto-capture uses OpenCode with your authenticated `anthropic` provider. Forced `format: json_schema` often loops with Claude-auth, so opencode-mem uses an auth-preserving **text-JSON** path for `opencodeProvider: "anthropic"` (no forced `StructuredOutput` tools; reply is parsed with Zod). A step watchdog still aborts runaway internal sessions after 2 steps. If capture still fails, configure a complete manual Anthropic API-key fallback (`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`) — Claude Pro/Max OAuth cannot be reused outside OpenCode.
+ - **Unsupported platforms:** If the plugin fails to load a native binding, check the [native database requirements](#prerequisites). For containers that use musl, use a glibc-based Linux image. MLX is not supported.
 ```
 
-**File**: `src/server/api-handlers.ts` (modified, +6/-2)
+**File**: `opencode-mem.example.jsonc` (modified, +14/-4)
 ```diff
-@@ -1146,6 +1146,7 @@ export async function handleDetectMigration(): Promise<
-     needsMigration: boolean;
-     configDimensions: number;
-     configModel: string;
-+    configFingerprint: string;
-     shardMismatches: any[];
-   }>
- > {
-@@ -1159,7 +1160,10 @@ export async function handleDetectMigration(): Promise<
-   }
- }
+@@ -222,8 +222,7 @@
+   // Faster opencode failover: also lower "opencodeTimeoutMs" (default 90000).
+   // "autoCaptureProviderOrder": "external-first",
  
--export async function handleRunMigration(strategy: "fresh-start" | "re-embed"): Promise<
-+export async function handleRunMigration(
-+  strategy: "fresh-start" | "re-embed",
-+  options?: { force?: boolean }
-+): Promise<
-   ApiResponse<{
-     success: boolean;
-     strategy: string;
-@@ -1171,7 +1175,7 @@ export async function handleRunMigration(strategy: "fresh-start" | "re-embed"):
- > {
-   try {
-     const { migrationService } = await import("../memory/migration-service.js");
--    const result = await migrationService.migrateToNewModel(strategy);
-+    const result = await migrationService.migrateToNewModel(strategy, undefined, options);
-     return { success: result.success, data: result };
-   } catch (error) {
-     log("handleRunMigration: error", { error: String(error) });
-```
-
----
-
-### Incident Patch 2: `3a9eb5a5` (2026-12-04)
-**Commit Message**: fix(migration): clarify store open errors and recover encrypt swaps
-
-Stop treating shard open failures as legacy 2.x stores, toast a clear
-2.x prerequisite when the store really is legacy, and journal encryption
-swaps for crash recovery.
-
-**File**: `docs/MIGRATION-3.0.md` (modified, +3/-1)
-```diff
-@@ -29,7 +29,9 @@ Breaking changes for the 3.0 cut. Read this before upgrading from 2.x.
- | `embeddingIdleTimeoutMs` default `0`                                          | Default `600000` (10 minutes)                                                                                        |
- | `embeddingUseTaskPrefixes` default `false`                                    | Default `true` (Nomic). Re-embed after upgrade if you relied on unprefixed vectors; set `false` to keep old behavior |
+-  // Provider type: "api-route" | "atlas-cloud" | "cheaper-inference" | "openai-chat" | "openai-responses" | "anthropic" | "minimax" | "orcarouter" | "runcrate" | "cloudgpu" | "standardcompute" | "martllm" | "aigrow" | "teamorouter" | "onomeo" | "llmtr" | "morse" | "worldrouter"
+-  // Provider type: "api-route" | "atlas-cloud" | "cheaper-inference" | "openai-chat" | "openai-responses" | "anthropic" | "minimax" | "orcarouter" | "runcrate" | "cloudgpu" | "standardcompute" | "martllm" | "aigrow" | "llmtr" | "morse" | "worldrouter";
++  // Provider type: "api-route" | "atlas-cloud" | "cheaper-inference" | "openai-chat" | "openai-responses" | "anthropic" | "minimax" | "orcarouter" | "runcrate" | "cloudgpu" | "standardcompute" | "martllm" | "aigrow" | "teamorouter" | "onomeo" | "llmtr" | "morse" | "worldrouter" | "requesty"
+   // Note: "openai-chat" is a generic OpenAI API-compatible mode.
+   // Any service that follows the OpenAI Chat Completions API can use it via custom "memoryApiUrl".
+   "memoryProvider": "openai-chat",
+@@ -429,6 +428,18 @@
+   //   // conversation context are sent to inference-api.worldrouter.ai.
+   //   // "memoryModel": "deepseek-v4-flash"
  
--`databaseEncryptionEnabled` remains **opt-in** (`false` by default). If you enable encryption on an already-modern Turso store, 3.0 preserves `session_id`, soft-deleted trash (`deleted_at`), and the schema `user_version` watermark.
-+`databaseEncryptionEnabled` remains **opt-in** (`false` by default). If you enable encryption on an already-modern Turso store, 3.0 preserves `session_id`, soft-deleted trash (`deleted_at`), and the schema `user_version` watermark. Interrupted encrypt swaps are recovered from a `.encrypt-swap.json` journal on the next startup (same idea as re-embed).
++  // Requesty (OpenAI-compatible Chat Completions preset, with session support):
++  //   "memoryProvider": "requesty"
++  //   "memoryApiKey": "env://REQUESTY_API_KEY"
++  //   // memoryApiUrl and memoryModel are optional; they default to
++  //   // https://router.requesty.ai/v1 and "openai/gpt-4o-mini".
++  //   // Create a key at https://app.requesty.ai/api-keys (docs: https://docs.requesty.ai).
++  //   // Models use vendor/model ids; for the EU region set
++  //   // "memoryApiUrl": "https://router.eu.requesty.ai/v1".
++  //   // When selected, auto-capture/profile prompts, responses, and relevant
++  //   // conversation context are sent to router.requesty.ai.
++  //   // "memoryModel": "anthropic/claude-haiku-4-5"
 +
-+Shard **open** failures (locks, wrong encryption key, corrupt files) are reported as open errors — they are **not** treated as “legacy store; run 2.x”. Only pending 2.x migration sidecars / non-Turso vector shapes trigger the 2.x prerequisite message.
+   // Groq (OpenAI-compatible, use openai-chat provider):
+   //   "memoryProvider": "openai-chat"
+   //   "memoryModel": "llama-3.3-70b-versatile"
+@@ -457,8 +468,7 @@
+   // Set to false and add "memoryTemperature": false in config when using such models
+   "memoryTemperature": 0.3,
  
- ## Package exports
+-  // Force tool calls on openai-chat / orcarouter / atlas-cloud / cheaper-inference / api-route / runcrate / cloudgpu / standardcompute / martllm / aigrow / teamorouter / onomeo / llmtr / morse / worldrouter (tool_choice: "required"). Default true.
+-  // Force tool calls on openai-chat / orcarouter / atlas-cloud / cheaper-inference / api-route / runcrate / cloudgpu / standardcompute / martllm / aigrow / llmtr / morse / worldrouter (tool_choice: "required"). Default true.
++  // Force tool calls on openai-chat / orcarouter / atlas-cloud / cheaper-inference / api-route / runcrate / cloudgpu / standardcompute / martllm / aigrow / teamorouter / onomeo / llmtr / morse / worldrouter / requesty (tool_choice: "required"). Default true.
+   // Some thinking/reasoning models reject forced tool choice — set false to fall back to "auto":
+   // "forceToolChoice": false,
  
-```
-
-**File**: `src/index.ts` (modified, +8/-2)
-```diff
-@@ -562,7 +562,11 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
-       if (ctx.client?.tui) {
-         const { isTursoMultiProcessLockError } =
-           await import("./storage/turso/connection-manager.js");
-+        const { LEGACY_STORE_UNSUPPORTED } = await import("./storage/turso/legacy-migrator.js");
-         const lockHeld = isTursoMultiProcessLockError(error);
-+        const errorText = String(error);
-+        const needs2xPass =
-+          errorText.includes(LEGACY_STORE_UNSUPPORTED) || errorText.includes("latest 2.x");
-         ctx.client.tui
-           .showToast({
-             body: {
-@@ -571,9 +575,11 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
-                 ? process.platform === "win32"
-                   ? "Memory DB locked by another OpenCode session (Windows is single-owner)"
-                   : "Memory DB locked by another session — close it or restart all OpenCode windows"
--                : "Database migration failed; web UI not started",
-+                : needs2xPass
-+                  ? "Legacy memory store detected. Run the latest opencode-mem 2.x once against this storagePath, then upgrade to 3.0. Web UI not started."
-+                  : `Database startup failed; web UI not started (${errorText})`,
-               variant: "error",
--              duration: 8000,
-+              duration: 10000,
-             },
-           })
-           .catch(() => {});
-```
-
-**File**: `src/storage/turso/encryption-migrator.ts` (modified, +98/-11)
-```diff
-@@ -1,5 +1,12 @@
- import { connect } from "@tursodatabase/database";
--import { existsSync, readdirSync, writeFileSync } from "node:fs";
-+import {
-+  existsSync,
-+  mkdirSync,
-+  readdirSync,
-+  readFileSync,
-+  unlinkSync,
-+  writeFileSync,
-+} from "node:fs";
- import { join } from "node:path";
- import { CONFIG } from "../../config.js";
- import { log } from "../../shared/logger.js";
-@@ -19,6 +26,7 @@ import { TursoDb, type SqlValue } from "./turso-db.js";
- import { tursoShardManager } from "./shard-manager.js";
- 
- const ENCRYPT_MARKER = ".tursodb-encrypted-v1";
-+const ENCRYPT_SWAP_SUFFIX = ".encrypt-swap.json";
- 
- function asSqlValue(value: unknown): SqlValue {
-   if (value == null) return null;
-@@ -260,22 +268,101 @@ async function dumpAndReloadEncrypted(dbPath: string, heartbeat: () => void): Pr
-     await stagedDb.close();
-   }
- 
--  // Pre-swap aborts preserve the plaintext original and may leave a staged temp file.
--  heartbeat();
--  await withSqliteFileLockRetry(() => {
--    copySqliteDatabase(dbPath, backupPath);
--    removeSqliteDatabase(dbPath);
--    renameSqliteDatabase(stagedPath, dbPath);
--  });
-+  // Journal the swap so a crash between backup/remove/rename can be recovered
-+  // on the next startup (same pattern as re-embed).
-+  const swapStatePath = `${dbPath}${ENCRYPT_SWAP_SUFFIX}`;
-   heartbeat();
-+  writeFileSync(swapStatePath, JSON.stringify({ dbPath, stagedPath, backupPath }), "utf-8");
-+  try {
-+    await withSqliteFileLockRetry(() => {
-+      copySqliteDatabase(dbPath, backupPath);
-+      removeSqliteDatabase(dbPath);
-+      renameSqliteDatabase(stagedPath, dbPath);
-+    });
-+    heartbeat();
- 
--  // Verify encrypted open
--  const verify = await connect(dbPath, buildConnectOptions(encryption));
--  await verify.close();
-+    // Verify encrypted open
-+    const verify = await connect(dbPath, buildConnectOptions(encryption));
-+    await verify.close();
-+    unlinkSync(swapStatePath);
-+  } catch (error) {
-+    if (existsSync(dbPath) && existsSync(swapStatePath)) {
-+      unlinkSync(swapStatePath);
-+    }
-+    if (existsSync(stagedPath) && existsSync(dbPath)) {
-+      await withSqliteFileLockRetry(() => removeSqliteDatabase(stagedPath));
-+    }
-+    throw error;
-+  }
- 
-   log("Encrypted database at rest", { dbPath, backupPath });
- }
- 
-+/** Recover DB files left mid-swap by a crashed encryption migration. */
-+export async function recoverInterruptedEncryptSwaps(): Promise<void> {
-+  if (!existsSync(CONFIG.storagePath)) {
-+    mkdirSync(CONFIG.storagePath, { recursive: true });
-+  }
-+
-+  const dirs = [
-+    CONFIG.storagePath,
-+    join(CONFIG.storagePath, "users"),
-+    join(CONFIG.storagePath, "projects"),
-+  ];
-+  for (const dir of dirs) {
-+    if (!existsSync(dir)) continue;
-+    for (const file of readdirSync(dir)) {
-+      if (!file.endsWith(ENCRYPT_SWAP_SUFFIX)) continue;
-+      const statePath = join(dir, file);
-+      const expectedDbPath = statePath.slice(0, -ENCRYPT_SWAP_SUFFIX.length);
-+      try {
-+        const state = JSON.parse(readFileSync(statePath, "utf-8")) as {
-+          dbPath?: string;
-+          stagedPath?: string;
-+          backupPath?: string;
-+        };
-+        const stagedPath = state.stagedPath;
-+        const backupPath = state.backupPath;
-+        const valid =
-+          state.dbPath === expectedDbPath &&
-+          typeof stagedPath === "string" &&
-+          stagedPath.startsWith(`${expectedDbPath}.encrypt-`) &&
-+          stagedPath.endsWith(".tmp") &&
-+          typeof backupPath === "string" &&
-+          backupPath.startsWith(`${expectedDbPath}.pre-encrypt-`) &&
-+          backupPath.endsWith(".bak");
-+        if (!valid) {
-+          throw new Error("invalid encrypt swap state paths");
-+        }
-+
-+        if (existsSync(expectedDbPath)) {
-+          if (existsSync(stagedPath)) {
-+            await withSqliteFileLockRetry(() => removeSqliteDatabase(stagedPath));
-+          }
-+        } else if (existsSync(stagedPath)) {
-+          await withSqliteFileLockRetry(() => {
-+            if (existsSync(expectedDbPath)) removeSqliteDatabase(expectedDbPath);
-+            renameSqliteDatabase(stagedPath, expectedDbPath);
-+          });
-+        } else if (existsSync(backupPath)) {
-+          await withSqliteFileLockRetry(() => {
-+            if (existsSync(expectedDbPath)) removeSqliteDatabase(expectedDbPath);
-+            renameSqliteDatabase(backupPath, expectedDbPath);
-+          });
-+        } else {
-+          throw new Error("neither staged replacement nor source backup exists");
-+        }
-+        unlinkSync(statePath);
-+        log("Recovered interrupted encryption shard swap", { dbPath: expectedDbPath });
-+      } catch (error) {
-+        throw new Error(`Failed to recover encrypt swap ${statePath}: ${String(error)}`, {
-+          cause: error,
-+        });
-+      }
-+    }
-+  }
-+}
-+
- /**
-  * When database encryption is enabled (or a key is configured), convert
-  * plaintext shards to encrypted Turso DB files. No-op when encryption is off.
-```
-
-**File**: `src/storage/turso/legacy-migrator.ts` (modified, +17/-8)
-```diff
-@@ -12,6 +12,8 @@ const BACKUP_SUFFIX = ".legacy.bak";
- export const LEGACY_STORE_UNSUPPORTED =
-   "opencode-mem 3.0 no longer migrates legacy libSQL/DiskANN stores. Start once on the latest 2.x release to migrate, then upgrade to 3.0.";
- 
-+export const STORE_OPEN_FAILED_PREFIX = "opencode-mem: cannot open memory shard";
-+
- function listAllShardDbPaths(): string[] {
-   const paths: string[] = [];
-   for (const dirName of ["users", "projects"] as const) {
-@@ -81,16 +83,23 @@ async function shardNeedsLegacyMigration(dbPath: string): Promise<boolean> {
-   if (hasPendingLegacySidecar(dbPath)) {
-     return true;
-   }
-+  let db: TursoDb;
-   try {
--    const db = await tursoConnectionManager.getConnection(dbPath);
--    if (!(await hasMemoriesTable(db))) {
--      // Empty / brand-new file opened by the engine is fine.
--      return false;
--    }
--    return !(await isTursoVectorShardReady(db));
--  } catch {
--    return true;
-+    db = await tursoConnectionManager.getConnection(dbPath);
-+  } catch (error) {
-+    // Locks, wrong encryption keys, and corrupt files must not be reported as
-+    // "legacy store — run 2.x". Only sidecar / vector-shape checks mean legacy.
-+    throw new Error(
-+      `${STORE_OPEN_FAILED_PREFIX} ${dbPath}: ${String(error)}. ` +
-+        `This was not treated as a legacy libSQL/DiskANN store — check locks, encryption keys, and file integrity.`,
-+      { cause: error }
-+    );
-+  }
-+  if (!(await hasMemoriesTable(db))) {
-+    // Empty / brand-new file opened by the engine is fine.
-+    return false;
-   }
-+  return !(await isTursoVectorShardReady(db));
- }
- 
- function backupPath(dbPath: string): string {
-```
-
-**File**: `src/storage/turso/ready.ts` (modified, +2/-0)
-```diff
-@@ -14,6 +14,8 @@ export async function ensureTursoReady(): Promise<void> {
-     try {
-       const { recoverInterruptedReembedSwaps } = await import("../../memory/migration-service.js");
-       await recoverInterruptedReembedSwaps();
-+      const { recoverInterruptedEncryptSwaps } = await import("./encryption-migrator.js");
-+      await recoverInterruptedEncryptSwaps();
-       await ensureModernTursoStore();
-       await runDatabaseEncryptionMigration();
-       const { shardPathMigrationService } =
-```
-
-**File**: `tests/storage/turso-encryption-migrator.test.ts` (modified, +31/-0)
-```diff
-@@ -385,4 +385,35 @@ describe("turso encryption migrator", () => {
-       await encrypted.close();
-     }
-   });
-+
-+  migrationTest("recovers an interrupted encrypt swap from the journal", async () => {
-+    await withStorage(false);
-+    const dbPath = await createPlaintextShard("project_a1b2c3d4e5f67890_shard_0.db");
-+    const stagedPath = `${dbPath}.encrypt-recovery.tmp`;
-+    const backupPath = `${dbPath}.pre-encrypt-recovery.bak`;
-+    const statePath = `${dbPath}.encrypt-swap.json`;
-+
-+    // Simulate crash after plaintext was removed but before staged rename finished:
-+    // only staged encrypted-looking placeholder + journal remain (file rename recovery).
-+    const { copyFileSync, unlinkSync, writeFileSync: writeSync } = await import("node:fs");
-+    copyFileSync(dbPath, stagedPath);
-+    copyFileSync(dbPath, backupPath);
-+    unlinkSync(dbPath);
-+    writeSync(statePath, JSON.stringify({ dbPath, stagedPath, backupPath }), "utf-8");
-+
-+    const { recoverInterruptedEncryptSwaps } =
-+      await import("../../src/storage/turso/encryption-migrator.js");
-+    await recoverInterruptedEncryptSwaps();
-+
-+    expect(existsSync(dbPath)).toBe(true);
-+    expect(existsSync(statePath)).toBe(false);
-+    expect(existsSync(stagedPath)).toBe(false);
-+    const plain = await connect(dbPath, { experimental: ["encryption"] });
-+    try {
-+      const row = await plain.prepare("SELECT id FROM memories WHERE id = ?").get("mem_plain");
-+      expect(row?.id).toBe("mem_plain");
-+    } finally {
-+      await plain.close();
-+    }
-+  });
- });
-```
-
-**File**: `tests/storage/turso-legacy-migrator.test.ts` (modified, +22/-0)
-```diff
-@@ -90,4 +90,26 @@ describe("turso store bootstrap (3.0)", () => {
-       await import("../../src/storage/turso/legacy-migrator.js");
-     await expect(ensureModernTursoStore()).rejects.toThrow(LEGACY_STORE_UNSUPPORTED);
-   });
-+
-+  it("does not mask open failures as a legacy store", async () => {
-+    await withStorage();
-+    const projects = join(baseDir, "projects");
-+    mkdirSync(projects, { recursive: true });
-+    const dbPath = join(projects, "project_0123456789abcdef_shard_0.db");
-+    // Truncated/corrupt SQLite header — Turso cannot open it, but there is no
-+    // legacy sidecar, so bootstrap must report an open failure instead of 2.x.
-+    writeFileSync(dbPath, "not-a-sqlite-database");
-+
-+    const { ensureModernTursoStore, STORE_OPEN_FAILED_PREFIX, LEGACY_STORE_UNSUPPORTED } =
-+      await import("../../src/storage/turso/legacy-migrator.js");
-+    let thrown: unknown;
-+    try {
-+      await ensureModernTursoStore();
-+    } catch (error) {
-+      thrown = error;
-+    }
-+    expect(thrown).toBeDefined();
-+    expect(String(thrown)).toContain(STORE_OPEN_FAILED_PREFIX);
-+    expect(String(thrown)).not.toContain(LEGACY_STORE_UNSUPPORTED);
-+  });
- });
-```
-
----
-
-### Incident Patch 3: `b831383b` (2026-12-04)
-**Commit Message**: fix(turso): journal encryption swaps for crash recovery
-
-Persist an encrypt-swap journal around the plaintext→encrypted rename so
-interrupted migrations can restore the shard on the next startup.
-
-**File**: `src/services/turso/encryption-migrator.ts` (modified, +98/-11)
-```diff
-@@ -1,5 +1,12 @@
- import { connect } from "@tursodatabase/database";
--import { existsSync, readdirSync, writeFileSync } from "node:fs";
-+import {
-+  existsSync,
-+  mkdirSync,
-+  readdirSync,
-+  readFileSync,
-+  unlinkSync,
-+  writeFileSync,
-+} from "node:fs";
- import { join } from "node:path";
- import { CONFIG } from "../../config.js";
- import { log } from "../logger.js";
-@@ -19,6 +26,7 @@ import { TursoDb, type SqlValue } from "./turso-db.js";
- import { tursoShardManager } from "./shard-manager.js";
- 
- const ENCRYPT_MARKER = ".tursodb-encrypted-v1";
-+const ENCRYPT_SWAP_SUFFIX = ".encrypt-swap.json";
- 
- function asSqlValue(value: unknown): SqlValue {
-   if (value == null) return null;
-@@ -260,22 +268,101 @@ async function dumpAndReloadEncrypted(dbPath: string, heartbeat: () => void): Pr
-     await stagedDb.close();
-   }
- 
--  // Pre-swap aborts preserve the plaintext original and may leave a staged temp file.
--  heartbeat();
--  await withSqliteFileLockRetry(() => {
--    copySqliteDatabase(dbPath, backupPath);
--    removeSqliteDatabase(dbPath);
--    renameSqliteDatabase(stagedPath, dbPath);
--  });
-+  // Journal the swap so a crash between backup/remove/rename can be recovered
-+  // on the next startup (same pattern as re-embed).
-+  const swapStatePath = `${dbPath}${ENCRYPT_SWAP_SUFFIX}`;
-   heartbeat();
-+  writeFileSync(swapStatePath, JSON.stringify({ dbPath, stagedPath, backupPath }), "utf-8");
-+  try {
-+    await withSqliteFileLockRetry(() => {
-+      copySqliteDatabase(dbPath, backupPath);
-+      removeSqliteDatabase(dbPath);
-+      renameSqliteDatabase(stagedPath, dbPath);
-+    });
-+    heartbeat();
- 
--  // Verify encrypted open
--  const verify = await connect(dbPath, buildConnectOptions(encryption));
--  await verify.close();
-+    // Verify encrypted open
-+    const verify = await connect(dbPath, buildConnectOptions(encryption));
-+    await verify.close();
-+    unlinkSync(swapStatePath);
-+  } catch (error) {
-+    if (existsSync(dbPath) && existsSync(swapStatePath)) {
-+      unlinkSync(swapStatePath);
-+    }
-+    if (existsSync(stagedPath) && existsSync(dbPath)) {
-+      await withSqliteFileLockRetry(() => removeSqliteDatabase(stagedPath));
-+    }
-+    throw error;
-+  }
- 
-   log("Encrypted database at rest", { dbPath, backupPath });
- }
- 
-+/** Recover DB files left mid-swap by a crashed encryption migration. */
-+export async function recoverInterruptedEncryptSwaps(): Promise<void> {
-+  if (!existsSync(CONFIG.storagePath)) {
-+    mkdirSync(CONFIG.storagePath, { recursive: true });
-+  }
-+
-+  const dirs = [
-+    CONFIG.storagePath,
-+    join(CONFIG.storagePath, "users"),
-+    join(CONFIG.storagePath, "projects"),
-+  ];
-+  for (const dir of dirs) {
-+    if (!existsSync(dir)) continue;
-+    for (const file of readdirSync(dir)) {
-+      if (!file.endsWith(ENCRYPT_SWAP_SUFFIX)) continue;
-+      const statePath = join(dir, file);
-+      const expectedDbPath = statePath.slice(0, -ENCRYPT_SWAP_SUFFIX.length);
-+      try {
-+        const state = JSON.parse(readFileSync(statePath, "utf-8")) as {
-+          dbPath?: string;
-+          stagedPath?: string;
-+          backupPath?: string;
-+        };
-+        const stagedPath = state.stagedPath;
-+        const backupPath = state.backupPath;
-+        const valid =
-+          state.dbPath === expectedDbPath &&
-+          typeof stagedPath === "string" &&
-+          stagedPath.startsWith(`${expectedDbPath}.encrypt-`) &&
-+          stagedPath.endsWith(".tmp") &&
-+          typeof backupPath === "string" &&
-+          backupPath.startsWith(`${expectedDbPath}.pre-encrypt-`) &&
-+          backupPath.endsWith(".bak");
-+        if (!valid) {
-+          throw new Error("invalid encrypt swap state paths");
-+        }
-+
-+        if (existsSync(expectedDbPath)) {
-+          if (existsSync(stagedPath)) {
-+            await withSqliteFileLockRetry(() => removeSqliteDatabase(stagedPath));
-+          }
-+        } else if (existsSync(stagedPath)) {
-+          await withSqliteFileLockRetry(() => {
-+            if (existsSync(expectedDbPath)) removeSqliteDatabase(expectedDbPath);
-+            renameSqliteDatabase(stagedPath, expectedDbPath);
-+          });
-+        } else if (existsSync(backupPath)) {
-+          await withSqliteFileLockRetry(() => {
-+            if (existsSync(expectedDbPath)) removeSqliteDatabase(expectedDbPath);
-+            renameSqliteDatabase(backupPath, expectedDbPath);
-+          });
-+        } else {
-+          throw new Error("neither staged replacement nor source backup exists");
-+        }
-+        unlinkSync(statePath);
-+        log("Recovered interrupted encryption shard swap", { dbPath: expectedDbPath });
-+      } catch (error) {
-+        throw new Error(`Failed to recover encrypt swap ${statePath}: ${String(error)}`, {
-+          cause: error,
-+        });
-+      }
-+    }
-+  }
-+}
-+
- /**
-  * When database encryption is enabled (or a key is configured), convert
-  * plaintext shards to encrypted Turso DB files. No-op when encryption is off.
-```
-
-**File**: `src/services/turso/ready.ts` (modified, +2/-0)
-```diff
-@@ -12,6 +12,8 @@ export async function ensureTursoReady(): Promise<void> {
- 
-   initPromise = (async () => {
-     try {
-+      const { recoverInterruptedEncryptSwaps } = await import("./encryption-migrator.js");
-+      await recoverInterruptedEncryptSwaps();
-       await runLegacyTursoMigration();
-       await runDatabaseEncryptionMigration();
-       const { shardPathMigrationService } = await import("../shard-path-migration-service.js");
-```
-
-**File**: `tests/turso-encryption-migrator.test.ts` (modified, +29/-0)
-```diff
-@@ -385,4 +385,33 @@ describe("turso encryption migrator", () => {
-       await encrypted.close();
-     }
-   });
-+
-+  migrationTest("recovers an interrupted encrypt swap from the journal", async () => {
-+    await withStorage(false);
-+    const dbPath = await createPlaintextShard("project_a1b2c3d4e5f67890_shard_0.db");
-+    const stagedPath = `${dbPath}.encrypt-recovery.tmp`;
-+    const backupPath = `${dbPath}.pre-encrypt-recovery.bak`;
-+    const statePath = `${dbPath}.encrypt-swap.json`;
-+
-+    const { copyFileSync, unlinkSync, writeFileSync: writeSync } = await import("node:fs");
-+    copyFileSync(dbPath, stagedPath);
-+    copyFileSync(dbPath, backupPath);
-+    unlinkSync(dbPath);
-+    writeSync(statePath, JSON.stringify({ dbPath, stagedPath, backupPath }), "utf-8");
-+
-+    const { recoverInterruptedEncryptSwaps } =
-+      await import("../src/services/turso/encryption-migrator.js");
-+    await recoverInterruptedEncryptSwaps();
-+
-+    expect(existsSync(dbPath)).toBe(true);
-+    expect(existsSync(statePath)).toBe(false);
-+    expect(existsSync(stagedPath)).toBe(false);
-+    const plain = await connect(dbPath, { experimental: ["encryption"] });
-+    try {
-+      const row = await plain.prepare("SELECT id FROM memories WHERE id = ?").get("mem_plain");
-+      expect(row?.id).toBe("mem_plain");
-+    } finally {
-+      await plain.close();
-+    }
-+  });
- });
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #551** (2026-12-05): chore(release): 3.0.4 (@EyJunge1)
+- **PR #550** (2026-12-05): feat(ai): add Requesty memory provider preset (@EyJunge1)
+- **PR #549** (2026-12-05): feat(capture): make the auto-capture idle delay configurable (@Midiy)
 - **PR #548** (2026-12-04): chore(release): 3.0.3 (@EyJunge1)
 - **PR #547** (2026-12-04): fix(migration): keep staged db leased during long re-embed (@EyJunge1)
 - **PR #545** (2026-12-04): fix: keep empty-body POSTs alive and detect embedding config mismatches (@EyJunge1)
-- **PR #541** (2026-12-04): fix: harden dedupe scan and model picker against catalog duplicates (@EyJunge1)
-- **PR #540** (2026-12-04): fix(v2): support session-bound generation and text JSON for google (@kyue1005)
-- **PR #539** (2026-12-04): feat(ai): add WorldRouter memory provider preset (@Opgeek-1)
 
 ---
 
@@ -2149,70 +1370,34 @@ interrupted migrations can restore the shard on the next startup.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. keep empty-body POSTs alive and detect embedding config mismatches
+## X. ai): add Requesty memory provider preset
 
 **RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tickernelz/opencode-mem. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/i18n/README.ar.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tickernelz/opencode-mem. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `70454de3`: keep empty-body POSTs alive and detect embedding config mismatches. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3a6795a1`: ai): add Requesty memory provider preset. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/i18n/README.ar.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-Persistent memory plugin for OpenCode (Turso vector search, auto-capture, Svelte web UI).
-## Stack
-| Piece     | Details                                                               |
-| --------- | --------------------------------------------------------------------- |
-| Runtime   | **Bun** only (`bun` / `bunx`, not npm/npx)                            |
-| Backend   | TypeScript under `src/` (folders = domains: host, memory, capture, …) |
-| UI        | Svelte in `web/`, built to `dist/web`                                 |
-| Plugin    | Entry `src/plugin.ts` + `src/host/`; tags via package export `./tags` |
-| Platforms | Apple Silicon / Linux / Windows OK — **not** Intel Mac (`darwin/x64`) |
-bun test                         # full suite (~local Quality/smoke gate)
-bun test path/to/file.test.ts    # targeted
-bun run check                    # format + lint + typecheck (must be green before PR)
-bun run web:dev                  # UI only (SIM: OPENCODE_MEM_SIM=1)
-## Definition of done (local CI)
-GitHub runs a matrix (Quality / package smoke / embedding / nested fixture). Locally, before you call a code change done:
-1. Touched tests: `bun test <relevant files>`
-2. Always when code/conf
+- `requesty`: إعداد مسبق لـ OpenAI-compatible Chat Completions لـ [Requesty](https://www.requesty.ai)، بوابة توجّه الطلبات إلى المزودين الأصليين (OpenAI وAnthropic وGoogle وغيرهم) بمعرّفات `vendor/model`. `memoryApiUrl` و`memoryModel` اختياريان: الافتراضي `https://router.requesty.ai/v1` و`openai/gpt-4o-mini`. إذا حُذف `memoryApiKey`، يُستخدم `REQUESTY_API_KEY` من البيئة. لمنطقة الاتحاد الأوروبي عيّن `memoryApiUrl` إلى `https://router.eu.requesty.ai/v1`. مثال:
+  ```jsonc
+  "memoryProvider": "requesty",
+  "memoryApiKey": "env://REQUESTY_API_KEY",
+  ```
+  عند اختيار هذا المزود، تُرسل مطالبات الالتقاط التلقائي / الملف، واستجابات النموذج، وسياق المحادثة ذي الصلة إلى `https://router.requesty.ai`.
+- للنماذج التي ترفض استدعاءات الأدوات المفروضة (`tool_choice: "required"`، مثل بعض أوضاع التفكير)، أضف `"forceToolChoice": false` عند استخدام `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter` / `requesty`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-Guidance for coding agents working on **opencode-mem** — a persistent memory plugin for OpenCode (Turso/libSQL vector search, auto-capture, web UI).
-## Stack & layout
-- Runtime / package manager: **Bun**
-- Language: TypeScript (`src/` by domain: `host`, `memory`, `capture`, `profile`, `embedding`, `storage`, `ai`, `server`, `skills`, `shared`), Svelte UI (`web/` → `dist/web`)
-- Tests: `tests/` via `bun test`
-- Plugin entrypoints: `src/plugin.ts`, `src/host/`, exports in `package.json` (`./tags` → `dist/memory/tags.js`)
-bun test
-bun run check          # format + lint + typecheck
-bun run web:dev        # web UI only
-Prefer `bun` over `npm`/`npx`. Use `bunx` when a one-off binary is needed.
-## Commits — Conventional Commits only
-All commits **MUST** follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/):
-```
-<type>[optional scope]: <description>
-
-[optional body]
-
-[optional footer(s)]
-```
-
-### Allowed types
-
-| Type       | Use for                                   |
-| ---------- | ----------------------------------------- |
-| `feat`     | New user-facing capability (MINOR)        |
-| `fix`      | Bug fix (PATCH)                           |
-| `docs`     | Do
+- للنماذج التي ترفض استدعاءات الأدوات المفروضة (`tool_choice: "required"`، مثل بعض أوضاع التفكير)، أضف `"forceToolChoice": false` عند استخدام `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `70454de3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3a6795a1` are properly handled with clean fallback behavior.

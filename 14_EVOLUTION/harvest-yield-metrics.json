@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T22:22:18.511Z",
-  "total_cycles_completed": 15620,
-  "total_learnings_persisted": 15620,
-  "total_rules_promoted": 13526,
+  "last_updated": "2026-12-05T22:32:24.624Z",
+  "total_cycles_completed": 15622,
+  "total_learnings_persisted": 15622,
+  "total_rules_promoted": 13527,
   "history": [
-    {
-      "timestamp": "2026-12-05T05:14:51.184Z",
-      "repository": "Edge0/Audio8-ASR-Infinite",
-      "learningId": "learn-huggingface-edge0-audio8-asr-infinite",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T05:15:06.023Z",
-      "repository": "langchain4j/langchain4j",
-      "learningId": "learn-github-langchain4j-langchain4j",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T05:26:24.246Z",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T22:22:18.511Z",
       "repository": "Open-Source-Legal/OpenContracts",
       "learningId": "learn-github-open-source-legal-opencontracts",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T22:32:11.118Z",
+      "repository": "openai/clip-vit-base-patch32",
+      "learningId": "learn-huggingface-openai-clip-vit-base-patch32",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T22:32:24.624Z",
+      "repository": "tickernelz/opencode-mem",
+      "learningId": "learn-github-tickernelz-opencode-mem",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

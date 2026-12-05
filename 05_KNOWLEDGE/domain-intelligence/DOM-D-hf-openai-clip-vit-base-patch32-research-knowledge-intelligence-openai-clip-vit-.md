@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/openai/clip-vit-base-patch32",
   "source_version": "hf-openai-clip-vit-base-patch32",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T00:47:05.431Z",
+  "timestamp": "2026-12-05T22:32:11.394Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-openai-clip-vit-base-patch32",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [openai/clip-vit-base-patch32](https://huggingface.co/openai/clip-vit-base-patch32) (Revision: `hf-openai-`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T00:47:05.431Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T22:32:11.394Z`  
 > **Learning ID**: `learn-huggingface-openai-clip-vit-base-patch32`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-openai-clip-vit-base-patch32-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/openai/clip-vit-base-patch32](https://huggingface.co/openai/clip-vit-base-patch32))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T00:46:53.860Z  
+> **Harvest Timestamp**: 2026-12-05T22:32:10.307Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: zero-shot-image-classification
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 16470351 downloads | 1294 likes
+- **Stars / Engagement**: 16204623 downloads | 1054 likes
 
 ---
 

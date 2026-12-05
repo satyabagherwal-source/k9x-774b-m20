@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T22:22:22.263Z",
-    "lastVerified": "2026-12-05T22:22:22.263Z",
+    "lastChecked": "2026-12-05T22:32:28.163Z",
+    "lastVerified": "2026-12-05T22:32:28.163Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -316,8 +316,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T21:50:32.537Z",
-    "lastVerified": "2026-12-05T21:50:32.537Z",
+    "lastChecked": "2026-12-05T22:32:22.763Z",
+    "lastVerified": "2026-12-05T22:32:22.763Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1554,9 +1554,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-05T17:21:34.893Z",
+    "lastChecked": "2026-12-05T22:32:17.759Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-05T17:21:34.893Z"
+    "lastVerified": "2026-12-05T22:32:17.759Z"
   },
   "seaql-sea-orm": {
     "name": "SeaQL/sea-orm",
@@ -2731,12 +2731,12 @@
     "lastVerified": "2026-12-03T22:58:04.133Z"
   },
   "karmada-io-karmada": {
-    "name": "karmada-io/karmada",
+    "name": "karmada",
     "officialUrl": "https://github.com/karmada-io/karmada",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T01:30:10.854Z",
-    "lastVerified": "2026-12-05T01:30:10.854Z",
+    "lastChecked": "2026-12-05T22:32:15.263Z",
+    "lastVerified": "2026-12-05T22:32:15.263Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-karmada-io-karmada",
@@ -2745,7 +2745,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "2e556991"
   },
   "giancarloerra-socraticode": {
     "name": "SocratiCode",
@@ -5752,12 +5753,12 @@
     "officialUrl": "https://huggingface.co/openai/clip-vit-base-patch32",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-02T00:46:53.860Z",
-    "lastVerified": "2026-12-02T00:46:53.860Z",
+    "lastChecked": "2026-12-05T22:32:10.307Z",
+    "lastVerified": "2026-12-05T22:32:10.307Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-openai-clip-vit-base-patch32",
-    "contentHash": "b2ff63a48119ff25eb436976eafdaff4ba93358745d722518d645b63b7dc6242",
+    "contentHash": "0c5631cb0ca672d617104456f322a68ab32def1f5cbe5a7d0f037bd65a4ef988",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -7370,14 +7371,14 @@
     "officialUrl": "https://github.com/tickernelz/opencode-mem",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-04T23:55:05.073Z",
-    "lastVerified": "2026-12-04T23:55:05.073Z",
+    "lastChecked": "2026-12-05T22:32:23.175Z",
+    "lastVerified": "2026-12-05T22:32:23.175Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tickernelz-opencode-mem",
-    "contentHash": "257c05442562d78c849c899cf0cded71c6a1c453a15748d1889e9bfa027ff1a6",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 13,
+    "contentHash": "cb5d4e31d629d6109965d9dc3a9c839943a06de8daa202516d6c5fc3520b5856",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7881,9 +7882,9 @@
   "killercup-cargo-edit": {
     "name": "cargo-edit",
     "officialUrl": "https://github.com/killercup/cargo-edit",
-    "lastChecked": "2026-12-04T16:28:26.139Z",
+    "lastChecked": "2026-12-05T22:32:07.752Z",
     "revisionIdentifier": "5cf6c0ba",
-    "lastVerified": "2026-12-04T16:28:26.139Z"
+    "lastVerified": "2026-12-05T22:32:07.752Z"
   },
   "hf-qwen-qwen-image-2.1-turbo": {
     "name": "Qwen/Qwen-Image-2.1-Turbo",
@@ -11381,9 +11382,9 @@
   "heckj-swiftui-notes": {
     "name": "swiftui-notes",
     "officialUrl": "https://github.com/heckj/swiftui-notes",
-    "lastChecked": "2026-12-03T07:54:16.765Z",
+    "lastChecked": "2026-12-05T22:32:12.903Z",
     "revisionIdentifier": "e7884cce",
-    "lastVerified": "2026-12-03T07:54:16.765Z"
+    "lastVerified": "2026-12-05T22:32:12.903Z"
   },
   "vitejs-vite": {
     "name": "vitejs/vite",
