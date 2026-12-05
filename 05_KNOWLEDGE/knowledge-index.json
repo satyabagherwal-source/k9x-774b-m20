@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T17:33:38.733Z",
+  "last_updated": "2026-12-05T17:47:39.625Z",
   "total_verified_learnings": 9230,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31062,
+  "total_items": 31064,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221413,7 +221413,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B",
       "source_version": "hf-meta-llama-meta-llama-3-8b",
-      "content_hash": "57ea90e40a42a7bcec4b4b007e29cbcfc8fc0a9843954767718dd59018fe16ba",
+      "content_hash": "1d10229f4b0faf3e6566a624c8086c9d06b871f74e4aa595e526ac1602b5e506",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-learnings.md",
       "promoted_rules": [],
@@ -221422,7 +221422,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T20:33:40.842Z",
+      "verified_at": "2026-12-05T17:47:13.522Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221439,9 +221439,9 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Meta-Llama-3-8B Core Invariants",
       "repository": "meta-llama/Meta-Llama-3-8B",
       "source_version": "hf-meta-llama-meta-llama-3-8b",
-      "content_hash": "09578c1391f54c7e48abd7f039ad62084929e2d326046282b842c5dae89783d2",
+      "content_hash": "214a80e5e3626da5ff589e630ab520faa4b857bf2a53df759001edc99bfae969",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T20:33:41.473Z"
+      "persisted_at": "2026-12-05T17:47:14.319Z"
     },
     "learn-github-ontos-ai-knowhere": {
       "learning_id": "learn-github-ontos-ai-knowhere",
@@ -221599,9 +221599,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-meta-llama-3-8b-learnings Core Invariants",
       "repository": "hf-meta-llama-meta-llama-3-8b-learnings",
       "source_version": "HEAD",
-      "content_hash": "fecc6064409a97e83319056d8b7a945b290a9843dc9d6ad20673f9ad9b229061",
+      "content_hash": "254e8598b9853d546ebcc78f2ebfd47c20af15c2642c2f7498bffe8fbe98a2d0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T20:33:53.495Z"
+      "persisted_at": "2026-12-05T17:47:37.698Z"
     },
     "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-learnings-core-invariants",
@@ -222593,8 +222593,8 @@
       "slug": "yvgude-lean-ctx",
       "platform": "github",
       "source_url": "https://github.com/yvgude/lean-ctx",
-      "source_version": "694671fb",
-      "content_hash": "de8494fea16a9e76fd8644d82799a34125f6beb3c7d98662344eaa929eb48b8b",
+      "source_version": "d47f9783",
+      "content_hash": "d0edf23119daf1d2f7ccffc3cbba41809275ab820c1347616868de7ed65f4b67",
       "dossier_path": "07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md",
       "promoted_rules": [
@@ -222639,7 +222639,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T07:59:50.998Z",
+      "verified_at": "2026-12-05T17:47:16.390Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222652,13 +222652,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-VW3J-empirical-invariant-guard-in-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-GNGU-empirical-invariant-guard-in-changelog-md.md",
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "repository": "embassy-rs-embassy-learnings",
+      "repository": "yvgude-lean-ctx-learnings",
       "source_version": "HEAD",
-      "content_hash": "4577a990cd64018ba7c49b12bc4bff9acddfb62c49e612189dfbec097e3af269",
+      "content_hash": "a51e8853a65a37a695bb6bf152f63aaeaa7b50e24030adb87241adcca3caef6b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T12:51:31.523Z"
+      "persisted_at": "2026-12-05T17:47:36.275Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -222691,10 +222691,10 @@
       "relative_path": "08_VERIFICATION/yvgude-lean-ctx-verification-protocol-empirical-defect-shield-for-yvgude-lean-ct.md",
       "title": "Verification Protocol: Empirical Defect Shield for yvgude/lean-ctx",
       "repository": "yvgude/lean-ctx",
-      "source_version": "694671fb",
-      "content_hash": "217af3993c7f5be4eaa53fecd48b33f15110f6da8db5e7594f24ed02039f0094",
+      "source_version": "d47f9783",
+      "content_hash": "c83b875874b71674ce271a8b3320bd33dfeb9f99eff8aa52e858d74229c2fe0b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T07:59:52.089Z"
+      "persisted_at": "2026-12-05T17:47:17.983Z"
     },
     "learn-github-invertase-react-native-firebase": {
       "learning_id": "learn-github-invertase-react-native-firebase",
@@ -223255,9 +223255,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yvgude-lean-ctx-learnings",
       "repository": "yvgude-lean-ctx-learnings",
       "source_version": "HEAD",
-      "content_hash": "465c88ba65dff7e8763d550c68e33562485168ca2f5de9f3070bbcc184ee848b",
+      "content_hash": "2c318b7f9f91ec7db61b245a8d286360f8d798794913419a606b2be652bc1f17",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T08:00:03.999Z"
+      "persisted_at": "2026-12-05T17:47:36.954Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ricursiveai-ripple-65b-preview-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ricursiveai-ripple-65b-preview-learnings-core",
@@ -238530,8 +238530,8 @@
       "slug": "trinodb-trino",
       "platform": "github",
       "source_url": "https://github.com/trinodb/trino",
-      "source_version": "849b588b",
-      "content_hash": "8b0f5c3994c96de0e93fe37b1e9501c7077081ada41a21f00679b801c94f1868",
+      "source_version": "8676e492",
+      "content_hash": "96b4c6d633366f8f957ebab044a23224553bedd9357d039a97385bd65a9e15eb",
       "dossier_path": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "promoted_rules": [
@@ -238639,6 +238639,11 @@
           "number": 12269,
           "title": "Accelerate spatial join build geometries",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12466,
+          "title": "Estimate data size of string columns in VALUES",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238646,7 +238651,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T18:25:26.152Z",
+      "verified_at": "2026-12-05T17:47:30.590Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238688,10 +238693,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "repository": "trinodb/trino",
-      "source_version": "849b588b",
-      "content_hash": "b1ca8f5c2befa3ec5c33dbea0276166124ba1ba288454179471336ac54888442",
+      "source_version": "8676e492",
+      "content_hash": "8e397f3b85e897a102663c09a43da9158b9c85750e6191e216e45cd86e1e7f76",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T18:25:27.068Z"
+      "persisted_at": "2026-12-05T17:47:31.712Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino",
@@ -238700,10 +238705,10 @@
       "relative_path": "08_VERIFICATION/trinodb-trino-verification-protocol-empirical-defect-shield-for-trinodb-trino.md",
       "title": "Verification Protocol: Empirical Defect Shield for trinodb/trino",
       "repository": "trinodb/trino",
-      "source_version": "849b588b",
-      "content_hash": "a23390254756ed5fd98a1c06abcf1161741dc869ff483b3e575f45dd3e200d63",
+      "source_version": "8676e492",
+      "content_hash": "b81fe0fc756dac7af7dca7003551c81bb21cf0b14b67b42a7e706c3af574aa34",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T18:25:27.327Z"
+      "persisted_at": "2026-12-05T17:47:32.027Z"
     },
     "candidate_directive-semantic-preserve-catch-and-var-binding-identities": {
       "item_id": "candidate_directive-semantic-preserve-catch-and-var-binding-identities",
@@ -262641,9 +262646,9 @@
       "title": "Architecture Intelligence: trinodb-trino-learnings Core Invariants",
       "repository": "trinodb-trino-learnings",
       "source_version": "HEAD",
-      "content_hash": "14488acf2cd8c8a499174e581e1f8582be4855698a5a3c141dc87768d2da1b79",
+      "content_hash": "9b407d29d4365c15453fa59c332d6cdd7faf2cb7cba034288ba5aa1727d654e6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T20:57:40.902Z"
+      "persisted_at": "2026-12-05T17:47:39.292Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino-learnings",
@@ -262653,9 +262658,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for trinodb-trino-learnings",
       "repository": "trinodb-trino-learnings",
       "source_version": "HEAD",
-      "content_hash": "2dbed98111248492fc68c149009f5216fd8de23ace953fe53fb28e971bb083dc",
+      "content_hash": "13988f12f07a591e2ebcf76b6b45a8aa4445247957b8b596ed5aa08eba514bca",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T20:57:41.090Z"
+      "persisted_at": "2026-12-05T17:47:39.625Z"
     },
     "learn-github-adobe-structured-data-validator": {
       "learning_id": "learn-github-adobe-structured-data-validator",
@@ -339466,10 +339471,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-technical-construction-intelligence-yvgude-lean-ctx-core-invaria.md",
       "title": "Technical Construction Intelligence: yvgude/lean-ctx Core Invariants",
       "repository": "yvgude/lean-ctx",
-      "source_version": "694671fb",
-      "content_hash": "43f8fcf0a593d2813393e33a52451d3615b820dc82e4b53705c960aef00bdf0a",
+      "source_version": "d47f9783",
+      "content_hash": "525b55506157a3167faeb844c4d5b14d93c58f64691ebe560b5c2f2668319520",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T07:59:51.845Z"
+      "persisted_at": "2026-12-05T17:47:17.642Z"
     },
     "candidate_directive-release-prep-windows-and-linux-0-6-0-android-0-6-0": {
       "item_id": "candidate_directive-release-prep-windows-and-linux-0-6-0-android-0-6-0",
@@ -339529,9 +339534,9 @@
       "title": "Technical Construction Intelligence: yvgude-lean-ctx-learnings Core Invariants",
       "repository": "yvgude-lean-ctx-learnings",
       "source_version": "HEAD",
-      "content_hash": "7ce4ded147ae10ea79c5bc9712f1d8e79d70c03b2b78fde2e6d622307b2a8844",
+      "content_hash": "6b4b32a6cd5596f06126a8a8c2b14047f9e3d9048b21b0e4e3772ea66eb73ceb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T08:00:03.732Z"
+      "persisted_at": "2026-12-05T17:47:36.611Z"
     },
     "rule-10084": {
       "learning_id": "rule-10084",
@@ -431002,6 +431007,32 @@
       "content_hash": "11604c5b20986e9a1b67358034efe26e0dde5607028c28d74e5b82dd6844bf32",
       "domain_letter": "K",
       "persisted_at": "2026-12-05T17:33:37.432Z"
+    },
+    "rule-12466": {
+      "learning_id": "rule-12466",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12466,
+      "title": "Estimate data size of string columns in VALUES",
+      "source_url": "https://github.com/trinodb/trino",
+      "source_version": "8676e492",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T17:47:30.590Z"
+    },
+    "candidate_directive-estimate-data-size-of-string-columns-in-values": {
+      "item_id": "candidate_directive-estimate-data-size-of-string-columns-in-values",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GPJL-estimate-data-size-of-string-columns-in-values.md",
+      "title": "Estimate data size of string columns in VALUES",
+      "repository": "trinodb-trino-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0a117c251e63475d9f3555dddd247fe09c9dd2efd7a56e06a069778f46d7a11c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-05T17:47:38.965Z"
     }
   },
   "ai-builder-brain": {

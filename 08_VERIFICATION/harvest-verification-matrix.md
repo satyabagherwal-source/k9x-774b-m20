@@ -16449,3 +16449,6 @@
 | `CYCLE-20261205-Y84B` | `2026-12-05T17:33:16.572Z` | `hexgrad/Kokoro-82M` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-hexgrad-kokoro-82m-learnings.md` | Yes (`92bfc631...`) |
 | `CYCLE-20261205-YE32` | `2026-12-05T17:33:24.302Z` | `hmlongco/Factory` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12464` | Yes (`a0e47212...`) |
 | `CYCLE-20261205-YK12` | `2026-12-05T17:33:32.006Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12465` | Yes (`4ade1d46...`) |
+| `CYCLE-20261205-G68H` | `2026-12-05T17:47:13.937Z` | `meta-llama/Meta-Llama-3-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-learnings.md` | Yes (`1d10229f...`) |
+| `CYCLE-20261205-G8F6` | `2026-12-05T17:47:16.770Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md` | Yes (`d0edf231...`) |
+| `CYCLE-20261205-GJDR` | `2026-12-05T17:47:30.975Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12466` | Yes (`96b4c6d6...`) |

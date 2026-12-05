@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source**: github ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
-> **Source Version**: `849b588b`  
+> **Source Version**: `8676e492`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T18:25:24.933Z  
+> **Timestamp**: 2026-12-05T17:47:29.094Z  
 > **Learning ID**: `learn-github-trinodb-trino`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T18:25:24.928Z  
+> **Harvest Timestamp**: 2026-12-05T17:47:29.087Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1854,909 +1854,316 @@ export const SqlBlock = ({ language, code }) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `50aaa132` (2026-12-01)
-**Commit Message**: Accelerate spatial join build geometries
+### Incident Patch 1: `8676e492` (2026-11-24)
+**Commit Message**: Estimate data size of string columns in VALUES
 
-Since the Esri to JTS migration, spatial joins rebuilt a GeometryGraph
-over the build geometry for every candidate pair. Join results now
-match the scalar functions, which changes them for invalid polygons.
+Without an average row size, varchar, char and varbinary columns of a
+VALUES were costed at the 50-byte default per non-null value, whatever
+their literals were.
 
-**File**: `core/trino-main/src/main/java/io/trino/operator/PagesIndex.java` (modified, +4/-2)
+**File**: `core/trino-main/src/main/java/io/trino/cost/ValuesStatsRule.java` (modified, +13/-3)
 ```diff
-@@ -22,6 +22,7 @@
- import io.trino.FeaturesConfig;
- import io.trino.Session;
- import io.trino.geospatial.Rectangle;
-+import io.trino.memory.context.LocalMemoryContext;
- import io.trino.operator.SpatialIndexBuilderOperator.SpatialPredicate;
- import io.trino.operator.join.JoinHashSupplier;
- import io.trino.operator.join.LookupSource;
-@@ -519,11 +520,12 @@ public PagesSpatialIndexSupplier createPagesSpatialIndex(
-             SpatialPredicate spatialPredicate,
-             Optional<JoinFilterFunctionFactory> filterFunctionFactory,
-             List<Integer> outputChannels,
--            Map<Integer, Rectangle> partitions)
-+            Map<Integer, Rectangle> partitions,
-+            LocalMemoryContext pointLocatorMemoryContext)
-     {
-         // TODO probably shouldn't copy to reduce memory and for memory accounting's sake
-         List<ObjectArrayList<Block>> channels = ImmutableList.copyOf(this.channels);
--        return new PagesSpatialIndexSupplier(session, valueAddresses, outputChannels, channels, geometryChannel, radiusChannel, constantRadius, partitionChannel, spatialPredicate, filterFunctionFactory, partitions);
-+        return new PagesSpatialIndexSupplier(session, valueAddresses, outputChannels, channels, geometryChannel, radiusChannel, constantRadius, partitionChannel, spatialPredicate, filterFunctionFactory, partitions, pointLocatorMemoryContext);
-     }
+@@ -13,12 +13,16 @@
+  */
+ package io.trino.cost;
  
-     public LookupSourceSupplier createLookupSourceSupplier(
-```
-
-**File**: `core/trino-main/src/main/java/io/trino/operator/PagesRTreeIndex.java` (modified, +196/-27)
-```diff
-@@ -15,7 +15,9 @@
++import io.airlift.slice.Slice;
+ import io.trino.cost.ComposableStatsCalculator.Rule;
+ import io.trino.cost.StatsCalculator.Context;
+ import io.trino.matching.Pattern;
+ import io.trino.spi.block.SqlRow;
++import io.trino.spi.type.CharType;
+ import io.trino.spi.type.RowType;
+ import io.trino.spi.type.Type;
++import io.trino.spi.type.VarbinaryType;
++import io.trino.spi.type.VarcharType;
+ import io.trino.sql.ir.Constant;
+ import io.trino.sql.ir.Row;
+ import io.trino.sql.planner.Symbol;
+@@ -117,11 +121,17 @@ private SymbolStatsEstimate buildSymbolStatistics(List<Object> values, Type type
+         double nonNullValuesCount = nonNullValues.size();
+         long distinctValuesCount = nonNullValues.stream().distinct().count();
  
- import io.airlift.slice.Slice;
- import io.trino.Session;
-+import io.trino.geospatial.PolygonalPointLocator;
- import io.trino.geospatial.Rectangle;
-+import io.trino.memory.context.LocalMemoryContext;
- import io.trino.operator.SpatialIndexBuilderOperator.SpatialPredicate;
- import io.trino.operator.join.JoinFilterFunction;
- import io.trino.spi.Page;
-@@ -26,12 +28,22 @@
- import it.unimi.dsi.fastutil.ints.IntArrayList;
- import it.unimi.dsi.fastutil.longs.LongArrayList;
- import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-+import jakarta.annotation.Nullable;
- import org.locationtech.jts.geom.Envelope;
- import org.locationtech.jts.geom.Geometry;
-+import org.locationtech.jts.geom.GeometryComponentFilter;
-+import org.locationtech.jts.geom.Location;
- import org.locationtech.jts.geom.Point;
-+import org.locationtech.jts.geom.Polygon;
-+import org.locationtech.jts.geom.Polygonal;
- import org.locationtech.jts.index.strtree.AbstractNode;
- import org.locationtech.jts.index.strtree.ItemBoundable;
-+import org.locationtech.jts.operation.predicate.RectangleIntersects;
-+import org.locationtech.jts.operation.relateng.RelateNG;
-+import org.locationtech.jts.operation.relateng.RelatePredicate;
- 
-+import java.lang.invoke.MethodHandles;
-+import java.lang.invoke.VarHandle;
- import java.util.List;
- import java.util.Map;
- import java.util.Optional;
-@@ -41,8 +53,18 @@
- import static com.google.common.base.Preconditions.checkArgument;
- import static com.google.common.base.Verify.verifyNotNull;
- import static io.airlift.slice.SizeOf.instanceSize;
-+import static io.trino.geospatial.GeometryType.POINT;
- import static io.trino.geospatial.GeometryUtils.estimateMemorySize;
-+import static io.trino.geospatial.GeometryUtils.isProperRectangle;
-+import static io.trino.geospatial.GeometryUtils.normalizeSignedZeros;
- import static io.trino.geospatial.serde.JtsGeometrySerde.deserialize;
-+import static io.trino.geospatial.serde.JtsGeometrySerde.deserializeType;
-+import static io.trino.geospatial.serde.JtsGeometrySerde.extractSrid;
-+import static io.trino.geospatial.serde.JtsGeometrySerde.readPointX;
-+import static io.trino.geospatial.serde.JtsGeometrySerde.readPointY;
-+import static io.trino.operator.SpatialIndexBuilderOperator.SpatialPredicate.BUILD_CONTAINS_PROBE;
-+import static io.trino.operator.SpatialIndexBuilderOperator.SpatialPredicate.BUILD_WITHIN_PROBE;
-+import static io.trino.operator.SpatialIndexBuilderOperator.SpatialPredicate.INTERSECTS;
- import static io.trino.operator.SyntheticAddress.decodePosition;
- import static io.trino.operator.SyntheticAddress.decodeSliceIndex;
- import static io.trino.operator.join.JoinUtils.channelsToPages;
-@@ -54,6 +76,8 @@ public class PagesRTreeIndex
-         implements PagesSpatialIndex
- {
-     private static final int[] EMPTY_ADDRESSES = new int[0];
-+    // Build points a probe polygon locates by scanning its segments before it gets an indexed locator
-+    private static final int PROBE_LOCATOR_THRESHOLD = 16;
- 
-     private final LongArrayList addresses;
-     private final List<Integer> outputChannels;
-@@ -63,26 +87,68 @@ public class PagesRTreeIndex
-     private final int radiusChannel;
-     private final OptionalDouble constantRadius;
-     private final SpatialPredicate spatialPredicate;
-+    private final boolean locatesProbePointInBuild;
-+    private final boolean locatesBuildPointInProbe;
-     private final JoinFilterFunction filterFunction;
-     private final Map<Integer, Rectangle> partitions;
-     private final IntArrayList matchingPositions = new IntArrayList();
-+    private final LocalMemoryContext pointLocatorMemoryContext;
-+
-+    // The probe row being joined. A point probe is read from its slice and deserialized only when a predicate needs the geometry.
-+    private Slice probeSlice;
-+    private boolean probeIsPoint;
-+    private double probeX;
-+    private double probeY;
-+    @Nullable
-+    private Geometry probeGeometry;
-+    private Envelope probeEnvelope;
-+    private final Envelope pointProbeEnvelope = new Envelope();
-+    private boolean probeIsLocatablePolygon;
-+    private boolean probeIsRectangle;
-+    private int probeLocatedPoints;
-+    @Nullable
-+    private PolygonalPointLocator probeLocator;
- 
-     public static final class GeometryWithPosition
-     {
-         private static final int INSTANCE_SIZE = instanceSize(GeometryWithPosition.class);
-         private static final int ENVELOPE_INSTANCE_SIZE = instanceSize(Envelope.class);
-+        private static final Object UNINDEXED = new Object();
-+        private static final VarHandle POINT_LOCATOR;
-+
-+        static {
-+            try {
-+                POINT_LOCATOR = MethodHandles.lookup().findVarHandle(GeometryWithPosition.class, "pointLocator", Object.class);
-+            }
-+            catch (ReflectiveOperationException e) {
-+                throw new ExceptionInInitializerError(e);
-+            }
+-        return SymbolStatsEstimate.builder()
++        SymbolStatsEstimate.Builder statistics = SymbolStatsEstimate.builder()
+                 .setNullsFraction((valuesCount - nonNullValuesCount) / valuesCount)
+                 .setLowValue(lowValue)
+                 .setHighValue(highValue)
+-                .setDistinctValuesCount(distinctValuesCount)
+-                .build();
++                .setDistinctValuesCount(distinctValuesCount);
++        if (type instanceof VarcharType || type instanceof CharType || type instanceof VarbinaryType) {
++            statistics.setAverageRowSize(nonNullValues.stream()
++                    .mapToInt(value -> ((Slice) value).length())
++                    .average()
++                    .orElseThrow());
 +        }
- 
-         private final Geometry geometry;
-         private final Envelope envelope;
-+        privat
-```
-
-**File**: `core/trino-main/src/main/java/io/trino/operator/PagesSpatialIndexSupplier.java` (modified, +9/-3)
-```diff
-@@ -17,6 +17,7 @@
- import io.airlift.units.DataSize;
- import io.trino.Session;
- import io.trino.geospatial.Rectangle;
-+import io.trino.memory.context.LocalMemoryContext;
- import io.trino.operator.PagesRTreeIndex.GeometryWithPosition;
- import io.trino.operator.SpatialIndexBuilderOperator.SpatialPredicate;
- import io.trino.spi.block.Block;
-@@ -40,12 +41,14 @@
- 
- import static com.google.common.base.Verify.verifyNotNull;
- import static io.airlift.slice.SizeOf.instanceSize;
-+import static io.trino.geospatial.GeometryUtils.normalizeSignedZeros;
- import static io.trino.geospatial.serde.JtsGeometrySerde.deserialize;
- import static io.trino.operator.PagesSpatialIndex.EMPTY_INDEX;
- import static io.trino.operator.SyntheticAddress.decodePosition;
- import static io.trino.operator.SyntheticAddress.decodeSliceIndex;
- import static io.trino.spi.type.DoubleType.DOUBLE;
- import static io.trino.spi.type.IntegerType.INTEGER;
-+import static java.util.Objects.requireNonNull;
- 
- public class PagesSpatialIndexSupplier
-         implements Supplier<PagesSpatialIndex>
-@@ -67,6 +70,7 @@ public class PagesSpatialIndexSupplier
-     private final AbstractNode rtreeRoot;
-     private final SpatialIndexSridState sridState;
-     private final Map<Integer, Rectangle> partitions;
-+    private final LocalMemoryContext pointLocatorMemoryContext;
-     private final long memorySizeInBytes;
- 
-     public PagesSpatialIndexSupplier(
-@@ -80,7 +84,8 @@ public PagesSpatialIndexSupplier(
-             OptionalInt partitionChannel,
-             SpatialPredicate spatialPredicate,
-             Optional<JoinFilterFunctionCompiler.JoinFilterFunctionFactory> filterFunctionFactory,
--            Map<Integer, Rectangle> partitions)
-+            Map<Integer, Rectangle> partitions,
-+            LocalMemoryContext pointLocatorMemoryContext)
-     {
-         this.session = session;
-         this.addresses = addresses;
-@@ -89,6 +94,7 @@ public PagesSpatialIndexSupplier(
-         this.spatialPredicate = spatialPredicate;
-         this.filterFunctionFactory = filterFunctionFactory;
-         this.partitions = partitions;
-+        this.pointLocatorMemoryContext = requireNonNull(pointLocatorMemoryContext, "pointLocatorMemoryContext is null");
- 
-         RTreeBuildResult rtreeBuildResult = buildRTree(addresses, channels, geometryChannel, radiusChannel, constantRadius, partitionChannel);
-         this.rtreeRoot = rtreeBuildResult.rtreeRoot();
-@@ -126,7 +132,7 @@ private static RTreeBuildResult buildRTree(
-             }
- 
-             Slice slice = block.getSlice(valueBlockPosition);
--            Geometry geometry = deserialize(slice);
-+            Geometry geometry = normalizeSignedZeros(deserialize(slice));
-             verifyNotNull(geometry);
-             if (geometry.isEmpty()) {
-                 continue;
-@@ -212,6 +218,6 @@ public PagesSpatialIndex get()
-         if (rtreeRoot == null) {
-             return EMPTY_INDEX;
-         }
--        return new PagesRTreeIndex(session, addresses, outputChannels, channels, rtreeRoot, sridState, radiusChannel, constantRadius, spatialPredicate, filterFunctionFactory, partitions);
-+        return new PagesRTreeIndex(session, addresses, outputChannels, channels, rtreeRoot, sridState, radiusChannel, constantRadius, spatialPredicate, filterFunctionFactory, partitions, pointLocatorMemoryContext);
++        return statistics.build();
      }
  }
 ```
 
-**File**: `core/trino-main/src/main/java/io/trino/operator/SpatialIndexBuilderOperator.java` (modified, +6/-1)
+**File**: `core/trino-main/src/test/java/io/trino/cost/PlanNodeStatsAssertion.java` (modified, +7/-0)
 ```diff
-@@ -147,6 +147,8 @@ public OperatorFactory duplicate()
+@@ -18,6 +18,7 @@
+ import io.trino.sql.planner.Symbol;
+ import org.assertj.core.api.Assertions;
  
-     private final OperatorContext operatorContext;
-     private final LocalMemoryContext localUserMemoryContext;
-+    // Point locators that probe operators build and share, which live as long as the index
-+    private final LocalMemoryContext pointLocatorMemoryContext;
-     private final PagesSpatialIndexFactory pagesSpatialIndexFactory;
++import java.util.Collection;
+ import java.util.function.Consumer;
  
-     private final List<Integer> outputChannels;
-@@ -180,6 +182,7 @@ private SpatialIndexBuilderOperator(
+ import static com.google.common.collect.Sets.union;
+@@ -52,6 +53,12 @@ public PlanNodeStatsAssertion outputRowsCountUnknown()
+         return this;
+     }
+ 
++    public PlanNodeStatsAssertion outputSizeInBytes(Collection<Symbol> outputSymbols, double expected)
++    {
++        assertEstimateEquals(actual.getOutputSizeInBytes(outputSymbols), expected, "outputSizeInBytes mismatch");
++        return this;
++    }
++
+     public PlanNodeStatsAssertion symbolStats(String symbolName, Consumer<SymbolStatsAssertion> symbolStatsAssertionConsumer)
      {
-         this.operatorContext = requireNonNull(operatorContext, "operatorContext is null");
-         this.localUserMemoryContext = operatorContext.localUserMemoryContext();
-+        this.pointLocatorMemoryContext = operatorContext.newLocalUserMemoryContext(SpatialIndexBuilderOperator.class.getSimpleName());
-         this.spatialPredicate = requireNonNull(spatialPredicate, "spatialPredicate is null");
-         this.filterFunctionFactory = filterFunctionFactory;
+         return symbolStats(symbolName, DOUBLE, symbolStatsAssertionConsumer);
+```
+
+**File**: `core/trino-main/src/test/java/io/trino/cost/TestValuesNodeStats.java` (modified, +152/-1)
+```diff
+@@ -15,21 +15,33 @@
  
-@@ -246,7 +249,7 @@ public void finish()
-         }
- 
-         finishing = true;
--        PagesSpatialIndexSupplier spatialIndex = index.createPagesSpatialIndex(operatorContext.getSession(), indexChannel, radiusChannel, constantRadius, partitionChannel, spatialPredicate, filterFunctionFactory, outputChannels, partitions);
-+        PagesSpatialIndexSupplier spatialIndex = index.createPagesSpatialIndex(operatorContext.getSession(), indexChannel, radiusChannel, constantRadius, partitionChannel, spatialPredicate, filterFunctionFactory, outputChannels, partitions, pointLocatorMemoryContext);
-         localUserMemoryContext.setBytes(index.getEstimatedSize().toBytes() + spatialIndex.getEstimatedSize().toBytes());
-         indexNotNeeded = pagesSpatialIndexFactory.lendPagesSpatialIndex(spatialIndex);
-     }
-@@ -261,6 +264,7 @@ public boolean isFinished()
-         if (finishing && indexNotNeeded.isDone()) {
-             index.clear();
-             localUserMemoryContext.setBytes(index.getEstimatedSize().toBytes());
-+            pointLocatorMemoryContext.close();
-             finished = true;
-         }
- 
-@@ -272,5 +276,6 @@ public void close()
-     {
-         index.clear();
-         localUserMemoryContext.setBytes(index.getEstimatedSize().toBytes());
-+        pointLocatorMemoryContext.close();
-     }
- }
-```
-
-**File**: `core/trino-main/src/test/java/io/trino/operator/TestPagesSpatialIndexSupplier.java` (added, +165/-0)
-```diff
-@@ -0,0 +1,165 @@
-+/*
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+package io.trino.operator;
-+
-+import com.google.common.collect.ImmutableList;
-+import com.google.common.collect.ImmutableMap;
-+import io.trino.memory.context.LocalMemoryContext;
-+import io.trino.operator.SpatialIndexBuilderOperator.SpatialPredicate;
-+import io.trino.spi.Page;
-+import io.trino.spi.block.BlockBuilder;
-+import org.junit.jupiter.api.Test;
-+import org.locationtech.jts.geom.Coordinate;
-+import org.locationtech.jts.geom.Envelope;
-+import org.locationtech.jts.geom.Geometry;
-+import org.locationtech.jts.geom.GeometryFactory;
-+
-+import java.util.ArrayList;
-+import java.util.List;
-+import java.util.Optional;
-+import java.util.OptionalDouble;
-+import java.util.OptionalInt;
-+import java.util.stream.IntStream;
-+
-+import static io.trino.SessionTestUtils.TEST_SESSION;
-+import static io.trino.geospatial.serde.JtsGeometrySerde.serialize;
-+import static io.trino.memory.context.AggregatedMemoryContext.newSimpleAggregatedMemoryContext;
-+import static io.trino.operator.SpatialIndexBuilderOperator.SpatialPredicate.BUILD_CONTAINS_PROBE;
-+import static io.trino.operator.SpatialIndexBuilderOperator.SpatialPredicate.BUILD_WITHIN_PROBE;
-+import static io.trino.operator.SpatialIndexBuilderOperator.SpatialPredicate.DISTANCE_LESS_THAN;
-+import static io.trino.operator.SpatialIndexBuilderOperator.SpatialPredicate.INTERSECTS;
-+import static io.trino.spi.type.VarbinaryType.VARBINARY;
-+import static org.assertj.core.api.Assertions.assertThat;
-+
-+final class TestPagesSpatialIndexSupplier
-+{
-+    private static final GeometryFactory GEOMETRY_FACTORY = new GeometryFactory();
-+    private static final Geometry CIRCLE = createCircle(2000);
-+
-+    @Test
-+    void testPointLocatorIsBuiltOnFirstPointProbeAndShared()
-+    {
-+        LocalMemoryContext memoryContext = newMemoryContext();
-+        PagesSpatialIndexSupplier containsSupplier = createSupplier(BUILD_CONTAINS_PROBE, OptionalDouble.empty(), memoryContext, CIRCLE);
-+        PagesSpatialIndexSupplier withinSupplier = createSupplier(BUILD_WITHIN_PROBE, OptionalDouble.empty(), newMemoryContext(), CIRCLE);
-+        assertThat(containsSupplier.getEstimatedSize()).isEqualTo(withinSupplier.getEstimatedSize());
-+
-+        Page probe = page(GEOMETRY_FACTORY.createPoint(new Coordinate(1, 1)));
-+        PagesSpatialIndex first = containsSupplier.get();
-+        PagesSpatialIndex second = containsSupplier.get();
-+        assertThat(memoryContext.getBytes()).isZero();
-+
-+        assertThat(first.findJoinPositions(0, probe, 0, OptionalInt.empty())).containsExactly(0);
-+        long locatorSize = memoryContext.getBytes();
-+        // About 38 bytes per segment
-+        assertThat(locatorSize).isGreaterThan(50_000);
-+
-+        assertThat(second.findJoinPositions(0, probe, 0, OptionalInt.empty())).containsExactly(0);
-+        assertThat(memoryContext.getBytes()).isEqualTo(locatorSize);
-+    }
-+
-+    @Test
-+    void testNonPointProbeBuildsNoPointLocator()
-+    {
-+        LocalMemoryContext memoryContext = newMemoryContext();
-+        PagesSpatialIndex index = createSupplier(BUILD_CONTAINS_PROBE, OptionalDouble.empty(), memoryContext, CIRCLE).get();
-+        Page probe = page(GEOMETRY_FACTORY.toGeometry(new Envelope(0, 1, 0, 1)));
-+        assertThat(index.findJoinPositions(0, probe, 0, OptionalInt.empty())).containsExactly(0);
-+        assertThat(memoryContext.getBytes()).isZero();
-+    }
-+
-+    @Test
-+    void testPolygonProbeLocatesBuildPoints()
-+    {
-+        // A grid over the circle, with points inside, outside and on its vertices, which the probe locates with and without an index
-+        List<Geometry> points = new ArrayList<>();
-+        for (int x = -12; x <= 12; x++) {
-+            for (int y = -12; y <= 12; y++) {
-+                points.add(GEOMETRY_FACTORY.createPoint(new Coordinate(x, y)));
-+            }
-+        }
-+        points.add(GEOMETRY_FACTORY.createPoint(CIRCLE.getCoordinates()[7]));
-+        Page probe = page(CIRCLE);
-+        for (SpatialPredicate predicate : ImmutableList.of(BUILD_WITHIN_PROBE, INTERSECTS)) {
-+            PagesSpatialIndex index = createSupplier(predicate, OptionalDouble.empty(), newMemoryContext(), points.toArray(Geometry[]::new)).get();
-+            int[] expected = IntStream.range(0, points.size())
-+                    .filter(position -> predicate == INTERSECTS ? points.get(position).intersects(CIRCLE) : points.get(position).within(CIRCLE))
-+                    .
-```
-
-**File**: `lib/trino-geospatial-toolkit/src/main/java/io/trino/geospatial/GeometryUtils.java` (modified, +27/-0)
-```diff
-@@ -189,6 +189,33 @@ public static boolean isPointOrRectangle(Geometry geometry, Envelope envelope)
-         return true;
-     }
- 
-+    /**
-+     * Returns whether the geometry is a polygon covering its whole envelope with a positive area.
-+     * Unlike {@link Polygon#isRectangle()}, rejects degenerate rings such as
-+     * {@code (0 0, 10 0, 10 10, 10 0, 0 0)}, whose consecutive edges run along the same axis.
-+     */
-+    public static boolean isProperRectangle(Geometry geometry)
-+    {
-+        if (!(geometry instanceof Polygon polygon) || !polygon.isRectangle()) {
-+            return false;
-+        }
-+        Envelope envelope = polygon.getEnvelopeInternal();
-+        if (!(envelope.getMinX() < envelope.getMaxX() && envelope.getMinY() < envelope.getMaxY())) {
-+            return false;
-+        }
-+        // Edges must alternate between horizontal and vertical, so that all four corners are visited
-+        CoordinateSequence coordinates = polygon.getExteriorRing().getCoordinateSequence();
-+        boolean previousXChanged = coordinates.getX(1) != coordinates.getX(0);
-+        for (int i = 2; i <= 4; i++) {
-+            boolean xChanged = coordinates.getX(i) != coordinates.getX(i - 1);
-+            if (xChanged == previousXChanged) {
-+                return false;
-+            }
-+            previousXChanged = xChanged;
-+        }
-+        return true;
-+    }
-+
-     /**
-      * Unions two geometries, handling GeometryCollection inputs that JTS's
-      * standard union method doesn't support.
-```
-
-**File**: `lib/trino-geospatial-toolkit/src/main/java/io/trino/geospatial/PolygonalPointLocator.java` (added, +599/-0)
-```diff
-@@ -0,0 +1,599 @@
-+/*
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+package io.trino.geospatial;
-+
-+import org.locationtech.jts.algorithm.CGAlgorithmsDD;
-+import org.locationtech.jts.geom.CoordinateSequence;
-+import org.locationtech.jts.geom.Envelope;
-+import org.locationtech.jts.geom.Geometry;
-+import org.locationtech.jts.geom.LinearRing;
-+import org.locationtech.jts.geom.Location;
-+import org.locationtech.jts.geom.Polygon;
-+import org.locationtech.jts.geom.Polygonal;
-+
-+import java.util.Arrays;
-+import java.util.Optional;
-+
-+import static com.google.common.base.Preconditions.checkArgument;
-+import static io.airlift.slice.SizeOf.instanceSize;
-+import static io.airlift.slice.SizeOf.sizeOf;
-+
-+/**
-+ * Immutable, lock-free point-in-polygon locator backed by a packed Y-interval binary tree per ring.
-+ * <p>
-+ * Unlike JTS's {@code PreparedPolygon} and {@code IndexedPointInAreaLocator} (which synchronize on
-+ * every query in JTS 1.20), this locator is safe for concurrent lock-free queries with zero
-+ * per-query allocations. Each ring is located on its own and the rings are combined part by part,
-+ * as JTS {@code SimplePointInAreaLocator} does, so locations match unprepared JTS {@code RelateNG}
-+ * also for invalid geometries.
-+ */
-+public final class PolygonalPointLocator
-+{
-+    private static final int INSTANCE_SIZE = instanceSize(PolygonalPointLocator.class);
-+    private static final int LEAF_SIZE = 8;
-+    private static final int MIN_INDEXED_SEGMENTS = 16;
-+    private static final int ON_BOUNDARY = -1;
-+    private static final int NO_PART = Integer.MAX_VALUE;
-+
-+    private final double minX;
-+    private final double maxX;
-+    private final double minY;
-+    private final double maxY;
-+
-+    // Rings of part i are [partRings[i], partRings[i + 1]): the shell, then its holes
-+    private final int[] partRings;
-+
-+    // Flat binary tree over the shell envelopes: leaf i holds parts partOrder[i * LEAF_SIZE ...], sorted by Y-midpoint.
-+    // Leaves occupy [0, partLeafCount), internal nodes the rest. Bounds are interleaved [minX, maxX, minY, maxY].
-+    private final int[] partOrder;
-+    private final int partLeafCount;
-+    private final int partRoot;
-+    private final double[] partNodeBounds;
-+    private final int[] partNodeLeft;
-+    private final int[] partNodeRight;
-+    // Interleaved [minX, maxX, minY, maxY] per ring
-+    private final double[] ringBounds;
-+    // Root node of each ring's tree, or -1 for a ring without segments
-+    private final int[] ringRoots;
-+
-+    // Interleaved [x1, y1, x2, y2] per segment, grouped by ring and sorted by Y-midpoint within a ring
-+    private final double[] segments;
-+    // Leaf i holds segments [leafStarts[i], leafStarts[i + 1])
-+    private final int[] leafStarts;
-+
-+    // Flat binary interval trees: leaves occupy [0, leafCount), internal nodes the rest
-+    private final int leafCount;
-+    private final double[] nodeMinY;
-+    private final double[] nodeMaxY;
-+    private final double[] nodeMaxX;
-+
-+    // Child pointers for internal nodes, indexed by (node - leafCount)
-+    private final int[] nodeLeft;
-+    private final int[] nodeRight;
-+
-+    private PolygonalPointLocator(
-+            Envelope envelope,
-+            int[] partRings,
-+            int[] partOrder,
-+            double[] partNodeBounds,
-+            int[] partNodeLeft,
-+            int[] partNodeRight,
-+            int partRoot,
-+            double[] ringBounds,
-+            int[] ringRoots,
-+            double[] segments,
-+            int[] leafStarts,
-+            double[] nodeMinY,
-+            double[] nodeMaxY,
-+            double[] nodeMaxX,
-+            int[] nodeLeft,
-+            int[] nodeRight)
-+    {
-+        this.minX = envelope.getMinX();
-+        this.maxX = envelope.getMaxX();
-+        this.minY = envelope.getMinY();
-+        this.maxY = envelope.getMaxY();
-+        this.partRings = partRings;
-+        this.partOrder = partOrder;
-+        this.partLeafCount = leafCount(partOrder.length);
-+        this.partNodeBounds = partNodeBounds;
-+        this.partNodeLeft = partNodeLeft;
-+        this.partNodeRight = partNodeRight;
-+        this.partRoot = partRoot;
-+        this.ringBounds = ringBounds;
-+        this.ringRoots = ringRoots;
-+        this.segments = segments;
-+        this.leafStarts = leafStarts;
-+        this.leafCount = leafStarts.length - 1;
-+        this.nodeMinY = nodeMinY;
-+        this.nodeMaxY = nodeMaxY;
-+        this.nodeMaxX = nodeMax
-```
-
-**File**: `lib/trino-geospatial-toolkit/src/main/java/io/trino/geospatial/serde/JtsGeometrySerde.java` (modified, +26/-0)
-```diff
-@@ -370,6 +370,32 @@ public static int extractSrid(Slice ewkb)
-         return srid;
-     }
- 
-+    /**
-+     * Read the X coordinate of a WKB or EWKB point without full deserialization.
-+     */
-+    public static double readPointX(Slice point)
-+    {
-+        return readPointOrdinate(point, 0);
-+    }
-+
-+    /**
-+     * Read the Y coordinate of a WKB or EWKB point without full deserialization.
-+     */
-+    public static double readPointY(Slice point)
-+    {
-+        return readPointOrdinate(point, 1);
-+    }
-+
-+    private static double readPointOrdinate(Slice point, int ordinate)
-+    {
-+        boolean bigEndian = isBigEndian(point.getByte(0));
-+        int type = readType(point, bigEndian);
-+        checkArgument((type & 0xFFFF) % 1000 == WKB_POINT, "not a point: %s", type);
-+        int offset = ((type & EWKB_SRID_FLAG) == 0 ? 5 : 9) + ordinate * Double.BYTES;
-+        long bits = point.getLong(offset);
-+        return Double.longBitsToDouble(bigEndian ? Long.reverseBytes(bits) : bits);
-+    }
-+
-     /**
-      * Strip SRID from EWKB to produce standard WKB.
-      * If the input is already standard WKB (no SRID flag), returns it unchanged.
-```
-
----
-
-### Incident Patch 2: `849b588b` (2026-12-03)
-**Commit Message**: Fix deduplication of AST nodes with hidden differences
-
-Scope-aware deduplication compares expressions with treeEqual, which
-calls shallowEquals on each node and then pairs up the children of both
-nodes positionally. Several nodes either flatten their optional parts
-into a single child list without shallowEquals recording which parts
-are present, or hold an attribute that is neither a child nor compared.
-Such nodes compared equal to different ones, so the planner merged them
-and returned the same, incorrect, value for both, or failed.
-
-Optional parts that could line up with each other:
-
-- FunctionCall: count(b) and count(*) FILTER (WHERE b)
-- WindowSpecification: OVER (w) and OVER (PARTITION BY w)
-- QuerySpecification: WHERE false and HAVING false
-- RangeQuantifier: A{2,} and A{,2}
-- TableFunctionTableArgument: PARTITION BY () and no PARTITION BY
-
-Attributes that were not compared:
-
-- Join: the USING columns
-- AnchorPattern: ^ and $
-- With: RECURSIVE
-- Table: the branch
-
-Compare the presence of each optional part and these attributes in
-shallowEquals.
-
-Fixes #32554
-
-**File**: `core/trino-main/src/test/java/io/trino/sql/query/TestFilteredAggregations.java` (modified, +13/-0)
-```diff
-@@ -63,6 +63,19 @@ public void testAddPredicateForFilterClauses()
-                 .matches("VALUES (BIGINT '8', BIGINT '10')");
-     }
- 
-+    @Test
-+    public void testFilterMatchingArgumentOfOtherAggregation()
-+    {
-+        // count(b) counts non-null values, while count(*) FILTER (WHERE b) counts true values
-+        assertThat(assertions.query(
-+                "SELECT count(b), count(*) FILTER (WHERE b) FROM (VALUES true, false, false, CAST(NULL AS boolean), true, false) t(b)"))
-+                .matches("VALUES (BIGINT '5', BIGINT '2')");
-+
-+        assertThat(assertions.query(
-+                "SELECT count(*) FILTER (WHERE b), count(b) FROM (VALUES true, false, false, CAST(NULL AS boolean), true, false) t(b)"))
-+                .matches("VALUES (BIGINT '2', BIGINT '5')");
-+    }
-+
-     @Test
-     public void testGroupAll()
-     {
-```
-
-**File**: `core/trino-main/src/test/java/io/trino/sql/query/TestJoinUsing.java` (modified, +20/-0)
-```diff
-@@ -34,6 +34,26 @@ public void teardown()
-         assertions.close();
-     }
- 
-+    @Test
-+    public void testSubqueriesDifferingInUsingColumns()
-+    {
-+        assertThat(assertions.query(
-+                """
-+                SELECT
-+                    (SELECT count(*) FROM (VALUES (1, 1)) a(x, y) JOIN (VALUES (1, 2)) b(x, y) USING (x)),
-+                    (SELECT count(*) FROM (VALUES (1, 1)) a(x, y) JOIN (VALUES (1, 2)) b(x, y) USING (y))
-+                """))
-+                .matches("VALUES (BIGINT '1', BIGINT '0')");
-+
-+        assertThat(assertions.query(
-+                """
-+                SELECT
-+                    (SELECT count(*) FROM (VALUES (1, 1)) a(x, y) JOIN (VALUES (1, 2)) b(x, y) USING (y)),
-+                    (SELECT count(*) FROM (VALUES (1, 1)) a(x, y) JOIN (VALUES (1, 2)) b(x, y) USING (x))
-+                """))
-+                .matches("VALUES (BIGINT '0', BIGINT '1')");
-+    }
-+
-     @Test
-     public void testColumnReferences()
-     {
-```
-
-**File**: `core/trino-main/src/test/java/io/trino/sql/query/TestRecursiveCte.java` (modified, +23/-0)
-```diff
-@@ -37,6 +37,29 @@ public void teardown()
-         assertions.close();
-     }
- 
-+    @Test
-+    public void testRecursiveAndNonRecursiveSubqueries()
-+    {
-+        // without RECURSIVE, the reference to t in the second branch resolves to the outer t
-+        assertThat(assertions.query(
-+                """
-+                WITH t(n) AS (VALUES 100)
-+                SELECT
-+                    (WITH RECURSIVE t(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM t WHERE n < 3) SELECT max(n) FROM t),
-+                    (WITH t(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM t WHERE n < 3) SELECT max(n) FROM t)
-+                """))
-+                .matches("VALUES (3, 1)");
-+
-+        assertThat(assertions.query(
-+                """
-+                WITH t(n) AS (VALUES 100)
-+                SELECT
-+                    (WITH t(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM t WHERE n < 3) SELECT max(n) FROM t),
-+                    (WITH RECURSIVE t(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM t WHERE n < 3) SELECT max(n) FROM t)
-+                """))
-+                .matches("VALUES (1, 3)");
-+    }
-+
-     @Test
-     public void testRecursiveQueryShadowingOuterQuery()
-     {
-```
-
-**File**: `core/trino-main/src/test/java/io/trino/sql/query/TestRowPatternMatching.java` (modified, +21/-0)
-```diff
-@@ -35,6 +35,27 @@ public void teardown()
-         assertions.close();
-     }
- 
-+    @Test
-+    public void testSubqueriesDifferingInAnchor()
-+    {
-+        // only the partition start anchor can precede the first row of a match
-+        assertThat(assertions.query(
-+                """
-+                SELECT
-+                    (SELECT max(m) FROM (VALUES 1, 2, 3) t(v) MATCH_RECOGNIZE (ORDER BY v MEASURES A.v AS m PATTERN (^ A) DEFINE A AS true)),
-+                    (SELECT max(m) FROM (VALUES 1, 2, 3) t(v) MATCH_RECOGNIZE (ORDER BY v MEASURES A.v AS m PATTERN ($ A) DEFINE A AS true))
-+                """))
-+                .matches("VALUES (1, CAST(NULL AS integer))");
-+
-+        assertThat(assertions.query(
-+                """
-+                SELECT
-+                    (SELECT max(m) FROM (VALUES 1, 2, 3) t(v) MATCH_RECOGNIZE (ORDER BY v MEASURES A.v AS m PATTERN ($ A) DEFINE A AS true)),
-+                    (SELECT max(m) FROM (VALUES 1, 2, 3) t(v) MATCH_RECOGNIZE (ORDER BY v MEASURES A.v AS m PATTERN (^ A) DEFINE A AS true))
-+                """))
-+                .matches("VALUES (CAST(NULL AS integer), 1)");
-+    }
-+
-     @Test
-     public void testSimpleQuery()
-     {
-```
-
-**File**: `core/trino-main/src/test/java/io/trino/sql/query/TestRowPatternMatchingInWindow.java` (modified, +22/-0)
-```diff
-@@ -35,6 +35,28 @@ public void teardown()
-         assertions.close();
-     }
- 
-+    @Test
-+    public void testPatternsDifferingInRangeQuantifierBound()
-+    {
-+        assertThat(assertions.query(
-+                """
-+                SELECT
-+                    count(*) OVER (ORDER BY v ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING PATTERN (A{2,}) DEFINE A AS true),
-+                    count(*) OVER (ORDER BY v ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING PATTERN (A{,2}) DEFINE A AS true)
-+                FROM (VALUES 1, 2, 3, 4) t(v)
-+                """))
-+                .matches("VALUES (BIGINT '4', BIGINT '2'), (BIGINT '0', BIGINT '0'), (BIGINT '0', BIGINT '2'), (BIGINT '0', BIGINT '0')");
-+
-+        assertThat(assertions.query(
-+                """
-+                SELECT
-+                    count(*) OVER (ORDER BY v ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING PATTERN (A{,2}) DEFINE A AS true),
-+                    count(*) OVER (ORDER BY v ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING PATTERN (A{2,}) DEFINE A AS true)
-+                FROM (VALUES 1, 2, 3, 4) t(v)
-+                """))
-+                .matches("VALUES (BIGINT '2', BIGINT '4'), (BIGINT '0', BIGINT '0'), (BIGINT '2', BIGINT '0'), (BIGINT '0', BIGINT '0')");
-+    }
-+
-     @Test
-     public void testSimpleQuery()
-     {
-```
-
-**File**: `core/trino-main/src/test/java/io/trino/sql/query/TestSubqueries.java` (modified, +13/-0)
-```diff
-@@ -96,6 +96,19 @@ public void teardown()
-         assertions.close();
-     }
- 
-+    @Test
-+    public void testSubqueriesDifferingInClause()
-+    {
-+        // a global aggregation returns a row when WHERE removes all input, but not when HAVING removes it
-+        assertThat(assertions.query(
-+                "SELECT (SELECT count(*) FROM (VALUES 1) t(x) WHERE false), (SELECT count(*) FROM (VALUES 1) t(x) HAVING false)"))
-+                .matches("VALUES (BIGINT '0', CAST(NULL AS bigint))");
-+
-+        assertThat(assertions.query(
-+                "SELECT (SELECT count(*) FROM (VALUES 1) t(x) HAVING false), (SELECT count(*) FROM (VALUES 1) t(x) WHERE false)"))
-+                .matches("VALUES (CAST(NULL AS bigint), BIGINT '0')");
-+    }
-+
-     @Test
-     public void testCorrelatedExistsSubqueriesWithOrPredicateAndNull()
-     {
-```
-
-**File**: `core/trino-main/src/test/java/io/trino/sql/query/TestWindow.java` (modified, +21/-0)
-```diff
-@@ -75,6 +75,27 @@ WINDOW w AS (ORDER BY k ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)
-                 .matches("VALUES (BIGINT '1', BIGINT '1', 1, 1, BIGINT '1', BIGINT '1', 1, 1, BIGINT '1', BIGINT '1', 1, 1, BIGINT '1', BIGINT '1', 1, 1, BIGINT '1', BIGINT '1', 1, 1, BIGINT '1', BIGINT '1', 1, 1)");
-     }
- 
-+    @Test
-+    public void testNamedWindowMatchingPartitionColumn()
-+    {
-+        // OVER (w) refers to the named window, while OVER (PARTITION BY w) partitions by column w
-+        assertThat(assertions.query(
-+                """
-+                SELECT count(*) OVER (PARTITION BY w), count(*) OVER (w)
-+                FROM (VALUES (1, 1), (1, 2), (2, 2), (2, 2)) t(g, w)
-+                WINDOW w AS (PARTITION BY g)
-+                """))
-+                .matches("VALUES (BIGINT '1', BIGINT '2'), (BIGINT '3', BIGINT '2'), (BIGINT '3', BIGINT '2'), (BIGINT '3', BIGINT '2')");
-+
-+        assertThat(assertions.query(
-+                """
-+                SELECT count(*) OVER (w), count(*) OVER (PARTITION BY w)
-+                FROM (VALUES (1, 1), (1, 2), (2, 2), (2, 2)) t(g, w)
-+                WINDOW w AS (PARTITION BY g)
-+                """))
-+                .matches("VALUES (BIGINT '2', BIGINT '1'), (BIGINT '2', BIGINT '3'), (BIGINT '2', BIGINT '3'), (BIGINT '2', BIGINT '3')");
-+    }
-+
-     @Test
-     public void testWindowWithOrderBy()
-     {
-```
-
-**File**: `core/trino-parser/src/main/java/io/trino/sql/tree/AnchorPattern.java` (modified, +5/-1)
-```diff
-@@ -79,6 +79,10 @@ public String toString()
-     @Override
-     public boolean shallowEquals(Node other)
-     {
--        return sameClass(this, other);
-+        if (!sameClass(this, other)) {
-+            return false;
-+        }
-+
-+        return type == ((AnchorPattern) other).type;
-     }
- }
-```
-
----
-
-### Incident Patch 3: `897d680c` (2026-12-01)
-**Commit Message**: Fix flaky sample-size bounds in TestTablesample
-
-TABLESAMPLE BERNOULLI (0.1) over the 15000 rows of tpch.tiny.orders
-yields a count distributed as Binomial(15000, 0.001), mean 15. The
-assertion range [3, 45] rejects valid draws of 2 or less with
-probability 4e-5, so with four such assertions the class failed in
-about 1 of 6400 runs.
-
-Sum the count over five runs of each query. The sum is distributed as
-Binomial(75000, 0.001), mean 75, and the range [30, 150] rejects valid
-draws with probability 1e-9. It also catches a 10x too small or too
-large ratio far more reliably than the single-run range did.
-
-**File**: `testing/trino-tests/src/test/java/io/trino/tests/TestTablesample.java` (modified, +18/-8)
-```diff
-@@ -19,6 +19,7 @@
- import io.trino.sql.query.QueryAssertions;
- import io.trino.testing.QueryRunner;
- import io.trino.testing.StandaloneQueryRunner;
-+import org.intellij.lang.annotations.Language;
- import org.junit.jupiter.api.AfterAll;
- import org.junit.jupiter.api.BeforeAll;
+ import com.google.common.collect.ImmutableList;
+ import io.airlift.slice.Slices;
++import io.airlift.stats.cardinality.HyperLogLog;
++import io.trino.json.JsonItems;
+ import io.trino.metadata.ResolvedFunction;
+ import io.trino.metadata.TestingFunctionResolution;
++import io.trino.plugin.base.util.JsonTypeUtil;
+ import io.trino.spi.function.OperatorType;
++import io.trino.spi.type.ArrayType;
++import io.trino.spi.type.RowType;
+ import io.trino.spi.type.VarcharType;
+ import io.trino.sql.ir.Call;
+ import io.trino.sql.ir.Constant;
+ import io.trino.sql.planner.Symbol;
  import org.junit.jupiter.api.Test;
-@@ -74,12 +75,12 @@ public void testTablesample()
-                 .result().satisfies(result -> assertThat((Long) result.getOnlyValue()).isBetween(50L, 450L));
  
-         // 0.1%
--        assertThat(assertions.query("SELECT count(*) FROM tpch.tiny.orders TABLESAMPLE BERNOULLI (1e-1)"))
--                .result().satisfies(result -> assertThat((Long) result.getOnlyValue()).isBetween(3L, 45L));
-+        assertThat(sumOfCountsOverFiveRuns("SELECT count(*) FROM tpch.tiny.orders TABLESAMPLE BERNOULLI (1e-1)"))
-+                .isBetween(30L, 150L);
+ import static io.trino.cost.PlanNodeStatsEstimate.unknown;
++import static io.trino.operator.scalar.CharacterStringCasts.varcharToCharCast;
+ import static io.trino.spi.type.BigintType.BIGINT;
++import static io.trino.spi.type.CharType.createCharType;
+ import static io.trino.spi.type.DoubleType.DOUBLE;
++import static io.trino.spi.type.HyperLogLogType.HYPER_LOG_LOG;
+ import static io.trino.spi.type.IntegerType.INTEGER;
++import static io.trino.spi.type.VarbinaryType.VARBINARY;
+ import static io.trino.spi.type.VarcharType.createVarcharType;
++import static io.trino.type.JsonType.JSON;
+ import static io.trino.type.UnknownType.UNKNOWN;
++import static io.trino.util.StructuralTestUtil.arrayBlockOf;
++import static io.trino.util.StructuralTestUtil.sqlRowOf;
  
-         // 0.1% as decimal
--        assertThat(assertions.query("SELECT count(*) FROM tpch.tiny.orders TABLESAMPLE BERNOULLI (0.1)"))
--                .result().satisfies(result -> assertThat((Long) result.getOnlyValue()).isBetween(3L, 45L));
-+        assertThat(sumOfCountsOverFiveRuns("SELECT count(*) FROM tpch.tiny.orders TABLESAMPLE BERNOULLI (0.1)"))
-+                .isBetween(30L, 150L);
- 
-         // fraction as long decimal
-         assertThat(assertions.query("SELECT count(*) FROM tpch.tiny.orders TABLESAMPLE BERNOULLI (0.000000000000000000001)"))
-@@ -139,15 +140,24 @@ public void testInSubquery()
-                 .result().satisfies(result -> assertThat((Long) result.getOnlyValue()).isBetween(50L, 450L));
- 
-         // 0.1%
--        assertThat(assertions.query("SELECT count(*) FROM tpch.tiny.orders WHERE orderkey IN (SELECT orderkey FROM tpch.tiny.orders TABLESAMPLE BERNOULLI (1e-1))"))
--                .result().satisfies(result -> assertThat((Long) result.getOnlyValue()).isBetween(3L, 45L));
-+        assertThat(sumOfCountsOverFiveRuns("SELECT count(*) FROM tpch.tiny.orders WHERE orderkey IN (SELECT orderkey FROM tpch.tiny.orders TABLESAMPLE BERNOULLI (1e-1))"))
-+                .isBetween(30L, 150L);
- 
-         // 0.1% as decimal
--        assertThat(assertions.query("SELECT count(*) FROM tpch.tiny.orders WHERE orderkey IN (SELECT orderkey FROM tpch.tiny.orders TABLESAMPLE BERNOULLI (0.1))"))
--                .result().satisfies(result -> assertThat((Long) result.getOnlyValue()).isBetween(3L, 45L));
-+        assertThat(sumOfCountsOverFiveRuns("SELECT count(*) FROM tpch.tiny.orders WHERE orderkey IN (SELECT orderkey FROM tpch.tiny.orders TABLESAMPLE BERNOULLI (0.1))"))
-+                .isBetween(30L, 150L);
- 
-         // fraction as long decimal
-         assertThat(assertions.query("SELECT count(*) FROM tpch.tiny.orders WHERE orderkey IN (SELECT orderkey FROM tpch.tiny.orders TABLESAMPLE BERNOULLI (0.000000000000000000001))"))
-                 .result().satisfies(result -> assertThat((Long) result.getOnlyValue()).isBetween(0L, 5L));
+ public class TestValuesNodeStats
+         extends BaseStatsCalculatorTest
+@@ -82,11 +94,131 @@ public void testStatsForValuesNode()
+                                         SymbolStatsEstimate.builder()
+                                                 .setNullsFraction(0.25)
+                                                 .setDistinctValuesCount(3)
+-                                                // TODO .setAverageRowSize(4 + 1. / 3)
++                                                .setAverageRowSize(17. / 3)
+                                                 .build())
+                                 .build()));
      }
-+
-+    private long sumOfCountsOverFiveRuns(@Language("SQL") String query)
+ 
++    @Test
++    public void testAverageRowSizeCountsUtf8Bytes()
 +    {
-+        long sum = 0;
-+        for (int i = 0; i < 5; i++) {
-+            sum += (long) queryRunner.execute(query).getOnlyValue();
-+        }
-+        return sum;
++        tester().assertStatsFor(pb -> pb
++                        .values(ImmutableList.of(pb.symbol("v", VarcharType.VARCHAR)),
++                                ImmutableList.of(
++                                        ImmutableList.of(new Constant(VarcharType.VARCHAR, Slices.utf8Slice("é"))),
++                                        ImmutableList.of(new Constant(VarcharType.VARCHAR, Slices.utf8Slice(""))))))
++                .check(outputStats -> outputStats.symbolStats("v", VarcharType.VARCHAR, symbolStats -> symbolStats.averageRowSize(1)));
 +    }
- }
++
++    @Test
++    public void testAverageRowSizeCountsDuplicateValues()
++    {
++        tester().assertStatsFor(pb -> pb
++                        .values(ImmutableList.of(pb.symbol("v", VarcharType.VARCHAR)),
++                                ImmutableList.of(
++                                        ImmutableList.of(new Constant(VarcharType.VARCHAR, Slices.utf8Slice("a"))),
++                                        ImmutableList.of(new Constant(VarcharType.VARCHAR, Slices.utf8Slice("a"))),
++                                        ImmutableList.of(new Constant(VarcharType.VARCHAR, Slices.utf8Slice("abcd"))))))
++                .check(outputStats -> outputStats.symbolStats("v", VarcharType.VARCHAR, symbolStats -> symbolStats.averageRowSize(2)));
++    }
++
++    @Test
++    public void testAverageRowSizeZeroForEmptyStrings()
++    {
++        Symbol symbol = new Symbol(VarcharType.VARCHAR, "v");
++        tester().assertStatsFor(pb -> pb
++                        .values(ImmutableList.of(symbol),
++                                ImmutableList.of(
++                                        ImmutableList.of(new Constant(VarcharType.VARCHAR, Slices.utf8Slice(""))),
++                                        ImmutableList.of(new Constant(VarcharType.VARCHAR, Slices.utf8Slice(""))))))
++                .check(outputStats -> outputStats
++                        .outputSizeInBytes(ImmutableList.of(symbol), 10)
++                        .symbolStats("v", VarcharType.VARCHAR, symbolStats -> symbolStats
++                                .averageRowSize(0)
++                                .nullsFraction(0)
++                                .distinctValuesCount(1)));
++    }
++
++    @Test
++    public void testAverageRowSizeForCharCountsTrimmedBytes()
++    {
++        tester().assertStatsFor(pb -> pb
++                        .values(ImmutableList.of(pb.symbol("c", createCharType(10))),
++                                ImmutableList.of(
++                                        ImmutableList.of(new Constant(createCharType(10), varcharToCharCast(10, Slices.utf8Slice("ab   ")))),
++                                        ImmutableList.of(new Constant(createCharType(10), Slices.utf8Slice("abcd"))))))
++                .check(outputStats -> outputStats.symbolStats("c", createCharType(10), symbolStats -> symbolStats.averageRowSize(3)));
++    }
++
++    @Test
+```
+
+**File**: `plugin/trino-hive/src/test/java/io/trino/plugin/hive/TestShowStats.java` (modified, +14/-0)
+```diff
+@@ -537,6 +537,20 @@ public void testShowStatsWithValues()
+                     ('_col0', null, 3, 0, null, 1, 3),
+                     (null, null, null, null, 3, null, null)
+                 """);
++        assertQuery(
++                "SHOW STATS FOR (VALUES 'ab', NULL, 'abcd')",
++                """
++                VALUES
++                    ('_col0', 6, 2, 0.3333333333333333, null, null, null),
++                    (null, null, null, null, 3, null, null)
++                """);
++        assertQuery(
++                "SHOW STATS FOR (VALUES CAST('ab' AS char(10)), CAST('abcd  ' AS char(10)))",
++                """
++                VALUES
++                    ('_col0', 6, 2, 0, null, null, null),
++                    (null, null, null, null, 2, null, null)
++                """);
+     }
+ 
+     @Test
+```
+
+---
+
+### Incident Patch 2: `54ce342a` (2026-12-03)
+**Commit Message**: Use text blocks in Hive TestShowStats
+
+**File**: `plugin/trino-hive/src/test/java/io/trino/plugin/hive/TestShowStats.java` (modified, +476/-338)
+```diff
+@@ -56,198 +56,240 @@ public void testShowStats()
+     {
+         assertQuery(
+                 "SHOW STATS FOR nation_partitioned",
+-                "VALUES " +
+-                        "   ('regionkey', null, 5.0, 0.0, null, 0, 4), " +
+-                        "   ('nationkey', null, 5.0, 0.0, null, 0, 24), " +
+-                        "   ('name', 177.0, 5.0, 0.0, null, null, null), " +
+-                        "   ('comment', 1857.0, 5.0, 0.0, null, null, null), " +
+-                        "   (null, null, null, null, 25.0, null, null)");
++                """
++                VALUES
++                    ('regionkey', null, 5.0, 0.0, null, 0, 4),
++                    ('nationkey', null, 5.0, 0.0, null, 0, 24),
++                    ('name', 177.0, 5.0, 0.0, null, null, null),
++                    ('comment', 1857.0, 5.0, 0.0, null, null, null),
++                    (null, null, null, null, 25.0, null, null)
++                """);
+ 
+         assertQuery(
+                 "SHOW STATS FOR (SELECT * FROM nation_partitioned)",
+-                "VALUES " +
+-                        "   ('regionkey', null, 5.0, 0.0, null, 0, 4), " +
+-                        "   ('nationkey', null, 5.0, 0.0, null, 0, 24), " +
+-                        "   ('name', 177.0, 5.0, 0.0, null, null, null), " +
+-                        "   ('comment', 1857.0, 5.0, 0.0, null, null, null), " +
+-                        "   (null, null, null, null, 25.0, null, null)");
++                """
++                VALUES
++                    ('regionkey', null, 5.0, 0.0, null, 0, 4),
++                    ('nationkey', null, 5.0, 0.0, null, 0, 24),
++                    ('name', 177.0, 5.0, 0.0, null, null, null),
++                    ('comment', 1857.0, 5.0, 0.0, null, null, null),
++                    (null, null, null, null, 25.0, null, null)
++                """);
+ 
+         assertQuery(
+                 "SHOW STATS FOR (SELECT * FROM nation_partitioned WHERE regionkey IS NOT NULL)",
+-                "VALUES " +
+-                        "   ('regionkey', null, 5.0, 0.0, null, 0, 4), " +
+-                        "   ('nationkey', null, 5.0, 0.0, null, 0, 24), " +
+-                        "   ('name', 177.0, 5.0, 0.0, null, null, null), " +
+-                        "   ('comment', 1857.0, 5.0, 0.0, null, null, null), " +
+-                        "   (null, null, null, null, 25.0, null, null)");
++                """
++                VALUES
++                    ('regionkey', null, 5.0, 0.0, null, 0, 4),
++                    ('nationkey', null, 5.0, 0.0, null, 0, 24),
++                    ('name', 177.0, 5.0, 0.0, null, null, null),
++                    ('comment', 1857.0, 5.0, 0.0, null, null, null),
++                    (null, null, null, null, 25.0, null, null)
++                """);
+ 
+         assertQuery(
+                 "SHOW STATS FOR (SELECT * FROM nation_partitioned WHERE regionkey IS NULL)",
+-                "VALUES " +
+-                        "   ('regionkey', 0.0, 0.0, 1.0, null, null, null), " +
+-                        "   ('nationkey', 0.0, 0.0, 1.0, null, null, null), " +
+-                        "   ('name', 0.0, 0.0, 1.0, null, null, null), " +
+-                        "   ('comment', 0.0, 0.0, 1.0, null, null, null), " +
+-                        "   (null, null, null, null, 0.0, null, null)");
++                """
++                VALUES
++                    ('regionkey', 0.0, 0.0, 1.0, null, null, null),
++                    ('nationkey', 0.0, 0.0, 1.0, null, null, null),
++                    ('name', 0.0, 0.0, 1.0, null, null, null),
++                    ('comment', 0.0, 0.0, 1.0, null, null, null),
++                    (null, null, null, null, 0.0, null, null)
++                """);
+ 
+         assertQuery(
+                 "SHOW STATS FOR (SELECT * FROM nation_partitioned WHERE regionkey = 1)",
+-                "VALUES " +
+-                        "   ('regionkey', null, 1.0, 0.0, null, 1, 1), " +
+-                        "   ('nationkey', null, 5.0, 0.0, null, 1, 24), " +
+-                        "   ('name', 38.0, 5.0, 0.0, null, null, null), " +
+-                        "   ('comment', 500.0, 5.0, 0.0, null, null, null), " +
+-                        "   (null, null, null, null, 5.0, null, null)");
++                """
++                VALUES
++                    ('regionkey', null, 1.0, 0.0, null, 1, 1),
++                    ('nationkey', null, 5.0, 0.0, null, 1, 24),
++                    ('name', 38.0, 5.0, 0.0, null, null, null),
++                    ('comment', 500.0, 5.0, 0.0, null, null, null),
++                    (null, null, null, null, 5.0, null, null)
++                """);
+ 
+         Session session = Session.builder(getSession())
+                 .addPreparedStatement("my_query", "SHOW STATS FOR (SELECT * FROM nation_partitioned WHERE regionkey = ?)")
+                 .build();
+ 
+         assertQuery(session,
+                 "EXECUTE my_query USING 1",
+-                "VALUES " +
+-                        "   ('re
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #32574** (2026-12-04): Reduce lock contention in thread-per-driver scheduler (@raunaqmorarka)
 - **PR #32568** (2026-12-04): Bump io.airlift:aircompressor-v3 from 3.16 to 3.17 (@dependabot[bot])
 - **PR #32567** (2026-12-04): Bump com.microsoft.sqlserver:mssql-jdbc from 13.6.2.jre11 to 13.6.3.jre11 (@dependabot[bot])
 - **PR #32566** (2026-12-04): Remove redundant Type#getDisplayName overrides (@electrum)
 - **PR #32565** (2026-12-04): Update dependencies (@wendigo)
 - **PR #32562** (2026-12-04): Use exasol/docker-db:2025.1.8 image (@ebyhr)
-- **PR #32560** (2026-12-04): Fix deduplication of AST nodes with hidden differences (@martint)
 
 ---
 
@@ -2776,32 +2183,42 @@ large ratio far more reliably than the single-run range did.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Accelerate spatial join build geometries
+## X. Estimate data size of string columns in VALUES
 
 **RULE**:
-When implementing operations in `core/trino-main/src/main/java/io/trino/operator/PagesIndex.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/trino-main/src/main/java/io/trino/cost/ValuesStatsRule.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `50aaa132`: Accelerate spatial join build geometries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8676e492`: Estimate data size of string columns in VALUES. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-main/src/main/java/io/trino/operator/PagesIndex.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-main/src/main/java/io/trino/cost/ValuesStatsRule.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import io.trino.memory.context.LocalMemoryContext;
-            Map<Integer, Rectangle> partitions,
-            LocalMemoryContext pointLocatorMemoryContext)
-        return new PagesSpatialIndexSupplier(session, valueAddresses, outputChannels, channels, geometryChannel, radiusChannel, constantRadius, partitionChannel, spatialPredicate, filterFunctionFactory, partitions, pointLocatorMemoryContext);
+import io.airlift.slice.Slice;
+import io.trino.spi.type.CharType;
+import io.trino.spi.type.VarbinaryType;
+import io.trino.spi.type.VarcharType;
+        SymbolStatsEstimate.Builder statistics = SymbolStatsEstimate.builder()
+                .setDistinctValuesCount(distinctValuesCount);
+        if (type instanceof VarcharType || type instanceof CharType || type instanceof VarbinaryType) {
+            statistics.setAverageRowSize(nonNullValues.stream()
+                    .mapToInt(value -> ((Slice) value).length())
+                    .average()
+                    .orElseThrow());
+        }
+        return statistics.build();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-            Map<Integer, Rectangle> partitions)
-        return new PagesSpatialIndexSupplier(session, valueAddresses, outputChannels, channels, geometryChannel, radiusChannel, constantRadius, partitionChannel, spatialPredicate, filterFunctionFactory, partitions);
+        return SymbolStatsEstimate.builder()
+                .setDistinctValuesCount(distinctValuesCount)
+                .build();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `50aaa132` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8676e492` are properly handled with clean fallback behavior.

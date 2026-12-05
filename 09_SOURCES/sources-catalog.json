@@ -815,8 +815,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B",
     "sourceVersion": "hf-meta-llama-meta-llama-3-8b",
     "license": "Open-Source",
-    "contentHash": "57ea90e40a42a7bcec4b4b007e29cbcfc8fc0a9843954767718dd59018fe16ba",
-    "lastHarvestedAt": "2026-12-01T20:33:41.167Z",
+    "contentHash": "1d10229f4b0faf3e6566a624c8086c9d06b871f74e4aa595e526ac1602b5e506",
+    "lastHarvestedAt": "2026-12-05T17:47:13.943Z",
     "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b"
   },
   "hf-microsoft-frognano-4b-2609": {
@@ -5073,10 +5073,10 @@
     "repository": "trinodb/trino",
     "platform": "github",
     "sourceUrl": "https://github.com/trinodb/trino",
-    "sourceVersion": "849b588b",
+    "sourceVersion": "8676e492",
     "license": "Apache-2.0",
-    "contentHash": "8b0f5c3994c96de0e93fe37b1e9501c7077081ada41a21f00679b801c94f1868",
-    "lastHarvestedAt": "2026-12-04T18:25:26.485Z",
+    "contentHash": "96b4c6d633366f8f957ebab044a23224553bedd9357d039a97385bd65a9e15eb",
+    "lastHarvestedAt": "2026-12-05T17:47:30.980Z",
     "learningId": "learn-github-trinodb-trino"
   },
   "pinterest-gestalt": {
@@ -6233,10 +6233,10 @@
     "repository": "yvgude/lean-ctx",
     "platform": "github",
     "sourceUrl": "https://github.com/yvgude/lean-ctx",
-    "sourceVersion": "694671fb",
+    "sourceVersion": "d47f9783",
     "license": "Apache-2.0",
-    "contentHash": "de8494fea16a9e76fd8644d82799a34125f6beb3c7d98662344eaa929eb48b8b",
-    "lastHarvestedAt": "2026-12-04T07:59:51.312Z",
+    "contentHash": "d0edf23119daf1d2f7ccffc3cbba41809275ab820c1347616868de7ed65f4b67",
+    "lastHarvestedAt": "2026-12-05T17:47:16.776Z",
     "learningId": "learn-github-yvgude-lean-ctx"
   },
   "gkd-kit-gkd": {

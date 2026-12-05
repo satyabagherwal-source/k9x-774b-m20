@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T17:33:38.257Z",
+  "last_updated": "2026-12-05T17:47:38.965Z",
   "directives": [
     {
       "id": "CD-001",
@@ -3678,11 +3678,11 @@
       "learning_id": "learn-github-prometheus-prometheus"
     },
     {
-      "id": "CD-VW3J",
+      "id": "CD-GNGU",
       "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_repo": "embassy-rs-embassy-learnings",
+      "source_repo": "yvgude-lean-ctx-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-VW3J-empirical-invariant-guard-in-changelog-md.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-GNGU-empirical-invariant-guard-in-changelog-md.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-05",
@@ -110774,6 +110774,55 @@
       "source_repo": "arangodb-arangodb",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-33D894--cor-1336-refactor-test-soft-shutdown-cl.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-G8GK",
+      "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
+      "source_type": "automated_harvester_candidate",
+      "source_repo": "yvgude/lean-ctx",
+      "source_commit": "d47f9783",
+      "date_staged": "2026-12-05",
+      "status": "STAGED_FOR_VERIFICATION",
+      "reason": "Missing mandatory **NEGATIVE CONSTRAINT** anti-pattern",
+      "learning_id": "learn-github-yvgude-lean-ctx",
+      "candidateDomain": "D",
+      "candidateDomainName": "Research & Knowledge Intelligence",
+      "secondaryDomains": [
+        "K"
+      ],
+      "classificationConfidence": 0.1,
+      "intendedFolder": "05_KNOWLEDGE",
+      "intendedPath": "05_KNOWLEDGE/engineering-patterns.md",
+      "isUntrusted": false
+    },
+    {
+      "id": "CD-GPJL",
+      "directive_title": "Estimate data size of string columns in VALUES",
+      "source_repo": "trinodb-trino-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GPJL-estimate-data-size-of-string-columns-in-values.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-17308F",
+      "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "yvgude-lean-ctx",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-17308F-empirical-invariant-guard-in-changelog-m.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-REV-B529A3",
+      "directive_title": "Estimate data size of string columns in VALUES",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "trinodb-trino",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B529A3-estimate-data-size-of-string-columns-in-.md",
       "staged_date": "2026-12-05"
     }
   ]

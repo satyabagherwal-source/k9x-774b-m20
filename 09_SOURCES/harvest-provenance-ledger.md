@@ -16482,3 +16482,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-hexgrad-kokoro-82m` | `https://huggingface.co/hexgrad/Kokoro-82M` | `hf-hexgrad` | Multi-dimensional audit evidence | 2026-12-05T17:33:16.577Z |
 | `learn-github-hmlongco-factory` | `https://github.com/hmlongco/Factory` | `f5a9f9d6` | Multi-dimensional audit evidence | 2026-12-05T17:33:24.308Z |
 | `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `7cc5fa31` | Multi-dimensional audit evidence | 2026-12-05T17:33:32.011Z |
+| `learn-huggingface-meta-llama-meta-llama-3-8b` | `https://huggingface.co/meta-llama/Meta-Llama-3-8B` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-05T17:47:13.943Z |
+| `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `d47f9783` | Multi-dimensional audit evidence | 2026-12-05T17:47:16.776Z |
+| `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `8676e492` | Multi-dimensional audit evidence | 2026-12-05T17:47:30.980Z |

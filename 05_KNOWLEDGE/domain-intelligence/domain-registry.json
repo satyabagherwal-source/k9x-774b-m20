@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T17:33:38.500Z",
+  "last_updated": "2026-12-05T17:47:39.292Z",
   "total_records": 3443,
   "domains": {
     "A": {
@@ -12948,8 +12948,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Meta-Llama-3-8B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-meta-llama-3-8b-research-knowledge-intelligence-meta-llama-meta-ll.md",
       "repository": "meta-llama/Meta-Llama-3-8B",
-      "content_hash": "09578c1391f54c7e48abd7f039ad62084929e2d326046282b842c5dae89783d2",
-      "created_at": "2026-12-01T20:33:41.473Z"
+      "content_hash": "214a80e5e3626da5ff589e630ab520faa4b857bf2a53df759001edc99bfae969",
+      "created_at": "2026-12-05T17:47:14.319Z"
     },
     "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-core-invariants",
@@ -13014,8 +13014,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-meta-llama-3-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-meta-llama-3-8b-learnings-research-knowledge-intelligence-hf-meta-.md",
       "repository": "hf-meta-llama-meta-llama-3-8b-learnings",
-      "content_hash": "fecc6064409a97e83319056d8b7a945b290a9843dc9d6ad20673f9ad9b229061",
-      "created_at": "2026-12-01T20:33:53.495Z"
+      "content_hash": "254e8598b9853d546ebcc78f2ebfd47c20af15c2642c2f7498bffe8fbe98a2d0",
+      "created_at": "2026-12-05T17:47:37.698Z"
     },
     "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-learnings-core-invariants",
@@ -17701,8 +17701,8 @@
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "repository": "trinodb/trino",
-      "content_hash": "b1ca8f5c2befa3ec5c33dbea0276166124ba1ba288454179471336ac54888442",
-      "created_at": "2026-12-04T18:25:27.068Z"
+      "content_hash": "8e397f3b85e897a102663c09a43da9158b9c85750e6191e216e45cd86e1e7f76",
+      "created_at": "2026-12-05T17:47:31.712Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -24383,8 +24383,8 @@
       "title": "Architecture Intelligence: trinodb-trino-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-learnings-architecture-intelligence-trinodb-trino-learnings-core-i.md",
       "repository": "trinodb-trino-learnings",
-      "content_hash": "14488acf2cd8c8a499174e581e1f8582be4855698a5a3c141dc87768d2da1b79",
-      "created_at": "2026-12-02T20:57:40.902Z"
+      "content_hash": "9b407d29d4365c15453fa59c332d6cdd7faf2cb7cba034288ba5aa1727d654e6",
+      "created_at": "2026-12-05T17:47:39.292Z"
     },
     "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants",
@@ -41873,8 +41873,8 @@
       "title": "Technical Construction Intelligence: yvgude/lean-ctx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-technical-construction-intelligence-yvgude-lean-ctx-core-invaria.md",
       "repository": "yvgude/lean-ctx",
-      "content_hash": "43f8fcf0a593d2813393e33a52451d3615b820dc82e4b53705c960aef00bdf0a",
-      "created_at": "2026-12-04T07:59:51.845Z"
+      "content_hash": "525b55506157a3167faeb844c4d5b14d93c58f64691ebe560b5c2f2668319520",
+      "created_at": "2026-12-05T17:47:17.642Z"
     },
     "domain_intelligence-technical-construction-intelligence-yvgude-lean-ctx-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-yvgude-lean-ctx-learnings-core-invariants",
@@ -41882,8 +41882,8 @@
       "title": "Technical Construction Intelligence: yvgude-lean-ctx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-learnings-technical-construction-intelligence-yvgude-lean-ctx-le.md",
       "repository": "yvgude-lean-ctx-learnings",
-      "content_hash": "7ce4ded147ae10ea79c5bc9712f1d8e79d70c03b2b78fde2e6d622307b2a8844",
-      "created_at": "2026-12-04T08:00:03.732Z"
+      "content_hash": "6b4b32a6cd5596f06126a8a8c2b14047f9e3d9048b21b0e4e3772ea66eb73ceb",
+      "created_at": "2026-12-05T17:47:36.611Z"
     },
     "domain_intelligence-architecture-intelligence-prometheus-prometheus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-prometheus-prometheus-core-invariants",

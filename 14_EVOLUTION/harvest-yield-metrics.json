@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T17:33:32.017Z",
-  "total_cycles_completed": 15567,
-  "total_learnings_persisted": 15567,
-  "total_rules_promoted": 13503,
+  "last_updated": "2026-12-05T17:47:30.988Z",
+  "total_cycles_completed": 15570,
+  "total_learnings_persisted": 15570,
+  "total_rules_promoted": 13504,
   "history": [
-    {
-      "timestamp": "2026-12-05T01:17:33.977Z",
-      "repository": "inclusionAI/LingSante-3.1-air-VL",
-      "learningId": "learn-huggingface-inclusionai-lingsante-3-1-air-vl",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T01:17:36.853Z",
-      "repository": "Automattic/harper",
-      "learningId": "learn-github-automattic-harper",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T01:17:49.833Z",
-      "repository": "apache/shardingsphere",
-      "learningId": "learn-github-apache-shardingsphere",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T01:29:57.817Z",
       "repository": "thinkingmachines/TML-d24-varloop-research",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-05T17:33:32.017Z",
       "repository": "arangodb/arangodb",
       "learningId": "learn-github-arangodb-arangodb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T17:47:13.950Z",
+      "repository": "meta-llama/Meta-Llama-3-8B",
+      "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T17:47:16.871Z",
+      "repository": "yvgude/lean-ctx",
+      "learningId": "learn-github-yvgude-lean-ctx",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T17:47:30.988Z",
+      "repository": "trinodb/trino",
+      "learningId": "learn-github-trinodb-trino",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

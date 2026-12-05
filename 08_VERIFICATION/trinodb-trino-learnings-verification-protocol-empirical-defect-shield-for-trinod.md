@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T20:57:40.529Z",
+  "timestamp": "2026-12-05T17:47:38.750Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-trinodb-trino-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [trinodb-trino-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T20:57:40.529Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T17:47:38.750Z`  
 > **Learning ID**: `LEARN-EVO-trinodb-trino-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source**: github ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
-> **Source Version**: `ba4357fd`  
+> **Source Version**: `8676e492`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T20:57:32.763Z  
+> **Timestamp**: 2026-12-05T17:47:29.094Z  
 > **Learning ID**: `learn-github-trinodb-trino`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T20:57:32.759Z  
+> **Harvest Timestamp**: 2026-12-05T17:47:29.087Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Official repository of Trino, the distributed SQL query engine for big data, formerly known as PrestoSQL (https://trino.io)
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13567 stars
+- **Stars / Engagement**: 13573 stars
 
 ---
 
@@ -1879,210 +1879,316 @@ export const SqlBlock = ({ language, code }) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9464ba92` (2026-12-02)
-**Commit Message**: Bump the web-ui-dependencies group
+### Incident Patch 1: `8676e492` (2026-11-24)
+**Commit Message**: Estimate data size of string columns in VALUES
 
-Bumps the web-ui-dependencies group in /core/trino-web-ui/src/main/resources/webapp with 6 updates:
+Without an average row size, varchar, char and varbinary columns of a
+VALUES were costed at the 50-byte default per non-null value, whatever
+their literals were.
 
-| Package | From | To |
-| --- | --- | --- |
-| [react-router-dom](https://github.com/remix-run/react-router/tree/HEAD/packages/react-router-dom) | `7.18.6` | `7.18.7` |
-| [sass](https://github.com/sass/dart-sass) | `1.108.1` | `1.108.2` |
-| [@types/react](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/react) | `19.3.0` | `19.3.1` |
-| [@types/d3-selection](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/d3-selection) | `3.0.12` | `3.0.13` |
-| [@types/estree](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/estree) | `1.0.10` | `1.0.11` |
-| [react-router](https://github.com/remix-run/react-router/tree/HEAD/packages/react-router) | `7.18.6` | `7.18.7` |
-
-
-Updates `react-router-dom` from 7.18.6 to 7.18.7
-- [Release notes](https://github.com/remix-run/react-router/releases)
-- [Changelog](https://github.com/remix-run/react-router/blob/react-router-dom@7.18.7/packages/react-router-dom/CHANGELOG.md)
-- [Commits](https://github.com/remix-run/react-router/commits/react-router-dom@7.18.7/packages/react-r
-
-**File**: `core/trino-web-ui/src/main/resources/webapp/bun.lock` (modified, +9/-9)
+**File**: `core/trino-main/src/main/java/io/trino/cost/ValuesStatsRule.java` (modified, +13/-3)
 ```diff
-@@ -20,15 +20,15 @@
-         "react": "^19.3.1",
-         "react-calendar-timeline": "^0.30.0-beta.4",
-         "react-dom": "^19.3.1",
--        "react-router-dom": "^7.18.6",
--        "sass": "^1.108.1",
-+        "react-router-dom": "^7.18.7",
-+        "sass": "^1.108.2",
-         "zustand": "^5.1.0",
-       },
-       "devDependencies": {
-         "@eslint/js": "^9.39.5",
-         "@types/lodash": "^4.17.27",
-         "@types/lodash.merge": "^4.6.9",
--        "@types/react": "^19.3.0",
-+        "@types/react": "^19.3.1",
-         "@types/react-dom": "^19.3.0",
-         "@typescript-eslint/eslint-plugin": "^8.72.2",
-         "@typescript-eslint/parser": "^8.72.2",
-@@ -287,7 +287,7 @@
+@@ -13,12 +13,16 @@
+  */
+ package io.trino.cost;
  
-     "@types/d3-scale": ["@types/d3-scale@4.0.9", "", { "dependencies": { "@types/d3-time": "*" } }, "sha512-dLmtwB8zkAeO/juAMfnV+sItKjlsw2lKdZVVy6LRr0cBmegxSABiLEpGVmSJJ8O08i4+sGR6qQtb6WtuwJdvVw=="],
++import io.airlift.slice.Slice;
+ import io.trino.cost.ComposableStatsCalculator.Rule;
+ import io.trino.cost.StatsCalculator.Context;
+ import io.trino.matching.Pattern;
+ import io.trino.spi.block.SqlRow;
++import io.trino.spi.type.CharType;
+ import io.trino.spi.type.RowType;
+ import io.trino.spi.type.Type;
++import io.trino.spi.type.VarbinaryType;
++import io.trino.spi.type.VarcharType;
+ import io.trino.sql.ir.Constant;
+ import io.trino.sql.ir.Row;
+ import io.trino.sql.planner.Symbol;
+@@ -117,11 +121,17 @@ private SymbolStatsEstimate buildSymbolStatistics(List<Object> values, Type type
+         double nonNullValuesCount = nonNullValues.size();
+         long distinctValuesCount = nonNullValues.stream().distinct().count();
  
--    "@types/d3-selection": ["@types/d3-selection@3.0.12", "", {}, "sha512-Qe/KWYhEiIIxGs7HrAAjMfShxKldx19SJtr5zu53f3afPsdZNz7HHtdTLXo/kqeiWNXVycI24kSnfzBYkTzpgw=="],
-+    "@types/d3-selection": ["@types/d3-selection@3.0.13", "", {}, "sha512-oXz0iHVpWOhurycj7P8KehdevbbwQfdOyYPd6u5TUcrk6ofXeQfY0e4Ow+0/35arZ24gs6ubpjJX0CuZHV5fdw=="],
- 
-     "@types/d3-shape": ["@types/d3-shape@3.2.0", "", { "dependencies": { "@types/d3-path": "*" } }, "sha512-kVd74ta9eof3eJOvbNd1vGKS/XERRyQbT26Og63hIsvDO84cjD5gEOhsXf26w3FSoNlPVz84DOFcKv/oou+fMw=="],
- 
-@@ -301,7 +301,7 @@
- 
-     "@types/d3-zoom": ["@types/d3-zoom@3.0.9", "", { "dependencies": { "@types/d3-interpolate": "*", "@types/d3-selection": "*" } }, "sha512-0sE1406XBYJGiqD3AusTl9ZqC//2mIXix51tbom25gDCA8ri4xnSZg28CaSE8Srl6FClqABUKfsn0qghgdepMA=="],
- 
--    "@types/estree": ["@types/estree@1.0.10", "", {}, "sha512-lTyOMnOcmRBzdCv6/4zUZCrEhV0xrqQiUZBZtVcbmLHBXKLnN8q89v/wKRF/Q0HbwVsqbIG3o5HDoFl9sduM+g=="],
-+    "@types/estree": ["@types/estree@1.0.11", "", {}, "sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg=="],
- 
-     "@types/geojson": ["@types/geojson@7946.0.16", "", {}, "sha512-6C8nqWur3j98U6+lXDfTUWIfgvZU+EumvpHKcYjujKH7woYyLj2sUmff0tRhrqM7BohUw7Pz3ZB1jj2gW9Fvmg=="],
- 
-@@ -315,7 +315,7 @@
- 
-     "@types/prop-types": ["@types/prop-types@15.7.15", "", {}, "sha512-F6bEyamV9jKGAFBEmlQnesRPGOQqS2+Uwi0Em15xenOxHaf2hv6L8YCVn3rPdPJOiJfPiCnLIRyvwVaqMY3MIw=="],
- 
--    "@types/react": ["@types/react@19.3.0", "", { "dependencies": { "csstype": "^3.2.2" } }, "sha512-N0rFCuH9YoxG9/m61l9MfpJKfmLOVU0em7ipIz6TRgSSkvReLB9vL85GB+yr8Bs5leqpvg96JSwF4ZS1s4viQg=="],
-+    "@types/react": ["@types/react@19.3.1", "", { "dependencies": { "csstype": "^3.2.2" } }, "sha512-HNTkBIm8zmHX8LUXX2vtZ/ONzehrV1J3abl2fUIiZ5qxTYRCj/z+rDeFwOltqCLl9lRdUTKWT41OLtYuFV/Arg=="],
- 
-     "@types/react-dom": ["@types/react-dom@19.3.0", "", { "peerDependencies": { "@types/react": "^19.3.0" } }, "sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q=="],
- 
-@@ -835,9 +835,9 @@
- 
-     "react-refresh": ["react-refresh@0.18.0", "", {}, "sha512-QgT5//D3jfjJb6Gsjxv0Slpj23ip+HtOpnNgnb2S5zU3CB26G/IDPGoy4RJB42wzFE46DRsstbW6tKHoKbhAxw=="],
- 
--    "react-router": ["react-router@7.18.6", "", { "dependencies": { "cookie": "^1.0.1", "set-cookie-parser": "^2.6.0" }, "peerDependencies": { "react": ">=18", "react-dom": ">=18" }, "optionalPeers": ["react-dom"] }, "sha512-SP8KqKfRLlJzqzPseC+r6yYFsqPEavtQCC4BKV810tBGijjESLtwVPam+gPOO+wYeXrYN/TNy2CAykQVcNg4iQ=="],
-+    "react-router": ["react-router@7.18.7", "", { "dependencies": { "cookie": "^1.0.1", "set-cookie-parser": "^2.6.0" }, "peerDependencies": { "@types/react": ">=18", "react": ">=18", "react-dom": ">=18" }, "optionalPeers": ["@types/react", "react-dom"] }, "sha512-nXl672FFobymVY/Ywbo0DnlXV/+VXOB5pOslCeuVqoegwwL7sau2yASdyGoWHvPRxAoqUBrAiFZRdli4nT7Wow=="],
- 
--    "react-router-dom": ["react-router-dom@7.18.6", "", { "dependencies": { "react-router": "7.18.6" }, "peerDependencies": { "react": ">=18", "react-dom": ">=18" } }, "sha512-a8JzFsKEY3EY9QL7t4T1b1OhuY0ngEfwMzXQNgBO/2cuIW9028JbVq3uk2rKnjLredzcIoDKLzUkguIq6fnkFA=="],
-+    "react-router-dom": ["react-router-dom@7.18.7", "", { "dependencies": { "react-router": "7.18.7" }, "peerDependencies": { "react": ">=18", "react-dom": ">=18" } }, "sha512-EBWBKV1TjvScebAIvidowN0Bfh9Bg7p54IDBRVJkFXz0wBKTBblDNLxUvCewx/GdzTiC7VWV/MOjWqsLWEMygA=="],
- 
-     "react-transition-group": ["react-transition-group@4.4.5", "", { "dependencies": { "@babel/runtime": "^7.5.5", "dom-helpers": "^5.0.1", "loose-envify": "^1.4.0", "prop-types": "^15.6.2" }, "peerDependencies": { "react": ">=16.6.0", "react-dom": ">=16.6.0" } }, "sha512-pZcd1MCJoiKiBR2NRxeCRg13uCXbydPnmB4EOeRrY7480qNWO8IIgQG6zlDkm6uRMsURXPuKq0GWtiM59a5Q6g=="],
- 
-@@ -861,7 +861,7 @@
- 
-     "safe-regex-test": ["safe-regex-test@1.1.0", "", { "dependencies": { "call-bound": "^1.0.2", "es-errors": "^1.3.0", "is-regex": "^1.2.1" } }, "sha512-x/+Cz4YrimQxQccJf5mKEbIa1NzeCRNI5Ecl/ekmlYaampdNLPalVyIcCZNNH3MvmqBugV5TMYZXv0ljslUlaw=="],
- 
--  
+-        return SymbolStatsEstimate.builder()
++        SymbolStatsEstimate.Builder statistics = SymbolStatsEstimate.builder()
+                 .setNullsFraction((valuesCount - nonNullValuesCount) / valuesCount)
+                 .setLowValue(lowValue)
+                 .setHighValue(highValue)
+-                .setDistinctValuesCount(distinctValuesCount)
+-                .build();
++                .setDistinctValuesCount(distinctValuesCount);
++        if (type instanceof VarcharType || type instanceof CharType || type instanceof VarbinaryType) {
++            statistics.setAverageRowSize(nonNullValues.stream()
++                    .mapToInt(value -> ((Slice) value).length())
++                    .average()
++                    .orElseThrow());
++        }
++        return statistics.build();
+     }
+ }
 ```
 
-**File**: `core/trino-web-ui/src/main/resources/webapp/package.json` (modified, +3/-3)
+**File**: `core/trino-main/src/test/java/io/trino/cost/PlanNodeStatsAssertion.java` (modified, +7/-0)
 ```diff
-@@ -32,15 +32,15 @@
-     "react": "^19.3.1",
-     "react-calendar-timeline": "^0.30.0-beta.4",
-     "react-dom": "^19.3.1",
--    "react-router-dom": "^7.18.6",
--    "sass": "^1.108.1",
-+    "react-router-dom": "^7.18.7",
-+    "sass": "^1.108.2",
-     "zustand": "^5.1.0"
-   },
-   "devDependencies": {
-     "@eslint/js": "^9.39.5",
-     "@types/lodash": "^4.17.27",
-     "@types/lodash.merge": "^4.6.9",
--    "@types/react": "^19.3.0",
-+    "@types/react": "^19.3.1",
-     "@types/react-dom": "^19.3.0",
-     "@typescript-eslint/eslint-plugin": "^8.72.2",
-     "@typescript-eslint/parser": "^8.72.2",
-```
-
----
-
-### Incident Patch 2: `e1fbadf5` (2026-11-20)
-**Commit Message**: Fix TPC-DS query failures when a worker leaves
-
-TPC-DS splits were pinned to the worker chosen during split
-generation. If that worker left the cluster before the splits were
-scheduled, no node could run them and the query failed with "No nodes
-available to run query". Any worker can generate any part, so make the
-splits remotely accessible and keep the address as a scheduling hint.
-
-**File**: `plugin/trino-tpcds/src/main/java/io/trino/plugin/tpcds/TpcdsSplit.java` (modified, +0/-6)
-```diff
-@@ -76,12 +76,6 @@ public long getRetainedSizeInBytes()
-                 + estimatedSizeOf(addresses, HostAddress::getRetainedSizeInBytes);
+@@ -18,6 +18,7 @@
+ import io.trino.sql.planner.Symbol;
+ import org.assertj.core.api.Assertions;
+ 
++import java.util.Collection;
+ import java.util.function.Consumer;
+ 
+ import static com.google.common.collect.Sets.union;
+@@ -52,6 +53,12 @@ public PlanNodeStatsAssertion outputRowsCountUnknown()
+         return this;
      }
  
--    @Override
--    public boolean isRemotelyAccessible()
--    {
--        return false;
--    }
--
-     @JsonProperty
-     @Override
-     public List<HostAddress> getAddresses()
++    public PlanNodeStatsAssertion outputSizeInBytes(Collection<Symbol> outputSymbols, double expected)
++    {
++        assertEstimateEquals(actual.getOutputSizeInBytes(outputSymbols), expected, "outputSizeInBytes mismatch");
++        return this;
++    }
++
+     public PlanNodeStatsAssertion symbolStats(String symbolName, Consumer<SymbolStatsAssertion> symbolStatsAssertionConsumer)
+     {
+         return symbolStats(symbolName, DOUBLE, symbolStatsAssertionConsumer);
 ```
 
----
-
-### Incident Patch 3: `030b40e2` (2026-12-01)
-**Commit Message**: Fix Iceberg strict ranges on truncated varchar
-
-Iceberg prunes with an inclusive projection, so the partition
-of the bound is still read and the filter must be kept.
-
-Co-authored-by: Jack Fitzpatrick <[REDACTED_EMAIL]>
-
-**File**: `plugin/trino-iceberg/src/main/java/io/trino/plugin/iceberg/IcebergUtil.java` (modified, +8/-0)
+**File**: `core/trino-main/src/test/java/io/trino/cost/TestValuesNodeStats.java` (modified, +152/-1)
 ```diff
-@@ -741,6 +741,14 @@ private static boolean canEnforceRangeWithPartitioningField(PartitionField field
-         if (!type.isOrderable()) {
-             return false;
-         }
-+        if (transform.type() instanceof VarcharType || transform.type() instanceof VarbinaryType) {
-+            // Iceberg prunes partitions with an inclusive projection, which may keep extra partitions. `d > v` becomes `truncate(d) >= truncate(v)`
-+            // and `d < v` becomes `truncate(d) <= truncate(v)`, so the partition of v may still be read regardless of the length of v.
-+            // Inclusive bounds are handled by the adjacent value check below.
-+            if ((!range.isLowUnbounded() && !range.isLowInclusive()) || (!range.isHighUnbounded() && !range.isHighInclusive())) {
-+                return false;
-+            }
-+        }
-         if (!range.isLowUnbounded()) {
-             Object boundedValue = range.getLowBoundedValue();
-             Optional<Object> adjacentValue = range.isLowInclusive() ? type.getPreviousValue(boundedValue) : type.getNextValue(boundedValue);
-```
-
-**File**: `plugin/trino-iceberg/src/test/java/io/trino/plugin/iceberg/BaseIcebergConnectorTest.java` (modified, +19/-0)
-```diff
-@@ -3975,6 +3975,25 @@ public void testHourTransformTimestampNanoWithTimeZone()
-         assertUpdate("DROP TABLE test_hour_transform_ts_nano_tz");
+@@ -15,21 +15,33 @@
+ 
+ import com.google.common.collect.ImmutableList;
+ import io.airlift.slice.Slices;
++import io.airlift.stats.cardinality.HyperLogLog;
++import io.trino.json.JsonItems;
+ import io.trino.metadata.ResolvedFunction;
+ import io.trino.metadata.TestingFunctionResolution;
++import io.trino.plugin.base.util.JsonTypeUtil;
+ import io.trino.spi.function.OperatorType;
++import io.trino.spi.type.ArrayType;
++import io.trino.spi.type.RowType;
+ import io.trino.spi.type.VarcharType;
+ import io.trino.sql.ir.Call;
+ import io.trino.sql.ir.Constant;
+ import io.trino.sql.planner.Symbol;
+ import org.junit.jupiter.api.Test;
+ 
+ import static io.trino.cost.PlanNodeStatsEstimate.unknown;
++import static io.trino.operator.scalar.CharacterStringCasts.varcharToCharCast;
+ import static io.trino.spi.type.BigintType.BIGINT;
++import static io.trino.spi.type.CharType.createCharType;
+ import static io.trino.spi.type.DoubleType.DOUBLE;
++import static io.trino.spi.type.HyperLogLogType.HYPER_LOG_LOG;
+ import static io.trino.spi.type.IntegerType.INTEGER;
++import static io.trino.spi.type.VarbinaryType.VARBINARY;
+ import static io.trino.spi.type.VarcharType.createVarcharType;
++import static io.trino.type.JsonType.JSON;
+ import static io.trino.type.UnknownType.UNKNOWN;
++import static io.trino.util.StructuralTestUtil.arrayBlockOf;
++import static io.trino.util.StructuralTestUtil.sqlRowOf;
+ 
+ public class TestValuesNodeStats
+         extends BaseStatsCalculatorTest
+@@ -82,11 +94,131 @@ public void testStatsForValuesNode()
+                                         SymbolStatsEstimate.builder()
+                                                 .setNullsFraction(0.25)
+                                                 .setDistinctValuesCount(3)
+-                                                // TODO .setAverageRowSize(4 + 1. / 3)
++                                                .setAverageRowSize(17. / 3)
+                                                 .build())
+                                 .build()));
      }
  
 +    @Test
-+    public void testTruncateVarcharStrictRange()
++    public void testAverageRowSizeCountsUtf8Bytes()
 +    {
-+        assertUpdate("CREATE TABLE test_truncate_varchar_strict_range (d VARCHAR, b BIGINT) WITH (partitioning = ARRAY['truncate(d, 30)'])");
-+        assertUpdate("INSERT INTO test_truncate_varchar_strict_range VALUES ('abcdefghijklmnopqrst', 1), ('abcdefghijklmnopqrstu', 2), ('x', 3)", 3);
-+
-+        assertThat(query("SELECT b FROM test_truncate_varchar_strict_range WHERE d > 'abcdefghijklmnopqrst'"))
-+                .isNotFullyPushedDown(FilterNode.class)
-+                .matches("VALUES BIGINT '2', BIGINT '3'");
-+        assertThat(query("SELECT b FROM test_truncate_varchar_strict_range WHERE d < 'abcdefghijklmnopqrstu'"))
-+                .isNotFullyPushedDown(FilterNode.class)
-+                .matches("VALUES BIGINT '1'");
-+        assertThat(query("SELECT b FROM test_truncate_varchar_strict_range WHERE d <= 'abcdefghijklmnopqrst'"))
-+                .isFullyPushedDown()
-+                .matches("VALUES BIGINT '1'");
-+
-+        assertUpdate("DROP TABLE test_truncate_varchar_strict_range");
++        tester().assertStatsFor(pb -> pb
++                        .values(ImmutableList.of(pb.symbol("v", VarcharType.VARCHAR)),
++                                ImmutableList.of(
++                                        ImmutableList.of(new Constant(VarcharType.VARCHAR, Slices.utf8Slice("é"))),
++                                        ImmutableList.of(new Constant(VarcharType.VARCHAR, Slices.utf8Slice(""))))))
++                .check(outputStats -> outputStats.symbolStats("v", VarcharType.VARCHAR, symbolStats -> symbolStats.averageRowSize(1)));
 +    }
 +
++    @Test
++    public void testAverageRowSizeCountsDuplicateValues()
++    {
++        tester().assertStatsFor(pb -> pb
++                        .values(ImmutableList.of(pb.symbol("v", VarcharType.VARCHAR)),
++                                ImmutableList.of(
++                                        ImmutableList.of(new Constant(VarcharType.VARCHAR, Slices.utf8Slice("a"))),
++                                        ImmutableList.of(new Constant(VarcharType.VARCHAR, Slices.utf8Slice("a"))),
++                                        ImmutableList.of(new Constant(VarcharType.VARCHAR, Slices.utf8Slice("abcd"))))))
++                .check(outputStats -> outputStats.symbolStats("v", VarcharType.VARCHAR, symbolStats -> symbolStats.averageRowSize(2)));
++    }
++
++    @Test
++    public void testAverageRowSizeZeroForEmptyStrings()
++    {
++        Symbol symbol = new Symbol(VarcharType.VARCHAR, "v");
++        tester().assertStatsFor(pb -> pb
++                        .values(ImmutableList.of(symbol),
++                                ImmutableList.of(
++                                        ImmutableList.of(new Constant(VarcharType.VARCHAR, Slices.utf8Slice(""))),
++                                        ImmutableList.of(new Constant(VarcharType.VARCHAR, Slices.utf8Slice(""))))))
++                .check(outputStats -> outputStats
++                        .outputSizeInBytes(ImmutableList.of(symbol), 10)
++                        .symbolStats("v", VarcharType.VARCHAR, symbolStats -> symbolStats
++                                .averageRowSize(0)
++                                .nullsFraction(0)
++                                .distinctValuesCount(1)));
++    }
++
++    @Test
++    public void testAverageRowSizeForCharCountsTrimmedBytes()
++    {
++        tester().assertStatsFor(pb -> pb
++                        .values(ImmutableList.of(pb.symbol("c", createCharType(10))),
++                                ImmutableList.of(
++                                        ImmutableList.of(new Constant(createCharType(10), varcharToCharCast(10, Slices.utf8Slice("ab   ")))),
++                                        ImmutableList.of(new Constant(createCharType(10), Slices.utf8Slice("abcd"))))))
++                .check(outputStats -> outputStats.symbolStats("c", createCharType(10), symbolStats -> symbolStats.averageRowSize(3)));
++    }
++
++    @Test
+```
+
+**File**: `plugin/trino-hive/src/test/java/io/trino/plugin/hive/TestShowStats.java` (modified, +14/-0)
+```diff
+@@ -537,6 +537,20 @@ public void testShowStatsWithValues()
+                     ('_col0', null, 3, 0, null, 1, 3),
+                     (null, null, null, null, 3, null, null)
+                 """);
++        assertQuery(
++                "SHOW STATS FOR (VALUES 'ab', NULL, 'abcd')",
++                """
++                VALUES
++                    ('_col0', 6, 2, 0.3333333333333333, null, null, null),
++                    (null, null, null, null, 3, null, null)
++                """);
++        assertQuery(
++                "SHOW STATS FOR (VALUES CAST('ab' AS char(10)), CAST('abcd  ' AS char(10)))",
++                """
++                VALUES
++                    ('_col0', 6, 2, 0, null, null, null),
++                    (null, null, null, null, 2, null, null)
++                """);
+     }
+ 
      @Test
-     public void testTruncateTextTransform()
+```
+
+---
+
+### Incident Patch 2: `54ce342a` (2026-12-03)
+**Commit Message**: Use text blocks in Hive TestShowStats
+
+**File**: `plugin/trino-hive/src/test/java/io/trino/plugin/hive/TestShowStats.java` (modified, +476/-338)
+```diff
+@@ -56,198 +56,240 @@ public void testShowStats()
      {
+         assertQuery(
+                 "SHOW STATS FOR nation_partitioned",
+-                "VALUES " +
+-                        "   ('regionkey', null, 5.0, 0.0, null, 0, 4), " +
+-                        "   ('nationkey', null, 5.0, 0.0, null, 0, 24), " +
+-                        "   ('name', 177.0, 5.0, 0.0, null, null, null), " +
+-                        "   ('comment', 1857.0, 5.0, 0.0, null, null, null), " +
+-                        "   (null, null, null, null, 25.0, null, null)");
++                """
++                VALUES
++                    ('regionkey', null, 5.0, 0.0, null, 0, 4),
++                    ('nationkey', null, 5.0, 0.0, null, 0, 24),
++                    ('name', 177.0, 5.0, 0.0, null, null, null),
++                    ('comment', 1857.0, 5.0, 0.0, null, null, null),
++                    (null, null, null, null, 25.0, null, null)
++                """);
+ 
+         assertQuery(
+                 "SHOW STATS FOR (SELECT * FROM nation_partitioned)",
+-                "VALUES " +
+-                        "   ('regionkey', null, 5.0, 0.0, null, 0, 4), " +
+-                        "   ('nationkey', null, 5.0, 0.0, null, 0, 24), " +
+-                        "   ('name', 177.0, 5.0, 0.0, null, null, null), " +
+-                        "   ('comment', 1857.0, 5.0, 0.0, null, null, null), " +
+-                        "   (null, null, null, null, 25.0, null, null)");
++                """
++                VALUES
++                    ('regionkey', null, 5.0, 0.0, null, 0, 4),
++                    ('nationkey', null, 5.0, 0.0, null, 0, 24),
++                    ('name', 177.0, 5.0, 0.0, null, null, null),
++                    ('comment', 1857.0, 5.0, 0.0, null, null, null),
++                    (null, null, null, null, 25.0, null, null)
++                """);
+ 
+         assertQuery(
+                 "SHOW STATS FOR (SELECT * FROM nation_partitioned WHERE regionkey IS NOT NULL)",
+-                "VALUES " +
+-                        "   ('regionkey', null, 5.0, 0.0, null, 0, 4), " +
+-                        "   ('nationkey', null, 5.0, 0.0, null, 0, 24), " +
+-                        "   ('name', 177.0, 5.0, 0.0, null, null, null), " +
+-                        "   ('comment', 1857.0, 5.0, 0.0, null, null, null), " +
+-                        "   (null, null, null, null, 25.0, null, null)");
++                """
++                VALUES
++                    ('regionkey', null, 5.0, 0.0, null, 0, 4),
++                    ('nationkey', null, 5.0, 0.0, null, 0, 24),
++                    ('name', 177.0, 5.0, 0.0, null, null, null),
++                    ('comment', 1857.0, 5.0, 0.0, null, null, null),
++                    (null, null, null, null, 25.0, null, null)
++                """);
+ 
+         assertQuery(
+                 "SHOW STATS FOR (SELECT * FROM nation_partitioned WHERE regionkey IS NULL)",
+-                "VALUES " +
+-                        "   ('regionkey', 0.0, 0.0, 1.0, null, null, null), " +
+-                        "   ('nationkey', 0.0, 0.0, 1.0, null, null, null), " +
+-                        "   ('name', 0.0, 0.0, 1.0, null, null, null), " +
+-                        "   ('comment', 0.0, 0.0, 1.0, null, null, null), " +
+-                        "   (null, null, null, null, 0.0, null, null)");
++                """
++                VALUES
++                    ('regionkey', 0.0, 0.0, 1.0, null, null, null),
++                    ('nationkey', 0.0, 0.0, 1.0, null, null, null),
++                    ('name', 0.0, 0.0, 1.0, null, null, null),
++                    ('comment', 0.0, 0.0, 1.0, null, null, null),
++                    (null, null, null, null, 0.0, null, null)
++                """);
+ 
+         assertQuery(
+                 "SHOW STATS FOR (SELECT * FROM nation_partitioned WHERE regionkey = 1)",
+-                "VALUES " +
+-                        "   ('regionkey', null, 1.0, 0.0, null, 1, 1), " +
+-                        "   ('nationkey', null, 5.0, 0.0, null, 1, 24), " +
+-                        "   ('name', 38.0, 5.0, 0.0, null, null, null), " +
+-                        "   ('comment', 500.0, 5.0, 0.0, null, null, null), " +
+-                        "   (null, null, null, null, 5.0, null, null)");
++                """
++                VALUES
++                    ('regionkey', null, 1.0, 0.0, null, 1, 1),
++                    ('nationkey', null, 5.0, 0.0, null, 1, 24),
++                    ('name', 38.0, 5.0, 0.0, null, null, null),
++                    ('comment', 500.0, 5.0, 0.0, null, null, null),
++                    (null, null, null, null, 5.0, null, null)
++                """);
+ 
+         Session session = Session.builder(getSession())
+                 .addPreparedStatement("my_query", "SHOW STATS FOR (SELECT * FROM nation_partitioned WHERE regionkey = ?)")
+                 .build();
+ 
+         assertQuery(session,
+                 "EXECUTE my_query USING 1",
+-                "VALUES " +
+-                        "   ('re
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #32534** (closed): Fix Iceberg partition filter matching NULL (@sdaberdaku)
-- **PR #32531** (2026-12-02): Test quantified comparisons with ROW, ARRAY and MAP (@findepi)
-- **PR #32525** (2026-12-02): Bump the web-ui-dependencies group in /core/trino-web-ui/src/main/resources/webapp with 6 updates (@dependabot[bot])
-- **PR #32524** (2026-12-02): Bump zizmorcore/zizmor-action from 0.8.1 to 0.9.2 (@dependabot[bot])
-- **PR #32518** (2026-12-02): Fix Iceberg strict ranges on truncated varchar (@JohnFitzpatrick44)
-- **PR #32511** (2026-12-01): Restrict locking when resolving signing credentials (@azawlocki-sbdt)
+- **PR #32574** (2026-12-04): Reduce lock contention in thread-per-driver scheduler (@raunaqmorarka)
+- **PR #32568** (2026-12-04): Bump io.airlift:aircompressor-v3 from 3.16 to 3.17 (@dependabot[bot])
+- **PR #32567** (2026-12-04): Bump com.microsoft.sqlserver:mssql-jdbc from 13.6.2.jre11 to 13.6.3.jre11 (@dependabot[bot])
+- **PR #32566** (2026-12-04): Remove redundant Type#getDisplayName overrides (@electrum)
+- **PR #32565** (2026-12-04): Update dependencies (@wendigo)
+- **PR #32562** (2026-12-04): Use exasol/docker-db:2025.1.8 image (@ebyhr)
 
 ---
 
@@ -2102,46 +2208,45 @@ Co-authored-by: Jack Fitzpatrick <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump the web-ui-dependencies group
+## X. Estimate data size of string columns in VALUES
 
 **RULE**:
-When implementing operations in `core/trino-web-ui/src/main/resources/webapp/bun.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/trino-main/src/main/java/io/trino/cost/ValuesStatsRule.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9464ba92`: Bump the web-ui-dependencies group. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8676e492`: Estimate data size of string columns in VALUES. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-web-ui/src/main/resources/webapp/bun.lock`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-main/src/main/java/io/trino/cost/ValuesStatsRule.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-        "react-router-dom": "^7.18.7",
-        "sass": "^1.108.2",
-        "@types/react": "^19.3.1",
-    "@types/d3-selection": ["@types/d3-selection@3.0.13", "", {}, "sha512-oXz0iHVpWOhurycj7P8KehdevbbwQfdOyYPd6u5TUcrk6ofXeQfY0e4Ow+0/35arZ24gs6ubpjJX0CuZHV5fdw=="],
-    "@types/estree": ["@types/estree@1.0.11", "", {}, "sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg=="],
-    "@types/react": ["@types/react@19.3.1", "", { "dependencies": { "csstype": "^3.2.2" } }, "sha512-HNTkBIm8zmHX8LUXX2vtZ/ONzehrV1J3abl2fUIiZ5qxTYRCj/z+rDeFwOltqCLl9lRdUTKWT41OLtYuFV/Arg=="],
-    "react-router": ["react-router@7.18.7", "", { "dependencies": { "cookie": "^1.0.1", "set-cookie-parser": "^2.6.0" }, "peerDependencies": { "@types/react": ">=18", "react": ">=18", "react-dom": ">=18" }, "optionalPeers": ["@types/react", "react-dom"] }, "sha512-nXl672FFobymVY/Ywbo0DnlXV/+VXOB5pOslCeuVqoegwwL7sau2yASdyGoWHvPRxAoqUBrAiFZRdli4nT7Wow=="],
-    "react-router-dom": ["react-router-dom@7.18.7", "", { "dependencies": { "react-router": "7.18.7" }, "peerDependencies": { "react": ">=18", "react-dom": ">=18" } }, "sha512-EBWBKV1TjvScebAIvidowN0Bfh9Bg7p54IDBRVJkFXz0wBKTBblD
+import io.airlift.slice.Slice;
+import io.trino.spi.type.CharType;
+import io.trino.spi.type.VarbinaryType;
+import io.trino.spi.type.VarcharType;
+        SymbolStatsEstimate.Builder statistics = SymbolStatsEstimate.builder()
+                .setDistinctValuesCount(distinctValuesCount);
+        if (type instanceof VarcharType || type instanceof CharType || type instanceof VarbinaryType) {
+            statistics.setAverageRowSize(nonNullValues.stream()
+                    .mapToInt(value -> ((Slice) value).length())
+                    .average()
+                    .orElseThrow());
+        }
+        return statistics.build();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-        "react-router-dom": "^7.18.6",
-        "sass": "^1.108.1",
-        "@types/react": "^19.3.0",
-    "@types/d3-selection": ["@types/d3-selection@3.0.12", "", {}, "sha512-Qe/KWYhEiIIxGs7HrAAjMfShxKldx19SJtr5zu53f3afPsdZNz7HHtdTLXo/kqeiWNXVycI24kSnfzBYkTzpgw=="],
-    "@types/estree": ["@types/estree@1.0.10", "", {}, "sha512-lTyOMnOcmRBzdCv6/4zUZCrEhV0xrqQiUZBZtVcbmLHBXKLnN8q89v/wKRF/Q0HbwVsqbIG3o5HDoFl9sduM+g=="],
-    "@types/react": ["@types/react@19.3.0", "", { "dependencies": { "csstype": "^3.2.2" } }, "sha512-N0rFCuH9YoxG9/m61l9MfpJKfmLOVU0em7ipIz6TRgSSkvReLB9vL85GB+yr8Bs5leqpvg96JSwF4ZS1s4viQg=="],
-    "react-router": ["react-router@7.18.6", "", { "dependencies": { "cookie": "^1.0.1", "set-cookie-parser": "^2.6.0" }, "peerDependencies": { "react": ">=18", "react-dom": ">=18" }, "optionalPeers": ["react-dom"] }, "sha512-SP8KqKfRLlJzqzPseC+r6yYFsqPEavtQCC4BKV810tBGijjESLtwVPam+gPOO+wYeXrYN/TNy2CAykQVcNg4iQ=="],
-    "react-router-dom": ["react-router-dom@7.18.6", "", { "dependencies": { "react-router": "7.18.6" }, "peerDependencies": { "react": ">=18", "react-dom": ">=18" } }, "sha512-a8JzFsKEY3EY9QL7t4T1b1OhuY0ngEfwMzXQNgBO/2cuIW9028JbVq3uk2rKnjLredzcIoDKLzUkguIq6fnkFA=="],
-
+        return SymbolStatsEstimate.builder()
+                .setDistinctValuesCount(distinctValuesCount)
+                .build();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9464ba92` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8676e492` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

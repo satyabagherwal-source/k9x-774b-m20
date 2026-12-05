@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T17:33:38.938Z",
+  "last_updated": "2026-12-05T17:47:39.902Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-05T15:48:04.087Z",
@@ -758,7 +758,7 @@
       "staged_for_review": 0
     },
     "trinodb-trino-learnings.md": {
-      "processed_at": "2026-12-02T20:57:39.488Z",
+      "processed_at": "2026-12-05T17:47:38.087Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1128,7 +1128,7 @@
       "staged_for_review": 1
     },
     "yvgude-lean-ctx-learnings.md": {
-      "processed_at": "2026-12-04T08:00:03.108Z",
+      "processed_at": "2026-12-05T17:47:35.165Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2258,7 +2258,7 @@
       "staged_for_review": 1
     },
     "hf-meta-llama-meta-llama-3-8b-learnings.md": {
-      "processed_at": "2026-12-01T20:33:53.152Z",
+      "processed_at": "2026-12-05T17:47:37.267Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4458,7 +4458,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8046,
+  "total_dossiers_evaluated": 8049,
   "total_canonical_promoted": 756,
-  "total_staged_for_review": 6014
+  "total_staged_for_review": 6016
 }

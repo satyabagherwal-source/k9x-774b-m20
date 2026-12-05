@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T08:00:03.315Z",
+  "timestamp": "2026-12-05T17:47:36.041Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-yvgude-lean-ctx-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [yvgude-lean-ctx-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T08:00:03.315Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-05T17:47:36.041Z`  
 > **Learning ID**: `LEARN-EVO-yvgude-lean-ctx-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md`  
 > **Source**: github ([https://github.com/yvgude/lean-ctx](https://github.com/yvgude/lean-ctx))  
-> **Source Version**: `694671fb`  
+> **Source Version**: `d47f9783`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T07:59:49.857Z  
+> **Timestamp**: 2026-12-05T17:47:15.809Z  
 > **Learning ID**: `learn-github-yvgude-lean-ctx`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yvgude/lean-ctx](https://github.com/yvgude/lean-ctx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T07:59:49.852Z  
+> **Harvest Timestamp**: 2026-12-05T17:47:15.800Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: LeanCTX is the Context Gateway for AI Systems. Select task-relevant context, apply supported controls, connect local knowledge and inspect recorded evidence. Open-source Engine: CLI, MCP, hooks and supported proxy paths.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3973 stars
+- **Stars / Engagement**: 3974 stars
 
 ---
 
@@ -2471,71 +2471,1325 @@ pub(crate) fn build(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cc20f67d` (2026-12-03)
-**Commit Message**: fix(test): unix-only helpers in pipeline_savings_tests for 3.12.12
+### Incident Patch 1: `d47f9783` (2026-12-04)
+**Commit Message**: Merge pull request #2299 from yvgude/release/3.12.13
 
-Exported from private source 125d5dd76199a3e2768f5d9fe8376d4c4d847e6c (release/3.12.12): routed_shell and
-result_text are only used by a #[cfg(unix)] test and failed -D dead-code
-on Windows.
+chore(release): 3.12.13 (changelog 3.12.12 section, AUR 3.12.12)
+
+**File**: `CHANGELOG.md` (modified, +49/-13)
+```diff
+@@ -8,9 +8,55 @@ Current positioning: [LeanCTX Engine — Context Gateway for AI Systems](docs/PO
+ 
+ ## [3.12.13] — 2026-12-04
+ 
+-3.12.12 was tagged but never published: its aarch64-musl Linux build ran out
+-of memory on the release runner. 3.12.13 ships the same changes plus the
+-Claude Code fix below.
++### Security
++
++- The Pi integration's development dependencies now resolve `cross-spawn` 7.1.2 (Windows command and argument injection, GHSA-w3gc-668g-rf8f, GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh), `minimatch` 11.0.9 (quadratic pattern compile time, GHSA-cf2h-pxjq-68xw) and `ws` 8.23.0 (memory exhaustion through automatic pong replies, GHSA-37g9-w4hg-h9qr) through npm overrides; `npm audit` reports no vulnerabilities. The published `pi-lean-ctx` package ships none of them; `@earendil-works/pi-coding-agent` stays at 1.5.0.
++
++### Fixed
++
++- **Claude Code in replace mode sees its per-folder instructions again.**
++  Claude Code loads some instructions only when it reads a file: the
++  `CLAUDE.md` and `CLAUDE.local.md` of a subfolder (a subfolder's `AGENTS.md`
++  in AGENTS.md projects) and `.claude/rules` files whose `paths:` match the
++  file. With the native Read denied, they never arrived. `ctx_read` now
++  delivers them once per session, including the YAML list and brace forms of
++  `paths:`, on Windows paths as well. The root instructions Claude Code loads
++  at launch are still not repeated.
++
++- **An idle MCP server gives the tokenizer tables back (#2291).** The
++  tokenizer tables (about 60 MB) stayed in every `lean-ctx mcp` process for
++  its whole life, and on Linux sat in swap while the server was idle. The
++  idle release now drops them too; the next token count loads them again.
++
++- **`node --test` runs are no longer reported as "mocha: 0 passed" (#2294).**
++  Any output containing " passing" or " failing" was taken for mocha, which
++  turned node:test runs, failures included, into a bogus summary. Mocha now
++  needs its own summary lines, and node:test runs (spec and TAP reporter) get
++  their own summary that keeps every failure in full; output cut before the
++  failure details stays uncompressed.
++
++- **`git log` and `git show` keep the file lists they were asked for
++  (#2298).** `--stat`, `--numstat`, `--name-only`, `--name-status` and
++  `--dirstat` now keep every file line of every commit, and formats such as
++  `--format=fuller` show the commit subject instead of the `AuthorDate:` line.
++
++- **OpenCode 2.x sees `ctx_read` and `ctx_search` again (#2295).** OpenCode
++  2.x exposes MCP servers through Code Mode by default, which hides part of
++  lean-ctx's tools. lean-ctx now writes `"codemode": false` on its server
++  entry when the installed OpenCode is 2.x or newer, keeps a value you set,
++  and leaves OpenCode 1.x configs without the key, which 1.x rejects.
++
++- **Clients without tool hooks get the tool mapping in their rules (#2296).**
++  The rules block told OpenCode and other hook-less clients that native calls
++  auto-route to `ctx_*` whenever shadow mode was on, which only clients with
++  tool hooks do. They now get the explicit tool mapping, like the MCP
++  instructions.
++
++- **The OpenCode guide matches the code (#2297).** Shadow mode is on by
++  default, permissions are written only with `hook_mode = "replace"` and their
++  value is `ask`, which `opencode run --auto` approves.
++
++## [3.12.12] — 2026-12-03
+ 
+ ### Security
+ 
+@@ -19,7 +65,6 @@ Claude Code fix below.
+   `python3 -c` that leaves no file to audit. A Security Center plan that turns
+   it on now asks for confirmation, like `shell_allow_writes`, and the setting
+   is shown with the other shell protections.
+-- The Pi integration's development dependencies now resolve `cross-spawn` 7.1.2 (Windows command and argument injection, GHSA-w3gc-668g-rf8f, GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh), `minimatch` 11.0.9 (quadratic pattern compile time, GHSA-cf2h-pxjq-68xw) and `ws` 8.23.0 (memory exhaustion through automatic pong replies, GHSA-37g9-w4hg-h9qr) through npm overrides; `npm audit` reports no vulnerabilities. The published `pi-lean-ctx` package ships none of them; `@earendil-works/pi-coding-agent` stays at 1.5.0.
+ 
+ ### Changed
+ 
+@@ -53,15 +98,6 @@ Claude Code fix below.
+   quick updates in a row on slow Windows disks no longer fail the last one
+   with "lock still held".
+ 
+-- **Claude Code in replace mode sees its per-folder instructions again.**
+-  Claude Code loads some instructions only when it reads a file: the
+-  `CLAUDE.md` and `CLAUDE.local.md` of a subfolder (a subfolder's `AGENTS.md`
+-  in AGENTS.md projects) and `.claude/rules` files whose `paths:` match the
+-  file. With the native Read denied, they never arrived. `ctx_read` now
+-  delivers them once per session, including the YAML list and brace forms of
+-  `paths:`. The root instructions Claude Code loads at launch are still not
+-  repeated.
+-
+ ## [3.12.11] — 2026-12-02
+ 
+ ### Upgrade notes
+```
+
+**File**: `PUBLIC-EXPORT-RECEIPT.json` (modified, +73/-59)
+```diff
+@@ -338,11 +338,11 @@
+    "size": 1033
+   },
+   {
+-   "blob": "9bd1064006cfa03925c1215447a0da1a15a25b60",
++   "blob": "2805b6e5ac0bc6f2caa9e9313a52e5f154d187f5",
+    "mode": "100644",
+    "path": "CHANGELOG.md",
+-   "sha256": "6030fc4393e057e1dd2539956387a5a81ebaffe945c36980ecca6ec611c6a177",
+-   "size": 1379643
++   "sha256": "038c673a3c194e954a97a46d24ecef0cbd0b86b2950d7ce481570c11816af0d1",
++   "size": 1381465
+   },
+   {
+    "blob": "77a7c7a520af8fc8b4df372eb5bd5fddcefbfecf",
+@@ -443,11 +443,11 @@
+    "size": 525
+   },
+   {
+-   "blob": "a3e0dd8ad1c6a61c4a215cda778729c88c2465ed",
++   "blob": "cc39ea127cd60cf288974becac24f45a372f375a",
+    "mode": "100644",
+    "path": "PUBLISH_MANIFEST.toml",
+-   "sha256": "601397417de01557b2c2c347814c92556f72d00973cd7c17d151acd0c71326dd",
+-   "size": 364078
++   "sha256": "289c5c9a838ab0cb0b1371c5990a5027afe030d01d2a6339d12233a56e992d12",
++   "size": 364161
+   },
+   {
+    "blob": "58725d8dad38291c288002337bb31a63380568a7",
+@@ -513,17 +513,17 @@
+    "size": 533613
+   },
+   {
+-   "blob": "2abf1f45a5959a4c8348eb8682ac0a04b4aabf65",
++   "blob": "7e66e373d1c0c139ad6f5fbda758500e15cb204a",
+    "mode": "100644",
+    "path": "aur/lean-ctx/.SRCINFO",
+-   "sha256": "16fbe92aab90b9f94cd0a8a8b318b0d3c7adc773274e1fce67616902d2f68ea3",
+-   "size": 593
++   "sha256": "48e5aa8227211dc5df7c366c74ce9398961ad80fc9b9a8a8181b37c7c6f61758",
++   "size": 597
+   },
+   {
+-   "blob": "ff72fa281fc2344588a8edc19a3d3de58657a1a3",
++   "blob": "654009cd5dbc72a91084d6ebbfae423aa56b030f",
+    "mode": "100644",
+    "path": "aur/lean-ctx/PKGBUILD",
+-   "sha256": "d9815a6bdd0d13d87c709b7521d5738cbb3ee0443d436ceed67ac5d268b58ce9",
++   "sha256": "31e44df1ea94223ab51cc22d8e34e9c8fbb0f59839d8eab06424c3fd76bad145",
+    "size": 2097
+   },
+   {
+@@ -2872,11 +2872,11 @@
+    "size": 3879
+   },
+   {
+-   "blob": "5d230aad39f197d78abc96d27c2645205eab321a",
++   "blob": "1981ce6eed3ccc04a3610050e653ba699effc9b8",
+    "mode": "100644",
+    "path": "docs/guides/opencode.md",
+-   "sha256": "5ee5dbf52bff3b9044a5f1787da975474e6fc1a4869dd83549c3a2be91315e4e",
+-   "size": 10585
++   "sha256": "da8832e1489e1c6bc02d02a756d39683d603e7385fb712875f82322c34c289e1",
++   "size": 13485
+   },
+   {
+    "blob": "360e87570abfdaae6763d72a9ac934ed684160f3",
+@@ -8983,11 +8983,11 @@
+    "size": 2161
+   },
+   {
+-   "blob": "3097ce9dda8a3ad32f873b679045559e21e87097",
++   "blob": "609b0ffbb959839dedca71b3abe3f28bf1a32dcc",
+    "mode": "100644",
+    "path": "rust/crates/lean-ctx-hooks/src/hooks/agents/opencode.rs",
+-   "sha256": "a49b9a3639dacfebb3c61775e6d837576929d7ae9a862e3a2af886ed29eab35e",
+-   "size": 33437
++   "sha256": "e110bb8510344f39fb332d44a455dc2eb72b328c4855ed21d4acb16e39eef957",
++   "size": 36270
+   },
+   {
+    "blob": "68e26925b5964767aa318283f5509ad1a3b4675f",
+@@ -9368,11 +9368,11 @@
+    "size": 11040
+   },
+   {
+-   "blob": "97f1fb8a73323c0f5eb0433e3a636744473943a7",
++   "blob": "39e788499752df22a8ab413d9319467f742326a3",
+    "mode": "100644",
+    "path": "rust/crates/lean-ctx-patterns/src/git/commit.rs",
+-   "sha256": "ef8ea510857aa39df2f27933bdc5778b307a776f242ce7ed21d12abc9d09c81a",
+-   "size": 17152
++   "sha256": "c3b1ee1cb854fc6a12ac76782f79dbde415e621ff0cef036519e3954bd1285ed",
++   "size": 18640
+   },
+   {
+    "blob": "b7a6eb075d9bdcd46a3a1ee16ab22e307dff86af",
+@@ -9382,18 +9382,18 @@
+    "size": 3231
+   },
+   {
+-   "blob": "126068ac5d88a6ee38c7b4bf94085f31f25a8bfc",
++   "blob": "101845f826ae75ff2abb46fb222d3ab02b51f048",
+    "mode": "100644",
+    "path": "rust/crates/lean-ctx-patterns/src/git/log.rs",
+-   "sha256": "ea60173227c5652ff64c924e3403d6bddafaaaac3ee81840ee7dd9040d89791b",
+-   "size": 13531
++   "sha256": "f5576d085939ccca662a1928157c956d3094777a2963be2c50fc88a4eb7e9446",
++   "size": 15402
+   },
+   {
+-   "blob": "77078a158cc502422b31541e90409f812be11c30",
++   "blob": "1120440f716e3242fe04791e1bf4ba23e52a86fe",
+    "mode": "100644",
+    "path": "rust/crates/lean-ctx-patterns/src/git/mod.rs",
+-   "sha256": "3d50779108ec93dc1d2a8409248095d427006824931799d3824385dcbec64c12",
+-   "size": 24517
++   "sha256": "01e044b550541283a9d6fb6aaf5ba6959ab28a1f8dae6cbe7db94cf57d8c2264",
++   "size": 33920
+   },
+   {
+    "blob": "1d12957907d0aaebb103ba377feef2e50b0083b1",
+@@ -9746,11 +9746,11 @@
+    "size": 7479
+   },
+   {
+-   "blob": "11f87830a59aa4d21b79cafe4dca459280f9dbdc",
++   "blob": "abe40d2a8cc9ae408aa29a55ac1a8ec5c77ca603",
+    "mode": "100644",
+    "path": "rust/crates/lean-ctx-patterns/src/test.rs",
+-   "sha256": "f47565eb7a76e0ace0bc4e7a6153b7105f4e3569d2f785b4deb0197b203ada09",
+-   "size": 17370
++   "sha256": "35c1cfed76b1806b02bc9ac2c69f1194be935df15a37e970eb7f4fd78284a2da",
++   "size": 29258
+   },
+   {
+    "blob": "13f6b1585004cfa48133ba63e9dc49711f8d588f",
+@@ -19350,11 +19350,11 @@
+    "size": 87597
+   },
+   {
+-   "blob": "838636b44f293a5399fa692ebb66ee8ad9a67793",
++   "blob": "411c900b667a927aed4dbc1b7db935373667cef1",
+    "mode": "100644",
+    "path": "rust/crates/lean-ctx-server/tests/intensive_benchmarks.rs",
+-   "sha256"
+```
+
+**File**: `PUBLISH_MANIFEST.toml` (modified, +2/-0)
+```diff
+@@ -685,6 +685,7 @@ new_paths = [
+   "scripts/check-agent-rules.sh",
+   "scripts/check-cfg-gated-helpers.py",
+   "scripts/check-crate-version-bumps.py",
++  "scripts/check-release-notes.py",
+   "scripts/ci/postmerge_bisect.py",
+   "scripts/dev/cargo-test-expect.py",
+   "scripts/dev/push-merge-only.sh",
+@@ -707,6 +708,7 @@ new_paths = [
+   "scripts/homebrew-formula.py",
+   "scripts/tests/test_check_cfg_gated_helpers.py",
+   "scripts/tests/test_check_crate_version_bumps.py",
++  "scripts/tests/test_check_release_notes.py",
+   "scripts/tests/test_homebrew_formula.py",
+   "scripts/tests/test_postmerge_bisect.py",
+   "tests/delivery/test_check_local_free.py",
+```
+
+**File**: `aur/lean-ctx/.SRCINFO` (modified, +3/-3)
+```diff
+@@ -1,6 +1,6 @@
+ pkgbase = lean-ctx
+ 	pkgdesc = LeanCTX | OSS — open-source Context Gateway for AI Systems. Context selection, supported controls, and evidence through local integration paths.
+-	pkgver = 3.10.5
++	pkgver = 3.12.12
+ 	pkgrel = 1
+ 	url = https://leanctx.com
+ 	arch = x86_64
+@@ -10,7 +10,7 @@ pkgbase = lean-ctx
+ 	makedepends = gcc
+ 	depends = gcc-libs
+ 	depends = onnxruntime
+-	source = lean-ctx-3.10.5.tar.gz::https://github.com/yvgude/lean-ctx/releases/download/v3.10.5/lean-ctx-3.10.5-source.tar.gz
+-	sha256sums = 3235fddead565b17be0a720779cb3ca3e73a10aa096acdb233e0348ff63bad9a
++	source = lean-ctx-3.12.12.tar.gz::https://github.com/yvgude/lean-ctx/releases/download/v3.12.12/lean-ctx-3.12.12-source.tar.gz
++	sha256sums = 17fcb781cafc50396c7de1d2f2ba79f5adbfd8866e937296c0d70894b1f2e687
+ 
+ pkgname = lean-ctx
+```
+
+**File**: `aur/lean-ctx/PKGBUILD` (modified, +2/-2)
+```diff
+@@ -1,6 +1,6 @@
+ # Maintainer: Yves Gugger <yves@pounce.ch>
+ pkgname=lean-ctx
+-pkgver=3.12.11
++pkgver=3.12.12
+ pkgrel=1
+ pkgdesc="LeanCTX | OSS — open-source Context Gateway for AI Systems. Context selection, supported controls, and evidence through local integration paths."
+ arch=('x86_64' 'aarch64')
+@@ -12,7 +12,7 @@ makedepends=('cargo' 'gcc')
+ # resolver finds it — no manual install, no runtime download.
+ depends=('gcc-libs' 'onnxruntime')
+ source=("$pkgname-$pkgver.tar.gz::https://github.com/yvgude/lean-ctx/releases/download/v$pkgver/lean-ctx-$pkgver-source.tar.gz")
+-sha256sums=('54c2d2a14cc48fae4ff788240a5490f4a87ce3a13929a26e707b2d0803be6ab2')
++sha256sums=('17fcb781cafc50396c7de1d2f2ba79f5adbfd8866e937296c0d70894b1f2e687')
+ 
+ prepare() {
+   cd "$pkgname-$pkgver/rust"
+```
+
+**File**: `docs/guides/opencode.md` (modified, +118/-64)
+```diff
+@@ -13,10 +13,10 @@ Complete guide to setting up and optimally using lean-ctx with OpenCode (open-so
+ 
+ | Property | Value |
+ | Integration mode | **Hybrid** (MCP reads + shell hooks) |
+-| Config file | `opencode.json` (project) or `~/.config/opencode/config.json` (global) |
++| Config file | `opencode.json` (project) or `~/.config/opencode/opencode.json` or `opencode.jsonc` (global) |
+ | Rules file | `~/.config/opencode/AGENTS.md` (shared, appended) |
+ | Setup command | `lean-ctx init --agent opencode` |
+-| Tool interception | Opt-in via `shadow_mode` (default **off**) — see [Tool Interception](#tool-interception-shadow_mode) |
++| Tool interception | None by default; native tools are set to `ask` only with `hook_mode = "replace"` — see [Tool Interception](#tool-interception-shadow_mode-and-replace-mode) |
+ 
+ ## Quick Setup
+ 
+@@ -43,7 +43,8 @@ lean-ctx configures OpenCode's MCP settings with the OpenCode-specific format:
+     "lean-ctx": {
+       "type": "local",
+       "command": ["lean-ctx"],
+-      "enabled": true
++      "enabled": true,
++      "codemode": false
+     }
+   }
+ }
+@@ -56,50 +57,62 @@ lean-ctx configures OpenCode's MCP settings with the OpenCode-specific format:
+ > - Uses `"environment"` instead of `"env"`
+ > - Has an `"enabled": true` field
+ > - Includes `"$schema"` for config validation
++> - Has `"codemode": false` on OpenCode 2.x (see below)
+ 
+ If the config file already exists, lean-ctx merges the `lean-ctx` entry into the existing `mcp` object.
+ 
++#### Code Mode (OpenCode 2.x)
++
++OpenCode 2.x exposes MCP tools through Code Mode by default: the model sees
++only part of a server's tools, as functions inside the `execute` tool, and
++`ctx_read`, `ctx_search` and `ctx_patch` can be left out of that list. lean-ctx
++therefore writes `"codemode": false` into its entry, so the `ctx_*` tools are
++listed as normal tools.
++
++- lean-ctx reads the installed version with `opencode --version` (the
++  `opencode` on `PATH`, else `~/.opencode/bin/opencode`) and writes the key
++  only for OpenCode 2.x or newer. OpenCode 1.x rejects the whole config when
++  an MCP entry has this key. If the version cannot be read, the key is not
++  written.
++- An entry written by an older lean-ctx gets the key the next time you run
++  `lean-ctx init --agent opencode` or `lean-ctx setup`.
++- A `codemode` value you set yourself is kept. Set `"codemode": true` to
++  keep the lean-ctx tools in Code Mode.
++
+ ### Step 2: Rules (AGENTS.md)
+ 
+-OpenCode uses `~/.config/opencode/AGENTS.md` for global agent instructions. lean-ctx **appends** its rules (shared format — your existing content is preserved):
++OpenCode uses `~/.config/opencode/AGENTS.md` for global agent instructions. lean-ctx **appends** its rules (shared format — your existing content is preserved). The block maps OpenCode's built-in tools to the `ctx_*` tools; abridged:
+ 
+ ```markdown
+ # Your existing OpenCode AGENTS.md content here
+ 
+ ...
+ 
+-# LeanCTX — Context Gateway for AI Systems
+-
+ <!-- lean-ctx-rules -->
+-
+-## Mode Selection
+-
+-- Editing the file? → `anchored` first (full text + anchors), then `diff` for re-reads
+-- Context only? → `map` or `signatures`
+-- Large file? → `aggressive` or `entropy`
+-- Specific lines? → `lines:N-M`
+-- Unsure? → `auto`
+-
+-Anti-pattern: NEVER use `full` for files you won't edit — use `map` or `signatures`.
+-
+-## File Editing
+-
+-Use native Edit/Write/StrReplace — unchanged. lean-ctx replaces READ only.
+-If native Edit is unavailable, use the anchored editor: `ctx_read(mode="anchored")` →
+-`ctx_patch` (reachable via `ctx_call` in the default profile).
+-
+-## Session Documentation
+-
+-After significant work: ctx_knowledge(action=remember, category=decision, content=...)
+-When you see [CHECKPOINT] → call ctx_session(action=task, value=current status).
+-
+-Fallback only if a lean-ctx tool is unavailable: use native equivalents.
+-
+-<!-- /lean-ctx -->
++<!-- version: 13 -->
++
++lean-ctx routing — the host's built-in tools map to:
++• Read/cat -> ctx_read(path, mode)
++• Grep -> ctx_search(pattern, path)
++• Shell/bash -> ctx_shell(command)
++• Glob/find -> ctx_glob(pattern)
++• ls/find -> ctx_tree(path, depth)
++This covers built-in file/search/shell tools only; other MCP servers keep their own jobs.
++
++By task:
++• Unfamiliar code -> ctx_compose (search + read + symbols in one call)
++...
++<!-- /lean-ctx-rules -->
+ ```
+ 
+ The section between the markers is auto-managed. Your existing content above and below is preserved.
+ 
++OpenCode gets this tool mapping even though `shadow_mode` is on by default.
++The shorter shadow-mode block ("native read/search/shell calls auto-route to
++ctx_*") is written only for hosts whose lean-ctx hooks do that routing, and
++OpenCode has no such hooks. The lean-ctx MCP instructions follow the same rule,
++so both describe the same tools.
++
+ ### Step 3: Shell Hook
+ 
+ OpenCode has shell access. lean-ctx installs compression hooks:
+@@ -108,53 +121,74 @@ OpenCode has shell access. lean-ctx installs compression hooks:
+ lean-ctx init --
+```
+
+**File**: `rust/crates/lean-ctx-hooks/src/hooks/agents/opencode.rs` (modified, +72/-2)
+```diff
+@@ -31,7 +31,7 @@ pub(crate) fn install_opencode_hook_with_mode(mode: HookMode) {
+         let _ = std::fs::create_dir_all(parent);
+     }
+ 
+-    let desired = serde_json::json!({
++    let mut desired = serde_json::json!({
+         "type": "local",
+         "command": [&binary],
+         "enabled": true,
+@@ -80,6 +80,15 @@ pub(crate) fn install_opencode_hook_with_mode(mode: HookMode) {
+         remove_shadow_permissions_inplace(obj)
+     };
+ 
++    // #2295: OpenCode 2.x hides MCP tools behind Code Mode unless the server
++    // entry says `codemode: false`. Probed only when the entry is touched;
++    // OpenCode 1.x rejects the key, so an unknown version gets none.
++    let code_mode_key =
++        mcp_needed && lean_ctx::core::opencode_config::code_mode_key_supported(&home);
++    if code_mode_key {
++        lean_ctx::core::opencode_config::disable_code_mode(&mut desired);
++    }
++
+     // 2. Register MCP server (if needed and not already present)
+     let mcp_written = if mcp_needed && !has_lean_ctx {
+         if !file_existed {
+@@ -99,8 +108,12 @@ pub(crate) fn install_opencode_hook_with_mode(mode: HookMode) {
+         false
+     };
+ 
++    // 2b. An entry an older lean-ctx wrote gets `codemode: false` on re-init;
++    // a `codemode` value already there (the user's choice) is kept.
++    let code_mode_added = code_mode_key && !mcp_written && turn_off_code_mode_inplace(obj);
++
+     // 3. Single write if anything changed
+-    if perm_changed || mcp_written {
++    if perm_changed || mcp_written || code_mode_added {
+         if file_existed {
+             let backup = config_path.with_extension("json.bak");
+             let _ = std::fs::copy(&config_path, &backup);
+@@ -120,6 +133,11 @@ pub(crate) fn install_opencode_hook_with_mode(mode: HookMode) {
+                 if mcp_written {
+                     eprintln!("  \x1b[32m✓\x1b[0m OpenCode MCP configured at {display_path}");
+                 }
++                if code_mode_added {
++                    eprintln!(
++                        "  \x1b[32m✓\x1b[0m OpenCode Code Mode turned off for lean-ctx at {display_path}"
++                    );
++                }
+             }
+         }
+     } else if has_lean_ctx && !mcp_server_quiet_mode() {
+@@ -151,6 +169,15 @@ pub(crate) fn install_opencode_hook_with_mode(mode: HookMode) {
+     }
+ }
+ 
++/// Add `codemode: false` to an existing lean-ctx entry under `mcp` (#2295).
++/// Returns whether the entry changed; a missing entry or an existing
++/// `codemode` value leaves the document as it is.
++fn turn_off_code_mode_inplace(obj: &mut serde_json::Map<String, serde_json::Value>) -> bool {
++    obj.get_mut("mcp")
++        .and_then(|mcp| mcp.get_mut("lean-ctx"))
++        .is_some_and(lean_ctx::core::opencode_config::disable_code_mode)
++}
++
+ fn opencode_config_path(home: &std::path::Path) -> std::path::PathBuf {
+     // #1585: resolve .json/.jsonc instead of hardcoding one name, so
+     // registration and unregistration touch the same file the installer wrote.
+@@ -392,6 +419,49 @@ fn remove_shadow_permissions(config_path: &std::path::Path, display_path: &str)
+     }
+ }
+ 
++#[cfg(test)]
++mod code_mode_tests {
++    use super::*;
++
++    #[test]
++    fn older_entry_gets_code_mode_off() {
++        let mut json = serde_json::json!({
++            "mcp": {
++                "lean-ctx": {"type": "local", "command": ["/bin/lean-ctx"], "enabled": true},
++                "other": {"type": "local", "command": ["other"]}
++            }
++        });
++        let obj = json.as_object_mut().unwrap();
++        assert!(turn_off_code_mode_inplace(obj));
++        assert_eq!(
++            json["mcp"]["lean-ctx"]["codemode"],
++            serde_json::json!(false)
++        );
++        assert!(
++            json["mcp"]["other"].get("codemode").is_none(),
++            "foreign servers stay untouched"
++        );
++        assert!(!turn_off_code_mode_inplace(json.as_object_mut().unwrap()));
++    }
++
++    #[test]
++    fn users_code_mode_value_is_kept() {
++        let mut json = serde_json::json!({
++            "mcp": {"lean-ctx": {"type": "local", "codemode": true}}
++        });
++        assert!(!turn_off_code_mode_inplace(json.as_object_mut().unwrap()));
++        assert_eq!(json["mcp"]["lean-ctx"]["codemode"], serde_json::json!(true));
++    }
++
++    #[test]
++    fn no_entry_means_no_change() {
++        let mut json = serde_json::json!({"mcp": {"other": {"type": "local"}}});
++        assert!(!turn_off_code_mode_inplace(json.as_object_mut().unwrap()));
++        let mut empty = serde_json::json!({});
++        assert!(!turn_off_code_mode_inplace(empty.as_object_mut().unwrap()));
++    }
++}
++
+ #[cfg(test)]
+ mod dedicated_tests {
+     use super::*;
+```
+
+**File**: `rust/crates/lean-ctx-patterns/src/git/commit.rs` (modified, +54/-13)
+```diff
+@@ -1,8 +1,8 @@
+ // SPDX-License-Identifier: Apache-2.0
+ 
+ use super::{
+-    clone_objects_re, commit_hash_re, compact_lines, extract_change_stats, is_diff_or_stat_line,
+-    stash_re,
++    clone_objects_re, commit_hash_re, compact_lines, extract_change_stats, is_commit_header_line,
++    is_diff_or_stat_line, stash_re,
+ };
+ 
+ pub(super) fn compress_add(output: &str) -> String {
+@@ -432,32 +432,69 @@ pub(super) fn compress_cherry_pick(output: &str) -> String {
+     compact_lines(trimmed, 3)
+ }
+ 
+-pub(super) fn compress_show(output: &str) -> String {
++/// `keep_files`: the command asked for `--stat`/`--name-only`/… (#2298), so
++/// every file line survives; only the header and the commit body are dropped.
++pub(super) fn compress_show(output: &str, keep_files: bool) -> String {
+     let lines: Vec<&str> = output.lines().collect();
+     if lines.is_empty() {
+         return String::new();
+     }
+ 
++    let has_diff = lines.iter().any(|l| l.trim().starts_with("diff --git"));
++    if keep_files && !has_diff {
++        if lines.iter().any(|l| l.starts_with("commit ")) {
++            // Same shape as `git log --stat`: works for one or many commits.
++            return super::log::compress_log_summary(&lines, usize::MAX, true);
++        }
++        // `git stash show` (no commit header): the file list is the output.
++        return lines
++            .iter()
++            .filter(|l| !l.trim().is_empty())
++            .copied()
++            .collect::<Vec<_>>()
++            .join("\n");
++    }
++
+     let mut hash = String::new();
+     let mut message = String::new();
++    let mut file_lines: Vec<&str> = Vec::new();
+     let mut diff_start: Option<usize> = None;
++    let mut in_header = false;
+ 
+     for (i, line) in lines.iter().enumerate() {
+         let trimmed = line.trim();
+         if trimmed.starts_with("commit ") && hash.is_empty() {
+             hash = trimmed[7..14.min(trimmed.len())].to_string();
+-        } else if trimmed.starts_with("diff --git") && diff_start.is_none() {
++            in_header = true;
++            continue;
++        }
++        if trimmed.starts_with("diff --git") && diff_start.is_none() {
+             diff_start = Some(i);
+-        } else if !trimmed.is_empty()
+-            && !trimmed.starts_with("Author:")
+-            && !trimmed.starts_with("Date:")
+-            && !trimmed.starts_with("Merge:")
+-            && !is_diff_or_stat_line(trimmed)
+-            && message.is_empty()
+-            && !hash.is_empty()
+-            && diff_start.is_none()
+-        {
++            continue;
++        }
++        if hash.is_empty() || diff_start.is_some() {
++            continue;
++        }
++        if in_header {
++            // Skip `Author:`/`AuthorDate:`/`Commit:`/… so `--format=fuller`
++            // and `raw` report the real subject (#2298).
++            if trimmed.is_empty() {
++                in_header = false;
++                continue;
++            }
++            if is_commit_header_line(line) {
++                continue;
++            }
++            in_header = false;
++        }
++        if trimmed.is_empty() {
++            continue;
++        }
++        if message.is_empty() && !is_diff_or_stat_line(trimmed) {
+             message = trimmed.to_string();
++        } else if keep_files && !line.starts_with("    ") {
++            // `--stat -p`: the stat block printed before the patch.
++            file_lines.push(line);
+         }
+     }
+ 
+@@ -466,6 +503,10 @@ pub(super) fn compress_show(output: &str) -> String {
+     }
+ 
+     let mut result = format!("{hash} {message}");
++    for line in file_lines {
++        result.push('\n');
++        result.push_str(line);
++    }
+ 
+     if let Some(start) = diff_start {
+         let diff_portion: String = lines[start..].join("\n");
+```
+
+---
+
+### Incident Patch 2: `21fcc82b` (2026-12-04)
+**Commit Message**: chore(release): 3.12.13
+
+Exported from private source 9d285447973b08b69d478fcc2bb6b6de58306583 (release/3.12.13).
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `PUBLIC-EXPORT-RECEIPT.json` (modified, +5/-5)
+**File**: `CHANGELOG.md` (modified, +49/-13)
 ```diff
-@@ -16704,11 +16704,11 @@
-    "size": 1134
-   },
-   {
--   "blob": "ee359b01fcea2fa909fbd0e1883bf05b68c3c336",
-+   "blob": "4212241af86820f111a1ddecb08ad73f2b2129bd",
-    "mode": "100644",
-    "path": "rust/crates/lean-ctx-server/src/server/call_tool/pipeline_savings_tests.rs",
--   "sha256": "b6bbcd006880fbef657c81e2125c833f125e8ef13cad86cd7141dc963ffc1dc0",
--   "size": 11962
-+   "sha256": "5cdf67e886ce84310f79d0c2b9474e8c6c1dce76b9d6cd3a52f51706fbea2c3e",
-+   "size": 11988
-   },
-   {
-    "blob": "49fb7f38fd77c4dbc4100bd90edddbc8bf4e7ccf",
-@@ -39557,7 +39557,7 @@
-  ],
-  "manifest_sha256": "7a9468bf6e562fc9ef4f10f11401e97136b976ae63a19daf31b6e5d8f01c0d23",
-  "schema": 1,
-- "source_commit": "d889ffd53649e2872a3363a896e783d483bd008e",
-+ "source_commit": "125d5dd76199a3e2768f5d9fe8376d4c4d847e6c",
-  "tool_sha256": "86ea08dc440cce975409b9f805c74bf5beb402284f3200800381def3714c8f3c",
-- "tree_sha256": "835fc6ba09ff32c6cc94ebc32aeed5c29142186d7ffca426ce9d3bc2bac31513"
-+ "tree_sha256": "2a260aab6cfc0482f85aa8630753d5d7e514ba0bb4d5a6c9d51b6f6e8bd009c1"
- }
+@@ -8,9 +8,55 @@ Current positioning: [LeanCTX Engine — Context Gateway for AI Systems](docs/PO
+ 
+ ## [3.12.13] — 2026-12-04
+ 
+-3.12.12 was tagged but never published: its aarch64-musl Linux build ran out
+-of memory on the release runner. 3.12.13 ships the same changes plus the
+-Claude Code fix below.
++### Security
++
++- The Pi integration's development dependencies now resolve `cross-spawn` 7.1.2 (Windows command and argument injection, GHSA-w3gc-668g-rf8f, GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh), `minimatch` 11.0.9 (quadratic pattern compile time, GHSA-cf2h-pxjq-68xw) and `ws` 8.23.0 (memory exhaustion through automatic pong replies, GHSA-37g9-w4hg-h9qr) through npm overrides; `npm audit` reports no vulnerabilities. The published `pi-lean-ctx` package ships none of them; `@earendil-works/pi-coding-agent` stays at 1.5.0.
++
++### Fixed
++
++- **Claude Code in replace mode sees its per-folder instructions again.**
++  Claude Code loads some instructions only when it reads a file: the
++  `CLAUDE.md` and `CLAUDE.local.md` of a subfolder (a subfolder's `AGENTS.md`
++  in AGENTS.md projects) and `.claude/rules` files whose `paths:` match the
++  file. With the native Read denied, they never arrived. `ctx_read` now
++  delivers them once per session, including the YAML list and brace forms of
++  `paths:`, on Windows paths as well. The root instructions Claude Code loads
++  at launch are still not repeated.
++
++- **An idle MCP server gives the tokenizer tables back (#2291).** The
++  tokenizer tables (about 60 MB) stayed in every `lean-ctx mcp` process for
++  its whole life, and on Linux sat in swap while the server was idle. The
++  idle release now drops them too; the next token count loads them again.
++
++- **`node --test` runs are no longer reported as "mocha: 0 passed" (#2294).**
++  Any output containing " passing" or " failing" was taken for mocha, which
++  turned node:test runs, failures included, into a bogus summary. Mocha now
++  needs its own summary lines, and node:test runs (spec and TAP reporter) get
++  their own summary that keeps every failure in full; output cut before the
++  failure details stays uncompressed.
++
++- **`git log` and `git show` keep the file lists they were asked for
++  (#2298).** `--stat`, `--numstat`, `--name-only`, `--name-status` and
++  `--dirstat` now keep every file line of every commit, and formats such as
++  `--format=fuller` show the commit subject instead of the `AuthorDate:` line.
++
++- **OpenCode 2.x sees `ctx_read` and `ctx_search` again (#2295).** OpenCode
++  2.x exposes MCP servers through Code Mode by default, which hides part of
++  lean-ctx's tools. lean-ctx now writes `"codemode": false` on its server
++  entry when the installed OpenCode is 2.x or newer, keeps a value you set,
++  and leaves OpenCode 1.x configs without the key, which 1.x rejects.
++
++- **Clients without tool hooks get the tool mapping in their rules (#2296).**
++  The rules block told OpenCode and other hook-less clients that native calls
++  auto-route to `ctx_*` whenever shadow mode was on, which only clients with
++  tool hooks do. They now get the explicit tool mapping, like the MCP
++  instructions.
++
++- **The OpenCode guide matches the code (#2297).** Shadow mode is on by
++  default, permissions are written only with `hook_mode = "replace"` and their
++  value is `ask`, which `opencode run --auto` approves.
++
++## [3.12.12] — 2026-12-03
+ 
+ ### Security
+ 
+@@ -19,7 +65,6 @@ Claude Code fix below.
+   `python3 -c` that leaves no file to audit. A Security Center plan that turns
+   it on now asks for confirmation, like `shell_allow_writes`, and the setting
+   is shown with the other shell protections.
+-- The Pi integration's development dependencies now resolve `cross-spawn` 7.1.2 (Windows command and argument injection, GHSA-w3gc-668g-rf8f, GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh), `minimatch` 11.0.9 (quadratic pattern compile time, GHSA-cf2h-pxjq-68xw) and `ws` 8.23.0 (memory exhaustion through automatic pong replies, GHSA-37g9-w4hg-h9qr) through npm overrides; `npm audit` reports no vulnerabilities. The published `pi-lean-ctx` package ships none of them; `@earendil-works/pi-coding-agent` stays at 1.5.0.
+ 
+ ### Changed
+ 
+@@ -53,15 +98,6 @@ Claude Code fix below.
+   quick updates in a row on slow Windows disks no longer fail the last one
+   with "lock still held".
+ 
+-- **Claude Code in replace mode sees its per-folder instructions again.**
+-  Claude Code loads some instructions only when it reads a file: the
+-  `CLAUDE.md` and `CLAUDE.local.md` of a subfolder (a subfolder's `AGENTS.md`
+-  in AGENTS.md projects) and `.claude/rules` files whose `paths:` match the
+-  file. With the native Read denied, they never arrived. `ctx_read` now
+-  delivers them once per session, including the YAML list and brace forms of
+-  `paths:`. The root instructions Claude Code loads at launch are still not
+-  repeated.
+-
+ ## [3.12.11] — 2026-12-02
+ 
+ ### Upgrade notes
 ```
 
-**File**: `rust/crates/lean-ctx-server/src/server/call_tool/pipeline_savings_tests.rs` (modified, +2/-0)
+**File**: `PUBLIC-EXPORT-RECEIPT.json` (modified, +73/-59)
 ```diff
-@@ -260,6 +260,7 @@ fn inline_false_stays_on_the_ordinary_budget() {
-     assert!(!verbatim_requested("ctx_shell", Some(&none)));
+@@ -338,11 +338,11 @@
+    "size": 1033
+   },
+   {
+-   "blob": "9bd1064006cfa03925c1215447a0da1a15a25b60",
++   "blob": "2805b6e5ac0bc6f2caa9e9313a52e5f154d187f5",
+    "mode": "100644",
+    "path": "CHANGELOG.md",
+-   "sha256": "6030fc4393e057e1dd2539956387a5a81ebaffe945c36980ecca6ec611c6a177",
+-   "size": 1379643
++   "sha256": "038c673a3c194e954a97a46d24ecef0cbd0b86b2950d7ce481570c11816af0d1",
++   "size": 1381465
+   },
+   {
+    "blob": "77a7c7a520af8fc8b4df372eb5bd5fddcefbfecf",
+@@ -443,11 +443,11 @@
+    "size": 525
+   },
+   {
+-   "blob": "a3e0dd8ad1c6a61c4a215cda778729c88c2465ed",
++   "blob": "cc39ea127cd60cf288974becac24f45a372f375a",
+    "mode": "100644",
+    "path": "PUBLISH_MANIFEST.toml",
+-   "sha256": "601397417de01557b2c2c347814c92556f72d00973cd7c17d151acd0c71326dd",
+-   "size": 364078
++   "sha256": "289c5c9a838ab0cb0b1371c5990a5027afe030d01d2a6339d12233a56e992d12",
++   "size": 364161
+   },
+   {
+    "blob": "58725d8dad38291c288002337bb31a63380568a7",
+@@ -513,17 +513,17 @@
+    "size": 533613
+   },
+   {
+-   "blob": "2abf1f45a5959a4c8348eb8682ac0a04b4aabf65",
++   "blob": "7e66e373d1c0c139ad6f5fbda758500e15cb204a",
+    "mode": "100644",
+    "path": "aur/lean-ctx/.SRCINFO",
+-   "sha256": "16fbe92aab90b9f94cd0a8a8b318b0d3c7adc773274e1fce67616902d2f68ea3",
+-   "size": 593
++   "sha256": "48e5aa8227211dc5df7c366c74ce9398961ad80fc9b9a8a8181b37c7c6f61758",
++   "size": 597
+   },
+   {
+-   "blob": "ff72fa281fc2344588a8edc19a3d3de58657a1a3",
++   "blob": "654009cd5dbc72a91084d6ebbfae423aa56b030f",
+    "mode": "100644",
+    "path": "aur/lean-ctx/PKGBUILD",
+-   "sha256": "d9815a6bdd0d13d87c709b7521d5738cbb3ee0443d436ceed67ac5d268b58ce9",
++   "sha256": "31e44df1ea94223ab51cc22d8e34e9c8fbb0f59839d8eab06424c3fd76bad145",
+    "size": 2097
+   },
+   {
+@@ -2872,11 +2872,11 @@
+    "size": 3879
+   },
+   {
+-   "blob": "5d230aad39f197d78abc96d27c2645205eab321a",
++   "blob": "1981ce6eed3ccc04a3610050e653ba699effc9b8",
+    "mode": "100644",
+    "path": "docs/guides/opencode.md",
+-   "sha256": "5ee5dbf52bff3b9044a5f1787da975474e6fc1a4869dd83549c3a2be91315e4e",
+-   "size": 10585
++   "sha256": "da8832e1489e1c6bc02d02a756d39683d603e7385fb712875f82322c34c289e1",
++   "size": 13485
+   },
+   {
+    "blob": "360e87570abfdaae6763d72a9ac934ed684160f3",
+@@ -8983,11 +8983,11 @@
+    "size": 2161
+   },
+   {
+-   "blob": "3097ce9dda8a3ad32f873b679045559e21e87097",
++   "blob": "609b0ffbb959839dedca71b3abe3f28bf1a32dcc",
+    "mode": "100644",
+    "path": "rust/crates/lean-ctx-hooks/src/hooks/agents/opencode.rs",
+-   "sha256": "a49b9a3639dacfebb3c61775e6d837576929d7ae9a862e3a2af886ed29eab35e",
+-   "size": 33437
++   "sha256": "e110bb8510344f39fb332d44a455dc2eb72b328c4855ed21d4acb16e39eef957",
++   "size": 36270
+   },
+   {
+    "blob": "68e26925b5964767aa318283f5509ad1a3b4675f",
+@@ -9368,11 +9368,11 @@
+    "size": 11040
+   },
+   {
+-   "blob": "97f1fb8a73323c0f5eb0433e3a636744473943a7",
++   "blob": "39e788499752df22a8ab413d9319467f742326a3",
+    "mode": "100644",
+    "path": "rust/crates/lean-ctx-patterns/src/git/commit.rs",
+-   "sha256": "ef8ea510857aa39df2f27933bdc5778b307a776f242ce7ed21d12abc9d09c81a",
+-   "size": 17152
++   "sha256": "c3b1ee1cb854fc6a12ac76782f79dbde415e621ff0cef036519e3954bd1285ed",
++   "size": 18640
+   },
+   {
+    "blob": "b7a6eb075d9bdcd46a3a1ee16ab22e307dff86af",
+@@ -9382,18 +9382,18 @@
+    "size": 3231
+   },
+   {
+-   "blob": "126068ac5d88a6ee38c7b4bf94085f31f25a8bfc",
++   "blob": "101845f826ae75ff2abb46fb222d3ab02b51f048",
+    "mode": "100644",
+    "path": "rust/crates/lean-ctx-patterns/src/git/log.rs",
+-   "sha256": "ea60173227c5652ff64c924e3403d6bddafaaaac3ee81840ee7dd9040d89791b",
+-   "size": 13531
++   "sha256": "f5576d085939ccca662a1928157c956d3094777a2963be2c50fc88a4eb7e9446",
++   "size": 15402
+   },
+   {
+-   "blob": "77078a158cc502422b31541e90409f812be11c30",
++   "blob": "1120440f716e3242fe04791e1bf4ba23e52a86fe",
+    "mode": "100644",
+    "path": "rust/crates/lean-ctx-patterns/src/git/mod.rs",
+-   "sha256": "3d50779108ec93dc1d2a8409248095d427006824931799d3824385dcbec64c12",
+-   "size": 24517
++   "sha256": "01e044b550541283a9d6fb6aaf5ba6959ab28a1f8dae6cbe7db94cf57d8c2264",
++   "size": 33920
+   },
+   {
+    "blob": "1d12957907d0aaebb103ba377feef2e50b0083b1",
+@@ -9746,11 +9746,11 @@
+    "size": 7479
+   },
+   {
+-   "blob": "11f87830a59aa4d21b79cafe4dca459280f9dbdc",
++   "blob": "abe40d2a8cc9ae408aa29a55ac1a8ec5c77ca603",
+    "mode": "100644",
+    "path": "rust/crates/lean-ctx-patterns/src/test.rs",
+-   "sha256": "f47565eb7a76e0ace0bc4e7a6153b7105f4e3569d2f785b4deb0197b203ada09",
+-   "size": 17370
++   "sha256": "35c1cfed76b1806b02bc9ac2c69f1194be935df15a37e970eb7f4fd78284a2da",
++   "size": 29258
+   },
+   {
+    "blob": "13f6b1585004cfa48133ba63e9dc49711f8d588f",
+@@ -19350,11 +19350,11 @@
+    "size": 87597
+   },
+   {
+-   "blob": "838636b44f293a5399fa692ebb66ee8ad9a67793",
++   "blob": "411c900b667a927aed4dbc1b7db935373667cef1",
+    "mode": "100644",
+    "path": "rust/crates/lean-ctx-server/tests/intensive_benchmarks.rs",
+-   "sha256"
+```
+
+**File**: `PUBLISH_MANIFEST.toml` (modified, +2/-0)
+```diff
+@@ -685,6 +685,7 @@ new_paths = [
+   "scripts/check-agent-rules.sh",
+   "scripts/check-cfg-gated-helpers.py",
+   "scripts/check-crate-version-bumps.py",
++  "scripts/check-release-notes.py",
+   "scripts/ci/postmerge_bisect.py",
+   "scripts/dev/cargo-test-expect.py",
+   "scripts/dev/push-merge-only.sh",
+@@ -707,6 +708,7 @@ new_paths = [
+   "scripts/homebrew-formula.py",
+   "scripts/tests/test_check_cfg_gated_helpers.py",
+   "scripts/tests/test_check_crate_version_bumps.py",
++  "scripts/tests/test_check_release_notes.py",
+   "scripts/tests/test_homebrew_formula.py",
+   "scripts/tests/test_postmerge_bisect.py",
+   "tests/delivery/test_check_local_free.py",
+```
+
+**File**: `aur/lean-ctx/.SRCINFO` (modified, +3/-3)
+```diff
+@@ -1,6 +1,6 @@
+ pkgbase = lean-ctx
+ 	pkgdesc = LeanCTX | OSS — open-source Context Gateway for AI Systems. Context selection, supported controls, and evidence through local integration paths.
+-	pkgver = 3.10.5
++	pkgver = 3.12.12
+ 	pkgrel = 1
+ 	url = https://leanctx.com
+ 	arch = x86_64
+@@ -10,7 +10,7 @@ pkgbase = lean-ctx
+ 	makedepends = gcc
+ 	depends = gcc-libs
+ 	depends = onnxruntime
+-	source = lean-ctx-3.10.5.tar.gz::https://github.com/yvgude/lean-ctx/releases/download/v3.10.5/lean-ctx-3.10.5-source.tar.gz
+-	sha256sums = 3235fddead565b17be0a720779cb3ca3e73a10aa096acdb233e0348ff63bad9a
++	source = lean-ctx-3.12.12.tar.gz::https://github.com/yvgude/lean-ctx/releases/download/v3.12.12/lean-ctx-3.12.12-source.tar.gz
++	sha256sums = 17fcb781cafc50396c7de1d2f2ba79f5adbfd8866e937296c0d70894b1f2e687
+ 
+ pkgname = lean-ctx
+```
+
+**File**: `aur/lean-ctx/PKGBUILD` (modified, +2/-2)
+```diff
+@@ -1,6 +1,6 @@
+ # Maintainer: Yves Gugger <yves@pounce.ch>
+ pkgname=lean-ctx
+-pkgver=3.12.11
++pkgver=3.12.12
+ pkgrel=1
+ pkgdesc="LeanCTX | OSS — open-source Context Gateway for AI Systems. Context selection, supported controls, and evidence through local integration paths."
+ arch=('x86_64' 'aarch64')
+@@ -12,7 +12,7 @@ makedepends=('cargo' 'gcc')
+ # resolver finds it — no manual install, no runtime download.
+ depends=('gcc-libs' 'onnxruntime')
+ source=("$pkgname-$pkgver.tar.gz::https://github.com/yvgude/lean-ctx/releases/download/v$pkgver/lean-ctx-$pkgver-source.tar.gz")
+-sha256sums=('54c2d2a14cc48fae4ff788240a5490f4a87ce3a13929a26e707b2d0803be6ab2')
++sha256sums=('17fcb781cafc50396c7de1d2f2ba79f5adbfd8866e937296c0d70894b1f2e687')
+ 
+ prepare() {
+   cd "$pkgname-$pkgver/rust"
+```
+
+**File**: `docs/guides/opencode.md` (modified, +118/-64)
+```diff
+@@ -13,10 +13,10 @@ Complete guide to setting up and optimally using lean-ctx with OpenCode (open-so
+ 
+ | Property | Value |
+ | Integration mode | **Hybrid** (MCP reads + shell hooks) |
+-| Config file | `opencode.json` (project) or `~/.config/opencode/config.json` (global) |
++| Config file | `opencode.json` (project) or `~/.config/opencode/opencode.json` or `opencode.jsonc` (global) |
+ | Rules file | `~/.config/opencode/AGENTS.md` (shared, appended) |
+ | Setup command | `lean-ctx init --agent opencode` |
+-| Tool interception | Opt-in via `shadow_mode` (default **off**) — see [Tool Interception](#tool-interception-shadow_mode) |
++| Tool interception | None by default; native tools are set to `ask` only with `hook_mode = "replace"` — see [Tool Interception](#tool-interception-shadow_mode-and-replace-mode) |
+ 
+ ## Quick Setup
+ 
+@@ -43,7 +43,8 @@ lean-ctx configures OpenCode's MCP settings with the OpenCode-specific format:
+     "lean-ctx": {
+       "type": "local",
+       "command": ["lean-ctx"],
+-      "enabled": true
++      "enabled": true,
++      "codemode": false
+     }
+   }
+ }
+@@ -56,50 +57,62 @@ lean-ctx configures OpenCode's MCP settings with the OpenCode-specific format:
+ > - Uses `"environment"` instead of `"env"`
+ > - Has an `"enabled": true` field
+ > - Includes `"$schema"` for config validation
++> - Has `"codemode": false` on OpenCode 2.x (see below)
+ 
+ If the config file already exists, lean-ctx merges the `lean-ctx` entry into the existing `mcp` object.
+ 
++#### Code Mode (OpenCode 2.x)
++
++OpenCode 2.x exposes MCP tools through Code Mode by default: the model sees
++only part of a server's tools, as functions inside the `execute` tool, and
++`ctx_read`, `ctx_search` and `ctx_patch` can be left out of that list. lean-ctx
++therefore writes `"codemode": false` into its entry, so the `ctx_*` tools are
++listed as normal tools.
++
++- lean-ctx reads the installed version with `opencode --version` (the
++  `opencode` on `PATH`, else `~/.opencode/bin/opencode`) and writes the key
++  only for OpenCode 2.x or newer. OpenCode 1.x rejects the whole config when
++  an MCP entry has this key. If the version cannot be read, the key is not
++  written.
++- An entry written by an older lean-ctx gets the key the next time you run
++  `lean-ctx init --agent opencode` or `lean-ctx setup`.
++- A `codemode` value you set yourself is kept. Set `"codemode": true` to
++  keep the lean-ctx tools in Code Mode.
++
+ ### Step 2: Rules (AGENTS.md)
+ 
+-OpenCode uses `~/.config/opencode/AGENTS.md` for global agent instructions. lean-ctx **appends** its rules (shared format — your existing content is preserved):
++OpenCode uses `~/.config/opencode/AGENTS.md` for global agent instructions. lean-ctx **appends** its rules (shared format — your existing content is preserved). The block maps OpenCode's built-in tools to the `ctx_*` tools; abridged:
+ 
+ ```markdown
+ # Your existing OpenCode AGENTS.md content here
+ 
+ ...
+ 
+-# LeanCTX — Context Gateway for AI Systems
+-
+ <!-- lean-ctx-rules -->
+-
+-## Mode Selection
+-
+-- Editing the file? → `anchored` first (full text + anchors), then `diff` for re-reads
+-- Context only? → `map` or `signatures`
+-- Large file? → `aggressive` or `entropy`
+-- Specific lines? → `lines:N-M`
+-- Unsure? → `auto`
+-
+-Anti-pattern: NEVER use `full` for files you won't edit — use `map` or `signatures`.
+-
+-## File Editing
+-
+-Use native Edit/Write/StrReplace — unchanged. lean-ctx replaces READ only.
+-If native Edit is unavailable, use the anchored editor: `ctx_read(mode="anchored")` →
+-`ctx_patch` (reachable via `ctx_call` in the default profile).
+-
+-## Session Documentation
+-
+-After significant work: ctx_knowledge(action=remember, category=decision, content=...)
+-When you see [CHECKPOINT] → call ctx_session(action=task, value=current status).
+-
+-Fallback only if a lean-ctx tool is unavailable: use native equivalents.
+-
+-<!-- /lean-ctx -->
++<!-- version: 13 -->
++
++lean-ctx routing — the host's built-in tools map to:
++• Read/cat -> ctx_read(path, mode)
++• Grep -> ctx_search(pattern, path)
++• Shell/bash -> ctx_shell(command)
++• Glob/find -> ctx_glob(pattern)
++• ls/find -> ctx_tree(path, depth)
++This covers built-in file/search/shell tools only; other MCP servers keep their own jobs.
++
++By task:
++• Unfamiliar code -> ctx_compose (search + read + symbols in one call)
++...
++<!-- /lean-ctx-rules -->
+ ```
+ 
+ The section between the markers is auto-managed. Your existing content above and below is preserved.
+ 
++OpenCode gets this tool mapping even though `shadow_mode` is on by default.
++The shorter shadow-mode block ("native read/search/shell calls auto-route to
++ctx_*") is written only for hosts whose lean-ctx hooks do that routing, and
++OpenCode has no such hooks. The lean-ctx MCP instructions follow the same rule,
++so both describe the same tools.
++
+ ### Step 3: Shell Hook
+ 
+ OpenCode has shell access. lean-ctx installs compression hooks:
+@@ -108,53 +121,74 @@ OpenCode has shell access. lean-ctx installs compression hooks:
+ lean-ctx init --
+```
+
+**File**: `rust/crates/lean-ctx-hooks/src/hooks/agents/opencode.rs` (modified, +72/-2)
+```diff
+@@ -31,7 +31,7 @@ pub(crate) fn install_opencode_hook_with_mode(mode: HookMode) {
+         let _ = std::fs::create_dir_all(parent);
+     }
+ 
+-    let desired = serde_json::json!({
++    let mut desired = serde_json::json!({
+         "type": "local",
+         "command": [&binary],
+         "enabled": true,
+@@ -80,6 +80,15 @@ pub(crate) fn install_opencode_hook_with_mode(mode: HookMode) {
+         remove_shadow_permissions_inplace(obj)
+     };
+ 
++    // #2295: OpenCode 2.x hides MCP tools behind Code Mode unless the server
++    // entry says `codemode: false`. Probed only when the entry is touched;
++    // OpenCode 1.x rejects the key, so an unknown version gets none.
++    let code_mode_key =
++        mcp_needed && lean_ctx::core::opencode_config::code_mode_key_supported(&home);
++    if code_mode_key {
++        lean_ctx::core::opencode_config::disable_code_mode(&mut desired);
++    }
++
+     // 2. Register MCP server (if needed and not already present)
+     let mcp_written = if mcp_needed && !has_lean_ctx {
+         if !file_existed {
+@@ -99,8 +108,12 @@ pub(crate) fn install_opencode_hook_with_mode(mode: HookMode) {
+         false
+     };
+ 
++    // 2b. An entry an older lean-ctx wrote gets `codemode: false` on re-init;
++    // a `codemode` value already there (the user's choice) is kept.
++    let code_mode_added = code_mode_key && !mcp_written && turn_off_code_mode_inplace(obj);
++
+     // 3. Single write if anything changed
+-    if perm_changed || mcp_written {
++    if perm_changed || mcp_written || code_mode_added {
+         if file_existed {
+             let backup = config_path.with_extension("json.bak");
+             let _ = std::fs::copy(&config_path, &backup);
+@@ -120,6 +133,11 @@ pub(crate) fn install_opencode_hook_with_mode(mode: HookMode) {
+                 if mcp_written {
+                     eprintln!("  \x1b[32m✓\x1b[0m OpenCode MCP configured at {display_path}");
+                 }
++                if code_mode_added {
++                    eprintln!(
++                        "  \x1b[32m✓\x1b[0m OpenCode Code Mode turned off for lean-ctx at {display_path}"
++                    );
++                }
+             }
+         }
+     } else if has_lean_ctx && !mcp_server_quiet_mode() {
+@@ -151,6 +169,15 @@ pub(crate) fn install_opencode_hook_with_mode(mode: HookMode) {
+     }
  }
  
-+#[cfg(unix)]
- fn routed_shell(command: &str) -> rmcp::model::CallToolRequestParams {
-     let args = serde_json::Map::from_iter([
-         ("name".to_owned(), serde_json::json!("ctx_shell")),
-@@ -271,6 +272,7 @@ fn routed_shell(command: &str) -> rmcp::model::CallToolRequestParams {
-     rmcp::model::CallToolRequestParams::new("ctx_call").with_arguments(args)
++/// Add `codemode: false` to an existing lean-ctx entry under `mcp` (#2295).
++/// Returns whether the entry changed; a missing entry or an existing
++/// `codemode` value leaves the document as it is.
++fn turn_off_code_mode_inplace(obj: &mut serde_json::Map<String, serde_json::Value>) -> bool {
++    obj.get_mut("mcp")
++        .and_then(|mcp| mcp.get_mut("lean-ctx"))
++        .is_some_and(lean_ctx::core::opencode_config::disable_code_mode)
++}
++
+ fn opencode_config_path(home: &std::path::Path) -> std::path::PathBuf {
+     // #1585: resolve .json/.jsonc instead of hardcoding one name, so
+     // registration and unregistration touch the same file the installer wrote.
+@@ -392,6 +419,49 @@ fn remove_shadow_permissions(config_path: &std::path::Path, display_path: &str)
+     }
  }
  
-+#[cfg(unix)]
- fn result_text(result: &rmcp::model::CallToolResult) -> String {
-     result
-         .content
++#[cfg(test)]
++mod code_mode_tests {
++    use super::*;
++
++    #[test]
++    fn older_entry_gets_code_mode_off() {
++        let mut json = serde_json::json!({
++            "mcp": {
++                "lean-ctx": {"type": "local", "command": ["/bin/lean-ctx"], "enabled": true},
++                "other": {"type": "local", "command": ["other"]}
++            }
++        });
++        let obj = json.as_object_mut().unwrap();
++        assert!(turn_off_code_mode_inplace(obj));
++        assert_eq!(
++            json["mcp"]["lean-ctx"]["codemode"],
++            serde_json::json!(false)
++        );
++        assert!(
++            json["mcp"]["other"].get("codemode").is_none(),
++            "foreign servers stay untouched"
++        );
++        assert!(!turn_off_code_mode_inplace(json.as_object_mut().unwrap()));
++    }
++
++    #[test]
++    fn users_code_mode_value_is_kept() {
++        let mut json = serde_json::json!({
++            "mcp": {"lean-ctx": {"type": "local", "codemode": true}}
++        });
++        assert!(!turn_off_code_mode_inplace(json.as_object_mut().unwrap()));
++        assert_eq!(json["mcp"]["lean-ctx"]["codemode"], serde_json::json!(true));
++    }
++
++    #[test]
++    fn no_entry_means_no_change() {
++        let mut json = serde_json::json!({"mcp": {"other": {"type": "local"}}});
++        assert!(!turn_off_code_mode_inplace(json.as_object_mut().unwrap()));
++        let mut empty = serde_json::json!({});
++        assert!(!turn_off_code_mode_inplace(empty.as_object_mut().unwrap()));
++    }
++}
++
+ #[cfg(test)]
+ mod dedicated_tests {
+     use super::*;
+```
+
+**File**: `rust/crates/lean-ctx-patterns/src/git/commit.rs` (modified, +54/-13)
+```diff
+@@ -1,8 +1,8 @@
+ // SPDX-License-Identifier: Apache-2.0
+ 
+ use super::{
+-    clone_objects_re, commit_hash_re, compact_lines, extract_change_stats, is_diff_or_stat_line,
+-    stash_re,
++    clone_objects_re, commit_hash_re, compact_lines, extract_change_stats, is_commit_header_line,
++    is_diff_or_stat_line, stash_re,
+ };
+ 
+ pub(super) fn compress_add(output: &str) -> String {
+@@ -432,32 +432,69 @@ pub(super) fn compress_cherry_pick(output: &str) -> String {
+     compact_lines(trimmed, 3)
+ }
+ 
+-pub(super) fn compress_show(output: &str) -> String {
++/// `keep_files`: the command asked for `--stat`/`--name-only`/… (#2298), so
++/// every file line survives; only the header and the commit body are dropped.
++pub(super) fn compress_show(output: &str, keep_files: bool) -> String {
+     let lines: Vec<&str> = output.lines().collect();
+     if lines.is_empty() {
+         return String::new();
+     }
+ 
++    let has_diff = lines.iter().any(|l| l.trim().starts_with("diff --git"));
++    if keep_files && !has_diff {
++        if lines.iter().any(|l| l.starts_with("commit ")) {
++            // Same shape as `git log --stat`: works for one or many commits.
++            return super::log::compress_log_summary(&lines, usize::MAX, true);
++        }
++        // `git stash show` (no commit header): the file list is the output.
++        return lines
++            .iter()
++            .filter(|l| !l.trim().is_empty())
++            .copied()
++            .collect::<Vec<_>>()
++            .join("\n");
++    }
++
+     let mut hash = String::new();
+     let mut message = String::new();
++    let mut file_lines: Vec<&str> = Vec::new();
+     let mut diff_start: Option<usize> = None;
++    let mut in_header = false;
+ 
+     for (i, line) in lines.iter().enumerate() {
+         let trimmed = line.trim();
+         if trimmed.starts_with("commit ") && hash.is_empty() {
+             hash = trimmed[7..14.min(trimmed.len())].to_string();
+-        } else if trimmed.starts_with("diff --git") && diff_start.is_none() {
++            in_header = true;
++            continue;
++        }
++        if trimmed.starts_with("diff --git") && diff_start.is_none() {
+             diff_start = Some(i);
+-        } else if !trimmed.is_empty()
+-            && !trimmed.starts_with("Author:")
+-            && !trimmed.starts_with("Date:")
+-            && !trimmed.starts_with("Merge:")
+-            && !is_diff_or_stat_line(trimmed)
+-            && message.is_empty()
+-            && !hash.is_empty()
+-            && diff_start.is_none()
+-        {
++            continue;
++        }
++        if hash.is_empty() || diff_start.is_some() {
++            continue;
++        }
++        if in_header {
++            // Skip `Author:`/`AuthorDate:`/`Commit:`/… so `--format=fuller`
++            // and `raw` report the real subject (#2298).
++            if trimmed.is_empty() {
++                in_header = false;
++                continue;
++            }
++            if is_commit_header_line(line) {
++                continue;
++            }
++            in_header = false;
++        }
++        if trimmed.is_empty() {
++            continue;
++        }
++        if message.is_empty() && !is_diff_or_stat_line(trimmed) {
+             message = trimmed.to_string();
++        } else if keep_files && !line.starts_with("    ") {
++            // `--stat -p`: the stat block printed before the patch.
++            file_lines.push(line);
+         }
+     }
+ 
+@@ -466,6 +503,10 @@ pub(super) fn compress_show(output: &str) -> String {
+     }
+ 
+     let mut result = format!("{hash} {message}");
++    for line in file_lines {
++        result.push('\n');
++        result.push_str(line);
++    }
+ 
+     if let Some(start) = diff_start {
+         let diff_portion: String = lines[start..].join("\n");
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2299** (2026-12-04): chore(release): 3.12.13 (changelog 3.12.12 section, AUR 3.12.12) (@yvgude)
+- **PR #2293** (2026-12-04): chore(release): 3.12.13 (crate version bumps) (@yvgude)
+- **PR #2290** (2026-12-04): chore(release): 3.12.13 (@yvgude)
+- **PR #2289** (closed): chore(deps): bump minimatch and @earendil-works/pi-coding-agent in /packages/pi-lean-ctx (@dependabot[bot])
+- **PR #2288** (closed): chore(deps): bump cross-spawn and @earendil-works/pi-coding-agent in /packages/pi-lean-ctx (@dependabot[bot])
 - **PR #2287** (2026-12-03): chore(release): 3.12.12 (@yvgude)
-- **PR #2286** (2026-12-02): chore(release): 3.12.11 (@yvgude)
-- **PR #2281** (2026-12-01): chore(release): 3.12.10 (@yvgude)
-- **PR #2278** (2026-11-30): chore(release): 3.12.9 (@yvgude)
-- **PR #2274** (2026-11-27): chore(release): 3.12.8 (@yvgude)
-- **PR #2271** (2026-11-24): chore(release): 3.12.8 (@yvgude)
 
 ---
 
@@ -2555,39 +3809,57 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test): unix-only helpers in pipeline_savings_tests for 3.12.12
+## X. Empirical Invariant Guard in CHANGELOG.md
 
 **RULE**:
-When implementing operations in `PUBLIC-EXPORT-RECEIPT.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yvgude/lean-ctx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yvgude/lean-ctx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cc20f67d`: test): unix-only helpers in pipeline_savings_tests for 3.12.12. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d47f9783`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `PUBLIC-EXPORT-RECEIPT.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-   "blob": "4212241af86820f111a1ddecb08ad73f2b2129bd",
-   "sha256": "5cdf67e886ce84310f79d0c2b9474e8c6c1dce76b9d6cd3a52f51706fbea2c3e",
-   "size": 11988
- "source_commit": "125d5dd76199a3e2768f5d9fe8376d4c4d847e6c",
- "tree_sha256": "2a260aab6cfc0482f85aa8630753d5d7e514ba0bb4d5a6c9d51b6f6e8bd009c1"
+### Security
+
+- The Pi integration's development dependencies now resolve `cross-spawn` 7.1.2 (Windows command and argument injection, GHSA-w3gc-668g-rf8f, GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh), `minimatch` 11.0.9 (quadratic pattern compile time, GHSA-cf2h-pxjq-68xw) and `ws` 8.23.0 (memory exhaustion through automatic pong replies, GHSA-37g9-w4hg-h9qr) through npm overrides; `npm audit` reports no vulnerabilities. The published `pi-lean-ctx` package ships none of them; `@earendil-works/pi-coding-agent` stays at 1.5.0.
+
+### Fixed
+
+- **Claude Code in replace mode sees its per-folder instructions again.**
+  Claude Code loads some instructions only when it reads a file: the
+  `CLAUDE.md` and `CLAUDE.local.md` of a subfolder (a subfolder's `AGENTS.md`
+  in AGENTS.md projects) and `.claude/rules` files whose `paths:` match the
+  file. With the native Read denied, they never arrived. `ctx_read` now
+  delivers them once per session, including the YAML list and brace forms of
+  `paths:`, on Windows paths as well. The root instructions Claude Code loads
+  at launch are still not repeated.
+
+- **An idle MCP server gives the tokenizer tables back (#2291).** The
+  tokenizer tables (about 60
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-   "blob": "ee359b01fcea2fa909fbd0e1883bf05b68c3c336",
-   "sha256": "b6bbcd006880fbef657c81e2125c833f125e8ef13cad86cd7141dc963ffc1dc0",
-   "size": 11962
- "source_commit": "d889ffd53649e2872a3363a896e783d483bd008e",
- "tree_sha256": "835fc6ba09ff32c6cc94ebc32aeed5c29142186d7ffca426ce9d3bc2bac31513"
+3.12.12 was tagged but never published: its aarch64-musl Linux build ran out
+of memory on the release runner. 3.12.13 ships the same changes plus the
+Claude Code fix below.
+- The Pi integration's development dependencies now resolve `cross-spawn` 7.1.2 (Windows command and argument injection, GHSA-w3gc-668g-rf8f, GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh), `minimatch` 11.0.9 (quadratic pattern compile time, GHSA-cf2h-pxjq-68xw) and `ws` 8.23.0 (memory exhaustion through automatic pong replies, GHSA-37g9-w4hg-h9qr) through npm overrides; `npm audit` reports no vulnerabilities. The published `pi-lean-ctx` package ships none of them; `@earendil-works/pi-coding-agent` stays at 1.5.0.
+- **Claude Code in replace mode sees its per-folder instructions again.**
+  Claude Code loads some instructions only when it reads a file: the
+  `CLAUDE.md` and `CLAUDE.local.md` of a subfolder (a subfolder's `AGENTS.md`
+  in AGENTS.md projects) and `.claude/rules` files whose `paths:` match the
+  file. With the native Read denied, they never arrived. `ctx_read` now
+  delivers them once per session, including the YAML list and brace forms of
+  `paths:`. The root instructions Claude Code loads at launch are 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cc20f67d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d47f9783` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

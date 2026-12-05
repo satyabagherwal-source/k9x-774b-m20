@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-05T17:33:32.020Z",
+  "last_updated": "2026-12-05T17:47:30.993Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1055,14 +1055,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-llama-meta-llama-3-8b",
-      "content_hash": "57ea90e40a42a7bcec4b4b007e29cbcfc8fc0a9843954767718dd59018fe16ba",
-      "verified_at": "2026-12-01T20:33:41.177Z",
+      "content_hash": "1d10229f4b0faf3e6566a624c8086c9d06b871f74e4aa595e526ac1602b5e506",
+      "verified_at": "2026-12-05T17:47:13.954Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T20:33:41.177Z"
+      "last_updated": "2026-12-05T17:47:13.954Z"
     },
     "hexgrad/Kokoro-82M": {
       "repository": "hexgrad/Kokoro-82M",
@@ -7731,14 +7731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trinodb-trino",
-      "content_hash": "8b0f5c3994c96de0e93fe37b1e9501c7077081ada41a21f00679b801c94f1868",
-      "verified_at": "2026-12-04T18:25:26.494Z",
+      "content_hash": "96b4c6d633366f8f957ebab044a23224553bedd9357d039a97385bd65a9e15eb",
+      "verified_at": "2026-12-05T17:47:30.992Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T18:25:26.494Z"
+      "last_updated": "2026-12-05T17:47:30.992Z"
     },
     "pinterest/gestalt": {
       "repository": "pinterest/gestalt",
@@ -9471,14 +9471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yvgude-lean-ctx",
-      "content_hash": "de8494fea16a9e76fd8644d82799a34125f6beb3c7d98662344eaa929eb48b8b",
-      "verified_at": "2026-12-04T07:59:51.320Z",
+      "content_hash": "d0edf23119daf1d2f7ccffc3cbba41809275ab820c1347616868de7ed65f4b67",
+      "verified_at": "2026-12-05T17:47:16.875Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T07:59:51.320Z"
+      "last_updated": "2026-12-05T17:47:16.875Z"
     },
     "gkd-kit/gkd": {
       "repository": "gkd-kit/gkd",
