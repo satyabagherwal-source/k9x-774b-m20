@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-05T23:07:48.924Z",
-    "lastVerified": "2026-12-05T23:07:48.924Z",
+    "lastChecked": "2026-12-05T23:17:57.877Z",
+    "lastVerified": "2026-12-05T23:17:57.877Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -316,8 +316,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T22:32:22.763Z",
-    "lastVerified": "2026-12-05T22:32:22.763Z",
+    "lastChecked": "2026-12-05T23:17:50.563Z",
+    "lastVerified": "2026-12-05T23:17:50.563Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1912,8 +1912,8 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T18:08:59.699Z",
-    "lastVerified": "2026-12-05T18:08:59.699Z",
+    "lastChecked": "2026-12-05T23:17:45.788Z",
+    "lastVerified": "2026-12-05T23:17:45.788Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
@@ -3004,12 +3004,12 @@
     "lastVerified": "2026-12-03T23:39:45.518Z"
   },
   "beclab-olares": {
-    "name": "beclab/Olares",
+    "name": "Olares",
     "officialUrl": "https://github.com/beclab/Olares",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T02:14:52.170Z",
-    "lastVerified": "2026-12-05T02:14:52.170Z",
+    "lastChecked": "2026-12-05T23:17:43.097Z",
+    "lastVerified": "2026-12-05T23:17:43.097Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-beclab-olares",
@@ -3018,7 +3018,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "feb11225"
   },
   "liyupi-yu-ai-agent": {
     "name": "yu-ai-agent",
@@ -5971,12 +5972,12 @@
     "officialUrl": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-02T01:16:05.283Z",
-    "lastVerified": "2026-12-02T01:16:05.283Z",
+    "lastChecked": "2026-12-05T23:17:38.371Z",
+    "lastVerified": "2026-12-05T23:17:38.371Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
-    "contentHash": "52eaf6603c59a868e565ed27f1045cf62ee10e6cea89867b609b9f39b8edcc96",
+    "contentHash": "42ecc1fc56e5a75dfabfcd1565d9f95ce0243a43de4ee3db5718e117e7ced139",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -8087,9 +8088,9 @@
   "atanunq-viu": {
     "name": "viu",
     "officialUrl": "https://github.com/atanunq/viu",
-    "lastChecked": "2026-12-04T17:11:25.986Z",
+    "lastChecked": "2026-12-05T23:17:35.576Z",
     "revisionIdentifier": "5733be5f",
-    "lastVerified": "2026-12-04T17:11:25.986Z"
+    "lastVerified": "2026-12-05T23:17:35.576Z"
   },
   "hf-facebook-sam3": {
     "name": "facebook/sam3",
@@ -11468,9 +11469,9 @@
   "mikeroyal-apple-silicon-guide": {
     "name": "Apple-Silicon-Guide",
     "officialUrl": "https://github.com/mikeroyal/Apple-Silicon-Guide",
-    "lastChecked": "2026-12-03T08:54:40.984Z",
+    "lastChecked": "2026-12-05T23:17:40.656Z",
     "revisionIdentifier": "7e58c7d7",
-    "lastVerified": "2026-12-03T08:54:40.984Z"
+    "lastVerified": "2026-12-05T23:17:40.656Z"
   },
   "parcel-bundler-parcel": {
     "name": "parcel-bundler/parcel",
@@ -13298,22 +13299,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "datalevin-datalevin": {
-    "name": "datalevin",
+    "name": "datalevin/datalevin",
     "officialUrl": "https://github.com/datalevin/datalevin",
     "sourceType": "github",
     "technology": "Clojure",
-    "lastChecked": "2026-12-05T00:36:15.420Z",
-    "lastVerified": "2026-12-05T00:36:15.420Z",
+    "lastChecked": "2026-12-05T23:17:52.934Z",
+    "lastVerified": "2026-12-05T23:17:52.934Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-datalevin-datalevin",
-    "contentHash": "75bcfab0272c613cc5272f954566c7fc18f6157e75790af0eb81780fb778e549",
+    "contentHash": "93a4b96c7f456ef72d18a331c33492ae626bb19ea3c595d9ea8916e1c4a7f443",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "4110b21b"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-liquidai-lfm3-audio-2b": {
     "name": "LiquidAI/LFM3-Audio-2B",

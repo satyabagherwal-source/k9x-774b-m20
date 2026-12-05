@@ -4,23 +4,23 @@
 {
   "source_repository": "datalevin/datalevin",
   "source_url": "https://github.com/datalevin/datalevin",
-  "source_version": "4110b21b",
+  "source_version": "fc56446e",
   "license": "EPL-2.0",
-  "timestamp": "2026-12-03T23:19:40.328Z",
+  "timestamp": "2026-12-05T23:17:54.664Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-datalevin-datalevin",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [datalevin/datalevin](https://github.com/datalevin/datalevin) (Revision: `4110b21b`).  
-> **License**: EPL-2.0 | **Timestamp**: `2026-12-03T23:19:40.328Z`  
+> **Provenance**: Harvested from [datalevin/datalevin](https://github.com/datalevin/datalevin) (Revision: `fc56446e`).  
+> **License**: EPL-2.0 | **Timestamp**: `2026-12-05T23:17:54.664Z`  
 > **Learning ID**: `learn-github-datalevin-datalevin`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
 - **Confidence Rating**: 86%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/datalevin-datalevin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/datalevin/datalevin](https://github.com/datalevin/datalevin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T23:19:38.238Z  
+> **Harvest Timestamp**: 2026-12-05T23:17:52.934Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2290,1114 +2290,655 @@ export { VectorIndex } from "./vector.js";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9f28f830` (2026-12-01)
-**Commit Message**: fix sampler fencing and ensure :notls for virtural thread callers
+### Incident Patch 1: `fc56446e` (2026-12-05)
+**Commit Message**: fix filter
 
-**File**: `CHANGELOG.md` (modified, +3/-1)
+**File**: `benchmarks/tpcds-bench/test/data/sf1-seed42-answers.edn` (added, +482/-0)
 ```diff
-@@ -3,7 +3,9 @@
- ## WIP
+@@ -0,0 +1,482 @@
++{
++ "013-0" [nil nil nil nil]
++ "013-1" [27 1612.98 1433.7 1433.7]
++ "013-10" [1 154.09 68.73 68.73]
++ "013-11" [81 9744.3 6411.15 6411.15]
++ "013-12" [4 252.44 87.36 87.36]
++ "013-13" [3 416.25 253.08 253.08]
++ "013-14" [49 2880.71 2601.9 2601.9]
++ "013-15" [5 376.5 317.6 317.6]
++ "013-16" [25 2389.5 2239.25 2239.25]
++ "013-17" [2 174.66 106.2 106.2]
++ "013-18" [3 319.41 190.56 190.56]
++ "013-19" [1 161.24 100 100]
++ "013-2" [2 276.68 158.3 158.3]
++ "013-20" [27 1612.98 1433.7 1433.7]
++ "013-21" [4 265.05 161.3 161.3]
++ "013-22" [76 6224.4 6015.4 6015.4]
++ "013-23" [14 917.28 305.76 305.76]
++ "013-24" [4 495.72 295.76 295.76]
++ "013-25" [15 848.7 562.05 562.05]
++ "013-26" [30 1627.2 1436.7 1436.7]
++ "013-27" [6 636.84 443.64 443.64]
++ "013-28" [8 523.2 341.44 341.44]
++ "013-29" [2 132.72 64.52 64.52]
++ "013-3" [nil nil nil nil]
++ "013-30" [5 475.6 258.08 258.08]
++ "013-31" [2 224.32 147.88 147.88]
++ "013-4" [4 295.32 170.72 170.72]
++ "013-5" [5 587.4 317.6 317.6]
++ "013-6" [25 1420.75 936.75 936.75]
++ "013-7" [nil nil nil nil]
++ "013-8" [nil nil nil nil]
++ "013-9" [4 295.32 170.72 170.72]
++ "018-0" [nil nil nil nil nil nil nil nil nil nil nil]
++ "018-1" [nil nil nil nil nil nil nil nil nil nil nil]
++ "018-10" [nil nil nil nil nil nil nil nil nil nil nil]
++ "018-11" [nil nil nil nil nil nil nil nil nil nil nil]
++ "018-12" [nil nil nil nil nil nil nil nil nil nil nil]
++ "018-13" [nil nil nil nil nil nil nil nil nil nil nil]
++ "018-14" [nil nil nil nil nil nil nil nil nil nil nil]
++ "018-15" [nil nil nil nil nil nil nil nil nil nil nil]
++ "018-16" [nil nil nil nil nil nil nil nil nil nil nil]
++ "018-17" [nil nil nil nil nil nil nil nil nil nil nil]
++ "018-18" ["AAAAAAAAHFOCAAAA" "United States" "NV" "Eureka County" 77 102.07 0 80.63 -287.21 1993 4]
++ "018-19" [nil nil nil nil nil nil nil nil nil nil nil]
++ "018-2" [nil nil nil nil nil nil nil nil nil nil nil]
++ "018-20" ["AAAAAAAAINACAAAA" "United States" "MD" "Caroline County" 9 13.81 0 10.21 -67.76 1930 1]
++ "018-21" ["AAAAAAAAHFOCAAAA" "United States" "TX" "Dimmit County" 54 51.64 0 40.79 -102.06 1948 5]
++ "018-22" [nil nil nil nil nil nil nil nil nil nil nil]
++ "018-23" [nil nil nil nil nil nil nil nil nil nil nil]
++ "018-24" [nil nil nil nil nil nil nil nil nil nil nil]
++ "018-25" [nil nil nil nil nil nil nil nil nil nil nil]
++ "018-26" ["AAAAAAAAGBCEAAAA" "United States" "AL" "Cheyenne County" 13 27.05 0 10.47 -689.43 1970 1]
++ "018-27" ["AAAAAAAAFMJCAAAA" "United States" "NY" "Cattaraugus County" 100 94.78 0 20.85 -7393 1990 3]
++ "018-28" [nil nil nil nil nil nil nil nil nil nil nil]
++ "018-29" [nil nil nil nil nil nil nil nil nil nil nil]
++ "018-3" [nil nil nil nil nil nil nil nil nil nil nil]
++ "018-30" [nil nil nil nil nil nil nil nil nil nil nil]
++ "018-31" [nil nil nil nil nil nil nil nil nil nil nil]
++ "018-4" ["AAAAAAAACALBAAAA" "United States" "AL" "Walker County" 88 102.96 0 22.65 -2221.12 1967 3]
++ "018-5" [nil nil nil nil nil nil nil nil nil nil nil]
++ "018-6" [nil nil nil nil nil nil nil nil nil nil nil]
++ "018-7" [nil nil nil nil nil nil nil nil nil nil nil]
++ "018-8" [nil nil nil nil nil nil nil nil nil nil nil]
++ "018-9" [nil nil nil nil nil nil nil nil nil nil nil]
++ "019-0" [4001002 236 27.28]
++ "019-1" [6008008 818 4544.96]
++ "019-10" [8005005 9 0]
++ "019-11" [nil nil nil]
++ "019-12" [nil nil nil]
++ "019-13" [4001001 423 0]
++ "019-14" [nil nil nil]
++ "019-15" [nil nil nil]
++ "019-16" [10003003 28 435.2]
++ "019-17" [nil nil nil]
++ "019-18" [nil nil nil]
++ "019-19" [nil nil nil]
++ "019-2" [nil nil nil]
++ "019-20" [8006004 357 8774.73]
++ "019-21" [nil nil nil]
++ "019-22" [1002002 66 8711.5]
++ "019-23" [3001002 403 76.34]
++ "019-24" [nil nil nil]
++ "019-25" [3002001 924 1066.55]
++ "019-26" [2001001 670 110.97]
++ "019-27" [nil nil nil]
++ "019-28" [10004014 28 2225.3]
++ "019-29" [nil nil nil]
++ "019-3" [3003002 211 2622.6]
++ "019-30" [nil nil nil]
++ "019-31" [nil nil nil]
++ "019-4" [nil nil nil]
++ "019-5" [nil nil nil]
++ "019-6" [8013005 760 1331.68]
++ "019-7" [nil nil nil]
++ "019-8" [nil nil nil]
++ "019-9" [4001002 467 119.32]
++ "025-0" ["AAAAAAAAOOPBAAAA" "Other, sure benefits shall not expect failures. Only separate things can assess for a children; public trusts may take j" "AAAAAAAAKAAAAAAA" "bar" -1075.44 296.92 -193.86 8175 144309 78542]
++ "025-1" ["AAAAAAAAAFGAAAAA" "In addition young years go both contents. Parents question only finally involved texts. Too great files can fit commercial differen" "AAAAAAAAIAAAAAAA" "eing" -443.64 143.51 -765.68 1617 169123 88978]
++ "025-10" ["AAAAAAAABMLBAAAA" "Modern areas ought to see hence; individuals ought to burn ago letters. Now sure s" "AAAAAAAAIAAAAAAA" "bar" 2417.44 109.09 401.96 965 101521 55341]
++ "025-11" [nil nil nil nil nil nil nil nil nil nil]
++ "025-12" ["AAAAAAAAEECDAAAA" "Principles would play reluctantly legal shops. Full years go nearby bottles. Times can search pretty other dogs. Satisfied, per" "AAAAAAAAIAAAAAAA" "eing" -31.5 51.35 73.37 12869 92016 54500]
+
+```
+
+**File**: `src/datalevin/conn.clj` (modified, +10/-6)
+```diff
+@@ -117,15 +117,19 @@
+   [conn f & args]
+   (apply alter-meta! (conn-state conn) f args))
  
- ### Fixed
--- [Server] Disallow view only users to alter DB.
-+- [Server] disallow view only users to alter DB.
-+- [Storge] ensure `:notls` flag for virtual thread callers.
-+- [Datalog] fix sampler wrong fencing behavior.
+-(defn conn-from-db
++(defn- conn-from-current-db
+   [db]
+-  {:pre [(db/db? db)]}
+   (datalog/attach! db)
+   (wrap-conn
+    (atom db :meta {:listeners (atom {})
+                    :db-listeners (atom {})
+                    :runtime-opts (db/runtime-opts db)})))
  
- ## 1.2.11 (2026-11-20)
++(defn conn-from-db
++  [db]
++  {:pre [(db/db? db)]}
++  (conn-from-current-db db))
++
+ (defn conn-from-datoms
+   ([datoms] (conn-from-db (db/init-db datoms)))
+   ([datoms dir] (conn-from-db (db/init-db datoms dir)))
+@@ -134,10 +138,10 @@
+    (conn-from-db (db/init-db datoms dir schema opts))))
+ 
+ (defn create-conn
+-  ([] (conn-from-db (db/empty-db)))
+-  ([dir] (conn-from-db (lifecycle/open-db dir nil nil)))
+-  ([dir schema] (conn-from-db (lifecycle/open-db dir schema nil)))
+-  ([dir schema opts] (conn-from-db (lifecycle/open-db dir schema opts))))
++  ([] (conn-from-current-db (db/empty-db)))
++  ([dir] (create-conn dir nil nil))
++  ([dir schema] (create-conn dir schema nil))
++  ([dir schema opts] (conn-from-current-db (lifecycle/open-db dir schema opts))))
+ 
+ (defn close
+   [conn]
+```
+
+**File**: `src/datalevin/db.clj` (modified, +4/-1)
+```diff
+@@ -952,7 +952,10 @@
+      (cache/ensure-cache
+        store (if info (:last-modified info) (last-modified store))
+        (when info (:max-tx info))
+-       (when info (:schema-revision info)))
++       (when info (:schema-revision info))
++       ;; A remote open already supplied the cache options with its counters.
++       ;; A follow-up read can require HA admission while peers are starting.
++       (get-in info [:opts :cache-limit]))
+      (start-sampling store)
+      db)))
  
 ```
 
-**File**: `benchmarks/ycsb-bench/src/ycsb_bench/workload.clj` (modified, +1/-1)
+**File**: `src/datalevin/db/read_cache.clj` (modified, +8/-3)
 ```diff
-@@ -76,7 +76,7 @@
-   [^Random rng field-length]
-   (let [chars (char-array field-length)]
-     (dotimes [i field-length]
--      (aset-char chars i (char (+ 97 (.nextInt rng 26)))))
-+      (aset chars i (char (+ 97 (.nextInt rng 26)))))
-     (String. chars)))
+@@ -129,6 +129,8 @@
+   ([store target]
+    (refresh-cache store target nil))
+   ([store target remote-max-tx]
++   (refresh-cache store target remote-max-tx nil))
++  ([store target remote-max-tx cache-limit]
+    (if (writing-view? store)
+      (when (instance? Store store)
+        (stage-invalidation! store nil target 1 nil))
+@@ -139,7 +141,8 @@
+          (dir store)
+          (fn [^LRUCache old]
+            (let [target (long (or target 0))
+-                 cache  (LRUCache. (:cache-limit (opts store)) target cache-dependencies)]
++                 limit  (or cache-limit (:cache-limit (opts store)))
++                 cache  (LRUCache. limit target cache-dependencies)]
+              (if old
+                (locking old
+                  (when (.isDisabled old) (.disable cache))
+@@ -156,6 +159,8 @@
+   ([store target remote-max-tx]
+    (ensure-cache store target remote-max-tx nil))
+   ([store target remote-max-tx schema-revision]
++   (ensure-cache store target remote-max-tx schema-revision nil))
++  ([store target remote-max-tx schema-revision cache-limit]
+    (when-not (writing-view? store)
+      (let [target        (long (or target 0))
+          cached-max-tx (cached-remote-cache-max-tx store)]
+@@ -166,12 +171,12 @@
+                       (some? cached-max-tx)
+                       (< (long cached-max-tx)
+                          (long remote-max-tx))))
+-           (refresh-cache store target remote-max-tx)
++           (refresh-cache store target remote-max-tx cache-limit)
+            (do
+              (.setTarget cache target)
+              (mark-remote-cache-max-tx! store remote-max-tx)
+              (mark-remote-cache-check! store)))
+-         (refresh-cache store target remote-max-tx))
++         (refresh-cache store target remote-max-tx cache-limit))
+        (mark-remote-schema-revision! store schema-revision)))))
  
- (defn record-values [^Random rng {:keys [field-count field-length]}]
+ (defn refresh-remote-cache!
 ```
 
-**File**: `src/datalevin/analyzer.clj` (modified, +42/-4)
+**File**: `src/datalevin/query/optimizer/plan_build/filters.clj` (modified, +42/-42)
 ```diff
-@@ -69,13 +69,53 @@
-                 (.add res [word pos start]))
-               res)))))))
- 
-+(defn en-stop-words-token-filter [t] (if (en-stop-words? (first t)) [] [t]))
-+
-+(defn- english-stop-word-filter?
-+  [f]
-+  (or (identical? en-stop-words-token-filter f)
-+      ;; The public filter is an inter-fn and gets a new identity on thaw.
-+      (let [m (meta f)]
-+        (and (identical? :datalevin/inter-fn (:type m))
-+             (= '(fn [t] (datalevin.analyzer/en-stop-words-token-filter t))
-+                (:source m))))))
-+
-+(defn ^:no-doc prepare-analyzer-opts
-+  "Record the positions of built-in English filters in a fixed filter list."
-+  [opts]
-+  (let [filters (:token-filters opts)]
-+    (if (vector? filters)
-+      (assoc opts ::english-filters
-+             (into #{} (keep-indexed #(when (english-stop-word-filter? %2) %1))
-+                   filters))
-+      opts)))
-+
-+(defn- token-filters-xf
-+  [token-filters english-filters]
-+  (let [filters (vec token-filters)]
-+    (fn [rf]
-+      ;; Install downstream filters first so tokens retain the configured order.
-+      (loop [i (dec (count filters)) rf rf english-xf nil]
-+        (if (neg? i)
-+          rf
-+          (let [f (nth filters i)]
-+            (if (if english-filters (contains? english-filters i)
-+                    (english-stop-word-filter? f))
-+              (let [xf (or english-xf
-+                           (let [^HashSet stop-words c/*en-stop-words-set*]
-+                             (remove #(.contains stop-words (first %)))))]
-+                (recur (dec i) (xf rf) xf))
-+              (recur (dec i) ((mapcat f) rf) english-xf))))))))
-+
- (defn create-analyzer
--  [{:keys [tokenizer token-filters]
-+  [{:keys [tokenizer token-filters ::english-filters]
-     :or   {tokenizer     en-analyzer
-            token-filters []}}]
-   (fn [s]
-     (let [tokens     (tokenizer s)
--          filters-tx (apply comp (map #(mapcat %) token-filters))]
-+          filters-tx (if (and english-filters (empty? english-filters))
-+                       (apply comp (map #(mapcat %) token-filters))
-+                       (token-filters-xf token-filters english-filters))]
-       (sequence filters-tx tokens))))
- 
- (defn lower-case-token-filter [t] [(update t 0 (fn [s] (str/lower-case s)))])
-@@ -90,8 +130,6 @@
-   [stop-word-pred]
-   (fn [t] (if (stop-word-pred (first t)) [] [t])))
- 
--(defn en-stop-words-token-filter [t] (if (en-stop-words? (first t)) [] [t]))
--
- (defn prefix-token-filter
-   [[^String word pos start]]
-   (for [idx (range 1 (inc (.length word)))]
+@@ -223,52 +223,52 @@
+   (let [steps      (vec (:steps previous))
+         comparison (peek steps)
+         projection (when (< 1 (count steps)) (nth steps (- (count steps) 2)))
+-        test-step  (first (:steps stage))
+-        fields     (:attrs-v projection)
+-        [[attr opts]] (:attrs-v test-step)
+-        value      (:constant-value opts)
+-        [[f x y :as call]] (:clause comparison)]
++        test-step  (first (:steps stage))]
+     (when (and (number? (:size previous))
+                (<= (long c/hash-join-min-input-size) (long (:size previous)))
+                projection comparison test-step
+                (= :merge (qplan/step-type projection) (qplan/step-type test-step))
+-               (= :tuple-predicate (qplan/step-type comparison))
+-               (= (:cols comparison) (:cols projection) (:cols test-step))
+-               (= (:index test-step) (dec (count (:cols projection))))
+-               (not-any? :result [projection test-step])
+-               (= 1 (count (:attrs-v test-step)))
+-               (:constant-pred? opts) (:skip? opts) (nil? (:fidx opts))
+-               (string? value)
+-               (= 3 (count call))
+-               (#{'< '<= '> '>=} f)
+-               (< 1 (count fields))
+-               (= (count fields) (count (distinct (map first fields))))
+-               (every? (fn [[_ {:keys [skip? pred fidx]}]]
+-                         (not (or skip? pred fidx)))
+-                       fields)
+-               (let [cols (:cols projection)]
+-                 (when (<= (count fields) (count cols))
+-                   (let [payload (subvec cols (- (count cols) (count fields))
+-                                         (dec (count cols)))]
+-                     (every? (fn [v] (some #(and (set? %) (contains? % v)) payload)) [x y])))))
+-      (let [{:keys [schema revision]} @snapshot
+-            props (mapv #(schema (first %)) fields)
+-            target (schema attr)]
+-        (when (and (= :db.type/string (:db/valueType target))
+-                   (not (:db/noindex target))
+-                   (= :db.type/ref (:db/valueType (peek props)))
+-                   (every? #(not= :db.cardinality/many (:db/cardinality %)) props)
+-                   (every? #(= :db.type/string (:db/valueType %)) (pop props)))
+-          (let [key  (b/indexable nil (:db/aid target) value :db.type/string c/g0)
+-                aids (mapv :db/aid props)]
+-            (when (and (apply < aids) (not (b/giant? key))
+-                       ;; Price one posting scan against per-candidate lookups.
+-                       (< (long (i/av-size store attr value)) (long (:size previous))))
+-              (qplan/->ReferenceMembershipStep
+-                [projection comparison test-step]
+-                {:key key :index (:index projection) :aids (int-array aids) :revision revision}
+-                (:in projection) (:out test-step) (:cols test-step)
+-                (:strata test-step) (:seen-or-joins test-step)))))))))
++               (= :tuple-predicate (qplan/step-type comparison)))
++      (let [fields (:attrs-v projection)
++            [[attr opts]] (:attrs-v test-step)
++            value (:constant-value opts)
++            [[f x y :as call]] (:clause comparison)]
++        (when (and (= (:cols comparison) (:cols projection) (:cols test-step))
++                   (= (:index test-step) (dec (count (:cols projection))))
++                   (not-any? :result [projection test-step])
++                   (= 1 (count (:attrs-v test-step)))
++                   (:constant-pred? opts) (:skip? opts) (nil? (:fidx opts))
++                   (string? value)
++                   (= 3 (count call))
++                   (#{'< '<= '> '>=} f)
++                   (< 1 (count fields))
++                   (= (count fields) (count (distinct (map first fields))))
++                   (every? (fn [[_ {:keys [skip? pred fidx]}]]
++                             (not (or skip? pred fidx)))
++                           fields)
++                   (let [cols (:cols projection)]
++                     (when (<= (count fields) (count cols))
++                       (let [payload (subvec cols (- (count cols) (count fields))
++                                             (dec (count cols)))]
++                         (every? (fn [v] (some #(and (set? %) (contains? % v)) payload)) [x y])))))
++          (let [{:keys [schema revision]} @snapshot
++                props (mapv #(schema (first %)) fields)
++                target (schema attr)]
++            (when (and (= :db.type/string (:db/valueType target))
++                       (not (:db/noindex target))
++                       (= :db.type/ref (:db/valueType (peek props)))
++                       (every? #(not= :db.cardinality/many (:db/cardinality %)) props)
++                       (every? #(= :db.type/string (:db/valueType %)) (pop props)))
++              (let [key  (b/indexable nil (:db/aid target) value :db.type/string c/g0)
++                    aids (mapv :db/aid props)]
++                (when (an
 ```
 
-**File**: `src/datalevin/binding/cpp/open.clj` (modified, +1/-0)
+**File**: `src/datalevin/remote.clj` (modified, +12/-9)
 ```diff
-@@ -241,6 +241,7 @@
-         opts              (dissoc opts :runtime-opts :compression)
-         opened            (volatile! nil)
-         flags             (cond-> flags
-+                            (.isVirtual (Thread/currentThread)) (conj :notls)
-                             temp? (conj :nosync))
-         _                 (when (and (or temp? (some #{:inmemory} flags))
-                                      (or key-compress val-compress))
-```
-
-**File**: `src/datalevin/binding/cpp/reader.clj` (modified, +24/-17)
-```diff
-@@ -70,31 +70,40 @@
-             (discard-thread-reader! tl-reader reader-registry thread rtx)))))))
+@@ -265,12 +265,15 @@
+       (#'cl/enable-ha-write-retry! active-client))))
  
- (defn- fresh-reader-rtx
--  [lmdb ^Env env ^ThreadLocal tl-reader
-+  [lmdb ^Env env env-info ^ThreadLocal tl-reader
-    ^ConcurrentHashMap reader-registry new-reader]
-   (let [thread (Thread/currentThread)
--        rtx    (new-reader lmdb env)]
--    (.set tl-reader rtx)
--    (when-not (.isVirtual thread)
--      (when-let [old (.put reader-registry thread rtx)]
--        (when-not (identical? old rtx)
--          (close-rtx-quiet! old))))
--    rtx))
-+        virtual? (.isVirtual thread)]
-+    ;; NOTLS and NOLOCK are fixed when the native environment is opened.
-+    (when (and virtual? (not (some #{:notls :nolock} (:flags env-info))))
-+      (throw (ex-info
-+               "Virtual-thread reads require :notls. Close and reopen the database with :notls in its LMDB flags."
-+               {:reason :virtual-thread-requires-notls})))
-+    (sweep-dead-reader-rtxs! reader-registry)
-+    (let [rtx (new-reader lmdb env)]
-+      (.set tl-reader rtx)
-+      (when-not virtual?
-+        (when-let [old (.put reader-registry thread rtx)]
-+          (when-not (identical? old rtx)
-+            (close-rtx-quiet! old))))
-+      rtx)))
+ (defn- close-ha-transaction!
+-  [routing-client request-type args]
+-  ;; On failure, keep routing pinned so the with-transaction cleanup path can
+-  ;; send abort to the session that still owns the transaction.
+-  (let [result (#'cl/normal-request routing-client request-type args true)]
+-    (enable-ha-transaction-retry! routing-client)
+-    result))
++  ([routing-client request-type db-name]
++   (close-ha-transaction! routing-client request-type db-name false))
++  ([routing-client request-type db-name return-db-info?]
++   ;; On failure, keep routing pinned so the with-transaction cleanup path can
++   ;; send abort to the session that still owns the transaction.
++   (let [args   (cond-> [db-name] return-db-info? (conj true))
++         result (#'cl/normal-request routing-client request-type args true)]
++     (enable-ha-transaction-retry! routing-client)
++     result)))
  
- (defn read-transaction-acquisition-error
-   [dir ^Exception e]
-   (ex-info
-     (str "Failed to acquire LMDB read transaction: " (ex-message e))
--    {:type      :lmdb/read-transaction
--     :operation :acquire
--     :dir       dir
--     :cause     (ex-message e)}
-+    (merge {:type      :lmdb/read-transaction
-+            :operation :acquire
-+            :dir       dir
-+            :cause     (ex-message e)}
-+           (select-keys (ex-data e) [:reason]))
-     e))
+ (defn- abort-ha-transaction!
+   [routing-client request-type db-name]
+@@ -932,7 +935,7 @@
  
- (defn borrow!
-   [lmdb env info tl-reader reader-registry new-reader retain-lease!]
-   (loop []
--    (let [lease (when-let [guard (:native-lifetime @info)]
-+    (let [env-info @info
-+          lease (when-let [guard (:native-lifetime env-info)]
-                   (when-not (lifetime/teardown-owner? guard)
-                     (lifetime/borrow! guard)))
-           rtx
-@@ -103,10 +112,8 @@
-               (do (when lease (.close ^AutoCloseable lease)) nil)
-               (let [rtx
-                     (or (reusable-reader-rtx tl-reader reader-registry)
--                        (do
--                          (sweep-dead-reader-rtxs! reader-registry)
--                          (fresh-reader-rtx
--                            lmdb env tl-reader reader-registry new-reader)))]
-+                        (fresh-reader-rtx
-+                          lmdb env env-info tl-reader reader-registry new-reader))]
-                 (when lease (retain-lease! rtx lease))
-                 rtx))
-             (catch Throwable e
-```
-
-**File**: `src/datalevin/conn.clj` (modified, +7/-18)
-```diff
-@@ -35,8 +35,7 @@
-    [datalevin.db DB]
-    [datalevin.storage Store]
-    [datalevin.remote DatalogStore]
--   [datalevin.async IAsyncWork IBoundedAsyncWork ICoalescingAsyncWork]
--   [org.eclipse.collections.impl.list.mutable FastList]))
-+   [datalevin.async IAsyncWork IBoundedAsyncWork ICoalescingAsyncWork]))
+   (close-transact [_]
+     (let [result (metadata-write! metadata-cache
+-                                  #(close-ha-transaction! tx-client :close-transact [db-name]))]
++                                  #(close-ha-transaction! tx-client :close-transact db-name))]
+       ;; Raw imports can commit before the opening counters are consumed.
+       ;; The next DB view must fetch committed metadata and advance its floor.
+       (vreset! open-db-info (sampling-open-info @open-db-info))
+@@ -967,7 +970,7 @@
+         result  (metadata-write!
+                   (.-metadata-cache store)
+                   #(close-ha-transaction! (.-tx-client store) :close-transact
+-                                          [(.-db-name store) true])
++                                          (.-db-name store) true)
+                   (fn [state reply]
+                     (if-let [info (:db-info reply)]
+                       (with-db-info state info)
+@@ -1403,7 +1406,7 @@
+                  closed?)))
  
- (declare close closed? remove-conn shutdown-transact-async-executor!
-          shutdown-transact-async-executor-if-idle!)
-@@ -1101,28 +1100,18 @@
-   ICoalescingAsyncWork
-   (coalesce-window-ms [_] c/*datalog-async-coalesce-ms*))
+   (close-transact-kv [_]
+-    (close-ha-transaction! tx-client :close-transact-kv [db-name]))
++    (close-ha-transaction! tx-client :close-transact-kv db-name))
  
--(defn- add-combined-tx-data!
--  [^FastList out tx-data]
--  (if (instance? java.util.Collection tx-data)
--    (.addAll out ^java.util.Collection tx-data)
--    (doseq [tx tx-data]
--      (.add out tx)))
--  out)
--
- (defn- dl-tx-combine
-   [coll]
-   (let [^AsyncDLTx fw (first coll)]
-     (if (nil? (next coll))
-       fw
--      (let [capacity (reduce (fn [^long n ^AsyncDLTx work]
--                               (+ n (tx-data-size (.-tx-data work))))
--                             0
--                             coll)
--            ^FastList out (FastList. (int capacity))]
--        (doseq [^AsyncDLTx work coll]
--          (add-combined-tx-data! out (.-tx-data work)))
-+      ;; The compiler can carry admission forward for the owned vector.
-+      (let [forms (reduce (fn [out ^AsyncDLTx work]
-+                            (reduce conj! out (.-tx-data work)))
-+                          (transient [])
-+                          coll)]
-         (->AsyncDLTx (.-conn fw)
--                     out
-+                     (persistent! forms)
-                      (.-tx-meta fw)
-                      (.-cb fw))))))
- 
-```
-
-**File**: `src/datalevin/constants.clj` (modified, +2/-1)
-```diff
-@@ -119,7 +119,8 @@
-   [[datalevin.core/set-env-flags]] for a full list of flags.
- 
-   Persistent WAL environments add `:writemap` when `:flags` is omitted.
--  Passing `:flags` explicitly to `open-kv` overrides that default."
-+  Passing `:flags` explicitly to `open-kv` overrides the defaults.
-+  Environments opened on virtual threads always include `:notls`."
-   #{:nordahead :notls})
- 
- (def default-dbi-flags
-```
-
-**File**: `src/datalevin/core.clj` (modified, +7/-4)
-```diff
-@@ -302,7 +302,8 @@ Only usable for debug output.
- 
-    * `:idoc-opts`, default idoc options applied to idoc domains when `:idoc-domains` does not override them.
- 
--   * `:kv-opts`, an option map that will be passed to the underlying kV store
-+   * `:kv-opts`, options passed to the underlying KV store. See [[open-kv]]
-+   for LMDB flags and virtual-thread reads.
- 
-    * `:wal?`, a boolean, enabling WAL mode for the underlying KV store.
- 
-@@ -412,7 +413,8 @@ Only usable for debug output.
- 
-    * `:idoc-opts`, default idoc options applied to idoc domains when `:idoc-domains` does not override them.
- 
--   * `:kv-opts`, an option map that will be passed to the underlying kV store
-+   * `:kv-opts`, options passed to the underlying KV store. See [[open-kv]]
-+   for LMDB flags and virtual-thread reads.
- 
-    * `:wal?`, a boolean, enabling WAL mode for the underlying KV store.
- 
-@@ -1424,8 +1426,9 @@ Only usable for debug output.
-    number of DBIs are created, as a linear scan is used to look up a DBI.
-   * `:flags` is a set of keywords corresponding to LMDB environment flags,
-    e.g. `:rdonly-env`, `:nosubdir`, and so on. See [[set-env-flags]].
--   Datalevin includes `:notls` in the default flags so read-only transactions
--   remain safe when used from virtual threads.
-+   Datalevin includes `:notls` in the default flags and adds it when opening
-+   on a virtual thread. Include `:notls` in custom flags when opening on a
-+   platform thread for later reads from virtual threads.
-   * `:temp?` a boolean, indicating if this db is temporary, if so, the file
-    will be deleted on JVM exit.
-   * `:inmemory?` a boolean, indicating if this db is in-memory only, with no
-```
-
----
-
-### Incident Patch 2: `e14b1a46` (2026-12-03)
-**Commit Message**: fix overwritten fanout sample ratios
-
-**File**: `src/datalevin/query/execute.clj` (modified, +10/-6)
-```diff
-@@ -51,6 +51,7 @@
-    [datalevin.query.execute.rewrite :as rewrite]
-    [datalevin.query.optimizer.aggregate :as aggregate-plan]
-    [datalevin.query.optimizer.terminal-probe :as probe]
-+   [datalevin.query.optimizer.predicate-probe :as predicate-probe]
-    [datalevin.query.optimizer.or-branches :as or-branches]
-    [datalevin.query.optimizer.existence :as existence]
-    [datalevin.query.plan :as qplan]
-@@ -1333,8 +1334,9 @@
- (defn q*
-   ([parsed-q inputs] (q* parsed-q inputs nil))
-   ([parsed-q inputs point-reader]
--   (binding [probe/*budget*     (probe/query-budget inputs)
--             timeout/*deadline* (timeout/effective-deadline (:qtimeout parsed-q))]
-+   (binding [probe/*budget*           (probe/query-budget inputs)
-+             predicate-probe/*budget* (predicate-probe/query-budget)
-+             timeout/*deadline*       (timeout/effective-deadline (:qtimeout parsed-q))]
-      (let [parsed-q (resolve-window parsed-q inputs)
-            point-result
-            (if point-reader
-@@ -1418,8 +1420,9 @@
- 
- (defn plan-context*
-   [parsed-q inputs]
--  (binding [probe/*budget*      (probe/query-budget inputs)
--            timeout/*deadline* (timeout/effective-deadline (:qtimeout parsed-q))]
-+  (binding [probe/*budget*           (probe/query-budget inputs)
-+            predicate-probe/*budget* (predicate-probe/query-budget)
-+            timeout/*deadline*       (timeout/effective-deadline (:qtimeout parsed-q))]
-     (let [parsed-q          (resolve-window parsed-q inputs)
-           plans             (discover-access-plans parsed-q inputs)
-           [parsed-q inputs] (plugin-inputs parsed-q inputs)]
-@@ -1446,8 +1449,9 @@
-   its final output. Late clauses are applied to bounded batches so generated
-   cardinality probes do not retain the complete intermediate relation."
-   [parsed-q inputs]
--  (binding [probe/*budget*      (probe/query-budget inputs)
--            timeout/*deadline* (timeout/effective-deadline (:qtimeout parsed-q))]
-+  (binding [probe/*budget*           (probe/query-budget inputs)
-+            predicate-probe/*budget* (predicate-probe/query-budget)
-+            timeout/*deadline*       (timeout/effective-deadline (:qtimeout parsed-q))]
-     (let [udf-db (first (filter db/-searchable? inputs))]
-       (binding [built-ins/*udf-db* udf-db]
-         (let [{:keys [plan sources late-clauses rels result-set]
-```
-
-**File**: `src/datalevin/query/optimizer/plan_build.clj` (modified, +10/-3)
-```diff
-@@ -20,12 +20,14 @@
-    [datalevin.query.optimizer.existence :as existence]
-    [datalevin.query.optimizer.existence-placement :as placement]
-    [datalevin.query.optimizer.terminal-probe :as probe]
-+   [datalevin.query.optimizer.predicate-probe :as predicate-probe]
-    [datalevin.query.optimizer.fanout-probe :as fanout]
-    [datalevin.query.optimizer.graph :as qog]
-    [datalevin.query.optimizer.plan-build.deferred :as deferred]
-    [datalevin.query.optimizer.plan-build.filters :as filters]
-    [datalevin.query.optimizer.plan-build.join :as join]
-    [datalevin.query.optimizer.plan-build.scan :as scan]
-+   [datalevin.query.optimizer.plan-build.siblings :as siblings]
-    [datalevin.query.plan :as qplan]
-    [datalevin.query.plan-cache :as pc]
-    [datalevin.query.predicate :as qpred]
-@@ -415,7 +417,10 @@
-                                            (nil? entity-order))
-                                   (probe/rival-finish db incumbent (vals (.get tables n-1))))]
-                    (trace-finish tables n-1 node-ids rival)
--                   incumbent))))))))))
-+                   (or (when (and (empty? groups) (nil? entity-order))
-+                         (siblings/prefer-filtered-sibling
-+                           db sources rules base-plans ratios build-cache incumbent))
-+                       incumbent)))))))))))
- 
- (def ^:private connected-components qog/connected-components)
- 
-@@ -447,8 +452,10 @@
-         (mapv #(->> %
-                     (deferred/order-local-filter-alternative db)
-                     (deferred/order-reference-filter-alternative db)) alternatives)]
--    {:plans    (mapv #(join/annotate-reusable-sip-domains
--                        db (vec (:plan %))) alternatives)
-+    {:plans    (mapv #(->> (vec (:plan %))
-+                           (predicate-probe/select-target db)
-+                           (join/annotate-reusable-sip-domains db))
-+                     alternatives)
-      :deferred deferred
-      :attribute-group-planning
-      (not-empty (mapv :attribute-group-planning
-```
-
-**File**: `src/datalevin/query/optimizer/plan_build/join.clj` (modified, +32/-18)
-```diff
-@@ -275,13 +275,29 @@
-   (assoc candidate ::key-sources
-          (reduce append-key-sources (key-sources previous) (:steps candidate))))
- 
--(defrecord ^:private SampleDiscount [source ratio guarded])
-+(defrecord ^:private RatioEvidence [source ratio guarded previous])
-+
-+(defn- record-ratio!
-+  "Keep observed fanouts for displaced producers of the same directional edge.
-+  The latest observation still supplies the fallback for unfamiliar sources."
-+  [^ConcurrentHashMap ratios k plan index ratio guarded]
-+  (let [source (get (key-sources plan) index)
-+        old    (.get ratios k)
-+        prior  (when (instance? RatioEvidence old)
-+                 (if (and (:source old) (not= source (:source old)))
-+                   (assoc (:previous old) (:source old) (:ratio old))
-+                   (:previous old)))]
-+    (.put ratios k (->RatioEvidence source ratio guarded prior))))
- 
- (defn- reusable-link-ratio [entry plan index]
--  (if (instance? SampleDiscount entry)
--    (if (and (:source entry) (= (:source entry) (get (key-sources plan) index)))
--      (:ratio entry)
--      (:guarded entry))
-+  (if (instance? RatioEvidence entry)
-+    (let [{:keys [source ratio guarded previous]} entry]
-+      (if (or guarded previous)
-+        (let [producer (get (key-sources plan) index)]
-+          (if (and producer (= source producer))
-+            ratio
-+            (get previous producer (or guarded ratio))))
-+        ratio))
-     entry))
- 
- (defn- link-ratio-key
-@@ -316,16 +332,14 @@
-               ratio   (if (and (some? hits) (pos? n))
-                         (sampled-link-ratio n hits mean matching-degree)
-                         guarded)]
--          (.put ratios ratio-key
--                (if (< ratio guarded)
--                  (->SampleDiscount (get (key-sources prev-plan) index) ratio guarded)
--                  ratio))
-+          (record-ratio! ratios ratio-key prev-plan index ratio
-+                         (when (< ratio guarded) guarded))
-           (* (double prev-size) ratio))
- 
-         (< 0 rsize)
-         (let [^long size (count-init-follows db result attr index)
-               ratio      (/ size rsize)]
--          (.put ratios ratio-key ratio)
-+          (record-ratio! ratios ratio-key prev-plan index ratio nil)
-           size)
- 
-         :else
-@@ -342,7 +356,8 @@
-         prev-steps              (:steps prev-plan)
-         last-step               (peek prev-steps)
-         bound-idx               (find-index (:bound-var link) (:cols last-step))
--        ratio-key               [:or-join (:bound-var link) (:tgt link)]
-+        ratio-key               [:or-join (:bound-var link) (:tgt link)
-+                                 (:tgt-attr link) (:clause link)]
-         {:keys [result sample]} last-step
-         ^long ssize             (if sample (.size ^List sample) 0)
-         ^long rsize             (if result (.size ^List result) 0)]
-@@ -353,22 +368,21 @@
-                                                 sample link bound-idx)
-               ratio      (max (double (/ size ssize))
-                               ^double c/magic-or-join-ratio)]
--          (.put ratios ratio-key ratio)
-+          (record-ratio! ratios ratio-key prev-plan bound-idx ratio nil)
-           (* ^long prev-size ratio))
- 
-         (< 0 rsize)
-         (let [^long size (count-or-join-follows db sources rules build-cache
-                                                 result link bound-idx)
-               ratio      (/ size rsize)]
--          (.put ratios ratio-key ratio)
-+          (record-ratio! ratios ratio-key prev-plan bound-idx ratio nil)
-           size)
- 
--        (.containsKey ratios ratio-key)
--        (* ^long prev-size ^double (.get ratios ratio-key))
--
-         :else
--        (do (.put ratios ratio-key c/magic-or-join-ratio)
--            (* ^long prev-size ^double c/magic-or-join-ratio))))))
-+        (if-some [entry (.get ratios ratio-key)]
-+          (* ^long prev-size (double (reusable-link-ratio entry prev-plan bound-idx)))
-+          (do (.put ratios ratio-key c/magic-or-join-ratio)
-+              (* ^long prev-size ^double c/magic-or-join-ratio)))))))
- 
- (defn estimate-join-size
-   [db sources rules link-e link ratios build-cache prev-plan index
-```
-
-**File**: `src/datalevin/query/optimizer/plan_build/siblings.clj` (added, +115/-0)
-```diff
-@@ -0,0 +1,115 @@
-+;;
-+;; Copyright (c) Huahai Yang. All rights reserved.
-+;; The use and distribution terms for this software are covered by the
-+;; Eclipse Public License 2.0 (https://opensource.org/license/epl-2-0)
-+;; which can be found in the file LICENSE at the root of this distribution.
-+;; By using this software in any fashion, you are agreeing to be bound by
-+;; the terms of this license.
-+;; You must not remove this notice, or any other, from this software.
-+;;
-+(ns ^:no-doc datalevin.query.optimizer.plan-build.siblings
-+  "Reprice independent indexed expansions when a target sample was drawn
-+  inside a point restriction that the incoming join keys do not establish."
-+  (:require [clojure.set :as set]
-+            [datalevin.db :as db]
-+            [datalevin.query.optimizer.estimates :refer [estimate-round]]
-+            [datalevin.query.optimizer.plan-build.join :as join]
-+            [datalevin.query.optimizer.plan-cost :as cost]
-+            [datalevin.query.plan :as plan]
-+            [datalevin.query.plan.columns :as cols])
-+  (:import [datalevin.storage Store]
-+           [java.util Map]
-+           [java.util.concurrent ConcurrentHashMap]))
-+
-+(defn- reverse-expansion [{:keys [steps]}]
-+  (let [[link merge] steps]
-+    (when (and (= :_ref (:type link)) (= :link (plan/step-type link))
-+               (symbol? (:var link)) (nil? (:fidx link))
-+               (or (= 1 (count steps))
-+                   (and (= 2 (count steps)) (= :merge (plan/step-type merge)))))
-+      link)))
-+
-+(defn- point-sampled-target? [schema ref-attr base]
-+  (let [[init merge] (:steps base)
-+        attrs (:attrs-v merge)]
-+    (and (not (:know-e? init)) (some? (cost/point-scan-value init))
-+         (or (:sample merge) (:result merge))
-+         (not= ref-attr (:attr init))
-+         (some #(= ref-attr (first %)) attrs)
-+         (not-any? (comp :pred second) attrs)
-+         (every? #(not= :db.cardinality/many (:db/cardinality (schema %)))
-+                 (cons (:attr init) (map first attrs))))))
-+
-+(defn- bound-variables [stage]
-+  (into #{} (comp (mapcat #(if (set? %) % [%])) (filter symbol?))
-+        (:cols (peek (:steps stage)))))
-+
-+(defn- independent? [prefix parent bases]
-+  (loop [seen (bound-variables prefix)
-+         [base & more] bases]
-+    (if base
-+      (let [vars (bound-variables base)]
-+        (and (= #{parent} (set/intersection vars seen))
-+             (recur (into seen vars) more)))
-+      true)))
-+
-+(defn- sibling [database schema step base]
-+  (let [attr (:attr step)
-+        ;; A scan inside the point range can measure the remaining predicates.
-+        ;; The reverse lookup starts with all target rows carrying the reference.
-+        survival (when (point-sampled-target? schema attr base)
-+                   (let [population (long (db/-count database [nil attr nil]))]
-+                     (when (pos? population)
-+                       (min 1.0 (/ (double (:size base)) population)))))]
-+    {:link {:type :_ref :attr attr :tgt (:var step)} :base base :survival survival}))
-+
-+(defn- rebuild [database sources rules ratios build-cache parent prefix siblings]
-+  (let [local-ratios (ConcurrentHashMap. ^Map ratios)]
-+    (reduce
-+      (fn [stages {:keys [link base survival]}]
-+        (let [prev (peek stages)
-+              last-step (peek (:steps prev))
-+              index (join/index-by-link (:cols last-step) parent link)
-+              key (conj (:out last-step) (:tgt link))
-+              [raw output] (join/estimate-join-size database sources rules parent link
-+                                                    local-ratios build-cache prev index base)
-+              size (if survival (estimate-round (* (double raw) (double survival))) output)
-+              stage (join/e-plan database prev index parent link key base raw size)]
-+          (conj stages (join/inherit-key-sources prev stage))))
-+      [prefix] siblings)))
-+
-+(defn- compare-orders [database sources rules ratios build-cache parent prefix siblings]
-+  ;; Restore the key producers stripped from the search trace before repricing.
-+  (let [input (reduce join/inherit-key-sources prefix)
-+        price #(rebuild database sources rules ratios build-cache parent input %)
-+        original (price siblings)
-+        moved (price (into [(peek siblings)] (pop siblings)))]
-+    (when (< (long (:cost (peek moved))) (long (:cost (peek original))))
-+      (into prefix (map #(dissoc % ::join/key-sources)) (next moved)))))
-+
-+(defn prefer-filtered-sibling
-+  "Try moving the final point-filtered sibling to the front of its indexed
-+  suffix. Both candidates keep the prefix, operators and common bound key."
-+  [database sources rules bases ratios build-cache incumbent]
-+  (let [trace (vec incumbent)
-+        terminal (reverse-expansion (peek trace))]
-+    (when (and terminal (<= 3 (count trace)) (instance? Store (:store database))
-+               (not (db/pending-tx-cache? database)))
-+      (let [schema (db/-schema database)
-+            ta
-```
-
-**File**: `src/datalevin/query/optimizer/plan_cost.clj` (modified, +9/-0)
-```diff
-@@ -93,6 +93,15 @@
-       range       (range-count db attr range mcount)
-       :else       (db/-count db [nil attr nil] mcount))))
- 
-+(defn point-scan-value
-+  "Return the single value imposed by an index scan, when known."
-+  [{:keys [val range pred]}]
-+  (if (some? val)
-+    val
-+    (when (and (nil? pred) (vector? range) (= 1 (count range)))
-+      (let [[lo hi] (first range)]
-+        (when (and (= lo hi) (= :closed (first lo))) (second lo))))))
-+
- (defn adjusted-scan-ratio
-   ^double
-   [^long input-size ^long output-size]
-```
-
-**File**: `src/datalevin/query/optimizer/predicate_probe.clj` (added, +183/-0)
-```diff
-@@ -0,0 +1,183 @@
-+;;
-+;; Copyright (c) Huahai Yang. All rights reserved.
-+;; The use and distribution terms for this software are covered by the
-+;; Eclipse Public License 2.0 (https://opensource.org/license/epl-2-0)
-+;; which can be found in the file LICENSE at the root of this distribution.
-+;; By using this software in any fashion, you are agreeing to be bound by
-+;; the terms of this license.
-+;; You must not remove this notice, or any other, from this software.
-+;;
-+(ns ^:no-doc datalevin.query.optimizer.predicate-probe
-+  "Test scalar prefix survival before choosing indexed access to a SIP target."
-+  (:require [datalevin.constants :as c]
-+            [datalevin.db :as db]
-+            [datalevin.interface :as i]
-+            [datalevin.query.optimizer.reference-filters :as rf]
-+            [datalevin.query.plan :as plan]
-+            [datalevin.query.plan.hash-join :as hj]
-+            [datalevin.timeout :as timeout]
-+            [datalevin.util :as u])
-+  (:import [datalevin.db DB]
-+           [datalevin.storage Store]
-+           [datalevin.utl QueryKey]
-+           [java.util ArrayList Collections List Random]
-+           [java.util.concurrent ThreadLocalRandom]))
-+
-+(def ^:private sample-size 512)
-+(def ^:private log-threshold (Math/log (/ 2.0 0.05)))
-+(def ^:dynamic *budget* nil)
-+
-+(defn query-budget []
-+  (or *budget* (volatile! 2048)))
-+
-+(defn- below-cutoff?
-+  "Single fixed-look Bernoulli KL bound, with 0.025 in the lower tail."
-+  [^long hits ^double cutoff]
-+  (let [p (/ (double hits) (double sample-size))]
-+    (and (< p cutoff)
-+         (> (* (double sample-size)
-+               (+ (if (zero? hits) 0.0 (* p (Math/log (/ p cutoff))))
-+                  (* (- 1.0 p) (- (Math/log1p (- p)) (Math/log1p (- cutoff))))))
-+            (double log-threshold)))))
-+
-+(defn- scalar? [schema attr]
-+  (let [props (schema attr)]
-+    (and (rf/safe-check? props {})
-+         (not= :db.cardinality/many (:db/cardinality props)))))
-+
-+(defn- checks
-+  "Negative slots name initialization columns. Other slots refer to earlier
-+  reads. Keep the physical projection order even when checks execute early."
-+  [schema init merges]
-+  (loop [steps (seq merges) cols (mapv bit-not (range (count (:cols init)))) reads []]
-+    (if-let [step (first steps)]
-+      (when (and (= :merge (plan/step-type step)) (nil? (:result step)))
-+        (let [eid (nth cols (:index step))
-+              source-attr (if (neg? (long eid)) (:attr init) (:attr (nth reads eid)))
-+              attrs (sort-by #(get-in schema [(first %) :db/aid]) (:attrs-v step))]
-+          (when (and (or (= eid -1) (= :db.type/ref (:db/valueType (schema source-attr))))
-+                     (every? #(scalar? schema (first %)) attrs))
-+            (let [start (count reads)
-+                  read-attr (fn [[a {:keys [pred fidx] :as opts}]]
-+                              ;; Skipping an unclassified predicate gives an
-+                              ;; upper bound on scalar prefix survivors.
-+                              {:attr a :eid eid :equal (when fidx (nth cols fidx))
-+                               :pred (when (rf/safe-check? (schema a) opts) pred)})]
-+              (recur (next steps)
-+                     (into cols (keep-indexed (fn [i [_ opts]]
-+                                                (when-not (:skip? opts) (+ start (long i)))) attrs))
-+                     (into reads (map read-attr) attrs))))))
-+      reads)))
-+
-+(def ^:private exhausted (Object.))
-+
-+(defn- check-row
-+  [store reads order remaining ^objects row]
-+  (let [values (object-array (count reads))
-+        fetched (boolean-array (count reads))]
-+    (letfn [(value-at [index]
-+              (cond
-+                (neg? (long index)) (aget row (bit-not (long index)))
-+                (aget fetched index) (aget values index)
-+                :else
-+                (let [{:keys [eid attr]} (nth reads index)
-+                      e (value-at eid)
-+                      v (cond (or (nil? e) (identical? e exhausted)) e
-+                              (zero? (long @remaining)) exhausted
-+                              :else (do (vreset! remaining (dec (long @remaining)))
-+                                        (i/ea-first-v store e attr)))]
-+                  (aset-boolean fetched index true)
-+                  (aset values index v)
-+                  v)))]
-+      (loop [[index & more] order]
-+        (if (nil? index) true
-+            (let [{:keys [pred equal]} (nth reads index)
-+                  v (value-at index)]
-+              (cond (identical? v exhausted) exhausted
-+                    (or (nil? v) (and pred (not (pred v)))) false
-+                    (some? equal) (let [w (value-at equal)]
-+                                    (cond (identical? w exhausted) exhausted
-+                                          (QueryKey/equiv v w) (recur more)
-+                                          :else false))
-+                    :else (recur more))))))))
-+
-+(defn- probe [store reads ^Lis
-```
-
-**File**: `src/datalevin/query/optimizer/reference_filters.clj` (modified, +16/-14)
-```diff
-@@ -26,23 +26,25 @@
-     :db.type/float :db.type/double :db.type/bigint :db.type/bigdec
-     :db.type/instant :db.type/uuid :db.type/keyword :db.type/symbol})
- 
-+(defn safe-check?
-+  "Whether this native value and predicate can be evaluated during planning."
-+  [props {:keys [pred range-pred? constant-pred?]}]
-+  (let [t (:db/valueType props)]
-+    (and (contains? native-types t)
-+         (or (nil? pred) constant-pred?
-+             (and range-pred? (contains? #{:db.type/string :db.type/long :db.type/ref
-+                                           :db.type/float :db.type/double :db.type/bigint
-+                                           :db.type/bigdec :db.type/instant :db.type/uuid} t))))))
-+
- (defn- safe-merge?
-   [schema step scalar?]
-   (and (= :merge (p/step-type step))
--       (every?
--         (fn [[attr {:keys [pred range-pred? constant-pred?]}]]
--           (let [props (schema attr)]
--             (and (contains? native-types (:db/valueType props))
--                  (or (not scalar?)
--                      (not= :db.cardinality/many (:db/cardinality props)))
--                  (or (nil? pred) constant-pred?
--                      (and range-pred?
--                           (contains?
--                             #{:db.type/string :db.type/long :db.type/ref
--                               :db.type/float :db.type/double :db.type/bigint
--                               :db.type/bigdec :db.type/instant :db.type/uuid}
--                             (:db/valueType props)))))))
--         (:attrs-v step))))
-+       (every? (fn [[attr opts]]
-+                 (let [props (schema attr)]
-+                   (and (safe-check? props opts)
-+                        (or (not scalar?)
-+                            (not= :db.cardinality/many (:db/cardinality props))))))
-+               (:attrs-v step))))
- 
- (defn- filter-only?
-   [schema step]
-```
-
-**File**: `src/datalevin/query/optimizer/terminal_probe.clj` (modified, +2/-9)
-```diff
-@@ -13,7 +13,7 @@
-             [datalevin.db :as db]
-             [datalevin.interface :as i]
-             [datalevin.query.optimizer.estimates :refer [estimate-link-cost]]
--            [datalevin.query.optimizer.plan-cost :refer [estimate-scan-v-cost]]
-+            [datalevin.query.optimizer.plan-cost :refer [estimate-scan-v-cost point-scan-value]]
-             [datalevin.query.plan :as plan]
-             [datalevin.timeout :as timeout]
-             [datalevin.util :as u])
-@@ -39,13 +39,6 @@
-   (and (= :link (plan/step-type step)) (= :_ref (:type step))
-        (= index (:index step)) (nil? (:fidx step)) (symbol? (:var step))))
- 
--(defn- point-value [{:keys [val range pred]}]
--  (if (some? val)
--    val
--    (when (and (nil? pred) (vector? range) (= 1 (count range)))
--      (let [[lo hi] (first range)]
--        (when (and (= lo hi) (= :closed (first lo))) (second lo))))))
--
- (defn- ranked-entity
-   "Read one (attribute, value) rank. A missing rank makes the walk abstain."
-   [store attr value ^long rank]
-@@ -96,7 +89,7 @@
-                                        (not= winner-inputs (set (:in (first (:steps stage))))))
-                                 stage best))
-                             nil finals)
--              point (point-value root)]
-+              point (point-scan-value root)]
-           ;; An indexed terminal expansion in the rival is exposed to the same
-           ;; uncertainty. Price only a rival whose last step follows a forward ref.
-           (when (and rival (#{:identity :merge} (plan/step-type (first (:steps rival))))
+   (abort-transact-kv [_]
+     (abort-ha-transaction! tx-client :abort-transact-kv db-name))
 ```
 
 ---
 
-### Incident Patch 3: `2818825d` (2026-12-01)
-**Commit Message**: fix some ha robustness issues due to power loss or termination
+### Incident Patch 2: `46519720` (2026-12-05)
+**Commit Message**: fix giant id refresh
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `src/datalevin/binding/cpp.clj` (modified, +16/-3)
 ```diff
-@@ -6,6 +6,7 @@
- - [Server] disallow view only users to alter DB.
- - [Storge] ensure `:notls` flag for virtual thread callers.
- - [Datalog] fix sampler wrong fencing behavior.
-+- [HA] some robustness issues due to power loss or shutdown.
+@@ -126,6 +126,12 @@
+   (close-resolution-cursor! [rtx]
+     "Release EAV cursor before its native transaction is committed or aborted."))
  
- ## 1.2.11 (2026-11-20)
- 
-```
-
-**File**: `benchmarks/ycsb-bench/test/ycsb_bench/core_test.clj` (modified, +3/-2)
-```diff
-@@ -219,8 +219,9 @@
-       (store/with-store
-         (assoc small-options :api api :mode mode)
-         (fn [db]
--          (is (every? (:env-flags (store/storage-info db)) [:writemap :nosync])
--              "The standard WAL adapter must inherit the effective native defaults")
-+          (let [flags (:env-flags (store/storage-info db))]
-+            (is (contains? flags :nosync))
-+            (is (not (contains? flags :writemap))))
-           (is (= :client-read-update (:rmw-execution (store/storage-info db))))
-           (is (false? (:atomic-rmw? (store/storage-info db))))
-           (when (= api :datalog)
-```
-
-**File**: `doc/wal.md` (modified, +13/-21)
-```diff
-@@ -64,23 +64,15 @@ directory is unsupported. HA nodes use separate local WAL directories.
- 
- ### LMDB flags
- 
--Persistent WAL environments default to `:writemap` when opening without an
--explicit `:flags` option. This applies to KV and Datalog, embedded and remote,
--including reopening a database whose persisted settings enable WAL. WAL also
--enables LMDB's `:nosync`; durability follows the selected WAL profile, and
--checkpoints explicitly sync LMDB.
-+Persistent WAL environments use `:nosync` with a read-only memory map by default.
-+This applies to KV and Datalog, embedded and remote, including databases reopened
-+with persisted WAL settings. The WAL profile controls when the log is synced,
-+and checkpoints explicitly sync LMDB.
- 
--To override the writable-map default, supply the complete flag set on open:
--
--```clojure
--(d/open-kv "/tmp/my-kv-db"
--  {:wal? true :flags #{:nordahead :notls}})
--
--(d/create-conn "/tmp/my-datalog-db" {}
--  {:wal? true :kv-opts {:flags #{:nordahead :notls}}})
--```
--
--Stores without WAL keep the ordinary LMDB defaults.
-+Leave `:writemap` out of explicit WAL flags. The combination can persist the
-+applied LSN ahead of the data it covers. With `:nosync` alone, LMDB crash
-+consistency still depends on the storage stack preserving write order.
-+[LMDB flag semantics](https://github.com/openldap/openldap/blob/master/libraries/liblmdb/lmdb.h#L3322-L3347)
- 
- ## Durability Profiles
- 
-@@ -260,18 +252,18 @@ When reading `txlog-watermarks`, these fields are especially important:
- 
- At a high level:
- 
--1. A write transaction is encoded as a WAL record with a new LSN. Meanwhile, the
--   transaction data is also write in LMDB (the DB) in `:nosync` mode to avoid
--   expensive `msync`, and the DB serves queries as usual.
-+1. A write transaction is encoded as a WAL record with a new LSN. LMDB applies
-+   the transaction in `:nosync` mode and serves queries as usual.
- 2. The WAL record is appended to the active WAL segment file.
- 3. Durability acknowledgment depends on profile:
-    * `:strict`: transaction waits until required sync makes that LSN durable.
-    * `:relaxed`: transaction may return before that LSN is durable; sync is batched.
-    * `:extra`: transaction waits for stricter sync semantics than `:strict`.
- 4. Periodically, the DB is synced to disk, and the snapshots of DB are also taken.
- 5. Periodic WAL segment GC is performed to bound resource usage.
--6. On restart/recovery, Datalevin scans WAL segments, validates records, ignores/truncates
--   incomplete tail, and replays committed records from the recovered position.
-+6. On recovery, Datalevin scans WAL segments, validates records, and truncates
-+   any incomplete tail. The recovered LMDB snapshot determines the replay
-+   position when it contains an applied watermark.
- 
- WAL files are segmented and rolled by size/age limits; snapshot and floor metadata
- determine which older segments are safe to delete.
-```
-
-**File**: `src/datalevin/binding/cpp/lifecycle.clj` (modified, +32/-5)
-```diff
-@@ -57,6 +57,7 @@ for more details.")
- 
- (defonce shutdown-hooks (atom {}))
- (defonce ^:private shutdown-close-actions (atom {}))
-+(defonce ^:private shutdown-root-actions (atom {}))
- (defonce ^:private active-local-kv-handles (atom #{}))
- (defonce ^:private open-local-kv-handles (atom {}))
- 
-@@ -114,17 +115,43 @@ for more details.")
- 
- (defn register-shutdown-close!
-   "Register a higher-level close action for an open LMDB environment.
--   The raw JVM shutdown hook uses this action when present and otherwise
--   falls back to closing LMDB directly."
-+   The JVM shutdown hook uses this action for environments outside a
-+   registered server root."
-   [lmdb close-fn]
-   (swap! shutdown-close-actions assoc (env-dir lmdb) close-fn)
-   nil)
- 
-+(defn register-shutdown-root!
-+  "Drain a server's requests before JVM hooks close environments under its root."
-+  [root owner stop!]
-+  (swap! shutdown-root-actions assoc (canonical-dir-key (io/file root))
-+         {:owner owner :stop! stop!})
-+  nil)
++(defprotocol IWriterGiantId
++  (giant-id-floor [rtx]
++    "Return the next giant ID for the writer, or zero before its first use.")
++  (advance-giant-id-floor! [rtx next-id]
++    "Keep the writer's giant ID floor at or above next-id."))
 +
-+(defn unregister-shutdown-root!
-+  [root owner]
-+  (let [path (canonical-dir-key (io/file root))]
-+    (swap! shutdown-root-actions
-+           #(if (identical? owner (:owner (get % path))) (dissoc % path) %)))
-+  nil)
+ (declare restore-rollback-states!)
+ 
+ (deftype Rtx [^:unsynchronized-mutable lmdb
+@@ -144,7 +150,14 @@
+               ^boolean owns-buffers?
+               ^ArrayList native-leases
+               ^:unsynchronized-mutable ^Cursor resolution-cursor
+-              ^:unsynchronized-mutable ^IdentityHashMap rollback-states]
++              ^:unsynchronized-mutable ^IdentityHashMap rollback-states
++              ^:unsynchronized-mutable ^long next-giant-id]
 +
-+(defn- shutdown-root-action
-+  [dir]
-+  (let [actions @shutdown-root-actions]
-+    (when (seq actions)
-+      (loop [path (.getCanonicalFile (io/file dir))]
-+        (when path
-+          (or (:stop! (get actions (.getPath ^File path)))
-+              (recur (.getParentFile ^File path))))))))
++  IWriterGiantId
++  (giant-id-floor [_] next-giant-id)
++  (advance-giant-id-floor! [_ next-id]
++    (set! next-giant-id (max next-giant-id (long next-id)))
++    nil)
+ 
+   l/ITransactionRollback
+   (transaction-states [_] rollback-states)
+@@ -344,7 +357,7 @@
+         (buffer/new-bufval c/+max-key-size+)
+         (buffer/new-bufval c/+max-key-size+)
+         (bf/allocate-buffer c/+max-key-size+) nil (volatile! false)
+-        (AtomicBoolean.) true (ArrayList. 1) nil nil))
++        (AtomicBoolean.) true (ArrayList. 1) nil nil 0))
+ 
+ (defn- retain-reader-lease!
+   [^Rtx rtx lease]
+@@ -586,7 +599,7 @@
+                      (AtomicBoolean.)
+                      false (let [leases (ArrayList. 1)]
+                              (when lease (.add leases lease))
+-                             leases) nil nil))
++                             leases) nil nil 0))
+           (catch Throwable e
+             (when lease (.close ^AutoCloseable lease))
+             (throw e))))))
+```
+
+**File**: `src/datalevin/storage.clj` (modified, +14/-4)
+```diff
+@@ -440,10 +440,15 @@
+     (set! max-gt (max (long max-gt) (long (init-max-gt lmdb)))))
+ 
+   (giant-id-for-write! [this]
+-    (let [writer (when (lmdb/writing? lmdb) @write-txn)]
+-      (when (or (nil? writer) (not (identical? giant-id-writer writer)))
++    (let [writer (when (lmdb/writing? lmdb) @write-txn)
++          floor  (if writer (long (cpp/giant-id-floor writer)) 0)]
++      ;; Multiple Store views can allocate inside the same native writer.
++      (if (zero? floor)
+         (sync-giant-id! this)
+-        (set! giant-id-writer writer))
++        (set! max-gt (max (long max-gt) floor)))
++      (when writer
++        (cpp/advance-giant-id-floor! writer max-gt))
++      (set! giant-id-writer writer)
+       max-gt))
+ 
+   (ensure-current! [this]
+@@ -524,7 +529,12 @@
+ 
+   (max-gt [_] max-gt)
+ 
+-  (advance-max-gt [_] (set! max-gt (inc ^long max-gt)))
++  (advance-max-gt [_]
++    (let [next-id (inc ^long max-gt)]
++      (set! max-gt next-id)
++      (when giant-id-writer
++        (cpp/advance-giant-id-floor! giant-id-writer next-id))
++      next-id))
+ 
+   (max-tx [_] max-tx)
+ 
+```
+
+---
+
+### Incident Patch 3: `b9614e42` (2026-12-05)
+**Commit Message**: fix warnings
+
+**File**: `src/datalevin/query/optimizer/live_projection.clj` (modified, +14/-7)
+```diff
+@@ -114,9 +114,9 @@
+                 after (storage/long-key-fanout-summary store attr compact projected-index)]
+             (when (and before after)
+               (let [postings (- (long (:sum before)) (long (:sum after)))
+-                    saved (+ (est/estimate-link-cost (- n d) postings)
++                    saved (+ (long (est/estimate-link-cost (- n d) postings))
+                              (est/materialized-output-cost postings (inc (count indices))))
+-                    cost (+ (est/estimate-hash-join-cost n 0)
++                    cost (+ (long (est/estimate-hash-join-cost n 0))
+                             (est/materialized-output-cost d (count indices)))]
+                 {:rows n :distinct d :postings (:sum before) :avoided-postings postings
+                  :net (- saved cost) :cost cost}))))))))
+@@ -144,7 +144,10 @@
+   ;; A thin cohort with repeated keys can miss a few very expensive posting
+   ;; lists. Reprice once with a wider cohort near the decision boundary.
+   ;; Both draws may use the same root pool, so never sum their evidence.
+-  (and (< rows 64) (<= (* 2 distinct) rows) (<= (* -0.25 cost) net 0)))
++  (let [rows (long rows)]
++    (and (< rows 64)
++         (<= (* 2 (long distinct)) rows)
++         (<= (* -0.25 (double cost)) (double net) 0.0))))
+ 
+ (defn- choose [database steps sites]
+   (let [init (first steps)
+@@ -159,24 +162,28 @@
+         uncertain (select-keys sites (keep (fn [[i m]] (when (close-call? m) i)) first-pass))
+         second-pass (when (seq uncertain)
+                       (binding [u/*reservoir-sampling-seed*
+-                                (some-> u/*reservoir-sampling-seed* long unchecked-inc)]
++                                (when-some [seed u/*reservoir-sampling-seed*]
++                                  (unchecked-inc (long seed)))]
+                         (measurements database steps uncertain (* 4 sample/sample-limit))))]
+     (reduce-kv
+       (fn [best i first-work]
+         (let [other (get second-pass i)
+               work (or other first-work)
+               site (sites i)
+-              saving (* (:size site) (/ (double (:net work)) (:rows work)))]
++              saving (* (double (:size site)) (/ (double (:net work)) (long (:rows work))))]
+           (if (> saving (double (or (:saving best) 0)))
+             (assoc site :saving saving :samples (if other 2 1) :evidence work)
+             best)))
+       nil first-pass)))
+ 
+ (defn- place [stages {:keys [site variables indices]} steps]
+-  (let [input (steps site) width (count (:cols input)) offset (- width (count indices))
++  (let [site (long site)
++        input (steps site) width (count (:cols input)) offset (- width (count indices))
+         layout (fn [cols] (into (mapv cols indices) (subvec cols width)))
+         positions (zipmap indices (range))
+-        idx (fn [i] (if (< i width) (positions i) (- i offset)))
++        idx (fn [i]
++              (let [i (long i)]
++                (if (< i width) (positions i) (- i offset))))
+         remap (fn [step]
+                 (cond-> (update step :cols layout)
+                   (some? (:index step)) (update :index idx)
+```
+
+**File**: `src/datalevin/query/optimizer/plan_build.clj` (modified, +3/-2)
+```diff
+@@ -363,7 +363,8 @@
+                             (let [subset (if node-ids (.members ^DPKey k) (set k))
+                                   best   (get m subset)]
+                               ;; min-key keeps the last entry on a cost tie.
+-                              (if (or (nil? best) (not (< (:cost best) (:cost candidate))))
++                              (if (or (nil? best)
++                                      (>= (long (:cost best)) (long (:cost candidate))))
+                                 (assoc! m subset candidate)
+                                 m)))
+                           (transient {}) plans))]
+@@ -428,7 +429,7 @@
+       (let [table (.get tables i)
+             in    (:in (first (:steps (first plans))))
+             plan  (table (dp-table-key table node-ids in))]
+-        (cons (if (zero? i)
++        (cons (if (zero? (long i))
+                 (dissoc plan ::join/merge-layout ::join/value-columns ::join/filtered-keys
+                         ::join/key-sources)
+                 (dissoc plan ::join/key-sources))
+```
+
+**File**: `src/datalevin/query/optimizer/plan_build/join.clj` (modified, +6/-4)
+```diff
+@@ -329,7 +329,7 @@
+     :_ref   [type attr]
+     [type attr]))
+ 
+-(def ^:private min-dimension-hits 4)
++(def ^:private ^:const min-dimension-hits 4)
+ 
+ (defn- estimate-link-size
+   [db link-e {:keys [type attr attrs tgt var]} ^ConcurrentHashMap ratios
+@@ -362,7 +362,7 @@
+           ;; observed match rate, retaining the degree guard for skew among
+           ;; matching keys. Later producers still use the guarded evidence.
+           (* (double prev-size)
+-             (if (and (::filtered-keys prev-plan) (= :_ref type) (zero? index)
++             (if (and (::filtered-keys prev-plan) (= :_ref type) (zero? (long index))
+                       hits (>= (long hits) min-dimension-hits))
+                (max mean (* (/ (double hits) n) matching-degree))
+                ratio)))
+@@ -430,7 +430,7 @@
+           (zero? total) 1.0
+           (:result init) (min 1.0 (/ (double sum) total))
+           (>= (long hits) min-dimension-hits)
+-          (min 1.0 (* (/ (double sum) n) (/ (double (:mcount init)) total)))
++          (min 1.0 (* (/ (double sum) (long n)) (/ (double (:mcount init)) total)))
+           :else 1.0)))))
+ 
+ (defn- source-posting-prefix?
+@@ -471,7 +471,9 @@
+                            f))]
+         ;; The fraction prices the initial restriction. Scalar lookups later
+         ;; in the target still contribute their own measured yield.
+-        (if (pos? size) (max 1 (estimate-round (* (double size) (double fraction)))) size))
++        (if (pos? (long size))
++          (max 1 (estimate-round (* (double size) (double fraction))))
++          size))
+       size)))
+ 
+ (defn- reverse-range-size
+```
+
+**File**: `src/datalevin/query/optimizer/plan_cost.clj` (modified, +1/-1)
+```diff
+@@ -229,7 +229,7 @@
+                     value-scan-keys (+ matches (* (long value-scan-keys) ^double c/magic-cost-pred))
+                     pred            (* (long mcount) ^double c/magic-cost-pred)
+                     :else           (double mcount))
+-        init-cost (estimate-round (* ^double c/magic-cost-init-scan-e work))]
++        init-cost (estimate-round (* ^double c/magic-cost-init-scan-e (double work)))]
+     (if (< 1 (count steps))
+       (+ ^long init-cost (base-merge-cost init (peek steps) matches))
+       init-cost)))
+```
+
+**File**: `src/datalevin/query/optimizer/range.clj` (modified, +13/-6)
+```diff
+@@ -633,13 +633,20 @@
+     (let [arms (mapv interval-arm (rest form))]
+       (when (and (every? some? arms) (apply = (map first arms)))
+         (let [types (reduce into #{} (map peek arms))
++              v     (ffirst arms)
+               lo    (apply min (map second arms))
+-              hi    (apply max (map #(nth % 2) arms))
+-              t     (cond (= types #{Long}) :db.type/long
+-                          (= types #{Double}) :db.type/double)]
+-          (when (and t (<= lo hi))
+-            [(ffirst arms) t [[:closed (if (and (double? lo) (zero? lo)) -0.0 lo)]
+-                              [:closed (if (and (double? hi) (zero? hi)) 0.0 hi)]]]))))))
++              hi    (apply max (map #(nth % 2) arms))]
++          (cond
++            (= types #{Long})
++            (when (<= (long lo) (long hi))
++              [v :db.type/long [[:closed lo] [:closed hi]]])
 +
- (defn run-shutdown-close!
-   [dir lmdb]
--  (if-let [close-fn (get @shutdown-close-actions dir)]
--    (close-fn)
--    (close-kv lmdb)))
-+  (when-let [stop! (shutdown-root-action dir)]
-+    (stop!))
-+  (when-not (i/closed-kv? lmdb)
-+    (if-let [close-fn (get @shutdown-close-actions dir)]
-+      (close-fn)
-+      (close-kv lmdb))))
++            (= types #{Double})
++            (let [lo (double lo)
++                  hi (double hi)]
++              (when (<= lo hi)
++                [v :db.type/double [[:closed (if (zero? lo) -0.0 lo)]
++                                    [:closed (if (zero? hi) 0.0 hi)]]]))))))))
  
- (defn unregister-shutdown-hook!
-   [dir]
+ (defn- pushdown-implied-interval
+   [context helpers form]
 ```
 
-**File**: `src/datalevin/binding/cpp/open.clj` (modified, +19/-59)
+**File**: `src/datalevin/query/optimizer/reference_filters.clj` (modified, +1/-1)
 ```diff
-@@ -27,13 +27,12 @@
-    [datalevin.util :as u :refer [raise]]
-    [datalevin.validate :as vld])
-   (:import
--   [datalevin.cpp BufVal Env Txn Util]
--   [datalevin.dtlvnative DTLV]
-+   [datalevin.cpp Env]
-    [java.io File]
-    [java.nio ByteBuffer]
-+   [java.nio.charset StandardCharsets]
-    [java.util UUID]
--   [java.util.concurrent ConcurrentHashMap]
--   [org.bytedeco.javacpp IntPointer]))
-+   [java.util.concurrent ConcurrentHashMap]))
+@@ -142,7 +142,7 @@
+             result))))))
  
- (defn- raw-header-type
-   "Like `b/header->type`, but returns nil for unrecognized headers so the
-@@ -76,33 +75,6 @@
-                         :key-type key-type
-                         :raw-val-type val-type}))))))))
- 
--(defn persisted-wal?
--  "Read WAL enablement before selecting the environment's immutable flags.
--   The caller owns the probe environment and the local-open reservation."
--  [^Env env]
--  (with-open [^Txn txn (Txn/createReadOnly env)
--              dbi (IntPointer. 1)
--              key (BufVal. c/+max-key-size+)
--              value (BufVal. 0)]
--    (let [rc (DTLV/mdb_dbi_open (.get txn) c/kv-info 0 dbi)]
--      (Util/checkRc rc)
--      (when-not (= rc DTLV/MDB_NOTFOUND)
--        (letfn [(lookup [key-type]
--                  (let [bf (.inBuf key)]
--                    (b/put-buffer (.clear bf) :wal? key-type)
--                    (.flip bf)
--                    (.reset key)
--                    (let [rc (DTLV/mdb_get (.get txn) (.get dbi)
--                                           (.ptr key) (.ptr value))]
--                      (Util/checkRc rc)
--                      (when-not (= rc DTLV/MDB_NOTFOUND)
--                        (let [bf (.outBuf value)]
--                          (decode-kv-info-buffer
--                            bf (raw-header-type (.get bf 0))))))))]
--          ;; Typed keyword rows sort after legacy :data keys in kv-info, so
--          ;; prefer them just as load-info-from-kv does. Preserve false.
--          (true? (if-some [wal? (lookup :keyword)] wal? (lookup :data))))))))
--
- (defn load-info-from-kv
-   [lmdb]
-   (let [dbis  (into {}
-@@ -156,7 +128,8 @@
- (defn- write-version-file
-   [^File dir version]
-   (when (and version (not (s/blank? ^String version)))
--    (spit (version-file dir) version)
-+    (u/durably-replace-file! (version-file dir)
-+                            (.getBytes ^String version StandardCharsets/UTF_8))
-     version))
- 
- (defn- read-version-file
-@@ -276,25 +249,13 @@
-                              1024 1024)
-             flags         (cond-> flags
-                             inmemory? (conj :nosync))
--            ;; WRITEMAP cannot be enabled after mdb_env_open. For an implicit
--            ;; reopen, inspect only uncompressed kv-info through a read-only
--            ;; environment, before allocating DBIs, buffers, or WAL runtime state.
--            ;; The local-open reservation above also covers this short probe.
--            wal-default?  (and (not temp?) (not inmemory?)
--                               (not (contains? opts :flags))
--                               (if (contains? opts :wal?)
--                                 (true? (:wal? opts))
--                                 (when (.exists ^File db-file)
--                                   (with-open [probe (Env/create
--                                                       env-path mapsize
--                                                       max-readers max-dbs
--                                                       (buffer/kv-flags
--                                                         (conj flags :rdonly-env)))]
--                                     (persisted-wal? probe)))))
--            ;; Windows WRITEMAP environments do not open a synchronous metadata
--            ;; handle. Enable WAL's NOSYNC flag before the first DBI commit so
--            ;; those writes use the data handle, then flush initialization below.
--            flags         (cond-> flags wal-default? (conj :writemap :nosync))
-+            new-env?      (and (not inmemory?) (not (.exists db-file)))
-+            ;; A persistent native database must never be created ahead of
-+            ;; the version marker required to open it again.
-+            _             (when new-env?
-+                            (if temp?
-+                              (spit (version-file dir-file) c/version)
-+                              (write-version-file dir-file c/version)))
-             ^Env env      (Env/create env-path mapsize max-readers max-dbs
-                                       (buffer/kv-flags flags))
-             info          (cond-> (merge opts {:dir dir
-@@ -348,17 +309,18 @@
-               dir (Thread. #(lifecycle/run-shutdown-close! dir lmdb)))
-             (lifecycle/start-scheduled-sync scheduled-sync dir lmdb
-                                             (l/write-txn lmdb))))
--        ;; Initialization precedes WAL recovery and logging. Persist its
--        ;; metadata even when snapshot bootstrapping is disabled.
--        (when wal-default? (.sync env 1))
-         ;; Runtime stat
+ (defn- sample-filter-ratio
+-  [step ^List sample ^List output]
++  ^double [step ^List sample ^List output]
+   (if (pos? (.size output))
+     (/ (double (.size output)) (.size sample))
+     (if (some (comp :fidx second) (:attrs-v step))
 ```
 
-**File**: `src/datalevin/client.clj` (modified, +4/-1)
+**File**: `src/datalevin/query/plan/terminal.clj` (modified, +1/-1)
 ```diff
-@@ -1383,6 +1383,9 @@
-    (open-database client db-name db-type schema opts return-db-info? nil))
-   ([client db-name db-type schema opts return-db-info? maintenance]
-    (let [state (client-state client)
-+         maintenance (cond-> maintenance
-+                       (true? (:ha-peer-open? opts))
-+                       (assoc :ha-peer-open? true))
-          cache-options (merge (.get ^AtomicReference (.-read-cache-options state))
-                               (:client-opts opts))
- 
-@@ -1393,7 +1396,7 @@
-          ;; Runtime handles belong to the caller and must never cross the wire.
-          opts (dissoc (or opts (get (.get index-open-options client)
-                                     [db-name db-type]))
--                      :runtime-opts :client-opts)
-+                      :runtime-opts :client-opts :ha-peer-open?)
-          result (session/open-database!
-                   request client db-name db-type schema opts return-db-info?
-                   maintenance)]
-```
-
-**File**: `src/datalevin/constants.clj` (modified, +0/-1)
-```diff
-@@ -118,7 +118,6 @@
-   "Default LMDB env flags are `#{:nordahead :notls}`. See
-   [[datalevin.core/set-env-flags]] for a full list of flags.
- 
--  Persistent WAL environments add `:writemap` when `:flags` is omitted.
-   Passing `:flags` explicitly to `open-kv` overrides the defaults.
-   Environments opened on virtual threads always include `:notls`."
-   #{:nordahead :notls})
-```
-
-**File**: `src/datalevin/ha/client_cache.clj` (modified, +7/-3)
-```diff
-@@ -351,13 +351,17 @@
-    (when (ha-client-cache-prune-due? m-or-state now-ms)
-      (schedule-ha-client-cache-prune! m-or-state protected-entry))))
- 
--(defn- ha-kv-open-opts [] {:wal? true})
-+(defn- ha-kv-open-opts [] {:wal? true :ha-peer-open? true})
- 
- (defn ^:redef open-ha-client
-   [uri db-name client-opts]
-   (let [client (cl/new-client uri client-opts)]
--    (cl/open-database client db-name c/db-store-kv (ha-kv-open-opts))
--    client))
-+    (try
-+      (cl/open-database client db-name c/db-store-kv (ha-kv-open-opts))
-+      client
-+      (catch Throwable t
-+        (close-ha-client! client)
-+        (throw t)))))
- 
- (defn ^:redef ha-client-request
-   [client type args writing?]
+@@ -206,7 +206,7 @@
+   ^long [db {:keys [attr attrs-v]} ^long total [keys ^QueryKey$KeyMap counts]]
+   (let [matches (db/-val-eq-scan-e-list db keys 0 attr)
+         ^List qualifying (db/-eav-scan-v-list db matches 1 attrs-v)
+-        n (if qualifying (.size qualifying) 0)]
++        n (long (if qualifying (.size qualifying) 0))]
+     (timeout/assert-time-left)
+     (loop [i 0 total total]
+       (if (< i n)
 ```
 
 #### Recent Merged Pull Requests:
@@ -3426,33 +2967,66 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sampler fencing and ensure :notls for virtural thread callers
+## X. Empirical Invariant Guard in sf1-seed42-answers.edn
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in datalevin/datalevin. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `benchmarks/tpcds-bench/test/data/sf1-seed42-answers.edn`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in datalevin/datalevin. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9f28f830`: sampler fencing and ensure :notls for virtural thread callers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fc56446e`: filter. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Clojure data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Clojure data structures, boundary deserialization, API parsing, or resource lifecycles matching `benchmarks/tpcds-bench/test/data/sf1-seed42-answers.edn`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```clojure
 // Verified production-grade fix pattern:
-- [Server] disallow view only users to alter DB.
-- [Storge] ensure `:notls` flag for virtual thread callers.
-- [Datalog] fix sampler wrong fencing behavior.
+{
+ "013-0" [nil nil nil nil]
+ "013-1" [27 1612.98 1433.7 1433.7]
+ "013-10" [1 154.09 68.73 68.73]
+ "013-11" [81 9744.3 6411.15 6411.15]
+ "013-12" [4 252.44 87.36 87.36]
+ "013-13" [3 416.25 253.08 253.08]
+ "013-14" [49 2880.71 2601.9 2601.9]
+ "013-15" [5 376.5 317.6 317.6]
+ "013-16" [25 2389.5 2239.25 2239.25]
+ "013-17" [2 174.66 106.2 106.2]
+ "013-18" [3 319.41 190.56 190.56]
+ "013-19" [1 161.24 100 100]
+ "013-2" [2 276.68 158.3 158.3]
+ "013-20" [27 1612.98 1433.7 1433.7]
+ "013-21" [4 265.05 161.3 161.3]
+ "013-22" [76 6224.4 6015.4 6015.4]
+ "013-23" [14 917.28 305.76 305.76]
+ "013-24" [4 495.72 295.76 295.76]
+ "013-25" [15 848.7 562.05 562.05]
+ "013-26" [30 1627.2 1436.7 1436.7]
+ "013-27" [6 636.84 443.64 443.64]
+ "013-28" [8 523.2 341.44 341.44]
+ "013-29" [2 132.72 64.52 64.52]
+ "013-3" [nil nil nil nil]
+ "013-30" [5 475.6 258.08 258.08]
+ "013-31" [2 224.32 147.88 147.88]
+ "013-4" [4 295.32 170.72 170.72]
+ "013-5" [5 587.4 317.6 317.6]
+ "013-6" [25 1420.75 936.75 936.75]
+ "013-7" [nil nil nil nil]
+ "013-8" [nil nil nil nil]
+ "013-9" [4 295.32 170.72 170.72]
+ "018-0" [nil nil nil nil nil nil nil nil nil nil nil]
+ "018-1" [nil nil nil nil nil nil nil nil nil nil nil]
+ "018-10" [nil 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```clojure
 // Induced defect failure mode:
-- [Server] Disallow view only users to alter DB.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9f28f830` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fc56446e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

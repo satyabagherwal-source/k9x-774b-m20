@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T23:07:53.092Z",
+  "last_updated": "2026-12-05T23:18:00.986Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-05T21:18:53.887Z",
@@ -43,7 +43,7 @@
       "staged_for_review": 0
     },
     "zoontek-react-native-permissions-learnings.md": {
-      "processed_at": "2026-12-05T20:56:06.852Z",
+      "processed_at": "2026-12-05T23:17:59.795Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2518,7 +2518,7 @@
       "staged_for_review": 0
     },
     "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md": {
-      "processed_at": "2026-12-02T01:16:25.959Z",
+      "processed_at": "2026-12-05T23:17:58.091Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4338,7 +4338,7 @@
       "staged_for_review": 1
     },
     "datalevin-datalevin-learnings.md": {
-      "processed_at": "2026-12-03T23:19:56.912Z",
+      "processed_at": "2026-12-05T23:17:58.709Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4463,7 +4463,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 8136,
+  "total_dossiers_evaluated": 8139,
   "total_canonical_promoted": 761,
-  "total_staged_for_review": 6070
+  "total_staged_for_review": 6073
 }

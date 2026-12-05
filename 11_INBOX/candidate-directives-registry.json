@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T23:07:52.195Z",
+  "last_updated": "2026-12-05T23:18:00.265Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54518,11 +54518,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-F01D",
+      "id": "CD-9JRD",
       "directive_title": "Bump version number",
-      "source_repo": "zoontek-react-native-bootsplash-learnings",
+      "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-F01D-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-9JRD-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-05",
@@ -111617,6 +111617,44 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-AD9353-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-9IT5",
+      "directive_title": "Empirical Invariant Guard in sf1-seed42-answers.edn",
+      "source_repo": "datalevin-datalevin-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9IT5-empirical-invariant-guard-in-sf1-seed42-answers-edn.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-05",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-C86D34",
+      "directive_title": "Forensic Learning Record (Deep Inspection): jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C86D34-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-REV-E3770C",
+      "directive_title": "Empirical Invariant Guard in sf1-seed42-answers.edn",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "datalevin-datalevin",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E3770C-empirical-invariant-guard-in-sf1-seed42-.md",
+      "staged_date": "2026-12-05"
+    },
+    {
+      "id": "CD-REV-F4CA56",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F4CA56-bump-version-number.md",
       "staged_date": "2026-12-05"
     }
   ]

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-05T23:07:45.098Z",
-  "total_cycles_completed": 15629,
-  "total_learnings_persisted": 15629,
-  "total_rules_promoted": 13530,
+  "last_updated": "2026-12-05T23:17:54.365Z",
+  "total_cycles_completed": 15631,
+  "total_learnings_persisted": 15631,
+  "total_rules_promoted": 13531,
   "history": [
-    {
-      "timestamp": "2026-12-05T05:58:50.824Z",
-      "repository": "BAAI/bge-small-en-v1.5",
-      "learningId": "learn-huggingface-baai-bge-small-en-v1-5",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T05:58:52.651Z",
-      "repository": "NeuralNomadsAI/CodeNomad",
-      "learningId": "learn-github-neuralnomadsai-codenomad",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T06:08:45.544Z",
       "repository": "Qwen/Qwen3.8-27B",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-05T23:07:45.098Z",
       "repository": "apache/pinot",
       "learningId": "learn-github-apache-pinot",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T23:17:39.218Z",
+      "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+      "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-05T23:17:54.365Z",
+      "repository": "datalevin/datalevin",
+      "learningId": "learn-github-datalevin-datalevin",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

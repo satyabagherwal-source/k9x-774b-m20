@@ -1125,8 +1125,8 @@
     "sourceUrl": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
     "sourceVersion": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
     "license": "Open-Source",
-    "contentHash": "52eaf6603c59a868e565ed27f1045cf62ee10e6cea89867b609b9f39b8edcc96",
-    "lastHarvestedAt": "2026-12-02T01:16:06.075Z",
+    "contentHash": "42ecc1fc56e5a75dfabfcd1565d9f95ce0243a43de4ee3db5718e117e7ced139",
+    "lastHarvestedAt": "2026-12-05T23:17:39.212Z",
     "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese"
   },
   "hf-facebookai-xlm-roberta-base": {
@@ -14063,10 +14063,10 @@
     "repository": "datalevin/datalevin",
     "platform": "github",
     "sourceUrl": "https://github.com/datalevin/datalevin",
-    "sourceVersion": "4110b21b",
+    "sourceVersion": "fc56446e",
     "license": "EPL-2.0",
-    "contentHash": "75bcfab0272c613cc5272f954566c7fc18f6157e75790af0eb81780fb778e549",
-    "lastHarvestedAt": "2026-12-03T23:19:39.930Z",
+    "contentHash": "93a4b96c7f456ef72d18a331c33492ae626bb19ea3c595d9ea8916e1c4a7f443",
+    "lastHarvestedAt": "2026-12-05T23:17:54.358Z",
     "learningId": "learn-github-datalevin-datalevin"
   },
   "hf-google-medgemma-2-26b-a4b-it": {

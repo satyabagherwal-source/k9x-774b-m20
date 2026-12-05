@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-05T23:07:52.526Z",
+  "last_updated": "2026-12-05T23:18:00.518Z",
   "total_records": 3454,
   "domains": {
     "A": {
@@ -12845,8 +12845,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "b18aee9035f91150c0e120e676cf907a6964a36cf3986cb4bed95dfbeea5811a",
-      "created_at": "2026-12-05T20:56:07.755Z"
+      "content_hash": "aedbf20af0dcc6f545634561dc547e6ec56b8cd89f906f4b12079df1b0c67b04",
+      "created_at": "2026-12-05T23:18:00.518Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -16107,8 +16107,8 @@
       "title": "Research & Knowledge Intelligence: jonatasgrosman/wav2vec2-large-xlsr-53-japanese Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-research-knowledge-intelligenc.md",
       "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
-      "content_hash": "d4f290d27529fd6fc44a30eea53e3528c8eda209fb52d82f72a1997ec427419f",
-      "created_at": "2026-12-02T01:16:06.337Z"
+      "content_hash": "d7a89346f3cdef2ca5b0973b02e66c6e5a74f6d81f891c3dfba74f1090c46ad8",
+      "created_at": "2026-12-05T23:17:39.498Z"
     },
     "domain_intelligence-research-knowledge-intelligence-laion-clap-htsat-fused-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-laion-clap-htsat-fused-core-invariants",
@@ -16176,8 +16176,8 @@
       "title": "Research & Knowledge Intelligence: hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings-research-knowledge-i.md",
       "repository": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings",
-      "content_hash": "cacc1f1442116753c4631ea271e855f49fef63de9988805092db455b7c97df8f",
-      "created_at": "2026-12-02T01:16:26.239Z"
+      "content_hash": "e9f3bd416954c07880e3125105da1c99aa0267cd857125200b99c0fb8c9be0c8",
+      "created_at": "2026-12-05T23:17:58.420Z"
     },
     "domain_intelligence-research-knowledge-intelligence-facebookai-xlm-roberta-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-facebookai-xlm-roberta-base-core-invariants",
@@ -56468,8 +56468,8 @@
       "title": "Technical Construction Intelligence: datalevin/datalevin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-datalevin-datalevin-technical-construction-intelligence-datalevin-datalevin-core.md",
       "repository": "datalevin/datalevin",
-      "content_hash": "8a620701975b553d13e5c0593df8c118fd802e2f9d07e75d77c91f3a231b9918",
-      "created_at": "2026-12-03T23:19:40.664Z"
+      "content_hash": "bd4eac9d6599de25bc40784134579c68c8e6df08ea611b10ac1f929d8a5ee0f6",
+      "created_at": "2026-12-05T23:17:54.910Z"
     },
     "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-learnings-core-invariant",
@@ -56477,8 +56477,8 @@
       "title": "Technical Construction Intelligence: datalevin-datalevin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-datalevin-datalevin-learnings-technical-construction-intelligence-datalevin-data.md",
       "repository": "datalevin-datalevin-learnings",
-      "content_hash": "de08d027008463262c4eca720f60d91f899c0c2dd58690f4ba449d662188f090",
-      "created_at": "2026-12-03T23:19:58.025Z"
+      "content_hash": "df2bf4632cf51c86be9207d8c51aed3ba09523b9bbd45a9b03aa36fa20ccfe37",
+      "created_at": "2026-12-05T23:17:59.306Z"
     },
     "DOM-I-E2E7E848": {
       "record_id": "DOM-I-E2E7E848",

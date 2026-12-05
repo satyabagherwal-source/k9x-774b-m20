@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-05T23:07:52.831Z",
+  "last_updated": "2026-12-05T23:18:00.773Z",
   "total_verified_learnings": 9231,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31134,
+  "total_items": 31136,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220888,9 +220888,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "b18aee9035f91150c0e120e676cf907a6964a36cf3986cb4bed95dfbeea5811a",
+      "content_hash": "aedbf20af0dcc6f545634561dc547e6ec56b8cd89f906f4b12079df1b0c67b04",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T20:56:07.755Z"
+      "persisted_at": "2026-12-05T23:18:00.518Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220900,9 +220900,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "af38f0f3ba2013389be924f5c7280e3ecef4e6b76cbbeef539eff07ffb2275f3",
+      "content_hash": "ca3ec83c976556cbb03b7384f7b74945ccd3d3df2a05d4dfb36a621639b135f9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T20:56:08.044Z"
+      "persisted_at": "2026-12-05T23:18:00.773Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -232764,7 +232764,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
       "source_version": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
-      "content_hash": "52eaf6603c59a868e565ed27f1045cf62ee10e6cea89867b609b9f39b8edcc96",
+      "content_hash": "42ecc1fc56e5a75dfabfcd1565d9f95ce0243a43de4ee3db5718e117e7ced139",
       "dossier_path": "07_PROJECT_LEARNING/hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md",
       "promoted_rules": [],
@@ -232773,7 +232773,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T01:16:05.761Z",
+      "verified_at": "2026-12-05T23:17:38.872Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232790,9 +232790,9 @@
       "title": "Research & Knowledge Intelligence: jonatasgrosman/wav2vec2-large-xlsr-53-japanese Core Invariants",
       "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
       "source_version": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
-      "content_hash": "d4f290d27529fd6fc44a30eea53e3528c8eda209fb52d82f72a1997ec427419f",
+      "content_hash": "d7a89346f3cdef2ca5b0973b02e66c6e5a74f6d81f891c3dfba74f1090c46ad8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T01:16:06.337Z"
+      "persisted_at": "2026-12-05T23:17:39.498Z"
     },
     "learn-huggingface-laion-clap-htsat-fused": {
       "learning_id": "learn-huggingface-laion-clap-htsat-fused",
@@ -232853,9 +232853,9 @@
       "title": "Research & Knowledge Intelligence: hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings Core Invariants",
       "repository": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings",
       "source_version": "HEAD",
-      "content_hash": "cacc1f1442116753c4631ea271e855f49fef63de9988805092db455b7c97df8f",
+      "content_hash": "e9f3bd416954c07880e3125105da1c99aa0267cd857125200b99c0fb8c9be0c8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T01:16:26.239Z"
+      "persisted_at": "2026-12-05T23:17:58.420Z"
     },
     "learn-huggingface-facebookai-xlm-roberta-base": {
       "learning_id": "learn-huggingface-facebookai-xlm-roberta-base",
@@ -357898,13 +357898,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-F01D-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-9JRD-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "0c9fb979db54fd7dff378ed37a31f53ea8b118ef197b966c45818c310f3920e1",
+      "content_hash": "9d8b02403b2da6f1804b3e5f926554668792c1f18d514bf100fca24173b2781b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T21:30:16.178Z"
+      "persisted_at": "2026-12-05T23:18:00.265Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -417855,14 +417855,19 @@
       "slug": "datalevin-datalevin",
       "platform": "github",
       "source_url": "https://github.com/datalevin/datalevin",
-      "source_version": "4110b21b",
-      "content_hash": "75bcfab0272c613cc5272f954566c7fc18f6157e75790af0eb81780fb778e549",
+      "source_version": "fc56446e",
+      "content_hash": "93a4b96c7f456ef72d18a331c33492ae626bb19ea3c595d9ea8916e1c4a7f443",
       "dossier_path": "07_PROJECT_LEARNING/datalevin-datalevin-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/datalevin-datalevin-learnings.md",
       "promoted_rules": [
         {
           "number": 12124,
           "title": "sampler fencing and ensure :notls for virtural thread callers",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12492,
+          "title": "Empirical Invariant Guard in sf1-seed42-answers.edn",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -417871,7 +417876,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T23:19:39.570Z",
+      "verified_at": "2026-12-05T23:17:54.056Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -417913,10 +417918,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-datalevin-datalevin-technical-construction-intelligence-datalevin-datalevin-core.md",
       "title": "Technical Construction Intelligence: datalevin/datalevin Core Invariants",
       "repository": "datalevin/datalevin",
-      "source_version": "4110b21b",
-      "content_hash": "8a620701975b553d13e5c0593df8c118fd802e2f9d07e75d77c91f3a231b9918",
+      "source_version": "fc56446e",
+      "content_hash": "bd4eac9d6599de25bc40784134579c68c8e6df08ea611b10ac1f929d8a5ee0f6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T23:19:40.664Z"
+      "persisted_at": "2026-12-05T23:17:54.910Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-datalevin-datalevin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-datalevin-datalevin",
@@ -417925,10 +417930,10 @@
       "relative_path": "08_VERIFICATION/datalevin-datalevin-verification-protocol-empirical-defect-shield-for-datalevin-.md",
       "title": "Verification Protocol: Empirical Defect Shield for datalevin/datalevin",
       "repository": "datalevin/datalevin",
-      "source_version": "4110b21b",
-      "content_hash": "5b840a4665af6d0289781a568535d0ffd4c0f5e00d9aae00b961b50fee586bd0",
+      "source_version": "fc56446e",
+      "content_hash": "c903959fedb1d746a6d0d702d0154cfcd20e8f4858343737e8129cbeea408731",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T23:19:40.970Z"
+      "persisted_at": "2026-12-05T23:17:55.141Z"
     },
     "rule-12125": {
       "learning_id": "rule-12125",
@@ -418016,9 +418021,9 @@
       "title": "Technical Construction Intelligence: datalevin-datalevin-learnings Core Invariants",
       "repository": "datalevin-datalevin-learnings",
       "source_version": "HEAD",
-      "content_hash": "de08d027008463262c4eca720f60d91f899c0c2dd58690f4ba449d662188f090",
+      "content_hash": "df2bf4632cf51c86be9207d8c51aed3ba09523b9bbd45a9b03aa36fa20ccfe37",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T23:19:58.025Z"
+      "persisted_at": "2026-12-05T23:17:59.306Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-datalevin-datalevin-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-datalevin-datalevin-learnings",
@@ -418028,9 +418033,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for datalevin-datalevin-learnings",
       "repository": "datalevin-datalevin-learnings",
       "source_version": "HEAD",
-      "content_hash": "b5f2048983b0417b713e0a74264c6af77479138217e268d5fedccb3f4e42bbe0",
+      "content_hash": "065c4d0bd3d98657403e75ccc512f1a9e98eb759e752f3249f47142b007f90be",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T23:19:58.324Z"
+      "persisted_at": "2026-12-05T23:17:59.546Z"
     },
     "candidate_directive-cli-return-instead-of-null-for-vcluster-list-output-json-with-no-cl": {
       "item_id": "candidate_directive-cli-return-instead-of-null-for-vcluster-list-output-json-with-no-cl",
@@ -432063,6 +432068,32 @@
       "content_hash": "98ecb624c88a52a88946743ca374d5f1fc26c93674e42bddbb266713eb221244",
       "domain_letter": "I",
       "persisted_at": "2026-12-05T23:07:50.684Z"
+    },
+    "rule-12492": {
+      "learning_id": "rule-12492",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12492,
+      "title": "Empirical Invariant Guard in sf1-seed42-answers.edn",
+      "source_url": "https://github.com/datalevin/datalevin",
+      "source_version": "fc56446e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-05T23:17:54.056Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-sf1-seed42-answers-edn": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-sf1-seed42-answers-edn",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9IT5-empirical-invariant-guard-in-sf1-seed42-answers-edn.md",
+      "title": "Empirical Invariant Guard in sf1-seed42-answers.edn",
+      "repository": "datalevin-datalevin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d3bc20f84e4c6fd2200d4ba54cb5fd3bcb18fc9f920e649d343019c7d4b7e70d",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-05T23:17:59.034Z"
     }
   },
   "ai-builder-brain": {
