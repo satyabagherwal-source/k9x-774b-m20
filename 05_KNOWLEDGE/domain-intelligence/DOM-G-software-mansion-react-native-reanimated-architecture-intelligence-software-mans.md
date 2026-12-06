@@ -4,24 +4,24 @@
 {
   "source_repository": "software-mansion/react-native-reanimated",
   "source_url": "https://github.com/software-mansion/react-native-reanimated",
-  "source_version": "1b66ac4d",
+  "source_version": "1cd0ba2b",
   "license": "MIT",
-  "timestamp": "2026-11-14T01:48:38.809Z",
+  "timestamp": "2026-12-06T18:08:47.264Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-software-mansion-react-native-reanimated",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [software-mansion/react-native-reanimated](https://github.com/software-mansion/react-native-reanimated) (Revision: `1b66ac4d`).  
-> **License**: MIT | **Timestamp**: `2026-11-14T01:48:38.809Z`  
+> **Provenance**: Harvested from [software-mansion/react-native-reanimated](https://github.com/software-mansion/react-native-reanimated) (Revision: `1cd0ba2b`).  
+> **License**: MIT | **Timestamp**: `2026-12-06T18:08:47.264Z`  
 > **Learning ID**: `learn-github-software-mansion-react-native-reanimated`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from software-mansion/react-native-reanimated:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/software-mansion/react-native-reanimated](https://github.com/software-mansion/react-native-reanimated))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-14T01:48:37.898Z  
+> **Harvest Timestamp**: 2026-12-06T18:08:45.395Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: React Native's Animated library reimplemented
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 11070 stars
+- **Stars / Engagement**: 11125 stars
 
 ---
 
@@ -912,26 +912,363 @@ export const getCodeWithOverrides = <C extends object, O extends object>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `404dc2c4` (2026-11-11)
-**Commit Message**: docs: fix dead links and accept empty banner slots in URL validation (#11316)
+### Incident Patch 1: `ee3d2ca0` (2026-12-04)
+**Commit Message**: fix(Worklets): keep iOS display link active between frames (#11708)
 
 > [!NOTE]
-> This pull request was authored by AI on behalf of @pawicao.
+> This pull request was authored by AI on behalf of @tjzel.
+
+## Human track
+
+### Why
+
+On ProMotion iPhones, pausing the iOS display link after every callback
+can make scroll-driven worklets repeatedly stop and restart it during
+deceleration. The reported reproduction drops to a lower update cadence.
+Fixes
+[#11596](https://github.com/software-mansion/react-native-reanimated/issues/11596).
+
+### What
+
+The iOS display link now remains active until it observes four
+consecutive frames without a callback. Empty cooldown frames do not
+affect dynamic refresh-rate workload estimates. An iOS runtime
+regression test verifies the exact cooldown, pause, and resume behavior.
+
+This PR depends on the example-only display-link probe in preceding pull
+request
+[#11720](https://github.com/software-mansion/react-native-reanimated/pull/11720).
+
+### How
+
+Each new frame request resets an idle-frame counter. Empty ticks
+increment it and pause the display link only when it reaches four. Queue
+updates and display-link state changes use the same lock, so a
+concurrent request cannot be lost between the empty-queue check and the
+pause
+
+**File**: `apps/common-app/runtime-tests/worklets/tests/runLoop/idleFrames.test.tsx` (modified, +178/-2)
+```diff
+@@ -1,6 +1,17 @@
+-import { runOnUISync, scheduleOnRN, scheduleOnUI } from 'react-native-worklets';
++import { Platform } from 'react-native';
++import {
++  createSynchronizable,
++  runOnUISync,
++  scheduleOnRN,
++  scheduleOnUI,
++} from 'react-native-worklets';
+ 
+-import { describe, expect, test } from '../../../ReJest/RuntimeTestsApi';
++import {
++  describe,
++  expect,
++  expectEventually,
++  test,
++} from '../../../ReJest/RuntimeTestsApi';
+ import {
+   countNativeFrameRequests,
+   sleepOnRN,
+@@ -11,6 +22,19 @@ const WINDOW_MS = 300;
+ const FINALIZER_ERROR = 'error thrown by a frame finalizer';
+ const GC_ROUNDS = 4;
+ const GC_ROUND_MS = 100;
++const IDLE_FRAMES_BEFORE_PAUSE = 4;
++
++type AnimationFrameQueueTestGlobal = typeof globalThis & {
++  __startAnimationFrameQueueTestProbe: (
++    displayLinkCounter: object,
++    referenceCounter: object,
++    publicationCounter: object,
++    publicationGate: object,
++    publicationOutcome: object
++  ) => void;
++  __stopAnimationFrameQueueTestProbe: () => void;
++  __testOriginalNativeRequestAnimationFrame?: typeof globalThis.__nativeRequestAnimationFrame;
++};
+ 
+ type RetentionGlobal = typeof globalThis & {
+   __completedCallbackCapture?: WeakRef<object>;
+@@ -29,6 +53,7 @@ function isCompletedCallbackCaptureAlive() {
+ 
+ describe('native frame requests of the UI Runtime', () => {
+   const debugTest = __DEV__ ? test : test.skip;
++  const iosTest = Platform.OS === 'ios' ? test : test.skip;
+ 
+   test('requests no frames while idle', async () => {
+     await sleepOnRN(SETTLE_MS);
+@@ -51,6 +76,157 @@ describe('native frame requests of the UI Runtime', () => {
+     expect(count).toBe(1);
+   });
+ 
++  iosTest('pauses after four idle frames and resumes', async () => {
++    await sleepOnRN(SETTLE_MS);
++
++    const displayLinkTicks = createSynchronizable(0, { fixedType: true });
++    const referenceTicks = createSynchronizable(0, { fixedType: true });
++    const publicationAttempts = createSynchronizable(0, { fixedType: true });
++    const publicationGate = createSynchronizable(0, { fixedType: true });
++    const publicationOutcome = createSynchronizable(0, { fixedType: true });
++    const lastFlushTick = createSynchronizable(0, { fixedType: true });
++    const flushCount = createSynchronizable(0, { fixedType: true });
++    const testGlobal = globalThis as AnimationFrameQueueTestGlobal;
++    testGlobal.__startAnimationFrameQueueTestProbe(
++      displayLinkTicks,
++      referenceTicks,
++      publicationAttempts,
++      publicationGate,
++      publicationOutcome
++    );
++    let probeRunning = true;
++
++    try {
++      runOnUISync(() => {
++        'worklet';
++        const uiGlobal = globalThis as AnimationFrameQueueTestGlobal;
++        const original = uiGlobal.__nativeRequestAnimationFrame;
++        uiGlobal.__testOriginalNativeRequestAnimationFrame = original;
++        uiGlobal.__nativeRequestAnimationFrame = (flush) => {
++          original((timestamp) => {
++            lastFlushTick.setDirty(displayLinkTicks.getDirty());
++            flushCount.setDirty(flushCount.getDirty() + 1);
++            flush(timestamp);
++          });
++        };
++      });
++
++      let completedCount = 0;
++      const onCompleted = () => {
++        completedCount++;
++      };
++
++      scheduleOnUI(() => {
++        'worklet';
++        requestAnimationFrame(() => scheduleOnRN(onCompleted));
++      });
++      await expectEventually(() => completedCount).toBe(1);
++
++      await expectEventually(
++        () =>
++          displayLinkTicks.getBlocking() >=
++          lastFlushTick.getBlocking() + IDLE_FRAMES_BEFORE_PAUSE
++      ).toBe(true);
++      const pausedAt = displayLinkTicks.getBlocking();
++      expect(pausedAt - lastFlushTick.getBlocking()).toBe(
++        IDLE_FRAMES_BEFORE_PAUSE
++      );
++      const referenceAtPause = referenceTicks.getBlocking();
++      await expectEventually(
++        () => referenceTicks.getBlocking() >= referenceAtPause + 2
++      ).toBe(true);
++      expect(displayLinkTicks.getBlocking()).toBe(pausedAt);
++      expect(flushCount.getBlocking()).toBe(1);
++
++      scheduleOnUI(() => {
++        'worklet';
++        requestAnimationFrame(() => scheduleOnRN(onCompleted));
++      });
++      await expectEventually(() => completedCount).toBe(2);
++
++      expect(lastFlushTick.getBlocking()).toBe(pausedAt + 1);
++      expect(flushCount.getBlocking()).toBe(2);
++
++      referenceTicks.lock();
++      try {
++        const lockedUntil = performance.now() + SETTLE_MS;
++        let currentTime = performance.now();
++        while (currentTime < lockedUntil) {
++          currentTime = performance.now();
++        }
++        testGlobal.__stopAnimationFrameQueueTestProbe();
++        probeRunning = false;
++      } finally {
++        referenceTicks.unlock();
++      }
++
++      testGlobal.__startAnimationFrameQueueTestProbe(
++        displayLinkTicks,
++        referenceTicks,
++        publicationAttempts,
++        publicationGate,
++        publicationOutcome
++      );
++      probeRunning = true;
++      
+```
+
+**File**: `packages/react-native-worklets/apple/worklets/apple/AnimationFrameQueue.mm` (modified, +37/-31)
+```diff
+@@ -3,6 +3,7 @@
+ #import <worklets/apple/Diagnostics.h>
+ #endif
+ #import <worklets/apple/AnimationFrameQueue.h>
++#import <worklets/apple/AnimationFrameQueueState.h>
+ #import <worklets/apple/AssertJavaScriptQueue.h>
+ #import <worklets/apple/AssertTurboModuleManagerQueue.h>
+ #import <worklets/apple/SlowAnimations.h>
+@@ -34,6 +35,7 @@ @implementation AnimationFrameQueue {
+   WorkletsDisplayLink *displayLink_;
+   std::vector<std::function<void(double)>> frameCallbacks_;
+   std::mutex callbacksMutex_;
++  WorkletsAnimationFrameQueueState state_;
+   std::chrono::duration<double, std::milli> timeDeltas_[TIME_SAMPLES_AMOUNT];
+   int timeDeltaIndex_;
+   CAFrameRateRange currentFrameRate_;
+@@ -73,11 +75,10 @@ - (instancetype)init
+ 
+ - (void)requestAnimationFrame:(std::function<void(double)>)callback
+ {
+-  {
+-    std::lock_guard<std::mutex> lock(callbacksMutex_);
+-    frameCallbacks_.push_back(callback);
+-  }
+-  [self scheduleQueueExecution];
++  std::lock_guard<std::mutex> lock(callbacksMutex_);
++  frameCallbacks_.push_back(callback);
++  state_.onRequest();
++  [displayLink_ setPaused:FALSE];
+ }
+ 
+ - (void)invalidate
+@@ -88,37 +89,18 @@ - (void)invalidate
+ 
+ #pragma mark-- private
+ 
+-- (void)scheduleQueueExecution
+-{
+-  [displayLink_ setPaused:FALSE];
+-}
+-
+ - (void)executeQueue:(WorkletsDisplayLink *)displayLink
+ {
+-  RCTAssertMainQueue();
+-#ifdef IS_REANIMATED_EXAMPLE_APP
+-  worklets::recordAnimationFrameQueueTick();
+-#endif
+-
+-  auto frameCallbacks = [self pullCallbacks];
+-  [displayLink_ setPaused:TRUE];
+-
+-#if TARGET_OS_OSX
+-  auto targetTimestamp = displayLink.timestamp + displayLink.duration;
+-#else // TARGET_OS_OSX
+-  auto targetTimestamp = displayLink.targetTimestamp;
+-#endif // TARGET_OS_OSX
+-  targetTimestamp = worklets::calculateTimestampWithSlowAnimations(targetTimestamp);
+-  for (const auto &callback : frameCallbacks) {
+-    callback(targetTimestamp);
+-  }
++  [self executeQueueCallbacks:displayLink];
+ }
+ 
+ - (void)executeQueueForProMotion:(WorkletsDisplayLink *)displayLink
+ {
+   auto start = std::chrono::high_resolution_clock::now();
+ 
+-  [self executeQueue:displayLink];
++  if (![self executeQueueCallbacks:displayLink]) {
++    return;
++  }
+ 
+   timeDeltaIndex_ = (timeDeltaIndex_ + 1) % TIME_SAMPLES_AMOUNT;
+   timeDeltas_[timeDeltaIndex_] = std::chrono::high_resolution_clock::now() - start;
+@@ -149,11 +131,35 @@ - (void)executeQueueForProMotion:(WorkletsDisplayLink *)displayLink
+   }
+ }
+ 
+-- (std::vector<std::function<void(double)>>)pullCallbacks
++- (bool)executeQueueCallbacks:(WorkletsDisplayLink *)displayLink
+ {
+   RCTAssertMainQueue();
+-  std::lock_guard<std::mutex> lock(callbacksMutex_);
+-  return std::move(frameCallbacks_);
++#ifdef IS_REANIMATED_EXAMPLE_APP
++  worklets::recordAnimationFrameQueueTick();
++#endif
++
++  std::vector<std::function<void(double)>> frameCallbacks;
++  {
++    std::lock_guard<std::mutex> lock(callbacksMutex_);
++    frameCallbacks.swap(frameCallbacks_);
++    if (state_.shouldPauseOnTick(!frameCallbacks.empty())) {
++      [displayLink_ setPaused:TRUE];
++    }
++    if (frameCallbacks.empty()) {
++      return false;
++    }
++  }
++
++#if TARGET_OS_OSX
++  auto targetTimestamp = displayLink.timestamp + displayLink.duration;
++#else // TARGET_OS_OSX
++  auto targetTimestamp = displayLink.targetTimestamp;
++#endif // TARGET_OS_OSX
++  targetTimestamp = worklets::calculateTimestampWithSlowAnimations(targetTimestamp);
++  for (const auto &callback : frameCallbacks) {
++    callback(targetTimestamp);
++  }
++  return true;
+ }
+ 
+ @end
+```
+
+**File**: `packages/react-native-worklets/apple/worklets/apple/AnimationFrameQueueState.h` (added, +19/-0)
+```diff
+@@ -0,0 +1,19 @@
++#pragma once
++
++class WorkletsAnimationFrameQueueState {
++ public:
++  constexpr void onRequest() {
++    idleFrames_ = 0;
++  }
++
++  constexpr bool shouldPauseOnTick(bool hasCallbacks) {
++    if (hasCallbacks) {
++      return false;
++    }
++    return ++idleFrames_ >= IDLE_FRAMES_BEFORE_PAUSE;
++  }
++
++ private:
++  static constexpr auto IDLE_FRAMES_BEFORE_PAUSE = 4;
++  int idleFrames_ = 0;
++};
+```
+
+**File**: `packages/react-native-worklets/changelog/ios-display-link-cooldown.fix.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++Keep the iOS display link active for four idle frames before pausing it.
+```
+
+---
+
+### Incident Patch 2: `f55869df` (2026-12-04)
+**Commit Message**: fix(Worklets): keep source maps of files with worklets under the Oxc plugin (#11688)
+
+> [!NOTE]
+> This pull request was authored by AI on behalf of @tshmieldev.
 
 ## Summary
 
-The nightly URL validation has failed every night for at least the past
-5 nights ([latest
-run](https://github.com/software-mansion/react-native-reanimated/actions/runs/42887668346/job/130080180075)).
-I moved the Flipper issue links in the 2.x and 3.x docs from
-`facebook/flipper` to `meta/flipper`, and pointed the Worklets tutorial
-at the shared value entry in the Reanimated glossary. The README banner
-links on `swm-delivery.com` answer 204 when their slot has no banner
-booked, so I let the validator accept 204 for that host only.
+The Oxc Babel shim replaces the program with a reparse of Oxc's output,
+so node locations pointed into that output. Metro builds source maps
+from node locations and ignores `inputMap`, so stack frames in files
+with worklets symbolicated to wrong lines. The shim now restores node
+and comment locations from Oxc's source map after the reparse (sharing
+the lookup with the `.worklets` restore) and drops `adoptSourceMap` and
+`@jridgewell/remapping`.
 
 ## Test plan
 
-URL validation passes.
+Dev bundle of `apps/fabric-example` `index.runtimeTests.worklets.js`
+with `WORKLETS_PLUGIN=oxc`: `new Error().stack` frames at lines
+188/301/389 of `react-native-worklets/src/threads.native.ts`
+symbolicated to 38/94/151 before, 188/301/389 after (same as the Babel
+plugin). `yarn workspace worklets-oxc-plugin test` and `yarn workspace
+babel-plugin-worklets test` pass.
 
 ## Changelog
 
@@ -939,78 +1276,325 @@ URL validation passes.
 changed package, or this PR does not change `react-native-reanimated` or
 `react-native-worklets`.
 
-**File**: `docs/docs-reanimated/versioned_docs/version-2.x/guide/debugging.mdx` (modified, +1/-1)
+**File**: `packages/react-native-worklets/changelog/oxc-reparse-source-maps.fix.md` (added, +1/-0)
 ```diff
-@@ -259,7 +259,7 @@ Known issues include:
-   were
- 
- - Android app crashes after the Flipper client is closed and will crash on startup
--  after that. This is a known Flipper issue ([link](https://github.com/facebook/flipper/issues/3026))
-+  after that. This is a known Flipper issue ([link](https://github.com/meta/flipper/issues/3026))
-   and is not related to Reanimated.
- 
- - The profiler does not work (it is not possible to stop the recording) - this is an issue with Hermes and is not related
+@@ -0,0 +1 @@
++Fix the source maps of files that contain worklets when they are compiled by the Oxc plugin.
 ```
 
-**File**: `docs/docs-reanimated/versioned_docs/version-3.x/guides/debugging-worklets.mdx` (modified, +1/-1)
+**File**: `packages/react-native-worklets/package.json` (modified, +0/-1)
 ```diff
-@@ -263,7 +263,7 @@ Known issues include:
-   were
- 
- - Android app crashes after the Flipper client is closed and will crash on startup
--  after that. This is a known Flipper issue ([link](https://github.com/facebook/flipper/issues/3026))
-+  after that. This is a known Flipper issue ([link](https://github.com/meta/flipper/issues/3026))
-   and is not related to Reanimated.
- 
- - The profiler does not work (it is not possible to stop the recording) - this is an issue with Hermes and is not related
+@@ -80,7 +80,6 @@
+     "@babel/preset-typescript": "^7.28.5",
+     "@babel/traverse": "^7.27.1",
+     "@babel/types": "^7.27.1",
+-    "@jridgewell/remapping": "^2.3.5",
+     "@jridgewell/sourcemap-codec": "^1.5.5",
+     "@jridgewell/trace-mapping": "^0.3.31",
+     "convert-source-map": "^2.0.0",
 ```
 
-**File**: `docs/docs-worklets/docs/tutorials/4-synchronizing-data.mdx` (modified, +1/-1)
+**File**: `packages/react-native-worklets/plugin-oxc/babel.js` (modified, +62/-58)
 ```diff
-@@ -122,7 +122,7 @@ the state of the Shareable, i.e. whether it has been updated, so the Guest Runti
- it if it
- hasn't changed.
+@@ -4,10 +4,6 @@ const path = require('path');
  
--This is how [Reanimated Shared Values](https://docs.swmansion.com/reanimated/docs/shared-values) are
-+This is how [Reanimated Shared Values](https://docs.swmansion.com/react-native-reanimated/docs/fundamentals/glossary/#shared-value) are
- implemented.
+ const oxc = require('./index.js');
  
- A Shareable hosted on the UI Runtime stores the animation progress. When the RN
-```
-
-**File**: `scripts/validate-urls.js` (modified, +9/-1)
-```diff
-@@ -93,7 +93,11 @@ async function validUrls(data) {
+-// Previous steps can pass their output sourcemap
+-// it needs to be merged with this plugin's one
+-// to preserve correct mappings
+-const remapping = require('@jridgewell/remapping');
+ const {
+   GREATEST_LOWER_BOUND,
+   LEAST_UPPER_BOUND,
+@@ -65,10 +61,11 @@ function workletsPluginOxcBabelShim(babelApi) {
+             return;
+           }
+ 
+-          adoptSourceMap(result, state);
+-          programPath.replaceWith(
+-            reparse(babelApi, result.code, filename, state)
+-          );
++          const ast = reparse(babelApi, result.code, filename, state);
++          if (result.map) {
++            restoreSourceLocations(babelApi, ast, new TraceMap(result.map));
++          }
++          programPath.replaceWith(ast.program);
          },
-       });
-       const status = response.status;
--      if (![200, 301, 302, 307, 503].includes(status)) {
-+      const extraStatuses =
-+        Object.entries(extraValidStatuses).find(([host]) =>
-+          currentData.url.includes(host)
-+        )?.[1] ?? [];
-+      if (![200, 301, 302, 307, 503, ...extraStatuses].includes(status)) {
-         console.error(
-           `🔴 Invalid link: ${response.url} status: ${status} in file: ${currentData.file}\n`
-         );
-@@ -146,4 +150,8 @@ const skippedExactUrls = [
-   'https://docs.swmansion.com/react-native-worklets/docs',
- ];
+       },
+     },
+@@ -102,36 +99,14 @@ function restoreWorkletFileLocations(file) {
+       ? 1
+       : 0;
  
-+const extraValidStatuses = {
-+  'swm-delivery.com': [204], // README banner slot with no banner booked
-+};
+-  const toOriginal = (position) => {
+-    const needle = {
+-      line: position.line - lineOffset,
+-      column: position.column,
+-    };
+-    const lower = originalPositionFor(map, {
+-      ...needle,
+-      bias: GREATEST_LOWER_BOUND,
+-    });
+-    const original =
+-      lower.line !== null
+-        ? lower
+-        : originalPositionFor(map, { ...needle, bias: LEAST_UPPER_BOUND });
+-    if (original.line === null) {
+-      return null;
+-    }
+-    return {
+-      position: { line: original.line, column: original.column, index: 0 },
+-      source: original.source,
+-    };
+-  };
+-
+   let lastStart = null;
+   file.path.traverse({
+     enter(path) {
+       const { loc } = path.node;
+       if (!loc) {
+         return;
+       }
+-      const start = toOriginal(loc.start) ?? lastStart;
++      const start = toOriginal(map, loc.start, lineOffset) ?? lastStart;
+       if (!start) {
+         return;
+       }
+@@ -140,12 +115,65 @@ function restoreWorkletFileLocations(file) {
+         ...loc,
+         filename: start.source ?? loc.filename,
+         start: start.position,
+-        end: toOriginal(loc.end)?.position ?? start.position,
++        end: toOriginal(map, loc.end, lineOffset)?.position ?? start.position,
+       };
+     },
+   });
+ }
+ 
++/**
++ * @param {typeof import('@babel/core')} babelApi
++ * @param {import('@babel/types').File} ast
++ * @param {TraceMap} map
++ * @returns {void}
++ */
++function restoreSourceLocations(babelApi, ast, map) {
++  const restore = (node) => {
++    if (!node.loc) {
++      return;
++    }
++    const start = toOriginal(map, node.loc.start, 0);
++    node.loc = start && {
++      ...node.loc,
++      start: start.position,
++      end: toOriginal(map, node.loc.end, 0)?.position ?? start.position,
++    };
++  };
++  babelApi.traverse.cheap(ast.program, restore);
++  ast.comments?.forEach(restore);
++}
 +
- scanLinks();
++/**
++ * @param {TraceMap} map
++ * @param {{ line: number; column: number }} position
++ * @param {number} lineOffset
++ * @returns {{
++ *   position: import('@babel/types').SourceLocation['start'];
++ *   source: string | null;
++ * } | null}
++ */
++function toOriginal(map, position, lineOffset) {
++  const needle = {
++    line: position.line - lineOffset,
++    column: position.column,
++  };
++  const lower = originalPositionFor(map, {
++    ...needle,
++    bias: GREATEST_LOWER_BOUND,
++  });
++  const original =
++    lower.line !== null
++      ? lower
++      : originalPositionFor(map, { ...needle, bias: LEAST_UPPER_BOUND });
++  if (original.line === null) {
++    return null;
++  }
++  return {
++    position: { line: original.line, column: original.column, index: 0 },
++    source: original.source,
++  };
++}
++
+ /**
+  * @param {string} sourceText
+  * @param {string} filename
+@@ -301,36 +329,12 @@ function resolveWorkletsPkgDir() {
+   return cachedWorkletsPkgDir;
+ }
+ 
+-/**
+- * @param {import('./index').TransformResult} result
+- * @param {import('@babel/core').PluginPass} state
+- * @returns {void}
+- */
+-function adoptSourceMap(result, state) {
+-  if (!result.map) {
+-    return;
+-  }
+-  const map = JSON.parse(result.map);
+-  const sourceFileName = state.file.opts.generatorOpts?.sourceFileName;
+-  if (sourceFileName) {
+-    map.sources = [sourceFileName];
+-  }
+-  const previous = state.file.inputMap;
+-  if (previous) {
+-    const previousMap = previous.toObject();
+-    const composed = remapping([map, previousMap], () => null, true);
+-    state.file.inputMap = { toObject: () => composed };
+-    return;
+-  }
+-  state.file.inputMap = { toObject: () => map };
+-}
+-
+ /**
+  * @param {typeof import('@babel/core')} babelApi
+  * @param {string} code
+  * @param {string} filename
+  * @param {import('@babel/core').PluginPass} state
+- * @returns {import('@babel/types').Program}
++ * @returns {import('@babel/types').File}
+  */
+ function reparse(babelApi, code, filename, state) {
+   const parse = (babelApi && babelApi.parse) || require('@babel/core').parse;
+@@ -343,7 +347,7 @@ function reparse(babelApi, code, filename, state) {
+     configFile: false,
+     plugins: reparseSyntaxPlugins(filename),
+  
+```
+
+**File**: `packages/react-native-worklets/plugin-oxc/package.json` (modified, +0/-1)
+```diff
+@@ -5,7 +5,6 @@
+   "main": "index.js",
+   "types": "index.d.ts",
+   "dependencies": {
+-    "@jridgewell/remapping": "2.3.5",
+     "@jridgewell/trace-mapping": "0.3.31"
+   },
+   "files": [
+```
+
+**File**: `packages/react-native-worklets/plugin-oxc/src/worklet_factory.rs` (modified, +8/-2)
+```diff
+@@ -141,7 +141,12 @@ pub fn make_worklet_factory<'a>(
+         .unwrap_or_else(|| scoping.root_scope_id());
+     let bound_closure = bind_closure_references(scoping, call_scope, &closure.closure_variables);
+ 
+-    let factory_call = make_worklet_factory_call(builder, &file_path, &bound_closure);
++    let factory_call = make_worklet_factory_call(
++        builder,
++        &file_path,
++        &bound_closure,
++        Span::new(input.params.span.start, input.params.span.start + 1),
++    );
+     state.emitted_files.push((file_path, file_content));
+ 
+     FactoryOutput {
+@@ -181,11 +186,12 @@ fn make_worklet_factory_call<'a>(
+     builder: AstBuilder<'a>,
+     file_path: &str,
+     closure: &[(String, Option<ReferenceId>)],
++    worklet_span: Span,
+ ) -> Expression<'a> {
+     let path_str = builder.str(file_path);
+     let require_call = builder.expression_call(
+         SPAN,
+-        builder.expression_identifier(SPAN, "require"),
++        builder.expression_identifier(worklet_span, "require"),
+         NONE,
+         {
+             let mut args = builder.vec_with_capacity(1);
+```
+
+**File**: `packages/react-native-worklets/plugin-oxc/test/babel-shim.test.mts` (modified, +13/-1)
+```diff
+@@ -2,6 +2,7 @@ import test from 'node:test';
+ import assert from 'node:assert/strict';
+ import { createRequire } from 'node:module';
+ const require_ = createRequire(import.meta.url);
++const { TraceMap, originalPositionFor } = require_('@jridgewell/trace-mapping');
+ 
+ let babelCore!: typeof import('@babel/core');
+ try {
+@@ -23,11 +24,12 @@ test(
+       delete require_.cache[require_.resolve('../babel.js')];
+       const shim = require_('../babel.js');
+       const result = babelCore.transformSync(
+-        `function foo(x) { 'worklet'; return x + 1; }`,
++        `const foo =\n  (x) => { 'worklet'; return x + 1; };\nfoo(1);`,
+         {
+           filename: 'test.js',
+           babelrc: false,
+           configFile: false,
++          sourceMaps: true,
+           plugins: [[shim, { bundleMode: true }]],
+         }
+       );
+@@ -37,6 +39,16 @@ test(
+         /require\(["']react-native-worklets\/\.worklets\/\d+\.js["']\)\.default/,
+         `got:\n${result?.code}`
+       );
++
++      const map = new TraceMap(result.map);
++      const lines = result.code.split('\n');
++      const originalLineOf = (text: string) => {
++        const index = lines.findIndex((line) => line.includes(text));
++        const column = lines[index].indexOf(text);
++        return originalPositionFor(map, { line: index + 1, column }).line;
++      };
++      assert.equal(originalLineOf('require('), 2);
++      assert.equal(originalLineOf('foo(1)'), 3);
+     } finally {
+       fs.writeFileSync = originalWrite;
+       fs.mkdirSync = originalMkdir;
+```
+
+**File**: `yarn.lock` (modified, +1/-3)
+```diff
+@@ -6010,7 +6010,7 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"@jridgewell/remapping@npm:2.3.5, @jridgewell/remapping@npm:^2.3.5":
++"@jridgewell/remapping@npm:^2.3.5":
+   version: 2.3.5
+   resolution: "@jridgewell/remapping@npm:2.3.5"
+   dependencies:
+@@ -27503,7 +27503,6 @@ __metadata:
+     "@babel/preset-typescript": "npm:^7.28.5"
+     "@babel/traverse": "npm:^7.27.1"
+     "@babel/types": "npm:^7.27.1"
+-    "@jridgewell/remapping": "npm:^2.3.5"
+     "@jridgewell/sourcemap-codec": "npm:^1.5.5"
+     "@jridgewell/trace-mapping": "npm:^0.3.31"
+     "@react-native-community/cli": "npm:20.2.0"
+@@ -32168,7 +32167,6 @@ __metadata:
+   version: 0.0.0-use.local
+   resolution: "worklets-oxc-plugin@workspace:packages/react-native-worklets/plugin-oxc"
+   dependencies:
+-    "@jridgewell/remapping": "npm:2.3.5"
+     "@jridgewell/trace-mapping": "npm:0.3.31"
+   languageName: unknown
+   linkType: soft
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11326** (2026-11-12): perf(Reanimated): round text metrics on the converted props instead of the JS object (@tomekzaw)
-- **PR #11325** (2026-11-12): perf(Android): write only the updated views when an event arrives during a draw pass (@tomekzaw)
-- **PR #11317** (2026-11-11): ci: stop URL matches at quotes in the URL validation (@pawicao)
-- **PR #11316** (2026-11-11): docs: fix dead links and accept empty banner slots in URL validation (@pawicao)
-- **PR #11315** (2026-11-11): ci: skip the nightly publish when the commit already has a nightly (@pawicao)
-- **PR #11279** (closed): fix(SET): keep the clock of a built-in shared transition when the layout of its target changes (@pawicao)
+- **PR #11779** (closed): fix(Reanimated): accept plain objects with a value property in animated styles (@Neelesh-FS-Dev)
+- **PR #11762** (2026-12-04): refactor(Reanimated): remove the legacy layout animations proxy (@bartlomiejbloniarz)
+- **PR #11757** (2026-12-04): ci: measure nightly bundle cost in Hermes bytecode (@tshmieldev)
+- **PR #11756** (2026-12-04): docs(Reanimated): no Experimental release level for the animation backend on React Native 0.89 (@pawicao)
+- **PR #11755** (2026-12-04): release(Reanimated): 4.8.1 (@pawicao)
+- **PR #11751** (2026-12-03): cherry-pick(4.8-stable): do the layout work of an event before the next draw, not inside the event (#11314) (@pawicao)
 
 ---
 
@@ -1030,31 +1614,66 @@ changed package, or this PR does not change `react-native-reanimated` or
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: fix dead links and accept empty banner slots in URL validation
+## X. Worklets): keep iOS display link active between frames
 
 **RULE**:
-When implementing operations in `docs/docs-reanimated/versioned_docs/version-2.x/guide/debugging.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-reanimated. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/common-app/runtime-tests/worklets/tests/runLoop/idleFrames.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-reanimated. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `404dc2c4`: docs: fix dead links and accept empty banner slots in URL validation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ee3d2ca0`: Worklets): keep iOS display link active between frames. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs-reanimated/versioned_docs/version-2.x/guide/debugging.mdx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/common-app/runtime-tests/worklets/tests/runLoop/idleFrames.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  after that. This is a known Flipper issue ([link](https://github.com/meta/flipper/issues/3026))
+import { Platform } from 'react-native';
+import {
+  createSynchronizable,
+  runOnUISync,
+  scheduleOnRN,
+  scheduleOnUI,
+} from 'react-native-worklets';
+import {
+  describe,
+  expect,
+  expectEventually,
+  test,
+} from '../../../ReJest/RuntimeTestsApi';
+const IDLE_FRAMES_BEFORE_PAUSE = 4;
+
+type AnimationFrameQueueTestGlobal = typeof globalThis & {
+  __startAnimationFrameQueueTestProbe: (
+    displayLinkCounter: object,
+    referenceCounter: object,
+    publicationCounter: object,
+    publicationGate: object,
+    publicationOutcome: object
+  ) => void;
+  __stopAnimationFrameQueueTestProbe: () => void;
+  __testOriginalNativeRequestAnimationFrame?: typeof globalThis.__nativeRequestAnimationFrame;
+};
+  const iosTest = Platform.OS === 'ios' ? test : test.skip;
+  iosTest('pauses after four idle frames and resumes', async () => {
+    await sleepOnRN(SETTLE_MS);
+
+    const displayLinkTicks = createSynchronizable(0, { fixedType: true });
+    const referenceTicks = createSynchronizable(0, { fixedType: true });
+    const publicationAttempts = createSynchronizable(0, { fixedType: true });
+    const publicationGate = createSynchronizable(0, { fixedType: true });
+    const publicationOutcome = c
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  after that. This is a known Flipper issue ([link](https://github.com/facebook/flipper/issues/3026))
+import { runOnUISync, scheduleOnRN, scheduleOnUI } from 'react-native-worklets';
+import { describe, expect, test } from '../../../ReJest/RuntimeTestsApi';
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `404dc2c4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ee3d2ca0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

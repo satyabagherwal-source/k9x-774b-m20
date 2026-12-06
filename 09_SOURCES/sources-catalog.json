@@ -3803,10 +3803,10 @@
     "repository": "software-mansion/react-native-reanimated",
     "platform": "github",
     "sourceUrl": "https://github.com/software-mansion/react-native-reanimated",
-    "sourceVersion": "9abf7cd4",
+    "sourceVersion": "1cd0ba2b",
     "license": "MIT",
-    "contentHash": "38cc984060d3572f57515d1c25fcd2be0a32a6c8f60194d25b7fecbe3ec518c7",
-    "lastHarvestedAt": "2026-12-03T23:29:52.190Z",
+    "contentHash": "ea9627dee09ae350a254303661bdfa60f84ad63b345b2323cb6f58248307a130",
+    "lastHarvestedAt": "2026-12-06T18:08:46.977Z",
     "learningId": "learn-github-software-mansion-react-native-reanimated"
   },
   "liftbridge-io-liftbridge": {
@@ -4723,10 +4723,10 @@
     "repository": "sqlpage/SQLPage",
     "platform": "github",
     "sourceUrl": "https://github.com/sqlpage/SQLPage",
-    "sourceVersion": "739dcaee",
+    "sourceVersion": "5bff60c6",
     "license": "MIT",
-    "contentHash": "65c8dd257394b6e86a415287f600d54fd62ffe3530dd3c9487e2cea078fa3ab4",
-    "lastHarvestedAt": "2026-12-05T16:35:06.588Z",
+    "contentHash": "1f1e1209c93f75b802276bff9a6687eb66238bd0d9385876da08a14e41048b7d",
+    "lastHarvestedAt": "2026-12-06T18:08:54.279Z",
     "learningId": "learn-github-sqlpage-sqlpage"
   },
   "douyinfe-semi-design": {

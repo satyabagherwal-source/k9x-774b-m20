@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T17:42:54.283Z",
+  "last_updated": "2026-12-06T18:08:54.289Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5826,14 +5826,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-software-mansion-react-native-reanimated",
-      "content_hash": "38cc984060d3572f57515d1c25fcd2be0a32a6c8f60194d25b7fecbe3ec518c7",
-      "verified_at": "2026-12-03T23:29:52.198Z",
+      "content_hash": "ea9627dee09ae350a254303661bdfa60f84ad63b345b2323cb6f58248307a130",
+      "verified_at": "2026-12-06T18:08:46.986Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T23:29:52.198Z"
+      "last_updated": "2026-12-06T18:08:46.986Z"
     },
     "liftbridge-io/liftbridge": {
       "repository": "liftbridge-io/liftbridge",
@@ -7206,14 +7206,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sqlpage-sqlpage",
-      "content_hash": "65c8dd257394b6e86a415287f600d54fd62ffe3530dd3c9487e2cea078fa3ab4",
-      "verified_at": "2026-12-05T16:35:06.596Z",
+      "content_hash": "1f1e1209c93f75b802276bff9a6687eb66238bd0d9385876da08a14e41048b7d",
+      "verified_at": "2026-12-06T18:08:54.288Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T16:35:06.596Z"
+      "last_updated": "2026-12-06T18:08:54.288Z"
     },
     "DouyinFE/semi-design": {
       "repository": "DouyinFE/semi-design",

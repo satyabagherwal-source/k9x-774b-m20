@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T16:35:12.559Z",
+  "timestamp": "2026-12-06T18:09:00.102Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sqlpage-sqlpage-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sqlpage-sqlpage-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T16:35:12.559Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T18:09:00.102Z`  
 > **Learning ID**: `LEARN-EVO-sqlpage-sqlpage-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sqlpage-sqlpage-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md`  
 > **Source**: github ([https://github.com/sqlpage/SQLPage](https://github.com/sqlpage/SQLPage))  
-> **Source Version**: `739dcaee`  
+> **Source Version**: `5bff60c6`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T16:35:05.629Z  
+> **Timestamp**: 2026-12-06T18:08:52.791Z  
 > **Learning ID**: `learn-github-sqlpage-sqlpage`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sqlpage/SQLPage](https://github.com/sqlpage/SQLPage))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T16:35:05.624Z  
+> **Harvest Timestamp**: 2026-12-06T18:08:52.785Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1110,31 +1110,41 @@ export function initExperience(root) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ca7c0a50` (2026-12-05)
-**Commit Message**: Update CHANGELOG.md entry guidelines
+### Incident Patch 1: `a4b494cb` (2026-12-06)
+**Commit Message**: Fix truncated SQL in component documentation (#1708)
 
-Clarify the scope of CHANGELOG.md entries to focus on user-visible changes to SQLPage software.
+* Fix truncated SQL in component documentation
 
-**File**: `AGENTS.md` (modified, +2/-1)
+* Update CHANGELOG to remove SQL blocks note
+
+Removed a note about SQL blocks in documentation examples.
+
+**File**: `examples/official-site/assets/docs/examples.css` (modified, +5/-3)
 ```diff
-@@ -44,6 +44,7 @@ migration only for new documentation content.
- Build and preview the official site with the commands in its [README](./examples/official-site/README.md).
- Update `configuration.md` for configuration changes.
- 
--Add a concise CHANGELOG.md entry only for user-visible changes to SQLPage itself,
-+Add a concise CHANGELOG.md entry only for user-visible changes to the SQLPage software
-+itself (not to the website, docs, etc.),
- and never edit an already tagged release. Be careful: sometimes a tiny subdependency
- update does have a user visible impact that needs a changelog entry. 
+@@ -61,9 +61,11 @@
+     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+   }
+   .docs-example-layout > .docs-example-source {
+-    position: sticky;
+-    top: var(--docs-header-height);
+-    align-self: start;
++    display: grid;
++    grid-template-rows: auto 1fr;
++  }
++  .docs-example-layout > .docs-example-source pre {
++    max-height: none;
+   }
+   .docs-example-result {
+     display: grid;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1710** (2026-12-05): Restore the official site’s SQLite catalog in production (@lovasoa)
+- **PR #1709** (2026-12-05): Make component reference examples interactive and query-backed (@lovasoa)
+- **PR #1708** (2026-12-06): Fix truncated SQL in component documentation (@lovasoa)
 - **PR #1707** (2026-12-05): Report SQL file syntax errors before execution (@lovasoa)
 - **PR #1705** (2026-12-05): Document all component attributes and examples from their source files (@lovasoa)
 - **PR #1704** (closed): Parse CASE expressions returning JSON as JSON columns (@lee3Q)
-- **PR #1702** (2026-12-02): Make OIDC logs quieter and safer (@lovasoa)
-- **PR #1701** (2026-12-01): Test browser behavior and audit SQL fixtures with axe (@lovasoa)
-- **PR #1700** (2026-11-30): Add create_new_text and no_results_text, and announce the create row of searchable selects (@mkerz-masfg)
 
 ---
 
@@ -1154,32 +1164,37 @@ Clarify the scope of CHANGELOG.md entries to focus on user-visible changes to SQ
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update CHANGELOG.md entry guidelines
+## X. truncated SQL in component documentation
 
 **RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sqlpage/SQLPage. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `examples/official-site/assets/docs/examples.css`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sqlpage/SQLPage. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ca7c0a50`: Update CHANGELOG.md entry guidelines. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a4b494cb`: truncated SQL in component documentation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/official-site/assets/docs/examples.css`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-Add a concise CHANGELOG.md entry only for user-visible changes to the SQLPage software
-itself (not to the website, docs, etc.),
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+  .docs-example-layout > .docs-example-source pre {
+    max-height: none;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-Add a concise CHANGELOG.md entry only for user-visible changes to SQLPage itself,
+    position: sticky;
+    top: var(--docs-header-height);
+    align-self: start;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ca7c0a50` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a4b494cb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

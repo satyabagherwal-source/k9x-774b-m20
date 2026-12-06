@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T17:57:51.226Z",
+  "last_updated": "2026-12-06T18:09:02.668Z",
   "total_records": 3528,
   "domains": {
     "A": {
@@ -13672,8 +13672,8 @@
       "title": "Architecture Intelligence: software-mansion/react-native-reanimated Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-software-mansion-react-native-reanimated-architecture-intelligence-software-mans.md",
       "repository": "software-mansion/react-native-reanimated",
-      "content_hash": "d0c0e06e0ccd0805aa258c4d5adf97c5f148b2eb2e0e555b816bf88e2d4137dc",
-      "created_at": "2026-11-14T01:48:38.899Z"
+      "content_hash": "e83924a42d9ec2cf4ea1398f0e365c79a2d55034829af34af9adff03068cdd6e",
+      "created_at": "2026-12-06T18:08:47.521Z"
     },
     "domain_intelligence-architecture-intelligence-zeromicro-go-zero-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zeromicro-go-zero-core-invariants",
@@ -13741,8 +13741,8 @@
       "title": "Architecture Intelligence: software-mansion-react-native-reanimated-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-software-mansion-react-native-reanimated-learnings-architecture-intelligence-sof.md",
       "repository": "software-mansion-react-native-reanimated-learnings",
-      "content_hash": "b8bca3a2aee3eb1b0f48223b731a2986fba76544550f7547a6a02afeca9edc3b",
-      "created_at": "2026-11-14T01:49:13.667Z"
+      "content_hash": "2e9bf4329751b087df5f658680daa934f61e091d899f8926532fb06fda251983",
+      "created_at": "2026-12-06T18:08:58.989Z"
     },
     "domain_intelligence-architecture-intelligence-zeromicro-go-zero-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zeromicro-go-zero-learnings-core-invariants",
@@ -19178,8 +19178,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "4f57fa58e444a37d2027700add41aab99343ccc08fe0170478aafbb7219c975a",
-      "created_at": "2026-12-06T16:56:23.549Z"
+      "content_hash": "f5a510a5953b9885ca76583ee4a6a2a0db3efb0f362e3f2101c6f5e3227eff3d",
+      "created_at": "2026-12-06T18:09:02.668Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -31451,8 +31451,8 @@
       "title": "Architecture Intelligence: sqlpage/SQLPage Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqlpage-sqlpage-architecture-intelligence-sqlpage-sqlpage-core-invariants.md",
       "repository": "sqlpage/SQLPage",
-      "content_hash": "e6c2a2547b153655e7015db83448c14971682a8956b8adb89baa13569839447c",
-      "created_at": "2026-12-05T16:35:07.121Z"
+      "content_hash": "f4565dd3d76654d8f4c7a7a636d3738cc1edcde5a988452d7dc4ffe701486b53",
+      "created_at": "2026-12-06T18:08:54.820Z"
     },
     "domain_intelligence-technical-construction-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-",
@@ -31478,8 +31478,8 @@
       "title": "Architecture Intelligence: sqlpage-sqlpage-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqlpage-sqlpage-learnings-architecture-intelligence-sqlpage-sqlpage-learnings-co.md",
       "repository": "sqlpage-sqlpage-learnings",
-      "content_hash": "c4a5ca074908417d400ef2155b330435e3f0c1ec395a4f23fbf4875c5357f03c",
-      "created_at": "2026-12-05T16:35:12.953Z"
+      "content_hash": "1349fd7308790ed971dcd31707fb11dd07b115748d59c1dad0f6d3f181403d0a",
+      "created_at": "2026-12-06T18:09:00.521Z"
     },
     "domain_intelligence-architecture-intelligence-orange-opensource-hurl-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-orange-opensource-hurl-core-invariants",

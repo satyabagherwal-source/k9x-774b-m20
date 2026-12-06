@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T17:42:54.277Z",
-  "total_cycles_completed": 15815,
-  "total_learnings_persisted": 15815,
-  "total_rules_promoted": 13690,
+  "last_updated": "2026-12-06T18:08:54.285Z",
+  "total_cycles_completed": 15817,
+  "total_learnings_persisted": 15817,
+  "total_rules_promoted": 13692,
   "history": [
-    {
-      "timestamp": "2026-12-05T22:11:19.267Z",
-      "repository": "Ekam/Libra-TTS",
-      "learningId": "learn-huggingface-ekam-libra-tts",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T22:11:34.409Z",
-      "repository": "tursodatabase/turso",
-      "learningId": "learn-github-tursodatabase-turso",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T22:22:03.346Z",
       "repository": "NaiveAI/Naive-N0.5-Flash",
@@ -1403,6 +1389,20 @@
       "repository": "kube-rs/kube",
       "learningId": "learn-github-kube-rs-kube",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T18:08:46.983Z",
+      "repository": "software-mansion/react-native-reanimated",
+      "learningId": "learn-github-software-mansion-react-native-reanimated",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T18:08:54.285Z",
+      "repository": "sqlpage/SQLPage",
+      "learningId": "learn-github-sqlpage-sqlpage",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

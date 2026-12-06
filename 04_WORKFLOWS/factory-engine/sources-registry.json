@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T17:57:46.786Z",
-    "lastVerified": "2026-12-06T17:57:46.786Z",
+    "lastChecked": "2026-12-06T18:08:57.831Z",
+    "lastVerified": "2026-12-06T18:08:57.831Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -234,9 +234,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-06T17:15:02.461Z",
+    "lastChecked": "2026-12-06T18:08:50.829Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-06T17:15:02.461Z"
+    "lastVerified": "2026-12-06T18:08:50.829Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -917,9 +917,9 @@
   "devspace-sh-devspace": {
     "name": "devspace",
     "officialUrl": "https://github.com/devspace-sh/devspace",
-    "lastChecked": "2026-12-05T18:19:34.389Z",
+    "lastChecked": "2026-12-06T18:08:43.481Z",
     "revisionIdentifier": "8ff62607",
-    "lastVerified": "2026-12-05T18:19:34.389Z"
+    "lastVerified": "2026-12-06T18:08:43.481Z"
   },
   "bee-san-ciphey": {
     "name": "Ciphey",
@@ -1528,9 +1528,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-06T08:42:11.832Z",
+    "lastChecked": "2026-12-06T18:08:45.825Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-06T08:42:11.832Z"
+    "lastVerified": "2026-12-06T18:08:45.825Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -2976,14 +2976,14 @@
     "officialUrl": "https://github.com/software-mansion/react-native-reanimated",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-03T23:29:50.763Z",
-    "lastVerified": "2026-12-03T23:29:50.763Z",
+    "lastChecked": "2026-12-06T18:08:45.395Z",
+    "lastVerified": "2026-12-06T18:08:45.395Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-software-mansion-react-native-reanimated",
-    "contentHash": "38cc984060d3572f57515d1c25fcd2be0a32a6c8f60194d25b7fecbe3ec518c7",
+    "contentHash": "ea9627dee09ae350a254303661bdfa60f84ad63b345b2323cb6f58248307a130",
     "promotedRulesCount": 1,
-    "recentFixesCount": 16,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4000,9 +4000,9 @@
   "fujiapple852-trippy": {
     "name": "trippy",
     "officialUrl": "https://github.com/fujiapple852/trippy",
-    "lastChecked": "2026-12-05T09:26:57.220Z",
+    "lastChecked": "2026-12-06T18:08:35.858Z",
     "revisionIdentifier": "938605ba",
-    "lastVerified": "2026-12-05T09:26:57.220Z"
+    "lastVerified": "2026-12-06T18:08:35.858Z"
   },
   "hf-comfy-org-minimax-h3": {
     "name": "Comfy-Org/MiniMax-H3",
@@ -5350,12 +5350,12 @@
     "officialUrl": "https://github.com/sqlpage/SQLPage",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T16:35:05.624Z",
-    "lastVerified": "2026-12-05T16:35:05.624Z",
+    "lastChecked": "2026-12-06T18:08:52.785Z",
+    "lastVerified": "2026-12-06T18:08:52.785Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sqlpage-sqlpage",
-    "contentHash": "65c8dd257394b6e86a415287f600d54fd62ffe3530dd3c9487e2cea078fa3ab4",
+    "contentHash": "1f1e1209c93f75b802276bff9a6687eb66238bd0d9385876da08a14e41048b7d",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -9586,9 +9586,9 @@
   "ildrm-northstar-seo": {
     "name": "northstar-seo",
     "officialUrl": "https://github.com/ildrm/northstar-seo",
-    "lastChecked": "2026-12-02T15:18:16.229Z",
+    "lastChecked": "2026-12-06T18:08:38.395Z",
     "revisionIdentifier": "5ec9c7dc23",
-    "lastVerified": "2026-12-02T15:18:16.229Z"
+    "lastVerified": "2026-12-06T18:08:38.395Z"
   },
   "nsh07-tomato": {
     "name": "Tomato",

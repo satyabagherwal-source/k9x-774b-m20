@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T17:57:51.557Z",
+  "last_updated": "2026-12-06T18:09:02.668Z",
   "total_verified_learnings": 9237,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31576,
+  "total_items": 31581,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -224112,8 +224112,8 @@
       "slug": "software-mansion-react-native-reanimated",
       "platform": "github",
       "source_url": "https://github.com/software-mansion/react-native-reanimated",
-      "source_version": "9abf7cd4",
-      "content_hash": "38cc984060d3572f57515d1c25fcd2be0a32a6c8f60194d25b7fecbe3ec518c7",
+      "source_version": "1cd0ba2b",
+      "content_hash": "ea9627dee09ae350a254303661bdfa60f84ad63b345b2323cb6f58248307a130",
       "dossier_path": "07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md",
       "promoted_rules": [
@@ -224161,6 +224161,11 @@
           "number": 12129,
           "title": "do the layout work of an event before the next draw, not inside the ev",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12645,
+          "title": "keep iOS display link active between frames",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224168,7 +224173,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T23:29:51.889Z",
+      "verified_at": "2026-12-06T18:08:46.664Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224210,22 +224215,22 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-software-mansion-react-native-reanimated-architecture-intelligence-software-mans.md",
       "title": "Architecture Intelligence: software-mansion/react-native-reanimated Core Invariants",
       "repository": "software-mansion/react-native-reanimated",
-      "source_version": "1b66ac4d",
-      "content_hash": "d0c0e06e0ccd0805aa258c4d5adf97c5f148b2eb2e0e555b816bf88e2d4137dc",
+      "source_version": "1cd0ba2b",
+      "content_hash": "e83924a42d9ec2cf4ea1398f0e365c79a2d55034829af34af9adff03068cdd6e",
       "domain_letter": "G",
-      "persisted_at": "2026-11-14T01:48:38.899Z"
+      "persisted_at": "2026-12-06T18:08:47.521Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-software-mansion-react-native-": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-software-mansion-react-native-",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/software-mansion-react-native-screens-learnings-verification-protocol-empirical-.md",
-      "title": "Verification Protocol: Empirical Defect Shield for software-mansion-react-native-screens-learnings",
-      "repository": "software-mansion-react-native-screens-learnings",
+      "relative_path": "08_VERIFICATION/software-mansion-react-native-reanimated-learnings-verification-protocol-empiric.md",
+      "title": "Verification Protocol: Empirical Defect Shield for software-mansion-react-native-reanimated-learnings",
+      "repository": "software-mansion-react-native-reanimated-learnings",
       "source_version": "HEAD",
-      "content_hash": "8d2ea2933aaaff8dc0515d2b3279fd172faf88eea4748f6eb609eb78ddd86b3d",
+      "content_hash": "e801d8b58214be980130a8f4a5d98a3be70dec72e488a7404f0732c3dba23fc4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T01:40:49.446Z"
+      "persisted_at": "2026-12-06T18:08:59.232Z"
     },
     "learn-github-zeromicro-go-zero": {
       "learning_id": "learn-github-zeromicro-go-zero",
@@ -224367,9 +224372,9 @@
       "title": "Architecture Intelligence: software-mansion-react-native-reanimated-learnings Core Invariants",
       "repository": "software-mansion-react-native-reanimated-learnings",
       "source_version": "HEAD",
-      "content_hash": "b8bca3a2aee3eb1b0f48223b731a2986fba76544550f7547a6a02afeca9edc3b",
+      "content_hash": "2e9bf4329751b087df5f658680daa934f61e091d899f8926532fb06fda251983",
       "domain_letter": "G",
-      "persisted_at": "2026-11-14T01:49:13.667Z"
+      "persisted_at": "2026-12-06T18:08:58.989Z"
     },
     "candidate_directive-goctl-keep-imported-api-group-order-deterministic": {
       "item_id": "candidate_directive-goctl-keep-imported-api-group-order-deterministic",
@@ -244129,9 +244134,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f57fa58e444a37d2027700add41aab99343ccc08fe0170478aafbb7219c975a",
+      "content_hash": "f5a510a5953b9885ca76583ee4a6a2a0db3efb0f362e3f2101c6f5e3227eff3d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T16:56:23.549Z"
+      "persisted_at": "2026-12-06T18:09:02.668Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -298044,8 +298049,8 @@
       "slug": "sqlpage-sqlpage",
       "platform": "github",
       "source_url": "https://github.com/sqlpage/SQLPage",
-      "source_version": "739dcaee",
-      "content_hash": "65c8dd257394b6e86a415287f600d54fd62ffe3530dd3c9487e2cea078fa3ab4",
+      "source_version": "5bff60c6",
+      "content_hash": "1f1e1209c93f75b802276bff9a6687eb66238bd0d9385876da08a14e41048b7d",
       "dossier_path": "07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
       "promoted_rules": [
@@ -298108,6 +298113,11 @@
           "number": 11832,
           "title": "Make OIDC logs quieter and safer",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12646,
+          "title": "truncated SQL in component documentation",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -298115,7 +298125,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T16:35:06.305Z",
+      "verified_at": "2026-12-06T18:08:53.968Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -298157,10 +298167,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqlpage-sqlpage-architecture-intelligence-sqlpage-sqlpage-core-invariants.md",
       "title": "Architecture Intelligence: sqlpage/SQLPage Core Invariants",
       "repository": "sqlpage/SQLPage",
-      "source_version": "739dcaee",
-      "content_hash": "e6c2a2547b153655e7015db83448c14971682a8956b8adb89baa13569839447c",
+      "source_version": "5bff60c6",
+      "content_hash": "f4565dd3d76654d8f4c7a7a636d3738cc1edcde5a988452d7dc4ffe701486b53",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T16:35:07.121Z"
+      "persisted_at": "2026-12-06T18:08:54.820Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpage": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpage",
@@ -298169,10 +298179,10 @@
       "relative_path": "08_VERIFICATION/sqlpage-sqlpage-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpag.md",
       "title": "Verification Protocol: Empirical Defect Shield for sqlpage/SQLPage",
       "repository": "sqlpage/SQLPage",
-      "source_version": "739dcaee",
-      "content_hash": "89bff2e5351522fa4ed08c7d6263656b21034554a28b294671a6e5e3ee6debb8",
+      "source_version": "5bff60c6",
+      "content_hash": "60ff045872fd95df055f5ac0ca1463112abebe6b9e80356ec01d0f3a363644a4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T16:35:07.347Z"
+      "persisted_at": "2026-12-06T18:08:55.069Z"
     },
     "rule-9143": {
       "learning_id": "rule-9143",
@@ -298308,9 +298318,9 @@
       "title": "Architecture Intelligence: sqlpage-sqlpage-learnings Core Invariants",
       "repository": "sqlpage-sqlpage-learnings",
       "source_version": "HEAD",
-      "content_hash": "c4a5ca074908417d400ef2155b330435e3f0c1ec395a4f23fbf4875c5357f03c",
+      "content_hash": "1349fd7308790ed971dcd31707fb11dd07b115748d59c1dad0f6d3f181403d0a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T16:35:12.953Z"
+      "persisted_at": "2026-12-06T18:09:00.521Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpage-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpage-learnings",
@@ -298320,9 +298330,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sqlpage-sqlpage-learnings",
       "repository": "sqlpage-sqlpage-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf210a1775a80c078be6b9cb3f5d5adc267e95e16eb1b41fc8c7940d4c1a3165",
+      "content_hash": "16d27cb59b04f8b92f315d677d3f36eeb0ad82451d8044ab742c6c89502f86d2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T16:35:13.181Z"
+      "persisted_at": "2026-12-06T18:09:00.774Z"
     },
     "rule-9146": {
       "learning_id": "rule-9146",
@@ -438537,6 +438547,70 @@
       "content_hash": "9ed0ad598c27a73d5cb753ad593cbdb5c9173d67ac40d92402acd2a0f4c242d8",
       "domain_letter": "H",
       "persisted_at": "2026-12-06T17:43:00.959Z"
+    },
+    "rule-12645": {
+      "learning_id": "rule-12645",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12645,
+      "title": "keep iOS display link active between frames",
+      "source_url": "https://github.com/software-mansion/react-native-reanimated",
+      "source_version": "1cd0ba2b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T18:08:46.664Z"
+    },
+    "candidate_directive-keep-ios-display-link-active-between-frames": {
+      "item_id": "candidate_directive-keep-ios-display-link-active-between-frames",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NQU8-keep-ios-display-link-active-between-frames.md",
+      "title": "keep iOS display link active between frames",
+      "repository": "software-mansion/react-native-reanimated",
+      "source_version": "1cd0ba2b",
+      "content_hash": "20953eef1da44172e7cb3bc44f42b0800746ed1c7397df89c22b4f96f3145ad1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T18:08:47.265Z"
+    },
+    "rule-12646": {
+      "learning_id": "rule-12646",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12646,
+      "title": "truncated SQL in component documentation",
+      "source_url": "https://github.com/sqlpage/SQLPage",
+      "source_version": "5bff60c6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T18:08:53.968Z"
+    },
+    "candidate_directive-truncated-sql-in-component-documentation": {
+      "item_id": "candidate_directive-truncated-sql-in-component-documentation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O0VB-truncated-sql-in-component-documentation.md",
+      "title": "truncated SQL in component documentation",
+      "repository": "sqlpage-sqlpage-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ce4938269334ae17204cb4d138611141a6f14bd4f7d7989a4c96150f8222e95e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T18:09:00.263Z"
+    },
+    "candidate_directive-worklets-keep-ios-display-link-active-between-frames": {
+      "item_id": "candidate_directive-worklets-keep-ios-display-link-active-between-frames",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NZOE-worklets-keep-ios-display-link-active-between-frames.md",
+      "title": "Worklets): keep iOS display link active between frames",
+      "repository": "software-mansion-react-native-reanimated-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a8f55b01943edb1bab54194f9356788a2e58f3cdeb6d8487f6966e276ef046c2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T18:08:58.719Z"
     }
   },
   "ai-builder-brain": {

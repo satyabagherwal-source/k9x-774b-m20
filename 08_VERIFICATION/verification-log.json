@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-I0U5",
-    "timestamp": "2026-12-04T22:12:56.381Z",
-    "repository": "vespa-engine/vespa",
-    "learningId": "learn-github-vespa-engine-vespa",
-    "contentHash": "f79e3ce3b89b1ad5d627b2c68cdc8e1a05037d6a74c676c466c53913a54128b4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-UEP4",
-    "timestamp": "2026-12-04T22:22:34.216Z",
-    "repository": "outsourc-e/hermes-workspace",
-    "learningId": "learn-github-outsourc-e-hermes-workspace",
-    "contentHash": "8e2216f288c75883dab15c9c0f48ea6156ac98dcfdc4fe4e8836538076821033",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-UHIP",
     "timestamp": "2026-12-04T22:22:37.873Z",
     "repository": "openai/clip-vit-large-patch14",
@@ -7492,6 +7462,36 @@
     "contentHash": "23b99c641842fdc5f4a29e8f1ffa00db07fa1555f329a516f756a9dece148a6e",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-NQM3",
+    "timestamp": "2026-12-06T18:08:46.971Z",
+    "repository": "software-mansion/react-native-reanimated",
+    "learningId": "learn-github-software-mansion-react-native-reanimated",
+    "contentHash": "ea9627dee09ae350a254303661bdfa60f84ad63b345b2323cb6f58248307a130",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-NW8Y",
+    "timestamp": "2026-12-06T18:08:54.274Z",
+    "repository": "sqlpage/SQLPage",
+    "learningId": "learn-github-sqlpage-sqlpage",
+    "contentHash": "1f1e1209c93f75b802276bff9a6687eb66238bd0d9385876da08a14e41048b7d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
