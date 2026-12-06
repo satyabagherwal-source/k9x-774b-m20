@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-0GII",
-    "timestamp": "2026-12-04T06:35:29.562Z",
-    "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
-    "learningId": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
-    "contentHash": "0864967fd7eb9b7e8262272095af73874f4c63be92cc98b38da79536c261fab1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-DTV5",
     "timestamp": "2026-12-04T06:45:53.393Z",
     "repository": "tencent/Qwen3.8-27B-DSpine-b16",
@@ -7490,6 +7475,21 @@
     "repository": "astral-sh/ruff",
     "learningId": "learn-github-astral-sh-ruff",
     "contentHash": "8eeb613679d5de1b64e729ca2fabcddd24dd3c41b54157c8a20fec9a584a6375",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-GJDQ",
+    "timestamp": "2026-12-06T00:47:25.214Z",
+    "repository": "Qwen/Qwen3-8B",
+    "learningId": "learn-huggingface-qwen-qwen3-8b",
+    "contentHash": "eff0b774a78ffff7daf125ac9f69bcc0a7feb6d411c5aab41cde9c63d1d500aa",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

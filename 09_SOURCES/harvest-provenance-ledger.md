@@ -16570,3 +16570,4 @@ Every entry in this ledger must capture:
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `952672f5` | Multi-dimensional audit evidence | 2026-12-06T00:25:04.483Z |
 | `learn-huggingface-argmaxinc-whisperkit-coreml` | `https://huggingface.co/argmaxinc/whisperkit-coreml` | `hf-argmaxi` | Multi-dimensional audit evidence | 2026-12-06T00:36:12.506Z |
 | `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `123543c4` | Multi-dimensional audit evidence | 2026-12-06T00:36:15.637Z |
+| `learn-huggingface-qwen-qwen3-8b` | `https://huggingface.co/Qwen/Qwen3-8B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-06T00:47:25.220Z |

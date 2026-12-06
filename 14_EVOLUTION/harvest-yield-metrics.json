@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T00:36:15.723Z",
-  "total_cycles_completed": 15649,
-  "total_learnings_persisted": 15649,
+  "last_updated": "2026-12-06T00:47:25.227Z",
+  "total_cycles_completed": 15650,
+  "total_learnings_persisted": 15650,
   "total_rules_promoted": 13541,
   "history": [
-    {
-      "timestamp": "2026-12-05T07:14:05.177Z",
-      "repository": "XingChen-AGI/TeleOCR",
-      "learningId": "learn-huggingface-xingchen-agi-teleocr",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T07:14:08.284Z",
       "repository": "GitoxideLabs/gitoxide",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-06T00:36:15.723Z",
       "repository": "astral-sh/ruff",
       "learningId": "learn-github-astral-sh-ruff",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T00:47:25.227Z",
+      "repository": "Qwen/Qwen3-8B",
+      "learningId": "learn-huggingface-qwen-qwen3-8b",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
