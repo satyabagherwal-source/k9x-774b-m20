@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/karakeep-app-karakeep-learnings.md`  
 > **Source**: github ([https://github.com/karakeep-app/karakeep](https://github.com/karakeep-app/karakeep))  
-> **Source Version**: `9a10b1b0`  
+> **Source Version**: `481c712e`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T19:26:32.018Z  
+> **Timestamp**: 2026-12-06T11:03:49.571Z  
 > **Learning ID**: `learn-github-karakeep-app-karakeep`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/karakeep-app-karakeep-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/karakeep-app/karakeep](https://github.com/karakeep-app/karakeep))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T19:26:32.013Z  
+> **Harvest Timestamp**: 2026-12-06T11:03:49.567Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A self-hostable bookmark-everything app (links, notes and images) with AI-based automatic tagging and full text search
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 31023 stars
+- **Stars / Engagement**: 31063 stars
 
 ---
 
@@ -732,11 +732,11 @@ export function cleanupApiClient() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3423** (2026-11-29): **OPENAI_REASONING_EFFORT is ignored for image inference (image tagging and LLM OCR)**
-  *Symptoms*: ### Describe the Bug  NAI_REASONING_EFFORT is sent with text inference but not with image inference. OpenAIInferenceClient.inferFromText puts reasoning_effort in the request; inferFromImage doesn't (packages/shared/inference.ts). So image tagging and OCR_USE_LLM OCR always run at the model's default effort.  With a model that reasons by default, that empties the response. I run Gemma 4 (gemma4:12b) through Ollama's OpenAI-compatible endpoint with OPENAI_REASONING_EFFORT=none. Text bookmarks tag fine, using under 50 output tokens. Image bookmarks fail:  ``` [inference] inference job failed: Error: Got no message content from OpenAI: the model hit the output token limit (INFERENCE_MAX_OUTPUT_TOKENS) before producing an answer. ```  Sending the same image request by hand: without reasoning_effort it used all 1,024 tokens reasoning (33 s) and returned nothing; with reasoning_effort: "none" it returned 12 tags in 82 tokens (4 s).  ### Steps to Reproduce  1. Configure OPENAI_BASE_URL to an endpoint serving a reasoning model, plus OPENAI_REASONING_EFFORT=none, INFERENCE_MAX_OUTPUT_TOKENS=1024. 2. Save a text bookmark: tagged. 3. Upload an image: tagging fails with the error above (and with OCR_USE_LLM=true, OCR fails the same way).  ### Expected Behaviour  Image requests honour OPENAI_REASONING_EFFORT like text requests.  ### Screenshots or Additional Context  #3206 is the same gap on the other client: the Ollama client sends no think field at all. It suggests Ollama's /v1 endpoint 
+- **Issue #3476** (2026-12-05): **Bump @duckduckgo/autoconsent — DPG Media consent rule outdated, crawls of tweakers.net etc. now store the consent wall**
+  *Symptoms*: ### Describe the Bug  Since 2026-12-04, bookmarks for tweakers.net (DPG Media) end up on the DPG privacy gate (`myprivacy.dpgmedia.nl/consent?...`) instead of the article. The crawl is still marked as successful: stored HTML is ~700 bytes, title is "DPG Media Privacy Gate", screenshot/PDF show the consent wall, and AI tagging is skipped ("No content found"). The same kind of link crawled correctly on 2026-12-03 without any change on my side (no restart, same images).  ### Steps to Reproduce  1. Run Karakeep 0.35.0 with the crawler's autoconsent enabled (default). 2. Bookmark a tweakers.net page, e.g. https://tweakers.net/downloads/79290/memtest86+-910.html 3. The crawler is redirected to myprivacy.dpgmedia.nl/consent and the consent page is stored as the bookmark's content.  ### Expected Behaviour  The DPG consent dialog is rejected and the article is crawled, as it was until 2026-12-03. If the consent wall can't be passed, the crawl should not be reported as a success with the consent page as content.  ### Screenshots or Additional Context  **Likely cause** Karakeep 0.35.0 ships `@duckduckgo/autoconsent` 16.6.0. Its `dpgmedia-nl` rule still targets `#pg-root-shadow-host`. DPG has since renamed this element twice; autoconsent fixed it upstream: - `#pg-shadow-host-dom` → duckduckgo/autoconsent#2042 (v16.60.0) - `#pg-dom-shadow-host` → duckduckgo/autoconsent#2838 (v18.10.0, merged 2026-11-23)  According to #2838, without the updated rule only autoconsent's heuristic fallback ha
 
-- **Issue #3410** (2026-11-24): **App: Connection fails with trusted self-signed certificate**
-  *Symptoms*: ### Describe the Bug  Karakeep iOS app cannot connect to my self-hosted server within my network. The connection test reports:  > Network connection failed: The Internet connection appears to be offline.  Server address configured in the app: `https://keep.home`  The same URL opens successfully in Safari on the iPhone. The server uses a self-signed TLS certificate that is trusted on iOS.   ### Steps to Reproduce  1. Configure the iOS app with `https://keep.home` (Karakeep instance running). 2. Run the connection test. 3. Observe that the test fails with the error above. 4. Open `https://keep.home` in Safari on the same iPhone; it loads successfully.  ### Expected Behaviour  The app should connect to the server, or show a diagnostic error that identifies the cause, such as a TLS certificate or hostname validation failure.   ### Screenshots or Additional Context  - The server is self-hosted. - The certificate is self-signed and trusted on iOS. - The configured address is `https://keep.home`. - Connection test output: `Network connection failed: The Internet connection appears to be offline.`  ### Device Details  iPhone 17 Pro, iOS 27.2.1  ### Exact Karakeep Version  v1.15.3  ### Environment Details  _No response_  ### Debug Logs  _No response_  ### Have you checked the troubleshooting guide?  - [x] I have checked the troubleshooting guide and I haven't found a solution to my problem
+- **Issue #3474** (2026-12-05): **Karakeep crashes with illegal instruction (SIGILL) on older AMD x86_64 CPUs**
+  *Symptoms*: ### Describe the Bug  # Karakeep crashes with illegal instruction (SIGILL) on older AMD x86_64 CPUs  **Summary**  Karakeep's web application repeatedly crashes when processing bookmark previews on an older AMD x86_64 processor. The kernel reports illegal-instruction faults inside `libvips-cpp.so.8.18.7`.  This appears to be a CPU instruction-set compatibility issue: the bundled image-processing library uses instructions not supported by the host CPU.  ### Environment  - **Karakeep:** Docker image `ghcr.io/karakeep-app/karakeep:release` - **Host OS:** Debian 13 (Trixie) - **Kernel:** Linux 6.12.117-amd64 - **CPU:** AMD Turion II Neo N54L (HP Microserver Gen7) - **Architecture:** x86_64 - **RAM:** 16 GB - **Next.js:** 16.4.1 - **libvips:** 8.18.7  ### CPU capabilities  The processor does not support SSE4.1 or SSE4.2.  Relevant CPU flags include:  ```text sse sse2 pni cx16 popcnt ```  Neither `sse4_1` nor `sse4_2` is present.  ### Problem  When adding a bookmark, the application attempts to process its preview or associated image. The web application then crashes and its internal service restarts.  The Docker container itself remains running and is not OOM-killed.  The host kernel reports repeated illegal-instruction faults:  ```text traps: next-server ... trap invalid opcode ... in libvips-cpp.so.8.18.7 traps: MainThread ... trap invalid opcode ... in libvips-cpp.so.8.18.7 ```  Multiple core dumps were generated in:  ```text /app/apps/web/core.* ```  ### Troubleshooting perform
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -753,65 +753,783 @@ export function cleanupApiClient() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9a10b1b0` (2026-12-03)
-**Commit Message**: docs: update S3 region requirement in environment variables documentation (#3457)
+### Incident Patch 1: `291db904` (2026-12-05)
+**Commit Message**: fix(workers): improve bot-block detection and blocked-render fallback (#3494)
 
-**File**: `docs/docs/03-configuration/01-environment-variables.md` (modified, +1/-1)
+**File**: `apps/workers/scripts/parseHtmlSubprocess.ts` (modified, +3/-0)
 ```diff
-@@ -43,7 +43,7 @@ Karakeep supports two storage backends for assets: local filesystem (default) an
- | Name                             | Required          | Default | Description                                                                                               |
- | -------------------------------- | ----------------- | ------- | --------------------------------------------------------------------------------------------------------- |
- | ASSET_STORE_S3_ENDPOINT          | No                | Not set | The S3 endpoint URL. Required for S3-compatible services like MinIO. **Setting this enables S3 storage**. |
--| ASSET_STORE_S3_REGION            | No                | Not set | The S3 region to use.                                                                                     |
-+| ASSET_STORE_S3_REGION            | Yes when using S3 | Not set | The S3 region to use.                                                                                     |
- | ASSET_STORE_S3_BUCKET            | Yes when using S3 | Not set | The S3 bucket name where assets will be stored.                                                           |
- | ASSET_STORE_S3_ACCESS_KEY_ID     | Yes when using S3 | Not set | The S3 access key ID for authentication.                                                                  |
- | ASSET_STORE_S3_SECRET_ACCESS_KEY | Yes when using S3 | Not set | The S3 secret access key for authentication.                                                              |
+@@ -61,6 +61,7 @@ async function main() {
+   logger.info(`[Crawler][${jobId}] Done extracting metadata from the page.`);
+ 
+   let readableContent: { content: string } | null = null;
++  let contentProvidedByAdapter = false;
+   let readerViewAssessment: ReaderViewAssessment | null = null;
+   if (!metadataOnly) {
+     // Loaded on demand: jsdom and Defuddle are slow to load, and metadata-only
+@@ -88,6 +89,7 @@ async function main() {
+       }
+     }
+     if (providedContent) {
++      contentProvidedByAdapter = true;
+       ({ readableContent, readerViewAssessment } = sanitizeProvidedContent(
+         providedContent,
+         htmlContent,
+@@ -110,6 +112,7 @@ async function main() {
+   const output = parseSubprocessOutputSchema.parse({
+     metadata: meta,
+     readableContent,
++    contentProvidedByAdapter,
+     readerViewAssessment,
+   });
+ 
+```
+
+**File**: `apps/workers/workers/crawlerWorker.ts` (modified, +188/-100)
+```diff
+@@ -101,7 +101,10 @@ import {
+   isDeepPathRedirectedToRoot,
+   resolveMetadata,
+ } from "./utils/html/metadataResolver";
+-import { applyChallengePageAssessment } from "./utils/html/readerViewAssessment";
++import {
++  applyChallengePageAssessment,
++  unavailableReaderViewAssessment,
++} from "./utils/html/readerViewAssessment";
+ 
+ const crawler: Crawler = serverConfig.sandbox.url
+   ? remoteCrawler
+@@ -400,16 +403,20 @@ async function runCrawler(
+         contentAssetId: oldContentAssetId,
+       },
+       precrawledArchiveAssetId,
++      previouslyCrawled: crawledAt !== null,
+       forceStorePdf: storePdf ?? false,
+       numRetriesLeft,
+       probeMetadataPromise,
+     });
+ 
+     await enqueuePostCrawlJobs(ctx, job);
+ 
+-    // Do the archival as a separate last step as it has the potential for failure
++    // Do the archival as a separate last step as it has the potential for failure.
++    // Skip archiving blocked/challenge pages so we don't store a bot wall (or
++    // overwrite a good archive from an earlier crawl).
+     if (
+       !precrawledArchiveAssetId &&
++      !page.renderBlocked &&
+       (serverConfig.crawler.fullPageArchive || archiveFullPage)
+     ) {
+       await storeFullPageArchive(
+@@ -663,6 +670,7 @@ interface CrawlAndParseUrlArgs {
+     contentAssetId: string | undefined;
+   };
+   precrawledArchiveAssetId: string | undefined;
++  previouslyCrawled: boolean;
+   forceStorePdf: boolean;
+   numRetriesLeft: number;
+   probeMetadataPromise: Promise<ParseSubprocessOutput["metadata"] | null>;
+@@ -678,11 +686,12 @@ const crawlAndParseUrl = traced(
+   async (
+     ctx: CrawlContext,
+     args: CrawlAndParseUrlArgs,
+-  ): Promise<{ htmlContent: string; url: string }> => {
++  ): Promise<{ htmlContent: string; url: string; renderBlocked: boolean }> => {
+     const { userId, jobId, bookmarkId, abortSignal, runProxy, log } = ctx;
+     const {
+       oldAssets,
+       precrawledArchiveAssetId,
++      previouslyCrawled,
+       forceStorePdf,
+       numRetriesLeft,
+       probeMetadataPromise,
+@@ -778,6 +787,7 @@ const crawlAndParseUrl = traced(
+     const {
+       metadata: renderMeta,
+       readableContent: parsedReadableContent,
++      contentProvidedByAdapter,
+       readerViewAssessment,
+     } = parsed;
+ 
+@@ -789,24 +799,38 @@ const crawlAndParseUrl = traced(
+ 
+     // On the last retry attempt the crawl proceeds despite a blocked status
+     // code, and some bot walls serve their challenge page with a 200; in
+-    // both cases don't let that page's metadata override clean values from
+-    // the preflight probe.
+-    const renderIsChallengePage = isLikelyChallengePage({
+-      title: renderMeta.title,
+-      htmlContent,
+-    });
++    // both cases discard browser captures (screenshot, PDF, full-page archive)
++    // and avoid clearing existing metadata. When no site adapter supplied real
++    // content via API, also discard the challenge page's metadata and text.
++    const renderIsChallengePage =
++      isLikelyChallengePage({
++        title: renderMeta.title,
++        htmlContent,
++      }) ||
++      isLikelyChallengePage({
++        title: extractHtmlTitle(htmlContent),
++      });
+     const renderBlocked =
+       shouldRetryCrawlStatusCode(statusCode) || renderIsChallengePage;
++    const discardBlockedContent = renderBlocked && !contentProvidedByAdapter;
+     const renderRedirectedToRoot = isDeepPathRedirectedToRoot(
+       ctx.url,
+       browserUrl,
+     );
+     addLogFields<"crawlerWorker.run">({
+       "crawler.render_blocked": renderBlocked,
+     });
+-    if (renderBlocked && probeMetadata) {
++    if (renderBlocked && contentProvidedByAdapter) {
++      log.info(
++        `The rendered page looks blocked (status ${statusCode}), but a site adapter provided content; keeping adapter content and discarding blocked browser captures.`,
++      );
++    } else if (discardBlockedContent && probeMetadata) {
+       log.info(
+-        `The rendered page looks blocked (status ${statusCode}); preferring preflight probe metadata.`,
++        `The rendered page looks blocked (status ${statusCode}); using preflight probe metadata and discarding blocked render content.`,
++      );
++    } else if (discardBlockedContent) {
++      log.info(
++        `The rendered page looks blocked (status ${statusCode}) with no clean probe metadata; discarding blocked render metadata and content.`,
+       );
+     } else if (renderRedirectedToRoot && probeMetadata) {
+       log.info(
+@@ -817,11 +841,11 @@ const crawlAndParseUrl = traced(
+       renderMeta,
+       probeMetadata,
+       renderBlocked || renderRedirectedToRoot,
++      { discardRender: discardBlockedContent },
+     );
+-    const finalReaderViewAssessment = applyChallengePageAssessment(
+-      readerViewAssessment,
+-      renderIsChallengePage,
+-    );
++    const finalReaderViewAssessment = discardBlockedContent
++      ? applyChallengePageAssessment(unavailableReaderViewAssessment(), true)
++      : readerViewAssessment;
+ 
+     const parseDate = (date: string | 
+```
+
+**File**: `apps/workers/workers/utils/html/htmlPreprocess.ts` (modified, +5/-4)
+```diff
+@@ -77,7 +77,7 @@ function isTagBoundaryChar(code: number): boolean {
+  *   unquoted value and still close at the next `>`.
+  * Returns -1 if unclosed.
+  */
+-function findStartTagEnd(html: string, start: number): number {
++export function findStartTagEnd(html: string, start: number): number {
+   const len = html.length;
+   // 0 = before attr name, 1 = attr name, 2 = after attr name,
+   // 3 = before attr value, 4 = unquoted attr value
+@@ -161,7 +161,7 @@ function matchesAsciiLowerTagAt(
+  * `tagName` must consist strictly of lowercase ASCII letters (`a-z`).
+  * Strictly linear across the document.
+  */
+-function findCloseTag(
++export function findCloseTag(
+   html: string,
+   tagName: string,
+   contentStart: number,
+@@ -197,10 +197,11 @@ function findScriptCloseTag(
+   if (!firstClose) {
+     return null;
+   }
+-  const firstComment = html.indexOf("<!--", contentStart);
+-  if (firstComment === -1 || firstComment > firstClose.start) {
++  const relComment = html.slice(contentStart, firstClose.start).indexOf("<!--");
++  if (relComment === -1) {
+     return firstClose;
+   }
++  const firstComment = contentStart + relComment;
+ 
+   const len = html.length;
+   let escaped = false;
+```
+
+**File**: `apps/workers/workers/utils/html/interstitials.test.ts` (modified, +158/-0)
+```diff
+@@ -27,6 +27,10 @@ describe("isLikelyChallengePage", () => {
+       isLikelyChallengePage({ title: "Before you continue to Google" }),
+     ).toBe(true);
+     expect(isLikelyChallengePage({ title: "安全验证 - 知乎" })).toBe(true);
++    expect(
++      isLikelyChallengePage({ title: "Bloomberg - Are you a robot?" }),
++    ).toBe(true);
++    expect(isLikelyChallengePage({ title: "Error Page | eBay" })).toBe(true);
+   });
+ 
+   it("does not match challenge titles as substrings of real titles", () => {
+@@ -59,6 +63,129 @@ describe("isLikelyChallengePage", () => {
+         htmlContent: `<html><body><p>Checking your browser before accessing example.com</p></body></html>`,
+       }),
+     ).toBe(true);
++    expect(
++      isLikelyChallengePage({
++        htmlContent: `<html><body><noscript><p>Enable JavaScript and cookies to continue</p></noscript></body></html>`,
++      }),
++    ).toBe(true);
++    expect(
++      isLikelyChallengePage({
++        title: "Reddit",
++        htmlContent: `<html><body><form><input type="hidden" name="js_challenge" value="1"/><input type="hidden" name="jsc_token" value="abc"/></form></body></html>`,
++      }),
++    ).toBe(true);
++    expect(
++      isLikelyChallengePage({
++        title: "Amazon.com",
++        htmlContent: `<html><body><h4>Click the button below to continue shopping</h4><form action="/errors_page/validateCaptcha"></form></body></html>`,
++      }),
++    ).toBe(true);
++    expect(
++      isLikelyChallengePage({
++        title: "Welcome to Reddit",
++        htmlContent: `<html><body><h1>Log in to use old Reddit</h1></body></html>`,
++      }),
++    ).toBe(true);
++    expect(
++      isLikelyChallengePage({
++        title: "Sorry...",
++        htmlContent: `<html><body><p>Our systems have detected unusual traffic from your computer network.</p></body></html>`,
++      }),
++    ).toBe(true);
++  });
++
++  it("still detects challenge markers when injected styles or SVGs inflate raw HTML past the cap", () => {
++    const ghosteryStyle = `<style>${".ad{display:none}".repeat(8_000)}</style>`;
++    const bigSvg = `<svg>${"<path d='M0 0'/>".repeat(8_000)}</svg>`;
++    const cfBloated = `<html><head>${ghosteryStyle}</head><body><script>window._cf_chl_opt={};</script><p>Enable JavaScript and cookies to continue</p></body></html>`;
++    const oldRedditBloated = `<html><head>${ghosteryStyle}</head><body>${bigSvg}<h1>Log in to use old Reddit</h1></body></html>`;
++    expect(cfBloated.length).toBeGreaterThan(115_000);
++    expect(oldRedditBloated.length).toBeGreaterThan(115_000);
++    expect(isLikelyChallengePage({ htmlContent: cfBloated })).toBe(true);
++    expect(
++      isLikelyChallengePage({
++        title: "Welcome to Reddit",
++        htmlContent: oldRedditBloated,
++      }),
++    ).toBe(true);
++    expect(isHumanOnlyInterstitial("Welcome to Reddit", oldRedditBloated)).toBe(
++      true,
++    );
++  });
++
++  it("handles uppercase, self-closing, custom, and unclosed skipped tags safely", () => {
++    const uppercaseAndSelfClosing =
++      `<html><head><STYLE type="text/css">${".a{color:red}".repeat(8_000)}</STYLE ></head>` +
++      `<body><svg viewBox="0 0 1 1"/><h1>Log in to use old Reddit</h1></body></html>`;
++    expect(uppercaseAndSelfClosing.length).toBeGreaterThan(100_000);
++    expect(
++      isLikelyChallengePage({ htmlContent: uppercaseAndSelfClosing }),
++    ).toBe(true);
++
++    // Custom tags like <svg-icon> are real content, not skipped <svg> blocks.
++    const largeCustomTagArticle =
++      `<html><body><svg-icon>${"lorem ipsum ".repeat(10_000)}</svg-icon>` +
++      `<p>Checking your browser before accessing</p></body></html>`;
++    expect(isLikelyChallengePage({ htmlContent: largeCustomTagArticle })).toBe(
++      false,
++    );
++
++    // Unclosed <style> terminates linearly without backtracking and counts
++    // trailing markup so a large article quoting a marker isn't flagged.
++    const unclosedStyle =
++      `<html><head><style>${".a{color:red}".repeat(10_000)}` +
++      `<p>Checking your browser before accessing</p>`;
++    expect(isLikelyChallengePage({ htmlContent: unclosedStyle })).toBe(false);
++
++    // Quoted `/>` inside an attribute must not be mistaken for a self-closing
++    // tag, so the `<svg>` body is still skipped.
++    const quotedAttrSvg =
++      `<html><body><svg data-html="<br/>">${"<path d='M0 0'/>".repeat(8_000)}</svg>` +
++      `<h1>Log in to use old Reddit</h1></body></html>`;
++    expect(quotedAttrSvg.length).toBeGreaterThan(100_000);
++    expect(isLikelyChallengePage({ htmlContent: quotedAttrSvg })).toBe(true);
++  });
++
++  it("ignores markers inside large JSON or streaming hydration scripts that exceed the size cap", () => {
++    const nextData = JSON.stringify({
++      props: {
++        article:
++          'Cloudflare shows "checking your browser before accessing", sets cf_chl_opt, and old Reddit says "Log in to use old Reddit". ' +
++          "lorem ipsum ".repeat(15_000),
++      },
++    });
++    const ssrPage =
++      `<html><head><title>How Bot Prote
+```
+
+**File**: `apps/workers/workers/utils/html/interstitials.ts` (modified, +217/-28)
+```diff
+@@ -3,19 +3,31 @@
+ // listed here; site-specific walls live in each site's adapter (`./sites`).
+ import { decode as decodeHtmlEntities } from "html-entities";
+ 
++import { findCloseTag, findStartTagEnd } from "./htmlPreprocess";
+ import { SITE_HUMAN_ONLY_BODY_MARKERS, SITE_HUMAN_ONLY_TITLES } from "./sites";
+ 
+ /**
+- * Challenge or consent interstitial titles that require human interaction and
+- * never clear on their own by waiting in the browser or retrying.
++ * Challenge, error or consent interstitial titles that require human
++ * interaction (or are static block pages) and never clear on their own by
++ * waiting in the browser.
+  */
+-const NON_WAITABLE_CHALLENGE_TITLES = new Set(SITE_HUMAN_ONLY_TITLES);
++const NON_WAITABLE_CHALLENGE_TITLES = new Set([
++  // Bloomberg / PerimeterX interactive captcha
++  "bloomberg - are you a robot?",
++  // eBay / Akamai static block page
++  "error page | ebay",
++  ...SITE_HUMAN_ONLY_TITLES,
++]);
+ 
+ /**
+  * Body markers for human-solved verification interstitials that will not
+- * clear by waiting or retrying.
++ * clear by waiting in the browser.
+  */
+-const NON_WAITABLE_BODY_MARKERS = SITE_HUMAN_ONLY_BODY_MARKERS;
++const NON_WAITABLE_BODY_MARKERS = [
++  // PerimeterX interactive "Press & Hold" captcha block page
++  "px-captcha",
++  ...SITE_HUMAN_ONLY_BODY_MARKERS,
++];
+ 
+ /**
+  * Exact (lowercased, trimmed) page titles used by common bot-protection
+@@ -71,33 +83,194 @@ const CHALLENGE_PAGE_BODY_MARKERS = [
+   "checking your browser before accessing",
+   "enable javascript and cookies to continue",
+   "verifying you are human",
+-  // PerimeterX captcha block page
+-  "px-captcha",
+   // DataDome captcha host (only referenced from its block page)
+   "captcha-delivery.com",
+   // Akamai / Apache-style forbidden pages
+   "you don't have permission to access",
++  // Reddit auto-submitting JS challenge form (served on plain-HTTP probes)
++  'name="js_challenge"',
++  'name="jsc_token"',
+   ...NON_WAITABLE_BODY_MARKERS,
+ ];
+ 
++function buildMarkerPattern(markers: readonly string[]): RegExp | null {
++  if (markers.length === 0) {
++    return null;
++  }
++  const escaped = markers.map((marker) =>
++    marker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
++  );
++  return new RegExp(escaped.join("|"), "i");
++}
++
++const CHALLENGE_PAGE_BODY_PATTERN = buildMarkerPattern(
++  CHALLENGE_PAGE_BODY_MARKERS,
++);
++const NON_WAITABLE_BODY_PATTERN = buildMarkerPattern(NON_WAITABLE_BODY_MARKERS);
++
+ /**
+- * Challenge and block pages are tiny; real articles are not. Body markers are
+- * only searched in small documents so an article merely *quoting* interstitial
+- * copy (e.g. a post about bot protection) isn't misclassified.
++ * Challenge and block pages have very little markup; real articles and large
++ * JS-hydrated SPAs do not. Body markers are only searched when the HTML
++ * excluding visual bloat (`<style>` — including Ghostery's ~37KB injected
++ * stylesheet — and inline `<svg>` illustrations) fits within this cap.
++ * `<script>` blocks remain counted so large hydration payloads (`__NEXT_DATA__`,
++ * `self.__next_f`, etc.) naturally exceed the gate without special-casing.
+  */
+-const CHALLENGE_PAGE_MAX_HTML_LENGTH = 100_000;
++const CHALLENGE_PAGE_MAX_HTML_LENGTH = 115_000;
++const SKIPPED_VISUAL_TAGS = ["style", "svg"];
++
++function isAsciiWhitespace(code: number): boolean {
++  return (
++    code === 32 /* space */ ||
++    code === 9 /* \t */ ||
++    code === 10 /* \n */ ||
++    code === 13 /* \r */ ||
++    code === 12 /* \f */
++  );
++}
++
++function isOpenTagBoundary(code: number): boolean {
++  return code === 62 /* > */ || code === 47 /* / */ || isAsciiWhitespace(code);
++}
++
++function matchesTagNameAt(html: string, start: number, tag: string): boolean {
++  for (let i = 0; i < tag.length; i++) {
++    let code = html.charCodeAt(start + i);
++    if (code >= 65 && code <= 90) {
++      code += 32;
++    }
++    if (code !== tag.charCodeAt(i)) {
++      return false;
++    }
++  }
++  return true;
++}
+ 
+ /**
+- * The text of the document's <title>, for when the page isn't parsed. A regex
+- * is enough here: it's only used to match the short, plain titles of
+- * challenge pages.
++ * Single-pass scanner that strips `<style>` and `<svg>` blocks and checks
++ * whether the remaining HTML fits within `CHALLENGE_PAGE_MAX_HTML_LENGTH`.
++ * Exits early with `null` (and zero string allocations) as soon as the limit
++ * is exceeded.
++ */
++function stripVisualBloatIfSmall(html: string): string | null {
++  const len = html.length;
++  let keptLen = 0;
++  let copyFrom = 0;
++  let pos = 0;
++  const keptRanges: number[] = [];
++
++  while (pos < len) {
++    const lt = html.indexOf("<", pos);
++    if (lt === -1) {
++      keptLen += len - pos;
++      if (keptLen > CHALLENGE_PAGE_MAX_HTML_LENGTH) {
++        return null;
++      }
++      break;
++    }
++    keptLen += lt - pos;
++    if (keptLen > CHALLENGE_PAGE_MAX_HTML_LENGTH) {
++      return null;
++    }
++
++    let matchedTag: string | null = null;
++    const nameStart = lt + 1;
++    for 
+```
+
+**File**: `apps/workers/workers/utils/html/metadataResolver.test.ts` (modified, +37/-0)
+```diff
+@@ -65,6 +65,43 @@ describe("resolveMetadata", () => {
+     expect(resolved.lang).toBe("en");
+   });
+ 
++  it("discards blocked render metadata when discardRender is true and keeps only probe fields", () => {
++    const resolvedWithProbe = resolveMetadata(
++      meta({
++        title: "Before you continue to YouTube",
++        description: "Cookie consent copy",
++        image: "https://consent.youtube.com/logo.png",
++        author: "Blocked Author",
++      }),
++      meta({
++        title: "MrBeast",
++        description: "Channel description",
++        image: "https://yt3.ggpht.com/banner.jpg",
++      }),
++      true,
++      { discardRender: true },
++    );
++    expect(resolvedWithProbe).toEqual(
++      meta({
++        title: "MrBeast",
++        description: "Channel description",
++        image: "https://yt3.ggpht.com/banner.jpg",
++      }),
++    );
++
++    const resolvedWithoutProbe = resolveMetadata(
++      meta({
++        title: "Just a moment...",
++        description: "Performing security verification",
++        publisher: "Cloudflare",
++      }),
++      null,
++      true,
++      { discardRender: true },
++    );
++    expect(resolvedWithoutProbe).toEqual(meta({}));
++  });
++
+   it("does not mutate its inputs", () => {
+     const render = meta({ title: null });
+     const probe = meta({ title: "Probe Title" });
+```
+
+**File**: `apps/workers/workers/utils/html/metadataResolver.ts` (modified, +30/-3)
+```diff
+@@ -37,18 +37,45 @@ export function isDeepPathRedirectedToRoot(
+   }
+ }
+ 
++export interface ResolveMetadataOptions {
++  /**
++   * When true, the rendered page was blocked (e.g. a 403/429/5xx error page or
++   * a bot/login/consent wall), so its metadata is discarded rather than
++   * leaking challenge copy ("Just a moment...", "Are you a robot?") into
++   * fields the preflight probe didn't supply.
++   */
++  discardRender?: boolean;
++}
++
+ /**
+  * Merges the browser render's metadata with the preflight probe's, per field.
+  * The render normally wins (it sees the post-JS DOM), with the probe filling
+- * gaps. When `preferProbe` is true (e.g. a blocked/challenge render or a
+- * deep-path URL that bounced to the site's bare root homepage), the probe's
+- * values take precedence instead and the render only fills gaps.
++ * gaps. When `preferProbe` is true (e.g. a deep-path URL that bounced to the
++ * site's bare root homepage), the probe's values take precedence instead and
++ * the render only fills gaps. When `options.discardRender` is true (a blocked
++ * or challenge render), only probe metadata is kept and render fields are
++ * cleared so challenge copy never lands in the bookmark.
+  */
+ export function resolveMetadata(
+   renderMeta: ParseSubprocessOutput["metadata"],
+   probeMeta: ParseSubprocessOutput["metadata"] | null,
+   preferProbe: boolean,
++  options?: ResolveMetadataOptions,
+ ): ParseSubprocessOutput["metadata"] {
++  if (options?.discardRender) {
++    const fromProbe = (value: string | null | undefined): string | null =>
++      value || null;
++    return {
++      title: fromProbe(probeMeta?.title),
++      description: fromProbe(probeMeta?.description),
++      image: fromProbe(probeMeta?.image),
++      logo: fromProbe(probeMeta?.logo),
++      author: fromProbe(probeMeta?.author),
++      publisher: fromProbe(probeMeta?.publisher),
++      datePublished: fromProbe(probeMeta?.datePublished),
++      dateModified: fromProbe(probeMeta?.dateModified),
++    };
++  }
+   if (!probeMeta) {
+     return renderMeta;
+   }
+```
+
+**File**: `apps/workers/workers/utils/html/parseHtmlSubprocessIpc.ts` (modified, +1/-0)
+```diff
+@@ -30,6 +30,7 @@ export const parseSubprocessMetadataSchema = z.looseObject({
+ export const parseSubprocessOutputSchema = z.object({
+   metadata: parseSubprocessMetadataSchema,
+   readableContent: z.object({ content: z.string() }).nullable(),
++  contentProvidedByAdapter: z.boolean().optional(),
+   readerViewAssessment: z
+     .object({
+       status: zReaderViewStatusSchema,
 ```
 
 ---
 
-### Incident Patch 2: `c46824a9` (2026-12-03)
-**Commit Message**: fix(ai): expand $aiTags to tags never attached by a human (#3461)
+### Incident Patch 2: `b231f6bc` (2026-12-05)
+**Commit Message**: fix: cap the length of bookmark text and notes
 
-$aiTags used the same filter as $userTags, so it listed human-attached
-tags instead of excluding them.
+Text bookmark content and notes had no length limit, so a user could
+store multi-megabyte values that bloat the database and get returned in
+full on every read. Requests to create, update and stage imported
+bookmarks now reject text over 100,000 characters and notes over 50,000.
+The importer truncates them to the limit, like it already does for
+titles, so one oversized item doesn't fail a whole import batch.
+Response schemas are unchanged, so existing bookmarks stay readable.
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `apps/web/components/settings/AISettings.tsx` (modified, +1/-1)
+**File**: `packages/open-api/karakeep-openapi-spec.json` (modified, +8/-4)
 ```diff
-@@ -795,7 +795,7 @@ function expandTagPlaceholders(
- ): string[] {
-   const tagsStr = `[${tags.map((t) => t.name).join(", ")}]`;
-   const aiTagsStr = `[${tags
--    .filter((t) => t.numBookmarksByAttachedType["human"] ?? true)
-+    .filter((t) => (t.numBookmarksByAttachedType["human"] ?? 0) === 0)
-     .map((t) => t.name)
-     .join(", ")}]`;
-   const userTagsStr = `[${tags
+@@ -1151,7 +1151,8 @@
+                         "type": "boolean"
+                       },
+                       "note": {
+-                        "type": "string"
++                        "type": "string",
++                        "maxLength": 50000
+                       },
+                       "summary": {
+                         "type": "string"
+@@ -1219,7 +1220,8 @@
+                             ]
+                           },
+                           "text": {
+-                            "type": "string"
++                            "type": "string",
++                            "maxLength": 100000
+                           },
+                           "sourceUrl": {
+                             "type": "string"
+@@ -1628,7 +1630,8 @@
+                     "nullable": true
+                   },
+                   "note": {
+-                    "type": "string"
++                    "type": "string",
++                    "maxLength": 50000
+                   },
+                   "title": {
+                     "type": "string",
+@@ -1667,7 +1670,8 @@
+                   },
+                   "text": {
+                     "type": "string",
+-                    "nullable": true
++                    "nullable": true,
++                    "maxLength": 100000
+                   },
+                   "assetContent": {
+                     "type": "string",
 ```
 
-**File**: `apps/workers/workers/inference/tagging.ts` (modified, +1/-1)
+**File**: `packages/shared/import-export/importer.ts` (modified, +6/-2)
 ```diff
-@@ -220,7 +220,7 @@ async function replaceTagsPlaceholders(
-   const tags = (await api.tags.list({})).tags;
-   const tagsString = `[${tags.map((tag) => tag.name).join(", ")}]`;
-   const aiTagsString = `[${tags
--    .filter((tag) => tag.numBookmarksByAttachedType.human ?? true)
-+    .filter((tag) => (tag.numBookmarksByAttachedType.human ?? 0) === 0)
-     .map((tag) => tag.name)
-     .join(", ")}]`;
-   const userTagsString = `[${tags
+@@ -1,3 +1,7 @@
++import {
++  MAX_BOOKMARK_NOTE_LENGTH,
++  MAX_BOOKMARK_TEXT_LENGTH,
++} from "../types/bookmarks";
+ import { MAX_LIST_NAME_LENGTH } from "../types/lists";
+ import { ImportSource, ParsedImportFile, parseImportFile } from "./parsers";
+ 
+@@ -246,8 +250,8 @@ export async function importBookmarksFromFile(
+       type,
+       url,
+       title: bookmark.title,
+-      content: textContent,
+-      note: bookmark.notes,
++      content: textContent?.substring(0, MAX_BOOKMARK_TEXT_LENGTH),
++      note: bookmark.notes?.substring(0, MAX_BOOKMARK_NOTE_LENGTH),
+       tags: bookmark.tags ?? [],
+       listIds,
+       sourceAddedAt: bookmark.addDate
+```
+
+**File**: `packages/shared/types/bookmarks.ts` (modified, +6/-4)
+```diff
+@@ -5,6 +5,8 @@ import { zCursorV2 } from "./pagination";
+ import { zAttachedByEnumSchema, zBookmarkTagSchema } from "./tags";
+ 
+ export const MAX_BOOKMARK_TITLE_LENGTH = 1000;
++export const MAX_BOOKMARK_TEXT_LENGTH = 100_000;
++export const MAX_BOOKMARK_NOTE_LENGTH = 50_000;
+ export const DEFAULT_READABLE_CONTENT_MAX_CHARS = 12_000;
+ export const MAX_READABLE_CONTENT_MAX_CHARS = 50_000;
+ 
+@@ -245,7 +247,7 @@ export const zNewBookmarkRequestSchema = z.intersection(
+     title: z.string().max(MAX_BOOKMARK_TITLE_LENGTH).nullish(),
+     archived: z.boolean().optional(),
+     favourited: z.boolean().optional(),
+-    note: z.string().optional(),
++    note: z.string().max(MAX_BOOKMARK_NOTE_LENGTH).optional(),
+     summary: z.string().optional(),
+     createdAt: z.coerce
+       .date()
+@@ -266,7 +268,7 @@ export const zNewBookmarkRequestSchema = z.intersection(
+     }),
+     z.object({
+       type: z.literal(BookmarkTypes.TEXT),
+-      text: z.string(),
++      text: z.string().max(MAX_BOOKMARK_TEXT_LENGTH),
+       sourceUrl: z.string().optional(),
+     }),
+     z.object({
+@@ -314,7 +316,7 @@ export const zUpdateBookmarksRequestSchema = z.object({
+   archived: z.boolean().optional(),
+   favourited: z.boolean().optional(),
+   summary: z.string().nullish(),
+-  note: z.string().optional(),
++  note: z.string().max(MAX_BOOKMARK_NOTE_LENGTH).optional(),
+   title: z.string().max(MAX_BOOKMARK_TITLE_LENGTH).nullish(),
+   createdAt: z.coerce
+     .date()
+@@ -329,7 +331,7 @@ export const zUpdateBookmarksRequestSchema = z.object({
+   dateModified: z.coerce.date().nullish(),
+ 
+   // Text specific fields (optional)
+-  text: z.string().nullish(),
++  text: z.string().max(MAX_BOOKMARK_TEXT_LENGTH).nullish(),
+ 
+   // Asset specific fields (optional)
+   assetContent: z.string().nullish(),
+```
+
+**File**: `packages/trpc/routers/importSessions.ts` (modified, +6/-2)
+```diff
+@@ -1,6 +1,10 @@
+ import { experimental_trpcMiddleware, TRPCError } from "@trpc/server";
+ import { z } from "zod";
+ 
++import {
++  MAX_BOOKMARK_NOTE_LENGTH,
++  MAX_BOOKMARK_TEXT_LENGTH,
++} from "@karakeep/shared/types/bookmarks";
+ import {
+   DEFAULT_NUM_IMPORT_SESSION_RESULTS_PER_PAGE,
+   MAX_NUM_IMPORT_SESSION_RESULTS_PER_PAGE,
+@@ -108,8 +112,8 @@ export const importSessionsRouter = router({
+               type: z.enum(["link", "text", "asset"]),
+               url: z.string().optional(),
+               title: z.string().optional(),
+-              content: z.string().optional(),
+-              note: z.string().optional(),
++              content: z.string().max(MAX_BOOKMARK_TEXT_LENGTH).optional(),
++              note: z.string().max(MAX_BOOKMARK_NOTE_LENGTH).optional(),
+               tags: z.array(z.string()).default([]),
+               listIds: z.array(z.string()).default([]),
+               sourceAddedAt: z.date().optional(),
+```
+
+---
+
+### Incident Patch 3: `74c90de8` (2026-12-05)
+**Commit Message**: fix(workers): cap the response size of feed and browserless crawl fetches
+
+The RSS feed fetch and the browserless crawl buffered the whole response
+body with no size limit, so a fast server could stream a very large body
+within the timeout and exhaust worker memory. Cap both at
+MAX_ASSET_SIZE_MB, like the probe crawl already caps its fetch.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `apps/workers/workers/crawler/localCrawler.ts` (modified, +1/-0)
+```diff
+@@ -865,6 +865,7 @@ const browserlessCrawlPage = traced(
+       url,
+       {
+         signal: AbortSignal.any([AbortSignal.timeout(5000), abortSignal]),
++        size: serverConfig.maxAssetSizeMb * 1024 * 1024,
+       },
+       runProxy,
+     );
+```
+
+**File**: `apps/workers/workers/feedWorker.ts` (modified, +2/-0)
+```diff
+@@ -7,6 +7,7 @@ import type { ZFeedRequestSchema } from "@karakeep/shared-server";
+ import { db } from "@karakeep/db";
+ import { rssFeedImportsTable, rssFeedsTable, users } from "@karakeep/db/schema";
+ import { addLogFields, FeedQueue, QuotaService } from "@karakeep/shared-server";
++import serverConfig from "@karakeep/shared/config";
+ import logger from "@karakeep/shared/logger";
+ import { DequeuedJob, getQueueClient } from "@karakeep/shared/queueing";
+ import { BookmarkTypes } from "@karakeep/shared/types/bookmarks";
+@@ -221,6 +222,7 @@ async function run(
+   try {
+     response = await fetchWithProxy(feed.url, {
+       signal: AbortSignal.timeout(5000),
++      size: serverConfig.maxAssetSizeMb * 1024 * 1024,
+       headers: {
+         "User-Agent": "Karakeep-RSS/1.0 (+https://karakeep.com)",
+         Accept: "application/rss+xml, application/xml;q=0.9, text/xml;q=0.8",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3461** (2026-12-03): fix(ai): expand $aiTags to tags never attached by a human (@MohamedBassem)
-- **PR #3459** (closed): fix(ai): send the AI-only tags for $aiTags (@Juupeee)
-- **PR #3457** (2026-12-03): docs: update S3 region requirement in environment variables documenta… (@rioncm)
-- **PR #3456** (closed): fix(cli): exit non-zero when a command reports an error (@Juupeee)
-- **PR #3455** (closed): Add a Deploy on NodeRings button (@shaygun)
-- **PR #3451** (closed): Infer titles and descriptions for uploaded images (@jollyvebs)
+- **PR #3501** (2026-12-06): perf(trpc): trim two hot bookmark queries (@MohamedBassem)
+- **PR #3500** (2026-12-06): perf: avoid tag x asset row fan-out when loading bookmarks (@MohamedBassem)
+- **PR #3499** (2026-12-06): perf(workers): avoid copying sandbox payloads and banner chunks (@MohamedBassem)
+- **PR #3498** (2026-12-06): perf(web): cut the dashboard's client JS and duplicate preview content (@MohamedBassem)
+- **PR #3497** (2026-12-06): perf(workers,docker): disable sharp cache/threads and cap glibc malloc arenas (@MohamedBassem)
+- **PR #3496** (2026-12-06): perf(db,api,trpc,workers): gate tracing, prometheus, and event-log instrumentation when disabled (@MohamedBassem)
 
 ---
 
@@ -831,28 +1549,30 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: update S3 region requirement in environment variables documentation
+## X. workers): improve bot-block detection and blocked-render fallback
 
 **RULE**:
-When implementing operations in `docs/docs/03-configuration/01-environment-variables.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karakeep-app/karakeep. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/workers/scripts/parseHtmlSubprocess.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karakeep-app/karakeep. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9a10b1b0`: docs: update S3 region requirement in environment variables documentation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `291db904`: workers): improve bot-block detection and blocked-render fallback. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/03-configuration/01-environment-variables.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/workers/scripts/parseHtmlSubprocess.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-| ASSET_STORE_S3_REGION            | Yes when using S3 | Not set | The S3 region to use.                                                                                     |
+  let contentProvidedByAdapter = false;
+      contentProvidedByAdapter = true;
+    contentProvidedByAdapter,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-| ASSET_STORE_S3_REGION            | No                | Not set | The S3 region to use.                                                                                     |
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9a10b1b0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `291db904` are properly handled with clean fallback behavior.

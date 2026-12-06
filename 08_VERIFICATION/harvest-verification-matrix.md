@@ -16686,3 +16686,7 @@
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T10:29:24.200Z` | `nervjs-taro` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-3A08EEDB` [Domain F] | Yes (`3a20b70e...`) |
 | `CYCLE-20261206-P2RR` | `2026-12-06T10:41:55.527Z` | `OpenMOSS-Team/MOSS-Image-Base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-base-learnings.md` | Yes (`c71afaa9...`) |
 | `CYCLE-20261206-P6SX` | `2026-12-06T10:42:00.753Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`fc9c89ff...`) |
+| `CYCLE-20261206-H4DS` | `2026-12-06T11:03:43.984Z` | `OpenMOSS-Team/MOSS-Image-SFT` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-sft-learnings.md` | Yes (`f380d79b...`) |
+| `CYCLE-20261206-H5KO` | `2026-12-06T11:03:45.528Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12608` | Yes (`6e90ebf7...`) |
+| `CYCLE-20261206-H9S3` | `2026-12-06T11:03:50.979Z` | `karakeep-app/karakeep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12609` | Yes (`992713d4...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T11:04:24.103Z` | `1jehuang-jcode` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-57C26AD4` [Domain L] | Yes (`01da3cc1...`) |

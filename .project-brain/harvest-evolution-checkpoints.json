@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T10:42:08.656Z",
+  "last_updated": "2026-12-06T11:04:28.114Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-06T07:38:50.439Z",
@@ -548,9 +548,9 @@
       "staged_for_review": 1
     },
     "1jehuang-jcode-learnings.md": {
-      "processed_at": "2026-12-05T05:26:35.805Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-06T11:04:24.104Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "mrkai77-loop-learnings.md": {
       "processed_at": "2026-11-27T12:12:36.121Z",
@@ -2128,7 +2128,7 @@
       "staged_for_review": 1
     },
     "karakeep-app-karakeep-learnings.md": {
-      "processed_at": "2026-12-03T19:26:43.283Z",
+      "processed_at": "2026-12-06T11:04:26.395Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2888,7 +2888,7 @@
       "staged_for_review": 0
     },
     "hf-openmoss-team-moss-image-sft-learnings.md": {
-      "processed_at": "2026-12-02T11:45:48.411Z",
+      "processed_at": "2026-12-06T11:04:25.713Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4468,7 +4468,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8307,
-  "total_canonical_promoted": 784,
-  "total_staged_for_review": 6186
+  "total_dossiers_evaluated": 8310,
+  "total_canonical_promoted": 785,
+  "total_staged_for_review": 6187
 }

@@ -2,17 +2,17 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-06T10:29:24.196Z",
+  "updated_at": "2026-12-06T11:04:24.099Z",
   "statistics": {
-    "total_nodes": 788,
-    "total_edges": 295,
+    "total_nodes": 789,
+    "total_edges": 297,
     "domain_distribution": {
       "D": 438,
       "M": 1,
       "H": 173,
       "J": 25,
       "K": 60,
-      "L": 13,
+      "L": 14,
       "G": 1,
       "F": 46,
       "B": 8,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 288,
+      "CONSTRAINED_BY_ARCHITECTURE": 290,
       "VERIFIED_BY_TEST": 3,
       "STYLED_BY_DESIGN": 4
     }
@@ -17577,6 +17577,30 @@
       ],
       "created_at": "2026-12-06T10:29:24.196Z",
       "updated_at": "2026-12-06T10:29:24.196Z"
+    },
+    "DOM-L-57C26AD4": {
+      "id": "DOM-L-57C26AD4",
+      "domain": "L",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "release vault lock explicitly and normalize recovered context test",
+      "summary": "Prevents defects observed in production commit `3724c3fa`: release vault lock explicitly and normalize recovered context test. Unvalidated e -> When implementing operations in `crates/jcode-serverless/src/auth_proxy/persistence.rs`, engineers MUST enforce rigorous boundary validation",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://1jehuang-jcode/1jehuang-jcode-learnings.md",
+        "source_version": "b5810043",
+        "observed_at": "2026-12-06T11:03:44.061Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (1jehuang-jcode)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "L",
+        "Deployment & Operations Intelligence",
+        "G",
+        "K"
+      ],
+      "created_at": "2026-12-06T11:04:24.099Z",
+      "updated_at": "2026-12-06T11:04:24.099Z"
     }
   },
   "edges": [
@@ -20529,6 +20553,26 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-F-3A08EEDB [F] with Domain G",
       "created_at": "2026-12-06T10:29:24.196Z"
+    },
+    {
+      "id": "EDGE-C354A7BE3941",
+      "sourceId": "DOM-L-57C26AD4",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-L-57C26AD4 [L] with Domain G",
+      "created_at": "2026-12-06T11:04:24.099Z"
+    },
+    {
+      "id": "EDGE-A4C86F384285",
+      "sourceId": "DOM-L-57C26AD4",
+      "targetId": "NODE-K-domain-bridge-k",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-L-57C26AD4 [L] with Domain K",
+      "created_at": "2026-12-06T11:04:24.099Z"
     }
   ]
 }

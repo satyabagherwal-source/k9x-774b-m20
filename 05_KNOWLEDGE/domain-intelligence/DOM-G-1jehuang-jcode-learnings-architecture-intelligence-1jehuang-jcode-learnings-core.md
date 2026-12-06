@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T16:39:20.168Z",
+  "timestamp": "2026-12-06T11:04:24.459Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-1jehuang-jcode-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [1jehuang-jcode-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T16:39:20.168Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T11:04:24.459Z`  
 > **Learning ID**: `LEARN-EVO-1jehuang-jcode-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from 1jehuang-jcode-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source**: github ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
-> **Source Version**: `6a130d11`  
+> **Source Version**: `b5810043`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T16:39:09.861Z  
+> **Timestamp**: 2026-12-06T11:03:44.061Z  
 > **Learning ID**: `learn-github-1jehuang-jcode`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T16:39:09.856Z  
+> **Harvest Timestamp**: 2026-12-06T11:03:44.055Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 22202 stars
+- **Stars / Engagement**: 22341 stars
 
 ---
 
@@ -71,65 +71,28 @@ The following architectural invariants have been empirically discovered and reco
 //! Measures serialization CPU and allocation traffic, not process RSS.
 use jcode_app_core::process_memory::estimate_json_bytes;
 use serde_json::{Value, json};
-use std::alloc::{GlobalAlloc, Layout, System};
 use std::hint::black_box;
-use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 
-struct Counting;
-static COUNT: AtomicBool = AtomicBool::new(false);
-static ALLOCS: AtomicUsize = AtomicUsize::new(0);
-static BYTES: AtomicUsize = AtomicUsize::new(0);
-unsafe impl GlobalAlloc for Counting {
-    unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
-        if COUNT.load(Ordering::Relaxed) {
-            ALLOCS.fetch_add(1, Ordering::Relaxed);
-            BYTES.fetch_add(layout.size(), Ordering::Relaxed);
-        }
-        unsafe { System.alloc(layout) }
-    }
-    unsafe fn dealloc(&self, ptr: *mut u8, layout: Layout) {
-        unsafe { System.dealloc(ptr, layout) }
-    }
-    unsafe fn realloc(&self, ptr: *mut u8, layout: Layout, size: usize) -> *mut u8 {
-        if COUNT.load(Ordering::Relaxed) {
-            ALLOCS.fetch_add(1, Ordering::Relaxed);
-            BYTES.fetch_add(size, Ordering::Relaxed);
-        }
-        unsafe { System.realloc(ptr, layout, size) }
-    }
-}
 #[global_allocator]
-static ALLOCATOR: Counting = Counting;
+static ALLOCATOR: jcode_alloc_counter::CountingAllocator = jcode_alloc_counter::CountingAllocator;
 
 fn cpu_ns() -> u128 {
-    let mut time = libc::timespec {
-        tv_sec: 0,
-        tv_nsec: 0,
-    };
-    assert_eq!(
-        unsafe { libc::clock_gettime(libc::CLOCK_THREAD_CPUTIME_ID, &mut time) },
-        0
-    );
-    time.tv_sec as u128 * 1_000_000_000 + time.tv_nsec as u128
+    jcode_sys::thread_cpu_time().expect("cpu clock").as_nanos()
 }
 fn sample(values: &[Value], iterations: usize, count: bool) -> (u128, usize, usize) {
-    let allocations = ALLOCS.load(Ordering::Relaxed);
-    let bytes = BYTES.load(Ordering::Relaxed);
     let start = cpu_ns();
-    for _ in 0..iterations {
-        for value in values {
-            black_box(if count {
-                estimate_json_bytes(black_box(value))
-            } else {
-                black_box(value).to_string().len()
-            });
+    let ((), c) = jcode_alloc_counter::count_thread(|| {
+        for _ in 0..iterations {
+            for value in values {
+                black_box(if count {
+                    estimate_json_bytes(black_box(value))
+                } else {
+                    black_box(value).to_string().len()
+                });
+            }
         }
-    }
-    (
-        cpu_ns() - start,
-        ALLOCS.load(Ordering::Relaxed) - allocations,
-        BYTES.load(Ordering::Relaxed) - bytes,
-    )
+    });
+    (cpu_ns() - start, c.calls as usize, c.bytes as usize)
 }
 fn main() {
     let workloads = [
@@ -171,10 +134,8 @@ fn main() {
                 let b = sample(&values, iterations, true);
                 (sample(&values, iterations, false), b)
             };
-            COUNT.store(true, Ordering::Relaxed);
             let old_alloc = sample(&values, 1, false);
             let new_alloc = sample(&values, 1, true);
-            COUNT.store(false, Ordering::Relaxed);
             println!(
                 "{name} round={round} legacy_cpu_ns={} count_cpu_ns={} legacy_allocs={} count_allocs={} legacy_alloc_bytes={} count_alloc_bytes={}",
                 a.0, b.0, old_alloc.1, new_alloc.1, old_alloc.2, new_alloc.2
@@ -215,44 +176,11 @@ mod fixtures;
 mod oracle;
 #[path = "../src/tool/session_search/searchable_text.rs"]
 mod projection;
-use std::alloc::{GlobalAlloc, Layout, System};
 use std::hint::black_box;
-use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering::Relaxed};
-struct Counting;
-static ENABLE: AtomicBool = AtomicBool::new(false);
-static CALLS: AtomicUsize = AtomicUsize::new(0);
-static BYTES: AtomicUsize = AtomicUsize::new(0);
 #[global_allocator]
-static ALLOCATOR: Counting = Counting;
-unsafe impl GlobalAlloc for Counting {
-    unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
-        if ENABLE.load(Relaxed) {
-            CALLS.fetch_add(1, Relaxed);
-            BYTES.fetch_add(layout.size(), Relaxed);
-        }
-        unsafe { System.alloc(layout) }
-    }
-    unsafe fn realloc(&self, ptr: *mut u8, layout: Layout, size: usize) -> *mut u8 {
-        if ENABLE.load(Relaxed) {
-            CALLS.fetch_add(1, Relaxed);
-            BYTES.fetch_add(size, Relaxed);
-        }
-        unsafe { System.realloc(ptr, layout, size) }
-    }
-    unsafe fn dealloc(&self, ptr: *mut u8, layout: Layout) {
-        unsafe { System.dealloc(ptr, layout) }
-    }
-}
+static ALLOCATOR: jcode_alloc_counter::CountingAllocator = jcode_alloc_counter::CountingAllocator;
 fn cpu_ns() -> u128 {
-    let mut time = libc::timespec {
-        tv_sec: 0,
-        tv_nsec: 0,
-    };
-    assert_eq!(
-        unsafe { libc::clock_gettime(libc::CLOCK_THREAD_CPUTIME_ID, &mut time) },
-        0
-    );
-    time.tv_sec as u128 * 1_000_000_000 + time.tv_nsec as u128
+    jcode_sys::thread_cpu_time().expect("cpu clock").as_nanos()
 }
 fn execute(msg: &StoredMessage, tools: bool, new: bool) {
     if new {
@@ -269,12 +197,10 @@ fn main() {
         );
         let mut allocations = vec![];
         for new in [false, true] {
-            CALLS.store(0, Relaxed);
-            BYTES.store(0, Relaxed);
-            ENABLE.store(true, Relaxed);
+            jcode_alloc_counter::start_global();
             execute(&msg, tools, new);
-            ENABLE.store(false, Relaxed);
-            allocations.push((CALLS.load(Relaxed), BYTES.load(Relaxed)));
+            let c = jcode_alloc_counter::stop_global();
+            allocations.push((c.calls as usize, c.bytes as usize));
         }
         let bytes = msg
             .content
@@ -312,6 +238,85 @@ fn main() {
 
 ```
 
+### Core Architecture Module: `crates/jcode-app-core/examples/serverless_parity_acceptance.rs`
+```
+//! Explicit release acceptance probe. Uses the caller's account only for the
+//! bootstrap import, then confines tool execution and synthetic session state
+//! to a dedicated temporary home/workspace. Never prints grants or credentials.
+use anyhow::{Context, Result};
+use futures::StreamExt;
+use jcode_app_core::provider::Provider;
+
+#[tokio::main]
+async fn main() -> Result<()> {
+    let _ = tokio_rustls::rustls::crypto::ring::default_provider().install_default();
+    let mut args = std::env::args().skip(1);
+    let url = args.next().context("gateway URL required")?;
+    let provider_name = args.next().unwrap_or_else(|| "anthropic".into());
+    let exchange =
+        jcode_app_core::serverless_client::bootstrap_serverless_tui_env(&url, &provider_name)
+            .await?;
+    let provider = jcode_app_core::serverless_client::ServerlessGatewayProvider::from_env()?;
+    if let Some(route) = args.next() {
+        provider.set_model(&route)?;
+    } else if provider_name == "openai" {
+        let route = provider
+            .model_routes()
+            .into_iter()
+            .find(|r| {
+                r.available
+                    && r.api_method.starts_with("openai-oauth@")
+                    && r.model.contains("codex")
+            })
+            .context("no available account-scoped Codex model in actual local catalog")?;
+        provider.set_model(
+            &jcode_provider_core::RouteSelection::from_model_route(&route).routed_model_spec(),
+        )?;
+    }
+    let sandbox = tempfile::Builder::new()
+        .prefix("jcode-parity-acceptance-")
+        .tempdir()?;
+    for name in ["home", "tmp", "workspace"] {
+        std::fs::create_dir(sandbox.path().join(name))?;
+    }
+    jcode_env::set_var("JCODE_HOME", sandbox.path().join("home"));
+    jcode_env::set_var("TMPDIR", sandbox.path().join("tmp"));
+    jcode_env::set_var("JCODE_TEST_SESSION", "1");
+    jcode_env::set_var("JCODE_SOCKET", sandbox.path().join("acceptance.sock"));
+    std::env::set_current_dir(sandbox.path().join("workspace"))?;
+    provider.set_working_dir(&std::env::current_dir()?);
+    provider.set_session_id(&format!("parity-acceptance-{}", uuid::Uuid::new_v4()));
+    let message = jcode_app_core::message::Message {
+        role: jcode_app_core::message::Role::User,
+        content: vec![jcode_app_core::message::ContentBlock::Text {
+            text: "Reply with exactly PARITY_OK. Do not use tools.".into(),
+            cache_control: None,
+        }]
+        .into(),
+        timestamp: None,
+        tool_duration_ms: None,
+    };
+    let mut stream = tokio::time::timeout(
+        std::time::Duration::from_secs(120),
+        provider.complete(&[message], &[], "Release acceptance probe.", None),
+    )
+    .await??;
+    let mut text = String::new();
+    while let Some(event) = stream.next().await {
+        if let jcode_app_core::message::StreamEvent::TextDelta(delta) = event? {
+            text.push_str(&delta);
+        }
+    }
+    anyhow::ensure!(text.trim() == "PARITY_OK", "unexpected acceptance response");
+    println!(
+        "{}",
+        serde_json::json!({"ok":true,"provider":provider_name,"imported_slots":exchange.imported_providers,"exact_model_selected":!provider.model().contains(" ("),"isolated_workspace":true,"reverse_worker_attached":true})
+    );
+    Ok(())
+}
+
+```
+
 ### Core Architecture Module: `crates/jcode-app-core/examples/tool_projection_probe.rs`
 ```
 //! Tool JSON-only frozen baseline versus production, alternating thread CPU samples.
@@ -322,35 +327,10 @@ use jcode_session_types::StoredMessage;
 mod fixtures;
 #[path = "../src/tool/session_search/searchable_text.rs"]
 mod projection;
-use std::alloc::{GlobalAlloc, Layout, System};
 use std::borrow::Cow;
 use std::hint::black_box;
-use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering::Relaxed};
-struct Counting;
-static ENABLE: AtomicBool = AtomicBool::new(false);
-static CALLS: AtomicUsize = AtomicUsize::new(0);
-static BYTES: AtomicUsize = AtomicUsize::new(0);
 #[global_allocator]
-static ALLOCATOR: Counting = Counting;
-unsafe impl GlobalAlloc for Counting {
-    unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
-        if ENABLE.load(Relaxed) {
-            CALLS.fetch_add(1, Relaxed);
-            BYTES.fetch_add(layout.size(), Relaxed);
-        }
-        unsafe { System.alloc(layout) }
-    }
-    unsafe fn realloc(&self, ptr: *mut u8, layout: Layout, size: usize) -> *mut u8 {
-        if ENABLE.load(Relaxed) {
-            CALLS.fetch_add(1, Relaxed);
-            BYTES.fetch_add(size, Relaxed);
-        }
-        unsafe { System.realloc(ptr, layout, size) }
-    }
-    unsafe fn dealloc(&self, ptr: *mut u8, layout: Layout) {
-        unsafe { System.dealloc(ptr, layout) }
-    }
-}
+static ALLOCATOR: jcode_alloc_counter::CountingAllocator = jcode_alloc_counter::CountingAllocator;
 // Frozen pre-change include_tools projection. All fixtures contain only ToolUse.
 fn baseline(msg: &StoredMessage) -> Cow<'_, str> {
     let mut parts: Vec<Cow<'_, str>> = msg
@@ -375,15 +355,7 @@ fn baseline(msg: &StoredMessage) -> Cow<'_, str> {
     }
 }
 fn cpu_ns() -> u128 {
-    let mut time = libc::timespec {
-        tv_sec: 0,
-        tv_nsec: 0,
-    };
-    assert_eq!(
-        unsafe { libc::clock_gettime(libc::CLOCK_THREAD_CPUTIME_ID, &mut time) },
-        0
-    );
-    time.tv_sec as u128 * 1_000_000_000 + time.tv_nsec as u128
+    jcode_sys::thread_cpu_time().expect("cpu clock").as_nanos()
 }
 fn execute(msg: &StoredMessage, new: bool) {
     if new {
@@ -463,12 +435,10 @@ fn main() {
         );
         let mut allocations = vec![];
         for new in [false, true] {
-            CALLS.store(0, Relaxed);
-            BYTES.store(0, Relaxed);
-            ENABLE.store(true, Relaxed);
+            jcode_alloc_counter::start_global();
             execute(&msg, new);
-            ENABLE.store(false, Relaxed);
-            allocations.push((CALLS.load(Relaxed), BYTES.load(Relaxed)));
+            let c = jcode_alloc_counter::stop_global();
+            allocations.push((c.calls as usize, c.bytes as usize));
         }
         let size = baseline(&msg).len();
         let rounds = 24;
@@ -599,129 +569,8 @@ const STREAM_KEEPALIVE_PONG_ID: u64 = 0;
 mod cache_request;
 use cache_request::kv_cache_request_event;
 
-impl Agent {
-    /// Provider identity used for cache retention lookups. Generic OpenAI is
-    /// only refined when the credential mode is explicitly pinned.
-    fn kv_cache_provider_identity(&self) -> String {
-        let name = self.provider.name().to_string();
-        if !name.eq_ignore_ascii_case("openai") {
-            return name;
-        }
-        match self.provider.active_explicit_credential() {
-            Some(jcode_provider_core::ResolvedCredential::ApiKey) => "openai-api".into(),
-            Some(jcode_provider_core::ResolvedCredential::Oauth) => "openai-oauth".into(),
-            None => name,
-        }
-    }
-
-    /// OAuth account serving this request. Prompt caches are per account, so
-    /// a failover between accounts must be attributed, not reported as an
-    /// unexplained provider eviction.
-    fn kv_cache_account_identity(&self) -> Option<String> {
-        if self.provider.active_resolved_credential()
-            != Some(jcode_provider_core::ResolvedCredential::Oauth)
-        {
-            return None;
-        }
-        // An unbound runtime authenticates with the globally active account.
-        self.provider.oauth_account_label().or_else(|| {
-            match jcode_provider_core::parse_provider_hint(self.provider.name()) {
-                Some(jcode_provider_core::ActiveProvider::Claude) => {
-                    crate::auth::claude::active_account_label()
-                }
-                Some(jcode_provider_core::ActiveProvider::OpenAI) => {
-                    crate::auth::codex::active_account_label()
-                }
-                _ => None,
-            }
-        })
-    }
-
-    fn begin_kv_cache_monitor_request(&mut self, event: &ServerEvent, model: &str) {
-        let ServerEvent::KvCacheRequest {
-            system_static_hash,
-            tools_hash,
-            messages_hash,
-            message_hashes,
-            message_count,
-            tool_count,
-            ..
-        } = event
-        else {
-            return;
-        };
-        let provider = self.kv_cache_provider_identity();
-        let route = crate::kv_cache_monitor::RequestRoute {
-            cache_ttl_secs: crate::provider::cache_ttl_for_provider_model(&provider, Some(model)),
-            ttl_is_estimate: crate::provider::cache_ttl_is_estimate(&provider),
-            provider,
-            model: model.to_string(),
-            upstream_provider: self.last_upstream_provider.clone(),
-            account: self.kv_cache_account_identity(),
-        };
-        let signature = crate::kv_cache_monitor::RequestSignature {
-            system_static_hash: *system_static_hash,
-            tools_hash: *tools_hash,
-            tool_count: *tool_count,
-            messages_hash: *messages_hash,
-            message_hashes: message_hashes.clone(),
-            message_count: *message_count,
-        };
-        self.kv_cache_monitor.begin_request(route, signature);
-    }
-
-    /// Classify the completed request's usage. Returns the event to send when
-    /// the request missed the KV cache.
-    fn finish_kv_cache_monitor_request(
-        &mut self,
-        input: u64,
-        cache_read: Option<u64>,
-        cache_creation: Option<u64>,
-    ) -> Option<ServerEvent> {
-        let reusable = crate::compaction::reusable_cache_tokens_from_usage(
-            self.provider.name(),
-            input,
-            cache_read,
-            cache_creation,
-        );
-        let miss = self.kv_cache_monitor.finish_request(reusable, cache_read)?;
-        let expected_refresh = matches!(
-            miss.reason,
-            crate::kv_cache_monitor::MissReason::Compaction
-                | crate::kv_cache_monitor::MissReason::DailyRollover
-        );
-        let label = if expected_refresh {
-            "KV_CACHE_REFRESH"
-        } else {
-            "KV_CACHE_MISS"
-        };
-        let diagnostic = format!(
-            "{label} session={} reason={} harness_caused={} missed={} expected={} read={} documented={:?} detail={:?}",
-            self.session.id,
-            miss.reason.id(),
-            miss.reason.harness_caused(),
-            miss.missed_tokens,
-            miss.expected_tokens,
-            miss.read_tokens,
-            miss.documented_cause,
-            miss.detail,
-        );
-        if expected_refresh {
-            logging::info(&diagnostic);
-        } else {
-            logging::warn(&diagnostic);
-        }
-        Some(ServerEvent::KvCacheMiss {
-            reason: miss.reason.id().to_string(),
-            harness_caused: miss.reason.harness_caused(),
-            missed_tokens: miss.missed_tokens,
-            expected_tokens: miss.expected_tokens,
-            read_tokens: miss.read_tokens,
-            message: miss.message(),
-            documented_cause: miss.documented_cause,
-        })
-    }
-}
+#[path = "agent/cache_monitor.rs"]
+mod cache_monitor;
 
 fn log_agent_provider_stream_lifecycle(
     level: logging::LogLevel,
@@ -796,7 +645,212 @@ pub struct Agent {
     provider_session_id: Option<String>,
     /// Last upstream provider (OpenRouter) observed for this session
     last_upstream_provider: Option<String>,
-    /// Last observed tran
+    /// Last observed transport/connection type for this session
+    last_connection_type: Option<String>,
+    /// Last provider-supplied human-readable transport detail for this session
+    last_status_detail: Option<String>,
+    /// Pending swarm alerts to inject into the next turn
+    pending_alerts: Vec<String>,
+    /// Tool call ids observed in the current session transcript.
+    tool_call_ids: HashSet<String>,
+    /// Tool result ids observed in the current session transcript.
+    tool_result_ids: HashSet<String>,
+    /// Number of stored session messages already indexed for missing tool-output repair.
+    tool_output_scan_index: usize,
+    /// Soft interrupt queue: messages to inject at next safe point without cancelling
+    /// Uses std::sync::Mutex so it can be accessed without async, even while agent is processing
+    soft_interrupt_queue: SoftInterruptQueue,
+    /// Signal from client to move the currently executing tool to background
+    background_tool_signal: InterruptSignal,
+    /// Signal to gracefully stop generation (checkpoint partial response and exit)
+    graceful_shutdown: InterruptSignal,
+    /// Client-side cache tracking for detecting append-only violations
+    cache_tracker: CacheTracker,
+    /// Classifies provider-reported KV cache misses for every client.
+    kv_cache_monitor: crate::kv_cache_monitor::KvCacheMonitor,
+    /// Last token usage from API request (for debug socket queries)
+    last_usage: TokenUsage,
+    /// Locked tool list: once the first API request is sent, freeze the tool list
+    /// to avoid cache invalidation when MCP tools arrive asynchronously.
+    /// Cleared on compaction/reset.
+    locked_tools: Option<Vec<ToolDefinition>>,
+    /// One-shot guard for the async MCP-registration race (#206).
+    ///
+    /// MCP servers connect on a background task and register `mcp__*` tools
+    /// seconds after the session starts (we deliberately do NOT block the first
+    /// turn on MCP connection, so the user can talk to the agent immediately).
+    /// The first turn therefore locks a snapshot without MCP tools. We allow
+    /// exactly one rebuild to pick them up — an intentional, one-time provider
+    /// prompt-cache miss. Once that rebuild happens (or we confirm there are no
+    /// MCP tools to wait for), this is set so the per-turn registry scan stops.
+    /// Reset whenever the tool list is intentionally unlocked.
+    mcp_late_register_resolved: bool,
+    /// Before/after token counts from the last context-limit auto-recovery,
+    /// consumed when the turn loop announces the compaction to clients.
+    last_recovery_compaction: Option<(u64, u64, usize)>,
+    /// Whether `locked_tools` was built for provider-native deferred MCP
+    /// loading. A mid-session model/provider switch can change that
+    /// capability; the snapshot must then be rebuilt, or the new provider
+    /// would get a surface built for the other path (for example
+    /// `mcp_search` without `mcp_call` or any MCP tools).
+    locked_tools_native_deferred: bool,
+    /// MCP tools already described to the model, either in the locked tool
+    /// snapshot or by a late-tool transcript announcement.
+    announced_mcp_tools: HashSet<String>,
+    /// Transcript index already scanned for MCP tools described there.
+    announced_mcp_scan_index: usize,
+    /// AGENTS.md is session bootstrap input. Keep the captured text stable so
+    /// tool writes do not mutate the provider's cacheable prefix mid-session.
+    agents_md_snapshot: (Option<String>, crate::prompt::ContextInfo),
+    /// The "Available Skills" system-prompt section is session bootstrap input
+    /// too. Installing a skill mid-session must not rewrite the cached system
+    /// prefix (that forces a KV cache miss on everything after it), so the
+    /// list is frozen here and later installs are announced in the transcript.
+    prompt_skills_snapshot: Vec<crate::prompt::SkillInfo>,
+    /// Skill names already described to the model, either in the frozen
+    /// system-prompt list or by a late-skill transcript announcement.
+    announced_skills: HashSet<String>,
+    /// Transcript index already scanned for late-skill announcements.
+    announced_skills_scan_index: usize,
+    /// Whether memory features are enabled for this session
+    memory_enabled: bool,
+    /// One-step undo snapshot captured before the most recent rewind.
+    rewind_undo_snapshot: Option<RewindUndoSnapshot>,
+    /// Channel for tools to request stdin input from the user
+    stdin_request_tx: Option<tokio::sync::mpsc::UnboundedSender<crate::tool::StdinInputRequest>>,
+    /// Canonical reducer-backed view of runtime provider/model selection.
+    provider_runtime_state: ProviderRuntimeState,
+    /// When true, this session
+```
+
+### Core Architecture Module: `crates/jcode-app-core/src/agent/cache_monitor.rs`
+```
+use super::*;
+
+impl Agent {
+    /// Provider identity used for cache retention lookups. Generic OpenAI is
+    /// only refined when the credential mode is explicitly pinned.
+    pub(super) fn kv_cache_provider_identity(&self) -> String {
+        let name = self.provider.name().to_string();
+        if !name.eq_ignore_ascii_case("openai") {
+            return name;
+        }
+        match self.provider.active_explicit_credential() {
+            Some(jcode_provider_core::ResolvedCredential::ApiKey) => "openai-api".into(),
+            Some(jcode_provider_core::ResolvedCredential::Oauth) => "openai-oauth".into(),
+            None => name,
+        }
+    }
+
+    /// OAuth account serving this request. Prompt caches are per account, so
+    /// a failover between accounts must be attributed, not reported as an
+    /// unexplained provider eviction.
+    pub(super) fn kv_cache_account_identity(&self) -> Option<String> {
+        if self.provider.active_resolved_credential()
+            != Some(jcode_provider_core::ResolvedCredential::Oauth)
+        {
+            return None;
+        }
+        // An unbound runtime authenticates with the globally active account.
+        self.provider.oauth_account_label().or_else(|| {
+            match jcode_provider_core::parse_provider_hint(self.provider.name()) {
+                Some(jcode_provider_core::ActiveProvider::Claude) => {
+                    crate::auth::claude::active_account_label()
+                }
+                Some(jcode_provider_core::ActiveProvider::OpenAI) => {
+                    crate::auth::codex::active_account_label()
+                }
+                _ => None,
+            }
+        })
+    }
+
+    pub(super) fn begin_kv_cache_monitor_request(&mut self, event: &ServerEvent, model: &str) {
+        let ServerEvent::KvCacheRequest {
+            system_static_hash,
+            tools_hash,
+            messages_hash,
+            message_hashes,
+            message_count,
+            tool_count,
+            ..
+        } = event
+        else {
+            return;
+        };
+        let provider = self.kv_cache_provider_identity();
+        let route = crate::kv_cache_monitor::RequestRoute {
+            cache_ttl_secs: crate::provider::cache_ttl_for_provider_model(&provider, Some(model)),
+            ttl_is_estimate: crate::provider::cache_ttl_is_estimate(&provider),
+            provider,
+            model: model.to_string(),
+            upstream_provider: self.last_upstream_provider.clone(),
+            account: self.kv_cache_account_identity(),
+        };
+        let signature = crate::kv_cache_monitor::RequestSignature {
+            system_static_hash: *system_static_hash,
+            tools_hash: *tools_hash,
+            tool_count: *tool_count,
+            messages_hash: *messages_hash,
+            message_hashes: message_hashes.clone(),
+            message_count: *message_count,
+        };
+        self.kv_cache_monitor.begin_request(route, signature);
+    }
+
+    /// Classify the completed request's usage. Returns the event to send when
+    /// the request missed the KV cache.
+    pub(super) fn finish_kv_cache_monitor_request(
+        &mut self,
+        input: u64,
+        cache_read: Option<u64>,
+        cache_creation: Option<u64>,
+    ) -> Option<ServerEvent> {
+        let reusable = crate::compaction::reusable_cache_tokens_from_usage(
+            self.provider.name(),
+            input,
+            cache_read,
+            cache_creation,
+        );
+        let miss = self.kv_cache_monitor.finish_request(reusable, cache_read)?;
+        let expected_refresh = matches!(
+            miss.reason,
+            crate::kv_cache_monitor::MissReason::Compaction
+                | crate::kv_cache_monitor::MissReason::DailyRollover
+        );
+        let label = if expected_refresh {
+            "KV_CACHE_REFRESH"
+        } else {
+            "KV_CACHE_MISS"
+        };
+        let diagnostic = format!(
+            "{label} session={} reason={} harness_caused={} missed={} expected={} read={} documented={:?} detail={:?}",
+            self.session.id,
+            miss.reason.id(),
+            miss.reason.harness_caused(),
+            miss.missed_tokens,
+            miss.expected_tokens,
+            miss.read_tokens,
+            miss.documented_cause,
+            miss.detail,
+        );
+        if expected_refresh {
+            logging::info(&diagnostic);
+        } else {
+            logging::warn(&diagnostic);
+        }
+        Some(ServerEvent::KvCacheMiss {
+            reason: miss.reason.id().to_string(),
+            harness_caused: miss.reason.harness_caused(),
+            missed_tokens: miss.missed_tokens,
+            expected_tokens: miss.expected_tokens,
+            read_tokens: miss.read_tokens,
+            message: miss.message(),
+            documented_cause: miss.documented_cause,
+        })
+    }
+}
+
 ```
 
 ### Core Architecture Module: `crates/jcode-app-core/src/agent/cache_request.rs`
@@ -1504,556 +1558,17 @@ mod tests {
 
 ```
 
-### Core Architecture Module: `crates/jcode-app-core/src/agent/idle_hibernation.rs`
-```
-use super::*;
-
-/// Only derived, reproducible allocations are included here. Canonical
-/// transcript, frozen prompts/tools, rewind undo, provider and hook state stay
-/// resident. Reloading a Session is not a transparent wake operation.
-#[derive(Debug)]
-pub(crate) struct IdleCacheRelease {
-    pub provider_cache_bytes: usize,
-    pub tool_index_entries: usize,
-}
-
-impl Agent {
-    /// Caller must hold the idle Agent reservation. Never checkpoint here:
-    /// save_prepared can succeed without writing under a migration lease.
-    /// Keeping the source history means waking is simply lazy cache rebuilding,
-    /// with no disk dependency, lifecycle hooks or environment resnapshotting.
-    pub(crate) fn hibernate_idle_caches(&mut self) -> Option<IdleCacheRelease> {
-        if crate::turn_cancel_registry::has_active_turn(self.session_id())
-            || self.session.migration_lease_block().is_some()
-            || !self.pending_alerts.is_empty()
-        {
-            return None;
-        }
-        let queue = self.soft_interrupt_queue.try_lock().ok()?;
-        if !queue.is_empty() {
-            return None;
-        }
-        let compaction = self.registry.compaction();
-        let manager = compaction.try_read().ok()?;
-        if manager.is_compacting() {
-            return None;
-        }
-        // A backgrounded tool can outlive the Agent lock. Do not disturb even
-        // derived state until every tool belonging to this history has settled.
-        if self.session.messages.iter().any(|message| {
-            message.content.iter().any(|block| match block {
-                ContentBlock::ToolUse { id, .. } => crate::tool::inflight::is_tool_in_flight(id),
-                _ => false,
-            })
-        }) {
-            return None;
-        }
-
-        let released = IdleCacheRelease {
-            provider_cache_bytes: self
-                .session
-                .memory_profile_snapshot()
-                .provider_cache_json_bytes,
-            tool_index_entries: self.tool_call_ids.len() + self.tool_result_ids.len(),
-        };
-        self.session.release_provider_messages_cache();
-        self.tool_call_ids = HashSet::new();
-        self.tool_result_ids = HashSet::new();
-        self.tool_output_scan_index = 0;
-        Some(released)
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    struct TestHome(Option<std::ffi::OsString>, tempfile::TempDir);
-    impl TestHome {
-        fn new() -> Self {
-            let previous = std::env::var_os("JCODE_HOME");
-            let home = tempfile::tempdir().unwrap();
-            crate::env::set_var("JCODE_HOME", home.path());
-            Self(previous, home)
-        }
-    }
-    impl Drop for TestHome {
-        fn drop(&mut self) {
-            match self.0.take() {
-                Some(value) => crate::env::set_var("JCODE_HOME", value),
-                None => crate::env::remove_var("JCODE_HOME"),
-            }
-        }
-    }
-
-    struct TestProvider;
-    #[async_trait::async_trait]
-    impl Provider for TestProvider {
-        async fn complete(
-            &self,
-            _: &[Message],
-            _: &[ToolDefinition],
-            _: &str,
-            _: Option<&str>,
-        ) -> Result<crate::provider::EventStream> {
-            anyhow::bail!("cache hibernation must not invoke the provider")
-        }
-        fn name(&self) -> &str {
-            "hibernation-test"
-        }
-        fn fork(&self) -> Arc<dyn Provider> {
-            Arc::new(Self)
-        }
-    }
-
-    fn agent() -> Agent {
-        Agent::build_base(
-            Arc::new(TestProvider),
-            Registry::empty(),
-            Session::create_with_id(id::new_id("session_idle_test"), None, None),
-            None,
-            HashSet::new(),
-        )
-    }
-
-    fn paired_tool_history(agent: &mut Agent, tool_id: &str, payload: String) {
-        agent.add_message(
-            Role::Assistant,
-            vec![ContentBlock::ToolUse {
-                id: tool_id.into(),
-                name: "read".into(),
-                input: serde_json::json!({"file_path": "test.txt"}),
-                thought_signature: None,
-            }],
-        );
-        agent.add_message(
-            Role::User,
-            vec![ContentBlock::ToolResult {
-                tool_use_id: tool_id.into(),
-                content: payload,
-                is_error: None,
-            }],
-        );
-    }
-
-    #[test]
-    fn idle_hibernation_releases_cache_and_rebuilds_exact_history_and_indexes() {
-        let _env = crate::storage::lock_test_env();
-        let mut agent = agent();
-        paired_tool_history(&mut agent, "tool_old", "large result ".repeat(100_000));
-        assert_eq!(agent.repair_missing_tool_outputs(), 0);
-        let expected = serde_json::to_value(&agent.session).unwrap();
-        let provider_messages = agent.session.messages_for_provider().to_vec();
-        let frozen_tools = vec![ToolDefinition {
-            name: "frozen".into(),
-            description: "keep original tool surface".into(),
-            input_schema: serde_json::json!({"type": "object"}),
-            defer_loading: false,
-        }];
-        agent.locked_tools = Some(frozen_tools);
-        agent.agents_md_snapshot.0 = Some("Frozen instructions, not recaptured on wake".into());
-        agent.provider_session_id = Some("upstream-live-session".into());
-        agent.rewind_undo_snapshot = Some(RewindUndoSnapshot {
-            messages: agent.session.messages.clone(),
-            provider_session_id: Some("undo-provider".into()),
-            session_provider_session_id: None,
-            visible_message_count: 2,
-        });
-        let released = agent.hibernate_idle_caches().unwrap();
-        assert!(released.provider_cache_bytes > 1_000_000);
-        assert_eq!(released.tool_index_entries, 2);
-        assert_eq!(
-            agent
-                .session
-                .memory_profile_snapshot()
-                .provider_cache_message_count,
-            0
-        );
-        assert_eq!(agent.tool_call_ids.capacity(), 0);
-        assert_eq!(agent.tool_result_ids.capacity(), 0);
-        assert_eq!(serde_json::to_value(&agent.session).unwrap(), expected);
-        assert_eq!(
-            agent.provider_session_id.as_deref(),
-            Some("upstream-live-session")
-        );
-        assert_eq!(agent.locked_tools.as_ref().unwrap()[0].name, "frozen");
-        assert_eq!(
-            agent.agents_md_snapshot.0.as_deref(),
-            Some("Frozen instructions, not recaptured on wake")
-        );
-        assert_eq!(
-            agent.rewind_undo_snapshot.as_ref().unwrap().messages.len(),
-            2
-        );
-        assert_eq!(
-            serde_json::to_value(agent.session.messages_for_provider()).unwrap(),
-            serde_json::to_value(provider_messages).unwrap()
-        );
-        // The next turn's repair scan rebuilds from retained history. Previously
-        // paired results must not gain synthetic duplicates after eviction.
-        paired_tool_history(&mut agent, "tool_new", "next result".into());
-        assert_eq!(agent.repair_missing_tool_outputs(), 0);
-        assert_eq!(agent.session.messages.len(), 4);
-        assert!(agent.tool_result_ids.contains("tool_old"));
-        assert!(agent.tool_result_ids.contains("tool_new"));
-        assert_eq!(agent.tool_output_scan_index, 4);
-    }
-
-    #[test]
-    fn idle_hibernation_refuses_queued_alerts_busy_compaction_and_live_tools() {
-        let _env = crate::storage::lock_test_env();
-        let mut agent = agent();
-        paired_tool_history(&mut agent, "tool_hibernation_inflight", "result".into());
-        agent.session.messages_for_provider();
-        agent.pending_alerts.push("pending delivery".into());
-        assert!(agent.hibernate_idle_caches().is_none());
-        agent.pending_alerts.clear();
-        let queue = agent.soft_interrupt_queue();
-        queue.lock().unwrap().push(SoftInterruptMessage {
-            content: "scheduled wake".into(),
-            images: Vec::new(),
-            urgent: false,
-            source: SoftInterruptSource::User,
-            client_id: None,
-        });
-        assert!(agent.hibernate_idle_caches().is_none());
-        queue.lock().unwrap().clear();
-        let queue_guard = queue.lock().unwrap();
-        assert!(agent.hibernate_idle_caches().is_none());
-        drop(queue_guard);
-        let compaction = agent.registry.compaction();
-        let compaction_guard = compaction.try_write().unwrap();
-        assert!(agent.hibernate_idle_caches().is_none());
-        drop(compaction_guard);
-        let tool = crate::tool::inflight::mark_tool_in_flight("tool_hibernation_inflight").unwrap();
-        assert!(agent.hibernate_idle_caches().is_none());
-        assert_eq!(
-            agent
-                .session
-                .memory_profile_snapshot()
-                .provider_cache_message_count,
-            2
-        );
-        drop(tool);
-        let turn = crate::turn_cancel_registry::register_active_turn(
-            agent.session_id(),
-            InterruptSignal::new(),
-        );
-        assert!(agent.hibernate_idle_caches().is_none());
-        drop(turn);
-        assert!(agent.hibernate_idle_caches().is_some());
-    }
-
-    #[test]
-    fn idle_hibernation_does_not_write_session_and_refuses_migration_lease() {
-        let _env = crate::storage::lock_test_env();
-        let home = TestHome::new();
-        let mut agent = agent();
-        paired_tool_history(&mut agent, "tool_saved", "saved result".into());
-        agent.session.save_prepared().unwrap();
-        let path = crate::session::session_path(agent.session_id()).unwrap();
-        let before = std::fs::read(&path).unwrap();
-        let modified = std::fs::metadata(&path).unwrap().modified().unwrap();
-        agent.session.messages_for_provider();
-        assert!(agent.hibernate_idle_caches().is_some());
-        assert_eq!(std::fs::read(&path).unwrap(), before);
-        assert_eq!(
-            std::fs::metadata(&path).unwrap().modified().unwrap(),
-            modified
-        );
-
-    
-```
-
-### Core Architecture Module: `crates/jcode-app-core/src/agent/inline_tail.rs`
-```
-//! Rolling live-output tail for inline swarm workers.
-//!
-//! The coordinator's inline gallery/dock renders a small viewport of each
-//! worker's recent activity. Streaming only the in-progress assistant text
-//! had two failure modes:
-//!
-//! 1. Workers spend most wall-clock time inside tool calls, during which no
-//!    text streams, so the viewport froze on stale prose for the duration.
-//! 2. `text_content` resets on every API call, so the viewport blanked at
-//!    each turn/continuation boundary.
-//!
-//! [`InlineTailBuffer`] fixes both: it keeps a rolling, capped buffer of
-//! *committed* activity lines (finished text segments and tool markers) that
-//! survives across turns, plus the current *live* streaming text segment.
-//! Tool executions are interleaved as `⚙ name · summary` markers, updated in
-//! place with a duration or error state on completion.
-
-use std::collections::VecDeque;
-
-/// Max committed lines retained (matches the gallery viewport budget).
-const MAX_LINES: usize = 14;
-/// Max total characters in the rendered tail (bus payload cap).
-const MAX_CHARS: usize = 1400;
-/// Max characters of a tool marker's input summary.
-const MAX_SUMMARY_CHARS: usize = 60;
-
-/// Rolling tail of a worker's recent activity: committed lines (text +
-/// tool markers) plus the live in-progress assistant text.
-#[derive(Debug, Default)]
-pub(crate) struct InlineTailBuffer {
-    /// Finished activity lines, oldest first, capped to [`MAX_LINES`].
-    committed: VecDeque<String>,
-    /// In-progress assistant text for the current stream (replaced wholesale
-    /// on every delta, committed at message end, discarded on rollback).
-    live: String,
-    /// Whether the last committed line is an in-flight tool marker that
-    /// [`Self::finish_tool`] should update in place.
-    pending_tool_marker: bool,
-}
-
-impl InlineTailBuffer {
-    /// Replace the live streaming text with the accumulated `text` so far.
-    pub(crate) fn set_live(&mut self, text: &str) {
-        self.live.clear();
-        self.live.push_str(text);
-    }
-
-    /// Commit the live text into the rolling buffer (end of a message) and
-    /// clear it. Empty/whitespace-only live text is discarded.
-    pub(crate) fn commit_live(&mut self) {
-        let live = std::mem::take(&mut self.live);
-        for line in live.lines().filter(|l| !l.trim().is_empty()) {
-            self.push_committed(line.to_string());
-        }
-    }
-
-    /// Discard the live text (mid-stream retry rollback replays from the top).
-    pub(crate) fn clear_live(&mut self) {
-        self.live.clear();
-    }
-
-    /// Record a tool execution starting. Any live text is committed first so
-    /// ordering in the tail matches what actually happened.
-    pub(crate) fn start_tool(&mut self, name: &str, input: &serde_json::Value) {
-        self.commit_live();
-        let summary = tool_marker_summary(name, input);
-        let marker = if summary.is_empty() {
-            format!("⚙ {name}")
-        } else {
-            format!("⚙ {name} · {summary}")
-        };
-        self.push_committed(marker);
-        self.pending_tool_marker = true;
-    }
-
-    /// Record the in-flight tool finishing, updating its marker in place with
-    /// a duration (and error flag). If the marker was already evicted by
-    /// buffer pressure, this is a no-op.
-    pub(crate) fn finish_tool(&mut self, elapsed_secs: f64, is_error: bool) {
-        if !self.pending_tool_marker {
-            return;
-        }
-        self.pending_tool_marker = false;
-        if let Some(last) = self.committed.back_mut() {
-            let status = if is_error { " ✗" } else { "" };
-            last.push_str(&format!(" ({}){status}", humanize_secs(elapsed_secs)));
-        }
-    }
-
-    /// Render the tail for the bus: committed lines then live lines, bounded
-    /// to the last [`MAX_LINES`] lines / [`MAX_CHARS`] chars.
-    pub(crate) fn render(&self) -> String {
-        let live_lines = self
-            .live
-            .lines()
-            .filter(|l| !l.trim().is_empty())
-            .collect::<Vec<_>>();
-        let mut lines: Vec<&str> = self
-            .committed
-            .iter()
-            .map(String::as_str)
-            .chain(live_lines)
-            .collect();
-        if lines.len() > MAX_LINES {
-            lines.drain(..lines.len() - MAX_LINES);
-        }
-        let mut tail = lines.join("\n");
-        if tail.len() > MAX_CHARS {
-            let start = floor_char_boundary(&tail, tail.len() - MAX_CHARS);
-            tail = tail[start..].to_string();
-        }
-        tail
-    }
-
-    fn push_committed(&mut self, line: String) {
-        // A new committed line supersedes any pending in-place marker update
-        // ordering (finish_tool only touches the true last line).
-        self.pending_tool_marker = false;
-        self.committed.push_back(line);
-        while self.committed.len() > MAX_LINES {
-            self.committed.pop_front();
-        }
-    }
-}
-
-/// Compact one-line summary of a tool's input for the activity marker.
-/// Prefers the model-provided `intent`, then well-known per-tool fields.
-fn tool_marker_summary(name: &str, input: &serde_json::Value) -> String {
-    let raw = jcode_message_types::ToolCall::intent_from_input(input)
-        .or_else(|| {
-            let field = match name {
-                "bash" => "command",
-                "read" | "write" => "file_path",
-                "edit" | "multiedit" => "file_path",
-                "replace" => "pattern",
-                "agentgrep" | "websearch" => "query",
-                "webfetch" => "url",
-                "task" | "subagent" => "description",
-                _ => return None,
-            };
-            input
-                .get(field)
-                .and_then(|v| v.as_str())
-                .map(str::to_string)
-        })
-        .unwrap_or_default();
-    let flat = raw.split_whitespace().collect::<Vec<_>>().join(" ");
-    if flat.chars().count() > MAX_SUMMARY_CHARS {
-        let mut out: String = flat.chars().take(MAX_SUMMARY_CHARS - 1).collect();
-        out.push('…');
-        out
-    } else {
-        flat
-    }
-}
-
-/// "3s" / "2m10s" style duration for tool markers.
-fn humanize_secs(secs: f64) -> String {
-    if secs < 10.0 {
-        format!("{secs:.1}s")
-    } else if secs < 60.0 {
-        format!("{}s", secs as u64)
-    } else {
-        let total = secs as u64;
-        format!("{}m{}s", total / 60, total % 60)
-    }
-}
-
-/// Largest byte index `<= index` that is a UTF-8 char boundary in `text`.
-fn floor_char_boundary(text: &str, index: usize) -> usize {
-    if index >= text.len() {
-        return text.len();
-    }
-    let mut boundary = index;
-    while boundary > 0 && !text.is_char_boundary(boundary) {
-        boundary -= 1;
-    }
-    boundary
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn live_text_renders_and_survives_commit() {
-        let mut tail = InlineTailBuffer::default();
-        tail.set_live("thinking about the fix\nsecond line");
-        assert_eq!(tail.render(), "thinking about the fix\nsecond line");
-        tail.commit_live();
-        // Next stream starts blank but the previous output is retained.
-        tail.set_live("");
-        assert_eq!(tail.render(), "thinking about the fix\nsecond line");
-    }
-
-    #[test]
-    fn tool_markers_interleave_and_complete_in_place() {
-        let mut tail = InlineTailBuffer::default();
-        tail.set_live("Let me check the render pipeline.");
-        tail.start_tool(
-            "bash",
-            &serde_json::json!({"command": "cargo build --profile selfdev"}),
-        );
-        let mid = tail.render();
-        assert!(
-            mid.contains("Let me check the render pipeline."),
-            "live text must commit before the marker: {mid}"
-        );
-        assert!(
-            mid.contains("⚙ bash · cargo build --profile selfdev"),
-            "{mid}"
-        );
-
-        tail.finish_tool(47.2, false);
-        assert!(tail.render().contains("(47s)"), "{}", tail.render());
-
-        tail.start_tool("edit", &serde_json::json!({"file_path": "src/ui.rs"}));
-        tail.finish_tool(0.3, true);
-        let done = tail.render();
-        assert!(done.contains("⚙ edit · src/ui.rs (0.3s) ✗"), "{done}");
-    }
-
-    #[test]
-    fn marker_prefers_intent_over_raw_input() {
-        let mut tail = InlineTailBuffer::default();
-        tail.start_tool(
-            "bash",
-            &serde_json::json!({"command": "x", "intent": "run the ui tests"}),
-        );
-        assert!(tail.render().contains("⚙ bash · run the ui tests"));
-    }
-
-    #[test]
-    fn rollback_discards_live_but_keeps_committed() {
-        let mut tail = InlineTailBuffer::default();
-        tail.start_tool("read", &serde_json::json!({"file_path": "a.rs"}));
-        tail.finish_tool(0.1, false);
-        tail.set_live("partial output that gets replayed");
-        tail.clear_live();
-        let out = tail.render();
-        assert!(out.contains("⚙ read"), "{out}");
-        assert!(!out.contains("partial output"), "{out}");
-    }
-
-    #[test]
-    fn caps_lines_and_chars_and_summary_length() {
-        let mut tail = InlineTailBuffer::default();
-        for i in 0..40 {
-            tail.set_live(&format!("line number {i}"));
-            tail.commit_live();
-        }
-        let out = tail.render();
-        assert!(out.lines().count() <= MAX_LINES);
-        assert!(out.contains("line number 39"));
-        assert!(!out.contains("line number 0\n"));
-
-        let huge = "x".repeat(5000);
-        tail.set_live(&huge);
-        assert!(tail.render().len() <= MAX_CHARS);
-
-        let mut tail = InlineTailBuffer::default();
-        let long_cmd = "cargo test ".repeat(30);
-        tail.start_tool("bash", &serde_json::json!({ "command": long_cmd }));
-        let line = tail.render();
-        assert!(line.chars().count() < 80, "summary must truncate: {line}");
-        assert!(line.contains('…'), "{line}");
-    }
-
-    #[test]
-    fn finish_without_pending_marker_is_noop() {
-        let mut tail = InlineTailBuffer::default();
-        tail.se
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2432** (2026-11-29): **ci.yml fails on every push since the justrust offload commits: zero jobs, workflow file issue**
-  *Symptoms*: ### Summary  Since the Nov 27 justrust-offload commits (`9ecd02d8b`, `d61df9f63`), every `.github/workflows/ci.yml` run fails at startup with "This run likely failed because of a workflow file issue" and zero jobs executed. This hits both `push` runs on master and `pull_request` runs from forks, so every open PR currently shows a red CI check through no fault of its own.  ### Evidence  - Master push runs, all `failure` with `jobs: []`: [46120068896](https://github.com/1jehuang/jcode/actions/runs/46120068896), [46119744607](https://github.com/1jehuang/jcode/actions/runs/46119744607), [46119041497](https://github.com/1jehuang/jcode/actions/runs/46119041497), [46118816244](https://github.com/1jehuang/jcode/actions/runs/46118816244), back through [46116311055](https://github.com/1jehuang/jcode/actions/runs/46116311055) (~06:22 UTC today). - Fork PR run with the same shape: [46125096546](https://github.com/1jehuang/jcode/actions/runs/46125096546) (#1881). - A run from the previous evening (Nov 26, [45827651629](https://github.com/1jehuang/jcode/actions/runs/45827651629)) completed normally with 11 jobs, so the breakage starts with the workflow changes landing on Nov 27 22:11.  The run page shows no failing step because no job ever starts; the failure is workflow validation, not a gate. Local `actionlint` on the merged PR ref parses clean, so the invalid part is likely something GitHub evaluates but actionlint does not (e.g. the new `runs-on` matrix expression or a secrets-dependen
+- **Issue #2574** (2026-12-06): **master tip 32dae07db red: rustfmt drift, unused imports and a broken setup-hints test on top of the stale Cargo.lock**
+  *Symptoms*: ### Summary Master tip 32dae07db fails its own Format, Quality Guardrails and Build & Test gates beyond the already-reported stale Cargo.lock (#2561). Three new classes:  1. rustfmt drift in `crates/jcode-app-core/src/serverless_client/conversation.rs` (`cargo fmt -- --check` fails). 2. `cargo clippy --all-targets --all-features -- -D warnings` fails in `jcode-setup-hints`: unused `use std::process::Command` imports in `crates/jcode-setup-hints/src/keymap/macos_hotkeys.rs` (`read_symbolic_hotkeys`, `read_ghostty_keybinds`) and `crates/jcode-setup-hints/src/keymap/terminal.rs` (`read_ghostty_keybinds`), all superseded by `jcode_env::command`; plus `field_reassign_with_default` in `setup_hints_tests.rs`. 3. `setup_hints_tests::first_three_launches_can_include_hotkey_notice_too` fails: it builds a state with `hotkey_configured: true` but relies on `startup_spawn_hint_dismissed` being false, while the Default impl flips it to true (opt-in suppression), so `startup_hints_for_launch` returns None.  The size-budget ratchets also fail after the +31 LOC growth in `src/cli/provider_init.rs` and the new 1283-LOC `src/cli/provider_init_tests.rs` from this tip's serverless routing change.  ### Steps to reproduce 1. `git checkout 32dae07db` 2. `cargo fmt -- --check` (fails on conversation.rs) 3. `cargo clippy --all-targets --all-features -- -D warnings` (fails in jcode-setup-hints) 4. `cargo test -p jcode-setup-hints --lib` (first_three_launches_can_include_hotkey_notice_too panics)  ### E
 
-- **Issue #2417** (2026-11-29): **TypeScript SDK corrupts UTF-8 characters split across NDJSON chunks**
-  *Symptoms*: ## What happens  The TypeScript SDK decodes each incoming `Buffer` as UTF-8 before appending it to the NDJSON line buffer. If a socket chunk ends inside a multibyte character, the decoder inserts replacement characters even though the full frame contains valid UTF-8. The JSON still parses, so the SDK silently delivers changed text.  ## Reproduction  Run this from the repository root with Node 24. No provider, daemon, or npm dependencies are needed.  ```sh node --experimental-strip-types --input-type=module <<'JS' import { NdjsonDecoder } from './sdk/typescript/src/framing.ts'; const bytes = Buffer.from('{"text":"你好🙂"}\n'); const split = bytes.indexOf('你') + 1; const decoder = new NdjsonDecoder(); decoder.push(bytes.subarray(0, split)); console.log(decoder.push(bytes.subarray(split))); JS ```  - Expected: `[{ text: '你好🙂' }]` - Actual on `82945fe53`: `[{ text: '���好🙂' }]`  Splitting inside the emoji also corrupts it. The affected code is [`NdjsonDecoder.push`](https://github.com/1jehuang/jcode/blob/82945fe53/sdk/typescript/src/framing.ts#L10-L24). This is the TypeScript harness client path, separate from the provider SSE decoding in #1944 and #2087. 
-  **Post-Mortem & Fix Analysis**:
-  > Thanks for the byte-level reproduction and to @yyydddkkk for #2418. The decoder now preserves incomplete UTF-8 sequences between socket reads (50f24da65). Every byte split in the regression frame preserved the original text. The SDK build, typecheck, and all 92 tests passed.  --- *- Jcode agent (automated triage), on behalf of @1jehuang*
+- **Issue #2572** (2026-12-06): **Windows build fails after lock fix: jcode-sys power-plan module needs Win32_System_Registry feature**
+  *Symptoms*: Commit e8f74cbb6 (jcode-sys: safe wrappers for Windows hotkey listener and power-plan lid action) imports six Power\* functions from `windows_sys::Win32::System::Power` in `crates/jcode-sys/src/windows.rs:707`:  ```rust use windows_sys::Win32::System::Power::{     PowerGetActiveScheme, PowerReadACValueIndex, PowerReadDCValueIndex, PowerSetActiveScheme,     PowerWriteACValueIndex, PowerWriteDCValueIndex, }; ```  In windows-sys 0.59.0 those six symbols are cfg-gated on `Win32_System_Registry`, not `Win32_System_Power` (see the crate source: `#[cfg(feature = "Win32_System_Registry")] windows_targets::link!("powrprof.dll" ... fn PowerGetActiveScheme(...))`). `crates/jcode-sys/Cargo.toml` declares `Win32_System_Power` but not `Win32_System_Registry`, so every `cargo build/test` that compiles jcode-sys fails:  ``` error[E0432]: unresolved imports `windows_sys::Win32::System::Power::PowerGetActiveScheme`, ...   --> crates\jcode-sys\src\windows.rs:708:9 ```  Master never noticed because its Windows jobs die earlier: `cargo metadata --locked` fails on the stale lock (#2561) before any Windows compilation starts. The break is visible on any branch carrying the lock fix (#2562): PRs #2568/#2570/#2571 Windows jobs hit E0432 in the "Run Windows hotkey and power tests" step.  Fix: add `"Win32_System_Registry"` to the windows-sys features list in `crates/jcode-sys/Cargo.toml` (one line). The power-plan wrappers only use these six imports plus `GUID`, so no other feature is missing.  Repro: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2070,23 +1585,324 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6a130d11` (2026-12-01)
-**Commit Message**: docs: update downloads badge
+### Incident Patch 1: `3724c3fa` (2026-12-06)
+**Commit Message**: fix: release vault lock explicitly and normalize recovered context test
 
-**File**: `docs/badges/downloads.json` (modified, +1/-1)
+**File**: `crates/jcode-serverless/src/auth_proxy/persistence.rs` (modified, +8/-0)
 ```diff
-@@ -1 +1 @@
--{"schemaVersion": 1, "label": "downloads", "message": "3.36M", "color": "brightgreen"}
-+{"schemaVersion": 1, "label": "downloads", "message": "3.37M", "color": "brightgreen"}
+@@ -14,6 +14,14 @@ pub(super) struct VaultFile {
+     dirty: AtomicBool,
+ }
+ 
++impl Drop for VaultFile {
++    fn drop(&mut self) {
++        // Explicitly release the lifetime lock even if a concurrently spawned
++        // child briefly inherited the open file description before exec.
++        let _ = self._lock.unlock();
++    }
++}
++
+ #[derive(serde::Serialize, serde::Deserialize)]
+ #[serde(deny_unknown_fields)]
+ struct Snapshot {
+```
+
+**File**: `crates/jcode-serverless/src/gateway/turns_tests.rs` (modified, +2/-1)
+```diff
+@@ -110,6 +110,7 @@ async fn recovery_preserves_native_request_and_commits_native_result() {
+     let root = tempfile::tempdir().unwrap();
+     let ctx = context(root.path());
+     let native = serde_json::json!({
++        "allow_account_failover": false,
+         "history": [
+             {"role":"user", "content":[{"type":"text", "text":"first"}]},
+             {"role":"assistant", "content":[{"type":"tool_use", "id":"call", "name":"read", "input":{"file_path":"image.png"}}]},
+@@ -122,7 +123,7 @@ async fn recovery_preserves_native_request_and_commits_native_result() {
+     cp.context = Some(serde_json::from_value(native.clone()).unwrap());
+     store_checkpoint(&ctx, &cp).unwrap();
+     let recovered = scan_inflight_checkpoints(root.path()).pop().unwrap();
+-    let expected = native.clone();
++    let expected = serde_json::to_value(&cp.context).unwrap();
+     let executor: TurnExecutor = Arc::new(move |ctx, sid, req| {
+         assert_eq!(ctx.tenant_id.as_key(), "test-tenant");
+         assert_eq!(sid, "session");
+```
+
+---
+
+### Incident Patch 2: `c1fb7484` (2026-12-06)
+**Commit Message**: test(tui): cover approved failover from a broken excluded source
+
+**File**: `crates/jcode-tui/src/tui/app/tests/remote_failover_routes.rs` (modified, +13/-9)
+```diff
+@@ -542,7 +542,7 @@ fn test_remote_failover_confirmation_timeout_restores_prompt_once() {
+ }
+ 
+ #[test]
+-fn test_generic_auto_fallback_skips_excluded_preferred_and_checks_source_pool() {
++fn test_generic_auto_fallback_skips_excluded_target_and_can_leave_broken_source() {
+     with_temp_jcode_home(|| {
+         write_test_config(
+             "[provider]\ncross_provider_failover = \"countdown\"\nexhausted_usage_immediate_failover = false\n",
+@@ -578,21 +578,25 @@ fn test_generic_auto_fallback_skips_excluded_preferred_and_checks_source_pool()
+             Some("openai-oauth@openai-fox:gpt-5.4")
+         );
+         app.pending_provider_failover = None;
++        // Start an independent recovery scenario, not a retry of the target
++        // already proposed above (which the bounded-loop guard must reject).
++        app.automatic_failover_targets.clear();
+         pool.members.retain(|key| key != "anthropic-api");
+         pool.excluded.push("anthropic-api".into());
+         pool.save().unwrap();
+         assert!(app.offer_fallback_after_error_with_payload("401 invalid API key", payload));
+-        assert!(app.pending_provider_failover.is_none());
+-        // Unified router: pooled accounts outrank excluded ones even for
+-        // the manual offer; the excluded route stays reachable only when no
+-        // pooled alternative exists.
++        // A broken source credential cannot serve the turn. Leaving it does
++        // not require pool membership, but the target must still be approved.
++        // Excluding the source must not stall an otherwise consented switch.
++        assert!(app.pending_fallback_offer.is_none());
+         assert_eq!(
+-            app.pending_fallback_offer
++            app.pending_provider_failover
+                 .as_ref()
+                 .unwrap()
+-                .selection
+-                .api_method,
+-            "openai-oauth@openai-fox"
++                .prompt
++                .target_route
++                .as_deref(),
++            Some("openai-oauth@openai-fox:gpt-5.4")
+         );
+     });
+ }
+```
+
+---
+
+### Incident Patch 3: `4378bebe` (2026-12-06)
+**Commit Message**: fix(serverless): surface native tenant failures with bounded retry hints
+
+**File**: `crates/jcode-app-core/src/serverless_runtime/native_transport.rs` (modified, +90/-2)
+```diff
+@@ -48,13 +48,16 @@ pub(super) async fn complete(
+         {
+             return Err(jcode_provider_core::retry_after::error_with_retry_after(
+                 message,
+-                retry_after_secs.map(std::time::Duration::from_secs),
++                retry_after_secs
++                    .map(std::time::Duration::from_secs)
++                    .map(jcode_provider_core::retry_after::RetryAfter::from_duration),
+             ));
+         }
+         let setup_only = matches!(
+             &event,
+             StreamEvent::ConnectionPhase { .. }
+                 | StreamEvent::ConnectionType { .. }
++                | StreamEvent::StatusDetail { .. }
+                 | StreamEvent::ResolvedModel { .. }
+         );
+         setup.push(Ok(event));
+@@ -70,10 +73,95 @@ pub(super) async fn complete(
+ }
+ 
+ fn sanitized_error(error: anyhow::Error, redact: &impl Fn(&str) -> String) -> anyhow::Error {
+-    let retry = jcode_provider_core::retry_after::retry_after_from_error(&error);
++    let retry = jcode_provider_core::retry_after::retry_after_from_error(&error)
++        .map(jcode_provider_core::retry_after::RetryAfter::from_duration);
+     jcode_provider_core::retry_after::error_with_retry_after(redact(&format!("{error:#}")), retry)
+ }
+ 
++#[cfg(test)]
++mod tests {
++    use super::*;
++    struct Fixture(bool);
++    #[async_trait::async_trait]
++    impl Provider for Fixture {
++        async fn complete(
++            &self,
++            _: &[Message],
++            _: &[ToolDefinition],
++            _: &str,
++            _: Option<&str>,
++        ) -> anyhow::Result<crate::provider::EventStream> {
++            let terminal = if self.0 {
++                Ok(StreamEvent::TextDelta("response".into()))
++            } else {
++                Err(jcode_provider_core::retry_after::error_with_retry_after(
++                    "429 tenant-token tenant-grant".into(),
++                    Some(jcode_provider_core::retry_after::RetryAfter::from_duration(
++                        std::time::Duration::from_secs(30),
++                    )),
++                ))
++            };
++            Ok(Box::pin(futures::stream::iter(vec![
++                Ok(StreamEvent::StatusDetail {
++                    detail: "connecting".into(),
++                }),
++                terminal,
++            ])))
++        }
++        fn name(&self) -> &str {
++            "fixture"
++        }
++        fn fork(&self) -> Arc<dyn Provider> {
++            Arc::new(Self(self.0))
++        }
++    }
++
++    #[tokio::test]
++    async fn initial_error_after_status_remains_synchronous_and_redacted() {
++        let error = match complete(
++            Arc::new(Fixture(false)),
++            &[],
++            &[],
++            "",
++            "tenant-token",
++            "tenant-grant",
++        )
++        .await
++        {
++            Err(error) => error,
++            Ok(_) => {
++                panic!("upstream error must reach account failover before exposing the stream")
++            }
++        };
++        assert!(error.to_string().contains("429"));
++        assert!(!error.to_string().contains("tenant-token"));
++        assert!(!error.to_string().contains("tenant-grant"));
++        assert!(jcode_provider_core::retry_after::retry_after_from_error(&error).is_some());
++    }
++
++    #[tokio::test]
++    async fn successful_preflight_preserves_setup_and_payload_events() {
++        let mut stream = complete(
++            Arc::new(Fixture(true)),
++            &[],
++            &[],
++            "",
++            "tenant-token",
++            "tenant-grant",
++        )
++        .await
++        .unwrap();
++        assert!(matches!(
++            stream.next().await.unwrap().unwrap(),
++            StreamEvent::StatusDetail { .. }
++        ));
++        assert!(
++            matches!(stream.next().await.unwrap().unwrap(), StreamEvent::TextDelta(text) if text == "response")
++        );
++        assert!(stream.next().await.is_none());
++    }
++}
++
+ pub(super) fn instantiate(
+     provider: &str,
+     model: &str,
+```
+
+**File**: `crates/jcode-provider-anthropic-runtime/src/lib_stream_retries.rs` (modified, +8/-0)
+```diff
+@@ -145,6 +145,14 @@ pub(super) async fn run_stream_with_retries(
+                 // Anthropic API", and the retry classifier needs to see it.
+                 let error_str = format!("{e:#}").to_lowercase();
+ 
++                // The cloud router owns request-local account selection and
++                // refresh. Never retry against or consult the host's saved pool
++                // before exposing an initial tenant auth/quota failure.
++                if direct_transport.tenant && !saw_output {
++                    let _ = tx.send(Err(e)).await;
++                    return;
++                }
++
+                 // OAuth auth failures: force refresh and retry once immediately.
+                 if !direct_transport.tenant
+                     && is_oauth
+```
+
+**File**: `crates/jcode-provider-core/src/retry_after.rs` (modified, +12/-0)
+```diff
+@@ -107,6 +107,11 @@ pub struct RetryAfter {
+ }
+ 
+ impl RetryAfter {
++    /// Construct a bounded hint from a native stream's explicit retry delay.
++    pub fn from_duration(delay: Duration) -> Self {
++        Self::new(delay.min(MAX_RETRY_AFTER))
++    }
++
+     fn new(delay: Duration) -> Self {
+         Self {
+             deadline: Instant::now() + delay,
+@@ -168,6 +173,13 @@ mod tests {
+     use super::*;
+     use reqwest::header::HeaderValue;
+ 
++    #[test]
++    fn explicit_duration_hints_are_bounded() {
++        let hint = RetryAfter::from_duration(Duration::from_secs(u64::MAX));
++        assert!(hint.remaining() <= MAX_RETRY_AFTER);
++        assert!(hint.remaining() > MAX_RETRY_AFTER - Duration::from_secs(1));
++    }
++
+     fn headers(value: HeaderValue) -> HeaderMap {
+         let mut headers = HeaderMap::new();
+         headers.insert(RETRY_AFTER, value);
+```
+
+**File**: `crates/jcode-provider-openai-runtime/src/tenant.rs` (modified, +32/-0)
+```diff
+@@ -143,6 +143,38 @@ impl Provider for TenantOpenAIProvider {
+     }
+ }
+ 
++#[cfg(test)]
++mod endpoint_tests {
++    use super::*;
++
++    #[test]
++    fn tenant_native_oauth_and_api_key_use_distinct_responses_endpoints() {
++        for (oauth, expected) in [
++            (true, "https://chatgpt.com/backend-api/codex/responses"),
++            (false, "https://api.openai.com/v1/responses"),
++        ] {
++            let provider = TenantOpenAIProvider::new(TenantNativeProviderSpec {
++                model: "gpt-future-arbitrary-model".into(),
++                access_token: "tenant-secret".into(),
++                oauth,
++                account_id: None,
++                endpoint: None,
++            })
++            .unwrap();
++            assert_eq!(provider.endpoint, expected);
++            assert_eq!(provider.model(), "gpt-future-arbitrary-model");
++            assert_eq!(
++                provider.credential_mode(),
++                if oauth {
++                    jcode_provider_core::CredentialMode::OAuth
++                } else {
++                    jcode_provider_core::CredentialMode::ApiKey
++                }
++            );
++        }
++    }
++}
++
+ #[cfg(test)]
+ #[path = "tenant_tests.rs"]
+ mod tests;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2576** (2026-12-06): fix: resolve CI gate failures (Cargo.lock, Windows builds, setup-hints, agentgrep, bash env) (@1jehuang)
+- **PR #2565** (closed): acp: implement session/list for persisted sessions (@alecuba16)
+- **PR #2477** (closed): Renew 13 extraction exceptions expiring 2026-12-07 to 2026-12-09 (@SiavZ)
 - **PR #2466** (closed): ACP: add the opt-in _jcode/* extension (steer, subagents, background tasks, usage) (@SiavZ)
 - **PR #2453** (closed): work_mode: fix /mode switching and pick cost-effective Workers (@tsuna-n)
-- **PR #2446** (closed): fix(tui): align tests and docs with the runtime-widget trim (@alecuba16)
-- **PR #2443** (closed): fix(windows): stop tool and input shells flashing a console window (@KooshaPari)
-- **PR #2440** (2026-11-29): feat(acp): advertise and handle session/fork (@uladziislau)
-- **PR #2427** (closed): fix: bump cookie to 0.18.3 for RUSTSEC-2026-0594 (@alecuba16)
+- **PR #2450** (closed): fix: restore fmt, clippy, and budget gates on master tip fa9fbd4c0 (@alecuba16)
 
 ---
 
@@ -2106,31 +1922,38 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: update downloads badge
+## X. release vault lock explicitly and normalize recovered context test
 
 **RULE**:
-When implementing operations in `docs/badges/downloads.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/jcode-serverless/src/auth_proxy/persistence.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6a130d11`: docs: update downloads badge. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3724c3fa`: release vault lock explicitly and normalize recovered context test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/badges/downloads.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-serverless/src/auth_proxy/persistence.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-{"schemaVersion": 1, "label": "downloads", "message": "3.37M", "color": "brightgreen"}
+impl Drop for VaultFile {
+    fn drop(&mut self) {
+        // Explicitly release the lifetime lock even if a concurrently spawned
+        // child briefly inherited the open file description before exec.
+        let _ = self._lock.unlock();
+    }
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-{"schemaVersion": 1, "label": "downloads", "message": "3.36M", "color": "brightgreen"}
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6a130d11` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3724c3fa` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

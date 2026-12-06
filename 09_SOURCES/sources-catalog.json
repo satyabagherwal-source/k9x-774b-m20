@@ -1685,8 +1685,8 @@
     "sourceUrl": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT",
     "sourceVersion": "hf-openmoss-team-moss-image-sft",
     "license": "Open-Source",
-    "contentHash": "65e1edac2078c51371db3e9fdaa61f508373af23885d73759b07957d88864265",
-    "lastHarvestedAt": "2026-12-02T11:45:34.898Z",
+    "contentHash": "f380d79b1336500d18145229ad9c64566cb33efc1544d58b0912b47007c0a9e1",
+    "lastHarvestedAt": "2026-12-06T11:03:43.990Z",
     "learningId": "learn-huggingface-openmoss-team-moss-image-sft"
   },
   "hf-deepseek-ai-deepseek-v4.1-flash-1017": {
@@ -2493,10 +2493,10 @@
     "repository": "karakeep-app/karakeep",
     "platform": "github",
     "sourceUrl": "https://github.com/karakeep-app/karakeep",
-    "sourceVersion": "9a10b1b0",
+    "sourceVersion": "481c712e",
     "license": "AGPL-3.0",
-    "contentHash": "8b985156572d095ef35f0473b1e3b512edb1739a42766ff8f1df567573bf3a23",
-    "lastHarvestedAt": "2026-12-03T19:26:33.429Z",
+    "contentHash": "992713d49dcdd284c183c2dce0a990c0d950d6de3f242c363fdd6559e8ceeb39",
+    "lastHarvestedAt": "2026-12-06T11:03:50.985Z",
     "learningId": "learn-github-karakeep-app-karakeep"
   },
   "authzed-spicedb": {
@@ -3613,10 +3613,10 @@
     "repository": "1jehuang/jcode",
     "platform": "github",
     "sourceUrl": "https://github.com/1jehuang/jcode",
-    "sourceVersion": "add790e5",
+    "sourceVersion": "b5810043",
     "license": "MIT",
-    "contentHash": "0ff535c2df4c05583ebfb04874dcecb88e3197c25f9d7d492ba1434c1cfc4b5d",
-    "lastHarvestedAt": "2026-12-05T05:26:25.732Z",
+    "contentHash": "6e90ebf7d2f2be1974299ea57ebed5f65add726f2cf583253fc84e9c7786cd1c",
+    "lastHarvestedAt": "2026-12-06T11:03:45.533Z",
     "learningId": "learn-github-1jehuang-jcode"
   },
   "wix-detox": {

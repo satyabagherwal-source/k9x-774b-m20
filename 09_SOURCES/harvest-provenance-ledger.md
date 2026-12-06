@@ -16719,3 +16719,7 @@ Every entry in this ledger must capture:
 | `learn-dom-f-3a08eedb` | `project://nervjs-taro` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nervjs-taro-learnings.md` | 2026-12-06T10:29:24.200Z |
 | `learn-huggingface-openmoss-team-moss-image-base` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-06T10:41:55.533Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `acff191e` | Multi-dimensional audit evidence | 2026-12-06T10:42:00.759Z |
+| `learn-huggingface-openmoss-team-moss-image-sft` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-06T11:03:43.990Z |
+| `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `b5810043` | Multi-dimensional audit evidence | 2026-12-06T11:03:45.533Z |
+| `learn-github-karakeep-app-karakeep` | `https://github.com/karakeep-app/karakeep` | `481c712e` | Multi-dimensional audit evidence | 2026-12-06T11:03:50.985Z |
+| `learn-dom-l-57c26ad4` | `project://1jehuang-jcode` | `b5810043` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/1jehuang-jcode-learnings.md` | 2026-12-06T11:04:24.103Z |

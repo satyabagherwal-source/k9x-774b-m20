@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T10:42:00.768Z",
+  "last_updated": "2026-12-06T11:03:50.994Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2661,14 +2661,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openmoss-team-moss-image-sft",
-      "content_hash": "65e1edac2078c51371db3e9fdaa61f508373af23885d73759b07957d88864265",
-      "verified_at": "2026-12-02T11:45:34.910Z",
+      "content_hash": "f380d79b1336500d18145229ad9c64566cb33efc1544d58b0912b47007c0a9e1",
+      "verified_at": "2026-12-06T11:03:43.998Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T11:45:34.910Z"
+      "last_updated": "2026-12-06T11:03:43.998Z"
     },
     "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -3876,14 +3876,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-karakeep-app-karakeep",
-      "content_hash": "8b985156572d095ef35f0473b1e3b512edb1739a42766ff8f1df567573bf3a23",
-      "verified_at": "2026-12-03T19:26:33.437Z",
+      "content_hash": "992713d49dcdd284c183c2dce0a990c0d950d6de3f242c363fdd6559e8ceeb39",
+      "verified_at": "2026-12-06T11:03:50.994Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T19:26:33.437Z"
+      "last_updated": "2026-12-06T11:03:50.994Z"
     },
     "authzed/spicedb": {
       "repository": "authzed/spicedb",
@@ -5541,14 +5541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-1jehuang-jcode",
-      "content_hash": "0ff535c2df4c05583ebfb04874dcecb88e3197c25f9d7d492ba1434c1cfc4b5d",
-      "verified_at": "2026-12-05T05:26:25.743Z",
+      "content_hash": "6e90ebf7d2f2be1974299ea57ebed5f65add726f2cf583253fc84e9c7786cd1c",
+      "verified_at": "2026-12-06T11:03:45.542Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T05:26:25.743Z"
+      "last_updated": "2026-12-06T11:03:45.542Z"
     },
     "wix/Detox": {
       "repository": "wix/Detox",

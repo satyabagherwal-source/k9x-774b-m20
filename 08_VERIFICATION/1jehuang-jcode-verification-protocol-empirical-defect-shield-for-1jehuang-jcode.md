@@ -4,22 +4,22 @@
 {
   "source_repository": "1jehuang/jcode",
   "source_url": "https://github.com/1jehuang/jcode",
-  "source_version": "add790e5",
+  "source_version": "b5810043",
   "license": "MIT",
-  "timestamp": "2026-12-05T05:26:26.137Z",
+  "timestamp": "2026-12-06T11:03:45.855Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-1jehuang-jcode",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `add790e5`).  
-> **License**: MIT | **Timestamp**: `2026-12-05T05:26:26.137Z`  
+> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `b5810043`).  
+> **License**: MIT | **Timestamp**: `2026-12-06T11:03:45.855Z`  
 > **Learning ID**: `learn-github-1jehuang-jcode`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `1jehuang/jcode` (Commit: `add790e5`)
+- **Target Repository**: `1jehuang/jcode` (Commit: `b5810043`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T05:26:23.925Z  
+> **Harvest Timestamp**: 2026-12-06T11:03:44.055Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 22309 stars
+- **Stars / Engagement**: 22341 stars
 
 ---
 
@@ -217,6 +217,85 @@ fn main() {
             allocations[1]
         );
     }
+}
+
+```
+
+### Core Architecture Module: `crates/jcode-app-core/examples/serverless_parity_acceptance.rs`
+```
+//! Explicit release acceptance probe. Uses the caller's account only for the
+//! bootstrap import, then confines tool execution and synthetic session state
+//! to a dedicated temporary home/workspace. Never prints grants or credentials.
+use anyhow::{Context, Result};
+use futures::StreamExt;
+use jcode_app_core::provider::Provider;
+
+#[tokio::main]
+async fn main() -> Result<()> {
+    let _ = tokio_rustls::rustls::crypto::ring::default_provider().install_default();
+    let mut args = std::env::args().skip(1);
+    let url = args.next().context("gateway URL required")?;
+    let provider_name = args.next().unwrap_or_else(|| "anthropic".into());
+    let exchange =
+        jcode_app_core::serverless_client::bootstrap_serverless_tui_env(&url, &provider_name)
+            .await?;
+    let provider = jcode_app_core::serverless_client::ServerlessGatewayProvider::from_env()?;
+    if let Some(route) = args.next() {
+        provider.set_model(&route)?;
+    } else if provider_name == "openai" {
+        let route = provider
+            .model_routes()
+            .into_iter()
+            .find(|r| {
+                r.available
+                    && r.api_method.starts_with("openai-oauth@")
+                    && r.model.contains("codex")
+            })
+            .context("no available account-scoped Codex model in actual local catalog")?;
+        provider.set_model(
+            &jcode_provider_core::RouteSelection::from_model_route(&route).routed_model_spec(),
+        )?;
+    }
+    let sandbox = tempfile::Builder::new()
+        .prefix("jcode-parity-acceptance-")
+        .tempdir()?;
+    for name in ["home", "tmp", "workspace"] {
+        std::fs::create_dir(sandbox.path().join(name))?;
+    }
+    jcode_env::set_var("JCODE_HOME", sandbox.path().join("home"));
+    jcode_env::set_var("TMPDIR", sandbox.path().join("tmp"));
+    jcode_env::set_var("JCODE_TEST_SESSION", "1");
+    jcode_env::set_var("JCODE_SOCKET", sandbox.path().join("acceptance.sock"));
+    std::env::set_current_dir(sandbox.path().join("workspace"))?;
+    provider.set_working_dir(&std::env::current_dir()?);
+    provider.set_session_id(&format!("parity-acceptance-{}", uuid::Uuid::new_v4()));
+    let message = jcode_app_core::message::Message {
+        role: jcode_app_core::message::Role::User,
+        content: vec![jcode_app_core::message::ContentBlock::Text {
+            text: "Reply with exactly PARITY_OK. Do not use tools.".into(),
+            cache_control: None,
+        }]
+        .into(),
+        timestamp: None,
+        tool_duration_ms: None,
+    };
+    let mut stream = tokio::time::timeout(
+        std::time::Duration::from_secs(120),
+        provider.complete(&[message], &[], "Release acceptance probe.", None),
+    )
+    .await??;
+    let mut text = String::new();
+    while let Some(event) = stream.next().await {
+        if let jcode_app_core::message::StreamEvent::TextDelta(delta) = event? {
+            text.push_str(&delta);
+        }
+    }
+    anyhow::ensure!(text.trim() == "PARITY_OK", "unexpected acceptance response");
+    println!(
+        "{}",
+        serde_json::json!({"ok":true,"provider":provider_name,"imported_slots":exchange.imported_providers,"exact_model_selected":!provider.model().contains(" ("),"isolated_workspace":true,"reverse_worker_attached":true})
+    );
+    Ok(())
 }
 
 ```
@@ -1462,280 +1541,17 @@ mod tests {
 
 ```
 
-### Core Architecture Module: `crates/jcode-app-core/src/agent/idle_hibernation.rs`
-```
-use super::*;
-
-/// Only derived, reproducible allocations are included here. Canonical
-/// transcript, frozen prompts/tools, rewind undo, provider and hook state stay
-/// resident. Reloading a Session is not a transparent wake operation.
-#[derive(Debug)]
-pub(crate) struct IdleCacheRelease {
-    pub provider_cache_bytes: usize,
-    pub tool_index_entries: usize,
-}
-
-impl Agent {
-    /// Caller must hold the idle Agent reservation. Never checkpoint here:
-    /// save_prepared can succeed without writing under a migration lease.
-    /// Keeping the source history means waking is simply lazy cache rebuilding,
-    /// with no disk dependency, lifecycle hooks or environment resnapshotting.
-    pub(crate) fn hibernate_idle_caches(&mut self) -> Option<IdleCacheRelease> {
-        if crate::turn_cancel_registry::has_active_turn(self.session_id())
-            || self.session.migration_lease_block().is_some()
-            || !self.pending_alerts.is_empty()
-        {
-            return None;
-        }
-        let queue = self.soft_interrupt_queue.try_lock().ok()?;
-        if !queue.is_empty() {
-            return None;
-        }
-        let compaction = self.registry.compaction();
-        let manager = compaction.try_read().ok()?;
-        if manager.is_compacting() {
-            return None;
-        }
-        // A backgrounded tool can outlive the Agent lock. Do not disturb even
-        // derived state until every tool belonging to this history has settled.
-        if self.session.messages.iter().any(|message| {
-            message.content.iter().any(|block| match block {
-                ContentBlock::ToolUse { id, .. } => crate::tool::inflight::is_tool_in_flight(id),
-                _ => false,
-            })
-        }) {
-            return None;
-        }
-
-        let released = IdleCacheRelease {
-            provider_cache_bytes: self
-                .session
-                .memory_profile_snapshot()
-                .provider_cache_json_bytes,
-            tool_index_entries: self.tool_call_ids.len() + self.tool_result_ids.len(),
-        };
-        self.session.release_provider_messages_cache();
-        self.tool_call_ids = HashSet::new();
-        self.tool_result_ids = HashSet::new();
-        self.tool_output_scan_index = 0;
-        Some(released)
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    struct TestHome(Option<std::ffi::OsString>, tempfile::TempDir);
-    impl TestHome {
-        fn new() -> Self {
-            let previous = jcode_env::var_os("JCODE_HOME");
-            let home = tempfile::tempdir().unwrap();
-            crate::env::set_var("JCODE_HOME", home.path());
-            Self(previous, home)
-        }
-    }
-    impl Drop for TestHome {
-        fn drop(&mut self) {
-            match self.0.take() {
-                Some(value) => crate::env::set_var("JCODE_HOME", value),
-                None => crate::env::remove_var("JCODE_HOME"),
-            }
-        }
-    }
-
-    struct TestProvider;
-    #[async_trait::async_trait]
-    impl Provider for TestProvider {
-        async fn complete(
-            &self,
-            _: &[Message],
-            _: &[ToolDefinition],
-            _: &str,
-            _: Option<&str>,
-        ) -> Result<crate::provider::EventStream> {
-            anyhow::bail!("cache hibernation must not invoke the provider")
-        }
-        fn name(&self) -> &str {
-            "hibernation-test"
-        }
-        fn fork(&self) -> Arc<dyn Provider> {
-            Arc::new(Self)
-        }
-    }
-
-    fn agent() -> Agent {
-        Agent::build_base(
-            Arc::new(TestProvider),
-            Registry::empty(),
-            Session::create_with_id(id::new_id("session_idle_test"), None, None),
-            None,
-            HashSet::new(),
-        )
-    }
-
-    fn paired_tool_history(agent: &mut Agent, tool_id: &str, payload: String) {
-        agent.add_message(
-            Role::Assistant,
-            vec![ContentBlock::ToolUse {
-                id: tool_id.into(),
-                name: "read".into(),
-                input: serde_json::json!({"file_path": "test.txt"}),
-                thought_signature: None,
-            }],
-        );
-        agent.add_message(
-            Role::User,
-            vec![ContentBlock::ToolResult {
-                tool_use_id: tool_id.into(),
-                content: payload,
-                is_error: None,
-            }],
-        );
-    }
-
-    #[test]
-    fn idle_hibernation_releases_cache_and_rebuilds_exact_history_and_indexes() {
-        let _env = crate::storage::lock_test_env();
-        let mut agent = agent();
-        paired_tool_history(&mut agent, "tool_old", "large result ".repeat(100_000));
-        assert_eq!(agent.repair_missing_tool_outputs(), 0);
-        let expected = serde_json::to_value(&agent.session).unwrap();
-        let provider_messages = agent.session.messages_for_provider().to_vec();
-        let frozen_tools = vec![ToolDefinition {
-            name: "frozen".into(),
-            description: "keep original tool surface".into(),
-            input_schema: serde_json::json!({"type": "object"}),
-            defer_loading: false,
-        }];
-        agent.locked_tools = Some(frozen_tools);
-        agent.agents_md_snapshot.0 = Some("Frozen instructions, not recaptured on wake".into());
-        agent.provider_session_id = Some("upstream-live-session".into());
-        agent.rewind_undo_snapshot = Some(RewindUndoSnapshot {
-            messages: agent.session.messages.clone(),
-            provider_session_id: Some("undo-provider".into()),
-            session_provider_session_id: None,
-            visible_message_count: 2,
-        });
-        let released = agent.hibernate_idle_caches().unwrap();
-        assert!(released.provider_cache_bytes > 1_000_000);
-        assert_eq!(released.tool_index_entries, 2);
-        assert_eq!(
-            agent
-                .session
-                .memory_profile_snapshot()
-                .provider_cache_message_count,
-            0
-        );
-        assert_eq!(agent.tool_call_ids.capacity(), 0);
-        assert_eq!(agent.tool_result_ids.capacity(), 0);
-        assert_eq!(serde_json::to_value(&agent.session).unwrap(), expected);
-        assert_eq!(
-            agent.provider_session_id.as_deref(),
-            Some("upstream-live-session")
-        );
-        assert_eq!(agent.locked_tools.as_ref().unwrap()[0].name, "frozen");
-        assert_eq!(
-            agent.agents_md_snapshot.0.as_deref(),
-            Some("Frozen instructions, not recaptured on wake")
-        );
-        assert_eq!(
-            agent.rewind_undo_snapshot.as_ref().unwrap().messages.len(),
-            2
-        );
-        assert_eq!(
-            serde_json::to_value(agent.session.messages_for_provider()).unwrap(),
-            serde_json::to_value(provider_messages).unwrap()
-        );
-        // The next turn's repair scan rebuilds from retained history. Previously
-        // paired results must not gain synthetic duplicates after eviction.
-        paired_tool_history(&mut agent, "tool_new", "next result".into());
-        assert_eq!(agent.repair_missing_tool_outputs(), 0);
-        assert_eq!(agent.session.messages.len(), 4);
-        assert!(agent.tool_result_ids.contains("tool_old"));
-        assert!(agent.tool_result_ids.contains("tool_new"));
-        assert_eq!(agent.tool_output_scan_index, 4);
-    }
-
-    #[test]
-    fn idle_hibernation_refuses_queued_alerts_busy_compaction_and_live_tools() {
-        let _env = crate::storage::lock_test_env();
-        let mut agent = agent();
-        paired_tool_history(&mut agent, "tool_hibernation_inflight", "result".into());
-        agent.session.messages_for_provider();
-        agent.pending_alerts.push("pending delivery".into());
-        assert!(agent.hibernate_idle_caches().is_none());
-        agent.pending_alerts.clear();
-        let queue = agent.soft_interrupt_queue();
-        queue.lock().unwrap().push(SoftInterruptMessage {
-            content: "scheduled wake".into(),
-            images: Vec::new(),
-            urgent: false,
-            source: SoftInterruptSource::User,
-            client_id: None,
-        });
-        assert!(agent.hibernate_idle_caches().is_none());
-        queue.lock().unwrap().clear();
-        let queue_guard = queue.lock().unwrap();
-        assert!(agent.hibernate_idle_caches().is_none());
-        drop(queue_guard);
-        let compaction = agent.registry.compaction();
-        let compaction_guard = compaction.try_write().unwrap();
-        assert!(agent.hibernate_idle_caches().is_none());
-        drop(compaction_guard);
-        let tool = crate::tool::inflight::mark_tool_in_flight("tool_hibernation_inflight").unwrap();
-        assert!(agent.hibernate_idle_caches().is_none());
-        assert_eq!(
-            agent
-                .session
-                .memory_profile_snapshot()
-                .provider_cache_message_count,
-            2
-        );
-        drop(tool);
-        let turn = crate::turn_cancel_registry::register_active_turn(
-            agent.session_id(),
-            InterruptSignal::new(),
-        );
-        assert!(agent.hibernate_idle_caches().is_none());
-        drop(turn);
-        assert!(agent.hibernate_idle_caches().is_some());
-    }
-
-    #[test]
-    fn idle_hibernation_does_not_write_session_and_refuses_migration_lease() {
-        let _env = crate::storage::lock_test_env();
-        let home = TestHome::new();
-        let mut agent = agent();
-        paired_tool_history(&mut agent, "tool_saved", "saved result".into());
-        agent.session.save_prepared().unwrap();
-        let path = crate::session::session_path(agent.session_id()).unwrap();
-        let before = std::fs::read(&path).unwrap();
-        let modified = std::fs::metadata(&path).unwrap().modified().unwrap();
-        agent.session.messages_for_provider();
-        assert!(agent.hibernate_idle_caches().is_some());
-        assert_eq!(std::fs::read(&path).unwrap(), before);
-        assert_eq!(
-            std::fs::metadata(&path).unwrap().modified().unwrap(),
-            modified
-        );
-
-   
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2432** (2026-11-29): **ci.yml fails on every push since the justrust offload commits: zero jobs, workflow file issue**
-  *Symptoms*: ### Summary  Since the Nov 27 justrust-offload commits (`9ecd02d8b`, `d61df9f63`), every `.github/workflows/ci.yml` run fails at startup with "This run likely failed because of a workflow file issue" and zero jobs executed. This hits both `push` runs on master and `pull_request` runs from forks, so every open PR currently shows a red CI check through no fault of its own.  ### Evidence  - Master push runs, all `failure` with `jobs: []`: [46120068896](https://github.com/1jehuang/jcode/actions/runs/46120068896), [46119744607](https://github.com/1jehuang/jcode/actions/runs/46119744607), [46119041497](https://github.com/1jehuang/jcode/actions/runs/46119041497), [46118816244](https://github.com/1jehuang/jcode/actions/runs/46118816244), back through [46116311055](https://github.com/1jehuang/jcode/actions/runs/46116311055) (~06:22 UTC today). - Fork PR run with the same shape: [46125096546](https://github.com/1jehuang/jcode/actions/runs/46125096546) (#1881). - A run from the previous evening (Nov 26, [45827651629](https://github.com/1jehuang/jcode/actions/runs/45827651629)) completed normally with 11 jobs, so the breakage starts with the workflow changes landing on Nov 27 22:11.  The run page shows no failing step because no job ever starts; the failure is workflow validation, not a gate. Local `actionlint` on the merged PR ref parses clean, so the invalid part is likely something GitHub evaluates but actionlint does not (e.g. the new `runs-on` matrix expression or a secrets-dependen
+- **Issue #2574** (2026-12-06): **master tip 32dae07db red: rustfmt drift, unused imports and a broken setup-hints test on top of the stale Cargo.lock**
+  *Symptoms*: ### Summary Master tip 32dae07db fails its own Format, Quality Guardrails and Build & Test gates beyond the already-reported stale Cargo.lock (#2561). Three new classes:  1. rustfmt drift in `crates/jcode-app-core/src/serverless_client/conversation.rs` (`cargo fmt -- --check` fails). 2. `cargo clippy --all-targets --all-features -- -D warnings` fails in `jcode-setup-hints`: unused `use std::process::Command` imports in `crates/jcode-setup-hints/src/keymap/macos_hotkeys.rs` (`read_symbolic_hotkeys`, `read_ghostty_keybinds`) and `crates/jcode-setup-hints/src/keymap/terminal.rs` (`read_ghostty_keybinds`), all superseded by `jcode_env::command`; plus `field_reassign_with_default` in `setup_hints_tests.rs`. 3. `setup_hints_tests::first_three_launches_can_include_hotkey_notice_too` fails: it builds a state with `hotkey_configured: true` but relies on `startup_spawn_hint_dismissed` being false, while the Default impl flips it to true (opt-in suppression), so `startup_hints_for_launch` returns None.  The size-budget ratchets also fail after the +31 LOC growth in `src/cli/provider_init.rs` and the new 1283-LOC `src/cli/provider_init_tests.rs` from this tip's serverless routing change.  ### Steps to reproduce 1. `git checkout 32dae07db` 2. `cargo fmt -- --check` (fails on conversation.rs) 3. `cargo clippy --all-targets --all-features -- -D warnings` (fails in jcode-setup-hints) 4. `cargo test -p jcode-setup-hints --lib` (first_three_launches_can_include_hotkey_notice_too panics)  ### E
 
-- **Issue #2417** (2026-11-29): **TypeScript SDK corrupts UTF-8 characters split across NDJSON chunks**
-  *Symptoms*: ## What happens  The TypeScript SDK decodes each incoming `Buffer` as UTF-8 before appending it to the NDJSON line buffer. If a socket chunk ends inside a multibyte character, the decoder inserts replacement characters even though the full frame contains valid UTF-8. The JSON still parses, so the SDK silently delivers changed text.  ## Reproduction  Run this from the repository root with Node 24. No provider, daemon, or npm dependencies are needed.  ```sh node --experimental-strip-types --input-type=module <<'JS' import { NdjsonDecoder } from './sdk/typescript/src/framing.ts'; const bytes = Buffer.from('{"text":"你好🙂"}\n'); const split = bytes.indexOf('你') + 1; const decoder = new NdjsonDecoder(); decoder.push(bytes.subarray(0, split)); console.log(decoder.push(bytes.subarray(split))); JS ```  - Expected: `[{ text: '你好🙂' }]` - Actual on `82945fe53`: `[{ text: '���好🙂' }]`  Splitting inside the emoji also corrupts it. The affected code is [`NdjsonDecoder.push`](https://github.com/1jehuang/jcode/blob/82945fe53/sdk/typescript/src/framing.ts#L10-L24). This is the TypeScript harness client path, separate from the provider SSE decoding in #1944 and #2087. 
-  **Post-Mortem & Fix Analysis**:
-  > Thanks for the byte-level reproduction and to @yyydddkkk for #2418. The decoder now preserves incomplete UTF-8 sequences between socket reads (50f24da65). Every byte split in the regression frame preserved the original text. The SDK build, typecheck, and all 92 tests passed.  --- *- Jcode agent (automated triage), on behalf of @1jehuang*
+- **Issue #2572** (2026-12-06): **Windows build fails after lock fix: jcode-sys power-plan module needs Win32_System_Registry feature**
+  *Symptoms*: Commit e8f74cbb6 (jcode-sys: safe wrappers for Windows hotkey listener and power-plan lid action) imports six Power\* functions from `windows_sys::Win32::System::Power` in `crates/jcode-sys/src/windows.rs:707`:  ```rust use windows_sys::Win32::System::Power::{     PowerGetActiveScheme, PowerReadACValueIndex, PowerReadDCValueIndex, PowerSetActiveScheme,     PowerWriteACValueIndex, PowerWriteDCValueIndex, }; ```  In windows-sys 0.59.0 those six symbols are cfg-gated on `Win32_System_Registry`, not `Win32_System_Power` (see the crate source: `#[cfg(feature = "Win32_System_Registry")] windows_targets::link!("powrprof.dll" ... fn PowerGetActiveScheme(...))`). `crates/jcode-sys/Cargo.toml` declares `Win32_System_Power` but not `Win32_System_Registry`, so every `cargo build/test` that compiles jcode-sys fails:  ``` error[E0432]: unresolved imports `windows_sys::Win32::System::Power::PowerGetActiveScheme`, ...   --> crates\jcode-sys\src\windows.rs:708:9 ```  Master never noticed because its Windows jobs die earlier: `cargo metadata --locked` fails on the stale lock (#2561) before any Windows compilation starts. The break is visible on any branch carrying the lock fix (#2562): PRs #2568/#2570/#2571 Windows jobs hit E0432 in the "Run Windows hotkey and power tests" step.  Fix: add `"Win32_System_Registry"` to the windows-sys features list in `crates/jcode-sys/Cargo.toml` (one line). The power-plan wrappers only use these six imports plus `GUID`, so no other feature is missing.  Repro: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1752,516 +1568,324 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ca633182` (2026-12-05)
-**Commit Message**: Render the TUI before the serverless grant exchange
+### Incident Patch 1: `3724c3fa` (2026-12-06)
+**Commit Message**: fix: release vault lock explicitly and normalize recovered context test
 
-The gateway auth exchange (~850ms on a cache miss) blocked first paint even
-though sessions run on the local daemon and nothing before first frame needs
-the grant. Check the account token locally, then exchange in the background.
-
-**File**: `Cargo.toml` (modified, +2/-0)
+**File**: `crates/jcode-serverless/src/auth_proxy/persistence.rs` (modified, +8/-0)
 ```diff
-@@ -29,6 +29,7 @@ members = [
-     "crates/jcode-config-types",
-     "crates/jcode-command-risk",
-     "crates/jcode-core",
-+    "crates/jcode-env",
-     "crates/jcode-fuzzy",
-     "crates/jcode-harness-api",
-     "crates/jcode-harness-api-server",
-@@ -141,6 +142,7 @@ path = "src/bin/tui_bench.rs"
- required-features = ["dev-bins"]
- 
- [dependencies]
-+jcode-env = { path = "crates/jcode-env" }
- jcode-sys = { path = "crates/jcode-sys" }
- # Memory allocator (reduces fragmentation for long-running server)
- tikv-jemallocator = { version = "0.6", features = ["unprefixed_malloc_on_supported_platforms"], optional = true }
-```
-
-**File**: `crates/jcode-app-core/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -15,6 +15,7 @@ name = "jcode_app_core"
- path = "src/lib.rs"
- 
- [dependencies]
-+jcode-env = { path = "../jcode-env" }
- jcode-sys = { path = "../jcode-sys" }
- # NOTE: the jemalloc allocator stats live in `jcode-base` (process_memory) and
- # local embeddings live in `jcode-base` (embedding); this crate forwards those
-```
-
-**File**: `crates/jcode-app-core/src/agent.rs` (modified, +1/-1)
-```diff
-@@ -310,7 +310,7 @@ impl Agent {
-     }
- 
-     fn should_track_client_cache(&self) -> bool {
--        match std::env::var("JCODE_TRACK_CLIENT_CACHE") {
-+        match jcode_env::var("JCODE_TRACK_CLIENT_CACHE") {
-             Ok(value) => {
-                 let value = value.trim();
-                 !value.is_empty() && value != "0" && !value.eq_ignore_ascii_case("false")
-```
-
-**File**: `crates/jcode-app-core/src/agent/idle_hibernation.rs` (modified, +1/-1)
-```diff
-@@ -63,7 +63,7 @@ mod tests {
-     struct TestHome(Option<std::ffi::OsString>, tempfile::TempDir);
-     impl TestHome {
-         fn new() -> Self {
--            let previous = std::env::var_os("JCODE_HOME");
-+            let previous = jcode_env::var_os("JCODE_HOME");
-             let home = tempfile::tempdir().unwrap();
-             crate::env::set_var("JCODE_HOME", home.path());
-             Self(previous, home)
-```
-
-**File**: `crates/jcode-app-core/src/agent/messages.rs` (modified, +1/-1)
-```diff
-@@ -254,7 +254,7 @@ mod durable_error_tests {
-                 }
-             }
-         }
--        let _restore = RestoreHome(std::env::var_os("JCODE_HOME"));
-+        let _restore = RestoreHome(jcode_env::var_os("JCODE_HOME"));
-         crate::env::set_var("JCODE_HOME", home.path());
-         let mut agent = Agent::new(Arc::new(NoNetworkProvider), Registry::empty());
-         agent.add_message_with_display_role(
-```
-
-**File**: `crates/jcode-app-core/src/agent/utils.rs` (modified, +2/-3)
-```diff
-@@ -1,9 +1,8 @@
- use crate::session::GitState;
- use std::path::Path;
--use std::process::Command;
- 
- pub(super) fn trace_enabled() -> bool {
--    match std::env::var("JCODE_TRACE") {
-+    match jcode_env::var("JCODE_TRACE") {
-         Ok(value) => {
-             let value = value.trim();
-             !value.is_empty() && value != "0" && value.to_lowercase() != "false"
-@@ -27,7 +26,7 @@ pub(super) fn git_state_for_dir(dir: &Path) -> Option<GitState> {
+@@ -14,6 +14,14 @@ pub(super) struct VaultFile {
+     dirty: AtomicBool,
  }
  
- fn git_output(dir: &Path, args: &[&str]) -> Option<String> {
--    let output = Command::new("git")
-+    let output = jcode_env::command("git")
-         .args(args)
-         .current_dir(dir)
-         .output()
++impl Drop for VaultFile {
++    fn drop(&mut self) {
++        // Explicitly release the lifetime lock even if a concurrently spawned
++        // child briefly inherited the open file description before exec.
++        let _ = self._lock.unlock();
++    }
++}
++
+ #[derive(serde::Serialize, serde::Deserialize)]
+ #[serde(deny_unknown_fields)]
+ struct Snapshot {
 ```
 
-**File**: `crates/jcode-app-core/src/agent_tests.rs` (modified, +13/-13)
+**File**: `crates/jcode-serverless/src/gateway/turns_tests.rs` (modified, +2/-1)
 ```diff
-@@ -80,7 +80,7 @@ async fn saved_account_restore_mismatch_blocks_model_turn() {
-             crate::config::Config::invalidate_cache();
-         }
-     }
--    let _restore = RestoreHome(std::env::var_os("JCODE_HOME"));
-+    let _restore = RestoreHome(jcode_env::var_os("JCODE_HOME"));
-     crate::env::set_var("JCODE_HOME", home.path());
-     crate::config::Config::invalidate_cache();
-     let provider: Arc<dyn Provider> = Arc::new(NativeAutoCompactionProvider);
-@@ -177,7 +177,7 @@ async fn mpsc_preserves_signatures_and_never_rebinds_to_provider_session_id() {
-         }
-     }
-     let home = tempfile::tempdir().unwrap();
--    let _restore = RestoreHome(std::env::var_os("JCODE_HOME"));
-+    let _restore = RestoreHome(jcode_env::var_os("JCODE_HOME"));
-     crate::env::set_var("JCODE_HOME", home.path());
-     crate::config::Config::invalidate_cache();
-     let provider = Arc::new(SignatureSessionProvider::default());
-@@ -1358,11 +1358,11 @@ async fn new_agent_registers_active_pid_and_clear_swaps_it() {
- #[tokio::test]
- async fn gmail_is_exposed_by_default_and_can_be_explicitly_disabled() {
-     let _guard = crate::storage::lock_test_env();
--    let prev_home = std::env::var_os("JCODE_HOME");
--    let prev_tools = std::env::var_os("JCODE_TOOLS");
--    let prev_disabled_tools = std::env::var_os("JCODE_DISABLED_TOOLS");
--    let prev_tool_profile = std::env::var_os("JCODE_TOOL_PROFILE");
--    let prev_disable_base_tools = std::env::var_os("JCODE_DISABLE_BASE_TOOLS");
-+    let prev_home = jcode_env::var_os("JCODE_HOME");
-+    let prev_tools = jcode_env::var_os("JCODE_TOOLS");
-+    let prev_disabled_tools = jcode_env::var_os("JCODE_DISABLED_TOOLS");
-+    let prev_tool_profile = jcode_env::var_os("JCODE_TOOL_PROFILE");
-+    let prev_disable_base_tools = jcode_env::var_os("JCODE_DISABLE_BASE_TOOLS");
-     let temp_home = tempfile::TempDir::new().expect("temp home");
- 
-     crate::env::set_var("JCODE_HOME", temp_home.path());
-@@ -1702,7 +1702,7 @@ async fn build_memory_prompt_nonblocking_defers_pending_memory_during_tool_loop(
-         }
-     }
-     let home = tempfile::tempdir().expect("isolated memory home");
--    let _restore = RestoreMemoryHome(std::env::var_os("JCODE_HOME"));
-+    let _restore = RestoreMemoryHome(jcode_env::var_os("JCODE_HOME"));
-     crate::env::set_var("JCODE_HOME", home.path());
-     crate::config::Config::invalidate_cache();
-     crate::memory::clear_all_pending_memory();
-@@ -1774,7 +1774,7 @@ async fn build_memory_prompt_nonblocking_defers_pending_memory_during_tool_loop(
- #[tokio::test]
- async fn memory_injection_message_defaults_to_ephemeral_history() {
-     let _guard = crate::storage::lock_test_env();
--    let previous = std::env::var_os("JCODE_PERSIST_MEMORY_INJECTIONS");
-+    let previous = jcode_env::var_os("JCODE_PERSIST_MEMORY_INJECTIONS");
-     crate::env::set_var("JCODE_PERSIST_MEMORY_INJECTIONS", "false");
-     crate::config::invalidate_config_cache();
- 
-@@ -1807,7 +1807,7 @@ async fn memory_injection_message_defaults_to_ephemeral_history() {
- #[tokio::test]
- async fn memory_injection_message_can_persist_to_history() {
-     let _guard = crate::storage::lock_test_env();
--    let previous = std::env::var_os("JCODE_PERSIST_MEMORY_INJECTIONS");
-+    let previous = jcode_env::var_os("JCODE_PERSIST_MEMORY_INJECTIONS");
-     crate::env::set_var("JCODE_PERSIST_MEMORY_INJECTIONS", "true");
-     crate::config::invalidate_config_cache();
- 
-@@ -1846,7 +1846,7 @@ async fn memory_injection_message_can_persist_to_history() {
- async fn mark_closed_persists_soft_interrupts_for_restore_after_reload() {
-     let _guard = crate::storage::lock_test_env();
-     let temp = tempfile::TempDir::new().expect("temp dir");
--    let prev_home = std::env::var_os("JCODE_HOME");
-+    let prev_home = jcode_env::var_os("JCODE_HOME");
-     crate::env::set_var("JCODE_HOME", temp.path());
- 
-     let provider: Arc<dyn Provider> = Arc::new(NativeAutoCompactionProvider);
-@@ -2891,7 +2891,7 @@ fn system_prompt_override_restores_and_does_not_leak_across_sessions() {
-             }
-         }
-     }
--    let _restore = RestoreHome(std::env::var_os("JCODE_HOME"));
-+    let _restore = RestoreHome(jcode_env::var_os("JCODE_HOME"));
-     crate::env::set_var("JCODE_HOME", home.path());
-     for prompt in ["custom system prompt", ""] {
-         let provider: Arc<dyn Provider> = Arc::new(NativeAutoCompactionProvider);
-@@ -3061,7 +3061,7 @@ fn skill_installed_mid_session_keeps_system_prompt_stable_and_is_announced_once(
-             }
-         }
-     }
--    let _restore = RestoreHome(std::env::var_os("JCODE_HOME"));
-+    let _restore = RestoreHome(jcode_env::var_os("JCODE_HOME"));
-     crate::env::set_var("JCODE_HOME", home.path());
- 
-     let project = tempfile::tempdir().unwrap();
+@@ -110,6 +110,7 @@ async fn recovery_preserves_native_request_and_commits_native_result() {
+     let root = tempfile::tempdir().unwrap();
+     let ctx = context(root.path());
+     let native = serde_json::json!({
++        "allow_account_failover": false,
+         "history": [
+             {"role":"user", "content":[{"type":"text", "text":"first"}]},
+             {"role":"assistant", "content":[{"type":"tool_use", "id":"call", "name":"read", "input":{"file_path":"image.png"}}]},
+@@ -122,7 +123,7 @@ async fn recovery_preserves_native_request_and_commits_native_result() {
+     cp.context = Some(serde_json::from_value(native.clone()).unwrap());
+     store_checkpoint(&ctx, &cp).unwrap();
+     let recovered = scan_inflight_checkpoints(root.path()).pop().unwrap();
+-    let expected = native.clone();
++    let expected = serde_json::to_value(&cp.context).unwrap();
+     let executor: TurnExecutor = Arc::new(move |ctx, sid, req| {
+         assert_eq!(ctx.tenant_id.as_key(), "test-tenant");
+         assert_eq!(sid, "session");
 ```
 
-**File**: `crates/jcode-app-core/src/agent_tests/concurrency.rs` (modified, +2/-2)
+---
+
+### Incident Patch 2: `c1fb7484` (2026-12-06)
+**Commit Message**: test(tui): cover approved failover from a broken excluded source
+
+**File**: `crates/jcode-tui/src/tui/app/tests/remote_failover_routes.rs` (modified, +13/-9)
 ```diff
-@@ -12,8 +12,8 @@ struct IsolatedEnv {
- impl IsolatedEnv {
-     fn new() -> Self {
-         let home = tempfile::tempdir().unwrap();
--        let previous_home = std::env::var_os("JCODE_HOME");
--        let previous_opt_out = std::env::var_os("JCODE_NO_TELEMETRY");
-+        let previous_home = jcode_env::var_os("JCODE_HOME");
-+        let previous_opt_out = jcode_env::var_os("JCODE_NO_TELEMETRY");
-         crate::env::set_var("JCODE_HOME", home.path());
-         crate::env::set_var("JCODE_NO_TELEMETRY", "1");
+@@ -542,7 +542,7 @@ fn test_remote_failover_confirmation_timeout_restores_prompt_once() {
+ }
+ 
+ #[test]
+-fn test_generic_auto_fallback_skips_excluded_preferred_and_checks_source_pool() {
++fn test_generic_auto_fallback_skips_excluded_target_and_can_leave_broken_source() {
+     with_temp_jcode_home(|| {
+         write_test_config(
+             "[provider]\ncross_provider_failover = \"countdown\"\nexhausted_usage_immediate_failover = false\n",
+@@ -578,21 +578,25 @@ fn test_generic_auto_fallback_skips_excluded_preferred_and_checks_source_pool()
+             Some("openai-oauth@openai-fox:gpt-5.4")
+         );
+         app.pending_provider_failover = None;
++        // Start an independent recovery scenario, not a retry of the target
++        // already proposed above (which the bounded-loop guard must reject).
++        app.automatic_failover_targets.clear();
+         pool.members.retain(|key| key != "anthropic-api");
+         pool.excluded.push("anthropic-api".into());
+         pool.save().unwrap();
+         assert!(app.offer_fallback_after_error_with_payload("401 invalid API key", payload));
+-        assert!(app.pending_provider_failover.is_none());
+-        // Unified router: pooled accounts outrank excluded ones even for
+-        // the manual offer; the excluded route stays reachable only when no
+-        // pooled alternative exists.
++        // A broken source credential cannot serve the turn. Leaving it does
++        // not require pool membership, but the target must still be approved.
++        // Excluding the source must not stall an otherwise consented switch.
++        assert!(app.pending_fallback_offer.is_none());
+         assert_eq!(
+-            app.pending_fallback_offer
++            app.pending_provider_failover
+                 .as_ref()
+                 .unwrap()
+-                .selection
+-                .api_method,
+-            "openai-oauth@openai-fox"
++                .prompt
++                .target_route
++                .as_deref(),
++            Some("openai-oauth@openai-fox:gpt-5.4")
+         );
+     });
+ }
+```
+
+---
+
+### Incident Patch 3: `4378bebe` (2026-12-06)
+**Commit Message**: fix(serverless): surface native tenant failures with bounded retry hints
+
+**File**: `crates/jcode-app-core/src/serverless_runtime/native_transport.rs` (modified, +90/-2)
+```diff
+@@ -48,13 +48,16 @@ pub(super) async fn complete(
+         {
+             return Err(jcode_provider_core::retry_after::error_with_retry_after(
+                 message,
+-                retry_after_secs.map(std::time::Duration::from_secs),
++                retry_after_secs
++                    .map(std::time::Duration::from_secs)
++                    .map(jcode_provider_core::retry_after::RetryAfter::from_duration),
+             ));
+         }
+         let setup_only = matches!(
+             &event,
+             StreamEvent::ConnectionPhase { .. }
+                 | StreamEvent::ConnectionType { .. }
++                | StreamEvent::StatusDetail { .. }
+                 | StreamEvent::ResolvedModel { .. }
+         );
+         setup.push(Ok(event));
+@@ -70,10 +73,95 @@ pub(super) async fn complete(
+ }
+ 
+ fn sanitized_error(error: anyhow::Error, redact: &impl Fn(&str) -> String) -> anyhow::Error {
+-    let retry = jcode_provider_core::retry_after::retry_after_from_error(&error);
++    let retry = jcode_provider_core::retry_after::retry_after_from_error(&error)
++        .map(jcode_provider_core::retry_after::RetryAfter::from_duration);
+     jcode_provider_core::retry_after::error_with_retry_after(redact(&format!("{error:#}")), retry)
+ }
+ 
++#[cfg(test)]
++mod tests {
++    use super::*;
++    struct Fixture(bool);
++    #[async_trait::async_trait]
++    impl Provider for Fixture {
++        async fn complete(
++            &self,
++            _: &[Message],
++            _: &[ToolDefinition],
++            _: &str,
++            _: Option<&str>,
++        ) -> anyhow::Result<crate::provider::EventStream> {
++            let terminal = if self.0 {
++                Ok(StreamEvent::TextDelta("response".into()))
++            } else {
++                Err(jcode_provider_core::retry_after::error_with_retry_after(
++                    "429 tenant-token tenant-grant".into(),
++                    Some(jcode_provider_core::retry_after::RetryAfter::from_duration(
++                        std::time::Duration::from_secs(30),
++                    )),
++                ))
++            };
++            Ok(Box::pin(futures::stream::iter(vec![
++                Ok(StreamEvent::StatusDetail {
++                    detail: "connecting".into(),
++                }),
++                terminal,
++            ])))
++        }
++        fn name(&self) -> &str {
++            "fixture"
++        }
++        fn fork(&self) -> Arc<dyn Provider> {
++            Arc::new(Self(self.0))
++        }
++    }
++
++    #[tokio::test]
++    async fn initial_error_after_status_remains_synchronous_and_redacted() {
++        let error = match complete(
++            Arc::new(Fixture(false)),
++            &[],
++            &[],
++            "",
++            "tenant-token",
++            "tenant-grant",
++        )
++        .await
++        {
++            Err(error) => error,
++            Ok(_) => {
++                panic!("upstream error must reach account failover before exposing the stream")
++            }
++        };
++        assert!(error.to_string().contains("429"));
++        assert!(!error.to_string().contains("tenant-token"));
++        assert!(!error.to_string().contains("tenant-grant"));
++        assert!(jcode_provider_core::retry_after::retry_after_from_error(&error).is_some());
++    }
++
++    #[tokio::test]
++    async fn successful_preflight_preserves_setup_and_payload_events() {
++        let mut stream = complete(
++            Arc::new(Fixture(true)),
++            &[],
++            &[],
++            "",
++            "tenant-token",
++            "tenant-grant",
++        )
++        .await
++        .unwrap();
++        assert!(matches!(
++            stream.next().await.unwrap().unwrap(),
++            StreamEvent::StatusDetail { .. }
++        ));
++        assert!(
++            matches!(stream.next().await.unwrap().unwrap(), StreamEvent::TextDelta(text) if text == "response")
++        );
++        assert!(stream.next().await.is_none());
++    }
++}
++
+ pub(super) fn instantiate(
+     provider: &str,
+     model: &str,
+```
+
+**File**: `crates/jcode-provider-anthropic-runtime/src/lib_stream_retries.rs` (modified, +8/-0)
+```diff
+@@ -145,6 +145,14 @@ pub(super) async fn run_stream_with_retries(
+                 // Anthropic API", and the retry classifier needs to see it.
+                 let error_str = format!("{e:#}").to_lowercase();
+ 
++                // The cloud router owns request-local account selection and
++                // refresh. Never retry against or consult the host's saved pool
++                // before exposing an initial tenant auth/quota failure.
++                if direct_transport.tenant && !saw_output {
++                    let _ = tx.send(Err(e)).await;
++                    return;
++                }
++
+                 // OAuth auth failures: force refresh and retry once immediately.
+                 if !direct_transport.tenant
+                     && is_oauth
+```
+
+**File**: `crates/jcode-provider-core/src/retry_after.rs` (modified, +12/-0)
+```diff
+@@ -107,6 +107,11 @@ pub struct RetryAfter {
+ }
+ 
+ impl RetryAfter {
++    /// Construct a bounded hint from a native stream's explicit retry delay.
++    pub fn from_duration(delay: Duration) -> Self {
++        Self::new(delay.min(MAX_RETRY_AFTER))
++    }
++
+     fn new(delay: Duration) -> Self {
          Self {
+             deadline: Instant::now() + delay,
+@@ -168,6 +173,13 @@ mod tests {
+     use super::*;
+     use reqwest::header::HeaderValue;
+ 
++    #[test]
++    fn explicit_duration_hints_are_bounded() {
++        let hint = RetryAfter::from_duration(Duration::from_secs(u64::MAX));
++        assert!(hint.remaining() <= MAX_RETRY_AFTER);
++        assert!(hint.remaining() > MAX_RETRY_AFTER - Duration::from_secs(1));
++    }
++
+     fn headers(value: HeaderValue) -> HeaderMap {
+         let mut headers = HeaderMap::new();
+         headers.insert(RETRY_AFTER, value);
 ```
 
----
-
-### Incident Patch 2: `85f672ba` (2026-12-05)
-**Commit Message**: Fix env-overlay and unused-import clippy violations blocking CI
-
-**File**: `crates/jcode-app-core/src/session_launch.rs` (modified, +4/-4)
+**File**: `crates/jcode-provider-openai-runtime/src/tenant.rs` (modified, +32/-0)
 ```diff
-@@ -429,7 +429,7 @@ pub fn focus_session_window_best_effort_with_env(
- 
- #[cfg(all(unix, not(target_os = "macos")))]
- fn focus_title_best_effort(title: &str) {
--    use std::process::{Command, Stdio};
-+    use std::process::Stdio;
- 
-     let mut cmd = jcode_env::command("sh");
-     cmd.arg("-c")
-@@ -553,7 +553,7 @@ pub fn spawn_selfdev_in_new_terminal_with_context(
- 
- #[cfg(not(unix))]
- fn find_wezterm_gui_binary() -> Option<String> {
--    use std::process::{Command, Stdio};
-+    use std::process::Stdio;
- 
-     if let Ok(exe) = jcode_env::var("WEZTERM_EXECUTABLE") {
-         let p = std::path::Path::new(&exe);
-@@ -658,7 +658,7 @@ pub fn spawn_resume_in_new_terminal_with_context(
-     provider_key: Option<&str>,
-     context: &SessionSpawnContext,
- ) -> Result<bool> {
--    use std::process::{Command, Stdio};
-+    use std::process::Stdio;
- 
-     let mut jcode_args: Vec<String> = Vec::new();
-     if let Some(provider_arg) = resume_provider_arg(provider_key) {
-@@ -783,7 +783,7 @@ pub fn spawn_selfdev_in_new_terminal_with_context(
-     provider_key: Option<&str>,
-     context: &SessionSpawnContext,
- ) -> Result<bool> {
--    use std::process::{Command, Stdio};
-+    use std::process::Stdio;
- 
-     let mut jcode_args: Vec<String> = Vec::new();
-     if let Some(provider_arg) = resume_provider_arg(provider_key) {
-```
-
-**File**: `crates/jcode-base/src/gateway.rs` (modified, +1/-1)
-```diff
-@@ -635,7 +635,7 @@ fn default_client_working_dir() -> String {
-         }
+@@ -143,6 +143,38 @@ impl Provider for TenantOpenAIProvider {
      }
-     .filter(|p| p.is_absolute())
--    .or_else(dirs::home_dir)
-+    .or_else(jcode_env::home_dir)
-     .map(|p| p.to_string_lossy().to_string())
-     .unwrap_or_else(|| "/".to_string())
- }
-```
-
-**File**: `crates/jcode-base/src/session.rs` (modified, +1/-1)
-```diff
-@@ -265,7 +265,7 @@ fn current_working_dir_string() -> Option<String> {
  }
  
- fn env_flag_enabled(name: &str) -> bool {
--    std::env::var(name)
-+    jcode_env::var(name)
-         .map(|v| {
-             let trimmed = v.trim();
-             !trimmed.is_empty() && trimmed != "0" && !trimmed.eq_ignore_ascii_case("false")
-```
-
-**File**: `crates/jcode-sys/src/unix_io.rs` (modified, +1/-1)
-```diff
-@@ -112,7 +112,7 @@ pub fn openpty(rows: u16, cols: u16) -> io::Result<(OwnedFd, OwnedFd)> {
-             &mut slave,
-             std::ptr::null_mut(),
-             std::ptr::null_mut(),
--            &mut winsize,
-+            &raw mut winsize,
-         )
-     };
-     if rc != 0 {
-```
-
-**File**: `crates/jcode-tui/src/tui/app/commands.rs` (modified, +0/-1)
-```diff
-@@ -40,7 +40,6 @@ use crate::bus::{Bus, BusEvent, GitStatusCompleted, ManualToolCompleted, ToolEve
- use crate::id;
- use crate::message::{ContentBlock, Message, Role};
- use std::path::PathBuf;
--use std::process::Command;
- use std::time::Instant;
- 
- pub(super) const REVIEW_PREFERRED_MODEL: &str = "gpt-5.5";
-```
-
-**File**: `crates/jcode-tui/src/tui/app/jarvis_listen/history_control.rs` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
- use super::*;
- use std::{
-     io::Write,
--    process::{Child, Command, Stdio},
-+    process::{Child, Stdio},
- };
- #[derive(Default)]
- pub(super) struct HistoryControl {
-```
-
-**File**: `crates/jcode-tui/src/tui/herdr.rs` (modified, +1/-1)
-```diff
-@@ -11,7 +11,7 @@
- //! has a short timeout, and failures are ignored so herdr can never slow down
- //! or break the TUI. Outside herdr every entry point is a no-op.
- 
--use std::process::{Command, ExitStatus, Stdio};
-+use std::process::{ExitStatus, Stdio};
- use std::sync::atomic::{AtomicBool, Ordering};
- use std::sync::{Arc, Condvar, Mutex, OnceLock};
- use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
-```
-
-**File**: `crates/jcode-tui/src/tui/session_picker/loading.rs` (modified, +2/-2)
-```diff
-@@ -36,7 +36,7 @@ const TRANSCRIPT_SEARCH_CHUNK_BYTES: usize = 64 * 1024;
- pub(super) const PREVIEW_MESSAGE_LIMIT: usize = 400;
- 
- fn session_scan_limit() -> usize {
--    std::env::var("JCODE_SESSION_PICKER_MAX_SESSIONS")
-+    jcode_env::var("JCODE_SESSION_PICKER_MAX_SESSIONS")
-         .ok()
-         .and_then(|raw| raw.trim().parse::<usize>().ok())
-         .map(|n| n.clamp(MIN_SESSION_SCAN_LIMIT, MAX_SESSION_SCAN_LIMIT))
-@@ -61,7 +61,7 @@ fn include_external_sessions() -> bool {
- }
- 
- fn include_old_saved_sessions_on_initial_load() -> bool {
--    std::env::var("JCODE_SESSION_PICKER_INCLUDE_OLD_SAVED")
-+    jcode_env::var("JCODE_SESSION_PICKER_INCLUDE_OLD_SAVED")
-         .ok()
-         .is_some_and(|raw| matches!(raw.trim(), "1" | "true" | "TRUE" | "yes" | "YES"))
- }
-```
-
----
-
-### Incident Patch 3: `f8bed966` (2026-12-05)
-**Commit Message**: Fix clippy unsafe-doc, multiple-unsafe-ops and while_let lints under --all-features
-
-**File**: `crates/jcode-base/src/auth/account_store.rs` (modified, +1/-4)
-```diff
-@@ -117,10 +117,7 @@ fn open_store_lock(home: &Path, path: &Path) -> Result<std::fs::File> {
-             && metadata.mode() & 0o777 == 0o600,
-         "Unsafe account store lock ownership, type, links or permissions"
-     );
--    loop {
--        let Err(error) = jcode_sys::flock(&file, libc::LOCK_EX) else {
--            break;
--        };
-+    while let Err(error) = jcode_sys::flock(&file, libc::LOCK_EX) {
-         if error.kind() != std::io::ErrorKind::Interrupted {
-             return Err(error.into());
-         }
-```
-
-**File**: `crates/jcode-base/src/cloud_environment.rs` (modified, +1/-4)
-```diff
-@@ -355,10 +355,7 @@ fn lock_private(base: &Path, relative: &Path) -> Result<std::fs::File> {
-         let file = file?;
-         ensure!(file.metadata()?.is_file(), "invalid private lock");
-         let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
--        loop {
--            let Err(error) = jcode_sys::flock(&file, libc::LOCK_EX | libc::LOCK_NB) else {
--                break;
--            };
-+        while let Err(error) = jcode_sys::flock(&file, libc::LOCK_EX | libc::LOCK_NB) {
-             ensure!(
-                 matches!(
-                     error.kind(),
-```
-
-**File**: `crates/jcode-base/src/process_memory.rs` (modified, +17/-6)
-```diff
-@@ -348,12 +348,12 @@ pub fn set_allocator_decay_ms(dirty_ms: isize, muzzy_ms: isize) -> Result<Alloca
-     ));
-     #[cfg(feature = "jemalloc")]
-     {
--        unsafe {
--            tikv_jemalloc_ctl::raw::write(b"arenas.dirty_decay_ms\0", dirty_ms)
--                .map_err(|e| anyhow!("failed to update arenas.dirty_decay_ms: {}", e))?;
--            tikv_jemalloc_ctl::raw::write(b"arenas.muzzy_decay_ms\0", muzzy_ms)
--                .map_err(|e| anyhow!("failed to update arenas.muzzy_decay_ms: {}", e))?;
--        }
-+        // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
-+        unsafe { tikv_jemalloc_ctl::raw::write(b"arenas.dirty_decay_ms\0", dirty_ms) }
-+            .map_err(|e| anyhow!("failed to update arenas.dirty_decay_ms: {}", e))?;
-+        // SAFETY: as above.
-+        unsafe { tikv_jemalloc_ctl::raw::write(b"arenas.muzzy_decay_ms\0", muzzy_ms) }
-+            .map_err(|e| anyhow!("failed to update arenas.muzzy_decay_ms: {}", e))?;
- 
-         let arena_count = tikv_jemalloc_ctl::arenas::narenas::read()
-             .map_err(|e| anyhow!("failed to read jemalloc arena count: {}", e))?;
-@@ -387,6 +387,7 @@ pub fn set_allocator_decay_ms(dirty_ms: isize, muzzy_ms: isize) -> Result<Alloca
- pub fn set_allocator_profiling_active(active: bool) -> Result<()> {
-     #[cfg(feature = "jemalloc-prof")]
-     {
-+        // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
-         unsafe {
-             tikv_jemalloc_ctl::raw::write(b"prof.active\0", active)
-                 .map_err(|e| anyhow!("failed to update jemalloc prof.active: {}", e))
-@@ -417,6 +418,7 @@ pub fn dump_allocator_profile(path: Option<&Path>) -> Result<PathBuf> {
-         let c_path = CString::new(output_path.to_string_lossy().as_bytes())
-             .map_err(|_| anyhow!("heap profile path contains NUL byte"))?;
- 
-+        // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
-         unsafe {
-             tikv_jemalloc_ctl::raw::write(b"prof.dump\0", c_path.as_ptr())
-                 .map_err(|e| anyhow!("failed to dump jemalloc heap profile: {}", e))?;
-@@ -439,6 +441,7 @@ pub fn set_allocator_profile_prefix(prefix: &str) -> Result<()> {
-     {
-         let c_prefix =
-             CString::new(prefix).map_err(|_| anyhow!("heap profile prefix contains NUL byte"))?;
-+        // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
-         unsafe {
-             tikv_jemalloc_ctl::raw::write(b"prof.prefix\0", c_prefix.as_ptr())
-                 .map_err(|e| anyhow!("failed to update jemalloc prof.prefix: {}", e))
-@@ -788,18 +791,23 @@ fn jemalloc_tuning_info() -> Option<AllocatorTuningInfo> {
-             .map(|value| value as u64),
-         arena_count: Some(arena_count as u64),
-         initialized_arenas: Some(initialized_arenas),
-+        // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
-         dirty_decay_ms: unsafe {
-             tikv_jemalloc_ctl::raw::read::<isize>(b"arenas.dirty_decay_ms\0")
-         }
-         .ok()
-         .map(|value| value as i64),
-+        // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
-         muzzy_decay_ms: unsafe {
-             tikv_jemalloc_ctl::raw::read::<isize>(b"arenas.muzzy_decay_ms\0")
-         }
-         .ok()
-         .map(|value| value as i64),
-+        // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
-         retain: unsafe { tikv_jemalloc_ctl::raw::read::<bool>(b"opt.retain\0") }.ok(),
-+        // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
-         tcache_enabled: unsafe { tikv_jemalloc_ctl::raw::read::<bool>(b"opt.tcache\0") }.ok(),
-+        // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
-         tcache_max_bytes: unsafe { tikv_jemalloc_ctl::raw::read::<usize>(b"arenas.tcache_max\0") }
-             .ok()
-             .map(|value| value as u64),
-@@ -809,6 +817,7 @@ fn jemalloc_tuning_info() -> Option<AllocatorTuningInfo> {
- #[cfg(feature = "jemalloc")]
- fn jemalloc_read_dynamic<T: Copy>(name: &str) -> Result<T> {
-     let c_name = CString::new(name).map_err(|_| anyhow!("mallctl name contains NUL byte"))?;
-+    // SAFETY: mallctl names are NUL-terminated and value types match jemalloc's documented types.
-     unsafe {
-         tikv_jemalloc_ctl::raw::read(c_name.as_bytes_with_nul())
-             .map_err(|e| anyhow!("failed to read jemalloc mallctl {}: {}", name, e))
-@@ -818,6 +827,7 @@ fn jemalloc_read_dynamic<T: Copy>(name: &str) -> Result<T> {
- #[cfg(feature = "jemalloc")]
- fn jemalloc_write_dynamic<T>(name: &str, value: T) -> Result<()> {
-     let c_name = CString::new(name).map_err(|_| anyhow!("mallctl name contains NUL byte"))?;
-+    // SAFETY: mallctl names are NUL-terminated and value type
-```
-
-**File**: `crates/jcode-sys/src/unix_io.rs` (modified, +8/-2)
-```diff
-@@ -58,7 +58,10 @@ pub fn pipe() -> io::Result<(OwnedFd, OwnedFd)> {
-         return Err(io::Error::last_os_error());
-     }
-     // SAFETY: on success both descriptors are fresh and exclusively ours.
--    Ok(unsafe { (OwnedFd::from_raw_fd(fds[0]), OwnedFd::from_raw_fd(fds[1])) })
-+    let read = unsafe { OwnedFd::from_raw_fd(fds[0]) };
-+    // SAFETY: as above.
-+    let write = unsafe { OwnedFd::from_raw_fd(fds[1]) };
-+    Ok((read, write))
- }
- 
- /// Path of the terminal open on `fd`, if it is one.
-@@ -119,7 +122,10 @@ pub fn openpty(rows: u16, cols: u16) -> io::Result<(OwnedFd, OwnedFd)> {
-         return Err(io::Error::last_os_error());
-     }
-     // SAFETY: on success both descriptors are fresh and exclusively ours.
--    Ok(unsafe { (OwnedFd::from_raw_fd(master), OwnedFd::from_raw_fd(slave)) })
-+    let master = unsafe { OwnedFd::from_raw_fd(master) };
-+    // SAFETY: as above.
-+    let slave = unsafe { OwnedFd::from_raw_fd(slave) };
-+    Ok((master, slave))
- }
- 
- fn clock(id: libc::clockid_t) -> io::Result<Duration> {
++#[cfg(test)]
++mod endpoint_tests {
++    use super::*;
++
++    #[test]
++    fn tenant_native_oauth_and_api_key_use_distinct_responses_endpoints() {
++        for (oauth, expected) in [
++            (true, "https://chatgpt.com/backend-api/codex/responses"),
++            (false, "https://api.openai.com/v1/responses"),
++        ] {
++            let provider = TenantOpenAIProvider::new(TenantNativeProviderSpec {
++                model: "gpt-future-arbitrary-model".into(),
++                access_token: "tenant-secret".into(),
++                oauth,
++                account_id: None,
++                endpoint: None,
++            })
++            .unwrap();
++            assert_eq!(provider.endpoint, expected);
++            assert_eq!(provider.model(), "gpt-future-arbitrary-model");
++            assert_eq!(
++                provider.credential_mode(),
++                if oauth {
++                    jcode_provider_core::CredentialMode::OAuth
++                } else {
++                    jcode_provider_core::CredentialMode::ApiKey
++                }
++            );
++        }
++    }
++}
++
+ #[cfg(test)]
+ #[path = "tenant_tests.rs"]
+ mod tests;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2576** (2026-12-06): fix: resolve CI gate failures (Cargo.lock, Windows builds, setup-hints, agentgrep, bash env) (@1jehuang)
+- **PR #2565** (closed): acp: implement session/list for persisted sessions (@alecuba16)
 - **PR #2477** (closed): Renew 13 extraction exceptions expiring 2026-12-07 to 2026-12-09 (@SiavZ)
 - **PR #2466** (closed): ACP: add the opt-in _jcode/* extension (steer, subagents, background tasks, usage) (@SiavZ)
 - **PR #2453** (closed): work_mode: fix /mode switching and pick cost-effective Workers (@tsuna-n)
 - **PR #2450** (closed): fix: restore fmt, clippy, and budget gates on master tip fa9fbd4c0 (@alecuba16)
-- **PR #2446** (closed): fix(tui): align tests and docs with the runtime-widget trim (@alecuba16)
-- **PR #2443** (closed): fix(windows): stop tool and input shells flashing a console window (@KooshaPari)
 
 ---
 
@@ -2281,22 +1905,28 @@ the grant. Check the account token locally, then exchange in the background.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Render the TUI before the serverless grant exchange
+## X. release vault lock explicitly and normalize recovered context test
 
 **RULE**:
-When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/jcode-serverless/src/auth_proxy/persistence.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ca633182`: Render the TUI before the serverless grant exchange. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3724c3fa`: release vault lock explicitly and normalize recovered context test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-serverless/src/auth_proxy/persistence.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    "crates/jcode-env",
-jcode-env = { path = "crates/jcode-env" }
+impl Drop for VaultFile {
+    fn drop(&mut self) {
+        // Explicitly release the lifetime lock even if a concurrently spawned
+        // child briefly inherited the open file description before exec.
+        let _ = self._lock.unlock();
+    }
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2306,7 +1936,7 @@ jcode-env = { path = "crates/jcode-env" }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ca633182` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3724c3fa` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-31OQ",
-    "timestamp": "2026-12-04T19:41:19.562Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "6cf4cdd02e343e9a41547142585a96a90b5a88aea54e1a67e815dda9eeddcccb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-KR54",
-    "timestamp": "2026-12-04T19:55:05.704Z",
-    "repository": "google/medgemma-2-E4B-it",
-    "learningId": "learn-huggingface-google-medgemma-2-e4b-it",
-    "contentHash": "2d8c6c04e7b17b337ba8ad04d139638ce5bf696290d352d3dde3e51b2fd23b29",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-KSYD",
-    "timestamp": "2026-12-04T19:55:08.053Z",
-    "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
-    "learningId": "learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf",
-    "contentHash": "f026c6af00b5dfffdab4c4556f6cf0cf60f7b892aeb081040e006602e73029c8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-KUV1",
     "timestamp": "2026-12-04T19:55:10.525Z",
     "repository": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
@@ -7490,6 +7445,51 @@
     "repository": "cilium/cilium",
     "learningId": "learn-github-cilium-cilium",
     "contentHash": "fc9c89ff2a911afa8beac64c3196a512a26b4d82dd3faaf2e70f35f7e2c57b34",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-H4DS",
+    "timestamp": "2026-12-06T11:03:43.984Z",
+    "repository": "OpenMOSS-Team/MOSS-Image-SFT",
+    "learningId": "learn-huggingface-openmoss-team-moss-image-sft",
+    "contentHash": "f380d79b1336500d18145229ad9c64566cb33efc1544d58b0912b47007c0a9e1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-H5KO",
+    "timestamp": "2026-12-06T11:03:45.528Z",
+    "repository": "1jehuang/jcode",
+    "learningId": "learn-github-1jehuang-jcode",
+    "contentHash": "6e90ebf7d2f2be1974299ea57ebed5f65add726f2cf583253fc84e9c7786cd1c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-H9S3",
+    "timestamp": "2026-12-06T11:03:50.979Z",
+    "repository": "karakeep-app/karakeep",
+    "learningId": "learn-github-karakeep-app-karakeep",
+    "contentHash": "992713d49dcdd284c183c2dce0a990c0d950d6de3f242c363fdd6559e8ceeb39",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
