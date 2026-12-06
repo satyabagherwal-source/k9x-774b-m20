@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T08:13:05.529Z",
+  "last_updated": "2026-12-06T08:26:58.877Z",
   "directives": [
     {
       "id": "CD-001",
@@ -22263,14 +22263,14 @@
     },
     {
       "id": "CD-VIUR",
-      "directive_title": "Empirical Invariant Guard in go.mod",
-      "source_repo": "stakater-reloader-learnings",
+      "directive_title": "Catalog Lock Isolation via Coalesced Asynchronous Signaling",
+      "source_repo": "matrixorigin-matrixone-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-VIUR-empirical-invariant-guard-in-go-mod.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-VIUR-catalog-lock-isolation-via-coalesced-asynchronous-signaling.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-05",
-      "domain_letter": "D"
+      "date_staged": "2026-12-06",
+      "domain_letter": "G"
     },
     {
       "id": "CD-76GG",
@@ -113484,6 +113484,90 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-06",
       "domain_letter": "K"
+    },
+    {
+      "id": "CD-VHTN",
+      "directive_title": "[ui][android] Add a keyboard toggle to the time picker dialog",
+      "source_repo": "expo-expo-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VHTN-ui-android-add-a-keyboard-toggle-to-the-time-picker-dialog.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-TSOM",
+      "directive_title": "Catalog Lock Isolation via Coalesced Asynchronous Signaling",
+      "source_repo": "matrixorigin/matrixone",
+      "source_commit": "38db73c9",
+      "staged_file": "11_INBOX/candidate-directives/CD-TSOM-catalog-lock-isolation-via-coalesced-asynchronous-signaling.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-06",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-VIUS",
+      "directive_title": "Aggregation Subtree Optimization Barrier: No Plan-Level Splitting",
+      "source_repo": "matrixorigin-matrixone-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VIUS-aggregation-subtree-optimization-barrier-no-plan-level-splitting.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-TSOO",
+      "directive_title": "Aggregation Subtree Optimization Barrier: No Plan-Level Splitting",
+      "source_repo": "matrixorigin/matrixone",
+      "source_commit": "38db73c9",
+      "staged_file": "11_INBOX/candidate-directives/CD-TSOO-aggregation-subtree-optimization-barrier-no-plan-level-splitting.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-06",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-VFSP",
+      "directive_title": "Invariant Memory-Mapped Direct Allocation for Large Model Weights",
+      "source_repo": "hf-black-forest-labs-flux-3-image-klein-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VFSP-invariant-memory-mapped-direct-allocation-for-large-model-weights.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-VFSQ",
+      "directive_title": "RoPE Multidimensional Spatial-Temporal Grid Coordinate Decoupling",
+      "source_repo": "hf-black-forest-labs-flux-3-image-klein-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VFSQ-rope-multidimensional-spatial-temporal-grid-coordinate-decoupling.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-D5C12C",
+      "directive_title": "[ui][android] Add a keyboard toggle to the time picker dialog",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "expo-expo",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D5C12C--ui-android-add-a-keyboard-toggle-to-the.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-97B81E",
+      "directive_title": "Engineering Pattern: Multi-Version Concurrency",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "matrixorigin-matrixone",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-97B81E-engineering-pattern-multi-version-concur.md",
+      "staged_date": "2026-12-06"
     }
   ]
 }

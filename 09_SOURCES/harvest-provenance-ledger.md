@@ -16686,3 +16686,8 @@ Every entry in this ledger must capture:
 | `learn-dom-j-4a1a2213` | `project://hf-liquidai-lfm2.5-24b-a2b-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md` | 2026-12-06T08:11:34.933Z |
 | `learn-dom-h-ccc8b6ca` | `project://hf-liquidai-lfm2.5-24b-a2b-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md` | 2026-12-06T08:12:14.184Z |
 | `learn-dom-f-e1b1c6bf` | `project://laurent22-joplin` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/laurent22-joplin-learnings.md` | 2026-12-06T08:13:04.086Z |
+| `learn-github-expo-expo` | `https://github.com/expo/expo` | `8fd6cc86` | Multi-dimensional audit evidence | 2026-12-06T08:23:53.324Z |
+| `learn-huggingface-black-forest-labs-flux-3-image-klein` | `https://huggingface.co/black-forest-labs/flux-3-image-klein` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-06T08:25:06.992Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `38db73c9` | Multi-dimensional audit evidence | 2026-12-06T08:25:37.373Z |
+| `learn-dom-h-fb216498` | `project://hf-black-forest-labs-flux-3-image-klein` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-learnings.md` | 2026-12-06T08:26:13.444Z |
+| `learn-dom-h-8780ce8b` | `project://hf-black-forest-labs-flux-3-image-klein` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-learnings.md` | 2026-12-06T08:26:53.817Z |

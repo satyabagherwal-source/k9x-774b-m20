@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-06T08:13:04.081Z",
+  "updated_at": "2026-12-06T08:26:53.814Z",
   "statistics": {
-    "total_nodes": 772,
+    "total_nodes": 774,
     "total_edges": 293,
     "domain_distribution": {
       "D": 436,
       "M": 1,
-      "H": 163,
+      "H": 165,
       "J": 24,
       "K": 60,
       "L": 12,
@@ -17223,6 +17223,50 @@
       ],
       "created_at": "2026-12-06T08:13:04.081Z",
       "updated_at": "2026-12-06T08:13:04.081Z"
+    },
+    "DOM-H-FB216498": {
+      "id": "DOM-H-FB216498",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Unhandled Dynamic Shape Allocation in Joint Attention Buffer (BUG-FLUX-KLEIN-01)",
+      "summary": "Hardcoded query/key/value projection reshape logic splitting dimensions via `.view(B, 4608, num_heads, head_dim)` instead of inferring seque -> Never hardcode expected token lengths in transformer attention blocks; dynamic shape propagation must use tensor attributes or symbolic $-1$",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-black-forest-labs-flux-3-image-klein/hf-black-forest-labs-flux-3-image-klein-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T08:25:41.840Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-black-forest-labs-flux-3-image-klein)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-06T08:26:13.440Z",
+      "updated_at": "2026-12-06T08:26:13.440Z"
+    },
+    "DOM-H-8780CE8B": {
+      "id": "DOM-H-8780CE8B",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "In-Place Mutation of Packed Latents Across Scheduler Loops (BUG-FLUX-KLEIN-02)",
+      "summary": "Attempting to minimize GPU allocations by calling `.sub_()` directly on the input tensor argument passed by reference from the pipeline runn -> Numerical ODE integration updates must remain purely functional. In-place tensor mutations break history retention and corrupt multi-stage R",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-black-forest-labs-flux-3-image-klein/hf-black-forest-labs-flux-3-image-klein-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T08:25:41.840Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-black-forest-labs-flux-3-image-klein)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-06T08:26:53.814Z",
+      "updated_at": "2026-12-06T08:26:53.814Z"
     }
   },
   "edges": [

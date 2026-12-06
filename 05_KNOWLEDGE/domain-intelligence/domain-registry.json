@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T08:13:05.839Z",
-  "total_records": 3471,
+  "last_updated": "2026-12-06T08:26:59.164Z",
+  "total_records": 3475,
   "domains": {
     "A": {
       "total": 34,
@@ -2073,7 +2073,7 @@
       ]
     },
     "H": {
-      "total": 858,
+      "total": 862,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2932,7 +2932,11 @@
         "domain_intelligence-technical-construction-intelligence-ducaale-xh-core-invariants",
         "domain_intelligence-technical-construction-intelligence-ducaale-xh-learnings-core-invariants",
         "DOM-H-8FC914EE",
-        "DOM-H-CCC8B6CA"
+        "DOM-H-CCC8B6CA",
+        "domain_intelligence-technical-construction-intelligence-black-forest-labs-flux-3-image-klein-core-in",
+        "DOM-H-FB216498",
+        "DOM-H-8780CE8B",
+        "domain_intelligence-technical-construction-intelligence-hf-black-forest-labs-flux-3-image-klein-lear"
       ]
     },
     "I": {
@@ -10942,8 +10946,8 @@
       "title": "Technical Construction Intelligence: expo/expo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-technical-construction-intelligence-expo-expo-core-invariants.md",
       "repository": "expo/expo",
-      "content_hash": "6cca64072e22d6b6e8519da0e4a7a6d3754795b8967ad06fd4150695675a257e",
-      "created_at": "2026-12-03T18:14:14.883Z"
+      "content_hash": "b7ebf6c359206e5dde457113ca558066302d7c041e4a07df487e507dee7b6849",
+      "created_at": "2026-12-06T08:23:53.869Z"
     },
     "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants",
@@ -10969,8 +10973,8 @@
       "title": "Technical Construction Intelligence: expo-expo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-learnings-technical-construction-intelligence-expo-expo-learnings-core.md",
       "repository": "expo-expo-learnings",
-      "content_hash": "70ac4a0a1524f1cd2287953a98f78cce3dfbbce1986890f47d7f16a0d802c6a5",
-      "created_at": "2026-12-03T18:14:25.588Z"
+      "content_hash": "384b2479f5c4c13840daacea29f4d415c72dfa56e143a8ebbd1df78e162aec0e",
+      "created_at": "2026-12-06T08:26:57.174Z"
     },
     "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants",
@@ -30730,8 +30734,8 @@
       "title": "Architecture Intelligence: matrixorigin/matrixone Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matrixorigin-matrixone-architecture-intelligence-matrixorigin-matrixone-core-inv.md",
       "repository": "matrixorigin/matrixone",
-      "content_hash": "d76b35d6c7bf2d80e1bfd927ffabc3baabcdba813e60742b2f65f16c871443d3",
-      "created_at": "2026-12-05T10:01:54.775Z"
+      "content_hash": "8f8c7542d4bf7bfef490beec654bcc58602ab324171259f69c2d59456fea3669",
+      "created_at": "2026-12-06T08:25:38.423Z"
     },
     "domain_intelligence-technical-construction-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-unce": {
       "record_id": "domain_intelligence-technical-construction-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-unce",
@@ -50061,8 +50065,8 @@
       "title": "Architecture Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matrixorigin-matrixone-learnings-architecture-intelligence-matrixorigin-matrixon.md",
       "repository": "matrixorigin-matrixone-learnings",
-      "content_hash": "398330ecab3d905f5e338f749952b931d58621ea7b27c6dfb0d49c6ed41cc5e9",
-      "created_at": "2026-11-28T15:36:47.257Z"
+      "content_hash": "3a14984fc42596f0158835dcf377535a3a652104a8a4e7709338997fdc14bd08",
+      "created_at": "2026-12-06T08:26:59.164Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sweetpad-dev-sweetpad-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sweetpad-dev-sweetpad-core-invariants",
@@ -60229,6 +60233,92 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-06T08:13:04.008Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-black-forest-labs-flux-3-image-klein-core-in": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-black-forest-labs-flux-3-image-klein-core-in",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: black-forest-labs/flux-3-image-klein Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-black-forest-labs-flux-3-image-klein-technical-construction-intelligence-blac.md",
+      "repository": "black-forest-labs/flux-3-image-klein",
+      "content_hash": "5212cc831dad0cb6d257134022daec2e6ad4c7acf51061e03435cb35de50415f",
+      "created_at": "2026-12-06T08:25:07.614Z"
+    },
+    "DOM-H-FB216498": {
+      "record_id": "DOM-H-FB216498",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Unhandled Dynamic Shape Allocation in Joint Attention Buffer (BUG-FLUX-KLEIN-01)",
+      "content": "Never hardcode expected token lengths in transformer attention blocks; dynamic shape propagation must use tensor attributes or symbolic $-1$ dimensions.",
+      "content_hash": "8b31bcd7592e0c1f320b4ad18ea7108100797e7c14cb695269b677037ecf239c",
+      "summary": "Hardcoded query/key/value projection reshape logic splitting dimensions via `.view(B, 4608, num_heads, head_dim)` instead of inferring seque -> Never hardcode expected token lengths in transformer attention blocks; dynamic shape propagation must use tensor attributes or symbolic $-1$",
+      "provenance": {
+        "source_uri": "project://hf-black-forest-labs-flux-3-image-klein/hf-black-forest-labs-flux-3-image-klein-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T08:25:41.840Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-black-forest-labs-flux-3-image-klein)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Dynamic tensor shapes passing through `torch.cat([img_tokens, txt_tokens], dim=1)` without matching projection dimensions in multi-head reshape operations."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T08:26:13.398Z"
+    },
+    "DOM-H-8780CE8B": {
+      "record_id": "DOM-H-8780CE8B",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "In-Place Mutation of Packed Latents Across Scheduler Loops (BUG-FLUX-KLEIN-02)",
+      "content": "Numerical ODE integration updates must remain purely functional. In-place tensor mutations break history retention and corrupt multi-stage Runge-Kutta/Midpoint approximations.",
+      "content_hash": "edaa3732b668d7cc9bf9fb3145cd6c8d4a626d9113406e928a3bb87e2ed70669",
+      "summary": "Attempting to minimize GPU allocations by calling `.sub_()` directly on the input tensor argument passed by reference from the pipeline runn -> Numerical ODE integration updates must remain purely functional. In-place tensor mutations break history retention and corrupt multi-stage R",
+      "provenance": {
+        "source_uri": "project://hf-black-forest-labs-flux-3-image-klein/hf-black-forest-labs-flux-3-image-klein-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T08:25:41.840Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-black-forest-labs-flux-3-image-klein)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`RuntimeError: a view of a leaf Variable that requires grad is being used in an in-place operation` or gradual degradation of structural coherence in rendered images."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T08:26:53.784Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-black-forest-labs-flux-3-image-klein-lear": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-black-forest-labs-flux-3-image-klein-lear",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-black-forest-labs-flux-3-image-klein-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-black-forest-labs-flux-3-image-klein-learnings-technical-construction-intelli.md",
+      "repository": "hf-black-forest-labs-flux-3-image-klein-learnings",
+      "content_hash": "6d5ac7bed5b24378c5576c3ff8e111d0e1ad49e4a419029cd341cc09f6ecbde4",
+      "created_at": "2026-12-06T08:26:55.242Z"
     }
   }
 }

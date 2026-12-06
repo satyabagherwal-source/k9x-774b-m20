@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T08:10:59.987Z",
+  "last_updated": "2026-12-06T08:25:37.382Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2391,14 +2391,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-black-forest-labs-flux-3-image-klein",
-      "content_hash": "6218aee66393f9b0346dcef8a25749606a6dbd5f2c0517b66c9f0d88c952c0ba",
-      "verified_at": "2026-12-02T10:20:24.480Z",
+      "content_hash": "07c3be1b661612f0d895f54a31ab6cbbacc453b4d436caba0f8e4cc2338c7803",
+      "verified_at": "2026-12-06T08:25:07.000Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T10:20:24.480Z"
+      "last_updated": "2026-12-06T08:25:07.000Z"
     },
     "pyannote/speaker-diarization-community-1": {
       "repository": "pyannote/speaker-diarization-community-1",
@@ -4881,14 +4881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-matrixorigin-matrixone",
-      "content_hash": "a0d2e7b1d4ff81ba49c6799b44e878ee583dc70328da1c6080b42297e6f87ac0",
-      "verified_at": "2026-12-05T10:01:54.092Z",
+      "content_hash": "e358d1efda14b3829bb0f080f0977526c5d0c0bd5cc0d7b253cfb5a382ee7330",
+      "verified_at": "2026-12-06T08:25:37.381Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T10:01:54.092Z"
+      "last_updated": "2026-12-06T08:25:37.381Z"
     },
     "fallow-rs/fallow": {
       "repository": "fallow-rs/fallow",
@@ -15516,14 +15516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-expo-expo",
-      "content_hash": "e3193bbd20485eb2d2ef2bd7f63b759b48d3080f805bc91ea4984afdfa1b4699",
-      "verified_at": "2026-12-03T18:14:14.303Z",
+      "content_hash": "ffd9485cfcf9c80b0ce1599d3d14d9b85053644b9461783a6b9ad3dec7374d90",
+      "verified_at": "2026-12-06T08:23:53.332Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T18:14:14.303Z"
+      "last_updated": "2026-12-06T08:23:53.332Z"
     },
     "vercel/swr": {
       "repository": "vercel/swr",

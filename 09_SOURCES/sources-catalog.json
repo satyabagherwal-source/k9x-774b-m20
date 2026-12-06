@@ -1545,8 +1545,8 @@
     "sourceUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
     "sourceVersion": "hf-black-forest-labs-flux-3-image-klein",
     "license": "Open-Source",
-    "contentHash": "6218aee66393f9b0346dcef8a25749606a6dbd5f2c0517b66c9f0d88c952c0ba",
-    "lastHarvestedAt": "2026-12-02T10:20:24.469Z",
+    "contentHash": "07c3be1b661612f0d895f54a31ab6cbbacc453b4d436caba0f8e4cc2338c7803",
+    "lastHarvestedAt": "2026-12-06T08:25:06.992Z",
     "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein"
   },
   "hf-pyannote-speaker-diarization-community-1": {
@@ -3173,10 +3173,10 @@
     "repository": "matrixorigin/matrixone",
     "platform": "github",
     "sourceUrl": "https://github.com/matrixorigin/matrixone",
-    "sourceVersion": "479a43f1",
+    "sourceVersion": "38db73c9",
     "license": "Apache-2.0",
-    "contentHash": "a0d2e7b1d4ff81ba49c6799b44e878ee583dc70328da1c6080b42297e6f87ac0",
-    "lastHarvestedAt": "2026-12-05T10:01:54.014Z",
+    "contentHash": "e358d1efda14b3829bb0f080f0977526c5d0c0bd5cc0d7b253cfb5a382ee7330",
+    "lastHarvestedAt": "2026-12-06T08:25:37.373Z",
     "learningId": "learn-github-matrixorigin-matrixone"
   },
   "fallow-rs-fallow": {
@@ -10333,10 +10333,10 @@
     "repository": "expo/expo",
     "platform": "github",
     "sourceUrl": "https://github.com/expo/expo",
-    "sourceVersion": "9142736d",
+    "sourceVersion": "8fd6cc86",
     "license": "MIT",
-    "contentHash": "e3193bbd20485eb2d2ef2bd7f63b759b48d3080f805bc91ea4984afdfa1b4699",
-    "lastHarvestedAt": "2026-12-03T18:14:14.292Z",
+    "contentHash": "ffd9485cfcf9c80b0ce1599d3d14d9b85053644b9461783a6b9ad3dec7374d90",
+    "lastHarvestedAt": "2026-12-06T08:23:53.324Z",
     "learningId": "learn-github-expo-expo"
   },
   "vercel-swr": {

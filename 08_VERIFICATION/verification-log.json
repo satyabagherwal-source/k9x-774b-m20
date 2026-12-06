@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-W8UY",
-    "timestamp": "2026-12-04T18:40:03.034Z",
-    "repository": "inworld/voice-isolator",
-    "learningId": "learn-huggingface-inworld-voice-isolator",
-    "contentHash": "7f8fbc38fcc5e99a5bb0ddbb3ec580564bfb2892927910f49d7218d770e41bcb",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-WDR0",
-    "timestamp": "2026-12-04T18:40:09.372Z",
-    "repository": "oxc-project/oxc",
-    "learningId": "learn-github-oxc-project-oxc",
-    "contentHash": "fe69be43aa4d951301283b8792fd1fc2ef09eef445e508c5548416462e54a737",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-JXPJ",
-    "timestamp": "2026-12-04T18:58:28.327Z",
-    "repository": "Reson8/Rumble-2-Flash",
-    "learningId": "learn-huggingface-reson8-rumble-2-flash",
-    "contentHash": "1fda472af192a747782d5b8a65a8ab33c3e115943710e453da687f000f32cf19",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-JZZU",
     "timestamp": "2026-12-04T18:58:31.290Z",
     "repository": "zed-industries/zed",
@@ -7492,6 +7447,51 @@
     "contentHash": "e27d5906abf359140b5e7bcd2a381b437e10eacf8f89cb1effef6ad33bd7c4e9",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-RK6G",
+    "timestamp": "2026-12-06T08:23:53.320Z",
+    "repository": "expo/expo",
+    "learningId": "learn-github-expo-expo",
+    "contentHash": "ffd9485cfcf9c80b0ce1599d3d14d9b85053644b9461783a6b9ad3dec7374d90",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-T50R",
+    "timestamp": "2026-12-06T08:25:06.987Z",
+    "repository": "black-forest-labs/flux-3-image-klein",
+    "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein",
+    "contentHash": "07c3be1b661612f0d895f54a31ab6cbbacc453b4d436caba0f8e4cc2338c7803",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-TSGP",
+    "timestamp": "2026-12-06T08:25:37.369Z",
+    "repository": "matrixorigin/matrixone",
+    "learningId": "learn-github-matrixorigin-matrixone",
+    "contentHash": "e358d1efda14b3829bb0f080f0977526c5d0c0bd5cc0d7b253cfb5a382ee7330",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

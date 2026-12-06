@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T08:13:04.396Z",
+  "updated_at": "2026-12-06T08:26:56.396Z",
   "stats": {
-    "total_discovered": 14889,
-    "approved_pending_harvest": 14151,
+    "total_discovered": 14890,
+    "approved_pending_harvest": 14152,
     "harvested_count": 0,
     "rejected_count": 738,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14150,
+      "COMMUNITY_AND_EXPERT": 14151,
       "OFFICIAL_DOCUMENTATION": 427,
       "STANDARDS_AND_SPECIFICATIONS": 191,
       "ENGINEERING_BLOGS": 8,
@@ -322422,6 +322422,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/laurent22-joplin-learnings.md",
         "fileName": "laurent22-joplin-learnings.md"
+      }
+    },
+    "SRC-7FB807C31019": {
+      "id": "SRC-7FB807C31019",
+      "url": "https://dev/",
+      "title": "https://dev/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T08:26:56.396Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/expo-expo-learnings.md",
+        "fileName": "expo-expo-learnings.md"
       }
     }
   }

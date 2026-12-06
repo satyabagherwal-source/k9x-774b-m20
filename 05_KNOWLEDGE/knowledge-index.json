@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T08:13:06.416Z",
+  "last_updated": "2026-12-06T08:26:59.700Z",
   "total_verified_learnings": 9232,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31330,
+  "total_items": 31352,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114837,10 +114837,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-technical-construction-intelligence-expo-expo-core-invariants.md",
       "title": "Technical Construction Intelligence: expo/expo Core Invariants",
       "repository": "expo/expo",
-      "source_version": "9142736d",
-      "content_hash": "6cca64072e22d6b6e8519da0e4a7a6d3754795b8967ad06fd4150695675a257e",
+      "source_version": "8fd6cc86",
+      "content_hash": "b7ebf6c359206e5dde457113ca558066302d7c041e4a07df487e507dee7b6849",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T18:14:14.883Z"
+      "persisted_at": "2026-12-06T08:23:53.869Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo",
@@ -114849,10 +114849,10 @@
       "relative_path": "08_VERIFICATION/expo-expo-verification-protocol-empirical-defect-shield-for-expo-expo.md",
       "title": "Verification Protocol: Empirical Defect Shield for expo/expo",
       "repository": "expo/expo",
-      "source_version": "9142736d",
-      "content_hash": "9b800e8581816e5ceb84fae7a12d8f280fbb87892971e385e494a0c3218326ea",
+      "source_version": "8fd6cc86",
+      "content_hash": "51bcc6aa15b9da9c38277cf0d6c7a0786665bbdaa021a08e4a7ed8c4236d7595",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T18:14:15.095Z"
+      "persisted_at": "2026-12-06T08:23:54.095Z"
     },
     "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants",
@@ -114898,9 +114898,9 @@
       "title": "Technical Construction Intelligence: expo-expo-learnings Core Invariants",
       "repository": "expo-expo-learnings",
       "source_version": "HEAD",
-      "content_hash": "70ac4a0a1524f1cd2287953a98f78cce3dfbbce1986890f47d7f16a0d802c6a5",
+      "content_hash": "384b2479f5c4c13840daacea29f4d415c72dfa56e143a8ebbd1df78e162aec0e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T18:14:25.588Z"
+      "persisted_at": "2026-12-06T08:26:57.174Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-expo-expo-learnings",
@@ -114910,9 +114910,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for expo-expo-learnings",
       "repository": "expo-expo-learnings",
       "source_version": "HEAD",
-      "content_hash": "b3eed5cdeeb724be3aef30b33125c665c8456eb4fbd634a2789b65ac4e538f9f",
+      "content_hash": "8cdaa5e181e3b29c991ada2313ad9789a0a92029f3b270edf0752a93fc509300",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T18:14:25.789Z"
+      "persisted_at": "2026-12-06T08:26:57.514Z"
     },
     "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants",
@@ -226045,8 +226045,8 @@
       "slug": "matrixorigin-matrixone",
       "platform": "github",
       "source_url": "https://github.com/matrixorigin/matrixone",
-      "source_version": "479a43f1",
-      "content_hash": "a0d2e7b1d4ff81ba49c6799b44e878ee583dc70328da1c6080b42297e6f87ac0",
+      "source_version": "38db73c9",
+      "content_hash": "e358d1efda14b3829bb0f080f0977526c5d0c0bd5cc0d7b253cfb5a382ee7330",
       "dossier_path": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "promoted_rules": [
@@ -226139,6 +226139,21 @@
           "number": 12195,
           "title": "preserve released 4.2 function identities on main",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12573,
+          "title": "Catalog Lock Isolation via Coalesced Asynchronous Signaling",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12574,
+          "title": "Base Class Construction Inversion Guard for RPC Handlers",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12575,
+          "title": "Aggregation Subtree Optimization Barrier: No Plan-Level Splitting",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226146,7 +226161,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T10:01:53.613Z",
+      "verified_at": "2026-12-06T08:25:37.044Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226200,10 +226215,10 @@
       "relative_path": "08_VERIFICATION/matrixorigin-matrixone-verification-protocol-empirical-defect-shield-for-matrixo.md",
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin/matrixone",
       "repository": "matrixorigin/matrixone",
-      "source_version": "479a43f1",
-      "content_hash": "40faf88cd8c9f31cbcc12dabd3a00fdaed8cd5955b4b7a0da90e6a36b3852547",
+      "source_version": "38db73c9",
+      "content_hash": "6b686c1a3724ce45d76ed1539879ee69f3e02a20ca15a385e74f64e84a4223f4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T10:01:55.114Z"
+      "persisted_at": "2026-12-06T08:25:38.867Z"
     },
     "learn-huggingface-openai-gpt-oss-20b": {
       "learning_id": "learn-huggingface-openai-gpt-oss-20b",
@@ -250338,16 +250353,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
       "source_version": "hf-black-forest-labs-flux-3-image-klein",
-      "content_hash": "6218aee66393f9b0346dcef8a25749606a6dbd5f2c0517b66c9f0d88c952c0ba",
+      "content_hash": "07c3be1b661612f0d895f54a31ab6cbbacc453b4d436caba0f8e4cc2338c7803",
       "dossier_path": "07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 12570,
+          "title": "Invariant Memory-Mapped Direct Allocation for Large Model Weights",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12571,
+          "title": "Time-Shifted Velocity Interpolation Invariant in Continuous Flow Solvers",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12572,
+          "title": "RoPE Multidimensional Spatial-Temporal Grid Coordinate Decoupling",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T10:20:23.859Z",
+      "verified_at": "2026-12-06T08:25:06.656Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258145,9 +258176,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin-matrixone-learnings",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "63ba0515e86b00e4b21627ffe0f4b7669cdb99434cbdf7ea07cf9717d27b26ea",
+      "content_hash": "0e1a814b0e7173a61fbd69b200fe4c8804a6b6f38ab3061a2d1ab465d089d5d0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T07:50:17.520Z"
+      "persisted_at": "2026-12-06T08:26:59.700Z"
     },
     "learn-huggingface-mistralai-mistral-large-4-1t-a52b": {
       "learning_id": "learn-huggingface-mistralai-mistral-large-4-1t-a52b",
@@ -282357,8 +282388,8 @@
       "slug": "expo-expo",
       "platform": "github",
       "source_url": "https://github.com/expo/expo",
-      "source_version": "9142736d",
-      "content_hash": "e3193bbd20485eb2d2ef2bd7f63b759b48d3080f805bc91ea4984afdfa1b4699",
+      "source_version": "8fd6cc86",
+      "content_hash": "ffd9485cfcf9c80b0ce1599d3d14d9b85053644b9461783a6b9ad3dec7374d90",
       "dossier_path": "07_PROJECT_LEARNING/expo-expo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/expo-expo-learnings.md",
       "promoted_rules": [
@@ -282406,6 +282437,11 @@
           "number": 12065,
           "title": "[expo-build-properties][expo] Add ios.swiftPackages to link Swift packages under",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12569,
+          "title": "[ui][android] Add a keyboard toggle to the time picker dialog",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -282413,7 +282449,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T18:14:14.031Z",
+      "verified_at": "2026-12-06T08:23:52.994Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -294238,10 +294274,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matrixorigin-matrixone-architecture-intelligence-matrixorigin-matrixone-core-inv.md",
       "title": "Architecture Intelligence: matrixorigin/matrixone Core Invariants",
       "repository": "matrixorigin/matrixone",
-      "source_version": "479a43f1",
-      "content_hash": "d76b35d6c7bf2d80e1bfd927ffabc3baabcdba813e60742b2f65f16c871443d3",
+      "source_version": "38db73c9",
+      "content_hash": "8f8c7542d4bf7bfef490beec654bcc58602ab324171259f69c2d59456fea3669",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T10:01:54.775Z"
+      "persisted_at": "2026-12-06T08:25:38.423Z"
     },
     "learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf": {
       "learning_id": "learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf",
@@ -380925,9 +380961,9 @@
       "title": "Architecture Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "398330ecab3d905f5e338f749952b931d58621ea7b27c6dfb0d49c6ed41cc5e9",
+      "content_hash": "3a14984fc42596f0158835dcf377535a3a652104a8a4e7709338997fdc14bd08",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T15:36:47.257Z"
+      "persisted_at": "2026-12-06T08:26:59.164Z"
     },
     "rule-11121": {
       "learning_id": "rule-11121",
@@ -434975,6 +435011,284 @@
       "content_hash": "085379df56ea916c55dad7d604befa55ae998eee1c70c2e428e440ae4b4a2fd5",
       "domain_letter": "H",
       "persisted_at": "2026-12-06T08:13:06.139Z"
+    },
+    "rule-12569": {
+      "learning_id": "rule-12569",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12569,
+      "title": "[ui][android] Add a keyboard toggle to the time picker dialog",
+      "source_url": "https://github.com/expo/expo",
+      "source_version": "8fd6cc86",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T08:23:52.994Z"
+    },
+    "candidate_directive-ui-android-add-a-keyboard-toggle-to-the-time-picker-dialog": {
+      "item_id": "candidate_directive-ui-android-add-a-keyboard-toggle-to-the-time-picker-dialog",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VHTN-ui-android-add-a-keyboard-toggle-to-the-time-picker-dialog.md",
+      "title": "[ui][android] Add a keyboard toggle to the time picker dialog",
+      "repository": "expo-expo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6f7f463e8100c72caa3c2a0acfa1586823d1a98b1f2ec2c35df46698f6310981",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T08:26:56.892Z"
+    },
+    "rule-12570": {
+      "learning_id": "rule-12570",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12570,
+      "title": "Invariant Memory-Mapped Direct Allocation for Large Model Weights",
+      "source_url": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
+      "source_version": "hf-black-forest-labs-flux-3-image-klein",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T08:25:06.656Z"
+    },
+    "rule-12571": {
+      "learning_id": "rule-12571",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12571,
+      "title": "Time-Shifted Velocity Interpolation Invariant in Continuous Flow Solvers",
+      "source_url": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
+      "source_version": "hf-black-forest-labs-flux-3-image-klein",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T08:25:06.656Z"
+    },
+    "rule-12572": {
+      "learning_id": "rule-12572",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12572,
+      "title": "RoPE Multidimensional Spatial-Temporal Grid Coordinate Decoupling",
+      "source_url": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
+      "source_version": "hf-black-forest-labs-flux-3-image-klein",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T08:25:06.656Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-black-forest-labs-flux-3-image-klein-core-in": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-black-forest-labs-flux-3-image-klein-core-in",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-black-forest-labs-flux-3-image-klein-technical-construction-intelligence-blac.md",
+      "title": "Technical Construction Intelligence: black-forest-labs/flux-3-image-klein Core Invariants",
+      "repository": "black-forest-labs/flux-3-image-klein",
+      "source_version": "hf-black-forest-labs-flux-3-image-klein",
+      "content_hash": "5212cc831dad0cb6d257134022daec2e6ad4c7acf51061e03435cb35de50415f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T08:25:07.614Z"
+    },
+    "agent_contract-agent-contract-black-forest-labs-flux-3-image-klein-autonomous-specialist-person": {
+      "item_id": "agent_contract-agent-contract-black-forest-labs-flux-3-image-klein-autonomous-specialist-person",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/hf-black-forest-labs-flux-3-image-klein-agent-contract-black-forest-labs-flux-3-.md",
+      "title": "Agent Contract: black-forest-labs/flux-3-image-klein Autonomous Specialist Persona",
+      "repository": "black-forest-labs/flux-3-image-klein",
+      "source_version": "hf-black-forest-labs-flux-3-image-klein",
+      "content_hash": "39a64a4622ce8658039acd80861e75552b61cf61a956efb83a7337d72a8b66c7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T08:25:07.888Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-black-forest-labs-flux-3-image": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-black-forest-labs-flux-3-image",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-black-forest-labs-flux-3-image-klein-verification-protocol-empirical-defect-s.md",
+      "title": "Verification Protocol: Empirical Defect Shield for black-forest-labs/flux-3-image-klein",
+      "repository": "black-forest-labs/flux-3-image-klein",
+      "source_version": "hf-black-forest-labs-flux-3-image-klein",
+      "content_hash": "fb51ba1f88d3cf44647da65326ed2d967172cd227d18f0f2e00b2c683df01bad",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T08:25:08.146Z"
+    },
+    "rule-12573": {
+      "learning_id": "rule-12573",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12573,
+      "title": "Catalog Lock Isolation via Coalesced Asynchronous Signaling",
+      "source_url": "https://github.com/matrixorigin/matrixone",
+      "source_version": "38db73c9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T08:25:37.044Z"
+    },
+    "rule-12574": {
+      "learning_id": "rule-12574",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12574,
+      "title": "Base Class Construction Inversion Guard for RPC Handlers",
+      "source_url": "https://github.com/matrixorigin/matrixone",
+      "source_version": "38db73c9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T08:25:37.044Z"
+    },
+    "rule-12575": {
+      "learning_id": "rule-12575",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12575,
+      "title": "Aggregation Subtree Optimization Barrier: No Plan-Level Splitting",
+      "source_url": "https://github.com/matrixorigin/matrixone",
+      "source_version": "38db73c9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T08:25:37.044Z"
+    },
+    "candidate_directive-catalog-lock-isolation-via-coalesced-asynchronous-signaling": {
+      "item_id": "candidate_directive-catalog-lock-isolation-via-coalesced-asynchronous-signaling",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VIUR-catalog-lock-isolation-via-coalesced-asynchronous-signaling.md",
+      "title": "Catalog Lock Isolation via Coalesced Asynchronous Signaling",
+      "repository": "matrixorigin-matrixone-learnings",
+      "source_version": "HEAD",
+      "content_hash": "62d6c61587568682ca2307b8ced2cf29c5d02f536ac2b777ba9d3f2ddd076d3c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T08:26:58.249Z"
+    },
+    "candidate_directive-base-class-construction-inversion-guard-for-rpc-handlers": {
+      "item_id": "candidate_directive-base-class-construction-inversion-guard-for-rpc-handlers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VIUS-base-class-construction-inversion-guard-for-rpc-handlers.md",
+      "title": "Base Class Construction Inversion Guard for RPC Handlers",
+      "repository": "matrixorigin-matrixone-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ed33aa42d24f6ff93d9f3a96c2a2af4d0cf474802949bbfbdcf8c303d5021138",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T08:26:58.589Z"
+    },
+    "candidate_directive-aggregation-subtree-optimization-barrier-no-plan-level-splitting": {
+      "item_id": "candidate_directive-aggregation-subtree-optimization-barrier-no-plan-level-splitting",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VIUS-aggregation-subtree-optimization-barrier-no-plan-level-splitting.md",
+      "title": "Aggregation Subtree Optimization Barrier: No Plan-Level Splitting",
+      "repository": "matrixorigin-matrixone-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6f8049a800c0940f2af884d1e65f754ff7492f7d39d110556e2c2f2cd401e613",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T08:26:58.877Z"
+    },
+    "agent_contract-agent-contract-matrixorigin-matrixone-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-matrixorigin-matrixone-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/matrixorigin-matrixone-agent-contract-matrixorigin-matrixone-autonomous-speciali.md",
+      "title": "Agent Contract: matrixorigin/matrixone Autonomous Specialist Persona",
+      "repository": "matrixorigin/matrixone",
+      "source_version": "38db73c9",
+      "content_hash": "8f084679174b0e50c6a96c872495efadb271d03e0d3c9e5ce3c1d2ef49764fd6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T08:25:38.658Z"
+    },
+    "candidate_directive-invariant-memory-mapped-direct-allocation-for-large-model-weights": {
+      "item_id": "candidate_directive-invariant-memory-mapped-direct-allocation-for-large-model-weights",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VFSP-invariant-memory-mapped-direct-allocation-for-large-model-weights.md",
+      "title": "Invariant Memory-Mapped Direct Allocation for Large Model Weights",
+      "repository": "hf-black-forest-labs-flux-3-image-klein-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cb6512f24743fe3ebad344265b49ce0bf6e09a5172b212aaf31d837efd36b859",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T08:26:54.267Z"
+    },
+    "candidate_directive-time-shifted-velocity-interpolation-invariant-in-continuous-flow-solvers": {
+      "item_id": "candidate_directive-time-shifted-velocity-interpolation-invariant-in-continuous-flow-solvers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VFSQ-time-shifted-velocity-interpolation-invariant-in-continuous-flow-solvers.md",
+      "title": "Time-Shifted Velocity Interpolation Invariant in Continuous Flow Solvers",
+      "repository": "hf-black-forest-labs-flux-3-image-klein-learnings",
+      "source_version": "HEAD",
+      "content_hash": "55cd394481c9b71be1d6ed5d6f78dde974e125b5757593b5b38e5d111565c638",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T08:26:54.609Z"
+    },
+    "candidate_directive-rope-multidimensional-spatial-temporal-grid-coordinate-decoupling": {
+      "item_id": "candidate_directive-rope-multidimensional-spatial-temporal-grid-coordinate-decoupling",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VFSQ-rope-multidimensional-spatial-temporal-grid-coordinate-decoupling.md",
+      "title": "RoPE Multidimensional Spatial-Temporal Grid Coordinate Decoupling",
+      "repository": "hf-black-forest-labs-flux-3-image-klein-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d29ee2cbcf5d70dc23b1bdc2116afae03063d2fa3dd02c7392a8d0c53701250d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T08:26:54.952Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-black-forest-labs-flux-3-image-klein-lear": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-black-forest-labs-flux-3-image-klein-lear",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-black-forest-labs-flux-3-image-klein-learnings-technical-construction-intelli.md",
+      "title": "Technical Construction Intelligence: hf-black-forest-labs-flux-3-image-klein-learnings Core Invariants",
+      "repository": "hf-black-forest-labs-flux-3-image-klein-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6d5ac7bed5b24378c5576c3ff8e111d0e1ad49e4a419029cd341cc09f6ecbde4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T08:26:55.242Z"
+    },
+    "agent_contract-agent-contract-hf-black-forest-labs-flux-3-image-klein-learnings-autonomous-spec": {
+      "item_id": "agent_contract-agent-contract-hf-black-forest-labs-flux-3-image-klein-learnings-autonomous-spec",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/hf-black-forest-labs-flux-3-image-klein-learnings-agent-contract-hf-black-forest.md",
+      "title": "Agent Contract: hf-black-forest-labs-flux-3-image-klein-learnings Autonomous Specialist Persona",
+      "repository": "hf-black-forest-labs-flux-3-image-klein-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4f1cb2095ad4069f01781c7a5f7899f0986a9b64c1d2dc1902ebc43d18a6e372",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T08:26:55.527Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-black-forest-labs-flux-3-im": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-black-forest-labs-flux-3-im",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-black-forest-labs-flux-3-image-klein-learnings-verification-protocol-empirica.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-black-forest-labs-flux-3-image-klein-learnings",
+      "repository": "hf-black-forest-labs-flux-3-image-klein-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d805f2084f9fed6caa0205b244eff4ece9e96c0abd54124e0c223124f5d0329c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T08:26:55.791Z"
+    },
+    "agent_contract-agent-contract-matrixorigin-matrixone-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-matrixorigin-matrixone-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/matrixorigin-matrixone-learnings-agent-contract-matrixorigin-matrixone-learnings.md",
+      "title": "Agent Contract: matrixorigin-matrixone-learnings Autonomous Specialist Persona",
+      "repository": "matrixorigin-matrixone-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b590d237c12f4efa6ce37d4385bced8305b63fb870014e399e5c7a74edc1e1db",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T08:26:59.440Z"
     }
   },
   "ai-builder-brain": {
