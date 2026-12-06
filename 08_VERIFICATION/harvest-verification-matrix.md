@@ -16625,3 +16625,7 @@
 | `CYCLE-20261206-03MY` | `2026-12-06T06:10:33.706Z` | `abue-ammar/tinycast` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12551` | Yes (`50c96f55...`) |
 | `CYCLE-20261206-DV7C` | `2026-12-06T06:21:15.960Z` | `speridlabs/iris-3b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-speridlabs-iris-3b-learnings.md` | Yes (`40c3f32b...`) |
 | `CYCLE-20261206-DWBV` | `2026-12-06T06:21:17.419Z` | `sharkdp/fd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`3a233ae3...`) |
+| `CYCLE-20261206-QNI3` | `2026-12-06T06:31:12.507Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings.md` | Yes (`09d9aca9...`) |
+| `CYCLE-20261206-QQ5Q` | `2026-12-06T06:31:15.950Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12552` | Yes (`76e4ab14...`) |
+| `CYCLE-20261206-QT6U` | `2026-12-06T06:31:19.878Z` | `NihilDigit/piko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12553` | Yes (`92137257...`) |
+| `CYCLE-20261206-QUTG` | `2026-12-06T06:31:21.988Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12554` | Yes (`10a01d80...`) |

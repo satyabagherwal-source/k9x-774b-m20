@@ -1295,8 +1295,8 @@
     "sourceUrl": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized",
     "sourceVersion": "hf-abenzerps-qwen-image-2.1-uncensored-quantized",
     "license": "Open-Source",
-    "contentHash": "2bf9785550024035fc3f95a0920b7ca5c4c6187d5f42660923a71ff5a5846b7a",
-    "lastHarvestedAt": "2026-12-02T07:55:03.642Z",
+    "contentHash": "09d9aca9db0436f2d0942b279c27cdb774d2e2cee4dd2bc3c9bd3aaccf3cc136",
+    "lastHarvestedAt": "2026-12-06T06:31:12.512Z",
     "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized"
   },
   "iliyami-macsai": {
@@ -2603,10 +2603,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/Hmbown/Codewhale",
-    "sourceVersion": "c5a140af",
+    "sourceVersion": "c3d9af26",
     "license": "MIT",
-    "contentHash": "d2945747ffafee1c28180a6b210f7df62538b4a08bfdd0f5f60f71ff943fac66",
-    "lastHarvestedAt": "2026-12-05T02:24:42.967Z",
+    "contentHash": "76e4ab14d471f45743ce526e2ab21323711c8834999a54c55c86f57641bc92f4",
+    "lastHarvestedAt": "2026-12-06T06:31:15.955Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "zulip-zulip": {
@@ -5163,10 +5163,10 @@
     "repository": "gocd/gocd",
     "platform": "github",
     "sourceUrl": "https://github.com/gocd/gocd",
-    "sourceVersion": "5c2666f5",
+    "sourceVersion": "1ff20c27",
     "license": "Apache-2.0",
-    "contentHash": "e1329383608e3d008a71c406cf354280aaee3e041f95ccefcf2d7a1c1e7107a3",
-    "lastHarvestedAt": "2026-12-05T09:51:32.862Z",
+    "contentHash": "10a01d808203fe8a0b7db39f43f526bfbcef2ee7276170127bd9248e33bc2ea5",
+    "lastHarvestedAt": "2026-12-06T06:31:21.994Z",
     "learningId": "learn-github-gocd-gocd"
   },
   "citusdata-citus": {
@@ -13343,10 +13343,10 @@
     "repository": "NihilDigit/piko",
     "platform": "github",
     "sourceUrl": "https://github.com/NihilDigit/piko",
-    "sourceVersion": "70036709",
+    "sourceVersion": "aacdd581",
     "license": "AGPL-3.0",
-    "contentHash": "7a80e8d6a03534649226e0a692197f5838bad6587cb16e7e15f26d576d657f8e",
-    "lastHarvestedAt": "2026-12-03T16:25:47.374Z",
+    "contentHash": "92137257ca85907e6f00fdefff2d972c54edac91bbf836c6d3a8b2ae31aba09e",
+    "lastHarvestedAt": "2026-12-06T06:31:19.884Z",
     "learningId": "learn-github-nihildigit-piko"
   },
   "indexable-inc-blaze": {

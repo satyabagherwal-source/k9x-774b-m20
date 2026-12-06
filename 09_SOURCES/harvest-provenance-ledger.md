@@ -16658,3 +16658,7 @@ Every entry in this ledger must capture:
 | `learn-github-abue-ammar-tinycast` | `https://github.com/abue-ammar/tinycast` | `01d99266` | Multi-dimensional audit evidence | 2026-12-06T06:10:33.712Z |
 | `learn-huggingface-speridlabs-iris-3b` | `https://huggingface.co/speridlabs/iris-3b` | `hf-speridl` | Multi-dimensional audit evidence | 2026-12-06T06:21:15.965Z |
 | `learn-github-sharkdp-fd` | `https://github.com/sharkdp/fd` | `e9c81599` | Multi-dimensional audit evidence | 2026-12-06T06:21:17.424Z |
+| `learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-12-06T06:31:12.512Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `c3d9af26` | Multi-dimensional audit evidence | 2026-12-06T06:31:15.955Z |
+| `learn-github-nihildigit-piko` | `https://github.com/NihilDigit/piko` | `aacdd581` | Multi-dimensional audit evidence | 2026-12-06T06:31:19.884Z |
+| `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `1ff20c27` | Multi-dimensional audit evidence | 2026-12-06T06:31:21.994Z |

@@ -4,24 +4,24 @@
 {
   "source_repository": "NihilDigit/piko",
   "source_url": "https://github.com/NihilDigit/piko",
-  "source_version": "70036709",
+  "source_version": "aacdd581",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-03T16:25:47.750Z",
+  "timestamp": "2026-12-06T06:31:20.177Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nihildigit-piko",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NihilDigit/piko](https://github.com/NihilDigit/piko) (Revision: `70036709`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-03T16:25:47.750Z`  
+> **Provenance**: Harvested from [NihilDigit/piko](https://github.com/NihilDigit/piko) (Revision: `aacdd581`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-06T06:31:20.177Z`  
 > **Learning ID**: `learn-github-nihildigit-piko`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NihilDigit/piko:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nihildigit-piko-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NihilDigit/piko](https://github.com/NihilDigit/piko))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T16:25:45.533Z  
+> **Harvest Timestamp**: 2026-12-06T06:31:18.438Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 优雅、易用、高性能的 PikPak 客户端 | An elegant, easy-to-use, high-performance PikPak client
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1479 stars
+- **Stars / Engagement**: 1561 stars
 
 ---
 
@@ -1427,1564 +1427,505 @@ class StoryboardEngine(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `95797b14` (2026-11-29)
-**Commit Message**: Fix cloud CI blockers: iOS compile errors, crashpad pkill self-kill, FileMutations undo race, and ARM64/Release Gradle memory caps
+### Incident Patch 1: `a0681e0a` (2026-12-04)
+**Commit Message**: fix(share): polish followed share actions, SQLite lookup, and follow state safety
 
-**File**: `.github/workflows/release.yml` (modified, +8/-1)
+**File**: `compose-stability.conf` (modified, +2/-0)
 ```diff
-@@ -295,7 +295,14 @@ jobs:
-         run: |
-           .\gradlew.bat :desktopApp:desktopTest --tests "*BundledNativesTest*" --tests "*DesktopPikoDownloadStorageTest*" `
-             --no-daemon --no-configuration-cache --stacktrace `
--            '-DGRADLE_ACTIONS_SKIP_BUILD_RESULT_CAPTURE=true'
-+            '-DGRADLE_ACTIONS_SKIP_BUILD_RESULT_CAPTURE=true' `
-+            '-Dorg.gradle.jvmargs=-Xmx2560m -XX:MaxMetaspaceSize=768m -XX:+UseParallelGC -Dfile.encoding=UTF-8' `
-+            '-Dkotlin.daemon.jvmargs=-Xmx2048m -XX:MaxMetaspaceSize=768m -XX:+UseParallelGC'
-+          $testExit = $LASTEXITCODE
-+          Get-CimInstance Win32_Process -Filter "Name='java.exe'" -ErrorAction SilentlyContinue |
-+            Where-Object { $_.CommandLine -like '*KotlinCompileDaemon*' } |
-+            ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
-+          if ($testExit -ne 0) { exit $testExit }
+@@ -8,6 +8,8 @@ io.github.nihildigit.pikpak.DriveTask
+ io.github.nihildigit.pikpak.ResolvedFile
+ io.github.nihildigit.pikpak.SearchHit
+ io.github.nihildigit.pikpak.DriveEvent
++io.github.nihildigit.pikpak.FollowedShare
++io.github.nihildigit.pikpak.ShareSummary
  
-       # SignPath 正式生产证书尚未就绪，暂时注释掉签名步骤，直接用构建出的应用目录打包
-       # - name: Upload unsigned launcher
+ // Kotlin time / datetime & Compose resources
+ kotlin.time.Instant
 ```
 
-**File**: `.github/workflows/test.yml` (modified, +10/-3)
+**File**: `shared/src/commonMain/kotlin/dev/piko/shared/data/DriveLibraryAndSearchSource.kt` (modified, +5/-13)
 ```diff
-@@ -287,7 +287,14 @@ jobs:
-         run: |
-           .\gradlew.bat :shared:desktopTest --tests "*PikoTreeDatabaseFactoryTest*" `
-             :desktopApp:desktopTest --tests "*BundledNativesTest*" --tests "*DesktopPikoDownloadStorageTest*" `
--            --stacktrace
-+            --no-daemon --stacktrace `
-+            '-Dorg.gradle.jvmargs=-Xmx2560m -XX:+UseParallelGC' `
-+            '-Dkotlin.daemon.jvmargs=-Xmx2048m -XX:+UseParallelGC'
-+          $testExit = $LASTEXITCODE
-+          Get-CimInstance Win32_Process -Filter "Name='java.exe'" -ErrorAction SilentlyContinue |
-+            Where-Object { $_.CommandLine -like '*KotlinCompileDaemon*' } |
-+            ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
-+          if ($testExit -ne 0) { exit $testExit }
+@@ -46,6 +46,7 @@ import io.github.nihildigit.pikpak.listStarred
+ import io.github.nihildigit.pikpak.listTrash
+ import io.github.nihildigit.pikpak.restoreShare
+ import io.github.nihildigit.pikpak.searchFiles
++import io.github.nihildigit.pikpak.shareIdFromUrl
+ import io.github.nihildigit.pikpak.unfollowShare
+ import kotlin.jvm.JvmMultifileClass
+ import kotlin.jvm.JvmName
+@@ -55,6 +56,7 @@ import kotlin.time.TimeSource
+ import kotlinx.coroutines.CoroutineStart
+ import kotlinx.coroutines.Deferred
+ import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.IO
+ import kotlinx.coroutines.async
+ import kotlinx.coroutines.delay
+ import kotlinx.coroutines.flow.Flow
+@@ -510,32 +512,22 @@ internal class DriveLibraryAndSearchSource(
+         runSuspendCatching { ctx.requireClient().listShareUpdatesForShare(shareId, pageToken = pageToken, pageSize = pageSize) }
+     }
  
-   # 凭据存进钥匙串的行为（-U 覆盖、-i 的行长上限、锁着时的退出码）只能在真实的 macOS 上验
-   macos-keychain:
-@@ -464,7 +471,7 @@ jobs:
-           force-avd-creation: false
-           emulator-options: -no-metrics -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-           disable-animations: false
--          script: echo "AVD snapshot created"; pkill -9 -f crashpad_handler 2>/dev/null || true
-+          script: echo "AVD snapshot created"; pkill -9 -f '[c]rashpad_handler' 2>/dev/null || true
- 
-       - name: Prepare instrumentation runner script
-         shell: bash
-@@ -474,7 +481,7 @@ jobs:
-           set -euo pipefail
-           # Android 模拟器退出后 crashpad_handler 常残留并占住 stdout/stderr 管道，导致 runner 无限挂起；
-           # Linux /proc/<pid>/comm 上限 15 字符（crashpad_handler 为 16 字符），pkill 必须带 -f 匹配完整命令行
--          trap 'pkill -9 -f crashpad_handler 2>/dev/null || true' EXIT
-+          trap 'pkill -9 -f "[c]rashpad_handler" 2>/dev/null || true' EXIT
-           mkdir -p test-logs
-           APP_APK="$(find apks -name '*debug.apk' ! -name '*androidTest*' | head -n 1)"
-           TEST_APK="$(find apks -name '*androidTest*.apk' | head -n 1)"
-```
-
-**File**: `shared/src/commonMain/kotlin/dev/piko/shared/presentation/FileCommands.kt` (modified, +1/-1)
-```diff
-@@ -126,7 +126,7 @@ class FileCommands(
-     fun undoAvailability(change: DriveChangeJournal.Change): ActionAvailability {
-         val manifests = change.affectedManifestFolders()
-         if (manifests.any { it in repository.vault.editingFolders }) return ActionAvailability.Blocked(editingReason())
--        if (session.mutations.active.value.values.any { overlaps(change.affectedFileIds(), it.ids) })
-+        if (session.mutations.undoBlocking.value.values.any { overlaps(change.affectedFileIds(), it.ids) })
-             return ActionAvailability.Blocked(tr("相关文件正在处理，请待完成后撤销", "Related files are being processed. Undo when finished", "関連ファイルを処理中です。完了後に元に戻してください", "관련 파일을 처리 중입니다. 완료 후 실행을 취소해 주세요", "相關檔案正在處理，請待完成後復原"))
-         if (receivingBlocked(change.affectedFileIds(), change !is DriveChangeJournal.Change.Rename))
-             return ActionAvailability.Blocked(tr("相关文件夹有保存、上传或解压任务，请先在任务页处理", "Related folders have save, upload or extraction tasks. Check Tasks first", "関連フォルダーに保存、アップロード、解凍タスクがあります。先にタスク画面で確認してください", "관련 폴더에 저장, 업로드 또는 압축 해제 작업이 있습니다. 먼저 작업 페이지에서 확인해 주세요", "相關資料夾有儲存、上傳或解壓縮任務，請先至任務頁處理"))
-```
-
-**File**: `shared/src/commonMain/kotlin/dev/piko/shared/state/FileMutations.kt` (modified, +19/-5)
-```diff
-@@ -18,6 +18,8 @@ class FileMutations(private val repository: PikoDriveRepository, scope: Coroutin
-     private val executions = AccountExecutionScopes(repository, scope)
-     private val _active = MutableStateFlow<Map<Long, FileWriteCommand>>(emptyMap())
-     val active = _active.asStateFlow()
-+    private val _undoBlocking = MutableStateFlow<Map<Long, FileWriteCommand>>(emptyMap())
-+    internal val undoBlocking = _undoBlocking.asStateFlow()
-     private val _outcomes = MutableSharedFlow<FileWriteOutcome>(extraBufferCapacity = 32)
-     val outcomes = _outcomes.asSharedFlow()
-     private val accounts = mutableMapOf<Long, String>()
-@@ -28,6 +30,7 @@ class FileMutations(private val repository: PikoDriveRepository, scope: Coroutin
-         val account = repository.currentAccount ?: return null
-         val access = repository.writeAccess(account) ?: return null
-         accounts[id] = account
-+        _undoBlocking.update { it + (id to command) }
-         _active.update { it + (id to command) }
-         val distinctIds = command.ids.distinct()
-         val parts = distinctIds.chunked(if (command is FileWriteCommand.Star) 100 else 500)
-@@ -148,10 +151,16 @@ class FileMutations(private val repository: PikoDriveRepository, scope: Coroutin
-                     is FileWriteCommand.Trash -> confirmed.takeIf { it.isNotEmpty() }?.let { DriveChangeJournal.Change.Trash(it.toList(), command.title) }
-                     else -> null
-                 }
--                inverse?.let { access.recordChange(it); undoIds += it.id }
--                withContext(Dispatchers.Default + NonCancellable) {
--                    settleRemaining(useRecordedOutcomes = true)
-+                if (settled.any { !it }) {
-+                    withContext(Dispatchers.Default + NonCancellable) {
-+                        settleRemaining(useRecordedOutcomes = true)
-+                    }
-                 }
-+                // Release undo barrier before publishing the inverse so immediate Undo never self-blocks,
-+                // and clear active after publishing so observers waiting on active.isEmpty() see the inverse.
-+                _undoBlocking.update { it - id }
-+                inverse?.let { access.recordChange(it); undoIds += it.id }
-+                _active.update { it - id }
-                 val completion = when {
-                     failed.isEmpty() -> FileWriteCompletion.SUCCEEDED
-                     confirmed.isEmpty() -> FileWriteCompletion.FAILED
-@@ -164,16 +173,20 @@ class FileMutations(private val repository: PikoDriveRepository, scope: Coroutin
-                     _outcomes.tryEmit(FileWriteOutcome(account, id, command.title, it))
-                 }
-             } finally {
--                withContext(Dispatchers.Default + NonCancellable) {
--                    settleRemaining(useRecordedOutcomes = true)
-+                if (settled.any { !it }) {
-+                    withContext(Dispatchers.Default + NonCancellable) {
-+                        settleRemaining(useRecordedOutcomes = true)
-+                    }
-                 }
-+                _undoBlocking.update { it - id }
-                 _active.update { it - id }
+-    suspend fun findSavedShareItemId(shareId: String, shareName: String = ""): String? = withContext(Dispatchers.Default) {
++    suspend fun findSavedShareItemId(shareId: String, shareName: String = ""): String? = withContext(Dispatchers.IO) {
+         if (shareId.isBlank()) return@withContext null
+         val treeIndex = ctx.index.driveTreeIndex
+         // 1. Direct lookup in local tree index via original_share_id / sourceUrl
+         treeIndex.findFirstByShareId(shareId)?.let { return@withContext it }
+         // 2. Lookup files recorded by SourceLedger (instant-saved from this share)
+         val ledgerKeys = ctx.overlay.sourceLedger.flow.value.entries
+-            .filter { (_, rec) -> io.github.nihildigit.pikpak.shareIdFromUrl(rec.source) == shareId }
++            .filter { (_, rec) -> shareIdFromUrl(rec.source) == shareId }
+             .mapTo(HashSet()) { it.key }
+         if (ledgerKeys.isNotEmpty()) {
+-            val sizes = ledgerKeys.mapNotNull { it.substringAfter(':', "").toLongOrNull() }.filter { it > 0L }
++            val sizes = ledgerKeys.mapNotNull { it.substringAfter(':', "").toLongOrNull() }.filter { it > 0L }.distinct()
+             val hit = treeIndex.findFilesByByteSizes(sizes).firstOrNull { row ->
+                 SourceLedger.keyOf(row.gcid, row.sizeBytes) in ledgerKeys
              }
+             if (hit != null) return@withContext hit.id
          }
-         results[id] = job
-         job.invokeOnCompletion {
-             accounts -= id
-             settleRemaining(useRecordedOutcomes = false)
-+            _undoBlocking.update { it - id }
-             _active.update { it - id }
-         }
-         results.entries.removeAll { it.key != id && it.value.isCompleted && results.size > 64 }
-@@ -236,6 +249,7 @@ class FileMutations(private val repository: PikoDriveRepository, scope: Coroutin
-     fun clear(account: String?) {
-         accounts.filterValues { account == null || it == account }.keys.toList().forEach { id ->
-             results[id]?.cancel()
-+            _undoBlocking.update { it - id }
-             _active.update { it - id }
-         }
+-        // 3. Fallback to remote search when local tree index is incomplete
+-        val query = shareName.trim()
+-        if (query.isNotEmpty()) {
+-            val remote = runSuspendCatching { ctx.requireClient().searchFiles(query) }.getOrNull().orEmpty()
+-            val matched = remote.firstOrNull { file ->
+-                file.params["original_share_id"] == shareId ||
+-                    io.github.nihildigit.pikpak.shareIdFromUrl(file.sourceUrl.orEmpty()) == shareId
+-            }
+-            if (matched != null) return@withContext matched.id
+-        }
+         null
      }
+ 
 ```
 
-**File**: `shared/src/desktopTest/kotlin/dev/piko/shared/smoke/SmokeFixtures.kt` (modified, +2/-2)
+**File**: `shared/src/commonMain/kotlin/dev/piko/shared/data/DriveTreeIndex.kt` (modified, +2/-1)
 ```diff
-@@ -261,7 +261,7 @@ fun smoke(block: suspend CoroutineScope.(scope: CoroutineScope) -> Unit) {
-         runBlocking(presentationDispatcher) {
-             val scope = CoroutineScope(SupervisorJob() + presentationDispatcher)
-             try {
--                withTimeout(30_000) { block(scope) }
-+                withTimeout(60_000) { block(scope) }
-             } catch (error: Throwable) {
-                 val logs = kotlinx.coroutines.withTimeoutOrNull(2_000) { dev.piko.shared.log.PikoLog.export() }
-                 System.err.println(logs?.lines()?.takeLast(40)?.joinToString("\n"))
-@@ -273,7 +273,7 @@ fun smoke(block: suspend CoroutineScope.(scope: CoroutineScope) -> Unit) {
-     }
- }
- 
--suspend fun awaitUntil(description: String, timeoutMs: Long = 10_000, condition: () -> Boolean) {
-+suspend fun awaitUntil(description: String, timeoutMs: Long = 30_000, condition: () -> Boolean) {
-     val deadline = System.currentTimeMillis() + timeoutMs
-     while (true) {
-         // 无 Recomposer 的呈现状态测试也要推进全局通知，snapshotFlow 才能观察异步写入。
-```
-
-**File**: `ui/src/iosMain/kotlin/dev/piko/ui/ios/IosPictureInPictureController.kt` (modified, +16/-43)
-```diff
-@@ -2,33 +2,31 @@
- 
- package dev.piko.ui.ios
- 
--import kotlinx.cinterop.COpaquePointer
-+import kotlinx.coroutines.CoroutineScope
-+import kotlinx.coroutines.Dispatchers
-+import kotlinx.coroutines.SupervisorJob
-+import kotlinx.coroutines.cancel
-+import kotlinx.coroutines.delay
+@@ -18,6 +18,7 @@ import io.github.nihildigit.pikpak.FileStat
+ import io.github.nihildigit.pikpak.FileTag
+ import io.github.nihildigit.pikpak.SearchHit
+ import io.github.nihildigit.pikpak.TaskPhase
++import io.github.nihildigit.pikpak.shareIdFromUrl
  import kotlinx.coroutines.flow.MutableStateFlow
  import kotlinx.coroutines.flow.StateFlow
  import kotlinx.coroutines.flow.asStateFlow
-+import kotlinx.coroutines.isActive
-+import kotlinx.coroutines.launch
- import platform.AVFoundation.AVPlayerLayer
- import platform.AVKit.AVPictureInPictureController
- import platform.AVKit.AVPictureInPictureControllerDelegateProtocol
--import platform.Foundation.NSKeyValueObservingOptionInitial
--import platform.Foundation.NSKeyValueObservingOptionNew
--import platform.Foundation.NSKeyValueObservingOptions
--import platform.Foundation.NSKeyValueObservingProtocol
- import platform.Foundation.NSNotificationCenter
--import platform.Foundation.addObserver
--import platform.Foundation.removeObserver
- import platform.UIKit.UIApplicationDidBecomeActiveNotification
- import platform.darwin.NSObject
--import platform.darwin.dispatch_async
--import platform.darwin.dispatch_get_main_queue
- 
- /**
-  * iOS 画中画控制器：直接绑定 [IosPlaybackBackend.playerLayer]，
-  * 支持播放中上滑回桌面自动进入小窗，以及切回前台自动无缝收回小窗。
-  *
-  * 规避 iOS AVKit 常见坑点：
-  * - 强持有 [delegate]，防止弱引用被提前回收；
-- * - KVO 监听 `isPictureInPicturePossible` 并通过主线程蹦床，同时在策略刷新时主动重读兜底；
-- * - 销毁时严格按序移除通知、移除 KVO、解除 `delegate` 并关闭自动进小窗。
-+ * - 通过主线程协程轮询与策略刷新同步 `isPictureInPicturePossible`（规避 Kotlin/Native 缺少 ObjC 非正式 KVO 协议的问题，且无 KVO 移除崩溃风险）；
-+ * - 销毁时严格按序移除通知、取消轮询协程、解除 `delegate` 并关闭自动进小窗。
-  */
- internal class IosPictureInPictureController private constructor(
-     private val pipController: AVPictureInPictureController,
-@@ -45,17 +43,17 @@ internal class IosPictureInPictureController private constructor(
- 
-     private var disposed = false
- 
--    private val possibleObserver: NSObject
-+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-     private val foregroundObserver: platform.darwin.NSObjectProtocol
- 
-     init {
-         pipController.delegate = delegate
-         pipController.canStartPictureInPictureAutomaticallyFromInline = false
--        possibleObserver = pipController.observeKeyPathOnMain(
--            keyPath = KEY_IS_PICTURE_IN_PICTURE_POSSIBLE,
--            options = NSKeyValueObservingOptionInitial or NSKeyValueObservingOptionNew,
--        ) {
--            refreshPossible()
-+        scope.launch {
-+            while (isActive && !disposed) {
-+                delay(500L)
-+                refreshPossible()
-+            }
-         }
-         foregroundObserver = NSNotificationCenter.defaultCenter.addObserverForName(
-             name = UIApplicationDidBecomeActiveNotification,
-@@ -101,15 +99,13 @@ internal class IosPictureInPictureController private constructor(
-         disposed = true
-         pipController.canStartPictureInPictureAutomaticallyFromInline = false
-         NSNotificationCenter.defaultCenter.removeObserver(foregroundObserver)
--        pipController.removeObserver(possibleObserver, forKeyPath = KEY_IS_PICTURE_IN_PICTURE_POSSIBLE)
-+        scope.cancel()
-         pipController.delegate = null
-         _isInPictureInPicture.value = false
-         _isPictureInPicturePossible.value = false
-     }
- 
-     companion object {
--        private const val KEY_IS_PICTURE_IN_PICTURE_POSSIBLE = "isPictureInPicturePossible"
--
-         fun create(layer: AVPlayerLayer): IosPictureInPictureController? {
-             if (!AVPictureInPictureController.isPictureInPictureSupported()) return null
-             val native = AVPictureInPictureController(playerLayer = layer)
-@@ -140,26 +136,3 @@ private class PiPDelegate(
-         restoreUserInterfaceForPictureInPictureStopWithCompletionHandler(true)
-     }
- }
--
--private class MainQueueKvoObserver(
--    private val onChange: () -> Unit,
--) : NSObject(), NSKeyValueObservingProtocol {
--    override fun observeValueForKeyPath(
--        keyPath: String?,
--        ofObject: Any?,
--        change: Map<Any?, *>?,
--        context: COpaquePointer?,
--    ) {
--        dispatch_async(dispatch_get_main_queue()) { onChange() }
--    }
--}
--
--private fun NSObject.observeKeyPathOnMain(
--    keyPath: String,
--    options: NSKeyValueObservingOptions = NSKeyValueObservingOptionNew,
--    onChange: () -> Unit,
--): NSObject {
--    val observer = MainQueueKvoObserver(onChange)
--    addObserver(observer, forKeyPath = keyPath, options = options, context = null)
--    return observer
--}
+@@ -625,7 +626,7 @@ internal class DriveTreeIndex(
+             var fileMatch: String? = null
+             for (file in state.value.entries.values) {
+                 val matched = file.params["original_share_id"] == shareId ||
+-                    io.github.nihildigit.pikpak.shareIdFromUrl(file.sourceUrl.orEmpty()) == shareId
++                    shareIdFromUrl(file.sourceUrl.orEmpty()) == shareId
+                 if (!matched) continue
+                 if (file.isFolder) return@withPikoLock file.id
+                 if (fileMatch == null) fileMatch = file.id
 ```
 
-**File**: `ui/src/iosMain/kotlin/dev/piko/ui/ios/IosPlaybackBackend.kt` (modified, +7/-16)
+**File**: `shared/src/commonMain/kotlin/dev/piko/shared/data/SqliteTreeStore.kt` (modified, +22/-20)
 ```diff
-@@ -85,7 +85,7 @@ import platform.AVFoundation.selectMediaOption
- import platform.AVFoundation.status
- import platform.AVFoundation.timeControlStatus
- import platform.AVFoundation.tracksWithMediaType
--import platform.AVFoundation.volume
-+import platform.AVFoundation.*
- import platform.CoreGraphics.CGAffineTransformConcat
- import platform.CoreGraphics.CGAffineTransformIdentity
- import platform.CoreGraphics.CGAffineTransformMakeRotation
-@@ -144,8 +144,7 @@ internal class IosPlaybackBackend(
-     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-     private val feedback = PlaybackFeedbackTracker()
- 
--    override var playbackGeneration by mutableLongStateOf(0L)
--        private set
-+    override val playbackGeneration: Long get() = feedback.generation
-     override var positionMillis by mutableLongStateOf(0L)
-         private set
-     override var durationMillis by mutableLongStateOf(0L)
-@@ -260,8 +259,6 @@ internal class IosPlaybackBackend(
-             isBuffering = true
-             pendingStartMillis = startMillis.coerceAtLeast(0L)
-             positionMillis = pendingStartMillis
--            playbackGeneration += 1L
--            feedback.restarted(playbackGeneration)
-             next
-         }
-         if (ticket < 0L) return
-@@ -377,6 +374,7 @@ internal class IosPlaybackBackend(
-         val seekTarget = pendingStartMillis
-         pendingStartMillis = 0L
-         if (seekTarget > 0L) {
-+            val gen = feedback.generation
-             isSeeking = true
-             val cmTarget = CMTimeMake(value = seekTarget, timescale = 1_000)
-             player.seekToTime(
-@@ -387,13 +385,15 @@ internal class IosPlaybackBackend(
-                 onMain {
-                     if (released || ticket != openTicket || currentItem !== item) return@onMain
-                     isSeeking = false
-+                    feedback.restarted(gen)
-                     syncItemMetrics()
-                     if (desiredPlaying) applyPlaybackRate() else player.pause()
-                     updateBufferingState()
-                     _events.tryEmit(PlaybackBackendEvent.Ready)
-                 }
-             }
-         } else {
-+            feedback.restarted(feedback.generation)
-             if (desiredPlaying) applyPlaybackRate() else player.pause()
-             updateBufferingState()
-             _events.tryEmit(PlaybackBackendEvent.Ready)
-@@ -560,16 +560,7 @@ internal class IosPlaybackBackend(
-         } else {
-             null
-         }
--        val stalled = desiredPlaying &&
--            player.timeControlStatus == AVPlayerTimeControlStatusWaitingToPlayAtSpecifiedRate &&
--            !item.isPlaybackLikelyToKeepUp()
--        feedback.record(
--            generation = playbackGeneration,
--            aheadSeconds = aheadSec,
--            pausedForCache = stalled,
--            positionMillis = positionMillis,
--            durationMillis = durationMillis,
--        )
-+        feedback.sample(feedback.generation, aheadSec, currentSpeed)
-     }
- 
-     private fun updateBufferingState() {
-@@ -661,7 +652,7 @@ internal class IosPlaybackBackend(
-                 return@onMain
-             }
-             val ticket = openTicket
--            val gen = ++playbackGeneration
-+            val gen = feedback.invalidate()
-             isSeeking = true
-             isBuffering = true
-             val cmTarget = CMTimeMake(value = clamped, timescale = 1_000)
-```
-
-**File**: `ui/src/iosMain/kotlin/dev/piko/ui/ios/IosVideoPlayerScreen.kt` (modified, +1/-0)
-```diff
-@@ -45,6 +45,7 @@ import dev.piko.ui.screens.player.PlayerTheme
- import dev.piko.ui.screens.player.playlistOf
- import dev.piko.ui.screens.player.rememberPlayerFileActions
- import dev.piko.ui.screens.player.rememberScrubFrameCache
-+import dev.piko.ui.screens.player.siblingMedia
+@@ -5,6 +5,7 @@ import dev.piko.shared.log.PikoLog
  import io.github.nihildigit.pikpak.FileStat
- import kotlinx.coroutines.flow.first
- import kotlinx.coroutines.launch
-```
-
----
-
-### Incident Patch 2: `4bd8a234` (2026-11-29)
-**Commit Message**: Apply Astra review fixes and remaining concurrency/I/O hardening
-
-Astra review fixes:
-- PikoSqlitePool: pin statements before LRU eviction and re-evict on cursor close, serialize native slot access via accessLock, reclaim calling thread standaloneCursors before closing wait to prevent concurrent-close deadlock, order openingReaders decrement after late reader closeAll and closed=true after releaseLeaseOnce.
-- DriveTreeIndex & SqliteTreeStore: couple published State.storageSequence with db.readTransaction snapshot verification (withReadState + readAtSequence), track shared-content duration updates across candidate pages, retain candidate baseline until commit succeeds with keyset-paginated content reconciliation, fix both-ancestry visited tracking in rebuildAggregates, and bind sortContext to captured state.sortProjection.
-- DownloadTaskExecutor: capture paused job handles inside attemptLock before cancelling.
-- DriveWorkspace & WorkspaceViewModel: add bindActivatedAccount to avoid duplicate repository.enterAccount and run workspace binding on Main after repoJob.join().
-
-Remaining adversarial audit fixes:
-- WorkspaceAccountActivator: track shouldActivate separately so synchronous/de
-
-**File**: `desktopApp/src/desktopMain/kotlin/dev/piko/desktop/MacOs.kt` (modified, +35/-6)
-```diff
-@@ -19,6 +19,8 @@ import java.lang.invoke.MethodHandle
- import java.lang.invoke.VarHandle
- import java.util.concurrent.Executors
- import java.util.concurrent.TimeUnit
-+import java.util.concurrent.atomic.AtomicBoolean
-+import java.util.concurrent.atomic.AtomicInteger
- import javax.swing.RootPaneContainer
+ import io.github.nihildigit.pikpak.FileKind
+ import io.github.nihildigit.pikpak.FileTag
++import io.github.nihildigit.pikpak.shareIdFromUrl
+ import kotlinx.serialization.json.Json
  
- internal val isMacOs: Boolean = System.getProperty("os.name").startsWith("Mac")
-@@ -117,10 +119,16 @@ internal object MacOs {
-         else -> throw IOException("APFS clonefile failed (errno=$rc)")
-     }
+ /** Disk owns file identities. Heap projections contain folders and caller-requested rows only. */
+@@ -600,30 +601,31 @@ internal class SqliteTreeStore(
  
--    // Dock 进度通过 AWT Taskbar 同步派发至 AppKit 主线程，放到后台单线程执行以防阻塞或死锁 Swing EDT。
-+    private const val DOCK_UNSET = Int.MIN_VALUE
-+
-+    // Dock 进度通过 AWT Taskbar 同步派发至 AppKit 主线程，放到后台单线程合并最新进度执行以防队列堆积或阻塞 Swing EDT。
-     private val dockProgressExecutor = Executors.newSingleThreadExecutor { runnable ->
-         Thread(runnable, "Piko-MacDock").apply { isDaemon = true }
-     }
-+    private val pendingDockPercent = AtomicInteger(DOCK_UNSET)
-+    private val dockUpdateScheduled = AtomicBoolean(false)
-+    @Volatile
-+    private var lastAppliedDockPercent = DOCK_UNSET
- 
-     private val capturedStateLayout: StructLayout by lazy { Linker.Option.captureStateLayout() }
-     private val errnoHandle: VarHandle by lazy {
-@@ -167,12 +175,33 @@ internal object MacOs {
-     /** Dock 图标上的进度条。[percent] 为 null 时隐藏；Dock 没有不确定进度的样式。 */
-     fun setDockProgress(percent: Int?) {
-         if (!isMacOs) return
-+        val target = percent?.coerceIn(0, 100) ?: -1
-+        pendingDockPercent.set(target)
-+        scheduleDockDrain()
-+    }
-+
-+    private fun scheduleDockDrain() {
-+        if (!dockUpdateScheduled.compareAndSet(false, true)) return
-         dockProgressExecutor.execute {
--            runCatching {
--                if (!Taskbar.isTaskbarSupported()) return@execute
--                val taskbar = Taskbar.getTaskbar()
--                if (!taskbar.isSupported(Taskbar.Feature.PROGRESS_VALUE)) return@execute
--                taskbar.setProgressValue(percent ?: -1)
-+            try {
-+                while (true) {
-+                    val next = pendingDockPercent.getAndSet(DOCK_UNSET)
-+                    if (next == DOCK_UNSET) break
-+                    if (next == lastAppliedDockPercent) continue
-+                    lastAppliedDockPercent = next
-+                    runCatching {
-+                        if (!Taskbar.isTaskbarSupported()) return@runCatching
-+                        val taskbar = Taskbar.getTaskbar()
-+                        if (!taskbar.isSupported(Taskbar.Feature.PROGRESS_VALUE)) return@runCatching
-+                        taskbar.setProgressValue(next)
-+                    }
-+                }
-+            } finally {
-+                dockUpdateScheduled.set(false)
-+                val raced = pendingDockPercent.get()
-+                if (raced != DOCK_UNSET && raced != lastAppliedDockPercent) {
-+                    scheduleDockDrain()
-+                }
-             }
-         }
-     }
-```
-
-**File**: `shared/src/commonMain/kotlin/dev/piko/shared/data/DriveTreeIndex.kt` (modified, +29/-11)
-```diff
-@@ -1,6 +1,7 @@
- package dev.piko.shared.data
- 
- import dev.piko.shared.log.PikoLog
-+import dev.piko.shared.util.PikoThreadLocal
- import dev.piko.shared.util.PikoLock
- import dev.piko.shared.util.withPikoLock
- import dev.piko.data.repository.NaturalOrder
-@@ -177,6 +178,7 @@ internal class DriveTreeIndex(
-         val lastUsageBytes: Long? = null,
-         val complete: Boolean = false,
-         val revision: Long = 0L,
-+        val storageSequence: Long = 0L,
-         val contentMetadata: Map<ContentKey, ContentMetadata> = emptyMap(),
-         val entryMetadata: Map<String, EntryMetadata> = emptyMap(),
-         /** SQLite mode publishes only immutable folder projections, including their captured aggregates. */
-@@ -440,7 +442,7 @@ internal class DriveTreeIndex(
-         }
-         disk?.let { store ->
-             return if (closed) SortContext(state.value.revision, emptyMap(), emptyMap(), emptyMap(), emptyMap())
--            else store.sortContext(state.value, files = files, order = order)
-+            else withReadState { store.sortContext(it, files = files, order = order) }
-         }
-         return withPikoLock(lock) { sortContextOf(state.value) }
-     }
-@@ -449,8 +451,27 @@ internal class DriveTreeIndex(
-     fun fastSortContext(): SortContext = flow.value.sortProjection ?: sortContextOf(flow.value)
- 
-     /** A non-suspending scope for compound reads. Published State itself contains immutable folder projections. */
--    fun <T> withReadState(block: (State) -> T): T =
--        if (disk != null) block(state.value) else withPikoLock(lock) { block(state.value) }
-+    private val readState = PikoThreadLocal<State>()
-+
-+    fun <T> withReadState(block: (State) -> T): T {
-+        readState.get()?.let { return block(it) }
-+        val store = disk ?: return withPikoLock(lock) { block(state.value) }
-+        fun read(captured: State): SqliteTreeStore.SnapshotResult<T>? =
-+            store.readAtSequence(captured.storageSequence) {
-+                readState.set(captured)
-+                try { block(captured) } finally { readState.set(null) }
-+            }
-+        repeat(3) {
-+            val captured = state.value
-+            if (closed) return block(captured)
-+            read(captured)?.let { return it.value }
-+        }
-+        // 写入已提交但内存投影尚未发布时，等待发布完成再获取一致快照。
-+        return withPikoLock(lock) {
-+            if (closed) block(state.value)
-+            else checkNotNull(read(state.value)) { "Tree projection does not match its database sequence" }.value
-+        }
-+    }
- 
-     fun sortContext(): SortContext = sortContextOf(flow.value)
- 
-@@ -468,7 +489,7 @@ internal class DriveTreeIndex(
-         withContext(Dispatchers.Default) {
-             disk?.let { store ->
-                 if (closed) SortContext(captured.revision, emptyMap(), emptyMap(), emptyMap(), emptyMap())
--                else store.sortContext(captured, folderId)
-+                else withReadState { store.sortContext(it, folderId) }
-             } ?: withPikoLock(lock) { sortContextOf(captured) }
-         }
-     }
-@@ -1325,7 +1346,7 @@ internal class DriveTreeIndex(
-      * 若 [rootId] 子树在本地树中已完整且无脏目录，直接内存 $O(K)$ 汇总真实文件数与总字节数；否则返回 null 交由网络遍历兜底。
-      */
-     fun folderUsage(rootId: String): FolderUsage? {
--        disk?.let { return if (closed) null else it.folderUsage(rootId, state.value) }
-+        disk?.let { return if (closed) null else withReadState { captured -> it.folderUsage(rootId, captured) } }
-         val current = flow.value
-         if (!current.complete && rootId !in current.listedFolders) return null
-         if (rootId in current.dirtyFolders) return null
-@@ -1368,8 +1389,7 @@ internal class DriveTreeIndex(
-         val preparedQuery = prepareCjkQuery(query)
-         disk?.let { store ->
-             if (closed) return emptyList()
--            repeat(3) { attempt ->
--                val before = state.value
-+            return withReadState { before ->
-                 val entries = before.entries
-                 val nodes = folderIndex.flow.value.nodes
-                 val hits = ArrayList<Pair<Int, SearchHit>>()
-@@ -1378,15 +1398,13 @@ internal class DriveTreeIndex(
-                         resolveBreadcrumb(file, parentId, entries, nodes)?.let { hits += score to SearchHit(transformFile(file), it) }
-                     }
-                 }
--                if (state.value.revision == before.revision || attempt == 2) {
--                    hits.sortWith { a, b ->
-+                hits.sortWith { a, b ->
-                         val byScore = b.first.compareTo(a.first)
-                         if (byScore != 0) byScore else if (a.second.file.isFolder != b.second.file.isFolder) {
-                             if (a.second.file.isFolder) -1 else 1
-                         } else NaturalOrder.compare(a.second.file.name, b.second.file.name)
-                     }
--                    return hits.map { it.second }
--                }
-+                hits.map { it.second }
-             }
-         }
-         val currentEnt
-```
-
-**File**: `shared/src/commonMain/kotlin/dev/piko/shared/data/PikoSqlitePool.kt` (modified, +79/-38)
-```diff
-@@ -10,6 +10,7 @@ import dev.piko.shared.util.PikoConditionLock
- import dev.piko.shared.util.PikoLock
- import dev.piko.shared.util.PikoThreadLocal
- import dev.piko.shared.util.withConditionLock
-+import dev.piko.shared.util.withPikoLock
- 
- internal data class PikoSqlitePoolConfig(
-     val readerCount: Int,
-@@ -53,7 +54,7 @@ internal object SharedBundledSqliteDriver {
-  * - 显式线程局部会话状态维护单向锁序：活跃写事务内嵌套 `read`/`query` 复用写连接，
-  *   活跃读槽位内嵌套 `read`/`query` 复用同一读槽位，读会话内发起写操作或事务内关闭库立即抛错。
-  * - 全部 `wal_checkpoint` 操作严格在唯一写连接的 `writerLock` 内串行执行，并始终保持
-- *   `wal_autocheckpoint` 开启以防止并发长读下 WAL 无界膨胀。
-+ *   `wal_autocheckpoint` 开启；长读快照仍会阻止 WAL 回收，调用方应及时结束读取。
-  */
- internal class PikoSqlitePool private constructor(
-     private val path: String,
-@@ -99,7 +100,7 @@ internal class PikoSqlitePool private constructor(
-         threadSession.get() ?: ThreadSession().also { threadSession.set(it) }
- 
-     private fun cleanupSessionIfEmpty(session: ThreadSession) {
--        if (session.isEmpty()) threadSession.set(null)
-+        if (currentSessionOrNull() === session && withConditionLock(poolLock) { session.isEmpty() }) threadSession.set(null)
-     }
- 
-     private fun isClosingOrClosed(): Boolean = withConditionLock(poolLock) { closing || closed }
-@@ -315,7 +316,7 @@ internal class PikoSqlitePool private constructor(
-         }
-         val activeSession = session ?: currentSession()
-         val wrapped = StandaloneReaderCursor(leased, rawCursor, activeSession)
--        activeSession.standaloneCursors.add(wrapped)
-+        withConditionLock(poolLock) { activeSession.standaloneCursors.add(wrapped) }
-         return wrapped
-     }
- 
-@@ -398,20 +399,26 @@ internal class PikoSqlitePool private constructor(
- 
-         var shouldCloseOpened = false
-         val leased = withConditionLock(poolLock) {
--            openingReaders--
-             if (closing || closed) {
-                 shouldCloseOpened = true
--                poolLock.signalAll()
-                 null
-             } else {
-+                openingReaders--
-                 createdReaders++
-                 allReaders.add(opened)
-                 activeReaderLeases++
-                 opened
-             }
-         }
-         if (shouldCloseOpened) {
--            runCatching { opened.slot.closeAll() }
-+            try {
-+                opened.slot.closeAll()
-+            } finally {
-+                withConditionLock(poolLock) {
-+                    openingReaders--
-+                    poolLock.signalAll()
-+                }
-+            }
-         }
-         return leased
-     }
-@@ -452,6 +459,9 @@ internal class PikoSqlitePool private constructor(
-             check(session.readDepth == 0) { "Cannot close a tree database from inside an active read session" }
-         }
- 
-+        // 先归还本线程游标，再等待其他关闭者，避免关闭者等待我们持有的租约。
-+        withConditionLock(poolLock) { session?.standaloneCursors?.toList().orEmpty() }.forEach { it.close() }
-+
-         val becameCloser = withConditionLock(poolLock) {
-             if (closed) return
-             if (closing) {
-@@ -470,18 +480,6 @@ internal class PikoSqlitePool private constructor(
-             if (prev == null) failure = error else prev.addSuppressed(error)
-         }
- 
--        // Reclaim any standalone cursors left open on the calling thread before draining other threads' leases.
--        if (session != null && session.standaloneCursors.isNotEmpty()) {
--            session.standaloneCursors.toList().forEach { cursor ->
--                try {
--                    cursor.close()
--                } catch (error: Throwable) {
--                    record(error)
--                }
--            }
--            cleanupSessionIfEmpty(session)
--        }
--
-         try {
-             val readersToClose = withConditionLock(poolLock) {
-                 while (activeReaderLeases > 0 || openingReaders > 0) {
-@@ -515,21 +513,18 @@ internal class PikoSqlitePool private constructor(
-                     record(error)
-                 }
-             } finally {
--                withConditionLock(poolLock) {
--                    closed = true
--                    poolLock.signalAll()
--                }
-                 writerLock.unlock()
-             }
-         } finally {
--            withConditionLock(poolLock) {
--                closed = true
--                poolLock.signalAll()
--            }
-             try {
-                 releaseLeaseOnce()
-             } catch (error: Throwable) {
-                 record(error)
-+            } finally {
-+                withConditionLock(poolLock) {
-+                    closed = true
-+                    poolLock.signalAll()
-+                }
-             }
-         }
- 
-@@ -541,18 +536,19 @@ internal class PikoSqlitePool private constructor(
-         private val delegate: PikoTreeCursor,
-         private val ownerSession: ThreadSession,
-     ) : PikoTreeCursor {
-+        private val cursorLock = PikoLock()
-         private var cursorClosed = false
- 
--        override fun next(): Boolean = if (cursorClosed)
-```
-
-**File**: `shared/src/commonMain/kotlin/dev/piko/shared/data/SqliteTreeStore.kt` (modified, +44/-43)
-```diff
-@@ -449,9 +449,11 @@ internal class SqliteTreeStore(
-                 }
-             }
-             if (matchedFiles.isNotEmpty()) {
--                val resolved = filesByIds(matchedFiles.map { it.first })
--                for ((id, score) in matchedFiles) {
--                    resolved[id]?.let { consume(score, it) }
-+                for (batch in matchedFiles.chunked(256)) {
-+                    val resolved = filesByIds(batch.map { it.first })
-+                    for ((id, score) in batch) {
-+                        resolved[id]?.let { consume(score, it) }
-+                    }
-                 }
-             }
-         }
-@@ -656,6 +658,13 @@ internal class SqliteTreeStore(
-         return stats
-     }
- 
-+    data class SnapshotResult<T>(val value: T)
-+
-+    fun <T> readAtSequence(expected: Long, block: () -> T): SnapshotResult<T>? = db.readTransaction {
-+        if ((meta("sequence")?.toLongOrNull() ?: 0L) != expected) null
-+        else SnapshotResult(block())
-+    }
-+
-     fun projection(): DriveTreeIndex.State {
-         if (closed) return DriveTreeIndex.State(revision = revision)
-         val (folderProj, coverage, manifestRows, stats, lastUsage, isComplete) = db.readTransaction {
-@@ -688,6 +697,7 @@ internal class SqliteTreeStore(
-             lastUsageBytes = lastUsage,
-             complete = isComplete,
-             revision = revision,
-+            storageSequence = sequence,
-             sortProjection = SortContext(revision, stats, folderProj.created, folderProj.modified, emptyMap()),
-         )
-     }
-@@ -1067,9 +1077,11 @@ internal class SqliteTreeStore(
-         } else if (candidates.isNotEmpty()) {
-             candidateContentCache.remove(key)
-         }
--        if (updateLiveDuration && previous?.durationMillis != metadata.durationMillis) {
--            rows("SELECT DISTINCT parent FROM tree_nodes WHERE generation=0 AND gcid IS NOT NULL AND gcid=? AND bytes=?", listOf(key.gcid, key.sizeBytes)) { touchedFolders += it.string(0)!! }
--            db.execute("UPDATE tree_nodes SET duration=? WHERE generation=0 AND gcid IS NOT NULL AND gcid=? AND bytes=?", listOf(metadata.durationMillis, key.gcid, key.sizeBytes))
-+        if (previous?.durationMillis != metadata.durationMillis) {
-+            if (updateLiveDuration) {
-+                rows("SELECT DISTINCT parent FROM tree_nodes WHERE generation=0 AND gcid IS NOT NULL AND gcid=? AND bytes=?", listOf(key.gcid, key.sizeBytes)) { touchedFolders += it.string(0)!! }
-+                db.execute("UPDATE tree_nodes SET duration=? WHERE generation=0 AND gcid IS NOT NULL AND gcid=? AND bytes=?", listOf(metadata.durationMillis, key.gcid, key.sizeBytes))
-+            }
-             if (candidates.isNotEmpty() || meta("candidate_resume_gen") != null) {
-                 candidateContentCache.remove(key)
-                 candidateContentExhaustive = false
-@@ -1078,6 +1090,7 @@ internal class SqliteTreeStore(
-             }
-         }
-     }
-+
-     fun observeContent(key: ContentKey, value: ContentMetadata) {
-         if (closed) return
-         val normalized = ContentKey.of(key.gcid, key.sizeBytes) ?: return
-@@ -1627,7 +1640,7 @@ internal class SqliteTreeStore(
- 
-     fun commitCandidate(generation: Long, usage: Long?, syncedAt: Long, syncCursor: String? = null): Set<String> {
-         if (closed) return emptySet()
--        val baseline = candidates.remove(generation) ?: return emptySet()
-+        val baseline = candidates[generation] ?: return emptySet()
-         val changed = HashSet<String>()
-         mutate {
-             // Phase 1: Complete reconciliation inside WITHOUT ROWID tree_staging_nodes.
-@@ -1700,40 +1713,25 @@ internal class SqliteTreeStore(
-             // Reconcile staged durations against authoritative tree_content so durations probed mid-sync are preserved.
-             val needsContentReconcile = dirtyCandidateContentKeys.isNotEmpty() || meta("candidate_content_dirty") == "1"
-             if (needsContentReconcile) {
--                if (dirtyCandidateContentKeys.isNotEmpty()) {
--                    val authoritative = contentBatch(dirtyCandidateContentKeys)
--                    val updates = ArrayList<Pair<String, Long?>>()
--                    rows("SELECT id,gcid,bytes,duration FROM tree_staging_nodes WHERE generation=? AND gcid IS NOT NULL", listOf(generation)) { c ->
--                        val gcid = c.string(1) ?: return@rows
--                        val key = ContentKey.of(gcid, c.long(2) ?: 0L) ?: return@rows
--                        if (key !in dirtyCandidateContentKeys) return@rows
--                        val authDuration = authoritative[key]?.durationMillis
--                        if (authDuration != c.long(3)) {
--                            updates += c.string(0)!! to authDuration
--                        }
--                    }
--                    for ((id, authDuration) in updates) {
--                        db.execute("UPDATE tree_staging_nodes SET duration=? WHERE generation=? AND id=?", listOf(authDuration, g
-```
-
-**File**: `shared/src/commonMain/kotlin/dev/piko/shared/download/DownloadTaskExecutor.kt` (modified, +9/-5)
-```diff
-@@ -385,6 +385,7 @@ internal class DownloadTaskExecutor(
-         val ids = store.batchTaskIds(batchId)
-         val batch = ids.firstNotNullOfOrNull { store.tasks.value[it]?.batch }
-         var pausedCount = 0
-+        var pausedJobs = emptyList<Job>()
-         store.clearInterruptedTasks(ids.toSet())
-         withPikoLock(attemptLock) {
-             store.updateTasks { tasks ->
-@@ -403,8 +404,9 @@ internal class DownloadTaskExecutor(
-                         }
-                 }
-             }
-+            pausedJobs = ids.mapNotNull { jobs.value[it] }
-         }
--        ids.forEach { id -> jobs.value[id]?.cancel() }
-+        pausedJobs.forEach { it.cancel() }
-         if (log && pausedCount > 0) {
-             PikoLog.i(DOWNLOAD_LOG_TAG, "Paused download batch: batch=$batchId, ${logFolder(batch?.sourceFolderId)}, paused=$pausedCount")
-         }
-@@ -466,7 +468,7 @@ internal class DownloadTaskExecutor(
-             }
-             PikoLog.d(DOWNLOAD_LOG_TAG, "Paused download: task=${logDownloadTask(taskId)}, ${logFile(current.fileId, current.fileName)}, $progressDetail")
-         }
--        withPikoLock(attemptLock) {
-+        val pausedJob = withPikoLock(attemptLock) {
-             store.updateTask(taskId) {
-                 if (it.status == DownloadStatus.PENDING || it.status == DownloadStatus.DOWNLOADING) {
-                     activeAttempts[taskId] = ++nextAttemptId
-@@ -480,15 +482,16 @@ internal class DownloadTaskExecutor(
-                     it
-                 }
-             }
-+            jobs.value[taskId]
-         }
--        jobs.value[taskId]?.cancel()
-+        pausedJob?.cancel()
-         pumpQueue()
-     }
- 
-     fun pauseAll() {
-         store.clearAllInterruptedTasks()
-         val ids = ArrayList<String>()
--        withPikoLock(attemptLock) {
-+        val pausedJobs = withPikoLock(attemptLock) {
-             store.updateTasks { tasks ->
-                 ids.clear()
-                 tasks + tasks.values.mapNotNull { task ->
-@@ -506,9 +509,10 @@ internal class DownloadTaskExecutor(
-                     }
-                 }
-             }
-+            ids.mapNotNull { jobs.value[it] }
-         }
-         if (ids.isNotEmpty()) PikoLog.i(DOWNLOAD_LOG_TAG, "Paused all active downloads: count=${ids.size}")
--        ids.forEach { jobs.value[it]?.cancel() }
-+        pausedJobs.forEach { it.cancel() }
-         pumpQueue()
-     }
- 
-```
-
-**File**: `shared/src/commonMain/kotlin/dev/piko/shared/media/cache/PikoFileCachePool.kt` (modified, +178/-89)
-```diff
-@@ -93,6 +93,7 @@ class PikoFileCachePool internal constructor(
-     private val entries = mutableMapOf<String, Entry>()
-     private val diskReaders = mutableMapOf<String, DiskReader>()
-     private val closing = mutableMapOf<String, ClosingGate>()
-+    private val deletingPaths = mutableMapOf<String, CompletableDeferred<Unit>>()
-     private var poolClosed = false
-     private val paths = MutableStateFlow<Map<String, String>>(emptyMap())
-     private val owners = mutableMapOf<String, MutableSet<String>>()
-@@ -120,24 +121,29 @@ class PikoFileCachePool internal constructor(
-     )
- 
-     private fun activePathsLocked(): Set<String> {
--        if (entries.isEmpty() && diskReaders.isEmpty() && closing.isEmpty()) return emptySet()
--        val out = HashSet<String>(entries.size + diskReaders.size + closing.size)
-+        if (entries.isEmpty() && diskReaders.isEmpty() && closing.isEmpty() && deletingPaths.isEmpty()) return emptySet()
-+        val out = HashSet<String>(entries.size + diskReaders.size + closing.size + deletingPaths.size)
-         for (e in entries.values) out += e.store.path
-         for (r in diskReaders.values) out += r.path
-         for (g in closing.values) out += g.path
-+        out.addAll(deletingPaths.keys)
-         return out
-     }
- 
-     private suspend inline fun <T> withKeyGate(
-         key: String,
-+        path: String? = null,
-         waitForDiskReader: Boolean = false,
-         crossinline block: suspend () -> T,
-     ): T {
-         while (true) {
-             val step: GateStep<T> = lock.withLock {
-                 val activeClosing = closing[key]
-+                val activeDeleting = if (path != null) deletingPaths[path] else null
-                 if (activeClosing != null) {
-                     GateStep.Wait(activeClosing.done)
-+                } else if (activeDeleting != null) {
-+                    GateStep.Wait(activeDeleting)
-                 } else if (waitForDiskReader) {
-                     val activeReader = diskReaders[key]
-                     if (activeReader != null) {
-@@ -173,6 +179,18 @@ class PikoFileCachePool internal constructor(
-         }
-     }
- 
-+    private suspend fun releasePathGates(gates: Map<String, CompletableDeferred<Unit>>) {
-+        if (gates.isEmpty()) return
-+        withContext(NonCancellable) {
-+            lock.withLock {
-+                for ((path, gate) in gates) {
-+                    if (deletingPaths[path] === gate) deletingPaths.remove(path)
-+                }
-+            }
-+            for (gate in gates.values) gate.complete(Unit)
-+        }
-+    }
-+
-     init {
-         scope.coroutineContext[Job]?.invokeOnCompletion {
-             cleanupScope.launch { close() }
-@@ -225,7 +243,9 @@ class PikoFileCachePool internal constructor(
-                     }
-                 }
-                 while (true) {
--                    val pendingGates = lock.withLock { closing.values.map { it.done } }
-+                    val pendingGates = lock.withLock {
-+                        closing.values.map { it.done } + deletingPaths.values.toList()
-+                    }
-                     if (pendingGates.isEmpty()) break
-                     for (done in pendingGates) {
-                         done.await()
-@@ -242,7 +262,7 @@ class PikoFileCachePool internal constructor(
-     suspend fun remember(account: String, gcid: String, size: Long, owner: String, mediaId: String? = null) {
-         val key = identity(account, gcid, size, mediaId)
-         val path = pathOf(key)
--        withKeyGate(key) {
-+        withKeyGate(key, path = path) {
-             paths.update { it + (key to path) }
-             owners.getOrPut(key) { mutableSetOf() }.add(owner)
-             entries[key]?.let {
-@@ -300,14 +320,15 @@ class PikoFileCachePool internal constructor(
-         qualityLabel: String = "",
-     ): Lease {
-         val key = identity(client.account, gcid, streamSize, mediaId)
--        return withKeyGate(key, waitForDiskReader = true) {
-+        val resolvedPath = pathOf(key)
-+        return withKeyGate(key, path = resolvedPath, waitForDiskReader = true) {
-             if (poolClosed) throw CancellationException("File cache pool is closed")
-             val old = entries[key]
-             // 换号后的旧客户端不能用于新请求；旧读者会随账号切换结束。
-             if (old != null && old.client !== client) {
-                 check(old.references == 0) { tr("正在切换账号，请稍后重试", "Switching account. Try again shortly", "アカウントを切り替え中です。しばらくしてから再試行してください", "계정을 전환 중입니다. 잠시 후 다시 시도해 주세요", "正在切換帳號，請稍後重試") }
-             }
--            val path = old?.store?.path ?: pathOf(key)
-+            val path = old?.store?.path ?: resolvedPath
-             val alreadyPlaybackMarked = if (old != null) old.playbackCached else hasPlaybackMarker(path)
-             val willRetain = retained || key in paths.value || owners[key]?.isNotEmpty() == true
-             val willPlaybackCache = retainForPlayback || alreadyPlaybackMarked
-@@ -377,8 +398,9 @@ class PikoFileCachePool internal constructor(
- 
-     suspend fun 
-```
-
-**File**: `shared/src/commonMain/kotlin/dev/piko/shared/presentation/DriveWorkspace.kt` (modified, +5/-0)
-```diff
-@@ -484,6 +484,11 @@ class DriveWorkspace(
-      */
-     fun enterAccount(account: String?) {
-         repository.enterAccount(account)
-+        bindActivatedAccount(account)
-+    }
-+
-+    /** 绑定已完成仓库激活的账号，避免工作区回调再次发起账号切换。 */
-+    fun bindActivatedAccount(account: String?) {
-         pinnedTabs.switchAccount(account)
-         while (true) {
-             val previous = navigationAccount.value
-```
-
-**File**: `shared/src/desktopTest/kotlin/dev/piko/shared/data/PikoTreeDatabaseFactoryTest.kt` (modified, +54/-0)
-```diff
-@@ -16,6 +16,60 @@ import kotlin.test.assertNull
- import kotlin.test.assertTrue
- 
- class PikoTreeDatabaseFactoryTest {
-+    @Test
-+    fun allPinnedStatementsCanTemporarilyExceedCacheCapacity() {
-+        val directory = Files.createTempDirectory("piko-all-pinned").toFile()
-+        try {
-+            PikoSqlitePool.open(
-+                directory.resolve("test.db").path,
-+                PikoSqlitePoolConfig(1, 8192, tempStore = "MEMORY", statementCacheSize = 1),
-+                releaseLease = {},
-+            ).use { db ->
-+                db.read {
-+                    db.query("SELECT 1").use { first ->
-+                        db.query("SELECT 2").use { second ->
-+                            assertTrue(first.next())
-+                            assertEquals(1L, first.long(0))
-+                            assertTrue(second.next())
-+                            assertEquals(2L, second.long(0))
-+                        }
-+                    }
-+                    assertEquals("3", db.scalarString("SELECT 3"))
-+                }
-+            }
-+        } finally {
-+            directory.deleteRecursively()
-+        }
-+    }
-+
-+    @Test
-+    fun cursorOwnerCanJoinConcurrentCloseWithoutDeadlock() = withFactory { factory ->
-+        val db = factory.open("concurrent-close")
-+        val executor = Executors.newFixedThreadPool(2)
-+        val cursorReady = CountDownLatch(1)
-+        val allowOwnerClose = CountDownLatch(1)
-+        try {
-+            val owner = executor.submit {
-+                db.query("SELECT 1").use {
-+                    cursorReady.countDown()
-+                    check(allowOwnerClose.await(5, TimeUnit.SECONDS))
-+                    db.close()
-+                    assertFalse(it.next())
-+                }
-+            }
-+            assertTrue(cursorReady.await(5, TimeUnit.SECONDS))
-+            val closer = executor.submit { db.close() }
-+            assertFailsWith<TimeoutException> { closer.get(100, TimeUnit.MILLISECONDS) }
-+            allowOwnerClose.countDown()
-+            owner.get(5, TimeUnit.SECONDS)
-+            closer.get(5, TimeUnit.SECONDS)
-+        } finally {
-+            allowOwnerClose.countDown()
-+            executor.shutdownNow()
-+            db.close()
-+        }
-+    }
-+
-     private fun withFactory(block: (DesktopPikoTreeDatabaseFactory) -> Unit) {
-         val directory = Files.createTempDirectory("piko-tree-test").toFile()
-         try { block(DesktopPikoTreeDatabaseFactory(directory)) } finally { directory.deleteRecursively() }
-```
-
----
-
-### Incident Patch 3: `088aa39d` (2026-11-29)
-**Commit Message**: fix(transfers,image): prevent OOM when decoding local videos or oversized files in Coil (#67)
-
-- Restrict LocalTransferRow and TransferItemComponents (Upload) local thumbnail fallback to supported raster image extensions via shared hasLocalImageThumbnailExtension (String.isPreviewableImage), keeping remote thumbnailLink and video play overlay/icons intact.
-- Add commonMain LocalImageGuardInterceptor (64 MiB limit, playable media extension rejection, regular-file metadata check, and 16-byte media container magic-header probe on Dispatchers.IO) wired into both DesktopImageLoader and IosImageLoader so SkiaImageDecoder never loads multi-GB local files into a single ByteArray.
-- Add regression tests in LocalTransferThumbnailTest (:ui-transfers) and DesktopImageLoaderGuardTest (:desktopApp).
-
-**File**: `desktopApp/src/desktopMain/kotlin/dev/piko/desktop/DesktopImageLoader.kt` (modified, +25/-1)
-```diff
-@@ -8,6 +8,11 @@ import coil3.network.okhttp.OkHttpNetworkFetcherFactory
- import dev.piko.shared.PikoHome
- import dev.piko.shared.memory.PikoMemoryGovernor
- import dev.piko.shared.memory.cacheBudget
-+import dev.piko.ui.image.LocalImageGuardInterceptor
-+import dev.piko.ui.image.MAX_LOCAL_IMAGE_BYTES
-+import java.io.File
-+import java.net.URI
-+import java.nio.file.Path as NioPath
- import java.util.concurrent.TimeUnit
- import kotlinx.coroutines.CoroutineScope
- import kotlinx.coroutines.Dispatchers
-@@ -22,9 +27,27 @@ private const val DESKTOP_IMAGE_DISK_CACHE_BYTES = 512L * 1024L * 1024L
- private const val DESKTOP_IMAGE_MIN_MEMORY_BYTES = 32L * 1024L * 1024L
- private const val DESKTOP_IMAGE_MAX_MEMORY_BYTES = 96L * 1024L * 1024L
- 
-+internal fun createDesktopLocalImageGuardInterceptor(
-+    maxBytes: Long = MAX_LOCAL_IMAGE_BYTES,
-+): LocalImageGuardInterceptor = LocalImageGuardInterceptor(
-+    maxBytes = maxBytes,
-+    platformLocalPath = { data ->
-+        when (data) {
-+            is File -> data.toOkioPath()
-+            is NioPath -> data.toOkioPath()
-+            is URI -> if (data.scheme.equals("file", ignoreCase = true)) {
-+                runCatching { File(data).toOkioPath() }.getOrNull()
-+            } else {
-+                null
-+            }
-+            else -> null
-+        }
-+    },
-+)
-+
- /**
-  * Coil 在桌面端默认把磁盘缓存放在系统临时目录的 `coil3_disk_cache`：缩略图是网盘里的私人内容，那里不随数据根目录走，
-- * 便携版会留在宿主机上，卸载也不清。改放进数据根目录的 `cache/images`，并显式设定 256 MiB 磁盘上限，避免低磁盘余量时
-+ * 便携版会留在宿主机上，卸载也不清。改放进数据根目录的 `cache/images`，并显式设定磁盘上限，避免低磁盘余量时
-  * 被 Coil 默认比例缩得过小，使海报墙与列表缩略图跨重启稳定复用。
-  * 显式调高 OkHttp 单主机并发上限（默认仅 5），避免高 RTT 线路下瀑布流与海报墙几十张同域缩略图串行排队。
-  */
-@@ -57,6 +80,7 @@ fun installImageLoader() {
-         ImageLoader.Builder(context)
-             .memoryCache { memoryCache }
-             .components {
-+                add(createDesktopLocalImageGuardInterceptor())
-                 add(OkHttpNetworkFetcherFactory(callFactory = { okHttpClient }))
-             }
-             .diskCache {
-```
-
-**File**: `desktopApp/src/desktopTest/kotlin/dev/piko/desktop/DesktopImageLoaderGuardTest.kt` (added, +100/-0)
-```diff
-@@ -0,0 +1,100 @@
-+package dev.piko.desktop
-+
-+import coil3.ImageLoader
-+import coil3.PlatformContext
-+import coil3.request.ErrorResult
-+import coil3.request.ImageRequest
-+import coil3.request.SuccessResult
-+import dev.piko.ui.image.hasMediaContainerMagic
-+import java.io.File
-+import java.io.RandomAccessFile
-+import java.nio.file.Files
-+import java.util.Base64
-+import kotlin.test.Test
-+import kotlin.test.assertFalse
-+import kotlin.test.assertIs
-+import kotlin.test.assertTrue
-+import kotlinx.coroutines.runBlocking
-+import okio.Path.Companion.toOkioPath
-+
-+class DesktopImageLoaderGuardTest {
-+    // Valid 1x1 transparent PNG
-+    private val oneByOnePngBytes: ByteArray = Base64.getDecoder().decode(
-+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
-+    )
-+
-+    private fun testImageLoader(): ImageLoader =
-+        ImageLoader.Builder(PlatformContext.INSTANCE)
-+            .components { add(createDesktopLocalImageGuardInterceptor()) }
-+            .build()
-+
-+    @Test
-+    fun rejectsLocalMediaFilesAndOversizedSparseFilesWithoutReadingIntoHeapWhileAllowingValidPng(): Unit = runBlocking {
-+        val dir = Files.createTempDirectory("piko-coil-guard").toFile()
-+        val loader = testImageLoader()
-+        try {
-+            // (a) Local .mp4 file passed via File, Path, okio.Path, file: URI, and raw path string
-+            val mp4File = File(dir, "sample.mp4").apply {
-+                writeBytes(byteArrayOf(0x00, 0x00, 0x00, 0x18, 'f'.code.toByte(), 't'.code.toByte(), 'y'.code.toByte(), 'p'.code.toByte(), 'i'.code.toByte(), 's'.code.toByte(), 'o'.code.toByte(), 'm'.code.toByte()))
-+            }
-+            for (model in listOf<Any>(
-+                mp4File,
-+                mp4File.toPath(),
-+                mp4File.toOkioPath(),
-+                mp4File.toURI(),
-+                mp4File.toURI().toString(),
-+                mp4File.absolutePath,
-+            )) {
-+                val result = loader.execute(ImageRequest.Builder(PlatformContext.INSTANCE).data(model).build())
-+                assertIs<ErrorResult>(result, "Expected ErrorResult for local .mp4 model ${model::class.simpleName}")
-+            }
-+
-+            // (b) Sparse file > 64 MiB (128 MiB) disguised with .png extension: must fail immediately via metadata check
-+            val hugeFile = File(dir, "huge-128m.png")
-+            RandomAccessFile(hugeFile, "rw").use { raf ->
-+                raf.setLength(128L * 1024L * 1024L)
-+            }
-+            val hugeResult = loader.execute(ImageRequest.Builder(PlatformContext.INSTANCE).data(hugeFile).build())
-+            assertIs<ErrorResult>(hugeResult, "Expected ErrorResult for >64 MiB local file")
-+            assertTrue(
-+                hugeResult.throwable.message?.contains("exceeds maximum size") == true,
-+                "Unexpected error for oversized file: ${hugeResult.throwable}",
-+            )
-+
-+            // (c) Misnamed .png containing MP4 ftyp header or MKV EBML header: blocked by magic probe
-+            val disguisedMp4 = File(dir, "disguised.png").apply {
-+                writeBytes(byteArrayOf(0x00, 0x00, 0x00, 0x18, 'f'.code.toByte(), 't'.code.toByte(), 'y'.code.toByte(), 'p'.code.toByte(), 'm'.code.toByte(), 'p'.code.toByte(), '4'.code.toByte(), '2'.code.toByte()))
-+            }
-+            val disguisedResult = loader.execute(ImageRequest.Builder(PlatformContext.INSTANCE).data(disguisedMp4).build())
-+            assertIs<ErrorResult>(disguisedResult, "Expected ErrorResult for disguised MP4 container")
-+
-+            // (d) Valid small .png decodes cleanly into SuccessResult
-+            val validPng = File(dir, "valid.png").apply { writeBytes(oneByOnePngBytes) }
-+            val success = loader.execute(ImageRequest.Builder(PlatformContext.INSTANCE).data(validPng).build())
-+            assertIs<SuccessResult>(success, "Expected valid local PNG to decode cleanly")
-+        } finally {
-+            loader.shutdown()
-+            dir.deleteRecursively()
-+        }
-+    }
-+
-+    @Test
-+    fun magicHeaderGuardDistinguishesMediaContainersFromImageFormats() {
-+        // Media containers must be flagged
-+        assertTrue(hasMediaContainerMagic(byteArrayOf(0x1A, 0x45, 0xDF.toByte(), 0xA3.toByte()))) // MKV/WebM
-+        assertTrue(hasMediaContainerMagic("RIFF\u0000\u0000\u0000\u0000AVI ".encodeToByteArray())) // AVI
-+        assertTrue(hasMediaContainerMagic("RIFF\u0000\u0000\u0000\u0000WAVE".encodeToByteArray())) // WAV
-+        assertTrue(hasMediaContainerMagic("\u0000\u0000\u0000\u0018ftypisom".encodeToByteArray())) // MP4
-+        assertTrue(hasMediaContainerMagic("FLV\u0001\u0005".encodeToByteArray())) // FLV
-+        assertTrue(hasMediaContainerMagic("fLaC\u0000".encodeToByteArray())) // FLAC
-+        assertTrue(hasMediaContainerMagic("OggS\u0000".encodeToByteArray())) // Ogg
-+        assertTrue(hasMediaContainerMagic("ID3\u0003\u0000".encodeToByteArray())) // MP3
-+
-+        // Valid image formats must NOT 
-```
-
-**File**: `ui-core/src/commonMain/kotlin/dev/piko/ui/image/LocalImageGuardInterceptor.kt` (added, +200/-0)
-```diff
-@@ -0,0 +1,200 @@
-+package dev.piko.ui.image
-+
-+import coil3.Uri
-+import coil3.filePath
-+import coil3.intercept.Interceptor
-+import coil3.request.ErrorResult
-+import coil3.request.ImageResult
-+import coil3.toUri
-+import dev.piko.data.repository.isPlayableMedia
-+import dev.piko.shared.log.PikoLog
-+import kotlinx.coroutines.Dispatchers
-+import kotlinx.coroutines.IO
-+import kotlinx.coroutines.withContext
-+import okio.Buffer
-+import okio.FileSystem
-+import okio.Path
-+import okio.Path.Companion.toPath
-+
-+const val MAX_LOCAL_IMAGE_BYTES: Long = 64L * 1024L * 1024L
-+
-+private const val IMAGE_GUARD_TAG = "Image"
-+private const val HEADER_PROBE_BYTES = 16L
-+
-+private val MEDIA_FTYP_BRANDS = setOf(
-+    "isom", "iso2", "iso3", "iso4", "iso5", "iso6",
-+    "mp41", "mp42", "mp71", "qt  ",
-+    "M4V ", "M4A ", "M4B ", "M4P ",
-+    "3gp4", "3gp5", "3gp6", "3gp7", "3g2a", "3g2b",
-+    "dash", "avc1", "f4v ", "MSNV",
-+    "NDAS", "NDSC", "NDSH", "NDSM", "NDSP", "NDSS", "NDXC", "NDXH", "NDXM", "NDXP", "NDXS",
-+)
-+
-+/**
-+ * 拦截误传入 Coil Skia 解码器的超大本机文件或音视频容器文件：
-+ * Desktop 与 iOS 上的 `SkiaImageDecoder` 会将输入流完整读入单个 `ByteArray`，
-+ * 若任意入口将数百 MB 或数 GB 的本地视频/非图片文件交给 Coil，会直接触发 OOM 闪退。
-+ * 所有磁盘元数据与文件头探测均在 `Dispatchers.IO` 执行，不阻塞界面线程。
-+ */
-+class LocalImageGuardInterceptor(
-+    private val maxBytes: Long = MAX_LOCAL_IMAGE_BYTES,
-+    private val platformLocalPath: (Any) -> Path? = { null },
-+) : Interceptor {
-+
-+    override suspend fun intercept(chain: Interceptor.Chain): ImageResult {
-+        val request = chain.request
-+        val localPath = resolveLocalPath(request.data) ?: return chain.proceed()
-+        val rejection = withContext(Dispatchers.IO) {
-+            inspectLocalFile(request.fileSystem, localPath)
-+        }
-+        if (rejection != null) {
-+            return ErrorResult(
-+                image = request.error(),
-+                request = request,
-+                throwable = rejection,
+     fun findFirstByShareId(shareId: String): String? {
+         if (closed || shareId.isBlank()) return null
+-        var folderMatch: String? = null
+-        var fileMatch: String? = null
+-        db.readTransaction {
+-            rows(
+-                "SELECT id, folder, payload FROM tree_nodes WHERE generation=0 AND payload LIKE ? ORDER BY folder DESC LIMIT 64",
+-                listOf("%$shareId%"),
+-            ) { c ->
+-                if (folderMatch != null) return@rows
+-                val id = c.string(0) ?: return@rows
+-                val isFolder = (c.long(1) ?: 0L) != 0L
+-                val raw = c.string(2) ?: return@rows
++        return db.readTransaction {
++            findFirstVerifiedShareMatch(
++                "SELECT id, payload FROM tree_nodes WHERE generation=0 AND excluded=0 AND folder=1 AND instr(payload, ?) > 0",
++                shareId,
++            ) ?: findFirstVerifiedShareMatch(
++                "SELECT id, payload FROM tree_nodes WHERE generation=0 AND excluded=0 AND folder=0 AND instr(payload, ?) > 0",
++                shareId,
 +            )
 +        }
-+        return chain.proceed()
 +    }
 +
-+    internal fun resolveLocalPath(data: Any): Path? {
-+        platformLocalPath(data)?.let { return it }
-+        return when (data) {
-+            is Path -> data
-+            is Uri -> {
-+                if (data.scheme == null || data.scheme.equals("file", ignoreCase = true)) {
-+                    data.filePath?.takeIf { it.isNotBlank() }?.toPath()
-+                } else {
-+                    null
-+                }
-+            }
-+            is String -> resolveLocalPathString(data)
-+            else -> null
-+        }
-+    }
-+
-+    private fun inspectLocalFile(fileSystem: FileSystem, path: Path): Throwable? {
-+        val fileName = path.name
-+        val ext = safeExtension(fileName)
-+        if (fileName.isPlayableMedia()) {
-+            PikoLog.w(IMAGE_GUARD_TAG, "Blocked local media file from image loader: ext=$ext")
-+            return IllegalArgumentException("Unsupported local media file for image decoding")
-+        }
-+        val metadata = runCatching { fileSystem.metadataOrNull(path) }.getOrNull()
-+            ?: return IllegalStateException("Local image file does not exist")
-+        if (metadata.isDirectory || !metadata.isRegularFile) {
-+            PikoLog.w(IMAGE_GUARD_TAG, "Blocked non-regular local path from image loader: ext=$ext")
-+            return IllegalArgumentException("Local image path is not a regular file")
-+        }
-+        val size = metadata.size
-+        if (size != null && size > maxBytes) {
-+            PikoLog.w(IMAGE_GUARD_TAG, "Blocked oversized local image file: sizeBytes=$size, limitBytes=$maxBytes, ext=$ext")
-+            return IllegalArgumentException("Local image file exceeds maximum size ($size > $maxBytes bytes)")
-+        }
-+        val header = readHeaderBytes(fileSystem, path)
-+        if (header != null && hasMediaContainerMagic(header)) {
-+            PikoLog.w(IMAGE_GUARD_TAG, "Blocked local file with media container signature: sizeBytes=${size ?: -1}, ext=$ext")
-+            return IllegalArgumentException("Unsupported local media container for image decoding")
-+        }
-+        return null
-+    }
-+}
-+
-+private fun resolveLocalPathString(raw: String): Path? {
-+    if (raw.isBlank()) return null
-+    if (raw.startsWith("http://", ignoreCase = true) ||
-+        raw.startsWith("https://", ignoreCase = true) ||
-+        raw.startsWith("content:", ignoreCase = true) ||
-+        raw.startsWith("data:", ignoreCase = true) ||
-+        raw.startsWith("android.resource:", ignoreCase = true)
-+    ) {
-+        return null
-+    }
-+    if (raw.startsWith("file:", ignoreCase = true)) {
-+        return runCatching { raw.toUri().filePath?.takeIf { it.isNotBlank() }?.toPath() }.getOrNull()
-+    }
-+    val looksLikeAbsolutePath = raw.startsWith("/") ||
-+        raw.startsWith("\\\\") ||
-+        (raw.length >= 3 && raw[0].isLetter() && raw[1] == ':' && (raw[2] == '\\' || raw[2] == '/'))
-+    return if (looksLikeAbsolutePath) runCatching { raw.toPath() }.getOrNull() else null
-+}
-+
-+private fun readHeaderBytes(fileSys
-```
-
-**File**: `ui-transfers/src/commonMain/kotlin/dev/piko/ui/screens/transfers/LocalTransferRow.kt` (modified, +25/-8)
-```diff
-@@ -23,6 +23,7 @@ import androidx.compose.runtime.remember
- import androidx.compose.ui.Modifier
- import androidx.compose.ui.graphics.vector.ImageVector
- import dev.piko.data.repository.isPlayableVideo
-+import dev.piko.data.repository.isPreviewableImage
- import dev.piko.download.DownloadStatus
- import dev.piko.download.DownloadTask
- import dev.piko.ui.components.ItemDetailsContent
-@@ -37,7 +38,28 @@ import dev.piko.ui.theme.LocalStatusColors
- 
- private val AUDIO_EXTENSIONS = setOf("mp3", "flac", "wav", "m4a", "aac")
- 
--internal val IMAGE_EXTENSIONS = setOf("jpg", "jpeg", "png", "gif", "webp", "bmp", "heic", "avif")
-+/** Coil 未接入视频抽帧解码器，仅静态与动图扩展名允许回退读取本机文件作为缩略图。 */
-+internal fun hasLocalImageThumbnailExtension(fileName: String): Boolean = fileName.isPreviewableImage()
-+
-+internal fun resolveLocalTransferThumbnailModel(
-+    task: DownloadTask,
-+    files: LocalFileActions,
-+): Any? {
-+    task.thumbnailLink.ifEmpty { null }?.let { return it }
-+    val canHaveLocalThumbnail = task.status == DownloadStatus.COMPLETED &&
-+        task.destinationPath.isNotEmpty() &&
-+        hasLocalImageThumbnailExtension(task.fileName)
-+    return if (canHaveLocalThumbnail) files.thumbnailModel(task.destinationPath) else null
-+}
-+
-+internal fun resolveLocalUploadThumbnailModel(
-+    fileName: String,
-+    sourceUri: String,
-+    files: LocalFileActions,
-+): Any? {
-+    if (sourceUri.isEmpty() || !hasLocalImageThumbnailExtension(fileName)) return null
-+    return files.thumbnailModel(sourceUri)
-+}
- 
- internal fun DownloadTask.isMedia(): Boolean =
-     fileName.isPlayableVideo() || fileName.substringAfterLast('.', "").lowercase() in AUDIO_EXTENSIONS
-@@ -52,13 +74,8 @@ internal fun DownloadTask.canPlayNow(): Boolean =
- @Composable
- internal fun LocalTransferVisual(task: DownloadTask, isSpoilerBlurred: Boolean) {
-     val files = LocalPikoPlatform.current.localFiles
--    val isMedia = task.isMedia()
--    val canHaveLocalThumbnail = task.status == DownloadStatus.COMPLETED &&
--        task.destinationPath.isNotEmpty() &&
--        (isMedia || task.fileName.substringAfterLast('.', "").lowercase() in IMAGE_EXTENSIONS)
--    val imageModel = remember(files, task.thumbnailLink, task.destinationPath, canHaveLocalThumbnail) {
--        task.thumbnailLink.ifEmpty { null }
--            ?: if (canHaveLocalThumbnail) files.thumbnailModel(task.destinationPath) else null
-+    val imageModel = remember(files, task.status, task.thumbnailLink, task.destinationPath, task.fileName) {
-+        resolveLocalTransferThumbnailModel(task, files)
-     }
-     ListLeadingMedia(
-         thumbnail = imageModel,
-```
-
-**File**: `ui-transfers/src/commonMain/kotlin/dev/piko/ui/screens/transfers/TransferItemComponents.kt` (modified, +4/-5)
-```diff
-@@ -427,11 +427,10 @@ internal fun TransferItemLeadingVisual(
-         is TransferItem.LocalBatch -> TaskFolderVisual(item.batch.folderName)
-         is TransferItem.UploadBatch -> if (item.isFolder) TaskFolderVisual(item.title) else ListLeadingIcon(Icons.Outlined.Upload)
-         is TransferItem.Upload -> {
--            val isVisualFile = item.task.fileName.isPlayableVideo() ||
--                item.task.fileName.substringAfterLast('.', "").lowercase() in IMAGE_EXTENSIONS
--            val uploadThumb = remember(item.task.sourceUri, item.task.fileName) {
--                localFiles.thumbnailModel(item.task.sourceUri).takeIf { isVisualFile }
--            } ?: item.task.fileId?.let(state::thumbnailOf)
-+            val localUploadThumb = remember(localFiles, item.task.sourceUri, item.task.fileName) {
-+                resolveLocalUploadThumbnailModel(item.task.fileName, item.task.sourceUri, localFiles)
-+            }
-+            val uploadThumb = localUploadThumb ?: item.task.fileId?.let(state::thumbnailOf)
-             ListLeadingMedia(
-                 thumbnail = uploadThumb,
-                 fallback = { FileListLeadingVisual(fileName = item.task.fileName, fallbackIcon = Icons.Outlined.Upload) },
-```
-
-**File**: `ui-transfers/src/desktopTest/kotlin/dev/piko/ui/screens/transfers/LocalTransferThumbnailTest.kt` (added, +110/-0)
-```diff
-@@ -0,0 +1,110 @@
-+package dev.piko.ui.screens.transfers
-+
-+import dev.piko.download.DownloadStatus
-+import dev.piko.download.DownloadTask
-+import dev.piko.ui.platform.LocalFileActions
-+import kotlin.test.Test
-+import kotlin.test.assertEquals
-+import kotlin.test.assertFalse
-+import kotlin.test.assertNull
-+import kotlin.test.assertTrue
-+
-+class LocalTransferThumbnailTest {
-+    private class RecordingLocalFileActions : LocalFileActions {
-+        val requestedPaths = mutableListOf<String>()
-+
-+        override fun thumbnailModel(path: String): Any? {
-+            requestedPaths += path
-+            return "local-model:$path"
-+        }
-+
-+        override fun exists(path: String): Boolean = true
-+        override fun openExternally(path: String, isMedia: Boolean) = Unit
-+        override fun openContainingFolder(path: String) = Unit
-+        override val canShare: Boolean = false
-+        override fun share(path: String, isMedia: Boolean) = Unit
-+    }
-+
-+    private fun downloadTask(
-+        fileName: String,
-+        status: DownloadStatus = DownloadStatus.COMPLETED,
-+        thumbnailLink: String = "",
-+        destinationPath: String = "/downloads/$fileName",
-+    ) = DownloadTask(
-+        taskId = "task-$fileName",
-+        fileId = "file-$fileName",
-+        fileName = fileName,
-+        gcid = "GCID",
-+        totalBytes = 4L * 1024L * 1024L * 1024L,
-+        downloadedBytes = if (status == DownloadStatus.COMPLETED) 4L * 1024L * 1024L * 1024L else 1024L,
-+        status = status,
-+        thumbnailLink = thumbnailLink,
-+        destinationPath = destinationPath,
-+    )
-+
-+    @Test
-+    fun completedMediaWithoutRemoteThumbnailNeverFallsBackToLocalFile() {
-+        val files = RecordingLocalFileActions()
-+        for (name in listOf("movie.mp4", "episode.MKV", "track.mp3", "clip.mov", "archive.zip")) {
-+            assertFalse(hasLocalImageThumbnailExtension(name), "Media/non-image $name must not pass local image check")
-+            val model = resolveLocalTransferThumbnailModel(downloadTask(name), files)
-+            assertNull(model, "Completed $name without remote thumbnailLink must not pass local file to Coil")
-+        }
-+        assertTrue(files.requestedPaths.isEmpty(), "LocalFileActions.thumbnailModel must not be invoked for media files")
-+    }
-+
-+    @Test
-+    fun completedVideoPreservesRemoteThumbnailLink() {
-+        val files = RecordingLocalFileActions()
-+        val remoteUrl = "https://cdn.example.com/thumb.jpg"
-+        val model = resolveLocalTransferThumbnailModel(
-+            downloadTask("movie.mp4", thumbnailLink = remoteUrl),
-+            files,
-+        )
-+        assertEquals(remoteUrl, model)
-+        assertTrue(files.requestedPaths.isEmpty())
-+    }
-+
-+    @Test
-+    fun completedImagesFallBackToLocalThumbnailWhileIncompleteImagesDoNot() {
-+        val files = RecordingLocalFileActions()
-+        for (name in listOf("photo.jpg", "banner.PNG", "anim.webp", "shot.heic", "pic.avif")) {
-+            assertTrue(hasLocalImageThumbnailExtension(name), "Image $name should allow local thumbnail")
-+            val model = resolveLocalTransferThumbnailModel(downloadTask(name), files)
-+            assertEquals("local-model:/downloads/$name", model)
-+        }
-+        val beforeIncomplete = files.requestedPaths.size
-+        assertNull(
-+            resolveLocalTransferThumbnailModel(
-+                downloadTask("partial.png", status = DownloadStatus.DOWNLOADING),
-+                files,
-+            ),
-+        )
-+        assertNull(
-+            resolveLocalTransferThumbnailModel(
-+                downloadTask("paused.jpg", status = DownloadStatus.PAUSED),
-+                files,
-+            ),
-+        )
-+        assertEquals(beforeIncomplete, files.requestedPaths.size)
-+    }
-+
-+    @Test
-+    fun uploadThumbnailOnlyUsesLocalFileForImagesNotVideos() {
-+        val files = RecordingLocalFileActions()
-+        assertNull(resolveLocalUploadThumbnailModel("huge-4k-video.mp4", "/videos/huge-4k-video.mp4", files))
-+        assertNull(resolveLocalUploadThumbnailModel("concert.mkv", "/videos/concert.mkv", files))
-+        assertNull(resolveLocalUploadThumbnailModel("audio.flac", "/music/audio.flac", files))
-+        assertTrue(files.requestedPaths.isEmpty())
-+
-+        assertEquals(
-+            "local-model:/photos/cover.png",
-+            resolveLocalUploadThumbnailModel("cover.png", "/photos/cover.png", files),
-+        )
-+        assertEquals(
-+            "local-model:/photos/poster.JPEG",
-+            resolveLocalUploadThumbnailModel("poster.JPEG", "/photos/poster.JPEG", files),
-+        )
-+        assertEquals(listOf("/photos/cover.png", "/photos/poster.JPEG"), files.requestedPaths)
-+    }
-+}
-```
-
-**File**: `ui/src/iosMain/kotlin/dev/piko/ui/image/IosImageLoader.kt` (modified, +18/-1)
-```diff
-@@ -13,10 +13,24 @@ import kotlinx.coroutines.Dispatchers
- import kotlinx.coroutines.SupervisorJob
- import kotlinx.coroutines.launch
- import okio.Path.Companion.toPath
-+import platform.Foundation.NSURL
- 
- private const val IOS_IMAGE_DISK_CACHE_BYTES = 256L * 1024L * 1024L
- private const val IOS_IMAGE_BASE_MEMORY_BYTES = 32L * 1024L * 1024L
- 
-+internal fun createIosLocalImageGuardInterceptor(
-+    maxBytes: Long = MAX_LOCAL_IMAGE_BYTES,
-+): LocalImageGuardInterceptor = LocalImageGuardInterceptor(
-+    maxBytes = maxBytes,
-+    platformLocalPath = { data ->
-+        if (data is NSURL && data.scheme?.lowercase() == "file") {
-+            data.path?.takeIf { it.isNotBlank() }?.toPath()
-+        } else {
++    private fun findFirstVerifiedShareMatch(sql: String, shareId: String): String? =
++        useQuery(sql, listOf(shareId)) { c ->
++            while (c.next()) {
++                val id = c.string(0) ?: continue
++                val raw = c.string(1) ?: continue
+                 val stat = decode(raw)
+-                val matched = stat.params["original_share_id"] == shareId ||
+-                    io.github.nihildigit.pikpak.shareIdFromUrl(stat.sourceUrl.orEmpty()) == shareId
+-                if (!matched) return@rows
+-                if (isFolder) {
+-                    folderMatch = id
+-                } else if (fileMatch == null) {
+-                    fileMatch = id
++                if (stat.params["original_share_id"] == shareId ||
++                    shareIdFromUrl(stat.sourceUrl.orEmpty()) == shareId
++                ) {
++                    return@useQuery id
+                 }
+             }
 +            null
-+        }
-+    },
-+)
-+
- /**
-  * iOS 上 Coil 既没有 OkHttp 也没有 JVM 的 ServiceLoader，取图的网络层必须显式接上：
-  * 用宿主传入的辅助传输（`dev.piko.shared.network.createIosAuxiliaryHttpClient`）建 fetcher。
-@@ -42,7 +56,10 @@ fun installIosImageLoader(
          }
-         ImageLoader.Builder(context)
-             .memoryCache { memoryCache }
--            .components { add(KtorNetworkFetcherFactory(httpClient = httpClient)) }
-+            .components {
-+                add(createIosLocalImageGuardInterceptor())
-+                add(KtorNetworkFetcherFactory(httpClient = httpClient))
+-        return folderMatch ?: fileMatch
+-    }
+ 
+     private fun ensureFolderProjection(): FolderProjection {
+         cachedFolderProjection?.let { return it }
+```
+
+**File**: `shared/src/commonMain/kotlin/dev/piko/shared/state/FollowedSharesState.kt` (modified, +65/-35)
+```diff
+@@ -49,28 +49,43 @@ class FollowedSharesState(
+     val messages: SharedFlow<String> = _messages.asSharedFlow()
+ 
+     private var pageJob: Job? = null
++    private var pageGeneration = 0L
++    private var unfollowSeq = 0L
+     private val unfollowingIds = HashSet<String>()
++    private val unfollowedAt = HashMap<String, Long>()
++
++    private fun isExcludedByUnfollow(shareId: String, requestSeq: Long): Boolean =
++        shareId in unfollowingIds || (unfollowedAt[shareId]?.let { it > requestSeq } == true)
+ 
+     fun load(refresh: Boolean = false) {
+         if (refresh) isRefreshing = true else isLoading = true
+         pageJob?.cancel()
+         isLoadingMore = false
+         loadMoreFailed = false
++        val generation = ++pageGeneration
++        val requestSeq = unfollowSeq
+         pageJob = scope.launch {
+-            driveRepo.followedShares()
+-                .logFailure(TAG, "Failed to load followed shares (refresh=$refresh)")
+-                .onSuccess { page ->
+-                    shares = page.shares.filterNot { it.shareId in unfollowingIds }
+-                    totalCount = maxOf(page.followCount, shares.size)
+-                    nextPageToken = page.nextPageToken
+-                    loadError = null
+-                }
+-                .onFailure {
+-                    loadError = tr("读取已关注分享失败", "Failed to load followed shares", "フォロー中の共有を読み込めませんでした", "팔로우한 공유를 불러오지 못했습니다", "讀取已關注分享失敗")
+-                    _messages.tryEmit(tr("加载失败", "Failed to load", "読み込みに失敗しました", "불러오지 못했습니다", "載入失敗"))
++            try {
++                driveRepo.followedShares()
++                    .logFailure(TAG, "Failed to load followed shares (refresh=$refresh)")
++                    .onSuccess { page ->
++                        shares = page.shares
++                            .filter { it.shareId.isNotEmpty() && !isExcludedByUnfollow(it.shareId, requestSeq) }
++                            .distinctBy { it.shareId }
++                        totalCount = maxOf(page.followCount, shares.size)
++                        nextPageToken = page.nextPageToken
++                        loadError = null
++                    }
++                    .onFailure {
++                        loadError = tr("读取已关注分享失败", "Failed to load followed shares", "フォロー中の共有を読み込めませんでした", "팔로우한 공유를 불러오지 못했습니다", "讀取已關注分享失敗")
++                        _messages.tryEmit(tr("加载失败", "Failed to load", "読み込みに失敗しました", "불러오지 못했습니다", "載入失敗"))
++                    }
++            } finally {
++                if (pageGeneration == generation) {
++                    isLoading = false
++                    isRefreshing = false
+                 }
+-            isLoading = false
+-            isRefreshing = false
 +            }
-             .apply {
-                 if (!imageCacheDir.isNullOrBlank()) {
-                     diskCache {
+         }
+     }
+ 
+@@ -79,17 +94,27 @@ class FollowedSharesState(
+         isLoadingMore = true
+         loadMoreFailed = false
+         val token = nextPageToken
++        val generation = ++pageGeneration
++        val requestSeq = unfollowSeq
+         pageJob = scope.launch {
+-            driveRepo.followedShares(pageToken = token)
+-                .logFailure(TAG, "Failed to load next page of followed shares")
+-                .onSuccess { page ->
+-                    val known = shares.mapTo(HashSet()) { it.shareId }
+-                    shares = shares + page.shares.filterNot { it.shareId in known || it.shareId in unfollowingIds }
+-                    totalCount = maxOf(page.followCount, shares.size)
+-                    nextPageToken = page.nextPageToken
++            try {
++                driveRepo.followedShares(pageToken = token)
++                    .logFailure(TAG, "Failed to load next page of followed shares")
++                    .onSuccess { page ->
++                        val known = shares.mapTo(HashSet()) { it.shareId }
++                        val incoming = page.shares
++                            .filter { it.shareId.isNotEmpty() && it.shareId !in known && !isExcludedByUnfollow(it.shareId, requestSeq) }
++                            .distinctBy { it.shareId }
++                        shares = shares + incoming
++                        totalCount = maxOf(page.followCount, shares.size)
++                        nextPageToken = page.nextPageToken
++                    }
++                    .onFailure { loadMoreFailed = true }
++            } finally {
++                if (pageGeneration == generation) {
++                    isLoadingMore = false
+                 }
+-                .onFailure { loadMoreFailed = true }
+-            isLoadingMore = false
++            }
+         }
+     }
+ 
+@@ -100,24 +125,29 @@ class FollowedSharesState(
+         val id = share.shareId
+         if (id.isEmpty() || id in unfollowingIds) return
+         val before = shares
+-        val countBefore = totalCount
++        val seq = ++unfollowSeq
+         unfollowingIds += id
++        unfollowedAt[id] = seq
+         shares = shares.filterNot { it.shareId == id }
+         totalCount = (totalCount - 1).coerceAtLeast(shares.size)
+         scope.launch {
+ 
+```
+
+**File**: `shared/src/commonMain/kotlin/dev/piko/shared/state/ShareTreeBrowser.kt` (modified, +46/-30)
+```diff
+@@ -19,6 +19,7 @@ import dev.piko.shared.util.PikoLock
+ import dev.piko.shared.util.withPikoLock
+ import io.github.nihildigit.pikpak.FileStat
+ import io.github.nihildigit.pikpak.ResolvedFile
++import io.github.nihildigit.pikpak.ShareFollowResult
+ import io.github.nihildigit.pikpak.ShareFolderPage
+ import io.github.nihildigit.pikpak.ShareInfo
+ import kotlinx.coroutines.CancellationException
+@@ -213,7 +214,7 @@ interface ShareTreeDataSource {
+     /** Materializes partially-selected (`INDETERMINATE`) folders under destination during restore. */
+     suspend fun createFolder(parentId: String, name: String): Result<String>
+ 
+-    suspend fun followShare(shareId: String, passCodeToken: String): Result<Unit> =
++    suspend fun followShare(shareId: String, passCodeToken: String): Result<ShareFollowResult> =
+         Result.failure(UnsupportedOperationException("followShare not implemented"))
+ 
+     suspend fun unfollowShare(shareId: String): Result<Unit> =
+@@ -244,8 +245,8 @@ fun PikoDriveRepository.asShareTreeDataSource(): ShareTreeDataSource = object :
+     override suspend fun createFolder(parentId: String, name: String): Result<String> =
+         this@asShareTreeDataSource.createFolder(parentId, name)
+ 
+-    override suspend fun followShare(shareId: String, passCodeToken: String): Result<Unit> =
+-        this@asShareTreeDataSource.followShare(shareId, passCodeToken).map {}
++    override suspend fun followShare(shareId: String, passCodeToken: String): Result<ShareFollowResult> =
++        this@asShareTreeDataSource.followShare(shareId, passCodeToken)
+ 
+     override suspend fun unfollowShare(shareId: String): Result<Unit> =
+         this@asShareTreeDataSource.unfollowShare(shareId)
+@@ -398,7 +399,8 @@ class ShareTreeBrowser(
+     var vaultProgress by mutableStateOf<ShareVaultProgress?>(null)
+         private set
+ 
+-    val forbidFollow: Boolean = info.forbidFollow
++    var forbidFollow by mutableStateOf(info.forbidFollow)
++        private set
+     val newIds: Set<String> = info.newIds.toSet()
+     val lastSaveTime: String = info.lastSaveTime
+ 
+@@ -413,33 +415,47 @@ class ShareTreeBrowser(
+         val targetFollow = !isFollowed
+         isFollowBusy = true
+         scope.launch {
+-            val result = if (targetFollow) {
+-                dataSource.followShare(shareId, passCodeToken)
+-            } else {
+-                dataSource.unfollowShare(shareId)
+-            }
+-            result
+-                .logFailure(TAG, "Failed to ${if (targetFollow) "follow" else "unfollow"} share ${maskShareId(shareId)}")
+-                .onSuccess {
+-                    isFollowed = targetFollow
+-                    onFeedback?.invoke(
+-                        if (targetFollow) {
+-                            tr("已关注分享", "Following share", "共有をフォローしました", "공유를 팔로우했습니다", "已關注分享")
+-                        } else {
+-                            tr("已取消关注", "Unfollowed share", "フォローを解除しました", "팔로우를 취소했습니다", "已取消關注")
+-                        },
+-                    )
+-                }
+-                .onFailure {
+-                    onFeedback?.invoke(
+-                        if (targetFollow) {
+-                            tr("关注分享失败", "Failed to follow share", "共有をフォローできませんでした", "공유 팔로우에 실패했습니다", "關注分享失敗")
+-                        } else {
+-                            tr("取消关注失败", "Failed to unfollow share", "フォローを解除できませんでした", "팔로우 취소에 실패했습니다", "取消關注失敗")
+-                        },
+-                    )
++            try {
++                if (targetFollow) {
++                    dataSource.followShare(shareId, passCodeToken)
++                        .logFailure(TAG, "Failed to follow share ${maskShareId(shareId)}")
++                        .onSuccess { followResult ->
++                            if (followResult.forbidFollow) {
++                                forbidFollow = true
++                                isFollowed = false
++                                onFeedback?.invoke(
++                                    tr("该分享不支持关注", "This share cannot be followed", "この共有はフォローできません", "이 공유는 팔로우할 수 없습니다", "該分享不支援關注"),
++                                )
++                            } else {
++                                isFollowed = true
++                                onFeedback?.invoke(
++                                    tr("已关注分享", "Following share", "共有をフォローしました", "공유를 팔로우했습니다", "已關注分享"),
++                                )
++                            }
++                        }
++                        .onFailure {
++                            onFeedback?.invoke(
++                                tr("关注分享失败", "Failed to follow share", "共有をフォローできませんでした", "공유 팔로우에 실패했습니다", "關注分享失敗"),
++                            )
++                        }
++                } else {
++                    dataSource.unfollowShare(shareId)
++                        .logFailure(TAG, "Failed to unfollow share ${maskShareId(shareId)}")
++                        .onSuccess {
++                            isFollowed = false
++               
+```
+
+**File**: `ui-drive/src/commonMain/kotlin/dev/piko/ui/screens/instant/InstantSheet.kt` (modified, +22/-4)
+```diff
+@@ -1,5 +1,6 @@
+ package dev.piko.ui.screens.instant
+ 
++import androidx.compose.foundation.BorderStroke
+ import androidx.compose.foundation.gestures.detectTapGestures
+ import androidx.compose.foundation.layout.Arrangement
+ import androidx.compose.foundation.layout.Box
+@@ -21,15 +22,16 @@ import androidx.compose.foundation.rememberScrollState
+ import androidx.compose.foundation.selection.toggleable
+ import androidx.compose.foundation.verticalScroll
+ import androidx.compose.material.icons.Icons
++import androidx.compose.material.icons.filled.BookmarkAdded
+ import androidx.compose.material.icons.outlined.BookmarkAdd
+-import androidx.compose.material.icons.outlined.BookmarkAdded
+ import androidx.compose.material.icons.outlined.CloseFullscreen
+ import androidx.compose.material.icons.outlined.HourglassTop
+ import androidx.compose.material.icons.outlined.Info
+ import androidx.compose.material.icons.outlined.OpenInFull
+ import androidx.compose.material3.Checkbox
+ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+ import androidx.compose.material3.FilledTonalToggleButton
++import androidx.compose.material3.FilledTonalToggleButtonDefaults
+ import androidx.compose.material3.Icon
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Surface
+@@ -49,6 +51,7 @@ import androidx.compose.runtime.setValue
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.backhandler.BackHandler
++import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.input.key.Key
+ import androidx.compose.ui.input.key.KeyEvent
+ import androidx.compose.ui.input.key.KeyEventType
+@@ -80,6 +83,8 @@ import dev.piko.ui.i18n.stringResource
+ import dev.piko.ui.platform.LocalPikoPlatform
+ import dev.piko.ui.resources.*
+ import dev.piko.ui.screens.drive.VaultRiskWarningDialog
++import dev.piko.ui.theme.LocalAppearance
++import dev.piko.ui.theme.isEInk
+ import dev.piko.ui.theme.tabular
+ import kotlinx.coroutines.delay
+ import kotlinx.coroutines.flow.merge
+@@ -601,6 +606,7 @@ private fun ShareFollowBar(browser: ShareTreeBrowser) {
+     if (browser.forbidFollow && newCount == 0) return
+     val snackbarHostState = LocalRootSnackbar.current
+     val scope = rememberCoroutineScope()
++    val isEInk = LocalAppearance.current.isEInk
+     Row(
+         modifier = Modifier.fillMaxWidth(),
+         verticalAlignment = Alignment.CenterVertically,
+@@ -609,8 +615,9 @@ private fun ShareFollowBar(browser: ShareTreeBrowser) {
+         if (newCount > 0) {
+             Surface(
+                 shape = MaterialTheme.shapes.small,
+-                color = MaterialTheme.colorScheme.tertiaryContainer,
+-                contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
++                color = if (isEInk) Color.White else MaterialTheme.colorScheme.tertiaryContainer,
++                contentColor = if (isEInk) Color.Black else MaterialTheme.colorScheme.onTertiaryContainer,
++                border = if (isEInk) BorderStroke(1.dp, Color.Black) else null,
+             ) {
+                 Text(
+                     text = tr(
+@@ -635,12 +642,23 @@ private fun ShareFollowBar(browser: ShareTreeBrowser) {
+                     }
+                 },
+                 enabled = !browser.isFollowBusy,
++                colors = if (isEInk) {
++                    FilledTonalToggleButtonDefaults.colors(
++                        containerColor = Color.White,
++                        contentColor = Color.Black,
++                        checkedContainerColor = Color.Black,
++                        checkedContentColor = Color.White,
++                    )
++                } else {
++                    FilledTonalToggleButtonDefaults.colors()
++                },
++                border = if (isEInk) BorderStroke(1.dp, Color.Black) else null,
+             ) {
+                 if (browser.isFollowBusy) {
+                     CompactProgressIndicator(size = 16.dp)
+                 } else {
+                     Icon(
+-                        imageVector = if (browser.isFollowed) Icons.Outlined.BookmarkAdded else Icons.Outlined.BookmarkAdd,
++                        imageVector = if (browser.isFollowed) Icons.Filled.BookmarkAdded else Icons.Outlined.BookmarkAdd,
+                         contentDescription = null,
+                         modifier = Modifier.size(18.dp),
+                     )
+```
+
+**File**: `ui-drive/src/commonMain/kotlin/dev/piko/ui/screens/instant/InstantSourceTrees.kt` (modified, +9/-2)
+```diff
+@@ -195,6 +195,9 @@ internal fun FileTreeList(state: InstantSheetState, onDownloaded: () -> Unit, mo
+     val hasBranches = visible.any { it.isFolder }
+     val editable = state.canEdit
+     val selection = state.sourceSelection
++    val shareNewIds = state.shareTree?.newIds.orEmpty()
++    val shareFiles = state.shareTree?.info?.files
++    val newBadge = tr("新增", "New", "新規", "신규", "新增")
+ 
+     Surface(
+         shape = MaterialTheme.shapes.large,
+@@ -226,7 +229,11 @@ internal fun FileTreeList(state: InstantSheetState, onDownloaded: () -> Unit, mo
+                 val item = if (index == null) FilePresentation(
+                     node.key, FileItemName(node.name), FileVisual(node.name, isFolder = true),
+                     metadata = listOf(tr("${node.indices.size} 个文件", "${enCount(node.indices.size, "file", "files")}", "${node.indices.size} ファイル", "파일 ${node.indices.size}개", "${node.indices.size} 個檔案")),
+-                ) else state.items[index].file.filePresentation(node.key)
++                ) else {
++                    val base = state.items[index].file.filePresentation(node.key)
++                    val isNew = shareNewIds.isNotEmpty() && shareFiles?.getOrNull(index)?.id in shareNewIds
++                    if (isNew) base.copy(metadata = listOf(newBadge) + base.metadata) else base
++                }
+                 val open = { if (node.isFolder) toggle() else if (editable) state.setSourceSelected(node.indices, selected == 0) }
+                 WorkspaceTreeRow(
+                     name = node.name,
+@@ -267,6 +274,7 @@ internal fun ShareTreeList(
+     val editable = state.canEdit
+     val rows = remember(browser, browser.revision) { browser.visibleRows() }
+     val hasBranches = remember(rows) { rows.any { it is ShareTreeRow.NodeRow && it.node.isFolder } }
++    val newBadge = tr("新增", "New", "新規", "신규", "新增")
+ 
+     Surface(
+         shape = MaterialTheme.shapes.large,
+@@ -289,7 +297,6 @@ internal fun ShareTreeList(
+                             ShareNodeCheckState.INDETERMINATE -> ToggleableState.Indeterminate
+                         }
+                         val isNew = node.id in browser.newIds
+-                        val newBadge = tr("新增", "New", "新規", "신규", "新增")
+                         val presentation = if (node.isFolder) {
+                             val meta = buildList {
+                                 if (isNew) add(newBadge)
 ```
 
 #### Recent Merged Pull Requests:
@@ -3013,38 +1954,32 @@ Remaining adversarial audit fixes:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cloud CI blockers: iOS compile errors, crashpad pkill self-kill, FileMutations u
+## X. share): polish followed share actions, SQLite lookup, and follow state safety
 
 **RULE**:
-When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NihilDigit/piko. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `compose-stability.conf`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NihilDigit/piko. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `95797b14`: cloud CI blockers: iOS compile errors, crashpad pkill self-kill, FileMutations undo race, and ARM64/Release Gradle memory caps. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a0681e0a`: share): polish followed share actions, SQLite lookup, and follow state safety. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `compose-stability.conf`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-            '-DGRADLE_ACTIONS_SKIP_BUILD_RESULT_CAPTURE=true' `
-            '-Dorg.gradle.jvmargs=-Xmx2560m -XX:MaxMetaspaceSize=768m -XX:+UseParallelGC -Dfile.encoding=UTF-8' `
-            '-Dkotlin.daemon.jvmargs=-Xmx2048m -XX:MaxMetaspaceSize=768m -XX:+UseParallelGC'
-          $testExit = $LASTEXITCODE
-          Get-CimInstance Win32_Process -Filter "Name='java.exe'" -ErrorAction SilentlyContinue |
-            Where-Object { $_.CommandLine -like '*KotlinCompileDaemon*' } |
-            ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
-          if ($testExit -ne 0) { exit $testExit }
+io.github.nihildigit.pikpak.FollowedShare
+io.github.nihildigit.pikpak.ShareSummary
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-            '-DGRADLE_ACTIONS_SKIP_BUILD_RESULT_CAPTURE=true'
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `95797b14` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a0681e0a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

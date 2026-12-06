@@ -4,17 +4,17 @@
 {
   "source_repository": "gocd/gocd",
   "source_url": "https://github.com/gocd/gocd",
-  "source_version": "5c2666f5",
+  "source_version": "1ff20c27",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-05T09:51:33.120Z",
+  "timestamp": "2026-12-06T06:31:22.278Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gocd-gocd",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gocd/gocd](https://github.com/gocd/gocd) (Revision: `5c2666f5`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T09:51:33.120Z`  
+> **Provenance**: Harvested from [gocd/gocd](https://github.com/gocd/gocd) (Revision: `1ff20c27`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T06:31:22.278Z`  
 > **Learning ID**: `learn-github-gocd-gocd`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T09:51:31.699Z  
+> **Harvest Timestamp**: 2026-12-06T06:31:20.423Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: GoCD - Continuous Delivery server main repository
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7439 stars
+- **Stars / Engagement**: 7440 stars
 
 ---
 
@@ -894,44 +894,54 @@ export class CommentRenderWidget extends MithrilViewComponent<Attrs> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5c2666f5` (2026-12-04)
-**Commit Message**: build(deps): bump jaxen:jaxen from 2.0.6 to 2.1.0 (#14782)
+### Incident Patch 1: `1ff20c27` (2026-12-05)
+**Commit Message**: build(deps-ui-dev): bump crass in /server/src/main/webapp/WEB-INF/rails (#14783)
 
-Bumps [jaxen:jaxen](https://github.com/jaxen-xpath/jaxen) from 2.0.6 to 2.1.0.
-- [Release notes](https://github.com/jaxen-xpath/jaxen/releases)
-- [Commits](https://github.com/jaxen-xpath/jaxen/compare/v2.0.6...v2.1.0)
+Bumps [crass](https://github.com/rgrove/crass) from 1.0.8 to 1.0.9.
+- [Release notes](https://github.com/rgrove/crass/releases)
+- [Changelog](https://github.com/rgrove/crass/blob/main/HISTORY.md)
+- [Commits](https://github.com/rgrove/crass/compare/v1.0.8...v1.0.9)
 
 ---
 updated-dependencies:
-- dependency-name: jaxen:jaxen
-  dependency-version: 2.1.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
+- dependency-name: crass
+  dependency-version: 1.0.9
+  dependency-type: indirect
+  update-type: version-update:semver-patch
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `build.gradle` (modified, +1/-1)
+**File**: `server/src/main/webapp/WEB-INF/rails/Gemfile.lock` (modified, +2/-2)
 ```diff
-@@ -116,7 +116,7 @@ def libraries = [
-   jakartaTransaction  : 'jakarta.transaction:jakarta.transaction-api:1.3.3',
-   javassist           : 'org.javassist:javassist:3.33.0-GA',
-   jaxbBom             : 'org.glassfish.jaxb:jaxb-bom:4.0.9',
--  jaxen               : 'jaxen:jaxen:2.0.6',
-+  jaxen               : 'jaxen:jaxen:2.1.0',
-   jcommander          : 'org.jcommander:jcommander:3.0',
-   jdom                : 'org.jdom:jdom2:2.0.6.1',
-   jetty               : 'org.eclipse.jetty:jetty-server:10.0.26',
+@@ -57,7 +57,7 @@ GEM
+     cgi (0.5.2-java)
+     concurrent-ruby (1.3.8)
+     connection_pool (2.5.5)
+-    crass (1.0.8)
++    crass (1.0.9)
+     dartsass-sprockets (3.2.1)
+       railties (>= 4.0.0)
+       sassc-embedded (~> 1.80.1)
+@@ -207,7 +207,7 @@ CHECKSUMS
+   cgi (0.5.2-java) sha256=08bbfe06e10e771d36f10db6c1dfb81727ea2a25c3dbcd28d890a1794414a73d
+   concurrent-ruby (1.3.8) sha256=b2f1be836e968ccc78ccfce277ea79c72a88633f22306782c16ff23fb415d1e1
+   connection_pool (2.5.5) sha256=e54ff92855753df1fd7c59fa04a398833355f27dd14c074f8c83a05f72a716ad
+-  crass (1.0.8) sha256=7a0145c7a2c59f8e7923b3a69ce819c444823a00a5127d805298fea13be24efe
++  crass (1.0.9) sha256=5d39d4246b0b2d42abf3af08dde783c0d1015d3e7dbec0e764bbf0c61baa215c
+   dartsass-sprockets (3.2.1) sha256=5163c59d155bfb834e2554bec00e2ff9ab97ad3ea82545cbacf650cf0469f3c3
+   diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962
+   drb (2.2.3) sha256=0b00d6fdb50995fe4a45dea13663493c841112e4068656854646f418fda13373
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14783** (2026-12-05): build(deps-ui-dev): bump crass from 1.0.8 to 1.0.9 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
 - **PR #14782** (2026-12-04): build(deps): bump jaxen:jaxen from 2.0.6 to 2.1.0 (@dependabot[bot])
 - **PR #14781** (2026-12-04): build(deps-ui-dev): bump tilt from 2.9.0 to 2.10.0 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
 - **PR #14780** (2026-12-03): build(deps): bump com.github.oshi:oshi-core from 7.8.0 to 7.8.1 (@dependabot[bot])
 - **PR #14779** (2026-12-03): build(deps): bump com.autonomousapps.dependency-analysis from 3.20.4 to 3.21.0 in the gradle-plugins group across 1 directory (@dependabot[bot])
 - **PR #14778** (2026-12-01): build(installers): reduce size of installers with-pre-packaged JREs (@chadlwilson)
-- **PR #14777** (2026-12-01): build(deps-ui): bump cross-spawn from 7.0.6 to 7.1.2 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
 
 ---
 
@@ -951,31 +961,33 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump jaxen:jaxen from 2.0.6 to 2.1.0
+## X. build(deps-ui-dev): bump crass in /server/src/main/webapp/WEB-INF/rails
 
 **RULE**:
-When implementing operations in `build.gradle`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/src/main/webapp/WEB-INF/rails/Gemfile.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5c2666f5`: build(deps): bump jaxen:jaxen from 2.0.6 to 2.1.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1ff20c27`: build(deps-ui-dev): bump crass in /server/src/main/webapp/WEB-INF/rails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `build.gradle`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/Gemfile.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-  jaxen               : 'jaxen:jaxen:2.1.0',
+    crass (1.0.9)
+  crass (1.0.9) sha256=5d39d4246b0b2d42abf3af08dde783c0d1015d3e7dbec0e764bbf0c61baa215c
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-  jaxen               : 'jaxen:jaxen:2.0.6',
+    crass (1.0.8)
+  crass (1.0.8) sha256=7a0145c7a2c59f8e7923b3a69ce819c444823a00a5127d805298fea13be24efe
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5c2666f5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1ff20c27` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

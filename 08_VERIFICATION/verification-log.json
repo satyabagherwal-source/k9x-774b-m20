@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-QJLJ",
-    "timestamp": "2026-12-04T17:11:38.167Z",
-    "repository": "opentofu/opentofu",
-    "learningId": "learn-github-opentofu-opentofu",
-    "contentHash": "0b9c7cda446eab15bb21310223d5173efc939bd95e60511f32b6868e7c1c74af",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-QNTF",
-    "timestamp": "2026-12-04T17:11:43.635Z",
-    "repository": "etcd-io/etcd",
-    "learningId": "learn-github-etcd-io-etcd",
-    "contentHash": "b5c3b96ac1e2e31c9283403be301107e78b3adcf617fa4961fac7e489623644e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-5AW2",
-    "timestamp": "2026-12-04T17:23:06.722Z",
-    "repository": "tencent/Hy4-flash",
-    "learningId": "learn-huggingface-tencent-hy4-flash",
-    "contentHash": "2feb0c7efbfe224c54aca36221953fdbb03ff2c9d010b562ea9f86c7dd4d100f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-5HDW",
-    "timestamp": "2026-12-04T17:23:15.140Z",
-    "repository": "linkwarden/linkwarden",
-    "learningId": "learn-github-linkwarden-linkwarden",
-    "contentHash": "a46b4cdf7f08470007e56cc9facc017b53c86db9359ea47e92ce45711bef585b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-5JA8",
     "timestamp": "2026-12-04T17:23:17.600Z",
     "repository": "temporalio/temporal",
@@ -7490,6 +7430,66 @@
     "repository": "sharkdp/fd",
     "learningId": "learn-github-sharkdp-fd",
     "contentHash": "3a233ae3a209f0e3b6a5d77e58c82a195bfea280cb7eb183adcea9fe99ff202b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-QNI3",
+    "timestamp": "2026-12-06T06:31:12.507Z",
+    "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized",
+    "contentHash": "09d9aca9db0436f2d0942b279c27cdb774d2e2cee4dd2bc3c9bd3aaccf3cc136",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-QQ5Q",
+    "timestamp": "2026-12-06T06:31:15.950Z",
+    "repository": "codewhale-hq/Codewhale",
+    "learningId": "learn-github-codewhale-hq-codewhale",
+    "contentHash": "76e4ab14d471f45743ce526e2ab21323711c8834999a54c55c86f57641bc92f4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-QT6U",
+    "timestamp": "2026-12-06T06:31:19.878Z",
+    "repository": "NihilDigit/piko",
+    "learningId": "learn-github-nihildigit-piko",
+    "contentHash": "92137257ca85907e6f00fdefff2d972c54edac91bbf836c6d3a8b2ae31aba09e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-QUTG",
+    "timestamp": "2026-12-06T06:31:21.988Z",
+    "repository": "gocd/gocd",
+    "learningId": "learn-github-gocd-gocd",
+    "contentHash": "10a01d808203fe8a0b7db39f43f526bfbcef2ee7276170127bd9248e33bc2ea5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

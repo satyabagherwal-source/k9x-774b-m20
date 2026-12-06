@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T06:21:30.859Z",
+  "last_updated": "2026-12-06T06:31:28.667Z",
   "total_verified_learnings": 9232,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31284,
+  "total_items": 31291,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113289,10 +113289,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "repository": "gocd/gocd",
-      "source_version": "5c2666f5",
-      "content_hash": "2753b78583fa8d11b9c70996c1e30146f5571cc7d9ec08ab09cc38561bf30c3a",
+      "source_version": "1ff20c27",
+      "content_hash": "8b6f1b38bc8d7c7b5e245bcb888ccaf31e1b4f69a4de8309f3ea571ca2733645",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T09:51:33.327Z"
+      "persisted_at": "2026-12-06T06:31:22.553Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd",
@@ -113301,10 +113301,10 @@
       "relative_path": "08_VERIFICATION/gocd-gocd-verification-protocol-empirical-defect-shield-for-gocd-gocd.md",
       "title": "Verification Protocol: Empirical Defect Shield for gocd/gocd",
       "repository": "gocd/gocd",
-      "source_version": "5c2666f5",
-      "content_hash": "dc9a2af48312148cc1f44e9c1d762b065aa0070ead02a6d381714e443a6591cc",
+      "source_version": "1ff20c27",
+      "content_hash": "a97e3cf3f657c87e3379ed118d2cc314b379ec5bfaccd00805f8c5dd409831c2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T09:51:33.527Z"
+      "persisted_at": "2026-12-06T06:31:22.788Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -236716,13 +236716,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "slug": "codewhale-hq-codewhale",
+      "slug": "hmbown-codewhale",
       "platform": "github",
-      "source_url": "https://github.com/codewhale-hq/Codewhale",
-      "source_version": "50b841d0",
-      "content_hash": "4c7a8b7742ba252270019c6cf6dc3ee58eb019b0792f24fcff90a36d010091dd",
-      "dossier_path": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "c3d9af26",
+      "content_hash": "76e4ab14d471f45743ce526e2ab21323711c8834999a54c55c86f57641bc92f4",
+      "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "promoted_rules": [
         {
           "number": 8492,
@@ -236878,6 +236878,11 @@
           "number": 12344,
           "title": "resolve integration review bugs in wake sweeper, thread origin, and tes",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 12552,
+          "title": "config,engine): support Android O_PATH and HarmonyOS hmdfs in delegated subagent",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236885,7 +236890,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T23:49:15.867Z",
+      "verified_at": "2026-12-06T06:31:15.647Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236924,37 +236929,37 @@
       "item_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "50b841d0",
-      "content_hash": "12b443593cb7eebe62cc5dd83a92d9aff805a734175744aa01ffd897de14bec1",
+      "source_version": "c3d9af26",
+      "content_hash": "94815d476053bab4e6a2cdd6aa9f61d93414d2ffd92c114388651184d5a8b2cd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T23:49:16.752Z"
+      "persisted_at": "2026-12-06T06:31:16.579Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/codewhale-hq-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-speciali.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "50b841d0",
-      "content_hash": "3176566344266b306a6ecf5e820a76e4b987842f96ba8e8abdd37c3aa9c3a4ac",
+      "source_version": "c3d9af26",
+      "content_hash": "de9220aee3c0fafceb7e85d8d0f69416ab6d6a78b7705cb60534303fa01833a5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T23:49:16.998Z"
+      "persisted_at": "2026-12-06T06:31:16.817Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/codewhale-hq-codewhale-verification-protocol-empirical-defect-shield-for-codewha.md",
+      "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "50b841d0",
-      "content_hash": "fae243fc2e2c50b8eadaaf5c3304a192f8498e250d2f1babd4c8d91cca611c12",
+      "source_version": "c3d9af26",
+      "content_hash": "3ca340f08e0d7bad2ab4717e274f0dc5ef103ec744b0cb2a7ec8d3b9efdc5f39",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T23:49:17.216Z"
+      "persisted_at": "2026-12-06T06:31:17.024Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -245853,8 +245858,8 @@
       "slug": "gocd-gocd",
       "platform": "github",
       "source_url": "https://github.com/gocd/gocd",
-      "source_version": "5c2666f5",
-      "content_hash": "e1329383608e3d008a71c406cf354280aaee3e041f95ccefcf2d7a1c1e7107a3",
+      "source_version": "1ff20c27",
+      "content_hash": "10a01d808203fe8a0b7db39f43f526bfbcef2ee7276170127bd9248e33bc2ea5",
       "dossier_path": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "promoted_rules": [
@@ -245967,6 +245972,11 @@
           "number": 12411,
           "title": "build(deps): bump jaxen:jaxen from 2.0.6 to 2.1.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12554,
+          "title": "build(deps-ui-dev): bump crass in /server/src/main/webapp/WEB-INF/rails",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245974,7 +245984,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T09:51:32.608Z",
+      "verified_at": "2026-12-06T06:31:21.685Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247334,9 +247344,9 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "c69c7d785b14f0bada9fb727c096117eef79c278c29a266bb1a23b2a0c98fcba",
+      "content_hash": "8c98f90ff18618dec60f48eda75cedc3421c2e6cac4efc48b073253de8c604dd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T02:24:55.117Z"
+      "persisted_at": "2026-12-06T06:31:26.482Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings",
@@ -247358,9 +247368,9 @@
       "title": "Agent Contract: hmbown-codewhale-learnings Autonomous Specialist Persona",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "4bae6cfbb8174cee54416d6a50f66a3fd330d987705a6b71bd516b0add4557a5",
+      "content_hash": "3acd023ea23d334166800142de11fb265dee93e8af2060e5fe74376ab38091ae",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T02:24:55.360Z"
+      "persisted_at": "2026-12-06T06:31:26.715Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings",
@@ -247370,9 +247380,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hmbown-codewhale-learnings",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "29610c88b11d1dfb6291280c5726705c0ae5c76df4d36b71e5455cd5ed37158a",
+      "content_hash": "60516513baed431ae33862d388e036902cefbc654ccd3fae5c74070c77d585eb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T02:24:55.566Z"
+      "persisted_at": "2026-12-06T06:31:26.921Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants",
@@ -247419,7 +247429,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized",
       "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-quantized",
-      "content_hash": "2bf9785550024035fc3f95a0920b7ca5c4c6187d5f42660923a71ff5a5846b7a",
+      "content_hash": "09d9aca9db0436f2d0942b279c27cdb774d2e2cee4dd2bc3c9bd3aaccf3cc136",
       "dossier_path": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings.md",
       "promoted_rules": [],
@@ -247428,7 +247438,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T07:55:03.296Z",
+      "verified_at": "2026-12-06T06:31:12.190Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247441,13 +247451,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-research-knowledge-intelligence-aben.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-research-knowledge-intelligence.md",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-gguf",
-      "content_hash": "ac9e997adee3ee4af5e189bdb0a7ec02675cdbf166a51a6c4f7496e223db3929",
+      "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-quantized",
+      "content_hash": "ba5a5b5f2ac9ed45a8a6497c6d44199dd3028282e09ad30c7d81dd3284a08387",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T05:26:24.634Z"
+      "persisted_at": "2026-12-06T06:31:12.797Z"
     },
     "learn-github-dnscontrol-dnscontrol": {
       "learning_id": "learn-github-dnscontrol-dnscontrol",
@@ -247585,9 +247595,9 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings Core Invariants",
       "repository": "hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings",
       "source_version": "HEAD",
-      "content_hash": "32ff750f31c336b554f9bc8a6530d1a715cf985c5a36850f01b66f9d23d2dfa1",
+      "content_hash": "7ec2e691d2015e2dda00aa23350b836684b9d2ecf0b2418109914d06ab34b655",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T07:55:17.043Z"
+      "persisted_at": "2026-12-06T06:31:27.482Z"
     },
     "candidate_directive-normalize-move-caa-and-openpgpkey-checks-to-their-makers": {
       "item_id": "candidate_directive-normalize-move-caa-and-openpgpkey-checks-to-their-makers",
@@ -347643,8 +347653,8 @@
       "slug": "nihildigit-piko",
       "platform": "github",
       "source_url": "https://github.com/NihilDigit/piko",
-      "source_version": "70036709",
-      "content_hash": "7a80e8d6a03534649226e0a692197f5838bad6587cb16e7e15f26d576d657f8e",
+      "source_version": "aacdd581",
+      "content_hash": "92137257ca85907e6f00fdefff2d972c54edac91bbf836c6d3a8b2ae31aba09e",
       "dossier_path": "07_PROJECT_LEARNING/nihildigit-piko-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nihildigit-piko-learnings.md",
       "promoted_rules": [
@@ -347667,6 +347677,11 @@
           "number": 12045,
           "title": "cloud CI blockers: iOS compile errors, crashpad pkill self-kill, FileMutations u",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12553,
+          "title": "polish followed share actions, SQLite lookup, and follow state safety",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -347674,7 +347689,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T16:25:47.006Z",
+      "verified_at": "2026-12-06T06:31:19.576Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -347716,10 +347731,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nihildigit-piko-architecture-intelligence-nihildigit-piko-core-invariants.md",
       "title": "Architecture Intelligence: NihilDigit/piko Core Invariants",
       "repository": "NihilDigit/piko",
-      "source_version": "70036709",
-      "content_hash": "ec62de2a565c1c1be9e07c46941a13ea70976ed753ac396e447e216d16dea2b2",
+      "source_version": "aacdd581",
+      "content_hash": "883467a3ac0bc0babd1b34b37419f4edc9fc868f87753f8f8cf3e41c3e32f63e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T16:25:48.088Z"
+      "persisted_at": "2026-12-06T06:31:20.431Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nihildigit-piko": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nihildigit-piko",
@@ -347728,10 +347743,10 @@
       "relative_path": "08_VERIFICATION/nihildigit-piko-verification-protocol-empirical-defect-shield-for-nihildigit-pik.md",
       "title": "Verification Protocol: Empirical Defect Shield for NihilDigit/piko",
       "repository": "NihilDigit/piko",
-      "source_version": "70036709",
-      "content_hash": "6d8a7b3812352542143322d022f5916478de5d1b629ff8b73b58ba6c9cf24e89",
+      "source_version": "aacdd581",
+      "content_hash": "6ecd80a9738dbfa05385db9363777d94de1e574b386f11446be5f267f1a40d4e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T16:25:48.381Z"
+      "persisted_at": "2026-12-06T06:31:20.692Z"
     },
     "rule-10280": {
       "learning_id": "rule-10280",
@@ -347805,9 +347820,9 @@
       "title": "Architecture Intelligence: nihildigit-piko-learnings Core Invariants",
       "repository": "nihildigit-piko-learnings",
       "source_version": "HEAD",
-      "content_hash": "92361a6ca58c3b14332ce83d539a038b6ed40c0e3eea70443511475c057f58f5",
+      "content_hash": "ddda73459741f319323caff0ac1a677a21134e231ab6222490c0aed7525c8a17",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T16:25:53.251Z"
+      "persisted_at": "2026-12-06T06:31:28.430Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nihildigit-piko-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nihildigit-piko-learnings",
@@ -347817,9 +347832,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nihildigit-piko-learnings",
       "repository": "nihildigit-piko-learnings",
       "source_version": "HEAD",
-      "content_hash": "84ebc2597bba780f65500fada25b09e2247fb6e15208982f1c9372ab520bba95",
+      "content_hash": "49fd112d21bb3e013b722f38790ade61704a4d065f7b3534e216233dc8ff711b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T16:25:53.551Z"
+      "persisted_at": "2026-12-06T06:31:28.667Z"
     },
     "candidate_directive-deps-legend-list-3-9-reanimated-4-8-worklets-0-14-webview-17-rn-cli-21-dro": {
       "item_id": "candidate_directive-deps-legend-list-3-9-reanimated-4-8-worklets-0-14-webview-17-rn-cli-21-dro",
@@ -434304,6 +434319,96 @@
       "content_hash": "0c86e536ec2da9b6fc57e06638cdcbc59c943d54af0502374c1e632659bed1c0",
       "domain_letter": "F",
       "persisted_at": "2026-12-06T06:10:39.697Z"
+    },
+    "rule-12552": {
+      "learning_id": "rule-12552",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12552,
+      "title": "config,engine): support Android O_PATH and HarmonyOS hmdfs in delegated subagent",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "c3d9af26",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T06:31:15.647Z"
+    },
+    "candidate_directive-config-engine-support-android-o_path-and-harmonyos-hmdfs-in-delegated-subagent": {
+      "item_id": "candidate_directive-config-engine-support-android-o_path-and-harmonyos-hmdfs-in-delegated-subagent",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QY2R-config-engine-support-android-o_path-and-harmonyos-hmdfs-in-delegated-subagent.md",
+      "title": "config,engine): support Android O_PATH and HarmonyOS hmdfs in delegated subagent",
+      "repository": "hmbown-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f8f0231ee2d0dfad91330886c7e9e1c3f36c51a78818cc523c08d4d69f0296c8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T06:31:26.215Z"
+    },
+    "rule-12553": {
+      "learning_id": "rule-12553",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12553,
+      "title": "polish followed share actions, SQLite lookup, and follow state safety",
+      "source_url": "https://github.com/NihilDigit/piko",
+      "source_version": "aacdd581",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T06:31:19.576Z"
+    },
+    "candidate_directive-polish-followed-share-actions-sqlite-lookup-and-follow-state-safety": {
+      "item_id": "candidate_directive-polish-followed-share-actions-sqlite-lookup-and-follow-state-safety",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QTF5-polish-followed-share-actions-sqlite-lookup-and-follow-state-safety.md",
+      "title": "polish followed share actions, SQLite lookup, and follow state safety",
+      "repository": "NihilDigit/piko",
+      "source_version": "aacdd581",
+      "content_hash": "750c103d3688285d2387f94ce5019b4b65df39cd6a7b44320854b0a572082dcf",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T06:31:20.181Z"
+    },
+    "rule-12554": {
+      "learning_id": "rule-12554",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12554,
+      "title": "build(deps-ui-dev): bump crass in /server/src/main/webapp/WEB-INF/rails",
+      "source_url": "https://github.com/gocd/gocd",
+      "source_version": "1ff20c27",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T06:31:21.685Z"
+    },
+    "candidate_directive-build-deps-ui-dev-bump-crass-in-server-src-main-webapp-web-inf-rails": {
+      "item_id": "candidate_directive-build-deps-ui-dev-bump-crass-in-server-src-main-webapp-web-inf-rails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QV1H-build-deps-ui-dev-bump-crass-in-server-src-main-webapp-web-inf-rails.md",
+      "title": "build(deps-ui-dev): bump crass in /server/src/main/webapp/WEB-INF/rails",
+      "repository": "gocd/gocd",
+      "source_version": "1ff20c27",
+      "content_hash": "bce1e6aa46d27704f90594cb14ef9918a2dcb4b5d6211d5198d343ac06467596",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T06:31:22.278Z"
+    },
+    "candidate_directive-share-polish-followed-share-actions-sqlite-lookup-and-follow-state-safety": {
+      "item_id": "candidate_directive-share-polish-followed-share-actions-sqlite-lookup-and-follow-state-safety",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QZKZ-share-polish-followed-share-actions-sqlite-lookup-and-follow-state-safety.md",
+      "title": "share): polish followed share actions, SQLite lookup, and follow state safety",
+      "repository": "nihildigit-piko-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f7c2452f53841e659926eaafc1017bf128cc1dbfe3f88d5b53543ad6e8ce7437",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T06:31:28.166Z"
     }
   },
   "ai-builder-brain": {

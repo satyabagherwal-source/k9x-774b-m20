@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T06:21:30.618Z",
+  "last_updated": "2026-12-06T06:31:28.430Z",
   "total_records": 3465,
   "domains": {
     "A": {
@@ -9859,8 +9859,8 @@
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "repository": "gocd/gocd",
-      "content_hash": "2753b78583fa8d11b9c70996c1e30146f5571cc7d9ec08ab09cc38561bf30c3a",
-      "created_at": "2026-12-05T09:51:33.327Z"
+      "content_hash": "8b6f1b38bc8d7c7b5e245bcb888ccaf31e1b4f69a4de8309f3ea571ca2733645",
+      "created_at": "2026-12-06T06:31:22.553Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -17304,10 +17304,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "12b443593cb7eebe62cc5dd83a92d9aff805a734175744aa01ffd897de14bec1",
-      "created_at": "2026-12-05T23:49:16.752Z"
+      "content_hash": "94815d476053bab4e6a2cdd6aa9f61d93414d2ffd92c114388651184d5a8b2cd",
+      "created_at": "2026-12-06T06:31:16.579Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -19797,8 +19797,8 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-learnings-architecture-intelligence-hmbown-codewhale-learnings-.md",
       "repository": "hmbown-codewhale-learnings",
-      "content_hash": "c69c7d785b14f0bada9fb727c096117eef79c278c29a266bb1a23b2a0c98fcba",
-      "created_at": "2026-12-05T02:24:55.117Z"
+      "content_hash": "8c98f90ff18618dec60f48eda75cedc3421c2e6cac4efc48b073253de8c604dd",
+      "created_at": "2026-12-06T06:31:26.482Z"
     },
     "DOM-D-D6B073D5": {
       "record_id": "DOM-D-D6B073D5",
@@ -19864,10 +19864,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-research-knowledge-intelligence-aben.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-research-knowledge-intelligence.md",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "content_hash": "ac9e997adee3ee4af5e189bdb0a7ec02675cdbf166a51a6c4f7496e223db3929",
-      "created_at": "2026-12-05T05:26:24.634Z"
+      "content_hash": "ba5a5b5f2ac9ed45a8a6497c6d44199dd3028282e09ad30c7d81dd3284a08387",
+      "created_at": "2026-12-06T06:31:12.797Z"
     },
     "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants",
@@ -19884,8 +19884,8 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-learnings-research-knowledge-in.md",
       "repository": "hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings",
-      "content_hash": "32ff750f31c336b554f9bc8a6530d1a715cf985c5a36850f01b66f9d23d2dfa1",
-      "created_at": "2026-12-02T07:55:17.043Z"
+      "content_hash": "7ec2e691d2015e2dda00aa23350b836684b9d2ecf0b2418109914d06ab34b655",
+      "created_at": "2026-12-06T06:31:27.482Z"
     },
     "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-learnings-core-invariants",
@@ -43490,8 +43490,8 @@
       "title": "Architecture Intelligence: NihilDigit/piko Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nihildigit-piko-architecture-intelligence-nihildigit-piko-core-invariants.md",
       "repository": "NihilDigit/piko",
-      "content_hash": "ec62de2a565c1c1be9e07c46941a13ea70976ed753ac396e447e216d16dea2b2",
-      "created_at": "2026-12-03T16:25:48.088Z"
+      "content_hash": "883467a3ac0bc0babd1b34b37419f4edc9fc868f87753f8f8cf3e41c3e32f63e",
+      "created_at": "2026-12-06T06:31:20.431Z"
     },
     "domain_intelligence-architecture-intelligence-nihildigit-piko-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nihildigit-piko-learnings-core-invariants",
@@ -43499,8 +43499,8 @@
       "title": "Architecture Intelligence: nihildigit-piko-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nihildigit-piko-learnings-architecture-intelligence-nihildigit-piko-learnings-co.md",
       "repository": "nihildigit-piko-learnings",
-      "content_hash": "92361a6ca58c3b14332ce83d539a038b6ed40c0e3eea70443511475c057f58f5",
-      "created_at": "2026-12-03T16:25:53.251Z"
+      "content_hash": "ddda73459741f319323caff0ac1a677a21134e231ab6222490c0aed7525c8a17",
+      "created_at": "2026-12-06T06:31:28.430Z"
     },
     "domain_intelligence-technical-construction-intelligence-citusdata-citus-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-citusdata-citus-core-invariants",
