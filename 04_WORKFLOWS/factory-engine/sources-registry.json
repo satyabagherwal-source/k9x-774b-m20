@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T23:13:37.621Z",
-    "lastVerified": "2026-12-06T23:13:37.621Z",
+    "lastChecked": "2026-12-06T23:23:47.179Z",
+    "lastVerified": "2026-12-06T23:23:47.179Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -234,9 +234,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-06T22:32:45.135Z",
+    "lastChecked": "2026-12-06T23:23:42.788Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-06T22:32:45.135Z"
+    "lastVerified": "2026-12-06T23:23:42.788Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1259,14 +1259,14 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T17:15:00.913Z",
-    "lastVerified": "2026-12-06T17:15:00.913Z",
+    "lastChecked": "2026-12-06T23:23:42.002Z",
+    "lastVerified": "2026-12-06T23:23:42.002Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "a7bd62292c1f432ea3c5494508112fee7c959a1f0a9555b6b8586e06f359a1e6",
+    "contentHash": "7320cfd0b2de99de8228b0ea55e42de7bbbbf36b0cac51509c25edccaa90a88b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2857,12 +2857,12 @@
     "lastVerified": "2026-12-06T17:42:47.841Z"
   },
   "kgateway-dev-kgateway": {
-    "name": "kgateway-dev/kgateway",
+    "name": "kgateway",
     "officialUrl": "https://github.com/kgateway-dev/kgateway",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T22:42:30.438Z",
-    "lastVerified": "2026-12-05T22:42:30.438Z",
+    "lastChecked": "2026-12-06T23:23:35.299Z",
+    "lastVerified": "2026-12-06T23:23:35.299Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kgateway-dev-kgateway",
@@ -2871,7 +2871,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "48f44ce9"
   },
   "zilliztech-attu": {
     "name": "attu",
@@ -4476,9 +4477,9 @@
   "ptomasroos-react-native-scrollable-tab-view": {
     "name": "react-native-scrollable-tab-view",
     "officialUrl": "https://github.com/ptomasroos/react-native-scrollable-tab-view",
-    "lastChecked": "2026-12-04T03:44:25.823Z",
+    "lastChecked": "2026-12-06T23:23:32.794Z",
     "revisionIdentifier": "583a66f7",
-    "lastVerified": "2026-12-04T03:44:25.823Z"
+    "lastVerified": "2026-12-06T23:23:32.794Z"
   },
   "zarf-dev-zarf": {
     "name": "zarf",
@@ -5542,9 +5543,9 @@
   "async-rs-async-std": {
     "name": "async-std",
     "officialUrl": "https://github.com/async-rs/async-std",
-    "lastChecked": "2026-12-05T14:51:13.263Z",
+    "lastChecked": "2026-12-06T23:23:27.801Z",
     "revisionIdentifier": "844b5525",
-    "lastVerified": "2026-12-05T14:51:13.263Z"
+    "lastVerified": "2026-12-06T23:23:27.801Z"
   },
   "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw": {
     "name": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
@@ -6924,8 +6925,8 @@
     "officialUrl": "https://github.com/genkit-ai/genkit",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-05T21:07:12.820Z",
-    "lastVerified": "2026-12-05T21:07:12.820Z",
+    "lastChecked": "2026-12-06T23:23:40.342Z",
+    "lastVerified": "2026-12-06T23:23:40.343Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-genkit-ai-genkit",
@@ -10034,9 +10035,9 @@
   "matthews-wong-structured-data-validator": {
     "name": "structured-data-validator",
     "officialUrl": "https://github.com/matthews-wong/structured-data-validator",
-    "lastChecked": "2026-12-02T19:35:06.733Z",
+    "lastChecked": "2026-12-06T23:23:30.314Z",
     "revisionIdentifier": "e85df7a4",
-    "lastVerified": "2026-12-02T19:35:06.733Z"
+    "lastVerified": "2026-12-06T23:23:30.314Z"
   },
   "zoontek-react-native-permissions": {
     "name": "react-native-permissions",

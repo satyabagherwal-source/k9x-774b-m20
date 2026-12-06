@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T23:13:42.565Z",
+  "last_updated": "2026-12-06T23:23:51.090Z",
   "total_records": 3542,
   "domains": {
     "A": {
@@ -9357,8 +9357,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "12fe8488d1c0f20328eac5038cbe720b107c300d7928d2151f5538e80bcd77e8",
-      "created_at": "2026-12-06T23:13:42.565Z"
+      "content_hash": "976ff56985e441bd04bf0a13975999d0a1724d7f3feb3f57ba0ebe1cea8105bc",
+      "created_at": "2026-12-06T23:23:49.274Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10908,8 +10908,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "1118d23ccfc48e420a30fda4b36a25265b440d8e311e498e714e14c279b49ffd",
-      "created_at": "2026-12-06T17:15:03.309Z"
+      "content_hash": "c9ed00ba59fb79cc33650f66fa904b1d2eb1494fad2f68266aad75d41e98a7df",
+      "created_at": "2026-12-06T23:23:44.156Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -10986,8 +10986,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "ebfefe0e10e75dc60a8db19e1175dee924330da51fc0c7626598fadaf1c2b8c5",
-      "created_at": "2026-12-06T17:18:24.605Z"
+      "content_hash": "ffdc3eebf36743a57f76c4e8a87a65e77ad2606a2ff644a114b1d931fe4849b6",
+      "created_at": "2026-12-06T23:23:48.007Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -24713,8 +24713,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "cc251363c3ac306256a41887e47469ab71591e9d305e814b4fefe4f254bfce16",
-      "created_at": "2026-12-06T21:30:17.218Z"
+      "content_hash": "9d41fcc20e3635258d058730d6b332277ce697fec0ab14365ef3e8470f2e8dc0",
+      "created_at": "2026-12-06T23:23:51.090Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",

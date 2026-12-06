@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-53Y1",
-    "timestamp": "2026-12-04T23:54:52.345Z",
-    "repository": "llamaindex/OCRia-nano-1",
-    "learningId": "learn-huggingface-llamaindex-ocria-nano-1",
-    "contentHash": "8f9da83abc6af18d4a9db98a46ecabfc2cc44fc07dbb4d2e33f274d30803a4f4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-55WF",
     "timestamp": "2026-12-04T23:54:54.879Z",
     "repository": "indexable-inc/blaze",
@@ -7490,6 +7475,21 @@
     "repository": "vespa-engine/vespa",
     "learningId": "learn-github-vespa-engine-vespa",
     "contentHash": "d8e5b682fba6cecc0997e444a7bafd8a43b73bae743dd4dfc4338d73b57dc66e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-WRBY",
+    "timestamp": "2026-12-06T23:23:43.582Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "7320cfd0b2de99de8228b0ea55e42de7bbbbf36b0cac51509c25edccaa90a88b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

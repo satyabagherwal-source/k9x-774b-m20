@@ -4,24 +4,24 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "35ba5c2b",
+  "source_version": "a8a74779",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-06T17:15:02.966Z",
+  "timestamp": "2026-12-06T23:23:43.887Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `35ba5c2b`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-06T17:15:02.966Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `a8a74779`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-06T23:23:43.887Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 84%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from freenet/freenet-core:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T17:15:00.913Z  
+> **Harvest Timestamp**: 2026-12-06T23:23:42.002Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1752,11 +1752,13 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6650** (2026-12-06): **feat(hosting): unified 5-axis hosting decision and legacy policy removal (#6636)**
-  *Symptoms*: ## Summary  Implements the unified 5-axis resource-aware hosting decision proposed in #6636 (PR 3 of the staged #6636 rollout, following #6640 and #6646) and deletes the superseded ad-hoc eviction policies and dead governance scaffolding.  ### What changed  - **Unified 5-axis solver and estimators** (`crates/core/src/ring/hosting/estimators.rs`, `crates/core/src/ring/hosting/decision.rs`, `crates/core/src/ring/hosting/cache.rs`):   - Replaces the separate disk/state byte eviction, idle-TTL with closer-co-host quorum, `#4861` cost-pressure share heuristic and binary quarantine, resident-overhead 150s debounce and `#6632`/`#6635` rate cap, and unwired `MemoryPressure` OOM valve with one unified Lagrangian dual solver over five axes: `DiskBytes`, `ResidentMemBytes`, `UpdateCpuMicrosPerSec`, `FanoutBandwidthBytesPerSec`, and `UpdateMsgRatePerSec`.   - Uses a discounted Gamma-Poisson read-rate estimator (`H = 4d`, online Negative-Binomial MoM empirical-Bayes prior adaptation with discounted-Poisson variance factor) combined with a monotone PAV `AltRetrievabilityEstimator` (`P_alt(d)`) on its own independent lock (exponential bucket forgetting `0.999`, warmup-isolated prequential `SkillTracker`, zero `hosting_cache.write()` contention on forwarded GETs).   - Solves non-negative shadow prices via 8-pass 1D coordinate ascent with overflow/NaN guards. Guarantees zero slack eviction, O(1) aggregate slack fast paths in `would_admit_offer` and `run_unified_eviction`, op-scoped `protected
+- **Issue #6665** (2026-12-06): **fix: deliver replies to a waiting operation only from peers it was sent to**
+  *Symptoms*: ## Problem  A driver waiting on a transaction (`pending_op_results[tx]`) should only be answered by a peer this node actually sent the request to. Dispatch looked the waiter up by transaction id alone.  ## Solution  - **Record reply sources.** In the event loop's `OutboundMessageWithTarget` arm, which every outbound message passes, `dispatch::record_request_target` records the target when the message is a request that awaits a reply (`is_outbound_request_awaiting_reply`, the same filter #6512 uses for `live_tx_tracker`) and a driver is waiting on its transaction. Replies and other messages sent for the transaction, such as an answer sent upstream, record nothing. - **Check them on dispatch.** `dispatch::waiter_for_message` passes the waiter to `process_message_decoupled` only for a message from a recorded peer. A message with no source (local), or one for a transaction with no recorded request, is not checked. Anything else for the transaction takes the existing "no waiter registered" path, the same one a late reply takes. - **Per transaction, not per waiter.** Relay drivers release and re-register the waiter between retries of the same transaction. Keeping sources in `EventListenerState::reply_sources` means a late reply from an earlier peer is still accepted. - **Bounded.** An entry is kept while a driver waits on its transaction. Once none does, it is dropped after `REPLY_SOURCES_IDLE` (120 s) with no request, by the existing 60 s cleanup. It is cleared on shutdown. - **`C
 
-- **Issue #6648** (2026-12-06): **fix(router): price transfer speed beyond the sampled range and sample it at relays**
-  *Symptoms*: ## Problem  Routing almost never has transfer-speed data, so next hops are ranked by failure rate alone and slow peers are not avoided (#6643). Two causes:  1. A descending isotonic fit (transfer rate: farther is slower) extrapolated linearly through the centroid and crossed zero just past the sampled distance range. Routing floors speed at 1e-6 B/s, so every candidate farther from the key than the farthest sampled transfer was priced at about 7e11 s and sorted last, whatever its real speed. 2. Only the GET originator recorded a timed outcome. A relay that piped a streamed reply recorded `SuccessUntimed`, so 97% of nodes had no speed sample at all.  ## Approach  1. **Extrapolation.** `IsotonicEstimator::new_holding_edges` builds the transfer-speed estimator so it reads its far edge value past its last point instead of extrapolating to zero. Only the far side is held, and only for transfer speed: CONNECT's descending estimator and the ascending failure and response-time fits are unchanged. Peer adjustments are trained against the same held curve predictions read, and the edge is cached so a prediction does not rescan the fit. The near side (below the nearest sample) is still extrapolated without a bound, as on main; that is tracked in #6651. Holding the edge says "no worse than the farthest peer measured", which is all the data supports. `golden/production_like.txt` is regenerated (hashes change from decision 440 on; the compared top-5 orders are unchanged, the full ranking di
+- **Issue #6662** (2026-12-06): **build: sync main to 0.2.173 after release**
+  *Symptoms*: Syncs main's version files to the published release **v0.2.173** (freenet 0.2.173, fdev 0.3.335).  release.yml ships the soaked commit plus a version bump on `release/v0.2.173`, which never reaches main by itself. This PR is that bump regenerated on main by `.github/workflows/release-sync.yml`. It touches only version files and lockfiles. See docs/RELEASING.md, 'Merge-back'.
+  **Post-Mortem & Fix Analysis**:
+  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  The PR is a post-release version sync from 0.2.172 to 0.2.173. It changes `Cargo.lock`, `apps/freenet-ping/Cargo.lock`, `crates/core/Cargo.toml` and `crates/fdev/Cargo.toml`. The fdev `pkg-url` entries and its `freenet` dependency version move to 0.2.173 with it. It adds no production code, no behavior change and nothing that needs a regression test. I couldn't check the PR description sections because the PR body isn't in the review inputs.  No rule violations detected.  <!-- warning-count: 0 -->  --- *Rule review against `.claude/rules/`. WARNING findings turn the `rule-review/warnings` status red.*
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1773,1168 +1775,509 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1260f2a4` (2026-12-06)
-**Commit Message**: fix(router): price transfer speed beyond the sampled range and sample it at relays (#6648)
+### Incident Patch 1: `aa0edc7e` (2026-12-06)
+**Commit Message**: fix: replace unwritable auto-update lockout files instead of failing (#6657)
 
-**File**: `.claude/rules/operations.md` (modified, +6/-0)
+**File**: `crates/core/src/bin/commands/auto_update.rs` (modified, +279/-30)
 ```diff
-@@ -89,6 +89,12 @@ WHEN adding or changing a site where a GET/PUT/SUBSCRIBE attempt resolves
-     by `relay_deadline` during relay-side assembly, the peer is not blamed.
-     The relay's failures after a successful claim label nothing, as before
-     #5657.
-+  → A relay that fully assembled a piped GET stream records a TIMED
-+    `Success` for the downstream peer (`relay_stream_route_outcome`, #6643)
-+    when the stream has at least `RELAY_SAMPLE_MIN_PAYLOAD` bytes and a
-+    measurable arrival span (the stream buffer's `arrival_span`, never
-+    claim-to-assembled). Anything smaller, unassembled or unmeasurable keeps
-+    `SuccessUntimed`; one sample's rate is capped at `RELAY_SAMPLE_MAX_RATE`.
-   → Never treat local evidence or later evidence as proof. This node's own
-     (possibly stale) copy, a local completion, or a terminal with no recorded
-     hop proves nothing about a remote peer. "The contract exists now" is not
-```
-
-**File**: `.claude/rules/ring.md` (modified, +5/-2)
-```diff
-@@ -287,8 +287,11 @@ WHEN touching the router:
-         candidate: a floor relative to the curve at each candidate's own
-         distance reordered peers across distances (the curve falls with
-         distance, the additive per-peer adjustment does not), and one relative
--        to the curve's minimum tied real estimates because the curve
--        extrapolates toward zero. Pinned by
-+        to the curve's minimum tied real estimates. Since #6643 the fit holds
-+        its far edge instead of extrapolating to zero (transfer-speed
-+        estimators only), so the floor no longer backstops the curve itself;
-+        it stays for the per-peer adjustment path, where curve plus an
-+        additive adjustment can still be non-positive. Pinned by
-         a_degenerate_isotonic_transfer_speed_is_floored and the
-         a_floored_transfer_speed_* ranking tests; golden_replay skips the
-         decisions it changes (golden/degenerate.txt). A floored peer sorts
-```
-
-**File**: `crates/core/src/operations/get/op_ctx_task.rs` (modified, +278/-4)
-```diff
-@@ -5766,6 +5766,64 @@ async fn resolve_relay_code_hash_outcome(
+@@ -129,7 +129,10 @@ const UPDATE_LOCKOUT_COOLDOWN: Duration = Duration::from_secs(24 * 3600);
+ /// When a locked-out node last spent its retry, as Unix seconds. Written by the
+ /// NODE, before it asks GitHub, so the spacing does not depend on the updater
+ /// managing to record its failure. Older binaries ignore it.
+-const LOCKOUT_RETRY_FILE: &str = "update_lockout_retry";
++pub(crate) const LOCKOUT_RETRY_FILE: &str = "update_lockout_retry";
++
++/// The install-failure lockout counter (#3934).
++pub(crate) const UPDATE_FAILURES_FILE: &str = "update_failures";
+ 
+ /// Non-API "latest release" URL (#5102).
+ ///
+@@ -1321,9 +1324,10 @@ pub(crate) fn get_update_failure_count() -> u32 {
+ ///
+ /// * Reading MAX keeps the gate shut while the file is damaged, and heals by
+ ///   itself because the gate re-reads every time.
+-/// * Writing `1` bounds the damage. `fs::write` is not atomic, so a power cut
+-///   during [`record_update_failure_at`] can leave a truncated — hence
+-///   unparseable — counter. Persisting `MAX + 1` for that would turn one
++/// * Writing `1` bounds the damage. The counter used to be written in place
++///   (`fs::write`, not atomic), so a power cut during an older binary's
++///   record could leave a truncated, hence unparseable, counter, and a manual
++///   edit can still produce one. Persisting `MAX + 1` for that would turn one
+ ///   ill-timed crash into a PERMANENT auto-update lockout needing manual file
+ ///   deletion, which is the failure this whole subsystem exists to avoid.
+ ///   Rewriting it as `1` costs at most two extra attempts before the gate
+@@ -1336,7 +1340,7 @@ pub(crate) fn get_update_failure_count() -> u32 {
+ /// does not need any of this — it writes `0`. Corruption alone only ever shuts
+ /// the gate.
+ pub(crate) fn get_update_failure_count_at(dir: &std::path::Path) -> u32 {
+-    match fs::read_to_string(dir.join("update_failures")) {
++    match fs::read_to_string(dir.join(UPDATE_FAILURES_FILE)) {
+         Ok(s) => s.trim().parse().unwrap_or(MAX_UPDATE_FAILURES),
+         // Genuinely absent: no failures yet.
+         Err(e) if e.kind() == std::io::ErrorKind::NotFound => 0,
+@@ -1468,9 +1472,28 @@ fn next_failure_count(existing: std::io::Result<String>) -> Option<u32> {
+ 
+ pub(crate) fn record_update_failure_at(dir: &std::path::Path) {
+     let _mkdir = fs::create_dir_all(dir);
+-    let path = dir.join("update_failures");
++    let path = dir.join(UPDATE_FAILURES_FILE);
+     if let Some(count) = next_failure_count(fs::read_to_string(&path)) {
+-        let _write = fs::write(&path, count.to_string());
++        let raw = count.to_string();
++        // Replaced through a temporary and a rename, so a read-only or
++        // foreign-owned counter in a writable directory still counts (#5763).
++        // If that fails, the in-place write is still tried: it is all that
++        // was tried before, so this never records less than it used to.
++        //
++        // The in-place fallback serves a directory the temporary cannot be
++        // created in (read-only or not ours) that still holds a counter this
++        // process may write, which is all the old code could record. A
++        // foreign-owned counter in a sticky directory (for example /tmp) is
++        // still not recordable: the rename is refused and so is the write.
++        let recorded = super::rollback::atomic_write_record(&path, raw.as_bytes()).is_ok()
++            || fs::write(&path, &raw).is_ok();
++        if !recorded {
++            tracing::warn!(
++                path = %path.display(),
++                "Could not record the update failure count: the lockout cannot \
++                 engage until the counter file is writable"
++            );
++        }
      }
  }
  
-+/// Fewest bytes a streamed reply must carry before a relay trusts its arrival
-+/// time as a transfer-speed sample (#6643). (A piece count adds nothing: it is
-+/// derived from the declared size, which this already bounds.) Deliberately
-+/// independent of the configurable streaming threshold: that setting decides
-+/// when a payload streams, this decides when the timing is long enough to
-+/// measure, and raising the former must not silence relay samples.
-+const RELAY_SAMPLE_MIN_PAYLOAD: u64 = 64 * 1024;
-+/// Shortest first-to-last arrival span that counts as a measurement. A stream
-+/// that lands within this is one burst, and `size / span` would report a rate
-+/// far above anything the link sustains.
-+const RELAY_SAMPLE_MIN_SPAN: std::time::Duration = std::time::Duration::from_millis(20);
-+/// Highest rate one relay sample may report, in bytes per second. Field GET
-+/// rates are around 0.1-1 MB/s, and a peer's adjustment moves by a tenth of
-+/// each sample's distance from its curve, so one sample at 100 MiB/s would lift
-+/// a peer by about 10 MB/s, an order of magnitude above anything measured, and
-+/// a peer that answered with a small payload at burst speed could attract
-+/// routes that way. At 20 MiB/s one sample moves it by about 2 MB/s; a faster
-+/// stream is recorded at this rate.
-+const RELAY_SAMPLE_MAX_RATE: u64 = 20 * 1024 * 1024;
-+
-+/// The route outcome a relay records for the downstream peer that served a
-+/// streamed GET reply it piped upstream.
+@@ -1487,7 +1510,7 @@ pub fn clear_update_failures() {
+ /// Testable variant of [`clear_update_failures`] that operates on an
+ /// explicit directory.
+ pub(crate) fn clear_update_failures_at(dir: &std::path::Path) {
+-    let _rm = fs::remove_file(dir.join("update_failures"));
++    let _rm = fs::remove_file(dir.join(UPDATE_FAILURES_FILE));
+     let _rm = fs::remove_file(dir.join(LOCKOUT_RETRY_FILE));
+ }
+ 
+@@ -1894,7 +1917,7 @@ fn should_attempt_update_at_time(dir: &std::path::Path, now: SystemTime) -> bool
+ /// When the lockout was last touched: the counter's mtime (the last recorded
+ /// failure) and the last claimed retry, whichever exist.
+ fn lockout_events(dir: &std::path::Path) -> Vec<SystemTime> {
+-    let counter = dir.join("update_failures");
++    let counter = dir.join(UPDATE_FAILURES_FILE);
+     let mut events = Vec::new();
+     if fs::read_to_string(&counter).is_ok() {
+         if let Ok(mtime) = fs::metadata(&counter).and_then(|m| m.modified()) {
+@@ -2137,7 +2160,7 @@ fn lockout_claim_decision_at(
+     dir: &std::path::Path,
+     now: SystemTime,
+ ) -> Result<ClaimNeeds, ClaimRefused> {
+-    match fs::read_to_string(dir.join("update_failures")) {
++    match fs::read_to_string(dir.join(UPDATE_FAILURES_FILE)) {
+         Err(e) if e.kind() !
+```
+
+**File**: `crates/core/src/bin/commands/rollback.rs` (modified, +162/-21)
+```diff
+@@ -293,22 +293,48 @@ fn atomic_write(path: &Path, bytes: &[u8]) -> Result<()> {
+     Ok(())
+ }
+ 
+-/// [`atomic_write`] for the update records (#5799), which the node, the
+-/// updater and a tray "Check for Updates" can write at once: each write uses
++/// [`atomic_write`] for the records in [`RECORD_FILES`]: the update records
++/// (#5799), which the node, the updater and a tray "Check for Updates" can
++/// write at once, and the #3934 lockout files (`UPDATE_FAILURES_FILE`,
++/// `LOCKOUT_RETRY_FILE`) written from `auto_update` (#5763). Each write uses
+ /// its own temporary name, so one never renames another's half-written bytes
+ /// into place. The crash-loop rollback files keep [`atomic_write`]'s fixed
+ /// name, which their writers never share.
+-fn atomic_write_record(path: &Path, bytes: &[u8]) -> Result<()> {
 +///
-+/// A stream that assembled in full yields a timed `Success`, so relays feed the
-+/// transfer-speed model the way the originator does; without it 97% of nodes had
-+/// no speed sample and ranked next hops by failure rate alone (#6643). A stream
-+/// too small or too brief to time (see the `RELAY_SAMPLE_*`
-+/// constants) keeps the untimed credit, and a very fast one is recorded at the
-+/// rate cap.
-+///
-+/// What the sample measures: how fast bytes reached THIS node from the peer. A
-+/// relay whose own uplink is starved can slow its acknowledgements and window
-+/// updates, which lowers the rate the sender achieves, so the sample can blame
-+/// the downstream peer for the relay's own congestion. The originator's sample
-+/// has the same shape (its link to its first hop), and a peer is judged over
-+/// many relays, so this is accepted.
-+fn relay_stream_route_outcome(
-+    stream_assembled: bool,
-+    time_to_response_start: std::time::Duration,
-+    total_size: u64,
-+    transfer_time: std::time::Duration,
-+) -> crate::router::RouteOutcome {
-+    if stream_assembled
-+        && total_size >= RELAY_SAMPLE_MIN_PAYLOAD
-+        && transfer_time >= RELAY_SAMPLE_MIN_SPAN
++/// The record is left mode 0644 so whoever read the old one can read the new
++/// one. The chmod is best-effort: a filesystem that refuses it (vfat, exfat,
++/// some NFS/FUSE mounts) still gets the record, with whatever mode it gives.
++pub(crate) fn atomic_write_record(path: &Path, bytes: &[u8]) -> Result<()> {
+     use std::io::Write;
+-    atomic_write_record_with(path, bytes, |file, bytes| file.write_all(bytes))
++    atomic_write_record_with(
++        path,
++        bytes,
++        |file, bytes| file.write_all(bytes),
++        set_record_mode,
++    )
+ }
+ 
+-/// [`atomic_write_record`] with the write injected, so the cleanup is
+-/// testable.
++/// Mode 0644 on a record temporary (a no-op off unix).
++fn set_record_mode(file: &std::fs::File) -> std::io::Result<()> {
++    #[cfg(unix)]
 +    {
-+        let fastest =
-+            std::time::Duration::from_secs_f64(total_size as f64 / RELAY_SAMPLE_MAX_RATE as f64);
-+        crate::router::RouteOutcome::Success {
-+            time_to_response_start,
-+            payload_size: total_size as usize,
-+            payload_transfer_time: transfer_time.max(fastest),
-+        }
-+    } else {
-+        crate::router::RouteOutcome::SuccessUntimed
++        use std::os::unix::fs::PermissionsExt;
++        file.set_permissions(std::fs::Permissions::from_mode(0o644))
++    }
++    #[cfg(not(unix))]
++    {
++        let _ = file;
++        Ok(())
 +    }
 +}
 +
- #[allow(clippy::too_many_arguments)]
- async fn drive_relay_get_inner<CB>(
-     op_manager: &Arc<OpManager>,
-@@ -6611,8 +6669,18 @@ where
-         // not simulation-visible.
-         did_send_forward = true;
-         let wait_started = tokio::time::Instant::now();
-+        // The node's time source (virtual in simulation), for the route
-+        // sample: tokio's clock does not advance with simulated wire time.
-+        let attempt_sent_at = op_manager.ring.time_source.now();
-         let round_trip =
-             tokio::time::timeout(attempt_timeout, ctx.send_to_and_await(peer_addr, request)).await;
-+        // Request sent to reply received, for the timed route sample a
-+        // streamed reply may yield below, read as the reply arrives.
-+        let reply_latency = op_manager
-+            .ring
-+            .time_source
-+            .now()
-+            .saturating_duration_since(attempt_sent_at);
-         downstream_wait_ms =
-             downstream_wait_ms.saturating_add(wait_started.elapsed().as_millis() as u64);
- 
-@@ -7115,7 +7183,15 @@ where
-                 //    bool (state-present-after) gates Step 7's registration.
-                 let mut payload_for_another_key = false;
-                 let mut stream_forward_outcome = crate::ring::ForwardedGetOutcome::Found;
--                let state_present = match handle.assemble().await {
-+                let assembly_result = handle.assemble().await;
-+                // First fragment to last, as the stream's own buffer recorded
-+                // them. Not claim-to-assembled: the header can be handled after
-+                // the fragments have arrived (the claim then finds a finished
-+                // stream and measures 0), and the cache work below is not
-+                // transfer time.
-+                let transfer_time = 
-```
-
-**File**: `crates/core/src/router.rs` (modified, +48/-15)
-```diff
-@@ -2461,9 +2461,11 @@ impl Router {
-             // Additive for now: transfer rate is the same unbounded multiplicative-scale
-             // quantity as response time and is a strong candidate for multiplicative too,
-             // but current telemetry lacks the per-distance payload data to validate it.
--            transfer_rate_estimator: IsotonicEstimator::new(
-+            // Holds its edge values beyond the sampled distances: a linear
-+            // extrapolation reaches zero and prices the peer unroutable (#6643).
-+            transfer_rate_estimator: IsotonicEstimator::new_holding_edges(
-                 transfer_rates,
--                EstimatorType::Negative,
-+                AdjustmentMode::Additive,
-             ),
-             mean_transfer_size,
-             consider_n_closest_peers: DEFAULT_CONSIDER_N_CLOSEST_PEERS,
-@@ -2499,9 +2501,8 @@ impl Router {
-                 .map(|(k, v)| {
-                     (
-                         k,
--                        IsotonicEstimator::new_fit_on_read(
-+                        IsotonicEstimator::new_fit_on_read_holding_edges(
-                             v,
--                            EstimatorType::Negative,
-                             AdjustmentMode::Additive,
-                         ),
-                     )
-@@ -2726,9 +2727,8 @@ impl Router {
-                         self.per_op_transfer_rate
-                             .entry(ot)
-                             .or_insert_with(|| {
--                                IsotonicEstimator::new_fit_on_read(
-+                                IsotonicEstimator::new_fit_on_read_holding_edges(
-                                     std::iter::empty(),
--                                    EstimatorType::Negative,
-                                     AdjustmentMode::Additive,
-                                 )
-                             })
-@@ -2828,6 +2828,17 @@ impl Router {
-             .collect()
-     }
- 
-+    /// `(peer address, bytes per second)` for every sample in the transfer-rate
-+    /// estimator's window. Test-only: lets a driver test assert WHICH peer a
-+    /// timed transfer was credited to, and at what rate.
-+    #[cfg(test)]
-+    pub(crate) fn transfer_samples_for_test(&self) -> Vec<(Option<std::net::SocketAddr>, f64)> {
-+        self.transfer_rate_estimator
-+            .raw_events_for_test()
-+            .map(|e| (e.peer.socket_addr(), e.result))
-+            .collect()
-+    }
-+
-     /// The `consider_n_closest_peers` closest candidates, plus HOW MANY were
-     /// available before that cut.
-     ///
-@@ -6022,10 +6033,14 @@ mod tests {
-         );
-     }
- 
--    /// Whether any candidate in a replayed decision prices its transfer as
--    /// unroutable, and how many candidates had a degenerate raw estimate.
--    fn unroutable_transfers(scenario: &str, only_cold_transfer_stage: bool) -> (usize, usize) {
--        let (mut unroutable, mut degenerate) = (0usize, 0usize);
-+    /// How many candidates in a replayed decision price their transfer as
-+    /// unroutable, how many had a degenerate raw estimate, and how many had a
-+    /// transfer estimate at all.
-+    fn unroutable_transfers(
-+        scenario: &str,
-+        only_cold_transfer_stage: bool,
-+    ) -> (usize, usize, usize) {
-+        let (mut unroutable, mut degenerate, mut estimated) = (0usize, 0usize, 0usize);
-         golden_replay::visit_decisions(scenario, &mut |router, candidates, target| {
-             if only_cold_transfer_stage && router.hierarchical.diagnostics()[2].active {
-                 return;
-@@ -6038,6 +6053,9 @@ mod tests {
-                 if matches!(raw, Ok(speed) if speed <= 0.0) {
-                     degenerate += 1;
-                 }
-+                if raw.is_ok() {
-+                    estimated += 1;
-+                }
-                 let Ok(prediction) = router.predict_routing_outcome_at(peer, target, now) else {
-                     continue;
-                 };
-@@ -6050,7 +6068,7 @@ mod tests {
-                 }
-             }
-         });
--        (unroutable, degenerate)
-+        (unroutable, degenerate, estimated)
-     }
- 
-     /// With `FREENET_ROUTING_FALLBACK_ISOTONIC` on, every stage routes on the
-@@ -6061,7 +6079,7 @@ mod tests {
-         let _on = force_isotonic_fallback(true);
-         let mut degenerate_seen = 0;
-         for scenario in ["mixed_traffic", "production_like", "drift"] {
--            let (unroutable, degenerate) = unroutable_transfers(scenario, false);
-+            let (unroutable, degenerate, _) = unroutable_transfers(scenario, false);
-             assert_eq!(
-                 unroutable, 0,
-                 "{scenario}: {unroutable} unroutable transfers"
-@@ -6078,11 +6096,26 @@ mod tests {
-     /// the default configuration: the case the soaked build got wrong.
-     #[test]
-     fn a_cold_transfer_stage_never_prices_a_transfer_as_unroutable() {
--        let (unroutable, degenerate) = unroutable_transfers("production_like", true);
-+        let (unroutable, degenerate, es
-```
-
-**File**: `crates/core/src/router/golden/production_like.txt` (modified, +18/-18)
-```diff
-@@ -55,24 +55,24 @@
- 416 P n=25 top=11,8,4,26,29 h=0136ac515f1d40d7
- 424 P n=25 top=27,11,7,26,17 h=d12d7f79d3dec5ed
- 432 P n=25 top=22,27,25,1,0 h=e7690d638cc30f26
--440 P n=25 top=11,5,23,15,12 h=c8f38ba591ef180a
--448 P n=25 top=25,29,0,8,21 h=20f139064334466e
--456 P n=25 top=0,2,12,5,23 h=5abc8ef163219e27
--464 P n=25 top=26,19,8,5,11 h=d9937431c0cb9a8d
--472 P n=25 top=22,9,13,5,1 h=b3456fb220ee0b52
--480 P n=25 top=19,25,5,2,6 h=86076a819022ebd5
--488 P n=25 top=1,9,27,11,16 h=e61f460e26d567c1
--496 P n=25 top=6,25,3,14,26 h=8c2dcdade695b2bc
--504 P n=25 top=2,8,9,27,6 h=a9aee6b7484bdbf1
--512 P n=25 top=12,17,14,10,9 h=1415261e1d30663c
--520 P n=25 top=25,23,26,14,28 h=ff6933740f0ad5e8
--528 P n=25 top=23,13,25,12,24 h=a317dd65e9354872
--536 P n=25 top=28,25,0,15,19 h=d9a98fcea6137934
--544 P n=25 top=14,7,24,29,6 h=d87a0cf4b79d4987
--552 P n=25 top=5,9,28,29,8 h=0a430f9220f29c9a
--560 P n=25 top=6,23,0,1,8 h=8ec5d3eae022eb4d
--568 P n=25 top=17,0,26,12,5 h=3cc7e75171a6759e
--576 P n=25 top=7,14,17,15,9 h=71dc45bc0e0274ba
-+440 P n=25 top=11,5,23,15,12 h=a9a6d8af15e3ae1e
-+448 P n=25 top=25,29,0,8,21 h=eec192900e603cc7
-+456 P n=25 top=0,2,12,5,23 h=795ef5a8ae6452ce
-+464 P n=25 top=26,19,8,5,11 h=2d9b9d4b220d9bd0
-+472 P n=25 top=22,9,13,5,1 h=752a1584e9b100db
-+480 P n=25 top=19,25,5,2,6 h=18c21c62099ba862
-+488 P n=25 top=1,9,27,11,16 h=c6e4573a6802078b
-+496 P n=25 top=6,25,3,14,26 h=cf6cdee36206869d
-+504 P n=25 top=2,8,9,27,6 h=49d792e0c52658f4
-+512 P n=25 top=12,17,14,10,9 h=0aeecb38c25f4428
-+520 P n=25 top=25,23,26,14,28 h=5e03afc9a48df39a
-+528 P n=25 top=23,13,25,12,24 h=d5218624aab95967
-+536 P n=25 top=28,25,0,15,19 h=0a916a65be7d7c97
-+544 P n=25 top=14,7,24,29,6 h=822ea6d4d73f2f1f
-+552 P n=25 top=5,9,28,29,8 h=064c2681d12ef413
-+560 P n=25 top=6,23,0,1,8 h=f56d6e0edb162097
-+568 P n=25 top=17,0,26,12,5 h=a8637d004f558f69
-+576 P n=25 top=7,14,17,15,9 h=9e7681a98034d610
- 584 W
- 592 W
- 600 W
-```
-
-**File**: `crates/core/src/router/golden_replay.rs` (modified, +15/-0)
-```diff
-@@ -34,6 +34,21 @@
- //! the compared decisions only failure probabilities and the costs built from
- //! them moved; no time-to-response or transfer-speed estimate changed.
- //!
-+//! `production_like.txt` was regenerated once more, for #6643: a descending
-+//! (transfer-speed) isotonic fit now holds its value past its last point
-+//! instead of extrapolating to zero, and the peer adjustments are trained
-+//! against that same curve. Decisions before 440 are unchanged. From 440 on
-+//! (after the transfer-speed estimate first answers) the hash changes, since it
-+//! covers the speed and cost bits, but the top-5 order in every compared
-+//! decision is unchanged; the other four scenario files are byte-identical.
-+//! Compared with the build before the change (`FREENET_ROUTER_GOLDEN_TRACE`),
-+//! the full ranking differs in 127 of this scenario's 368 prediction-based
-+//! decisions and the top 5 in five of them, all in the uncompared window. In
-+//! each of those five the peer that moved down is one whose own speed estimate
-+//! fell, while the peer that moved up kept its estimate and has the lower
-+//! failure probability; costs differ by 1-2%. They are not a promotion of
-+//! faster peers.
-+//!
- //! Each line compared covers the full ranked candidate list: which peer sits
- //! at each position, its distance, and the bits of every estimate the router
- //! acted on (failure probability, time to response start, transfer speed and
-```
-
-**File**: `crates/core/src/router/isotonic_estimator.rs` (modified, +290/-20)
-```diff
-@@ -150,6 +150,17 @@ pub(crate) struct IsotonicEstimator {
-     /// the same way [`Self::new_with_mode`] built it.
-     #[serde(skip)]
-     estimator_type: EstimatorType,
-+    /// Whether the fit holds its edge values outside its own points instead of
-+    /// extrapolating. Fixed at construction: peer adjustments are trained
-+    /// against the same curve predictions read. See [`interpolate_within`].
-+    #[serde(skip)]
-+    hold_edges: bool,
-+    /// The largest x of `global_regression`'s points, kept current wherever that
-+    /// fit is replaced, so a prediction does not rescan the fit. Only for an
-+    /// edge-holding [`FitPolicy::EveryEvent`] estimator; an `OnRead` one
-+    /// builds its fit when read and computes them from it.
-+    #[serde(skip)]
-+    far_edge: Option<f64>,
-     /// Events added via [`Self::add_event`] since the last refit. Drives the
-     /// staleness trigger; see [`Self::refit_if_stale`].
-     #[serde(skip)]
-@@ -292,6 +303,7 @@ impl IsotonicEstimator {
-             estimator_type,
-             adjustment_mode,
-             FitPolicy::EveryEvent,
-+            false,
-         )
-     }
- 
-@@ -310,14 +322,52 @@ impl IsotonicEstimator {
-     where
-         I: IntoIterator<Item = IsotonicEvent>,
-     {
--        Self::new_with_policy(history, estimator_type, adjustment_mode, FitPolicy::OnRead)
-+        Self::new_with_policy(
-+            history,
-+            estimator_type,
-+            adjustment_mode,
-+            FitPolicy::OnRead,
-+            false,
-+        )
-+    }
-+
-+    /// [`new`](Self::new) for a descending fit that must hold its edge values
-+    /// outside the sampled range instead of extrapolating (the transfer-speed
-+    /// estimator; see [`interpolate_within`]). Other users of a descending fit,
-+    /// such as the CONNECT forward estimator, do not want this.
-+    pub fn new_holding_edges<I>(history: I, adjustment_mode: AdjustmentMode) -> Self
-+    where
-+        I: IntoIterator<Item = IsotonicEvent>,
-+    {
-+        Self::new_with_policy(
-+            history,
-+            EstimatorType::Negative,
-+            adjustment_mode,
-+            FitPolicy::EveryEvent,
-+            true,
-+        )
-+    }
-+
-+    /// [`Self::new_holding_edges`] that fits on read, for the dashboard curves.
-+    pub fn new_fit_on_read_holding_edges<I>(history: I, adjustment_mode: AdjustmentMode) -> Self
-+    where
-+        I: IntoIterator<Item = IsotonicEvent>,
-+    {
-+        Self::new_with_policy(
-+            history,
-+            EstimatorType::Negative,
-+            adjustment_mode,
-+            FitPolicy::OnRead,
-+            true,
-+        )
-     }
- 
-     fn new_with_policy<I>(
-         history: I,
-         estimator_type: EstimatorType,
-         adjustment_mode: AdjustmentMode,
-         fit_policy: FitPolicy,
-+        hold_edges: bool,
-     ) -> Self
-     where
-         I: IntoIterator<Item = IsotonicEvent>,
-@@ -337,8 +387,12 @@ impl IsotonicEstimator {
-             FitPolicy::EveryEvent => {
-                 let global_regression = Self::fit_points(sorted_points.as_slice(), estimator_type)
-                     .expect("Failed to create isotonic regression");
--                let peer_adjustments =
--                    Self::anchor_peer_adjustments(&raw_events, &global_regression, adjustment_mode);
-+                let peer_adjustments = Self::anchor_peer_adjustments(
-+                    &raw_events,
-+                    &global_regression,
-+                    adjustment_mode,
-+                    hold_edges,
++/// [`atomic_write_record`] with the write and the chmod injected, so the
++/// cleanup and the chmod's best-effort handling are testable.
+ fn atomic_write_record_with(
+     path: &Path,
+     bytes: &[u8],
+     write: impl FnOnce(&mut std::fs::File, &[u8]) -> std::io::Result<()>,
++    chmod: impl FnOnce(&std::fs::File) -> std::io::Result<()>,
+ ) -> Result<()> {
+     let dir = path.parent().context("path has no parent directory")?;
+     std::fs::create_dir_all(dir).ok();
+@@ -322,6 +348,27 @@ fn atomic_write_record_with(
+     let written = std::fs::File::create(&tmp)
+         .context("create temp for atomic write")
+         .and_then(|mut f| {
++            // The temporary replaces the record, so it must be readable by
++            // whoever read the old one. `File::create` gives `0666 & ~umask`
++            // and the writer's uid: under `sudo -E freenet update` with a
++            // 077 umask that would turn the user's record into a root-owned
++            // 0600 file their node cannot read, and an unreadable failure
++            // counter reads as a lockout (#4196 does the same for the
++            // service file). Ownership is not changed: a root writer in a
++            // directory owned by someone else still leaves a root-owned,
++            // world-readable record.
++            //
++            // Best-effort: a filesystem that refuses chmod must not fail
++            // every record write. The cooldown and download budget have no
++            // fallback, and a failed cooldown write exits the node each
++            // check with no backoff.
++            if let Err(e) = chmod(&f) {
++                tracing::debug!(
++                    path = %tmp.display(),
++                    error = %e,
++                    "could not set mode of record temp; keeping the default"
 +                );
-                 (global_regression, peer_adjustments)
-             }
-             FitPolicy::OnRead => (
-@@ -348,6 +402,11 @@ impl IsotonicEstimator {
-             ),
-         };
++            }
+             write(&mut f, bytes).context("write temp for atomic write")?;
+             f.sync_all().context("fsync temp for atomic write")
+         });
+@@ -340,8 +387,14 @@ fn atomic_write_record_with(
  
-+        let far_edge = if hold_edges && fit_policy == FitPolicy::EveryEvent {
-+            far_edge_of(&global_regression)
-+        } else {
-+            None
-+        };
-         IsotonicEstimator {
-             global_regression,
-             peer_adjustments,
-@@ -357,6 +416,8 @@ impl IsotonicEstimator {
-             raw_events,
-             sorted_points,
-             estimator_type,
-+            hold_edges,
-+            far_edge,
-             events_since_refit: 0,
-         }
-     }
-@@ -390,7 +451,14 @@ impl IsotonicEstimator {
-         events: &VecDeque<IsotonicEvent>,
-         global_regression: &IsotonicRegression<f64>,
-         adjustment_mode: AdjustmentMode,
-+        hold_edges: bool,
-     ) -> HashMap<PeerKeyLocation, Adjustment> {
-+        // The curve predictions read, so residuals are measured against it.
-+        let bounds = if hold_edges {
-+            far_edge_of(global_regression)
-+        } else {
-+            None
-+        };
-         let mut peer_adjustments: HashMap<PeerKeyLocation, Adjustment> = HashMap::new();
- 
-         if global_regression.len() >= Self::ADJUSTMENT_PRIOR_SIZE as usize {
-@@ -406,9 +474,12 @@ impl IsotonicEstimator {
-                 adjustment.effective_count = Self::ADJUSTMENT_PRIOR_SIZE as f64;
- 
-                 for event in peer_hist
+ /// Every file [`atomic_write_record`] writes in the state directory. Only
+ /// their temporaries are swept; `record_writes_name_only_swept_files` keeps
+-/// this list complete.
+-const RECORD_FILES: [&str; 2] = [UPDATE_COOLDOWN_FILE, DOWNLOAD_BUDGET_FILE];
++/// this list complete. The last two are the #3934 lockout files, written from
++/// `auto_update` (#5763).
++const RECORD_FILES: [&str; 4] = [
++    UPDATE_COOLDOWN_FILE,
++    DOWNLOAD_BUDGET_FILE,
++    super::auto_update::UPDATE_FAILURES_FILE,
++    super::auto_update::LOCKOUT_RETRY_FILE,
++];
+ /// How old a temporary must be before the sweep removes it: far longer than
+ /// any write takes, so a write in progress in another process is never hit.
+ const STALE_TEMP_AGE: std::time::Duration = std::time::Duration::from_secs(3600);
+@@ -3032,9 +3085,12 @@ pub(crate) mod tests {
+     fn a_failed_atomic_write_leaves_no_temp_file() {
+         let tmp = tempfile::tempdir().unwrap();
+         let dir = tmp.path();
+-        let failed = atomic_write_record_with(&dir.join(UPDATE_COOLDOWN_FILE), b"x", |_, _| {
+-            Err(std::io::Error::other("disk fu
 ```
 
-**File**: `crates/core/src/transport/boundary.rs` (modified, +7/-0)
+**File**: `crates/core/src/bin/commands/update/staged.rs` (modified, +1/-1)
 ```diff
-@@ -537,6 +537,13 @@ impl IncomingStream {
-         self.0.assemble().await
-     }
- 
-+    /// How long the stream took to arrive, first piece to last, once it has
-+    /// fully arrived; `None` before that. Measured by the transport as the
-+    /// pieces land, so it does not depend on when a consumer attached.
-+    pub fn arrival_span(&self) -> Option<std::time::Duration> {
-+        self.0.arrival_span()
-+    }
-+
-     /// An independent reader of the same stream, e.g. to pipe it onward while
-     /// also assembling it locally.
-     pub fn fork(&self) -> Self {
+@@ -3186,7 +3186,7 @@ mod tests {
+         for _ in 0..3 {
+             au::record_update_failure_at(state_dir);
+         }
+-        let stamp = fs::metadata(state_dir.join("update_failures"))
++        let stamp = fs::metadata(state_dir.join(au::UPDATE_FAILURES_FILE))
+             .unwrap()
+             .modified()
+             .unwrap();
 ```
 
 ---
 
-### Incident Patch 2: `264f8837` (2026-12-06)
-**Commit Message**: feat(telemetry): per-transfer QUIC detail for every transfer >= 256 KiB (#6647)
+### Incident Patch 2: `a8a74779` (2026-12-06)
+**Commit Message**: fix: deliver replies to a waiting operation only from peers it was sent to (#6665)
 
-**File**: `crates/core/src/tracing.rs` (modified, +2/-1)
+**File**: `.claude/rules/operations.md` (modified, +10/-0)
 ```diff
-@@ -106,7 +106,8 @@ pub(crate) use event_kind::{
- };
- pub use event_kind::{
-     ConnectionType, DisconnectReason, EventKind, HostingStoppedReason, InterestSyncEvent,
--    OperationFailure, PeerLifecycleEvent, TransferDirection, TransferEvent, TransferTransport,
-+    OperationFailure, PeerLifecycleEvent, QuicReceiveDetail, QuicSendDetail, QuicTransferDetail,
-+    QuicTransferSide, TransferDirection, TransferEvent, TransferTransport,
- };
- pub(crate) use metrics_client::{
-     connect_to_metrics_server, received_from_metrics_server, send_to_metrics_server,
+@@ -693,6 +693,16 @@ PeerDisconnected routes to the generic advance arm in
+ Pins (source-scrape, fail the build on regression):
+ - `transaction_orphaned_handler_sends_cause_before_dropping_sender` (p2p_protoc.rs)
+ - `handle_orphaned_transactions_wakes_parked_drivers` (p2p_protoc.rs)
++
++A message for a waiting transaction reaches the waiter only if it comes from
++a peer this node sent a request awaiting a reply for that transaction to
++(`dispatch::waiter_for_message`, `EventListenerState::reply_sources`). The
++peers are recorded in the `OutboundMessageWithTarget` arm, which every
++outbound message passes, and kept per transaction rather than per waiter, so a
++retry that reuses the transaction for another peer still accepts a late reply
++from an earlier one. A request sent by any path that bypasses that arm would
++have its reply refused: route op requests through `OpCtx` or `P2pBridge::send`.
++Pinned by `event_loop_checks_records_and_sweeps_reply_sources`.
+ - behavioural: `parked_driver_always_observes_peer_disconnected_under_churn`,
+   `recv_waiter_reply_*` (op_ctx.rs) and
+   `orphaned_transaction_wakes_parked_waiter_with_peer_disconnected` (op_state_manager.rs)
 ```
 
-**File**: `crates/core/src/tracing/event_kind.rs` (modified, +201/-0)
+**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +278/-0)
 ```diff
-@@ -1782,6 +1782,181 @@ impl TransferTransport {
-     }
+@@ -2250,6 +2250,7 @@ impl P2pConnManager {
+                     state
+                         .pending_op_results
+                         .retain(|_tx, sender| !sender.is_closed());
++                    dispatch::sweep_reply_sources(&mut state, Instant::now());
+                     let removed = before - state.pending_op_results.len();
+                     if removed > 0 {
+                         for _ in 0..removed {
+@@ -2330,6 +2331,14 @@ impl P2pConnManager {
+                             // op-driver sends alike) passes here. Identity in
+                             // release builds.
+                             let msg = ctx.apply_outbound_rewrite(target_addr, msg);
++                            // A reply to a waiting transaction is passed on
++                            // only from a peer a request for it was sent to.
++                            dispatch::record_request_target(
++                                &mut state,
++                                &msg,
++                                target_addr,
++                                Instant::now(),
++                            );
+                             // This variant uses an explicit target address from P2pBridge::send(),
+                             // which is critical for NAT scenarios where the address in the message
+                             // differs from the actual transport address we should send to.
+@@ -2992,6 +3001,7 @@ impl P2pConnManager {
+                                             crate::config::GlobalTestMetrics::record_pending_op_remove();
+                                         }
+                                         state.pending_op_results.clear();
++                                        state.reply_sources.clear();
+                                     }
+ 
+                                     tracing::info!(
+@@ -3889,6 +3899,9 @@ struct EventListenerState {
+     /// native dial ends.
+     beside_udp_connected: HashSet<SocketAddr>,
+     pending_op_results: HashMap<Transaction, Sender<WaiterReply>>,
++    /// For each transaction a driver is waiting on, the peers this node sent
++    /// a request awaiting a reply to. See [`ReplySources`].
++    reply_sources: HashMap<Transaction, ReplySources>,
+     /// Last time pending_op_results was scanned for closed senders.
+     last_pending_op_cleanup: Instant,
+     /// Per-peer backoff tracking for failed connection attempts.
+@@ -3898,6 +3911,46 @@ struct EventListenerState {
+     last_backoff_cleanup: Instant,
  }
  
-+/// What a large QUIC transfer's `transfer_completed_large` or
-+/// `transfer_failed` event carries to say which hop was slow and why. Both
-+/// ends of a hop record one, and each reports only figures about the data
-+/// going its own way: the sender's [`QuicSendDetail`] (its congestion
-+/// window, loss, cap, the peer's flow control), the receiver's
-+/// [`QuicReceiveDetail`] (our flow control, arrival gaps, our reader). The
-+/// two events of one transfer pair on `tx_id` and `peer_key` (each end
-+/// names the other) and the event's `stream_id`. A record's `peer_id`
-+/// renders as `{key}@{addr}`, so joining `peer_key` to the other end's
-+/// `peer_id` is a prefix match up to the `@`, not equality.
++/// The peers this node sent a request for a transaction to while a driver was
++/// waiting on the transaction. A reply from a remote peer is passed to the
++/// waiting driver only if it is one of them (`dispatch::waiter_for_message`).
 +///
-+/// **Elapsed time.** The two ends' `elapsed_ms` start at different points:
-+/// the sender's when it began the send, before opening the stream (so it
-+/// includes waiting for stream credit and any retry); the receiver's when
-+/// its reader admitted the stream, after the header arrived. A stream that
-+/// fails before admission (refused, or ended before its header) emits no
-+/// receive event at all. A large QUIC send that falls back to UDP emits
-+/// `transfer_failed` with its detail and `fell_back_to_udp` set, then the
-+/// UDP send reports itself under the same `stream_id`; count that event as
-+/// a failed QUIC attempt, not a failed transfer.
-+///
-+/// **UDP-only fields.** On a QUIC event the UDP controller's fields
-+/// (`peak_cwnd_bytes`, `slowdowns_triggered`, `final_ssthresh_bytes`,
-+/// `min_ssthresh_floor_bytes`, `total_timeouts`, `peak_flightsize_bytes`)
-+/// are always null: the figures here replace them.
-+///
-+/// **Transfer or connection.** Every count is the change over this
-+/// transfer's lifetime, but most are read from the CONNECTION, so concurrent
-+/// transfers on one connection count the same packets, acknowledgements,
-+/// holds and frames. `concurrent_peak` says whether that happened. Each
-+/// field's doc says which kind it is.
-+///
-+/// Which question each field answers:
-+///
-+/// - Which hop: the event's `direction` and `peer_addr`, with `peer_key` and
-+///   `tx_id` to join it to the operation's events and to the far end's event.
-+/// - Held by the congestion window (send): `cwnd_*`, `congestion_events`, and
-+///   `congestion_limited_batches` (acknowledgement batches that came while
-+///   quinn had data its window held back).
-+/// - Held by our bandwidth cap (send): `cap_limited_acks` and `cap_holds` /
-+///   `cap_held_ms`.
-+/// - Held by the peer's flow control (send): `data_blocked_sent` and
-+///   `stream_data_blocked_sent`. Our flow control holding the peer (receive):
-+///   `data_blocked_received` and `stream_data_blocked_received`.
-+/// - Held by the application or an upstream hop (send): `ack_batches` less
-+///   `congestion_limited_batches` and, for a piped relay, `source_wait_ms`.
-+///   Held by the peer or our reader (receive): `longest_gap_ms` and
-+///   `announce_wait_ms`.
-+/// - Loss and RTT: on a send event the event's `lost_packets` /
-+///   `sent_packets`, and on both `srtt_*_ms` / `min_rtt_*_ms` at the start
-+///   and end.
-+/// - Which controller and how it judged (send): `controller` and
-+///   `gate_verdicts`.
-+#[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq)]
-+#[cfg_attr(test, derive(arbitrary::Arbitrary))]
-+pub struct QuicTransferDetail {
-+    /// The operation the stream belongs to, read from the stream's metadata
-+    /// (the operation message it carries). `None` if it carries none. On a
-+    /// receive event it is what the PEER put in the metadata, so it is the
-+    /// peer's claim.
-+    pub tx_id: Option<Transaction>,
-+    /// The far end's transport key, as the handshake proved it.
-+    pub peer_key: Option<String>,
-+    /// The connection's smoothed and minimum RTT (quinn's) at the start and
-+    /// end. quinn's minimum is over the connection's whole life, so it can
-+    /// sit below anything this transfer saw. Connection.
-+    pub srtt_start_ms: u32,
-+    pub srtt_end_ms: u32,
-+    pub min_rtt_start_ms: u32,
-+    pub min_rtt_end_ms: u32,
-+    /// The most other watched transfers (at least `MIN_BYTES`) in the same
-+    /// direction on this connection at once while this one ran. Non-zero
-+    /// means the connection-wide counts include their traffic too. Zero
-+    /// does NOT mean the counts are this transfer's alone: smaller
-+    /// transfers, control traffic and the other direction are not counted
-+    /// here and still share the connection.
-+    pub concurrent_peak: u32,
-+    /// The figures of this end's direction.
-+    pub side: QuicTransferSide,
++/// Kept apart from the waiter so a retry that reuses the transaction for
++/// another peer still accepts a late reply from an earlier one. An entry is
++/// kept while a waiter for its transaction is registered, and for
++/// [`REPLY_SOURCES_IDLE`] after the last request otherwise
++/// (`dispatch::sweep_reply_sources`).
++pub(super) struct ReplySources {
++    peers: HashSet<SocketAddr>,
++    last_sent: Instant,
 +}
 +
-+/// The direction-specific half of a [`QuicTransferDetail`].
-+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
-+#[cfg_attr(test, derive(arbitrary::Arbitrary))]
-+pub enum QuicTransferSide {
-+    Send(QuicSendDetail),
-+    Receive(QuicReceiveDetail),
-+}
++/// How long a transaction's reply sources are kept once no driver is waiting
++/// on it: longer than a driver takes to re-register between retries.
++pub(super) const REPLY_SOURCES_IDLE: Duration = Duration::from_secs(120);
 +
-+impl Default for QuicTransferSide 
-```
-
-**File**: `crates/core/src/tracing/telemetry.rs` (modified, +508/-9)
-```diff
-@@ -599,6 +599,80 @@ fn is_periodic_event_type(event_type: &str) -> bool {
-     PERIODIC_EVENT_TYPES.contains(&event_type)
- }
- 
-+/// A large QUIC transfer's detail as top-level fields of its
-+/// `transfer_completed_large` or `transfer_failed` event
-+/// ([`super::QuicTransferDetail`]), so a query reads them as plainly as the
-+/// event's other fields. Every key is present on both directions; the other
-+/// direction's keys are `null`, so the schema does not depend on direction.
-+fn quic_transfer_detail_json(
-+    detail: &super::QuicTransferDetail,
-+) -> serde_json::Map<String, serde_json::Value> {
-+    use super::QuicTransferSide;
-+    let (send, receive) = match &detail.side {
-+        QuicTransferSide::Send(send) => (Some(send), None),
-+        QuicTransferSide::Receive(receive) => (None, Some(receive)),
-+    };
-+    let gate_verdicts = send.map(|send| {
-+        send.gate_verdicts
-+            .iter()
-+            .map(|(label, count)| (label.clone(), serde_json::Value::from(*count)))
-+            .collect::<serde_json::Map<String, serde_json::Value>>()
-+    });
-+    let json = serde_json::json!({
-+        "tx_id": detail.tx_id.as_ref().map(|t| t.to_string()),
-+        "peer_key": detail.peer_key,
-+        "srtt_start_ms": detail.srtt_start_ms,
-+        "srtt_end_ms": detail.srtt_end_ms,
-+        "min_rtt_start_ms": detail.min_rtt_start_ms,
-+        "min_rtt_end_ms": detail.min_rtt_end_ms,
-+        "concurrent_peak": detail.concurrent_peak,
-+        "controller": send.map(|s| s.controller.clone()),
-+        "cwnd_start": send.map(|s| s.cwnd_start),
-+        "cwnd_min": send.and_then(|s| s.cwnd_min),
-+        "cwnd_mean": send.and_then(|s| s.cwnd_mean),
-+        "cwnd_end": send.map(|s| s.cwnd_end),
-+        "congestion_events": send.map(|s| s.congestion_events),
-+        "ack_batches": send.map(|s| s.ack_batches),
-+        "congestion_limited_batches": send.map(|s| s.congestion_limited_batches),
-+        "acked_packets": send.map(|s| s.acked_packets),
-+        "cap_limited_acks": send.map(|s| s.cap_limited_acks),
-+        "cap_holds": send.map(|s| s.cap_holds),
-+        "cap_held_ms": send.map(|s| s.cap_held_ms),
-+        "data_blocked_sent": send.map(|s| s.data_blocked_sent),
-+        "stream_data_blocked_sent": send.map(|s| s.stream_data_blocked_sent),
-+        "source_wait_ms": send.and_then(|s| s.source_wait_ms),
-+        "gate_verdicts": gate_verdicts,
-+        "data_blocked_received": receive.map(|r| r.data_blocked_received),
-+        "stream_data_blocked_received": receive.map(|r| r.stream_data_blocked_received),
-+        "longest_gap_ms": receive.and_then(|r| r.longest_gap_ms),
-+        "announce_wait_ms": receive.map(|r| r.announce_wait_ms),
-+        "throttled": receive.map(|r| r.throttled),
-+    });
-+    if let serde_json::Value::Object(object) = json {
-+        object
-+    } else {
-+        // Unreachable: `json!` of an object literal is always an object.
-+        serde_json::Map::new()
++impl ReplySources {
++    pub(super) fn new(now: Instant) -> Self {
++        Self {
++            peers: HashSet::new(),
++            last_sent: now,
++        }
++    }
++
++    pub(super) fn record(&mut self, peer: SocketAddr, now: Instant) {
++        self.peers.insert(peer);
++        self.last_sent = now;
++    }
++
++    pub(super) fn contains(&self, peer: &SocketAddr) -> bool {
++        self.peers.contains(peer)
++    }
++
++    pub(super) fn idle_since(&self) -> Instant {
++        self.last_sent
 +    }
 +}
 +
-+/// The event type of a completed transfer: `transfer_completed_large` for a
-+/// QUIC transfer that carries its detail (at or above
-+/// [`super::QuicTransferDetail::MIN_BYTES`]), else `transfer_completed`.
-+/// The collector samples `transfer_completed` at 5% of peers
-+/// (`/etc/otelcol-contrib/config.yaml` on nova, `filter/keep_only_transfer_completed`);
-+/// the large ones are rare and are what a slow-transfer investigation reads,
-+/// so they go under their own name, which the collector keeps whole.
-+/// `transfer_failed` is not sampled there, so a failure keeps its name and
-+/// carries the detail as it is.
-+fn completed_event_type(has_detail: bool) -> &'static str {
-+    if has_detail {
-+        "transfer_completed_large"
-+    } else {
-+        "transfer_completed"
-+    }
-+}
-+
- /// The admission priority every ordinary producer uses. `NetworkEfficiency`
- /// is assigned separately, by [`TelemetryReporter::send_event`].
- fn priority_for_event_type(event_type: &str) -> EventPriority {
-@@ -616,7 +690,7 @@ fn priority_for_event_type(event_type: &str) -> EventPriority {
- /// final `other` row, so the exported cardinality never depends on what a
- /// producer names its event. A non-zero `other` means an event type is
- /// missing from this list.
--pub(crate) const KNOWN_EVENT_TYPES: [&str; 78] = [
-+pub(crate) const KNOWN_EVENT_TYPES: [&str; 79] = [
-     // `event_kind_to_string`, in its order.
-     "connect_start",
-     "connect_connected",
-@@ -696,6 +770,7 @@ pub(crate) const KNOWN_EVENT_TYPES: [&str; 78] = [
-     "auto_update_state",
-     "quic_breaker_start",
-     "native_setup_outcome",
-+    "transfer_completed_large",
-     // Must stay last.
-     "other",
- ];
-@@ -1442,13 +1517,30 @@ impl TelemetryWorker {
-     fn transfer_event_to_telemetry(&self, transfer_event: super::TransferEvent) -> TelemetryEvent {
-         let event_type = match &transfer_event {
-             super::TransferEvent::Started { .. } => "transfer_started",
--            super::TransferEvent::Completed { .. } => "transfer_
-```
-
-**File**: `crates/core/src/transport/metrics.rs` (modified, +136/-0)
-```diff
-@@ -5785,6 +5785,38 @@ thread_local! {
-         const { std::cell::RefCell::new(Vec::new()) };
- }
- 
-+/// Test-only: the path figures a completed transfer reported.
-+#[cfg(test)]
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+pub(crate) struct CompletedFigures {
-+    pub(crate) final_cwnd_bytes: Option<u32>,
-+    pub(crate) final_srtt_ms: Option<u32>,
-+    pub(crate) min_rtt_ms: Option<u32>,
-+    pub(crate) lost_packets: Option<u64>,
-+    pub(crate) sent_packets: Option<u64>,
-+    pub(crate) quic: Option<Box<crate::tracing::QuicTransferDetail>>,
-+    pub(crate) direction: TransferDirection,
-+}
-+
-+#[cfg(test)]
-+thread_local! {
-+    static COMPLETED_TEST_LOG: std::cell::RefCell<Vec<(u64, CompletedFigures)>> =
-+        const { std::cell::RefCell::new(Vec::new()) };
-+}
-+
-+/// Test-only: the figures of `stream_id`'s completed transfer events emitted
-+/// on this thread, in order.
-+#[cfg(test)]
-+pub(crate) fn completed_figures_of(stream_id: u64) -> Vec<CompletedFigures> {
-+    COMPLETED_TEST_LOG.with(|log| {
-+        log.borrow()
-+            .iter()
-+            .filter(|(id, _)| *id == stream_id)
-+            .map(|(_, figures)| figures.clone())
-+            .collect()
-+    })
-+}
-+
- #[cfg(test)]
- fn note_transfer_event(stream_id: u64, event: &'static str, transport: TransferTransport) {
-     TRANSFER_TEST_LOG.with(|log| log.borrow_mut().push((stream_id, event, transport)));
-@@ -5821,11 +5853,29 @@ pub fn emit_transfer_completed(
-     total_timeouts: Option<u32>,
-     min_rtt_ms: Option<u32>,
-     peak_flightsize_bytes: Option<u32>,
-+    lost_packets: Option<u64>,
-+    sent_packets: Option<u64>,
-+    quic: Option<Box<crate::tracing::QuicTransferDetail>>,
-     direction: TransferDirection,
-     transport: TransferTransport,
- ) {
-     #[cfg(test)]
-     note_transfer_event(stream_id, "transfer_completed", transport);
-+    #[cfg(test)]
-+    COMPLETED_TEST_LOG.with(|log| {
-+        log.borrow_mut().push((
-+            stream_id,
-+            CompletedFigures {
-+                final_cwnd_bytes,
-+                final_srtt_ms,
-+                min_rtt_ms,
-+                lost_packets,
-+                sent_packets,
-+                quic: quic.clone(),
-+                direction,
-+            },
-+        ))
-+    });
-     let sender_guard = TRANSFER_EVENT_SENDER.read();
-     if let Some(sender) = sender_guard.as_ref() {
-         let event = TransferEvent::Completed {
-@@ -5843,6 +5893,9 @@ pub fn emit_transfer_completed(
-             total_timeouts,
-             min_rtt_ms,
-             peak_flightsize_bytes,
-+            lost_packets,
-+            sent_packets,
-+            quic,
-             direction,
-             transport,
-             timestamp: crate::tracing::telemetry::current_timestamp_ms(),
-@@ -5863,9 +5916,88 @@ pub fn emit_transfer_failed(
-     elapsed_ms: u64,
-     direction: TransferDirection,
-     transport: TransferTransport,
-+) {
-+    emit_transfer_failed_with_detail(
-+        stream_id,
-+        peer_addr,
-+        bytes_transferred,
-+        reason,
-+        elapsed_ms,
-+        direction,
-+        transport,
-+        None,
-+        None,
-+        false,
-+        None,
-+    );
-+}
-+
-+/// Test-only: what a failed transfer reported.
-+#[cfg(test)]
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+pub(crate) struct FailedReport {
-+    pub(crate) bytes_transferred: u64,
-+    pub(crate) reason: String,
-+    pub(crate) lost_packets: Option<u64>,
-+    pub(crate) sent_packets: Option<u64>,
-+    pub(crate) fell_back_to_udp: bool,
-+    pub(crate) quic: Option<Box<crate::tracing::QuicTransferDetail>>,
-+    pub(crate) direction: TransferDirection,
-+}
-+
-+#[cfg(test)]
-+thread_local! {
-+    static FAILED_TEST_LOG: std::cell::RefCell<Vec<(u64, FailedReport)>> =
-+        const { std::cell::RefCell::new(Vec::new()) };
-+}
-+
-+/// Test-only: the failed transfer events of `stream_id` emitted on this
-+/// thread, in order.
-+#[cfg(test)]
-+pub(crate) fn failed_reports_of(stream_id: u64) -> Vec<FailedReport> {
-+    FAILED_TEST_LOG.with(|log| {
-+        log.borrow()
-+            .iter()
-+            .filter(|(id, _)| *id == stream_id)
-+            .map(|(_, report)| report.clone())
-+            .collect()
-+    })
-+}
-+
-+/// [`emit_transfer_failed`] for a QUIC transfer: a send's packets lost and
-+/// sent over the transfer, and the detail of one at or above
-+/// `QuicTransferDetail::MIN_BYTES` (`quic`).
-+#[allow(clippy::too_many_arguments)]
-+pub fn emit_transfer_failed_with_detail(
-+    stream_id: u64,
-+    peer_addr: SocketAddr,
-+    bytes_transferred: u64,
-+    reason: String,
-+    elapsed_ms: u64,
-+    direction: TransferDirection,
-+    transport: TransferTransport,
-+    lost_packets: Option<u64>,
-+    sent_packets: Option<u64>,
-+    fell_back_to_udp: bool,
-+    quic: Option<Box<crate::tracing::QuicTransferDetail>>,
- ) {
-     #[cfg(test)]
-     note_transfer_event(stream_id, "transfer_failed", transport);
-+    #[cfg(test)]
-+    FAILED_TEST_LOG.with(|log| {
-+        log.borrow_mut().push((
-+            stream_id,
-+            FailedReport {
-+   
-```
-
-**File**: `crates/core/src/transport/peer_connection/ack_policy_tests/quic_send.rs` (modified, +468/-0)
-```diff
-@@ -2069,6 +2069,55 @@ fn messages_the_pacer_refuses_go_on_udp_and_are_charged_to_it() {
-     );
- }
- 
-+/// A large stream the path gives up on reports its QUIC attempt as
-+/// `transfer_failed` with its detail before going on UDP, so the time spent
-+/// failing on QUIC is not lost; the UDP send then completes under the same
-+/// id. A small one that falls back reports no failure.
-+#[test]
-+fn a_large_fallback_reports_its_quic_attempt_first() {
-+    run(
-+        "quic-send-large-fallback",
-+        QuicPathLimits::DEFAULT,
-+        |mut rig| async move {
-+            use crate::tracing::{QuicTransferDetail, QuicTransferSide, TransferDirection};
-+            rig.route
-+                .path()
-+                .pace_with(Arc::new(RefusingPacer::default()));
-+            let (large, small) = (StreamId::next(), StreamId::next());
-+            for (id, len) in [
-+                (large, QuicTransferDetail::MIN_BYTES as usize),
-+                (small, 3000),
-+            ] {
-+                rig.e
-+                    .conn
-+                    .outbound_stream_with_id(id, bytes_of(len), None, None, None)
-+                    .await;
-+            }
-+            rig.path.settle(Duration::from_secs(5)).await;
-+            rig.collect_tasks().await;
-+            let failed = crate::transport::metrics::failed_reports_of(large.0 as u64);
-+            assert_eq!(failed.len(), 1, "{failed:?}");
-+            let report = &failed[0];
-+            assert_eq!(report.direction, TransferDirection::Send);
-+            assert!(report.fell_back_to_udp, "{report:?}");
-+            assert!(report.sent_packets.is_some() && report.lost_packets.is_some());
-+            assert!(matches!(
-+                report.quic.as_ref().expect("a detail").side,
-+                QuicTransferSide::Send(_)
-+            ));
-+            assert_eq!(
-+                rig.udp_data().stream_bytes.len(),
-+                QuicTransferDetail::MIN_BYTES as usize + 3000,
-+                "both went on UDP"
-+            );
-+            assert!(
-+                crate::transport::metrics::failed_reports_of(small.0 as u64).is_empty(),
-+                "a small fallback reports no failure"
-+            );
-+        },
-+    );
-+}
-+
- /// A Short past one packet that the pacer refuses after its stream opened is
- /// reset and goes on UDP whole, and the whole message is charged to the
- /// pacer: UDP put all of it on the wire, on top of what the QUIC writes before
-@@ -2265,6 +2314,425 @@ fn pipe_ends_are_counted_by_source_and_cause() {
-     }
- }
- 
-+/// A stream sent on the path reports the path's congestion figures in its
-+/// `transfer_completed`: quinn's smoothed RTT, minimum RTT and window, and the
-+/// packets the path sent and lost while the transfer ran (#6183: these were
-+/// all null on QUIC).
-+#[test]
-+fn a_completed_quic_transfer_reports_the_paths_figures() {
-+    run(
-+        "quic-send-completed-figures",
-+        QuicPathLimits::DEFAULT,
-+        |mut rig| async move {
-+            let sid = StreamId::next();
-+            let total = 3 * FRAGMENT_PAYLOAD_SIZE;
-+            rig.e
-+                .conn
-+                .outbound_stream_with_id(sid, bytes_of(total), None, None, None)
-+                .await;
-+            rig.path.settle(Duration::from_secs(1)).await;
-+            rig.collect_tasks().await;
-+            let figures = crate::transport::metrics::completed_figures_of(sid.0 as u64);
-+            let [figures] = figures.as_slice() else {
-+                panic!("one completed event, got {figures:?}");
-+            };
-+            let stats = rig.route.path().figures().expect("quinn is sound");
-+            assert!(figures.final_srtt_ms.is_some(), "{figures:?}");
-+            assert!(
-+                figures.final_cwnd_bytes.is_some_and(|w| w > 0),
-+                "{figures:?}"
-+            );
-+            let min = figures.min_rtt_ms.expect("quinn has a minimum RTT");
-+            assert!(
-+                u128::from(min) <= stats.srtt.as_millis() + 1,
-+                "{figures:?} {stats:?}"
-+            );
-+            let sent = figures.sent_packets.expect("sent while it ran");
-+            assert!(sent >= 3, "at least one packet a fragment: {figures:?}");
-+            assert_eq!(figures.lost_packets, Some(0), "a clean link loses nothing");
-+        },
-+    );
-+}
-+
-+/// A large stream (at least `QuicTransferDetail::MIN_BYTES`, here exactly
-+/// that) is reported at BOTH ends of the hop with the detail that says why it
-+/// took the time it did: the operation it carries (from its metadata) and the
-+/// far end's key at both; the controller and the connection's
-+/// acknowledgement and window figures at the sender only; the receiver's own
-+/// gaps at the receiver only. A stream one byte smaller gets no detail and
-+/// no receive-side event, so the event volume of small transfers does not
-+/// change.
-+#[test]
-+fn a_large_quic_transfer_is_reported_at_both_ends_with_its_detail() {
-+    run(
-+        "quic-send-large-detail",
-+        QuicPath
-```
-
-**File**: `crates/core/src/transport/peer_connection/outbound_stream.rs` (modified, +6/-0)
-```diff
-@@ -861,6 +861,9 @@ pub(super) async fn send_stream<S: super::super::Socket, T: TimeSource>(
-         Some(end.rto_expiries),
-         end.min_rtt_ms,
-         Some(peak_flightsize.min(u32::MAX as usize) as u32),
-+        None,
-+        None,
-+        None,
-         TransferDirection::Send,
-         TransferTransport::Udp,
-     );
-@@ -1541,6 +1544,9 @@ where
-         Some(end.rto_expiries),
-         end.min_rtt_ms,
-         Some(peak_flightsize.min(u32::MAX as usize) as u32),
-+        None,
-+        None,
-+        None,
-         TransferDirection::Send,
-         TransferTransport::Udp,
-     );
-```
-
-**File**: `crates/core/src/transport/peer_connection/quic_send.rs` (modified, +202/-40)
-```diff
-@@ -30,11 +30,11 @@ use super::{OutboundStreamResult, StreamId};
- use crate::simulation::TimeSource;
- use crate::tracing::{TransferDirection, TransferTransport};
- use crate::transport::congestion_control::CongestionController;
--use crate::transport::metrics::{
--    PipeDropCause, emit_transfer_completed, emit_transfer_failed, emit_transfer_started,
--};
-+use crate::transport::metrics::{PipeDropCause, emit_transfer_started};
-+use crate::transport::quic::path::transfer::{self, EndObservations, FiguresSource, TransferWatch};
- use crate::transport::quic::path::{
--    BoundedSend, NextStep, NotOpened, QuicSendError, SendDeadlines, SendFailure, SendKind,
-+    BoundedSend, NextStep, NotOpened, PathFigures, QuicSendError, SendDeadlines, SendFailure,
-+    SendKind,
- };
- use crate::transport::quic::upgrade::data_route::DataRoute;
- use crate::transport::sent_packet_tracker::SentPacketTracker;
-@@ -177,10 +177,21 @@ struct PathTransfer<T> {
-     bytes: u64,
-     time_source: T,
-     started: Duration,
-+    /// The path's figures when the transfer started, for its loss.
-+    at_start: Option<PathFigures>,
-+    /// A large transfer's watch, for its detail ([`TransferWatch`]).
-+    watch: Option<TransferWatch>,
- }
- 
- impl<T: TimeSource> PathTransfer<T> {
--    fn start(stream_id: StreamId, remote_addr: SocketAddr, bytes: u64, time_source: T) -> Self {
-+    fn start(
-+        stream_id: StreamId,
-+        remote_addr: SocketAddr,
-+        bytes: u64,
-+        time_source: T,
-+        figures: &FiguresSource,
-+        metadata: Option<&[u8]>,
-+    ) -> Self {
-         emit_transfer_started(
-             stream_id.0 as u64,
-             remote_addr,
-@@ -189,39 +200,46 @@ impl<T: TimeSource> PathTransfer<T> {
-             TransferTransport::Quic,
-         );
-         let started = time_source.now();
-+        let at_start = figures.figures();
-+        let watch =
-+            TransferWatch::start(figures, at_start, bytes, metadata, TransferDirection::Send);
+ impl EventListenerState {
+     fn new(expected_inbound: Arc<dyn InboundExpectations>) -> Self {
          Self {
-             stream_id,
-             remote_addr,
-             bytes,
-             time_source,
-             started,
-+            at_start,
-+            watch,
-         }
-     }
- 
-     fn elapsed(&self) -> Duration {
-         self.time_source.now().saturating_sub(self.started)
-     }
- 
--    fn completed(self) -> OutboundStreamResult {
-+    /// The transfer ended sent, with the path's figures `at_end`; a pipe gives
-+    /// the time it waited on its inbound stream as `source_wait`
-+    /// ([`transfer::emit_completed`]).
-+    fn completed(
-+        self,
-+        at_end: Option<PathFigures>,
-+        source_wait: Option<Duration>,
-+    ) -> OutboundStreamResult {
-         let elapsed = self.elapsed();
-         let stream_id = self.stream_id.0 as u64;
--        emit_transfer_completed(
-+        let detail = self
-+            .watch
-+            .and_then(|watch| watch.finish(at_end, EndObservations::Send { source_wait }));
-+        transfer::emit_completed(
-             stream_id,
-             self.remote_addr,
-             self.bytes,
--            elapsed.as_millis() as u64,
--            self.bytes * 1000 / elapsed.as_millis().max(1) as u64,
--            None,
--            None,
--            None,
--            None,
--            None,
--            None,
--            None,
--            None,
--            None,
-+            elapsed,
-+            self.at_start,
-+            at_end,
-+            detail,
-             TransferDirection::Send,
--            TransferTransport::Quic,
+@@ -3907,6 +3960,7 @@ impl EventListenerState {
+             client_waiting_transaction: Vec::new(),
+             awaiting_connection: Default::default(),
+             pending_op_results: HashMap::new(),
++            reply_sources: HashMap::new(),
+             last_pending_op_cleanup: Instant::now(),
+             awaiting_connection_txs: HashMap::new(),
+             native_pending: HashSet::new(),
+@@ -8915,6 +8969,230 @@ pub(crate) mod tests {
+              just its call site. Block:\n{body}"
          );
-         Ok(TransferStats {
-             stream_id,
-@@ -242,17 +260,71 @@ impl<T: TimeSource> PathTransfer<T> {
- 
-     /// The transfer is gone: stream-scoped, like a UDP stream that failed. The
-     /// connection stays up, and the operation layer retries with a fresh id.
--    fn failed(self, outcome: &BoundedSend) -> OutboundStreamResult {
--        emit_transfer_failed(
-+    /// A large transfer's event carries its detail up to the failure, from
-+    /// the path's figures `at_end` (and a pipe's `source_wait`).
-+    fn failed(
-+        self,
-+        outcome: &BoundedSend,
-+        at_end: Option<PathFigures>,
-+        source_wait: Option<Duration>,
-+    ) -> OutboundStreamResult {
-+        let remote_addr = self.remote_addr;
-+        self.report_failed(outcome, at_end, source_wait, false);
-+        Err(TransportError::OutboundStreamFailed(remote_addr))
-+    }
-+
-+    /// The path gave up and the message goes on UDP: report a large
-+    /// transfer's QUIC attempt as failed first, with its detail, so a hop
-+    /// that spent its time failing on QUIC and then went through on UDP
-+    /// shows why. The UDP send reports itself, under the same stream id. A
-+    /// small one reports nothing here, as before: it has no detail, and
-+    /// `transfer_failed` is not sampled, so every small fallback would add
-+    /// an event. `at_end` is read only for a large one.
-+    fn fell_back(
-+        self,
-+        outcome: &BoundedSend,
-+        at_end: impl FnOnce() -> Option<PathFigures>,
-+
+     }
++    /// A CONNECT request for `tx` and an upstream `Rejected` for it: one
++    /// awaits a reply, the other does not.
++    fn connect_request_and_rejection(
++        tx: crate::message::Transaction,
++    ) -> (crate::message::NetMessage, crate::message::NetMessage) {
++        use crate::message::{NetMessage, NetMessageV1};
++        use crate::operations::connect::{ConnectMsg, ConnectRequest};
++        use crate::ring::{Location, PeerKeyLocation};
++        let joiner: 
 ```
 
-**File**: `crates/core/src/transport/quic.rs` (modified, +5/-0)
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/dispatch.rs` (modified, +81/-1)
 ```diff
-@@ -1673,6 +1673,11 @@ impl QuicConnection {
-         self.closer.close(code);
-     }
+@@ -144,7 +144,7 @@ impl P2pConnManager {
+             tx_type = %msg.id().transaction_type()
+         );
  
-+    /// The key the peer proved in the handshake.
-+    pub(crate) fn peer(&self) -> &PeerKey {
-+        &self.peer
+-        let pending_op_result = state.pending_op_results.get(msg.id()).cloned();
++        let pending_op_result = waiter_for_message(state, &msg, source_addr);
+ 
+         GlobalExecutor::spawn(
+             process_message_decoupled(
+@@ -441,6 +441,86 @@ impl P2pConnManager {
+     }
+ }
+ 
++/// The waiting driver `msg` from `source` is passed to, if any.
++///
++/// A reply from a remote peer reaches the driver only if this node sent a
++/// request for the transaction to that peer ([`ReplySources`]). Anything else
++/// for the transaction is handled as if no driver were waiting. A message with
++/// no source was produced by this node; a transaction no request was recorded
++/// for is not checked; nor is a message that does not answer a request this
++/// node sent (see [`answers_a_sent_request`]).
++pub(super) fn waiter_for_message(
++    state: &EventListenerState,
++    msg: &NetMessage,
++    source: Option<SocketAddr>,
++) -> Option<Sender<WaiterReply>> {
++    let tx = msg.id();
++    let sender = state.pending_op_results.get(tx)?;
++    if !answers_a_sent_request(msg) {
++        return Some(sender.clone());
 +    }
++    if let (Some(source), Some(sources)) = (source, state.reply_sources.get(tx)) {
++        if !sources.contains(&source) {
++            tracing::debug!(
++                %tx,
++                %source,
++                "Message for a waiting transaction from a peer no request for it \
++                 was sent to; not passed to the waiting driver"
++            );
++            return None;
++        }
++    }
++    Some(sender.clone())
++}
 +
-     /// This connection's record of the QUIC transmits the egress cap holds.
-     pub(crate) fn cap_holds(&self) -> Arc<socket::CapHolds> {
-         self.cap_holds.clone()
++/// Whether `msg` comes back from a peer this node sent a request to. A
++/// `ConnectMsg::ConnectFailed` does not: a joiner sends it upstream, along the
++/// path its request came, to report an acceptor it could not reach, so it
++/// reaches a relay's waiter from the peer that sent the relay the request.
++fn answers_a_sent_request(msg: &NetMessage) -> bool {
++    !matches!(
++        msg,
++        NetMessage::V1(NetMessageV1::Connect(
++            crate::operations::connect::ConnectMsg::ConnectFailed { .. }
++        ))
++    )
++}
++
++/// Records `target` as a peer a reply to `msg`'s transaction may come from,
++/// when `msg` is a request that awaits a reply and a driver is waiting on the
++/// transaction. Replies and other messages sent for the transaction (for
++/// example an answer sent upstream) record nothing.
++pub(super) fn record_request_target(
++    state: &mut EventListenerState,
++    msg: &NetMessage,
++    target: SocketAddr,
++    now: Instant,
++) {
++    let tx = *msg.id();
++    if !is_outbound_request_awaiting_reply(msg) || !state.pending_op_results.contains_key(&tx) {
++        return;
++    }
++    state
++        .reply_sources
++        .entry(tx)
++        .or_insert_with(|| ReplySources::new(now))
++        .record(target, now);
++}
++
++/// Drops the reply sources of transactions no driver is waiting on and no
++/// request was sent for in the last [`REPLY_SOURCES_IDLE`].
++pub(super) fn sweep_reply_sources(state: &mut EventListenerState, now: Instant) {
++    let EventListenerState {
++        pending_op_results,
++        reply_sources,
++        ..
++    } = state;
++    reply_sources.retain(|tx, sources| {
++        pending_op_results.contains_key(tx)
++            || now.saturating_duration_since(sources.idle_since()) < REPLY_SOURCES_IDLE
++    });
++}
++
+ /// Decide whether an `OpExecutionPayload`'s reply callback gets installed
+ /// into `pending_op_results[tx]`.
+ ///
+```
+
+---
+
+### Incident Patch 3: `fe6afd37` (2026-12-06)
+**Commit Message**: test: make the chat delegate over-memory test independent of host load (#6659)
+
+**File**: `crates/core/src/wasm_runtime/engine/compile_worker/tests.rs` (modified, +14/-1)
+```diff
+@@ -1376,12 +1376,25 @@ mod process {
+ 
+     /// The bundled River chat delegate under a data cap far below its need: the
+     /// real compile runs out of memory and is classified as such, not as a crash.
++    ///
++    /// The private memory this compile needs depends on how many of the
++    /// worker's compile threads are working at once, which the scheduler
++    /// decides. Measured on a 16-core host: about 70 MiB when all four pool
++    /// threads run, 40 to 44 MiB with one. A cap between the two is refused
++    /// on an idle host and accepted on a loaded one (64 MiB was: 5 of 96
++    /// compiles accepted at load 41). The cap here is below the one-thread
++    /// figure, so no schedule fits the compile under it.
+     #[test]
+     fn the_bundled_chat_delegate_under_a_tight_data_cap_is_over_memory_not_a_crash() {
++        const CAP: u64 = 24 * MIB;
+         let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+             .join("tests/data/compile_worker/chat_delegate.wasm");
+         let code = std::fs::read(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
+-        let (r, v) = run(None, caps(60_000, 64 * MIB, 60_000), &code);
++        // The worker itself starts and compiles a small module under the same
++        // cap, so the refusal below is the delegate's compile running out.
++        let (r, v) = run(None, caps(60_000, CAP, 60_000), &valid());
++        assert!(matches!(v, Verdict::Accepted { .. }), "{v:?} {r:?}");
++        let (r, v) = run(None, caps(60_000, CAP, 60_000), &code);
+         assert_eq!(v, Verdict::Refused(CompileRefusal::OverMemory), "{r:?}");
+         assert_parent_healthy();
+     }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6650** (2026-12-06): feat(hosting): unified 5-axis hosting decision and legacy policy removal (#6636) (@sanity)
-- **PR #6648** (2026-12-06): fix(router): price transfer speed beyond the sampled range and sample it at relays (@sanity)
-- **PR #6647** (2026-12-06): feat(telemetry): per-transfer QUIC detail for every transfer >= 256 KiB (@sanity)
-- **PR #6646** (2026-12-06): feat(hosting): common admission path, offer decline, demand-signal fixes, and observation telemetry (#6636) (@sanity)
-- **PR #6644** (2026-12-06): fix(server): share one GET per web contract and follow its progress (@sanity)
-- **PR #6640** (2026-12-06): refactor(hosting): remove dead placement-migration, Greedy-Dual, and shadow code (@sanity)
+- **PR #6665** (2026-12-06): fix: deliver replies to a waiting operation only from peers it was sent to (@sanity)
+- **PR #6662** (2026-12-06): build: sync main to 0.2.173 after release (@sanity)
+- **PR #6659** (2026-12-06): test: make the chat delegate over-memory test independent of host load (@sanity)
+- **PR #6657** (2026-12-06): fix: replace unwritable auto-update lockout files instead of failing (@sanity)
+- **PR #6656** (closed): fix: do not count TERM/INT/HUP stop signals as post-update crashes (@sanity)
+- **PR #6655** (2026-12-06): ci: rehearse the next major version bump daily (@sanity)
 
 ---
 
@@ -2954,36 +2297,59 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. router): price transfer speed beyond the sampled range and sample it at relays
+## X. replace unwritable auto-update lockout files instead of failing
 
 **RULE**:
-When implementing operations in `.claude/rules/operations.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/bin/commands/auto_update.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1260f2a4`: router): price transfer speed beyond the sampled range and sample it at relays. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aa0edc7e`: replace unwritable auto-update lockout files instead of failing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/operations.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/bin/commands/auto_update.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  → A relay that fully assembled a piped GET stream records a TIMED
-    `Success` for the downstream peer (`relay_stream_route_outcome`, #6643)
-    when the stream has at least `RELAY_SAMPLE_MIN_PAYLOAD` bytes and a
-    measurable arrival span (the stream buffer's `arrival_span`, never
-    claim-to-assembled). Anything smaller, unassembled or unmeasurable keeps
-    `SuccessUntimed`; one sample's rate is capped at `RELAY_SAMPLE_MAX_RATE`.
+pub(crate) const LOCKOUT_RETRY_FILE: &str = "update_lockout_retry";
+
+/// The install-failure lockout counter (#3934).
+pub(crate) const UPDATE_FAILURES_FILE: &str = "update_failures";
+/// * Writing `1` bounds the damage. The counter used to be written in place
+///   (`fs::write`, not atomic), so a power cut during an older binary's
+///   record could leave a truncated, hence unparseable, counter, and a manual
+///   edit can still produce one. Persisting `MAX + 1` for that would turn one
+    match fs::read_to_string(dir.join(UPDATE_FAILURES_FILE)) {
+    let path = dir.join(UPDATE_FAILURES_FILE);
+        let raw = count.to_string();
+        // Replaced through a temporary and a rename, so a read-only or
+        // foreign-owned counter in a writable directory still counts (#5763).
+        // If that fails, the in-place write is still tried: it is all that
+        // was tried before, so this never records less than it used to.
+        //
+        // The in-place fallback serves a directory the temporary cannot be
+        // created in (read-only or not ours) that still holds a counter this
+        // process may write, which is all the old code could record. A
+        // foreign-owned 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+const LOCKOUT_RETRY_FILE: &str = "update_lockout_retry";
+/// * Writing `1` bounds the damage. `fs::write` is not atomic, so a power cut
+///   during [`record_update_failure_at`] can leave a truncated — hence
+///   unparseable — counter. Persisting `MAX + 1` for that would turn one
+    match fs::read_to_string(dir.join("update_failures")) {
+    let path = dir.join("update_failures");
+        let _write = fs::write(&path, count.to_string());
+    let _rm = fs::remove_file(dir.join("update_failures"));
+    let counter = dir.join("update_failures");
+    match fs::read_to_string(dir.join("update_failures")) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1260f2a4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aa0edc7e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

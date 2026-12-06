@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T23:13:42.941Z",
+  "last_updated": "2026-12-06T23:23:51.533Z",
   "total_verified_learnings": 9241,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31661,
+  "total_items": 31663,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6d9b85fee97cdba047dee9a6b2462cefa4b50a9b3ec1c91cedd146806a1d3ef5",
+      "content_hash": "ccc78d901c2b308d9678f2b96cf18cdc1f906d385edb0e1de3d89b20e75d0bcd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T21:30:17.490Z"
+      "persisted_at": "2026-12-06T23:23:51.329Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c1a2a2874e8704f9325ba47c5637be6364700a3bb8444756935194229f008310",
+      "content_hash": "4f3f2f14638f4183778a8babfd7c20e5dfafb9b720b8e4cb5db3a8bc44fc9676",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T21:30:17.733Z"
+      "persisted_at": "2026-12-06T23:23:51.533Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "12fe8488d1c0f20328eac5038cbe720b107c300d7928d2151f5538e80bcd77e8",
+      "content_hash": "976ff56985e441bd04bf0a13975999d0a1724d7f3feb3f57ba0ebe1cea8105bc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T23:13:42.565Z"
+      "persisted_at": "2026-12-06T23:23:49.274Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8516196781cfa17cc1281baea1128f66a49f3682cff4ef806e62a0dabe6b75b",
+      "content_hash": "9c853631be21f2ed58ad4c476292fe5e7ad80b955cdfd1a1d7023f793607ab41",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T23:13:42.941Z"
+      "persisted_at": "2026-12-06T23:23:49.513Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "35ba5c2b",
-      "content_hash": "1118d23ccfc48e420a30fda4b36a25265b440d8e311e498e714e14c279b49ffd",
+      "source_version": "a8a74779",
+      "content_hash": "c9ed00ba59fb79cc33650f66fa904b1d2eb1494fad2f68266aad75d41e98a7df",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T17:15:03.309Z"
+      "persisted_at": "2026-12-06T23:23:44.156Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "35ba5c2b",
-      "content_hash": "3f184c9106c5694525d6d1f321a035977795005865cb00e88cb59cfad6bf2a3c",
+      "source_version": "a8a74779",
+      "content_hash": "94277ed9b7f714c686dc648a0de467483c5a45c8ca1603da1ef3566dde0ac8ae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T17:15:03.584Z"
+      "persisted_at": "2026-12-06T23:23:44.409Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "ebfefe0e10e75dc60a8db19e1175dee924330da51fc0c7626598fadaf1c2b8c5",
+      "content_hash": "ffdc3eebf36743a57f76c4e8a87a65e77ad2606a2ff644a114b1d931fe4849b6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T17:18:24.605Z"
+      "persisted_at": "2026-12-06T23:23:48.007Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "731ef10739b746e1017699b38b30f50d09bc966b04753c71c16468801554f197",
+      "content_hash": "3cc018c5f22fd1ee279d27b632bc9bd085bad91070c26218a48b57d63c7d8adf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T17:18:24.930Z"
+      "persisted_at": "2026-12-06T23:23:48.253Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -222952,8 +222952,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "35ba5c2b",
-      "content_hash": "a7bd62292c1f432ea3c5494508112fee7c959a1f0a9555b6b8586e06f359a1e6",
+      "source_version": "a8a74779",
+      "content_hash": "7320cfd0b2de99de8228b0ea55e42de7bbbbf36b0cac51509c25edccaa90a88b",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -223346,6 +223346,11 @@
           "number": 12641,
           "title": "price transfer speed beyond the sampled range and sample it at relays",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12670,
+          "title": "replace unwritable auto-update lockout files instead of failing",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223353,7 +223358,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T17:15:02.223Z",
+      "verified_at": "2026-12-06T23:23:43.268Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264583,9 +264588,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "cc251363c3ac306256a41887e47469ab71591e9d305e814b4fefe4f254bfce16",
+      "content_hash": "9d41fcc20e3635258d058730d6b332277ce697fec0ab14365ef3e8470f2e8dc0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T21:30:17.218Z"
+      "persisted_at": "2026-12-06T23:23:51.090Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -422897,13 +422902,13 @@
       "item_id": "candidate_directive-bench-drive-embedding-load-with-independent-clients",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-UV8K-bench-drive-embedding-load-with-independent-clients.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WWX7-bench-drive-embedding-load-with-independent-clients.md",
       "title": "bench): drive embedding load with independent clients",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "309a571387a59c8e4923754e0e0ae1e06fff4b3cacf34ebd3e872bb1dbed742a",
+      "content_hash": "db9e412d301d02ee2d5a7225cc5714236e51c100f0ba12bf107d30173a2bd7f7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T21:30:16.875Z"
+      "persisted_at": "2026-12-06T23:23:50.831Z"
     },
     "rule-12234": {
       "learning_id": "rule-12234",
@@ -437181,13 +437186,13 @@
       "item_id": "candidate_directive-tooltips-fix-exception-when-a-hovered-channel-name-is-removed",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JVAE-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WVIZ-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
       "title": "tooltips: Fix exception when a hovered channel name is removed.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a8b6aac0df4ff57c475f18600281ac4ac148228f1f6aea1bdbe006d94a7849e",
+      "content_hash": "514d0573d90b232acdbf3b3f07f0d2798c8a621734e829063e72e11beedac7fb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T23:13:42.182Z"
+      "persisted_at": "2026-12-06T23:23:49.019Z"
     },
     "rule-12616": {
       "learning_id": "rule-12616",
@@ -439796,6 +439801,32 @@
       "content_hash": "03fae306e5df4e3f0249cb00f8094bf8c3d528e55442afef36e2c09b026dec5f",
       "domain_letter": "H",
       "persisted_at": "2026-12-06T22:56:59.470Z"
+    },
+    "rule-12670": {
+      "learning_id": "rule-12670",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12670,
+      "title": "replace unwritable auto-update lockout files instead of failing",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "a8a74779",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T23:23:43.268Z"
+    },
+    "candidate_directive-replace-unwritable-auto-update-lockout-files-instead-of-failing": {
+      "item_id": "candidate_directive-replace-unwritable-auto-update-lockout-files-instead-of-failing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WUJ2-replace-unwritable-auto-update-lockout-files-instead-of-failing.md",
+      "title": "replace unwritable auto-update lockout files instead of failing",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "953491e2e931136798add869500d3cc6f3672bcb2ca8f27e42de99290f85b139",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T23:23:47.730Z"
     }
   },
   "ai-builder-brain": {

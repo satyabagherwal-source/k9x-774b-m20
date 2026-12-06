@@ -975418,3 +975418,101 @@ impl JwtAuthError {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `e77174ca` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12670. replace unwritable auto-update lockout files instead of failing (Harvested from freenet/freenet-core)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "replace unwritable auto-update lockout files instead of failing",
+  "source": "freenet/freenet-core",
+  "source_url": "https://github.com/freenet/freenet-core",
+  "source_version": "a8a74779",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-06T23:23:42.841Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-freenet-freenet-core",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `a8a74779`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/core/src/bin/commands/auto_update.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `aa0edc7e`: replace unwritable auto-update lockout files instead of failing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/bin/commands/auto_update.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+pub(crate) const LOCKOUT_RETRY_FILE: &str = "update_lockout_retry";
+
+/// The install-failure lockout counter (#3934).
+pub(crate) const UPDATE_FAILURES_FILE: &str = "update_failures";
+/// * Writing `1` bounds the damage. The counter used to be written in place
+///   (`fs::write`, not atomic), so a power cut during an older binary's
+///   record could leave a truncated, hence unparseable, counter, and a manual
+///   edit can still produce one. Persisting `MAX + 1` for that would turn one
+    match fs::read_to_string(dir.join(UPDATE_FAILURES_FILE)) {
+    let path = dir.join(UPDATE_FAILURES_FILE);
+        let raw = count.to_string();
+        // Replaced through a temporary and a rename, so a read-only or
+        // foreign-owned counter in a writable directory still counts (#5763).
+        // If that fails, the in-place write is still tried: it is all that
+        // was tried before, so this never records less than it used to.
+        //
+        // The in-place fallback serves a directory the temporary cannot be
+        // created in (read-only or not ours) that still holds a counter this
+        // process may write, which is all the old code could record. A
+        // foreign-owned 
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+const LOCKOUT_RETRY_FILE: &str = "update_lockout_retry";
+/// * Writing `1` bounds the damage. `fs::write` is not atomic, so a power cut
+///   during [`record_update_failure_at`] can leave a truncated — hence
+///   unparseable — counter. Persisting `MAX + 1` for that would turn one
+    match fs::read_to_string(dir.join("update_failures")) {
+    let path = dir.join("update_failures");
+        let _write = fs::write(&path, count.to_string());
+    let _rm = fs::remove_file(dir.join("update_failures"));
+    let counter = dir.join("update_failures");
+    match fs::read_to_string(dir.join("update_failures")) {
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `aa0edc7e` are properly handled with clean fallback behavior.

@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T22:56:53.560Z",
-  "total_cycles_completed": 15843,
-  "total_learnings_persisted": 15843,
-  "total_rules_promoted": 13717,
+  "last_updated": "2026-12-06T23:23:43.594Z",
+  "total_cycles_completed": 15844,
+  "total_learnings_persisted": 15844,
+  "total_rules_promoted": 13718,
   "history": [
-    {
-      "timestamp": "2026-12-06T00:14:20.034Z",
-      "repository": "Mintplex-Labs/anything-llm",
-      "learningId": "learn-github-mintplex-labs-anything-llm",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T00:24:54.985Z",
       "repository": "intfloat/multilingual-e5-small",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-06T22:56:53.560Z",
       "repository": "vespa-engine/vespa",
       "learningId": "learn-github-vespa-engine-vespa",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T23:23:43.594Z",
+      "repository": "freenet/freenet-core",
+      "learningId": "learn-github-freenet-freenet-core",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
