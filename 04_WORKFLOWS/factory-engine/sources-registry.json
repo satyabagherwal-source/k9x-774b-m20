@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T16:39:58.021Z",
-    "lastVerified": "2026-12-06T16:39:58.021Z",
+    "lastChecked": "2026-12-06T16:56:16.826Z",
+    "lastVerified": "2026-12-06T16:56:16.826Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -141,12 +141,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T15:49:09.644Z",
-    "lastVerified": "2026-12-06T15:49:09.644Z",
+    "lastChecked": "2026-12-06T16:56:16.814Z",
+    "lastVerified": "2026-12-06T16:56:16.814Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -155,7 +155,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "41f79535"
   },
   "rtk-ai-rtk": {
     "name": "rtk-ai/rtk",
@@ -464,12 +465,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "kubernetes-sigs-aws-load-balancer-controller": {
-    "name": "kubernetes-sigs/aws-load-balancer-controller",
+    "name": "aws-load-balancer-controller",
     "officialUrl": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T17:21:37.662Z",
-    "lastVerified": "2026-12-05T17:21:37.662Z",
+    "lastChecked": "2026-12-06T16:56:09.244Z",
+    "lastVerified": "2026-12-06T16:56:09.244Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
@@ -478,7 +479,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "c589078a"
   },
   "smallstep-cli": {
     "name": "cli",
@@ -1153,8 +1155,8 @@
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T07:38:42.109Z",
-    "lastVerified": "2026-12-06T07:38:42.109Z",
+    "lastChecked": "2026-12-06T16:56:11.776Z",
+    "lastVerified": "2026-12-06T16:56:11.776Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -2640,9 +2642,9 @@
   "boardgameio-boardgame.io": {
     "name": "boardgame.io",
     "officialUrl": "https://github.com/boardgameio/boardgame.io",
-    "lastChecked": "2026-12-03T22:37:44.876Z",
+    "lastChecked": "2026-12-06T16:56:06.758Z",
     "revisionIdentifier": "47adef2b",
-    "lastVerified": "2026-12-03T22:37:44.876Z"
+    "lastVerified": "2026-12-06T16:56:06.758Z"
   },
   "permify-permify": {
     "name": "permify",
@@ -3730,9 +3732,9 @@
   "kuberwastaken-claurst": {
     "name": "claurst",
     "officialUrl": "https://github.com/Kuberwastaken/claurst",
-    "lastChecked": "2026-12-05T07:55:51.261Z",
+    "lastChecked": "2026-12-06T16:56:01.786Z",
     "revisionIdentifier": "62b1b79f",
-    "lastVerified": "2026-12-05T07:55:51.261Z"
+    "lastVerified": "2026-12-06T16:56:01.786Z"
   },
   "hf-google-bert-bert-base-uncased": {
     "name": "google-bert/bert-base-uncased",
@@ -5026,9 +5028,9 @@
   "tako8ki-gobang": {
     "name": "gobang",
     "officialUrl": "https://github.com/TaKO8Ki/gobang",
-    "lastChecked": "2026-12-05T15:26:57.872Z",
+    "lastChecked": "2026-12-06T16:56:14.212Z",
     "revisionIdentifier": "7b1b5f7e",
-    "lastVerified": "2026-12-05T15:26:57.872Z"
+    "lastVerified": "2026-12-06T16:56:14.212Z"
   },
   "gary23w-f-ck_data_brokers": {
     "name": "gary23w/f-ck_data_brokers",
@@ -9464,9 +9466,9 @@
   "bourd-dev-seo-skills": {
     "name": "seo-skills",
     "officialUrl": "https://github.com/bourd-dev/seo-skills",
-    "lastChecked": "2026-12-02T14:23:38.907Z",
+    "lastChecked": "2026-12-06T16:56:04.239Z",
     "revisionIdentifier": "4b0005f6e6",
-    "lastVerified": "2026-12-02T14:23:38.907Z"
+    "lastVerified": "2026-12-06T16:56:04.239Z"
   },
   "mohamedrejeb-calf": {
     "name": "Calf",
