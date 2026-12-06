@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T01:07:42.204Z",
-  "total_cycles_completed": 15656,
-  "total_learnings_persisted": 15656,
-  "total_rules_promoted": 13545,
+  "last_updated": "2026-12-06T01:18:54.760Z",
+  "total_cycles_completed": 15658,
+  "total_learnings_persisted": 15658,
+  "total_rules_promoted": 13546,
   "history": [
-    {
-      "timestamp": "2026-12-05T07:44:55.532Z",
-      "repository": "pulumi/pulumi",
-      "learningId": "learn-github-pulumi-pulumi",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T07:55:54.896Z",
-      "repository": "nvidia/Nemotron-3-Diarization",
-      "learningId": "learn-huggingface-nvidia-nemotron-3-diarization",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T07:56:09.085Z",
       "repository": "pingcap/autoflow",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-06T01:07:42.204Z",
       "repository": "sweetpad-dev/sweetpad",
       "learningId": "learn-github-sweetpad-dev-sweetpad",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T01:18:44.982Z",
+      "repository": "google/gemma-4-31B-it",
+      "learningId": "learn-huggingface-google-gemma-4-31b-it",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T01:18:54.760Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T01:07:45.951Z",
-    "lastVerified": "2026-12-06T01:07:45.951Z",
+    "lastChecked": "2026-12-06T01:18:58.693Z",
+    "lastVerified": "2026-12-06T01:18:58.693Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -234,9 +234,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-06T00:36:23.782Z",
+    "lastChecked": "2026-12-06T01:18:56.729Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-06T00:36:23.782Z"
+    "lastVerified": "2026-12-06T01:18:56.729Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -560,8 +560,8 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T20:10:37.782Z",
-    "lastVerified": "2026-12-05T20:10:37.782Z",
+    "lastChecked": "2026-12-06T01:18:51.376Z",
+    "lastVerified": "2026-12-06T01:18:51.376Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -594,9 +594,9 @@
   "surrealdb-surrealdb": {
     "name": "surrealdb",
     "officialUrl": "https://github.com/surrealdb/surrealdb",
-    "lastChecked": "2026-12-05T02:35:35.458Z",
+    "lastChecked": "2026-12-06T01:18:53.995Z",
     "revisionIdentifier": "1b73f91b",
-    "lastVerified": "2026-12-05T02:35:35.458Z"
+    "lastVerified": "2026-12-06T01:18:53.995Z"
   },
   "hf-qwen-qwen3.8-27b": {
     "name": "Qwen/Qwen3.8-27B",
@@ -3722,14 +3722,14 @@
     "officialUrl": "https://github.com/dosco/graphjin",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T04:07:32.705Z",
-    "lastVerified": "2026-12-05T04:07:32.705Z",
+    "lastChecked": "2026-12-06T01:18:53.484Z",
+    "lastVerified": "2026-12-06T01:18:53.484Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "3790e67779b82595fb7ad0bf6b47a0c4be4965a1bbe723b22af1aa6f0be071c5",
+    "contentHash": "6189eaf1c05d4c8f51b4e1f6b4c2419e3aa767f64926ade832316d782a8060e0",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6655,12 +6655,12 @@
     "officialUrl": "https://huggingface.co/google/gemma-4-31B-it",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-02T03:05:53.234Z",
-    "lastVerified": "2026-12-02T03:05:53.234Z",
+    "lastChecked": "2026-12-06T01:18:43.970Z",
+    "lastVerified": "2026-12-06T01:18:43.970Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-google-gemma-4-31b-it",
-    "contentHash": "42ddcfa9a7d2c31961aed3e0d8d3857ab6d33f067e1d31a38a216f6264f51e7a",
+    "contentHash": "089f8a4e26395d754fcf9d4bc53f114f623a135706fbfd7e5d9078a9a7f80dac",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -8550,12 +8550,12 @@
     "lastVerified": "2026-12-04T21:59:47.286Z"
   },
   "pola-rs-polars": {
-    "name": "pola-rs/polars",
+    "name": "polars",
     "officialUrl": "https://github.com/pola-rs/polars",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T20:24:51.631Z",
-    "lastVerified": "2026-12-04T20:24:51.631Z",
+    "lastChecked": "2026-12-06T01:18:41.433Z",
+    "lastVerified": "2026-12-06T01:18:41.433Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pola-rs-polars",
@@ -8564,7 +8564,8 @@
     "recentFixesCount": 12,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "bb50785e"
   },
   "hf-vllm-sr-d3": {
     "name": "vllm-sr/d3",
@@ -11808,12 +11809,12 @@
     "lastVerified": "2026-12-03T11:12:12.996Z"
   },
   "wcandillon-react-native-skia": {
-    "name": "wcandillon/react-native-skia",
+    "name": "react-native-skia",
     "officialUrl": "https://github.com/wcandillon/react-native-skia",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-03T11:12:19.645Z",
-    "lastVerified": "2026-12-03T11:12:19.645Z",
+    "lastChecked": "2026-12-06T01:18:46.544Z",
+    "lastVerified": "2026-12-06T01:18:46.544Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-wcandillon-react-native-skia",
@@ -11822,7 +11823,8 @@
     "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "b3530ee6"
   },
   "testing-library-react-testing-library": {
     "name": "react-testing-library",

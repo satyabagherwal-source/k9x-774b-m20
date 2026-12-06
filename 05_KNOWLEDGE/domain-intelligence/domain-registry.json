@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T01:07:49.275Z",
+  "last_updated": "2026-12-06T01:19:02.234Z",
   "total_records": 3459,
   "domains": {
     "A": {
@@ -12850,8 +12850,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "3ecea49e4bf577b8329e0892f799d6c88b3dabb769adf1f9d775d7ec87516ee2",
-      "created_at": "2026-12-06T00:00:47.463Z"
+      "content_hash": "80f954297562054597ac416cc0e43a0f1ab7670788cd115fc88493b81c58c354",
+      "created_at": "2026-12-06T01:19:02.234Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -17066,8 +17066,8 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-learnings-research-knowledge-intelligence-dosco-graphjin-learning.md",
       "repository": "dosco-graphjin-learnings",
-      "content_hash": "fac8acf962da2d4bb6868e9fc9978f50411cf2d5697446f1d8ea4d502420d33a",
-      "created_at": "2026-12-05T04:07:40.000Z"
+      "content_hash": "428417a3aac50976de5f3f3ed5a2835da9baafe7e125200b90ac78b53614a39f",
+      "created_at": "2026-12-06T01:19:00.592Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants",
@@ -17213,8 +17213,8 @@
       "title": "Research & Knowledge Intelligence: google/gemma-4-31B-it Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-gemma-4-31b-it-research-knowledge-intelligence-google-gemma-4-31b-it-c.md",
       "repository": "google/gemma-4-31B-it",
-      "content_hash": "9653bddfd1179d6cbb4f885c6525e6422f7f46c2f7448fd9f9193e283243ac91",
-      "created_at": "2026-12-02T03:05:54.244Z"
+      "content_hash": "addfb6bc451660f69aa074bc4777c4b76dd983c908ad4bc761b47ff1148e2ad3",
+      "created_at": "2026-12-06T01:18:45.369Z"
     },
     "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-core-invariants",
@@ -17273,8 +17273,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-gemma-4-31b-it-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-gemma-4-31b-it-learnings-research-knowledge-intelligence-hf-google-gem.md",
       "repository": "hf-google-gemma-4-31b-it-learnings",
-      "content_hash": "661987d376fe05afb4c30aca0a286df7629c4e22b78d544d9f6599700c9b8df5",
-      "created_at": "2026-12-02T03:06:14.747Z"
+      "content_hash": "aaa31713919a5b0a18e1f184c431413a5de1bb713bad2ce7b34a48893e850af4",
+      "created_at": "2026-12-06T01:18:59.345Z"
     },
     "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant",
@@ -40163,8 +40163,8 @@
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "e01240b86fe6edefd0d0d531f6b064464974d416e7e1481226a042887cb29a83",
-      "created_at": "2026-12-05T04:07:34.781Z"
+      "content_hash": "d47f0a56efbc74ff810b6c34784cb11907b74c760d8c360e4ea0ef1c7d0c2ee7",
+      "created_at": "2026-12-06T01:18:55.510Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",

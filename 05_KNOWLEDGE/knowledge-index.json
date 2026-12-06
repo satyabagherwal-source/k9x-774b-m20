@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T01:07:49.581Z",
+  "last_updated": "2026-12-06T01:19:02.567Z",
   "total_verified_learnings": 9231,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -220888,9 +220888,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "3ecea49e4bf577b8329e0892f799d6c88b3dabb769adf1f9d775d7ec87516ee2",
+      "content_hash": "80f954297562054597ac416cc0e43a0f1ab7670788cd115fc88493b81c58c354",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T00:00:47.463Z"
+      "persisted_at": "2026-12-06T01:19:02.234Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220900,9 +220900,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "320f97ca1a37d388073ebab7ed33dd3d1d194a5d7ba559a4d475ce1c1e715e39",
+      "content_hash": "79dadf29086d1290b73399cfe10f42bf96477a698c5d72c7e2c807794686fb29",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T00:00:47.809Z"
+      "persisted_at": "2026-12-06T01:19:02.567Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -236215,9 +236215,9 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "fac8acf962da2d4bb6868e9fc9978f50411cf2d5697446f1d8ea4d502420d33a",
+      "content_hash": "428417a3aac50976de5f3f3ed5a2835da9baafe7e125200b90ac78b53614a39f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T04:07:40.000Z"
+      "persisted_at": "2026-12-06T01:19:00.592Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-graphjin-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-graphjin-learnings",
@@ -236227,9 +236227,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-graphjin-learnings",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "f56846a3ef7b15ccdd167a326eeec6806765da6868def6e9697145f159ea7683",
+      "content_hash": "d536c7574ff46496fb4884ea426345a04bdb6db2bff49a1ad4d18d9b4dfe0edc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T04:07:40.351Z"
+      "persisted_at": "2026-12-06T01:19:00.932Z"
     },
     "learn-github-react-metro": {
       "learning_id": "learn-github-react-metro",
@@ -236544,7 +236544,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google/gemma-4-31B-it",
       "source_version": "hf-google-gemma-4-31b-it",
-      "content_hash": "42ddcfa9a7d2c31961aed3e0d8d3857ab6d33f067e1d31a38a216f6264f51e7a",
+      "content_hash": "089f8a4e26395d754fcf9d4bc53f114f623a135706fbfd7e5d9078a9a7f80dac",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-gemma-4-31b-it-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-gemma-4-31b-it-learnings.md",
       "promoted_rules": [],
@@ -236553,7 +236553,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T03:05:53.691Z",
+      "verified_at": "2026-12-06T01:18:44.568Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236570,9 +236570,9 @@
       "title": "Research & Knowledge Intelligence: google/gemma-4-31B-it Core Invariants",
       "repository": "google/gemma-4-31B-it",
       "source_version": "hf-google-gemma-4-31b-it",
-      "content_hash": "9653bddfd1179d6cbb4f885c6525e6422f7f46c2f7448fd9f9193e283243ac91",
+      "content_hash": "addfb6bc451660f69aa074bc4777c4b76dd983c908ad4bc761b47ff1148e2ad3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T03:05:54.244Z"
+      "persisted_at": "2026-12-06T01:18:45.369Z"
     },
     "candidate_directive-nuc-105-list-and-population-sorting-by-key": {
       "item_id": "candidate_directive-nuc-105-list-and-population-sorting-by-key",
@@ -236606,9 +236606,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-gemma-4-31b-it-learnings Core Invariants",
       "repository": "hf-google-gemma-4-31b-it-learnings",
       "source_version": "HEAD",
-      "content_hash": "661987d376fe05afb4c30aca0a286df7629c4e22b78d544d9f6599700c9b8df5",
+      "content_hash": "aaa31713919a5b0a18e1f184c431413a5de1bb713bad2ce7b34a48893e850af4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T03:06:14.747Z"
+      "persisted_at": "2026-12-06T01:18:59.345Z"
     },
     "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant",
@@ -322655,13 +322655,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-deeporg",
+      "slug": "dosco-graphjin",
       "platform": "github",
-      "source_url": "https://github.com/dosco/deeporg",
-      "source_version": "9975503b",
-      "content_hash": "a9406519d36e6c9f39f1fd35464cd1b437c12bf4c6a100f40886db3a119e12fa",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "source_url": "https://github.com/dosco/graphjin",
+      "source_version": "833dc799",
+      "content_hash": "6189eaf1c05d4c8f51b4e1f6b4c2419e3aa767f64926ade832316d782a8060e0",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -322756,7 +322756,7 @@
         {
           "number": 12457,
           "title": "load watch, task, workflow, code and admin guides on demand",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -322764,7 +322764,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T16:25:02.496Z",
+      "verified_at": "2026-12-06T01:18:54.372Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -322789,13 +322789,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
-      "source_version": "9975503b",
-      "content_hash": "adcbf4e007f291dfa307da66736bbcf30c52cc7a365df2b05818e604328058b8",
+      "source_version": "833dc799",
+      "content_hash": "6ae7233056196ca4ad6f67680653d318339617a39cbaa1710f141a46ee8fdc4a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T16:25:03.781Z"
+      "persisted_at": "2026-12-06T01:18:55.829Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -330708,10 +330708,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
-      "source_version": "1a966bc4",
-      "content_hash": "e01240b86fe6edefd0d0d531f6b064464974d416e7e1481226a042887cb29a83",
+      "source_version": "833dc799",
+      "content_hash": "d47f0a56efbc74ff810b6c34784cb11907b74c760d8c360e4ea0ef1c7d0c2ee7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T04:07:34.781Z"
+      "persisted_at": "2026-12-06T01:18:55.510Z"
     },
     "rule-9885": {
       "learning_id": "rule-9885",
@@ -357953,13 +357953,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SKD1-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-L6VK-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "fcd1ed42ee24822667268d107dc2283f4ae14450a8052cf0a647e670475e5f36",
+      "content_hash": "a337186de2ece94199b62c9ce3c70ff29694f3c088a7e68479dcd0cb9898b9ef",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T00:00:47.125Z"
+      "persisted_at": "2026-12-06T01:19:01.905Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -430804,26 +430804,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 12457,
       "title": "load watch, task, workflow, code and admin guides on demand",
-      "source_url": "https://github.com/dosco/deeporg",
-      "source_version": "9975503b",
+      "source_url": "https://github.com/dosco/graphjin",
+      "source_version": "833dc799",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-05T16:25:02.496Z"
+      "verified_at": "2026-12-06T01:18:54.372Z"
     },
     "candidate_directive-load-watch-task-workflow-code-and-admin-guides-on-demand": {
       "item_id": "candidate_directive-load-watch-task-workflow-code-and-admin-guides-on-demand",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-IHMW-load-watch-task-workflow-code-and-admin-guides-on-demand.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-L1OK-load-watch-task-workflow-code-and-admin-guides-on-demand.md",
       "title": "load watch, task, workflow, code and admin guides on demand",
       "repository": "dosco/deeporg",
-      "source_version": "9975503b",
-      "content_hash": "bb0cca596902753fd21da65788f335224be46f17f0d13b3339a96f2c1aa429dd",
+      "source_version": "833dc799",
+      "content_hash": "50f68e165af822671d6b615a1bba087dc9bcd4467f02e99bd1da4bf467fc6ed9",
       "domain_letter": "A",
-      "persisted_at": "2026-12-05T16:25:03.182Z"
+      "persisted_at": "2026-12-06T01:18:55.180Z"
     },
     "domain_intelligence-content-information-intelligence-dosco-deeporg-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-dosco-deeporg-core-invariants",
@@ -430867,13 +430867,13 @@
       "item_id": "candidate_directive-agent-load-watch-task-workflow-code-and-admin-guides-on-demand",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-INAQ-agent-load-watch-task-workflow-code-and-admin-guides-on-demand.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-L5LQ-agent-load-watch-task-workflow-code-and-admin-guides-on-demand.md",
       "title": "agent): load watch, task, workflow, code and admin guides on demand",
-      "repository": "dosco-deeporg-learnings",
+      "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "358b879c14546c081d4e53c0014a30b4d466f2ff696a2c05f944cec686fc8d0b",
+      "content_hash": "cab3ed0c5d94315213ea5fbbab79d3ddac34bdf66b7b562112545affb173956f",
       "domain_letter": "A",
-      "persisted_at": "2026-12-05T16:25:10.519Z"
+      "persisted_at": "2026-12-06T01:19:00.262Z"
     },
     "domain_intelligence-content-information-intelligence-dosco-deeporg-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-dosco-deeporg-learnings-core-invariants",

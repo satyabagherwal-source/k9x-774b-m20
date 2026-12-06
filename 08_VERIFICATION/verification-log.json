@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-IS7Z",
-    "timestamp": "2026-12-04T07:17:44.159Z",
-    "repository": "u-root/u-root",
-    "learningId": "learn-github-u-root-u-root",
-    "contentHash": "0e6614b8d08d411fc4b44c82da15f8495b5a7c42b400e2dd306b933d66784b92",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-VD4N",
-    "timestamp": "2026-12-04T07:27:31.127Z",
-    "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
-    "learningId": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
-    "contentHash": "581b8db88c511927da4ac02176f7bb732efc9075068ab8ba6a3cdf8af23c57c5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-VEAG",
     "timestamp": "2026-12-04T07:27:32.632Z",
     "repository": "kubearmor/KubeArmor",
@@ -7490,6 +7460,36 @@
     "repository": "sweetpad-dev/sweetpad",
     "learningId": "learn-github-sweetpad-dev-sweetpad",
     "contentHash": "1e78ab3b7e4d934b0fef06c18377355c72f102a9446994d7c618b2c7dbf99de7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-KTT5",
+    "timestamp": "2026-12-06T01:18:44.969Z",
+    "repository": "google/gemma-4-31B-it",
+    "learningId": "learn-huggingface-google-gemma-4-31b-it",
+    "contentHash": "089f8a4e26395d754fcf9d4bc53f114f623a135706fbfd7e5d9078a9a7f80dac",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-L1CQ",
+    "timestamp": "2026-12-06T01:18:54.746Z",
+    "repository": "dosco/deeporg",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "6189eaf1c05d4c8f51b4e1f6b4c2419e3aa767f64926ade832316d782a8060e0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

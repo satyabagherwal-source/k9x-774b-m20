@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T01:07:49.816Z",
+  "last_updated": "2026-12-06T01:19:02.848Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-06T00:47:39.297Z",
@@ -43,7 +43,7 @@
       "staged_for_review": 0
     },
     "zoontek-react-native-permissions-learnings.md": {
-      "processed_at": "2026-12-06T00:00:46.472Z",
+      "processed_at": "2026-12-06T01:19:01.266Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2588,7 +2588,7 @@
       "staged_for_review": 0
     },
     "dosco-graphjin-learnings.md": {
-      "processed_at": "2026-12-05T04:07:39.132Z",
+      "processed_at": "2026-12-06T01:18:59.739Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2608,7 +2608,7 @@
       "staged_for_review": 0
     },
     "hf-google-gemma-4-31b-it-learnings.md": {
-      "processed_at": "2026-12-02T03:06:14.463Z",
+      "processed_at": "2026-12-06T01:18:58.914Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4463,7 +4463,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 8169,
+  "total_dossiers_evaluated": 8172,
   "total_canonical_promoted": 762,
-  "total_staged_for_review": 6093
+  "total_staged_for_review": 6095
 }
