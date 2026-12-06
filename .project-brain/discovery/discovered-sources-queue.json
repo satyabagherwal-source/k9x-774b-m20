@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T19:08:05.570Z",
+  "updated_at": "2026-12-06T20:15:59.363Z",
   "stats": {
-    "total_discovered": 15045,
-    "approved_pending_harvest": 14305,
+    "total_discovered": 15084,
+    "approved_pending_harvest": 14344,
     "harvested_count": 0,
     "rejected_count": 740,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14298,
+      "COMMUNITY_AND_EXPERT": 14337,
       "OFFICIAL_DOCUMENTATION": 433,
       "STANDARDS_AND_SPECIFICATIONS": 193,
       "ENGINEERING_BLOGS": 8,
@@ -325840,6 +325840,864 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
         "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-571DFB9C031D": {
+      "id": "SRC-571DFB9C031D",
+      "url": "https://github.com/Chainlift/liftkit",
+      "title": "https://github.com/Chainlift/liftkit",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:54.291Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-47BFA28F3B37": {
+      "id": "SRC-47BFA28F3B37",
+      "url": "https://github.com/Chainlift/liftkit/issues/202",
+      "title": "https://github.com/Chainlift/liftkit/issues/202",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:54.434Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-B4621DFE174D": {
+      "id": "SRC-B4621DFE174D",
+      "url": "https://github.com/notifications/unsubscribe-auth/AXXQ7JTACKR2ONYHCC5E44T3JTS4NAVCNFSM6AAAAACB73HDDOVHI2DSMVQWIX3LMV43ASLTON2WKOZTGI2DQNRWGQYDINY",
+      "title": "https://github.com/notifications/unsubscribe-auth/AXXQ7JTACKR2ONYHCC5E44T3JTS4NAVCNFSM6AAAAACB73HDDOVHI2DSMVQWIX3LMV43ASLTON2WKOZTGI2DQNRWGQYDINY",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:54.533Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-187D3F6D4DF5": {
+      "id": "SRC-187D3F6D4DF5",
+      "url": "https://github.com/Chainlift/liftkit-template.git",
+      "title": "https://github.com/Chainlift/liftkit-template.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:54.655Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-57C477DF2FA4": {
+      "id": "SRC-57C477DF2FA4",
+      "url": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.4.3.tgz",
+      "title": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.4.3.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:54.749Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-02532EED7435": {
+      "id": "SRC-02532EED7435",
+      "url": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.7.1.tgz",
+      "title": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.7.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:54.845Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-9714A7DCE8B3": {
+      "id": "SRC-9714A7DCE8B3",
+      "url": "https://registry.npmjs.org/@eslint-community/eslint-utils/-/eslint-utils-4.6.1.tgz",
+      "title": "https://registry.npmjs.org/@eslint-community/eslint-utils/-/eslint-utils-4.6.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:54.942Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-FE886918A25C": {
+      "id": "SRC-FE886918A25C",
+      "url": "https://registry.npmjs.org/@eslint-community/eslint-utils/-/eslint-utils-4.9.0.tgz",
+      "title": "https://registry.npmjs.org/@eslint-community/eslint-utils/-/eslint-utils-4.9.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:55.045Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-B3F4BEA36670": {
+      "id": "SRC-B3F4BEA36670",
+      "url": "https://registry.npmjs.org/@eslint/config-array/-/config-array-0.20.0.tgz",
+      "title": "https://registry.npmjs.org/@eslint/config-array/-/config-array-0.20.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:55.144Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-397D217D4B6C": {
+      "id": "SRC-397D217D4B6C",
+      "url": "https://registry.npmjs.org/@eslint/config-array/-/config-array-0.21.1.tgz",
+      "title": "https://registry.npmjs.org/@eslint/config-array/-/config-array-0.21.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:55.246Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-80640E52463A": {
+      "id": "SRC-80640E52463A",
+      "url": "https://registry.npmjs.org/@eslint/config-helpers/-/config-helpers-0.2.1.tgz",
+      "title": "https://registry.npmjs.org/@eslint/config-helpers/-/config-helpers-0.2.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:55.345Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-1EB8C0005AFB": {
+      "id": "SRC-1EB8C0005AFB",
+      "url": "https://registry.npmjs.org/@eslint/js/-/js-9.25.1.tgz",
+      "title": "https://registry.npmjs.org/@eslint/js/-/js-9.25.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:55.524Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-BF3BFDA6DFAE": {
+      "id": "SRC-BF3BFDA6DFAE",
+      "url": "https://registry.npmjs.org/@eslint/js/-/js-9.39.1.tgz",
+      "title": "https://registry.npmjs.org/@eslint/js/-/js-9.39.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:55.630Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-8117F0AFC7A4": {
+      "id": "SRC-8117F0AFC7A4",
+      "url": "https://eslint.org/donate",
+      "title": "https://eslint.org/donate",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:55.736Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-293D58366FAB": {
+      "id": "SRC-293D58366FAB",
+      "url": "https://registry.npmjs.org/@eslint/object-schema/-/object-schema-2.1.6.tgz",
+      "title": "https://registry.npmjs.org/@eslint/object-schema/-/object-schema-2.1.6.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:55.834Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-8D9E39656B8F": {
+      "id": "SRC-8D9E39656B8F",
+      "url": "https://registry.npmjs.org/@eslint/object-schema/-/object-sche",
+      "title": "https://registry.npmjs.org/@eslint/object-schema/-/object-sche",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:55.936Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-263C941B7EF7": {
+      "id": "SRC-263C941B7EF7",
+      "url": "https://registry.npmjs.org/@mdx-js/loader/-/loader-3.1.0.tgz",
+      "title": "https://registry.npmjs.org/@mdx-js/loader/-/loader-3.1.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:56.030Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-46B5FED418C4": {
+      "id": "SRC-46B5FED418C4",
+      "url": "https://registry.npmjs.org/@mdx-js/loader/-/loader-3.1.1.tgz",
+      "title": "https://registry.npmjs.org/@mdx-js/loader/-/loader-3.1.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:56.137Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-2BE5A6474D39": {
+      "id": "SRC-2BE5A6474D39",
+      "url": "https://registry.npmjs.org/@mdx-js/react/-/react-3.1.0.tgz",
+      "title": "https://registry.npmjs.org/@mdx-js/react/-/react-3.1.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:56.237Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-4B90F2AAE1C2": {
+      "id": "SRC-4B90F2AAE1C2",
+      "url": "https://registry.npmjs.org/@mdx-js/react/-/react-3.1.1.tgz",
+      "title": "https://registry.npmjs.org/@mdx-js/react/-/react-3.1.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:56.331Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-6F16F267D29C": {
+      "id": "SRC-6F16F267D29C",
+      "url": "https://registry.npmjs.org/@next/mdx/-/mdx-15.3.2.tgz",
+      "title": "https://registry.npmjs.org/@next/mdx/-/mdx-15.3.2.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:56.427Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-EAA2A274EDC1": {
+      "id": "SRC-EAA2A274EDC1",
+      "url": "https://registry.npmjs.org/@next/mdx/-/mdx-15.5.7.tgz",
+      "title": "https://registry.npmjs.org/@next/mdx/-/mdx-15.5.7.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:56.526Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-3DDBAF7EBDC0": {
+      "id": "SRC-3DDBAF7EBDC0",
+      "url": "https://localhost:3000/r/base.json",
+      "title": "https://localhost:3000/r/base.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:56.628Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-FBB980979DFE": {
+      "id": "SRC-FBB980979DFE",
+      "url": "https://localhost:3000/r/icon.json",
+      "title": "https://localhost:3000/r/icon.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:56.727Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-079FBF215D6E": {
+      "id": "SRC-079FBF215D6E",
+      "url": "https://localhost:3000/r/badge.json",
+      "title": "https://localhost:3000/r/badge.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:56.827Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-00BBDEB1F6AB": {
+      "id": "SRC-00BBDEB1F6AB",
+      "url": "https://localhost:3000/r/button.json",
+      "title": "https://localhost:3000/r/button.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:56.924Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-6637D930FFB8": {
+      "id": "SRC-6637D930FFB8",
+      "url": "https://localhost:3000/r/state-layer.json",
+      "title": "https://localhost:3000/r/state-layer.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:57.024Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-11FB2A2D745F": {
+      "id": "SRC-11FB2A2D745F",
+      "url": "https://localhost:3000/r/card.json",
+      "title": "https://localhost:3000/r/card.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:57.128Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-A7F5DE300E8B": {
+      "id": "SRC-A7F5DE300E8B",
+      "url": "https://localhost:3000/r/material-layer.json",
+      "title": "https://localhost:3000/r/material-layer.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:57.228Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-37782C864FAF": {
+      "id": "SRC-37782C864FAF",
+      "url": "https://localhost:3000/r/column.json",
+      "title": "https://localhost:3000/r/column.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:57.328Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-F57A90EBFECB": {
+      "id": "SRC-F57A90EBFECB",
+      "url": "https://localhost:3000/r/container.json",
+      "title": "https://localhost:3000/r/container.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:57.445Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-9CBA64F024DA": {
+      "id": "SRC-9CBA64F024DA",
+      "url": "https://localhost:3000/r/dropdown.json",
+      "title": "https://localhost:3000/r/dropdown.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:57.546Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-85C1E313749D": {
+      "id": "SRC-85C1E313749D",
+      "url": "https://localhost:3000/r/grid.json",
+      "title": "https://localhost:3000/r/grid.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:57.646Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-BAF2884A0A08": {
+      "id": "SRC-BAF2884A0A08",
+      "url": "https://localhost:3000/r/placeholder-block.json",
+      "title": "https://localhost:3000/r/placeholder-block.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:57.755Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-ADB6BFEA8437": {
+      "id": "SRC-ADB6BFEA8437",
+      "url": "https://localhost:3000/r/heading.json",
+      "title": "https://localhost:3000/r/heading.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:57.855Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+        "fileName": "chainlift-liftkit-learnings.md"
+      }
+    },
+    "SRC-34E6467A4C48": {
+      "id": "SRC-34E6467A4C48",
+      "url": "https://registry.npmjs.org/ws/-/ws-7.5.13.tgz",
+      "title": "https://registry.npmjs.org/ws/-/ws-7.5.13.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:58.965Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/berty-berty-learnings.md",
+        "fileName": "berty-berty-learnings.md"
+      }
+    },
+    "SRC-50A188B4ECFA": {
+      "id": "SRC-50A188B4ECFA",
+      "url": "https://registry.npmjs.org/ws/-/ws-7.5.10.tgz",
+      "title": "https://registry.npmjs.org/ws/-/ws-7.5.10.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:59.094Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/berty-berty-learnings.md",
+        "fileName": "berty-berty-learnings.md"
+      }
+    },
+    "SRC-4AE47EBA4203": {
+      "id": "SRC-4AE47EBA4203",
+      "url": "https://registry.npmjs.org/ws/-/ws-8.18.3.tgz",
+      "title": "https://registry.npmjs.org/ws/-/ws-8.18.3.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:59.185Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/berty-berty-learnings.md",
+        "fileName": "berty-berty-learnings.md"
+      }
+    },
+    "SRC-DFE02387F330": {
+      "id": "SRC-DFE02387F330",
+      "url": "https://registry.npmjs.org/node-forge/-/node-forge-1.4.4.tgz",
+      "title": "https://registry.npmjs.org/node-forge/-/node-forge-1.4.4.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T20:15:59.363Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/berty-berty-learnings.md",
+        "fileName": "berty-berty-learnings.md"
       }
     }
   }

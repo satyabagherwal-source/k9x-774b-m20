@@ -5744,3 +5744,7 @@ https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF
 # --- Automatically Discovered by AI Scout Engine [2026-12-06T18:43:14.817Z] ---
 # [AI-AGENTS] gnekt/My-Brain-Is-Full-Crew (2345 score) - Built by a PhD with ADHD who couldn't make any other Obsidian second brain stick
 https://github.com/gnekt/My-Brain-Is-Full-Crew
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-06T20:15:27.043Z] ---
+# [FULLSTACK-UI] Chainlift/liftkit (1835 score) - The UI kit for React devs who want to have fun and get creative while keeping th
+https://github.com/Chainlift/liftkit

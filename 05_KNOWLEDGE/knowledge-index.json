@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T19:58:21.394Z",
-  "total_verified_learnings": 9238,
+  "last_updated": "2026-12-06T20:16:01.658Z",
+  "total_verified_learnings": 9239,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31612,
+  "total_items": 31620,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -228309,8 +228309,8 @@
       "slug": "berty-berty",
       "platform": "github",
       "source_url": "https://github.com/berty/berty",
-      "source_version": "f4cd43b2",
-      "content_hash": "1c64d7ea0c11f82e092d301d9c96e77bf495a2780835a092976b66702332cce4",
+      "source_version": "afe5ff18",
+      "content_hash": "f0ff4eb01d769523c2d4ce930e38d76792e10517622ff8e9094c1c2351a20700",
       "dossier_path": "07_PROJECT_LEARNING/berty-berty-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/berty-berty-learnings.md",
       "promoted_rules": [
@@ -228335,7 +228335,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T04:52:43.848Z",
+      "verified_at": "2026-12-06T20:15:43.086Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228377,10 +228377,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-berty-berty-architecture-intelligence-berty-berty-core-invariants.md",
       "title": "Architecture Intelligence: berty/berty Core Invariants",
       "repository": "berty/berty",
-      "source_version": "f4cd43b2",
-      "content_hash": "0c2a489ee6786eb1e9cb9ed6c95e3884476440dfc09987b4ac2be3e19ab11772",
+      "source_version": "afe5ff18",
+      "content_hash": "81c037455d83f7baabc818f5d406c92f9ce7d227db62867667f62f29449c3278",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T04:52:44.733Z"
+      "persisted_at": "2026-12-06T20:15:43.884Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-berty-berty": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-berty-berty",
@@ -228389,10 +228389,10 @@
       "relative_path": "08_VERIFICATION/berty-berty-verification-protocol-empirical-defect-shield-for-berty-berty.md",
       "title": "Verification Protocol: Empirical Defect Shield for berty/berty",
       "repository": "berty/berty",
-      "source_version": "f4cd43b2",
-      "content_hash": "5922567245006003f0dddf041bc1ea678ab941fa5e0fe016e24bf1e6185c43da",
+      "source_version": "afe5ff18",
+      "content_hash": "4de00a269b2fa4f5080a1dd85f1aa48855be60dad79fee2d6967475d9391f6e1",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T04:52:45.026Z"
+      "persisted_at": "2026-12-06T20:15:44.173Z"
     },
     "learn-huggingface-meta-llama-llama-2-7b": {
       "learning_id": "learn-huggingface-meta-llama-llama-2-7b",
@@ -228583,9 +228583,9 @@
       "title": "Architecture Intelligence: berty-berty-learnings Core Invariants",
       "repository": "berty-berty-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf9748629fa2d5a2c91ff5aef2395ceb019f1584b937ab44dc6f23aaac76000e",
+      "content_hash": "4a5d014a82006076fe5555ac283c74b367874d59f30baa04d1e7491b7367fd01",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T04:52:59.453Z"
+      "persisted_at": "2026-12-06T20:15:59.912Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-berty-berty-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-berty-berty-learnings",
@@ -228595,9 +228595,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for berty-berty-learnings",
       "repository": "berty-berty-learnings",
       "source_version": "HEAD",
-      "content_hash": "430e5c555b6dd708d1428688c8d3df130eeb2b0187961e2939eb8ce364813988",
+      "content_hash": "9bf06a6e927c3c4511fd9d7804179205c39a5a17f776c500cdece2b290aae688",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T04:52:59.688Z"
+      "persisted_at": "2026-12-06T20:16:00.123Z"
     },
     "learn-huggingface-deepseek-ai-deepseek-v3": {
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v3",
@@ -244164,9 +244164,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "b3c7bf5b7b0021796ff2f58870a49113bc4f41fe327747e7a2885c5069756a82",
+      "content_hash": "cd67a0ca1355069deda2df7497186d49908ef978db2acb011596ac581162e8cd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T19:08:08.611Z"
+      "persisted_at": "2026-12-06T20:16:01.658Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -329991,25 +329991,25 @@
       "rule_number": 9854,
       "title": "Empirical Invariant Guard in package-lock.json",
       "source_url": "https://github.com/berty/berty",
-      "source_version": "f4cd43b2",
+      "source_version": "afe5ff18",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-29T04:52:43.848Z"
+      "verified_at": "2026-12-06T20:15:43.086Z"
     },
     "candidate_directive-empirical-invariant-guard-in-package-lock-json": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-package-lock-json",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5DJ1-empirical-invariant-guard-in-package-lock-json.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-7C1J-empirical-invariant-guard-in-package-lock-json.md",
       "title": "Empirical Invariant Guard in package-lock.json",
       "repository": "berty-berty-learnings",
       "source_version": "HEAD",
-      "content_hash": "30ef544181e2bffb8d60885684246d91f38f2fe3c6c6b7bf325e2e3bc2d02248",
+      "content_hash": "bf09f95abab4ae8b788934b0351844517ad80217b70baa0403df761943f6af01",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T04:52:59.197Z"
+      "persisted_at": "2026-12-06T20:15:59.672Z"
     },
     "candidate_directive-python-read-__all__-after-a-docstring-or-an-import-and-only-when-it-is-lite": {
       "item_id": "candidate_directive-python-read-__all__-after-a-docstring-or-an-import-and-only-when-it-is-lite",
@@ -439055,6 +439055,125 @@
       "content_hash": "8e9d721b1b1dff1f43b6ca9aa7c5aceac73a0051779de4e3e84eb26c72306b7c",
       "domain_letter": "G",
       "persisted_at": "2026-12-06T19:58:18.632Z"
+    },
+    "learn-github-chainlift-liftkit": {
+      "learning_id": "learn-github-chainlift-liftkit",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "Chainlift/liftkit",
+      "repository": "Chainlift/liftkit",
+      "slug": "chainlift-liftkit",
+      "platform": "github",
+      "source_url": "https://github.com/Chainlift/liftkit",
+      "source_version": "ec22b161",
+      "content_hash": "a8b68d9ce803128d5e94356df17ef91be3af4a1ecf68a93cc1261fb55132db22",
+      "dossier_path": "07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/chainlift-liftkit-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 12655,
+          "title": "nextjs, react version bump patch",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-06T20:15:50.333Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-12655": {
+      "learning_id": "rule-12655",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12655,
+      "title": "nextjs, react version bump patch",
+      "source_url": "https://github.com/Chainlift/liftkit",
+      "source_version": "ec22b161",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T20:15:50.333Z"
+    },
+    "candidate_directive-nextjs-react-version-bump-patch": {
+      "item_id": "candidate_directive-nextjs-react-version-bump-patch",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-75AE-nextjs-react-version-bump-patch.md",
+      "title": "nextjs, react version bump patch",
+      "repository": "Chainlift/liftkit",
+      "source_version": "ec22b161",
+      "content_hash": "03838054bef2dbd36a2ae87c89bb5182c966b7534b4453959bad62b3ae380448",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T20:15:50.919Z"
+    },
+    "domain_intelligence-architecture-intelligence-chainlift-liftkit-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-chainlift-liftkit-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-chainlift-liftkit-architecture-intelligence-chainlift-liftkit-core-invariants.md",
+      "title": "Architecture Intelligence: Chainlift/liftkit Core Invariants",
+      "repository": "Chainlift/liftkit",
+      "source_version": "ec22b161",
+      "content_hash": "0754b144066739d671c574b5f3e5577f882fc5abc90ac7f531e4efa37fbf50c5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T20:15:51.127Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-chainlift-liftkit": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-chainlift-liftkit",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/chainlift-liftkit-verification-protocol-empirical-defect-shield-for-chainlift-li.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Chainlift/liftkit",
+      "repository": "Chainlift/liftkit",
+      "source_version": "ec22b161",
+      "content_hash": "2ebebe1cc178deb4bd84e8ba1945a2f3d02f859c7fab5ce0a9f03505d28afbd4",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T20:15:51.332Z"
+    },
+    "candidate_directive-security-nextjs-react-version-bump-patch": {
+      "item_id": "candidate_directive-security-nextjs-react-version-bump-patch",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7AW4-security-nextjs-react-version-bump-patch.md",
+      "title": "security: nextjs, react version bump patch",
+      "repository": "chainlift-liftkit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "db619bb43d4d483a54492e03cdd0fa082b2b2e7d409df8cc4079423340701be3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T20:15:58.180Z"
+    },
+    "domain_intelligence-architecture-intelligence-chainlift-liftkit-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-chainlift-liftkit-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-chainlift-liftkit-learnings-architecture-intelligence-chainlift-liftkit-learning.md",
+      "title": "Architecture Intelligence: chainlift-liftkit-learnings Core Invariants",
+      "repository": "chainlift-liftkit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6401f055248e6ac6cf443cb09214591784ae3c07eedc9a51f8a9ba460be9f169",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T20:15:58.422Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-chainlift-liftkit-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-chainlift-liftkit-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/chainlift-liftkit-learnings-verification-protocol-empirical-defect-shield-for-ch.md",
+      "title": "Verification Protocol: Empirical Defect Shield for chainlift-liftkit-learnings",
+      "repository": "chainlift-liftkit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "023495db2797fad1697cdcaa24062eef26ad30428891496e6c3c107d4b9b22ea",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T20:15:58.638Z"
     }
   },
   "ai-builder-brain": {

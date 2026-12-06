@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T19:58:13.587Z",
+  "last_updated": "2026-12-06T20:15:50.622Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6576,14 +6576,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-berty-berty",
-      "content_hash": "1c64d7ea0c11f82e092d301d9c96e77bf495a2780835a092976b66702332cce4",
-      "verified_at": "2026-11-29T04:52:44.205Z",
+      "content_hash": "f0ff4eb01d769523c2d4ce930e38d76792e10517622ff8e9094c1c2351a20700",
+      "verified_at": "2026-12-06T20:15:43.359Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T04:52:44.205Z"
+      "last_updated": "2026-12-06T20:15:43.359Z"
     },
     "Agent-Field/agentfield": {
       "repository": "Agent-Field/agentfield",
@@ -21674,6 +21674,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-06T18:43:19.698Z"
+    },
+    "Chainlift/liftkit": {
+      "repository": "Chainlift/liftkit",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-chainlift-liftkit",
+      "content_hash": "a8b68d9ce803128d5e94356df17ef91be3af4a1ecf68a93cc1261fb55132db22",
+      "verified_at": "2026-12-06T20:15:50.622Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-06T20:15:50.622Z"
     }
   },
   "repos": {

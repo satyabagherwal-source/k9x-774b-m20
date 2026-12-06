@@ -16776,3 +16776,5 @@ Every entry in this ledger must capture:
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `2cdf8023` | Multi-dimensional audit evidence | 2026-12-06T19:23:29.663Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `1daa21f5` | Multi-dimensional audit evidence | 2026-12-06T19:46:07.756Z |
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `090824dc` | Multi-dimensional audit evidence | 2026-12-06T19:58:13.577Z |
+| `learn-github-berty-berty` | `https://github.com/berty/berty` | `afe5ff18` | Multi-dimensional audit evidence | 2026-12-06T20:15:43.352Z |
+| `learn-github-chainlift-liftkit` | `https://github.com/Chainlift/liftkit` | `ec22b161` | Multi-dimensional audit evidence | 2026-12-06T20:15:50.614Z |

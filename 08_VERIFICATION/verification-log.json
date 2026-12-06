@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-C9S0",
-    "timestamp": "2026-12-04T23:04:27.264Z",
-    "repository": "Qwen/Qwen3-4B-Instruct-2507",
-    "learningId": "learn-huggingface-qwen-qwen3-4b-instruct-2507",
-    "contentHash": "4511740c16226d6a93643dd2e64b5bdd19ca9f975f8c80834f142a941335a1f7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-CB40",
-    "timestamp": "2026-12-04T23:04:28.992Z",
-    "repository": "Folkbench/folkbench",
-    "learningId": "learn-github-folkbench-folkbench",
-    "contentHash": "0e349bae391920426380d6d5c5e92a3d794d150b791611f3b6a1b49cb73c114f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-CJ1A",
     "timestamp": "2026-12-04T23:04:39.262Z",
     "repository": "rustls/rustls",
@@ -7490,6 +7460,36 @@
     "repository": "StarRocks/starrocks",
     "learningId": "learn-github-starrocks-starrocks",
     "contentHash": "3dc976eb1cf172021f8fb5f3b86060f557cf8f16c562fc34433b10e92f19e46d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-6ZG4",
+    "timestamp": "2026-12-06T20:15:43.348Z",
+    "repository": "berty/berty",
+    "learningId": "learn-github-berty-berty",
+    "contentHash": "f0ff4eb01d769523c2d4ce930e38d76792e10517622ff8e9094c1c2351a20700",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-751U",
+    "timestamp": "2026-12-06T20:15:50.610Z",
+    "repository": "Chainlift/liftkit",
+    "learningId": "learn-github-chainlift-liftkit",
+    "contentHash": "a8b68d9ce803128d5e94356df17ef91be3af4a1ecf68a93cc1261fb55132db22",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

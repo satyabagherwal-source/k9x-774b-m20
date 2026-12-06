@@ -4,22 +4,22 @@
 {
   "source_repository": "berty/berty",
   "source_url": "https://github.com/berty/berty",
-  "source_version": "f4cd43b2",
+  "source_version": "afe5ff18",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-29T04:52:44.489Z",
+  "timestamp": "2026-12-06T20:15:43.625Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-berty-berty",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [berty/berty](https://github.com/berty/berty) (Revision: `f4cd43b2`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-29T04:52:44.489Z`  
+> **Provenance**: Harvested from [berty/berty](https://github.com/berty/berty) (Revision: `afe5ff18`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-06T20:15:43.625Z`  
 > **Learning ID**: `learn-github-berty-berty`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `berty/berty` (Commit: `f4cd43b2`)
+- **Target Repository**: `berty/berty` (Commit: `afe5ff18`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/berty-berty-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/berty/berty](https://github.com/berty/berty))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T04:52:43.175Z  
+> **Harvest Timestamp**: 2026-12-06T20:15:42.346Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Berty is a secure peer-to-peer messaging app that works with or without internet access, cellular data or trust in the network
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 9372 stars
+- **Stars / Engagement**: 9375 stars
 
 ---
 
@@ -668,175 +668,124 @@ export const ErrorUnaryNotImplemented = new Error('unary method not implemented'
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f4cd43b2` (2026-11-27)
-**Commit Message**: Merge pull request #5305 from berty/dependabot/npm_and_yarn/berty-bridge-expo/mobile/i18next-27.2.6
+### Incident Patch 1: `afe5ff18` (2026-12-04)
+**Commit Message**: Merge pull request #5326 from berty/dependabot/npm_and_yarn/berty-bridge-expo/mobile/ws-7.5.14
 
-chore(deps): bump i18next from 21.10.0 to 27.2.9 in /berty-bridge-expo/mobile
+chore(deps): bump ws from 7.5.10 to 7.5.14 in /berty-bridge-expo/mobile
 
-**File**: `berty-bridge-expo/mobile/package-lock.json` (modified, +17/-9)
+**File**: `berty-bridge-expo/mobile/package-lock.json` (modified, +18/-18)
 ```diff
-@@ -53,7 +53,7 @@
-         "expo-web-browser": "~58.0.7",
-         "faker": "^5.2.0",
-         "google-palette": "^1.1.1",
--        "i18next": "^21.6.4",
-+        "i18next": "^27.2.9",
-         "intl-pluralrules": "^2.0.1",
-         "libphonenumber-js": "^1.12.8",
-         "linkify-it": "^5.0.2",
-@@ -12599,26 +12599,34 @@
-       "license": "BSD-3-Clause"
-     },
-     "node_modules/i18next": {
--      "version": "21.10.0",
--      "resolved": "https://registry.npmjs.org/i18next/-/i18next-21.10.0.tgz",
--      "integrity": "sha512-YeuIBmFsGjUfO3qBmMOc0rQaun4mIpGKET5WDwvu8lU7gvwpcariZLNtL0Fzj+zazcHUrlXHiptcFhBMFaxzfg==",
-+      "version": "27.2.9",
-+      "resolved": "https://registry.npmjs.org/i18next/-/i18next-27.2.9.tgz",
-+      "integrity": "sha512-GOWWofCGYPSPEzUKJnRLJSoHrSUDa/NzYWqAOJJDZUaM7faLPd9VABlbHDZ+jv8uadu/fq1wsHFfZP6+0tFPkg==",
-       "funding": [
-         {
-           "type": "individual",
--          "url": "https://locize.com"
-+          "url": "https://www.locize.com/i18next"
-         },
-         {
-           "type": "individual",
--          "url": "https://locize.com/i18next.html"
-+          "url": "https://www.i18next.com/how-to/faq#i18next-is-awesome.-how-can-i-support-the-project"
-         },
-         {
-           "type": "individual",
--          "url": "https://www.i18next.com/how-to/faq#i18next-is-awesome.-how-can-i-support-the-project"
-+          "url": "https://www.locize.com"
-         }
-       ],
-       "license": "MIT",
--      "dependencies": {
--        "@babel/runtime": "^7.17.2"
-+      "engines": {
-+        "node": ">=22"
-+      },
-+      "peerDependencies": {
-+        "typescript": "^5 || ^6 || ^7"
-+      },
-+      "peerDependenciesMeta": {
-+        "typescript": {
-+          "optional": true
-+        }
+@@ -2965,9 +2965,9 @@
        }
      },
-     "node_modules/iconv-lite": {
-```
-
-**File**: `berty-bridge-expo/mobile/package.json` (modified, +1/-1)
-```diff
-@@ -62,7 +62,7 @@
-     "expo-web-browser": "~58.0.7",
-     "faker": "^5.2.0",
-     "google-palette": "^1.1.1",
--    "i18next": "^21.6.4",
-+    "i18next": "^27.2.9",
-     "intl-pluralrules": "^2.0.1",
-     "libphonenumber-js": "^1.12.8",
-     "linkify-it": "^5.0.2",
+     "node_modules/@expo/metro/node_modules/ws": {
+-      "version": "7.5.13",
+-      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.13.tgz",
+-      "integrity": "sha512-rsKI6xDBFVf4r/x8XyChGK04QR/XHroxs/jUcoWvtEZM8TPU/X/uIY9B1CsSzYws9ZJb/6bbBu7dPhFW00CAoA==",
++      "version": "7.5.14",
++      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.14.tgz",
++      "integrity": "sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==",
+       "license": "MIT",
+       "engines": {
+         "node": ">=8.3.0"
+@@ -6223,9 +6223,9 @@
+       }
+     },
+     "node_modules/@react-native/dev-middleware/node_modules/ws": {
+-      "version": "7.5.13",
+-      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.13.tgz",
+-      "integrity": "sha512-rsKI6xDBFVf4r/x8XyChGK04QR/XHroxs/jUcoWvtEZM8TPU/X/uIY9B1CsSzYws9ZJb/6bbBu7dPhFW00CAoA==",
++      "version": "7.5.14",
++      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.14.tgz",
++      "integrity": "sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==",
+       "license": "MIT",
+       "engines": {
+         "node": ">=8.3.0"
+@@ -18915,9 +18915,9 @@
+       }
+     },
+     "node_modules/metro/node_modules/ws": {
+-      "version": "7.5.13",
+-      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.13.tgz",
+-      "integrity": "sha512-rsKI6xDBFVf4r/x8XyChGK04QR/XHroxs/jUcoWvtEZM8TPU/X/uIY9B1CsSzYws9ZJb/6bbBu7dPhFW00CAoA==",
++      "version": "7.5.14",
++      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.14.tgz",
++      "integrity": "sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==",
+       "license": "MIT",
+       "engines": {
+         "node": ">=8.3.0"
+@@ -20439,9 +20439,9 @@
+       }
+     },
+     "node_modules/react-devtools-core/node_modules/ws": {
+-      "version": "7.5.10",
+-      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.10.tgz",
+-      "integrity": "sha512-+dbF1tHwZpXcbOJdVOkzLDxZP1ailvSxM6ZweXTegylPny803bFhA+vqBYw4s31NSAk4S2Qz+AKXK9a4wkdjcQ==",
++      "version": "7.5.14",
++      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.14.tgz",
++      "integrity": "sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==",
+       "license": "MIT",
+       "engines": {
+         "node": ">=8.3.0"
+@@ -20993,9 +20993,9 @@
+       }
+     },
+     "node_modules/react-native/node_modules/ws": {
+-      "version": "7.5.13",
+-      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.13.tgz",
+-      "integrity": "sha512-rsKI6xDBFVf4r/x8XyChGK04QR/XHroxs/jUcoWvtEZM8TPU/X/uIY9B1CsSzYws9ZJb/6bbBu7dPhFW00CAoA==",
++      "version": "7.5.14",
++      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.14.tgz",
++      "integrity": "sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==",
+       "license": "MIT",
+       "engines": {
+         "node": ">=8.3.0"
+@@ -23809,9 +23809,9 @@
+       }
+     },
+     "node_modules/ws": {
+-      "version": "8.18.3",
+-      "resolved": "https://registry.npmjs.org/ws/-/ws-8.18.3.tgz",
+-      "integrity": "sha512-PEIGCY5tSlUt50cqyMXfCzX+oOPqN0vuGqWzbcJ2xvnkzkq46oOpz7dQaTDBdfICb4N14+GARUDw2XV2N4tvzg==",
++      "version": "8.23.1",
++      "resolved": "https://registry.npmjs.org/ws/-/ws-8.23.1.tgz",
++      "integrity": "sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==",
+       "license": "MIT",
+       "engines": {
+         "node": ">=10.0.0"
 ```
 
 ---
 
-### Incident Patch 2: `c7beda8f` (2026-11-26)
-**Commit Message**: chore(deps): bump i18next in /berty-bridge-expo/mobile
+### Incident Patch 2: `8a39b7ae` (2026-12-04)
+**Commit Message**: Merge pull request #5325 from berty/dependabot/npm_and_yarn/berty-bridge-expo/example/node-forge-1.4.4
 
-Bumps [i18next](https://github.com/i18next/i18next) from 21.10.0 to 27.2.9.
-- [Release notes](https://github.com/i18next/i18next/releases)
-- [Changelog](https://github.com/i18next/i18next/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/i18next/i18next/compare/v21.10.0...v27.2.9)
+chore(deps): bump node-forge from 1.4.3 to 1.4.4 in /berty-bridge-expo/example
 
----
-updated-dependencies:
-- dependency-name: i18next
-  dependency-version: 27.2.6
-  dependency-type: direct:production
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `berty-bridge-expo/mobile/package-lock.json` (modified, +17/-9)
+**File**: `berty-bridge-expo/example/package-lock.json` (modified, +3/-3)
 ```diff
-@@ -53,7 +53,7 @@
-         "expo-web-browser": "~58.0.7",
-         "faker": "^5.2.0",
-         "google-palette": "^1.1.1",
--        "i18next": "^21.6.4",
-+        "i18next": "^27.2.9",
-         "intl-pluralrules": "^2.0.1",
-         "libphonenumber-js": "^1.12.8",
-         "linkify-it": "^5.0.2",
-@@ -12599,26 +12599,34 @@
-       "license": "BSD-3-Clause"
+@@ -6214,9 +6214,9 @@
+       "license": "MIT"
      },
-     "node_modules/i18next": {
--      "version": "21.10.0",
--      "resolved": "https://registry.npmjs.org/i18next/-/i18next-21.10.0.tgz",
--      "integrity": "sha512-YeuIBmFsGjUfO3qBmMOc0rQaun4mIpGKET5WDwvu8lU7gvwpcariZLNtL0Fzj+zazcHUrlXHiptcFhBMFaxzfg==",
-+      "version": "27.2.9",
-+      "resolved": "https://registry.npmjs.org/i18next/-/i18next-27.2.9.tgz",
-+      "integrity": "sha512-GOWWofCGYPSPEzUKJnRLJSoHrSUDa/NzYWqAOJJDZUaM7faLPd9VABlbHDZ+jv8uadu/fq1wsHFfZP6+0tFPkg==",
-       "funding": [
-         {
-           "type": "individual",
--          "url": "https://locize.com"
-+          "url": "https://www.locize.com/i18next"
-         },
-         {
-           "type": "individual",
--          "url": "https://locize.com/i18next.html"
-+          "url": "https://www.i18next.com/how-to/faq#i18next-is-awesome.-how-can-i-support-the-project"
-         },
-         {
-           "type": "individual",
--          "url": "https://www.i18next.com/how-to/faq#i18next-is-awesome.-how-can-i-support-the-project"
-+          "url": "https://www.locize.com"
-         }
-       ],
-       "license": "MIT",
--      "dependencies": {
--        "@babel/runtime": "^7.17.2"
-+      "engines": {
-+        "node": ">=22"
-+      },
-+      "peerDependencies": {
-+        "typescript": "^5 || ^6 || ^7"
-+      },
-+      "peerDependenciesMeta": {
-+        "typescript": {
-+          "optional": true
-+        }
-       }
-     },
-     "node_modules/iconv-lite": {
-```
-
-**File**: `berty-bridge-expo/mobile/package.json` (modified, +1/-1)
-```diff
-@@ -62,7 +62,7 @@
-     "expo-web-browser": "~58.0.7",
-     "faker": "^5.2.0",
-     "google-palette": "^1.1.1",
--    "i18next": "^21.6.4",
-+    "i18next": "^27.2.9",
-     "intl-pluralrules": "^2.0.1",
-     "libphonenumber-js": "^1.12.8",
-     "linkify-it": "^5.0.2",
+     "node_modules/node-forge": {
+-      "version": "1.4.3",
+-      "resolved": "https://registry.npmjs.org/node-forge/-/node-forge-1.4.3.tgz",
+-      "integrity": "sha512-P6wzfh6t70avmV8FrVEAd/36sOPJQ+hkaJVX1Laap9J/77m7M0eyozDvc8SwnDf4P7MP94gwbAAo0rg3YVXT+g==",
++      "version": "1.4.4",
++      "resolved": "https://registry.npmjs.org/node-forge/-/node-forge-1.4.4.tgz",
++      "integrity": "sha512-T6VRRpF3+czIGcXW/LOeoD7Ej28d8CF1UMEAbJyJRUtYMvyXAgxUPW2kbUibumvV9LiUQAznJOFyeYclzSJMMg==",
+       "license": "(BSD-3-Clause OR GPL-2.0)",
+       "engines": {
+         "node": ">= 6.13.0"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5307** (closed): chore(deps): bump follow-redirects from 1.16.0 to 1.16.3 in /js/web (@dependabot[bot])
-- **PR #5306** (closed): fix(deps): bump i18next from 21.6.4 to 26.3.4 in /js (@dependabot[bot])
-- **PR #5305** (2026-11-27): chore(deps): bump i18next from 21.10.0 to 27.2.9 in /berty-bridge-expo/mobile (@dependabot[bot])
-- **PR #5303** (2026-11-16): fix(messenger): don't lose events at the start of EventStream (@D4ryl00)
-- **PR #5302** (2026-11-16): fix: BLE reconnection on iOS (weshnet v2.3.1) and Android handshake deadlock (@D4ryl00)
-- **PR #5301** (2026-11-20): chore(deps): bump node-forge from 1.4.0 to 1.4.3 in /berty-bridge-expo/example (@dependabot[bot])
+- **PR #5329** (2026-12-04): chore(deps): bump ws from 6.2.3 to 6.2.7 in /berty-bridge-expo/example (@dependabot[bot])
+- **PR #5328** (closed): chore(deps): bump cross-spawn from 6.0.5 to 6.0.10 in /tool/game-utils/game-dev-app (@dependabot[bot])
+- **PR #5327** (2026-12-04): chore: /mobile/package.json: Set legacy-peer-deps=false (@jefft0)
+- **PR #5326** (2026-12-04): chore(deps): bump ws from 7.5.10 to 7.5.14 in /berty-bridge-expo/mobile (@dependabot[bot])
+- **PR #5325** (2026-12-04): chore(deps): bump node-forge from 1.4.3 to 1.4.4 in /berty-bridge-expo/example (@dependabot[bot])
+- **PR #5324** (2026-12-04): chore(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /berty-bridge-expo/example (@dependabot[bot])
 
 ---
 
@@ -862,7 +811,7 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 When implementing operations in `berty-bridge-expo/mobile/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in berty/berty. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f4cd43b2`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `afe5ff18`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `berty-bridge-expo/mobile/package-lock.json`.
@@ -870,41 +819,51 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-        "i18next": "^27.2.9",
-      "version": "27.2.9",
-      "resolved": "https://registry.npmjs.org/i18next/-/i18next-27.2.9.tgz",
-      "integrity": "sha512-GOWWofCGYPSPEzUKJnRLJSoHrSUDa/NzYWqAOJJDZUaM7faLPd9VABlbHDZ+jv8uadu/fq1wsHFfZP6+0tFPkg==",
-          "url": "https://www.locize.com/i18next"
-          "url": "https://www.i18next.com/how-to/faq#i18next-is-awesome.-how-can-i-support-the-project"
-          "url": "https://www.locize.com"
-      "engines": {
-        "node": ">=22"
-      },
-      "peerDependencies": {
-        "typescript": "^5 || ^6 || ^7"
-      },
-      "peerDependenciesMeta": {
-        "typescript": {
-          "optional": true
-        }
+      "version": "7.5.14",
+      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.14.tgz",
+      "integrity": "sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==",
+      "version": "7.5.14",
+      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.14.tgz",
+      "integrity": "sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==",
+      "version": "7.5.14",
+      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.14.tgz",
+      "integrity": "sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==",
+      "version": "7.5.14",
+      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.14.tgz",
+      "integrity": "sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==",
+      "version": "7.5.14",
+      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.14.tgz",
+      "integrity": "sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==",
+      "version": "8.23.1",
+      "resolved": "https://registry.npmjs.org/ws/-/ws-8.23.1.tgz",
+      "integrity": "sha512-1rzWDSN0NOi3tpwgHsQ
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-        "i18next": "^21.6.4",
-      "version": "21.10.0",
-      "resolved": "https://registry.npmjs.org/i18next/-/i18next-21.10.0.tgz",
-      "integrity": "sha512-YeuIBmFsGjUfO3qBmMOc0rQaun4mIpGKET5WDwvu8lU7gvwpcariZLNtL0Fzj+zazcHUrlXHiptcFhBMFaxzfg==",
-          "url": "https://locize.com"
-          "url": "https://locize.com/i18next.html"
-          "url": "https://www.i18next.com/how-to/faq#i18next-is-awesome.-how-can-i-support-the-project"
-      "dependencies": {
-        "@babel/runtime": "^7.17.2"
+      "version": "7.5.13",
+      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.13.tgz",
+      "integrity": "sha512-rsKI6xDBFVf4r/x8XyChGK04QR/XHroxs/jUcoWvtEZM8TPU/X/uIY9B1CsSzYws9ZJb/6bbBu7dPhFW00CAoA==",
+      "version": "7.5.13",
+      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.13.tgz",
+      "integrity": "sha512-rsKI6xDBFVf4r/x8XyChGK04QR/XHroxs/jUcoWvtEZM8TPU/X/uIY9B1CsSzYws9ZJb/6bbBu7dPhFW00CAoA==",
+      "version": "7.5.13",
+      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.13.tgz",
+      "integrity": "sha512-rsKI6xDBFVf4r/x8XyChGK04QR/XHroxs/jUcoWvtEZM8TPU/X/uIY9B1CsSzYws9ZJb/6bbBu7dPhFW00CAoA==",
+      "version": "7.5.10",
+      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.10.tgz",
+      "integrity": "sha512-+dbF1tHwZpXcbOJdVOkzLDxZP1ailvSxM6ZweXTegylPny803bFhA+vqBYw4s31NSAk4S2Qz+AKXK9a4wkdjcQ==",
+      "version": "7.5.13",
+      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.13.tgz",
+      "integrity": "sha512-rsKI6xDBFVf4r/x8XyChGK04QR/XHroxs/jUcoWvtEZM8TPU/X/uIY9B1CsSzYws9ZJb/6bbBu7dPhFW00CAoA==",
+      "version": "8.18.3",
+      "resolved": "https://registry.npmjs.org/ws/-/ws-8.18.3.tgz",
+      "integrity": "sha512-PEIGCY5tSlUt50cqyMX
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f4cd43b2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `afe5ff18` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

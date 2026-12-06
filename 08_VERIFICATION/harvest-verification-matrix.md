@@ -16743,3 +16743,5 @@
 | `CYCLE-20261206-BTH5` | `2026-12-06T19:23:29.657Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12652` | Yes (`c881f384...`) |
 | `CYCLE-20261206-4XDY` | `2026-12-06T19:46:07.750Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12653` | Yes (`7bcc4230...`) |
 | `CYCLE-20261206-KHFN` | `2026-12-06T19:58:13.571Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12654` | Yes (`3dc976eb...`) |
+| `CYCLE-20261206-6ZG4` | `2026-12-06T20:15:43.348Z` | `berty/berty` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9854` | Yes (`f0ff4eb0...`) |
+| `CYCLE-20261206-751U` | `2026-12-06T20:15:50.610Z` | `Chainlift/liftkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12655` | Yes (`a8b68d9c...`) |

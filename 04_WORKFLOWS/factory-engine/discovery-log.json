@@ -23434,5 +23434,20 @@
     "qualityScore": 2345,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-06T18:39:42.499Z"
+  },
+  {
+    "name": "liftkit",
+    "fullName": "Chainlift/liftkit",
+    "url": "https://github.com/Chainlift/liftkit",
+    "type": "github",
+    "domain": "fullstack-ui",
+    "description": "The UI kit for React devs who want to have fun and get creative while keeping the code clean.",
+    "stars": 3276,
+    "forks": 63,
+    "openIssues": 14,
+    "language": "CSS",
+    "qualityScore": 1835,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-06T20:12:21.653Z"
   }
 ]

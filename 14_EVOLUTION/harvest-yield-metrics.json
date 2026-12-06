@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T19:58:13.583Z",
-  "total_cycles_completed": 15825,
-  "total_learnings_persisted": 15825,
-  "total_rules_promoted": 13700,
+  "last_updated": "2026-12-06T20:15:50.619Z",
+  "total_cycles_completed": 15827,
+  "total_learnings_persisted": 15827,
+  "total_rules_promoted": 13702,
   "history": [
-    {
-      "timestamp": "2026-12-05T22:54:11.052Z",
-      "repository": "agent-of-empires/agent-of-empires",
-      "learningId": "learn-github-agent-of-empires-agent-of-empires",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T22:54:23.299Z",
-      "repository": "volcengine/OpenViking",
-      "learningId": "learn-github-volcengine-openviking",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T23:07:30.245Z",
       "repository": "BAAI/bge-reranker-v2-m3",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-06T19:58:13.583Z",
       "repository": "StarRocks/starrocks",
       "learningId": "learn-github-starrocks-starrocks",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T20:15:43.357Z",
+      "repository": "berty/berty",
+      "learningId": "learn-github-berty-berty",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T20:15:50.619Z",
+      "repository": "Chainlift/liftkit",
+      "learningId": "learn-github-chainlift-liftkit",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

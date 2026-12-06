@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-06T19:23:25.921Z",
+    "lastChecked": "2026-12-06T20:15:47.690Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-06T19:23:25.921Z"
+    "lastVerified": "2026-12-06T20:15:47.690Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T19:58:17.165Z",
-    "lastVerified": "2026-12-06T19:58:17.165Z",
+    "lastChecked": "2026-12-06T20:15:54.070Z",
+    "lastVerified": "2026-12-06T20:15:54.070Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1742,8 +1742,8 @@
     "officialUrl": "https://github.com/loft-sh/vcluster",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T20:10:35.462Z",
-    "lastVerified": "2026-12-05T20:10:35.462Z",
+    "lastChecked": "2026-12-06T20:15:40.314Z",
+    "lastVerified": "2026-12-06T20:15:40.314Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-loft-sh-vcluster",
@@ -2354,8 +2354,8 @@
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T12:41:20.689Z",
-    "lastVerified": "2026-12-06T12:41:20.689Z",
+    "lastChecked": "2026-12-06T20:15:42.776Z",
+    "lastVerified": "2026-12-06T20:15:42.776Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -3612,11 +3612,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "berty-berty": {
-    "name": "berty",
+    "name": "berty/berty",
     "officialUrl": "https://github.com/berty/berty",
-    "lastChecked": "2026-12-04T01:18:15.162Z",
-    "revisionIdentifier": "f4cd43b2",
-    "lastVerified": "2026-12-04T01:18:15.162Z"
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-06T20:15:42.346Z",
+    "lastVerified": "2026-12-06T20:15:42.346Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-berty-berty",
+    "contentHash": "f0ff4eb01d769523c2d4ce930e38d76792e10517622ff8e9094c1c2351a20700",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "peerdb-io-peerdb": {
     "name": "peerdb",
@@ -6015,9 +6025,9 @@
   "pingcap-talent-plan": {
     "name": "talent-plan",
     "officialUrl": "https://github.com/pingcap/talent-plan",
-    "lastChecked": "2026-12-05T18:29:47.528Z",
+    "lastChecked": "2026-12-06T20:15:45.302Z",
     "revisionIdentifier": "8e91311a",
-    "lastVerified": "2026-12-05T18:29:47.528Z"
+    "lastVerified": "2026-12-06T20:15:45.302Z"
   },
   "xudong-huang-may": {
     "name": "may",
@@ -9746,9 +9756,9 @@
   "chris-c-thomas-oxideseo": {
     "name": "OxideSEO",
     "officialUrl": "https://github.com/chris-c-thomas/OxideSEO",
-    "lastChecked": "2026-12-02T17:04:27.013Z",
+    "lastChecked": "2026-12-06T20:15:35.177Z",
     "revisionIdentifier": "88feb867f5",
-    "lastVerified": "2026-12-02T17:04:27.013Z"
+    "lastVerified": "2026-12-06T20:15:35.177Z"
   },
   "emergetools-pow": {
     "name": "Pow",
@@ -16150,6 +16160,23 @@
     "contentHash": "4441d6845a7b3d9c178dc692ee762d66b4d6afa3440d388f9cdb9df3710180ca",
     "promotedRulesCount": 1,
     "recentFixesCount": 3,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "chainlift-liftkit": {
+    "name": "Chainlift/liftkit",
+    "officialUrl": "https://github.com/Chainlift/liftkit",
+    "sourceType": "github",
+    "technology": "CSS",
+    "lastChecked": "2026-12-06T20:15:34.587Z",
+    "lastVerified": "2026-12-06T20:15:34.587Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-chainlift-liftkit",
+    "contentHash": "a8b68d9ce803128d5e94356df17ef91be3af4a1ecf68a93cc1261fb55132db22",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 8,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

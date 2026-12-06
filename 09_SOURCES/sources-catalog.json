@@ -4303,10 +4303,10 @@
     "repository": "berty/berty",
     "platform": "github",
     "sourceUrl": "https://github.com/berty/berty",
-    "sourceVersion": "f4cd43b2",
+    "sourceVersion": "afe5ff18",
     "license": "NOASSERTION",
-    "contentHash": "1c64d7ea0c11f82e092d301d9c96e77bf495a2780835a092976b66702332cce4",
-    "lastHarvestedAt": "2026-11-29T04:52:44.196Z",
+    "contentHash": "f0ff4eb01d769523c2d4ce930e38d76792e10517622ff8e9094c1c2351a20700",
+    "lastHarvestedAt": "2026-12-06T20:15:43.352Z",
     "learningId": "learn-github-berty-berty"
   },
   "agent-field-agentfield": {
@@ -14318,5 +14318,15 @@
     "contentHash": "4441d6845a7b3d9c178dc692ee762d66b4d6afa3440d388f9cdb9df3710180ca",
     "lastHarvestedAt": "2026-12-06T18:43:19.689Z",
     "learningId": "learn-github-gnekt-my-brain-is-full-crew"
+  },
+  "chainlift-liftkit": {
+    "repository": "Chainlift/liftkit",
+    "platform": "github",
+    "sourceUrl": "https://github.com/Chainlift/liftkit",
+    "sourceVersion": "ec22b161",
+    "license": "Apache-2.0",
+    "contentHash": "a8b68d9ce803128d5e94356df17ef91be3af4a1ecf68a93cc1261fb55132db22",
+    "lastHarvestedAt": "2026-12-06T20:15:50.614Z",
+    "learningId": "learn-github-chainlift-liftkit"
   }
 }

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T19:58:21.149Z",
-  "total_records": 3534,
+  "last_updated": "2026-12-06T20:16:01.658Z",
+  "total_records": 3536,
   "domains": {
     "A": {
       "total": 34,
@@ -1520,7 +1520,7 @@
       ]
     },
     "G": {
-      "total": 567,
+      "total": 569,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2088,7 +2088,9 @@
         "domain_intelligence-architecture-intelligence-neuralnomadsai-codenomad-core-invariants",
         "domain_intelligence-architecture-intelligence-neuralnomadsai-codenomad-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-starrocks-starrocks-core-invariants",
-        "domain_intelligence-architecture-intelligence-starrocks-starrocks-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-starrocks-starrocks-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-chainlift-liftkit-core-invariants",
+        "domain_intelligence-architecture-intelligence-chainlift-liftkit-learnings-core-invariants"
       ]
     },
     "H": {
@@ -14784,8 +14786,8 @@
       "title": "Architecture Intelligence: berty/berty Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-berty-berty-architecture-intelligence-berty-berty-core-invariants.md",
       "repository": "berty/berty",
-      "content_hash": "0c2a489ee6786eb1e9cb9ed6c95e3884476440dfc09987b4ac2be3e19ab11772",
-      "created_at": "2026-11-29T04:52:44.733Z"
+      "content_hash": "81c037455d83f7baabc818f5d406c92f9ce7d227db62867667f62f29449c3278",
+      "created_at": "2026-12-06T20:15:43.884Z"
     },
     "domain_intelligence-technical-construction-intelligence-meta-llama-llama-2-7b-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meta-llama-llama-2-7b-core-invariants",
@@ -14887,8 +14889,8 @@
       "title": "Architecture Intelligence: berty-berty-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-berty-berty-learnings-architecture-intelligence-berty-berty-learnings-core-invar.md",
       "repository": "berty-berty-learnings",
-      "content_hash": "cf9748629fa2d5a2c91ff5aef2395ceb019f1584b937ab44dc6f23aaac76000e",
-      "created_at": "2026-11-29T04:52:59.453Z"
+      "content_hash": "4a5d014a82006076fe5555ac283c74b367874d59f30baa04d1e7491b7367fd01",
+      "created_at": "2026-12-06T20:15:59.912Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v3-core-invariants",
@@ -19184,8 +19186,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "b3c7bf5b7b0021796ff2f58870a49113bc4f41fe327747e7a2885c5069756a82",
-      "created_at": "2026-12-06T19:08:08.611Z"
+      "content_hash": "cd67a0ca1355069deda2df7497186d49908ef978db2acb011596ac581162e8cd",
+      "created_at": "2026-12-06T20:16:01.658Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -61527,6 +61529,24 @@
       "repository": "starrocks-starrocks-learnings",
       "content_hash": "8e9d721b1b1dff1f43b6ca9aa7c5aceac73a0051779de4e3e84eb26c72306b7c",
       "created_at": "2026-12-06T19:58:18.632Z"
+    },
+    "domain_intelligence-architecture-intelligence-chainlift-liftkit-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-chainlift-liftkit-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: Chainlift/liftkit Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-chainlift-liftkit-architecture-intelligence-chainlift-liftkit-core-invariants.md",
+      "repository": "Chainlift/liftkit",
+      "content_hash": "0754b144066739d671c574b5f3e5577f882fc5abc90ac7f531e4efa37fbf50c5",
+      "created_at": "2026-12-06T20:15:51.127Z"
+    },
+    "domain_intelligence-architecture-intelligence-chainlift-liftkit-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-chainlift-liftkit-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: chainlift-liftkit-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-chainlift-liftkit-learnings-architecture-intelligence-chainlift-liftkit-learning.md",
+      "repository": "chainlift-liftkit-learnings",
+      "content_hash": "6401f055248e6ac6cf443cb09214591784ae3c07eedc9a51f8a9ba460be9f169",
+      "created_at": "2026-12-06T20:15:58.422Z"
     }
   }
 }

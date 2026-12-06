@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T19:58:21.610Z",
+  "last_updated": "2026-12-06T20:16:01.863Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-06T19:58:20.388Z",
@@ -13,7 +13,7 @@
       "staged_for_review": 1
     },
     "zleap-ai-sag-learnings.md": {
-      "processed_at": "2026-12-06T19:08:07.121Z",
+      "processed_at": "2026-12-06T20:16:00.347Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2403,7 +2403,7 @@
       "staged_for_review": 0
     },
     "berty-berty-learnings.md": {
-      "processed_at": "2026-11-29T04:52:57.840Z",
+      "processed_at": "2026-12-06T20:15:58.862Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4496,9 +4496,14 @@
       "processed_at": "2026-12-06T18:43:42.091Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "chainlift-liftkit-learnings.md": {
+      "processed_at": "2026-12-06T20:15:54.243Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8403,
+  "total_dossiers_evaluated": 8406,
   "total_canonical_promoted": 792,
-  "total_staged_for_review": 6271
+  "total_staged_for_review": 6274
 }
