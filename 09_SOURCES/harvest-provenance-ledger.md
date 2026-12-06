@@ -16668,3 +16668,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openbmb-minicpm-v-4-7-1b` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-1B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-06T07:06:01.096Z |
 | `learn-github-cachix-devenv` | `https://github.com/cachix/devenv` | `6987ab28` | Multi-dimensional audit evidence | 2026-12-06T07:06:03.571Z |
 | `learn-github-geoportapp-geoport-desktop` | `https://github.com/GeoPortApp/GeoPort` | `c1028662` | Multi-dimensional audit evidence | 2026-12-06T07:06:09.248Z |
+| `learn-huggingface-autotrust-jev-35b-nvfp4` | `https://huggingface.co/autotrust/JEV-35B-NVFP4` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-06T07:17:25.769Z |
+| `learn-github-react-react-native` | `https://github.com/react/react-native` | `40cead47` | Multi-dimensional audit evidence | 2026-12-06T07:17:32.932Z |
+| `learn-dom-h-8fc914ee` | `project://react-react-native` | `40cead47` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md` | 2026-12-06T07:18:16.187Z |

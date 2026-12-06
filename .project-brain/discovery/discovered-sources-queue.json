@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T07:06:18.799Z",
+  "updated_at": "2026-12-06T07:18:16.947Z",
   "stats": {
-    "total_discovered": 14862,
-    "approved_pending_harvest": 14124,
+    "total_discovered": 14863,
+    "approved_pending_harvest": 14125,
     "harvested_count": 0,
     "rejected_count": 738,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14126,
+      "COMMUNITY_AND_EXPERT": 14127,
       "OFFICIAL_DOCUMENTATION": 424,
       "STANDARDS_AND_SPECIFICATIONS": 191,
       "ENGINEERING_BLOGS": 8,
@@ -321828,6 +321828,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
         "fileName": "geoportapp-geoport-learnings.md"
+      }
+    },
+    "SRC-F3DFDB55113B": {
+      "id": "SRC-F3DFDB55113B",
+      "url": "https://github.com/react/react-native/pull/60554",
+      "title": "https://github.com/react/react-native/pull/60554",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T07:18:16.947Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md",
+        "fileName": "react-react-native-learnings.md"
       }
     }
   }

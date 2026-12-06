@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T17:12:17.787Z",
+  "timestamp": "2026-12-06T07:18:17.272Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-react-react-native-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [react-react-native-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T17:12:17.787Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T07:18:17.272Z`  
 > **Learning ID**: `LEARN-EVO-react-react-native-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 85%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from react-react-native-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/react-react-native-learnings.md`  
 > **Source**: github ([https://github.com/react/react-native](https://github.com/react/react-native))  
-> **Source Version**: `31ad1f3f`  
+> **Source Version**: `40cead47`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T17:11:30.347Z  
+> **Timestamp**: 2026-12-06T07:17:31.178Z  
 > **Learning ID**: `learn-github-react-react-native`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-react-native-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react/react-native](https://github.com/react/react-native))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T17:11:30.343Z  
+> **Harvest Timestamp**: 2026-12-06T07:17:31.171Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A framework for building native applications using React
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 127036 stars
+- **Stars / Engagement**: 127059 stars
 
 ---
 
@@ -651,371 +651,879 @@ export {prepareDebuggerShellFromDotSlashFile};
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5bb45eb1` (2026-12-02)
-**Commit Message**: Fix Performance time origin on Apple platforms
+### Incident Patch 1: `82ae0577` (2026-12-04)
+**Commit Message**: Add overflow: clip, which keeps the automatic minimum size (#2106) (#60476)
 
 Summary:
-`performance.now()` excludes device sleep on Apple platforms, but the epoch offset was sampled from a clock that includes it. That made `performance.timeOrigin + performance.now()` lag wall time by sleep accumulated before the offset was initialized. Compute the offset from the same platform clock as `performance.now()` without changing the boot-relative timestamp contract. Run the existing epoch-mapping test on macOS as well.
 
-Fixes https://github.com/react/react-native/issues/60450: sleep before the origin is initialized no longer skews the sum. Sleep after initialization is still excluded.
+* Proposal: add overflow: clip, which keeps the automatic minimum size
 
-Changelog:
-[iOS][Fixed] - Use a consistent clock for `performance.timeOrigin` and `performance.now()` on Apple platforms
+Why
+===
+A flex item that is a scroll container has an automatic minimum size of zero; any other has a content-based one (css-flexbox-1 §4.5). `overflow: hidden` makes a scroll container; `overflow: clip` clips without making one (css-overflow-3 §3.1: "the `visible` and `clip` values are known as the non-scrollable values", and "if neither axis computes to a scrollable value, the box is not a scroll container").
 
-Differential Revision: D135623722
+Yoga has `visible`, `hidden` and `scroll`. An app that only wants an item's content clipped, as React Native apps do with `overflow: 'hidden'` for rounded corners, has to say `hidden`, which with automatic minimum sizes on also gives up the item's minimum.
 
-Pull Request resolved: https://github.com/react/react-native/pull/60473
+This is a proposal because it adds a value to a public enum.
 
-**File**: `packages/react-native/ReactCommon/react/timing/primitives.h` (modified, +15/-17)
+How
+===
+`YGOverflowClip` clips and keeps the minimum: the automatic minimum is zero for `hidden` and `scroll` and content-based for `visible` and `clip`. Everywhere else Yoga only asks whether a box is `scroll`, so `clip` lays out as `hidden`. Clipping is the host's job, as for `hidden`.
+
+The value is no
+
+**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/yoga/YogaOverflow.kt` (modified, +3/-1)
 ```diff
-@@ -320,9 +320,9 @@ class HighResTimeStamp {
+@@ -12,7 +12,8 @@ package com.facebook.yoga
+ public enum class YogaOverflow(public val intValue: Int) {
+   VISIBLE(0),
+   HIDDEN(1),
+-  SCROLL(2);
++  SCROLL(2),
++  CLIP(3);
  
-   static HighResDuration computeUnsafeOriginFromUnixTimeStamp() noexcept
-   {
--    auto systemNow = std::chrono::system_clock::now();
--    auto steadyNow = std::chrono::steady_clock::now();
--    return HighResDuration(systemNow.time_since_epoch() - steadyNow.time_since_epoch());
-+    const auto systemNow = std::chrono::system_clock::now();
-+    const auto monotonicNow = platformNow();
-+    return HighResDuration(systemNow.time_since_epoch() - monotonicNow.time_since_epoch());
-   }
+   public fun intValue(): Int = intValue
  
- #ifdef __APPLE__
-@@ -342,35 +342,33 @@ class HighResTimeStamp {
+@@ -23,6 +24,7 @@ public enum class YogaOverflow(public val intValue: Int) {
+           0 -> VISIBLE
+           1 -> HIDDEN
+           2 -> SCROLL
++          3 -> CLIP
+           else -> throw IllegalArgumentException("Unknown enum value: $value")
+         }
    }
- #endif
- 
-+  static std::chrono::steady_clock::time_point platformNow() noexcept
-+  {
-+#ifdef __APPLE__
-+    return machAbsoluteTimeToSteadyClockTimePoint();
-+#else
-+    return std::chrono::steady_clock::now();
-+#endif
-+  }
-+
- #ifdef REACT_NATIVE_DEBUG
-   static std::function<std::chrono::steady_clock::time_point()> &getTimeStampProvider()
-   {
-     static std::function<std::chrono::steady_clock::time_point()> timeStampProvider = nullptr;
-     return timeStampProvider;
+```
+
+**File**: `packages/react-native/ReactCommon/react/renderer/components/view/YogaLayoutableShadowNode.cpp` (modified, +1/-0)
+```diff
+@@ -453,6 +453,7 @@ void YogaLayoutableShadowNode::updateYogaProps() {
+       break;
+     case YGOverflowHidden:
+     case YGOverflowScroll:
++    case YGOverflowClip:
+       ShadowNode::traits_.set(ShadowNodeTraits::Trait::FormsContentClip);
+       break;
    }
-+#endif
- 
-   static std::chrono::steady_clock::time_point chronoNow()
-   {
-+#ifdef REACT_NATIVE_DEBUG
-     auto &timeStampProvider = getTimeStampProvider();
-     if (timeStampProvider != nullptr) {
-       return timeStampProvider();
-     }
--#ifdef __APPLE__
--    return machAbsoluteTimeToSteadyClockTimePoint();
--#else
--    return std::chrono::steady_clock::now();
- #endif
-+    return platformNow();
+```
+
+**File**: `packages/react-native/ReactCommon/react/renderer/components/view/tests/LayoutTest.cpp` (modified, +14/-0)
+```diff
+@@ -184,6 +184,20 @@ class LayoutTest : public ::testing::Test {
    }
--#else
--  inline static std::chrono::steady_clock::time_point chronoNow()
--  {
--#ifdef __APPLE__
--    return machAbsoluteTimeToSteadyClockTimePoint();
--#else
--    return std::chrono::steady_clock::now();
--#endif
--  }
--#endif
  };
  
- inline constexpr HighResDuration operator-(const HighResTimeStamp &lhs, const HighResTimeStamp &rhs)
++TEST_F(LayoutTest, overflowClipFormsContentClip) {
++  std::shared_ptr<ViewShadowNode> viewShadowNode;
++  auto element = Element<ViewShadowNode>().reference(viewShadowNode).props([] {
++    auto props = std::make_shared<ViewProps>();
++    props->yogaStyle.setOverflow(yoga::Overflow::Clip);
++    return props;
++  });
++
++  builder_.build(element);
++
++  EXPECT_TRUE(viewShadowNode->getTraits().check(
++      ShadowNodeTraits::Trait::FormsContentClip));
++}
++
+ // Test the layout as described above with no extra changes
+ TEST_F(LayoutTest, overflowInsetTest) {
+   initialize(AS_IS);
 ```
 
-**File**: `packages/react-native/src/private/webapis/performance/__tests__/Performance-itest.js` (modified, +3/-23)
+**File**: `packages/react-native/ReactCommon/yoga/yoga/YGEnums.cpp` (modified, +2/-0)
 ```diff
-@@ -10,8 +10,6 @@
- 
- import '@react-native/fantom/src/setUpDefaultReactNativeEnvironment';
- 
--import * as Fantom from '@react-native/fantom';
--
- describe('Performance', () => {
-   it('does NOT allow creating instances of Performance directly', () => {
-     expect(() => {
-@@ -51,27 +49,9 @@ describe('Performance', () => {
-       expect(second).toBe(first);
-     });
- 
--    // On macOS, `performance.now()` is backed by a monotonic clock that does
--    // NOT include time spent while the system is asleep. This causes the
--    // monotonic time to drift relative to wall time (`Date.now()`) the longer
--    // the machine has been running, so we can't reliably compare
--    // `performance.now() + performance.timeOrigin` against `Date.now()` like
--    // we can on other platforms.
--    const itIfNotMacOS = Fantom.getHostPlatform() === 'macos' ? it.skip : it;
--
--    itIfNotMacOS('allows moving timestamps to Unix epoch', () => {
--      // We need to truncate timestamps because `Date.now()` only provides
--      // integer millisecond precision.
--      const adjustedMonotonicTime = Math.trunc(
--        performance.now() + performance.timeOrigin,
--      );
--      const wallTime = Date.now();
--      const adjustedMonotonicTimeAfter = Math.trunc(
--        performance.now() + performance.timeOrigin,
--      );
--
--      expect(wallTime).toBeGreaterThanOrEqual(adjustedMonotonicTime);
--      expect(adjustedMonotonicTimeAfter).toBeGreaterThanOrEqual(wallTime);
-+    it('maps monotonic timestamps to Unix time on a fresh runtime', () => {
-+      const estimatedWallTime = performance.timeOrigin + performance.now();
-+      expect(Math.abs(Date.now() - estimatedWallTime)).toBeLessThan(100);
-     });
-   });
- });
-```
-
----
-
-### Incident Patch 2: `06a3524b` (2026-12-02)
-**Commit Message**: [iOS] Fix packager reload command after the first reload (0.89 regression) (#60033)
-
-* Register packager reload handler per RCTDevSettings instance
-
-Each RCTDevSettings owns its RCTPackagerConnection, but the reload and devMenu
-handlers were guarded by a process-wide counter from the time the connection
-was a singleton. On reload the new instance initializes before the old one
-invalidates, so the new connection never gets a reload handler and only the
-first packager reload works. Register the handlers on every instance and stop
-the connection on invalidate.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Handle each packager command on one RCTDevSettings only
-
-The packager sends a command to every connection, and RCTTriggerReloadCommandListeners
-reloads every host. With two live hosts, a handler on each connection reloaded each host
-twice. Let the first live instance that receives a command own packager commands until
-it is invalidated.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Ignore a packager reload in instances it already replaced
-
-With two hosts, the owner of packager commands could be invalidated before the other
-host handled the same reload command. That 
-
-**File**: `packages/react-native/React/CoreModules/RCTDevSettings.mm` (modified, +56/-23)
-```diff
-@@ -124,13 +124,16 @@ - (void)_reloadWithDefaults:(NSDictionary *)defaultValues
- @end
- 
- #if RCT_DEV_SETTINGS_ENABLE_PACKAGER_CONNECTION
--static RCTHandlerToken reloadToken;
--static RCTHandlerToken devMenuToken;
--static constinit std::atomic<int> numInitializedModules{0};
-+// A packager sends each command to every connection, one per instance. The first reload handler retires every
-+// instance before the next one runs. devMenu retires nobody, so one live instance owns it until it retires.
-+static __weak RCTDevSettings *devMenuOwner;
- #endif
- 
- @interface RCTDevSettings () <RCTBridgeModule, RCTInvalidating, NativeDevSettingsSpec, RCTDevSettingsInspectable> {
-   BOOL _isJSLoaded;
-+#if RCT_DEV_SETTINGS_ENABLE_PACKAGER_CONNECTION
-+  std::atomic<bool> _retired;
-+#endif
- }
- 
- @property (nonatomic, strong) Class executorClass;
-@@ -179,6 +182,12 @@ - (instancetype)initWithDataSource:(id<RCTDevSettingsDataSource>)dataSource
-                                              selector:@selector(jsLoaded:)
-                                                  name:@"RCTInstanceDidLoadBundle"
-                                                object:nil];
-+#if RCT_DEV_SETTINGS_ENABLE_PACKAGER_CONNECTION
-+    [[NSNotificationCenter defaultCenter] addObserver:self
-+                                             selector:@selector(_retire:)
-+                                                 name:RCTTriggerReloadCommandNotification
-+                                               object:nil];
-+#endif
+@@ -257,6 +257,8 @@ const char* YGOverflowToString(const YGOverflow value) {
+       return "hidden";
+     case YGOverflowScroll:
+       return "scroll";
++    case YGOverflowClip:
++      return "clip";
    }
-   return self;
+   return "unknown";
  }
-@@ -190,27 +199,26 @@ - (void)initialize
- #endif
+```
+
+**File**: `packages/react-native/ReactCommon/yoga/yoga/YGEnums.h` (modified, +2/-1)
+```diff
+@@ -137,7 +137,8 @@ YG_ENUM_DECL(
+     YGOverflow,
+     YGOverflowVisible,
+     YGOverflowHidden,
+-    YGOverflowScroll)
++    YGOverflowScroll,
++    YGOverflowClip)
  
- #if RCT_DEV_SETTINGS_ENABLE_PACKAGER_CONNECTION
--  if (numInitializedModules++ == 0) {
--    reloadToken = [self
--        addNotificationHandler:^(id params) {
-+  __weak __typeof(self) weakSelf = self;
-+  [self
-+      addNotificationHandler:^(__unused id params) {
-+        if ([weakSelf _canHandlePackagerReload]) {
-           RCTTriggerReloadCommandListeners(@"Global hotkey");
-         }
--                         queue:dispatch_get_main_queue()
--                     forMethod:@"reload"];
-+      }
-+                       queue:dispatch_get_main_queue()
-+                   forMethod:@"reload"];
- #if RCT_DEV_MENU
--    __weak __typeof(self) weakSelf = self;
--    devMenuToken = [self
--        addNotificationHandler:^(id params) {
--          __typeof(self) strongSelf = weakSelf;
--          if (strongSelf == nullptr) {
--            return;
--          }
-+  [self
-+      addNotificationHandler:^(__unused id params) {
-+        __typeof(self) strongSelf = weakSelf;
-+        if ([strongSelf _claimDevMenu]) {
-           [[strongSelf.moduleRegistry moduleForName:"DevMenu"] show];
-         }
--                         queue:dispatch_get_main_queue()
--                     forMethod:@"devMenu"];
-+      }
-+                       queue:dispatch_get_main_queue()
-+                   forMethod:@"devMenu"];
- #endif
--  }
- #endif
+ YG_ENUM_DECL(
+     YGPositionType,
+```
+
+**File**: `packages/react-native/ReactCommon/yoga/yoga/algorithm/CalculateLayout.cpp` (modified, +6/-4)
+```diff
+@@ -1330,10 +1330,12 @@ static FloatOptional computeAutoMinMainSize(
+   if (child->style().minDimension(dimension(mainAxis)).isDefined()) {
+     return FloatOptional{};
+   }
+-  // Per CSS §4.5: a flex item whose own `overflow` is not `visible` gets
+-  // auto-min = 0 (let scroll/clip handle overflow rather than enforce a
+-  // content-based minimum).
+-  if (child->style().overflow() != Overflow::Visible) {
++  // Per CSS §4.5: a flex item that is a scroll container gets auto-min = 0
++  // (let scrolling handle overflow rather than enforce a content-based
++  // minimum). `overflow: clip` clips without making a scroll container
++  // (css-overflow-3 §3.1), so it keeps its content-based minimum.
++  const Overflow overflow = child->style().overflow();
++  if (overflow == Overflow::Hidden || overflow == Overflow::Scroll) {
+     return FloatOptional{0.0f};
+   }
  
- #if RCT_ENABLE_INSPECTOR
-@@ -219,6 +227,32 @@ - (void)initialize
- #endif
- }
+```
+
+**File**: `packages/react-native/ReactCommon/yoga/yoga/enums/Overflow.h` (modified, +2/-1)
+```diff
+@@ -19,11 +19,12 @@ enum class Overflow : uint8_t {
+   Visible = YGOverflowVisible,
+   Hidden = YGOverflowHidden,
+   Scroll = YGOverflowScroll,
++  Clip = YGOverflowClip,
+ };
  
-+#if RCT_DEV_SETTINGS_ENABLE_PACKAGER_CONNECTION
-+- (BOOL)_canHandlePackagerReload
-+{
-+  return !_retired;
-+}
-+
-+- (BOOL)_claimDevMenu
-+{
-+  RCTAssertMainQueue();
-+  if (_retired) {
-+    return NO;
-+  }
-+  RCTDevSettings *owner = devMenuOwner;
-+  if (owner != nil && owner != self && !owner->_retired) {
-+    return NO;
-+  }
-+  devMenuOwner = self;
-+  return YES;
-+}
-+
-+- (void)_retire:(__unused NSNotification *)notification
-+{
-+  _retired = true;
-+}
-+#endif
-+
- - (dispatch_queue_t)methodQueue
- {
-   return dispatch_get_main_queue();
-@@ -228,12 +262,11 @@ - (void)invalidate
- {
-   [super invalidate];
- #if RCT_DEV_SETTINGS_ENABLE_PACKAGER_CONNECTION
--  if (--numInitializedModules == 0) {
--    [_packagerConnection removeHandler:reloadToken];
--#if RCT_DEV_MENU
--    [_packagerConnection removeHandler:devMenuToken];
-+  [self _retire:nil];
- #endif
--  }
-+#if RCT_DEV
-+  // stop removes the handlers, but a command already queued on the main queue still runs; _retired stops it.
-+  [_packagerConnection stop];
- #endif
+ template <>
+ constexpr int32_t ordinalCount<Overflow>() {
+-  return 3;
++  return 4;
  }
  
+ constexpr Overflow scopedEnum(YGOverflow unscoped) {
+```
+
+**File**: `scripts/cxx-api/api-snapshots/ReactAndroidDebugCxx.api` (modified, +1/-0)
+```diff
+@@ -7104,6 +7104,7 @@ enum facebook::yoga::NodeType : uint8_t {
+ }
+ 
+ enum facebook::yoga::Overflow : uint8_t {
++  Clip,
+   Hidden,
+   Scroll,
+   Visible,
 ```
 
 ---
 
-### Incident Patch 3: `e565afef` (2026-12-02)
-**Commit Message**: Sync OSS Fabric renderer to restore startup initialization
+### Incident Patch 2: `f78da434` (2026-12-04)
+**Commit Message**: Default Text overflow to hidden (#60554)
 
 Summary:
-## Context
-The previous OSS renderer refresh removed the import of `react-native/setup-env` with the legacy event pipeline. Metro only runs that initialization module before application code when it is already in the dependency graph. Its absence leaves RN globals undefined and causes app startup to fail with `ReferenceError: Property 'window' doesn't exist`.
 
-## Changes
-Sync the development, production, and profiling OSS Fabric bundles from React commit `d27a4db0e22abd379013cf89a465d7d89678b8cb` (https://github.com/react/react/pull/38519), which restores `react-native/setup-env` as the first runtime import. Each generated bundle changes only by adding that require before React and updating its SignedSource signature. Preserve `flushSync` and leave dependencies, shims, the renderer revision marker, and internal renderer bundles unchanged.
+Always default Text overflow to hidden, regardless of whether prepared text layout is enabled. Explicit overflow styles still take precedence. Remove the standalone feature flag and regenerate its bindings.
 
-Verified compatibility with unmodified released React 19.3.0 and 19.3.1 and the complete released Scheduler 0.28.0 package. All six React/renderer combinations pass actual native startup and renderer behavior checks, including initialization before application entry, native view
+Changelog: [Internal]
 
-**File**: `packages/react-native/Libraries/Renderer/implementations/ReactFabric-dev.js` (modified, +2/-1)
+Reviewed By: christophpurrer
+
+
+
+Signed-off-by: Pieter De Baets <[REDACTED_EMAIL]>
+
+Differential Revision: D136229366
+
+Pull Request resolved: https://github.com/react/react-native/pull/60554
+
+**File**: `packages/react-native/Libraries/Text/Text.js` (modified, +1/-4)
 ```diff
-@@ -7,7 +7,7 @@
-  * @noflow
-  * @nolint
-  * @preventMunge
-- * @generated SignedSource<<002013d87e381e4dc255c509357549a6>>
-+ * @generated SignedSource<<42489dd566b7bc738c5c2ca3ed868e26>>
-  *
-  * This file was sync'd from the facebook/react repository.
-  */
-@@ -16516,6 +16516,7 @@ __DEV__ &&
-       "function" ===
-         typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart &&
-       __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-+    require("react-native/setup-env");
-     var React = require("react"),
-       reactPrivateInterface = require("react-native/react-private-interface"),
-       Scheduler = require("scheduler"),
+@@ -18,7 +18,6 @@ import type {
+ import type {NativeTextProps} from './TextNativeComponent';
+ import type {PressRetentionOffset, TextProps} from './TextProps';
+ 
+-import * as ReactNativeFeatureFlags from '../../src/private/featureflags/ReactNativeFeatureFlags';
+ import {getNativeElementReference} from '../../src/private/webapis/dom/nodes/internals/NodeInternals';
+ import NativeDOM from '../../src/private/webapis/dom/nodes/specs/NativeDOM';
+ import * as PressabilityDebug from '../Pressability/PressabilityDebug';
+@@ -241,9 +240,7 @@ const TextImpl: component(
+     }
+   }
+ 
+-  if (ReactNativeFeatureFlags.defaultTextToOverflowHidden()) {
+-    _style = [styles.default, _style];
+-  }
++  _style = [styles.default, _style];
+ 
+   const _nativeID = id ?? nativeID;
+ 
 ```
 
-**File**: `packages/react-native/Libraries/Renderer/implementations/ReactFabric-prod.js` (modified, +2/-1)
+**File**: `packages/react-native/Libraries/Text/__tests__/Text-itest.js` (modified, +14/-0)
 ```diff
-@@ -7,12 +7,13 @@
-  * @noflow
-  * @nolint
-  * @preventMunge
-- * @generated SignedSource<<7d9c6a7b1084c5ed9ccdf315b8a3383f>>
-+ * @generated SignedSource<<6a0415f100512266db302ced15fc683a>>
+@@ -55,6 +55,20 @@ describe('<Text>', () => {
+       });
+     });
+ 
++    describe('overflow', () => {
++      it('preserves an explicit visible overflow style', () => {
++        const root = Fantom.createRoot();
++
++        Fantom.runTask(() => {
++          root.render(<Text style={{overflow: 'visible'}}>{TEST_TEXT}</Text>);
++        });
++
++        expect(root.getRenderedOutput({props: ['overflow']}).toJSX()).toEqual(
++          <rn-paragraph>{TEST_TEXT}</rn-paragraph>,
++        );
++      });
++    });
++
+     describe('fontVariationSettings', () => {
+       it('serializes object settings', () => {
+         const root = Fantom.createRoot();
+```
+
+**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/internal/featureflags/ReactNativeFeatureFlags.kt` (modified, +1/-7)
+```diff
+@@ -4,7 +4,7 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
   *
-  * This file was sync'd from the facebook/react repository.
+- * @generated SignedSource<<3a6a61e2cc2bf01a35ab5c3919462ad5>>
++ * @generated SignedSource<<76de3194871662436634e25b8485341e>>
   */
  
- "use strict";
-+require("react-native/setup-env");
- var React = require("react"),
-   reactPrivateInterface = require("react-native/react-private-interface"),
-   Scheduler = require("scheduler"),
+ /**
+@@ -48,12 +48,6 @@ public object ReactNativeFeatureFlags {
+   @JvmStatic
+   public fun cxxNativeAnimatedEnabled(): Boolean = accessor.cxxNativeAnimatedEnabled()
+ 
+-  /**
+-   * When enabled, sets the default overflow style for Text components to hidden instead of visible.
+-   */
+-  @JvmStatic
+-  public fun defaultTextToOverflowHidden(): Boolean = accessor.defaultTextToOverflowHidden()
+-
+   /**
+    * When enabled, iOS TextInput applies edits that JS transforms (e.g. maxLength truncation) incrementally after the UIKit text change delegate call returns, avoiding synchronous text and selection rewrites that can deadlock UIKeyboardTaskQueue.
+    */
 ```
 
-**File**: `packages/react-native/Libraries/Renderer/implementations/ReactFabric-profiling.js` (modified, +2/-1)
+**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/internal/featureflags/ReactNativeFeatureFlagsCxxAccessor.kt` (modified, +1/-11)
 ```diff
-@@ -7,7 +7,7 @@
-  * @noflow
-  * @nolint
-  * @preventMunge
-- * @generated SignedSource<<46e531e7ad16e76a30aebf9f132fdd71>>
-+ * @generated SignedSource<<1154d68c010fe819285e510bf9957567>>
+@@ -4,7 +4,7 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
   *
-  * This file was sync'd from the facebook/react repository.
+- * @generated SignedSource<<fe927f4acf804e05b74dbe606e39746f>>
++ * @generated SignedSource<<9b5e3dd88d7b506366fe255d80b17d3c>>
   */
-@@ -17,6 +17,7 @@
-   "function" ===
-     typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart &&
-   __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-+require("react-native/setup-env");
- var React = require("react"),
-   reactPrivateInterface = require("react-native/react-private-interface"),
-   Scheduler = require("scheduler"),
+ 
+ /**
+@@ -23,7 +23,6 @@ internal class ReactNativeFeatureFlagsCxxAccessor : ReactNativeFeatureFlagsAcces
+   private var commonTestFlagCache: Boolean? = null
+   private var cdpInteractionMetricsEnabledCache: Boolean? = null
+   private var cxxNativeAnimatedEnabledCache: Boolean? = null
+-  private var defaultTextToOverflowHiddenCache: Boolean? = null
+   private var deferTextInputTruncationIOSCache: Boolean? = null
+   private var disableEarlyViewCommandExecutionCache: Boolean? = null
+   private var disableIdleEventDispatchFrameCallbackRearmAndroidCache: Boolean? = null
+@@ -152,15 +151,6 @@ internal class ReactNativeFeatureFlagsCxxAccessor : ReactNativeFeatureFlagsAcces
+     return cached
+   }
+ 
+-  override fun defaultTextToOverflowHidden(): Boolean {
+-    var cached = defaultTextToOverflowHiddenCache
+-    if (cached == null) {
+-      cached = ReactNativeFeatureFlagsCxxInterop.defaultTextToOverflowHidden()
+-      defaultTextToOverflowHiddenCache = cached
+-    }
+-    return cached
+-  }
+-
+   override fun deferTextInputTruncationIOS(): Boolean {
+     var cached = deferTextInputTruncationIOSCache
+     if (cached == null) {
+```
+
+**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/internal/featureflags/ReactNativeFeatureFlagsCxxInterop.kt` (modified, +1/-3)
+```diff
+@@ -4,7 +4,7 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
+  *
+- * @generated SignedSource<<b58702a0f594f409c0d20fd497395fde>>
++ * @generated SignedSource<<d61dce9d52b51e0a00144d0f9f6b330e>>
+  */
+ 
+ /**
+@@ -34,8 +34,6 @@ public object ReactNativeFeatureFlagsCxxInterop {
+ 
+   @DoNotStrip @JvmStatic public external fun cxxNativeAnimatedEnabled(): Boolean
+ 
+-  @DoNotStrip @JvmStatic public external fun defaultTextToOverflowHidden(): Boolean
+-
+   @DoNotStrip @JvmStatic public external fun deferTextInputTruncationIOS(): Boolean
+ 
+   @DoNotStrip @JvmStatic public external fun disableEarlyViewCommandExecution(): Boolean
+```
+
+**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/internal/featureflags/ReactNativeFeatureFlagsDefaults.kt` (modified, +1/-3)
+```diff
+@@ -4,7 +4,7 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
+  *
+- * @generated SignedSource<<834b0e9533cbc775a1c12b86140d718d>>
++ * @generated SignedSource<<b7d74a3f02bd03cdb690692033bfa634>>
+  */
+ 
+ /**
+@@ -29,8 +29,6 @@ public open class ReactNativeFeatureFlagsDefaults : ReactNativeFeatureFlagsProvi
+ 
+   override fun cxxNativeAnimatedEnabled(): Boolean = true
+ 
+-  override fun defaultTextToOverflowHidden(): Boolean = true
+-
+   override fun deferTextInputTruncationIOS(): Boolean = false
+ 
+   override fun disableEarlyViewCommandExecution(): Boolean = false
+```
+
+**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/internal/featureflags/ReactNativeFeatureFlagsLocalAccessor.kt` (modified, +1/-12)
+```diff
+@@ -4,7 +4,7 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
+  *
+- * @generated SignedSource<<15c65d4497fd9f36f8902efb2812b3b2>>
++ * @generated SignedSource<<fc376313e5c15a111d04d1a680fe23f5>>
+  */
+ 
+ /**
+@@ -27,7 +27,6 @@ internal class ReactNativeFeatureFlagsLocalAccessor : ReactNativeFeatureFlagsAcc
+   private var commonTestFlagCache: Boolean? = null
+   private var cdpInteractionMetricsEnabledCache: Boolean? = null
+   private var cxxNativeAnimatedEnabledCache: Boolean? = null
+-  private var defaultTextToOverflowHiddenCache: Boolean? = null
+   private var deferTextInputTruncationIOSCache: Boolean? = null
+   private var disableEarlyViewCommandExecutionCache: Boolean? = null
+   private var disableIdleEventDispatchFrameCallbackRearmAndroidCache: Boolean? = null
+@@ -159,16 +158,6 @@ internal class ReactNativeFeatureFlagsLocalAccessor : ReactNativeFeatureFlagsAcc
+     return cached
+   }
+ 
+-  override fun defaultTextToOverflowHidden(): Boolean {
+-    var cached = defaultTextToOverflowHiddenCache
+-    if (cached == null) {
+-      cached = currentProvider.defaultTextToOverflowHidden()
+-      accessedFeatureFlags.add("defaultTextToOverflowHidden")
+-      defaultTextToOverflowHiddenCache = cached
+-    }
+-    return cached
+-  }
+-
+   override fun deferTextInputTruncationIOS(): Boolean {
+     var cached = deferTextInputTruncationIOSCache
+     if (cached == null) {
+```
+
+**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/internal/featureflags/ReactNativeFeatureFlagsProvider.kt` (modified, +1/-3)
+```diff
+@@ -4,7 +4,7 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
+  *
+- * @generated SignedSource<<89f683cb28a7d1ef52c86faa96f1107c>>
++ * @generated SignedSource<<3bbe32435500fc5b114f4c2781d62335>>
+  */
+ 
+ /**
+@@ -29,8 +29,6 @@ public interface ReactNativeFeatureFlagsProvider {
+ 
+   @DoNotStrip public fun cxxNativeAnimatedEnabled(): Boolean
+ 
+-  @DoNotStrip public fun defaultTextToOverflowHidden(): Boolean
+-
+   @DoNotStrip public fun deferTextInputTruncationIOS(): Boolean
+ 
+   @DoNotStrip public fun disableEarlyViewCommandExecution(): Boolean
+```
+
+---
+
+### Incident Patch 3: `64af2293` (2026-12-04)
+**Commit Message**: Fix AnimatedPropsRegistry use-after-free during concurrent commits (#60519)
+
+Summary:
+
+`AnimatedPropsRegistry::getMap` previously acquired `mutex_`, merged pending updates into the surface's `families` and `map`, released `mutex_`, and returned raw references to those internal containers. `AnimationBackendCommitHook::shadowTreeWillCommit` then iterated `families` and read `PropsSnapshot` entries outside the lock while concurrent `ShadowTree` commits, `clear()`, or `clearOnSurfaceStop()` mutated, rehashed, or freed them, causing heap-use-after-free and heap corruption.
+
+Store committed `families`, `map`, and `PropsSnapshot` entries behind immutable `std::shared_ptr<const ...>` snapshots (copy-on-write when merging non-empty pending updates) and return `{families, map}` as shared pointers from `getMap`. Callers iterate their own immutable snapshot without copying the containers on read, holding a lock across `cloneMultiple`, or racing with concurrent `getMap()`, `clear()`, or `clearOnSurfaceStop()`.
+
+Changelog:
+[General][Fixed] - Fix heap-use-after-free race in `AnimatedPropsRegistry` during concurrent commits
+
+Signed-off-by: Peter Abbondanzo <[REDACTED_EMAIL]>
+
+Reviewed By: javache
+
+
+**File**: `packages/react-native/ReactCommon/react/renderer/animationbackend/AnimatedPropsRegistry.cpp` (modified, +47/-31)
+```diff
+@@ -75,7 +75,7 @@ void AnimatedPropsRegistry::update(
+       const auto& animatedProps = mutation.props;
+       auto it = pendingMap.find(tag);
+       if (it == pendingMap.end()) {
+-        it = pendingMap.insert_or_assign(tag, std::make_unique<PropsSnapshot>())
++        it = pendingMap.insert_or_assign(tag, std::make_shared<PropsSnapshot>())
+                  .first;
+       }
+       auto& snapshot = it->second;
+@@ -113,47 +113,63 @@ void AnimatedPropsRegistry::initializeSurface(SurfaceId surfaceId) {
+   surfaceContexts_.try_emplace(surfaceId);
+ }
+ 
+-std::pair<
+-    std::unordered_set<std::shared_ptr<const ShadowNodeFamily>>&,
+-    SnapshotMap&>
++std::pair<std::shared_ptr<const FamilySet>, std::shared_ptr<const SnapshotMap>>
+ AnimatedPropsRegistry::getMap(SurfaceId surfaceId) {
+   auto lock = std::lock_guard(mutex_);
+   auto& [pendingMap, map, pendingFamilies, families] =
+       surfaceContexts_[surfaceId];
+ 
+-  for (auto& family : pendingFamilies) {
+-    families.insert(family);
++  if (!pendingFamilies.empty()) {
++    auto nextFamilies = families ? std::make_shared<FamilySet>(*families)
++                                 : std::make_shared<FamilySet>();
++    nextFamilies->merge(pendingFamilies);
++    pendingFamilies.clear();
++    families = std::move(nextFamilies);
+   }
+-  for (auto& [tag, propsSnapshot] : pendingMap) {
+-    auto currentIt = map.find(tag);
+-    if (currentIt == map.end()) {
+-      map.insert_or_assign(tag, std::move(propsSnapshot));
+-    } else {
+-      auto& currentSnapshot = currentIt->second;
+-      if (propsSnapshot->rawProps) {
++  if (!pendingMap.empty()) {
++    auto nextMap = map ? std::make_shared<SnapshotMap>(*map)
++                       : std::make_shared<SnapshotMap>();
++    for (auto& [tag, propsSnapshot] : pendingMap) {
++      auto currentIt = nextMap->find(tag);
++      if (currentIt == nextMap->end()) {
++        nextMap->insert_or_assign(tag, std::move(propsSnapshot));
++      } else {
++        const auto& currentSnapshot = currentIt->second;
++        auto merged = std::make_shared<PropsSnapshot>();
+         if (currentSnapshot->rawProps) {
+-          mergeAnimatedRawProps(
+-              *currentSnapshot->rawProps, *propsSnapshot->rawProps);
++          merged->rawProps =
++              std::make_unique<folly::dynamic>(*currentSnapshot->rawProps);
++        }
++        if (propsSnapshot->rawProps) {
++          if (merged->rawProps) {
++            mergeAnimatedRawProps(*merged->rawProps, *propsSnapshot->rawProps);
++          } else {
++            merged->rawProps = std::move(propsSnapshot->rawProps);
++          }
++        }
++        if (propsSnapshot->text) {
++          merged->text = std::move(propsSnapshot->text);
+         } else {
+-          currentSnapshot->rawProps = std::move(propsSnapshot->rawProps);
++          merged->text = currentSnapshot->text;
+         }
+-      }
+-      if (propsSnapshot->text) {
+-        currentSnapshot->text = std::move(propsSnapshot->text);
+-      }
+-      if (!currentSnapshot->props) {
+-        currentSnapshot->props = std::move(propsSnapshot->props);
+-        currentSnapshot->propNames = std::move(propsSnapshot->propNames);
+-      } else {
+-        for (auto& propName : propsSnapshot->propNames) {
+-          currentSnapshot->propNames.insert(propName);
+-          updateProp(propName, *currentSnapshot->props, *propsSnapshot);
++        if (!currentSnapshot->props) {
++          merged->props = std::move(propsSnapshot->props);
++          merged->propNames = std::move(propsSnapshot->propNames);
++        } else {
++          merged->props =
++              std::make_unique<BaseViewProps>(*currentSnapshot->props);
++          merged->propNames = currentSnapshot->propNames;
++          for (auto& propName : propsSnapshot->propNames) {
++            merged->propNames.insert(propName);
++            updateProp(propName, *merged->props, *propsSnapshot);
++          }
+         }
++        currentIt->second = std::move(merged);
+       }
+     }
++    pendingMap.clear();
++    map = std::move(nextMap);
+   }
+-  pendingMap.clear();
+-  pendingFamilies.clear();
+ 
+   return {families, map};
+ }
+@@ -163,8 +179,8 @@ void AnimatedPropsRegistry::clear(SurfaceId surfaceId) {
+   if (auto it = surfaceContexts_.find(surfaceId);
+       it != surfaceContexts_.end()) {
+     auto& surfaceContext = it->second;
+-    surfaceContext.families.clear();
+-    surfaceContext.map.clear();
++    surfaceContext.families.reset();
++    surfaceContext.map.reset();
+   }
+ }
+ 
+```
+
+**File**: `packages/react-native/ReactCommon/react/renderer/animationbackend/AnimatedPropsRegistry.h` (modified, +9/-5)
+```diff
+@@ -27,13 +27,17 @@ struct PropsSnapshot {
+   std::optional<std::string> text;
+ };
+ 
++using FamilySet = std::unordered_set<std::shared_ptr<const ShadowNodeFamily>>;
++using PendingSnapshotMap = std::unordered_map<Tag, std::shared_ptr<PropsSnapshot>>;
++using SnapshotMap = std::unordered_map<Tag, std::shared_ptr<const PropsSnapshot>>;
++
+ struct SurfaceContext {
+-  std::unordered_map<Tag, std::unique_ptr<PropsSnapshot>> pendingMap, map;
+-  std::unordered_set<std::shared_ptr<const ShadowNodeFamily>> pendingFamilies, families;
++  PendingSnapshotMap pendingMap;
++  std::shared_ptr<const SnapshotMap> map;
++  FamilySet pendingFamilies;
++  std::shared_ptr<const FamilySet> families;
+ };
+ 
+-using SnapshotMap = std::unordered_map<Tag, std::unique_ptr<PropsSnapshot>>;
+-
+ /*
+  * Merges raw animated props per key, like the props merged by the animation
+  * drivers. A null value is kept, so it still resets the prop on commit.
+@@ -53,7 +57,7 @@ class AnimatedPropsRegistry {
+   void initializeSurface(SurfaceId surfaceId);
+   void clear(SurfaceId surfaceId);
+   void clearOnSurfaceStop(SurfaceId surfaceId);
+-  std::pair<std::unordered_set<std::shared_ptr<const ShadowNodeFamily>> &, SnapshotMap &> getMap(SurfaceId surfaceId);
++  std::pair<std::shared_ptr<const FamilySet>, std::shared_ptr<const SnapshotMap>> getMap(SurfaceId surfaceId);
+ 
+  private:
+   std::unordered_map<SurfaceId, SurfaceContext> surfaceContexts_;
+```
+
+**File**: `packages/react-native/ReactCommon/react/renderer/animationbackend/AnimationBackendCommitHook.cpp` (modified, +5/-6)
+```diff
+@@ -29,13 +29,12 @@ RootShadowNode::Unshared AnimationBackendCommitHook::shadowTreeWillCommit(
+     return newRootShadowNode;
+   }
+ 
+-  const auto& res = animatedPropsRegistry_->getMap(shadowTree.getSurfaceId());
+-  auto& surfaceFamilies = res.first;
+-  auto& updates = res.second;
+-
+-  if (surfaceFamilies.empty()) {
++  const auto res = animatedPropsRegistry_->getMap(shadowTree.getSurfaceId());
++  if (!res.first || res.first->empty() || !res.second) {
+     return newRootShadowNode;
+   }
++  const auto& surfaceFamilies = *res.first;
++  const auto& updates = *res.second;
+   auto clonedRootShadowNode =
+       std::static_pointer_cast<RootShadowNode>(newRootShadowNode->cloneMultiple(
+           surfaceFamilies,
+@@ -48,7 +47,7 @@ RootShadowNode::Unshared AnimationBackendCommitHook::shadowTreeWillCommit(
+             if (auto updatesIter = updates.find(shadowNode.getTag());
+                 updatesIter != updates.end() &&
+                 surfaceFamilies.contains(shadowNode.getFamilyShared())) {
+-              auto& snapshot = updatesIter->second;
++              const auto& snapshot = updatesIter->second;
+               if (!snapshot->propNames.empty() || snapshot->rawProps) {
+                 PropsParserContext propsParserContext{
+                     shadowNode.getSurfaceId(),
+```
+
+**File**: `packages/react-native/ReactCommon/react/renderer/animationbackend/tests/AnimatedPropsRegistryTest.cpp` (modified, +94/-3)
+```diff
+@@ -17,6 +17,8 @@
+ #include <react/renderer/element/Element.h>
+ #include <react/renderer/element/testUtils.h>
+ #include <react/utils/ContextContainer.h>
++#include <atomic>
++#include <thread>
+ 
+ namespace facebook::react {
+ 
+@@ -52,8 +54,13 @@ class AnimatedPropsRegistryTest : public ::testing::Test {
+     EXPECT_EQ(*snapshot().rawProps, expected);
+   }
+ 
+-  PropsSnapshot& snapshot() {
+-    return *registry.getMap(1).second.at(10);
++  std::shared_ptr<const PropsSnapshot> lastSnapshot;
++
++  const PropsSnapshot& snapshot() {
++    auto map = registry.getMap(1).second;
++    EXPECT_NE(map, nullptr);
++    lastSnapshot = map->at(10);
++    return *lastSnapshot;
+   }
+ };
+ 
+@@ -216,7 +223,8 @@ TEST_F(AnimatedPropsRegistryTest, stoppedSurfacesIgnoreUpdates) {
+   registry.clearOnSurfaceStop(1);
+   updateRaw(folly::dynamic::object("opacity", 0.5));
+   registry.initializeSurface(1);
+-  EXPECT_TRUE(registry.getMap(1).second.empty());
++  auto map = registry.getMap(1).second;
++  EXPECT_TRUE(!map || map->empty());
+ }
+ 
+ TEST_F(AnimatedPropsRegistryTest, keepsLatestText) {
+@@ -269,4 +277,87 @@ TEST_F(AnimatedPropsRegistryTest, childrenWithTextKeepsNodeWithoutRawText) {
+   EXPECT_EQ(childrenWithText(*textNode, {}, "new"), nullptr);
+ }
+ 
++TEST_F(AnimatedPropsRegistryTest, concurrentGetMapClearAndSurfaceStop) {
++  constexpr int kNumViews = 16;
++  constexpr int kIterations = 200;
++
++  std::vector<std::shared_ptr<ViewShadowNode>> views;
++  views.reserve(kNumViews);
++  for (int i = 0; i < kNumViews; ++i) {
++    views.push_back(
++        builder.build(Element<ViewShadowNode>().surfaceId(1).tag(100 + i)));
++  }
++
++  std::atomic<bool> start{false};
++  std::atomic<bool> done{false};
++
++  std::thread writer([&]() {
++    while (!start.load(std::memory_order_acquire)) {
++    }
++    for (int iter = 0; iter < kIterations; ++iter) {
++      std::vector<AnimationMutations> batches(1);
++      for (int i = 0; i < kNumViews; ++i) {
++        AnimatedPropsBuilder propsBuilder;
++        propsBuilder.setOpacity(static_cast<Float>((iter + i) % 100) / 100.0f);
++        propsBuilder.setText(std::to_string(iter + i));
++        folly::dynamic raw = folly::dynamic::object("zIndex", iter + i);
++        propsBuilder.storeDynamic(raw);
++        batches[0].batch.push_back(
++            AnimationMutation{
++                .tag = views[i]->getTag(),
++                .family = views[i]->getFamilyShared(),
++                .props = propsBuilder.get()});
++      }
++      registry.update(batches);
++    }
++    done.store(true, std::memory_order_release);
++  });
++
++  std::thread reader([&]() {
++    while (!start.load(std::memory_order_acquire)) {
++    }
++    while (!done.load(std::memory_order_acquire)) {
++      const auto [families, map] = registry.getMap(1);
++      if (!families || !map) {
++        continue;
++      }
++      for (const auto& family : *families) {
++        if (auto it = map->find(family->getTag()); it != map->end()) {
++          const auto& snapshot = it->second;
++          BaseViewProps viewProps;
++          for (const auto& propName : snapshot->propNames) {
++            updateProp(propName, viewProps, *snapshot);
++          }
++          if (snapshot->rawProps) {
++            EXPECT_TRUE(snapshot->rawProps->isObject());
++          }
++          if (snapshot->text) {
++            EXPECT_FALSE(snapshot->text->empty());
++          }
++        }
++      }
++    }
++  });
++
++  std::thread clearer([&]() {
++    while (!start.load(std::memory_order_acquire)) {
++    }
++    int iter = 0;
++    while (!done.load(std::memory_order_acquire)) {
++      if (iter % 10 == 0) {
++        registry.clearOnSurfaceStop(1);
++        registry.initializeSurface(1);
++      } else {
++        registry.clear(1);
++      }
++      ++iter;
++    }
++  });
++
++  start.store(true, std::memory_order_release);
++  writer.join();
++  reader.join();
++  clearer.join();
++}
++
+ } // namespace facebook::react
+```
+
+**File**: `packages/react-native/ReactCommon/react/renderer/animationbackend/tests/AnimationBackendTest.cpp` (modified, +121/-0)
+```diff
+@@ -8,13 +8,18 @@
+ #include <gtest/gtest.h>
+ #include <react/renderer/animationbackend/AnimatedPropsBuilder.h>
+ #include <react/renderer/animationbackend/AnimationBackend.h>
++#include <react/renderer/components/root/RootComponentDescriptor.h>
++#include <react/renderer/components/root/RootShadowNode.h>
+ #include <react/renderer/components/view/ViewShadowNode.h>
+ #include <react/renderer/element/ComponentBuilder.h>
+ #include <react/renderer/element/Element.h>
+ #include <react/renderer/element/testUtils.h>
++#include <react/renderer/mounting/ShadowTree.h>
+ #include <react/renderer/uimanager/UIManager.h>
+ #include <react/renderer/uimanager/UIManagerDelegate.h>
+ #include <react/utils/ContextContainer.h>
++#include <atomic>
++#include <thread>
+ 
+ namespace facebook::react {
+ 
+@@ -138,4 +143,120 @@ TEST_F(AnimationBackendTest, textOnlyMutationIsNotWrittenDirectly) {
+   EXPECT_TRUE(delegate.synchronousUpdates.empty());
+ }
+ 
++TEST_F(
++    AnimationBackendTest,
++    concurrentCommitsAndRegistryClearDoNotCorruptHeap) {
++  constexpr SurfaceId kSurfaceId = 1;
++  constexpr int kNumViews = 32;
++  constexpr int kIterations = 200;
++
++  std::vector<std::shared_ptr<ViewShadowNode>> views(kNumViews);
++  std::vector<ElementFragment> childElements;
++  childElements.reserve(kNumViews);
++  for (int i = 0; i < kNumViews; ++i) {
++    childElements.push_back(
++        Element<ViewShadowNode>()
++            .surfaceId(kSurfaceId)
++            .tag(100 + i)
++            .reference(views[i]));
++  }
++
++  std::shared_ptr<RootShadowNode> initialRoot;
++  builder.build(
++      Element<RootShadowNode>()
++          .surfaceId(kSurfaceId)
++          .tag(1)
++          .reference(initialRoot)
++          .children(std::move(childElements)));
++
++  auto localUiManager = std::make_shared<UIManager>(
++      [](std::function<void(jsi::Runtime&)>&& /*callback*/) {},
++      contextContainer);
++  RecordingUIManagerDelegate localDelegate;
++  localUiManager->setDelegate(&localDelegate);
++
++  auto shadowTree = std::make_unique<ShadowTree>(
++      kSurfaceId,
++      LayoutConstraints{},
++      LayoutContext{},
++      *localUiManager,
++      *contextContainer);
++  auto* shadowTreePtr = shadowTree.get();
++
++  shadowTree->commit(
++      [&initialRoot](const RootShadowNode& /*oldRootShadowNode*/) {
++        return initialRoot;
++      },
++      {.mountSynchronously = true});
++
++  localUiManager->startEmptySurface(std::move(shadowTree));
++  auto localBackend = std::make_shared<AnimationBackend>(
++      std::make_shared<TestAnimationChoreographer>(), localUiManager);
++  localUiManager->unstable_setAnimationBackend(localBackend);
++
++  std::atomic<bool> start{false};
++
++  std::thread mainThread([&]() {
++    while (!start.load(std::memory_order_acquire)) {
++    }
++    for (int iter = 0; iter < kIterations; ++iter) {
++      localBackend->pushAnimationMutations(
++          [&, iter](AnimationTimestamp /*ts*/) {
++            AnimationMutations mutations;
++            for (int i = 0; i < kNumViews; ++i) {
++              AnimatedPropsBuilder propsBuilder;
++              propsBuilder.setOpacity(
++                  static_cast<Float>((iter + i) % 100) / 100.0f);
++              folly::dynamic raw = folly::dynamic::object(
++                  "opacity", (iter + i) % 100 / 100.0)("zIndex", iter + i);
++              propsBuilder.storeDynamic(raw);
++              mutations.batch.push_back(
++                  AnimationMutation{
++                      .tag = views[i]->getTag(),
++                      .family = views[i]->getFamilyShared(),
++                      .props = propsBuilder.get(),
++                      .hasLayoutUpdates = false});
++            }
++            return mutations;
++          });
++
++      shadowTreePtr->commit(
++          [](const RootShadowNode& oldRootShadowNode) {
++            return std::make_shared<RootShadowNode>(
++                oldRootShadowNode, ShadowNodeFragment{});
++          },
++          {
++              .mountSynchronously = true,
++              .source = ShadowTreeCommitSource::ReactRevisionMerge,
++          });
++    }
++  });
++
++  std::thread jsThread([&]() {
++    while (!start.load(std::memory_order_acquire)) {
++    }
++    for (int iter = 0; iter < kIterations * 2; ++iter) {
++      shadowTreePtr->commit(
++          [](const RootShadowNode& oldRootShadowNode) {
++            return std::make_shared<RootShadowNode>(
++                oldRootShadowNode, ShadowNodeFragment{});
++          },
++          {
++              .mountSynchronously = false,
++              .source = (iter % 2 == 0)
++                  ? ShadowTreeCommitSource::React
++                  : ShadowTreeCommitSource::AnimationEndSync,
++          });
++      localBackend->clearRegistry(kSurfaceId);
++    }
++  });
++
++  start.store(true, std::memory_order_release);
++  mainThread.join();
++  jsThread.join();
++
++  localUiManager->stopSurface(kSurfaceId);
++  localUiManager->setDelegate(nullptr);
++}
++
+ } // namespace facebook::react
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #60512** (2026-12-03): Count gaps in a flex container's min-content size (#2103) (@javache)
-- **PR #60507** (2026-12-03): [RN][Changelog] Add changelog for v0.89.0-rc.5 (@gabrieldonadel)
-- **PR #60502** (2026-12-03): Look up a cached color without reordering the cache (@ide)
-- **PR #60501** (2026-12-03): Spell `[Symbol.iterator]` instead of `@@iterator` in `HTMLCollection` and `NodeList` (#60501) (@SamChou19815)
-- **PR #60498** (2026-12-03): Extend `Iterable` in `ReadonlyURLSearchParams` instead of declaring `@@iterator` (@SamChou19815)
-- **PR #60497** (2026-12-02): Report font scale changes to JS while the host stays resumed (#60497) (@ww1321)
+- **PR #60587** (2026-12-05): Lay out a baseline-aligned item before a measured row reads its baseline (#2153) (@javache)
+- **PR #60573** (2026-12-05): Upgrade to Prettier 3.10.2 (#60573) (@noschiff)
+- **PR #60559** (2026-12-05): Use the PR base branch to pick the template in template app workflows (@gabrieldonadel)
+- **PR #60557** (2026-12-04): Write TouchedViewDataAtPoint as one object type (#38544) (@SamChou19815)
+- **PR #60554** (2026-12-04): Default Text overflow to hidden (#60554) (@javache)
+- **PR #60553** (2026-12-06): [0.88] Preserve lazy ViewManager initialization in UIManager (@gabrieldonadel)
 
 ---
 
@@ -1035,61 +1543,33 @@ Verified compatibility with unmodified released React 19.3.0 and 19.3.1 and the 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Performance time origin on Apple platforms
+## X. Add overflow: clip, which keeps the automatic minimum size
 
 **RULE**:
-When implementing operations in `packages/react-native/ReactCommon/react/timing/primitives.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/react-native/ReactAndroid/src/main/java/com/facebook/yoga/YogaOverflow.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5bb45eb1`: Performance time origin on Apple platforms. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `82ae0577`: Add overflow: clip, which keeps the automatic minimum size. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native/ReactCommon/react/timing/primitives.h`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native/ReactAndroid/src/main/java/com/facebook/yoga/YogaOverflow.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    const auto systemNow = std::chrono::system_clock::now();
-    const auto monotonicNow = platformNow();
-    return HighResDuration(systemNow.time_since_epoch() - monotonicNow.time_since_epoch());
-  static std::chrono::steady_clock::time_point platformNow() noexcept
-  {
-#ifdef __APPLE__
-    return machAbsoluteTimeToSteadyClockTimePoint();
-#else
-    return std::chrono::steady_clock::now();
-#endif
-  }
-
-#endif
-#ifdef REACT_NATIVE_DEBUG
-    return platformNow();
+  SCROLL(2),
+  CLIP(3);
+          3 -> CLIP
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    auto systemNow = std::chrono::system_clock::now();
-    auto steadyNow = std::chrono::steady_clock::now();
-    return HighResDuration(systemNow.time_since_epoch() - steadyNow.time_since_epoch());
-#ifdef __APPLE__
-    return machAbsoluteTimeToSteadyClockTimePoint();
-#else
-    return std::chrono::steady_clock::now();
-#else
-  inline static std::chrono::steady_clock::time_point chronoNow()
-  {
-#ifdef __APPLE__
-    return machAbsoluteTimeToSteadyClockTimePoint();
-#else
-    return std::chrono::steady_clock::now();
-#endif
-  }
-#endif
+  SCROLL(2);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5bb45eb1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `82ae0577` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

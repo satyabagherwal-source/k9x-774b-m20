@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T07:06:19.708Z",
-  "total_records": 3465,
+  "last_updated": "2026-12-06T07:18:19.565Z",
+  "total_records": 3466,
   "domains": {
     "A": {
       "total": 34,
@@ -2070,7 +2070,7 @@
       ]
     },
     "H": {
-      "total": 856,
+      "total": 857,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2927,7 +2927,8 @@
         "domain_intelligence-technical-construction-intelligence-typewhisper-typewhisper-mac-learnings-core-i",
         "DOM-H-B16AA299",
         "domain_intelligence-technical-construction-intelligence-ducaale-xh-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-ducaale-xh-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-ducaale-xh-learnings-core-invariants",
+        "DOM-H-8FC914EE"
       ]
     },
     "I": {
@@ -10198,8 +10199,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "bb2dfe39b338922bc4e5a67d53e2d4d770c542fc56c99cf9f49bfc7e0aff1dd5",
-      "created_at": "2026-12-06T06:42:57.785Z"
+      "content_hash": "98094b788b59aeb3613b954574f8af39d330b2153e0a5a685b8f77ed6ade1a88",
+      "created_at": "2026-12-06T07:18:19.565Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -10414,8 +10415,8 @@
       "title": "Technical Construction Intelligence: react/react-native Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-technical-construction-intelligence-react-react-native-core-i.md",
       "repository": "react/react-native",
-      "content_hash": "c68188c8c0f59117864266a6911aab5cb0db99f3c4d4b129bd10e95ba8c11ea6",
-      "created_at": "2026-12-03T17:11:32.324Z"
+      "content_hash": "0dca36a0a0804cec8a16d5861e032575adc04c546ce187bd4685b433a7b32e3b",
+      "created_at": "2026-12-06T07:17:33.667Z"
     },
     "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants",
@@ -20202,8 +20203,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-35B-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-35b-nvfp4-research-knowledge-intelligence-autotrust-autotrust-d.md",
       "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
-      "content_hash": "158c903ee9056041b118535e262f64afc64b2e6cff9d8875487dde4b5372a0f2",
-      "created_at": "2026-12-02T08:57:08.178Z"
+      "content_hash": "48a275a64cf34e89ea3e6bf91b1546ff983d6a1108a5874e49c5025f9b167d1e",
+      "created_at": "2026-12-06T07:17:26.173Z"
     },
     "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-core-invariants",
@@ -20262,8 +20263,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-35b-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-35b-nvfp4-learnings-research-knowledge-intelligence-hf-autotrus.md",
       "repository": "hf-autotrust-jev-35b-nvfp4-learnings",
-      "content_hash": "50a43f0bb5da0974e501f05d681abc60a87ac875976edde6e289536a977c747e",
-      "created_at": "2026-12-02T08:57:25.725Z"
+      "content_hash": "c9b0c86dc074414018ffd191904b4f6ca0ecb4835793f32afe13d682317e0352",
+      "created_at": "2026-12-06T07:17:37.813Z"
     },
     "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-learnings-core-invariants",
@@ -27541,8 +27542,8 @@
       "title": "Technical Construction Intelligence: react-react-native-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-learnings-technical-construction-intelligence-react-react-nat.md",
       "repository": "react-react-native-learnings",
-      "content_hash": "1f7e03b6f53ee25e91be0f2b728b8655b7631856f250b10fbf98a036fb3443b7",
-      "created_at": "2026-12-03T17:12:18.205Z"
+      "content_hash": "45ed7dcead5d0d77e1e7e51e5a40e9a4013dd8a4fcbb9aaeb5b72979c5af0b5a",
+      "created_at": "2026-12-06T07:18:17.807Z"
     },
     "domain_intelligence-quality-verification-intelligence-mswjs-msw-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-mswjs-msw-core-invariants",
@@ -60061,6 +60062,48 @@
       "repository": "ducaale-xh-learnings",
       "content_hash": "98469520ce943932fe5b4777bd9ae6e08450b3682cb42cb0447cf0aa3a0638ce",
       "created_at": "2026-12-06T05:47:33.832Z"
+    },
+    "DOM-H-8FC914EE": {
+      "record_id": "DOM-H-8FC914EE",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "Add overflow: clip, which keeps the automatic minimum size",
+      "content": "When implementing operations in `packages/react-native/ReactAndroid/src/main/java/com/facebook/yoga/YogaOverflow.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "79e3c827325ece3b12ba8f9398175bfa8977f461552bf9641daacd8406aa8642",
+      "summary": "Prevents defects observed in production commit `82ae0577`: Add overflow: clip, which keeps the automatic minimum size. Unvalidated execution -> When implementing operations in `packages/react-native/ReactAndroid/src/main/java/com/facebook/yoga/YogaOverflow.kt`, engineers MUST enforce",
+      "provenance": {
+        "source_uri": "project://react-react-native/react-react-native-learnings.md",
+        "source_version": "40cead47",
+        "observed_at": "2026-12-06T07:17:31.178Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-react-native"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.81,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T07:18:16.131Z"
     }
   }
 }

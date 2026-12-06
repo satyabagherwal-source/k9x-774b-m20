@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-6QLV",
-    "timestamp": "2026-12-04T17:52:13.363Z",
-    "repository": "codewhale-hq/Codewhale",
-    "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "ab7a09f492507d5dbfd639e289a66f4dab5569317eb0b8f7a0962d68b4c577b7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-6VCN",
-    "timestamp": "2026-12-04T17:52:19.511Z",
-    "repository": "microsoft/react-native-windows",
-    "learningId": "learn-github-microsoft-react-native-windows",
-    "contentHash": "e5d933f3fa207c81bb77d09615c54c1b70680476f291aa2ba3f3970e3a688d7f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-6WV0",
     "timestamp": "2026-12-04T17:52:21.468Z",
     "repository": "k3s-io/k3s",
@@ -7490,6 +7460,36 @@
     "repository": "GeoPortApp/geoport-desktop",
     "learningId": "learn-github-geoportapp-geoport-desktop",
     "contentHash": "bb85f6b436946c2979410e4f65c26a51de22a935885f36633297e36359cad7a8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-E3D0",
+    "timestamp": "2026-12-06T07:17:25.764Z",
+    "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
+    "learningId": "learn-huggingface-autotrust-jev-35b-nvfp4",
+    "contentHash": "14c3a62198b8b4015fb042dca1e3abcbd0dafe0f9ed0515e934eb46d8df5c41d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-E8VZ",
+    "timestamp": "2026-12-06T07:17:32.927Z",
+    "repository": "react/react-native",
+    "learningId": "learn-github-react-react-native",
+    "contentHash": "63644978d72043d01ffee68c3a0527ff1754eb03d6ab758d80c24263d0332f0f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

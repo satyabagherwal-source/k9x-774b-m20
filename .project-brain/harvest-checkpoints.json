@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T07:06:09.260Z",
+  "last_updated": "2026-12-06T07:17:32.944Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -15426,14 +15426,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-react-native",
-      "content_hash": "3ae534896c38bc3c715c1cd1bafd2b4b3d939532d5701ba67bac1174c4a185c7",
-      "verified_at": "2026-12-03T17:11:31.808Z",
+      "content_hash": "63644978d72043d01ffee68c3a0527ff1754eb03d6ab758d80c24263d0332f0f",
+      "verified_at": "2026-12-06T07:17:32.943Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T17:11:31.808Z"
+      "last_updated": "2026-12-06T07:17:32.943Z"
     },
     "faker-js/faker": {
       "repository": "faker-js/faker",
@@ -18996,14 +18996,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-jev-35b-nvfp4",
-      "content_hash": "019e348cb4b7b50a0c5cdc57eb45da4744aa292b611008a7d9221bb57fbf8b33",
-      "verified_at": "2026-12-02T08:57:07.885Z",
+      "content_hash": "14c3a62198b8b4015fb042dca1e3abcbd0dafe0f9ed0515e934eb46d8df5c41d",
+      "verified_at": "2026-12-06T07:17:25.781Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T08:57:07.885Z"
+      "last_updated": "2026-12-06T07:17:25.781Z"
     },
     "Abiray/MiniMax-H3-Image-GGUF": {
       "repository": "Abiray/MiniMax-H3-Image-GGUF",

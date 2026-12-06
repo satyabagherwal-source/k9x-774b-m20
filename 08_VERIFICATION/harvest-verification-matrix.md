@@ -16635,3 +16635,6 @@
 | `CYCLE-20261206-ZF2A` | `2026-12-06T07:06:01.090Z` | `openbmb/MiniCPM-V-4.7-1B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-1b-learnings.md` | Yes (`2259e460...`) |
 | `CYCLE-20261206-ZGZ1` | `2026-12-06T07:06:03.565Z` | `cachix/devenv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12556` | Yes (`88f762db...`) |
 | `CYCLE-20261206-ZLCQ` | `2026-12-06T07:06:09.242Z` | `GeoPortApp/geoport-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12557` | Yes (`bb85f6b4...`) |
+| `CYCLE-20261206-E3D0` | `2026-12-06T07:17:25.764Z` | `autotrust/AutoTrust-Decider-Pro-35B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-35b-nvfp4-learnings.md` | Yes (`14c3a621...`) |
+| `CYCLE-20261206-E8VZ` | `2026-12-06T07:17:32.927Z` | `react/react-native` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12558` | Yes (`63644978...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T07:18:16.187Z` | `react-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-8FC914EE` [Domain H] | Yes (`79e3c827...`) |

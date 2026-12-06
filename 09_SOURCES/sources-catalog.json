@@ -1425,8 +1425,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/JEV-35B-NVFP4",
     "sourceVersion": "hf-autotrust-jev-35b-nvfp4",
     "license": "Open-Source",
-    "contentHash": "019e348cb4b7b50a0c5cdc57eb45da4744aa292b611008a7d9221bb57fbf8b33",
-    "lastHarvestedAt": "2026-12-02T08:57:07.876Z",
+    "contentHash": "14c3a62198b8b4015fb042dca1e3abcbd0dafe0f9ed0515e934eb46d8df5c41d",
+    "lastHarvestedAt": "2026-12-06T07:17:25.769Z",
     "learningId": "learn-huggingface-autotrust-jev-35b-nvfp4"
   },
   "leonxlnx-taste-skill": {
@@ -10273,10 +10273,10 @@
     "repository": "react/react-native",
     "platform": "github",
     "sourceUrl": "https://github.com/react/react-native",
-    "sourceVersion": "31ad1f3f",
+    "sourceVersion": "40cead47",
     "license": "MIT",
-    "contentHash": "3ae534896c38bc3c715c1cd1bafd2b4b3d939532d5701ba67bac1174c4a185c7",
-    "lastHarvestedAt": "2026-12-03T17:11:31.799Z",
+    "contentHash": "63644978d72043d01ffee68c3a0527ff1754eb03d6ab758d80c24263d0332f0f",
+    "lastHarvestedAt": "2026-12-06T07:17:32.932Z",
     "learningId": "learn-github-react-react-native"
   },
   "faker-js-faker": {
