@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-8J1W",
-    "timestamp": "2026-12-04T16:57:37.652Z",
-    "repository": "linkerd/linkerd2",
-    "learningId": "learn-github-linkerd-linkerd2",
-    "contentHash": "63f63a5bd31388d8a1a8940211d2659a3db6172b56cb405805aff2a7e9b7d116",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-8LJX",
-    "timestamp": "2026-12-04T16:57:40.893Z",
-    "repository": "rustls/rustls",
-    "learningId": "learn-github-rustls-rustls",
-    "contentHash": "6c1e49d6e03f844632fc71e7a8a77632bdf0b3448a477552288c37a2a9f37f9f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-QCPA",
     "timestamp": "2026-12-04T17:11:29.230Z",
     "repository": "apple/FastFrames-L",
@@ -7490,6 +7460,36 @@
     "repository": "meshery/meshery",
     "learningId": "learn-github-meshery-meshery",
     "contentHash": "8e07bb317c4e2a31c0070059b3564aa53a9f362a48dea129c9d4bb1c1b8cf727",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-ZXWV",
+    "timestamp": "2026-12-06T06:10:26.287Z",
+    "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
+    "learningId": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
+    "contentHash": "6f24e93045546f87f0f1d7751e70918ba986395fa4319806a07b9e0f9cca959d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-03MY",
+    "timestamp": "2026-12-06T06:10:33.706Z",
+    "repository": "abue-ammar/tinycast",
+    "learningId": "learn-github-abue-ammar-tinycast",
+    "contentHash": "50c96f559e62e8b23489416329bf8ac2cc318671b93fa7c9096749a466420ffd",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

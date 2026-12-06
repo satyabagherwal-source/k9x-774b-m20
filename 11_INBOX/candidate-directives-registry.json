@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T05:59:19.316Z",
+  "last_updated": "2026-12-06T06:10:42.121Z",
   "directives": [
     {
       "id": "CD-001",
@@ -105879,11 +105879,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-V2BR",
+      "id": "CD-0A4I",
       "directive_title": "bench): drive embedding load with independent clients",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-V2BR-bench-drive-embedding-load-with-independent-clients.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-0A4I-bench-drive-embedding-load-with-independent-clients.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-06",
@@ -113053,6 +113053,44 @@
       "source_repo": "meshery-meshery",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7E21EE--models-fix-relationship-selectors-that-.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-0896",
+      "directive_title": "Add Quick Look to Clipboard History",
+      "source_repo": "abue-ammar-tinycast-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0896-add-quick-look-to-clipboard-history.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-REV-5C5640",
+      "directive_title": "Forensic Learning Record (Deep Inspection): AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5C5640-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-69D42B",
+      "directive_title": "Add Quick Look to Clipboard History",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "abue-ammar-tinycast",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-69D42B-add-quick-look-to-clipboard-history.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-518DDA",
+      "directive_title": "bench): drive embedding load with independent clients",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-518DDA-bench-drive-embedding-load-with-independ.md",
       "staged_date": "2026-12-06"
     }
   ]

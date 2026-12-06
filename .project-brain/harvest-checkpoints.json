@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T05:59:09.961Z",
+  "last_updated": "2026-12-06T06:10:33.723Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1924,14 +1924,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
-      "content_hash": "0319163d0c15b59bee88e641c85fff64eb8bdab84a1ba0ca03578d728c88bd50",
-      "verified_at": "2026-12-02T07:31:58.384Z",
+      "content_hash": "6f24e93045546f87f0f1d7751e70918ba986395fa4319806a07b9e0f9cca959d",
+      "verified_at": "2026-12-06T06:10:26.304Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T07:31:58.384Z"
+      "last_updated": "2026-12-06T06:10:26.304Z"
     },
     "slopus/happy": {
       "repository": "slopus/happy",
@@ -19896,14 +19896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-abue-ammar-tinycast",
-      "content_hash": "f4d41ebb1c02afeb271f5edf4474f77ae8f7586133d5c26a84a8cc43e4fe7f46",
-      "verified_at": "2026-12-03T15:57:03.552Z",
+      "content_hash": "50c96f559e62e8b23489416329bf8ac2cc318671b93fa7c9096749a466420ffd",
+      "verified_at": "2026-12-06T06:10:33.723Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T15:57:03.552Z"
+      "last_updated": "2026-12-06T06:10:33.723Z"
     },
     "BaaRai/ARTEX": {
       "repository": "BaaRai/ARTEX",

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T05:59:09.957Z",
-  "total_cycles_completed": 15731,
-  "total_learnings_persisted": 15731,
-  "total_rules_promoted": 13594,
+  "last_updated": "2026-12-06T06:10:33.719Z",
+  "total_cycles_completed": 15733,
+  "total_learnings_persisted": 15733,
+  "total_rules_promoted": 13595,
   "history": [
-    {
-      "timestamp": "2026-12-05T14:37:15.882Z",
-      "repository": "linkerd/linkerd2",
-      "learningId": "learn-github-linkerd-linkerd2",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T14:51:16.676Z",
-      "repository": "Cloudflare/clef",
-      "learningId": "learn-huggingface-cloudflare-clef",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T15:02:59.199Z",
       "repository": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-06T05:59:09.957Z",
       "repository": "meshery/meshery",
       "learningId": "learn-github-meshery-meshery",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T06:10:26.301Z",
+      "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
+      "learningId": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T06:10:33.719Z",
+      "repository": "abue-ammar/tinycast",
+      "learningId": "learn-github-abue-ammar-tinycast",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

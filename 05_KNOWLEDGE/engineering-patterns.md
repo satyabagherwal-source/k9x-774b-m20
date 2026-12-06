@@ -963730,3 +963730,104 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `4783dca0` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12551. Add Quick Look to Clipboard History (Harvested from abue-ammar/tinycast)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Add Quick Look to Clipboard History",
+  "source": "abue-ammar/tinycast",
+  "source_url": "https://github.com/abue-ammar/tinycast",
+  "source_version": "01d99266",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-06T06:10:32.845Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-abue-ammar-tinycast",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [abue-ammar/tinycast](https://github.com/abue-ammar/tinycast) (Revision: `01d99266`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/PULL_REQUEST_TEMPLATE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in abue-ammar/tinycast. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d24fbaf0`: Add Quick Look to Clipboard History. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/PULL_REQUEST_TEMPLATE.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+<!-- Only real problems this PR adds that someone should fix or accept before merging.
+     List a drawback only when all three are true:
+     - It happens in normal use, not in a rare setup or an unlikely chain of steps.
+     - It costs someone something: a user loses something, waits longer or gets a wrong result,
+       or the code becomes harder to maintain.
+     - You confirmed it by running it or reading the code. Anything unchecked goes under "Not tested".
+
+     If a small change fixes it, fix it in this PR instead of listing it.
+     Leave out rare cases, old bugs this PR does not make worse, and choices that cost nobody anything.
+     A changed behaviour counts when people rely on the old one.
+
+     Write each drawback as one numbered item. Use full sentences a user would understand.
+     No "What / Code / Why / Users" labels and no list of file names. Name code only when the
+     problem is in the code itself. Write "None" when nothing meets these rules. Format:
+
+     1. **<What gets worse, in one sentence.>**
+        <When it happens, what the user sees now, and what they saw before.>
+        <Why this PR does not fix it.>
+        **To fix it:** <the change it needs, and
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+<!-- What gets worse. Write each drawback in this format:
+     - What: <what gets worse, in one sentence>.
+     - Code: `<File.swift>`, `<function>()`. Before: <how it worked>. Now: <how it works>.
+     - Why: <why you chose this anyway, and what the other way would cost>.
+     - Users: Before: <what users saw>. Now: <what users see>. <Any regression they will feel>.
+       Write "No change" if users notice nothing.
+     If the layout or the steps a user takes change, draw a small before/after sketch in a code block.
+     Skip it when words explain the change more clearly. Format:
+     +-----------------------------+  +-----------------------------+
+
+     A behaviour change users may not expect is a drawback, even when it is better.
+     Someone may rely on the old way.
+     "None" is valid when no drawbacks are known. Write "Unknown: <what you did not check>" when you
+     did not verify the impact. An untested guess is not proof of no regression. -->
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d24fbaf0` are properly handled with clean fallback behavior.

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T05:59:19.972Z",
+  "last_updated": "2026-12-06T06:10:43.060Z",
   "total_verified_learnings": 9232,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31282,
+  "total_items": 31284,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "fdcc3d191a9c91f122cc84f94c52ca03798f53bec8008729142e08c51ebf1703",
+      "content_hash": "a36fbbd1aee07044559ed6875756da7025dd22a610126dcbc69d0438b6cf13fc",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T02:22:42.465Z"
+      "persisted_at": "2026-12-06T06:10:42.778Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "2385f3a20267c95a583b0d7daec58850e22f6884582c551759a34810017a6901",
+      "content_hash": "6585eec2b6bf4fcaf2f1c850e84c4d58860c6892a72ab9891f30dd19908ea94d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T02:22:42.749Z"
+      "persisted_at": "2026-12-06T06:10:43.060Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -246811,7 +246811,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
       "source_version": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf",
-      "content_hash": "0319163d0c15b59bee88e641c85fff64eb8bdab84a1ba0ca03578d728c88bd50",
+      "content_hash": "6f24e93045546f87f0f1d7751e70918ba986395fa4319806a07b9e0f9cca959d",
       "dossier_path": "07_PROJECT_LEARNING/hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings.md",
       "promoted_rules": [],
@@ -246820,7 +246820,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T07:31:58.072Z",
+      "verified_at": "2026-12-06T06:10:25.890Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246837,9 +246837,9 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF Core Invariants",
       "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
       "source_version": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf",
-      "content_hash": "143b292e3c1bdf2476720e960a2c69c9eb6dd4a3255a76b4406da6e77eeb9d7b",
+      "content_hash": "dbbb2acedc8a9f00a14f53e06f8f241dbe8e6f37c36ef77d4b261d96d86b4363",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T07:31:58.638Z"
+      "persisted_at": "2026-12-06T06:10:26.677Z"
     },
     "learn-github-sharkdp-fd": {
       "learning_id": "learn-github-sharkdp-fd",
@@ -247095,9 +247095,9 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings Core Invariants",
       "repository": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "d77f18e9fcb615534553f1b78a91d6c3a89caa050baff35a20e256ed6575b9d4",
+      "content_hash": "93ec09cc194722a699953976b31a2d5616d7b9fbb3e464fca289b1855d3a1cdf",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T07:32:20.540Z"
+      "persisted_at": "2026-12-06T06:10:38.609Z"
     },
     "candidate_directive-build-update-gradle-wrapper-to-9-9-1": {
       "item_id": "candidate_directive-build-update-gradle-wrapper-to-9-9-1",
@@ -264157,9 +264157,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "50458bab2f71cd755f211b545e336daf45df80956ce3860921a2caa2de83c29b",
+      "content_hash": "90c3f14d1c5b77b1da5274ae2165a2db44e4d321c844290af3af8663cde035ed",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T02:22:42.153Z"
+      "persisted_at": "2026-12-06T06:10:42.463Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -332855,8 +332855,8 @@
       "slug": "abue-ammar-tinycast",
       "platform": "github",
       "source_url": "https://github.com/abue-ammar/tinycast",
-      "source_version": "204a37e2",
-      "content_hash": "f4d41ebb1c02afeb271f5edf4474f77ae8f7586133d5c26a84a8cc43e4fe7f46",
+      "source_version": "01d99266",
+      "content_hash": "50c96f559e62e8b23489416329bf8ac2cc318671b93fa7c9096749a466420ffd",
       "dossier_path": "07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
       "promoted_rules": [
@@ -332884,6 +332884,11 @@
           "number": 12043,
           "title": "Add guidelines for AI-generated submissions in templates and documentation",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12551,
+          "title": "Add Quick Look to Clipboard History",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -332891,7 +332896,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T15:57:03.180Z",
+      "verified_at": "2026-12-06T06:10:33.338Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -332933,10 +332938,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-abue-ammar-tinycast-design-intelligence-abue-ammar-tinycast-core-invariants.md",
       "title": "Design Intelligence: abue-ammar/tinycast Core Invariants",
       "repository": "abue-ammar/tinycast",
-      "source_version": "204a37e2",
-      "content_hash": "53a3f301b6a7deb65b06e45d2fb94f58402e303324de63b7c0e0b7fba46df862",
+      "source_version": "01d99266",
+      "content_hash": "c035bf37d171bfcb64671ee98fc037cb43e9e27bd665349d7f942947df19dc5f",
       "domain_letter": "F",
-      "persisted_at": "2026-12-03T15:57:04.227Z"
+      "persisted_at": "2026-12-06T06:10:34.437Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-abue-ammar-tinycast": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-abue-ammar-tinycast",
@@ -332945,10 +332950,10 @@
       "relative_path": "08_VERIFICATION/abue-ammar-tinycast-verification-protocol-empirical-defect-shield-for-abue-ammar.md",
       "title": "Verification Protocol: Empirical Defect Shield for abue-ammar/tinycast",
       "repository": "abue-ammar/tinycast",
-      "source_version": "204a37e2",
-      "content_hash": "cac4a751352f98ad7a8168158bed5dd48672598cf2721253731c157ed755da4f",
+      "source_version": "01d99266",
+      "content_hash": "ee4f8ec7ee1abff6522502fbe656f31947ce5d7a4b0cfdf237f90bc420987066",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T15:57:04.727Z"
+      "persisted_at": "2026-12-06T06:10:34.767Z"
     },
     "candidate_directive-calendar-stop-re-checking-access-every-minute-without-a-grant": {
       "item_id": "candidate_directive-calendar-stop-re-checking-access-every-minute-without-a-grant",
@@ -332970,9 +332975,9 @@
       "title": "Design Intelligence: abue-ammar-tinycast-learnings Core Invariants",
       "repository": "abue-ammar-tinycast-learnings",
       "source_version": "HEAD",
-      "content_hash": "b8e6b28805780af0a5ef00980a491c8524d74464bf29ca812b26c4767ae8c70c",
+      "content_hash": "76e7b10958aa8743c1e9ad76018192bc174f7bc3c76a55ae538ccc27da0cbce1",
       "domain_letter": "F",
-      "persisted_at": "2026-12-03T15:57:09.758Z"
+      "persisted_at": "2026-12-06T06:10:40.044Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-abue-ammar-tinycast-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-abue-ammar-tinycast-learnings",
@@ -332982,9 +332987,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for abue-ammar-tinycast-learnings",
       "repository": "abue-ammar-tinycast-learnings",
       "source_version": "HEAD",
-      "content_hash": "810f6790798f3afe98c928405fb83a9906cb407c914b2c2b0d49337fe1b89336",
+      "content_hash": "adc6150ca1f2afa4bf9c16dbd075727e8f55c919b5d413325228cd9f5c2f56b1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T15:57:10.264Z"
+      "persisted_at": "2026-12-06T06:10:40.358Z"
     },
     "rule-9924": {
       "learning_id": "rule-9924",
@@ -422341,13 +422346,13 @@
       "item_id": "candidate_directive-bench-drive-embedding-load-with-independent-clients",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-V2BR-bench-drive-embedding-load-with-independent-clients.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-0A4I-bench-drive-embedding-load-with-independent-clients.md",
       "title": "bench): drive embedding load with independent clients",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb4566dffdff5bff628e0032acd45febcbf91c0fd6057e9dc3f4b5059813fbd2",
+      "content_hash": "3f29373662d8f4796fe1b6f0daf9fcbb9c56e08546deddf60c05d0aa5efc0a5a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T02:22:41.806Z"
+      "persisted_at": "2026-12-06T06:10:42.121Z"
     },
     "rule-12234": {
       "learning_id": "rule-12234",
@@ -434273,6 +434278,32 @@
       "content_hash": "ec0c88fe0b580d281b2a10631810408fbeedbdd5e09f0e33415cfcd1ee6828cf",
       "domain_letter": "G",
       "persisted_at": "2026-12-06T05:59:17.561Z"
+    },
+    "rule-12551": {
+      "learning_id": "rule-12551",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12551,
+      "title": "Add Quick Look to Clipboard History",
+      "source_url": "https://github.com/abue-ammar/tinycast",
+      "source_version": "01d99266",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T06:10:33.338Z"
+    },
+    "candidate_directive-add-quick-look-to-clipboard-history": {
+      "item_id": "candidate_directive-add-quick-look-to-clipboard-history",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0896-add-quick-look-to-clipboard-history.md",
+      "title": "Add Quick Look to Clipboard History",
+      "repository": "abue-ammar-tinycast-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0c86e536ec2da9b6fc57e06638cdcbc59c943d54af0502374c1e632659bed1c0",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-06T06:10:39.697Z"
     }
   },
   "ai-builder-brain": {

@@ -775,8 +775,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
     "sourceVersion": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "0319163d0c15b59bee88e641c85fff64eb8bdab84a1ba0ca03578d728c88bd50",
-    "lastHarvestedAt": "2026-12-02T07:31:58.376Z",
+    "contentHash": "6f24e93045546f87f0f1d7751e70918ba986395fa4319806a07b9e0f9cca959d",
+    "lastHarvestedAt": "2026-12-06T06:10:26.293Z",
     "learningId": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf"
   },
   "hf-timm-mobilenetv3_small_100.lamb_in1k": {
@@ -13183,10 +13183,10 @@
     "repository": "abue-ammar/tinycast",
     "platform": "github",
     "sourceUrl": "https://github.com/abue-ammar/tinycast",
-    "sourceVersion": "204a37e2",
+    "sourceVersion": "01d99266",
     "license": "NOASSERTION",
-    "contentHash": "f4d41ebb1c02afeb271f5edf4474f77ae8f7586133d5c26a84a8cc43e4fe7f46",
-    "lastHarvestedAt": "2026-12-03T15:57:03.542Z",
+    "contentHash": "50c96f559e62e8b23489416329bf8ac2cc318671b93fa7c9096749a466420ffd",
+    "lastHarvestedAt": "2026-12-06T06:10:33.712Z",
     "learningId": "learn-github-abue-ammar-tinycast"
   },
   "baarai-artex": {

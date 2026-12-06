@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T05:59:19.650Z",
+  "last_updated": "2026-12-06T06:10:42.463Z",
   "total_records": 3465,
   "domains": {
     "A": {
@@ -19716,8 +19716,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-research-knowledge-intelligen.md",
       "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
-      "content_hash": "143b292e3c1bdf2476720e960a2c69c9eb6dd4a3255a76b4406da6e77eeb9d7b",
-      "created_at": "2026-12-02T07:31:58.638Z"
+      "content_hash": "dbbb2acedc8a9f00a14f53e06f8f241dbe8e6f37c36ef77d4b261d96d86b4363",
+      "created_at": "2026-12-06T06:10:26.677Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants",
@@ -19761,8 +19761,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-learnings-research-knowledge-.md",
       "repository": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings",
-      "content_hash": "d77f18e9fcb615534553f1b78a91d6c3a89caa050baff35a20e256ed6575b9d4",
-      "created_at": "2026-12-02T07:32:20.540Z"
+      "content_hash": "93ec09cc194722a699953976b31a2d5616d7b9fbb3e464fca289b1855d3a1cdf",
+      "created_at": "2026-12-06T06:10:38.609Z"
     },
     "domain_intelligence-architecture-intelligence-mikepenz-aboutlibraries-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mikepenz-aboutlibraries-learnings-core-invariants",
@@ -24636,8 +24636,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "50458bab2f71cd755f211b545e336daf45df80956ce3860921a2caa2de83c29b",
-      "created_at": "2026-12-06T02:22:42.153Z"
+      "content_hash": "90c3f14d1c5b77b1da5274ae2165a2db44e4d321c844290af3af8663cde035ed",
+      "created_at": "2026-12-06T06:10:42.463Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -40674,8 +40674,8 @@
       "title": "Design Intelligence: abue-ammar/tinycast Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-abue-ammar-tinycast-design-intelligence-abue-ammar-tinycast-core-invariants.md",
       "repository": "abue-ammar/tinycast",
-      "content_hash": "53a3f301b6a7deb65b06e45d2fb94f58402e303324de63b7c0e0b7fba46df862",
-      "created_at": "2026-12-03T15:57:04.227Z"
+      "content_hash": "c035bf37d171bfcb64671ee98fc037cb43e9e27bd665349d7f942947df19dc5f",
+      "created_at": "2026-12-06T06:10:34.437Z"
     },
     "domain_intelligence-design-intelligence-abue-ammar-tinycast-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-abue-ammar-tinycast-learnings-core-invariants",
@@ -40683,8 +40683,8 @@
       "title": "Design Intelligence: abue-ammar-tinycast-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-abue-ammar-tinycast-learnings-design-intelligence-abue-ammar-tinycast-learnings-.md",
       "repository": "abue-ammar-tinycast-learnings",
-      "content_hash": "b8e6b28805780af0a5ef00980a491c8524d74464bf29ca812b26c4767ae8c70c",
-      "created_at": "2026-12-03T15:57:09.758Z"
+      "content_hash": "76e7b10958aa8743c1e9ad76018192bc174f7bc3c76a55ae538ccc27da0cbce1",
+      "created_at": "2026-12-06T06:10:40.044Z"
     },
     "domain_intelligence-architecture-intelligence-sfu-db-connector-x-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sfu-db-connector-x-core-invariants",
