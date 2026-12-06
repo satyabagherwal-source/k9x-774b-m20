@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T02:11:32.372Z",
+  "last_updated": "2026-12-06T02:22:45.126Z",
   "total_verified_learnings": 9231,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8d3c325d5b73bcae2d0ad934adf0780deed40324cc669ddf1dce1d4389439a56",
+      "content_hash": "fdcc3d191a9c91f122cc84f94c52ca03798f53bec8008729142e08c51ebf1703",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T22:43:05.441Z"
+      "persisted_at": "2026-12-06T02:22:42.465Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "d427ed0a460c670842429ce4fc18cbcec5b922884440c8b5ae22810e6118e02a",
+      "content_hash": "2385f3a20267c95a583b0d7daec58850e22f6884582c551759a34810017a6901",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T22:43:05.684Z"
+      "persisted_at": "2026-12-06T02:22:42.749Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -238853,7 +238853,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/mudler/locate-anything.cpp-gguf",
       "source_version": "hf-mudler-locate-anything.cpp-gguf",
-      "content_hash": "bd4a569b981b8f9252e56f0d4c65cc56e6cb17916fe3ddc22895c436b69b1fa5",
+      "content_hash": "0f7d4234df470f8db0ba83eb4b8a5a95b9002a5672677d34f8c51fe364be7169",
       "dossier_path": "07_PROJECT_LEARNING/hf-mudler-locate-anything.cpp-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-mudler-locate-anything.cpp-gguf-learnings.md",
       "promoted_rules": [],
@@ -238862,7 +238862,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T04:02:30.382Z",
+      "verified_at": "2026-12-06T02:22:27.522Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238879,9 +238879,9 @@
       "title": "Research & Knowledge Intelligence: mudler/locate-anything.cpp-gguf Core Invariants",
       "repository": "mudler/locate-anything.cpp-gguf",
       "source_version": "hf-mudler-locate-anything.cpp-gguf",
-      "content_hash": "ebd34b7c49ce8748a264e51d76d2b86351a5157d33226ec31740e8e9871c95e2",
+      "content_hash": "0b0454dbda0a6048677c634a938395591e77c34e5c32d670aa94eb926fb1319b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T04:02:30.906Z"
+      "persisted_at": "2026-12-06T02:22:28.303Z"
     },
     "learn-github-zed-industries-zed": {
       "learning_id": "learn-github-zed-industries-zed",
@@ -239095,9 +239095,9 @@
       "title": "Research & Knowledge Intelligence: hf-mudler-locate-anything.cpp-gguf-learnings Core Invariants",
       "repository": "hf-mudler-locate-anything.cpp-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "2507379e498e35a76a79a2e1f5c705f341a980633a0643089b4795c944d621db",
+      "content_hash": "6c513c1c7a9ee1874a784b721ae23fa2ddd30b26a0c023e35fc3a7bb503db664",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T04:02:50.149Z"
+      "persisted_at": "2026-12-06T02:22:40.020Z"
     },
     "learn-huggingface-jialinyyzz-humanizer": {
       "learning_id": "learn-huggingface-jialinyyzz-humanizer",
@@ -243909,9 +243909,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "44b415286d3a572bf466705eaf67f442d9f8ea136bcce3360e7fb19eed3fef0e",
+      "content_hash": "4cd42a54a8eb760fcd81b291fef8ffa2ce1f9f976d84eca9c92d67f96bfb5979",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T22:32:33.352Z"
+      "persisted_at": "2026-12-06T02:22:45.126Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -264042,9 +264042,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8604bd5e702cc12fc3b7d06268c2fb4ecd51dfe73919016ef473ed57ae54f0b",
+      "content_hash": "50458bab2f71cd755f211b545e336daf45df80956ce3860921a2caa2de83c29b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T22:43:05.168Z"
+      "persisted_at": "2026-12-06T02:22:42.153Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -422141,13 +422141,13 @@
       "item_id": "candidate_directive-bench-drive-embedding-load-with-independent-clients",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-0MYB-bench-drive-embedding-load-with-independent-clients.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-V2BR-bench-drive-embedding-load-with-independent-clients.md",
       "title": "bench): drive embedding load with independent clients",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "b6fe54f2dbba0852c4df18aed46a2816fa8ac1b60a19cb3535a819e037a154fd",
+      "content_hash": "eb4566dffdff5bff628e0032acd45febcbf91c0fd6057e9dc3f4b5059813fbd2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T22:43:04.896Z"
+      "persisted_at": "2026-12-06T02:22:41.806Z"
     },
     "rule-12234": {
       "learning_id": "rule-12234",

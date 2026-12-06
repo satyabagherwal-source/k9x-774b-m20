@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-T5G2",
-    "timestamp": "2026-12-04T08:21:47.090Z",
-    "repository": "doobidoo/mcp-memory-service",
-    "learningId": "learn-github-doobidoo-mcp-memory-service",
-    "contentHash": "5dae6eccacff7eaa99a276ff1465ea01cb2ad06ab6cb679abf1a7d135a55ccd5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-ZBY1",
     "timestamp": "2026-12-04T08:26:35.449Z",
     "repository": "Zyphra/ZONOS3-Mini",
@@ -7490,6 +7475,21 @@
     "repository": "zai-org/GLM-5.3",
     "learningId": "learn-huggingface-zai-org-glm-5-3",
     "contentHash": "01df199c922aa65f8d86761da8237a7d17f75cabe6aa1a1bf397209543b9b779",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-URM2",
+    "timestamp": "2026-12-06T02:22:27.914Z",
+    "repository": "mudler/locate-anything.cpp-gguf",
+    "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf",
+    "contentHash": "0f7d4234df470f8db0ba83eb4b8a5a95b9002a5672677d34f8c51fe364be7169",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

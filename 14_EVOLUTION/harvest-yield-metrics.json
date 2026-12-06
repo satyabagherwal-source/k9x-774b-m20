@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T02:11:17.850Z",
-  "total_cycles_completed": 15669,
-  "total_learnings_persisted": 15669,
+  "last_updated": "2026-12-06T02:22:27.927Z",
+  "total_cycles_completed": 15670,
+  "total_learnings_persisted": 15670,
   "total_rules_promoted": 13552,
   "history": [
-    {
-      "timestamp": "2026-12-05T08:58:31.881Z",
-      "repository": "lioensky/VCPToolBox",
-      "learningId": "learn-github-lioensky-vcptoolbox",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T08:59:06.497Z",
       "repository": "XingChen-AGI/Xing4.0-29B-A4B",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-06T02:11:17.850Z",
       "repository": "zai-org/GLM-5.3",
       "learningId": "learn-huggingface-zai-org-glm-5-3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T02:22:27.927Z",
+      "repository": "mudler/locate-anything.cpp-gguf",
+      "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

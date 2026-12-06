@@ -75,8 +75,8 @@
     "sourceUrl": "https://huggingface.co/mudler/locate-anything.cpp-gguf",
     "sourceVersion": "hf-mudler-locate-anything.cpp-gguf",
     "license": "Open-Source",
-    "contentHash": "bd4a569b981b8f9252e56f0d4c65cc56e6cb17916fe3ddc22895c436b69b1fa5",
-    "lastHarvestedAt": "2026-12-02T04:02:30.661Z",
+    "contentHash": "0f7d4234df470f8db0ba83eb4b8a5a95b9002a5672677d34f8c51fe364be7169",
+    "lastHarvestedAt": "2026-12-06T02:22:27.920Z",
     "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf"
   },
   "hf-jialinyyzz-humanizer": {

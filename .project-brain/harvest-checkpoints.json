@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T02:11:17.853Z",
+  "last_updated": "2026-12-06T02:22:27.932Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1745,14 +1745,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-mudler-locate-anything-cpp-gguf",
-      "content_hash": "bd4a569b981b8f9252e56f0d4c65cc56e6cb17916fe3ddc22895c436b69b1fa5",
-      "verified_at": "2026-12-02T04:02:30.669Z",
+      "content_hash": "0f7d4234df470f8db0ba83eb4b8a5a95b9002a5672677d34f8c51fe364be7169",
+      "verified_at": "2026-12-06T02:22:27.931Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T04:02:30.669Z"
+      "last_updated": "2026-12-06T02:22:27.931Z"
     },
     "jialinyyzz/humanizer": {
       "repository": "jialinyyzz/humanizer",
