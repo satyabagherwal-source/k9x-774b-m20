@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T02:01:02.566Z",
+  "last_updated": "2026-12-06T02:11:32.152Z",
   "total_records": 3461,
   "domains": {
     "A": {
@@ -10194,8 +10194,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "155293fdf309a6479ae4d6a3296f702520d423c4b03df833fac284bff85c3440",
-      "created_at": "2026-12-06T00:47:38.624Z"
+      "content_hash": "5335981256103e57ddf1d3c4b02279d12aacf14b7de6cbc3f4bff1f1fbfd604f",
+      "created_at": "2026-12-06T02:11:30.879Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -17692,8 +17692,8 @@
       "title": "Research & Knowledge Intelligence: zai-org/GLM-5.3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-3-research-knowledge-intelligence-zai-org-glm-5-3-core-invarian.md",
       "repository": "zai-org/GLM-5.3",
-      "content_hash": "69b88e75101df8c699e1b0d23b30a967827b049c93f0110b6e6058ff923551a3",
-      "created_at": "2026-12-02T03:52:55.692Z"
+      "content_hash": "908ffc45469b9ca863d19c0962b4f1d0303cafcf95daf30c8561b2c5455c6783",
+      "created_at": "2026-12-06T02:11:18.108Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-core-invariants",
@@ -17779,8 +17779,8 @@
       "title": "Research & Knowledge Intelligence: hf-zai-org-glm-5.3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-3-learnings-research-knowledge-intelligence-hf-zai-org-glm-5-3-.md",
       "repository": "hf-zai-org-glm-5.3-learnings",
-      "content_hash": "259de8c5165f49536505cc449d0af2df4d501f1cc60ad2f9896623b7b6dda119",
-      "created_at": "2026-12-02T03:53:15.144Z"
+      "content_hash": "b6a2d1482db7c1a71c6b77633e6ac76533f9dcd56134c7e981ff680cb9c7117d",
+      "created_at": "2026-12-06T02:11:29.996Z"
     },
     "domain_intelligence-technical-construction-intelligence-agent-field-agentfield-learnings-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-agent-field-agentfield-learnings-core-invari",
@@ -47408,8 +47408,8 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zulip-zulip-learnings-content-information-intelligence-zulip-zulip-learnings-cor.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "8d501843cb6626326378b46bc7b6b9cc5518155bc28e7d685af56a1b69a06567",
-      "created_at": "2026-12-06T02:01:02.566Z"
+      "content_hash": "3d42bb29e325668e0134c89886bbd30bba76a173397da1b257e14363938cd315",
+      "created_at": "2026-12-06T02:11:32.152Z"
     },
     "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants",

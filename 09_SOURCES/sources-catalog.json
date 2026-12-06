@@ -65,8 +65,8 @@
     "sourceUrl": "https://huggingface.co/zai-org/GLM-5.3",
     "sourceVersion": "hf-zai-org-glm-5.3",
     "license": "Open-Source",
-    "contentHash": "dbba9ae5f6ff3c4d6eb3778f697db1b69244946c7d276184405e7a94eae46f1a",
-    "lastHarvestedAt": "2026-12-02T03:52:55.446Z",
+    "contentHash": "01df199c922aa65f8d86761da8237a7d17f75cabe6aa1a1bf397209543b9b779",
+    "lastHarvestedAt": "2026-12-06T02:11:17.844Z",
     "learningId": "learn-huggingface-zai-org-glm-5-3"
   },
   "hf-mudler-locate-anything.cpp-gguf": {
