@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T03:57:17.583Z",
+  "last_updated": "2026-12-06T04:07:26.029Z",
   "directives": [
     {
       "id": "CD-001",
@@ -112522,6 +112522,57 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-AF1B3B-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-LPF7",
+      "directive_title": "ci,core,linear): resolve Linux compile, unused-dep, linear.md rule-4, and proofs",
+      "source_repo": "indexable-inc-blaze-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LPF7-ci-core-linear-resolve-linux-compile-unused-dep-linear-md-rule-4-and-proofs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-LM12",
+      "directive_title": "read the DMG attributes before grepping",
+      "source_repo": "Jarvis322/macos-sysdata",
+      "source_commit": "780a8ad8",
+      "staged_file": "11_INBOX/candidate-directives/CD-LM12-read-the-dmg-attributes-before-grepping.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-06",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-67BFEA",
+      "directive_title": "ci,core,linear): resolve Linux compile, unused-dep, linear.md rule-4, and proofs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "indexable-inc-blaze",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-67BFEA-ci-core-linear-resolve-linux-compile-unu.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-3AAB48",
+      "directive_title": "Forensic Learning Record (Deep Inspection): orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3AAB48-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-LR9J",
+      "directive_title": "scripts): read the DMG attributes before grepping",
+      "source_repo": "jarvis322-macos-sysdata-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LR9J-scripts-read-the-dmg-attributes-before-grepping.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "H"
     }
   ]
 }

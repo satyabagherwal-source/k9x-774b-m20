@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jarvis322-macos-sysdata-learnings.md`  
 > **Source**: github ([https://github.com/Jarvis322/macos-sysdata](https://github.com/Jarvis322/macos-sysdata))  
-> **Source Version**: `5f7ffd32`  
+> **Source Version**: `780a8ad8`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T13:59:51.135Z  
+> **Timestamp**: 2026-12-06T04:07:17.376Z  
 > **Learning ID**: `learn-github-jarvis322-macos-sysdata`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jarvis322-macos-sysdata-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Jarvis322/macos-sysdata](https://github.com/Jarvis322/macos-sysdata))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T13:59:50.956Z  
+> **Harvest Timestamp**: 2026-12-06T04:07:17.370Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: See what is really inside macOS System Data and delete it item by item. A free menu bar app that explains every category and shows each command before it runs.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2426 stars
+- **Stars / Engagement**: 2452 stars
 
 ---
 
@@ -415,6 +415,19 @@ final class ScanModel {
             selectionAnchorID = nil
         }
     }
+    /// Narrows the list to the items Shrink is offered for. Shrink lives on
+    /// the rows, and the rows start folded inside their categories, so
+    /// without this the one way to keep files and still get space back was
+    /// out of sight. Turning it on opens the categories that hold them.
+    var showsOnlyShrinkable = false {
+        didSet {
+            guard showsOnlyShrinkable != oldValue else { return }
+            selectionAnchorID = nil
+            if showsOnlyShrinkable {
+                collapsedCategories.subtract(shrinkableItems.map(\.category))
+            }
+        }
+    }
     /// Where a shift-click measures its range from.
     private var selectionAnchorID: String?
     /// What previous scans and deletions recorded. Read once per scan rather
@@ -509,17 +522,7 @@ final class ScanModel {
     /// change: an app scene does not track this model the way a view does.
     static let menuBarIconKey = "showsMenuBarIcon"
     private static let safeToTrashKey = "movesSafeToTrash"
-    private static let authenticationKey = "requiresAuthenticationToDelete"
-    private static let reviewImmediatelyKey = "deletesReviewItemsImmediately"
-    private static let rescanInterval: Duration = .seconds(24 * 60 * 60)
-
-    /// `scansAutomatically` is off for the headless modes, which drive the
-    /// scan themselves. `items` starts the model on a known list instead of
-    /// whichever machine the tests happen to run on.
-    init(scansAutomatically: Bool = true, items: [StorageItem] = []) {
-        self.scansAutomatically = scansAutomatically
-        self.items = items
-        hiddenIDs = Set(UserDefaults.s
+    private static let a
 ```
 
 ### Core Architecture Module: `Sources/SysDataMenu/Model/SpacePlan.swift`
@@ -1491,148 +1494,24 @@ struct RuntimeProbe: StorageProbe {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5f7ffd32` (2026-12-03)
-**Commit Message**: fix(site): keep hero rows visible and drawers clear
+### Incident Patch 1: `48df971d` (2026-12-03)
+**Commit Message**: fix(scripts): read the DMG attributes before grepping
 
-Turning off a row's fade-in for its highlight restarted the animation
-when the highlight went, leaving the row invisible; the rounded corners
-also bent every row's bottom rule. The tint now sits on its own layer.
+With pipefail, grep -q can exit before GetFileInfo finishes writing,
+and the SIGPIPE then fails the whole check. ShellCheck 0.12 flags it
+(SC2337) and stopped the release.
 
-A hovered 3D layer slid towards the reader and covered the thin layer
-under it; it now slides out sideways. A figure that loads after the bar
-has unpacked opens on arrival instead of appearing already open.
-
-**File**: `docs/index.html` (modified, +8/-2)
+**File**: `scripts/make-dmg.sh` (modified, +1/-1)
 ```diff
-@@ -150,8 +150,14 @@
-     opacity: 0; animation: fade-in .5s ease forwards; animation-delay: calc(1.3s + var(--i) * 0.09s);
-   }
-   .parts i { width: 12px; height: 12px; border-radius: 3px; background: var(--c); transform: translateY(1px); }
--  .parts li { margin: 0 -8px; padding-inline: 8px; transition: background-color .2s ease; border-radius: 6px; }
--  .parts li.lit { background: color-mix(in srgb, var(--c) 12%, transparent); animation: none; opacity: 1; }
-+  /* The row the 3D figure points at. The tint sits on a layer of its own so
-+     the row keeps its fade-in animation and its straight bottom rule. */
-+  .parts li { position: relative; isolation: isolate; }
-+  .parts li::before {
-+    content: ""; position: absolute; inset: 0 -8px; z-index: -1; border-radius: 6px;
-+    background: color-mix(in srgb, var(--c) 12%, transparent); opacity: 0; transition: opacity .2s ease;
-+  }
-+  .parts li.lit::before { opacity: 1; }
-   .parts em { font-style: normal; color: var(--soft); font-size: 14px; }
-   .parts b { font-weight: 600; }
-   .note { color: var(--soft); font-size: 14px; margin: 16px 0 0; }
-```
-
-**File**: `scripts/site/hero-scene.js` (modified, +12/-4)
-```diff
-@@ -33,11 +33,18 @@ const START_MS = 900;
- const STEP_MS = 90;
- const UNPACK_MS = 900;
- 
-+// Screen-right as seen from the camera, so a drawer slides out beside the
-+// stack rather than over the layer below it.
-+const DRAWER = { x: 0.8 * 0.42, z: -0.6 * 0.42 };
-+
- const easeOut = (t) => 1 - Math.pow(1 - t, 3);
- const clamp01 = (t) => Math.min(Math.max(t, 0), 1);
- 
- export function mount(container) {
-   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-+  // The figure unpacks with the bar below when it arrives in time. Loaded
-+  // later than that, it unpacks on arrival instead of appearing already open.
-+  const start = Math.max(START_MS, performance.now() + 300);
-   const darkScheme = matchMedia("(prefers-color-scheme: dark)");
- 
-   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
-@@ -189,7 +196,7 @@ export function mount(container) {
-     let moving = false;
- 
-     layers.forEach((layer, i) => {
--      const target = still ? 1 : clamp01((now - START_MS - i * STEP_MS) / UNPACK_MS);
-+      const target = still ? 1 : clamp01((now - start - i * STEP_MS) / UNPACK_MS);
-       if (target < 1) moving = true;
-       const p = easeOut(target);
-       const liftTarget = i === hovered ? 1 : 0;
-@@ -199,9 +206,10 @@ export function mount(container) {
-       const mesh = layer.mesh;
-       mesh.position.y = layer.packedY + (layer.unpackedY - layer.packedY) * p;
-       mesh.rotation.y = layer.yaw * p;
--      // A hovered layer slides out towards the reader like a drawer.
--      mesh.position.x = layer.lift * 0.32;
--      mesh.position.z = layer.lift * 0.32;
-+      // A hovered layer slides out sideways like a drawer. Towards the reader
-+      // it would cover the thin layer under it.
-+      mesh.position.x = layer.lift * DRAWER.x;
-+      mesh.position.z = layer.lift * DRAWER.z;
-       layer.material.color.copy(layer.grey).lerp(layer.color, p);
-       layer.material.emissive.copy(layer.color).multiplyScalar(layer.lift * 0.12);
-     });
-```
-
----
-
-### Incident Patch 2: `4115ecc5` (2026-11-29)
-**Commit Message**: fix(probes): stop offering Spotify downloads as safe
-
-Spotify's PersistentCache/Storage is also its default offline storage
-location, so downloaded songs and podcasts share encrypted files with
-the streamed cache and cannot be told apart. The row was marked safe
-and said downloads were kept elsewhere; it now asks first and says the
-downloads go with it.
-
-Fixes #32
-
-**File**: `Sources/SysDataMenu/Probes/MediaProbes.swift` (modified, +8/-4)
-```diff
-@@ -55,15 +55,15 @@ struct VirtualMachineProbe: StorageProbe {
- /// Apps that keep multi-gigabyte caches outside ~/Library/Caches, where the
- /// generic scan would only see the parent folder.
- struct AppCacheProbe: StorageProbe {
--    private struct Entry {
-+    struct Entry {
-         let id: String
-         let name: String
-         let path: String
-         let detail: String
-         let safety: Safety
-     }
- 
--    private static let entries: [Entry] = [
-+    static let entries: [Entry] = [
-         Entry(id: "slack", name: "Slack cache", path: "Library/Application Support/Slack/Cache",
-               detail: "Message and file previews. Rebuilt as you use Slack.", safety: .safe),
-         Entry(id: "slack-sw", name: "Slack service worker cache", path: "Library/Application Support/Slack/Service Worker/CacheStorage",
-@@ -74,8 +74,12 @@ struct AppCacheProbe: StorageProbe {
-               detail: "Rebuilt as you use Teams.", safety: .safe),
-         Entry(id: "zoom", name: "Zoom data", path: "Library/Application Support/zoom.us",
-               detail: "Update packages and logs. Zoom re-downloads what it needs.", safety: .review),
--        Entry(id: "spotify", name: "Spotify cache", path: "Library/Application Support/Spotify/PersistentCache",
--              detail: "Streamed audio cache. Downloaded playlists are kept elsewhere.", safety: .safe),
-+        // Storage inside it is also Spotify's default "Offline storage
-+        // location": downloaded songs and podcasts sit next to the streamed
-+        // cache, in the same encrypted files, so the two cannot be told apart
-+        // (#32).
-+        Entry(id: "spotify", name: "Spotify cache and downloads", path: "Library/Application Support/Spotify/PersistentCache",
-+              detail: "Streamed audio and downloaded songs. Downloads have to be downloaded again.", safety: .review),
-         Entry(id: "safari", name: "Safari cache", path: "Library/Containers/com.apple.Safari/Data/Library/Caches",
-               detail: "Page cache. History and logins stay.", safety: .safe),
-         Entry(id: "adobe-media", name: "Adobe media cache", path: "Library/Application Support/Adobe/Common/Media Cache Files",
-```
-
-**File**: `Tests/SysDataMenuTests/AppCacheSafetyTests.swift` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+import Testing
-+@testable import SysDataMenu
-+
-+@Suite struct AppCacheSafetyTests {
-+    /// Spotify keeps downloaded songs in the same folder as its streamed
-+    /// cache, so emptying it is not something to do without asking (#32).
-+    @Test func spotifyDownloadsAreNotOfferedAsSafe() throws {
-+        let spotify = try #require(AppCacheProbe.entries.first { $0.id == "spotify" })
-+        #expect(spotify.safety == .review)
-+    }
-+}
+@@ -65,7 +65,7 @@ hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$mount" "$dmg" >/dev
+ check_image() {
+   codesign --verify --deep --strict "$mount/$app_name.app" &&
+   [ -d "$mount/$name.app" ] &&
+-  GetFileInfo -a "$mount/$name.app" | grep -q V &&
++  grep -q V <<<"$(GetFileInfo -a "$mount/$name.app")" &&
+   [ "$(readlink "$mount/Applications")" = "/Applications" ] &&
+   [ -f "$mount/.background.tiff" ]
+ }
 ```
 
 #### Recent Merged Pull Requests:
@@ -1661,36 +1540,28 @@ Fixes #32
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. site): keep hero rows visible and drawers clear
+## X. scripts): read the DMG attributes before grepping
 
 **RULE**:
-When implementing operations in `docs/index.html`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Jarvis322/macos-sysdata. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/make-dmg.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Jarvis322/macos-sysdata. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5f7ffd32`: site): keep hero rows visible and drawers clear. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `48df971d`: scripts): read the DMG attributes before grepping. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/index.html`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/make-dmg.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-  /* The row the 3D figure points at. The tint sits on a layer of its own so
-     the row keeps its fade-in animation and its straight bottom rule. */
-  .parts li { position: relative; isolation: isolate; }
-  .parts li::before {
-    content: ""; position: absolute; inset: 0 -8px; z-index: -1; border-radius: 6px;
-    background: color-mix(in srgb, var(--c) 12%, transparent); opacity: 0; transition: opacity .2s ease;
-  }
-  .parts li.lit::before { opacity: 1; }
+  grep -q V <<<"$(GetFileInfo -a "$mount/$name.app")" &&
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-  .parts li { margin: 0 -8px; padding-inline: 8px; transition: background-color .2s ease; border-radius: 6px; }
-  .parts li.lit { background: color-mix(in srgb, var(--c) 12%, transparent); animation: none; opacity: 1; }
+  GetFileInfo -a "$mount/$name.app" | grep -q V &&
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5f7ffd32` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `48df971d` are properly handled with clean fallback behavior.

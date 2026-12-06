@@ -235,8 +235,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
     "sourceVersion": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "b777f6841709978a25cce694112aee0f282bfeb58e571672e9af2c9e0a44a079",
-    "lastHarvestedAt": "2026-12-02T05:44:02.773Z",
+    "contentHash": "cdffad2b84a9a8e72292b38ed7c550816ff713ff9fc069603f1b3a71e8cd62e7",
+    "lastHarvestedAt": "2026-12-06T04:07:11.458Z",
     "learningId": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf"
   },
   "hf-autotrust-gev-26b-decide-nvfp4": {
@@ -11933,10 +11933,10 @@
     "repository": "Jarvis322/macos-sysdata",
     "platform": "github",
     "sourceUrl": "https://github.com/Jarvis322/macos-sysdata",
-    "sourceVersion": "5f7ffd32",
+    "sourceVersion": "780a8ad8",
     "license": "NOASSERTION",
-    "contentHash": "401fff18edecb3e441a4cc21c3408c59e2f9d9394360db5acc7d6cc8bcae7829",
-    "lastHarvestedAt": "2026-12-03T13:59:52.873Z",
+    "contentHash": "498fbb56d2f6ee449e9a1cd02637b9bf416625745b931e14d169325ed4a8c4a9",
+    "lastHarvestedAt": "2026-12-06T04:07:18.901Z",
     "learningId": "learn-github-jarvis322-macos-sysdata"
   },
   "hf-nvidia-nvidia-nemotronlabs-re-use": {
@@ -13353,10 +13353,10 @@
     "repository": "indexable-inc/blaze",
     "platform": "github",
     "sourceUrl": "https://github.com/indexable-inc/blaze",
-    "sourceVersion": "67998a57",
+    "sourceVersion": "5b501c89",
     "license": "Apache-2.0",
-    "contentHash": "ff9b77b3d437211aa527bbe451a7927ff4455ac36f092ab1f6d662088eec02e1",
-    "lastHarvestedAt": "2026-12-04T23:54:54.885Z",
+    "contentHash": "4e16dd691bcc20df006e46804eb0b15821fae1922a871887f20ba6eee7e341e4",
+    "lastHarvestedAt": "2026-12-06T04:07:14.592Z",
     "learningId": "learn-github-indexable-inc-blaze"
   },
   "hf-aleph-alpha-kolibri-1.1": {

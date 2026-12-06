@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T03:47:19.740Z",
+  "updated_at": "2026-12-06T04:07:23.210Z",
   "stats": {
-    "total_discovered": 14760,
-    "approved_pending_harvest": 14027,
+    "total_discovered": 14761,
+    "approved_pending_harvest": 14028,
     "harvested_count": 0,
     "rejected_count": 733,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14027,
+      "COMMUNITY_AND_EXPERT": 14028,
       "OFFICIAL_DOCUMENTATION": 422,
       "STANDARDS_AND_SPECIFICATIONS": 190,
       "ENGINEERING_BLOGS": 8,
@@ -319619,6 +319619,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md",
         "fileName": "kirillzyusko-react-native-keyboard-controller-learnings.md"
+      }
+    },
+    "SRC-913B791CB11D": {
+      "id": "SRC-913B791CB11D",
+      "url": "https://ix.dev/blaze%60",
+      "title": "https://ix.dev/blaze%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T04:07:23.210Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
+        "fileName": "indexable-inc-blaze-learnings.md"
       }
     }
   }

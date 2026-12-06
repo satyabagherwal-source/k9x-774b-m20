@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T03:57:15.349Z",
-    "lastVerified": "2026-12-06T03:57:15.349Z",
+    "lastChecked": "2026-12-06T04:07:22.884Z",
+    "lastVerified": "2026-12-06T04:07:22.884Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -234,9 +234,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-06T03:25:45.038Z",
+    "lastChecked": "2026-12-06T04:07:22.873Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-06T03:25:45.038Z"
+    "lastVerified": "2026-12-06T04:07:22.873Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1833,8 +1833,8 @@
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T23:07:36.597Z",
-    "lastVerified": "2026-12-05T23:07:36.597Z",
+    "lastChecked": "2026-12-06T04:07:18.168Z",
+    "lastVerified": "2026-12-06T04:07:18.168Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
@@ -1945,9 +1945,9 @@
   "zilliztech-claude-context": {
     "name": "claude-context",
     "officialUrl": "https://github.com/zilliztech/claude-context",
-    "lastChecked": "2026-12-05T05:26:33.008Z",
+    "lastChecked": "2026-12-06T04:07:20.661Z",
     "revisionIdentifier": "c5326ccb",
-    "lastVerified": "2026-12-05T05:26:33.008Z"
+    "lastVerified": "2026-12-06T04:07:20.661Z"
   },
   "metalbear-co-mirrord": {
     "name": "metalbear-co/mirrord",
@@ -4665,9 +4665,9 @@
   "vinceanalytics-vince": {
     "name": "vince",
     "officialUrl": "https://github.com/vinceanalytics/vince",
-    "lastChecked": "2026-12-05T07:02:26.678Z",
+    "lastChecked": "2026-12-06T04:07:15.576Z",
     "revisionIdentifier": "fc06f7a2",
-    "lastVerified": "2026-12-05T07:02:26.678Z"
+    "lastVerified": "2026-12-06T04:07:15.576Z"
   },
   "skyzh-mini-lsm": {
     "name": "mini-lsm",
@@ -7686,12 +7686,12 @@
     "officialUrl": "https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-02T05:44:01.908Z",
-    "lastVerified": "2026-12-02T05:44:01.908Z",
+    "lastChecked": "2026-12-06T04:07:10.515Z",
+    "lastVerified": "2026-12-06T04:07:10.515Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
-    "contentHash": "b777f6841709978a25cce694112aee0f282bfeb58e571672e9af2c9e0a44a079",
+    "contentHash": "cdffad2b84a9a8e72292b38ed7c550816ff713ff9fc069603f1b3a71e8cd62e7",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -9293,14 +9293,14 @@
     "officialUrl": "https://github.com/indexable-inc/blaze",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T23:54:53.403Z",
-    "lastVerified": "2026-12-04T23:54:53.403Z",
+    "lastChecked": "2026-12-06T04:07:13.084Z",
+    "lastVerified": "2026-12-06T04:07:13.084Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-indexable-inc-blaze",
-    "contentHash": "ff9b77b3d437211aa527bbe451a7927ff4455ac36f092ab1f6d662088eec02e1",
+    "contentHash": "4e16dd691bcc20df006e46804eb0b15821fae1922a871887f20ba6eee7e341e4",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 17,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -12191,14 +12191,14 @@
     "officialUrl": "https://github.com/Jarvis322/macos-sysdata",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-03T13:59:50.956Z",
-    "lastVerified": "2026-12-03T13:59:50.956Z",
+    "lastChecked": "2026-12-06T04:07:17.370Z",
+    "lastVerified": "2026-12-06T04:07:17.370Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-jarvis322-macos-sysdata",
-    "contentHash": "401fff18edecb3e441a4cc21c3408c59e2f9d9394360db5acc7d6cc8bcae7829",
+    "contentHash": "498fbb56d2f6ee449e9a1cd02637b9bf416625745b931e14d169325ed4a8c4a9",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

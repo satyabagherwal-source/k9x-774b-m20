@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-ZGTY",
-    "timestamp": "2026-12-04T13:06:37.942Z",
-    "repository": "projectdiscovery/nuclei",
-    "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "23b98de2b9209342ae5de8f7badc2a035508607ca641c5129d0db6be000d50e4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-ZJTT",
-    "timestamp": "2026-12-04T13:06:41.825Z",
-    "repository": "HelixDB/helix-db",
-    "learningId": "learn-github-helixdb-helix-db",
-    "contentHash": "dc3954f84ce6fb6ad231767420edfb1dfeaef1d4721586c2b3961e9e94ce9d81",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-IL44",
-    "timestamp": "2026-12-04T13:21:29.956Z",
-    "repository": "ConceptCountry/qwen-concept-27b",
-    "learningId": "learn-huggingface-conceptcountry-qwen-concept-27b",
-    "contentHash": "ab4b8bc20fe99fc4cb35493e424ee4b43ccd5b18affb4202bdecd50e6210353a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-IWSB",
     "timestamp": "2026-12-04T13:21:45.083Z",
     "repository": "trailbaseio/trailbase",
@@ -7492,6 +7447,51 @@
     "contentHash": "993595d1df66917de138f6fb59f1d4d599618b146939d26f88fd1256074fa2c0",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-LG0T",
+    "timestamp": "2026-12-06T04:07:11.453Z",
+    "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
+    "learningId": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
+    "contentHash": "cdffad2b84a9a8e72292b38ed7c550816ff713ff9fc069603f1b3a71e8cd62e7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-LIFV",
+    "timestamp": "2026-12-06T04:07:14.587Z",
+    "repository": "indexable-inc/blaze",
+    "learningId": "learn-github-indexable-inc-blaze",
+    "contentHash": "4e16dd691bcc20df006e46804eb0b15821fae1922a871887f20ba6eee7e341e4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-LLRK",
+    "timestamp": "2026-12-06T04:07:18.896Z",
+    "repository": "Jarvis322/macos-sysdata",
+    "learningId": "learn-github-jarvis322-macos-sysdata",
+    "contentHash": "498fbb56d2f6ee449e9a1cd02637b9bf416625745b931e14d169325ed4a8c4a9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

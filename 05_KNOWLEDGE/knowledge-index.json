@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T03:57:18.048Z",
+  "last_updated": "2026-12-06T04:07:26.620Z",
   "total_verified_learnings": 9231,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31219,
+  "total_items": 31224,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -242688,7 +242688,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
       "source_version": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf",
-      "content_hash": "b777f6841709978a25cce694112aee0f282bfeb58e571672e9af2c9e0a44a079",
+      "content_hash": "cdffad2b84a9a8e72292b38ed7c550816ff713ff9fc069603f1b3a71e8cd62e7",
       "dossier_path": "07_PROJECT_LEARNING/hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings.md",
       "promoted_rules": [],
@@ -242697,7 +242697,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T05:44:02.413Z",
+      "verified_at": "2026-12-06T04:07:11.078Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242714,9 +242714,9 @@
       "title": "Research & Knowledge Intelligence: orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF Core Invariants",
       "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
       "source_version": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf",
-      "content_hash": "eb2269f44ba7ea395569d169d19b726169ff049b0172300f42b06bb71cdf6e09",
+      "content_hash": "fab82f6bba78f3936fe580d201700b74140efb331854504f5a5dfbf6c42703d9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T05:44:03.078Z"
+      "persisted_at": "2026-12-06T04:07:11.787Z"
     },
     "learn-github-tw93-pake": {
       "learning_id": "learn-github-tw93-pake",
@@ -243089,9 +243089,9 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings Core Invariants",
       "repository": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "b482adf374d72818a4f3026c9fc33facd60ae26966292bad2ac9df0c17355dfa",
+      "content_hash": "8d901fd87f5e84f48d9fecb6fe6b42331cfa23465a2723eb27616071682f5d97",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T05:44:22.136Z"
+      "persisted_at": "2026-12-06T04:07:25.111Z"
     },
     "candidate_directive-misconf-use-tls_1_2-as-the-default-security-policy-for-api-gateway-domain-name": {
       "item_id": "candidate_directive-misconf-use-tls_1_2-as-the-default-security-policy-for-api-gateway-domain-name",
@@ -257327,8 +257327,8 @@
       "slug": "jarvis322-macos-sysdata",
       "platform": "github",
       "source_url": "https://github.com/Jarvis322/macos-sysdata",
-      "source_version": "5f7ffd32",
-      "content_hash": "401fff18edecb3e441a4cc21c3408c59e2f9d9394360db5acc7d6cc8bcae7829",
+      "source_version": "780a8ad8",
+      "content_hash": "498fbb56d2f6ee449e9a1cd02637b9bf416625745b931e14d169325ed4a8c4a9",
       "dossier_path": "07_PROJECT_LEARNING/jarvis322-macos-sysdata-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/jarvis322-macos-sysdata-learnings.md",
       "promoted_rules": [
@@ -257346,6 +257346,11 @@
           "number": 12014,
           "title": "keep hero rows visible and drawers clear",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12526,
+          "title": "read the DMG attributes before grepping",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -257353,7 +257358,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T13:59:52.500Z",
+      "verified_at": "2026-12-06T04:07:18.577Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257395,10 +257400,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jarvis322-macos-sysdata-technical-construction-intelligence-jarvis322-macos-sysd.md",
       "title": "Technical Construction Intelligence: Jarvis322/macos-sysdata Core Invariants",
       "repository": "Jarvis322/macos-sysdata",
-      "source_version": "5f7ffd32",
-      "content_hash": "e20db132bf19491fae1d232aed34313e556faf5b602fd5b11d0f480329a2983e",
+      "source_version": "780a8ad8",
+      "content_hash": "9f6c0e85f2c2f952ee1ded0e5b81f7047e7894ab4b26ee4dcd7eb21dab21b7b9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T13:59:53.586Z"
+      "persisted_at": "2026-12-06T04:07:19.517Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jarvis322-macos-sysdata": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jarvis322-macos-sysdata",
@@ -257407,10 +257412,10 @@
       "relative_path": "08_VERIFICATION/jarvis322-macos-sysdata-verification-protocol-empirical-defect-shield-for-jarvis.md",
       "title": "Verification Protocol: Empirical Defect Shield for Jarvis322/macos-sysdata",
       "repository": "Jarvis322/macos-sysdata",
-      "source_version": "5f7ffd32",
-      "content_hash": "802025c9183fe90fa1d339d55593ea98fd18eaee53518151af47950d642d4f6f",
+      "source_version": "780a8ad8",
+      "content_hash": "37e571e0978c2b8b3d7f957f1344fa2b08fd9806014133675e47897113a55134",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T13:59:53.890Z"
+      "persisted_at": "2026-12-06T04:07:19.852Z"
     },
     "rule-8628": {
       "learning_id": "rule-8628",
@@ -257470,9 +257475,9 @@
       "title": "Technical Construction Intelligence: jarvis322-macos-sysdata-learnings Core Invariants",
       "repository": "jarvis322-macos-sysdata-learnings",
       "source_version": "HEAD",
-      "content_hash": "59c9e301390bb2ea1f20564c9f010260a345d0b34213003249be74f4fd5a098e",
+      "content_hash": "6a7fc2da40f7cd140bc91239bc39ae08420512dde3859e8db597c7236cd90842",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T14:00:04.533Z"
+      "persisted_at": "2026-12-06T04:07:26.341Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jarvis322-macos-sysdata-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jarvis322-macos-sysdata-learni",
@@ -257482,9 +257487,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for jarvis322-macos-sysdata-learnings",
       "repository": "jarvis322-macos-sysdata-learnings",
       "source_version": "HEAD",
-      "content_hash": "6cc00b37b09868e11c467c16ab1f0e27bda65044e1f7f11608f82bdafebdbd17",
+      "content_hash": "c41b3fc35994e3e3a325667f3fe4f93bfdbed10e62572c54213d0bef0a217815",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T14:00:04.868Z"
+      "persisted_at": "2026-12-06T04:07:26.620Z"
     },
     "candidate_directive-prober-deflake-testhttpbandwidth-on-coarse-clock-machines": {
       "item_id": "candidate_directive-prober-deflake-testhttpbandwidth-on-coarse-clock-machines",
@@ -348639,8 +348644,8 @@
       "slug": "indexable-inc-blaze",
       "platform": "github",
       "source_url": "https://github.com/indexable-inc/blaze",
-      "source_version": "67998a57",
-      "content_hash": "ff9b77b3d437211aa527bbe451a7927ff4455ac36f092ab1f6d662088eec02e1",
+      "source_version": "5b501c89",
+      "content_hash": "4e16dd691bcc20df006e46804eb0b15821fae1922a871887f20ba6eee7e341e4",
       "dossier_path": "07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
       "promoted_rules": [
@@ -348688,6 +348693,11 @@
           "number": 12324,
           "title": "drain autoreleasepool around Metal draws and stop hidden busy-spin",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12525,
+          "title": "ci,core,linear): resolve Linux compile, unused-dep, linear.md rule-4, and proofs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -348695,7 +348705,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T23:54:54.573Z",
+      "verified_at": "2026-12-06T04:07:14.270Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -348737,10 +348747,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-indexable-inc-blaze-quality-verification-intelligence-indexable-inc-blaze-core-i.md",
       "title": "Quality & Verification Intelligence: indexable-inc/blaze Core Invariants",
       "repository": "indexable-inc/blaze",
-      "source_version": "67998a57",
-      "content_hash": "e86cdff599cd7c8d7d693325cfec70be0ffef491a67144dd3a23c2752b2ea08b",
+      "source_version": "5b501c89",
+      "content_hash": "3b6fbb3507378d7c74ee058d313f3c8d51bd84cd3d7753517f15870cc4caaaa4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T23:54:55.466Z"
+      "persisted_at": "2026-12-06T04:07:15.291Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze",
@@ -348749,10 +348759,10 @@
       "relative_path": "12_DECISIONS/ADR-indexable-inc-blaze-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-b.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in indexable-inc/blaze",
       "repository": "indexable-inc/blaze",
-      "source_version": "67998a57",
-      "content_hash": "e384f7bbaff0374c75ae8d97bdc473df7d87cf07d088a485f1403512a646b67f",
+      "source_version": "5b501c89",
+      "content_hash": "48dbd66b783b259b29b0a121b897517b1d0d6365cab0b6e36dd6fe48c4a1275f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T23:54:55.705Z"
+      "persisted_at": "2026-12-06T04:07:15.596Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-indexable-inc-blaze": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-indexable-inc-blaze",
@@ -348761,10 +348771,10 @@
       "relative_path": "08_VERIFICATION/indexable-inc-blaze-verification-protocol-empirical-defect-shield-for-indexable-.md",
       "title": "Verification Protocol: Empirical Defect Shield for indexable-inc/blaze",
       "repository": "indexable-inc/blaze",
-      "source_version": "67998a57",
-      "content_hash": "237f781fda268f2e6c768b7fd92c63c2d8e24ea5859e7a9815267d323853f1dd",
+      "source_version": "5b501c89",
+      "content_hash": "3a566bc05dbc54be77f79fc4a855c28a107918ebbec0270cf038a4192d2a7d62",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T23:54:55.919Z"
+      "persisted_at": "2026-12-06T04:07:15.830Z"
     },
     "rule-10309": {
       "learning_id": "rule-10309",
@@ -348800,9 +348810,9 @@
       "title": "Quality & Verification Intelligence: indexable-inc-blaze-learnings Core Invariants",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "ba253f1891c07d9edd56b2e2a88bf10816440a0d812e3f4f8292ca0207f585cd",
+      "content_hash": "d6b5849d29d8b0930be8b1285e607cd55629c0f866db75d76b16cb2b5c33f011",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T23:55:10.365Z"
+      "persisted_at": "2026-12-06T04:07:23.943Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze-learnings",
@@ -348812,9 +348822,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in indexable-inc-blaze-learnings",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "89c9f401ddb9e7f14de650743423e56e6bacb560bdae79809984c49981e7a60d",
+      "content_hash": "86aca07d314e903780bb1e40ce2d24ffb0e7a6e23c29a9862850a6ddd8374312",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T23:55:10.615Z"
+      "persisted_at": "2026-12-06T04:07:24.209Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-indexable-inc-blaze-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-indexable-inc-blaze-learnings",
@@ -348824,9 +348834,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for indexable-inc-blaze-learnings",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "11a2b53dc6d6676eddf19d1797895a4824e7368dde72682b98fb39b106e29fc2",
+      "content_hash": "1ea8ecc192d2cee41e06c0a714bc76afe176320514e28f3e5bfbbeb69a752878",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T23:55:10.837Z"
+      "persisted_at": "2026-12-06T04:07:24.447Z"
     },
     "candidate_directive-media-default-openai-transcription-to-gpt-transcribe-ahead-of-the-model-shutdo": {
       "item_id": "candidate_directive-media-default-openai-transcription-to-gpt-transcribe-ahead-of-the-model-shutdo",
@@ -433314,6 +433324,70 @@
       "content_hash": "9209c22b2499e5acfd09b04f1b9e574f7af5e1e4ac4f9d694a9c2d6d73eee4d5",
       "domain_letter": "H",
       "persisted_at": "2026-12-06T03:47:20.277Z"
+    },
+    "rule-12525": {
+      "learning_id": "rule-12525",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12525,
+      "title": "ci,core,linear): resolve Linux compile, unused-dep, linear.md rule-4, and proofs",
+      "source_url": "https://github.com/indexable-inc/blaze",
+      "source_version": "5b501c89",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T04:07:14.270Z"
+    },
+    "candidate_directive-ci-core-linear-resolve-linux-compile-unused-dep-linear-md-rule-4-and-proofs": {
+      "item_id": "candidate_directive-ci-core-linear-resolve-linux-compile-unused-dep-linear-md-rule-4-and-proofs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LPF7-ci-core-linear-resolve-linux-compile-unused-dep-linear-md-rule-4-and-proofs.md",
+      "title": "ci,core,linear): resolve Linux compile, unused-dep, linear.md rule-4, and proofs",
+      "repository": "indexable-inc-blaze-learnings",
+      "source_version": "HEAD",
+      "content_hash": "33f6835a2a97f610a9ade9d11b2edc99aa51588208d9a3e1a9db962709a65f58",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T04:07:23.644Z"
+    },
+    "rule-12526": {
+      "learning_id": "rule-12526",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12526,
+      "title": "read the DMG attributes before grepping",
+      "source_url": "https://github.com/Jarvis322/macos-sysdata",
+      "source_version": "780a8ad8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T04:07:18.577Z"
+    },
+    "candidate_directive-read-the-dmg-attributes-before-grepping": {
+      "item_id": "candidate_directive-read-the-dmg-attributes-before-grepping",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LM12-read-the-dmg-attributes-before-grepping.md",
+      "title": "read the DMG attributes before grepping",
+      "repository": "Jarvis322/macos-sysdata",
+      "source_version": "780a8ad8",
+      "content_hash": "32d1204cd68da6af63c9f635379a5c455f4a3cb5c0c00f7cb1fbae340e6f4a28",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T04:07:19.244Z"
+    },
+    "candidate_directive-scripts-read-the-dmg-attributes-before-grepping": {
+      "item_id": "candidate_directive-scripts-read-the-dmg-attributes-before-grepping",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LR9J-scripts-read-the-dmg-attributes-before-grepping.md",
+      "title": "scripts): read the DMG attributes before grepping",
+      "repository": "jarvis322-macos-sysdata-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aadf6f0d4d4aa3f18a9fd54352ee4d0bbccdb8c6bfc023b3ccb4c22977a75d7c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T04:07:26.029Z"
     }
   },
   "ai-builder-brain": {

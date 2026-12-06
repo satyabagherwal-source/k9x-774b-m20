@@ -4,22 +4,22 @@
 {
   "source_repository": "indexable-inc/blaze",
   "source_url": "https://github.com/indexable-inc/blaze",
-  "source_version": "67998a57",
+  "source_version": "5b501c89",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T23:54:55.199Z",
+  "timestamp": "2026-12-06T04:07:14.953Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-indexable-inc-blaze",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [indexable-inc/blaze](https://github.com/indexable-inc/blaze) (Revision: `67998a57`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T23:54:55.199Z`  
+> **Provenance**: Harvested from [indexable-inc/blaze](https://github.com/indexable-inc/blaze) (Revision: `5b501c89`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T04:07:14.953Z`  
 > **Learning ID**: `learn-github-indexable-inc-blaze`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `indexable-inc/blaze` (Commit: `67998a57`)
+- **Target Repository**: `indexable-inc/blaze` (Commit: `5b501c89`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/indexable-inc/blaze](https://github.com/indexable-inc/blaze))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T23:54:53.403Z  
+> **Harvest Timestamp**: 2026-12-06T04:07:13.084Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Incremental rust builds up to 92x faster than cargo/rustc. Backed by Y Combinator (F26).
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3133 stars
+- **Stars / Engagement**: 3151 stars
 
 ---
 
@@ -1747,19 +1747,25 @@ fn predicted(costs: &[u32], from: usize, to: usize) -> u64 {
 //! Form 4 adds THE UNIFIED `BZIR01` BODY IR KEY (`body_ir: Option<blaze_cas::Key>`), persisted
 //! beside the body's run facts (Pillar #1).
 //!
+//! Form 5 adds THE CONTENT-ADDRESSED `BSD1` SEMANTIC-DEPS KEY (`semantic_deps: Option<blaze_drive::Key>`),
+//! persisted beside the body's run facts (Rule 21: a clean body's verdict digest does not move when
+//! its referenced dependencies change, so `BSD1` is keyed by its own bytes and referenced here).
+//!
 //! ```text
-//! payload  "BRF2" | form u16 = 4 | tag u8 | 0 u8 | errors u32 | rule u16 | 0 u16 | count u32 | count * key [16] | typed | body_ir
-//! tag      0 clean (errors 0, rule 0) | 1 errors (errors >= 1, rule: the first error's rule)
-//!          | 2 untyped (errors 0, rule: the not-typed rule) | 3 typed (errors 0, rule: the
-//!          borrow-not-checked rule)
-//! key      a covered item's checker key, `blaze_typeck::ItemKey` as 16 big-endian bytes, as
-//!          `work::body_payload` holds them; sorted, strictly ascending (one each)
-//! typed    0 u8 (no typed record) | 1 u8, then the typed record's store key [32]
-//! body_ir  0 u8 (no BZIR01 record) | 1 u8, then the BZIR01 record's CAS key [32]
+//! payload        "BRF2" | form u16 = 5 | tag u8 | 0 u8 | errors u32 | rule u16 | 0 u16 | count u32 | count * key [16] | typed | body_ir | semantic_deps
+//! tag            0 clean (errors 0, rule 0) | 1 errors (errors >= 1, rule: the first error's rule)
+//!                | 2 untyped (errors 0, rule: the not-typed rule) | 3 typed (errors 0, rule: the
+//!                borrow-not-checked rule)
+//! key            a covered item's checker key, `blaze_typeck::ItemKey` as 16 big-endian bytes, as
+//!                `work::body_payload` holds them; sorted, strictly ascending (one each)
+//! typed          0 u8 (no typed record) | 1 u8, then the typed record's store key [32]
+//! body_ir        0 u8 (no BZIR01 record) | 1 u8, then the BZIR01 record's CAS key [32]
+//! semantic_deps  0 u8 (not checked / no BSD1 record) | 1 u8, then the BSD1 record's store key [32]
 //! ```
 //!
 //! Little-endian numbers, every unused byte zero: the bytes are a function of (class, covered
-//! set, typed key, body_ir key) alone (rule 25), so two builders of one answer write equal bytes.
+//! set, typed key, body_ir key, semantic_deps key) alone (rule 25), so two builders of one answer
+//! write equal bytes.
 
 use core::alloc::Allocator;
 
@@ -1771,7 +1777,8 @@ const MAGIC: [u8; 4] = *b"BRF2";
 /// The form number after the magic.
 /// Form 3: the typed record's key after the covered keys.
 /// Form 4: the unified `BZIR01` body IR CAS key after the typed record key.
-const FORM: u16 = 4;
+/// Form 5: the content-addressed `BSD1` semantic-deps store key after the body IR key.
+const FORM: u16 = 5;
 
 /// The mark after the covered keys: no typed record, or its 32-byte store key after it.
 const NO_TYPED: u8 = 0;
@@ -1780,6 +1787,10 @@ const TYPED_AT: u8 = 1;
 /// The mark after the typed slot: no `BZIR01` record, or its 32-byte CAS key after it.
 const NO_BODY_IR: u8 = 0;
 const BODY_IR_AT: u8 = 1;
+
+/// The mark after the body-IR slot: no `BSD1` record, or its 32-byte store key after it.
+const NO_SEMANTIC_DEPS: u8 = 0;
+const SEMANTIC_DEPS_AT: u8 = 1;
 
 /// A store key's bytes.
 const STORE_KEY: usize = 32;
@@ -1813,7 +1824,7 @@ pub(crate) enum Class {
 }
 
 /// A body's run facts as [`read`] gives them: the class, covered items' keys, typed record key,
-/// and unified `BZIR01` body IR CAS key in place.
+/// unified `BZIR01` body IR CAS key, and content-addressed `BSD1` semantic-deps key in place.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub(crate) struct BodyFacts<'a> {
     pub(crate) class: Class,
@@ -1826,28 +1837,32 @@ pub(crate) struct BodyFacts<'a> {
     /// The CAS key of the body's unified `BZIR01` record (Form 4, Pillar #1): `None` when no
     /// unified IR record was persisted for this body.
     pub(crate) body_ir: Option<blaze_cas::Key>,
+    /// The content-addressed CAS key of this checked body's `BSD1` semantic dependency-prefix
+    /// record (Form 5, Rule 21): `None` when the body was not checked whole.
+    pub(crate) semantic_deps: Option<blaze_drive::Key>,
 }
 
 impl<'a> BodyFacts<'a> {
-    /// Constructs a [`BodyFacts`] value explicitly naming all four fields.
-    #[allow(dead_code, reason = "constructor helper for Form 4 BodyFacts callers")]
+    /// Constructs a [`BodyFacts`] value explicitly naming all fields.
+    #[allow(dead_code, reason = "constructor helper for Form 5 BodyFacts callers")]
     pub(crate) const fn new(
         class: Class,
         covers: &'a [[u8; KEY]],
         typed: Option<blaze_drive::Key>,
         body_ir: Option<blaze_cas::Key>,
+        semantic_deps: Option<blaze_drive::Key>,
     ) -> BodyFacts<'a> {
-        BodyFacts { class, covers, typed, body_ir }
+        BodyFacts { class, covers, typed, body_ir, semantic_deps }
     }
 
-    /// Constructs a [`BodyFacts`] with `body_ir: None`.
-    #[allow(dead_code, reason = "constructor helper for callers without a BZIR01 key")]
+    /// Constructs a [`BodyFacts`] with `body_ir: None` and `semantic_deps: None`.
+    #[allow(dead_code, reason = "constructor helper for callers without a BZIR01 or BSD1 key")]
     pub(crate) const fn without_body_ir(
         class: Class,
         covers: &'a [[u8; KEY]],
         typed: Option<blaze_drive::Key>,
     ) -> BodyFacts<'a> {
-        BodyFacts { class, covers, typed, body_ir: None }
+        BodyFacts { class, covers, typed, body_ir: None, semantic_deps: None }
     }
 
     /// The covered checker keys as the old request's payload gives them (`BodyPayload::covered`).
@@ -1883,6 +1898,8 @@ pub(crate) enum BodyFactsError {
     TypedMark { mark: u8 },
     /// The mark after the typed slot is neither "no BZIR01 record" nor "its key follows".
     BodyIrMark { mark: u8 },
+    /// The mark after the body-IR slot is neither "no BSD1 record" nor "its key follows".
+    SemanticDepsMark { mark: u8 },
 }
 
 impl core::fmt::Display for BodyFactsError {
@@ -1895,28 +1912,7 @@ impl core::fmt::Display for BodyFactsError {
             BodyFactsError::Fields { tag } => write!(f, "a body's run facts of class tag {tag} whose error count or rule is not what the class holds (engine_body_facts.rs `read`)"),
             BodyFactsError::NoErrors => f.write_str("a body's run facts of class tag 1 (errors) with an error count of zero (engine_body_facts.rs `read`)"),
             BodyFactsError::Reserved { at } => write!(f, "a body's run facts whose byte {at} is not zero (engine_body_facts.rs `read`)"),
-            BodyFactsError::Size { count, len } => write!(f, "a body's run facts naming {count} covered keys in {len} bytes (engine_body_facts.rs `read`)"),
-            BodyFactsError::Unsorted { at } => write!(f, "a body's run facts whose covered keys are not sorted one each at key {at} (engine_body_facts.rs)"),
-            BodyFactsError::TooMany { count } => write!(f, "a body covering {count} items, more than a record's 32-bit count holds (engine_body_facts.rs `write`)"),
-            BodyFactsError::TypedMark { mark } => write!(f, "a body's run facts whose typed-record mark is {mark}, neither {NO_TYPED} (none) nor {TYPED_AT} (its key follows) (engine_body_facts.rs `read`)"),
-            BodyFactsError::BodyIrMark { mark } => write!(f, "a body's run facts whose BZIR01 body-ir mark is {mark}, neither {NO_BODY_IR} (none) nor {BODY_IR_AT} (its key follows) (engine_body_facts.rs `read`)"),
-        }
-    }
-}
-
-/// Why the Bodies put could not make a task's facts: each names the body in the caller's error.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub(crate) enum MakeError {
-    /// The task was entered and the Bodies stage holds no result for it.
-    NotRan,
-    /// The merged answer holds no row for it.
-    NoRow,
-    /// Its bytes cannot be written.
-    Bytes(BodyFactsError),
-}
-
-impl core::fmt::Display for MakeError {
-    fn fmt(&self, f: &mut
+            BodyFactsError::Size { count, len } => write!(f, "a body's run facts naming {count} covered keys in
 ```
 
 ### Core Architecture Module: `crates/blaze-cli/src/engine_body_plan.rs`
@@ -2117,11 +2113,11 @@ pub(crate) enum Decision {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2964** (2026-12-02): **v0.20261127.1: memchr-n NEON trait solving exceeds step limit, leaving draftmux tests unbuilt**
-  *Symptoms*: Retesting draftmux after the v2 triage on #2179 and #2180 gets past the old purity-analysis errors, but the newest published prerelease (`0.20261127.1`) cannot build the selected tests because trait solving hits its step limit in `memchr-n`'s NEON implementation.  This is a report against that release, not a confirmed current-main regression.  ## Environment and command  - macOS 26.5.2, ARM64 - Official `blaze 0.20261127.1 (nightly-2026-10-27)` release binary - [raine/draftmux](https://github.com/raine/draftmux), commit `cc894a2db9bcce178c8ab5ca205d3ecaff57eb0a`, exported into a temporary directory - Locked dependencies include `memchr-n 0.1.10` and `fearless_simd 1.2.0` - Isolated `HOME`, with the release's bundled toolchain shelf under `$HOME/.blaze/v2/toolchain`. The home had already been used for a bootstrap attempt and an Aven test attempt.  From the exported workspace:  ```sh HOME="$trial_home" "$blaze" test -p markup --workers 2 --stats -- github ```  This filters test names, not an integration-test target. It selects five `fixtures/github_*` tests and `rich_text/pasted_has_no_github_only_blocks`.  ## Actual result  The command prints `0 errors: blaze check`, then reports all six selected tests as `NOT RUN` because code could not be built. Representative diagnostic, abbreviated:  ```text NOT RUN markup/test:fixtures/github_alerts: memchr_n::vector::kernels::<impl<const N: usize> Kernel for AnyOf<N> where Self: StoredKernel,>::matches (key 713e6c3b8032) [ConstValue { ty
+- **Issue #3077** (2026-12-06): **ix.dev/blaze serves a stale installer: site deploy failing since 2026-12-03 (stock rustc can't parse `using`)**
+  *Symptoms*: ### What happened  The installer served at `https://ix.dev/blaze` is behind `site/install.sh` on `main`. It still unpacks the release's toolchain shelf into `$blaze_home/v2/toolchain`, while blaze reads `~/.blaze/toolchain`, so the first `blaze run` after a fresh install fails with the "toolchain manifest … not there; run `blaze-toolchain` from its tree or reinstall" error (#2465, and the side note in #3043). `site/install.sh` on `main` installs into `$blaze_home/toolchain` and works.  Cause: the `site` workflow, which deploys the installer, has failed on every push to `main` since its last success on 2026-12-03 05:34 UTC. Its renderer wasm build parses blaze-only syntax with stock rustc:  ``` [site-wasm] error: expected one of `!`, `+`, `::`, `where`, or `{`, found `using` [site-wasm] 173 |     pub fn try_with_capacity(capacity: usize) -> Result<Self, AllocFailure> using alloc: Alloc<'_> { ```  ### Expected  The `site` deploy builds again, so `ix.dev/blaze` serves the current installer. Possibly the installer shouldn't depend on the renderer build succeeding, since a broken renderer then silently freezes the install script.  ### Workaround  Copy the release archive's `toolchain/*` into `~/.blaze/toolchain/`. 
 
-- **Issue #2963** (2026-12-02): **v0.20261127.1: Aven test exits with fetch-machine step-limit error**
-  *Symptoms*: Retesting Aven after the v2 triage on #2179 hits a different failure in the newest published prerelease, `0.20261127.1`:  ```text error: the fetch machine did not settle a unit within its steps (rule 18) ```  This is a report against that release, not a confirmed current-main regression.  ## Environment and command  - macOS 26.5.2, ARM64 - Official `blaze 0.20261127.1 (nightly-2026-10-27)` release binary - [raine/aven](https://github.com/raine/aven), commit `d38abf88270e2e1d7e8ae27b88bc1c051167e9e6`, exported into a temporary directory - Isolated `HOME`, with the release's bundled toolchain shelf installed under `$HOME/.blaze/v2/toolchain`. The home had previously been used for an unsuccessful Blaze self-build, so this wasn't an empty store.  From the exported workspace:  ```sh HOME="$trial_home" SQLX_OFFLINE=true "$blaze" test \   -p aven-ai-contract --workers 2 --stats -- \   golden_requests_and_two_round_exchange_round_trip ```  `aven-ai-contract` directly depends only on `serde`, `serde_json`, and `base64`, but this is still the full Aven workspace and lockfile, not a minimized reproducer.  ## Actual result  The command exits 125 after about 22 seconds, before any tests run. Relevant telemetry:  ```text span engine: the units stage found: 1× 22 s span engine: the units stage found/fetch: one lock entry's sources: 462× 22 s (most 11 s) error: the fetch machine did not settle a unit within its steps (rule 18) ```  The diagnostic doesn't identify the dependency or fetch stat
+- **Issue #3076** (2026-12-05): **HomeLtoCache: two values under one key when two trees build the same binary in one home**
+  *Symptoms*: ### What happened  `blaze build --aot-experimental -p blaze-launcher` (blaze 0.20261202.1) failed with:  ``` error: blaze build: writing local LTO cache key 05474ffe9d55…: two values under one key 05474ffe9d55 (rule 21: the key misses an input of its value): a committed record of kind 65532 and 26780 bytes, and a put of kind 65532 and 27653 bytes, first differing at byte 17 (engine_export.rs `HomeLtoCache`) ```  The same happened for `blaze-fact-shim` (key `16d51b49c04a`). It appeared after another checkout of the repository (a different tree, branched from the same base) built the same binaries in the same `~/.blaze`.  ### Expected  The `HomeLtoCache` key covers every input of the LTO output, so two trees never put different values under one key. The check that caught it is right; the key is what's missing an input (likely the source tree or the module set's identity).  ### How to reproduce  Two worktrees of blaze at different commits sharing one `~/.blaze`; in each, `blaze build --aot-experimental -p blaze-launcher --bin blaze-launcher -o <out>` with the release's `--allow-unsafe-script` set. The second fails as above.  ### blaze version  blaze 0.20261202.1 (src-c3c8603f, nightly-2026-10-27). macOS, Apple silicon. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2138,1316 +2134,1244 @@ pub(crate) enum Decision {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8e1779db` (2026-12-04)
-**Commit Message**: fix(blaze-shell): drain autoreleasepool around Metal draws and stop hidden busy-spin (#3051)
+### Incident Patch 1: `89966b8b` (2026-12-05)
+**Commit Message**: fix(ci,core,linear): resolve Linux compile, unused-dep, linear.md rule-4, and proofs.md errors (#3078)
 
-## Summary
-Fixes two bugs in `crates/blaze-shell` that caused orphaned instances to
-exhaust macOS's system-wide `IOSurfaceSharedEvent` table (`65,535`
-global limit) and spin CPU while hidden/off-screen:
+* fix(ci,core,linear): resolve Linux compile, unused-dep, linear.md rule-4, and proofs.md errors
 
-1. **Autoreleasepool leak around Metal draws
-(`crates/blaze-shell/src/render.rs`,
-`crates/blaze-shell/src/main.rs`):**
-- `macos_app::run()` drives a custom `loop` whose `autoreleasepool`
-previously closed right after event pumping (`updateWindows`), leaving
-`renderer.draw(&layer, &frame)` and all post-event Cocoa calls outside
-any draining pool.
-- Every frame allocated autoreleased `CAMetalDrawable` (each holding an
-`IOSurfaceSharedEvent` Mach port), `MTLCommandBuffer`, and
-`MTLRenderCommandEncoder` (`AGXG17XFamilyRenderContext`) objects on the
-root pool. One live instance accumulated `513,460` `CAMetalDrawable`s
-and `64,080` `IOSurfaceSharedEvent` ports, saturating the kernel's
-16-bit table and breaking `MTLDevice.makeSharedEvent()` and
-Chromium/VideoToolbox hardware video decode system-wide.
-- Wrapped `Renderer::draw` and `Renderer::render_png` directly in
-`objc2::rc::autoreleasepool`, a
+Root-cause fixes for every error exposed by v0.20261203.1 full-workspace Linux ARM64 CI
+(run 47499343471, job 145609611498 + lean job 145609641247):
 
-**File**: `crates/blaze-shell/src/main.rs` (modified, +61/-13)
+1. library/core/src/result.rs + library/UPSTREAM (Rule 54 + Rule 55 root fix):
+   - Mark both T and E #[blaze::linear] on Result::{expect, unwrap, expect_err, unwrap_err}
+     and T #[blaze::linear] on unwrap_failed (all diverge on the opposite variant via panic,
+     so they never silently drop a linear or #[blaze::must_handle] value on a normal path).
+     Eliminates ~1,870 false-positive linear.md rule-4 errors across blaze-cas/blaze-cli/
+     blaze-core once the next toolchain/release (v0.20261205.0) cuts with this library/core.
+
+2. All 6 error[types] on Linux ARM64:
+   - crates/blaze-boot/src/main.rs:96: use safe blaze_sys::posix::signal::exit_now
+   - crates/blaze-core/src/interrupt.rs:1240-1241: blaze_sys::linux::process::Cloned
+   - crates/blaze-proc-macro/src/probe_clang.rs:2332: supply shelf_mode: ShelfMode::Offline
+   - crate
+
+**File**: `.github/workflows/release.yaml` (modified, +8/-2)
 ```diff
-@@ -2,6 +2,35 @@
- //! & glyph shaders + CoreText, driven by `blaze-sh`'s sans-IO structured pipeline engine,
- //! O(1) CoW session forks, `blaze-vt` PTY terminal blocks, and live Rust cells via `blaze run`.
- 
-+/// Runloop wait timeout for the custom macOS event loop.
-+/// Hidden, minimized, or occluded windows never spin at `0.0` even while `dirty` is set, because
-+/// painting is skipped until the window is shown again (`0.0` while hidden caused a 100%-CPU spin).
-+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
-+const fn event_poll_timeout_secs(dirty: bool, is_not_shown: bool) -> f64 {
-+    if is_not_shown {
-+        0.1
-+    } else if dirty {
-+        0.0
-+    } else {
-+        0.008
-+    }
-+}
-+
-+#[cfg(test)]
-+mod event_loop_tests {
-+    use super::event_poll_timeout_secs;
-+
-+    #[test]
-+    fn dirty_hidden_window_does_not_busy_spin() {
-+        // When the window is hidden, minimized, or occluded, painting is skipped so `dirty` stays
-+        // true; returning `0.0` would spin `nextEventMatchingMask` at 100% CPU.
-+        assert!(event_poll_timeout_secs(true, true) > 0.0);
-+        assert!(event_poll_timeout_secs(false, true) > 0.0);
-+        assert_eq!(event_poll_timeout_secs(true, false), 0.0);
-+        assert!(event_poll_timeout_secs(false, false) > 0.0);
-+    }
-+}
-+
- #[cfg(target_os = "macos")]
- fn main() {
-     let args: Vec<String> = std::env::args().collect();
-@@ -100,8 +129,8 @@ mod macos_app {
-     use objc2_app_kit::{
-         NSApplication, NSApplicationActivationPolicy, NSAutoresizingMaskOptions, NSBackingStoreType,
-         NSCursor, NSEvent, NSEventMask, NSEventModifierFlags, NSEventType, NSMenu, NSMenuItem,
--        NSPasteboard, NSPasteboardTypeString, NSResponder, NSView, NSWindow, NSWindowStyleMask,
--        NSWindowTitleVisibility,
-+        NSPasteboard, NSPasteboardTypeString, NSResponder, NSView, NSWindow, NSWindowOcclusionState,
-+        NSWindowStyleMask, NSWindowTitleVisibility,
-     };
-     use objc2_core_graphics::CGColor;
-     use objc2_foundation::{
-@@ -3347,14 +3376,17 @@ mod macos_app {
-                 dirty = true;
-             }
-             let lights = chrome.traffic_lights_visible();
--            if traffic_lights_shown != Some(lights) {
--                set_traffic_lights_visible(&window, lights);
--                traffic_lights_shown = Some(lights);
--            }
-             autoreleasepool(|_| {
-+                if traffic_lights_shown != Some(lights) {
-+                    set_traffic_lights_visible(&window, lights);
-+                    traffic_lights_shown = Some(lights);
-+                }
-                 // SAFETY: `NSDefaultRunLoopMode` is a valid Foundation static string.
-                 let mode = unsafe { NSDefaultRunLoopMode };
--                let until = NSDate::dateWithTimeIntervalSinceNow(if dirty { 0.0 } else { 0.008 });
-+                let until = NSDate::dateWithTimeIntervalSinceNow(crate::event_poll_timeout_secs(
-+                    dirty,
-+                    was_hidden,
-+                ));
-                 let mut events: Vec<Retained<NSEvent>> = Vec::with_capacity(8);
-                 {
-                     let mut on_resize = |rev: ResizeEvent| {
-@@ -6690,6 +6722,10 @@ mod macos_app {
-                 });
-             });
- 
-+            // Run the post-event update and render phase inside its own `autoreleasepool` so
-+            // AppKit/Foundation temporaries (`window.setTitle`, `NSString`, `NSCursor`, Metal
-+            // calls) drain every iteration instead of accumulating on the main thread's root pool.
-+            let should_quit = autoreleasepool(|_| -> bool {
-             // Distinguish user-closed window from `Cmd+H` (app hidden) or `Cmd+M` (minimized to Dock)
-             // so hiding/minimizing keeps the shell alive and repaints cleanly on unhide.
-             let is_hidden_or_min = app.isHidden() || window.isMiniaturized();
-@@ -6700,9 +6736,15 @@ mod macos_app {
-                         ap.pty.hangup();
-                     }
-                 }
--                break;
-+                return true;
-             }
--            if is_hidden_or_min {
-+            // Occluded windows (another Space or fully covered) cannot be seen; skip drawing and
-+            // background folder polling until macOS restores `Visible` so idle instances do not spin.
-+            let is_occluded = !window
-+                .occlusionState()
-+                .contains(NSWindowOcclusionState::Visible);
-+            let is_not_shown = is_hidden_or_min || is_occluded;
-+            if is_not_shown {
-                 was_hidden = true;
-             } else if was_hidden {
-                 was_hidden = false;
-@@ -6784,8 +6826,9 @@ mod macos_app {
-                 }
-             }
-             let cur_fp_rev = blaze_shell::sysmon_driver::folder_proc_revision();
--            if cur_fp_rev != last_folder_proc_rev
--                || last_folder_poll.elapsed() >= core::time::Duration::from_millis(1200)
-+            if !is_not_shown
-+              
+@@ -208,8 +208,14 @@ jobs:
+           # release version (blaze does not expose ambient host env vars to `option_env!`).
+           printf '%s\n' "$BLAZE_RELEASE" > crates/blaze-cli/RELEASE
+           run_bounded 12000 blaze build "$aot_flag" ${opt_args[@]+"${opt_args[@]}"} -p blaze-cli --bin blaze -o target/release/blaze
+-          run_bounded 3600 blaze build "$aot_flag" ${opt_args[@]+"${opt_args[@]}"} -p blaze-launcher --bin blaze-launcher -o target/release/blaze-launcher
+-          run_bounded 3600 blaze build "$aot_flag" ${opt_args[@]+"${opt_args[@]}"} -p blaze-cli --bin blaze-fact-shim -o target/release/blaze-fact-shim
++          # Stage the freshly cut toolchain shelf and build `blaze-launcher` & `blaze-fact-shim`
++          # with the newly built `target/release/blaze` so `blaze-launcher` immediately inherits
++          # this release's own `blaze-export` ABI (e.g. 2-slot Linux `PT_TLS` for hosted JIT runs)
++          # on the first release cut without requiring a second bootstrap release.
++          mkdir -p "$HOME/.blaze/toolchain"
++          cp -R "$RUNNER_TEMP/toolchain-shelf/." "$HOME/.blaze/toolchain/"
++          run_bounded 3600 ./target/release/blaze build --aot-experimental --opt-all -p blaze-launcher --bin blaze-launcher -o target/release/blaze-launcher
++          run_bounded 3600 ./target/release/blaze build --aot-experimental --opt-all -p blaze-cli --bin blaze-fact-shim -o target/release/blaze-fact-shim
+       - name: Archive and checksum
+         run: |
+           set -euo pipefail
 ```
 
-**File**: `crates/blaze-shell/src/render.rs` (modified, +106/-97)
+**File**: `Cargo.lock` (modified, +0/-1)
 ```diff
-@@ -6,7 +6,7 @@ use core::ffi::c_void;
- use core::ptr::NonNull;
+@@ -818,7 +818,6 @@ name = "blaze-drive"
+ version = "0.0.0"
+ dependencies = [
+  "blaze-fetch",
+- "blaze-format",
+  "blaze-git-fetch",
+  "blaze-hash",
+  "blaze-hex",
+```
+
+**File**: `crates/blaze-cas/src/plain.rs` (modified, +1/-1)
+```diff
+@@ -276,7 +276,7 @@ impl bstd::error::Why for TestIgnore {
+ /// long-term fix that deletes this.
+ #[cfg(test)]
+ #[track_caller]
+-pub(crate) fn oracle_text<E: ::core::fmt::Display>(doing: &str, error: E) -> String {
++pub(crate) fn oracle_text<#[blaze::linear] E: ::core::fmt::Display>(doing: &str, #[blaze::consumes] error: E) -> String {
+     let text = format!("{doing}: {error}");
+     bstd::error::ignored(error, TestIgnore::OracleText);
+     text
+```
+
+**File**: `crates/blaze-cas/src/plain/bottom_tests.rs` (modified, +1/-1)
+```diff
+@@ -67,7 +67,7 @@ impl fmt::Display for Bottomed {
+     }
+ }
  
- use blaze_ui::shaders::{ClipRectGpu, GlyphInst, RectInst, ViewportUniform};
--use objc2::rc::Retained;
-+use objc2::rc::{Retained, autoreleasepool};
- use objc2::runtime::ProtocolObject;
- use objc2_foundation::NSString;
- use objc2_metal::{
-@@ -309,111 +309,120 @@ impl Renderer {
+-fn broke(what: &'static str, why: impl fmt::Display) -> Broken<Bottomed> {
++fn broke<E: fmt::Display>(what: &'static str, #[blaze::consumes] why: E) -> Broken<Bottomed> {
+     Broken::Oracle(Bottomed::Broke { what, why: why.to_string() })
+ }
+ 
+```
+
+**File**: `crates/blaze-cas/src/plain/lent_tests.rs` (modified, +4/-4)
+```diff
+@@ -593,20 +593,20 @@ mod batch_crc_and_presorted_tests {
+ 
+         // Reject non-multiple-of-32 bytes and unsorted/duplicate bytes cleanly.
+         let bad_beside = beside_key(make_key("bad owner", 1));
+-        assert!(fast_lent.index_beside_presorted(bad_beside, &[1u8; 31], record_crc(&bad_beside.0, index_tag, &[1u8; 31])).is_err());
++        bstd::test::assert_err(fast_lent.index_beside_presorted(bad_beside, &[1u8; 31], record_crc(&bad_beside.0, index_tag, &[1u8; 31])));
+         let dup_key = make_key("dup", 1);
+         let mut dup_bytes: OwnVec<u8, _> = OwnVec::with_capacity_in(64, &frame);
+         dup_bytes.extend_from_slice(&dup_key.0.0);
+         dup_bytes.extend_from_slice(&dup_key.0.0);
+-        assert!(fast_lent.index_beside_presorted(bad_beside, &dup_bytes, record_crc(&bad_beside.0, index_tag, &dup_bytes)).is_err());
++        bstd::test::assert_err(fast_lent.index_beside_presorted(bad_beside, &dup_bytes, record_crc(&bad_beside.0, index_tag, &dup_bytes)));
+ 
+         // `TwoValues` conflict against already-committed beside index is refused cleanly.
+         let clash_beside = expected_beside[2];
+         let alt_key = make_key("alt child", 999);
+         let alt_bytes = &alt_key.0.0[..];
+         let alt_crc = record_crc(&clash_beside.0, index_tag, alt_bytes);
+-        assert!(fast_lent.index_beside_presorted(clash_beside, alt_bytes, alt_crc).is_err());
+-        assert!(fast_lent.index_beside_presorted_batch_par(&[(clash_beside, alt_bytes, alt_crc)], &shuffled).is_err());
++        bstd::test::assert_err(fast_lent.index_beside_presorted(clash_beside, alt_bytes, alt_crc));
++        bstd::test::assert_err(fast_lent.index_beside_presorted_batch_par(&[(clash_beside, alt_bytes, alt_crc)], &shuffled));
      }
  
-     pub fn draw(&self, layer: &CAMetalLayer, frame: &FrameDraw<'_>) {
--        let Some(drawable) = layer.nextDrawable() else {
--            return;
--        };
--        let rpd = MTLRenderPassDescriptor::new();
--        // SAFETY: color attachment 0 always exists on a freshly allocated descriptor.
--        let att = unsafe { rpd.colorAttachments().objectAtIndexedSubscript(0) };
--        att.setTexture(Some(&drawable.texture()));
--        att.setLoadAction(MTLLoadAction::Clear);
--        att.setStoreAction(MTLStoreAction::Store);
--        // The window is see-through: what the scene leaves undrawn (the sidebar's backdrop and
--        // the margin around the content card) stays transparent so the blur behind shows. The
--        // blend writes premultiplied alpha, which CoreAnimation composites as-is.
--        att.setClearColor(MTLClearColor { red: 0.0, green: 0.0, blue: 0.0, alpha: 0.0 });
--        let Some(cb) = self.queue.commandBuffer() else {
--            return;
--        };
--        let Some(enc) = cb.renderCommandEncoderWithDescriptor(&rpd) else {
--            return;
--        };
--        self.encode_frame(&enc, frame);
--        enc.endEncoding();
--        if layer.presentsWithTransaction() {
--            // Apple Metal / `den-native` synchronized resize protocol: commit, wait until
--            // scheduled, and present inside the active CoreAnimation transaction so the window
--            // border and reflowed pixels move atomically with zero stretching or black gaps.
--            cb.commit();
--            cb.waitUntilScheduled();
--            drawable.present();
--        } else {
--            cb.presentDrawable(ProtocolObject::from_ref(&*drawable));
--            cb.commit();
--        }
-+        // Drain autoreleased `CAMetalDrawable` (which holds an `IOSurfaceSharedEvent` Mach port),
-+        // `MTLCommandBuffer`, and render encoder on every frame so callers outside an AppKit
-+        // runloop pool never accumulate drawables or exhaust macOS's 65,535 shared-event table.
-+        autoreleasepool(|_| {
-+            let Some(drawable) = layer.nextDrawable() else {
-+                return;
-+            };
-+            let rpd = MTLRenderPassDescriptor::new();
-+            // SAFETY: color attachment 0 always exists on a freshly allocated descriptor.
-+            let att = unsafe { rpd.colorAttachments().objectAtIndexedSubscript(0) };
-+            att.setTexture(Some(&drawable.texture()));
-+            att.setLoadAction(MTLLoadAction::Clear);
-+            att.setStoreAction(MTLStoreAction::Store);
-+            // The window is see-through: what the scene leaves undrawn (the sidebar's backdrop and
-+            // the margin around the content card) stays transparent so the blur behind shows. The
-+            // blend writes premultiplied alpha, which CoreAnimation composites as-is.
-+            att.setClearColor(MTLClearColor { red: 0.0, green: 0.0, blue: 0.0, alpha: 0.0 });
-+            let Some(cb) = self.queue.commandBuffer() else {
-+                return;
-+            };
-+            let Some(enc) = cb.renderCommandEncoderWithDescriptor(&rpd) else {
-+                return;
-+            };
-+            self.encode_frame(&enc, frame);
-+            enc.endEncoding();
-+            if layer.presentsWithTransaction() {
-+                // Apple Metal / `den-native` synchronized resize protocol: commit, wait until
-+                // scheduled, and present inside the active CoreAnimation transaction so the window
-+                // border and reflowed pixels move atomically with zero stretching or black gaps.
-+                cb.commit();
-+                cb.waitUntilScheduled();
-+                drawable.present();
-+            } else {
-+                cb.presentDrawable(ProtocolObject::from_ref(&*drawable));
-+                cb.commit();
-+            }
-+        });
+     #[test]
+```
+
+**File**: `crates/blaze-cli/src/boot_image.rs` (modified, +4/-1)
+```diff
+@@ -2622,7 +2622,10 @@ mod tests {
+         let mut corrupt = Vec::from_slice_in(&img_a, alloc);
+         let last = corrupt.len() - 1;
+         corrupt[last] ^= 0xff;
+-        assert!(matches!(ImageView::verify(&corrupt), Err(BootImageError::DigestMismatch)));
++        match bstd::test::expect_err(ImageView::verify(&corrupt)) {
++            BootImageError::DigestMismatch => {}
++            other => panic!("expected DigestMismatch, got {other:?}"),
++        }
      }
  
-     /// Render a frame directly into an offscreen CPU-readable Metal texture and return it
-     /// encoded as PNG (deterministic, zero Screen Recording permissions required). Writing the
-     /// file is the caller's: the renderer does no file IO.
-     pub fn render_png(&self, width_px: usize, height_px: usize, frame: &FrameDraw<'_>) -> Result<Vec<u8>, RenderError> {
--        let w = width_px.max(1);
--        let h = height_px.max(1);
--        // SAFETY: valid 2D BGRA8Unorm descriptor of positive dimensions.
--        let td = unsafe {
--            MTLTextureDescriptor::texture2DDescriptorWithPixelFormat_width_height_mipmapped(
--                PIXEL_FORMAT,
--                w,
--                h,
--                false,
--            )
--        };
--        td.setUsage(MTLTexture
+     #[test]
+```
+
+**File**: `crates/blaze-cli/src/build/tests.rs` (modified, +49/-55)
+```diff
+@@ -40,14 +40,14 @@ fn select_build_mode_defaults_to_jit_accepts_aot_experimental_and_refuses_confli
+     assert_eq!(select_build_mode(host, true, false, false).expect("--jit"), BuildMode::JitOnCall);
+     assert_eq!(select_build_mode(host, false, true, false).expect("--aot-experimental"), BuildMode::StandaloneAot);
+     assert_eq!(select_build_mode(host, false, true, true).expect("--aot-experimental --release"), BuildMode::StandaloneAot);
+-    assert!(matches!(
+-        select_build_mode(host, true, true, false),
+-        Err(CliError::Usage(msg)) if msg.contains("not both")
+-    ));
+-    assert!(matches!(
+-        select_build_mode(host, false, false, true),
+-        Err(CliError::Usage(msg)) if msg.contains("--release") && msg.contains("--aot-experimental")
+-    ));
++    match bstd::test::expect_err(select_build_mode(host, true, true, false)) {
++        CliError::Usage(msg) => assert!(msg.contains("not both"), "got {msg:?}"),
++        other => panic!("expected Usage error, got {other:?}"),
++    }
++    match bstd::test::expect_err(select_build_mode(host, false, false, true)) {
++        CliError::Usage(msg) => assert!(msg.contains("--release") && msg.contains("--aot-experimental"), "got {msg:?}"),
++        other => panic!("expected Usage error, got {other:?}"),
++    }
+ 
+     // Cross-target builds default to StandaloneAot and loudly refuse `--jit`.
+     let cross = if host == TargetTriple::Aarch64AppleDarwin {
+@@ -58,10 +58,10 @@ fn select_build_mode_defaults_to_jit_accepts_aot_experimental_and_refuses_confli
+     assert!(!cross.is_host());
+     assert_eq!(select_build_mode(cross, false, false, false).expect("cross default"), BuildMode::StandaloneAot);
+     assert_eq!(select_build_mode(cross, false, true, false).expect("cross --aot-experimental"), BuildMode::StandaloneAot);
+-    assert!(matches!(
+-        select_build_mode(cross, true, false, false),
+-        Err(CliError::Usage(msg)) if msg.contains("--jit") && msg.contains("cross-compile")
+-    ));
++    match bstd::test::expect_err(select_build_mode(cross, true, false, false)) {
++        CliError::Usage(msg) => assert!(msg.contains("--jit") && msg.contains("cross-compile"), "got {msg:?}"),
++        other => panic!("expected Usage error, got {other:?}"),
++    }
+ }
+ 
+ #[test]
+@@ -105,22 +105,22 @@ fn parse_build_target_and_shape_separate_all_five_targets() {
+ #[test]
+ fn check_export_flags_rejects_opt_all_without_aot_experimental_and_accepts_with_it() {
+     let default_opt_all = crate::Flags { opt_all: true, ..crate::Flags::empty() };
+-    assert!(matches!(
+-        check_export_flags(&default_opt_all),
+-        Err(CliError::Usage("--opt-all requires --aot-experimental"))
+-    ));
++    match bstd::test::expect_err(check_export_flags(&default_opt_all)) {
++        CliError::Usage(msg) => assert_eq!(msg, "--opt-all requires --aot-experimental"),
++        other => panic!("expected Usage error, got {other:?}"),
++    }
+     let jit_opt_all = crate::Flags { jit: true, opt_all: true, ..crate::Flags::empty() };
+-    assert!(matches!(
+-        check_export_flags(&jit_opt_all),
+-        Err(CliError::Usage("--opt-all requires --aot-experimental"))
+-    ));
++    match bstd::test::expect_err(check_export_flags(&jit_opt_all)) {
++        CliError::Usage(msg) => assert_eq!(msg, "--opt-all requires --aot-experimental"),
++        other => panic!("expected Usage error, got {other:?}"),
++    }
+     let compile_all_opt_all = crate::Flags { compile_all: true, opt_all: true, ..crate::Flags::empty() };
+-    assert!(matches!(
+-        check_export_flags(&compile_all_opt_all),
+-        Err(CliError::Usage("--opt-all requires --aot-experimental"))
+-    ));
++    match bstd::test::expect_err(check_export_flags(&compile_all_opt_all)) {
++        CliError::Usage(msg) => assert_eq!(msg, "--opt-all requires --aot-experimental"),
++        other => panic!("expected Usage error, got {other:?}"),
++    }
+     let aot_opt_all = crate::Flags { aot_experimental: true, opt_all: true, ..crate::Flags::empty() };
+-    assert!(check_export_flags(&aot_opt_all).is_ok());
++    bstd::test::expect_ok(check_export_flags(&aot_opt_all));
+ }
+ 
+ #[test]
+@@ -147,14 +147,14 @@ fn select_export_tier_policy_optimizes_all_when_no_pgo_and_gates_when_pgo_presen
+ #[test]
+ fn check_export_flags_accepts_compile_all_for_jit_and_rejects_with_aot_experimental() {
+     let default_compile_all = crate::Flags { compile_all: true, ..crate::Flags::empty() };
+-    assert!(check_export_flags(&default_compile_all).is_ok());
++    bstd::test::expect_ok(check_export_flags(&default_compile_all));
+     let jit_compile_all = crate::Flags { jit: true, compile_all: true, ..crate::Flags::empty() };
+-    assert!(check_export_flags(&jit_compile_all).is_ok());
++    bstd::test::expect_ok(check_export_flags(&jit_compile_all));
+     let aot_compile_all = crate::Flags { aot_experimental: true, compile_all: true, ..crate::Flags::empty() };
+-    assert!(matches!(
+-        check_export_flags(&aot_compile_all),
+-        Err(CliError::Usage(msg)) if m
+```
+
+**File**: `crates/blaze-cli/src/check_command.rs` (modified, +6/-5)
+```diff
+@@ -117,11 +117,12 @@ mod tests {
+     #[test]
+     fn refuse_not_taken_refuses_compile_all_pointing_to_blaze_build() {
+         let flags = crate::Flags { compile_all: true, ..crate::Flags::empty() };
+-        assert!(matches!(
+-            refuse_not_taken(&flags),
+-            Err(CliError::Usage(
++        match bstd::test::expect_err(refuse_not_taken(&flags)) {
++            CliError::Usage(msg) => assert_eq!(
++                msg,
+                 "--compile-all is `blaze build`'s (eagerly compiles all reachable functions in parallel without AOT linking)"
+-            ))
+-        ));
++            ),
++            other => panic!("expected Usage error, got {other:?}"),
++        }
+     }
+ }
 ```
 
 ---
 
-### Incident Patch 2: `c00349bc` (2026-12-04)
-**Commit Message**: fix(blaze-shell): drain autoreleasepool around Metal draws and stop hidden busy-spin
+### Incident Patch 2: `ab0683b1` (2026-12-05)
+**Commit Message**: fix(cas,cli): prevent dangling answer roots under ENOSPC and concurrent/cross-version GC (#3074) (#3087)
 
-Renderer::draw and Renderer::render_png allocate autoreleased CAMetalDrawable (each holding an IOSurfaceSharedEvent Mach port), MTLCommandBuffer, and render encoders. In macos_app::run, the per-iteration autoreleasepool ended right after event pumping, leaving renderer.draw and all post-event Cocoa calls outside any pool. Over time one blaze-shell instance leaked 64,080 IOSurfaceSharedEvent ports and hit macOS's 65,535 system-wide limit, breaking Metal shared events and hardware video decode across other apps.
+Root causes fixed:
+1. Concurrent/cross-version GC + stale renew_root / fresh set_root shortcuts:
+   - Plain::renew_root (Renewed::Fresh / renew_only: true) and Plain::set_root /
+     root_through_union (fresh shortcut) relied on open-time self.manifest.roots
+     without riding along or restoring evicted roots at flip time. When concurrent
+     blaze gc --background evicted a fate group (e.g. engine.<X> + .reach.*) and
+     swept its segments before the writer flipped, the writer published engine.<X>,
+     .answer, and .reach.delta while silently dropping unchanged .reach.00.. shards.
+   - Fix: track fresh-shortcut relied roots via RootEdit::EnsureFresh (without
+     triggering spurious commits via needs_commit()), capture root_map_now_ns, and
+     in Plain::build / recheck_roots_against_manifest detect any missing/evicted
+     relied or renew_only root, trigger map_all_retry if lazy, carry swept records
+     from self.maps (or cleanly refuse with RootGone/IndexGone/SweptUnder if
+     already unlinked past GRACE_NS), and restore all relied roots atomically.
 
-Also fix a related hidden/occluded loop bug: when is_hidden_or_min was true while dirty stayed set, nextEventMatchingMask waited 0.0s in a 100%-CPU spin, and occluded windows kept polling folder_procs every 1.2s.
+2. Cross-version fo
 
-- Wrap Renderer::draw and Renderer::render_png in objc2::rc::autoreleasepool.
-- Wrap the post-event update and render phase of macos_app::run in an autoreleasepool.
-- Gate drawing, animations, and 1.2s folder_procs polling on NSWindowOcclusionState::Visible in addition to isHidden/isMiniaturized.
-- Add event_poll_timeout_secs (and unit test) so hidden, minimized, or occluded windo
-
-**File**: `crates/blaze-shell/src/main.rs` (modified, +61/-13)
+**File**: `crates/blaze-cas/src/plain.rs` (modified, +2/-0)
 ```diff
-@@ -2,6 +2,35 @@
- //! & glyph shaders + CoreText, driven by `blaze-sh`'s sans-IO structured pipeline engine,
- //! O(1) CoW session forks, `blaze-vt` PTY terminal blocks, and live Rust cells via `blaze run`.
- 
-+/// Runloop wait timeout for the custom macOS event loop.
-+/// Hidden, minimized, or occluded windows never spin at `0.0` even while `dirty` is set, because
-+/// painting is skipped until the window is shown again (`0.0` while hidden caused a 100%-CPU spin).
-+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
-+const fn event_poll_timeout_secs(dirty: bool, is_not_shown: bool) -> f64 {
-+    if is_not_shown {
-+        0.1
-+    } else if dirty {
-+        0.0
-+    } else {
-+        0.008
-+    }
-+}
-+
+@@ -206,6 +206,8 @@ mod cleanup_tests;
+ #[cfg(test)]
+ mod concurrent_compact_tests;
+ #[cfg(test)]
++mod enospc_gc_tests;
 +#[cfg(test)]
-+mod event_loop_tests {
-+    use super::event_poll_timeout_secs;
-+
-+    #[test]
-+    fn dirty_hidden_window_does_not_busy_spin() {
-+        // When the window is hidden, minimized, or occluded, painting is skipped so `dirty` stays
-+        // true; returning `0.0` would spin `nextEventMatchingMask` at 100% CPU.
-+        assert!(event_poll_timeout_secs(true, true) > 0.0);
-+        assert!(event_poll_timeout_secs(false, true) > 0.0);
-+        assert_eq!(event_poll_timeout_secs(true, false), 0.0);
-+        assert!(event_poll_timeout_secs(false, false) > 0.0);
-+    }
-+}
-+
- #[cfg(target_os = "macos")]
- fn main() {
-     let args: Vec<String> = std::env::args().collect();
-@@ -100,8 +129,8 @@ mod macos_app {
-     use objc2_app_kit::{
-         NSApplication, NSApplicationActivationPolicy, NSAutoresizingMaskOptions, NSBackingStoreType,
-         NSCursor, NSEvent, NSEventMask, NSEventModifierFlags, NSEventType, NSMenu, NSMenuItem,
--        NSPasteboard, NSPasteboardTypeString, NSResponder, NSView, NSWindow, NSWindowStyleMask,
--        NSWindowTitleVisibility,
-+        NSPasteboard, NSPasteboardTypeString, NSResponder, NSView, NSWindow, NSWindowOcclusionState,
-+        NSWindowStyleMask, NSWindowTitleVisibility,
-     };
-     use objc2_core_graphics::CGColor;
-     use objc2_foundation::{
-@@ -3347,14 +3376,17 @@ mod macos_app {
-                 dirty = true;
-             }
-             let lights = chrome.traffic_lights_visible();
--            if traffic_lights_shown != Some(lights) {
--                set_traffic_lights_visible(&window, lights);
--                traffic_lights_shown = Some(lights);
--            }
-             autoreleasepool(|_| {
-+                if traffic_lights_shown != Some(lights) {
-+                    set_traffic_lights_visible(&window, lights);
-+                    traffic_lights_shown = Some(lights);
-+                }
-                 // SAFETY: `NSDefaultRunLoopMode` is a valid Foundation static string.
-                 let mode = unsafe { NSDefaultRunLoopMode };
--                let until = NSDate::dateWithTimeIntervalSinceNow(if dirty { 0.0 } else { 0.008 });
-+                let until = NSDate::dateWithTimeIntervalSinceNow(crate::event_poll_timeout_secs(
-+                    dirty,
-+                    was_hidden,
-+                ));
-                 let mut events: Vec<Retained<NSEvent>> = Vec::with_capacity(8);
-                 {
-                     let mut on_resize = |rev: ResizeEvent| {
-@@ -6690,6 +6722,10 @@ mod macos_app {
-                 });
-             });
- 
-+            // Run the post-event update and render phase inside its own `autoreleasepool` so
-+            // AppKit/Foundation temporaries (`window.setTitle`, `NSString`, `NSCursor`, Metal
-+            // calls) drain every iteration instead of accumulating on the main thread's root pool.
-+            let should_quit = autoreleasepool(|_| -> bool {
-             // Distinguish user-closed window from `Cmd+H` (app hidden) or `Cmd+M` (minimized to Dock)
-             // so hiding/minimizing keeps the shell alive and repaints cleanly on unhide.
-             let is_hidden_or_min = app.isHidden() || window.isMiniaturized();
-@@ -6700,9 +6736,15 @@ mod macos_app {
-                         ap.pty.hangup();
-                     }
-                 }
--                break;
-+                return true;
-             }
--            if is_hidden_or_min {
-+            // Occluded windows (another Space or fully covered) cannot be seen; skip drawing and
-+            // background folder polling until macOS restores `Visible` so idle instances do not spin.
-+            let is_occluded = !window
-+                .occlusionState()
-+                .contains(NSWindowOcclusionState::Visible);
-+            let is_not_shown = is_hidden_or_min || is_occluded;
-+            if is_not_shown {
-                 was_hidden = true;
-             } else if was_hidden {
-                 was_hidden = false;
-@@ -6784,8 +6826,9 @@ mod macos_app {
-                 }
-             }
-             let cur_fp_rev = blaze_shell::sysmon_driver::folder_proc_revision();
--            if cur_fp_rev != last_folder_proc_rev
--                || last_folder_poll.elapsed() >= core::time::Duration::from_millis(1200)
-+            if !is_not_shown
-+              
+ mod index_tests;
+ #[cfg(test)]
+ mod beside_tests;
 ```
 
-**File**: `crates/blaze-shell/src/render.rs` (modified, +106/-97)
+**File**: `crates/blaze-cas/src/plain/core.rs` (modified, +310/-46)
 ```diff
-@@ -6,7 +6,7 @@ use core::ffi::c_void;
- use core::ptr::NonNull;
- 
- use blaze_ui::shaders::{ClipRectGpu, GlyphInst, RectInst, ViewportUniform};
--use objc2::rc::Retained;
-+use objc2::rc::{Retained, autoreleasepool};
- use objc2::runtime::ProtocolObject;
- use objc2_foundation::NSString;
- use objc2_metal::{
-@@ -309,111 +309,120 @@ impl Renderer {
-     }
- 
-     pub fn draw(&self, layer: &CAMetalLayer, frame: &FrameDraw<'_>) {
--        let Some(drawable) = layer.nextDrawable() else {
--            return;
--        };
--        let rpd = MTLRenderPassDescriptor::new();
--        // SAFETY: color attachment 0 always exists on a freshly allocated descriptor.
--        let att = unsafe { rpd.colorAttachments().objectAtIndexedSubscript(0) };
--        att.setTexture(Some(&drawable.texture()));
--        att.setLoadAction(MTLLoadAction::Clear);
--        att.setStoreAction(MTLStoreAction::Store);
--        // The window is see-through: what the scene leaves undrawn (the sidebar's backdrop and
--        // the margin around the content card) stays transparent so the blur behind shows. The
--        // blend writes premultiplied alpha, which CoreAnimation composites as-is.
--        att.setClearColor(MTLClearColor { red: 0.0, green: 0.0, blue: 0.0, alpha: 0.0 });
--        let Some(cb) = self.queue.commandBuffer() else {
--            return;
--        };
--        let Some(enc) = cb.renderCommandEncoderWithDescriptor(&rpd) else {
--            return;
--        };
--        self.encode_frame(&enc, frame);
--        enc.endEncoding();
--        if layer.presentsWithTransaction() {
--            // Apple Metal / `den-native` synchronized resize protocol: commit, wait until
--            // scheduled, and present inside the active CoreAnimation transaction so the window
--            // border and reflowed pixels move atomically with zero stretching or black gaps.
--            cb.commit();
--            cb.waitUntilScheduled();
--            drawable.present();
--        } else {
--            cb.presentDrawable(ProtocolObject::from_ref(&*drawable));
--            cb.commit();
--        }
-+        // Drain autoreleased `CAMetalDrawable` (which holds an `IOSurfaceSharedEvent` Mach port),
-+        // `MTLCommandBuffer`, and render encoder on every frame so callers outside an AppKit
-+        // runloop pool never accumulate drawables or exhaust macOS's 65,535 shared-event table.
-+        autoreleasepool(|_| {
-+            let Some(drawable) = layer.nextDrawable() else {
-+                return;
-+            };
-+            let rpd = MTLRenderPassDescriptor::new();
-+            // SAFETY: color attachment 0 always exists on a freshly allocated descriptor.
-+            let att = unsafe { rpd.colorAttachments().objectAtIndexedSubscript(0) };
-+            att.setTexture(Some(&drawable.texture()));
-+            att.setLoadAction(MTLLoadAction::Clear);
-+            att.setStoreAction(MTLStoreAction::Store);
-+            // The window is see-through: what the scene leaves undrawn (the sidebar's backdrop and
-+            // the margin around the content card) stays transparent so the blur behind shows. The
-+            // blend writes premultiplied alpha, which CoreAnimation composites as-is.
-+            att.setClearColor(MTLClearColor { red: 0.0, green: 0.0, blue: 0.0, alpha: 0.0 });
-+            let Some(cb) = self.queue.commandBuffer() else {
-+                return;
-+            };
-+            let Some(enc) = cb.renderCommandEncoderWithDescriptor(&rpd) else {
-+                return;
-+            };
-+            self.encode_frame(&enc, frame);
-+            enc.endEncoding();
-+            if layer.presentsWithTransaction() {
-+                // Apple Metal / `den-native` synchronized resize protocol: commit, wait until
-+                // scheduled, and present inside the active CoreAnimation transaction so the window
-+                // border and reflowed pixels move atomically with zero stretching or black gaps.
-+                cb.commit();
-+                cb.waitUntilScheduled();
-+                drawable.present();
-+            } else {
-+                cb.presentDrawable(ProtocolObject::from_ref(&*drawable));
-+                cb.commit();
-+            }
-+        });
-     }
- 
-     /// Render a frame directly into an offscreen CPU-readable Metal texture and return it
-     /// encoded as PNG (deterministic, zero Screen Recording permissions required). Writing the
-     /// file is the caller's: the renderer does no file IO.
-     pub fn render_png(&self, width_px: usize, height_px: usize, frame: &FrameDraw<'_>) -> Result<Vec<u8>, RenderError> {
--        let w = width_px.max(1);
--        let h = height_px.max(1);
--        // SAFETY: valid 2D BGRA8Unorm descriptor of positive dimensions.
--        let td = unsafe {
--            MTLTextureDescriptor::texture2DDescriptorWithPixelFormat_width_height_mipmapped(
--                PIXEL_FORMAT,
--                w,
--                h,
--                false,
--            )
--        };
--        td.setUsage(MTLTexture
-```
-
----
-
-### Incident Patch 3: `28e0ea2a` (2026-12-04)
-**Commit Message**: feat(gpu): first-class GPU compute IR, safe shared-memory/enum emitter, MTLBinaryArchive cache, typed render graph, and NORTH SEA v4 (#3053)
-
-## Summary
-Makes GPU computing, differentiation, shared-memory algorithms, and
-typed render graphs first-class across blaze's compiler & silicon stack
-(Wave 1), and dogfoods every pillar live in **NORTH SEA v4**
-(`crates/gpu/examples/storm_vessel_120hz.rs`, Wave 2):
-
-1. **First-Class Compute Syntax & Structured `blaze-cir`
-(`crates/parser`, `crates/blaze-cir`):**
-- Added first-class `grad[x](...)`, `vjp[x](...)`, `jvp[x](...)`,
-`stencil [x: W, z: H] { ... }`, and multi-index receiver syntax under
-`Extensions::COMPUTE` / `Extensions::BLAZE_2027`
-(`crates/parser/src/grammar/expressions/{mod.rs,atom.rs}`,
-`crates/parser/src/tests/compute.rs`).
-- Added structured `ComputeOp::{Fft2d, Stencil2d, FusedMapStencil}` and
-`BoundaryMode::{Clamp, Wrap, Neumann}` across `ir.rs`, `egraph.rs` (Rule
-1b map→stencil fusion), `eval.rs` (`#![no_std]` CPU oracle), `diff.rs`
-(exact VJP/JVP rules), `frontend.rs` (`fft2d`, `ifft2d`, `stencil2d`,
-`grad`), `lower_ane.rs`, `lower_gpu.rs` (on-chip `threadgroup` SRAM
-Radix-2 FFT + halo-cached tiled stencil MSL & WGSL), `l
-
-**File**: `crates/blaze-cir/src/diff.rs` (modified, +180/-2)
-```diff
-@@ -17,8 +17,8 @@ use blaze_own::{AVec, Alloc};
- 
- use crate::eval::{EvalError, EvalOutputs, eval_f32_verified};
- use crate::ir::{
--    CirError, ComputeGraph, ComputeNode, ComputeOp, ElemOp, MonoidOp, NodeId, NumericPolicy,
--    ScalarTy, Shape, VerifiedGraph,
-+    BoundaryMode, CirError, ComputeGraph, ComputeNode, ComputeOp, ElemOp, MonoidOp, NodeId,
-+    NumericPolicy, ScalarTy, Shape, VerifiedGraph,
- };
- 
- /// Symbolic differentiation direction on [`ComputeGraph`].
-@@ -809,6 +809,43 @@ fn clone_primal_node(
-             let mi = remap(initial)?;
-             Ok((builder.graph.worklist(mi, max_waves, capacity, node.policy), None))
-         }
-+        ComputeOp::Fft2d { input, width, height, inverse } => {
-+            let mi = remap(input)?;
-+            let id = builder.graph.push_node(ComputeNode {
-+                op: ComputeOp::Fft2d { input: mi, width, height, inverse },
-+                shape: node.shape,
-+                ty: node.ty,
-+                policy: node.policy,
-+            });
-+            Ok((id, None))
-+        }
-+        ComputeOp::Stencil2d { input, width, height, radius, boundary } => {
-+            let mi = remap(input)?;
-+            let id = builder.graph.push_node(ComputeNode {
-+                op: ComputeOp::Stencil2d { input: mi, width, height, radius, boundary },
-+                shape: node.shape,
-+                ty: node.ty,
-+                policy: node.policy,
-+            });
-+            Ok((id, None))
-+        }
-+        ComputeOp::FusedMapStencil { input, map_op, width, height, radius, boundary } => {
-+            let mi = remap(input)?;
-+            let id = builder.graph.push_node(ComputeNode {
-+                op: ComputeOp::FusedMapStencil {
-+                    input: mi,
-+                    map_op,
-+                    width,
-+                    height,
-+                    radius,
-+                    boundary,
-+                },
-+                shape: node.shape,
-+                ty: node.ty,
-+                policy: node.policy,
-+            });
-+            Ok((id, None))
-+        }
-     }
+@@ -1369,6 +1369,18 @@ pub(crate) enum Plant {
+     /// on `temp` before `RenameUnsynced` onto canonical `seg-<id>`, letting a power cut corrupt a
+     /// segment still named by a prior durable manifest (`segment_resurrect_tests` DST control).
+     UnsyncedRenameSkipsBarrier,
++    /// Planted bug: `renew_root` (`Renewed::Fresh` / `renew_only: true`) and `set_root` (`fresh`)
++    /// silently drop relied roots when concurrent GC evicted them from the on-disk manifest while
++    /// still committing sibling roots in the same flip (`enospc_gc_tests` DST control).
++    RenewDropsEvictedRoot,
++    /// Planted bug: compaction ignores live manifest roots whose record carries an unknown/foreign
++    /// tag (treating them as `TagReach::Opaque` reaching nothing and pruning their segments)
++    /// (`enospc_gc_tests` DST control).
++    GcIgnoresForeignRoot,
++    /// Planted bug: `holed_roots()` drops only the directly holed root instead of its entire fate
++    /// group, leaving sibling heads pointing to missing reach shards after power-cut recovery
++    /// (`enospc_gc_tests` DST control).
++    HoledRootsSplitFate,
  }
  
-@@ -1193,6 +1230,75 @@ pub fn differentiate_reverse<'a>(
-             ComputeOp::Worklist { .. } => {
-                 return Err(DiffError::NonDifferentiableOp);
-             }
-+            ComputeOp::Fft2d { input, width, height, inverse } => {
-+                // Exact real-inner-product adjoint of the 2D DFT:
-+                //   F^T(dy) = (W * H) * F^{-1}(dy)
-+                //   (F^{-1})^T(dy) = (1 / (W * H)) * F(dy)
-+                let ndy = builder.materialize(dy, cloned_y);
-+                let adj_fft = builder.graph.fft2d(ndy, !inverse, policy);
-+                let n_elems = (width as f32) * (height as f32);
-+                let scale = if inverse { 1.0_f32 / n_elems } else { n_elems };
-+                let contrib = builder.scale(SymVal::Node(adj_fft), scale, policy);
-+                adjoints[input.index()] = builder.add(adjoints[input.index()], contrib, policy);
-+            }
-+            ComputeOp::Stencil2d { input, radius, boundary, .. } => {
-+                // Symmetric linear stencil operator: adjoint S^T = S.
-+                let contrib = match dy {
-+                    SymVal::Uniform { .. }
-+                        if matches!(boundary, BoundaryMode::Wrap | BoundaryMode::Neumann)
-+                            || radius == 1 =>
-+                    {
-+                        builder.simplifications += 1;
-+                        dy
-+                    }
-+                    _ => {
-+                        let ndy = builder.materialize(dy, cloned_y);
-+                        SymVal::Node(builder.graph.stencil2d(ndy, radius, boundary, policy))
-+                    }
-+                };
-+                adjoints[input.index()] = builder.add(adjoints[input.index()], contrib, policy);
-+            }
-+            ComputeOp::FusedMapStencil { input, map_op, radius, boundary, .. } => {
-+                let in_node = graph.nodes()[input.index()];
-+                let px = primal_map[input.index()].ok_or(DiffError::InvalidNode)?;
-+                let d_mapped = match dy {
-+                    SymVal::Uniform { .. }
-+                        if matches!(boundary, BoundaryMode::Wrap | BoundaryMode::Neumann)
-+                            || radius == 1 =>
-+                    {
-+                        builder.simplifications += 1;
-+                        dy
-+                    }
-+                    _ => {
-+                        let ndy = builder.materialize(dy, cloned_y);
-+                        SymVal::Node(builder.graph.stencil2d(ndy, radius, boundary, policy))
-+                    }
-+                };
-+                let contrib = match map_op {
-+                    ElemOp::Add => builder.scale(d_mapped, 2.0, policy),
-+                    ElemOp::Sub => SymVal::zero(in_node.shape, in_node.ty, policy),
-+                    ElemOp::Mul => {
-+                        let x_dm = builder.mul(SymVal::Node(px), d_mapped, policy);
-+              
-```
-
-**File**: `crates/blaze-cir/src/egraph.rs` (modified, +59/-0)
-```diff
-@@ -27,6 +27,8 @@ pub struct EClassId(pub u32);
- pub struct RewriteStats {
-     /// Number of `Map -> Reduce` pairs fused into [`ComputeOp::FusedMapReduce`].
-     pub map_reduce_fused: u32,
-+    /// Number of `Map -> Stencil2d` pairs fused into [`ComputeOp::FusedMapStencil`].
-+    pub map_stencil_fused: u32,
-     /// Number of attention chains fused into [`ComputeOp::FusedFlashAttention`].
-     pub flash_attention_fused: u32,
-     /// Number of candidate online-softmax fusions rejected due to [`crate::ir::NumericPolicy`].
-@@ -192,6 +194,27 @@ pub fn optimize_graph(graph: &mut ComputeGraph<'_>) -> RewriteStats {
-             }
-         }
- 
-+        // Rule 1b: Map-Stencil Fusion (`Stencil2d(Map(x, op)) -> FusedMapStencil(x, op, ...)`).
-+        for idx in 0..n {
-+            let id = NodeId(idx as u32);
-+            if graph.is_dead(id) {
-+                continue;
-+            }
-+            if let Some((fused, unfused_hbm, fused_hbm)) = match_map_stencil(graph, id) {
-+                let class = EClassId(id.0);
-+                let root = egraph.find(class);
-+                if unfused_hbm > egraph.best_cost[root.0 as usize] {
-+                    egraph.best_cost[root.0 as usize] = unfused_hbm;
-+                }
-+                if egraph.offer_equivalent(class, fused, fused_hbm) {
-+                    let best = egraph.best_for(class);
-+                    graph.replace_node(id, best);
-+                    stats.map_stencil_fused += 1;
-+                    changed = true;
-+                }
-+            }
-+        }
-+
-         if !changed {
-             break;
-         }
-@@ -398,6 +421,42 @@ fn match_map_reduce(graph: &ComputeGraph<'_>, red_id: NodeId) -> Option<(Compute
-     Some((fused, unfused_hbm, fused_hbm))
+ /// What one slice of the background pass did ([`Plain::scrub_next`]).
+@@ -1584,10 +1596,17 @@ enum SliceMode {
+ enum RootEdit {
+     /// `name` names `key`, for `life_ns` from the flip ([`NEVER`]: until unset). When
+     /// `renew_only` is true, extends an already-live root still naming `key` at the flip without
+-    /// rewriting its record or scanning its held keys. When `union` is `Some`, a concurrent flip
+-    /// that updated `name` triggers a bounded refresh + union-merge before flipping so no index is
+-    /// silently dropped.
++    /// rewriting its record or scanning its held keys (and restores+carries it atomically if
++    /// concurrent GC evicted it while this commit publishes dependent roots). When `union` is
++    /// `Some`, a concurrent flip that updated `name` triggers a bounded refresh + union-merge
++    /// before flipping so no index is silently dropped.
+     Set { name: String, key: Key, life_ns: u64, renew_only: bool, union: Option<PendingUnion> },
++    /// A root that `renew_root` (`Renewed::Fresh`) or `set_root`/`root_through_union` (`fresh`)
++    /// observed as already live and fresh in this process's open-time manifest: does NOT trigger a
++    /// commit on its own, but rides along on any commit flip so if concurrent GC evicted it (or it
++    /// expired) before the flip lock, the commit restores+carries it instead of publishing a
++    /// half-rooted fate group.
++    EnsureFresh { name: String, key: Key, life_ns: u64 },
+     Unset(String),
+     /// This process's lease set or renewed: segments of generation `since` on are kept whole
+     /// until [`LEASE_NS`] from the flip.
+@@ -1868,6 +1887,10 @@ struct ReachCache {
+     /// Maps every reachable key to its first claiming index in `order` (OR'd with [`SIZED_BIT`]
+     /// once sized). Shared zero-copy via `Arc` with [`Keep`] during streamed compaction copies.
+     owner: ReachOwner,
++    /// Whether any unexpired manifest root names a record with a tag outside `{RootKeys, Indexes}`
++    /// (e.g. a future/foreign blaze version's root format): disables pruning/sweeping so GC never
++    /// deletes records reachable from a root whose format this binary cannot decode.
++    has_foreign_roots: bool,
  }
  
-+/// Matches `Stencil2d(Map(x, map_op), w, h, r, bc)` for unary or self-binary maps,
-+/// eliminating the intermediate DRAM spill into [`ComputeOp::FusedMapStencil`].
-+fn match_map_stencil(graph: &ComputeGraph<'_>, st_id: NodeId) -> Option<(ComputeNode, u64, u64)> {
-+    let nodes = graph.nodes();
-+    let st_node = nodes[st_id.index()];
-+
-+    let ComputeOp::Stencil2d { input: map_id, width, height, radius, boundary } = st_node.op else {
-+        return None;
-+    };
-+    let map_node = nodes.get(map_id.index()).copied()?;
-+    if map_node.ty != st_node.ty {
-+        return None;
-+    }
-+
-+    let ComputeOp::Map { inputs: [x_id, y_id], arity, kind: map_op, .. } = map_node.op else {
-+        return None;
-+    };
-+    let single_source = arity == 1 || (arity == 2 && x_id == y_id);
-+    if !single_source {
-+        return None;
-+    }
-+
-+    let unfused_hbm = graph
-+        .node_hbm_bytes(&map_node)
-+        .saturating_add(graph.node_hbm_bytes(&st_node));
-+    let fused = ComputeNode {
-+        op: ComputeOp::FusedMapStencil { input: x_id, map_op, width, height, radius, boundary },
-+        shape: st_node.shape,
-+        ty: st_node.ty,
-+        policy: st_node.policy,
-+    };
-+    let fused_hbm = graph.node_hbm_bytes(&fused);
-+
-+    Some((fused, unfused_hbm, fused_hbm))
-+}
-+
- /// Marks every node not reachable from [`ComputeGraph::outputs`] as dead.
- fn eliminate_dead_intermediates(graph: &mut ComputeGraph<'_>) {
-     let alloc = graph.allocator();
+ /// What a slice's copy keeps. Owned (it borrows nothing of the store), so a streamed copy
+@@ -2497,6 +2520,13 @@ pub struct Plain<A: Allocator + Clone> {
+     /// The segments the commit in flight wrote, for its [`Committed`].
+     committing: Vec<u64, A>,
+     roots_pending: Vec<RootEdit, A>,
++    /// Fresh-shortcut roots (`RootEdit::EnsureFresh`) relied on by this process: do not trigger a
++    /// commit on their own (`needs_commit`), but ride along on any commit flip so concurrent GC
++    /// eviction cannot leave a half-rooted fate group.
++    roots_relied: Vec<RootEdit, A>,
++    /// Wall clock captured when `map_for_commit_roots_par` ran on a lazy store, so any root
++    /// expiring between root mapping and `commit_records_par` triggers `roots_changed_under`.
++    root_map_now_ns: Option<u64>,
+     /// Found at the open, written at the next flip: segments of another boot checked whole,
+     /// segments lost, files named by no generation.
+     checked: BTreeSet<u64>,
+@@ -2975,6 +3005,8 @@ impl<A: Allocator + Clone> Plain<A> {
+             opened_ns: 0,
+             probes: Probes::default(),
+             roots_pending: Vec::new_in(a()),
++            roots_relied: Vec::new_in(a()),
++            root_map_now_ns: None,
+             checked: BTreeSet::new(),
+             dropped: BTreeSet::new(),
+             orphans: Vec::new_in(a()),
+@@ -3466,6 +3498,16 @@ impl<A: Allocator + Clone> Plain<A> {
+         self.holds_uncommitted() || !self.roots_pending.is_empty() || self.pending_stamps() || self.folding.is_some() || !self.clearable.is_empty()
+     }
+ 
++    /// Whether any root edits (`Set` / `Unset`) or fresh-shortcut re
 ```
 
-**File**: `crates/blaze-cir/src/eval.rs` (modified, +242/-1)
+**File**: `crates/blaze-cas/src/plain/driven.rs` (modified, +6/-0)
 ```diff
-@@ -9,7 +9,10 @@ use core::fmt;
+@@ -943,6 +943,12 @@ impl<D: Driver, A: Allocator + Clone> Driven<D, A> {
+         self.core.renew_root(name, life_ns, now)
+     }
  
- use blaze_own::{AVec, Alloc};
- 
--use crate::ir::{CirError, ComputeGraph, ComputeOp, ElemOp, MonoidOp, NodeId, ScalarTy, VerifiedGraph};
-+use crate::ir::{
-+    BoundaryMode, CirError, ComputeGraph, ComputeOp, ElemOp, MonoidOp, NodeId, ScalarTy,
-+    VerifiedGraph,
++    /// Whether any root edits or fresh-shortcut relied roots are currently staged for the next
++    /// commit transaction ([`Plain::has_pending_roots`]).
++    pub fn has_pending_roots(&self) -> bool {
++        self.core.has_pending_roots()
++    }
++
+     /// O(segments + roots + retired) check of whether compaction or GC housekeeping is due at
+     /// `now_ns` ([`Plain::needs_housekeeping`]).
+     pub fn needs_housekeeping(&self, now_ns: u64) -> bool {
+```
+
+**File**: `crates/blaze-cas/src/plain/enospc_gc_tests.rs` (added, +992/-0)
+```diff
+@@ -0,0 +1,992 @@
++//! Issue #3074 DST: ENOSPC mid-commit atomicity + concurrent & cross-version GC safety (Rule 43).
++//!
++//! Proves the two durability invariants behind Issue #3074 (`store: a cached answer can name a
++//! record the store does not hold`) under `blaze_sim::check` + `blaze_core::sim::Sim`:
++//!
++//! 1. **ENOSPC mid-commit & power-cut crash atomicity:** injecting `Sim::fill` (ENOSPC) and
++//!    `Sim::crash` across every step of commit (small coalesced segments, large multi-piece staged
++//!    segments, manifest log append, head slot flip) NEVER leaves an answer root or fate group
++//!    naming a record the store does not hold, and reboot recovery (`Driven::unroot_holed_par`)
++//!    drops any holed fate group atomically whole.
++//! 2. **Concurrent & cross-version `blaze gc --background` safety:**
++//!    - A lazy or eager writer renewing unchanged answer shards via `renew_root` (`Renewed::Fresh`
++//!      or `Renewed::Extended` / `renew_only: true`) or `set_root` (`fresh`) while concurrent
++//!      over-budget GC evicts the fate group and sweeps its segments NEVER publishes a half-rooted
++//!      answer missing its renewed shards or their swept records.
++//!    - When another blaze version sharing one home writes a live manifest root whose record carries
++//!      an unknown/foreign tag outside `{TagReach::RootKeys, TagReach::Indexes}`, GC protects that
++//!      root and disables pruning/sweeping so ZERO records reachable from the foreign version's root
++//!      are ever deleted.
++//!
++//! Planted-bug controls (Rule 23, Rule 43, Rule 53):
++//! - [`the_oracle_catches_enospc_writing_root_before_segment`] (`EnospcPlant::RootBeforeSegment`)
++//! - [`the_oracle_catches_renew_dropping_evicted_root`] (`Plant::RenewDropsEvictedRoot`)
++//! - [`the_oracle_catches_gc_ignoring_foreign_root`] (`Plant::GcIgnoresForeignRoot`)
++//! - [`the_oracle_catches_holed_roots_splitting_fate_group`] (`Plant::HoledRootsSplitFate`)
++
++use core::fmt;
++use core::time::Duration;
++use std::alloc::Global;
++use std::collections::{BTreeMap, BTreeSet};
++
++use blaze_core::sim::{Faults, Sim};
++use blaze_core::wait::Deadline;
++use blaze_core::{Driver, Effect, FileName};
++use blaze_ids::ContentId;
++use blaze_keyed::kind::{Namespace, Tag, TagReach, reach_of};
++use blaze_keyed::store::StoreError;
++use blaze_mem::Frame;
++use blaze_sim::{Broken, Config as SimConfig, Tape};
++
++use super::core::{
++    CommitRootMap, GRACE_NS, LEASE_NS, Liveness, LockStep, Plain, PlainConfig, Plant, ROOT_LIFE_NS,
++    Renewed, TAGS, TOUCH_NS,
 +};
- 
- /// Typed error returned by [`eval_f32`] and [`eval_f32_verified`].
- #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-@@ -174,6 +177,34 @@ pub fn eval_f32_verified<'a>(
-             ComputeOp::Worklist { initial, .. } => {
-                 AVec::from_slice_in(values[initial.index()].as_slice(), alloc)
-             }
-+            ComputeOp::Fft2d { input, width, height, inverse } => eval_fft2d(
-+                values[input.index()].as_slice(),
-+                node.shape,
-+                width as usize,
-+                height as usize,
-+                inverse,
-+                alloc,
-+            ),
-+            ComputeOp::Stencil2d { input, width, height, radius, boundary } => eval_stencil2d(
-+                values[input.index()].as_slice(),
-+                width as usize,
-+                height as usize,
-+                radius,
-+                boundary,
-+                None,
-+                alloc,
-+            ),
-+            ComputeOp::FusedMapStencil { input, map_op, width, height, radius, boundary } => {
-+                eval_stencil2d(
-+                    values[input.index()].as_slice(),
-+                    width as usize,
-+                    height as usize,
-+                    radius,
-+                    boundary,
-+                    Some((map_op, node.ty)),
-+                    alloc,
-+                )
-+            }
-         };
- 
-         values.push(buf);
-@@ -559,3 +590,213 @@ pub fn exp_f32(x: f32) -> f32 {
-     let pow2 = f64::from_bits(((i64::from(k) + 1023) as u64) << 52);
-     (p * pow2) as f32
- }
++use super::settings::Settings;
++use super::test_root;
++use crate::Key;
 +
-+/// Pure `#![no_std]` deterministic `(sin(theta), cos(theta))` in `f64` via quadrant reduction
-+/// and degree-13/14 Taylor polynomials (`< 1e-12` error across all angles, zero `libm`).
-+#[inline]
-+fn sin_cos_f64(theta: f64) -> (f64, f64) {
-+    const HALF_PI: f64 = 1.570_796_326_794_896_619_231_321_691_639_8;
-+    const INV_HALF_PI: f64 = 0.636_619_772_367_581_343_075_535_053_490_06;
++const PAYLOAD_TAG: Tag = Tag(1);
++/// A future/foreign blaze version's reserved root tag outside `ReservedTag::ALL` (`reach_of` == `Opaque`).
++const FOREIGN_ROOT_TAG: Tag = Tag(u16::MAX - 20);
++const DIR_NAME: &str = "enospc_gc";
++const MINUTE: Duration = Duration::from_secs(60);
++const HOUR: Duration = Duration::from_secs(3600);
 +
-+    let q_float = theta * INV_HALF_PI;
-+    let q_i64 = if q_float >= 0.0 {
-+        (q_float + 0.5) as i64
-+    } else {
-+        (q_float - 0.5) as i64
-+    };
-+    let r = theta - (q_i64 as f64) * HALF_PI;
-+
-+    let r2 = r * r;
-+    let s = r
-+        * (1.0
-+            + r2 * (-1.0 / 6.0
-+                + r2 * (1.0 / 120.0
-+                    + r2 * (-1.0 / 5_040.0
-+                        + r2 * (1.0 / 362_880.0
-+                            + r2 * (-1.0 / 39_916_800.0 + r2 * (1.0 / 6_227_020_800.0)))))));
-+    let c = 1.0
-+        + r2 * (-0.5
-+            + r2 * (1.0 / 24.0
-+                + r2 * (-1.0 / 720.0
-+                    + r2 * (1.0 / 40_320.0
-+                        + r2 * (-1.0 / 3_628_800.0 + r2 * (1.0 / 479_001_600.0))))));
-+
-+    match q_i64.rem_euclid(4) {
-+        0 => (s, c),
-+        1 => (c, -s),
-+        2 => (-s, -c),
-+        _ => (-c, s),
-+    }
++/// Why `enospc_gc_tests` intentionally ignores expected ENOSPC / power-cut errors.
++#[derive(Clone, Copy)]
++enum Ignore {
++    /// Expected ENOSPC or power-cut failure during the fault-injected commit step; the recovery
++    /// oracle verifies disk integrity right after.
++    FaultedCommit,
++    /// Expected commit refusal (e.g. `SweptUnder`) when concurrent GC swept a record that cannot
++    /// be carried; refusing a commit is sound and the oracle verifies disk integrity right after.
++    RefusedCommit,
 +}
 +
-+/// In-place Radix-2 Cooley-Tukey 1D FFT in `f64` (power-of-two `re.len() == im.len()`).
-+fn fft_1d_inplace(re: &mut [f64], im: &mut [f64], inverse: bool) {
-+    let n = re.len();
-+    if n <= 1 {
-+        return;
-+    }
-+    let log2_n = n.trailing_zeros();
-+    for i in 0..n {
-+        let j = i.reverse_bits() >> (usize::BITS - log2_n);
-+        if i < j {
-+            re.swap(i, j);
-+            im.swap(i, j);
-+        }
-+    }
-+
-+    let sign = if inverse { 1.0_f64 } else { -1.0_f64 };
-+    let mut len = 2usize;
-+    while len <= n {
-+        let half = len >> 1;
-+        let angle_step = sign * core::f64::consts::TAU / (len as f64);
-+        let mut base = 0usize;
-+        while base < n {
-+            for k in 0..half {
-+                let (ws, wc) = sin_cos_f64(angle_step * (k as f64));
-+                let idx0 = base + k;
-+                let idx1 = idx0 + half;
-+                let u_re = re[idx0];
-+                let u_im = im[idx0];
-+                let v_re = re[idx1] * wc - im[idx1] * ws;
-+                let v_im = re[idx1] * ws + im[idx1] * wc;
-+                re[idx0] = u_re + v_re;
-+                im[idx0] = u_im + v_im;
-+                re[idx1] = u_re - v_re;
-+                im[idx1] = u_im - v_im;
-+            }
-+            base += len;
-+        }
-+        len <<= 1;
-+    }
-+
-+    if inverse {
-+        let inv_n = 1.0_f64 / (n as f64);
-+        for (r, i) in re.iter_mut().zip(im.iter_mut()) {
-+            *r *= inv_n;
-+            *i *= inv_n;
-+        }
-+    }
-+}
-+
-+/// Deterministic `#![no_std]` 2D Radix-2 FFT reference oracle over `[height, width]` (real) or
-+/// `[height, width, 2]` (interleaved complex `(re, im)`).
-+fn eval_fft2d<'a>(
-+    input: &[f32],
-+    shape: crate::ir::Shape,
-+    width: usize,
-+    height: usize,
-+    inverse: bool,
-+    alloc: Alloc<'a>,
-+) -> AVec<'a, f32> 
-```
-
-**File**: `crates/blaze-cir/src/frontend.rs` (modified, +191/-2)
-```diff
-@@ -7,11 +7,13 @@ use core::fmt;
- use blaze_hw_probe::{
-     HardwareProfile, ProblemSpec, SynthError, SynthGoal, SynthesizedSchedule, synthesize_schedule,
- };
--use blaze_own::Alloc;
-+use blaze_own::{AVec, Alloc};
- 
-+use crate::diff::{CotangentSeed, DiffError, differentiate_reverse};
- use crate::egraph::{RewriteStats, optimize_graph};
- use crate::ir::{
--    CirError, ComputeGraph, ComputeOp, ElemOp, MonoidOp, NodeId, NumericPolicy, ScalarTy, Shape,
-+    BoundaryMode, CirError, ComputeGraph, ComputeNode, ComputeOp, ElemOp, MonoidOp, NodeId,
-+    NumericPolicy, ScalarTy, Shape,
- };
- use crate::placement::{DeviceCostModel, Placement, PlacementDecision, choose_placement};
- 
-@@ -54,6 +56,8 @@ pub enum FrontendError {
-     EmptyKernel,
-     /// Lowered graph failed CIR verification.
-     InvalidGraph(CirError),
-+    /// Symbolic autodiff lowering (`grad(out, inp)`) failed at `line`.
-+    DiffFailed { line: usize, error: DiffError },
- }
- 
- impl fmt::Display for FrontendError {
-@@ -85,6 +89,9 @@ impl fmt::Display for FrontendError {
-             }
-             Self::EmptyKernel => f.write_str("compute frontend error: kernel produced no output"),
-             Self::InvalidGraph(err) => write!(f, "compute frontend graph verification failed: {err}"),
-+            Self::DiffFailed { line, error } => {
-+                write!(f, "compute frontend `grad(...)` failed on line {line}: {error}")
-+            }
-         }
-     }
- }
-@@ -196,6 +203,24 @@ fn problem_spec_for_node(graph: &ComputeGraph<'_>, id: NodeId) -> Option<Problem
-             let n = if node.shape.rank >= 2 { node.shape.dims[1].max(1) } else { 1 };
-             Some(ProblemSpec { m, n, k: 1, elem_bytes, goal: SynthGoal::MaxThroughput })
-         }
-+        ComputeOp::Fft2d { width, height, .. } => Some(ProblemSpec {
-+            m: height.max(1),
-+            n: width.max(1),
-+            k: width.max(height).max(1),
-+            elem_bytes,
-+            goal: SynthGoal::MaxThroughput,
-+        }),
-+        ComputeOp::Stencil2d { width, height, radius, .. }
-+        | ComputeOp::FusedMapStencil { width, height, radius, .. } => {
-+            let diam = u32::from(radius) * 2 + 1;
-+            Some(ProblemSpec {
-+                m: height.max(1),
-+                n: width.max(1),
-+                k: diam * diam,
-+                elem_bytes,
-+                goal: SynthGoal::MaxThroughput,
-+            })
-+        }
-         ComputeOp::Input { .. } | ComputeOp::Worklist { .. } => None,
-     }
- }
-@@ -896,10 +921,174 @@ fn parse_builtin_call<'src>(
-             p.expect_byte(b')', "`)`")?;
-             Ok(ctx.graph.reduce(arg, monoid, axis, policy))
-         }
-+        "fft2d" | "ifft2d" => {
-+            let arg = parse_arg_node(p, ctx)?;
-+            p.expect_byte(b')', "`)`")?;
-+            Ok(ctx.graph.fft2d(arg, name == "ifft2d", policy))
-+        }
-+        "stencil2d" => {
-+            let arg = parse_arg_node(p, ctx)?;
-+            let mut radius: u8 = 1;
-+            let mut boundary = BoundaryMode::Neumann;
-+            let mut pos_idx = 0u8;
-+            while p.eat_byte(b',') {
-+                p.skip_ws();
-+                if p.peek() == Some(b')') {
-+                    break;
-+                }
-+                if p.eat_kw("radius") {
-+                    p.expect_byte(b'=', "`=`")?;
-+                    let r = p.parse_u32()?;
-+                    radius = r.min(u32::from(u8::MAX)) as u8;
-+                } else if p.eat_kw("boundary") {
-+                    p.expect_byte(b'=', "`=`")?;
-+                    boundary = parse_boundary_mode(p)?;
-+                } else if pos_idx == 0 && p.peek_number_start() {
-+                    let r = p.parse_u32()?;
-+                    radius = r.min(u32::from(u8::MAX)) as u8;
-+                } else {
-+                    boundary = parse_boundary_mode(p)?;
-+                }
-+                pos_idx = pos_idx.saturating_add(1);
-+            }
-+            p.expect_byte(b')', "`)`")?;
-+            Ok(ctx.graph.stencil2d(arg, radius, boundary, policy))
-+        }
-+        "grad" => {
-+            let out_id = parse_arg_node(p, ctx)?;
-+            p.expect_byte(b',', "`,`")?;
-+            let inp_id = parse_arg_node(p, ctx)?;
-+            p.expect_byte(b')', "`)`")?;
-+            lower_grad_builtin(ctx, out_id, inp_id, line)
-+        }
-         _ => Err(FrontendError::UnknownIdentifier { line }),
-     }
- }
- 
-+fn parse_boundary_mode(p: &mut Parser<'_>) -> Result<BoundaryMode, FrontendError> {
-+    let line = p.line;
-+    match p.parse_ident()? {
-+        "clamp" => Ok(BoundaryMode::Clamp),
-+        "wrap" => Ok(BoundaryMode::Wrap),
-+        "neumann" => Ok(BoundaryMode::Neumann),
-+        _ => Err(FrontendError::UnexpectedToken { line, expected: "`clamp`, `wrap`, or `neumann`" }),
-+    }
-+}
-+
-+fn remap_compute_op(op: ComputeOp, remap: &[NodeId]) -> ComputeOp {
-+    let r = |id: NodeId| remap[id.index()];
-+    match op {
-+        ComputeOp::Input { .. } => op,
-+        ComputeOp::Map { inputs: [a, b], arity, kin
-```
-
-**File**: `crates/blaze-cir/src/ir.rs` (modified, +190/-3)
-```diff
-@@ -431,6 +431,49 @@ impl ElemOp {
-     }
- }
- 
-+/// Boundary condition for 2D structured stencil operations ([`ComputeOp::Stencil2d`] and
-+/// [`ComputeOp::FusedMapStencil`]).
-+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-+#[repr(u8)]
-+pub enum BoundaryMode {
-+    /// Clamp out-of-bounds indices to the nearest edge cell (`[0, extent - 1]`).
-+    Clamp = 0,
-+    /// Periodic wrap-around (`rem_euclid(extent)`), exact for spectral/toroidal domains.
-+    Wrap = 1,
-+    /// Zero-derivative half-sample reflection across the domain boundary (`-1 -> 0`, `-2 -> 1`,
-+    /// `n -> n - 1`), preserving exact symmetric operator adjointness `S^T = S` for all radii.
-+    Neumann = 2,
-+}
-+
-+impl BoundaryMode {
-+    /// Resolves a signed 1D stencil coordinate `idx` into `[0, extent)` according to `self`.
-+    #[inline]
-+    pub const fn resolve_index(self, idx: i32, extent: u32) -> usize {
-+        let n = extent as i32;
-+        if n <= 1 {
-+            return 0;
-+        }
++impl bstd::error::Why for Ignore {
++    fn id(self) -> &'static str {
 +        match self {
-+            Self::Clamp => {
-+                if idx < 0 {
-+                    0
-+                } else if idx >= n {
-+                    (n - 1) as usize
-+                } else {
-+                    idx as usize
-+                }
-+            }
-+            Self::Wrap => idx.rem_euclid(n) as usize,
-+            Self::Neumann => {
-+                let period = 2 * n;
-+                let m = idx.rem_euclid(period);
-+                let reflected = if m < n { m } else { period - 1 - m };
-+                reflected as usize
-+            }
++            Ignore::FaultedCommit => "faulted-commit: ENOSPC or simulated power cut expected during fault-injected commit; oracle checks recovery next",
++            Ignore::RefusedCommit => "refused-commit: safe commit refusal under concurrent GC; oracle verifies zero dangling roots next",
 +        }
 +    }
 +}
 +
- /// Structured high-level compute operations preserved above flat LIR.
- #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
- pub enum ComputeOp {
-@@ -463,6 +506,22 @@ pub enum ComputeOp {
-     FusedMapReduce { input: NodeId, map_op: ElemOp, reduce_op: MonoidOp, axis: u8 },
-     /// Bounded wave-front / worklist expansion kernel (e.g. sparse BFS / BVH traversal).
-     Worklist { initial: NodeId, max_waves: u32, capacity: u32 },
-+    /// Power-of-two 2D complex/real spectral transform over `[height, width]` or
-+    /// `[height, width, 2]` (`width, height <= 1024`, both powers of two).
-+    Fft2d { input: NodeId, width: u32, height: u32, inverse: bool },
-+    /// Symmetric 2D `(2*radius + 1) x (2*radius + 1)` structured stencil (`radius in 1..=4`)
-+    /// over `[height, width]` with explicit [`BoundaryMode`].
-+    Stencil2d { input: NodeId, width: u32, height: u32, radius: u8, boundary: BoundaryMode },
-+    /// Fused elementwise map streamed directly into a halo-cached 2D stencil with zero
-+    /// intermediate DRAM spill (produced by e-graph rewriting of `Stencil2d(Map(x, op))`).
-+    FusedMapStencil {
-+        input: NodeId,
-+        map_op: ElemOp,
-+        width: u32,
-+        height: u32,
-+        radius: u8,
-+        boundary: BoundaryMode,
-+    },
- }
- 
- impl ComputeOp {
-@@ -485,7 +544,10 @@ impl ComputeOp {
-             }
-             Self::Softmax { input, .. }
-             | Self::Reduce { input, .. }
--            | Self::FusedMapReduce { input, .. } => {
-+            | Self::FusedMapReduce { input, .. }
-+            | Self::Fft2d { input, .. }
-+            | Self::Stencil2d { input, .. }
-+            | Self::FusedMapStencil { input, .. } => {
-                 f(input);
-             }
-             Self::FusedFlashAttention { q, k, v, .. } => {
-@@ -550,6 +612,25 @@ impl ComputeOp {
-                     .update(&max_waves.to_le_bytes())
-                     .update(&capacity.to_le_bytes());
-             }
-+            Self::Fft2d { input, width, height, inverse } => {
-+                h.update(&[8, u8::from(inverse)])
-+                    .update(&input.0.to_le_bytes())
-+                    .update(&width.to_le_bytes())
-+                    .update(&height.to_le_bytes());
-+            }
-+            Self::Stencil2d { input, width, height, radius, boundary } => {
-+                h.update(&[9, radius, boundary as u8])
-+                    .update(&input.0.to_le_bytes())
-+                    .update(&width.to_le_bytes())
-+                    .update(&height.to_le_bytes());
-+            }
-+            Self::FusedMapStencil { input, map_op, width, height, radius, boundary } => {
-+                h.update(&[10, radius, boundary as u8])
-+                    .update(&input.0.to_le_bytes())
-+                    .update(&width.to_le_bytes())
-+                    .update(&height.to_le_bytes());
-+                map_op.hash_into(h);
-+            }
-         }
++#[derive(Debug)]
++enum IssueBroken {
++    Store { doing: &'static str, why: StoreError },
++    Stalled { doing: &'static str, phase: &'static str },
++    DanglingRoot { step: &'static str, root: String, key: ContentId },
++    DanglingIndex { step: &'static str, root: String, index: ContentId },
++    BadIndexTag { step: &'static str, root: String, index: ContentId, tag: Tag },
++    DanglingRecord { step: &'static str, root: String, key: ContentId },
++    CorruptPayload { step: &'static str, root: String, id: u32 },
++    SplitFateGroup { step: &'static str, head: String, missing_member: String },
++    ForeignRootEvicted { step: &'static str, root: String },
++    ForeignRecordDeleted { step: &'static str, root: String, key: ContentId },
++}
++
++impl fmt::Display for IssueBroken {
++    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
++        match self {
++            IssueBroken::Store { doing, why } => write!(f, "{doing}: {why}"),
++            IssueBroken::Stalled { doing, phase } => write!(f, "{doing}: stalled in phase {phase}"),
++            IssueBroken::DanglingRoot { step, root, key 
+```
+
+**File**: `crates/blaze-cas/src/plain/lent.rs` (modified, +6/-0)
+```diff
+@@ -1112,6 +1112,12 @@ impl<D: Driver, A: Allocator + Clone> Lent<D, A> {
+         self.inner.borrow().store.core().root_target(name).is_some()
      }
- }
-@@ -613,7 +694,7 @@ impl fmt::Display for CirError {
-                 write!(f, "CIR node {node:?} violates its NumericPolicy contract")
-             }
-             Self::InvalidBound { node } => {
--                write!(f, "CIR node {node:?} has zero tile or worklist bound")
-+                write!(f, "CIR node {node:?} has invalid tile, worklist, FFT, or stencil bound")
-             }
-             Self::EmptyOutputs => f.write_str("CIR graph has no outputs"),
-         }
-@@ -873,6 +954,
+ 
++    /// Whether any root edits or fresh-shortcut relied roots are currently staged for the next
++    /// commit transaction ([`Plain::has_pending_roots`]).
++    pub fn has_pending_roots(&self) -> bool {
++        self.inner.borrow().store.has_pending_roots()
++    }
++
+     /// What is not yet committed, one segment per namespace, one flip (a whole store: the
+     /// commit maps what is left first). From then on every put so far is read from its segment,
+     /// in place; every arena chunk no get lent from is freed, and what a get lent stays lent
 ```
 
-**File**: `crates/blaze-cir/src/lib.rs` (modified, +2/-2)
+**File**: `crates/blaze-cli/src/run_ids.rs` (modified, +4/-1)
 ```diff
-@@ -41,8 +41,8 @@ pub use frontend::{
-     parse_and_lower_compute, problem_spec_for_graph, synthesize_graph_schedule,
- };
- pub use ir::{
--    CirError, ComputeGraph, ComputeNode, ComputeOp, DeviceCap, ElemOp, IndexSpace, MonoidOp,
--    NodeId, NumericPolicy, ScalarTy, Shape, VerifiedGraph,
-+    BoundaryMode, CirError, ComputeGraph, ComputeNode, ComputeOp, DeviceCap, ElemOp, IndexSpace,
-+    MonoidOp, NodeId, NumericPolicy, ScalarTy, Shape, VerifiedGraph,
- };
- pub use lower_ane::{
-     ANE_IOSURFACE_ROW_ALIGN, AneEmitError, IoSurfaceSpec, NpuIneligibleReason, NpuProof,
-```
-
-**File**: `crates/blaze-cir/src/lower_ane.rs` (modified, +34/-0)
-```diff
-@@ -38,6 +38,9 @@ pub enum NpuIneligibleReason {
-     ExceedsSramBudget { required: u64, available: u64 },
-     /// Graph contains a scalar type (such as `f64`) unsupported by Apple Neural Engine hardware.
-     UnsupportedScalarTy { node: NodeId, ty: ScalarTy },
-+    /// Graph contains a spectral or stencil op (`Fft2d`, `Stencil2d`, `FusedMapStencil`)
-+    /// unsupported on static Apple Neural Engine MIL graphs.
-+    UnsupportedOp { node: NodeId, op: &'static str },
-     /// Graph has no live nodes or no declared outputs.
-     EmptyGraph,
-     /// Graph failed structural, shape, or numeric-contract verification.
-@@ -63,6 +66,10 @@ impl fmt::Display for NpuIneligibleReason {
-                 f,
-                 "NPU ineligible: node {node:?} uses scalar type {ty:?} unsupported on ANE"
+@@ -2498,7 +2498,10 @@ impl fmt::Display for RunIdsError<'_> {
              ),
-+            Self::UnsupportedOp { node, op } => write!(
+             RunIdsError::TableStore { cert, why } => write!(f, "the store, at the body id table of certificate {:?}: {why} {rule}", cert.0),
+             RunIdsError::AnswerStore { name, why } => write!(f, "the store, reading the answer's record of {name}: {why} (blaze-cli run_ids.rs `workspace_of`)"),
+-            RunIdsError::AnswerGone { name } => write!(f, "the answer has a row for {name} whose record the store does not hold (blaze-cli run_ids.rs `workspace_of`)"),
++            RunIdsError::AnswerGone { name } => write!(
 +                f,
-+                "NPU ineligible: node {node:?} op `{op}` is unsupported on static ANE graphs"
++                "the answer has a row for {name} whose record the store does not hold (blaze-cli run_ids.rs `workspace_of`); run `blaze clean` to discard and rebuild this checkout's cached answer"
 +            ),
-             Self::EmptyGraph => f.write_str("NPU ineligible: graph has no live nodes or outputs"),
-             Self::UnverifiedGraph => {
-                 f.write_str("NPU ineligible: graph failed CIR structural verification")
-@@ -226,6 +233,15 @@ pub fn check_npu_eligible(
-             } => {
-                 return Err(NpuIneligibleReason::UnsupportedDynamicIndexSpace { node: id, space });
-             }
-+            ComputeOp::Fft2d { .. } => {
-+                return Err(NpuIneligibleReason::UnsupportedOp { node: id, op: "Fft2d" });
-+            }
-+            ComputeOp::Stencil2d { .. } => {
-+                return Err(NpuIneligibleReason::UnsupportedOp { node: id, op: "Stencil2d" });
-+            }
-+            ComputeOp::FusedMapStencil { .. } => {
-+                return Err(NpuIneligibleReason::UnsupportedOp { node: id, op: "FusedMapStencil" });
-+            }
-             ComputeOp::Input { .. }
-             | ComputeOp::Map { space: IndexSpace::Dense { .. }, .. }
-             | ComputeOp::MatMul { .. }
-@@ -628,6 +644,24 @@ fn emit_mil_node<W: Write>(
-         ComputeOp::Worklist { .. } => {
-             Err(AneEmitError::Ineligible(NpuIneligibleReason::ContainsDynamicWorklist { node: id }))
+             RunIdsError::AnswerRecord { name, why } => write!(f, "the answer's record of {name}: {why} (blaze-cli run_ids.rs `workspace_of`)"),
+             RunIdsError::AnswerShape { name } => write!(f, "the answer's row of {name} stands at a shape, not a record (blaze-cli run_ids.rs `workspace_of`)"),
+             RunIdsError::NotWalked { name } => write!(
+```
+
+**File**: `crates/blaze-cli/src/store/plain_place.rs` (modified, +6/-5)
+```diff
+@@ -377,7 +377,7 @@ impl<'m, D: Driver> PlainPlace<'m, D> {
+             self.commit()?;
+             return Ok(true);
          }
-+        ComputeOp::Fft2d { .. } => {
-+            Err(AneEmitError::Ineligible(NpuIneligibleReason::UnsupportedOp {
-+                node: id,
-+                op: "Fft2d",
-+            }))
+-        if uncommitted == 0 {
++        if uncommitted == 0 || self.lent.has_pending_roots() {
+             return Ok(false);
+         }
+         let now = self.lent.wall_ns();
+@@ -497,9 +497,10 @@ impl<'m, D: Driver> PlainPlace<'m, D> {
+         self.put_parts_par(key, all_names_public, parts, &Serial)
+     }
+ 
+-    /// Parallel twin of [`PlainPlace::put_parts`]: commits past [`COMMIT_BYTES`] through `par`.
++    /// Parallel twin of [`PlainPlace::put_parts`]: commits past [`COMMIT_BYTES`] through `par`,
++    /// never splitting a root-staging transaction once root edits are pending.
+     pub fn put_parts_par<P: Par>(&mut self, key: Key, all_names_public: bool, parts: &[&[u8]], par: &P) -> Result<(), PlaceError> {
+-        if self.lent.uncommitted_bytes() > COMMIT_BYTES {
++        if self.lent.uncommitted_bytes() > COMMIT_BYTES && !self.lent.has_pending_roots() {
+             self.commit_par(par)?;
+         }
+         self.lent.put_parts(&CasKey(key.0), self.namespace(all_names_public), ReservedTag::Drive.tag(), parts)?;
+@@ -559,7 +560,7 @@ impl<'m, D: Driver> PlainPlace<'m, D> {
+         if items.is_empty() {
+             return Ok(0);
+         }
+-        if lent.uncommitted_bytes() > ANSWER_BATCH_COMMIT_BYTES {
++        if lent.uncommitted_bytes() > ANSWER_BATCH_COMMIT_BYTES && !lent.has_pending_roots() {
+             lent.commit_par(par).map_err(|err| (0, PlaceError::from(err)))?;
+         }
+         lent.put_batch_with_crc(Namespace::LOCAL, items, par)
+@@ -585,7 +586,7 @@ impl<'m, D: Driver> PlainPlace<'m, D> {
+         if self.lent.holds(&CasKey(key.0), bytes)? {
+             return Ok(blaze_keyed::store::Put::Same);
+         }
+-        if self.lent.uncommitted_bytes() > COMMIT_BYTES {
++        if self.lent.uncommitted_bytes() > COMMIT_BYTES && !self.lent.has_pending_roots() {
+             self.commit_par(par)?;
+         }
+         Ok(self.lent.put_parts(&CasKey(key.0), self.namespace(all_names_public), tag, &[bytes])?)
+```
+
+**File**: `crates/blaze-cli/src/store/plain_place_tests.rs` (modified, +51/-0)
+```diff
+@@ -260,3 +260,54 @@ fn a_pin_keeps_a_programs_records_through_compaction_past_the_cap() {
+     assert!(!missing.is_empty(), "the planted pin that does nothing went unseen");
+     println!("plain place, planted ForgetsPin: caught ({} pinned records lost)", missing.len());
+ }
++
++/// Issue #3074: once root edits are staged (`has_pending_roots`), `PlainPlace::put` MUST NOT
++/// trigger an intermediate auto-flush past `COMMIT_BYTES` that would split an answer fate group
++/// (`engine.ws.reach` overwritten without `engine.ws`) if ENOSPC kills the closing commit.
++#[test]
++fn pending_roots_suppress_mid_transaction_auto_flush_under_enospc() {
++    let lent = process(Sim::new(3074, Faults::default()), 1, u64::MAX);
++    let mut place = PlainPlace::new(&lent, false);
++    // Seed V1 answer fate group (`engine.ws` + `engine.ws.reach`).
++    let ptr_v1 = key(1);
++    let rec_v1 = key(2);
++    place.put(ptr_v1, false, &value(1)).expect("put ptr v1");
++    place.put(rec_v1, false, &value(2)).expect("put rec v1");
++    place.pin("engine.ws.reach", &[rec_v1]).expect("pin reach v1");
++    place.pin("engine.ws", &[ptr_v1]).expect("pin head v1");
++    drop(place);
++    after_answer(&test_cx(), &lent, 0).expect("commit v1");
++
++    // V2: stage `engine.ws.reach` first, then push > COMMIT_BYTES (32 MiB) of additional puts
++    // (as `keep_toolchain_base` / `keep_base` / `script_sweep` can do), then hit ENOSPC before
++    // `after_answer` commits. V1's `engine.ws.reach` MUST NOT be overwritten prematurely!
++    let mut sim = back(lent);
++    sim.fill(FileName::new("store").expect("dir"), 4096);
++    let lent = process(sim, 2, u64::MAX);
++    let mut place = PlainPlace::new(&lent, false);
++    let rec_v2 = key(3);
++    place.put(rec_v2, false, &value(3)).expect("put rec v2");
++    place.pin("engine.ws.reach", &[rec_v2]).expect("stage reach v2");
++    assert!(lent.has_pending_roots(), "staged root must set has_pending_roots");
++    let big = vec![0xabu8; 1 << 20];
++    for i in 0..34u32 {
++        place.put(key(100 + i), false, &big).expect("staged put past COMMIT_BYTES");
++    }
++    assert_eq!(place.commits(), 0, "auto-flush must not split pending root transaction");
++    let ptr_v2 = key(4);
++    place.put(ptr_v2, false, &value(4)).expect("put ptr v2");
++    place.pin("engine.ws", &[ptr_v2]).expect("stage head v2");
++    drop(place);
++    assert!(after_answer(&test_cx(), &lent, 0).is_err(), "closing commit must fail on ENOSPC");
++
++    // Free space and reopen: V1's head AND V1's reach root must BOTH still match V1 atomically!
++    let mut sim = back(lent);
++    sim.fill(FileName::new("store").expect("dir"), u64::MAX);
++    let reopened = process(sim, 3, u64::MAX);
++    let place = PlainPlace::new(&reopened, false);
++    let head_root = place.root("engine.ws").expect("read head").expect("v1 head intact");
++    let reach_root = place.root("engine.ws.reach").expect("read reach").expect("v1 reach intact");
++    assert_eq!(head_root.bytes, ptr_v1.0.0.as_slice(), "head must stay at V1");
++    assert_eq!(reach_root.bytes, rec_v1.0.0.as_slice(), "reach must stay at V1 (never split to V2)");
++    assert_eq!(read(&place, 2), Some(value(2)), "V1 record intact");
++}
+```
+
+---
+
+### Incident Patch 3: `9b7d20c1` (2026-12-05)
+**Commit Message**: Merge-Train Wave 2A: CI green (x86_64-linux & windows-experimental), Linux clang shelf, Scripts ProducerId, and Stage-0 test harnesses (#1389, #3075, #2919) (#3097)
+
+* fix(test,sys,text,fetch,ladder): restore Stage-0 cargo test harnesses for blaze-cli and front_equal
+
+* fix(windows,ci): unblock windows-experimental CI and harden install.ps1 (#1389)
+
+* fix(proc-macro,cli): extract Linux libclang.so symlink targets and key native build-script modules on ProducerId<Scripts>
+
+* fix(blaze-emit): gate aarch64-only record_tests::holds and a_loop_sums on target_arch
+
+* fix(blaze-consteval): resolve unsafe/extern/abi/variadic fn pointer types in test fixture
+
+* chore(toolchain): refresh crates/blaze-toolchain/PINNED for Wave 2A bstd/sys fixes
+
+* fix(sys,hash,toolchain): fix fork_atomic_swap nopanic, add Windows ProcessPrng in SipKey::random, and refresh PINNED
+
+* fix(world): treat Windows PermissionDenied on directory in Checkout::source as Found::Absent
+
+**File**: `.github/workflows/windows-experimental.yaml` (modified, +94/-8)
+```diff
+@@ -9,7 +9,13 @@ on:
+     paths:
+       - 'crates/blaze-sys/**'
+       - 'crates/blaze-paths/**'
+-      - 'crates/blaze-world/src/toolchain.rs'
++      - 'crates/blaze-world/**'
++      - 'crates/blaze-core/**'
++      - 'crates/blaze-cas/**'
++      - 'crates/blaze-std/**'
++      - 'crates/blaze-scope/**'
++      - 'crates/blaze-sim/**'
++      - 'crates/blaze-export/**'
+       - 'crates/blaze-launcher/**'
+       - 'crates/blaze-cli/src/launcher_stub.rs'
+       - 'crates/blaze-cli/src/graph.rs'
+@@ -38,11 +44,13 @@ jobs:
+     name: check windows crates & install.ps1 (x86_64-pc-windows-msvc)
+     runs-on: windows-latest
+     timeout-minutes: 30
++    env:
++      RUSTFLAGS: "--cfg blaze_stage0_rustc"
+     steps:
+       - uses: actions/checkout@v7
+         with:
+           fetch-depth: 1
+-      - name: Validate site/install.ps1 PowerShell syntax
++      - name: Validate site/install.ps1 PowerShell syntax & archive smoke
+         shell: pwsh
+         timeout-minutes: 2
+         run: |
+@@ -60,6 +68,56 @@ jobs:
+             exit 1
+           }
+           Write-Host "site/install.ps1 parsed cleanly with zero syntax errors."
++
++          # End-to-end smoke of site/install.ps1 against a synthetic .zip archive + toolchain shelf.
++          $smokeRoot = Join-Path $env:RUNNER_TEMP ("install-ps1-smoke-" + [System.Guid]::NewGuid().ToString('N'))
++          $stageDir = Join-Path $smokeRoot 'blaze-v0.2-x86_64-pc-windows-msvc'
++          $stageTc = Join-Path $stageDir 'toolchain'
++          $blazeHome = Join-Path $smokeRoot 'home'
++          New-Item -ItemType Directory -Path $stageTc -Force | Out-Null
++          $pinned = (Get-Content -Raw 'crates/blaze-toolchain/PINNED').Trim()
++          Set-Content -Path (Join-Path $stageDir 'blaze.exe') -Value 'mock-blaze-v1' -Encoding ascii
++          Set-Content -Path (Join-Path $stageDir 'blaze-launcher.exe') -Value 'mock-launcher-v1' -Encoding ascii
++          Set-Content -Path (Join-Path $stageTc $pinned) -Value 'mock-toolchain-manifest' -Encoding ascii
++          $zipPath = Join-Path $smokeRoot 'blaze-v0.2-x86_64-pc-windows-msvc.zip'
++          Compress-Archive -Path $stageDir -DestinationPath $zipPath -Force
++
++          $env:BLAZE_ARCHIVE = $zipPath
++          $env:BLAZE_HOME = $blazeHome
++          try {
++            & pwsh -NoProfile -File ./site/install.ps1 -Channel canary -NoToolchain -NoPathUpdate -NoCompletions
++            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
++            # Re-install over existing binaries to verify atomic replace path.
++            & pwsh -NoProfile -File ./site/install.ps1 -Channel canary -NoToolchain -NoPathUpdate -NoCompletions
++            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
++          } finally {
++            Remove-Item Env:BLAZE_ARCHIVE -ErrorAction SilentlyContinue
++            Remove-Item Env:BLAZE_HOME -ErrorAction SilentlyContinue
++          }
++
++          foreach ($expected in @(
++            (Join-Path $blazeHome 'bin\blaze.exe'),
++            (Join-Path $blazeHome 'bin\blaze-launcher.exe'),
++            (Join-Path $blazeHome "toolchain\$pinned"),
++            (Join-Path $blazeHome 'config.toml')
++          )) {
++            if (-not (Test-Path -LiteralPath $expected -PathType Leaf)) {
++              Write-Error "install.ps1 smoke missing expected file: $expected"
++              exit 1
++            }
++          }
++          $cfgBytes = [System.IO.File]::ReadAllBytes((Join-Path $blazeHome 'config.toml'))
++          if ($cfgBytes.Length -ge 3 -and $cfgBytes[0] -eq 0xEF -and $cfgBytes[1] -eq 0xBB -and $cfgBytes[2] -eq 0xBF) {
++            Write-Error "config.toml must not contain a UTF-8 BOM"
++            exit 1
++          }
++          $cfgText = [System.IO.File]::ReadAllText((Join-Path $blazeHome 'config.toml'))
++          if ($cfgText -notmatch 'channel\s*=\s*"canary"') {
++            Write-Error "config.toml missing canary channel: $cfgText"
++            exit 1
++          }
++          Remove-Item -LiteralPath $smokeRoot -Recurse -Force -ErrorAction SilentlyContinue
++          Write-Host "site/install.ps1 E2E archive + toolchain shelf + BOM-free config.toml smoke passed."
+       - name: Install pinned nightly toolchain (Stage 0 bootstrap)
+         shell: pwsh
+         timeout-minutes: 10
+@@ -68,12 +126,12 @@ jobs:
+           Write-Host "Installing pinned nightly toolchain: $tc"
+           rustup toolchain install $tc --profile minimal
+           "PINNED_TC=$tc" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+-      - name: Compile-check Windows OS, paths, world, and launcher crates
++      - name: Compile-check Windows OS, paths, world, core, export, and launcher crates
+         shell: pwsh
+         timeout-minutes: 15
+         run: |
+-          cargo "+$env:PINNED_TC" check -p blaze-sys -p blaze-paths -p blaze-world -p blaze-launcher
+-          cargo "+$env:PINNED_TC" test -p blaze-sys -p blaze-paths -p blaze-world --lib
++          cargo "+$env:PINNED_TC" check --locked -p blaze-sys -p blaze-paths -p blaze-world -
+```
+
+**File**: `crates/blaze-cas/src/plain/driven.rs` (modified, +27/-4)
+```diff
+@@ -51,6 +51,31 @@ pub struct LocalDir {
+     dir: PathBuf,
+ }
+ 
++#[cfg(unix)]
++fn file_read_exact_at(file: &std::fs::File, out: &mut [u8], at: u64) -> std::io::Result<()> {
++    use std::os::unix::fs::FileExt as _;
++    file.read_exact_at(out, at)
++}
++
++#[cfg(windows)]
++fn file_read_exact_at(file: &std::fs::File, mut out: &mut [u8], mut at: u64) -> std::io::Result<()> {
++    use std::os::windows::fs::FileExt as _;
++    while !out.is_empty() {
++        let n = file.seek_read(out, at)?;
++        if n == 0 {
++            return Err(std::io::Error::new(
++                std::io::ErrorKind::UnexpectedEof,
++                "failed to fill whole buffer on positioned read",
++            ));
 +        }
-+        ComputeOp::Stencil2d { .. } => {
-+            Err(AneEmitError::Ineligible(NpuIneligibleReason::UnsupportedOp {
-+                node: id,
-+                op: "Stencil2d",
-+            }))
-+        }
-+        ComputeOp::FusedMapStencil { .. } => {
-+            Err(AneEmitError::Ineligible(NpuIneligibleReason::UnsupportedOp {
-+                node: id,
-+                op: "FusedMapStencil",
-+            }))
-+        }
++        out = &mut out[n..];
++        at = at.checked_add(n as u64).ok_or_else(|| {
++            std::io::Error::new(std::io::ErrorKind::InvalidInput, "positioned read offset overflow")
++        })?;
++    }
++    Ok(())
++}
++
+ impl LocalDir {
+     pub fn new(dir: impl Into<PathBuf>) -> LocalDir {
+         LocalDir { dir: dir.into() }
+@@ -72,9 +97,8 @@ impl LocalDir {
+ 
+     /// `out.len()` bytes at `at` of the segment `digest`: one `pread`.
+     fn read_at(&self, digest: &ContentId, at: u64, out: &mut [u8]) -> Result<(), StoreError> {
+-        use std::os::unix::fs::FileExt;
+         let file = std::fs::File::open(self.path(digest, "seg")).map_err(|e| os("open", "a local source's segment", &e))?;
+-        file.read_exact_at(out, at).map_err(|e| os("pread", "a local source's segment", &e))
++        file_read_exact_at(&file, out, at).map_err(|e| os("pread", "a local source's segment", &e))
      }
  }
+ 
+@@ -256,7 +280,6 @@ impl<A: Allocator + Clone> Driven<Native, A> {
+     /// The record under `key` read into `out` by one `pread` of its proved segment (no mapping
+     /// is touched, nothing is checked); its tag, or `None` when no namespace read holds it.
+     pub fn get_into(&mut self, key: &Key, out: &mut Vec<u8>) -> Result<Option<Tag>, StoreError> {
+-        use std::os::unix::fs::FileExt;
+         let Some(found) = self.get(key)? else { return Ok(None) };
+         let Some(placed) = self.core.placed(found) else {
+             // Put and not yet committed: in memory.
+@@ -269,7 +292,7 @@ impl<A: Allocator + Clone> Driven<Native, A> {
+         self.open_files()?;
+         let file = self.files.get(&placed.file).ok_or(StoreError::Other { what: "a segment mapped and not opened for pread" })?;
+         out.resize(placed.len as usize, 0);
+-        file.read_exact_at(out, placed.at).map_err(|e| os("pread", "a plain store's segment", &e))?;
++        file_read_exact_at(file, out, placed.at).map_err(|e| os("pread", "a plain store's segment", &e))?;
+         Ok(Some(placed.tag))
+     }
  
 ```
 
-**File**: `crates/blaze-cir/src/lower_gpu.rs` (modified, +748/-1)
+**File**: `crates/blaze-cli/build.rs` (modified, +33/-7)
 ```diff
-@@ -13,7 +13,8 @@ use core::fmt::{self, Write};
- use blaze_hw_probe::SynthesizedSchedule;
+@@ -97,14 +97,19 @@ const SCRIPTS_ROOTS: [&str; 8] = [
+     "blaze-emit",
+     "blaze-export",
+ ];
+-const SCRIPTS_CLI_FILES: [&str; 8] = [
++const SCRIPTS_CLI_FILES: [&str; 13] = [
++    "crates/blaze-cli/src/engine_native.rs",
+     "crates/blaze-cli/src/engine_scripts.rs",
+     "crates/blaze-cli/src/engine_script_reads.rs",
+     "crates/blaze-cli/src/macros.rs",
++    "crates/blaze-cli/src/native_image.rs",
++    "crates/blaze-cli/src/native_module_compile.rs",
++    "crates/blaze-cli/src/native_sysroot.rs",
++    "crates/blaze-cli/src/proc_env.rs",
++    "crates/blaze-cli/src/proc_runner.rs",
+     "crates/blaze-cli/src/script_modules.rs",
+     "crates/blaze-cli/src/scripts.rs",
+     "crates/blaze-cli/src/sdk.rs",
+-    "crates/blaze-cli/src/native_module_compile.rs",
+     "crates/blaze-cli/src/unbuilt_stub.rs",
+ ];
+ const LINT_ROOTS: [&str; 3] = ["blaze-lint", "blaze-effects", "blaze-drive"];
+@@ -283,8 +288,11 @@ fn emit_producers(os: &str, alloc: blaze_own::Alloc<'_>) -> Result<(), String> {
+         cargo_directive(format_args!("rerun-if-changed={}", workspace_root.join(rel.as_str()).display()));
+     }
+     let mut stage_generated = blaze_own::String::new_in(alloc);
++    let mut expander_mixed = [0u8; 32];
++    let mut lowering_mixed = [0u8; 32];
+     let mut body_checker_mixed = [0u8; 32];
+     let mut names_mixed = [0u8; 32];
++    let mut code_builder_mixed = [0u8; 32];
+     for (row, digest) in digests.rows {
+         let row_digest = match digest {
+             Digest::Source(bytes) => bytes,
+@@ -298,10 +306,13 @@ fn emit_producers(os: &str, alloc: blaze_own::Alloc<'_>) -> Result<(), String> {
+             .part(env_name.as_bytes())
+             .part(&[u8::from(debug_assertions)]);
+         let mixed = hasher.finish().0;
+-        if row == Row::BodyChecker {
+-            body_checker_mixed = mixed;
+-        } else if row == Row::Names {
+-            names_mixed = mixed;
++        match row {
++            Row::Expander => expander_mixed = mixed,
++            Row::Lowering => lowering_mixed = mixed,
++            Row::BodyChecker => body_checker_mixed = mixed,
++            Row::Names => names_mixed = mixed,
++            Row::CodeBuilder => code_builder_mixed = mixed,
++            _ => {}
+         }
+         let doc = format!(
+             "/// Compile-time `ProducerId` digest for `{}` from `blaze-producers` + build cfg (Rule 21).\n",
+@@ -382,7 +393,22 @@ fn emit_producers(os: &str, alloc: blaze_own::Alloc<'_>) -> Result<(), String> {
+         &units_digest,
+     );
  
- use crate::ir::{
--    ComputeGraph, ComputeNode, ComputeOp, ElemOp, MonoidOp, NodeId, NumericPolicy, ScalarTy,
-+    BoundaryMode, ComputeGraph, ComputeNode, ComputeOp, ElemOp, MonoidOp, NodeId, NumericPolicy,
-+    ScalarTy,
- };
- 
- /// Zero-alloc PascalCase adapter turning snake_case kernel names (`flash_attn`) into struct
-@@ -109,6 +110,13 @@ impl GpuTileConfig {
-             ComputeOp::MatMul { m, n, k, .. } => {
-                 (m.clamp(1, 16), n.clamp(1, 16), k.clamp(1, 16))
+-    let scripts_digest = compute_crates_closure("scripts", SCRIPTS_CFG_DOMAIN, &SCRIPTS_ROOTS, &SCRIPTS_CLI_FILES)?;
++    // Fold all 5 compiler-stage digests (`Expander`, `Lowering`, `BodyChecker`, `Names`,
++    // `CodeBuilder`) alongside the `SCRIPTS_ROOTS` closure (`blaze-export`, `blaze-emit`,
++    // `blaze-ladder`, `blaze-proc-macro`, `blaze-build-script`, etc.) and `SCRIPTS_CLI_FILES`
++    // (including `unbuilt_stub.rs`, `native_module_compile.rs`, `native_sysroot.rs`,
++    // `proc_runner.rs`) so ANY compiler pipeline change invalidates `ProducerId<Scripts>`
++    // for both proc-macro and build-script native modules (Issue #3075, Rule 21).
++    let scripts_closure_digest = compute_crates_closure("scripts", SCRIPTS_CFG_DOMAIN, &SCRIPTS_ROOTS, &SCRIPTS_CLI_FILES)?;
++    let mut scripts_hasher = Hasher::new(SCRIPTS_CFG_DOMAIN);
++    scripts_hasher
++        .part(&scripts_closure_digest)
++        .part(&expander_mixed)
++        .part(&lowering_mixed)
++        .part(&body_checker_mixed)
++        .part(&names_mixed)
++        .part(&code_builder_mixed);
++    let scripts_digest = scripts_hasher.finish().0;
+     append_const(
+         &mut stage_generated,
+         "/// Compile-time `ProducerId` digest for `scripts` (`MacroModule`/`Script`; Rule 21).\n",
+```
+
+**File**: `crates/blaze-cli/src/engine_scripts.rs` (modified, +7/-4)
+```diff
+@@ -119,6 +119,7 @@ enum ModuleJob<'a> {
+     Build {
+         wanted: crate::script_modules::Wanted<'a>,
+         home: Option<&'a str>,
++        scripts_producer: blaze_ids::producer::ProducerId<blaze_ids::producer::Scripts>,
+         compile: Option<crate::native_module_compile::CompileInputs<'a>>,
+     },
+     Proc {
+@@ -202,8 +203,8 @@ impl ModuleJob<'_> {
+         let name = task.planned.name;
+         let drive = |inputs| drive_task(name, task.key, task.planned.source, inputs, Vec::new_in(alloc), alloc);
+         let did = match self {
+-            Self::Build { wanted, home, compile } => {
+-                crate::script_modules::run(cx, home, wanted, compile, slot, &drive(Vec::new_in(alloc)), frame)?
++            Self::Build { wanted, home, scripts_producer, compile } => {
++                crate::script_modules::run(cx, home, wanted, scripts_producer, compile, slot, &drive(Vec::new_in(alloc)), frame)?
              }
-+            ComputeOp::Fft2d { width, height, .. } => {
-+                (height.clamp(1, 32), width.clamp(1, 32), 1)
-+            }
-+            ComputeOp::Stencil2d { width, height, radius, .. }
-+            | ComputeOp::FusedMapStencil { width, height, radius, .. } => {
-+                (height.clamp(1, 16), width.clamp(1, 16), u32::from(radius) * 2 + 1)
-+            }
-             ComputeOp::Input { .. }
-             | ComputeOp::Map { .. }
-             | ComputeOp::Softmax { .. }
-@@ -454,6 +462,18 @@ pub fn msl_dispatch_grid_for_target(
-             let elems = usize::try_from(out_node.shape.elem_count()).unwrap_or(usize::MAX);
-             ([elems.div_ceil(64), 1, 1], [64, 1, 1])
+             #[cfg(test)]
+             Self::Fixture => return Ok(WorkerOutput::Module(ModuleAnswer::Found(name.subject))),
+@@ -1522,10 +1523,11 @@ impl<'f> ScriptsStage<'f> {
+         // The `Script` kind's tool keys the library-features records the shared setup reads
+         // (scripts.rs `CommandFeatures`); the plan handed the tools with the unit graph.
+         let tool = self.tools.ok_or(EngineCheckError::Unseen { task: name, read: Name::unit_graph() })?.of(name);
++        let scripts_producer = handles.producers.get::<blaze_ids::producer::Scripts>();
+         let made = work::unwinding(|| {
+             crate::scripts::job(
+                 cx, handles.root, store, &mut self.scripts, &mut names.names, handles.env, handles.probes,
+-                self.planned_script_probes.as_slice(), tool,
++                self.planned_script_probes.as_slice(), tool, scripts_producer,
+                 handles.workers.get(), handles.lock, handles.members, &drive, frame, jobs,
+             )
+         });
+@@ -2051,7 +2053,8 @@ impl<'f> ScriptsStage<'f> {
+                 graph_key,
+                 handles,
+             )?;
+-            return Ok(Dispatch::Run(ScriptWork::Module(ModuleJob::Build { wanted, home: handles.env.home, compile }), drive));
++            let scripts_producer = handles.producers.get::<blaze_ids::producer::Scripts>();
++            return Ok(Dispatch::Run(ScriptWork::Module(ModuleJob::Build { wanted, home: handles.env.home, scripts_producer, compile }), drive));
          }
-+        ComputeOp::Fft2d { width, height, .. } => {
-+            let tg_threads = width.max(height).clamp(1, 256) as usize;
-+            if width.saturating_mul(height) <= 2048 {
-+                ([1, 1, 1], [tg_threads, 1, 1])
-+            } else {
-+                ([height.max(width) as usize, 1, 1], [tg_threads, 1, 1])
-+            }
-+        }
-+        ComputeOp::Stencil2d { width, height, .. }
-+        | ComputeOp::FusedMapStencil { width, height, .. } => {
-+            ([(width as usize).div_ceil(16), (height as usize).div_ceil(16), 1], [16, 16, 1])
-+        }
-     }
+         #[cfg(test)]
+         if self.runner.is_some() && runner_clock().is_some_and(|clock| clock.simulate_macro_modules()) {
+```
+
+**File**: `crates/blaze-cli/src/native_module_compile.rs` (modified, +140/-2)
+```diff
+@@ -2368,16 +2368,18 @@ fn member_script_files_digest<'a>(
+     Ok(Some(blaze_own::String::from_str_in(hex.as_str(), alloc)))
  }
  
-@@ -1490,6 +1510,39 @@ fn emit_cir_msl24<W: Write>(
-         ComputeOp::Worklist { initial, .. } => {
-             emit_msl_copy(out, input_slot_of(graph, initial), out_node.shape.elem_count())?;
-         }
-+        ComputeOp::Fft2d { input, width, height, inverse } => {
-+            let is_complex = out_node.shape.rank == 3 && out_node.shape.dims[2] == 2;
-+            emit_msl_fft2d(
-+                out,
-+                input_slot_of(graph, input),
-+                width,
-+                height,
-+                inverse,
-+                is_complex,
-+            )?;
-+        }
-+        ComputeOp::Stencil2d { input, width, height, radius, boundary } => {
-+            emit_msl_stencil2d(
-+                out,
-+                input_slot_of(graph, input),
-+                width,
-+                height,
-+                radius,
-+                boundary,
-+                None,
-+            )?;
-+        }
-+        ComputeOp::FusedMapStencil { input, map_op, width, height, radius, boundary } => {
-+            emit_msl_stencil2d(
-+                out,
-+                input_slot_of(graph, input),
-+                width,
-+                height,
-+                radius,
-+                boundary,
-+                Some(map_op),
-+            )?;
-+        }
++#[expect(clippy::too_many_arguments, reason = "build-script module cache lookup takes store, crate coords, host, files digest, producer id, and alloc")]
+ fn lookup_cached_build_script_module<'a>(
+     store: &Path,
+     name: &str,
+     version: &str,
+     feats: &[&str],
+     host: &str,
+     files_digest: Option<&str>,
++    producer_id: &str,
+     alloc: Alloc<'a>,
+ ) -> Result<Option<blaze_own::String<Alloc<'a>>>, SelfCompileError> {
+-    match script_unit::module_of_native_files(store, name, version, feats, host, files_digest) {
++    match script_unit::module_of_native_files(store, name, version, feats, host, files_digest, Some(producer_id)) {
+         Ok(Some(record_dir)) => {
+             let digest = std::fs::read_to_string(record_dir.join("bin-sha256")).map_err(|e| {
+                 let mut msg = blaze_own::String::new_in(alloc);
+@@ -2491,13 +2493,18 @@ fn ensure_build_script_unit(
+         return Err(SelfCompileError::Failed(msg.as_str().into()));
      }
  
-     writeln!(out, "}}")
-@@ -1503,6 +1556,338 @@ fn emit_msl_copy<W: Write>(out: &mut W, slot: usize, elems: u64) -> fmt::Result
-     writeln!(out, "    (void)tg_id; (void)tid; (void)tpg_size; (void)sg_id; (void)lane_id;")
++    let producer_id = crate::producers::proc_macro_compiler_id(
++        producers.get::<blaze_ids::producer::Scripts>(),
++    );
++
+     if let Some(cached) = lookup_cached_build_script_module(
+         store,
+         unit.name.as_str(),
+         unit.version.as_str(),
+         &feats,
+         host,
+         files_digest,
++        producer_id.as_str(),
+         heap.alloc(),
+     )? {
+         return Ok(std::string::String::from(cached.as_str()));
+@@ -2540,7 +2547,8 @@ fn ensure_build_script_unit(
+         let _ = writeln!(id_text, "build-deps {hex}");
+     }
+     let _ = writeln!(id_text, "toolchain {}", blaze_toolchain::PINNED);
+-    let _ = writeln!(id_text, "builder blaze-native");
++    let _ = writeln!(id_text, "{}{}", script_unit::PRODUCER_LINE_PREFIX, producer_id.as_str());
++    let _ = writeln!(id_text, "{}", script_unit::NATIVE_SELF_BUILDER_LINE);
+ 
+     let key = sha256_hex(id_text.as_bytes());
+     let bin_sha256 = sha256_hex(&built.bytes);
+@@ -3144,6 +3152,9 @@ fn run_dep_build_script(
+         }
+         None => (None, None, SpawnSetting::off(), None),
+     };
++    let producer_id = crate::producers::proc_macro_compiler_id(
++        producers.get::<blaze_ids::producer::Scripts>(),
++    );
+     let setting = Setting {
+         store,
+         target: host,
+@@ -3157,6 +3168,7 @@ fn run_dep_build_script(
+         spawn_setting: Arc::new(spawn_setting),
+         files_digest: files_digest.as_deref(),
+         deps_digest: deps_digest.as_deref(),
++        producer: Some(producer_id.as_str()),
+     };
+     let mut side_cfg: AVec<'_, CfgAtom<'_>> = OwnVec::with_capacity_in(tc_cfg.len(), alloc);
+     for (k, v) in tc_cfg {
+@@ -6837,6 +6849,7 @@ mod tests {
+             spawn_setting: std::sync::Arc::new(SpawnSetting::off()),
+             files_digest: None,
+             deps_digest: None,
++            producer: None,
+         };
+         let err = script_unit::outputs_given(
+             &rt,
+@@ -6856,4 +6869,129 @@ mod tests {
+             "expected NoNativeSetting for ring 0.17.14, got: {err}"
+         );
+     }
++
++    /// Causal regression for Issue #3075 (Rule 21, Rule 23):
++    /// Two distinct `ProducerId<Scripts>` (`old` vs `new`) publish to distinct content-addressed
++    /// keys under `<store>/build-script/modules/` and `lookup_cached_build_script_module` never
++    /// collides or reuses another producer's `builder blaze-native` build-script binary.
++    #[test]
++    fn build_script_module_cache_isolates_distinct_scripts_producers() {
++        use super::{PublishedSafety, lookup_cached_build_script_module, publish_build_script_module};
++        use blaze_proc_macro::module::sha256_hex;
++        use blaze_proc_macro::script_unit;
++
++        let heap = blaze_own::testing::heap();
++        let alloc = heap.alloc();
++        let store = std::env::temp_dir().join(std::format!(
++            "blaze-issue-3075-bs-producer-{}",
++            std::process::id()
++        ));
++        let _ = std::fs::remove_dir_all(&store);
++        let host = crate::graph::TRIPLE;
++
++        let prod_old = crate::producers::proc_macro_compiler_id(
++            blaze_ids::producer::Producers::for_tests(b"blaze-old-v1")
++                .get::<blaze_ids::producer::Scripts>(),
++        );
++        let prod_new = crate::producers::proc_macro_compiler_id(
++            blaze_ids::producer::Producers::for_tests(b"blaze-new-v2")
++                .get::<blaze_ids::producer::Scripts>(),
++        );
++        assert_ne!(prod_old, prod_new, "distinct Scripts producers must have distinct hex IDs");
++
++        let make_id_text = |producer: &str| {
++            std::format!(
++                "{}\nname serde\nversion 1.0.219\nfeatures default\ntarget {host}\ntoolchain {}\n{}{producer}\n{}\n",
++                script_unit::NATIVE_BOOTSTRAP_HEADER,
++                blaze_toolchain::PINNED,
++                script_unit::PRODUCER_LINE_PREFIX,
++ 
+```
+
+**File**: `crates/blaze-cli/src/run_loop.rs` (modified, +2/-3)
+```diff
+@@ -954,9 +954,8 @@ mod tests {
+ 
+         // Ensure SIGINT and SIGTERM start as SIG_DFL (e.g. if an older test runner spawned us
+         // with SIG_IGN inherited across execve).
+-        // SAFETY: SIG_DFL is always valid for SIGINT and SIGTERM.
+-        let _ = unsafe { sig::set_action(sig::SIGINT, &sig::sigaction::DEFAULT) };
+-        let _ = unsafe { sig::set_action(sig::SIGTERM, &sig::sigaction::DEFAULT) };
++        let _ = sig::reset_default(sig::SIGINT);
++        let _ = sig::reset_default(sig::SIGTERM);
+ 
+         let Ok(cmd) = CommandInterrupt::install_with(CommandInterruptOpts { tty_restore: Some(false) }) else {
+             panic!("install CommandInterrupt");
+```
+
+**File**: `crates/blaze-cli/src/script_modules.rs` (modified, +154/-8)
+```diff
+@@ -168,11 +168,12 @@ pub(crate) struct Wanted<'w> {
+ /// `<home>/.blaze/build-script/modules/<key>` matching `wanted`, and on a cache miss
+ /// self-compiles the build script directly to a signed native host executable (`script.bin`)
+ /// via `blaze-ladder -> blaze-emit -> blaze-export` (zero `rustc`).
+-#[expect(clippy::too_many_arguments, reason = "build-script module lookup takes cx, home, wanted, compile inputs, live slot handle, task, and frame")]
++#[expect(clippy::too_many_arguments, reason = "build-script module lookup takes cx, home, wanted, scripts_producer, compile inputs, live slot handle, task, and frame")]
+ pub(crate) fn run<'b>(
+     cx: &Cx,
+     home: Option<&str>,
+     wanted: Wanted<'_>,
++    scripts_producer: blaze_ids::producer::ProducerId<blaze_ids::producer::Scripts>,
+     compile: Option<crate::native_module_compile::CompileInputs<'_>>,
+     slot: crate::engine_status::SlotHandle<'_>,
+     task: &Task<'_>,
+@@ -187,7 +188,16 @@ pub(crate) fn run<'b>(
+     let store = std::path::Path::new(home).join(blaze_paths::home::ROOT);
+     let Wanted { script_unit, ran_as, package, version, features, files, deps, expected_probes } = wanted;
+     let host = crate::graph::TRIPLE;
+-    let found = blaze_proc_macro::script_unit::module_of_native_files(&store, package, version, features, host, files);
++    let producer_id = crate::producers::proc_macro_compiler_id(scripts_producer);
++    let found = blaze_proc_macro::script_unit::module_of_native_files(
++        &store,
++        package,
++        version,
++        features,
++        host,
++        files,
++        Some(producer_id.as_str()),
++    );
+     let digest_file = "bin-sha256";
+     let unread = |error: &blaze_proc_macro::script_unit::ModuleLookupError| {
+         let words = bstd::mem::format_in!(held, "the build script of {package} {version}: {error}");
+@@ -229,7 +239,7 @@ pub(crate) fn run<'b>(
+                 }
+             }
+         }
+-        let asked = asked_lines(ran_as, package, version, features, host, files, deps);
++        let asked = asked_lines(ran_as, package, version, features, host, files, deps, Some(producer_id.as_str()));
+         let nearest = match blaze_proc_macro::script_unit::records_named(&store, package, version) {
+             Ok(nearest) => nearest,
+             Err(error) => return Ok(unread(&error)),
+@@ -275,8 +285,9 @@ pub(crate) fn run<'b>(
  }
  
-+/// Emits a real on-chip `threadgroup float2` SRAM Radix-2 Cooley-Tukey 2D FFT kernel in MSL.
-+///
-+/// - When `width * height <= 2048` (<= 16 KiB SRAM), stages the entire 2D grid in `s_buf[H * W]`
-+///   and runs both row and column Radix-2 butterfly passes completely in on-chip SRAM.
-+/// - When `width * height > 2048`, stages one 1D line of length `N = max(W, H)` (<= 8 KiB SRAM)
-+///   per threadgroup, executing row pass (`root->dim2 == 0u`) or column pass (`root->dim2 == 1u`).
-+fn emit_msl_fft2d<W: Write>(
-+    out: &mut W,
-+    in_slot: usize,
-+    width: u32,
-+    height: u32,
-+    inverse: bool,
-+    is_complex: bool,
-+) -> fmt::Result {
-+    let sign_lit = if inverse { "1.0f" } else { "-1.0f" };
-+    let total = width.saturating_mul(height);
-+    let log2_w = width.trailing_zeros();
-+    let log2_h = height.trailing_zeros();
-+
-+    writeln!(
-+        out,
-+        "    // On-chip threadgroup SRAM Radix-2 Cooley-Tukey 2D FFT (width={width}, height={height}, inverse={inverse}, complex={is_complex})"
-+    )?;
-+    writeln!(out, "    const uint W = {width}u;")?;
-+    writeln!(out, "    const uint H = {height}u;")?;
-+    writeln!(out, "    const float SIGN = {sign_lit};")?;
-+    writeln!(out, "    const float TWO_PI = 6.2831853071795864f;")?;
-+    writeln!(out, "    uint tg_threads = max(tpg_size.x, 1u);")?;
-+
-+    if total <= 2048 {
-+        let inv_total = 1.0_f32 / (total.max(1) as f32);
-+        writeln!(out, "    threadgroup float2 s_buf[{total}];")?;
-+        writeln!(out, "    for (uint i = tid.x; i < {total}u; i += tg_threads) {{")?;
-+        if is_complex {
-+        
+ /// The identity lines a lookup asks a record for (what `script_unit::module_where` matches):
+-/// name, version, the sorted features, optional `files` and `deps` digests, and for a native run
+-/// `NATIVE_MODULE_HEADER` + `target <host>`.
++/// name, version, the sorted features, optional `files`, `deps`, and `producer` digests, and for a
++/// native run `NATIVE_MODULE_HEADER` + `target <host>`.
++#[expect(clippy::too_many_arguments, reason = "formats the exact identity lines checked by module_where")]
+ pub(crate) fn asked_lines(
+     ran_as: RanAs,
+     package: &str,
+@@ -285,6 +296,7 @@ pub(crate) fn asked_lines(
+     host: &str,
+     files: Option<&str>,
+     deps: Option<&str>,
++    producer: Option<&str>,
+ ) -> std::vec::Vec<std::string::String> {
+     let mut sorted = features.to_vec();
+     sorted.sort_unstable();
+@@ -295,6 +307,9 @@ pub(crate) fn asked_lines(
+     if let Some(hex) = deps {
+         lines.push(std::format!("deps {hex}"));
+     }
++    if let Some(hex) = producer {
++        lines.push(std::format!("{}{hex}", blaze_proc_macro::script_unit::PRODUCER_LINE_PREFIX));
++    }
+     match ran_as {
+         RanAs::Native => {
+             lines.push(blaze_proc_macro::script_unit::NATIVE_MODULE_HEADER.to_owned());
+@@ -329,20 +344,28 @@ mod tests {
+         let native_header = blaze_proc_macro::script_unit::NATIVE_MODULE_HEADER;
+         let libproc = std::format!("{native_header}\nname libproc\nversion 0.14.11\nfeatures \ntoolchain nightly-2026-10-27\ntarget aarch64-apple-darwin\nbuilder bootstrap\n");
+         let host = "aarch64-apple-darwin";
+-        let native = asked_lines(RanAs::Native, "libproc", "0.14.11", &[], host, None, None);
++        let native = asked_lines(RanAs::Native, "libproc", "0.14.11", &[], host, None, None, None);
+         assert_eq!(differing(&native, RanAs::Native, &libproc).count(), 0);
+         let stale_native_v2 = "blaze build-script module 2\nname libproc\nversion 0.14.11\nfeatures \ntoolchain nightly-2026-10-27\ntarget aarch64-apple-darwin\nbuilder bootstrap\n";
+         let said_native_v2: std::vec::Vec<_> = differing(&native, RanAs::Native, stale_native_v2).collect();
+         assert_eq!(said_native_v2, [std::format!("blaze build-script module 2 (asked: {native_header})")]);
+         let nix = std::format!("{native_header}\nname nix\nversion 0.31.3\nfeatures default,ioctl,memoffset,socket\ntarget {host}\nbuilder bootstrap\n");
+-        let asked = asked_lines(RanAs::Native, "nix", "0.31.3", &["time", "default", "ioctl", "memoffset", "socket"], host, None, None);
++        let asked = asked_lines(RanAs::Native, "nix", "0.31.3"
+```
+
+**File**: `crates/blaze-cli/src/scripts.rs` (modified, +34/-5)
+```diff
+@@ -326,6 +326,9 @@ pub(crate) struct Shared<'f> {
+     /// Resolved Linux host sysroot inputs and digest retained for pre-commit revalidation after
+     /// native build-script execution and before coordinator publication (Rule 21, Rule 25).
+     linux_sysroot: Option<crate::sdk::ResolvedLinuxHost<'f>>,
++    /// Canonical 64-hex `ProducerId<Scripts>` digest scoping self-compiled native build-script
++    /// modules (`builder blaze-native`, Issue #3075, Rule 21).
++    producer_id: &'f str,
+     /// The graph record's bytes, decoded again on each worker (its `Alloc` is a task's).
+     graph_record: &'f [u8],
+ }
+@@ -612,13 +615,24 @@ impl<'f> Scripts<'f> {
+     /// scripts' children share (the jobserver). `Err`: the setup's words, kept, so every later job
+     /// fails with them and none opens it again.
+     #[expect(clippy::too_many_arguments, reason = "a task's edge: each argument one handle or fact of it")]
+-    fn shared(&mut self, cx: &Cx, env: &FetchEnv<'_>, probes: CommandProbes<'_>, store: &mut dyn Store<'_>, tool: blaze_drive::Tool, workers: u32, world: &blaze_world::World<'_>, frame: &'f Frame) -> Result<&'f Shared<'f>, &'f str> {
++    fn shared(
++        &mut self,
++        cx: &Cx,
++        env: &FetchEnv<'_>,
++        probes: CommandProbes<'_>,
++        store: &mut dyn Store<'_>,
++        tool: blaze_drive::Tool,
++        scripts_producer: blaze_ids::producer::ProducerId<blaze_ids::producer::Scripts>,
++        workers: u32,
++        world: &blaze_world::World<'_>,
++        frame: &'f Frame,
++    ) -> Result<&'f Shared<'f>, &'f str> {
+         if let Some(opened) = self.shared {
+             return opened;
+         }
+         let _cx = cx.span("scripts: the shared setup opened (the runtime, each side's probe answers, the native runner)");
+         self.setups_opened = self.setups_opened.saturating_add(1);
+-        let opened = Scripts::open_shared(cx, env, probes, store, tool, workers, world, self.graph_record, frame).map_err(|error| said(frame, format_args!("{error}")));
++        let opened = Scripts::open_shared(cx, env, probes, store, tool, scripts_producer, workers, world, self.graph_record, frame).map_err(|error| said(frame, format_args!("{error}")));
+         self.shared = Some(opened);
+         opened
+     }
+@@ -627,7 +641,18 @@ impl<'f> Scripts<'f> {
+     /// `records` (the command's store) by its key, or walked once and put there ([`CommandFeatures`]); `tool` is the
+     /// `Script` kind's tool, so a change of the walk's code moves the key (rule 52).
+     #[expect(clippy::too_many_arguments, reason = "a task's edge: each argument one handle or fact of it")]
+-    fn open_shared(cx: &Cx, env: &FetchEnv<'_>, probes: CommandProbes<'_>, records: &mut dyn Store<'_>, tool: blaze_drive::Tool, workers: u32, world: &blaze_world::World<'_>, graph_record: &'f [u8], frame: &'f Frame) -> Result<&'f Shared<'f>, SetupError<'f>> {
++    fn open_shared(
++        cx: &Cx,
++        env: &FetchEnv<'_>,
++        probes: CommandProbes<'_>,
++        records: &mut dyn Store<'_>,
++        tool: blaze_drive::Tool,
++        scripts_producer: blaze_ids::producer::ProducerId<blaze_ids::producer::Scripts>,
++        workers: u32,
++        world: &blaze_world::World<'_>,
++        graph_record: &'f [u8],
++        frame: &'f Frame,
++    ) -> Result<&'f Shared<'f>, SetupError<'f>> {
+         let home = env.home.ok_or(SetupError::NoHome)?;
+         // The heap, for the setting: it lives to the command's end ([`Scripts::open`]).
+         let alloc: Alloc<'f> = env.heap.alloc();
+@@ -678,7 +703,9 @@ impl<'f> Scripts<'f> {
+             Ok(p) => p,
+             Err(error) => return Err(SetupError::Setting(said(frame, format_args!("{error}")))),
+         };
+-        let shared: &'f Shared<'f> = blaze_own::Box::into_bump_ref(blaze_own::Box::new_in(Shared { result_alloc: env.heap.shared(), runtime, store, checkout, table, spawn, c_probes, probes: rustc_probes, native, no_sdk, linux_sysroot, graph_record }, frame));
++        let producer_hex = crate::producers::proc_macro_compiler_id(scripts_producer);
++        let producer_id = crate::work::held_str(producer_hex.as_str(), frame);
++        let shared: &'f Shared<'f> = blaze_own::Box::into_bump_ref(blaze_own::Box::new_in(Shared { result_alloc: env.heap.shared(), runtime, store, checkout, table, spawn, c_probes, probes: rustc_probes, native, no_sdk, linux_sysroot, producer_id, graph_record }, frame));
+         Ok(shared)
+     }
+ 
+@@ -1751,6 +1778,7 @@ pub(crate) fn job<'f: 'j, 'j>(
+     probes: CommandProbes<'_>,
+     planned_script_probes: &[(ContentId, crate::engine_scripts::PlannedProbe)],
+     tool: blaze_drive::Tool,
++    scripts_producer: blaze_ids::producer::ProducerId<blaze_ids::producer::Scripts>,
+     workers: u32,
+     lock: Option<&'f Lock<'static>>,
+     members: Option<&[crate::graph::CheckoutDir]>,
+@@ -1932,7 +1960,7 @@ pub(crate) fn job<'f: 'j, 'j>(
+     };
+     // The first job made ready opens what the pool shares; a job that only asked for inputs
+     // (above) ope
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3064** (2026-12-04): docs(agents): zero-cost multi-hardware cores & FPGA/SmartNIC/ASIC scale callouts (@andrewgazelka)
-- **PR #3063** (2026-12-04): Merge-Train P0 8.56x AOT Speedup + 2040 Philosophy & Attested .blzpgo (2/2 cars) (@andrewgazelka)
-- **PR #3062** (2026-12-04): docs(agents): target literal silicon & speed-of-light floor + call out niche HW (140/140) (@andrewgazelka)
-- **PR #3061** (2026-12-04): docs(agents): tighten bootstrap-hop intro bullet to 2 lines (140/140) (@andrewgazelka)
-- **PR #3060** (2026-12-04): docs(agents): clarify narrow bootstrap-hop-only shortcut boundary (@andrewgazelka)
-- **PR #3059** (2026-12-04): docs(rules): add Rule 102 failing-e2e-first for cross-layer work (@andrewgazelka)
+- **PR #3118** (2026-12-06): perf(emit,lir): fast tiny/loop-free tiering, gate redundant IR verify, skip unchanged LTO simplify rounds (@andrewgazelka)
+- **PR #3116** (2026-12-06): Merge-Train Wave 4B: 52/52 (100%) tools/gate.txt GREEN, PortablePgoPlant test fix, and PINNED refresh (@mteacher360)
+- **PR #3115** (2026-12-06): fix(emit): forbid misel Pass B2 from folding already-fused SelPattern children (UndefinedVReg) (@andrewgazelka)
+- **PR #3114** (2026-12-06): feat(own,hash,codemod): complete canonical using-alloc cap containers and migrate-using-alloc codemod (@andrewgazelka)
+- **PR #3113** (2026-12-06): Merge-Train Wave 4A: R2 checksum & release smoke, fetch/published & flow-lower tests, Windows launch-rt & ladder (#1389) (@mteacher360)
+- **PR #3112** (2026-12-06): chore(cleanup): absorb fmts, dups, casts, clones, stops, recursion, magic & rustcsites into blaze-lint & lint_ratchet (-8,566 LOC) (@andrewgazelka)
 
 ---
 
@@ -3467,71 +3391,39 @@ Radix-2 FFT + halo-cached tiled stencil MSL & WGSL), `l
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. blaze-shell): drain autoreleasepool around Metal draws and stop hidden busy-spin
+## X. ci,core,linear): resolve Linux compile, unused-dep, linear.md rule-4, and proofs
 
 **RULE**:
-When implementing operations in `crates/blaze-shell/src/main.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in indexable-inc/blaze. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/release.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in indexable-inc/blaze. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8e1779db`: blaze-shell): drain autoreleasepool around Metal draws and stop hidden busy-spin. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `89966b8b`: ci,core,linear): resolve Linux compile, unused-dep, linear.md rule-4, and proofs.md errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/blaze-shell/src/main.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// Runloop wait timeout for the custom macOS event loop.
-/// Hidden, minimized, or occluded windows never spin at `0.0` even while `dirty` is set, because
-/// painting is skipped until the window is shown again (`0.0` while hidden caused a 100%-CPU spin).
-#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
-const fn event_poll_timeout_secs(dirty: bool, is_not_shown: bool) -> f64 {
-    if is_not_shown {
-        0.1
-    } else if dirty {
-        0.0
-    } else {
-        0.008
-    }
-}
-
-#[cfg(test)]
-mod event_loop_tests {
-    use super::event_poll_timeout_secs;
-
-    #[test]
-    fn dirty_hidden_window_does_not_busy_spin() {
-        // When the window is hidden, minimized, or occluded, painting is skipped so `dirty` stays
-        // true; returning `0.0` would spin `nextEventMatchingMask` at 100% CPU.
-        assert!(event_poll_timeout_secs(true, true) > 0.0);
-        assert!(event_poll_timeout_secs(false, true) > 0.0);
-        assert_eq!(event_poll_timeout_secs(true, false), 0.0);
-        assert!(event_poll_timeout_secs(false, false) > 0.0);
-    }
-}
-
-        NSPasteboard, NSPasteboardTypeString, NSResponder, NSView, NSWindow, NSWindowOcclusionState,
-        NSWindowStyleMask, NSWind
+          # Stage the freshly cut toolchain shelf and build `blaze-launcher` & `blaze-fact-shim`
+          # with the newly built `target/release/blaze` so `blaze-launcher` immediately inherits
+          # this release's own `blaze-export` ABI (e.g. 2-slot Linux `PT_TLS` for hosted JIT runs)
+          # on the first release cut without requiring a second bootstrap release.
+          mkdir -p "$HOME/.blaze/toolchain"
+          cp -R "$RUNNER_TEMP/toolchain-shelf/." "$HOME/.blaze/toolchain/"
+          run_bounded 3600 ./target/release/blaze build --aot-experimental --opt-all -p blaze-launcher --bin blaze-launcher -o target/release/blaze-launcher
+          run_bounded 3600 ./target/release/blaze build --aot-experimental --opt-all -p blaze-cli --bin blaze-fact-shim -o target/release/blaze-fact-shim
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        NSPasteboard, NSPasteboardTypeString, NSResponder, NSView, NSWindow, NSWindowStyleMask,
-        NSWindowTitleVisibility,
-            if traffic_lights_shown != Some(lights) {
-                set_traffic_lights_visible(&window, lights);
-                traffic_lights_shown = Some(lights);
-            }
-                let until = NSDate::dateWithTimeIntervalSinceNow(if dirty { 0.0 } else { 0.008 });
-                break;
-            if is_hidden_or_min {
-            if cur_fp_rev != last_folder_proc_rev
-                || last_folder_poll.elapsed() >= core::time::Duration::from_millis(1200)
+          run_bounded 3600 blaze build "$aot_flag" ${opt_args[@]+"${opt_args[@]}"} -p blaze-launcher --bin blaze-launcher -o target/release/blaze-launcher
+          run_bounded 3600 blaze build "$aot_flag" ${opt_args[@]+"${opt_args[@]}"} -p blaze-cli --bin blaze-fact-shim -o target/release/blaze-fact-shim
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8e1779db` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `89966b8b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

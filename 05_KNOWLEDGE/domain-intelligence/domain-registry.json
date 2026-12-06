@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T03:57:17.829Z",
+  "last_updated": "2026-12-06T04:07:26.341Z",
   "total_records": 3461,
   "domains": {
     "A": {
@@ -18805,8 +18805,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf-research-knowledge-intelligence.md",
       "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
-      "content_hash": "eb2269f44ba7ea395569d169d19b726169ff049b0172300f42b06bb71cdf6e09",
-      "created_at": "2026-12-02T05:44:03.078Z"
+      "content_hash": "fab82f6bba78f3936fe580d201700b74140efb331854504f5a5dfbf6c42703d9",
+      "created_at": "2026-12-06T04:07:11.787Z"
     },
     "domain_intelligence-technical-construction-intelligence-tw93-pake-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tw93-pake-core-invariants",
@@ -18841,8 +18841,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf-learnings-research-knowledge-in.md",
       "repository": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings",
-      "content_hash": "b482adf374d72818a4f3026c9fc33facd60ae26966292bad2ac9df0c17355dfa",
-      "created_at": "2026-12-02T05:44:22.136Z"
+      "content_hash": "8d901fd87f5e84f48d9fecb6fe6b42331cfa23465a2723eb27616071682f5d97",
+      "created_at": "2026-12-06T04:07:25.111Z"
     },
     "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-learnings-core-invariants",
@@ -22926,8 +22926,8 @@
       "title": "Technical Construction Intelligence: Jarvis322/macos-sysdata Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jarvis322-macos-sysdata-technical-construction-intelligence-jarvis322-macos-sysd.md",
       "repository": "Jarvis322/macos-sysdata",
-      "content_hash": "e20db132bf19491fae1d232aed34313e556faf5b602fd5b11d0f480329a2983e",
-      "created_at": "2026-12-03T13:59:53.586Z"
+      "content_hash": "9f6c0e85f2c2f952ee1ded0e5b81f7047e7894ab4b26ee4dcd7eb21dab21b7b9",
+      "created_at": "2026-12-06T04:07:19.517Z"
     },
     "domain_intelligence-technical-construction-intelligence-jarvis322-macos-sysdata-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jarvis322-macos-sysdata-learnings-core-invar",
@@ -22935,8 +22935,8 @@
       "title": "Technical Construction Intelligence: jarvis322-macos-sysdata-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jarvis322-macos-sysdata-learnings-technical-construction-intelligence-jarvis322-.md",
       "repository": "jarvis322-macos-sysdata-learnings",
-      "content_hash": "59c9e301390bb2ea1f20564c9f010260a345d0b34213003249be74f4fd5a098e",
-      "created_at": "2026-12-03T14:00:04.533Z"
+      "content_hash": "6a7fc2da40f7cd140bc91239bc39ae08420512dde3859e8db597c7236cd90842",
+      "created_at": "2026-12-06T04:07:26.341Z"
     },
     "domain_intelligence-technical-construction-intelligence-chocoford-excalidrawz-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chocoford-excalidrawz-core-invariants",
@@ -43678,8 +43678,8 @@
       "title": "Quality & Verification Intelligence: indexable-inc/blaze Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-indexable-inc-blaze-quality-verification-intelligence-indexable-inc-blaze-core-i.md",
       "repository": "indexable-inc/blaze",
-      "content_hash": "e86cdff599cd7c8d7d693325cfec70be0ffef491a67144dd3a23c2752b2ea08b",
-      "created_at": "2026-12-04T23:54:55.466Z"
+      "content_hash": "3b6fbb3507378d7c74ee058d313f3c8d51bd84cd3d7753517f15870cc4caaaa4",
+      "created_at": "2026-12-06T04:07:15.291Z"
     },
     "domain_intelligence-quality-verification-intelligence-indexable-inc-blaze-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-indexable-inc-blaze-learnings-core-invariants",
@@ -43687,8 +43687,8 @@
       "title": "Quality & Verification Intelligence: indexable-inc-blaze-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-indexable-inc-blaze-learnings-quality-verification-intelligence-indexable-inc-bl.md",
       "repository": "indexable-inc-blaze-learnings",
-      "content_hash": "ba253f1891c07d9edd56b2e2a88bf10816440a0d812e3f4f8292ca0207f585cd",
-      "created_at": "2026-12-04T23:55:10.365Z"
+      "content_hash": "d6b5849d29d8b0930be8b1285e607cd55629c0f866db75d76b16cb2b5c33f011",
+      "created_at": "2026-12-06T04:07:23.943Z"
     },
     "domain_intelligence-quality-verification-intelligence-higress-group-higress-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-higress-group-higress-core-invariants",

@@ -16615,3 +16615,6 @@ Every entry in this ledger must capture:
 | `learn-github-apache-maka` | `https://github.com/apache/maka` | `e0fbce1b` | Multi-dimensional audit evidence | 2026-12-06T03:47:06.550Z |
 | `learn-github-kirillzyusko-react-native-keyboard-controller` | `https://github.com/kirillzyusko/react-native-keyboard-controller` | `82ea2906` | Multi-dimensional audit evidence | 2026-12-06T03:47:12.116Z |
 | `learn-huggingface-cactus-compute-whistle` | `https://huggingface.co/Cactus-Compute/whistle` | `hf-cactus-` | Multi-dimensional audit evidence | 2026-12-06T03:57:03.609Z |
+| `learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf` | `https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-06T04:07:11.458Z |
+| `learn-github-indexable-inc-blaze` | `https://github.com/indexable-inc/blaze` | `5b501c89` | Multi-dimensional audit evidence | 2026-12-06T04:07:14.592Z |
+| `learn-github-jarvis322-macos-sysdata` | `https://github.com/Jarvis322/macos-sysdata` | `780a8ad8` | Multi-dimensional audit evidence | 2026-12-06T04:07:18.901Z |
