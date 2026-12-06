@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-5JA8",
-    "timestamp": "2026-12-04T17:23:17.600Z",
-    "repository": "temporalio/temporal",
-    "learningId": "learn-github-temporalio-temporal",
-    "contentHash": "af0a71ec95a32e7a643e2319c3014fa18fdae9d25141984fb10d9834b2b6cf98",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-K0DJ",
     "timestamp": "2026-12-04T17:34:32.935Z",
     "repository": "KORMo-VL/KORMo-Web-11B",
@@ -7492,6 +7477,21 @@
     "contentHash": "10a01d808203fe8a0b7db39f43f526bfbcef2ee7276170127bd9248e33bc2ea5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-5GMD",
+    "timestamp": "2026-12-06T06:42:43.429Z",
+    "repository": "autotrust/AutoTrust-Decider-Pro-35B",
+    "learningId": "learn-huggingface-autotrust-jev-35b",
+    "contentHash": "e4a0562505c974ae5c787ac40db0ee39ac8a609f73a5ac1a2b454dc3b55c8dfd",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

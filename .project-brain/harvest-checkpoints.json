@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T06:31:22.003Z",
+  "last_updated": "2026-12-06T06:42:43.445Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -18966,14 +18966,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-jev-35b",
-      "content_hash": "e79562253eb70f045f47125dbf68f3243da289bb4a36559bb6e2e3ced5d7b39d",
-      "verified_at": "2026-12-02T08:10:53.226Z",
+      "content_hash": "e4a0562505c974ae5c787ac40db0ee39ac8a609f73a5ac1a2b454dc3b55c8dfd",
+      "verified_at": "2026-12-06T06:42:43.445Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T08:10:53.226Z"
+      "last_updated": "2026-12-06T06:42:43.445Z"
     },
     "ConceptCountry/qwen-concept-27b": {
       "repository": "ConceptCountry/qwen-concept-27b",

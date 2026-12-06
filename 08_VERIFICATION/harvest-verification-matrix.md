@@ -16629,3 +16629,4 @@
 | `CYCLE-20261206-QQ5Q` | `2026-12-06T06:31:15.950Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12552` | Yes (`76e4ab14...`) |
 | `CYCLE-20261206-QT6U` | `2026-12-06T06:31:19.878Z` | `NihilDigit/piko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12553` | Yes (`92137257...`) |
 | `CYCLE-20261206-QUTG` | `2026-12-06T06:31:21.988Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12554` | Yes (`10a01d80...`) |
+| `CYCLE-20261206-5GMD` | `2026-12-06T06:42:43.429Z` | `autotrust/AutoTrust-Decider-Pro-35B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-35b-learnings.md` | Yes (`e4a05625...`) |

@@ -16662,3 +16662,4 @@ Every entry in this ledger must capture:
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `c3d9af26` | Multi-dimensional audit evidence | 2026-12-06T06:31:15.955Z |
 | `learn-github-nihildigit-piko` | `https://github.com/NihilDigit/piko` | `aacdd581` | Multi-dimensional audit evidence | 2026-12-06T06:31:19.884Z |
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `1ff20c27` | Multi-dimensional audit evidence | 2026-12-06T06:31:21.994Z |
+| `learn-huggingface-autotrust-jev-35b` | `https://huggingface.co/autotrust/JEV-35B` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-06T06:42:43.434Z |

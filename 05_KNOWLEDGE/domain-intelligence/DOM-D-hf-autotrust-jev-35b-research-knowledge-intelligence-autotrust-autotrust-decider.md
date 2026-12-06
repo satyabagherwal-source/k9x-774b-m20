@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/autotrust/JEV-35B",
   "source_version": "hf-autotrust-jev-35b",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T08:10:53.566Z",
+  "timestamp": "2026-12-06T06:42:43.844Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-autotrust-jev-35b",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [autotrust/AutoTrust-Decider-Pro-35B](https://huggingface.co/autotrust/JEV-35B) (Revision: `hf-autotru`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T08:10:53.566Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T06:42:43.844Z`  
 > **Learning ID**: `learn-huggingface-autotrust-jev-35b`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-autotrust-jev-35b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/autotrust/JEV-35B](https://huggingface.co/autotrust/JEV-35B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T08:10:23.549Z  
+> **Harvest Timestamp**: 2026-12-06T06:42:42.433Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-classification
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 50677 downloads | 4828 likes
+- **Stars / Engagement**: 37687 downloads | 105 likes
 
 ---
 
