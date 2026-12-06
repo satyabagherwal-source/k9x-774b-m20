@@ -16705,3 +16705,10 @@ Every entry in this ledger must capture:
 | `learn-huggingface-black-forest-labs-flux-3-image-klein-comfy` | `https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-06T09:30:45.312Z |
 | `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `b7524360` | Multi-dimensional audit evidence | 2026-12-06T09:30:57.240Z |
 | `learn-dom-h-4158c30d` | `project://hf-black-forest-labs-flux-3-image-klein-comfy` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md` | 2026-12-06T09:31:26.187Z |
+| `learn-github-mattermost-mattermost` | `https://github.com/mattermost/mattermost` | `76bbbec2` | Multi-dimensional audit evidence | 2026-12-06T09:56:32.632Z |
+| `learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-06T09:58:10.786Z |
+| `learn-github-zeronsh-zeron` | `https://github.com/zeronsh/zeron` | `7447166b` | Multi-dimensional audit evidence | 2026-12-06T09:58:57.399Z |
+| `learn-dom-h-ac73fdc7` | `project://zeronsh-zeron` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zeronsh-zeron-learnings.md` | 2026-12-06T09:59:31.993Z |
+| `learn-dom-l-de9ccab7` | `project://zeronsh-zeron` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zeronsh-zeron-learnings.md` | 2026-12-06T10:00:07.272Z |
+| `learn-dom-i-8cefebb9` | `project://mattermost-mattermost` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mattermost-mattermost-learnings.md` | 2026-12-06T10:00:56.799Z |
+| `learn-dom-h-783dbb12` | `project://mattermost-mattermost` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mattermost-mattermost-learnings.md` | 2026-12-06T10:02:11.138Z |

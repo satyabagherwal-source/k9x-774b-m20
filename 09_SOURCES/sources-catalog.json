@@ -1655,8 +1655,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
     "sourceVersion": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf",
     "license": "Open-Source",
-    "contentHash": "a2c170beb7b3980d95ecd168a6e71038811db9bcf73fca7bfd0e88d2222030a4",
-    "lastHarvestedAt": "2026-12-02T11:03:05.563Z",
+    "contentHash": "34b9cc4da0f15ef7c4b9b935da6958c5c72791c84e3f9a975a65ed8ed1406387",
+    "lastHarvestedAt": "2026-12-06T09:58:10.786Z",
     "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf"
   },
   "hf-nvidia-qwen3.8-flash-next-fp4-local": {
@@ -2333,10 +2333,10 @@
     "repository": "mattermost/mattermost",
     "platform": "github",
     "sourceUrl": "https://github.com/mattermost/mattermost",
-    "sourceVersion": "bb260302",
+    "sourceVersion": "76bbbec2",
     "license": "NOASSERTION",
-    "contentHash": "a2874391395146732b86147521018cbfe70dd4619f6217bed7ba7882024271b5",
-    "lastHarvestedAt": "2026-12-03T18:57:33.280Z",
+    "contentHash": "2c2724520cc05d6c981b0fe804c178ab85f13d06f442ff735aa1480860d40afc",
+    "lastHarvestedAt": "2026-12-06T09:56:32.632Z",
     "learningId": "learn-github-mattermost-mattermost"
   },
   "chaos-mesh-chaos-mesh": {
@@ -3433,10 +3433,10 @@
     "repository": "zeronsh/zeron",
     "platform": "github",
     "sourceUrl": "https://github.com/zeronsh/zeron",
-    "sourceVersion": "7ff659a1",
+    "sourceVersion": "7447166b",
     "license": "MIT",
-    "contentHash": "12e92bbf830cfb16ad43b72f57647b0782e03c0e3fbc7ef60b80eb80dd98294d",
-    "lastHarvestedAt": "2026-12-03T21:22:24.066Z",
+    "contentHash": "64e8c3947fa8a5041f279cbbcb50bc5c8f8ef844f2f0ff9740fc1b1726452b17",
+    "lastHarvestedAt": "2026-12-06T09:58:57.399Z",
     "learningId": "learn-github-zeronsh-zeron"
   },
   "welldone-software-why-did-you-render": {

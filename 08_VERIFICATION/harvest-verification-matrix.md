@@ -16672,3 +16672,10 @@
 | `CYCLE-20261206-5JUL` | `2026-12-06T09:30:45.309Z` | `black-forest-labs/flux-3-image-klein-comfy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12588, Rule 12589, Rule 12590` | Yes (`4000bd1b...`) |
 | `CYCLE-20261206-5T1W` | `2026-12-06T09:30:57.236Z` | `Kuddev/pebrel` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12591, Rule 12592, Rule 12593` | Yes (`3ec5e7d0...`) |
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T09:31:26.187Z` | `hf-black-forest-labs-flux-3-image-klein-comfy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-4158C30D` [Domain H] | Yes (`8c07f60d...`) |
+| `CYCLE-20261206-2PRN` | `2026-12-06T09:56:32.627Z` | `mattermost/mattermost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12594, Rule 12595, Rule 12596` | Yes (`2c272452...`) |
+| `CYCLE-20261206-4TI5` | `2026-12-06T09:58:10.781Z` | `openbmb/MiniCPM-V-4.7-35B-A3B-gguf` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12597, Rule 12598` | Yes (`34b9cc4d...`) |
+| `CYCLE-20261206-5TGY` | `2026-12-06T09:58:57.394Z` | `zeronsh/zeron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12599, Rule 12600, Rule 12601` | Yes (`64e8c394...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T09:59:31.993Z` | `zeronsh-zeron` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-AC73FDC7` [Domain H] | Yes (`ddb70fb1...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T10:00:07.272Z` | `zeronsh-zeron` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-DE9CCAB7` [Domain L] | Yes (`7cf9afde...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T10:00:56.799Z` | `mattermost-mattermost` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-8CEFEBB9` [Domain I] | Yes (`b3fa8cfa...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T10:02:11.138Z` | `mattermost-mattermost` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-783DBB12` [Domain H] | Yes (`b34d34ea...`) |

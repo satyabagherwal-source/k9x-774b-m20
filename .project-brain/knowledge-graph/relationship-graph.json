@@ -2,22 +2,22 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-06T09:31:26.184Z",
+  "updated_at": "2026-12-06T10:02:11.134Z",
   "statistics": {
-    "total_nodes": 781,
+    "total_nodes": 785,
     "total_edges": 294,
     "domain_distribution": {
       "D": 438,
       "M": 1,
-      "H": 169,
+      "H": 171,
       "J": 25,
       "K": 60,
-      "L": 12,
+      "L": 13,
       "G": 1,
       "F": 45,
       "B": 8,
       "E": 3,
-      "I": 17,
+      "I": 18,
       "C": 1,
       "A": 1
     },
@@ -17422,6 +17422,94 @@
       ],
       "created_at": "2026-12-06T09:31:26.184Z",
       "updated_at": "2026-12-06T09:31:26.184Z"
+    },
+    "DOM-H-AC73FDC7": {
+      "id": "DOM-H-AC73FDC7",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Headless Engine GPU Memory Explosion via Transitive Framework Swizzles (BUG-ZERON-01)",
+      "summary": "`vmmap` revealed that `Metal`, `MetalPerformanceShaders` (`MPSNeuralNetwork`), `Vision`, `CoreImage`, and `AppKit` were loaded dynamically a -> Objective-C runtime method swizzling and GUI-oriented frameworks (`AppKit`/`UIKit`) must be strictly segregated from headless daemon binarie",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://zeronsh-zeron/zeronsh-zeron-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T09:59:01.799Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (zeronsh-zeron)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-06T09:59:31.989Z",
+      "updated_at": "2026-12-06T09:59:31.989Z"
+    },
+    "DOM-L-DE9CCAB7": {
+      "id": "DOM-L-DE9CCAB7",
+      "domain": "L",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Claude Code Custom Base URL & Endpoint Key Collision (BUG-ZERON-02)",
+      "summary": "The JSON serialization payload for `AddAgentApiKey` and `VaultPutApiKey` did not discriminate between direct vendor keys and gateway-mapped  -> Adapter layers interfacing with AI provider SDKs must parameterize credentials dynamically based on target routing endpoints.",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://zeronsh-zeron/zeronsh-zeron-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T09:59:01.799Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (zeronsh-zeron)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "L",
+        "Deployment & Operations Intelligence"
+      ],
+      "created_at": "2026-12-06T10:00:07.268Z",
+      "updated_at": "2026-12-06T10:00:07.268Z"
+    },
+    "DOM-I-8CEFEBB9": {
+      "id": "DOM-I-8CEFEBB9",
+      "domain": "I",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Nil/Empty Slice Index Panic in Markdown Info String Decoder (BUG-MD-01)",
+      "summary": "False assumption that `str != \"\"` implies `len(strings.Fields(str)) > 0`. Because `&#x20;` decodes into a standard space `' '`, `info != \"\"` -> Never check string emptiness (`!= \"\"`) as a precondition for slice indexing after tokenization functions (`strings.Fields`, `strings.Split`)",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://mattermost-mattermost/mattermost-mattermost-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T10:00:11.450Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (mattermost-mattermost)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "I",
+        "Content & Information Intelligence"
+      ],
+      "created_at": "2026-12-06T10:00:56.796Z",
+      "updated_at": "2026-12-06T10:00:56.796Z"
+    },
+    "DOM-H-783DBB12": {
+      "id": "DOM-H-783DBB12",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Premature Entity Deletion & Character Counting Inconsistency in Channel Bookmarks (BUG-BM-02)",
+      "summary": "Temporal coupling of deletion before validation; failure to unwrap typed errors (`errors.AsType[*model.AppError]`); and naive JavaScript `.s -> Separate existence validation from length validation; use `utf8.RuneCountInString` in Go and `Array.from()` in TypeScript to guarantee rune-",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://mattermost-mattermost/mattermost-mattermost-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T10:00:11.450Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (mattermost-mattermost)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-06T10:02:11.134Z",
+      "updated_at": "2026-12-06T10:02:11.134Z"
     }
   },
   "edges": [

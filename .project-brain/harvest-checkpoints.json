@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T09:30:57.247Z",
+  "last_updated": "2026-12-06T09:58:57.408Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2616,14 +2616,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
-      "content_hash": "a2c170beb7b3980d95ecd168a6e71038811db9bcf73fca7bfd0e88d2222030a4",
-      "verified_at": "2026-12-02T11:03:05.571Z",
+      "content_hash": "34b9cc4da0f15ef7c4b9b935da6958c5c72791c84e3f9a975a65ed8ed1406387",
+      "verified_at": "2026-12-06T09:58:10.794Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T11:03:05.571Z"
+      "last_updated": "2026-12-06T09:58:10.794Z"
     },
     "nvidia/Qwen3.8-Flash-Next-FP4-Local": {
       "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
@@ -3636,14 +3636,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mattermost-mattermost",
-      "content_hash": "a2874391395146732b86147521018cbfe70dd4619f6217bed7ba7882024271b5",
-      "verified_at": "2026-12-03T18:57:33.289Z",
+      "content_hash": "2c2724520cc05d6c981b0fe804c178ab85f13d06f442ff735aa1480860d40afc",
+      "verified_at": "2026-12-06T09:56:32.640Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T18:57:33.289Z"
+      "last_updated": "2026-12-06T09:56:32.640Z"
     },
     "chaos-mesh/chaos-mesh": {
       "repository": "chaos-mesh/chaos-mesh",
@@ -5271,14 +5271,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zeronsh-zeron",
-      "content_hash": "12e92bbf830cfb16ad43b72f57647b0782e03c0e3fbc7ef60b80eb80dd98294d",
-      "verified_at": "2026-12-03T21:22:24.074Z",
+      "content_hash": "64e8c3947fa8a5041f279cbbcb50bc5c8f8ef844f2f0ff9740fc1b1726452b17",
+      "verified_at": "2026-12-06T09:58:57.408Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T21:22:24.074Z"
+      "last_updated": "2026-12-06T09:58:57.408Z"
     },
     "welldone-software/why-did-you-render": {
       "repository": "welldone-software/why-did-you-render",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T09:31:29.376Z",
+  "last_updated": "2026-12-06T10:02:12.918Z",
   "total_verified_learnings": 9232,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31411,
+  "total_items": 31427,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212777,8 +212777,8 @@
       "slug": "mattermost-mattermost",
       "platform": "github",
       "source_url": "https://github.com/mattermost/mattermost",
-      "source_version": "bb260302",
-      "content_hash": "a2874391395146732b86147521018cbfe70dd4619f6217bed7ba7882024271b5",
+      "source_version": "76bbbec2",
+      "content_hash": "2c2724520cc05d6c981b0fe804c178ab85f13d06f442ff735aa1480860d40afc",
       "dossier_path": "07_PROJECT_LEARNING/mattermost-mattermost-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mattermost-mattermost-learnings.md",
       "promoted_rules": [
@@ -212826,6 +212826,21 @@
           "number": 12076,
           "title": "MM-71694 - Refuse required channel attributes nobody can fill and deleting optio",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12594,
+          "title": "Two-Phase Pre-Validation Before Destructive Replacement",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12595,
+          "title": "Guarded Hook Dispatch with Deterministic Fail-Closed Ordering",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12596,
+          "title": "Single-Goroutine State Machine with Bounded Non-Blocking Signaling",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212833,7 +212848,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T18:57:32.961Z",
+      "verified_at": "2026-12-06T09:56:32.319Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212899,10 +212914,10 @@
       "relative_path": "08_VERIFICATION/mattermost-mattermost-verification-protocol-empirical-defect-shield-for-mattermo.md",
       "title": "Verification Protocol: Empirical Defect Shield for mattermost/mattermost",
       "repository": "mattermost/mattermost",
-      "source_version": "bb260302",
-      "content_hash": "ecd9f0ae6593206e35e2ec32a22c8f2bf7177784a3eac78cede4c1e833564d9b",
+      "source_version": "76bbbec2",
+      "content_hash": "a3de7bf1cee73195eba2f3f89bef1a69b6d1dfd5a33efce12b7032d6ddd70bb6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T18:57:34.099Z"
+      "persisted_at": "2026-12-06T09:56:33.934Z"
     },
     "learn-github-juicedata-juicefs": {
       "learning_id": "learn-github-juicedata-juicefs",
@@ -213303,9 +213318,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mattermost-mattermost-learnings",
       "repository": "mattermost-mattermost-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e07558c8c4448ede7eedded81c1599c709eb85645e610bf3095eaa69893c4a5",
+      "content_hash": "ab47513bfa3d85fc24ee09c325198033f27d208307ef015288feba5463f53362",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T18:57:48.969Z"
+      "persisted_at": "2026-12-06T10:02:12.918Z"
     },
     "learn-github-embassy-rs-embassy": {
       "learning_id": "learn-github-embassy-rs-embassy",
@@ -251573,8 +251588,8 @@
       "slug": "zeronsh-zeron",
       "platform": "github",
       "source_url": "https://github.com/zeronsh/zeron",
-      "source_version": "7ff659a1",
-      "content_hash": "12e92bbf830cfb16ad43b72f57647b0782e03c0e3fbc7ef60b80eb80dd98294d",
+      "source_version": "7447166b",
+      "content_hash": "64e8c3947fa8a5041f279cbbcb50bc5c8f8ef844f2f0ff9740fc1b1726452b17",
       "dossier_path": "07_PROJECT_LEARNING/zeronsh-zeron-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zeronsh-zeron-learnings.md",
       "promoted_rules": [
@@ -251647,6 +251662,21 @@
           "number": 12106,
           "title": "Pin zgx with Linux Wayland popup placement and lifecycle fixes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12599,
+          "title": "Dynamic Payload Key Discrimination Rule",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12600,
+          "title": "Multi-Tenant Identity Directory Ownership Assertion Rule",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12601,
+          "title": "Allocator RSS Retain Profile Pinning Rule",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251654,7 +251684,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T21:22:23.764Z",
+      "verified_at": "2026-12-06T09:58:57.101Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251708,10 +251738,10 @@
       "relative_path": "08_VERIFICATION/zeronsh-zeron-verification-protocol-empirical-defect-shield-for-zeronsh-zeron.md",
       "title": "Verification Protocol: Empirical Defect Shield for zeronsh/zeron",
       "repository": "zeronsh/zeron",
-      "source_version": "7ff659a1",
-      "content_hash": "1d80a9628382d703cffb8b556b2880ac173958bc87d2e0eb5788f027b8af963d",
+      "source_version": "7447166b",
+      "content_hash": "d3633d66ddfc304bd95480452b8dc1146301b386e17a2f1e4a4cc739625a9ea3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T21:22:24.896Z"
+      "persisted_at": "2026-12-06T09:58:58.859Z"
     },
     "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf": {
       "learning_id": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
@@ -251722,7 +251752,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
       "source_version": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf",
-      "content_hash": "a2c170beb7b3980d95ecd168a6e71038811db9bcf73fca7bfd0e88d2222030a4",
+      "content_hash": "34b9cc4da0f15ef7c4b9b935da6958c5c72791c84e3f9a975a65ed8ed1406387",
       "dossier_path": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings.md",
       "promoted_rules": [
@@ -251745,6 +251775,16 @@
           "number": 11764,
           "title": "Immutable Chat Template Branching Invariant",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12597,
+          "title": "GGUF Binary Metadata Patching for Chat Template Mutability",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12598,
+          "title": "Strict Projector-Backbone Decoupling in Multimodal MoE Deployments",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251752,7 +251792,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T11:03:05.286Z",
+      "verified_at": "2026-12-06T09:58:10.489Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251797,9 +251837,9 @@
       "title": "Technical Construction Intelligence: openbmb/MiniCPM-V-4.7-35B-A3B-gguf Core Invariants",
       "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
       "source_version": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf",
-      "content_hash": "c6b495ac63645f3738d5a8ebf446d2bb92a3d145945468899410df7f65ea84ab",
+      "content_hash": "cd7886e2c3d02ad5a620aedb720eb30e96bc374203046b2609035dd260851fd9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T11:03:06.062Z"
+      "persisted_at": "2026-12-06T09:58:11.329Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-openbmb-minicpm-v-4-7-35b-a3b-gguf": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-openbmb-minicpm-v-4-7-35b-a3b-gguf",
@@ -251809,9 +251849,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
       "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
       "source_version": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf",
-      "content_hash": "75c9d0f13145736584f451de05bb27f764b36e8e08a59bf3f4f93cfc498aea39",
+      "content_hash": "de1fc9c35b11fa3eef46af00aab81b57c6cb640c0e291bc1eff7ba7b10596422",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T11:03:06.278Z"
+      "persisted_at": "2026-12-06T09:58:11.570Z"
     },
     "agent_contract-agent-contract-openbmb-minicpm-v-4-7-35b-a3b-gguf-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-openbmb-minicpm-v-4-7-35b-a3b-gguf-autonomous-specialist-persona",
@@ -251833,9 +251873,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
       "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
       "source_version": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf",
-      "content_hash": "1317395bed878a1c33c1ab9549ca0770f060fb612240d2a190c64a6ef99f5128",
+      "content_hash": "4aa9a2754b09a118dd37e1cc5009e2ed6a40f66c8858dc351edab0b74204d7a4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T11:03:06.464Z"
+      "persisted_at": "2026-12-06T09:58:11.779Z"
     },
     "candidate_directive-zgx-a-sent-pick-is-cleared-by-what-it-holds-not-by-table-identity": {
       "item_id": "candidate_directive-zgx-a-sent-pick-is-cleared-by-what-it-holds-not-by-table-identity",
@@ -251869,9 +251909,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zeronsh-zeron-learnings",
       "repository": "zeronsh-zeron-learnings",
       "source_version": "HEAD",
-      "content_hash": "d8318531937099570de5befc9b47b1a862820d77e6130d668551ef74b3c337bf",
+      "content_hash": "d5e14c51f8e40cb1bd1deb5844b24b1f41772cbf5dbecc2884e633196586e70c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T21:22:43.008Z"
+      "persisted_at": "2026-12-06T10:00:09.266Z"
     },
     "candidate_directive-chat-template-mutation-via-gguf-metadata-partitioning": {
       "item_id": "candidate_directive-chat-template-mutation-via-gguf-metadata-partitioning",
@@ -251905,9 +251945,9 @@
       "title": "Technical Construction Intelligence: hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings Core Invariants",
       "repository": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "31f4c4ac0e6ef073557c1101191f97f4d3d9879a5f3324df32f94fc7c5a2013e",
+      "content_hash": "9a76d3f96d2b8c0c9b3c040b99fe352b825a852dd3852c590fc83fc5c0a5cf67",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T11:03:10.352Z"
+      "persisted_at": "2026-12-06T10:00:10.630Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-openbmb-minicpm-v-4-7-35b-a3b-gg": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-openbmb-minicpm-v-4-7-35b-a3b-gg",
@@ -251917,9 +251957,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings",
       "repository": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "f2f26250da6cadcfdea361a652a89fadeb93c4ef62b9c525dc10534e64de9c0d",
+      "content_hash": "b4a31a6dfc0da20293d4315a048fcecd6c10e42ef36607b8e7cb2dab2cfa5991",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T11:03:10.558Z"
+      "persisted_at": "2026-12-06T10:00:10.920Z"
     },
     "agent_contract-agent-contract-hf-openbmb-minicpm-v-4-7-35b-a3b-gguf-learnings-autonomous-specia": {
       "item_id": "agent_contract-agent-contract-hf-openbmb-minicpm-v-4-7-35b-a3b-gguf-learnings-autonomous-specia",
@@ -251941,9 +251981,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings",
       "repository": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "d759afcb12e97fb702b22e20c49889c5116e5629118a958a59cf2e54d65ecb8b",
+      "content_hash": "26d518eb47e8e0589e81348b8b0551098da0c3c788f7b2179de597b0717e6375",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T11:03:10.741Z"
+      "persisted_at": "2026-12-06T10:00:11.185Z"
     },
     "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local": {
       "learning_id": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local",
@@ -274897,10 +274937,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-technical-construction-intelligence-zeronsh-zeron-core-invariants.md",
       "title": "Technical Construction Intelligence: zeronsh/zeron Core Invariants",
       "repository": "zeronsh/zeron",
-      "source_version": "7ff659a1",
-      "content_hash": "3b1b9d0811819c2e04fe4b043581e45bd7e0893af91ce9db46a07d79d4129857",
+      "source_version": "7447166b",
+      "content_hash": "77a2b07f103d2c4f7427f907e778707126e519d4919111a296d06e26b73dfe89",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T21:22:24.647Z"
+      "persisted_at": "2026-12-06T09:58:58.415Z"
     },
     "rule-8821": {
       "learning_id": "rule-8821",
@@ -275013,9 +275053,9 @@
       "title": "Technical Construction Intelligence: zeronsh-zeron-learnings Core Invariants",
       "repository": "zeronsh-zeron-learnings",
       "source_version": "HEAD",
-      "content_hash": "e682379cb48153e8470609e5e883e34ce102e164f32858f39918e86901443cd1",
+      "content_hash": "9b7061a275dafc6f83b5de8c59bb4463e41c7055fa17e65a45b0fa6953d0fc08",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T21:22:42.753Z"
+      "persisted_at": "2026-12-06T10:00:08.712Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor",
@@ -283967,10 +284007,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mattermost-mattermost-technical-construction-intelligence-mattermost-mattermost-.md",
       "title": "Technical Construction Intelligence: mattermost/mattermost Core Invariants",
       "repository": "mattermost/mattermost",
-      "source_version": "3a6deaff",
-      "content_hash": "dc7b49c883fe48934da50324ed575ac29eb84b095d70e5e173dbfd852a950ad9",
+      "source_version": "76bbbec2",
+      "content_hash": "5a9cf672da5136f5d1eac771a3ed5b945095c175ff0d2b0a4ad31fecdf6b06a8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T12:33:27.394Z"
+      "persisted_at": "2026-12-06T09:56:33.691Z"
     },
     "learn-github-apache-zookeeper": {
       "learning_id": "learn-github-apache-zookeeper",
@@ -284095,9 +284135,9 @@
       "title": "Technical Construction Intelligence: mattermost-mattermost-learnings Core Invariants",
       "repository": "mattermost-mattermost-learnings",
       "source_version": "HEAD",
-      "content_hash": "a6b47eb0e86d0ad82d651677b4bef7f59eb3038b86bacf202e78f4d5026762c2",
+      "content_hash": "a2e88dc291a23bad251abd0364fb2e79b90fff4b8f58001b201599f93d6f1036",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T12:34:05.789Z"
+      "persisted_at": "2026-12-06T10:02:12.610Z"
     },
     "rule-8942": {
       "learning_id": "rule-8942",
@@ -407197,10 +407237,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/zeronsh-zeron-agent-contract-zeronsh-zeron-autonomous-specialist-persona.md",
       "title": "Agent Contract: zeronsh/zeron Autonomous Specialist Persona",
       "repository": "zeronsh/zeron",
-      "source_version": "2849e8fe",
-      "content_hash": "4fa843005f83fd51be51f5840eaeadb093e64f44d98bccd4c0b0e821f2f931b6",
+      "source_version": "7447166b",
+      "content_hash": "dc1d9333c7ba25c283a5504f9a18d712d5750c5156bf51cd3919d9af06049be9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T18:18:02.017Z"
+      "persisted_at": "2026-12-06T09:58:58.651Z"
     },
     "candidate_directive-zgx-preserve-markdown-table-width-on-remount-to-stop-scroll-jump": {
       "item_id": "candidate_directive-zgx-preserve-markdown-table-width-on-remount-to-stop-scroll-jump",
@@ -407222,9 +407262,9 @@
       "title": "Agent Contract: zeronsh-zeron-learnings Autonomous Specialist Persona",
       "repository": "zeronsh-zeron-learnings",
       "source_version": "HEAD",
-      "content_hash": "de281a616f863a752a728e81006e8bc405d6e3b4b145261467956628ff02188e",
+      "content_hash": "054d8b7670a08b180ba0d13f2c43662586086d17836534f57a45fc629676b000",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T18:18:12.094Z"
+      "persisted_at": "2026-12-06T10:00:09.002Z"
     },
     "rule-11820": {
       "learning_id": "rule-11820",
@@ -436126,6 +436166,214 @@
       "content_hash": "ae28b1e04307faa62b8e5148251277922876b1ec661e5f14a193d56ad6feb97a",
       "domain_letter": "H",
       "persisted_at": "2026-12-06T09:31:27.492Z"
+    },
+    "rule-12594": {
+      "learning_id": "rule-12594",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12594,
+      "title": "Two-Phase Pre-Validation Before Destructive Replacement",
+      "source_url": "https://github.com/mattermost/mattermost",
+      "source_version": "76bbbec2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T09:56:32.319Z"
+    },
+    "rule-12595": {
+      "learning_id": "rule-12595",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12595,
+      "title": "Guarded Hook Dispatch with Deterministic Fail-Closed Ordering",
+      "source_url": "https://github.com/mattermost/mattermost",
+      "source_version": "76bbbec2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T09:56:32.319Z"
+    },
+    "rule-12596": {
+      "learning_id": "rule-12596",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12596,
+      "title": "Single-Goroutine State Machine with Bounded Non-Blocking Signaling",
+      "source_url": "https://github.com/mattermost/mattermost",
+      "source_version": "76bbbec2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T09:56:32.319Z"
+    },
+    "candidate_directive-two-phase-pre-validation-before-destructive-replacement": {
+      "item_id": "candidate_directive-two-phase-pre-validation-before-destructive-replacement",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9ZBZ-two-phase-pre-validation-before-destructive-replacement.md",
+      "title": "Two-Phase Pre-Validation Before Destructive Replacement",
+      "repository": "mattermost-mattermost-learnings",
+      "source_version": "HEAD",
+      "content_hash": "36b870f56f003cc6fcc121893ced97758189fd6379f56a552c11cbc3d138d221",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T10:02:11.640Z"
+    },
+    "candidate_directive-guarded-hook-dispatch-with-deterministic-fail-closed-ordering": {
+      "item_id": "candidate_directive-guarded-hook-dispatch-with-deterministic-fail-closed-ordering",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9ZCN-guarded-hook-dispatch-with-deterministic-fail-closed-ordering.md",
+      "title": "Guarded Hook Dispatch with Deterministic Fail-Closed Ordering",
+      "repository": "mattermost-mattermost-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1a6723153b6e77a6025b36a7c7df64007a1b11c74d2c13dd28c80ce2b59050f5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T10:02:11.961Z"
+    },
+    "candidate_directive-single-goroutine-state-machine-with-bounded-non-blocking-signaling": {
+      "item_id": "candidate_directive-single-goroutine-state-machine-with-bounded-non-blocking-signaling",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9ZCN-single-goroutine-state-machine-with-bounded-non-blocking-signaling.md",
+      "title": "Single-Goroutine State Machine with Bounded Non-Blocking Signaling",
+      "repository": "mattermost-mattermost-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1f19be1072bd8e3f39595596d7f127ab03a55e16606619d07781b4697b3aa3b8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T10:02:12.288Z"
+    },
+    "rule-12597": {
+      "learning_id": "rule-12597",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12597,
+      "title": "GGUF Binary Metadata Patching for Chat Template Mutability",
+      "source_url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+      "source_version": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T09:58:10.489Z"
+    },
+    "rule-12598": {
+      "learning_id": "rule-12598",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12598,
+      "title": "Strict Projector-Backbone Decoupling in Multimodal MoE Deployments",
+      "source_url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+      "source_version": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T09:58:10.489Z"
+    },
+    "rule-12599": {
+      "learning_id": "rule-12599",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12599,
+      "title": "Dynamic Payload Key Discrimination Rule",
+      "source_url": "https://github.com/zeronsh/zeron",
+      "source_version": "7447166b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T09:58:57.101Z"
+    },
+    "rule-12600": {
+      "learning_id": "rule-12600",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12600,
+      "title": "Multi-Tenant Identity Directory Ownership Assertion Rule",
+      "source_url": "https://github.com/zeronsh/zeron",
+      "source_version": "7447166b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T09:58:57.101Z"
+    },
+    "rule-12601": {
+      "learning_id": "rule-12601",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12601,
+      "title": "Allocator RSS Retain Profile Pinning Rule",
+      "source_url": "https://github.com/zeronsh/zeron",
+      "source_version": "7447166b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T09:58:57.101Z"
+    },
+    "candidate_directive-dynamic-payload-key-discrimination-rule": {
+      "item_id": "candidate_directive-dynamic-payload-key-discrimination-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7BTH-dynamic-payload-key-discrimination-rule.md",
+      "title": "Dynamic Payload Key Discrimination Rule",
+      "repository": "zeronsh-zeron-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6aed2b1870c5207a0fd39e269e61caa1ee04dcd109bde6ee74cb0dfad74264ab",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T10:00:07.831Z"
+    },
+    "candidate_directive-multi-tenant-identity-directory-ownership-assertion-rule": {
+      "item_id": "candidate_directive-multi-tenant-identity-directory-ownership-assertion-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7BTH-multi-tenant-identity-directory-ownership-assertion-rule.md",
+      "title": "Multi-Tenant Identity Directory Ownership Assertion Rule",
+      "repository": "zeronsh-zeron-learnings",
+      "source_version": "HEAD",
+      "content_hash": "10e71250fd7a2e3bb792644f1d3b9a3a4a18e72498030ae851282b88aa253843",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T10:00:08.114Z"
+    },
+    "candidate_directive-allocator-rss-retain-profile-pinning-rule": {
+      "item_id": "candidate_directive-allocator-rss-retain-profile-pinning-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7BTI-allocator-rss-retain-profile-pinning-rule.md",
+      "title": "Allocator RSS Retain Profile Pinning Rule",
+      "repository": "zeronsh-zeron-learnings",
+      "source_version": "HEAD",
+      "content_hash": "17052eb133ee2b5132d83c84a076c357e32d770aaa0365ff2addbf1508627269",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-06T10:00:08.414Z"
+    },
+    "candidate_directive-gguf-binary-metadata-patching-for-chat-template-mutability": {
+      "item_id": "candidate_directive-gguf-binary-metadata-patching-for-chat-template-mutability",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7DIN-gguf-binary-metadata-patching-for-chat-template-mutability.md",
+      "title": "GGUF Binary Metadata Patching for Chat Template Mutability",
+      "repository": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6e890ef7419b87f8e457243df41b788f01561aa4a93be6fc40b6e070086632e9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T10:00:10.048Z"
+    },
+    "candidate_directive-strict-projector-backbone-decoupling-in-multimodal-moe-deployments": {
+      "item_id": "candidate_directive-strict-projector-backbone-decoupling-in-multimodal-moe-deployments",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7DIN-strict-projector-backbone-decoupling-in-multimodal-moe-deployments.md",
+      "title": "Strict Projector-Backbone Decoupling in Multimodal MoE Deployments",
+      "repository": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "25ab477d2facefa5940f653d90dbe4dd7f91fab961b4528c8bf10711d073a23e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T10:00:10.330Z"
     }
   },
   "ai-builder-brain": {

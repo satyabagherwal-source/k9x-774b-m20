@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T08:46:05.490Z",
+  "updated_at": "2026-12-06T10:00:07.406Z",
   "stats": {
-    "total_discovered": 14903,
-    "approved_pending_harvest": 14164,
+    "total_discovered": 14904,
+    "approved_pending_harvest": 14165,
     "harvested_count": 0,
     "rejected_count": 739,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14164,
+      "COMMUNITY_AND_EXPERT": 14165,
       "OFFICIAL_DOCUMENTATION": 427,
       "STANDARDS_AND_SPECIFICATIONS": 191,
       "ENGINEERING_BLOGS": 8,
@@ -322723,6 +322723,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md",
         "fileName": "dkhamsing-open-source-ios-apps-learnings.md"
+      }
+    },
+    "SRC-671DC1E2AEAB": {
+      "id": "SRC-671DC1E2AEAB",
+      "url": "https://proxy.internal/",
+      "title": "https://proxy.internal/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T10:00:07.406Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zeronsh-zeron-learnings.md",
+        "fileName": "zeronsh-zeron-learnings.md"
       }
     }
   }

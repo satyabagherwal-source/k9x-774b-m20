@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T09:30:57.244Z",
-  "total_cycles_completed": 15769,
-  "total_learnings_persisted": 15769,
-  "total_rules_promoted": 13638,
+  "last_updated": "2026-12-06T09:58:57.405Z",
+  "total_cycles_completed": 15772,
+  "total_learnings_persisted": 15772,
+  "total_rules_promoted": 13646,
   "history": [
-    {
-      "timestamp": "2026-12-05T17:47:30.988Z",
-      "repository": "trinodb/trino",
-      "learningId": "learn-github-trinodb-trino",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T17:58:41.718Z",
-      "repository": "openai/whisper-large-v3",
-      "learningId": "learn-huggingface-openai-whisper-large-v3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T17:58:50.789Z",
-      "repository": "kube-rs/kube",
-      "learningId": "learn-github-kube-rs-kube",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T18:08:53.745Z",
       "repository": "black-forest-labs/FLUX.1-schnell",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-06T09:30:57.244Z",
       "repository": "Kuddev/pebrel",
       "learningId": "learn-github-kuddev-pebrel",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T09:56:32.638Z",
+      "repository": "mattermost/mattermost",
+      "learningId": "learn-github-mattermost-mattermost",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T09:58:10.792Z",
+      "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+      "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
+      "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T09:58:57.405Z",
+      "repository": "zeronsh/zeron",
+      "learningId": "learn-github-zeronsh-zeron",
       "promotedRulesCount": 3,
       "status": "PROMOTED"
     }

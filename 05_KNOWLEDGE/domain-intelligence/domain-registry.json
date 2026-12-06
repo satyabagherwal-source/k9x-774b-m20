@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T09:31:29.376Z",
-  "total_records": 3488,
+  "last_updated": "2026-12-06T10:02:12.610Z",
+  "total_records": 3492,
   "domains": {
     "A": {
       "total": 34,
@@ -2075,7 +2075,7 @@
       ]
     },
     "H": {
-      "total": 872,
+      "total": 874,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2948,11 +2948,13 @@
         "DOM-H-0CE1E483",
         "domain_intelligence-technical-construction-intelligence-black-forest-labs-flux-3-image-klein-comfy-c",
         "DOM-H-4158C30D",
-        "domain_intelligence-technical-construction-intelligence-hf-black-forest-labs-flux-3-image-klein-comf"
+        "domain_intelligence-technical-construction-intelligence-hf-black-forest-labs-flux-3-image-klein-comf",
+        "DOM-H-AC73FDC7",
+        "DOM-H-783DBB12"
       ]
     },
     "I": {
-      "total": 205,
+      "total": 206,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3158,7 +3160,8 @@
         "domain_intelligence-content-information-intelligence-dosco-deeporg-core-invariants",
         "domain_intelligence-content-information-intelligence-dosco-deeporg-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-hmlongco-factory-core-invariants",
-        "domain_intelligence-content-information-intelligence-hmlongco-factory-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-hmlongco-factory-learnings-core-invariants",
+        "DOM-I-8CEFEBB9"
       ]
     },
     "J": {
@@ -3501,7 +3504,7 @@
       ]
     },
     "L": {
-      "total": 46,
+      "total": 47,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -3548,7 +3551,8 @@
         "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-core-invariants",
         "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-learnings-core-invariants",
         "domain_intelligence-deployment-operations-intelligence-chaos-mesh-chaos-mesh-core-invariants",
-        "domain_intelligence-deployment-operations-intelligence-chaos-mesh-chaos-mesh-learnings-core-invarian"
+        "domain_intelligence-deployment-operations-intelligence-chaos-mesh-chaos-mesh-learnings-core-invarian",
+        "DOM-L-DE9CCAB7"
       ]
     },
     "M": {
@@ -21005,8 +21009,8 @@
       "title": "Technical Construction Intelligence: openbmb/MiniCPM-V-4.7-35B-A3B-gguf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-openbmb-minicpm-v-4-7-35b-a3b-gguf-technical-construction-intelligence-openbm.md",
       "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
-      "content_hash": "c6b495ac63645f3738d5a8ebf446d2bb92a3d145945468899410df7f65ea84ab",
-      "created_at": "2026-12-02T11:03:06.062Z"
+      "content_hash": "cd7886e2c3d02ad5a620aedb720eb30e96bc374203046b2609035dd260851fd9",
+      "created_at": "2026-12-06T09:58:11.329Z"
     },
     "domain_intelligence-architecture-intelligence-zeronsh-zeron-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zeronsh-zeron-learnings-core-invariants",
@@ -21023,8 +21027,8 @@
       "title": "Technical Construction Intelligence: hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-openbmb-minicpm-v-4-7-35b-a3b-gguf-learnings-technical-construction-intellige.md",
       "repository": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings",
-      "content_hash": "31f4c4ac0e6ef073557c1101191f97f4d3d9879a5f3324df32f94fc7c5a2013e",
-      "created_at": "2026-12-02T11:03:10.352Z"
+      "content_hash": "9a76d3f96d2b8c0c9b3c040b99fe352b825a852dd3852c590fc83fc5c0a5cf67",
+      "created_at": "2026-12-06T10:00:10.630Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-qwen3-8-flash-next-fp4-local-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-qwen3-8-flash-next-fp4-local-core-invaria",
@@ -26391,8 +26395,8 @@
       "title": "Technical Construction Intelligence: zeronsh/zeron Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-technical-construction-intelligence-zeronsh-zeron-core-invariants.md",
       "repository": "zeronsh/zeron",
-      "content_hash": "3b1b9d0811819c2e04fe4b043581e45bd7e0893af91ce9db46a07d79d4129857",
-      "created_at": "2026-12-03T21:22:24.647Z"
+      "content_hash": "77a2b07f103d2c4f7427f907e778707126e519d4919111a296d06e26b73dfe89",
+      "created_at": "2026-12-06T09:58:58.415Z"
     },
     "domain_intelligence-technical-construction-intelligence-authzed-spicedb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-authzed-spicedb-core-invariants",
@@ -26418,8 +26422,8 @@
       "title": "Technical Construction Intelligence: zeronsh-zeron-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-learnings-technical-construction-intelligence-zeronsh-zeron-learni.md",
       "repository": "zeronsh-zeron-learnings",
-      "content_hash": "e682379cb48153e8470609e5e883e34ce102e164f32858f39918e86901443cd1",
-      "created_at": "2026-12-03T21:22:42.753Z"
+      "content_hash": "9b7061a275dafc6f83b5de8c59bb4463e41c7055fa17e65a45b0fa6953d0fc08",
+      "created_at": "2026-12-06T10:00:08.712Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor",
@@ -28291,8 +28295,8 @@
       "title": "Technical Construction Intelligence: mattermost/mattermost Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mattermost-mattermost-technical-construction-intelligence-mattermost-mattermost-.md",
       "repository": "mattermost/mattermost",
-      "content_hash": "dc7b49c883fe48934da50324ed575ac29eb84b095d70e5e173dbfd852a950ad9",
-      "created_at": "2026-12-01T12:33:27.394Z"
+      "content_hash": "5a9cf672da5136f5d1eac771a3ed5b945095c175ff0d2b0a4ad31fecdf6b06a8",
+      "created_at": "2026-12-06T09:56:33.691Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-zookeeper-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apache-zookeeper-core-invariants",
@@ -28360,8 +28364,8 @@
       "title": "Technical Construction Intelligence: mattermost-mattermost-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mattermost-mattermost-learnings-technical-construction-intelligence-mattermost-m.md",
       "repository": "mattermost-mattermost-learnings",
-      "content_hash": "a6b47eb0e86d0ad82d651677b4bef7f59eb3038b86bacf202e78f4d5026762c2",
-      "created_at": "2026-12-01T12:34:05.789Z"
+      "content_hash": "a2e88dc291a23bad251abd0364fb2e79b90fff4b8f58001b201599f93d6f1036",
+      "created_at": "2026-12-06T10:02:12.610Z"
     },
     "domain_intelligence-architecture-intelligence-citusdata-citus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-citusdata-citus-core-invariants",
@@ -60632,6 +60636,142 @@
       "repository": "hf-black-forest-labs-flux-3-image-klein-comfy-learnings",
       "content_hash": "e9843e386b7374a65798ba15f8cee395e22d814ba45a829da8316b99647cb1e8",
       "created_at": "2026-12-06T09:31:27.266Z"
+    },
+    "DOM-H-AC73FDC7": {
+      "record_id": "DOM-H-AC73FDC7",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Headless Engine GPU Memory Explosion via Transitive Framework Swizzles (BUG-ZERON-01)",
+      "content": "Objective-C runtime method swizzling and GUI-oriented frameworks (`AppKit`/`UIKit`) must be strictly segregated from headless daemon binaries via Cargo feature boundaries, otherwise dynamic runtime linkers implicitly bootstrap multi-gigabyte GPU driver contexts.",
+      "content_hash": "ddb70fb1134c5c2aae562d3b6e447d6786c24b300e10f6560a78be016af3126f",
+      "summary": "`vmmap` revealed that `Metal`, `MetalPerformanceShaders` (`MPSNeuralNetwork`), `Vision`, `CoreImage`, and `AppKit` were loaded dynamically a -> Objective-C runtime method swizzling and GUI-oriented frameworks (`AppKit`/`UIKit`) must be strictly segregated from headless daemon binarie",
+      "provenance": {
+        "source_uri": "project://zeronsh-zeron/zeronsh-zeron-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T09:59:01.799Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (zeronsh-zeron)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Closed Issue #1369."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T09:59:31.943Z"
+    },
+    "DOM-L-DE9CCAB7": {
+      "record_id": "DOM-L-DE9CCAB7",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [],
+      "title": "Claude Code Custom Base URL & Endpoint Key Collision (BUG-ZERON-02)",
+      "content": "Adapter layers interfacing with AI provider SDKs must parameterize credentials dynamically based on target routing endpoints.",
+      "content_hash": "7cf9afdec1db239eb6d60ab00c8d3a17c119ce3a5a46e14daf3b41af64b941a7",
+      "summary": "The JSON serialization payload for `AddAgentApiKey` and `VaultPutApiKey` did not discriminate between direct vendor keys and gateway-mapped  -> Adapter layers interfacing with AI provider SDKs must parameterize credentials dynamically based on target routing endpoints.",
+      "provenance": {
+        "source_uri": "project://zeronsh-zeron/zeronsh-zeron-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T09:59:01.799Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (zeronsh-zeron)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `8ede2861` (PR #1742)."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T10:00:07.218Z"
+    },
+    "DOM-I-8CEFEBB9": {
+      "record_id": "DOM-I-8CEFEBB9",
+      "domain_letter": "I",
+      "domain_id": "content_information",
+      "domain_name": "Content & Information Intelligence",
+      "secondary_domains": [],
+      "title": "Nil/Empty Slice Index Panic in Markdown Info String Decoder (BUG-MD-01)",
+      "content": "Never check string emptiness (`!= \"\"`) as a precondition for slice indexing after tokenization functions (`strings.Fields`, `strings.Split`). Always inspect `len(fields) > 0` directly.",
+      "content_hash": "b3fa8cfa2d0128c3cae9f9a8aa106c1470842353682b9621e726a24c1f931d78",
+      "summary": "False assumption that `str != \"\"` implies `len(strings.Fields(str)) > 0`. Because `&#x20;` decodes into a standard space `' '`, `info != \"\"` -> Never check string emptiness (`!= \"\"`) as a precondition for slice indexing after tokenization functions (`strings.Fields`, `strings.Split`)",
+      "provenance": {
+        "source_uri": "project://mattermost-mattermost/mattermost-mattermost-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T10:00:11.450Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (mattermost-mattermost)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `4afdd490`, PR #39313, Issue #39098."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T10:00:56.761Z"
+    },
+    "DOM-H-783DBB12": {
+      "record_id": "DOM-H-783DBB12",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Premature Entity Deletion & Character Counting Inconsistency in Channel Bookmarks (BUG-BM-02)",
+      "content": "Separate existence validation from length validation; use `utf8.RuneCountInString` in Go and `Array.from()` in TypeScript to guarantee rune-accurate and surrogate-pair-safe boundary limits.",
+      "content_hash": "b34d34ea8d8c7c27d657ac0546be3d5224b8948705f17f77c545046b10731d02",
+      "summary": "Temporal coupling of deletion before validation; failure to unwrap typed errors (`errors.AsType[*model.AppError]`); and naive JavaScript `.s -> Separate existence validation from length validation; use `utf8.RuneCountInString` in Go and `Array.from()` in TypeScript to guarantee rune-",
+      "provenance": {
+        "source_uri": "project://mattermost-mattermost/mattermost-mattermost-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T10:00:11.450Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (mattermost-mattermost)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `5ce5eb3a`, Ticket MM-67700, PR #40636."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T10:02:11.083Z"
     }
   }
 }

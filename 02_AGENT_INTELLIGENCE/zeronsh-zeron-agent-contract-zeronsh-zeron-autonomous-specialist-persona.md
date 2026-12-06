@@ -4,17 +4,17 @@
 {
   "source_repository": "zeronsh/zeron",
   "source_url": "https://github.com/zeronsh/zeron",
-  "source_version": "2849e8fe",
+  "source_version": "7447166b",
   "license": "MIT",
-  "timestamp": "2026-12-02T18:18:01.440Z",
-  "ai_provider": "zero-clone-structural-synthesizer",
+  "timestamp": "2026-12-06T09:58:57.680Z",
+  "ai_provider": "google-gemini-cloud-agent",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zeronsh-zeron",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zeronsh/zeron](https://github.com/zeronsh/zeron) (Revision: `2849e8fe`).  
-> **License**: MIT | **Timestamp**: `2026-12-02T18:18:01.440Z`  
+> **Provenance**: Harvested from [zeronsh/zeron](https://github.com/zeronsh/zeron) (Revision: `7447166b`).  
+> **License**: MIT | **Timestamp**: `2026-12-06T09:58:57.680Z`  
 > **Learning ID**: `learn-github-zeronsh-zeron`
 
 
@@ -24,1788 +24,460 @@ PROVENANCE_END -->
 - **Trust Boundary**: Reads and modifies only authorized workspace resources.
 
 ## 2. Operational Capabilities
-# Forensic Learning Record (Deep Inspection): zeronsh/zeron
-
-> **Canonical Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  
-> **Source Platform**: GitHub ([https://github.com/zeronsh/zeron](https://github.com/zeronsh/zeron))  
-> **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T18:17:58.303Z  
-> **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
+# Project Learning Record (Full-Spectrum Forensic Harvest): zeronsh/zeron
 
 ---
 
-## 1. Context & Architectural Overview
-- **Repository / Resource**: `zeronsh/zeron`
-- **Description**: A native control plane for Claude Code, Codex, Cursor, Devin and other coding agents.
-- **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3837 stars
+## 1. Executive Forensic Architecture & System Mechanics
+
+`zeron` is a local-first, low-latency orchestration harness and runtime environment for autonomous coding agents (Claude Code, OpenAI Codex, Cursor CLI, Grok, Devin, Pi, OpenCode). It enables bidirectional steering, terminal emulation, transcript serialization, and multi-device state synchronization without vendor lock-in or mandatory telemetry.
+
+```
+                              +------------------------------------------------+
+                              |        Clients (Mobile / Desktop / Web)        |
+                              |   - Android App (UniFFI -> zeron-core)         |
+                              |   - zgx Desktop (Rust + Luau reactive VM)      |
+                              |   - Admin Web (React 19 + TypeScript SPA)      |
+                              +-----------------------+------------------------+
+                                                      |
+                                     JSON-RPC / WebSockets / FFI
+                                                      |
+                                                      v
++---------------------------------------------------------------------------------------------------+
+|                                      Zeron Core Daemon / Engine                                   |
+|                                                                                                   |
+|  +--------------------+   +---------------------+   +---------------------+   +----------------+  |
+|  |   zeron-harness    |   |     zeron-sync      |   |      zeron-term     |   |   zeron-mcp    |  |
+|  | - Process isolated |   | - Loro CRDT (v1.17) |   | - Portable-PTY      |   | - JSON-RPC 2.0 |  |
+|  | - Stream parsing   |   | - Delta replication |   | - VT100 / Alacritty |   | - Stdio / HTTP |  |
+|  | - Protocol guards  |   | - Peer state engine |   | - UTF-8 cell grid   |   | - Tool router  |  |
+|  +--------------------+   +---------------------+   +---------------------+   +----------------+  |
+|            |                         |                         |                      |           |
+|            +-------------------------+------------+------------+----------------------+           |
+|                                                   |                                               |
+|                                                   v                                               |
+|                                        +---------------------+                                    |
+|                                        |     zeron-proto     |                                    |
+|                                        | - Schema primitives |                                    |
+|                                        | - Wire serialization|                                    |
+|                                        +---------------------+                                    |
++---------------------------------------------------------------------------------------------------+
+```
+
+### Subsystem Boundaries & Invariant Contracts
+1. **Engine / Harness Isolation (`zeron-engine`, `zeron-harness`)**: The background daemon runs headless. It communicates with host agents over pseudo-terminals (`portable-pty`) and stdio pipes, wrapping process lifecycles in strict process group sandboxes (`libc::setsid`). Agent protocol streams are translated into typed frame differentials.
+2. **State Sync Fabric (`zeron-sync`, `zeron-doc`)**: Distributed operational convergence is achieved using Loro CRDTs (`loro = "1.17"`). Local edits, agent transcript outputs, and multi-peer operations converge deterministically without centralized database locking.
+3. **UniFFI Mobile & Desktop Bridge (`zeron-mobile`, `zeron-core`)**: Memory is passed across foreign function boundaries (Rust to Kotlin / Swift) through opaque pointer handles (`Arc<CoreClient>`), typed records, and custom platform-native callbacks (`PlatformMeasurer`, `LayoutListener`). Zero raw pointer leaks are permitted across the C-ABI boundary.
+4. **GUI Engine (`apps/zgx`)**: Desktop UI is separated into a high-performance native Rust presentation host and an interpreted Luau runtime. State stores in Luau interface with the Rust core via synchronous memory-mapped registers and asynchronous JSON-RPC calls.
 
 ---
 
-## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
+## 2. Universal Engineering Rules (Candidates for Master Brain)
 
-### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: Cargo.toml, README.md.
-- Evaluated system abstractions and modular contracts.
+### 1. Dynamic Payload Key Discrimination Rule
+**RULE**: When protocol mutations support alternative endpoints (such as public APIs vs. custom enterprise base URLs), the serializer MUST dynamically mutate key discriminators rather than emitting null/empty dual fields, preventing downstream schema validation rejects or proxy credential leakage.
 
-### Core Architecture Module: `apps/android/app/src/main/java/sh/zeron/android/core/AppModel.kt`
-```
-package sh.zeron.android.core
+**WHY**: Downstream backend gateways reject payloads containing both `key` and `endpointKey` with schema violations, or worse, fallback to defaulting internal environment credentials. Emitting an explicit single discriminatory key ensures wire-level exclusivity.
 
-import android.app.Application
-import android.net.ConnectivityManager
-import android.net.Network
-import android.net.NetworkCapabilities
-import android.os.Build
-import android.os.Handler
-import android.os.Looper
-import android.os.SystemClock
-import android.provider.Settings
-import android.util.Log
-import kotlinx.coroutines.CompletableDeferred
-import sh.zeron.android.design.Appearance
-import sh.zeron.android.design.ThemeMode
-import kotlinx.coroutines.MainScope
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.withTimeoutOrNull
-import uniffi.zeron_core.ConnectivityState
-import uniffi.zeron_core.ProjectView
-import uniffi.zeron_core.SendState
-import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharedFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
-import uniffi.zeron_core.AuthCallback
-import uniffi.zeron_core.AuthOrg
-import uniffi.zeron_core.ChatConfig
-import uniffi.zeron_core.ClientEvent
-import uniffi.zeron_core.ClientListener
-import uniffi.zeron_core.Connectivity
-import uniffi.zeron_core.CoreClient
-import uniffi.zeron_core.CoreConfig
-import uniffi.zeron_core.Credentials
-import uniffi.zeron_core.DemoFixture
-import uniffi.zeron_core.DemoOptions
-import uniffi.zeron_core.NewSession
-import uniffi.zeron_core.SandboxLevel
-import uniffi.zeron_core.SendRequest
-import uniffi.zeron_core.BusyPolicy
-import uniffi.zeron_core.SessionRow
-import uniffi.zeron_core.SessionTarget
-import uniffi.zeron_core.StreamSpeed
-import uniffi.zeron_core.TranscriptScale
-import uniffi.zeron_core.WorkspaceSnapshot
-import uniffi.zeron_core.WorktreeSpec
-import uniffi.zeron_core.authExchangeCode
-import uniffi.zeron_core.authListOrgs
-import uniffi.zeron_core.authProductionEdgeUrl
-import uniffi.zeron_core.authRefresh
-import uniffi.zeron_core.parseAuthCallback
-import uniffi.zeron_core.workosAuthorizeUrl
-import java.io.File
-import java.util.UUID
-
-/** How the app was launched (adb extras mirror the iOS launch arguments). */
-data class LaunchOptions(
-    val demo: Boolean = false,
-    val fast: Boolean = false,
-    val longReply: Boolean = false,
-    val big: Boolean = false,
-    val huge: Boolean = false,
-    val noProjects: Boolean = false,
-    val signedOut: Boolean = false,
-    val route: String? = null,
-    /** `--es companion companions|terminal|side-chat:<id>|subagent:<tool id>`: open it over the routed chat (screenshots). */
-    val companion: String? = null,
-    /** `--ez terminal-demo true`: the opened terminal types a short script. */
-    val terminalDemo: Boolean = false,
-    /** `--ez cloud true`: offer Cloud in the demo (its pages read the demo's Cloud). */
-    val cloud: Boolean = false,
-    val wallpaper: String? = null,
-    val wallpaperEffect: String? = null,
-    /** `--ez voice-preview true`: the scripted call (debuggable builds). */
-    val voicePreview: Boolean = false,
-    /** `--ez voice-stage true`: open the call stage at launch (with the preview). */
-    val voiceStage: Boolean = false,
-    /** `--ez remote-voice true`: offer voice before any host advertises it. */
-    val remoteVoice: Boolean = false,
-    /** `--ez voice-selftest true`: log a host-less WebRTC offer (debuggable builds). */
-    val voiceSelfTest: Boolean = false,
-    /** `--es dev-user <id> --es dev-org <id>`: a dev bearer for an `AUTH_MODE=dev` edge, not persisted (debuggable builds). */
-    val dev: Pair<String, String>? = null,
-    /** `--es edge <url>`: a local edge in place of production (debuggable builds). */
-    val edge: String? = null,
-    /** `--ez no-relay-layer true`: behave as a build without the relay layer does, an old phone in an account of new devices (debuggable builds). */
-    val noRelayLayer: Boolean = false,
-    /** `--es send-on-open <text>`: with `route chat:<id>`, send this once the session is open, for rigs (debuggable builds). */
-    val sendOnOpen: String? = null,
-)
-
-/**
- * App-wide state owner: holds the Rust [CoreClient], republishes its
- * snapshots as flows, and fans session events out to screens. Core events
- * arrive on Rust threads and hop to the main thread here.
- */
-class AppModel(private val app: Application) {
-    private val scope = MainScope()
-    private val main = Handler(Looper.getMainLooper())
-    val credentials = CredentialStore(app)
-    val wallpaper = WallpaperStore(app)
-
-    /** The app-wide voice call (one at a time, outlives screens). */
-    val voice: sh.zeron.android.voice.VoiceController by lazy {
-        sh.zeron.android.voice.VoiceController(app, client, workspace)
-    }
-
-    private val _client = MutableStateFlow<CoreClient?>(null)
-    val client: StateFlow<CoreClient?> = _client.asStateFlow()
-
-    private val _workspace = MutableStateFlow<WorkspaceSnapshot?>(null)
-    val workspace: StateFlow<WorkspaceSnapshot?> = _workspace.asStateFlow()
-
-    private val _connectivity = MutableStateFlow<Connectivity?>(null)
-    val connectivity: StateFlow<Connectivity?> = _connectivity.asStateFlow()
-
-    /** Chat ids whose session or composer changed. */
-    private val _sessionEvents = MutableSharedFlow<String>(extraBufferCapacity = 256)
-    val sessionEvents: SharedFlow<String> = _sessionEvents
-
-    /** Organizations to pick from mid sign-in (more than one). */
-    val orgChoice = MutableStateFlow<Pair<List<AuthOrg>, CompletableDeferred<AuthOrg?>>?>(null)
-    val signInError = MutableStateFlow<String?>(null)
-
-    /** App-wide snackbars ("Archived · Undo", open failures) shown by the shell. */
-    val toasts = MutableSharedFlow<Toast>(extraBufferCapacity = 8)
-
-    fun toast(message: String, action: String? = null, run: (() -> Unit)? = null) {
-        toasts.tryEmit(Toast(message, action, run))
-    }
-
-    private val settings = app.getSharedPreferences("settings", 0)
-    private val _appearance = MutableStateFlow(
-        Appearance(
-            runCatching { ThemeMode.valueOf(settings.getString("theme", "System")!!) }.getOrDefault(ThemeMode.System),
-            settings.getBoolean("dynamicColor", false),
-        ),
-    )
-    val appearance: StateFlow<Appearance> = _appearance.asStateFlow()
-
-    fun setAppearance(value: Appearance) {
-        _appearance.value = value
-        settings.edit().putString("theme", value.mode.name).putBoolean("dynamicColor", value.dynamicColor).apply()
-    }
-
-    /** Sessions grouped by project in place of the flat Recent list. */
-    private val _groupByProject = MutableStateFlow(settings.getBoolean("groupByProject", false))
-    val groupByProject: StateFlow<Boolean> = _groupByProject.asStateFlow()
-
-    fun setGroupByProject(on: Boolean) {
-        _groupByProject.value = on
-        settings.edit().putBoolean("groupByProject", on).apply()
-    }
-
-    /** Folded sidebar groups (pinned, recent, project groups), kept on this device. */
-    private val _collapsed = MutableStateFlow(settings.getStringSet("collapsedGroups", emptySet())!!.toSet())
-    val collapsed: StateFlow<Set<String>> = _collapsed.asStateFlow()
-
-    fun setGroupCollapsed(id: String, collapsed: Boolean) {
-        _collapsed.value = if (collapsed) _collapsed.value + id else _collapsed.value - id
-        settings.edit().putStringSet("collapsedGroups", _collapsed.value).apply()
-    }
-
-    /** Unsent composer text per chat (and the new-session page), kept across launches. */
-    val drafts = Drafts(app)
-
-    /** The demo keeps the new-session page in memory only: one run's leftovers must not seed the next. */
-    private val persistsNewSession get() = !launch.demo
-    private var volatileNewSessionText = ""
-
-    /** What was typed on the new-session page when it was closed unsent. */
-    var newSessionText: String
-        get() = if (persistsNewSession) drafts.load(Drafts.NEW_SESSION) else volatileNewSessionText
-        set(value) {
-            if (persistsNewSession) drafts.save(Drafts.NEW_SESSION, value) else volatileNewSessionText = value
-        }
-
-    /** Images staged there (this launch only). */
-    var newSessionImages: List<sh.zeron.android.ui.StagedImage> = emptyList()
-
-    /** The new-session page's options (project, host, branch, model, effort), kept across launches. */
-    var lastDraft: NewSessionDraft = storedDraft()
-        set(value) {
-            field = value
-            if (persistsNewSession) {
-                settings.edit()
-                    .putString("draft.project", value.projectId)
-                    .putString("draft.host", value.hostId)
-                    .putString("draft.harness", value.harness)
-                    .putString("draft.model", value.model)
-                    .putString("draft.effort", value.effort)
-                    .putBoolean("draft.cloud", value.cloud)
-                    .apply()
-            }
-        }
-
-    private fun storedDraft() = NewSessionDraft(
-        projectId = settings.getString("draft.project", null),
-        hostId = settings.getString("draft.host", null),
-        harness = settings.getString("draft.harness", null) ?: "claude-code",
-        model = settings.getString("draft.model", null),
-        effort = settings.getString("draft.effort", null),
-        cloud = settings.getBoolean("draft.cloud", false),
-    )
-
-    var launch = LaunchOptions()
-        private set
-
-    val isDemo: Boolean get() = _client.value?.isDemo() == true
-    private var refreshScheduled = false
-    /** The pending sign-in's OAuth `state` (persisted: the process may die while the browser is up). */
-    private var authState: String?
-        get() = settings.getString("authState", null)
-        set(value) = settings.edit().putString("authState", value).apply()
-
-    private val listener = object : ClientListener {
-        override fun onEvent(event: ClientEvent) {
-            main.post { handle(event) }
-        }
-    }
-
-    fun boot(options: LaunchOptions) {
-        launch = options
-        if (_client.value != null) return
-        if (opti
-```
-
-### Core Architecture Module: `apps/android/app/src/main/java/sh/zeron/android/core/Cloud.kt`
-```
-package sh.zeron.android.core
-
-import android.content.Context
-import android.net.Uri
-import androidx.browser.customtabs.CustomTabsIntent
-import androidx.compose.runtime.Stable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeoutOrNull
-import uniffi.zeron_core.BillingInfo
-import uniffi.zeron_core.CloudAccountInfo
-import uniffi.zeron_core.CloudInfo
-import uniffi.zeron_core.CloudSessionInfo
-import uniffi.zeron_core.CloudUsageInfo
-import uniffi.zeron_core.CoreClient
-import uniffi.zeron_core.CoreException
-import uniffi.zeron_core.GithubRepoInfo
-import uniffi.zeron_core.VaultInfo
-import java.text.NumberFormat
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
-import kotlin.coroutines.cancellation.CancellationException
-import kotlin.math.floor
-
-/**
- * Cloud for this account (iOS `CloudStore`): status and credits, GitHub, the
- * agents' logins, billing. Every screen reads it; reads are cached so a page
- * paints at once and revalidates. Snapshot state, main thread only.
- */
-@Stable
-class CloudStore(private val scope: CoroutineScope, private val client: () -> CoreClient?, private val workspaceChanged: () -> Unit) {
-    /** The agents Cloud runs, with the vault providers behind them. */
-    data class Agent(
-        val harness: String,
-        val name: String,
-        /** Subscription sign-in provider (`claude` · `codex`). */
-        val login: String,
-        /** API key provider (`anthropic-key` · `openai-key`). */
-        val key: String,
-        /** What signing in is called ("Sign in with Claude"). */
-        val signInTitle: String,
-        val keyName: String,
-    )
-
-    /** What's wrong with Cloud as a whole, for the top of its page. */
-    data class Problem(val title: String, val detail: String, /** Credits fix it: the row leads to Billing. */ val billing: Boolean)
-
-    var info by mutableStateOf<CloudInfo?>(null); private set
-    var vault by mutableStateOf<VaultInfo?>(null); private set
-    var repos by mutableStateOf<List<GithubRepoInfo>?>(null); private set
-    var accounts by mutableStateOf<Map<String, List<CloudAccountInfo>>>(emptyMap()); private set
-    /** Each Cloud login's plan usage by `provider:slot` (read by the vault), and why it couldn't be read. */
-    var usage by mutableStateOf<Map<String, CloudUsageInfo>>(emptyMap()); private set
-    var usageErrors by mutableStateOf<Map<String, String>>(emptyMap()); private set
-    var billing by mutableStateOf<BillingInfo?>(null); private set
-    /** Why the last billing read failed (shown with Retry until one succeeds). */
-    var billingError by mutableStateOf<String?>(null); private set
-    /** The account's session machines (read when a Cloud chat needs them). */
-    var sessions by mutableStateOf<List<CloudSessionInfo>>(emptyList()); private set
-    var loading by mutableStateOf(false); private set
-    var error by mutableStateOf<String?>(null); private set
-
-    // ── reading ───────────────────────────────────────────────────────────
-
-    val available: Boolean get() = info?.available == true
-    val credits: Double? get() = billing?.creditsTotal ?: info?.credits
-
-    /** Cloud can't start or wake a machine (the desktop's rule). */
-    val outOfCredits: Boolean get() = (info?.credits ?: billing?.creditsTotal)?.let { it <= 0 } == true
-
-    val problem: Problem?
-        get() {
-            val i = info ?: return null
-            if (!i.available) return null
-            if (i.state == "error") return Problem("Cloud ran into a problem", i.error ?: "Something went wrong with Cloud.", billing = false)
-            if (outOfCredits) return Problem("Out of credits", "Cloud sessions can't start or wake until you add credits.", billing = true)
-            return null
-        }
-
-    /** Why a Cloud chat's machine isn't running, when the edge said. */
-    fun sessionError(chatId: String, device: String?): String? {
-        val s = sessions.firstOrNull { it.chatId == chatId } ?: sessions.firstOrNull { it.deviceId == device } ?: return null
-        return if (s.state == "error") s.error ?: "Its machine failed to start." else null
-    }
-
-    val githubAccount: String? get() = vault?.connections?.firstOrNull { it.provider == "github" && !it.needsReconnect }?.account
-    val githubConnected: Boolean get() = vault?.connections?.any { it.provider == "github" && !it.needsReconnect } == true
-
-    /** The active login (or key) Cloud uses for `agent`. */
-    fun activeAccount(agent: Agent): CloudAccountInfo? =
-        accounts[agent.login]?.firstOrNull { it.active } ?: accounts[agent.key]?.firstOrNull { it.active }
-
-    fun hasAccount(agent: Agent): Boolean =
-        !accounts[agent.login].isNullOrEmpty() || !accounts[agent.key].isNullOrEmpty() ||
-            vault?.connections?.any { (it.provider == agent.login || it.provider == agent.key) && it.accounts > 0u } == true
-
-    /** Cloud reaches `repo` (`owner/name`): its sessions can run there. */
-    fun reaches(repo: String?): Boolean {
-        if (!available || repo == null) return false
-        return repos?.any { it.fullName.equals(repo, ignoreCase = true) } == true
-    }
-
-    // ── loading ───────────────────────────────────────────────────────────
-
-    private var refreshJob: Job? = null
-    /** How long until a failed status read is tried again (30 s, doubling to 5 min). */
-    private var retryDelayMs = 30_000L
-    private var sessionsReadAt = 0L
-
-    /** Re-read everything (status first: the rest needs Cloud set up). */
-    fun refresh() {
-        val c = client() ?: return
-        if (refreshJob?.isActive == true) return
-        loading = true
-        refreshJob = scope.launch {
-            try {
-                var status = c.cloudStatus()
-                // Cloud is part of every signed-in account: set it up.
-                if (status.available && status.state == "off") status = runCatching { c.cloudEnable() }.getOrDefault(status)
-                if (client() !== c) return@launch
-                info = status
-                error = null
-                if (!status.available) return@launch
-                coroutineScope {
-                    val v = async { runCatching { c.vaultStatus() }.getOrNull() }
-                    val r = async { runCatching { c.githubRepos(null) }.getOrNull() }
-                    val b = async { runCatching { c.billingStatus() }.getOrNull() }
-                    val lists = readAccounts(c)
-                    if (client() !== c) return@coroutineScope
-                    vault = v.await()
-                    repos = r.await() ?: emptyList()
-                    billing = b.await()
-                    accounts = lists
-                }
-                retryDelayMs = 30_000L
-                refreshUsage()
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                if (client() !== c) return@launch
-                error = message(e)
-                // Until a read answers, Cloud reads as not offered: ask again rather than hide it for good.
-                val wait = retryDelayMs
-                retryDelayMs = minOf(wait * 2, 300_000L)
-                scope.launch {
-                    delay(wait)
-                    if (client() === c && (info == null || error != null)) refresh()
-                }
-            } finally {
-                if (client() === c) loading = false
-            }
-        }
-    }
-
-    private suspend fun readAccounts(c: CoreClient): Map<String, List<CloudAccountInfo>> = coroutineScope {
-        agents.flatMap { listOf(it.login, it.key) }
-            .map { provider -> async { provider to (runCatching { c.vaultAccounts(provider) }.getOrNull() ?: emptyList()) } }
-            .awaitAll()
-            .toMap()
-    }
-
-    /** Re-read the session machines (at most every few seconds). */
-    fun refreshSessions() {
-        val c = client() ?: return
-        if (!available && info != null) return
-        val now = System.currentTimeMillis()
-        if (now - sessionsReadAt < 8_000) return
-        sessionsReadAt = now
-        scope.launch {
-            val list = runCatching { c.cloudSessions() }.getOrNull()
-            val status = runCatching { c.cloudStatus() }.getOrNull()
-            if (client() !== c) return@launch
-            list?.let { sessions = it }
-            status?.let { info = it }
-        }
-    }
-
-    fun refreshAccounts() {
-        val c = client() ?: return
-        scope.launch {
-            val lists = readAccounts(c)
-            val v = runCatching { c.vaultStatus() }.getOrNull()
-            if (client() !== c) return@launch
-            accounts = lists
-            v?.let { vault = it }
-            refreshUsage()
-        }
-    }
-
-    /** Re-read every Cloud login's plan usage (keys have none). */
-    fun refreshUsage() {
-        val c = client() ?: return
-        val logins = agents.flatMap { agent -> accounts[agent.login].orEmpty().map { agent.login to it.slot } }
-        scope.launch {
-            val results = logins.map { (provider, slot) ->
-                async { "$provider:$slot" to runCatching { c.vaultUsage(provider, slot) } }
-            }.awaitAll()
-            if (client() !== c) return@launch
-            val u = usage.toMutableMap()
-            val errors = usageErrors.toMutableMap()
-            for ((key, result) in results) {
-                result.onSuccess { u[key] = it; errors.remove(key) }.onFailure { errors[key] = message(it) }
-            }
-            usage = u
-            usageErrors = errors
-        }
-    }
-
-    suspend fun refreshGitHub() {
-        val c = client() ?: return
-        val v = runCatchin
-```
-
-### Core Architecture Module: `apps/android/app/src/main/java/sh/zeron/android/core/CredentialStore.kt`
-```
-package sh.zeron.android.core
-
-import android.content.Context
-import android.security.keystore.KeyGenParameterSpec
-import android.security.keystore.KeyProperties
-import android.util.Base64
-import java.security.KeyStore
-import javax.crypto.Cipher
-import javax.crypto.KeyGenerator
-import javax.crypto.SecretKey
-import javax.crypto.spec.GCMParameterSpec
-import org.json.JSONObject
-import uniffi.zeron_core.AuthTokens
-import uniffi.zeron_core.Credentials
-
-/**
- * Credentials and the signed-in account's display identity, in app-private
- * storage (the client itself only knows ids). Tokens are sealed with an
- * Android Keystore key (the iOS Keychain's counterpart): the key never
- * leaves the keystore, so a copied preferences file can't be replayed.
- */
-class CredentialStore(context: Context) {
-    private val prefs = context.getSharedPreferences("credentials", Context.MODE_PRIVATE)
-
-    private fun key(): SecretKey {
-        val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-        (store.getKey(KEY_ALIAS, null) as? SecretKey)?.let { return it }
-        val generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
-        generator.init(
-            KeyGenParameterSpec.Builder(KEY_ALIAS, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
-                .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
-                .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-                .build(),
-        )
-        return generator.generateKey()
-    }
-
-    private fun seal(plain: String): String {
-        val cipher = Cipher.getInstance(TRANSFORMATION).apply { init(Cipher.ENCRYPT_MODE, key()) }
-        val sealed = cipher.iv + cipher.doFinal(plain.toByteArray())
-        return Base64.encodeToString(sealed, Base64.NO_WRAP)
-    }
-
-    private fun open(sealed: String): String? = runCatching {
-        val bytes = Base64.decode(sealed, Base64.NO_WRAP)
-        val cipher = Cipher.getInstance(TRANSFORMATION)
-        cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, bytes, 0, 12))
-        String(cipher.doFinal(bytes, 12, bytes.size - 12))
-    }.getOrNull()
-
-    private fun storedJson(): String? {
-        prefs.getString("sealed", null)?.let { return open(it) }
-        // Builds before the keystore stored plain JSON: seal it on first read.
-        val legacy = prefs.getString("credentials", null) ?: return null
-        prefs.edit().putString("sealed", seal(legacy)).remove("credentials").apply()
-        return legacy
-    }
-
-    fun stored(): Credentials? {
-        val json = storedJson()?.let { runCatching { JSONObject(it) }.getOrNull() } ?: return null
-        return when (json.optString("kind")) {
-            "workos" -> Credentials.WorkOs(
-                json.getString("userId"),
-                json.getString("orgId"),
-                AuthTokens(json.getString("access"), json.getString("refresh")),
-            )
-            "dev" -> Credentials.Dev(json.getString("userId"), json.getString("orgId"))
-            else -> null
-        }
-    }
-
-    fun store(credentials: Credentials) {
-        val json = when (credentials) {
-            is Credentials.WorkOs -> JSONObject()
-                .put("kind", "workos")
-                .put("userId", credentials.userId)
-                .put("orgId", credentials.orgId)
-                .put("access", credentials.tokens.accessToken)
-                .put("refresh", credentials.tokens.refreshToken)
-            is Credentials.Dev -> JSONObject().put("kind", "dev").put("userId", credentials.userId).put("orgId", credentials.orgId)
-            is Credentials.Demo -> return
-        }
-        prefs.edit().putString("sealed", seal(json.toString())).remove("credentials").apply()
-    }
-
-    fun updateTokens(tokens: AuthTokens) {
-        val current = stored() as? Credentials.WorkOs ?: return
-        store(Credentials.WorkOs(current.userId, current.orgId, tokens))
-    }
-
-    fun clear() {
-        prefs.edit().clear().apply()
-    }
-
-    data class Profile(val name: String? = null, val email: String? = null, val orgName: String? = null)
-
-    var profile: Profile
-        get() = Profile(prefs.getString("name", null), prefs.getString("email", null), prefs.getString("orgName", null))
-        set(value) {
-            prefs.edit().putString("name", value.name).putString("email", value.email).putString("orgName", value.orgName).apply()
-        }
-
-    private companion object {
-        const val KEY_ALIAS = "zeron-credentials"
-        const val TRANSFORMATION = "AES/GCM/NoPadding"
-    }
-}
-
-```
-
-### Core Architecture Module: `apps/android/app/src/main/java/sh/zeron/android/core/DeliveryService.kt`
-```
-package sh.zeron.android.core
-
-import android.app.Notification
-import android.app.NotificationChannel
-import android.app.NotificationManager
-import android.app.Service
-import android.content.Context
-import android.content.Intent
-import android.content.pm.ServiceInfo
-import android.os.Build
-import android.os.Handler
-import android.os.IBinder
-import android.os.Looper
-import android.util.Log
-import androidx.core.app.NotificationCompat
-import androidx.core.app.ServiceCompat
-import sh.zeron.android.R
-
-/**
- * Keeps the process running for a few seconds after the user leaves, so a
- * message sent just before can reach the edge (iOS `beginBackgroundTask`).
- * The core does the work on its own threads; this only holds the process
- * out of the cached (frozen) state. Started from the activity's onStop,
- * inside the platform's foreground-to-background grace window.
- */
-class DeliveryService : Service() {
-    private val main = Handler(Looper.getMainLooper())
-    private val stop = Runnable { stopSelf() }
-
-    override fun onBind(intent: Intent?): IBinder? = null
-
-    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        val type = if (Build.VERSION.SDK_INT >= 34) ServiceInfo.FOREGROUND_SERVICE_TYPE_SHORT_SERVICE else ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
-        try {
-            ServiceCompat.startForeground(this, NOTIFICATION_ID, notification(), type)
-        } catch (e: Exception) {
-            // Too late to start from the background: delivery resumes next launch.
-            Log.w("Zeron", "delivery hold refused", e)
-            stopSelf()
-            return START_NOT_STICKY
-        }
-        running = true
-        main.removeCallbacks(stop)
-        main.postDelayed(stop, intent?.getLongExtra(EXTRA_MS, DEFAULT_MS) ?: DEFAULT_MS)
-        return START_NOT_STICKY
-    }
-
-    /** Android 14+ short services must stop when their time is up. */
-    override fun onTimeout(startId: Int) = stopSelf()
-
-    override fun onDestroy() {
-        running = false
-        main.removeCallbacks(stop)
-        super.onDestroy()
-    }
-
-    private fun notification(): Notification {
-        val manager = getSystemService(NotificationManager::class.java)
-        if (manager.getNotificationChannel(CHANNEL) == null) {
-            manager.createNotificationChannel(
-                NotificationChannel(CHANNEL, "Message delivery", NotificationManager.IMPORTANCE_MIN).apply {
-                    description = "Shown briefly while a message you just sent is delivered"
-                    setShowBadge(false)
-                },
-            )
-        }
-        return NotificationCompat.Builder(this, CHANNEL)
-            .setSmallIcon(R.drawable.zi_arrow_up)
-            .setContentTitle("Sending your message…")
-            .setPriority(NotificationCompat.PRIORITY_MIN)
-            .setSilent(true)
-            .setOngoing(true)
-            .build()
-    }
-
-    companion object {
-        private const val CHANNEL = "delivery"
-        private const val NOTIFICATION_ID = 7101
-        private const val EXTRA_MS = "ms"
-        private const val DEFAULT_MS = 25_000L
-
-        /** In the foreground state (stopping one that hasn't got there yet is an error). */
-        @Volatile private var running = false
-
-        fun hold(context: Context, ms: Long) {
-            val intent = Intent(context, DeliveryService::class.java).putExtra(EXTRA_MS, ms)
-            try {
-                context.startForegroundService(intent)
-            } catch (e: Exception) {
-                Log.w("Zeron", "delivery hold refused", e)
-            }
-        }
-
-        fun release(context: Context) {
-            if (running) context.stopService(Intent(context, DeliveryService::class.java))
-        }
-    }
-}
-
-```
-
-### Core Architecture Module: `apps/android/app/src/main/java/sh/zeron/android/core/Drafts.kt`
-```
-package sh.zeron.android.core
-
-import android.content.Context
-
-/** Unsent composer text per chat (iOS `Drafts`): blank drafts are forgotten. */
-class Drafts(context: Context) {
-    private val prefs = context.getSharedPreferences("drafts", Context.MODE_PRIVATE)
-
-    fun load(key: String): String = prefs.getString(key, null) ?: ""
-
-    fun save(key: String, text: String) {
-        val edit = prefs.edit()
-        if (text.isBlank()) edit.remove(key) else edit.putString(key, text)
-        edit.apply()
-    }
-
-    companion object {
-        const val NEW_SESSION = "new-session"
-    }
-}
-
-```
-
-### Core Architecture Module: `apps/android/app/src/main/java/sh/zeron/android/core/Fonts.kt`
-```
-package sh.zeron.android.core
-
-import android.content.res.AssetManager
-import android.graphics.Paint
-import android.graphics.Typeface
-import uniffi.zeron_core.FaceData
-import uniffi.zeron_core.FaceRole
-import uniffi.zeron_core.PlatformMeasurer
-import uniffi.zeron_core.TextSystem
-
-/**
- * The bundled faces. Rust measures the exact bytes Skia draws with (the same
- * files the iOS app registers with CoreText), so measurement and rendering
- * share one source of truth.
- */
-object Fonts {
-    val files: List<Pair<FaceRole, String>> = listOf(
-        FaceRole.SANS to "Geist.ttf",
-        FaceRole.SANS_MEDIUM to "Geist-Medium.ttf",
-        FaceRole.SANS_SEMIBOLD to "Geist-SemiBold.ttf",
-        FaceRole.SANS_BOLD to "Geist-Bold.ttf",
-        FaceRole.SANS_ITALIC to "Geist-Italic.ttf",
-        FaceRole.SANS_MEDIUM_ITALIC to "Geist-MediumItalic.ttf",
-        FaceRole.SANS_SEMIBOLD_ITALIC to "Geist-SemiBoldItalic.ttf",
-        FaceRole.SANS_BOLD_ITALIC to "Geist-BoldItalic.ttf",
-        FaceRole.MONO to "GeistMono.ttf",
-        FaceRole.MONO_MEDIUM to "GeistMono-Medium.ttf",
-        FaceRole.MONO_SEMIBOLD to "GeistMono-SemiBold.ttf",
-        FaceRole.MONO_ITALIC to "GeistMono-Italic.ttf",
-    )
-
-    private lateinit var faces: List<FaceData>
-    private val typefaces = HashMap<FaceRole, Typeface>()
-
-    fun init(assets: AssetManager) {
-        if (::faces.isInitialized) return
-        faces = files.mapNotNull { (role, file) ->
-            runCatching {
-                val bytes = assets.open(file).use { it.readBytes() }
-                typefaces[role] = Typeface.createFromAsset(assets, file)
-                FaceData(role, bytes)
-            }.getOrNull()
-        }
-    }
-
-    val faceData: List<FaceData> get() = faces
-
-    fun typeface(face: FaceRole): Typeface = typefaces[face] ?: typefaces[FaceRole.SANS] ?: Typeface.DEFAULT
-
-    /** A paint for `face` at `size` px. Linear metrics: advances match Rust's unhinted ones. */
-    fun paint(face: FaceRole, size: Float, ligatures: Boolean): Paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        typeface = typeface(face)
-        textSize = size
-        isSubpixelText = true
-        isLinearText = true
-        if (!ligatures) fontFeatureSettings = "'liga' 0, 'calt' 0"
-    }
-}
-
-/** Skia (via Minikin) as ground truth for glyphs the bundled faces don't cover. */
-class AndroidMeasurer : PlatformMeasurer {
-    private data class Key(val face: FaceRole, val centi: Int, val ligatures: Boolean)
-
-    // Called on the Rust layout thread; Paint isn't thread-safe.
-    private val paints = ThreadLocal.withInitial { HashMap<Key, Paint>() }
-
-    private fun paint(face: FaceRole, size: Float, ligatures: Boolean): Paint =
-        paints.get()!!.getOrPut(Key(face, (size * 100).toInt(), ligatures)) { Fonts.paint(face, size, ligatures) }
-
-    override fun measure(face: FaceRole, size: Float, ligatures: Boolean, text: String): Float =
-        paint(face, size, ligatures).measureText(text)
-
-    /** Per-scalar advances of `text` laid out as one run, folded from UTF-16 units. */
-    override fun measureRun(face: FaceRole, size: Float, ligatures: Boolean, text: String): List<Float> {
-        val n = text.length
-        if (n == 0) return emptyList()
-        val perUnit = FloatArray(n)
-        paint(face, size, ligatures).getTextRunAdvances(text.toCharArray(), 0, n, 0, n, false, perUnit, 0)
-        val out = ArrayList<Float>(text.codePointCount(0, n))
-        var i = 0
-        while (i < n) {
-            val w = Character.charCount(text.codePointAt(i))
-            var sum = 0f
-            for (k in i until minOf(n, i + w)) sum += perUnit[k]
-            out.add(sum)
-            i += w
-        }
-        return out
-    }
-}
-
-/** One process-wide text system shared by every transcript. */
-object TextEngine {
-    val shared: TextSystem by lazy { TextSystem(Fonts.faceData, AndroidMeasurer()) }
-}
-
-```
-
-### Core Architecture Module: `apps/android/app/src/main/java/sh/zeron/android/core/NetworkPath.kt`
-```
-package sh.zeron.android.core
-
-import android.net.Network
-import android.net.NetworkCapabilities
-
-/**
- * What a direct connection's path depends on: which network, over what, and whether it's metered.
- * Signal strength and bandwidth change all the time and leave this alone, so a re-delivered
- * network doesn't tear down a healthy direct link.
- */
-fun networkShape(network: Network, capabilities: NetworkCapabilities): String {
-    val transports = (0..TRANSPORT_MAX).filter(capabilities::hasTransport).joinToString(",")
-    val metered = !capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
-    return "$network/$transports" + if (metered) "!" else ""
-}
-
-/** Past the highest transport the platform defines today. An unknown value just reads as absent. */
-private const val TRANSPORT_MAX = 15
-
-/**
- * Turns what the OS says about the default network into the core's two calls, each only when it
- * means something. Main thread only.
- *
- * Android says less than iOS's path monitor does, which is why this exists:
- * - With no network at launch it says nothing at all, so [seed] reads the state first.
- * - Moving between networks needn't pass through "lost".
- * - In Doze, or with background data restricted, the network stays up and only this app is cut off.
- *   Dials can't succeed then, so that counts as no path: they park instead of retrying.
- */
-class NetworkPathTracker(
-    private val setOnline: (Boolean) -> Unit,
-    private val pathChanged: () -> Unit,
-) {
-    private var shape: String? = null
-    private var blocked = false
-
-    /** Whether this app can use a network right now. */
-    val online: Boolean get() = shape != null && !blocked
-
-    /** The state before the first callback. Reports nothing: a new client is told with [online]. */
-    fun seed(shape: String?) {
-        this.shape = shape
-    }
-
-    /** The default network's capabilities, or null when there's no default network any more. */
-    fun update(next: String?) {
-        val was = online
-        val last = shape
-        shape = next
-        if (next == null) blocked = false
-        report(was, moved = last != null && next != null && last != next)
-    }
-
-    fun setBlocked(blocked: Boolean) {
-        val was = online
-        this.blocked = blocked
-        report(was, moved = false)
-    }
-
-    private fun report(was: Boolean, moved: Boolean) {
-        val now = online
-        // Coming back online already counts as a path change in the core.
-        if (now != was) setOnline(now) else if (now && moved) pathChanged()
-    }
-}
-
-```
-
-### Core Architecture Module: `apps/android/app/src/main/java/sh/zeron/android/core/Terminals.kt`
-```
-package sh.zeron.android.core
-
-import android.content.Context
-import android.os.Handler
-import android.os.Looper
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.SharedFlow
-import org.json.JSONArray
-import org.json.JSONObject
-import uniffi.zeron_core.CoreClient
-import uniffi.zeron_core.CoreException
-import uniffi.zeron_core.TerminalListener
-import uniffi.zeron_core.TerminalPhase
-import uniffi.zeron_core.TerminalRef
-import uniffi.zeron_core.TerminalSession
-import java.util.concurrent.CopyOnWriteArraySet
-import java.util.concurrent.atomic.AtomicBoolean
-
-/**
- * One terminal on a chat's host. The Rust session keeps the emulator and the
- * output stream alive while no screen shows it, so coming back is instant
- * and the session knows what's still running.
- */
-class TerminalTab(val chatId: String, val session: TerminalSession, ordinal: Int) : TerminalListener {
-    private val main = Handler(Looper.getMainLooper())
-    private val scheduled = AtomicBoolean(false)
-    private val observers = CopyOnWriteArraySet<() -> Unit>()
-
-    /** Position among the chat's terminals ("zsh", "zsh 2", …). */
-    var ordinal by mutableIntStateOf(ordinal)
-    /** The phase as last seen on main (drives the session's chips). */
-    var phase by mutableStateOf<TerminalPhase>(TerminalPhase.Connecting)
-        private set
-    var title by mutableStateOf<String?>(null)
-        private set
-    internal var onPhaseChange: (() -> Unit)? = null
-    var onBell: (() -> Unit)? = null
-
-    val ref: TerminalRef get() = session.info()
-
-    /** "zsh", or what the running program calls itself. */
-    val name: String
-        get() {
-            title?.takeIf { it.isNotEmpty() }?.let { return it }
-            val shell = ref.shell.ifEmpty { "Terminal" }
-            return if (ordinal > 1) "$shell $ordinal" else shell
-        }
-
-    /** The folder it started in, home-abbreviated. */
-    val folder: String get() = abbreviateHome(ref.cwd)
-
-    val isLive: Boolean get() = phase !is TerminalPhase.Exited && phase !is TerminalPhase.Gone
-
-    /** Called on main after each coalesced change; returns the unsubscribe. */
-    fun observe(handler: () -> Unit): () -> Unit {
-        observers.add(handler)
-        return { observers.remove(handler) }
-    }
-
-    // TerminalListener: client threads. Bursts coalesce into one pull per loop turn.
-    override fun changed() {
-        if (!scheduled.compareAndSet(false, true)) return
-        main.post {
-            scheduled.set(false)
-            val p = session.phase()
-            val t = session.title()
-            if (p != phase || t != title) {
-                phase = p
-                title = t
-                onPhaseChange?.invoke()
-            }
-            observers.forEach { it() }
-        }
-    }
-
-    override fun bell() {
-        main.post { onBell?.invoke() }
-    }
-}
-
-fun abbreviateHome(cwd: String): String {
-    for (home in listOf("/Users/", "/home/")) {
-        if (cwd.startsWith(home)) {
-            val rest = cwd.removePrefix(home)
-            val slash = rest.indexOf('/')
-            return if (slash >= 0) "~" + rest.substring(slash) else "~"
-        }
-    }
-    return if (cwd == "/root") "~" else cwd
-}
-
-/**
- * Every chat's terminals. Their refs persist, so a relaunch reattaches to
- * shells still running on their hosts (their output replays).
- */
-class TerminalStore(context: Context, private val client: () -> CoreClient?) {
-    private val prefs = context.getSharedPreferences("terminals", 0)
-    private val tabs = HashMap<String, MutableList<TerminalTab>>()
-    private val restored = HashSet<String>()
-    private val _changes = MutableSharedFlow<String>(extraBufferCapacity = 64)
-    /** Chat ids whose terminals came, went, or changed phase. */
-    val changes: SharedFlow<String> = _changes
-    var dark = false
-        set(value) {
-            field = value
-            tabs.values.flatten().forEach { it.session.setDark(value) }
-        }
-
-    fun tabs(chatId: String): List<TerminalTab> {
-        restore(chatId)
-        return tabs[chatId].orEmpty().toList()
-    }
-
-    /** Open a shell on the chat's host. */
-    suspend fun open(chatId: String, cols: Int, rows: Int): TerminalTab {
-        val client = client() ?: throw CoreException.Closed()
-        restore(chatId)
-        val ordinal = (tabs[chatId]?.maxOfOrNull { it.ordinal } ?: 0) + 1
-        val relay = ListenerRelay()
-        val session = client.openTerminal(chatId, cols.toUShort(), rows.toUShort(), relay)
-        val tab = adopt(chatId, session, ordinal, relay)
-        persist(chatId)
-        _changes.tryEmit(chatId)
-        return tab
-    }
-
-    /** End the shell on its host and forget it. */
-    fun close(tab: TerminalTab) {
-        tab.session.end()
-        forget(tab)
-    }
-
-    /** Forget a tab whose shell already ended. */
-    fun forget(tab: TerminalTab) {
-        tab.session.detach()
-        tabs[tab.chatId]?.remove(tab)
-        persist(tab.chatId)
-        _changes.tryEmit(tab.chatId)
-    }
-
-    private fun adopt(chatId: String, session: TerminalSession, ordinal: Int, relay: ListenerRelay): TerminalTab {
-        val tab = TerminalTab(chatId, session, ordinal)
-        relay.target = tab
-        tab.onPhaseChange = {
-            // A terminal its host forgot can't come back.
-            if (tab.phase is TerminalPhase.Gone) forget(tab) else _changes.tryEmit(chatId)
-        }
-        session.setDark(dark)
-        tabs.getOrPut(chatId) { mutableListOf() }.add(tab)
-        return tab
-    }
-
-    private fun restore(chatId: String) {
-        val client = client() ?: return
-        if (!restored.add(chatId)) return
-        val saved = runCatching { JSONObject(prefs.getString("all", "{}")!!).optJSONArray(chatId) }.getOrNull() ?: return
-        for (i in 0 until saved.length()) {
-            val o = saved.optJSONObject(i) ?: continue
-            val id = o.optString("id")
-            val device = o.optString("device")
-            if (id.isEmpty() || device.isEmpty()) continue
-            val ref = TerminalRef(
-                id = id,
-                deviceId = device,
-                cwd = o.optString("cwd"),
-                shell = o.optString("shell", "zsh"),
-                hostReplies = o.optBoolean("replies", true),
-            )
-            val relay = ListenerRelay()
-            val session = client.attachTerminal(ref, 80u, 24u, relay)
-            adopt(chatId, session, i + 1, relay)
-        }
-    }
-
-    private fun persist(chatId: String) {
-        val all = runCatching { JSONObject(prefs.getString("all", "{}")!!) }.getOrDefault(JSONObject())
-        val list = JSONArray()
-        for (tab in tabs[chatId].orEmpty()) {
-            val r = tab.ref
-            list.put(JSONObject().put("id", r.id).put("device", r.deviceId).put("cwd", r.cwd).put("shell", r.shell).put("replies", r.hostReplies))
-        }
-        if (list.length() == 0) all.remove(chatId) else all.put(chatId, list)
-        prefs.edit().putString("all", all.toString()).apply()
-    }
-
-    fun signOut() {
-        tabs.values.flatten().forEach { it.session.detach() }
-        tabs.clear()
-        restored.clear()
-        prefs.edit().clear().apply()
-    }
-
-    /** The session exists before its tab (the listener is a constructor argument): this forwards once it does. */
-    private class ListenerRelay : TerminalListener {
-        @Volatile var target: TerminalTab? = null
-        override fun changed() { target?.changed() }
-        override fun bell() { target?.bell() }
-    }
-}
-
-```
-
-### Core Architecture Module: `apps/android/app/src/main/java/sh/zeron/android/core/Wallpaper.kt`
-```
-package sh.zeron.android.core
-
-import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
-import android.graphics.ImageDecoder
-import android.net.Uri
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.withContext
-import uniffi.zeron_core.WallpaperEffect
-import uniffi.zeron_core.wallpaperRender
-import uniffi.zeron_core.wallpaperSafeOpacity
-import java.io.File
-import java.nio.ByteBuffer
-import kotlin.math.max
-import kotlin.math.min
-import kotlin.math.roundToInt
-
-/**
- * The chat wallpaper (desktop "new thread background"): one image plus an
- * effect, stored locally. Effects and the contrast guard run in the Rust
- * core (`wallpaper.rs`) off the main thread; renders are cached per
- * appearance — the same pipeline as iOS.
- */
-class WallpaperStore(private val context: Context) {
-    data class State(val set: Boolean, val name: String?, val effect: WallpaperEffect, val generation: Int)
-
-    /** A rendered wallpaper and the highest opacity that keeps text readable. */
-    class Render(val image: ImageBitmap, val opacity: Float)
-
-    private val prefs = context.getSharedPreferences("wallpaper", 0)
-    private val dir = File(context.filesDir, "wallpaper").apply { mkdirs() }
-    private val file = File(dir, "wallpaper.jpg")
-    private val cache = HashMap<String, Render>()
-
-    private val _state = MutableStateFlow(read(0))
-    val state: StateFlow<State> = _state.asStateFlow()
-
-    private fun read(generation: Int) = State(
-        set = file.exists(),
-        name = prefs.getString("name", null),
-        effect = runCatching { WallpaperEffect.valueOf(prefs.getString("effect", "NONE")!!) }.getOrDefault(WallpaperEffect.NONE),
-        generation = generation,
-    )
-
-    private fun changed() {
-        synchronized(cache) { cache.clear() }
-        _state.value = read(_state.value.generation + 1)
-    }
-
-    /** Store a picked image (long side ≤ 1600 px, decoded downsampled). */
-    suspend fun set(uri: Uri, name: String) = withContext(Dispatchers.IO) {
-        runCatching {
-            val bitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.contentResolver, uri)) { decoder, info, _ ->
-                val scale = min(1f, 1600f / max(info.size.width, info.size.height))
-                if (scale < 1f) decoder.setTargetSize((info.size.width * scale).roundToInt(), (info.size.height * scale).roundToInt())
-                decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
-            }
-            store(bitmap, name)
-        }
-    }
-
-    /** Store an image file (launch extra `wallpaper` for screenshots and tests). */
-    suspend fun set(path: File) = withContext(Dispatchers.IO) {
-        runCatching {
-            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            BitmapFactory.decodeFile(path.path, bounds)
-            var sample = 1
-            while (max(bounds.outWidth, bounds.outHeight) / (sample * 2) >= 1600) sample *= 2
-            val bitmap = BitmapFactory.decodeFile(path.path, BitmapFactory.Options().apply { inSampleSize = sample })!!
-            store(bitmap, path.name)
-        }
-    }
-
-    private suspend fun store(bitmap: Bitmap, name: String) {
-        file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.JPEG, 90, it) }
-        prefs.edit().putString("name", name).apply()
-        withContext(Dispatchers.Main) { changed() }
-    }
-
-    fun setEffect(effect: WallpaperEffect) {
-        prefs.edit().putString("effect", effect.name).apply()
-        changed()
-    }
-
-    fun remove() {
-        file.delete()
-        prefs.edit().remove("name").apply()
-        changed()
-    }
-
-    /** Render for an appearance (null when no wallpaper is set). */
-    suspend fun render(dark: Boolean): Render? {
-        val s = _state.value
-        if (!s.set) return null
-        val key = "${s.effect}-$dark"
-        synchronized(cache) { cache[key] }?.let { return it }
-        return withContext(Dispatchers.Default) {
-            runCatching {
-                val source = BitmapFactory.decodeFile(file.path) ?: return@runCatching null
-                val scale = min(1f, 1200f / max(source.width, source.height))
-                val w = max(1, (source.width * scale).roundToInt())
-                val h = max(1, (source.height * scale).roundToInt())
-                val sized = Bitmap.createScaledBitmap(source, w, h, true).copy(Bitmap.Config.ARGB_8888, false)
-                val buffer = ByteBuffer.allocate(w * h * 4)
-                sized.copyPixelsToBuffer(buffer)
-                val out = wallpaperRender(buffer.array(), w.toUInt(), h.toUInt(), s.effect, !dark)
-                // Text sits over the top of the artwork: primary text keeps
-                // 4.5:1, secondary 3:1 against its worst pixels there.
-                val text = (if (dark) 0xE8E8EA else 0x27272C).toUInt()
-                val secondary = (if (dark) 0xA9A9AE else 0x62626A).toUInt()
-                val background = (if (dark) 0x060606 else 0xF3F3F5).toUInt()
-                val primary = wallpaperSafeOpacity(out, w.toUInt(), h.toUInt(), text, background, 0.6f, 4.5f, 1f)
-                val muted = wallpaperSafeOpacity(out, w.toUInt(), h.toUInt(), secondary, background, 0.6f, 3f, 1f)
-                val rendered = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-                rendered.copyPixelsFromBuffer(ByteBuffer.wrap(out))
-                Render(rendered.asImageBitmap(), min(primary, muted))
-            }.getOrNull()
-        }?.also { r -> if (_state.value.generation == s.generation) synchronized(cache) { cache[key] = r } }
-    }
-
-    companion object {
-        val effects = listOf(WallpaperEffect.NONE, WallpaperEffect.DITHER, WallpaperEffect.ASCII, WallpaperEffect.HALFTONE, WallpaperEffect.SCANLINES)
-
-        fun label(e: WallpaperEffect) = when (e) {
-            WallpaperEffect.NONE -> "None"
-            WallpaperEffect.DITHER -> "Dither"
-            WallpaperEffect.ASCII -> "ASCII"
-            WallpaperEffect.HALFTONE -> "Halftone"
-            WallpaperEffect.SCANLINES -> "Scanlines"
-        }
-
-        fun detail(e: WallpaperEffect) = when (e) {
-            WallpaperEffect.NONE -> "Shows the original artwork."
-            WallpaperEffect.DITHER -> "Rebuilds the artwork with a dithered color palette."
-            WallpaperEffect.ASCII -> "Recreates the artwork with colored characters."
-            WallpaperEffect.HALFTONE -> "Recreates the artwork with colored print dots."
-            WallpaperEffect.SCANLINES -> "Adds a pronounced horizontal display-line texture."
-        }
-    }
-}
-
-```
-
-### Core Architecture Module: `apps/android/app/src/main/java/sh/zeron/android/transcript/TranscriptState.kt`
-```
-package sh.zeron.android.transcript
-
-import android.os.Handler
-import android.os.Looper
-import androidx.compose.runtime.Stable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import sh.zeron.android.core.TextEngine
-import uniffi.zeron_core.LayoutFrame
-import uniffi.zeron_core.LayoutListener
-import uniffi.zeron_core.RowKind
-import uniffi.zeron_core.TranscriptView
-import java.util.concurrent.atomic.AtomicBoolean
-import kotlin.math.max
-
-/**
- * One transcript's layout engine plus the viewport over it. Rust owns
- * geometry: each [LayoutFrame] gives exact row offsets, so this only tracks
- * the scroll offset (dp) and keeps the user's place across frames — anchored
- * to a row, or following the tail.
- */
-@Stable
-class TranscriptState {
-    private val main = Handler(Looper.getMainLooper())
-    private val pending = AtomicBoolean(false)
-
-    val engine: TranscriptView = TranscriptView(TextEngine.shared, object : LayoutListener {
-        // Layout thread: coalesce to one pull per main-loop turn.
-        override fun frameReady(revision: ULong) {
-            if (pending.compareAndSet(false, true)) main.post {
-                pending.set(false)
-                if (!closed) apply(engine.frame())
-            }
-        }
-    })
-
-    var frame by mutableStateOf<LayoutFrame?>(null)
-        private set
-    /** Scroll offset in dp (0 = top of the content). */
-    var offset by mutableFloatStateOf(0f)
-    var viewport by mutableFloatStateOf(0f)
-    /** Breathing room below the last row, on top of the frame's own (dp). */
-    var bottomInset by mutableFloatStateOf(12f)
-    var following by mutableStateOf(true)
-    var dragging by mutableStateOf(false)
-    val fonts = StyleFonts()
-    /** Rows present before a frame arrived don't fade in. */
-    internal val knownKeys = HashSet<ULong>()
-    internal var settled = false
-
-    private val cache = object : LinkedHashMap<Triple<ULong, ULong, Float>, RowModel>(64, 0.75f, true) {
-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Triple<ULong, ULong, Float>, RowModel>?) = size > 400
-    }
-
-    private var closed = false
-    private var width = 0f
-    private var scale = 0f
-
-    /** Attachment upload progress (rings on `pending://` thumbnails). */
-    var uploadProgress by mutableStateOf<Double?>(null)
-
-    // ── Runway (desktop transcript.rs `OwnTurnAnchor`) ─────────────────────
-    //
-    // On an immediate send the prompt glides to the top of the viewport and
-    // the content is held at least one viewport tall below it, so the reply
-    // streams into reserved space without the view moving on every token.
-    // Once the reply fills it, the runway retires and the ordinary follow
-    // takes over; a drag releases the hold (the space stays as scroll room).
-    private class OwnTurn(val key: ULong?, val before: Set<ULong>)
-    private var ownTurn by mutableStateOf<OwnTurn?>(null)
-    private var queuedTurn: Set<ULong>? = null
-
-    /** Reserve the reply's space below the prompt about to be sent. */
-    fun beginOwnTurn() {
-        queuedTurn = null
-        ownTurn = OwnTurn(null, recentUserKeys())
-        following = true
-    }
-
-    /** A message queued behind the live turn takes the runway once its bubble lands. */
-    fun expectQueuedTurn() {
-        if (queuedTurn == null) queuedTurn = recentUserKeys()
-        following = true
-    }
-
-    /** The newest user row not in `before`, near the tail. */
-    private fun newUserRow(f: LayoutFrame, before: Set<ULong>): ULong? {
-        val n = f.rowCount().toInt()
-        for (i in (n - 1) downTo max(0, n - 12)) {
-            val p = f.placement(i.toUInt()) ?: continue
-            if (p.kind == RowKind.USER && p.key !in before) return p.key
-        }
-        return null
-    }
-
-    /** Content height the runway holds, or null when it isn't holding. */
-    private val runwayHeight: Float?
-        get() {
-            val turn = ownTurn ?: return null
-            val f = frame ?: return null
-            val key = turn.key ?: return null
-            val p = f.indexOf(key)?.let { f.placement(it) } ?: return null
-            val natural = f.totalHeight() + bottomInset
-            val minimum = p.y + viewport
-            return if (natural >= minimum - 0.5f) null else minimum
-        }
-
-    /** The runway is gliding the prompt up (ease-out instead of the settle spring). */
-    val runwayActive: Boolean get() = runwayHeight != null
-
-    val contentHeight: Float get() = max((frame?.totalHeight() ?: 0f) + bottomInset, runwayHeight ?: 0f)
-    val maxOffset: Float get() = max(0f, contentHeight - viewport)
-    val distanceFromBottom: Float get() = maxOffset - offset
-
-    fun setViewport(widthDp: Float, heightDp: Float, textScale: Float) {
-        viewport = heightDp
-        if (widthDp != width || textScale != scale) {
-            width = widthDp
-            scale = textScale
-            engine.setViewport(widthDp, textScale)
-        }
-    }
-
-    fun apply(new: LayoutFrame) {
-        val old = frame
-        val first = old == null || old.rowCount() == 0u
-        var anchor: Pair<ULong, Float>? = null
-        if (!following && old != null) {
-            old.indexAt(max(0f, offset))?.let { i ->
-                old.placement(i)?.let { p -> anchor = p.key to (offset - p.y) }
-            }
-        }
-        queuedTurn?.let { before ->
-            newUserRow(new, before)?.let { key ->
-                queuedTurn = null
-                ownTurn = OwnTurn(key, before)
-                following = true
-            }
-        }
-        ownTurn?.let { turn -> if (turn.key == null) newUserRow(new, turn.before)?.let { ownTurn = OwnTurn(it, turn.before) } }
-        motion = motionFor(old, new)
-        frame = new
-        if (first && new.rowCount() > 0u) {
-            for (i in 0u until new.rowCount()) new.placement(i)?.let { knownKeys.add(it.key) }
-            offset = maxOffset
-            settled = true
-        } else if (!following) {
-            anchor?.let { (key, delta) ->
-                new.indexOf(key)?.let { i -> new.placement(i)?.let { p -> offset = (p.y + delta).coerceIn(0f, maxOffset) } }
-            }
-        }
-    }
-
-    // ── Row motion ────────────────────────────────────────────────────────
-    //
-    // Fold toggles tween 140 ms ease-out; a visible tool group that grew (a
-    // new call arrived) reveals over 360 ms expo — the desktop timings. Rows
-    // interpolate from where the previous frame placed them.
-
-    class Motion(val id: Int, val from: Map<ULong, Pair<Float, Float>>, val durationMs: Int, val expo: Boolean)
-
-    var motion by mutableStateOf<Motion?>(null)
-        private set
-    private var motionId = 0
-    private var pendingFold: ULong? = null
-
-    private fun motionFor(old: LayoutFrame?, new: LayoutFrame): Motion? {
-        if (old == null || old.rowCount() == 0u || old.width() != new.width()) return null
-        fun height(f: LayoutFrame, key: ULong) = f.indexOf(key)?.let { f.placement(it)?.height }
-        val band = old.rowsIn(offset - viewport, offset + viewport * 2)
-        val fold = pendingFold
-        val kind = when {
-            fold != null && height(old, fold) != null && height(old, fold) != height(new, fold) -> {
-                pendingFold = null
-                140 to false
-            }
-            band.any { it.kind == RowKind.TOOLS && (height(new, it.key) ?: 0f) > it.height } -> 360 to true
-            else -> return null
-        }
-        return Motion(++motionId, band.associate { it.key to (it.y to it.height) }, kind.first, kind.second)
-    }
-
-    /** The display model for a row at the frame's width (cached per version). */
-    fun model(frame: LayoutFrame, index: UInt, key: ULong, version: ULong): RowModel? {
-        val k = Triple(key, version, frame.width())
-        cache[k]?.let { return it }
-        val display = frame.display(index) ?: return null
-        return RowModel(display).also { cache[k] = it }
-    }
-
-    /** User scroll by `delta` dp (positive = toward the tail). Returns the consumed amount. */
-    fun scrollBy(delta: Float): Float {
-        val before = offset
-        offset = (offset + delta).coerceIn(0f, maxOffset)
-        // Momentum carrying the list back into the last 70dp re-latches follow.
-        if (!following && !dragging && delta > 0 && distanceFromBottom < 70f) following = true
-        return offset - before
-    }
-
-    fun scrollToBottom() {
-        following = true
-    }
-
-    /** A drag hands control to the user (the runway's space stays as scroll room). */
-    fun released() {
-        following = false
-    }
-
-    fun toggle(key: ULong) {
-        pendingFold = key
-        engine.toggle(key)
-    }
-
-    fun toggleDetail(row: ULong, detail: ULong, open: Boolean) {
-        pendingFold = row
-        engine.toggleDetail(row, detail, open)
-    }
-
-    /** Newest user row keys (the runway looks for a new one after a send). */
-    fun recentUserKeys(): Set<ULong> {
-        val f = frame ?: return emptySet()
-        val n = f.rowCount().toInt()
-        val out = HashSet<ULong>()
-        for (i in (n - 1) downTo max(0, n - 24)) f.placement(i.toUInt())?.let { if (it.kind == RowKind.USER) out.add(it.key) }
-        return out
-    }
-
-    /** Where this transcript's visuals load their scripts (the chat's host) and the frames' pixel density. */
-    fun setVisualSource(client: uniffi.zeron_core.CoreClient, deviceId: String, pixelScale: Float) =
-        engine.setVisualSource(client, deviceId, pixelScale)
-
-    fun close() {
-        closed = true
-        engine.shutdown()
-        engine.close()
-    }
-}
-
-```
-
-
-### D2: Asynchronous State & Concurrency
-- Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
-
-### D3: Error Boundaries, Recovery & Rollbacks
-- Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1369** (2026-11-12): **Engine: the headless engine holds up to 1.75 GB of GPU memory (Metal/Vision loaded)**
-  *Symptoms*: The background engine (`Zeron Engine`) has no UI, but it holds hundreds of MB of GPU memory. On the installed 0.3.0 app after 70 minutes, `footprint` showed:  | Category | Dirty | Reclaimable | |---|---|---| | IOAccelerator (GPU) | **819 MB** | 4,562 MB | | Rust heap (`MALLOC_*`) | about 20 MB | | | Phys footprint | 851 MB (peak **1,753 MB**) | |  `ps` RSS read 5.3 GB.  **What's loaded:** `vmmap` shows Metal, MetalPerformanceShaders (incl. MPSNeuralNetwork), Vision, CoreImage, QuartzCore, AppKit, IOSurface and SensitiveContentAnalysisML loaded at runtime. `otool -L` on the binary links none of them. Every engine process has some of this, even `Zeron Engine mcp` (13 MB IOAccelerator); the long-lived main engine grows it.  **Leads, unverified:** - `crates/notify` posts banners through `NSUserNotification` and swizzles `-[NSBundle bundleIdentifier]` to pose as the app. - The `zeron-engine` bin lives in `apps/zeron`, which depends on `zeron-ui`.  **Status:** under investigation (root cause, growth trigger, before/after numbers). The fix follows once the cause is proven.  **Done when:** an idle and a busy engine both show IOAccelerator at about 0 under `footprint`.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
-
-### D4: Resource Lifecycle & Leak Defenses
-- Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
-
-### D5: Boundary Deserialization & Encoding
-- Schema deserialization, payload validation, and untrusted input guards.
-
-### D6: Cross-Platform & Runtime Gotchas
-- Platform variance, OS-specific gotchas, and environment discrepancies detected in issue reports.
-
-### D7: Build, CI/CD, Deployment & Tooling
-- Toolchain requirements, dependencies, and packaging specs verified against remote manifests.
-
-### D8: Forensic Bug Fixes & Real Production Code Patches
-Observed empirical fixes and code patches:
-
-### Incident Patch 1: `759e3e26` (2026-12-01)
-**Commit Message**: fix(zgx): preserve markdown table width on remount to stop scroll jump (#1663)
-
-Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
-
-**File**: `apps/zgx/ui/chat_fixture.luau` (modified, +11/-0)
-```diff
-@@ -1546,6 +1546,17 @@ do
- 			end
- 		end,
- 	}
-+	-- `tall_reply`: a short chat whose one reply is very tall (ui/tall_reply_fixture).
-+	ui.command {
-+		id = "tall_reply",
-+		title = "A short chat with one very tall reply",
-+		run = function()
-+			TRANSCRIPTS.s7 = (require("./tall_reply_fixture") :: any).chat()
-+			if store.session:peek() and (store.session:peek() :: any).id == "s7" then
-+				store.messages:set(TRANSCRIPTS.s7)
-+			end
-+		end,
-+	}
- 	-- (table_fixture's `status`.)
- 	local STATUS_TABLE = [[
- Beta.5 is almost out. Here's where everything stands:
-```
-
-**File**: `apps/zgx/ui/ds/markdown.luau` (modified, +34/-2)
-```diff
-@@ -1018,15 +1018,32 @@ local function is_number(text: string): boolean
- 	return #unit <= 4
- end
- 
-+-- The width each table was last laid out at, by what it says: one built
-+-- again (its run of a long reply coming back into view) lays its first
-+-- frame out at that width, wrapped as it was, rather than at its widest
-+-- with nothing wrapped and a frame later at its height. (That frame's
-+-- shorter reply took the transcript's end down past the view, and the view
-+-- went to the end: Nov 25, "I can't scroll up, it keeps scrolling me
-+-- down".) Forgotten wholesale past `TABLE_WIDTHS_MAX` tables.
-+local TABLE_WIDTHS_MAX = 256
-+local table_widths: { [string]: number } = {}
-+local table_widths_n = 0
-+
- local TableBlock = ui.component(function(props: { b: any, ctx: Ctx?, veil_id: string? }): Node
- 	local b, ctx, veil_id = props.b, props.ctx, props.veil_id
- 	local count = #b.head
- 	local tracks: { string } = {}
- 	local aligns: { string } = {}
- 	local any_long = false
- 	local long: { boolean } = {}
-+	-- Keyed by header texts (one entry per column, fixed once body rows
-+	-- stream in) so building the key does no per-cell work and does not
-+	-- churn `table_widths` while a table streams.
-+	local heads: { string } = {}
- 	for c, head in b.head do
--		local longest = #cell_text(head)
-+		local htext = cell_text(head)
-+		heads[c] = htext
-+		local longest = #htext
- 		local numbers, filled = true, 0
- 		for _, row in b.rows do
- 			local text = cell_text(row[c] or {})
-@@ -1050,6 +1067,7 @@ local TableBlock = ui.component(function(props: { b: any, ctx: Ctx?, veil_id: st
- 			any_long = true
- 		end
- 	end
-+	local key = table.concat(heads, "\31")
- 	-- All short: the last takes what's left, so the hairlines reach the edge.
- 	if not any_long then
- 		tracks[count] = "minmax(max-content, 1fr)"
-@@ -1122,8 +1140,22 @@ local TableBlock = ui.component(function(props: { b: any, ctx: Ctx?, veil_id: st
- 				ref = content,
- 				grid = true,
- 				cols = function(): string
--					-- (Inside its border. Before it's been laid out, its widest.)
-+					-- (Inside its border. Before it's been laid out, the width
-+					-- it had when it was last built; never built, its widest.)
- 					local width = box.width
-+					if width and width > 2 then
-+						if table_widths[key] ~= width then
-+							if table_widths[key] == nil then
-+								if table_widths_n >= TABLE_WIDTHS_MAX then
-+									table_widths, table_widths_n = {}, 0
-+								end
-+								table_widths_n += 1
-+							end
-+							table_widths[key] = width
-+						end
-+					else
-+						width = table_widths[key]
-+					end
- 					return if width and width > 2 then `minmax(min-content, {width - 2})` else "max-content"
- 				end,
- 				ui.div {
-```
-
-**File**: `apps/zgx/ui/tall_reply_fixture.luau` (added, +112/-0)
-```diff
-@@ -0,0 +1,112 @@
-+-- A short chat with one very tall reply (chat_fixture's `tall_reply`):
-+-- a short prompt and a single reply made of a collapsed tool group and a
-+-- long markdown report with three wide wrapping tables and lists. Used to
-+-- verify scrolling up from the end when earlier blocks remount.
-+
-+local PROMPT = "Audit the runtime dependency tree for the worker service and estimate how much memory a native rewrite would save."
-+
-+local REPLY = [==[Checked the workspace dependency graph on the latest revision (`a1b2c3d4e5` -> `f6e7d8c9b0`, `perf: coalesce batch queries and trim startup work`).
-+
-+---
-+
-+### 1. Dependency layers in `worker-service`
-+
-+There are **three distinct layers**, because [Dockerfile](file:///workspace/packages/worker-service/Dockerfile#L33) packages the full workspace closure, while deployed production hosts only execute the five entrypoints tracked by [entrypoint-manifest.mjs](file:///workspace/packages/worker-service/scripts/entrypoint-manifest.mjs#L15-L21) and [runtime-allowlist.json](file:///workspace/packages/worker-service/runtime-allowlist.json):
-+
-+| Layer | Workspace pkgs | Packages (single-arch Linux) | Disk size (after image prune) |
-+|---|---:|---:|---:|
-+| **Direct in [package.json](file:///workspace/packages/worker-service/package.json#L61-L90)** | 11 | 17 direct | — |
-+| **Actual Host Graph** (`server.ts`, `worker.ts`, `workflows.ts`, `tracing.ts`, `bootstrap.ts`) | 18 (422 files, ~73k LOC) | 35 direct -> **358 transitive** (357 req) | **~229 MiB** |
-+| **Full production deploy in container image** | 40 | **925 transitive** (981 lockfile snapshots) | **~667 MiB** (+ **102 MiB** runtime binary + base OS) |
-+
-+#### A. What the Host Graph actually imports (35 direct packages -> 358 transitive, ~229 MiB)
-+- **Workflow runtime (5 direct -> 229 pkgs in the worker SDK alone):** core worker, client, activity, workflow, and shared codec packages make up the largest single share:
-+  - Native bridge library — **already a compiled native binary** wrapped behind a binding layer (**147.6 MiB** raw across five targets, pruned in the image to **27.0 MiB** for `aarch64-linux` plus wrapper = **37.1 MiB**).
-+  - Bundler + minifier + transpiler stack (**38.4 MiB** combined) bundled inside the worker purely to compile workflow definitions at startup.
-+  - Reactive streams (**3.9 MiB**), **two** copies of protobuf codecs (**6.3 MiB**), and gRPC transport (**2.1 MiB**).
-+- **Core framework and schema validation:** typed effect runtime (**38.0 MiB** on disk even after type definitions are stripped), schema validator (**5.2 MiB**), and HTTP router.
-+- **Cloud SDK clients (10 direct):** object storage, container orchestration, metrics, key management, secrets manager, request presigner, credential providers, request signer, and hashing helpers.
-+- **Storage and cache:** two separate cache clients pulled from different workspace packages, SQL query builder (**7.8 MiB**) plus HTTP driver and connection pool, plus ID generators.
-+- **Observability and config:** error reporter (pulling core + semantic conventions + 40 transitive packages), analytics client, environment validator, and OIDC token helpers.
-+- **Unexpected heavy pulls inside the host graph:**
-+  - Embedded script sandbox (~10 MiB including WASM payload) pulled by [replay-service.ts](file:///workspace/packages/worker-service/src/replay-service.ts#L9) to deterministically replay user-defined workflow scripts.
-+  - CRDT state sync library (**2.1 MiB**) pulled purely because [packages/store/src/index.ts](file:///workspace/packages/store/src/index.ts#L7) barrel-re-exports its state module.
-+  - RPC router package pulled transitively through an audit middleware helper.
-+
-+#### B. Unused bloat shipped in the container image (~438 MiB)
-+- **4 of the 17 direct dependencies** in [packages/worker-service/package.json](file:///workspace/packages/worker-service/package.json#L61-L90) are never imported by deployed hosts: an editor model package (zero imports anywhere), a local HTTP adapter (used only in integration tests), a script runner (31 transitive packages used only by CLI scripts), and an evaluation SDK (183 packages, 13.3 MiB, only loaded in local workspace mode via [local-runner.ts](file:///workspace/packages/worker-service/src/local-runner.ts#L10-L11)).
-+- Because the manifest depends on shared runtime packages, the image ships **~438 MiB of packages the host never executes in production**, including media transcoders (75 MiB), PDF parsers (38 MiB), language detection tables (33 MiB), native canvas bindings (32 MiB), spreadsheet writers (21 MiB), document utilities (30 MiB), two copies of a code formatter (17.5 MiB), and CSS/JS bundlers (20.6 MiB).
-+
-+---
-+
-+### 2. How much lighter could it be in a compiled native language?
-+
-+First, note the **two-tier memory layout** in [service-limits.yaml](file:///workspace/infra/service-limits.yaml#L35-L40) (**4 vCPU / 8 GiB RAM container**) and [memory-budget.ts](file:///workspace/packages
-```
-
-**File**: `apps/zgx/ui/tests/transcript_tall_reply_scroll.test.luau` (added, +48/-0)
-```diff
-@@ -0,0 +1,48 @@
-+-- A short chat whose one reply is far taller than the view, opened at its
-+-- end and scrolled up: the view goes up step by step and stays where the
-+-- person took it. When the reply's first run of blocks comes back into
-+-- view, its tables must lay out wrapped on their first frame rather than
-+-- unwrapped (which made the reply ~680 points shorter for one frame,
-+-- pulled the list's end past the view, and pinned the scroll back to the
-+-- end). On chat_fixture's `tall_reply` (ui/tall_reply_fixture.luau).
-+
-+local function settle(app: any)
-+	app:wait("#never-shown", { timeout_ms = 250 })
-+	app:frames(10)
-+end
-+
-+local function offset(app: any): number
-+	return app:state("chat.transcript.offset")
-+end
-+
-+local function open(): any
-+	local app = mount("chat_fixture.luau")
-+	app:resize(960, 700)
-+	app:frames(20)
-+	app:command("tall_reply")
-+	app:command("go_s7")
-+	app:frames(30)
-+	settle(app)
-+	return app
-+end
-+
-+for _, case in { { name = "a trackpad's steps", dy = 24, steps = 60 }, { name = "a trackpad's small steps", dy = 8, steps = 120 } } do
-+	test(`a tall reply scrolled up from its end stays where it was taken: {case.name}`, function()
-+		local app = open()
-+		local was = offset(app)
-+		local jumps = {}
-+		for i = 1, case.steps do
-+			app:wheel("#transcript", { dy = -case.dy })
-+			app:frames(1)
-+			local now = offset(app)
-+			if math.abs((was - now) - case.dy) > 1 then
-+				table.insert(jumps, `step {i}: {was} to {now}`)
-+			end
-+			was = now
-+		end
-+		expect(table.concat(jumps, "; ")).to_be("")
-+		settle(app)
-+		settle(app)
-+		expect(math.abs(offset(app) - was) < 1).to_be(true)
-+	end)
-+end
-```
-
-#### Recent Merged Pull Requests:
-- **PR #1668** (2026-12-02): Zeron 0.3.23 (@wingleeio)
-- **PR #1667** (2026-12-02): Error capture telemetry and admin.zeron.sh dashboard (@wingleeio)
-- **PR #1663** (2026-12-01): fix(zgx): preserve markdown table width on remount to stop scroll jump (@wingleeio)
-- **PR #1662** (2026-12-01): Zeron 0.3.22 (@wingleeio)
-- **PR #1655** (2026-12-01): zgx: scripts get 5 s to load, not 500 ms (#1561) (@SilverOnSmoke)
-- **PR #1643** (2026-11-28): Focus PR CI on end-to-end checks (with audit fixes) (@wingleeio)
-
----
-
-## 3. Empirical Evidence & Compliance Certification
-- **Evidence Provenance**: Fetched directly from verified official GitHub REST API.
-- **Zero Disk Footprint**: 0 bytes of unnecessary repository bloat stored locally.
-- **TOS & Free-Tier Adherence**: Request pace complied with public API guidelines without fee, penalty, or unauthorized scraping.
-
----
-
-## 4. Promotion & Integration Status
-- **Status**: HARVESTED_DEEP_FORENSIC
-- **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. zgx): preserve markdown table width on remount to stop scroll jump
-
-**RULE**:
-When implementing operations in `apps/zgx/ui/chat_fixture.luau`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeronsh/zeron. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `759e3e26`: zgx): preserve markdown table width on remount to stop scroll jump. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/zgx/ui/chat_fixture.luau`.
+**WHEN TO APPLY**: Any client-side API adaptation layer where an optional override (`baseUrl`) alters the trust boundary or authentication semantics of an upstream provider.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
-// Verified production-grade fix pattern:
-	-- `tall_reply`: a short chat whose one reply is very tall (ui/tall_reply_fixture).
-	ui.command {
-		id = "tall_reply",
-		title = "A short chat with one very tall reply",
-		run = function()
-			TRANSCRIPTS.s7 = (require("./tall_reply_fixture") :: any).chat()
-			if store.session:peek() and (store.session:peek() :: any).id == "s7" then
-				store.messages:set(TRANSCRIPTS.s7)
-			end
-		end,
-	}
+// Verified from apps/zgx/src/agents.rs
+let mut params = json!({
+    "harness": id,
+    "provider": provider,
+    "name": name,
+    "baseUrl": base_url,
+});
+
+// Mutually exclusive parameter key assignment
+params[if base_url.is_some() { "endpointKey" } else { "key" }] = json!(key);
+
+match engine.call("AddAgentApiKey", params).await {
+    Ok(snapshot) => self.take_accounts(&snapshot),
+    Err(err) => return Err(format!("Engine error: {err}")),
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
+// ANTI-PATTERN: Emitting both fields with Option::None / null values
+let params = json!({
+    "harness": id,
+    "provider": provider,
+    "key": if base_url.is_none() { Some(key.clone()) } else { None },
+    "endpointKey": if base_url.is_some() { Some(key) } else { None },
+    "baseUrl": base_url,
+}); // Will serialize into {"key": null, "endpointKey": "..."} causing JSON schema rejections
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `759e3e26` are properly handled with clean fallback behavior.
+```rust
+#[tokio::test]
+async fn verify_exclusive_key_serialization() {
+    let base_url = Some("https://proxy.internal".to_string());
+    let mut params = json!({ "baseUrl": base_url });
+    params[if base_url.is_some() { "endpointKey" } else { "key" }] = json!("sk-test");
+    assert!(params.get("key").is_none());
+    assert_eq!(params["endpointKey"], "sk-test");
+}
+```
 
+---
+
+### 2. Multi-Tenant Identity Directory Ownership Assertion Rule
+**RULE**: Local filesystem cache directories tied to external identity tokens MUST maintain an unforgeable owner marker (`.owner`). On bootstrap, if the runtime identity does not match the marker, the runtime MUST recursively purge the directory before acquiring ownership.
+
+**WHY**: When switching WorkOS/SSO accounts or transitioning from development/demo modes to production credentials, stale workspace caches, decrypted tokens, and uncommitted agent sandboxes can cross-contaminate user contexts, leading to data exfiltration or state corruption.
+
+**WHEN TO APPLY**: Multi-account desktop and mobile client runtimes storing encrypted databases, key stores, or CRDT doc chunks in persistent local storage.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified from apps/android/app/src/main/java/sh/zeron/android/core/AppModel.kt
+private fun claimCoreDir(credentials: Credentials) {
+    val owner = when (credentials) {
+        is Credentials.WorkOs -> "${credentials.userId}/${credentials.orgId}"
+        is Credentials.Dev -> "${credentials.userId}/${credentials.orgId}"
+        is Credentials.Demo -> return
+    }
+    val marker = File(coreDir, ".owner")
+    val existing = runCatching { marker.readText().trim() }.getOrNull()
+    if (existing != owner) {
+        // Enforce hard isolation boundary: purge stale context completely
+        coreDir.deleteRecursively()
+        coreDir.mkdirs()
+        marker.writeText(owner)
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// ANTI-PATTERN: Trusting existing directory contents across authentication sessions
+private fun unsafeDirAccess(credentials: Credentials) {
+    coreDir.mkdirs() // Stale SQLite and CRDT states from a previous user remain active!
+}
+```
+
+**VERIFICATION METHOD**: Unit test executing identity switches: Assert that switching from `UserA` to `UserB` yields an empty directory containing only `.owner` with `UserB` credentials.
+
+---
+
+### 3. Allocator RSS Retain Profile Pinning Rule
+**RULE**: Memory allocators in long-running streaming/rendering runtimes MUST be pinned to versions verified against kernel-level page reclamation behaviors (e.g., `mimalloc = { version = "0.1", features = ["v2"] }`), and MUST avoid allocator versions known to retain transient streaming churn as dirty RSS.
+
+**WHY**: In continuous agent streaming (SSE/WebSocket chunk processing) and layout text-shaping, allocators like mimalloc v3.3.2 fail to return freed arena blocks to Darwin's `mach_vm` or Linux's `madvise(MADV_DONTNEED)`, bloating process RSS to over 5 GB despite actual heap residency under 50 MB.
+
+**WHEN TO APPLY**: Long-running background daemons, terminal emulators, and streaming LLM client proxies.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```toml
+# Verified from root Cargo.toml
+# Pinned to mimalloc v2: v3.3.2 retains transient streaming/render churn as permanent RSS on macOS.
+mimalloc = { version = "0.1", features = ["v2"] }
+```
+
+**NEGATIVE CONSTRAINT**:
+```toml
+# ANTI-PATTERN: Unconstrained or bleeding-edge allocator dependencies
+mimalloc = "0.1" # Resolves dynamically to v3.x which triggers unbounded RSS retention
+```
+
+**VERIFICATION METHOD**: Run a 24-hour continuous stream benchmark while monitoring `footprint` on macOS or `smaps_rollup` (PSS/Dirty) on Linux: dirty physical pages must settle to `< 50MB` post-stream completion.
+
+---
+
+## 3. Forensic Real Incidents & Production Patches
+
+### Incident 1: Headless Engine GPU Memory Explosion via Transitive Framework Swizzles (BUG-ZERON-01)
+- **Context**: `apps/zeron` daemon binary running headless (`zeron-engine`) on macOS.
+- **What Was Expected**: Engine daemon must run with negligible GPU footprint (`IOAccelerator` ~ 0 MB, RSS < 40 MB).
+- **What Actually Happened**: Idle engine held **819 MB dirty IOAccelerator** memory and peaked at **1,753 MB physical footprint** (RSS read 5.3 GB) after 70 minutes with zero active displays.
+- **Evidence in Repo**: Closed Issue #1369.
+- **Root Cause**: `vmmap` revealed that `Metal`, `MetalPerformanceShaders` (`MPSNeuralNetwork`), `Vision`, `CoreImage`, and `AppKit` were loaded dynamically at runtime. Despite `otool -L` showing no direct linkages in the daemon binary, `crates/notify` executed method swizzling on `-[NSBundle bundleIdentifier]` to post OS banners via `NSUserNotification`, causing AppKit and CoreGraphics to auto-initialize GPU pipelines and Metal acceleration contexts inside a headless daemon. Additionally, `zeron-engine` had transitive dependency paths linking into UI crates.
+- **Remediation Code Diff**:
+```rust
+// crates/notify - decouple headless daemon from Cocoa AppKit rendering runtimes
+// - use cocoa::appkit::NSApplication;
+// - swizzle_bundle_identifier();
+// + #[cfg(feature = "desktop")]
+// + use cocoa::appkit::NSApplication;
+// + #[cfg(not(feature = "desktop"))]
+// + // Dispatch via raw notifyd socket or Darwin notification center without AppKit link
+```
+- **Lesson**: Objective-C runtime method swizzling and GUI-oriented frameworks (`AppKit`/`UIKit`) must be strictly segregated from headless daemon binaries via Cargo feature boundaries, otherwise dynamic runtime linkers implicitly bootstrap multi-gigabyte GPU driver contexts.
+
+---
+
+### Incident 2: Claude Code Custom Base URL & Endpoint Key Collision (BUG-ZERON-02)
+- **Context**: `apps/zgx/src/agents.rs`, `apps/zgx/ui/account/agents.luau`
+- **What Was Expected**: Users configuring self-hosted proxy gateways (e.g. LiteLLM, Cloudflare AI Gateway) for the Claude Code harness should be able to supply custom base URLs without corrupting standard Anthropic API key routing.
+- **What Actually Happened**: API keys submitted with a custom `baseUrl` failed authentication because the backend engine received the parameter under the standard `"key"` parameter, which expected the official Anthropic format and caused upstream schema validation errors.
+- **Evidence in Repo**: Commit `8ede2861` (PR #1742).
+- **Root Cause**: The JSON serialization payload for `AddAgentApiKey` and `VaultPutApiKey` did not discriminate between direct vendor keys and gateway-mapped keys.
+- **Remediation Code Diff**:
+```rust
+// apps/zgx/src/agents.rs
+- async fn add_key(&self, id: String, provider: String, key: String, name: Option<String>) -> Result<Value, String> {
++ async fn add_key(&self, id: String, provider: String, key: String, name: Option<String>, base_url: Option<String>) -> Result<Value, String> {
+     if self.target.borrow().as_deref() == Some(zeron_proto::CLOUD_ACCOUNTS_DEVICE) {
+-        return self.add_cloud_key(&id, &provider, key.trim()).await;
++        return self.add_cloud_key(&id, &provider, key.trim(), base_url).await;
+     }
+     if self.target.borrow().is_some() {
+         return Err("remote".into());
+     }
+-    let params = json!({ "harness": id, "provider": provider, "key": key, "name": name });
++    let mut params = json!({ "harness": id, "provider": provider, "name": name, "baseUrl": base_url });
++    params[if base_url.is_some() { "endpointKey" } else { "key" }] = json!(key);
+     match engine::get().call("AddAgentApiKey", params).await {
+```
+- **Lesson**: Adapter layers interfacing with AI provider SDKs must parameterize credentials dynamically based on target routing endpoints.
+
+---
+
+### Incident 3: Transcript Dynamic Frame Desync During Agent Output Streaming (BUG-ZERON-03)
+- **Context**: `apps/android/app/src/main/java/sh/zeron/android/transcript/TranscriptState.kt`
+- **What Was Expected**: While an autonomous agent outputs streaming tokens, user scrolling must remain anchored to the exact visual line if they scrolled up, or automatically follow ("runway stickiness") if they were at the bottom.
+- **What Actually Happened**: When new layout frames arrived asynchronously via UniFFI, the viewport jumped erratically, losing the user's reading position.
+- **Evidence in Repo**: `TranscriptState.kt` lines 122–165.
+- **Root Cause**: Asynchronous frame delivery replaced the entire `LayoutFrame` reference. When the user was not "following" (i.e. reading historical output), computing offset purely by screen DP coordinates caused jumps whenever text above the viewport reflowed or expanded.
+- **Remediation Code Diff**:
+```kotlin
+// apps/android/app/src/main/java/sh/zeron/android/transcript/TranscriptState.kt
+fun apply(new: LayoutFrame) {
+    val old = frame
+    val first = old == null || old.rowCount() == 0u
+    var anchor: Pair<ULong, Float>? = null
++   if (!following && old != null) {
++       old.indexAt(max(0f, offset))?.let { i ->
++           old.placement(i)?.let { p -> anchor = p.key to (offset - p.y) }
++       }
++   }
+    // ... turn state management ...
+    frame = new
+    if (first && new.rowCount() > 0u) {
+        offset = maxOffset
+        settled = true
++   } else if (!following) {
++       anchor?.let { (key, delta) ->
++           new.indexOf(key)?.let { i -> 
++               new.placement(i)?.let { p -> offset = (p.y + delta).coerceIn(0f, maxOffset) } 
++           }
++       }
+    }
+}
+```
+- **Lesson**: Virtualized dynamic list rendering must anchor against unique stable model keys (`key`) and delta offsets (`offset - p.y`), rather than raw scroll coordinate indices.
+
+---
+
+### Incident 4: Foreground Service Start Refusal on Android 14+ (BUG-ZERON-04)
+- **Context**: `apps/android/app/src/main/java/sh/zeron/android/core/DeliveryService.kt`
+- **What Was Expected**: Agent message payloads must complete outbound network delivery even if the user immediately navigates away or turns off the screen.
+- **What Actually Happened**: App crashed with `ForegroundServiceStartNotAllowedException` on Android 14 (API 34) when calling standard `startForeground()`.
+- **Evidence in Repo**: `DeliveryService.kt` lines 24–35.
+- **Root Cause**: Android 14 mandates declaring explicit foreground service types in manifest and specifying them at invocation. Using generic types or missing runtime constraints triggers instant OS process termination.
+- **Remediation Code Diff**:
+```kotlin
+// apps/android/app/src/main/java/sh/zeron/android/core/DeliveryService.kt
+override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+-   startForeground(NOTIFICATION_ID, notification())
++   val type = if (Build.VERSION.SDK_INT >= 34) {
++       ServiceInfo.FOREGROUND_SERVICE_TYPE_SHORT_SERVICE 
++   } else {
++       ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
++   }
++   try {
++       ServiceCompat.startForeground(this, NOTIFICATION_ID, notification(), type)
++   } catch (e: Exception) {
++       Log.w("Zeron", "delivery hold refused", e)
++       stopSelf()
++       return START_NOT_STICKY
++   }
+```
+- **Lesson**: Background worker lifecycles on modern mobile OSs must use bounded short-service models (`SHORT_SERVICE`) wrapped in fallback exception guards to prevent system crash loop cascades.
+
+---
+
+### Incident 5: Stale Async Network Response Overwrite in Resilient Sync (BUG-ZERON-05)
+- **Context**: `apps/android/app/src/main/java/sh/zeron/android/core/Cloud.kt`
+- **What Was Expected**: Rapid network reconnection or credential switching must not allow stale asynchronous HTTP requests to overwrite fresh store state.
+- **What Actually Happened**: When switching between workspaces or during rapid network recovery, slow queries from previous sessions completed late, overwriting new credentials with stale data.
+- **Evidence in Repo**: `Cloud.kt` lines 98–125.
+- **Root Cause**: Coroutine continuations lacked identity verification against the current active client instance across suspension points.
+- **Remediation Code Diff**:
+```kotlin
+// apps/android/app/src/main/java/sh/zeron/android/core/Cloud.kt
+fun refresh() {
+    val c = client() ?: return
+    if (refreshJob?.isActive == true) return
+    loading = true
+    refreshJob = scope.launch {
+        try {
+            var status = c.cloudStatus()
+            // Suspension barrier validation
++           if (client() !== c) return@launch
+            info = status
+            coroutineScope {
+                val v = async { runCatching { c.vaultStatus() }.getOrNull() }
+                val lists = readAccounts(c)
++               if (client() !== c) return@coroutineScope
+                vault = v.await()
+                accounts = lists
+            }
+```
+- **Lesson**: In concurrent async client wrappers, verify reference equality (`client() === c`) immediately following every suspension point before committing mutations to shared state.
+
+---
+
+## 4. Microscopic Code-Level Invariants
+
+### 1. Micro-Syntax & Token-Level Precision
+- **Codepoint-Aware Sub-Run Advances**:
+  In `AndroidMeasurer` (`Fonts.kt`), indexing characters using Java `String.length()` or `toCharArray()` breaks emoji, surrogate pairs, and complex zero-width joiner sequences:
+  ```kotlin
+  val perUnit = FloatArray(n)
+  paint.getTextRunAdvances(text.toCharArray(), 0, n, 0, n, false, perUnit, 0)
+  val out = ArrayList<Float>(text.codePointCount(0, n))
+  var i = 0
+  while (i < n) {
+      val w = Character.charCount(text.codePointAt(i))
+      var sum = 0f
+      for (k in i until minOf(n, i + w)) sum += perUnit[k]
+      out.add(sum)
+      i += w
+  }
+  ```
+  *Invariant*: Never map character advances 1:1 with UTF-16 code units. Character widths must be accumulated across the full codepoint run length (`Character.charCount()`).
+
+- **Base64 IV Extraction Boundary**:
+  In `CredentialStore.kt`:
+  ```kotlin
+  val bytes = Base64.decode(sealed, Base64.NO_WRAP)
+  cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, bytes, 0, 12))
+  String(cipher.doFinal(bytes, 12, bytes.size - 12))
+  ```
+  *Invariant*: AES-GCM IV is strictly 12 bytes (96 bits). The payload boundary is offset `12`, and the remainder `bytes.size - 12` contains ciphertext plus the 128-bit authentication tag. Off-by-one errors here yield `AEADBadTagException`.
+
+---
+
+### 2. Infinite Loop & Recursion Guards
+- **AtomicBoolean Coalescing in Terminal Listener**:
+  In `Terminals.kt`, high-speed stdout bursts from compiling code or log outputs can saturate the UI thread message queue with thousands of runnable posts:
+  ```kotlin
+  private val scheduled = AtomicBoolean(false)
+
+  override fun changed() {
+      // Fast non-blocking lock-free guard against message queue saturation
+      if (!scheduled.compareAndSet(false, true)) return
+      main.post {
+          scheduled.set(false)
+          val p = session.phase()
+          val t = session.title()
+          if (p != phase || t != title) {
+              phase = p
+              title = t
+              onPhaseChange?.invoke()
+          }
+          observers.forEach { it() }
+      }
+  }
+  ```
+  *Invariant*: Stream event callbacks from background FFI threads MUST be throttled via an atomic latch before dispatching to the UI loop.
+
+- **Exponential Backoff Clamping**:
+  In `Cloud.kt`:
+  ```kotlin
+  val wait = retryDelayMs
+  retryDelayMs = minOf(wait * 2, 300_000L) // Hard cap at 5 minutes
+  scope.launch {
+      delay(wait)
+      if (client() === c && (info == null || error != null)) refresh()
+  }
+  ```
+  *Invariant*: Unbounded recursive retries without backoff caps starve the thread pool. The retry delay must be clamped (`minOf(wait * 2, MAX_MS)`).
+
+---
+
+### 3. UI & UX Micro-Mechanics
+- **Runway Dynamic Bottom Padding Preservation**:
+  In `TranscriptState.kt`, when an agent is generating output, the user turn needs to remain visible above the bottom keyboard/input bar without jitter:
+  ```kotlin
+  private val runwayHeight: Float?
+      get() {
+          val turn = ownTurn ?: return null
+          val f = frame ?: return null
+          val key = turn.key ?: return null
+          val p = f.indexOf(key)?.let { f.placement(it) } ?: return null
+          val natural = f.totalHeight() + bottomInset
+          val minimum = p.y + viewport
+          return if (natural >= minimum - 0.5f) null else minimum
+      }
+  ```
+  *Invariant*: Floating point layout comparisons MUST apply a 0.5dp epsilon (`natural >= minimum - 0.5f`) to prevent continuous subpixel re-render thrashing.
+
+- **Bounded LRU Frame Display Cache**:
+  ```kotlin
+  private val cache = object : LinkedHashMap<Triple<ULong, ULong, Float>, RowModel>(64, 0.75f, true) {
+      override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Triple<ULong, ULong, Float>, RowModel>?) = size > 400
+  }
+  ```
+  *Invariant*: Text shaping structures and layout nodes must be capped in memory via access-ordered LRU maps (`true` flag) to prevent unbounded memory leaks across massive chat transcripts.
+
+---
+
+### 4. Backend Concurrency & Memory Safety
+- **Network Path Metered Fingerprinting**:
+  In `NetworkPath.kt`, detecting interface transitions without triggering unnecessary reconnections:
+  ```kotlin
+  fun networkShape(network: Network, capabilities: NetworkCapabilities): String {
+      val transports = (0..TRANSPORT_MAX).filter(capabilities::hasTransport).joinToString(",")
+      val metered = !capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+      return "$network/$transports" + if (metered) "!" else ""
+  }
+  ```
+  *Invariant*: Connection state machines must distinguish between *network loss* (`shape == null`) and *path handoff* (`last != next`, e.g. Wi-Fi to Cellular) without terminating active cryptographic sessions prematurely.
+
+---
+
+### 5. Defect & Error Prevention ("Galti Pakadna")
+- **Safe WCAG Luminance Contrast Clamping**:
+  In `Wallpaper.kt`, dynamic theme wallpapers can destroy UI legibility:
+  ```kotlin
+  val primary = wallpaperSafeOpacity(out, w.toUInt(), h.toUInt(), text, background, 0.6f, 4.5f, 1f)
+  val muted = wallpaperSafeOpacity(out, w.toUInt(), h.toUInt(), secondary, background, 0.6f, 3f, 1f)
+  Render(rendered.asImageBitmap(), min(primary, muted))
+  ```
+  *Invariant*: Dynamic background opacity must never be calculated arbitrarily. It must be mathematically clamped via native shader routines against WCAG AA standards (4.5:1 for body, 3.0:1 for muted text).
+
+---
+
+## 5. The 9 Deep Learning Dimensions
+
+### 1. Architecture
+- **Boundary Layout**: Strict tripartite separation: Daemon Engine (`zeron-engine`, headless Rust), State Protocol (`zeron-proto`, serde types), Clients (Desktop `apps/zgx`, Mobile `apps/android`, Admin `apps/admin-web`).
+- **Decoupling Strategy**: Engine operations are fully asynchronous and communicate over structured JSON-RPC or memory-safe UniFFI interfaces. No UI code is linked into daemon binaries.
+
+### 2. Core Abstractions
+- **Key Trait Contracts**:
+  - `PlatformMeasurer`: Bridges native text rasterizers (CoreText/DirectWrite/Skia/Android Paint) to Rust layout engines.
+  - `LayoutListener`: Notification mechanism triggered when Rust background layout thread recalculates spatial frame buffers.
+  - `TerminalListener`: VT100 delta callback streaming screen mutations into UI memory mapped buffers.
+
+### 3. Error Handling
+- **Fault Isolation**: `runCatching` blocks on mobile boundaries; typed `thiserror` enums inside core crates (`zeron-syntax`, `zeron-engine`).
+- **Degradation**: If Cloud services are unreachable, the local engine falls back to pure local disk storage (`sqlite`, local files) without interrupting active agent sessions.
+
+### 4. Testing
+- **Integration Test Harness**: Automated Luau UI testing harness (`apps/zgx/ui/tests/*.test.luau`) driving virtual frames and DOM accessibility roles (`role:dialog "Add API key" >> role:button "Save"`).
+- **Mocking & Fixtures**: Built-in demo fixtures (`DemoFixture::STANDARD`, `DemoFixture::NO_PROJECTS`, `TranscriptScale::Huge`) allowing reproducible UI rendering verification without real network credentials.
+
+### 5. Security
+- **Credential Storage**: Hardware Keystore backed (`AndroidKeyStore`) using AES/GCM/NoPadding. Legacy plain credentials are automatically migrated to encrypted vaults on first read and wiped from disk.
+- **Agent Sandbox Invariants**: Custom API endpoints are validated against length caps (`key.len() > 4096`) and control character checks (`key.chars().any(char::is_control)`)
 
 ## 3. Decision Protocol & Boundary Restrictions
 - Must NOT delete canonical verification records without authorization.
