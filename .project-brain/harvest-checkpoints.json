@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T18:57:51.371Z",
+  "last_updated": "2026-12-06T19:07:59.756Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "fc9c89ff2a911afa8beac64c3196a512a26b4d82dd3faaf2e70f35f7e2c57b34",
-      "verified_at": "2026-12-06T10:42:00.767Z",
+      "content_hash": "4ce87fcc11af2f3588e8b03187f47b0baeec4ca78c48e7cd096fe5a0ce4664f1",
+      "verified_at": "2026-12-06T19:07:59.756Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T10:42:00.767Z"
+      "last_updated": "2026-12-06T19:07:59.756Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -10776,14 +10776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zeromicro-go-zero",
-      "content_hash": "6187ea2ac39b185590ad7bc0cd12b3280992f4dfa228d803fbdd83d82b67ddf6",
-      "verified_at": "2026-12-05T19:15:52.581Z",
+      "content_hash": "05cf8851f13a5ef5fde90340ed5a02153400236ad953a0ccf29122b9a7f95074",
+      "verified_at": "2026-12-06T19:07:56.413Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T19:15:52.581Z"
+      "last_updated": "2026-12-06T19:07:56.413Z"
     },
     "t8y2/dbx": {
       "repository": "t8y2/dbx",

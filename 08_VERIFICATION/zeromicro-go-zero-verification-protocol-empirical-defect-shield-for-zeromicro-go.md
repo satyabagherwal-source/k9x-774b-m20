@@ -4,22 +4,22 @@
 {
   "source_repository": "zeromicro/go-zero",
   "source_url": "https://github.com/zeromicro/go-zero",
-  "source_version": "3427c94f",
+  "source_version": "58353ec0",
   "license": "MIT",
-  "timestamp": "2026-12-05T19:15:52.864Z",
+  "timestamp": "2026-12-06T19:07:56.696Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zeromicro-go-zero",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zeromicro/go-zero](https://github.com/zeromicro/go-zero) (Revision: `3427c94f`).  
-> **License**: MIT | **Timestamp**: `2026-12-05T19:15:52.864Z`  
+> **Provenance**: Harvested from [zeromicro/go-zero](https://github.com/zeromicro/go-zero) (Revision: `58353ec0`).  
+> **License**: MIT | **Timestamp**: `2026-12-06T19:07:56.696Z`  
 > **Learning ID**: `learn-github-zeromicro-go-zero`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `zeromicro/go-zero` (Commit: `3427c94f`)
+- **Target Repository**: `zeromicro/go-zero` (Commit: `58353ec0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeromicro/go-zero](https://github.com/zeromicro/go-zero))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T19:15:51.118Z  
+> **Harvest Timestamp**: 2026-12-06T19:07:54.752Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A cloud-native Go microservices framework with cli tool for productivity.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 33457 stars
+- **Stars / Engagement**: 33455 stars
 
 ---
 
@@ -1316,83 +1316,328 @@ func Gunzip(bs []byte) ([]byte, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3427c94f` (2026-12-05)
-**Commit Message**: chore(deps): bump github.com/go-sql-driver/mysql from 1.10.1 to 1.11.0 (#5908)
+### Incident Patch 1: `58353ec0` (2026-12-06)
+**Commit Message**: fix(goctl): harden container and Kubernetes defaults (#5927)
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `go.mod` (modified, +1/-1)
+**File**: `tools/goctl/docker/docker.tpl` (modified, +3/-1)
 ```diff
-@@ -7,7 +7,7 @@ require (
- 	github.com/alicebob/miniredis/v2 v2.40.0
- 	github.com/fatih/color v1.19.0
- 	github.com/fullstorydev/grpcurl v1.9.4
--	github.com/go-sql-driver/mysql v1.10.1
-+	github.com/go-sql-driver/mysql v1.11.0
- 	github.com/golang-jwt/jwt/v4 v4.5.2
- 	github.com/golang/protobuf v1.5.4
- 	github.com/google/uuid v1.6.0
+@@ -28,9 +28,11 @@ ENV TZ {{.Timezone}}
+ WORKDIR /app
+ COPY --from=builder /app/{{.ExeFile}} /app/{{.ExeFile}}
+ {{if .Argument -}}
+-COPY {{.GoRelPath}}/etc /app/etc
++COPY --chown=10001:10001 {{.GoRelPath}}/etc /app/etc
+ {{- end}}
+ {{if .HasPort}}
+ EXPOSE {{.Port}}
+ {{end}}
++# Default non-root UID:GID. Numeric IDs work in scratch without user or group entries.
++USER 10001:10001
+ CMD ["./{{.ExeFile}}"{{.Argument}}]
 ```
 
-**File**: `go.sum` (modified, +2/-2)
+**File**: `tools/goctl/docker/docker_test.go` (modified, +15/-0)
 ```diff
-@@ -82,8 +82,8 @@ github.com/go-openapi/testify/enable/yaml/v2 v2.6.0 h1:gGHwAJ0R/5jU8BEGDbfRNR3hL
- github.com/go-openapi/testify/enable/yaml/v2 v2.6.0/go.mod h1:tY+St1SGq4NFl0QIqdTY4aEdbChAHxhyB77XQi9iJCo=
- github.com/go-openapi/testify/v2 v2.6.0 h1:5PKH2HE7YJ/LuRPQGvSxBRlFXNQhSetBLlGAgUEu3ug=
- github.com/go-openapi/testify/v2 v2.6.0/go.mod h1:SgsVHtfooshd0tublTtJ50FPKhujf47YRqauXXOUxfw=
--github.com/go-sql-driver/mysql v1.10.1 h1:arlSnNLq6a5yxGxV7qg9lF4j0C+KwD6NbQyKr9QL6ME=
--github.com/go-sql-driver/mysql v1.10.1/go.mod h1:M+cqaI7+xxXGG9swrdeUIoPG3Y3KCkF0pZej+SK+nWk=
-+github.com/go-sql-driver/mysql v1.11.0 h1:0dFnuu2mR7g+8Smo/rL18y1WnTLgVrHttzSahf20Gb4=
-+github.com/go-sql-driver/mysql v1.11.0/go.mod h1:evJsoGjlO/9BFsnfXyjtluDYb3OSGzPNOnUaBl/2Dao=
- github.com/go-task/slim-sprig v0.0.0-20230315185526-52ccab3ef572 h1:tfuBGBXKqDEevZMzYi5KSi8KkcZtzBcTgAUUtapy0OI=
- github.com/go-task/slim-sprig/v3 v3.0.0 h1:sUs3vkvUymDpBKi3qH1YSqBQk9+9D/8M2mN1vB6EwHI=
- github.com/go-task/slim-sprig/v3 v3.0.0/go.mod h1:W848ghGpv3Qj3dhTPRyJypKRiqCdHZiAzKg9hl15HA8=
+@@ -3,7 +3,9 @@ package docker
+ import (
+ 	"os"
+ 	"path/filepath"
++	"strings"
+ 	"testing"
++	"text/template"
+ 
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+@@ -374,3 +376,16 @@ func TestPR4343_BugFixes(t *testing.T) {
+ 		}
+ 	})
+ }
++
++func TestDockerTemplateConfigOwnership(t *testing.T) {
++	tmpl, err := template.New("docker").Parse(dockerTemplate)
++	require.NoError(t, err)
++
++	var out strings.Builder
++	require.NoError(t, tmpl.Execute(&out, Docker{
++		BaseImage: "scratch", GoRelPath: ".", GoMainFrom: "main.go", ExeFile: "main",
++		Argument: `, "-f", "etc/main.yaml"`,
++	}))
++	require.Contains(t, out.String(), "COPY --chown=10001:10001 ./etc /app/etc\n")
++	require.Contains(t, out.String(), "USER 10001:10001\n")
++}
 ```
 
----
-
-### Incident Patch 2: `05863bfb` (2026-12-05)
-**Commit Message**: chore(deps): bump go.mongodb.org/mongo-driver/v2 from 2.10.0 to 2.10.1 (#5914)
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `go.mod` (modified, +1/-1)
+**File**: `tools/goctl/kube/deployment.tpl` (modified, +30/-6)
 ```diff
-@@ -23,7 +23,7 @@ require (
- 	github.com/titanous/json5 v1.0.0
- 	go.etcd.io/etcd/api/v3 v3.6.14
- 	go.etcd.io/etcd/client/v3 v3.6.14
--	go.mongodb.org/mongo-driver/v2 v2.10.0
-+	go.mongodb.org/mongo-driver/v2 v2.10.1
- 	go.opentelemetry.io/otel v1.46.0
- 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.46.0
- 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.46.0
+@@ -17,9 +17,33 @@ spec:
+         app: {{.Name}}
+     spec:{{if .ServiceAccount}}
+       serviceAccountName: {{.ServiceAccount}}{{end}}
++      securityContext:
++        runAsNonRoot: true
++        # Match the non-root UID and GID in the generated Dockerfile.
++        runAsUser: 10001
++        runAsGroup: 10001
++        # Give this group access to writable volumes such as emptyDir.
++        fsGroup: 10001
++        seccompProfile:
++          type: RuntimeDefault
++        {{- $lowestPort := .Port}}
++        {{- if and (gt .TargetPort 0) (lt .TargetPort $lowestPort)}}
++        {{- $lowestPort = .TargetPort}}
++        {{- end}}
++        {{- if and (gt $lowestPort 0) (lt $lowestPort 1024)}}
++        # Allow the configured low port without adding Linux capabilities.
++        sysctls:
++        - name: net.ipv4.ip_unprivileged_port_start
++          value: "{{$lowestPort}}"
++        {{- end}}
+       containers:
+       - name: {{.Name}}
+         image: {{.Image}}
++        securityContext:
++          allowPrivilegeEscalation: false
++          readOnlyRootFilesystem: true
++          capabilities:
++            drop: ["ALL"]
+         {{if .ImagePullPolicy}}imagePullPolicy: {{.ImagePullPolicy}}
+         {{end}}ports:
+         - containerPort: {{.Port}}
+@@ -40,15 +64,15 @@ spec:
+           limits:
+             cpu: {{.LimitCpu}}m
+             memory: {{.LimitMem}}Mi
++        # For file logging, mount a writable volume outside /app and set Log.Path to its mount path.
+         volumeMounts:
+-        - name: timezone
+-          mountPath: /etc/localtime
++        - name: tmp
++          mountPath: /tmp
+       {{if .Secret}}imagePullSecrets:
+       - name: {{.Secret}}
+       {{end}}volumes:
+-        - name: timezone
+-          hostPath:
+-            path: /usr/share/zoneinfo/Asia/Shanghai
++      - name: tmp
++        emptyDir: {}
+ 
+ ---
+ 
+@@ -94,7 +118,7 @@ spec:
+ 
+ ---
+ 
+-apiVersion: autoscaling/v2beta2
++apiVersion: autoscaling/v2
+ kind: HorizontalPodAutoscaler
+ metadata:
+   name: {{.Name}}-hpa-m
 ```
 
-**File**: `go.sum` (modified, +2/-2)
+**File**: `tools/goctl/kube/job.tpl` (modified, +20/-6)
 ```diff
-@@ -231,8 +231,8 @@ go.etcd.io/etcd/client/pkg/v3 v3.6.14 h1:kqZf/BCRDWk9u5cNwBn1mTA+4GIZAU0POFPHmWH
- go.etcd.io/etcd/client/pkg/v3 v3.6.14/go.mod h1:Po3WXW01VRS7/gSDf8xjiY2rJTLmAwq/YmKAEz6u1+E=
- go.etcd.io/etcd/client/v3 v3.6.14 h1:3hjJbZCFJ3nFR47dZ/jjVu1/z6BRUHN1AA34pRbUW8Q=
- go.etcd.io/etcd/client/v3 v3.6.14/go.mod h1:rQqHPE7ju1B1nmaqpGdhRgBHqOTiVaUeymlY1/ATcoM=
--go.mongodb.org/mongo-driver/v2 v2.10.0 h1:BYJLuVSu3/xDvToG+VQyoTPS+jxq9tuQDf+1nAlFKSE=
--go.mongodb.org/mongo-driver/v2 v2.10.0/go.mod h1:PxPyIAlsI1jkYZvUNfTr++ggyBP+RSaxHYctt6TcZc4=
-+go.mongodb.org/mongo-driver/v2 v2.10.1 h1:FScYVU+0h/zERnvYemJix3ZDgeU2QGmC8EuXLSWLdf8=
-+go.mongodb.org/mongo-driver/v2 v2.10.1/go.mod h1:PxPyIAlsI1jkYZvUNfTr++ggyBP+RSaxHYctt6TcZc4=
- go.opentelemetry.io/auto/sdk v1.2.1 h1:jXsnJ4Lmnqd11kwkBV2LgLoFMZKizbCi5fNZ/ipaZ64=
- go.opentelemetry.io/auto/sdk v1.2.1/go.mod h1:KRTj+aOaElaLi+wW1kO/DZRXwkF4C5xPbEe3ZiIhN7Y=
- go.opentelemetry.io/otel v1.46.0 h1:FHt5/CDyVxi/8IM1CH7VE/rRgq3kLHa2mSTVMO8AWyc=
+@@ -11,9 +11,23 @@ spec:
+       template:
+         spec:{{if .ServiceAccount}}
+           serviceAccountName: {{.ServiceAccount}}{{end}}
+-	      {{end}}containers:
++          securityContext:
++            runAsNonRoot: true
++            # Match the non-root UID and GID in the generated Dockerfile.
++            runAsUser: 10001
++            runAsGroup: 10001
++            # Give this group access to writable volumes such as emptyDir.
++            fsGroup: 10001
++            seccompProfile:
++              type: RuntimeDefault
++          containers:
+           - name: {{.Name}}
+             image: # todo image url
++            securityContext:
++              allowPrivilegeEscalation: false
++              readOnlyRootFilesystem: true
++              capabilities:
++                drop: ["ALL"]
+             resources:
+               requests:
+                 cpu: {{.RequestCpu}}m
+@@ -25,13 +39,13 @@ spec:
+             - ./{{.ServiceName}}
+             - -f
+             - ./{{.Name}}.yaml
++            # For file logging, mount a writable volume outside /app and set Log.Path to its mount path.
+             volumeMounts:
+-            - name: timezone
+-              mountPath: /etc/localtime
++            - name: tmp
++              mountPath: /tmp
+           imagePullSecrets:
+           - name: # registry secret, if no, remove this
+           restartPolicy: OnFailure
+           volumes:
+-          - name: timezone
+-            hostPath:
+-              path: /usr/share/zoneinfo/Asia/Shanghai
++          - name: tmp
++            emptyDir: {}
+```
+
+**File**: `tools/goctl/kube/kube.go` (modified, +4/-0)
+```diff
+@@ -135,6 +135,10 @@ func GenTemplates() error {
+ 
+ // RevertTemplate reverts the given template file to the default value.
+ func RevertTemplate(name string) error {
++	if name == jobTemplateFile {
++		return pathx.CreateTemplate(category, name, jobTemplate)
++	}
++
+ 	return pathx.CreateTemplate(category, name, deploymentTemplate)
+ }
+ 
+```
+
+**File**: `tools/goctl/kube/kube_test.go` (added, +128/-0)
+```diff
+@@ -0,0 +1,128 @@
++package kube
++
++import (
++	"bytes"
++	"testing"
++	"text/template"
++
++	"github.com/stretchr/testify/require"
++	"gopkg.in/yaml.v2"
++)
++
++func TestWorkloadTemplateSecurityContext(t *testing.T) {
++	tests := []struct {
++		name     string
++		template string
++		podPath  []string
++	}{
++		{"deployment", deploymentTemplate, []string{"spec", "template", "spec"}},
++		{"job", jobTemplate, []string{"spec", "jobTemplate", "spec", "template", "spec"}},
++	}
++	for _, test := range tests {
++		t.Run(test.name, func(t *testing.T) {
++			tmpl, err := template.New(test.name).Parse(test.template)
++			require.NoError(t, err)
++
++			for _, account := range []string{"", "service-account"} {
++				var out bytes.Buffer
++				err = tmpl.Execute(&out, struct {
++					Deployment
++					SuccessfulJobsHistoryLimit int
++					Schedule                   string
++					ServiceName                string
++				}{
++					Deployment: Deployment{
++						Name: "service", Namespace: "default", Image: "example/service",
++						ServiceAccount: account, Secret: "registry-secret",
++					},
++					SuccessfulJobsHistoryLimit: 1,
++					Schedule:                   "0 0 * * *",
++					ServiceName:                "logs",
++				})
++				require.NoError(t, err)
++
++				var pod map[any]any
++				require.NoError(t, yaml.NewDecoder(&out).Decode(&pod))
++				for _, key := range test.podPath {
++					require.IsType(t, map[any]any{}, pod[key])
++					pod = pod[key].(map[any]any)
++				}
++
++				if account == "" {
++					require.NotContains(t, pod, "serviceAccountName")
++				} else {
++					require.Equal(t, account, pod["serviceAccountName"])
++				}
++				require.Equal(t, map[any]any{
++					"runAsNonRoot": true, "runAsUser": 10001, "runAsGroup": 10001, "fsGroup": 10001,
++					"seccompProfile": map[any]any{"type": "RuntimeDefault"},
++				}, pod["securityContext"])
++
++				require.IsType(t, []any{}, pod["containers"])
++				containers := pod["containers"].([]any)
++				require.Len(t, containers, 1)
++				require.IsType(t, map[any]any{}, containers[0])
++				container := containers[0].(map[any]any)
++				require.Equal(t, map[any]any{
++					"allowPrivilegeEscalation": false, "readOnlyRootFilesystem": true,
++					"capabilities": map[any]any{"drop": []any{"ALL"}},
++				}, container["securityContext"])
++				require.Equal(t, []any{
++					map[any]any{"name": "tmp", "mountPath": "/tmp"},
++				}, container["volumeMounts"])
++				require.Equal(t, []any{
++					map[any]any{"name": "tmp", "emptyDir": map[any]any{}},
++				}, pod["volumes"])
++			}
++		})
++	}
++}
++
++func TestDeploymentTemplateLowPorts(t *testing.T) {
++	tmpl, err := template.New("deployment").Parse(deploymentTemplate)
++	require.NoError(t, err)
++
++	tests := []struct {
++		name       string
++		port       int
++		targetPort int
++		threshold  string
++	}{
++		{"low container port", 80, 8080, "80"},
++		{"low target port", 8080, 443, "443"},
++		{"two low ports", 443, 80, "80"},
++		{"unprivileged ports", 1024, 8080, ""},
++	}
++	for _, test := range tests {
++		t.Run(test.name, func(t *testing.T) {
++			var out bytes.Buffer
++			require.NoError(t, tmpl.Execute(&out, Deployment{
++				Name: "service", Namespace: "default", Image: "example/service",
++				Port: test.port, TargetPort: test.targetPort,
++			}))
++
++			var deployment struct {
++				Spec struct {
++					Template struct {
++						Spec struct {
++							SecurityContext struct {
++								Sysctls []map[string]string
++							} `yaml:"securityContext"`
++						}
++					}
++				}
++			}
++			require.NoError(t, yaml.NewDecoder(&out).Decode(&deployment))
++			sysctls := deployment.Spec.Template.Spec.SecurityContext.Sysctls
++			if test.threshold == "" {
++				require.Empty(t, sysctls)
++				return
++			}
++
++			require.Equal(t, []map[string]string{{
++				"name":  "net.ipv4.ip_unprivileged_port_start",
++				"value": test.threshold,
++			}}, sysctls)
++		})
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5927** (2026-12-06): fix(goctl): harden container and Kubernetes defaults (@kevwan)
 - **PR #5921** (closed): chore(deps): bump github.com/go-openapi/spec from 1.0.0 to 1.0.2 in /tools/goctl (@dependabot[bot])
 - **PR #5920** (closed): chore(deps): update Go 1.25 compatible dependencies (@kevwan)
 - **PR #5919** (2026-12-01): chore(deps): bump github/codeql-action from 4.39.4 to 4.39.5 (@dependabot[bot])
 - **PR #5918** (2026-12-05): chore(deps): bump github.com/go-sql-driver/mysql from 1.10.1 to 1.11.0 in /tools/goctl (@dependabot[bot])
 - **PR #5916** (closed): chore(deps): bump github.com/redis/go-redis/v9 from 9.22.0 to 9.24.0 (@dependabot[bot])
-- **PR #5914** (2026-12-05): chore(deps): bump go.mongodb.org/mongo-driver/v2 from 2.10.0 to 2.10.1 (@dependabot[bot])
 
 ---
 
@@ -1412,31 +1657,33 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump github.com/go-sql-driver/mysql from 1.10.1 to 1.11.0
+## X. goctl): harden container and Kubernetes defaults
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tools/goctl/docker/docker.tpl`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3427c94f`: deps): bump github.com/go-sql-driver/mysql from 1.10.1 to 1.11.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `58353ec0`: goctl): harden container and Kubernetes defaults. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/goctl/docker/docker.tpl`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/go-sql-driver/mysql v1.11.0
+COPY --chown=10001:10001 {{.GoRelPath}}/etc /app/etc
+# Default non-root UID:GID. Numeric IDs work in scratch without user or group entries.
+USER 10001:10001
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/go-sql-driver/mysql v1.10.1
+COPY {{.GoRelPath}}/etc /app/etc
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3427c94f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `58353ec0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

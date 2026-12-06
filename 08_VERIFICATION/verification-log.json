@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-L2D6",
-    "timestamp": "2026-12-04T22:43:17.946Z",
-    "repository": "SulphurAI/Sulphur-3",
-    "learningId": "learn-huggingface-sulphurai-sulphur-3",
-    "contentHash": "7a3c1ac8f50cd07ae85a78764de1ce7f909f5ed5e079a75af8ab42289a9148fb",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-ZMBL",
-    "timestamp": "2026-12-04T22:54:36.993Z",
-    "repository": "Lakonik/pi-H3",
-    "learningId": "learn-huggingface-lakonik-pi-h3",
-    "contentHash": "24bacfe1eed88d3883227cd8da23316c143c618ac77be7e2f80935625d4e31b1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-ZPAX",
     "timestamp": "2026-12-04T22:54:40.857Z",
     "repository": "tuist/tuist",
@@ -7490,6 +7460,36 @@
     "repository": "sigstore/cosign",
     "learningId": "learn-github-sigstore-cosign",
     "contentHash": "ee0e496924b9823b9f17449f59c969cb0b89734279a58fa56795f6f37839eb17",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-RTDA",
+    "timestamp": "2026-12-06T19:07:56.398Z",
+    "repository": "zeromicro/go-zero",
+    "learningId": "learn-github-zeromicro-go-zero",
+    "contentHash": "05cf8851f13a5ef5fde90340ed5a02153400236ad953a0ccf29122b9a7f95074",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-RVY5",
+    "timestamp": "2026-12-06T19:07:59.741Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "4ce87fcc11af2f3588e8b03187f47b0baeec4ca78c48e7cd096fe5a0ce4664f1",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

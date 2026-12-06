@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T18:57:51.366Z",
-  "total_cycles_completed": 15820,
-  "total_learnings_persisted": 15820,
-  "total_rules_promoted": 13695,
+  "last_updated": "2026-12-06T19:07:59.753Z",
+  "total_cycles_completed": 15822,
+  "total_learnings_persisted": 15822,
+  "total_rules_promoted": 13697,
   "history": [
-    {
-      "timestamp": "2026-12-05T22:32:11.118Z",
-      "repository": "openai/clip-vit-base-patch32",
-      "learningId": "learn-huggingface-openai-clip-vit-base-patch32",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T22:32:24.624Z",
-      "repository": "tickernelz/opencode-mem",
-      "learningId": "learn-github-tickernelz-opencode-mem",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T22:42:21.128Z",
       "repository": "oracomputing/Inkling-2-Mini-Ora-GGUF",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-06T18:57:51.366Z",
       "repository": "sigstore/cosign",
       "learningId": "learn-github-sigstore-cosign",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T19:07:56.410Z",
+      "repository": "zeromicro/go-zero",
+      "learningId": "learn-github-zeromicro-go-zero",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T19:07:59.753Z",
+      "repository": "cilium/cilium",
+      "learningId": "learn-github-cilium-cilium",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

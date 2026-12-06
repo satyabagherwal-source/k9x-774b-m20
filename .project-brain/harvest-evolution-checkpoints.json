@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T18:58:01.958Z",
+  "last_updated": "2026-12-06T19:08:08.847Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-06T18:43:44.776Z",
@@ -13,7 +13,7 @@
       "staged_for_review": 1
     },
     "zleap-ai-sag-learnings.md": {
-      "processed_at": "2026-12-06T18:09:01.038Z",
+      "processed_at": "2026-12-06T19:08:07.121Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -398,7 +398,7 @@
       "staged_for_review": 1
     },
     "cilium-cilium-learnings.md": {
-      "processed_at": "2026-12-06T10:42:04.991Z",
+      "processed_at": "2026-12-06T19:08:04.932Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2308,7 +2308,7 @@
       "staged_for_review": 1
     },
     "zeromicro-go-zero-learnings.md": {
-      "processed_at": "2026-12-05T19:16:29.188Z",
+      "processed_at": "2026-12-06T19:08:03.475Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4498,7 +4498,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8388,
+  "total_dossiers_evaluated": 8391,
   "total_canonical_promoted": 792,
-  "total_staged_for_review": 6256
+  "total_staged_for_review": 6259
 }

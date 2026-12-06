@@ -16771,3 +16771,5 @@ Every entry in this ledger must capture:
 | `learn-github-gnekt-my-brain-is-full-crew` | `https://github.com/gnekt/My-Brain-Is-Full-Crew` | `888efffb` | Multi-dimensional audit evidence | 2026-12-06T18:43:19.689Z |
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `09ffffe9` | Multi-dimensional audit evidence | 2026-12-06T18:43:38.441Z |
 | `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `a6a11ac7` | Multi-dimensional audit evidence | 2026-12-06T18:57:51.359Z |
+| `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `58353ec0` | Multi-dimensional audit evidence | 2026-12-06T19:07:56.404Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `996c426f` | Multi-dimensional audit evidence | 2026-12-06T19:07:59.747Z |

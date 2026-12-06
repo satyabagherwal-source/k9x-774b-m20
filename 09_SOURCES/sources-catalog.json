@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "acff191e",
+    "sourceVersion": "996c426f",
     "license": "Apache-2.0",
-    "contentHash": "fc9c89ff2a911afa8beac64c3196a512a26b4d82dd3faaf2e70f35f7e2c57b34",
-    "lastHarvestedAt": "2026-12-06T10:42:00.759Z",
+    "contentHash": "4ce87fcc11af2f3588e8b03187f47b0baeec4ca78c48e7cd096fe5a0ce4664f1",
+    "lastHarvestedAt": "2026-12-06T19:07:59.747Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -7153,10 +7153,10 @@
     "repository": "zeromicro/go-zero",
     "platform": "github",
     "sourceUrl": "https://github.com/zeromicro/go-zero",
-    "sourceVersion": "3427c94f",
+    "sourceVersion": "58353ec0",
     "license": "MIT",
-    "contentHash": "6187ea2ac39b185590ad7bc0cd12b3280992f4dfa228d803fbdd83d82b67ddf6",
-    "lastHarvestedAt": "2026-12-05T19:15:52.573Z",
+    "contentHash": "05cf8851f13a5ef5fde90340ed5a02153400236ad953a0ccf29122b9a7f95074",
+    "lastHarvestedAt": "2026-12-06T19:07:56.404Z",
     "learningId": "learn-github-zeromicro-go-zero"
   },
   "t8y2-dbx": {

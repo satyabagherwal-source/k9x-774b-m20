@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T18:58:00.922Z",
+  "last_updated": "2026-12-06T19:08:07.104Z",
   "directives": [
     {
       "id": "CD-001",
@@ -115106,6 +115106,59 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E31C77-bump-version-number.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-RTLJ",
+      "directive_title": "harden container and Kubernetes defaults",
+      "source_repo": "zeromicro/go-zero",
+      "source_commit": "58353ec0",
+      "staged_file": "11_INBOX/candidate-directives/CD-RTLJ-harden-container-and-kubernetes-defaults.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-06",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-RW79",
+      "directive_title": "update ghcr.io/renovatebot/renovate docker tag to v45.16.2",
+      "source_repo": "cilium/cilium",
+      "source_commit": "996c426f",
+      "staged_file": "11_INBOX/candidate-directives/CD-RW79-update-ghcr-io-renovatebot-renovate-docker-tag-to-v45-16-2.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-06",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-RZEM",
+      "directive_title": "goctl): harden container and Kubernetes defaults",
+      "source_repo": "zeromicro-go-zero-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RZEM-goctl-harden-container-and-kubernetes-defaults.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-S12O",
+      "directive_title": "deps): update ghcr.io/renovatebot/renovate docker tag to v45.16.2",
+      "source_repo": "cilium-cilium-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-S12O-deps-update-ghcr-io-renovatebot-renovate-docker-tag-to-v45-16-2.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-REV-C925F5",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C925F5-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-06"
     }
   ]

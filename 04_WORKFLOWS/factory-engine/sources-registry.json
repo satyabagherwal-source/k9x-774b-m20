@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T18:57:55.474Z",
-    "lastVerified": "2026-12-06T18:57:55.474Z",
+    "lastChecked": "2026-12-06T19:08:03.273Z",
+    "lastVerified": "2026-12-06T19:08:03.273Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -326,8 +326,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T18:19:10.709Z",
-    "lastVerified": "2026-12-06T18:19:10.709Z",
+    "lastChecked": "2026-12-06T19:07:58.030Z",
+    "lastVerified": "2026-12-06T19:07:58.030Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1346,14 +1346,14 @@
     "officialUrl": "https://github.com/zeromicro/go-zero",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T19:15:51.118Z",
-    "lastVerified": "2026-12-05T19:15:51.118Z",
+    "lastChecked": "2026-12-06T19:07:54.752Z",
+    "lastVerified": "2026-12-06T19:07:54.752Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zeromicro-go-zero",
-    "contentHash": "6187ea2ac39b185590ad7bc0cd12b3280992f4dfa228d803fbdd83d82b67ddf6",
+    "contentHash": "05cf8851f13a5ef5fde90340ed5a02153400236ad953a0ccf29122b9a7f95074",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1959,14 +1959,14 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T10:41:59.828Z",
-    "lastVerified": "2026-12-06T10:41:59.828Z",
+    "lastChecked": "2026-12-06T19:07:58.292Z",
+    "lastVerified": "2026-12-06T19:07:58.292Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "fc9c89ff2a911afa8beac64c3196a512a26b4d82dd3faaf2e70f35f7e2c57b34",
+    "contentHash": "4ce87fcc11af2f3588e8b03187f47b0baeec4ca78c48e7cd096fe5a0ce4664f1",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3294,9 +3294,9 @@
   "devhubapp-devhub": {
     "name": "devhub",
     "officialUrl": "https://github.com/devhubapp/devhub",
-    "lastChecked": "2026-12-04T00:17:54.178Z",
+    "lastChecked": "2026-12-06T19:07:47.758Z",
     "revisionIdentifier": "1d0d66a3",
-    "lastVerified": "2026-12-04T00:17:54.178Z"
+    "lastVerified": "2026-12-06T19:07:47.758Z"
   },
   "aliyuncontainerservice-pouch": {
     "name": "pouch",
@@ -4264,9 +4264,9 @@
   "chmln-sd": {
     "name": "sd",
     "officialUrl": "https://github.com/chmln/sd",
-    "lastChecked": "2026-12-05T10:19:10.427Z",
+    "lastChecked": "2026-12-06T19:07:42.741Z",
     "revisionIdentifier": "44febdf8",
-    "lastVerified": "2026-12-05T10:19:10.427Z"
+    "lastVerified": "2026-12-06T19:07:42.741Z"
   },
   "hf-meta-llama-meta-llama-3-8b": {
     "name": "meta-llama/Meta-Llama-3-8B",
@@ -5674,12 +5674,12 @@
     "lastVerified": "2026-12-06T06:54:34.384Z"
   },
   "arangodb-arangodb": {
-    "name": "arangodb/arangodb",
+    "name": "arangodb",
     "officialUrl": "https://github.com/arangodb/arangodb",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-05T17:33:30.621Z",
-    "lastVerified": "2026-12-05T17:33:30.621Z",
+    "lastChecked": "2026-12-06T19:07:55.335Z",
+    "lastVerified": "2026-12-06T19:07:55.335Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-arangodb-arangodb",
@@ -5688,7 +5688,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "7cc5fa31"
   },
   "different-ai-openwork": {
     "name": "different-ai/openwork",
@@ -9665,9 +9666,9 @@
   "magnetoid-seo-crawler": {
     "name": "SEO-Crawler",
     "officialUrl": "https://github.com/magnetoid/SEO-Crawler",
-    "lastChecked": "2026-12-02T16:14:32.042Z",
+    "lastChecked": "2026-12-06T19:07:45.298Z",
     "revisionIdentifier": "ebce8aa942",
-    "lastVerified": "2026-12-02T16:14:32.042Z"
+    "lastVerified": "2026-12-06T19:07:45.298Z"
   },
   "bernaferrari-figmatocode": {
     "name": "FigmaToCode",

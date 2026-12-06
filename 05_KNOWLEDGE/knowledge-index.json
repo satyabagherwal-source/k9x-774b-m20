@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T18:58:01.653Z",
+  "last_updated": "2026-12-06T19:08:08.611Z",
   "total_verified_learnings": 9238,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31596,
+  "total_items": 31604,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "acff191e",
-      "content_hash": "2c4fadd97219b820d37edc19bcc0894894569ba7a5caf6d97944ff6a8cee6493",
+      "source_version": "996c426f",
+      "content_hash": "7e5420359e17966a12e05ecae84bcee403738b112b991e632d8e8801464d4a15",
       "domain_letter": "B",
-      "persisted_at": "2026-12-06T10:42:01.279Z"
+      "persisted_at": "2026-12-06T19:08:00.313Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "acff191e",
-      "content_hash": "20c3063317d199812950e31798dec29351451a1284327212c7abc16ff6fa4577",
+      "source_version": "996c426f",
+      "content_hash": "9e2e89a96d34af62d55f93d3be0fa74402c499b50a273c46ab24549cd90bb85c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T10:42:01.507Z"
+      "persisted_at": "2026-12-06T19:08:00.544Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112035,9 +112035,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "930e52e5d567853806cdadfb1d813754962b02538152442f22a1a1b0a24f631b",
+      "content_hash": "a985bdbce575260b84b8fc3d979cb9cb2900424c3c402fbd5c1355b4cd3bbeac",
       "domain_letter": "B",
-      "persisted_at": "2026-12-06T10:42:07.100Z"
+      "persisted_at": "2026-12-06T19:08:06.632Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112047,9 +112047,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "c713673cce5d99d0f81d9b51d971d95155517a61e1cc35f46895842fdc5ff4eb",
+      "content_hash": "ad2565e8ee03d6a006bd6438acba3641cde3a2ce0bca8ec600181713d26c9fe7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T10:42:07.323Z"
+      "persisted_at": "2026-12-06T19:08:06.881Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -214868,8 +214868,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "acff191e",
-      "content_hash": "fc9c89ff2a911afa8beac64c3196a512a26b4d82dd3faaf2e70f35f7e2c57b34",
+      "source_version": "996c426f",
+      "content_hash": "4ce87fcc11af2f3588e8b03187f47b0baeec4ca78c48e7cd096fe5a0ce4664f1",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215122,6 +215122,11 @@
           "number": 12334,
           "title": "policy/compute: Retry GC in superseded policy leak test",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12651,
+          "title": "update ghcr.io/renovatebot/renovate docker tag to v45.16.2",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215129,7 +215134,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T10:42:00.472Z",
+      "verified_at": "2026-12-06T19:07:59.442Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224240,8 +224245,8 @@
       "slug": "zeromicro-go-zero",
       "platform": "github",
       "source_url": "https://github.com/zeromicro/go-zero",
-      "source_version": "3427c94f",
-      "content_hash": "6187ea2ac39b185590ad7bc0cd12b3280992f4dfa228d803fbdd83d82b67ddf6",
+      "source_version": "58353ec0",
+      "content_hash": "05cf8851f13a5ef5fde90340ed5a02153400236ad953a0ccf29122b9a7f95074",
       "dossier_path": "07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md",
       "promoted_rules": [
@@ -224274,6 +224279,11 @@
           "number": 12473,
           "title": "bump github.com/go-sql-driver/mysql from 1.10.1 to 1.11.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12650,
+          "title": "harden container and Kubernetes defaults",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224281,7 +224291,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T19:15:52.270Z",
+      "verified_at": "2026-12-06T19:07:56.075Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224335,10 +224345,10 @@
       "relative_path": "08_VERIFICATION/zeromicro-go-zero-verification-protocol-empirical-defect-shield-for-zeromicro-go.md",
       "title": "Verification Protocol: Empirical Defect Shield for zeromicro/go-zero",
       "repository": "zeromicro/go-zero",
-      "source_version": "3427c94f",
-      "content_hash": "66da7f413b7eaf06c4e00a87fe2a55b369829d4140ce9aca478b82b05640b0b8",
+      "source_version": "58353ec0",
+      "content_hash": "d3acea8b499e22847aec67efaa743aecee7e6c73251cfa8dccc638313409141e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T19:15:53.357Z"
+      "persisted_at": "2026-12-06T19:07:57.191Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-8-flash-next-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-8-flash-next-learnings-core-invari",
@@ -224408,9 +224418,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zeromicro-go-zero-learnings",
       "repository": "zeromicro-go-zero-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e4aca15d3da3c97a64e1e0a5b82ce8537b233fdf939dce02a9d4a8b40dc62e3",
+      "content_hash": "bc09a21cd669640ecd3ce3c5bd3c8a52a4407102acfd9adafb7621828d454161",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T19:16:30.712Z"
+      "persisted_at": "2026-12-06T19:08:04.696Z"
     },
     "learn-huggingface-deepseek-ai-deepseek-v4-pro": {
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
@@ -244139,9 +244149,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5a510a5953b9885ca76583ee4a6a2a0db3efb0f362e3f2101c6f5e3227eff3d",
+      "content_hash": "b3c7bf5b7b0021796ff2f58870a49113bc4f41fe327747e7a2885c5069756a82",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T18:09:02.668Z"
+      "persisted_at": "2026-12-06T19:08:08.611Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -438828,6 +438838,106 @@
       "content_hash": "24bf1514b9b88abff0f5a3ca066ee244ab752ec0da74f31dba932d526b5a690e",
       "domain_letter": "I",
       "persisted_at": "2026-12-06T18:57:57.184Z"
+    },
+    "rule-12650": {
+      "learning_id": "rule-12650",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12650,
+      "title": "harden container and Kubernetes defaults",
+      "source_url": "https://github.com/zeromicro/go-zero",
+      "source_version": "58353ec0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T19:07:56.075Z"
+    },
+    "candidate_directive-harden-container-and-kubernetes-defaults": {
+      "item_id": "candidate_directive-harden-container-and-kubernetes-defaults",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RTLJ-harden-container-and-kubernetes-defaults.md",
+      "title": "harden container and Kubernetes defaults",
+      "repository": "zeromicro/go-zero",
+      "source_version": "58353ec0",
+      "content_hash": "d6dcd2bda5d03b181eef6f4b6b4f7c071cf6c9b12a7ce164bd1cd0787b38251b",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-06T19:07:56.696Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-zeromicro-go-zero-core-invariants": {
+      "item_id": "domain_intelligence-deployment-operations-intelligence-zeromicro-go-zero-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-zeromicro-go-zero-deployment-operations-intelligence-zeromicro-go-zero-core-inva.md",
+      "title": "Deployment & Operations Intelligence: zeromicro/go-zero Core Invariants",
+      "repository": "zeromicro/go-zero",
+      "source_version": "58353ec0",
+      "content_hash": "63e66b5570f39924bd24bfefe8093bb48756b275fafeaca42ed31a2b89135609",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-06T19:07:56.946Z"
+    },
+    "rule-12651": {
+      "learning_id": "rule-12651",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12651,
+      "title": "update ghcr.io/renovatebot/renovate docker tag to v45.16.2",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "996c426f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T19:07:59.442Z"
+    },
+    "candidate_directive-update-ghcr-io-renovatebot-renovate-docker-tag-to-v45-16-2": {
+      "item_id": "candidate_directive-update-ghcr-io-renovatebot-renovate-docker-tag-to-v45-16-2",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RW79-update-ghcr-io-renovatebot-renovate-docker-tag-to-v45-16-2.md",
+      "title": "update ghcr.io/renovatebot/renovate docker tag to v45.16.2",
+      "repository": "cilium/cilium",
+      "source_version": "996c426f",
+      "content_hash": "e0a898b51f399c32ae09416167dff0386720202c3cfba5f5d71362f06f8bda9f",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-06T19:08:00.070Z"
+    },
+    "candidate_directive-goctl-harden-container-and-kubernetes-defaults": {
+      "item_id": "candidate_directive-goctl-harden-container-and-kubernetes-defaults",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RZEM-goctl-harden-container-and-kubernetes-defaults.md",
+      "title": "goctl): harden container and Kubernetes defaults",
+      "repository": "zeromicro-go-zero-learnings",
+      "source_version": "HEAD",
+      "content_hash": "119cf63f1d7a68b55998edef3d5bb0e1e9ff8e563e7e7c9adf534560526f7cd7",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-06T19:08:04.223Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-zeromicro-go-zero-learnings-core-invariants": {
+      "item_id": "domain_intelligence-deployment-operations-intelligence-zeromicro-go-zero-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-zeromicro-go-zero-learnings-deployment-operations-intelligence-zeromicro-go-zero.md",
+      "title": "Deployment & Operations Intelligence: zeromicro-go-zero-learnings Core Invariants",
+      "repository": "zeromicro-go-zero-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9d93d33892be210ded8854aab7b9f06a84507d1c5f2ae123ace3db44399e8a03",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-06T19:08:04.467Z"
+    },
+    "candidate_directive-deps-update-ghcr-io-renovatebot-renovate-docker-tag-to-v45-16-2": {
+      "item_id": "candidate_directive-deps-update-ghcr-io-renovatebot-renovate-docker-tag-to-v45-16-2",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S12O-deps-update-ghcr-io-renovatebot-renovate-docker-tag-to-v45-16-2.md",
+      "title": "deps): update ghcr.io/renovatebot/renovate docker tag to v45.16.2",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e69b4d57b17c5aafd2b42dc619a2bcb74e822d1bb77b1fa7ca26b33f1b974343",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-06T19:08:06.384Z"
     }
   },
   "ai-builder-brain": {

@@ -16738,3 +16738,5 @@
 | `CYCLE-20261206-W5XF` | `2026-12-06T18:43:19.683Z` | `gnekt/My-Brain-Is-Full-Crew` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12647` | Yes (`4441d684...`) |
 | `CYCLE-20261206-WKEC` | `2026-12-06T18:43:38.436Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12648` | Yes (`6e487ce6...`) |
 | `CYCLE-20261206-EUIG` | `2026-12-06T18:57:51.352Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12649` | Yes (`ee0e4969...`) |
+| `CYCLE-20261206-RTDA` | `2026-12-06T19:07:56.398Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12650` | Yes (`05cf8851...`) |
+| `CYCLE-20261206-RVY5` | `2026-12-06T19:07:59.741Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12651` | Yes (`4ce87fcc...`) |

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T18:58:01.307Z",
-  "total_records": 3530,
+  "last_updated": "2026-12-06T19:08:08.611Z",
+  "total_records": 3532,
   "domains": {
     "A": {
       "total": 34,
@@ -3541,7 +3541,7 @@
       ]
     },
     "L": {
-      "total": 48,
+      "total": 50,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -3590,7 +3590,9 @@
         "domain_intelligence-deployment-operations-intelligence-chaos-mesh-chaos-mesh-core-invariants",
         "domain_intelligence-deployment-operations-intelligence-chaos-mesh-chaos-mesh-learnings-core-invarian",
         "DOM-L-DE9CCAB7",
-        "DOM-L-57C26AD4"
+        "DOM-L-57C26AD4",
+        "domain_intelligence-deployment-operations-intelligence-zeromicro-go-zero-core-invariants",
+        "domain_intelligence-deployment-operations-intelligence-zeromicro-go-zero-learnings-core-invariants"
       ]
     },
     "M": {
@@ -9273,8 +9275,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "2c4fadd97219b820d37edc19bcc0894894569ba7a5caf6d97944ff6a8cee6493",
-      "created_at": "2026-12-06T10:42:01.279Z"
+      "content_hash": "7e5420359e17966a12e05ecae84bcee403738b112b991e632d8e8801464d4a15",
+      "created_at": "2026-12-06T19:08:00.313Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -9291,8 +9293,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "930e52e5d567853806cdadfb1d813754962b02538152442f22a1a1b0a24f631b",
-      "created_at": "2026-12-06T10:42:07.100Z"
+      "content_hash": "a985bdbce575260b84b8fc3d979cb9cb2900424c3c402fbd5c1355b4cd3bbeac",
+      "created_at": "2026-12-06T19:08:06.632Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -19180,8 +19182,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "f5a510a5953b9885ca76583ee4a6a2a0db3efb0f362e3f2101c6f5e3227eff3d",
-      "created_at": "2026-12-06T18:09:02.668Z"
+      "content_hash": "b3c7bf5b7b0021796ff2f58870a49113bc4f41fe327747e7a2885c5069756a82",
+      "created_at": "2026-12-06T19:08:08.611Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -61487,6 +61489,24 @@
       "repository": "gnekt-my-brain-is-full-crew-learnings",
       "content_hash": "d9865c6720af555c613f1073d2b9ff2dc512911eaf6f9528e461f1562cc38caf",
       "created_at": "2026-12-06T18:43:42.761Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-zeromicro-go-zero-core-invariants": {
+      "record_id": "domain_intelligence-deployment-operations-intelligence-zeromicro-go-zero-core-invariants",
+      "domain_letter": "L",
+      "title": "Deployment & Operations Intelligence: zeromicro/go-zero Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-zeromicro-go-zero-deployment-operations-intelligence-zeromicro-go-zero-core-inva.md",
+      "repository": "zeromicro/go-zero",
+      "content_hash": "63e66b5570f39924bd24bfefe8093bb48756b275fafeaca42ed31a2b89135609",
+      "created_at": "2026-12-06T19:07:56.946Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-zeromicro-go-zero-learnings-core-invariants": {
+      "record_id": "domain_intelligence-deployment-operations-intelligence-zeromicro-go-zero-learnings-core-invariants",
+      "domain_letter": "L",
+      "title": "Deployment & Operations Intelligence: zeromicro-go-zero-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-zeromicro-go-zero-learnings-deployment-operations-intelligence-zeromicro-go-zero.md",
+      "repository": "zeromicro-go-zero-learnings",
+      "content_hash": "9d93d33892be210ded8854aab7b9f06a84507d1c5f2ae123ace3db44399e8a03",
+      "created_at": "2026-12-06T19:08:04.467Z"
     }
   }
 }
