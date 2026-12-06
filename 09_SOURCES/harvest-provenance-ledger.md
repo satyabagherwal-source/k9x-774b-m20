@@ -16696,3 +16696,9 @@ Every entry in this ledger must capture:
 | `learn-dom-h-9197d564` | `project://hf-pyannote-speaker-diarization-community-1` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-pyannote-speaker-diarization-community-1-learnings.md` | 2026-12-06T08:44:26.831Z |
 | `learn-dom-d-2a9ded63` | `project://dkhamsing-open-source-ios-apps` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md` | 2026-12-06T08:45:11.069Z |
 | `learn-dom-d-ea947cbf` | `project://dkhamsing-open-source-ios-apps` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md` | 2026-12-06T08:46:03.255Z |
+| `learn-huggingface-meta-models-muse-spark-open-816b-a42b` | `https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B` | `hf-meta-mo` | Multi-dimensional audit evidence | 2026-12-06T09:04:40.618Z |
+| `learn-github-react-hook-form-react-hook-form` | `https://github.com/react-hook-form/react-hook-form` | `a85d86e5` | Multi-dimensional audit evidence | 2026-12-06T09:04:52.682Z |
+| `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `4132641b` | Multi-dimensional audit evidence | 2026-12-06T09:05:08.114Z |
+| `learn-dom-j-f98f3534` | `project://hf-meta-models-muse-spark-open-816b-a42b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-models-muse-spark-open-816b-a42b-learnings.md` | 2026-12-06T09:05:50.980Z |
+| `learn-dom-h-b380850d` | `project://react-hook-form-react-hook-form` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md` | 2026-12-06T09:06:35.383Z |
+| `learn-dom-h-0ce1e483` | `project://doobidoo-mcp-memory-service` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md` | 2026-12-06T09:07:29.673Z |

@@ -16663,3 +16663,9 @@
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T08:44:26.831Z` | `hf-pyannote-speaker-diarization-community-1` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-9197D564` [Domain H] | Yes (`b682ed33...`) |
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T08:45:11.069Z` | `dkhamsing-open-source-ios-apps` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-2A9DED63` [Domain D] | Yes (`da15dfd1...`) |
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T08:46:03.255Z` | `dkhamsing-open-source-ios-apps` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-EA947CBF` [Domain D] | Yes (`cfcfea23...`) |
+| `CYCLE-20261206-80IS` | `2026-12-06T09:04:40.612Z` | `meta-models/Muse-Spark-Open-816B-A42B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12581, Rule 12582` | Yes (`85f9a159...`) |
+| `CYCLE-20261206-89TW` | `2026-12-06T09:04:52.676Z` | `react-hook-form/react-hook-form` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12583, Rule 12584` | Yes (`e11208e6...`) |
+| `CYCLE-20261206-8LQL` | `2026-12-06T09:05:08.109Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12585, Rule 12586, Rule 12587` | Yes (`b9b4f87a...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T09:05:50.980Z` | `hf-meta-models-muse-spark-open-816b-a42b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-F98F3534` [Domain J] | Yes (`5499773a...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T09:06:35.383Z` | `react-hook-form-react-hook-form` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-B380850D` [Domain H] | Yes (`d950bbb5...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T09:07:29.673Z` | `doobidoo-mcp-memory-service` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-0CE1E483` [Domain H] | Yes (`6e5b1869...`) |

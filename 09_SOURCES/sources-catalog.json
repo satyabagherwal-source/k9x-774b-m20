@@ -1565,8 +1565,8 @@
     "sourceUrl": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
     "sourceVersion": "hf-meta-models-muse-spark-open-816b-a42b",
     "license": "Open-Source",
-    "contentHash": "ef85ec31de93c3c8204a087b68492cc15525116183f4f46e60a740eebadaf942",
-    "lastHarvestedAt": "2026-12-02T10:39:33.026Z",
+    "contentHash": "85f9a159f7f58eab61987af0a7a28aeb6c17c63cef7dae0a4bbd8fcfeef28052",
+    "lastHarvestedAt": "2026-12-06T09:04:40.618Z",
     "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b"
   },
   "hf-black-forest-labs-flux-3-image-klein-comfy": {
@@ -2193,10 +2193,10 @@
     "repository": "react-hook-form/react-hook-form",
     "platform": "github",
     "sourceUrl": "https://github.com/react-hook-form/react-hook-form",
-    "sourceVersion": "4aaf47d6",
+    "sourceVersion": "a85d86e5",
     "license": "MIT",
-    "contentHash": "bc99b9cba8730dd5757b83589a4b259af1627a155cd16b621987d983af983647",
-    "lastHarvestedAt": "2026-12-03T18:36:44.248Z",
+    "contentHash": "e11208e6eb92a7f205600c4290734f952f1979694ffd701fc48c705e2b64a901",
+    "lastHarvestedAt": "2026-12-06T09:04:52.682Z",
     "learningId": "learn-github-react-hook-form-react-hook-form"
   },
   "higress-group-higress": {
@@ -3293,10 +3293,10 @@
     "repository": "doobidoo/mcp-memory-service",
     "platform": "github",
     "sourceUrl": "https://github.com/doobidoo/mcp-memory-service",
-    "sourceVersion": "7b7a9a6d",
+    "sourceVersion": "4132641b",
     "license": "Apache-2.0",
-    "contentHash": "3af6576cffbc4e098ff60d3dea3b169e2b6c021064784ed478360c7a99cd3ce2",
-    "lastHarvestedAt": "2026-12-05T10:34:22.299Z",
+    "contentHash": "b9b4f87a222a7d2764a5801561516ce7f6d1413482f99f9fa3ecd3c983539753",
+    "lastHarvestedAt": "2026-12-06T09:05:08.114Z",
     "learningId": "learn-github-doobidoo-mcp-memory-service"
   },
   "21st-dev-magic-mcp": {

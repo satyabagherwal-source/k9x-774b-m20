@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-06T08:46:03.250Z",
+  "updated_at": "2026-12-06T09:07:29.669Z",
   "statistics": {
-    "total_nodes": 777,
+    "total_nodes": 780,
     "total_edges": 294,
     "domain_distribution": {
       "D": 438,
       "M": 1,
-      "H": 166,
-      "J": 24,
+      "H": 168,
+      "J": 25,
       "K": 60,
       "L": 12,
       "G": 1,
@@ -17334,6 +17334,72 @@
       ],
       "created_at": "2026-12-06T08:46:03.250Z",
       "updated_at": "2026-12-06T08:46:03.250Z"
+    },
+    "DOM-J-F98F3534": {
+      "id": "DOM-J-F98F3534",
+      "domain": "J",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Infinite Redirect Loop on Gated Placeholder Repositories (BUG-MUSE-02)",
+      "summary": "Client fallback loops sequentially probed 8 different tokenizer files, each generating a redirect response that was misparsed as a valid aut -> Head-probe candidates with disabled redirects (`allow_redirects=False`) and bounded iteration counters to prevent auth redirection traps.",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-meta-models-muse-spark-open-816b-a42b/hf-meta-models-muse-spark-open-816b-a42b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T09:05:13.239Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-meta-models-muse-spark-open-816b-a42b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "J",
+        "Search & Distribution Intelligence"
+      ],
+      "created_at": "2026-12-06T09:05:50.975Z",
+      "updated_at": "2026-12-06T09:05:50.975Z"
+    },
+    "DOM-H-B380850D": {
+      "id": "DOM-H-B380850D",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Invalid Hidden/Disabled Field Intercepts Error Focus Traversal (BUG-FOCUS-01)",
+      "summary": "Reliance on naive duck-typing (`if (ref.focus)`) without verifying input interactivity constraints (`ref.type !== 'hidden'` and `!ref.disabl -> Never equate interface property existence (`typeof target.method === 'function'`) with functional eligibility when dealing with DOM nodes. A",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://react-hook-form-react-hook-form/react-hook-form-react-hook-form-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T09:05:53.209Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-hook-form-react-hook-form)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-06T09:06:35.378Z",
+      "updated_at": "2026-12-06T09:06:35.378Z"
+    },
+    "DOM-H-0CE1E483": {
+      "id": "DOM-H-0CE1E483",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Bogus Authorization Bearer Rejection via Mock Token Shipping (BUG-HOOK-02)",
+      "summary": "Configuration templates used the literal string `\"auto-detect\"` as an intended signal for the installer script. Downstream hook scripts did  -> Sentinel flags must never overlap with valid data domains. Unconfigured credentials must be stored as empty strings or `null`.",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://doobidoo-mcp-memory-service/doobidoo-mcp-memory-service-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T09:06:38.100Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (doobidoo-mcp-memory-service)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-06T09:07:29.669Z",
+      "updated_at": "2026-12-06T09:07:29.669Z"
     }
   },
   "edges": [

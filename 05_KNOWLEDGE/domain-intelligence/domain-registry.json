@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T08:46:16.756Z",
-  "total_records": 3480,
+  "last_updated": "2026-12-06T09:07:31.531Z",
+  "total_records": 3485,
   "domains": {
     "A": {
       "total": 34,
@@ -2075,7 +2075,7 @@
       ]
     },
     "H": {
-      "total": 865,
+      "total": 869,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2941,7 +2941,11 @@
         "domain_intelligence-technical-construction-intelligence-hf-black-forest-labs-flux-3-image-klein-lear",
         "domain_intelligence-technical-construction-intelligence-pyannote-speaker-diarization-community-1-cor",
         "DOM-H-9197D564",
-        "domain_intelligence-technical-construction-intelligence-hf-pyannote-speaker-diarization-community-1-"
+        "domain_intelligence-technical-construction-intelligence-hf-pyannote-speaker-diarization-community-1-",
+        "domain_intelligence-technical-construction-intelligence-meta-models-muse-spark-open-816b-a42b-core-i",
+        "domain_intelligence-technical-construction-intelligence-hf-meta-models-muse-spark-open-816b-a42b-lea",
+        "DOM-H-B380850D",
+        "DOM-H-0CE1E483"
       ]
     },
     "I": {
@@ -3155,7 +3159,7 @@
       ]
     },
     "J": {
-      "total": 67,
+      "total": 68,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -3223,7 +3227,8 @@
         "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-",
         "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-open-seo-mcp-claude-skills-core-",
         "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-open-seo-mcp-claude-skills-learn",
-        "DOM-J-4A1A2213"
+        "DOM-J-4A1A2213",
+        "DOM-J-F98F3534"
       ]
     },
     "K": {
@@ -11083,8 +11088,8 @@
       "title": "Technical Construction Intelligence: react-hook-form/react-hook-form Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-hook-form-react-hook-form-technical-construction-intelligence-react-hook-f.md",
       "repository": "react-hook-form/react-hook-form",
-      "content_hash": "dbf1ea4e206a728bbc1f265c72397af3f194ae8c0ebf7a10131a03316820197f",
-      "created_at": "2026-12-03T18:36:44.770Z"
+      "content_hash": "cb31741c7f1fe81b650e82f5a2773f41942ba202daf35c909e28c2e239204e2c",
+      "created_at": "2026-12-06T09:04:53.756Z"
     },
     "DOM-D-D194A6F7": {
       "record_id": "DOM-D-D194A6F7",
@@ -14430,8 +14435,8 @@
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "repository": "doobidoo/mcp-memory-service",
-      "content_hash": "41fdf1f526b43d2db60ea12d6786064e2b7ddcf722e5106e9d997f3ec5691362",
-      "created_at": "2026-12-05T10:34:22.912Z"
+      "content_hash": "04d9df54ec484742f5d5ec820fe5b5385ca251c949d3008088e14cbdca601c99",
+      "created_at": "2026-12-06T09:05:09.506Z"
     },
     "DOM-D-0BBA6E16": {
       "record_id": "DOM-D-0BBA6E16",
@@ -23146,8 +23151,8 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-learnings-technical-construction-intelligence-doobid.md",
       "repository": "doobidoo-mcp-memory-service-learnings",
-      "content_hash": "abf63a59089a4529ebd23dfc1eebe10a0e7c7e759809ba1e6967ac7ca7709197",
-      "created_at": "2026-12-05T10:34:30.484Z"
+      "content_hash": "a082622c75bacd23746f8351c057dde6edcb7004748076573b664d833fc75e07",
+      "created_at": "2026-12-06T09:07:31.531Z"
     },
     "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core",
@@ -28084,8 +28089,8 @@
       "title": "Technical Construction Intelligence: react-hook-form-react-hook-form-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-hook-form-react-hook-form-learnings-technical-construction-intelligence-re.md",
       "repository": "react-hook-form-react-hook-form-learnings",
-      "content_hash": "e5e8280c04621cf8b930389e695879e28a0f0cdea990710a1b50bf2ecb966138",
-      "created_at": "2026-12-03T18:37:26.930Z"
+      "content_hash": "d182d10de1deae3b6f0dcda7ecdb44f99e551923cb54b533c7ad26cb28e0ae72",
+      "created_at": "2026-12-06T09:06:36.739Z"
     },
     "domain_intelligence-technical-construction-intelligence-dubzzz-fast-check-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dubzzz-fast-check-core-invariants",
@@ -60452,6 +60457,126 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-06T08:46:03.202Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-meta-models-muse-spark-open-816b-a42b-core-i": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-meta-models-muse-spark-open-816b-a42b-core-i",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: meta-models/Muse-Spark-Open-816B-A42B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-meta-models-muse-spark-open-816b-a42b-technical-construction-intelligence-met.md",
+      "repository": "meta-models/Muse-Spark-Open-816B-A42B",
+      "content_hash": "a139263574fe2b5405fa7436ece897e8f151bba8ff41082e41939e7ac38ea12d",
+      "created_at": "2026-12-06T09:04:41.343Z"
+    },
+    "DOM-J-F98F3534": {
+      "record_id": "DOM-J-F98F3534",
+      "domain_letter": "J",
+      "domain_id": "search_distribution",
+      "domain_name": "Search & Distribution Intelligence",
+      "secondary_domains": [],
+      "title": "Infinite Redirect Loop on Gated Placeholder Repositories (BUG-MUSE-02)",
+      "content": "Head-probe candidates with disabled redirects (`allow_redirects=False`) and bounded iteration counters to prevent auth redirection traps.",
+      "content_hash": "5499773ab8083bd393f3f187ad8aed9fb6377d3fc794c6691ef3ac2385456f03",
+      "summary": "Client fallback loops sequentially probed 8 different tokenizer files, each generating a redirect response that was misparsed as a valid aut -> Head-probe candidates with disabled redirects (`allow_redirects=False`) and bounded iteration counters to prevent auth redirection traps.",
+      "provenance": {
+        "source_uri": "project://hf-meta-models-muse-spark-open-816b-a42b/hf-meta-models-muse-spark-open-816b-a42b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T09:05:13.239Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-meta-models-muse-spark-open-816b-a42b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Empty tree with no tokenizer config, causing client resolver fallback logic to cycle through legacy model file names (`vocab.json`, `tokenizer.model`, `spiece.model`) sequentially against the empty endpoint."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T09:05:50.928Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-meta-models-muse-spark-open-816b-a42b-lea": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-meta-models-muse-spark-open-816b-a42b-lea",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-meta-models-muse-spark-open-816b-a42b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-meta-models-muse-spark-open-816b-a42b-learnings-technical-construction-intell.md",
+      "repository": "hf-meta-models-muse-spark-open-816b-a42b-learnings",
+      "content_hash": "6fa174f7d0c64c9711b07ed9f4a8f16c1f002553f55674820295a7de800521d3",
+      "created_at": "2026-12-06T09:05:52.227Z"
+    },
+    "DOM-H-B380850D": {
+      "record_id": "DOM-H-B380850D",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Invalid Hidden/Disabled Field Intercepts Error Focus Traversal (BUG-FOCUS-01)",
+      "content": "Never equate interface property existence (`typeof target.method === 'function'`) with functional eligibility when dealing with DOM nodes. A node can implement the DOM interface while being prohibited by its attributes (`hidden`, `disabled`, `display: none`) from executing that behavior.",
+      "content_hash": "d950bbb5c1ff02babef23f481bbc0bce4ca781d66f0bb75eb7bdaef29a348991",
+      "summary": "Reliance on naive duck-typing (`if (ref.focus)`) without verifying input interactivity constraints (`ref.type !== 'hidden'` and `!ref.disabl -> Never equate interface property existence (`typeof target.method === 'function'`) with functional eligibility when dealing with DOM nodes. A",
+      "provenance": {
+        "source_uri": "project://react-hook-form-react-hook-form/react-hook-form-react-hook-form-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T09:05:53.209Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-hook-form-react-hook-form)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `43bd3060`, PR `#14096`. Tests added in `src/__tests__/useFieldArray/append.test.tsx` and `src/__tests__/useForm/handleSubmit.test.tsx`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T09:06:35.330Z"
+    },
+    "DOM-H-0CE1E483": {
+      "record_id": "DOM-H-0CE1E483",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Bogus Authorization Bearer Rejection via Mock Token Shipping (BUG-HOOK-02)",
+      "content": "Sentinel flags must never overlap with valid data domains. Unconfigured credentials must be stored as empty strings or `null`.",
+      "content_hash": "6e5b1869c107f4dde17957b9add4431e1c3906919746db1d4fe8d2e509cd6b24",
+      "summary": "Configuration templates used the literal string `\"auto-detect\"` as an intended signal for the installer script. Downstream hook scripts did  -> Sentinel flags must never overlap with valid data domains. Unconfigured credentials must be stored as empty strings or `null`.",
+      "provenance": {
+        "source_uri": "project://doobidoo-mcp-memory-service/doobidoo-mcp-memory-service-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T09:06:38.100Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (doobidoo-mcp-memory-service)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `ae833798`, Issue `#2205`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T09:07:29.609Z"
     }
   }
 }

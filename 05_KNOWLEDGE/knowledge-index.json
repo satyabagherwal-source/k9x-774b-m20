@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T08:46:16.756Z",
+  "last_updated": "2026-12-06T09:07:32.247Z",
   "total_verified_learnings": 9232,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31367,
+  "total_items": 31393,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -115089,10 +115089,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-hook-form-react-hook-form-technical-construction-intelligence-react-hook-f.md",
       "title": "Technical Construction Intelligence: react-hook-form/react-hook-form Core Invariants",
       "repository": "react-hook-form/react-hook-form",
-      "source_version": "4aaf47d6",
-      "content_hash": "dbf1ea4e206a728bbc1f265c72397af3f194ae8c0ebf7a10131a03316820197f",
+      "source_version": "a85d86e5",
+      "content_hash": "cb31741c7f1fe81b650e82f5a2773f41942ba202daf35c909e28c2e239204e2c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T18:36:44.770Z"
+      "persisted_at": "2026-12-06T09:04:53.756Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-hook-form-react-hook-for": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-hook-form-react-hook-for",
@@ -115102,9 +115102,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for react-hook-form-react-hook-form-learnings",
       "repository": "react-hook-form-react-hook-form-learnings",
       "source_version": "HEAD",
-      "content_hash": "ab90f28af23e222439b223f70502ad8f748b069b275cfa063853725eec4bc1d5",
+      "content_hash": "686499403277441ae9b296751db4bb304f579d57118109f7859fd3074adc7022",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T18:37:27.195Z"
+      "persisted_at": "2026-12-06T09:06:37.770Z"
     },
     "RULE-2": {
       "learning_id": "RULE-2",
@@ -227436,8 +227436,8 @@
       "slug": "doobidoo-mcp-memory-service",
       "platform": "github",
       "source_url": "https://github.com/doobidoo/mcp-memory-service",
-      "source_version": "7b7a9a6d",
-      "content_hash": "3af6576cffbc4e098ff60d3dea3b169e2b6c021064784ed478360c7a99cd3ce2",
+      "source_version": "4132641b",
+      "content_hash": "b9b4f87a222a7d2764a5801561516ce7f6d1413482f99f9fa3ecd3c983539753",
       "dossier_path": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "promoted_rules": [
@@ -227545,6 +227545,21 @@
           "number": 12420,
           "title": "author the plugin mirror commit with the repository's git identity",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12585,
+          "title": "Zero-Trust String Parameter Typing in Multi-Tier Routing Layers",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12586,
+          "title": "Configuration Placeholder Exclusion & Pre-Flight Token Sanitization",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12587,
+          "title": "Strict Contract Alignment Between Tool Schema and Handler Scope",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227552,7 +227567,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T10:34:21.950Z",
+      "verified_at": "2026-12-06T09:05:07.733Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227594,10 +227609,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "7b7a9a6d",
-      "content_hash": "41fdf1f526b43d2db60ea12d6786064e2b7ddcf722e5106e9d997f3ec5691362",
+      "source_version": "4132641b",
+      "content_hash": "04d9df54ec484742f5d5ec820fe5b5385ca251c949d3008088e14cbdca601c99",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T10:34:22.912Z"
+      "persisted_at": "2026-12-06T09:05:09.506Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service",
@@ -227618,10 +227633,10 @@
       "relative_path": "08_VERIFICATION/doobidoo-mcp-memory-service-verification-protocol-empirical-defect-shield-for-do.md",
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "7b7a9a6d",
-      "content_hash": "f1ac8d5ad2d597e8446956a9cb68e0a57a57effa196121f16bb085d2e9413be8",
+      "source_version": "4132641b",
+      "content_hash": "814d7fd652e465a94d9f556ec950e29ca60dab7269a80e8be06dae7cb88e3288",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T10:34:23.472Z"
+      "persisted_at": "2026-12-06T09:05:10.111Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin",
@@ -251071,16 +251086,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
       "source_version": "hf-meta-models-muse-spark-open-816b-a42b",
-      "content_hash": "ef85ec31de93c3c8204a087b68492cc15525116183f4f46e60a740eebadaf942",
+      "content_hash": "85f9a159f7f58eab61987af0a7a28aeb6c17c63cef7dae0a4bbd8fcfeef28052",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-models-muse-spark-open-816b-a42b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-models-muse-spark-open-816b-a42b-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 12581,
+          "title": "Model Repository Manifest Atomic Contract Rule",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12582,
+          "title": "MoE Top-K Routing Normalization & Fallback Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T10:39:32.744Z",
+      "verified_at": "2026-12-06T09:04:40.231Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258467,9 +258493,9 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "abf63a59089a4529ebd23dfc1eebe10a0e7c7e759809ba1e6967ac7ca7709197",
+      "content_hash": "a082622c75bacd23746f8351c057dde6edcb7004748076573b664d833fc75e07",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T10:34:30.484Z"
+      "persisted_at": "2026-12-06T09:07:31.531Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin",
@@ -258491,9 +258517,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo-mcp-memory-service-learnings",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "e7e9e452c477876b6463db44d31e0e834e5d277759466a95e63128257b27ece8",
+      "content_hash": "33fc0784b0e7d6966c16410c0fd7da237c56fca2bd114b3ad7247d1cddb25e2c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T10:34:30.998Z"
+      "persisted_at": "2026-12-06T09:07:32.247Z"
     },
     "learn-github-lottie-react-native-lottie-react-native": {
       "learning_id": "learn-github-lottie-react-native-lottie-react-native",
@@ -283128,8 +283154,8 @@
       "slug": "react-hook-form-react-hook-form",
       "platform": "github",
       "source_url": "https://github.com/react-hook-form/react-hook-form",
-      "source_version": "4aaf47d6",
-      "content_hash": "bc99b9cba8730dd5757b83589a4b259af1627a155cd16b621987d983af983647",
+      "source_version": "a85d86e5",
+      "content_hash": "e11208e6eb92a7f205600c4290734f952f1979694ffd701fc48c705e2b64a901",
       "dossier_path": "07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md",
       "promoted_rules": [
@@ -283172,6 +283198,16 @@
           "number": 12071,
           "title": "🐞 fix(clearErrors): clear the native validation message with the errors",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12583,
+          "title": "Focus Eligibility Invariant for Programmatic Form Traversals",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12584,
+          "title": "Referential Stability Preservation for Proxy-Observed Nested Maps",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -283179,7 +283215,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T18:36:43.943Z",
+      "verified_at": "2026-12-06T09:04:52.225Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283428,9 +283464,9 @@
       "title": "Technical Construction Intelligence: react-hook-form-react-hook-form-learnings Core Invariants",
       "repository": "react-hook-form-react-hook-form-learnings",
       "source_version": "HEAD",
-      "content_hash": "e5e8280c04621cf8b930389e695879e28a0f0cdea990710a1b50bf2ecb966138",
+      "content_hash": "d182d10de1deae3b6f0dcda7ecdb44f99e551923cb54b533c7ad26cb28e0ae72",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T18:37:26.930Z"
+      "persisted_at": "2026-12-06T09:06:36.739Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-react-hook-form-react-hook-form-lea": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-react-hook-form-react-hook-form-lea",
@@ -435505,6 +435541,332 @@
       "content_hash": "1cb73058a158015d7183aed59c3c809fbdd4e88fea60ef57468f1f9fa0508f73",
       "domain_letter": "K",
       "persisted_at": "2026-12-06T08:44:28.778Z"
+    },
+    "rule-12581": {
+      "learning_id": "rule-12581",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12581,
+      "title": "Model Repository Manifest Atomic Contract Rule",
+      "source_url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
+      "source_version": "hf-meta-models-muse-spark-open-816b-a42b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T09:04:40.231Z"
+    },
+    "rule-12582": {
+      "learning_id": "rule-12582",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12582,
+      "title": "MoE Top-K Routing Normalization & Fallback Invariant",
+      "source_url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
+      "source_version": "hf-meta-models-muse-spark-open-816b-a42b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T09:04:40.231Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-meta-models-muse-spark-open-816b-a42b-core-i": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-meta-models-muse-spark-open-816b-a42b-core-i",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-meta-models-muse-spark-open-816b-a42b-technical-construction-intelligence-met.md",
+      "title": "Technical Construction Intelligence: meta-models/Muse-Spark-Open-816B-A42B Core Invariants",
+      "repository": "meta-models/Muse-Spark-Open-816B-A42B",
+      "source_version": "hf-meta-models-muse-spark-open-816b-a42b",
+      "content_hash": "a139263574fe2b5405fa7436ece897e8f151bba8ff41082e41939e7ac38ea12d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T09:04:41.343Z"
+    },
+    "agent_contract-agent-contract-meta-models-muse-spark-open-816b-a42b-autonomous-specialist-perso": {
+      "item_id": "agent_contract-agent-contract-meta-models-muse-spark-open-816b-a42b-autonomous-specialist-perso",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/hf-meta-models-muse-spark-open-816b-a42b-agent-contract-meta-models-muse-spark-o.md",
+      "title": "Agent Contract: meta-models/Muse-Spark-Open-816B-A42B Autonomous Specialist Persona",
+      "repository": "meta-models/Muse-Spark-Open-816B-A42B",
+      "source_version": "hf-meta-models-muse-spark-open-816b-a42b",
+      "content_hash": "040a3e19e47171617e2b1149a6dd9fb142d9343b919c916761c3211932d1349b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T09:04:41.654Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-meta-models-muse-spark-open-81": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meta-models-muse-spark-open-81",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-meta-models-muse-spark-open-816b-a42b-verification-protocol-empirical-defect-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for meta-models/Muse-Spark-Open-816B-A42B",
+      "repository": "meta-models/Muse-Spark-Open-816B-A42B",
+      "source_version": "hf-meta-models-muse-spark-open-816b-a42b",
+      "content_hash": "19b76d34c706a19229cb5295f8d320302c09855454df1dddb34788d1b9f90e95",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T09:04:41.939Z"
+    },
+    "rule-12583": {
+      "learning_id": "rule-12583",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12583,
+      "title": "Focus Eligibility Invariant for Programmatic Form Traversals",
+      "source_url": "https://github.com/react-hook-form/react-hook-form",
+      "source_version": "a85d86e5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T09:04:52.225Z"
+    },
+    "rule-12584": {
+      "learning_id": "rule-12584",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12584,
+      "title": "Referential Stability Preservation for Proxy-Observed Nested Maps",
+      "source_url": "https://github.com/react-hook-form/react-hook-form",
+      "source_version": "a85d86e5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T09:04:52.225Z"
+    },
+    "candidate_directive-focus-eligibility-invariant-for-programmatic-form-traversals": {
+      "item_id": "candidate_directive-focus-eligibility-invariant-for-programmatic-form-traversals",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AHJI-focus-eligibility-invariant-for-programmatic-form-traversals.md",
+      "title": "Focus Eligibility Invariant for Programmatic Form Traversals",
+      "repository": "react-hook-form-react-hook-form-learnings",
+      "source_version": "HEAD",
+      "content_hash": "042d32e2f9c9f9e013f951a9e580f6b47674f7e92d0ef10d42fea0df4fb1de09",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T09:06:36.000Z"
+    },
+    "candidate_directive-referential-stability-preservation-for-proxy-observed-nested-maps": {
+      "item_id": "candidate_directive-referential-stability-preservation-for-proxy-observed-nested-maps",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AHJI-referential-stability-preservation-for-proxy-observed-nested-maps.md",
+      "title": "Referential Stability Preservation for Proxy-Observed Nested Maps",
+      "repository": "react-hook-form-react-hook-form-learnings",
+      "source_version": "HEAD",
+      "content_hash": "393197cc530f7e78f0b3a045ad6efe68286dc8517780538dfee0a305385079cb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T09:06:36.365Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-react-hook-form-react-hook-form": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-react-hook-form-react-hook-form",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/react-hook-form-react-hook-form-skill-operational-integration-playbook-for-react.md",
+      "title": "Skill: Operational & Integration Playbook for react-hook-form/react-hook-form",
+      "repository": "react-hook-form/react-hook-form",
+      "source_version": "a85d86e5",
+      "content_hash": "707768497b7a0ab16224123f696888a525b10a1be9fb2d587d8d7ece9da1ccea",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T09:04:54.075Z"
+    },
+    "agent_contract-agent-contract-react-hook-form-react-hook-form-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-react-hook-form-react-hook-form-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/react-hook-form-react-hook-form-agent-contract-react-hook-form-react-hook-form-a.md",
+      "title": "Agent Contract: react-hook-form/react-hook-form Autonomous Specialist Persona",
+      "repository": "react-hook-form/react-hook-form",
+      "source_version": "a85d86e5",
+      "content_hash": "10b3b8a74fa5897aaad9764e50f61f179ca1740b850ac9d7f2f5dd809ac75f44",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T09:04:54.361Z"
+    },
+    "rule-12585": {
+      "learning_id": "rule-12585",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12585,
+      "title": "Zero-Trust String Parameter Typing in Multi-Tier Routing Layers",
+      "source_url": "https://github.com/doobidoo/mcp-memory-service",
+      "source_version": "4132641b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T09:05:07.733Z"
+    },
+    "rule-12586": {
+      "learning_id": "rule-12586",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12586,
+      "title": "Configuration Placeholder Exclusion & Pre-Flight Token Sanitization",
+      "source_url": "https://github.com/doobidoo/mcp-memory-service",
+      "source_version": "4132641b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T09:05:07.733Z"
+    },
+    "rule-12587": {
+      "learning_id": "rule-12587",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12587,
+      "title": "Strict Contract Alignment Between Tool Schema and Handler Scope",
+      "source_url": "https://github.com/doobidoo/mcp-memory-service",
+      "source_version": "4132641b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T09:05:07.733Z"
+    },
+    "candidate_directive-zero-trust-string-parameter-typing-in-multi-tier-routing-layers": {
+      "item_id": "candidate_directive-zero-trust-string-parameter-typing-in-multi-tier-routing-layers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BNI4-zero-trust-string-parameter-typing-in-multi-tier-routing-layers.md",
+      "title": "Zero-Trust String Parameter Typing in Multi-Tier Routing Layers",
+      "repository": "doobidoo-mcp-memory-service-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1e4615949f44bfc2c0bebf4c0373272005104d2e0be3f0ed5c944cb4a60ccc1b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T09:07:30.387Z"
+    },
+    "candidate_directive-configuration-placeholder-exclusion-pre-flight-token-sanitization": {
+      "item_id": "candidate_directive-configuration-placeholder-exclusion-pre-flight-token-sanitization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BNI5-configuration-placeholder-exclusion-pre-flight-token-sanitization.md",
+      "title": "Configuration Placeholder Exclusion & Pre-Flight Token Sanitization",
+      "repository": "doobidoo-mcp-memory-service-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dd47cb189c2d0faff027915293d0dabb78e611e93db8abee52840b2cc3c6f8e0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T09:07:30.756Z"
+    },
+    "candidate_directive-strict-contract-alignment-between-tool-schema-and-handler-scope": {
+      "item_id": "candidate_directive-strict-contract-alignment-between-tool-schema-and-handler-scope",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BNI6-strict-contract-alignment-between-tool-schema-and-handler-scope.md",
+      "title": "Strict Contract Alignment Between Tool Schema and Handler Scope",
+      "repository": "doobidoo-mcp-memory-service-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1ad79af62c21c05b6a2bbd67248eece6b05986c1fc0a94b36866dea3c6dc5b3c",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-06T09:07:31.142Z"
+    },
+    "agent_contract-agent-contract-doobidoo-mcp-memory-service-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-doobidoo-mcp-memory-service-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/doobidoo-mcp-memory-service-agent-contract-doobidoo-mcp-memory-service-autonomou.md",
+      "title": "Agent Contract: doobidoo/mcp-memory-service Autonomous Specialist Persona",
+      "repository": "doobidoo/mcp-memory-service",
+      "source_version": "4132641b",
+      "content_hash": "22769b5f5d6fbf0bf7807ca049354f5510d0c8ecd18072a63fb68aea090f7443",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T09:05:09.826Z"
+    },
+    "candidate_directive-model-repository-manifest-atomic-contract-rule": {
+      "item_id": "candidate_directive-model-repository-manifest-atomic-contract-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9J83-model-repository-manifest-atomic-contract-rule.md",
+      "title": "Model Repository Manifest Atomic Contract Rule",
+      "repository": "hf-meta-models-muse-spark-open-816b-a42b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0ad7b113bcfd194602b5b53889f2dd528f2dcb79f73ea0c85a39a340319443d3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T09:05:51.509Z"
+    },
+    "candidate_directive-moe-top-k-routing-normalization-fallback-invariant": {
+      "item_id": "candidate_directive-moe-top-k-routing-normalization-fallback-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9J84-moe-top-k-routing-normalization-fallback-invariant.md",
+      "title": "MoE Top-K Routing Normalization & Fallback Invariant",
+      "repository": "hf-meta-models-muse-spark-open-816b-a42b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9f9870e2aa586efe55c79a49d078d6410a2d646f428e9a4b07598ffff8b3feb1",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T09:05:51.860Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-meta-models-muse-spark-open-816b-a42b-lea": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-meta-models-muse-spark-open-816b-a42b-lea",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-meta-models-muse-spark-open-816b-a42b-learnings-technical-construction-intell.md",
+      "title": "Technical Construction Intelligence: hf-meta-models-muse-spark-open-816b-a42b-learnings Core Invariants",
+      "repository": "hf-meta-models-muse-spark-open-816b-a42b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6fa174f7d0c64c9711b07ed9f4a8f16c1f002553f55674820295a7de800521d3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T09:05:52.227Z"
+    },
+    "agent_contract-agent-contract-hf-meta-models-muse-spark-open-816b-a42b-learnings-autonomous-spe": {
+      "item_id": "agent_contract-agent-contract-hf-meta-models-muse-spark-open-816b-a42b-learnings-autonomous-spe",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/hf-meta-models-muse-spark-open-816b-a42b-learnings-agent-contract-hf-meta-models.md",
+      "title": "Agent Contract: hf-meta-models-muse-spark-open-816b-a42b-learnings Autonomous Specialist Persona",
+      "repository": "hf-meta-models-muse-spark-open-816b-a42b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "eaeca6dcea1909d8fbbea4e787903eb6db6cadff82e3598e69fc538708b821d0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T09:05:52.575Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-meta-models-muse-spark-open": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-meta-models-muse-spark-open",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-meta-models-muse-spark-open-816b-a42b-learnings-verification-protocol-empiric.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-meta-models-muse-spark-open-816b-a42b-learnings",
+      "repository": "hf-meta-models-muse-spark-open-816b-a42b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "23d054a0e23eb83af68914d2e0dab6559626f2e5d11fb2e4c5d47320179fbc9e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T09:05:52.893Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-react-hook-form-react-hook-form-learn": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-react-hook-form-react-hook-form-learn",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/react-hook-form-react-hook-form-learnings-skill-operational-integration-playbook.md",
+      "title": "Skill: Operational & Integration Playbook for react-hook-form-react-hook-form-learnings",
+      "repository": "react-hook-form-react-hook-form-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2d84e8ceb7f64df9c84127476d9d4ae2555fe4447d352c37fd6caf512f357775",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T09:06:37.105Z"
+    },
+    "agent_contract-agent-contract-react-hook-form-react-hook-form-learnings-autonomous-specialist-p": {
+      "item_id": "agent_contract-agent-contract-react-hook-form-react-hook-form-learnings-autonomous-specialist-p",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/react-hook-form-react-hook-form-learnings-agent-contract-react-hook-form-react-h.md",
+      "title": "Agent Contract: react-hook-form-react-hook-form-learnings Autonomous Specialist Persona",
+      "repository": "react-hook-form-react-hook-form-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f83611156f5a0ac1b57711c230f4fafb8208219be8f6bfc496a8acfe64fd49aa",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T09:06:37.433Z"
+    },
+    "agent_contract-agent-contract-doobidoo-mcp-memory-service-learnings-autonomous-specialist-perso": {
+      "item_id": "agent_contract-agent-contract-doobidoo-mcp-memory-service-learnings-autonomous-specialist-perso",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/doobidoo-mcp-memory-service-learnings-agent-contract-doobidoo-mcp-memory-service.md",
+      "title": "Agent Contract: doobidoo-mcp-memory-service-learnings Autonomous Specialist Persona",
+      "repository": "doobidoo-mcp-memory-service-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e267d6c2c5722fc22bf06615c7196809107e9353e25bc96619cb2dd51d52a745",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T09:07:31.906Z"
     }
   },
   "ai-builder-brain": {

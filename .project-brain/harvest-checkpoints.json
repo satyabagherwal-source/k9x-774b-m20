@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T08:43:44.325Z",
+  "last_updated": "2026-12-06T09:05:08.126Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2421,14 +2421,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-models-muse-spark-open-816b-a42b",
-      "content_hash": "ef85ec31de93c3c8204a087b68492cc15525116183f4f46e60a740eebadaf942",
-      "verified_at": "2026-12-02T10:39:33.034Z",
+      "content_hash": "85f9a159f7f58eab61987af0a7a28aeb6c17c63cef7dae0a4bbd8fcfeef28052",
+      "verified_at": "2026-12-06T09:04:40.629Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T10:39:33.034Z"
+      "last_updated": "2026-12-06T09:04:40.629Z"
     },
     "black-forest-labs/flux-3-image-klein-comfy": {
       "repository": "black-forest-labs/flux-3-image-klein-comfy",
@@ -3426,14 +3426,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-hook-form-react-hook-form",
-      "content_hash": "bc99b9cba8730dd5757b83589a4b259af1627a155cd16b621987d983af983647",
-      "verified_at": "2026-12-03T18:36:44.257Z",
+      "content_hash": "e11208e6eb92a7f205600c4290734f952f1979694ffd701fc48c705e2b64a901",
+      "verified_at": "2026-12-06T09:04:52.693Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T18:36:44.257Z"
+      "last_updated": "2026-12-06T09:04:52.694Z"
     },
     "higress-group/higress": {
       "repository": "higress-group/higress",
@@ -5061,14 +5061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-doobidoo-mcp-memory-service",
-      "content_hash": "3af6576cffbc4e098ff60d3dea3b169e2b6c021064784ed478360c7a99cd3ce2",
-      "verified_at": "2026-12-05T10:34:22.308Z",
+      "content_hash": "b9b4f87a222a7d2764a5801561516ce7f6d1413482f99f9fa3ecd3c983539753",
+      "verified_at": "2026-12-06T09:05:08.125Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T10:34:22.308Z"
+      "last_updated": "2026-12-06T09:05:08.125Z"
     },
     "21st-dev/magic-mcp": {
       "repository": "21st-dev/magic-mcp",

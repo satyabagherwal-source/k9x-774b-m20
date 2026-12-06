@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T08:43:44.320Z",
-  "total_cycles_completed": 15764,
-  "total_learnings_persisted": 15764,
-  "total_rules_promoted": 13625,
+  "last_updated": "2026-12-06T09:05:08.121Z",
+  "total_cycles_completed": 15767,
+  "total_learnings_persisted": 15767,
+  "total_rules_promoted": 13632,
   "history": [
-    {
-      "timestamp": "2026-12-05T17:33:16.583Z",
-      "repository": "hexgrad/Kokoro-82M",
-      "learningId": "learn-huggingface-hexgrad-kokoro-82m",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T17:33:24.314Z",
-      "repository": "hmlongco/Factory",
-      "learningId": "learn-github-hmlongco-factory",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T17:33:32.017Z",
-      "repository": "arangodb/arangodb",
-      "learningId": "learn-github-arangodb-arangodb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T17:47:13.950Z",
       "repository": "meta-llama/Meta-Llama-3-8B",
@@ -1403,6 +1382,27 @@
       "repository": "dkhamsing/open-source-ios-apps",
       "learningId": "learn-github-dkhamsing-open-source-ios-apps",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T09:04:40.625Z",
+      "repository": "meta-models/Muse-Spark-Open-816B-A42B",
+      "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b",
+      "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T09:04:52.689Z",
+      "repository": "react-hook-form/react-hook-form",
+      "learningId": "learn-github-react-hook-form-react-hook-form",
+      "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T09:05:08.121Z",
+      "repository": "doobidoo/mcp-memory-service",
+      "learningId": "learn-github-doobidoo-mcp-memory-service",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

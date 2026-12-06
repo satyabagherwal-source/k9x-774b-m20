@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-WIMW",
-    "timestamp": "2026-12-04T19:08:15.320Z",
-    "repository": "RadixArk/DaisyRose-27B",
-    "learningId": "learn-huggingface-radixark-daisyrose-27b",
-    "contentHash": "09662fac4326e03005833b5346df58cf17d48d42b99194d8402fa41b6d50290b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-WKVF",
-    "timestamp": "2026-12-04T19:08:18.219Z",
-    "repository": "astral-sh/ruff",
-    "learningId": "learn-github-astral-sh-ruff",
-    "contentHash": "585f044c2019ab5603897319def49e71e1e8aa5e04e2c3ef770fe2ff673c344d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-WOXS",
-    "timestamp": "2026-12-04T19:08:23.488Z",
-    "repository": "msasikanth/twine",
-    "learningId": "learn-github-msasikanth-twine",
-    "contentHash": "d786e6c1d89af42bef80b2885e03712f4e63fe8e9b6863020ca22793eb1c0070",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-WQGQ",
     "timestamp": "2026-12-04T19:08:25.466Z",
     "repository": "stakater/Reloader",
@@ -7492,6 +7447,51 @@
     "contentHash": "ec94fcb767d93c8b69b2ea51d40754ad43edff90bbbb45ca227300cd21fe5934",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-80IS",
+    "timestamp": "2026-12-06T09:04:40.612Z",
+    "repository": "meta-models/Muse-Spark-Open-816B-A42B",
+    "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b",
+    "contentHash": "85f9a159f7f58eab61987af0a7a28aeb6c17c63cef7dae0a4bbd8fcfeef28052",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-89TW",
+    "timestamp": "2026-12-06T09:04:52.676Z",
+    "repository": "react-hook-form/react-hook-form",
+    "learningId": "learn-github-react-hook-form-react-hook-form",
+    "contentHash": "e11208e6eb92a7f205600c4290734f952f1979694ffd701fc48c705e2b64a901",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-8LQL",
+    "timestamp": "2026-12-06T09:05:08.109Z",
+    "repository": "doobidoo/mcp-memory-service",
+    "learningId": "learn-github-doobidoo-mcp-memory-service",
+    "contentHash": "b9b4f87a222a7d2764a5801561516ce7f6d1413482f99f9fa3ecd3c983539753",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T08:46:14.116Z",
+  "last_updated": "2026-12-06T09:07:31.142Z",
   "directives": [
     {
       "id": "CD-001",
@@ -113651,6 +113651,110 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-9E9491-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-AHJI",
+      "directive_title": "Referential Stability Preservation for Proxy-Observed Nested Maps",
+      "source_repo": "react-hook-form-react-hook-form-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-AHJI-referential-stability-preservation-for-proxy-observed-nested-maps.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-8A5D",
+      "directive_title": "Referential Stability Preservation for Proxy-Observed Nested Maps",
+      "source_repo": "react-hook-form/react-hook-form",
+      "source_commit": "a85d86e5",
+      "staged_file": "11_INBOX/candidate-directives/CD-8A5D-referential-stability-preservation-for-proxy-observed-nested-maps.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-06",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-BNI4",
+      "directive_title": "Zero-Trust String Parameter Typing in Multi-Tier Routing Layers",
+      "source_repo": "doobidoo-mcp-memory-service-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-BNI4-zero-trust-string-parameter-typing-in-multi-tier-routing-layers.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-BNI5",
+      "directive_title": "Configuration Placeholder Exclusion & Pre-Flight Token Sanitization",
+      "source_repo": "doobidoo-mcp-memory-service-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-BNI5-configuration-placeholder-exclusion-pre-flight-token-sanitization.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-BNI6",
+      "directive_title": "Strict Contract Alignment Between Tool Schema and Handler Scope",
+      "source_repo": "doobidoo-mcp-memory-service-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-BNI6-strict-contract-alignment-between-tool-schema-and-handler-scope.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-REV-835E29",
+      "directive_title": "Unhandled EntryNotFound in Distributed Worker Init (BUG-MUSE-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-meta-models-muse-spark-open-816b-a42b",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-835E29-unhandled-entrynotfound-in-distributed-w.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-9J83",
+      "directive_title": "Model Repository Manifest Atomic Contract Rule",
+      "source_repo": "hf-meta-models-muse-spark-open-816b-a42b-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9J83-model-repository-manifest-atomic-contract-rule.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-9J84",
+      "directive_title": "MoE Top-K Routing Normalization & Fallback Invariant",
+      "source_repo": "hf-meta-models-muse-spark-open-816b-a42b-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9J84-moe-top-k-routing-normalization-fallback-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-CF6E9C",
+      "directive_title": "Referential Stability Regression on `setValue` with Dirty Tracking (BUG-STATE-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "react-hook-form-react-hook-form",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CF6E9C-referential-stability-regression-on-setv.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-0EB496",
+      "directive_title": "Silent Union Fallback on Malformed Tag Filter Parameters (BUG-API-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "doobidoo-mcp-memory-service",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0EB496-silent-union-fallback-on-malformed-tag-f.md",
       "staged_date": "2026-12-06"
     }
   ]

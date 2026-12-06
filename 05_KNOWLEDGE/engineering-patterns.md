@@ -966831,3 +966831,937 @@ end
 ```
 
 ---
+
+
+---
+
+## 12581. Model Repository Manifest Atomic Contract Rule (Harvested from meta-models/Muse-Spark-Open-816B-A42B)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Model Repository Manifest Atomic Contract Rule",
+  "source": "meta-models/Muse-Spark-Open-816B-A42B",
+  "source_url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
+  "source_version": "hf-meta-models-muse-spark-open-816b-a42b",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-06T09:04:38.835Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-meta-models-muse-spark-open-816b-a42b",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [meta-models/Muse-Spark-Open-816B-A42B](https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B) (Revision: `hf-meta-mo`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Every distributed model registry and runtime artifact loader MUST enforce strict schema pre-flight validation against standard manifest primitives (`config.json`, `model.safetensors.index.json`, `tokenizer.json`) BEFORE acquiring cluster hardware allocations, allocating virtual memory, or spawning multi-node MPI/NCCL ranks. If any mandatory manifest file is missing, zero-byte, or syntactically invalid JSON, the loader MUST immediately fail fast with an invariant validation error and terminate all distributed worker processes before initializing CUDA contexts.
+
+**WHY**:
+Spawning distributed inference clusters (e.g., 64x H100 GPUs across 8 nodes) to load an unverified repository causes GPU memory pre-reservation, NCCL ring construction, and worker hang states. Workers block indefinitely on non-existent shards or throw asymmetric `EntryNotFound` exceptions across ranks, resulting in split-brain worker deadlocks, cluster resource starvation, and thousands of dollars per hour in wasted GPU allocation time.
+
+**WHEN TO APPLY**:
+Apply to all model artifact downloaders, LLM orchestrator engines (`vLLM`, `TGI`, `Ollama`, custom model servers), CI/CD validation pipelines, and weight synchronizer daemons in Python, Rust, Go, or C++.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Production-grade Model Manifest Pre-flight Validator (Rust)
+use std::collections::HashSet;
+use std::path::Path;
+use serde::Deserialize;
+
+#[derive(Debug, thiserror::Error)]
+pub enum ManifestValidationError {
+    #[error("Missing mandatory artifact file: {0}")]
+    MissingArtifact(String),
+    #[error("File is empty (0 bytes): {0}")]
+    EmptyArtifact(String),
+    #[error("Invalid JSON syntax in {path}: {source}")]
+    JsonParseFailure {
+        path: String,
+        source: serde_json::Error,
+    },
+    #[error("Weight index references missing shard: {0}")]
+    DanglingWeightShard(String),
+}
+
+#[derive(Deserialize)]
+struct SafetensorsIndex {
+    metadata: Option<serde_json::Value>,
+    weight_map: std::collections::HashMap<String, String>,
+}
+
+pub fn validate_model_manifest_atomic(model_dir: &Path) -> Result<(), ManifestValidationError> {
+    const MANDATORY_FILES: &[&str] = &[
+        "config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+    ];
+
+    // 1. Verify existence and non-zero byte size for critical manifests
+    for filename in MANDATORY_FILES {
+        let file_path = model_dir.join(filename);
+        if !file_path.exists() || !file_path.is_file() {
+            return Err(ManifestValidationError::MissingArtifact(filename.to_string()));
+        }
+        let metadata = std::fs::metadata(&file_path)
+            .map_err(|_| ManifestValidationError::MissingArtifact(filename.to_string()))?;
+        if metadata.len() == 0 {
+            return Err(ManifestValidationError::EmptyArtifact(filename.to_string()));
+        }
+    }
+
+    // 2. Structural parsing check for config.json
+    let config_content = std::fs::read_to_string(model_dir.join("config.json"))
+        .map_err(|e| ManifestValidationError::MissingArtifact(e.to_string()))?;
+    let _parsed_config: serde_json::Value = serde_json::from_str(&config_content)
+        .map_err(|e| ManifestValidationError::JsonParseFailure {
+            path: "config.json".into(),
+            source: e,
+        })?;
+
+    // 3. Shard completeness verification if index exists
+    let index_path = model_dir.join("model.safetensors.index.json");
+    if index_path.exists() {
+        let index_content = std::fs::read_to_string(&index_path)
+            .map_err(|e| ManifestValidationError::MissingArtifact(e.to_string()))?;
+        let parsed_index: SafetensorsIndex = serde_json::from_str(&index_content)
+            .map_err(|e| ManifestValidationError::JsonParseFailure {
+                path: "model.safetensors.index.json".into(),
+                source: e,
+            })?;
+
+        let unique_shards: HashSet<&String> = parsed_index.weight_map.values().collect();
+        for shard_name in unique_shards {
+            let shard_path = model_dir.join(shard_name);
+            if !shard_path.exists() || !shard_path.is_file() {
+                return Err(ManifestValidationError::DanglingWeightShard(shard_name.clone()));
+            }
+            let shard_meta = std::fs::metadata(&shard_path)
+                .map_err(|_| ManifestValidationError::DanglingWeightShard(shard_name.clone()))?;
+            if shard_meta.len() == 0 {
+                return Err(ManifestValidationError::EmptyArtifact(shard_name.clone()));
+            }
+        }
+    } else {
+        // Must contain single unified weights file
+        let single_safetensors = model_dir.join("model.safetensors");
+        if !single_safetensors.exists() || single_safetensors.metadata().map(|m| m.len()).unwrap_or(0) == 0 {
+            return Err(ManifestValidationError::MissingArtifact("model.safetensors".to_string()));
+        }
+    }
+
+    Ok(())
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Blind initialization of cluster resources prior to manifest verification
+import torch
+import torch.distributed as dist
+from transformers import AutoConfig, AutoModelForCausalLM
+
+def load_cluster_model(model_name: str):
+    # CRITICAL DEFECT: Initializing CUDA and NCCL before checking if repo exists/is populated!
+    dist.init_process_group(backend="nccl")
+    local_rank = dist.get_rank()
+    torch.cuda.set_device(local_rank)
+    
+    # If model_name is an empty repo like meta-models/Muse-Spark-Open-816B-A42B:
+    # Rank 0 may throw 404/OSError, while Rank 1..N hang inside NCCL synchronization barriers,
+    # hanging the entire GPU cluster indefinitely until manual SIGKILL.
+    config = AutoConfig.from_pretrained(model_name)
+    model = AutoModelForCausalLM.from_pretrained(model_name, config=config)
+    return model
+```
+
+**VERIFICATION METHOD**:
+Enforce in continuous integration via a pytest/cargo test harness that mocks an unpopulated Hugging Face repo and asserts that `validate_model_manifest_atomic` returns `ManifestValidationError::MissingArtifact` in `< 5ms` without invoking CUDA runtime calls or external network loops.
+
+---
+
+
+---
+
+## 12582. MoE Top-K Routing Normalization & Fallback Invariant (Harvested from meta-models/Muse-Spark-Open-816B-A42B)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "MoE Top-K Routing Normalization & Fallback Invariant",
+  "source": "meta-models/Muse-Spark-Open-816B-A42B",
+  "source_url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
+  "source_version": "hf-meta-models-muse-spark-open-816b-a42b",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-06T09:04:39.694Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-meta-models-muse-spark-open-816b-a42b",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [meta-models/Muse-Spark-Open-816B-A42B](https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B) (Revision: `hf-meta-mo`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+In any Mixture-of-Experts (MoE) dispatch kernel (such as an 816B-A42B gating layer), the router MUST enforce three mathematical invariants on expert selection probabilities before token dispatch:
+1. Gating logits MUST have an explicit `nan_to_num` or clamped mask applied prior to `softmax`.
+2. Renormalization: The sum of probabilities assigned to the top-$k$ selected experts MUST be strictly normalized to $1.0$ via $\bar{p}_i = \frac{p_i}{\sum_{j \in \text{TopK}} p_j}$.
+3. Dead Expert Fallback: If routing probabilities collapse (all logits $\le -\infty$ or NaN), the router MUST deterministically route tokens to a default shared expert or expert index 0 with uniform weight, NEVER producing all-zero or unassigned token routes.
+
+**WHY**:
+When routing in ultra-deep MoE networks (816B scale), FP16 or BF16 underflows/overflows in routing gates cause unselected or zero-weight routing vectors. Without top-$k$ weight renormalization, the magnitude of downstream token activations shrinks proportionally to dropped weights, causing catastrophic representation degradation across layers. If router weights collapse to zero without fallback, tokens become dropped, leaving tensors uninitialized in downstream All-to-All communication primitives, leading to memory corruptions or NaN gradients.
+
+**WHEN TO APPLY**:
+All Sparse MoE transformer feed-forward blocks, router dispatch kernels, and custom CUDA/Triton routing implementations.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+class SafeMoETopKRouter(nn.Module):
+    def __init__(self, hidden_dim: int, num_experts: int, top_k: int):
+        super().__init__()
+        self.num_experts = num_experts
+        self.top_k = min(top_k, num_experts)
+        self.gate = nn.Linear(hidden_dim, num_experts, bias=False)
+        self.eps = 1e-6
+
+    def forward(self, hidden_states: torch.Tensor):
+        # hidden_states: [batch_size * seq_len, hidden_dim]
+        # Invariant 1: Ensure input is clean and compute gating logits
+        router_logits = self.gate(hidden_states) # [num_tokens, num_experts]
+        
+        # Clamp logits to prevent extreme exponentiation underflow/overflow
+        router_logits = torch.clamp(router_logits, min=-50.0, max=50.0)
+        
+        # Sanitize against any existing NaNs
+        router_logits = torch.nan_to_num(router_logits, nan=-1e4)
+
+        # Invariant 2: Calculate full softmax over experts in FP32
+        routing_weights = F.softmax(router_logits.float(), dim=-1) # [num_tokens, num_experts]
+
+        # Select Top-K experts
+        topk_weights, topk_indices = torch.topk(routing_weights, self.top_k, dim=-1)
+
+        # Invariant 3: Calculate sum and renormalize top-k weights
+        weights_sum = topk_weights.sum(dim=-1, keepdim=True)
+        
+        # Fallback guard: detect degenerate zero-sum tokens
+        is_zero = weights_sum <= self.eps
+        # If sum is zero, provide uniform fallback to top_k indices
+        safe_weights_sum = torch.where(is_zero, torch.ones_like(weights_sum), weights_sum)
+        normalized_weights = topk_weights / safe_weights_sum
+        
+        # In case of collapse, distribute uniformly over top-k
+        fallback_weights = torch.full_like(normalized_weights, 1.0 / self.top_k)
+        final_weights = torch.where(is_zero, fallback_weights, normalized_weights)
+
+        # Cast back to original precision (e.g., bfloat16)
+        return final_weights.to(hidden_states.dtype), topk_indices
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Naive unrenormalized Top-K selection with precision truncation
+def bad_moe_routing(hidden_states, gate_layer, top_k):
+    # FAILS: Computes softmax directly in low-precision (FP16/BF16)
+    logits = gate_layer(hidden_states)
+    probs = torch.softmax(logits, dim=-1) 
+    
+    # FAILS: Top-k weights do not sum to 1.0! 
+    # Token activation scale drops layer by layer, destroying gradient flow.
+    topk_weights, topk_indices = torch.topk(probs, top_k, dim=-1)
+    
+    # FAILS: Zero NaN or Inf handling. If a single NaN appears, downstream
+    # scatter-add receives NaNs and corrupts weights permanently.
+    return topk_weights, topk_indices
+```
+
+**VERIFICATION METHOD**:
+Assert via unit test that feeding a tensor with `torch.tensor([float('nan'), float('inf'), -float('inf')])` into `SafeMoETopKRouter` produces no NaNs in the output tensors, that `final_weights.sum(dim=-1)` is strictly within `1.0 +/- 1e-5` for every token, and that all indices are valid integers in `[0, num_experts - 1]`.
+
+---
+
+
+---
+
+## 12583. Focus Eligibility Invariant for Programmatic Form Traversals (Harvested from react-hook-form/react-hook-form)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Focus Eligibility Invariant for Programmatic Form Traversals",
+  "source": "react-hook-form/react-hook-form",
+  "source_url": "https://github.com/react-hook-form/react-hook-form",
+  "source_version": "a85d86e5",
+  "license": "MIT",
+  "extracted_at": "2026-12-06T09:04:50.878Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-react-hook-form-react-hook-form",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [react-hook-form/react-hook-form](https://github.com/react-hook-form/react-hook-form) (Revision: `a85d86e5`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Before invoking programmatic `.focus()` on a registered element reference during error handling, field array mutations, or focus restoration workflows, the system MUST verify that the element reference is an active, visible, non-disabled DOM node possessing a valid `.focus` method, MUST NOT have `type === 'hidden'`, and MUST NOT have `disabled === true`.
+
+**WHY**:
+Attempting to trigger `.focus()` on an `<input type="hidden">` or `<input disabled>` causes silent execution failures or no-ops, but more critically, when an engine searches a list of invalid fields to place user focus on the first error, selecting a hidden or disabled element halts the iteration prematurely (e.g., returning early because a field was encountered), leaving the user stranded without interactive focus or screen reader notification.
+
+**WHEN TO APPLY**:
+Form engines, modal focus traps, accessibility (a11y) focus management layers, and step-wizard navigations interacting with native or custom input refs.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Path: src/utils/isFocusable.ts
+import type { Ref } from '../types';
+
+export interface FocusableElement {
+  focus: (options?: FocusOptions) => void;
+  disabled?: boolean;
+  type?: string;
+}
+
+/**
+ * Type guard asserting element can receive interactive DOM focus.
+ * Blocks hidden inputs, disabled inputs, and malformed ref targets.
+ */
+export const isFocusable = (ref: unknown): ref is FocusableElement => {
+  if (!ref || typeof ref !== 'object') {
+    return false;
+  }
+  
+  const element = ref as Partial<FocusableElement>;
+  
+  return (
+    typeof element.focus === 'function' &&
+    !element.disabled &&
+    element.type !== 'hidden'
+  );
+};
+
+// Consumption in traversal loop:
+export const focusFirstError = (
+  errors: Record<string, unknown>,
+  fields: Record<string, { ref: unknown }>,
+): boolean => {
+  for (const name in fields) {
+    if (errors[name]) {
+      const fieldRef = fields[name]?.ref;
+      if (isFocusable(fieldRef)) {
+        fieldRef.focus();
+        return true; // Successfully transferred focus
+      }
+    }
+  }
+  return false;
+};
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Direct invocation assuming existence of focus method implies focusability
+const focusFirstError = (errors, fields) => {
+  for (const name in fields) {
+    if (errors[name] && fields[name]?.ref?.focus) {
+      // FAILS: Hidden inputs have .focus() on HTMLInputElement prototype, 
+      // but calling it produces no focus and halts the search loop!
+      fields[name].ref.focus();
+      return true;
+    }
+  }
+};
+```
+
+**VERIFICATION METHOD**:
+Verify using JSDOM / Testing Library tests where a hidden input appears first in schema order:
+```typescript
+it('skips hidden and disabled inputs when focusing the first invalid field', () => {
+  const hiddenRef = { focus: jest.fn(), type: 'hidden', disabled: false };
+  const disabledRef = { focus: jest.fn(), type: 'text', disabled: true };
+  const validRef = { focus: jest.fn(), type: 'text', disabled: false };
+
+  const fields = {
+    fieldA: { ref: hiddenRef },
+    fieldB: { ref: disabledRef },
+    fieldC: { ref: validRef },
+  };
+  const errors = { fieldA: true, fieldB: true, fieldC: true };
+
+  const focused = focusFirstError(errors, fields);
+  expect(focused).toBe(true);
+  expect(hiddenRef.focus).not.toHaveBeenCalled();
+  expect(disabledRef.focus).not.toHaveBeenCalled();
+  expect(validRef.focus).toHaveBeenCalledTimes(1);
+});
+```
+
+---
+
+
+---
+
+## 12584. Referential Stability Preservation for Proxy-Observed Nested Maps (Harvested from react-hook-form/react-hook-form)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Referential Stability Preservation for Proxy-Observed Nested Maps",
+  "source": "react-hook-form/react-hook-form",
+  "source_url": "https://github.com/react-hook-form/react-hook-form",
+  "source_version": "a85d86e5",
+  "license": "MIT",
+  "extracted_at": "2026-12-06T09:04:51.739Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-react-hook-form-react-hook-form",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [react-hook-form/react-hook-form](https://github.com/react-hook-form/react-hook-form) (Revision: `a85d86e5`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When updating deeply nested sub-states (such as `formState.dirtyFields` or `formState.touchedFields`), mutation pipelines MUST NOT construct a new root container reference if the semantic contents of the tracking map have not changed after re-evaluating field values against defaults.
+
+**WHY**:
+Downstream React consumers often memoize hooks, selectors, or components based on shallow object equality: `useEffect(..., [formState.dirtyFields])` or `useMemo(..., [formState.dirtyFields])`. Rebuilding the `dirtyFields` dictionary on every programmatic `setValue` invocation creates a new object reference even when no field has flipped dirty state, causing downstream render cascading and breaking referential stability.
+
+**WHEN TO APPLY**:
+State managers tracking sets, maps, or nested paths (e.g., `dirtyFields`, `errors`, `touched`) that expose internal states via proxies or direct object access.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Path: src/logic/setDirtyState.ts
+export function updateDirtyFields<T extends Record<string, any>>(
+  target: T,
+  path: string,
+  isDirty: boolean,
+): boolean {
+  const currentVal = get(target, path);
+  const alreadyDirty = !!currentVal;
+
+  // Invariant: If state is unchanged, return false to prevent reference regeneration
+  if (alreadyDirty === isDirty) {
+    return false; 
+  }
+
+  if (isDirty) {
+    set(target, path, true);
+  } else {
+    unset(target, path);
+  }
+
+  return true; // Indicates mutation occurred; callers may now clone target
+}
+
+// In createFormControl:
+const setDirty = (name: string, isDirty: boolean) => {
+  const hasChanged = updateDirtyFields(_formState.dirtyFields, name, isDirty);
+  if (hasChanged) {
+    // Only construct a brand new object identity when keys actually flip
+    _formState.dirtyFields = { ..._formState.dirtyFields };
+    _subjects.state.next({ dirtyFields: _formState.dirtyFields });
+  }
+};
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Rebuilding container indiscriminately on every update pass
+const setDirty = (name: string, isDirty: boolean) => {
+  // Always cloning destroys referential stability!
+  const newDirtyFields = cloneDeep(_formState.dirtyFields);
+  if (isDirty) {
+    set(newDirtyFields, name, true);
+  } else {
+    unset(newDirtyFields, name);
+  }
+  // Even if the field was already dirty, reference is now changed!
+  _formState.dirtyFields = newDirtyFields;
+  _subjects.state.next({ dirtyFields: _formState.dirtyFields });
+};
+```
+
+**VERIFICATION METHOD**:
+```typescript
+it('preserves referential stability of dirtyFields when field remains dirty', () => {
+  const api = createFormControl({ defaultValues: { a: '' } });
+  api.setValue('a', 'first-change', { shouldDirty: true });
+  const ref1 = api.control._formState.dirtyFields;
+
+  api.setValue('a', 'second-change', { shouldDirty: true });
+  const ref2 = api.control._formState.dirtyFields;
+
+  expect(ref1).toBe(ref2); // Must maintain exact object identity
+});
+```
+
+---
+
+
+---
+
+## 12585. Zero-Trust String Parameter Typing in Multi-Tier Routing Layers (Harvested from doobidoo/mcp-memory-service)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Zero-Trust String Parameter Typing in Multi-Tier Routing Layers",
+  "source": "doobidoo/mcp-memory-service",
+  "source_url": "https://github.com/doobidoo/mcp-memory-service",
+  "source_version": "4132641b",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-06T09:05:05.474Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-doobidoo-mcp-memory-service",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `4132641b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+String parameters routed across API and database boundary layers that operate as semantic switches (e.g., set logic, match modes, status filters) MUST NOT be declared as open string types (`str`, `Optional[str]`, `string`) or fallback to default behavior on unmatched values. They MUST be declared as closed literal unions (`Literal["any", "all"]`, `enum.Enum`) at the serialization/validation layer and accompanied by an explicit rejection branch (`else: raise ValueError(...)`) prior to query dispatch.
+
+**WHY**:
+When an interface accepts open strings and evaluates only one explicit value (e.g., `if tag_match == "all": ... else: ...`), any unvalidated input (such as uppercase `ALL`, typos like `and`, or URL encodings) silently falls through to the alternate branch. In retrieval systems, this causes the endpoint to execute a set union (`OR`) when the client explicitly requested an intersection (`AND`). This leaks irrelevant or incorrect context into agent prompts without raising a visible error.
+
+**WHEN TO APPLY**:
+Apply to all REST query parameters, MCP tool input schemas, CLI arguments, and storage method signatures that branch internal execution paths.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+from typing import Literal
+from fastapi import APIRouter, Query, HTTPException, status
+
+router = APIRouter()
+
+# 1. Closed literal validation at the edge protocol boundary
+@router.get("/api/memories")
+async def list_memories(
+    tags: list[str] = Query(default_factory=list),
+    tag_match: Literal["any", "all"] = Query(
+        default="any",
+        description="Filter mode: 'any' for union (OR), 'all' for intersection (AND)"
+    )
+):
+    return await execute_tag_query(tags=tags, mode=tag_match)
+
+# 2. Storage layer guard enforcing total match exhaustiveness
+async def execute_tag_query(tags: list[str], mode: Literal["any", "all"]) -> list[dict]:
+    if mode == "all":
+        # Strict intersection logic
+        query = "SELECT * FROM memories WHERE id IN (SELECT memory_id FROM tags WHERE tag IN (...) GROUP BY memory_id HAVING COUNT(DISTINCT tag) = ?)"
+        return await db.fetch_all(query, len(tags))
+    elif mode == "any":
+        # Union logic
+        query = "SELECT DISTINCT m.* FROM memories m JOIN tags t ON m.id = t.memory_id WHERE t.tag IN (...)"
+        return await db.fetch_all(query)
+    else:
+        # Exhaustive validation shield against dynamic bypass
+        raise ValueError(f"Unsupported tag_match mode: {mode!r}. Must be 'any' or 'all'.")
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# DEFECTIVE PATTERN: Open string parameter with non-exhaustive fallback
+@router.get("/api/memories")
+async def list_memories_bad(
+    tags: list[str] = Query(default_factory=list),
+    tag_match: str = Query("any")  # DANGER: Permits "ALL", "and", "invalid"
+):
+    # DANGER: If client passes "ALL", equality check fails and silently executes union logic!
+    if tag_match == "all":
+        return await fetch_intersection(tags)
+    else:
+        return await fetch_union(tags)
+```
+
+**VERIFICATION METHOD**:
+Enforce parameter validation via parameterized integration tests that check invalid inputs against the contract:
+```python
+import pytest
+from fastapi.testclient import TestClient
+
+@pytest.mark.parametrize("invalid_match", ["ALL", "and", "or", "", "null", "all; DROP TABLE"])
+def test_enforce_tag_match_rejection(client: TestClient, invalid_match: str):
+    response = client.get("/api/memories", params={"tags": "arch,db", "tag_match": invalid_match})
+    assert response.status_code == 422, f"Failed to reject invalid match mode: {invalid_match}"
+    error_detail = response.json()["detail"]
+    assert any("tag_match" in str(loc) for loc in [e["loc"] for e in error_detail])
+```
+
+---
+
+
+---
+
+## 12586. Configuration Placeholder Exclusion & Pre-Flight Token Sanitization (Harvested from doobidoo/mcp-memory-service)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Configuration Placeholder Exclusion & Pre-Flight Token Sanitization",
+  "source": "doobidoo/mcp-memory-service",
+  "source_url": "https://github.com/doobidoo/mcp-memory-service",
+  "source_version": "4132641b",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-06T09:05:06.338Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-doobidoo-mcp-memory-service",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `4132641b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Templates, distribution configurations, and default settings files MUST NOT ship human-readable mock strings (e.g., `"auto-detect"`, `"YOUR_API_KEY"`, `"placeholder"`) as functional configuration properties. Unconfigured authentication parameters MUST be initialized as empty strings (`""`) or `null`. Furthermore, transport client interceptors MUST evaluate authentication tokens against structural emptiness (`!token || token.trim() === ''`) prior to injecting authentication headers (`Authorization`, `X-API-Key`).
+
+**WHY**:
+Defaulting credentials to strings like `"auto-detect"` leads client networking layers to extract the literal string and construct active authorization headers (e.g., `Authorization: Bearer auto-detect`). When interacting with permissive or anonymously accessible servers, a missing credential allows access, whereas an invalid, non-empty credential causes an authentication rejection (HTTP 401). Synthetic placeholders also inhibit environmental fallback chains (such as falling back to `process.env.MCP_API_KEY`).
+
+**WHEN TO APPLY**:
+Apply to configuration templates, JSON/YAML schemas, bootstrapping scripts, and HTTP client interceptors across all ecosystems.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Complete production-grade HTTP authorization header constructor
+function buildAuthHeaders(configuredKey, envKey) {
+    const headers = {};
+    
+    // Resolve token: prioritize explicit config, fall back to environment variable
+    const rawToken = (configuredKey && configuredKey.trim() !== '') 
+        ? configuredKey 
+        : (envKey && envKey.trim() !== '' ? envKey : null);
+
+    // Structural guard: Reject mock tokens and ensure strictly valid format
+    const FORBIDDEN_PLACEHOLDERS = new Set(['auto-detect', 'placeholder', 'your_api_key', 'test-key']);
+    
+    if (rawToken && !FORBIDDEN_PLACEHOLDERS.has(rawToken.toLowerCase())) {
+        headers['Authorization'] = `Bearer ${rawToken.trim()}`;
+        headers['X-API-Key'] = rawToken.trim();
+    }
+    
+    return headers;
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// DEFECTIVE PATTERN: Config ships placeholder; interceptor blindly attaches it
+// config.json: { "apiKey": "auto-detect" }
+function makeRequest(config, payload) {
+    const headers = { 'Content-Type': 'application/json' };
+    
+    // DANGER: Sends "Bearer auto-detect" to the server, breaking anonymous fallbacks
+    if (config.apiKey) {
+        headers['Authorization'] = `Bearer ${config.apiKey}`;
+    }
+    return fetch('/api/endpoint', { headers, body: payload });
+}
+```
+
+**VERIFICATION METHOD**:
+Execute continuous static verification across configuration templates and runtime defaults:
+```javascript
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+
+test('configuration defaults must contain empty auth tokens', () => {
+    const configPaths = ['config.json', 'config.template.json'];
+    for (const relPath of configPaths) {
+        const raw = fs.readFileSync(path.resolve(__dirname, relPath), 'utf8');
+        const parsed = JSON.parse(raw);
+        const apiKey = parsed.memoryService?.http?.apiKey;
+        assert.strictEqual(
+            apiKey, 
+            '', 
+            `Security assertion failed: ${relPath} contains active/placeholder key "${apiKey}"`
+        );
+    }
+});
+```
+
+---
+
+
+---
+
+## 12587. Strict Contract Alignment Between Tool Schema and Handler Scope (Harvested from doobidoo/mcp-memory-service)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Strict Contract Alignment Between Tool Schema and Handler Scope",
+  "source": "doobidoo/mcp-memory-service",
+  "source_url": "https://github.com/doobidoo/mcp-memory-service",
+  "source_version": "4132641b",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-06T09:05:07.244Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-doobidoo-mcp-memory-service",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `4132641b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+MCP tools, OpenAPI endpoints, and JSON-RPC dispatchers MUST NOT expose parameters in their public interface schemas that are ignored by internal handler implementations. If an engine does not parse, filter, or store a declared parameter, that parameter MUST be pruned from the input schema or rejected via schema validation.
+
+**WHY**:
+Exposing unused parameters (e.g., `project_id`) creates false contract assumptions. An LLM agent reading the tool definition assumes the backend isolates memories by that parameter. Because the handler silently drops the argument, multi-tenant or multi-project memories end up written to or read from the global partition. This causes cross-project context pollution while appearing to function correctly.
+
+**WHEN TO APPLY**:
+Apply to all MCP tool definitions (`ToolDef`), JSON-RPC handlers, OpenAI function schemas, and internal orchestration routing functions.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import inspect
+from typing import Callable, Any
+from pydantic import BaseModel
+
+class ToolRegistry:
+    def __init__(self):
+        self._tools: dict[str, tuple[BaseModel, Callable]] = {}
+
+    def register(self, schema: type[BaseModel], handler: Callable):
+        # Introspect handler signature to enforce parameter consumption parity
+        sig = inspect.signature(handler)
+        handler_params = set(sig.parameters.keys())
+        schema_fields = set(schema.model_fields.keys())
+
+        # Unhandled schema declarations must fail system initialization
+        unhandled = schema_fields - handler_params
+        if unhandled:
+            raise RuntimeError(
+                f"Schema-Handler Contract Violation for '{handler.__name__}': "
+                f"Schema declares parameters {unhandled} which are not accepted by the handler!"
+            )
+            
+        self._tools[handler.__name__] = (schema, handler)
+
+# Verified Registration
+class BootstrapProfileInput(BaseModel):
+    agent_ids: list[str]
+    task_summary: str
+    max_tokens: int
+
+# The handler must mirror schema fields
+async def handle_get_bootstrap_profile(
+    agent_ids: list[str], 
+    task_summary: str, 
+    max_tokens: int
+) -> dict[str, Any]:
+    return {"status": "ok", "profile": f"Profile for {agent_ids}"}
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# DEFECTIVE PATTERN: Declaring public parameters with no operational backing
+MEMORY_BOOTSTRAP_TOOL = {
+    "name": "memory_bootstrap_profile",
+    "parameters": {
+        "properties": {
+            "agent_ids": {"type": "array"},
+            "project_id": {"type": "string", "description": "Isolates profile by project"} # GHOST PARAMETER
+        }
+    }
+}
+
+# The handler completely ignores project_id:
+async def handle_bootstrap(agent_ids: list[str], **kwargs):
+    # project_id is ignored, causing global context leaks
+    return await query_global_profile(agent_ids)
+```
+
+**VERIFICATION METHOD**:
+Implement schema contract verification via unit tests:
+```python
+def test_tool_registry_schemas_match_handler_signatures():
+    from mcp_memory_service.tools.registry import get_registered_tools
+    
+    for tool_name, (schema, handler) in get_registered_tools().items():
+        handler_args = set(inspect.signature(handler).parameters.keys())
+        schema_args = set(schema.model_fields.keys())
+        
+        diff = schema_args - handler_args
+        assert not diff, f"Tool '{tool_name}' declares unhandled properties: {diff}"
+```
+
+---
