@@ -2,19 +2,19 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-06T07:18:16.183Z",
+  "updated_at": "2026-12-06T08:13:04.081Z",
   "statistics": {
-    "total_nodes": 769,
+    "total_nodes": 772,
     "total_edges": 293,
     "domain_distribution": {
       "D": 436,
       "M": 1,
-      "H": 162,
-      "J": 23,
+      "H": 163,
+      "J": 24,
       "K": 60,
       "L": 12,
       "G": 1,
-      "F": 44,
+      "F": 45,
       "B": 8,
       "E": 3,
       "I": 17,
@@ -17157,6 +17157,72 @@
       ],
       "created_at": "2026-12-06T07:18:16.183Z",
       "updated_at": "2026-12-06T07:18:16.183Z"
+    },
+    "DOM-J-4A1A2213": {
+      "id": "DOM-J-4A1A2213",
+      "domain": "J",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Post-Training Quantization Collapse in 2-Bit MoE Routing (BUG-LFM-01)",
+      "summary": "At 2-bit quantization (`Q2_K`), parameter values are restricted to only 4 discrete states per scale group. The standard Frobenius norm minim -> Sub-4-bit deployment of sparse networks cannot rely on heuristic rounding (PTQ). Quantization-Aware Distillation (QAD) is mandatory to retra",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-liquidai-lfm2.5-24b-a2b-gguf/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T08:11:05.612Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-liquidai-lfm2.5-24b-a2b-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "J",
+        "Search & Distribution Intelligence"
+      ],
+      "created_at": "2026-12-06T08:11:34.929Z",
+      "updated_at": "2026-12-06T08:11:34.929Z"
+    },
+    "DOM-H-CCC8B6CA": {
+      "id": "DOM-H-CCC8B6CA",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Host Engine Sampling Parameter Drift Inducing Hallucination (BUG-LFM-02)",
+      "summary": "Runtime host engines decouple model parsing from generation configuration files unless explicit metadata binding exists in the file header. -> Models compiled for edge execution must enforce runtime invariants through embedded binary metadata, eliminating host CLI configuration mism",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-liquidai-lfm2.5-24b-a2b-gguf/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T08:11:05.612Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-liquidai-lfm2.5-24b-a2b-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-06T08:12:14.164Z",
+      "updated_at": "2026-12-06T08:12:14.164Z"
+    },
+    "DOM-F-E1B1C6BF": {
+      "id": "DOM-F-E1B1C6BF",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "File Extension Extraction Corruption from Dots in Directory Paths (BUG-JOPLIN-02)",
+      "summary": "Failure to separate the dirname from the basename before parsing delimiter tokens. -> Structural path tokens (`.`, `-`, `_`) have meaning ONLY within their atomic namespace. Always reduce paths to their leaf component (`basena",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://laurent22-joplin/laurent22-joplin-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T08:12:17.767Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (laurent22-joplin)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-06T08:13:04.081Z",
+      "updated_at": "2026-12-06T08:13:04.081Z"
     }
   },
   "edges": [

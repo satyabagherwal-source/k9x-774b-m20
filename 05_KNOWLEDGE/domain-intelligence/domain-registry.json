@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T07:59:23.297Z",
-  "total_records": 3468,
+  "last_updated": "2026-12-06T08:13:05.839Z",
+  "total_records": 3471,
   "domains": {
     "A": {
       "total": 34,
@@ -1350,7 +1350,7 @@
       ]
     },
     "F": {
-      "total": 151,
+      "total": 152,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1502,7 +1502,8 @@
         "domain_intelligence-design-intelligence-automattic-harper-learnings-core-invariants",
         "DOM-F-85860ECD",
         "domain_intelligence-design-intelligence-storybookjs-storybook-core-invariants",
-        "domain_intelligence-design-intelligence-storybookjs-storybook-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-storybookjs-storybook-learnings-core-invariants",
+        "DOM-F-E1B1C6BF"
       ]
     },
     "G": {
@@ -2072,7 +2073,7 @@
       ]
     },
     "H": {
-      "total": 857,
+      "total": 858,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2930,7 +2931,8 @@
         "DOM-H-B16AA299",
         "domain_intelligence-technical-construction-intelligence-ducaale-xh-core-invariants",
         "domain_intelligence-technical-construction-intelligence-ducaale-xh-learnings-core-invariants",
-        "DOM-H-8FC914EE"
+        "DOM-H-8FC914EE",
+        "DOM-H-CCC8B6CA"
       ]
     },
     "I": {
@@ -3144,7 +3146,7 @@
       ]
     },
     "J": {
-      "total": 66,
+      "total": 67,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -3211,7 +3213,8 @@
         "DOM-J-068F8BD9",
         "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-",
         "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-open-seo-mcp-claude-skills-core-",
-        "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-open-seo-mcp-claude-skills-learn"
+        "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-open-seo-mcp-claude-skills-learn",
+        "DOM-J-4A1A2213"
       ]
     },
     "K": {
@@ -10825,8 +10828,8 @@
       "title": "Technical Construction Intelligence: laurent22/joplin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-laurent22-joplin-technical-construction-intelligence-laurent22-joplin-core-invar.md",
       "repository": "laurent22/joplin",
-      "content_hash": "fa0b222fe9d3628468f16663c0e962cadf3a32be3e8f1b7d7e75b4247a83c224",
-      "created_at": "2026-12-03T18:05:12.857Z"
+      "content_hash": "11846dc9e837b3f87f721434b05631133e47c265efa50d9c3e36acac0bb412b1",
+      "created_at": "2026-12-06T08:10:48.562Z"
     },
     "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-core-invariants",
@@ -10903,8 +10906,8 @@
       "title": "Technical Construction Intelligence: laurent22-joplin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-laurent22-joplin-learnings-technical-construction-intelligence-laurent22-joplin-.md",
       "repository": "laurent22-joplin-learnings",
-      "content_hash": "0312508af838e271e28e2fd25a08b04022e95b6352ed1f4046c6e1da15ab901e",
-      "created_at": "2026-12-03T18:05:19.416Z"
+      "content_hash": "41a3af5a70a6fb03284506a965789a547109ebb5d3da686061336931c3a975e3",
+      "created_at": "2026-12-06T08:13:05.839Z"
     },
     "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian",
@@ -20613,8 +20616,8 @@
       "title": "Technical Construction Intelligence: LiquidAI/LFM2.5-24B-A2B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-liquidai-lfm2-5-24b-a2b-gguf-technical-construction-intelligence-liquidai-lfm.md",
       "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
-      "content_hash": "38a064c1b73c31313f21ef1652e444ca5879edb2c8ce9928738eed0c00333cf1",
-      "created_at": "2026-11-15T02:58:55.229Z"
+      "content_hash": "29d3352c06eade6e05e91e5c48e30780e445ede72bcbbf187419d083cc7ead30",
+      "created_at": "2026-12-06T08:11:00.522Z"
     },
     "domain_intelligence-technical-construction-intelligence-fallow-rs-fallow-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fallow-rs-fallow-learnings-core-invariants",
@@ -20631,8 +20634,8 @@
       "title": "Technical Construction Intelligence: hf-liquidai-lfm2.5-24b-a2b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-liquidai-lfm2-5-24b-a2b-gguf-learnings-technical-construction-intelligence-hf.md",
       "repository": "hf-liquidai-lfm2.5-24b-a2b-gguf-learnings",
-      "content_hash": "7201a983e64aaa16d91172d341c876d398bc3d04ab7878b65624f08b1368f82b",
-      "created_at": "2026-11-15T02:58:59.196Z"
+      "content_hash": "1170bbc99690b1ff4591d8cd14f717ff130005363d09551e32135dd03fdde100",
+      "created_at": "2026-12-06T08:12:17.171Z"
     },
     "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-3-image-klein-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-3-image-klein-core-invari",
@@ -26200,8 +26203,8 @@
       "title": "Quality & Verification Intelligence: fallow-rs/fallow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-quality-verification-intelligence-fallow-rs-fallow-core-invaria.md",
       "repository": "fallow-rs/fallow",
-      "content_hash": "c8734f0f10f7380554bc7134674095162568cf47d9dee289e00c2c02f9e0c027",
-      "created_at": "2026-12-03T20:03:17.685Z"
+      "content_hash": "87a744729f509a74dbffbe7797da17218ed52f8e71bcd1782ca8f6d1169bea80",
+      "created_at": "2026-12-06T08:10:05.983Z"
     },
     "domain_intelligence-content-information-intelligence-sozercan-kaset-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sozercan-kaset-core-invariants",
@@ -26218,8 +26221,8 @@
       "title": "Quality & Verification Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-learnings-quality-verification-intelligence-fallow-rs-fallow-le.md",
       "repository": "fallow-rs-fallow-learnings",
-      "content_hash": "52ebfa0dbc549b5fc7909a2e889d937933d0931894f86713733c3dd93311aa2c",
-      "created_at": "2026-12-03T20:03:28.323Z"
+      "content_hash": "8025d3c3a628dce00f0a5b19f848d07e7dae53c632110b290a34ac9ad0c6396b",
+      "created_at": "2026-12-06T08:11:04.944Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear",
@@ -60124,6 +60127,108 @@
       "repository": "storybookjs-storybook-learnings",
       "content_hash": "c06dfa0042fa9123577d427e323e66f5161b8fe5ee2e85211a3cf6a58fb2e9a4",
       "created_at": "2026-12-06T07:38:49.438Z"
+    },
+    "DOM-J-4A1A2213": {
+      "record_id": "DOM-J-4A1A2213",
+      "domain_letter": "J",
+      "domain_id": "search_distribution",
+      "domain_name": "Search & Distribution Intelligence",
+      "secondary_domains": [],
+      "title": "Post-Training Quantization Collapse in 2-Bit MoE Routing (BUG-LFM-01)",
+      "content": "Sub-4-bit deployment of sparse networks cannot rely on heuristic rounding (PTQ). Quantization-Aware Distillation (QAD) is mandatory to retrain scales and parameters against teacher model logits.",
+      "content_hash": "4ead9d9cc7b16e0803923361b0d39259df66579dc82e7f4650414865a959e601",
+      "summary": "At 2-bit quantization (`Q2_K`), parameter values are restricted to only 4 discrete states per scale group. The standard Frobenius norm minim -> Sub-4-bit deployment of sparse networks cannot rely on heuristic rounding (PTQ). Quantization-Aware Distillation (QAD) is mandatory to retra",
+      "provenance": {
+        "source_uri": "project://hf-liquidai-lfm2.5-24b-a2b-gguf/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T08:11:05.612Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-liquidai-lfm2.5-24b-a2b-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Repository explicitly provides Quantization-Aware Distillation models: `LFM2.5-24B-A2B-QAD-Q4_0.gguf` and `LFM2.5-24B-A2B-QAD-Q2_K_L.gguf`. \"It was trained to recover the accuracy lost to Q4_0 quantization.\""
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T08:11:34.881Z"
+    },
+    "DOM-H-CCC8B6CA": {
+      "record_id": "DOM-H-CCC8B6CA",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Host Engine Sampling Parameter Drift Inducing Hallucination (BUG-LFM-02)",
+      "content": "Models compiled for edge execution must enforce runtime invariants through embedded binary metadata, eliminating host CLI configuration mismatches.",
+      "content_hash": "235c9cba6bdba56cdbfb5a0945512514d5322024d3db9abce64f70b8af0ee5be",
+      "summary": "Runtime host engines decouple model parsing from generation configuration files unless explicit metadata binding exists in the file header. -> Models compiled for edge execution must enforce runtime invariants through embedded binary metadata, eliminating host CLI configuration mism",
+      "provenance": {
+        "source_uri": "project://hf-liquidai-lfm2.5-24b-a2b-gguf/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T08:11:05.612Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-liquidai-lfm2.5-24b-a2b-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Model card explicit documentation:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T08:12:14.126Z"
+    },
+    "DOM-F-E1B1C6BF": {
+      "record_id": "DOM-F-E1B1C6BF",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "File Extension Extraction Corruption from Dots in Directory Paths (BUG-JOPLIN-02)",
+      "content": "Structural path tokens (`.`, `-`, `_`) have meaning ONLY within their atomic namespace. Always reduce paths to their leaf component (`basename`) before extracting leaf metadata.",
+      "content_hash": "eedddffc3b9c92f7b6bf51b0151c81f3e82c6cf1b87cd5a848b5b570db0c2ed5",
+      "summary": "Failure to separate the dirname from the basename before parsing delimiter tokens. -> Structural path tokens (`.`, `-`, `_`) have meaning ONLY within their atomic namespace. Always reduce paths to their leaf component (`basena",
+      "provenance": {
+        "source_uri": "project://laurent22-joplin/laurent22-joplin-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T08:12:17.767Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (laurent22-joplin)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Closed PR #17249, resolving Issue #17248."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T08:13:04.008Z"
     }
   }
 }

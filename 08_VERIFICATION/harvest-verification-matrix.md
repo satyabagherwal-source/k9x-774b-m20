@@ -16647,3 +16647,9 @@
 | `CYCLE-20261206-IX5G` | `2026-12-06T07:49:10.612Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12562` | Yes (`856a247d...`) |
 | `CYCLE-20261206-VQ5Y` | `2026-12-06T07:59:08.086Z` | `vllm-sr/d3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-vllm-sr-d3-learnings.md` | Yes (`50c8f3c8...`) |
 | `CYCLE-20261206-VW21` | `2026-12-06T07:59:15.721Z` | `appwrite/appwrite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12563` | Yes (`d894975c...`) |
+| `CYCLE-20261206-9TBQ` | `2026-12-06T08:10:05.366Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md` | Yes (`7ca4a4a1...`) |
+| `CYCLE-20261206-APV2` | `2026-12-06T08:10:47.534Z` | `laurent22/joplin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12564, Rule 12565, Rule 12566` | Yes (`952b10bc...`) |
+| `CYCLE-20261206-AZGL` | `2026-12-06T08:10:59.973Z` | `LiquidAI/LFM2.5-24B-A2B-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12567, Rule 12568` | Yes (`e27d5906...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T08:11:34.933Z` | `hf-liquidai-lfm2.5-24b-a2b-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-4A1A2213` [Domain J] | Yes (`4ead9d9c...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T08:12:14.184Z` | `hf-liquidai-lfm2.5-24b-a2b-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-CCC8B6CA` [Domain H] | Yes (`235c9cba...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T08:13:04.086Z` | `laurent22-joplin` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-E1B1C6BF` [Domain F] | Yes (`eedddffc...`) |

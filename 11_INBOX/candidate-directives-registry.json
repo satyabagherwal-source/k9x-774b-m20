@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T07:59:23.035Z",
+  "last_updated": "2026-12-06T08:13:05.529Z",
   "directives": [
     {
       "id": "CD-001",
@@ -113407,6 +113407,83 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-8EDDD2-bump-version-number.md",
       "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-9TLS",
+      "directive_title": "load the subprocess preload with --require",
+      "source_repo": "fallow-rs/fallow",
+      "source_commit": "f682a1c0",
+      "staged_file": "11_INBOX/candidate-directives/CD-9TLS-load-the-subprocess-preload-with-require.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-06",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-DNUO",
+      "directive_title": "Coordinate-Based Pseudo-Element Event Delegation",
+      "source_repo": "laurent22-joplin-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DNUO-coordinate-based-pseudo-element-event-delegation.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-AQ33",
+      "directive_title": "Coordinate-Based Pseudo-Element Event Delegation",
+      "source_repo": "laurent22/joplin",
+      "source_commit": "f7a86f2f",
+      "staged_file": "11_INBOX/candidate-directives/CD-AQ33-coordinate-based-pseudo-element-event-delegation.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-06",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-B33H",
+      "directive_title": "mutation): load the subprocess preload with --require",
+      "source_repo": "fallow-rs-fallow-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-B33H-mutation-load-the-subprocess-preload-with-require.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-CL1N",
+      "directive_title": "Heterogeneous Quantization Budget Partitioning for Sparse Architectures",
+      "source_repo": "hf-liquidai-lfm2.5-24b-a2b-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CL1N-heterogeneous-quantization-budget-partitioning-for-sparse-architectures.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-CL1O",
+      "directive_title": "Self-Describing Model Binary Execution Contracts",
+      "source_repo": "hf-liquidai-lfm2.5-24b-a2b-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CL1O-self-describing-model-binary-execution-contracts.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-DNUN",
+      "directive_title": "Basename-Constrained Extension Extraction Invariant",
+      "source_repo": "laurent22-joplin-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DNUN-basename-constrained-extension-extraction-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "K"
     }
   ]
 }

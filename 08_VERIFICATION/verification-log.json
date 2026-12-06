@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-D9HF",
-    "timestamp": "2026-12-04T18:25:17.379Z",
-    "repository": "erkamyaman/unslop-anything",
-    "learningId": "learn-github-erkamyaman-unslop-anything",
-    "contentHash": "37ed6f63c99a007dc6a4c436c39c2f51ceb868be21c59960a43bd1983cd4422b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-DBAE",
-    "timestamp": "2026-12-04T18:25:19.718Z",
-    "repository": "fabio-rovai/open-ontologies",
-    "learningId": "learn-github-fabio-rovai-open-ontologies",
-    "contentHash": "accfaff06d93bfde5309fadbb82b77225128f6c979c467cb809e6b5697a2feb2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-DGI7",
-    "timestamp": "2026-12-04T18:25:26.479Z",
-    "repository": "trinodb/trino",
-    "learningId": "learn-github-trinodb-trino",
-    "contentHash": "8b0f5c3994c96de0e93fe37b1e9501c7077081ada41a21f00679b801c94f1868",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-W8UY",
     "timestamp": "2026-12-04T18:40:03.034Z",
     "repository": "inworld/voice-isolator",
@@ -7492,6 +7447,51 @@
     "contentHash": "d894975c62aadd37394097dcb4087466952a95215d3c7069cc6401ad575348b4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-9TBQ",
+    "timestamp": "2026-12-06T08:10:05.366Z",
+    "repository": "fallow-rs/fallow",
+    "learningId": "learn-github-fallow-rs-fallow",
+    "contentHash": "7ca4a4a145e3c4ef1848dfd500b125526fd0ae74e6c6068f253b42a3f2efd92b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-APV2",
+    "timestamp": "2026-12-06T08:10:47.534Z",
+    "repository": "laurent22/joplin",
+    "learningId": "learn-github-laurent22-joplin",
+    "contentHash": "952b10bca1d79632075349cae1720324134ff389718b8c13fe75b4ca860d7af0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-AZGL",
+    "timestamp": "2026-12-06T08:10:59.973Z",
+    "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
+    "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
+    "contentHash": "e27d5906abf359140b5e7bcd2a381b437e10eacf8f89cb1effef6ad33bd7c4e9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

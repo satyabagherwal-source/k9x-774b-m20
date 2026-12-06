@@ -16680,3 +16680,9 @@ Every entry in this ledger must capture:
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `680b00da` | Multi-dimensional audit evidence | 2026-12-06T07:49:10.617Z |
 | `learn-huggingface-vllm-sr-d3` | `https://huggingface.co/vllm-sr/d3` | `hf-vllm-sr` | Multi-dimensional audit evidence | 2026-12-06T07:59:08.092Z |
 | `learn-github-appwrite-appwrite` | `https://github.com/appwrite/appwrite` | `c5e48045` | Multi-dimensional audit evidence | 2026-12-06T07:59:15.727Z |
+| `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `f682a1c0` | Multi-dimensional audit evidence | 2026-12-06T08:10:05.372Z |
+| `learn-github-laurent22-joplin` | `https://github.com/laurent22/joplin` | `f7a86f2f` | Multi-dimensional audit evidence | 2026-12-06T08:10:47.539Z |
+| `learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf` | `https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-06T08:10:59.978Z |
+| `learn-dom-j-4a1a2213` | `project://hf-liquidai-lfm2.5-24b-a2b-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md` | 2026-12-06T08:11:34.933Z |
+| `learn-dom-h-ccc8b6ca` | `project://hf-liquidai-lfm2.5-24b-a2b-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md` | 2026-12-06T08:12:14.184Z |
+| `learn-dom-f-e1b1c6bf` | `project://laurent22-joplin` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/laurent22-joplin-learnings.md` | 2026-12-06T08:13:04.086Z |

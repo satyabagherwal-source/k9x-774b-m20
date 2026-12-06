@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T07:59:21.175Z",
+  "updated_at": "2026-12-06T08:13:04.396Z",
   "stats": {
-    "total_discovered": 14884,
-    "approved_pending_harvest": 14146,
+    "total_discovered": 14889,
+    "approved_pending_harvest": 14151,
     "harvested_count": 0,
     "rejected_count": 738,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14145,
+      "COMMUNITY_AND_EXPERT": 14150,
       "OFFICIAL_DOCUMENTATION": 427,
       "STANDARDS_AND_SPECIFICATIONS": 191,
       "ENGINEERING_BLOGS": 8,
@@ -322312,6 +322312,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
         "fileName": "appwrite-appwrite-learnings.md"
+      }
+    },
+    "SRC-6A8DD28DA68F": {
+      "id": "SRC-6A8DD28DA68F",
+      "url": "https://github.com/fallow-rs/fallow/issues/5866",
+      "title": "https://github.com/fallow-rs/fallow/issues/5866",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T08:11:04.079Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
+        "fileName": "fallow-rs-fallow-learnings.md"
+      }
+    },
+    "SRC-4502D7C6DF59": {
+      "id": "SRC-4502D7C6DF59",
+      "url": "https://github.com/fallow-rs/fallow/issues/5831",
+      "title": "https://github.com/fallow-rs/fallow/issues/5831",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T08:11:04.208Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
+        "fileName": "fallow-rs-fallow-learnings.md"
+      }
+    },
+    "SRC-2049A34B761B": {
+      "id": "SRC-2049A34B761B",
+      "url": "https://github.com/GGGODLIN",
+      "title": "https://github.com/GGGODLIN",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T08:11:04.324Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
+        "fileName": "fallow-rs-fallow-learnings.md"
+      }
+    },
+    "SRC-BA4B24653CC2": {
+      "id": "SRC-BA4B24653CC2",
+      "url": "https://sub.domain.com/notes%60",
+      "title": "https://sub.domain.com/notes%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T08:13:04.259Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/laurent22-joplin-learnings.md",
+        "fileName": "laurent22-joplin-learnings.md"
+      }
+    },
+    "SRC-90D7E1DC0AF7": {
+      "id": "SRC-90D7E1DC0AF7",
+      "url": "https://api.v2.domain.org/download/item.tar.gz",
+      "title": "https://api.v2.domain.org/download/item.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T08:13:04.396Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/laurent22-joplin-learnings.md",
+        "fileName": "laurent22-joplin-learnings.md"
       }
     }
   }

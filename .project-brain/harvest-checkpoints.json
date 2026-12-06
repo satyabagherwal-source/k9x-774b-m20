@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T07:59:15.736Z",
+  "last_updated": "2026-12-06T08:10:59.987Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2361,14 +2361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
-      "content_hash": "3e550b94d98769154373cb49200e596d946f331adbc88587e97ba6e3bcf495c6",
-      "verified_at": "2026-12-02T10:05:52.011Z",
+      "content_hash": "e27d5906abf359140b5e7bcd2a381b437e10eacf8f89cb1effef6ad33bd7c4e9",
+      "verified_at": "2026-12-06T08:10:59.986Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T10:05:52.011Z"
+      "last_updated": "2026-12-06T08:10:59.986Z"
     },
     "amplifthq/openmeld": {
       "repository": "amplifthq/openmeld",
@@ -4896,14 +4896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fallow-rs-fallow",
-      "content_hash": "08901e442fd761fa9c4fe4d19db6b927876fa6b994fd72ff2361e0c044d9cf29",
-      "verified_at": "2026-12-05T03:55:56.075Z",
+      "content_hash": "7ca4a4a145e3c4ef1848dfd500b125526fd0ae74e6c6068f253b42a3f2efd92b",
+      "verified_at": "2026-12-06T08:10:05.434Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T03:55:56.075Z"
+      "last_updated": "2026-12-06T08:10:05.434Z"
     },
     "expo/create-react-native-app": {
       "repository": "expo/create-react-native-app",
@@ -15486,14 +15486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-laurent22-joplin",
-      "content_hash": "ccfd767c29ad067da3f6e42280c8e467f6ab8d2f16b66f7858241cbab5dc15ed",
-      "verified_at": "2026-12-03T18:05:12.128Z",
+      "content_hash": "952b10bca1d79632075349cae1720324134ff389718b8c13fe75b4ca860d7af0",
+      "verified_at": "2026-12-06T08:10:47.548Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T18:05:12.128Z"
+      "last_updated": "2026-12-06T08:10:47.548Z"
     },
     "appwrite/appwrite": {
       "repository": "appwrite/appwrite",

@@ -1525,8 +1525,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF",
     "sourceVersion": "hf-liquidai-lfm2.5-24b-a2b-gguf",
     "license": "Open-Source",
-    "contentHash": "3e550b94d98769154373cb49200e596d946f331adbc88587e97ba6e3bcf495c6",
-    "lastHarvestedAt": "2026-12-02T10:05:52.004Z",
+    "contentHash": "e27d5906abf359140b5e7bcd2a381b437e10eacf8f89cb1effef6ad33bd7c4e9",
+    "lastHarvestedAt": "2026-12-06T08:10:59.978Z",
     "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf"
   },
   "amplifthq-openmeld": {
@@ -3183,10 +3183,10 @@
     "repository": "fallow-rs/fallow",
     "platform": "github",
     "sourceUrl": "https://github.com/fallow-rs/fallow",
-    "sourceVersion": "fe6f8a0b",
+    "sourceVersion": "f682a1c0",
     "license": "MIT",
-    "contentHash": "08901e442fd761fa9c4fe4d19db6b927876fa6b994fd72ff2361e0c044d9cf29",
-    "lastHarvestedAt": "2026-12-05T03:55:56.009Z",
+    "contentHash": "7ca4a4a145e3c4ef1848dfd500b125526fd0ae74e6c6068f253b42a3f2efd92b",
+    "lastHarvestedAt": "2026-12-06T08:10:05.372Z",
     "learningId": "learn-github-fallow-rs-fallow"
   },
   "expo-create-react-native-app": {
@@ -10313,10 +10313,10 @@
     "repository": "laurent22/joplin",
     "platform": "github",
     "sourceUrl": "https://github.com/laurent22/joplin",
-    "sourceVersion": "805e1a07",
+    "sourceVersion": "f7a86f2f",
     "license": "NOASSERTION",
-    "contentHash": "ccfd767c29ad067da3f6e42280c8e467f6ab8d2f16b66f7858241cbab5dc15ed",
-    "lastHarvestedAt": "2026-12-03T18:05:12.117Z",
+    "contentHash": "952b10bca1d79632075349cae1720324134ff389718b8c13fe75b4ca860d7af0",
+    "lastHarvestedAt": "2026-12-06T08:10:47.539Z",
     "learningId": "learn-github-laurent22-joplin"
   },
   "appwrite-appwrite": {
