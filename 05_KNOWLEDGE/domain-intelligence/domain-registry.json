@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T18:33:38.026Z",
-  "total_records": 3528,
+  "last_updated": "2026-12-06T18:43:45.442Z",
+  "total_records": 3530,
   "domains": {
     "A": {
       "total": 34,
@@ -3198,7 +3198,7 @@
       ]
     },
     "J": {
-      "total": 69,
+      "total": 71,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -3268,7 +3268,9 @@
         "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-open-seo-mcp-claude-skills-learn",
         "DOM-J-4A1A2213",
         "DOM-J-F98F3534",
-        "DOM-J-774AE610"
+        "DOM-J-774AE610",
+        "domain_intelligence-search-distribution-intelligence-gnekt-my-brain-is-full-crew-core-invariants",
+        "domain_intelligence-search-distribution-intelligence-gnekt-my-brain-is-full-crew-learnings-core-inva"
       ]
     },
     "K": {
@@ -9343,8 +9345,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "bdd6f2efb7ad366fe1ec6c030c1426b12e7ecf03aa0db954cfb8a0b923a09d1f",
-      "created_at": "2026-12-06T18:33:35.574Z"
+      "content_hash": "eb6e1648570f7fbaba8b0a9cc689190d751f14efc7cea9252142f4b69af04e8f",
+      "created_at": "2026-12-06T18:43:45.442Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -17405,8 +17407,8 @@
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "repository": "rqlite/rqlite",
-      "content_hash": "75c67523ed57c4b7014af0bf28e7e22cba6c85c04bdb852e4295ffd5cb7b1897",
-      "created_at": "2026-12-04T17:34:50.189Z"
+      "content_hash": "2692aa5409d40f6931b072c19afd9e2ecdad0a5966f301b6756c2a2966e50239",
+      "created_at": "2026-12-06T18:43:38.940Z"
     },
     "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants",
@@ -24405,8 +24407,8 @@
       "title": "Architecture Intelligence: rqlite-rqlite-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-learnings-architecture-intelligence-rqlite-rqlite-learnings-core-i.md",
       "repository": "rqlite-rqlite-learnings",
-      "content_hash": "4a463caf5791da921b680977f0db930afccd8e6246fd1a0cd1bc9cfa15010f41",
-      "created_at": "2026-12-02T20:27:26.398Z"
+      "content_hash": "c5d46e1269ba40c7d2052e284c422ef2754dd779972e28d993eb5f2e0bb81420",
+      "created_at": "2026-12-06T18:43:44.344Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-qwen3-8-flash-next-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-qwen3-8-flash-next-gguf-core-invariants",
@@ -61467,6 +61469,24 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-06T17:18:21.218Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-gnekt-my-brain-is-full-crew-core-invariants": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-gnekt-my-brain-is-full-crew-core-invariants",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: gnekt/My-Brain-Is-Full-Crew Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-gnekt-my-brain-is-full-crew-search-distribution-intelligence-gnekt-my-brain-is-f.md",
+      "repository": "gnekt/My-Brain-Is-Full-Crew",
+      "content_hash": "b8f7ca2c9d60d7ed9a8fbd816a6f7d5c30d6755856f41266b83f23e1408f3afc",
+      "created_at": "2026-12-06T18:43:20.212Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-gnekt-my-brain-is-full-crew-learnings-core-inva": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-gnekt-my-brain-is-full-crew-learnings-core-inva",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: gnekt-my-brain-is-full-crew-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-gnekt-my-brain-is-full-crew-learnings-search-distribution-intelligence-gnekt-my-.md",
+      "repository": "gnekt-my-brain-is-full-crew-learnings",
+      "content_hash": "d9865c6720af555c613f1073d2b9ff2dc512911eaf6f9528e461f1562cc38caf",
+      "created_at": "2026-12-06T18:43:42.761Z"
     }
   }
 }

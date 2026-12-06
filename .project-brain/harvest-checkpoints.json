@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T18:08:54.289Z",
+  "last_updated": "2026-12-06T18:43:38.449Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7491,14 +7491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rqlite-rqlite",
-      "content_hash": "5ff753bc48c626d999242c088b9781e7b3562b4225dd94ec27f6fd4fba7a3d1e",
-      "verified_at": "2026-12-04T17:34:49.491Z",
+      "content_hash": "6e487ce6b16a70668f2f4aceab15e9aaf6cf401e82b786984debda1fe774bdfb",
+      "verified_at": "2026-12-06T18:43:38.448Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T17:34:49.491Z"
+      "last_updated": "2026-12-06T18:43:38.448Z"
     },
     "arco-design/arco-design": {
       "repository": "arco-design/arco-design",
@@ -21659,6 +21659,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-06T14:06:59.954Z"
+    },
+    "gnekt/My-Brain-Is-Full-Crew": {
+      "repository": "gnekt/My-Brain-Is-Full-Crew",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-gnekt-my-brain-is-full-crew",
+      "content_hash": "4441d6845a7b3d9c178dc692ee762d66b4d6afa3440d388f9cdb9df3710180ca",
+      "verified_at": "2026-12-06T18:43:19.698Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-06T18:43:19.698Z"
     }
   },
   "repos": {

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T18:08:58.368Z",
+  "updated_at": "2026-12-06T18:43:43.787Z",
   "stats": {
-    "total_discovered": 15037,
-    "approved_pending_harvest": 14297,
+    "total_discovered": 15039,
+    "approved_pending_harvest": 14299,
     "harvested_count": 0,
     "rejected_count": 740,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14290,
+      "COMMUNITY_AND_EXPERT": 14292,
       "OFFICIAL_DOCUMENTATION": 433,
       "STANDARDS_AND_SPECIFICATIONS": 193,
       "ENGINEERING_BLOGS": 8,
@@ -325664,6 +325664,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md",
         "fileName": "software-mansion-react-native-reanimated-learnings.md"
+      }
+    },
+    "SRC-64FDFF6BA2DB": {
+      "id": "SRC-64FDFF6BA2DB",
+      "url": "https://github.com/gnekt/My-Brain-Is-Full-Crew",
+      "title": "https://github.com/gnekt/My-Brain-Is-Full-Crew",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T18:43:42.146Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gnekt-my-brain-is-full-crew-learnings.md",
+        "fileName": "gnekt-my-brain-is-full-crew-learnings.md"
+      }
+    },
+    "SRC-C5074DE6E2D6": {
+      "id": "SRC-C5074DE6E2D6",
+      "url": "https://github.com/rqlite/rqlite/pull/3112",
+      "title": "https://github.com/rqlite/rqlite/pull/3112",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T18:43:43.787Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
+        "fileName": "rqlite-rqlite-learnings.md"
       }
     }
   }

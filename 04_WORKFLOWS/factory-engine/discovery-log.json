@@ -23419,5 +23419,20 @@
     "downloads": 777324,
     "qualityScore": 4010,
     "discoveredAt": "2026-12-06T14:04:44.961Z"
+  },
+  {
+    "name": "My-Brain-Is-Full-Crew",
+    "fullName": "gnekt/My-Brain-Is-Full-Crew",
+    "url": "https://github.com/gnekt/My-Brain-Is-Full-Crew",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Built by a PhD with ADHD who couldn't make any other Obsidian second brain stick. You dump thoughts in chat and 8 AI agents + 14 skills organize your vault, links, meetings, email and deadlines on Claude Code, Codex CLI, Antigravity CLI and OpenCode, in any language.",
+    "stars": 3941,
+    "forks": 367,
+    "openIssues": 7,
+    "language": "Shell",
+    "qualityScore": 2345,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-06T18:39:42.499Z"
   }
 ]

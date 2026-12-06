@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T18:33:32.754Z",
-    "lastVerified": "2026-12-06T18:33:32.754Z",
+    "lastChecked": "2026-12-06T18:43:41.888Z",
+    "lastVerified": "2026-12-06T18:43:41.888Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -145,8 +145,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T17:57:46.773Z",
-    "lastVerified": "2026-12-06T17:57:46.773Z",
+    "lastChecked": "2026-12-06T18:43:35.459Z",
+    "lastVerified": "2026-12-06T18:43:35.459Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1138,8 +1138,8 @@
     "officialUrl": "https://github.com/emberstack/kubernetes-reflector",
     "sourceType": "github",
     "technology": "C#",
-    "lastChecked": "2026-12-05T18:52:39.562Z",
-    "lastVerified": "2026-12-05T18:52:39.562Z",
+    "lastChecked": "2026-12-06T18:43:27.939Z",
+    "lastVerified": "2026-12-06T18:43:27.939Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-emberstack-kubernetes-reflector",
@@ -1760,8 +1760,8 @@
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T09:55:02.465Z",
-    "lastVerified": "2026-12-06T09:55:02.465Z",
+    "lastChecked": "2026-12-06T18:43:30.599Z",
+    "lastVerified": "2026-12-06T18:43:30.599Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
@@ -3173,9 +3173,9 @@
   "jhen0409-react-native-debugger": {
     "name": "react-native-debugger",
     "officialUrl": "https://github.com/jhen0409/react-native-debugger",
-    "lastChecked": "2026-12-03T23:58:08.427Z",
+    "lastChecked": "2026-12-06T18:43:25.448Z",
     "revisionIdentifier": "bd3435a4",
-    "lastVerified": "2026-12-03T23:58:08.427Z"
+    "lastVerified": "2026-12-06T18:43:25.448Z"
   },
   "sorintlab-stolon": {
     "name": "stolon",
@@ -5544,22 +5544,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "rqlite-rqlite": {
-    "name": "rqlite",
+    "name": "rqlite/rqlite",
     "officialUrl": "https://github.com/rqlite/rqlite",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T17:11:35.942Z",
-    "lastVerified": "2026-12-05T17:11:35.942Z",
+    "lastChecked": "2026-12-06T18:43:37.028Z",
+    "lastVerified": "2026-12-06T18:43:37.028Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rqlite-rqlite",
-    "contentHash": "5ff753bc48c626d999242c088b9781e7b3562b4225dd94ec27f6fd4fba7a3d1e",
+    "contentHash": "6e487ce6b16a70668f2f4aceab15e9aaf6cf401e82b786984debda1fe774bdfb",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "3e5237fa"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "datadog-glommio": {
     "name": "glommio",
@@ -9638,9 +9637,9 @@
   "yuripinto-xseo": {
     "name": "xseo",
     "officialUrl": "https://github.com/yuripinto/xseo",
-    "lastChecked": "2026-12-02T15:55:19.274Z",
+    "lastChecked": "2026-12-06T18:43:23.064Z",
     "revisionIdentifier": "d335452f68",
-    "lastVerified": "2026-12-02T15:55:19.274Z"
+    "lastVerified": "2026-12-06T18:43:23.064Z"
   },
   "jinxiansen-swiftui": {
     "name": "SwiftUI",
@@ -16134,6 +16133,23 @@
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "gnekt-my-brain-is-full-crew": {
+    "name": "gnekt/My-Brain-Is-Full-Crew",
+    "officialUrl": "https://github.com/gnekt/My-Brain-Is-Full-Crew",
+    "sourceType": "github",
+    "technology": "Shell",
+    "lastChecked": "2026-12-06T18:43:18.189Z",
+    "lastVerified": "2026-12-06T18:43:18.189Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-gnekt-my-brain-is-full-crew",
+    "contentHash": "4441d6845a7b3d9c178dc692ee762d66b4d6afa3440d388f9cdb9df3710180ca",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   }

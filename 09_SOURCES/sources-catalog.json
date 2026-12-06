@@ -4913,10 +4913,10 @@
     "repository": "rqlite/rqlite",
     "platform": "github",
     "sourceUrl": "https://github.com/rqlite/rqlite",
-    "sourceVersion": "3e5237fa",
+    "sourceVersion": "09ffffe9",
     "license": "MIT",
-    "contentHash": "5ff753bc48c626d999242c088b9781e7b3562b4225dd94ec27f6fd4fba7a3d1e",
-    "lastHarvestedAt": "2026-12-04T17:34:49.480Z",
+    "contentHash": "6e487ce6b16a70668f2f4aceab15e9aaf6cf401e82b786984debda1fe774bdfb",
+    "lastHarvestedAt": "2026-12-06T18:43:38.441Z",
     "learningId": "learn-github-rqlite-rqlite"
   },
   "arco-design-arco-design": {
@@ -14308,5 +14308,15 @@
     "contentHash": "a5e6e6d0f9df589c2b203bd75078aae50ad0d6e2453ada39aec109d440339899",
     "lastHarvestedAt": "2026-12-06T14:06:59.942Z",
     "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-ud-gguf"
+  },
+  "gnekt-my-brain-is-full-crew": {
+    "repository": "gnekt/My-Brain-Is-Full-Crew",
+    "platform": "github",
+    "sourceUrl": "https://github.com/gnekt/My-Brain-Is-Full-Crew",
+    "sourceVersion": "888efffb",
+    "license": "NOASSERTION",
+    "contentHash": "4441d6845a7b3d9c178dc692ee762d66b4d6afa3440d388f9cdb9df3710180ca",
+    "lastHarvestedAt": "2026-12-06T18:43:19.689Z",
+    "learningId": "learn-github-gnekt-my-brain-is-full-crew"
   }
 }

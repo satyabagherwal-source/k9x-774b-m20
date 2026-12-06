@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-UHIP",
-    "timestamp": "2026-12-04T22:22:37.873Z",
-    "repository": "openai/clip-vit-large-patch14",
-    "learningId": "learn-huggingface-openai-clip-vit-large-patch14",
-    "contentHash": "4cae65e29cac198d2f3bf484defd160251836dcd9b1acf455cdddb27c132c6cc",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-9DJF",
-    "timestamp": "2026-12-04T22:34:12.555Z",
-    "repository": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-    "learningId": "learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf",
-    "contentHash": "1b30340a6325422c44a548ce1c2ab799b8e219ba28dbc7c4c6c6822673e0af6f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-9OYX",
     "timestamp": "2026-12-04T22:34:27.369Z",
     "repository": "genkit-ai/genkit",
@@ -7490,6 +7460,36 @@
     "repository": "sqlpage/SQLPage",
     "learningId": "learn-github-sqlpage-sqlpage",
     "contentHash": "1f1e1209c93f75b802276bff9a6687eb66238bd0d9385876da08a14e41048b7d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-W5XF",
+    "timestamp": "2026-12-06T18:43:19.683Z",
+    "repository": "gnekt/My-Brain-Is-Full-Crew",
+    "learningId": "learn-github-gnekt-my-brain-is-full-crew",
+    "contentHash": "4441d6845a7b3d9c178dc692ee762d66b4d6afa3440d388f9cdb9df3710180ca",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-WKEC",
+    "timestamp": "2026-12-06T18:43:38.436Z",
+    "repository": "rqlite/rqlite",
+    "learningId": "learn-github-rqlite-rqlite",
+    "contentHash": "6e487ce6b16a70668f2f4aceab15e9aaf6cf401e82b786984debda1fe774bdfb",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

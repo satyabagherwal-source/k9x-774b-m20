@@ -5740,3 +5740,7 @@ https://github.com/anymorph-ai/morph-code
 # --- Automatically Discovered by AI Scout Engine [2026-12-06T14:06:52.928Z] ---
 # [HUGGINGFACE-AI-MODELS] SC117/Qwen4-35B-A3B-abliterated-UD-GGUF (4010 score) - Verified Hugging Face Model: SC117/Qwen4-35B-A3B-abliterated-UD-GGUF (201 likes,
 https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-06T18:43:14.817Z] ---
+# [AI-AGENTS] gnekt/My-Brain-Is-Full-Crew (2345 score) - Built by a PhD with ADHD who couldn't make any other Obsidian second brain stick
+https://github.com/gnekt/My-Brain-Is-Full-Crew

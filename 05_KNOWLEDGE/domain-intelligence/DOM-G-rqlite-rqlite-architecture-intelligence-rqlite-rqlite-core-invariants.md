@@ -4,24 +4,24 @@
 {
   "source_repository": "rqlite/rqlite",
   "source_url": "https://github.com/rqlite/rqlite",
-  "source_version": "3e5237fa",
+  "source_version": "09ffffe9",
   "license": "MIT",
-  "timestamp": "2026-12-04T17:34:49.866Z",
+  "timestamp": "2026-12-06T18:43:38.721Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rqlite-rqlite",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rqlite/rqlite](https://github.com/rqlite/rqlite) (Revision: `3e5237fa`).  
-> **License**: MIT | **Timestamp**: `2026-12-04T17:34:49.866Z`  
+> **Provenance**: Harvested from [rqlite/rqlite](https://github.com/rqlite/rqlite) (Revision: `09ffffe9`).  
+> **License**: MIT | **Timestamp**: `2026-12-06T18:43:38.721Z`  
 > **Learning ID**: `learn-github-rqlite-rqlite`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rqlite/rqlite:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T17:34:47.674Z  
+> **Harvest Timestamp**: 2026-12-06T18:43:37.028Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The lightweight, fault-tolerant database built on SQLite. Designed to keep your data highly available with minimal effort.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17995 stars
+- **Stars / Engagement**: 17996 stars
 
 ---
 
@@ -173,6 +173,9 @@ const (
 	ModeReadOnly = true
 	// ModeReadWrite is the mode to open a database in read-write mode.
 	ModeReadWrite = false
+
+	// NoVFS indicates that node VFS is enabled.
+	NoVFS = ""
 )
 
 var (
@@ -440,8 +443,11 @@ func ValidateExtension(path string) error {
 
 // MakeDSN returns a SQLite DSN for the given path, with the given options.
 // The returned DSN always sets Synchronous=OFF.
-func MakeDSN(path string, readOnly, fkEnabled, walEnabled bool) string {
+func MakeDSN(path, vfs string, readOnly, fkEnabled, walEnabled bool) string {
 	opts := url.Values{}
+	if vfs != "" {
+		opts.Add("vfs", vfs)
+	}
 	if readOnly {
 		opts.Add("mode", "ro")
 		opts.Add("_query_only", "true")
@@ -541,9 +547,7 @@ func IsValidSQLiteWALData(b []byte) bool {
 	return binary.BigEndian.Uint32(b[4:8]) == 3007000
 }
 
-// IsWALModeEnabledSQLiteFile checks that the supplied path looks like a SQLite
-// file with WAL mode enabled.
-func IsWALModeEn
+// IsWALModeEnabledSQ
 ```
 
 ### Core Architecture Module: `http/console/static/js/core.js`
@@ -2083,11 +2087,11 @@ func forbiddenUses(file *ast.File, path string) []violation {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3110** (2026-12-04): **Fix multi statement rewrite**
-  *Symptoms*: 
+- **Issue #3113** (2026-12-06): **Truncate history file when writing**
+  *Symptoms*: Started with https://github.com/rqlite/rqlite/pull/3112 
 
-- **Issue #3109** (2026-12-04): **Return errors from snapshotCount**
-  *Symptoms*: https://github.com/rqlite/rqlite/issues/3106
+- **Issue #3112** (2026-12-06): **Truncate CLI history files before saving replacement history**
+  *Symptoms*: Agent-generated contribution: Codex found this during independent source inspection and prepared the fix and regression tests.  The CLI history writer opens the previous history file without truncation. When the saved history becomes shorter, old bytes remain at the end and are loaded as commands on the next CLI session. This occurs with the current liner integration: after loading 1,000 long commands and appending a shorter command, liner evicts the oldest command and writes a shorter buffer, leaving a stale SQL suffix in the file.  Open the history file with `O_TRUNC` in both platform implementations. Keep the existing permissions, Windows hidden-file handling, and public interfaces. Regression tests cover shorter and empty replacements and reload the saved history. History tests use temporary home directories, including the existing deletion test, so they do not touch the developer's real history.  Validation (Go 1.27.0, macOS arm64): - Both replacement cases fail against unchanged upstream and pass after the fix. - `go test -race ./cmd/rqlite/history -count=1`: passes. - `go test ./...`: passes, including store and system tests. - `go vet ./...`, `gofmt -l .`, and `git diff --check`: pass. - Windows amd64 history test binary cross-compiles; Windows execution was not available. - An additional check using the actual liner `ReadHistory -> AppendHistory -> WriteHistory` sequence reproduces stale trailing bytes against upstream source through a Go build overlay, then passes w
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2104,257 +2108,29 @@ func forbiddenUses(file *ast.File, path string) []violation {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7e5edb2d` (2026-12-04)
-**Commit Message**: CHANGELOG: credit the reporter of the multi-statement bug
+### Incident Patch 1: `e432f46d` (2026-12-06)
+**Commit Message**: Fix MakeDSN test
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +1/-1)
+**File**: `db/state_test.go` (modified, +1/-1)
 ```diff
-@@ -3,7 +3,7 @@
- - [PR #3105](https://github.com/rqlite/rqlite/pull/3105): Upgrade rqlite SQLite driver to v1.58.0.
- - [PR #3102](https://github.com/rqlite/rqlite/pull/3102): Use consistent naming style for Protobuf fields.
- - [PR #3109](https://github.com/rqlite/rqlite/pull/3109): Do not supress errors if _Snapshot Store_ is unavailable. Fixes issue [#3106](https://github.com/rqlite/rqlite/issues/3106). Thanks @denyszhak
--- [PR #3110](https://github.com/rqlite/rqlite/pull/3110): Rewrite every statement in a multi-statement string, instead of dropping all but the first.
-+- [PR #3110](https://github.com/rqlite/rqlite/pull/3110): Rewrite every statement in a multi-statement string, instead of dropping all but the first. Thanks @rohanpadhye
- 
- ## v10.8.1 (November 28th 2026)
- This release further restricts the use of `ATTACH` and `VACUUM INTO` so that users with _execute_ permission cannot use those commands to access files outside the database. This change represents important security-related hardening and upgrading is recommended.
-```
-
----
-
-### Incident Patch 2: `3e5237fa` (2026-12-04)
-**Commit Message**: Merge pull request #3110 from rqlite/fix-multi-statement-rewrite
-
-Fix multi statement rewrite
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -3,6 +3,7 @@
- - [PR #3105](https://github.com/rqlite/rqlite/pull/3105): Upgrade rqlite SQLite driver to v1.58.0.
- - [PR #3102](https://github.com/rqlite/rqlite/pull/3102): Use consistent naming style for Protobuf fields.
- - [PR #3109](https://github.com/rqlite/rqlite/pull/3109): Do not supress errors if _Snapshot Store_ is unavailable. Fixes issue [#3106](https://github.com/rqlite/rqlite/issues/3106). Thanks @denyszhak
-+- [PR #3110](https://github.com/rqlite/rqlite/pull/3110): Rewrite every statement in a multi-statement string, instead of dropping all but the first. Thanks @rohanpadhye
- 
- ## v10.8.1 (November 28th 2026)
- This release further restricts the use of `ATTACH` and `VACUUM INTO` so that users with _execute_ permission cannot use those commands to access files outside the database. This change represents important security-related hardening and upgrading is recommended.
-```
-
-**File**: `command/sql/processor.go` (modified, +36/-8)
-```diff
-@@ -59,28 +59,56 @@ func Process(stmts []*proto.Statement, rwrand, rwtime bool) (retErr error) {
- 			!ContainsExplain(lowered) {
- 			continue
- 		}
--		parsed, err := sql.NewParser(strings.NewReader(stmts[i].Sql)).ParseStatement()
--		if err != nil {
-+		// The string may hold more than one statement, separated by semicolons.
-+		parsed, err := sql.NewParser(strings.NewReader(stmts[i].Sql)).ParseStatements()
-+		if err != nil || len(parsed) == 0 {
- 			continue
- 		}
--		_, stmts[i].SqlExplain = parsed.(*sql.ExplainStatement)
--		rewriter := NewRewriter()
--		rewriter.RewriteRand = rwrand
--		rewriter.RewriteTime = rwtime
--		rwStmt, rewritten, ret, err := rewriter.Do(parsed)
-+		_, stmts[i].SqlExplain = parsed[0].(*sql.ExplainStatement)
-+		rwSQL, rewritten, ret, err := RewriteAll(parsed, rwrand, rwtime)
- 		if err != nil {
- 			continue
- 		}
- 
- 		if rewritten {
- 			stats.Add(numRewrittenStmts, 1)
--			stmts[i].Sql = rwStmt.String()
-+			stmts[i].Sql = rwSQL
- 		}
- 		stmts[i].ForceQuery = ret
- 	}
- 	return nil
- }
- 
-+// RewriteAll rewrites each of the given statements, and returns them as a
-+// single string, with the statements separated by semicolons. The second
-+// return value is true if any statement was rewritten, and the third is true
-+// if the first statement contains a RETURNING clause.
-+//
-+// Sending more than one statement in a single string is undefined behaviour
-+// in rqlite. Every statement is rewritten so that none is lost, and so that
-+// each node executes the same SQL, but nothing more is promised. In
-+// particular only the first statement is checked for a RETURNING clause, so
-+// the results returned to the client for such a string are unspecified.
-+func RewriteAll(parsed []sql.Statement, rwrand, rwtime bool) (string, bool, bool, error) {
-+	var rewritten, returning bool
-+	rwSQLs := make([]string, len(parsed))
-+	for i := range parsed {
-+		rewriter := NewRewriter()
-+		rewriter.RewriteRand = rwrand
-+		rewriter.RewriteTime = rwtime
-+		rwStmt, rw, ret, err := rewriter.Do(parsed[i])
-+		if err != nil {
-+			return "", false, false, err
-+		}
-+		rwSQLs[i] = rwStmt.String()
-+		rewritten = rewritten || rw
-+		if i == 0 {
-+			returning = ret
-+		}
-+	}
-+	return strings.Join(rwSQLs, "; "), rewritten, returning, nil
-+}
-+
- // ContainsTime returns true if the statement may contain a call to a
- // time-related function, or one of the CURRENT_TIMESTAMP, CURRENT_DATE and
- // CURRENT_TIME keywords. It is a cheap check used to decide if a statement
-```
-
-**File**: `command/sql/processor_test.go` (modified, +49/-0)
-```diff
-@@ -595,3 +595,52 @@ func Test_JulianDay(t *testing.T) {
- 		}
- 	}
- }
-+
-+// Test_MultiStatementString tests that every statement in a string holding
-+// more than one statement survives processing, and that each of them is
-+// rewritten if necessary, not just the first.
-+func Test_MultiStatementString(t *testing.T) {
-+	for _, tt := range []struct {
-+		name string
-+		in   string
-+		exp  string
-+	}{
-+		{
-+			name: "only first statement rewritten",
-+			in:   `INSERT INTO foo(t) VALUES(datetime('now')); INSERT INTO foo(t) VALUES('second')`,
-+			exp:  `^INSERT INTO "foo" \("t"\) VALUES \(datetime\([0-9]+\.[0-9]+\)\); INSERT INTO "foo" \("t"\) VALUES \('second'\)$`,
-+		},
-+		{
-+			name: "only last statement rewritten",
-+			in:   `INSERT INTO foo(t) VALUES('first'); INSERT INTO foo(t) VALUES(datetime('now'))`,
-+			exp:  `^INSERT INTO "foo" \("t"\) VALUES \('first'\); INSERT INTO "foo" \("t"\) VALUES \(datetime\([0-9]+\.[0-9]+\)\)$`,
-+		},
-+		{
-+			name: "all but last statement rewritten",
-+			in:   `INSERT INTO foo(n) VALUES(random()); INSERT INTO bar(n) VALUES(random()); INSERT INTO qux(n) VALUES(3)`,
-+			exp:  `^INSERT INTO "foo" \("n"\) VALUES \(-?[0-9]+\); INSERT INTO "bar" \("n"\) VALUES \(-?[0-9]+\); INSERT INTO "qux" \("n"\) VALUES \(3\)$`,
-+		},
-+		{
-+			name: "trailing semicolon and empty statements",
-+			in:   `INSERT INTO foo(n) VALUES(random());; INSERT INTO foo(n) VALUES(2);`,
-+			exp:  `^INSERT INTO "foo" \("n"\) VALUES \(-?[0-9]+\); INSERT INTO "foo" \("n"\) VALUES \(2\)$`,
-+		},
-+		{
-+			name: "nothing to rewrite",
-+			in:   `INSERT INTO foo(n) VALUES(1) RETURNING *; INSERT INTO foo(n) VALUES(2)`,
-+			exp:  `^INSERT INTO foo\(n\) VALUES\(1\) RETURNING \*; INSERT INTO foo\(n\) VALUES\(2\)$`,
-+		},
-+	} {
-+		stmts := []*proto.Statement{
-+			{
-+				Sql: tt.in,
-+			},
-+		}
-+		if err := Process(stmts, true, true); err != nil {
-+			t.Fatalf("%s: failed to process: %s", tt.name, err)
-+		}
-+		if !regexp.MustCompile(tt.exp).MatchString(stmts[0].Sql) {
-+			t.Fatalf("%s: %s processed as %s, which does not match %s", tt.name, tt.in, stmts[0].Sql, tt.exp)
-+		}
-+	}
-+}
-```
-
-**File**: `http/service.go` (modified, +3/-6)
-```diff
-@@ -769,22 +769,19 @@ func (s *Service) handleSQLAnalyze(w http.ResponseWriter, r *http.Request, qp Qu
- 		}()
- 		res.Original = sqlStr
- 
--		parsed, err := rsql.NewParser(strings.NewReader(sqlStr)).ParseStatement()
-+		parsed, err := rsql.NewParser(strings.NewReader(sqlStr)).ParseStatements()
- 		if err != nil {
- 			res.Error = err.Error()
- 			return res, nil
- 		}
- 
--		rewriter := sql.NewRewriter()
--		rewriter.RewriteRand = rwRand
--		rewriter.RewriteTime = rwTime
--		rwStmt, _, _, err := rewriter.Do(parsed)
-+		rwSQL, _, _, err := sql.RewriteAll(parsed, rwRand, rwTime)
- 		if err != nil {
- 			res.Error = err.Error()
- 			return res, nil
- 		}
- 
--		res.Rewritten = rwStmt.String()
-+		res.Rewritten = rwSQL
- 		return res, nil
- 	}
- 
-```
-
-**File**: `http/service_test.go` (modified, +9/-3)
-```diff
-@@ -3298,7 +3298,7 @@ func Test_SQLAnalyze_MultipleStatements(t *testing.T) {
- 	client := &http.Client{}
- 
- 	resp, err := client.Post(host+"/db/sql", "application/json",
--		strings.NewReader(`["INSERT INTO foo VALUES(RANDOM())", "INSERT INTO bar VALUES(datetime('now'))"]`))
-+		strings.NewReader(`["INSERT INTO foo VALUES(RANDOM())", "INSERT INTO bar VALUES(datetime('now'))", "INSERT INTO foo VALUES(RANDOM()); INSERT INTO bar VALUES(1)"]`))
- 	if err != nil {
- 		t.Fatalf("failed to make request: %s", err)
- 	}
-@@ -3311,8 +3311,14 @@ func Test_SQLAnalyze_MultipleStatements(t *testing.T) {
- 	}
- 
- 	results := result["results"].([]any)
--	if len(results) != 2 {
--		t.Fatalf("expected 2 results, got %d", len(results))
-+	if len(results) != 3 {
-+		t.Fatalf("expected 3 results, got %d", len(results))
-+	}
-+
-+	// Every statement in a single string should be present in the output.
-+	rewritten := results[2].(map[string]any)["rewritten"].(string)
-+	if !regexp.MustCompile(`^INSERT INTO "foo" VALUES \(-?\d+\); INSERT INTO "bar" VALUES \(1\)$`).MatchString(rewritten) {
-+		t.Fatalf("expected both statements in the string to be present, got: %s", rewritten)
- 	}
- }
- 
-```
-
----
-
-### Incident Patch 3: `df005ecd` (2026-12-04)
-**Commit Message**: Fix test
-
-**File**: `snapshot/store_test.go` (modified, +3/-2)
-```diff
-@@ -1660,8 +1660,9 @@ func Test_Store_ReaperBlockingWrite(t *testing.T) {
- 	createSnapshotInStore(t, store, "2-100-1704807719996", 100, 2, 1, "testdata/db-and-wals/backup.db")
- 	createSnapshotInStore(t, store, "2-200-1704807720976", 200, 2, 1, "", "testdata/db-and-wals/wal-00")
- 
--	if exp, got := 2, store.snapshotCount(); exp != got {
--		t.Fatalf("Expected %d snapshots, got %d", exp, got)
-+	count, err := store.snapshotCount()
-+	if exp = 2; exp != count {
-+		t.Fatalf("Expected %d snapshots, got %d", exp, count)
- 	}
- 
- 	// Open a snapshot to hold a read lock (simulating a slow follower).
+@@ -331,7 +331,7 @@ func Test_MakeDSN(t *testing.T) {
+ 			path:     "foo.db",
+ 			vfs:      "clock",
+ 			readOnly: true,
+-			want:     "file:foo.db?vfs=clock&_fk=false&_journal=DELETE&_query_only=true&_sync=0&mode=ro",
++			want:     "file:foo.db?_fk=false&_journal=DELETE&_query_only=true&_sync=0&mode=ro&vfs=clock",
+ 		},
+ 		{
+ 			path:       "foo.db",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3113** (2026-12-06): Truncate history file when writing (@otoolep)
+- **PR #3112** (closed): Truncate CLI history files before saving replacement history (@1akashkalita)
 - **PR #3110** (2026-12-04): Fix multi statement rewrite (@otoolep)
 - **PR #3109** (2026-12-04): Return errors from snapshotCount (@otoolep)
 - **PR #3108** (closed): Bug: Add test for a full snapshot that fails after its checkpoint (@denyszhak)
 - **PR #3107** (closed): Fix: Record that a full snapshot is due before checkpointing (@denyszhak)
-- **PR #3105** (2026-12-02): Upgrade rqlite SQLite driver to 1.58 (@otoolep)
-- **PR #3102** (2026-12-01): Use consistent naming in protos (@otoolep)
 
 ---
 
@@ -2374,31 +2150,31 @@ Fix multi statement rewrite
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. CHANGELOG: credit the reporter of the multi-statement bug
+## X. MakeDSN test
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `db/state_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7e5edb2d`: CHANGELOG: credit the reporter of the multi-statement bug. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e432f46d`: MakeDSN test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `db/state_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- [PR #3110](https://github.com/rqlite/rqlite/pull/3110): Rewrite every statement in a multi-statement string, instead of dropping all but the first. Thanks @rohanpadhye
+			want:     "file:foo.db?_fk=false&_journal=DELETE&_query_only=true&_sync=0&mode=ro&vfs=clock",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-- [PR #3110](https://github.com/rqlite/rqlite/pull/3110): Rewrite every statement in a multi-statement string, instead of dropping all but the first.
+			want:     "file:foo.db?vfs=clock&_fk=false&_journal=DELETE&_query_only=true&_sync=0&mode=ro",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7e5edb2d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e432f46d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

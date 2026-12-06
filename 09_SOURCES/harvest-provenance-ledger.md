@@ -16768,3 +16768,5 @@ Every entry in this ledger must capture:
 | `learn-github-kube-rs-kube` | `https://github.com/kube-rs/kube` | `7ebcf95c` | Multi-dimensional audit evidence | 2026-12-06T17:42:54.208Z |
 | `learn-github-software-mansion-react-native-reanimated` | `https://github.com/software-mansion/react-native-reanimated` | `1cd0ba2b` | Multi-dimensional audit evidence | 2026-12-06T18:08:46.977Z |
 | `learn-github-sqlpage-sqlpage` | `https://github.com/sqlpage/SQLPage` | `5bff60c6` | Multi-dimensional audit evidence | 2026-12-06T18:08:54.279Z |
+| `learn-github-gnekt-my-brain-is-full-crew` | `https://github.com/gnekt/My-Brain-Is-Full-Crew` | `888efffb` | Multi-dimensional audit evidence | 2026-12-06T18:43:19.689Z |
+| `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `09ffffe9` | Multi-dimensional audit evidence | 2026-12-06T18:43:38.441Z |

@@ -16735,3 +16735,5 @@
 | `CYCLE-20261206-QGHM` | `2026-12-06T17:42:54.202Z` | `kube-rs/kube` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kube-rs-kube-learnings.md` | Yes (`23b99c64...`) |
 | `CYCLE-20261206-NQM3` | `2026-12-06T18:08:46.971Z` | `software-mansion/react-native-reanimated` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12645` | Yes (`ea9627de...`) |
 | `CYCLE-20261206-NW8Y` | `2026-12-06T18:08:54.274Z` | `sqlpage/SQLPage` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12646` | Yes (`1f1e1209...`) |
+| `CYCLE-20261206-W5XF` | `2026-12-06T18:43:19.683Z` | `gnekt/My-Brain-Is-Full-Crew` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12647` | Yes (`4441d684...`) |
+| `CYCLE-20261206-WKEC` | `2026-12-06T18:43:38.436Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12648` | Yes (`6e487ce6...`) |
