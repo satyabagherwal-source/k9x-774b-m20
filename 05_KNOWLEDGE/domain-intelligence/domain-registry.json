@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T03:05:22.737Z",
+  "last_updated": "2026-12-06T03:15:42.891Z",
   "total_records": 3461,
   "domains": {
     "A": {
@@ -10029,8 +10029,8 @@
       "title": "Technical Construction Intelligence: makecindy/cindy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-makecindy-cindy-technical-construction-intelligence-makecindy-cindy-core-invaria.md",
       "repository": "makecindy/cindy",
-      "content_hash": "f780677f8d8b4d9adb472a9034629a93fcc71448ee0a5a93a71330c5a9240285",
-      "created_at": "2026-11-26T12:50:54.545Z"
+      "content_hash": "58941e7e8b440e69b876c41a5398f95bf9d435fc2255bcdcb0156be04b77d69e",
+      "created_at": "2026-12-06T03:15:34.855Z"
     },
     "domain_intelligence-technical-construction-intelligence-volcengine-openviking-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-volcengine-openviking-core-invariants",
@@ -10098,8 +10098,8 @@
       "title": "Technical Construction Intelligence: makecindy-cindy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-makecindy-cindy-learnings-technical-construction-intelligence-makecindy-cindy-le.md",
       "repository": "makecindy-cindy-learnings",
-      "content_hash": "825064990669ae4be7f0daba9b6b61d98dd1a7646aec0be64edb0425fb93884d",
-      "created_at": "2026-11-26T12:50:59.261Z"
+      "content_hash": "0cab3658c94d77f64281f22f55adae8c9da1a43c25f6c743c92570230c38f154",
+      "created_at": "2026-12-06T03:15:42.891Z"
     },
     "domain_intelligence-technical-construction-intelligence-volcengine-openviking-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-volcengine-openviking-learnings-core-invaria",
@@ -18334,8 +18334,8 @@
       "title": "Research & Knowledge Intelligence: canberkkkkkk/ema-lightning Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-canberkkkkkk-ema-lightning-research-knowledge-intelligence-canberkkkkkk-ema-l.md",
       "repository": "canberkkkkkk/ema-lightning",
-      "content_hash": "af71672055c1f8af2b4fd894225dcc045724304fcdc1a3cbc6a86a35fe86bd90",
-      "created_at": "2026-12-02T04:52:51.644Z"
+      "content_hash": "d462b979601df469a2cb5e8ded1fa1a859a79fcf8cbde4c9ab0b58203f1eeb2e",
+      "created_at": "2026-12-06T03:15:26.787Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-core-invariants",
@@ -18412,8 +18412,8 @@
       "title": "Research & Knowledge Intelligence: hf-canberkkkkkk-ema-lightning-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-canberkkkkkk-ema-lightning-learnings-research-knowledge-intelligence-hf-canbe.md",
       "repository": "hf-canberkkkkkk-ema-lightning-learnings",
-      "content_hash": "557738b56f1e3d547ccd7794fd6587779522721e5e1431ae4569d9e33b9b0e1f",
-      "created_at": "2026-12-02T04:53:05.255Z"
+      "content_hash": "eef8cb801ba4ece1695a0660a8917044caea09f5407fc8421a118e9a2255bfd0",
+      "created_at": "2026-12-06T03:15:40.932Z"
     },
     "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -24929,8 +24929,8 @@
       "title": "Technical Construction Intelligence: Folkbench/folkbench Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-folkbench-folkbench-technical-construction-intelligence-folkbench-folkbench-core.md",
       "repository": "Folkbench/folkbench",
-      "content_hash": "1b59ebe3d32539c1274fe6c4228859ad6cf7f1616ec8984f94406ca0d37c98b9",
-      "created_at": "2026-12-04T23:04:29.520Z"
+      "content_hash": "21831a2e08261c4392fbaf7e2edd94fa02b9317ff83bb0cb079f51ba9b1c1150",
+      "created_at": "2026-12-06T03:15:28.725Z"
     },
     "domain_intelligence-architecture-intelligence-mariadb-server-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mariadb-server-core-invariants",
@@ -24947,8 +24947,8 @@
       "title": "Technical Construction Intelligence: folkbench-folkbench-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-folkbench-folkbench-learnings-technical-construction-intelligence-folkbench-folk.md",
       "repository": "folkbench-folkbench-learnings",
-      "content_hash": "e9619205a7bb193f3c30fe0c70c7168ce85dd89c3a6686c4e688f4b3bad3147e",
-      "created_at": "2026-12-04T23:04:49.077Z"
+      "content_hash": "35d50e1d57c2f622224fbd8dc897bec2d761fe3ae1a6f3d9ab29adc019e61524",
+      "created_at": "2026-12-06T03:15:40.003Z"
     },
     "domain_intelligence-architecture-intelligence-mariadb-server-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mariadb-server-learnings-core-invariants",

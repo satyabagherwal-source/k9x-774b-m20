@@ -16571,3 +16571,6 @@
 | `CYCLE-20261206-DHFS` | `2026-12-06T03:05:00.808Z` | `google/embeddinggemma-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-embeddinggemma-2-learnings.md` | Yes (`ace777f8...`) |
 | `CYCLE-20261206-DK2H` | `2026-12-06T03:05:04.217Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12517` | Yes (`6d0cd3af...`) |
 | `CYCLE-20261206-DTAE` | `2026-12-06T03:05:16.166Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12518` | Yes (`3b6dfd4b...`) |
+| `CYCLE-20261206-QW5U` | `2026-12-06T03:15:26.418Z` | `canberkkkkkk/ema-lightning` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-canberkkkkkk-ema-lightning-learnings.md` | Yes (`46bdf496...`) |
+| `CYCLE-20261206-QXE6` | `2026-12-06T03:15:28.014Z` | `Folkbench/folkbench` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12519` | Yes (`b4142900...`) |
+| `CYCLE-20261206-R255` | `2026-12-06T03:15:34.170Z` | `makecindy/cindy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12520` | Yes (`5dd20a2b...`) |

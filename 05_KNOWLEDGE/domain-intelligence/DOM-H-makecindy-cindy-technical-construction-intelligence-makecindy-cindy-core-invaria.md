@@ -4,24 +4,24 @@
 {
   "source_repository": "makecindy/cindy",
   "source_url": "https://github.com/makecindy/cindy",
-  "source_version": "bba889a9",
+  "source_version": "6e70a971",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-26T12:50:54.267Z",
+  "timestamp": "2026-12-06T03:15:34.515Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-makecindy-cindy",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [makecindy/cindy](https://github.com/makecindy/cindy) (Revision: `bba889a9`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-26T12:50:54.267Z`  
+> **Provenance**: Harvested from [makecindy/cindy](https://github.com/makecindy/cindy) (Revision: `6e70a971`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T03:15:34.515Z`  
 > **Learning ID**: `learn-github-makecindy-cindy`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from makecindy/cindy:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/makecindy-cindy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/makecindy/cindy](https://github.com/makecindy/cindy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T12:50:52.463Z  
+> **Harvest Timestamp**: 2026-12-06T03:15:32.655Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Consider it done. The open-source AI agent that works out of the box · 想到，就能做到。开源、开箱即用的 AI Agent。
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 10678 stars
+- **Stars / Engagement**: 11010 stars
 
 ---
 
@@ -550,6 +550,11 @@ mountPage({
       <span data-send-sample="hover" className="inline-flex"><style>{'[data-send-sample="hover"] .composer-send-face{background:var(--send-btn-hover-bg)!important}[data-send-sample="pressed"] .composer-send-face{background:var(--send-btn-pressed-bg)!important}'}</style><SendButton disabled={false} onClick={() => {}} /></span>
       <span data-send-sample="pressed" className="inline-flex"><SendButton disabled={false} onClick={() => {}} /></span>
       <span data-pointer="send" className="inline-flex"><SendButton disabled={false} onClick={() => {}} /></span>
+      <span>Stop (beam)</span>
+      <SendButton disabled={false} isStreaming onClick={() => {}} />
+      <span className="inline-flex"><SendButton disabled={false} isStreaming onClick={() => {}} /></span>
+      <span className="inline-flex" style={{ transform: 'scale(2)', transformOrigin: 'left center' }}><SendButton disabled={false} isStreaming onClick={() => {}} /></span>
+      <span />
     </div>
     <div data-permission-prompt className="mt-4 max-w-[600px]">
       <PermissionPrompt
@@ -817,210 +822,97 @@ export default {
 
 ```
 
-### Core Architecture Module: `apps/desktop/scripts/fixtures/orca-worker-project/ui-page.mjs`
+### Core Architecture Module: `apps/desktop/scripts/fixtures/header-icon-states.mjs`
 ```
 import assert from 'node:assert/strict';
-export default {
-  name: 'orca-worker-project',
-  entry: './worker-project-fixture.tsx',
-  viewport: { width: 560, height: 640 },
-  real: 'WorkerProjectField, selection hook, FolderPickerPopover, BranchWorktreeChip, RolePillDropdown, themes, fonts and five locales',
-  notCovered:
-    'Full Worker creation popover, model/device selection, native folder dialog, filesystem discovery, IPC and actual worktree creation',
-  cases: {
-    'attention-error': {
-      about: 'Idle Worker with unhandled task error in tabs, both menus and collapsed trigger',
-    },
-    'attention-awaiting': {
-      about: 'Waiting confirmation shown as blue avatar dots including collapsed trigger',
-    },
-    'attention-done': {
-      about:
-        'Completion unread stays green for unselected Worker and does not aggregate on trigger',
-    },
-    default: {
-      about:
-        'Inherited Lead worktree, new-worktree branch chooser, project search and dirty other project',
-    },
-    'same-repo': {
-      about:
-        'Browsing the main checkout preserves that selection; current-project row restores inherited worktree',
-    },
-    'browse-error': { about: 'Native folder dialog failure leaves the current project usable' },
-    missing: { about: 'Missing directory explains why creation cannot continue' },
-    empty: { about: 'Empty repository explains why worktree creation is unavailable' },
-    detached: {
-      about: 'Detached HEAD is displayed as a short SHA and allows choosing a real branch',
-    },
-    workers: { about: 'Worker project badge appears only for the other project' },
-    dialogue: { about: 'Dialogue Lead hides checkbox until a Git project is selected' },
-  },
-  async ready(page) {
-    await page.getByRole('button').first().waitFor();
-  },
-  async check(page, ui) {
-    if (ui.case.startsWith('attention-')) {
-      const key =
-        ui.case === 'attention-error'
-          ? 'errorBadgeAria'
-          : ui.case === 'attention-awaiting'
-            ? 'awaitingBadgeAria'
-            : 'unread';
-      const label = await ui.t(`orca.rolePill.${key}`);
-      await page.getByTestId('attention-tabs').getByLabel(label).waitFor();
-      const dropdown = page.getByTestId('attention-dropdown');
-      if (ui.case !== 'attention-done') await dropdown.getByLabel(label).waitFor();
-      await ui.capture('tabs-and-collapsed');
-      await dropdown.getByRole('button', { name: /frontend/ }).click();
-      // ERR 是行按钮的相邻徽章；蓝 / 绿点在按钮头像里。
-      if (ui.case === 'attention-error') assert.equal(await dropdown.getByLabel(label).count(), 2);
-      else
-        await dropdown
-          .getByRole('button', { name: /reviewer/ })
-          .getByLabel(label)
-          .waitFor();
-      await ui.capture('dropdown-list');
-      await page.keyboard.press('Escape');
-      await page.getByRole('button', { name: await ui.t('orca.rolePill.layoutMenuLabel') }).click();
-      await ui.capture('layout-menu-list');
-      return;
+
+// UI regression for group/private production headers (DESIGN §4, §14.2/14.6).
+// Existing click tests do not resolve CSS or keyboard/press paint. One ordinary
+// action row is the minimum input; screenshots keep its complete header in view.
+export function readHeaderIconStyle(button) {
+  return button.evaluate(element => {
+    const style = getComputedStyle(element);
+    const face = getComputedStyle(element, '::before');
+    return { color: style.color, background: face.backgroundColor, focus: style.boxShadow,
+      width: element.getBoundingClientRect().width, height: element.getBoundingClientRect().height,
+      opacity: Number(style.opacity), disabled: element.disabled };
+  });
+}
+
+// #14061 Windows feedback: the same production buttons must sit below the
+// window drag bar on Windows and inside it on macOS. DOM-only tests cannot
+// detect geometry; one loaded conversation per entry point suffices (UI tier).
+export function chatActionsInContent(ui) {
+  return ui.platform === 'win32' && ui.role !== 'before';
+}
+
+export async function checkChatActionPlacement(page, ui, controls) {
+  const titlebar = await page.locator('header[data-plugin-ui-element="header"]').boundingBox();
+  assert.ok(titlebar, 'window title bar is visible');
+  for (const control of controls) {
+    const box = await control.boundingBox();
+    assert.ok(box, 'the conversation action is visible');
+    if (chatActionsInContent(ui)) {
+      assert.ok(box.y >= titlebar.y + titlebar.height, 'Windows conversation action is below the window title bar');
+    } else {
+      assert.ok(box.y >= titlebar.y && box.y + box.height <= titlebar.y + titlebar.height,
+        'conversation action remains inside the window title bar');
     }
-    if (ui.case === 'workers') {
-      await page.getByRole('button', { name: /frontend/ }).click();
-      await page.getByText('design-system', { exact: true }).first().waitFor();
-      await ui.capture('worker-project-badge');
-      return;
+  }
+  if (ui.platform === 'win32') await ui.capture('windows-chat-layout');
+}
+
+export async function checkHeaderIconStates(page, ui, { controls, header, widths }) {
+  const titlebarColor = await header.evaluate(element => {
+    const probe = document.createElement('span');
+    probe.style.color = 'hsl(var(--titlebar-icon))';
+    element.append(probe);
+    const color = getComputedStyle(probe).color;
+    probe.remove();
+    return color;
+  });
+  const measured = {};
+  await page.mouse.move(0, 0);
+  measured.default = await Promise.all(controls.map(readHeaderIconStyle));
+  await ui.capture('header-default', { locator: header });
+  for (const state of ['hover', 'pressed', 'focus']) {
+    measured[state] = [];
+    for (const [index, button] of controls.entries()) {
+      await page.mouse.move(0, 0);
+      if (state === 'focus') {
+        await button.focus();
+        await page.keyboard.press('Shift+Tab');
+        await page.keyboard.press('Tab');
+        assert.equal(await button.evaluate(element => element === document.activeElement), true);
+      } else {
+        await button.hover();
+        if (state === 'pressed') await page.mouse.down();
+      }
+      measured[state].push(await readHeaderIconStyle(button));
+      await ui.capture(`header-${state}-${index}`, { locator: header });
+      if (state === 'pressed') {
+        // Menus open on pointer-down; release outside and close that real menu
+        // before measuring the next action. Click-only actions stay closed.
+        await page.mouse.move(0, 0);
+        await page.mouse.up();
+        await page.keyboard.press('Escape');
+      }
     }
-    const current = await ui.t('orca.workerProject.current');
-    const checkbox = page.getByRole('checkbox');
-    if (ui.case === 'same-repo') {
-      await page.getByRole('button', { name: current, exact: true }).click();
-      await page
-        .getByRole('button', { name: await ui.t('newChat.folderPicker.browseProjectFolder') })
-        .click();
-      await page
-        .getByText(await ui.t('orca.workerProject.direct', { project: 'cindy', branch: 'main' }))
-        .waitFor();
-      await ui.capture('explicit-main-checkout');
-      await page.getByText(await ui.t('orca.workerProject.newWorktree'), { exact: true }).click();
-      const sourceBranch = page.getByRole('button', {
-        name: await ui.t('newChat.branchChip.label'),
-        exact: true,
-      });
-      assert.equal(await sourceBranch.textContent(), 'main');
-      await ui.capture('same-repo-source-branch');
-      await page.getByRole('button', { name: 'cindy', exact: true }).click();
-      await page.getByRole('button', { name: 'cindy /projects/cindy', exact: true }).click();
-      await page.getByRole('button', { name: current, exact: true }).waitFor();
-      await ui.capture('restored-inherited-worktree');
-      return;
+  }
+  console.log('HEADER_ICON_STATES', ui.case, ui.role, ui.theme, JSON.stringify(measured));
+  for (const [state, values] of Object.entries(measured)) {
+    for (const [index, value] of values.entries()) {
+      assert.equal(value.color, values[0].color, `${state}: same ordinary-action foreground`);
+      assert.equal(value.background, values[0].background, `${state}: same button face`);
+      assert.equal(value.width, widths[index]);
+      assert.equal(value.height, widths[index]);
+      if (state === 'focus') assert.equal(value.focus, values[0].focus, 'same keyboard focus ring');
     }
-    if (ui.case === 'browse-error') {
-      await page.getByRole('button', { name: current, exact: true }).click();
-      await page
-        .getByRole('button', { name: await ui.t('newChat.folderPicker.browseProjectFolder') })
-        .click();
-      await page
-        .getByRole('alert')
-        .getByText(await ui.t('newChat.folderPicker.browseFailed'))
-        .waitFor();
-      await ui.capture('native-folder-error');
-      await page.keyboard.press('Escape');
-      await page.getByRole('button', { name: current, exact: true }).waitFor();
-      assert.equal(
-        await page.getByText(await ui.t('ccAgent.common.loading'), { exact: true }).count(),
-        0,
-      );
-      await ui.capture('native-folder-error-dismissed');
-      return;
-    }
-    if (ui.case === 'missing') {
-      assert.equal(await checkbox.count(), 0);
-      await page
-        .getByRole('status')
-        .getByText(await ui.t('orca.workerProject.missingDirectory'))
-        .waitFor();
-      assert.equal(
-        await page
-          .getByText(
-            await ui.t('orca.workerProject.notGit', { directory: '/projects/missing-project' }),
-            { exact: true },
-          )
-          .count(),
-        0,
-      );
-      await ui.capture('missing-directory');
-      return;
-    }
-    if (ui.case === 'empty') {
-      assert.equal(await checkbox.count(), 0);
-      await page
-        .getByText(await ui.t('orca.workerProject.emptyRepo', { directory: '/projects/cindy' }))
-        .waitFor();
-      await ui.capture('empty-repository');
-      return;
-    }
-    const detachedLabel = await ui.t('orca.workerProject.detachedHead', { sha: 'abcdef01' });
-    const sourceLabel = ui.case === 'detached' ? detachedLabel : 'feat/worker-project-picker';
-    if (ui.case === 'dialogue') assert.equal(await checkbox.count(), 0);
-    else {
-      await page.getByText(await ui.t('orca.workerProject.newWorktree'), { exact: true }).click();
-      await page
-        .getByText(await ui.t('orca.workerProject.splitWarning', { branch: sourceLabel }))
-        .waitFor();
-      await ui.capture('new-worktree');
-      await page
-        .getByRole('button', { name: await ui.t('newChat.branchChip.label'), exact: true })
-        .click();
-      await page.getByRole('option', { name: 'main', exact: true }).waitFor();
-      await ui.capture('branches');
-      if (ui.case === 'detached') {
-        await page.getByRole('option', { name: 'main', exact: true }).click();
-        const branchButton = page.getByRole('button', {
-          name: await ui.t('newChat.branchChip.label'),
-          exact: true,
-        });
-        assert.equal(await branchButton.textContent(), 'main');
-        await ui.capture('detached-pick-branch');
-      } else await page.keyboard.press('Escape');
-    }
-    await page.getByRole('button', { name: current, exact: true }).click();
-    await page.getByRole('textbox').waitFor();
-    assert.equal(
-      await page.getByText(await ui.t('newChat.folderPicker.dialogue'), { exact: true }).count(),
-      0,
-    );
-    assert.equal(
-      await page
-        .getByRole('button', { name: await ui.t('newChat.folderPicker.removeFromList') })
-        .count(),
-      0,
-    );
-    await ui.capture('projects');
-    await page.getByRole('textbox').fill('design-system');
-    await page.getByText('design-system', { exact: true }).click();
-    await page.getByText(await ui.t('orca.workerProject.dirty')).waitFor();
-    assert.equal(await checkbox.isChecked(), false, 'project changes reset worktree selection');
-    if (ui.case === 'detached') {
-      await page
-        .getByText(
-          await ui.t('orca.workerProject.directDetached', {
-            project: 'design-system',
-            branch: detachedLabel,
-          }),
-        )
-        .waitFor();
-    }
-    await ui.capture('other-project');
-    await page.getByText(await ui.t('orca.workerProject.newWorktree'), { exact: true }).click();
-    const rememberedBranch = page.getByRole('button', {
-      name: await ui.t('newChat.branchChip.label'),
-      exact: true,
-    });
-    assert.equal(await rememberedBranch.textContent(), 'release/v2');
-    await ui.capture('remembered-source-branch');
-  },
-};
+  }
+  assert.equal(measured.default[0].color, titlebarColor, 'ordinary actions use the existing titlebar token');
+  assert.notEqual(measured.focus[0].focus, 'none', 'keyboard focus remains visible');
+  return measured;
+}
 
 ```
 
@@ -1030,14 +922,14 @@ export default {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13004** (2026-11-26): **插件引擎（ACP）后台启动常驻开发服务后，回合结束仍持续显示运行中且每轮重置计时**
-  *Symptoms*: **提交人**: wjxforu **客户端版本**: 0.1.146  ---  ### 现象  在**本机插件引擎（Antigravity / ACP）**会话中后台启动一个本地开发服务（例如 `pnpm dev`，且工具调用入参已明确带有 `IsDaemon: true`）后，即使助手已经回复完毕、回合正常结束，左侧任务列表中该会话的图标仍持续显示为「运行中」状态，容易误以为任务还在处理中。  更明显的是，每次继续在该会话里发消息，新一轮回复结束后图标又会立刻重新点亮并持续约 30 分钟。  ### 复现步骤  1. 使用插件引擎（如本机 Antigravity）新建一个任务； 2. 在任务中让 Agent 后台启动一个不会自动退出的开发服务（如 `unset HTTPS_PROXY ... && pnpm dev`，工具参数带 `IsDaemon: true`）； 3. 等 Agent 完成当前回复并结束回合； 4. 观察左侧任务列表：该任务仍持续显示运行中图标；之后再发一轮普通消息等回复结束，图标会再次点亮并重新计时约 30 分钟。  ### 原因线索与对比  - 此前在 #10751（PR #10786）中，Claude Code 已经按命令区分了「常驻服务（`service`）」和「会自己结束的后台工作（`work`）」，本地 dev server 不会点亮侧边栏运行中状态。 - 但在 ACP 插件引擎下，`IsDaemon: true` 的命令只要服务活着就不会发送 `completed`，而宿主侧在回合正常结束（`end_turn`）时把所有未完成工具调用一并视为「后台仍在工作」，既未识别 `IsDaemon: true` 这类常驻标记，也未复用 `classifyBackgroundCommand` 排除长驻服务，导致常驻服务持续触发后台活动态，且每次新回合结束都会刷新 30 分钟上限。  ### 期望行为  插件引擎（ACP）的后台活动检测能够区分常驻服务与真正的后台工作： - 优先识别工具入参中的常驻标记（如 `IsDaemon === true`）； - 并复用现有的长驻命令分类逻辑（如 `pnpm dev` 等开发服务），避免长驻服务误点亮侧边栏运行中图标，同时保留后台子代理、构建、测试等真实后台工作的运行中提示。 --- ## 相关日志  提交客户端本机最近 2 小时的运行日志摘录，不代表已定位故障，也不包含 SSH 远端或手机日志。已按来源和字段白名单过滤并脱敏；不读取对话正文或原始请求响应。 ```text - 2026-11-26T01:00:01.729Z [WARN] [proxy/cc-proxy] ◀ upstream response (non-2xx) - 2026-11-26T01:18:19.521Z [WARN] [proxy/cc-proxy] ◀ upstream response (non-2xx) - 2026-11-26T01:25:51.774Z [WARN] [main/workdir-diagnostics] workdir probe filesystem result { ↵    requestId: 3094, ↵    operation: 'realpath', ↵    directoryRef: '01323dc5e8f1c148', ↵    phase: 'waiting-result', ↵    timeoutMs: 5000, ↵    elapsed
+- **Issue #15856** (2026-12-05): **bug(desktop): 默认 DropdownMenu 退场动画期间点击触发器无法重开（#15600 回归）**
+  *Symptoms*: ## 问题描述 / What happened  合入 #15600（`249c73cb88`，`perf(renderer): 消除下拉菜单回流、隔离局部布局根并优化空载绘制`）后，任意使用默认非显式 `modal` 的 `<DropdownMenu>`（例如左上角 `MenuButton`）在菜单关闭并播放 `animate-float-out` 退场动画期间，再次点击触发按钮时，菜单无法重新打开（这次点击会被静默吞掉）。  ## 复现步骤 / Steps to reproduce  1. 打开 Cindy Desktop 主界面，点击左上角「菜单」（`MenuButton`）展开下拉菜单。 2. 点击菜单中的任意不跳转页面的项（如「检查更新」），或关闭菜单。 3. 在菜单退场动画 `animate-float-out`（`--motion-instant`）尚未结束前，立即再次点击左上角「菜单」按钮。  （也可通过 Desktop E2E 冒烟用例 `session.settings_about_page` 稳定复现：`cindy-merge batch #213` `80756f74af21` 与 `batch #214` `192c39c93c00` 均在此处 100% 稳定复现；`#15600` 之前的 `b69f92886c98` 正常通过。）  ## 实际结果 / Actual result  触发按钮的 `pointerdown` 先将 `open` 切换为 `true`，但同一事件立刻又把 `open` 置回 `false`，菜单不展开。  ## 期望结果 / Expected result  在菜单退场动画期间点击触发按钮，应能正常重新打开下拉菜单，而不是吞掉本次点击。  ## 根因分析 / Root cause  1. `#15600` 将 `apps/desktop/src/renderer/components/ui/dropdown-menu.tsx` 中默认 `<DropdownMenu>`（未显式传 `modal`）改为向 Radix 传 `modal={false}`（走 `MenuRootContentNonModal`），并用自定义 `document` capture `pointerdown` 监听器模拟外部点击拦截。 2. 改动前（`modal={true}`，`MenuRootContentModal`）：菜单在 `Presence` 播放 `animate-float-out` 退场期间仍挂载，并通过 `hideOthers(content)` 保持外层元素不可交互，因此退场期间不会收到重开点击。 3. 改动后（`modal={false}`，`MenuRootContentNonModal`）：    - 菜单关闭后 `outsideGuard.open` 变为 `false`，自定义 `onDocumentPointerDown` 已移除；    - 但 `DropdownMenuPrimitive.Content` 在 `animate-float-out` 完成前仍挂载于 Radix `Presence` 中，其内部 Radix `DismissableLayer` 的 `ownerDocument.addEventListener('pointerdown', handlePointerDown)` **依然处于激活状态**；    - 此时点击 `<DropdownMenuTrigge
 
-- **Issue #12883** (2026-11-25): **db-worker 超时后 turnId 复用导致 "could not replace the previous turn lease" 永久自锁**
-  *Symptoms*: **提交人**: qingwei **客户端版本**: 0.1.146  ---  ### 问题现象  会话在上一轮正常结束、准备消费队列下一条消息时，反复报错「回复未完成：`could not replace the previous turn lease`」，队列头部消息不断被放回队首重试并持续失败。  在同一 Cindy 进程生命周期内，该会话无法自愈；只有完全退出并重启 Cindy（产生新的 `owner.instanceId` 且旧进程退出）后，残留租约才会被回收解除。  ### 触发场景  发生在长驻 Claude Code 会话的队列自动续发路径中。当时本地 SQLite 数据库体积较大（约 1 GB）且多会话并发读写繁忙，导致 `db-worker` 的 `op="tx"` RPC 出现超过 30 秒超时（`DB_TRANSPORT_OUTCOME_UNKNOWN`）。  ### 根因分析  1. **客户端超时但 SQLite 实际提交成功**：    - `dispatchSend` 将 `turnGeneration` 从 `N` 递增为 `N+1`，拼出确定性 `turnId = "${sessionInstanceId}:${N+1}"`。    - `beforeProviderStart` 调用 `SessionTurnLeaseTracker.markTurnStarted(sessionId, turnId)`，向 `db-worker` 发起 `message.leaseMutate (op="insert")`。    - 该 RPC 超过 30s 触发客户端超时（`DB_TRANSPORT_OUTCOME_UNKNOWN`），但 `db-worker` 实际仍完成了事务提交，对应 `session:turn-lease:v1:<instanceId>` 租约行已落盘。 2. **失败回滚导致下次重试复用同一 `turnId`**：    - 超时后，`markTurnStarted` 的 `catch` 删除内存中的 `activeTurnIds.delete(sessionId)`；    - `dispatchSend` 的 `finally` 将 `this.turnGeneration` 回滚回 `N`；    - `maker-input-coordinator` 将该消息恢复回队首（`pre-accept send failed; restored queue head`）。 3. **重试时投机写入 `activeTurnIds` 导致 `clearRecoverableLease` 误判自锁**：    - 队列重试时，`dispatchSend` 再次把 `turnGeneration` 从 `N` 递增为 `N+1`，生成与已落盘租约**完全相同**的 `turnId`。    - `markTurnStarted` **在写库之前**先执行 `this.activeTurnIds.set(sessionId, turnId)`。    - 随后 `tryAcquireSessionTurnLease` 执行 `INSERT ... ON CONFLICT(session_id, client_id) DO NOTHING`，因上次已落盘的租约行存在，返回 `changes === 0`。    - 进入恢复分支读取持久化租约并调用 `clearRecoverableLease`：由于 
+- **Issue #15765** (2026-12-05): **个人微信渠道：排在后面的消息 30 分钟后被静默标为过期，不回任何话**
+  *Symptoms*: **提交人**: CAN **客户端版本**: 0.1.160  ---  **现象**  - 用户在微信里连发两条（一个链接，紧跟一句“分析一下”）。第一条的任务卡住了（电脑睡眠、模型服务连不上）。第二条在 `wechat_inbox` 里排队，收到 30 分钟后被改成 `expired`／`TASK_EXPIRED`（`taskStore.ts` 的 `DEFAULT_TASK_TTL_MS = 30 * 60_000`，`wechatTx.ts` 的 `expirePendingTasks`）。 - 这一步不给微信回任何话，桌面端对应的任务里也看不到这条；同时还会释放这条消息暂存的附件（`releaseTerminalMediaRefs`），带图的话图也找不回来。第一条后来报错回来了，第二条用户以为发出去了，其实丢了。 - 另外，第一条报错的那条消息，`wechat_inbox.status` 也记成 `completed`（只有 `wechat_outbox.kind` 是 `error`），从状态上看不出没办成。  **希望**  1. 过期时至少给微信回一句“这条没来得及处理，请重发”，并在对应任务里留一条记录； 2. 或者同一个聊天里排队的消息不按收到时间过期，等前一条结束后再处理，或并进下一轮； 3. 要是保留 30 分钟过期，在设置或文档里写明。  **环境**：Cindy 0.1.155（对照 0.1.160 源码同样如此），macOS，Apple 芯片；个人微信渠道，伙伴用 Codex 引擎。  相关：#15756（同一场景下的「任务仍在处理中」刷屏） --- ## 提交时的任务环境  仅代表提交时快照,不一定是故障环境。OS 来自提交客户端本机,不含 SSH 远端主机;Harness / 模型来自当前任务。与运行环境无关的反馈可忽略本段。 **OS**: macOS arm64 (27.2.1 · Darwin 27.2.0) **Harness**: Claude Code **Model ID**: ` claude-opus-5-5 ` **界面语言**: zh-CN
   **Post-Mortem & Fix Analysis**:
-  > **判断：** 队首消息没有丢失，但一次数据库超时后，即使再次发送，它仍可能无法开始。[#12828 的连续日志](https://github.com/makecindy/cindy/issues/12828#issuecomment-7164426261)记录了 0.1.146 的同一次故障：`tx` 请求 `254547` 等待 30.145 秒后报错，消息退回队首；约两分钟后，同一会话、同一条消息重试，报错变为 `could not replace the previous turn lease`。这证实了先后顺序；`DB_TRANSPORT_OUTCOME_UNKNOWN` 本身既不证明提交，也不证明回滚。  **行动：** 建议 FicoHub 接续 #12800 的租约诊断，在 `sessionTurnLease.test.ts` 的临时 SQLite 夹具上补一个可重复的队列续发用例：沿本地 Claude Code 会话上一轮结束后的发送入口，让第一次 `message.leaseMutate(insert)` 真正提交，再只向调用方返回结果未知。用 `readPersistedSessionTurnLeases` 只读核对该行，然后让同一 Session 在同一进程重试原队首，不手工换号。记录两次 `turnId` 是否相同、重试的 `reason` 和 provider 派发次数；不需要用户数据库或消息正文。  main `dadf5bc5` 的代码支持这个假设：未派发时 `dispatchSend` 会回滚代次；重试时，[租约跟踪器](https://github.com/makecindy/cindy/blob/dadf5bc5e443ef9c775a232a239e1fbe85259f7b/apps/desktop/src/main/maker-ipc/sessionTurnLease.ts#L320-L390)先把待获取的 ID 记为活跃，再检查库中同号的行，因此可能把上次留下的行误认作正在运行的轮次。没有活跃标记时，已有 `isTurnActive` 路径可以回收本进程的旧行，所以不能据此断言重启是唯一恢复方式。已合并的 #12806 只增加本地原因日志；其同号冲突测试用**不同 ID** 重试成功，未覆盖这里的同号重试。  若用例得到
-  > 我来接手租约重试这一项。先用临时 SQLite 验证写入已提交、调用方收到结果未知时，同进程重试原队首是否会自锁。修复会验证原消息只派发一次，以及迟到的结束事件不会清掉后继租约。
+  > 判断：排队消息现在可以在前一条任务仍运行时收敛为可见结果：微信收到重发提示，原桌面任务保留过期记录，过期消息不会启动模型轮次。当前核查基线 `main@5f20403151d73423a5fe50e3df17df10e50d71f8` 已包含这条实现；#713 既定的“未受理任务从接收起 30 分钟过期”语义不需要改成无限等待或合并消息。  行动：建议发布/版本负责人先生成并标识一个包含 [PR #15771](https://github.com/makecindy/cindy/pull/15771) 合并提交 `dfdcd6aa6768fa57e483d44864df92185c6c3e2f` 的构建，再由微信渠道开发/QA 在该构建完成一次原场景验收。当前可查的 [`v0.1.162-beta`](https://github.com/makecindy/cindy/releases/tag/v0.1.162-beta) 源码仍没有 `expired` 回执的上下文刷新和独立过期扫描；它相对该合并提交落后，不能作为修复已发布的依据。  通过条件：同一聊天中首条任务保持 accepted/running，第二条带图排队；将时钟推进到第二条 `received_at + 30 分钟`，触发出站扫描或重启恢复。第二条必须只产生一条带原接收时间和重发指引的微信回执、一条原桌面任务历史记录，不能调用模型；暂存媒体引用释放应视为既定行为，提示用户连同附件重发。重复扫描或重启不得重复建回执或历史，发送重试沿用同一 `clientId`；新联系人上下文可恢复投递，旧绑定不得补发。首条随后报错时，其 `outbox.kind=error` 回执仍须独立送达。同步核对中英文帮助文案说明期限从接收时间计算。  证据边界：当前源码可见 [`taskStore.ts`](https://github.com/makecindy/cindy/blob/5f20403151d73423a5fe50e3df17df10e50d71f8/apps/desktop/src/main/im/wechat/taskStore.ts) 会为 `expired` 待发项刷新上下文，`WechatIM` 有独立期限扫描，数据库回归覆盖出站循环与重启路径。PR 的验证使用真实 SQLite、生产收发循环和合
+  > 我来跟进排队消息过期后没有回执的问题。已经定位到标记 `TASK_EXPIRED` 和释放暂存附件的事务。我会用同一聊天的两条合成消息复验：第一条一直处理中，第二条带图等到过期，再核对微信侧能否收到一次对应的重发提示、桌面任务能否查到原因，以及重启后是否重复提示。第一条任务的错误回执会单独核对。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1054,1043 +946,1313 @@ export default {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b0bd3858` (2026-11-26)
-**Commit Message**: fix(desktop): reconcile the two empty-550 error notices
+### Incident Patch 1: `d748e72c` (2026-12-06)
+**Commit Message**: fix(orca): 回复引用了协议里不存在的派发结果值时，收口当场纠正 (#10477)
 
-#12967 and #12970 both addressed #12924 and landed on main within minutes.
-#12970's generic upstream 5xx notice ("上游返回 550，本次回复未完成。") is
-checked before #12967's exact-550 reason key, so the 550 cases in
-ErrorLocalization.test.tsx fail on main (unit shard 1/8, Linux and Windows).
+* refactor(orca): keep only the dispatch claim judge and ledger
 
-Keep #12970's behaviour: any message naming a 5xx status code gets the
-upstream-status notice on both the live banner and the history card. Remove
-#12967's now-unreachable upstreamEmpty550 reason and its locale strings, and
-update its test to expect the upstream-status notice; the dispatch-refusal
-case is unchanged.
+The host chat-correction channel, its storage source, its renderers, the
+13+13 locale keys and the desktop preload/handoff plumbing are gone: a
+dispatch claim is now a pure judge plus a per-session ledger, with no
+message injection and no UI change.
 
-Assisted-by: Cindy (https://cindy.app)
-Signed-off-by: DavidShen <[REDACTED_EMAIL]>
+The prompt-side changes (do not claim a dispatch without a receipt,
+end-the-turn wording, merged multi-role closing rule) also live in
 
-**File**: `apps/desktop/src/renderer/components/chat/__tests__/ErrorLocalization.test.tsx` (modified, +8/-5)
+Signed-off-by: Zhang Yunjin <[REDACTED_EMAIL]>
+#12418, so this PR no longer carries them.
+
+* fix(orca): reclaim the dispatch claim ledger with the session and tighten the wake_kind pattern
+
+MagicLizi review 2026-12-06 (3x P1 + 2 observations):
+- P1 ledger wiring untested: add assertion tests through the production
+  createOrcaTeamService entry (success records, failure/throw records
+  nothing, cancel drops by the queued message id key).
+- P1 host-side ledger leak: the ledger was only reclaimed on the desktop
+  launcher; add forgetSessionMemoryState to the shared team service and
+  wire it on the host session-close path (main.ts session:closed) so the
+  Node host no longer accumulates entries.
+
+**File**: `apps/desktop/src/main/maker-ipc/__tests__/orcaDispatchClaims.test.ts` (added, +283/-0)
 ```diff
-@@ -42,14 +42,17 @@ const raw = JSON.stringify({ error: {
- } });
- afterEach(cleanup);
- 
--// #12924, unit: the live and historical notices distinguish the observed
--// empty HTTP 550 from ordinary failures, while preserving the dispatch refusal.
-+// #12924, unit: the live and historical notices name an upstream 5xx status —
-+// the exact empty HTTP 550 and any other message naming "550 status code" get
-+// the same upstream-status notice (#12970) — while the dispatch refusal keeps
-+// its own "not sent" text.
-+const upstream550 = zhCN.chat.errorBanner.upstreamStatusError.replace('{{status}}', '550');
- it.each([
--  ['550 status code (no body)', '模型服务返回 HTTP 550（无响应内容）'],
--  ['ordinary failure mentioning 550 status code (no body)', zhCN.chat.errorBanner.replyFailed],
-+  ['550 status code (no body)', upstream550],
-+  ['ordinary failure mentioning 550 status code (no body)', upstream550],
-   ['provider-rejected-before-dispatch: Provider rejected the Session send before dispatch: SEND/task/send',
-     zhCN.chat.errorBanner.messageNotSent],
--])('localizes the exact empty upstream 550 without changing other errors (%s)', async (message, expected) => {
-+])('names the upstream 5xx status and keeps the dispatch refusal (%s)', async (message, expected) => {
-   const i18n = createInstance();
-   await i18n.init({ lng: 'zh-CN', resources: { 'zh-CN': { translation: zhCN } } });
-   const { rerender } = render(<I18nextProvider i18n={i18n}>
-```
-
-**File**: `apps/desktop/src/renderer/components/chat/errorReasonI18n.ts` (modified, +0/-3)
-```diff
-@@ -77,8 +77,5 @@ export function errorReasonI18nKey(reason: string | null | undefined, message: s
-   if (isProviderSafetyRefusalError(message, reason)) {
-     return 'chat.errorBanner.providerSafetyRefusal';
-   }
--  if (!reason && /^550 status code \(no body\)$/i.test(message.trim())) {
--    return 'chat.errorBanner.upstreamEmpty550';
--  }
-   return reason ? ERROR_REASON_I18N_KEYS[reason] : undefined;
- }
-```
-
-**File**: `apps/desktop/src/renderer/i18n/locales/de/common.json` (modified, +0/-1)
-```diff
-@@ -15650,7 +15650,6 @@
-       "piRetryHistoryUnavailable": "Deine Nachricht wurde nicht gesendet. Pi konnte den Verlauf, der zum Senden nötig ist, nicht lesen. Du kannst es erneut versuchen oder in einer neuen Aufgabe fortfahren.",
-       "upstreamStatusError": "Der vorgeschaltete Dienst hat {{status}} zurückgegeben – die Antwort konnte nicht abgeschlossen werden.",
-       "messageNotSent": "Deine Nachricht wurde nicht gesendet.",
--      "upstreamEmpty550": "Der Modelldienst hat HTTP 550 ohne Antwortinhalt zurückgegeben",
-       "replyFailed": "Antwort konnte nicht abgeschlossen werden",
-       "queuedSendRecovery": "Deine Nachricht wurde nicht gesendet. Wähle „Erneut versuchen“, um sie unverändert zu senden. Eine neue Nachricht ersetzt sie.",
-       "retryTitle": "Letzte Nachricht erneut senden",
-```
-
-**File**: `apps/desktop/src/renderer/i18n/locales/en/common.json` (modified, +0/-1)
-```diff
-@@ -15687,7 +15687,6 @@
-       "piRetryHistoryUnavailable": "Your message was not sent. Pi could not read the history needed to send it. You can retry, or continue in a new task.",
-       "upstreamStatusError": "The upstream returned {{status}}, so this reply is incomplete.",
-       "messageNotSent": "Your message was not sent.",
--      "upstreamEmpty550": "The model service returned HTTP 550 with an empty response",
-       "replyFailed": "Could not complete the reply",
-       "queuedSendRecovery": "Your message wasn’t sent. Select Retry to send it as is. Sending a new message will replace it.",
-       "retryTitle": "Resend the last message",
-```
-
-**File**: `apps/desktop/src/renderer/i18n/locales/es/common.json` (modified, +0/-1)
-```diff
-@@ -15786,7 +15786,6 @@
-       "piRetryHistoryUnavailable": "Tu mensaje no se envió. Pi no pudo leer el historial necesario para enviarlo. Puedes volver a intentarlo o continuar en una tarea nueva.",
-       "upstreamStatusError": "El proveedor devolvió {{status}}, por lo que la respuesta no pudo completarse.",
-       "messageNotSent": "Tu mensaje no se envió.",
--      "upstreamEmpty550": "El servicio del modelo devolvió HTTP 550 con una respuesta vacía",
-       "replyFailed": "No se pudo completar la respuesta",
-       "queuedSendRecovery": "Tu mensaje no se envió. Selecciona «Reintentar» para enviarlo tal cual. Si envías un mensaje nuevo, reemplazará al anterior.",
-       "retryTitle": "Reenviar el último mensaje",
-```
-
-**File**: `apps/desktop/src/renderer/i18n/locales/fr/common.json` (modified, +0/-1)
-```diff
-@@ -15786,7 +15786,6 @@
-       "piRetryHistoryUnavailable": "Message non envoyé. Pi n’a pas pu lire l’historique nécessaire à l’envoi. Vous pouvez réessayer ou continuer dans une nouvelle tâche.",
-       "upstreamStatusError": "Le service en amont a renvoyé {{status}} ; la réponse n’a pas pu aboutir.",
-       "messageNotSent": "Message non envoyé.",
--      "upstreamEmpty550": "Le service du modèle a renvoyé HTTP 550 avec une réponse vide",
-       "replyFailed": "Impossible de terminer la réponse",
-       "queuedSendRecovery": "Ton message n’a pas été envoyé. Sélectionne « Réessayer » pour le renvoyer tel quel. Si tu envoies un nouveau message, il remplacera le précédent.",
-       "retryTitle": "Renvoyer le dernier message",
-```
-
-**File**: `apps/desktop/src/renderer/i18n/locales/ja/common.json` (modified, +0/-1)
-```diff
-@@ -15621,7 +15621,6 @@
-       "piRetryHistoryUnavailable": "メッセージは送信されませんでした。Pi が送信に必要な履歴を読み込めませんでした。再試行するか、新しいタスクで続けてください。",
-       "upstreamStatusError": "上流が {{status}} を返したため、この返信は完了しませんでした。",
-       "messageNotSent": "メッセージは送信されませんでした。",
--      "upstreamEmpty550": "モデルサービスが空の応答で HTTP 550 を返しました",
-       "replyFailed": "返信を完了できませんでした",
-       "queuedSendRecovery": "直前のメッセージは送信されていません。「再試行」でそのまま送信できます。新しいメッセージを送ると、直前のメッセージは置き換わります。",
-       "retryTitle": "最後のメッセージを再送信",
-```
-
-**File**: `apps/desktop/src/renderer/i18n/locales/ko/common.json` (modified, +0/-1)
-```diff
-@@ -15621,7 +15621,6 @@
-       "piRetryHistoryUnavailable": "메시지를 보내지 못했습니다. Pi가 전송에 필요한 기록을 읽지 못했습니다. 다시 시도하거나 새 작업에서 계속할 수 있습니다.",
-       "upstreamStatusError": "상위 서비스가 {{status}}를 반환하여 이 답변이 완료되지 않았습니다.",
-       "messageNotSent": "메시지를 보내지 못했습니다.",
--      "upstreamEmpty550": "모델 서비스에서 빈 응답과 함께 HTTP 550을 반환했어요",
-       "replyFailed": "답변을 완료하지 못했습니다",
-       "queuedSendRecovery": "이전 메시지가 전송되지 않았습니다. ‘다시 시도’를 누르면 그대로 보낼 수 있습니다. 새 메시지를 보내면 이전 메시지를 대체합니다.",
-       "retryTitle": "마지막 메시지 다시 보내기",
-```
-
----
-
-### Incident Patch 2: `eb65da3d` (2026-11-26)
-**Commit Message**: Merge pull request #13038 from nothingyuancando/codex/fix-12427-nginx-diagnostics
-
-fix(relay): locate nginx configuration parse failures
-
-**File**: `packages/device-link-relay/src/__tests__/nginx.test.ts` (modified, +17/-0)
-```diff
-@@ -150,6 +150,23 @@ beforeEach(() => {
- });
- afterEach(() => vi.unstubAllGlobals());
- 
-+// #12427 diagnostic follow-up: real prepare entry; existing quote tests only cover successful parsing.
-+// Unit: included-file syntax failures must identify their source without returning argument values.
-+it.each([
-+  ['# header\r\nserver {\r\n  proxy_set_header Authorization private-test-token\r\n}', 'Invalid Nginx directive', 3, 3, 'proxy_set_header'],
-+  ['# header\nserver {\n  set $secret "private-test-token', 'Invalid Nginx token', 3, 15, null],
-+  ['# header\nserver {\n  set $secret ${private-test-token', 'Unclosed Nginx variable', 3, 15, null],
-+  ['# header\nserver {\n  set $secret private-test-token;', 'Unclosed Nginx block', 2, 1, 'server'],
-+] as const)('reports safe source coordinates for %s', (source, reason, line, column, directive) => {
-+  h.files.set(site, source);
-+  let message = '';
-+  try { prepare(); } catch (error) { message = (error as Error).message; }
-+  expect(message).toContain(`${reason} at ${JSON.stringify(site)}:${line}:${column}`);
-+  if (directive) expect(message).toContain(`(directive: ${directive})`);
-+  expect(message).not.toContain('private-test-token');
-+  expect(h.signals).toEqual([]);
+@@ -0,0 +1,283 @@
++import { afterEach, describe, expect, it, vi } from 'vitest';
++import {
++  consumeDispatchClaimReminder,
++  dispatchFactsForTurn,
++  dropLeadDispatchFact,
++  findUnbackedDispatchClaim,
++  noteLeadDispatchFact,
++  resetDispatchClaimState,
++  sessionInstanceToken,
++  type LeadDispatchFact,
++} from '../orcaDispatchClaims';
++
++function fact(overrides: Partial<LeadDispatchFact> = {}): LeadDispatchFact {
++  return {
++    workerId: 'worker-1',
++    workerLabel: 'research',
++    dispatchId: 'mq-1',
++    turnGeneration: 0,
++    delivery: 'queued',
++    at: Date.now(),
++    ...overrides,
++  };
++}
++
++afterEach(() => {
++  resetDispatchClaimState();
 +});
 +
- it('preserves quoted log format delimiters before a server in an included file (#12427)', () => {
-   const format = `log_format site_total escape=json '{' # comment with }
-     '"uri":"$request_uri"' "}" ";";\n`;
++describe('host dispatch fact ledger', () => {
++  it('keeps a rebuilt instance first dispatch when the turn counter restarts', () => {
++    const oldSession = {};
++    const newSession = {};
++
++    noteLeadDispatchFact(
++      'lead-1',
++      fact({
++        dispatchId: 'mq-old',
++        turnGeneration: 8,
++        instanceToken: sessionInstanceToken(oldSession),
++      }),
++    );
++    expect(dispatchFactsForTurn('lead-1', 8)).toHaveLength(1);
++
++    noteLeadDispatchFact(
++      'lead-1',
++      fact({
++        dispatchId: 'mq-new',
++        turnGeneration: 1,
++        instanceToken: sessionInstanceToken(newSession),
++      }),
++    );
++
++    expect(dispatchFactsForTurn('lead-1', 1).map((entry) => entry.dispatchId)).toEqual(['mq-new']);
++  });
++
++  it('keeps the current ledger when a late fact from an older turn lands', () => {
++    noteLeadDispatchFact('lead-1', fact({ dispatchId: 'mq-1', turnGeneration: 4 }));
++    // 投递落地晚于所属轮次收口：迟到的旧凭据不改账本轮次，也不抹掉现有凭据。
++    noteLeadDispatchFact('lead-1', fact({ dispatchId: 'mq-2', turnGeneration: 2 }));
++
++    expect(dispatchFactsForTurn('lead-1', 4).map((entry) => entry.dispatchId)).toEqual([
++      'mq-1',
++      'mq-2',
++    ]);
++  });
++
++  it('drops a dispatch fact when the dispatch is withdrawn', () => {
++    noteLeadDispatchFact('lead-1', fact({ dispatchId: 'mq-1' }));
++    noteLeadDispatchFact('lead-1', fact({ dispatchId: 'mq-2' }));
++
++    dropLeadDispatchFact('lead-1', 'mq-1');
++
++    expect(dispatchFactsForTurn('lead-1', 0).map((entry) => entry.dispatchId)).toEqual(['mq-2']);
++  });
++
++  it('forgets facts older than the retention window', () => {
++    noteLeadDispatchFact('lead-1', fact({ dispatchId: 'mq-old', at: Date.now() - 25 * 60 * 60 * 1000 }));
++    noteLeadDispatchFact('lead-1', fact({ dispatchId: 'mq-new' }));
++
++    expect(dispatchFactsForTurn('lead-1', 0).map((entry) => entry.dispatchId)).toEqual(['mq-new']);
++  });
++
++  it('misses an ASCII-paren receipt on purpose — pinned as a known gap, not a bug', () => {
++    // 中文叙述用全角括号（上面的用例）；ASCII `(` 紧跟 wake_kind 前面会被当作代码语境放行。
++    // 这是已知取舍：宁可放行不可误标（维护者口径：查不到就纠是红线）。
++    expect(findUnbackedDispatchClaim('(wake_kind=dispatched) 纯 ASCII 括号')).toBeNull();
++  });
++
++  it('caps the ledger at MAX_FACTS by evicting the oldest', () => {
++    for (let i = 0; i < 205; i += 1) {
++      noteLeadDispatchFact('lead-cap', fact({ dispatchId: `mq-${String(i).padStart(4, '0')}` }));
++    }
++    const facts = dispatchFactsForTurn('lead-cap', 0);
++    expect(facts.length).toBeLessThanOrEqual(200);
++    expect(facts.some((entry) => entry.dispatchId === 'mq-0000')).toBe(false);
++    expect(facts.some((entry) => entry.dispatchId === 'mq-0204')).toBe(true);
++  });
++
++  it('resets one lead without touching another', () => {
++    noteLeadDispatchFact('lead-1', fact());
++    noteLeadDispatchFact('lead-2', fact());
++
++    resetDispatchClaimState('lead-1');
++
++    expect(dispatchFactsForTurn('lead-1', 0)).toEqual([]);
++    expect(dispatchFactsForTurn('lead-2', 0)).toHaveLength(1);
++  });
++});
++
++describe('unbacked dispatch claim detection', () => {
++  it('flags a wake_kind the protocol never issues', () => {
++    expect(findUnbackedDispatchClaim('已派修（wake_kind=dispatched），等它交回。')).toEqual({
++      kind: 'wake-kind',
++      token: 'dispatched',
++      label: 'wake_kind',
++    });
++  });
++
++  it('flags a protocol-external value in a later reference', () => {
++    // 只看第一处会漏检：第一处合法就放行，后面的假值再也没人看。
++    expect(
++      findUnbackedDispatchClaim('A: wake_kind=queued；B: wake_kind=dispatched'),
++    ).toMatchObject({ kind: 'wake-kind', token: 'dispatched' });
++  });
++
++  it('reads the whole value before checking it', () => {
++    // 值要读到分隔符为止：`queued_v2` 不是闭集里的值，不能被截成 `queued` 而放行。
++    expect(findUnbackedDispatchClaim('已派（wake_kind=queued_v2），在跑。')).toMatchObject({
++      kind: 'wake-kind',
++      token: 'queued_v2',
++    });
++  });
++
++  it('flags a fabricated wake_kind even when the host dispatched in this session', () => {
++    noteLeadDispatchFact('lead-1', fact());
++
++    expect(findUnbackedDispatchClaim('派了（wake_kind=dispatched），在跑。')).toMatchObject({
++      kind: 'wake-kind',
++      token: 'dispatched',
++    });
++  });
++
++  it('accepts every wake_kind value the protocol can return', () => {
++    // provisioning = send_to_session 的 worktree 后台准备；accepted = 共享任务投递被接受。
++    for 
 ```
 
-**File**: `packages/device-link-relay/src/nginx.ts` (modified, +16/-6)
+**File**: `apps/desktop/src/main/maker-ipc/__tests__/orcaTeamService.test.ts` (modified, +164/-1)
 ```diff
-@@ -47,6 +47,16 @@ export interface NginxPlan {
- /** 解析语法与位置，不用正则改写任意 Nginx 配置；引号、注释、变量与嵌套块分别处理。 */
- function parse(file: string, source: string): Directive[] {
-   const tokens: Array<{ kind: 'word' | '{' | '}' | ';'; value: string; start: number; end: number }> = [];
-+  // Diagnostics contain coordinates and a plain directive name, never arguments
-+  // (which may contain authorization headers or other private configuration).
-+  const fail = (reason: string, offset: number, directive?: string): never => {
-+    const prefix = source.slice(0, offset);
-+    const line = prefix.split('\n').length;
-+    const column = offset - prefix.lastIndexOf('\n');
-+    const name = directive && /^[a-z_][a-z0-9_]{0,63}$/i.test(directive)
-+      ? ` (directive: ${directive})` : '';
-+    throw new Error(`${reason} at ${JSON.stringify(file)}:${line}:${column}${name}`);
-+  };
-   let i = 0;
-   while (i < source.length) {
-     if (/\s/.test(source[i])) {
-@@ -85,7 +95,7 @@ function parse(file: string, source: string): Directive[] {
-       }
-       if (c === '$' && source[i + 1] === '{') {
-         const end = source.indexOf('}', i + 2);
--        if (end < 0) throw new Error('Unclosed Nginx variable');
-+        if (end < 0) fail('Unclosed Nginx variable', i);
-         value += source.slice(i, end + 1);
-         i = end + 1;
-         continue;
-@@ -94,18 +104,18 @@ function parse(file: string, source: string): Directive[] {
-       value += c;
-       i++;
-     }
--    if (quote || i === start) throw new Error('Invalid Nginx token');
-+    if (quote || i === start) fail('Invalid Nginx token', start);
-     tokens.push({ kind: 'word', value, start, end: i });
-   }
-   let cursor = 0;
--  function block(nested: boolean): Directive[] {
-+  function block(nested: boolean, opening?: { start: number; value: string }): Directive[] {
-     const nodes: Directive[] = [];
-     while (cursor < tokens.length && tokens[cursor].kind !== '}') {
-       const first = tokens[cursor++];
-       const args: string[] = [];
-       while (cursor < tokens.length && tokens[cursor].kind === 'word') args.push(tokens[cursor++].value);
-       const delimiter = tokens[cursor++];
--      if (!delimiter || delimiter.kind === '}') throw new Error('Invalid Nginx directive');
-+      if (!delimiter || delimiter.kind === '}') fail('Invalid Nginx directive', first.start, first.value);
-       const node: Directive = {
-         file,
-         name: first.value,
-@@ -115,12 +125,12 @@ function parse(file: string, source: string): Directive[] {
+@@ -1,10 +1,11 @@
+ import { createOrcaTeamEnd } from '../orcaTeamEnd.js';
+ import { admitTaskAction, captureTaskActionGuard } from '../taskActionAuthorization.js';
+-import { describe, expect, it, vi } from 'vitest';
++import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+ import {readFileSync} from 'node:fs';
+ import ts from 'typescript';
+ import { CONTINUE_AFTER_APP_EXIT_PROMPT } from '@cindy/maker-shared/synthetic-trigger';
+ import { AcceptedCallbackDispatchCancelled, runAcceptedCallback } from '../acceptedCallbackRunner';
++import { dispatchFactsForTurn, resetDispatchClaimState } from '../orcaDispatchClaims';
+ import { AgentInputCoordinator } from '../agent-input-coordinator.js';
+ import { createOrcaInterAgentDispatcher } from '../orcaInterAgentDispatcher.js';
+ 
+@@ -458,6 +459,7 @@ describe('OrcaTeamService updateWorker', () => {
+ 
+ });
+ 
++
+ function createDeps(overrides: Partial<OrcaTeamServiceDeps> = {}) {
+   const calls: string[] = [];
+   let workers = [createWorker()];
+@@ -492,6 +494,7 @@ function createDeps(overrides: Partial<OrcaTeamServiceDeps> = {}) {
+     listWorkersByLead: vi.fn(async (leadSessionId: string) =>
+       workers.filter((worker) => worker.leadSessionId === leadSessionId),
+     ),
++
+     getLiveSession: vi.fn(() => null),
+     resumeWorkerSession: vi.fn(async () => {}),
+     updateWorkerStatus: vi.fn(async (workerId, status) => {
+@@ -4996,3 +4999,163 @@ describe('Orca delivery scope', () => {
+     expect(evaluate({ row: null })).toBe('task-gone');
+   });
+ });
++
++describe('dispatch claim ledger wiring through the production entry', () => {
++  // P1（2026-12-06 评审）：记账/扣账此前只有实现没有断言。用例全部从生产入口
++  // createOrcaTeamService 走，锁住「成功才记账、失败不记、取消/合并按同键扣」的契约。
++  // 账本是模块级全局，本文件前面几百个用例也往 lead-1 记过账，每个用例前先清场。
++  beforeEach(() => {
++    resetDispatchClaimState();
++  });
++  afterEach(() => {
++    resetDispatchClaimState();
++  });
++
++  function queuedEntry(clientId: string): AgentInputQueuedMessage {
++    const text = `text-${clientId}`;
++    return {
++      clientId,
++      text,
++      persistedContent: text,
++      model: 'gpt-5.4',
++      effort: 'medium',
++      permissionMode: 'bypassPermissions',
++      workingDir: '/repo',
++      chatMessage: {
++        clientId,
++        role: 'user',
++        content: text,
++        createdAt: '2026-07-21T00:00:00.000Z',
++      },
++      createOpts: {
++        agentKind: 'codex',
++        workingDir: '/repo',
++        model: 'gpt-5.4',
++      },
++      origin: { kind: 'orca', senderLabel: 'Lead', displayText: text },
++    };
++  }
++
++  function queueSnapshot(...clientIds: string[]) {
++    return {
++      pendingQueue: clientIds.map((id) => queuedEntry(id)),
++      steeringClientIds: [],
++      consumingClientIds: [],
++      isWorking: false,
++      willQueue: clientIds.length > 0,
++      queuePaused: false,
++    };
++  }
++
++  it('records a claim fact only after a successful dispatch', async () => {
++    const { service } = createDeps();
++    await service.sendToWorker({
++      callerLeadSessionId: 'lead-1', targetSessionId: 'worker-1', message: '继续',
++    });
++    expect(dispatchFactsForTurn('lead-1', 0)).toEqual([
++      expect.objectContaining({
++        dispatchId: 'client-1',
++        workerId: 'worker-1',
++        workerLabel: 'research',
++        delivery: 'direct',
++      }),
++    ]);
++  });
++
++  it('records nothing when the vendor dispatch reports failure', async () => {
++    const { service } = createDeps({
++      dispatchWorkerMessage: vi.fn(async (params): Promise<DispatchWorkerMessageResult> => ({
++        ok: false,
++        dispatchOutcome: {
++          kind: 'host-send',
++          accepted: false,
++          code: 'DELIVERY_UNKNOWN',
++          message: 'delivery unknown',
++          source: params.dispatchMeta.source,
++          context: params.dispatchMeta.context,
++        },
++      })),
++    });
++    await expect(service.sendToWorker({
++      callerLeadSessionId: 'lead-1', targetSessionId: 'worker-1', message: '继续',
++    })).resolves.toMatchObject({ ok: false });
++    expect(dispatchFactsForTurn('lead-1', 0)).toEqual([]);
++  });
++
++  it('records nothing when the vendor dispatch throws', async () => {
++    const { service } = createDeps({
++      dispatchWorkerMessage: vi.fn(async () => {
++        throw new Error('vendor socket reset');
++      }),
++    });
++    // 生产入口把 vendor 抛错归一成 ok:false（AGENT_NOT_READY），两形态都不得记账。
++    await expect(service.sendToWorker({
++      callerLeadSessionId: 'lead-1', targetSessionId: 'worker-1', message: '继续',
++    })).resolves.toMatchObject({ ok: false });
++    expect(dispatchFactsForTurn('lead-1', 0)).toEqual([]);
++  });
++
++  it('drops the queued fact on cancel using the shared dispatch-id/queued-message-id key', async () => {
++    const { deps, service } = createDeps({
++      getSessionQueueSnapshot: vi.fn(async () => queueSnapshot('qm-1', 'qm-2')),
++      dispatchWorkerMessage: vi.fn(async (params): Promise<DispatchWorkerMessageResult> => {
++        await params.onAccepted?.();
++        retur
+```
+
+**File**: `apps/desktop/src/main/maker-ipc/orcaDispatchClaims.ts` (added, +256/-0)
+```diff
+@@ -0,0 +1,256 @@
++/**
++ * 宿主侧的派发凭据账，以及「引用了协议里根本不存在的派发结果值」的核对。
++ *
++ * 派发由宿主自己记账：send_to_worker 被接受的那一刻就写下凭据，只来自真实动作。
++ *
++ * 核对只判闭集：`wake_kind=<值>` 的值不在协议定义的集合里，就不可能是任何一次派发的
++ * 结果，这与账本里存了多少条、会话是否重启过都无关。
++ *
++ * 编号一律不核对。账本只在内存里、有保留期与条数上限：重启之后或过了保留期，一条真实
++ * 编号与编造的编号在账本里看起来完全一样。查不到不等于编造，所以缺席一律放行——
++ * 这条规则是维护者 2026-11-26 在 PR #10477 上明确要求的，别再改回「查不到就纠」。
++ */
++
++/** 投递方式：direct = 本轮直接唤醒/立即执行，queued = 进队列等 Worker 自己取。 */
++export type OrcaDispatchDelivery = 'direct' | 'queued';
++
++/** 宿主自己的一个派发凭据：只由真实派发写下，不来自模型输出。 */
++export interface LeadDispatchFact {
++  workerId: string;
++  workerLabel: string;
++  dispatchId: string;
++  turnGeneration: number;
++  delivery: OrcaDispatchDelivery;
++  queuedMessageId?: string;
++  at: number;
++  /**
++   * 写下这条凭据的会话实例。投递落地可能晚于换实例，只靠轮次分不开「新实例第 1 轮」
++   * 与「旧实例迟到的第 1 轮」，所以凭据自带实例身份。
++   */
++  instanceToken?: number;
++}
++
++const instanceTokens = new WeakMap<object, number>();
++let nextInstanceToken = 1;
++
++/** 会话实例的稳定标记：同一个运行时对象始终得到同一个号。 */
++export function sessionInstanceToken(session: object): number {
++  let token = instanceTokens.get(session);
++  if (token === undefined) {
++    token = nextInstanceToken++;
++    instanceTokens.set(session, token);
++  }
++  return token;
++}
++
++interface LeadLedger {
++  /** 最近一次收口看到的轮次；变小说明换了会话实例，账本整体作废。 */
++  turnGeneration: number;
++  facts: LeadDispatchFact[];
++  /** 已经就哪一轮的不实凭据提醒过。同一轮只提醒一次，避免空转。 */
++  remindedGeneration: number | null;
++  /**
++   * 已经提醒过的凭据身份（`kind:token`）及时间。纠正会开启新一轮、轮次号前进，
++   * 只按轮次去重会让同一条假凭据在每一轮被重新提醒一次。
++   */
++  remindedClaims: Map<string, number>;
++  /** 账本属于哪个会话实例。换实例后旧账整体作废，新实例从第一条凭据重新记。 */
++  instanceToken?: number;
++}
++
++const ledgers = new Map<string, LeadLedger>();
++/** 派发凭据只在本轮有用，留一天足够覆盖跨重启的收口。 */
++const FACT_RETENTION_MS = 24 * 60 * 60 * 1000;
++/** 同一条不实凭据的重复提醒窗口：纠正会让轮次号前进，只按轮次去重挡不住复述。 */
++const CLAIM_REMINDER_RETENTION_MS = 30 * 60 * 1000;
++const MAX_FACTS = 200;
++
++function ledgerFor(leadSessionId: string): LeadLedger {
++  let ledger = ledgers.get(leadSessionId);
++  if (!ledger) {
++    ledger = {
++      turnGeneration: 0,
++      facts: [],
++      remindedGeneration: null,
++      remindedClaims: new Map(),
++    };
++    ledgers.set(leadSessionId, ledger);
++  }
++  return ledger;
++}
++
++/** 轮次回退 = 换了会话实例，旧账本不能继续用（否则上一实例的提醒状态会压住新实例）。 */
++function observeGeneration(ledger: LeadLedger, turnGeneration: number): void {
++  if (turnGeneration >= ledger.turnGeneration) {
++    ledger.turnGeneration = turnGeneration;
++    return;
++  }
++  ledgersReset(ledger);
++  ledger.turnGeneration = turnGeneration;
++}
++
++function ledgersReset(ledger: LeadLedger): void {
++  ledger.facts = [];
++  ledger.remindedGeneration = null;
++  // remindedClaims 不清：它的去重对象是「同一条假凭据」本身，跨轮次、跨实例重建
++  // 都成立；30 分钟 TTL 自己会过期。清掉它，纠正循环就会在换实例后从头再来。
++  ledger.instanceToken = undefined;
++}
++
++/** 记一条宿主派发凭据。 */
++export function noteLeadDispatchFact(leadSessionId: string, fact: LeadDispatchFact): void {
++  const ledger = ledgerFor(leadSessionId);
++  if (
++    fact.instanceToken !== undefined &&
++    ledger.instanceToken !== undefined &&
++    fact.instanceToken !== ledger.instanceToken
++  ) {
++    // 换了会话实例：旧账本作废，并把轮次降到新实例这一轮，
++    // 否则随后的收口按「轮次回退」再清一次，会把这条新凭据一起抹掉。
++    ledgersReset(ledger);
++    ledger.turnGeneration = fact.turnGeneration;
++  }
++  if (fact.instanceToken !== undefined) ledger.instanceToken = fact.instanceToken;
++  ledger.facts.push(fact);
++  // 写入时顺手按保留期回收：账本在收口前没有读取方，靠读方清理等于不清理。
++  const cutoff = Date.now() - FACT_RETENTION_MS;
++  ledger.facts = ledger.facts.filter((entry) => entry.at >= cutoff);
++  if (ledger.facts.length > MAX_FACTS) ledger.facts.splice(0, ledger.facts.length - MAX_FACTS);
++  // 凭据不参与轮次观察：投递落地可能晚于它所属的轮次收口，迟到的旧凭据既不能抹掉
++  // 当前账本，也不能替已经提醒过的那一轮作废记录。
++}
++
++/** 派发被撤回（恢复草稿）时扣掉凭据：它没真正交到 Worker 手上。 */
++export function dropLeadDispatchFact(leadSessionId: string, dispatchId: string): void {
++  const ledger = ledgers.get(leadSessionId);
++  if (!ledger) return;
++  ledger.facts = ledger.facts.filter((fact) => fact.dispatchId !== dispatchId);
++}
++
++/** 账本里的全部派发凭据。窗口不是墙钟也不是单轮：判断「派过没有」要看整本账。 */
++export function dispatchFactsForTurn(
++  leadSessionId: string,
++  turnGeneration: number,
++): LeadDispatchFact[] {
++  const ledger = ledgerFor(leadSessionId);
++  observeGeneration(ledger, turnGeneration);
++  const cutoff = Date.now() - FACT_RETENTION_MS;
++  ledger.facts = ledger.facts.filter((fact) => fact.at >= cutoff);
++  return [...ledger.facts];
++}
++
++/**
++ * 会话终结：销毁该 lead 的整本账（已记账凭据 + 提醒去重）。挂在共用服务生命周期上，
++ * Desktop（register.ts 的 finalizeClosedSession）与 Host（maker 的 session:closed）走同一条路。
++ */
++export function forgetLeadDispatchLedger(leadSessionId: string): void {
++  ledgers.delete(leadSessionId);
++}
++
++/** 回复里引用了一个协议里不可能出现的派发结果值。 */
++export interface UnbackedDispatchClaim {
++  kind: 'wake-kind';
++  /** 回复里出现的那个值。 */
++  token: string;
++  /** 回复里使用的标签，用于回话时指出是哪一处。 */
++  label: string;
++}
++
++/**
++ * 派发结果值的引用形状：`wake_kind=<值>`。
++ *
++ * 值读到分隔符为止（字母、数字、下划线、连字符），所以 `queued_v2` 整段读完，
++ * 不会被截成合法的 `queued` 而漏检。先断言值真正结束（后随非标识符字符）再查边界：贪婪捕获无法回溯，
++ * 边界判定不会打在值中间（否则 
+```
+
+**File**: `apps/desktop/src/main/maker-ipc/orcaTeamService.ts` (modified, +39/-0)
+```diff
+@@ -10,6 +10,12 @@ import type {
+   CollabDispatchSuccessOutcome,
+ } from './collabSendOutcome.js';
+ import { AcceptedCallbackDispatchCancelled } from './acceptedCallbackRunner.js';
++import {
++  dropLeadDispatchFact,
++  forgetLeadDispatchLedger,
++  noteLeadDispatchFact,
++  sessionInstanceToken,
++} from './orcaDispatchClaims.js';
+ import { rebuildQueuedOrcaLeadMessage } from './orcaInterAgentDispatcher.js';
+ import { isOrcaCollaborationMessage } from './orcaQueueNote.js';
+ import {
+@@ -684,6 +690,12 @@ export interface OrcaTeamService {
+   }): Promise<{ ok: true; released: true } | WorkerQueuedMessageFailure>;
+   captureWorkerText(sessionId: string, text: string, opts?: { isFinal?: boolean }): void;
+   clearAutoBridgeState(sessionId: string): void;
++  /**
++   * 会话终结时丢掉它名下的内存账（派发凭据 + 提醒去重）。两端（Desktop/Host）的
++   * 会话关闭都从这里收口：账由本服务写下，回收就挂在本服务上，而不是某个宿主
++   * 启动器自己的关闭路径——否则换个宿主，账本就永久留在进程内存里。
++   */
++  forgetSessionMemoryState(sessionId: string): void;
+   /**
+    * The receipt says how an accepted report was taken: delivered to the Lead now (direct send or
+    * same-turn steer) or waiting in the Lead's queue under `queuedMessageId`. It only feeds
+@@ -1503,6 +1515,9 @@ export function createOrcaTeamService(deps: OrcaTeamServiceDeps): OrcaTeamServic
        };
-       if (delimiter.kind === '{') {
-         node.open = delimiter.end;
--        node.children = block(true);
-+        node.children = block(true, first);
-         node.end = tokens[cursor - 1].end;
+ 
+       const wasLiveBeforeDispatch = deps.getLiveSession(target.sessionId) !== null;
++      // 轮次在**请求时**取：排队投递可能晚于本轮收口才落地，落地时才读会把它记到下一轮头上。
++      const leadRuntime = deps.getLiveSession(link.leadSessionId);
++      const dispatchTurnGeneration = leadRuntime?.getTurnGeneration?.() ?? 0;
+       let result: DispatchWorkerMessageResult;
+       try {
+         await params.assertCurrent?.();
+@@ -1572,6 +1587,19 @@ export function createOrcaTeamService(deps: OrcaTeamServiceDeps): OrcaTeamServic
+         }
+         return { result, wasLiveBeforeDispatch };
        }
-       nodes.push(node);
++      // 派发凭据只认宿主这次成功落地的投递，供 Lead 收口时的主张对账使用。
++      const workerLabel = target.label ?? target.role ?? target.id;
++      const delivery = result.mode === 'queued' ? 'queued' : 'direct';
++      noteLeadDispatchFact(link.leadSessionId, {
++        dispatchId: result.clientId,
++        turnGeneration: dispatchTurnGeneration,
++        workerId: target.id,
++        workerLabel,
++        delivery,
++        ...(delivery === 'queued' ? { queuedMessageId: result.clientId } : {}),
++        ...(leadRuntime ? { instanceToken: sessionInstanceToken(leadRuntime) } : {}),
++        at: Date.now(),
++      });
+       if (result.mode === 'dispatched') {
+         // The dependency result is the direct vendor-dispatch settlement. Keep this idempotent
+         // fallback even though the dispatcher also reports commit through the callback.
+@@ -2258,6 +2286,7 @@ export function createOrcaTeamService(deps: OrcaTeamServiceDeps): OrcaTeamServic
+             },
+     });
+     if (!controlled.ok) return mapWorkerQueueControlFailure(controlled);
++    dropLeadDispatchFact(params.callerLeadSessionId, params.queuedMessageId);
+     deps.log.info('orca lead cancelled queued worker message', {
+       workerId: found.worker.id,
+       workerSessionId: found.worker.sessionId,
+@@ -2367,6 +2396,12 @@ export function createOrcaTeamService(deps: OrcaTeamServiceDeps): OrcaTeamServic
+         messages,
+       };
      }
--    if (nested && tokens[cursor++]?.kind !== '}') throw new Error('Unclosed Nginx block');
-+    if (nested && tokens[cursor++]?.kind !== '}') fail('Unclosed Nginx block', opening?.start ?? source.length, opening?.value);
-     return nodes;
-   }
-   return block(false);
++    // 合并没有把这几条消息投递出去：它们作为独立凭据已经不成立，留着只会让账本比
++    // 真实派发多，核对随之偏放行。合并后的那条代表全部（survivor=targets[0]），
++    // 所以只扣被并掉的其余几条。
++    for (const id of params.queuedMessageIds.slice(1)) {
++      dropLeadDispatchFact(params.callerLeadSessionId, id);
++    }
+     deps.log.info('orca lead merged queued worker messages', {
+       workerId: found.worker.id,
+       workerSessionId: found.worker.sessionId,
+@@ -2490,6 +2525,9 @@ export function createOrcaTeamService(deps: OrcaTeamServiceDeps): OrcaTeamServic
+     clearAutoBridgeState(sessionId) {
+       clearRuntimeState(sessionId);
+     },
++    forgetSessionMemoryState(sessionId) {
++      forgetLeadDispatchLedger(sessionId);
++    },
+     captureLocalWorkerReport(sessionId) {
+       const state = autoBridge.get(sessionId);
+       // Direct user turns have no Lead obligation. In particular, a late callback must
+@@ -2572,6 +2610,7 @@ export function createOrcaTeamService(deps: OrcaTeamServiceDeps): OrcaTeamServic
+     },
+     captureWorkerTerminalTurn,
+     noteWorkerProductTerminal,
++
+     async handleWorkerTurnStarted(sessionId) {
+       const link = await deps.getWorkerLinkBySessionId(sessionId);
+       if (!link) return;
+```
+
+**File**: `apps/desktop/src/main/maker-ipc/register.ts` (modified, +3/-0)
+```diff
+@@ -8016,6 +8016,9 @@ const sessionBindings = createSessionBindingLifecycle<WiredSession, WiredSession
+         sessionTurnActivityTracker.deleteSession(session.id);
+         sessionListActivityTracker.deleteSession(session.id);
+         turnNotificationRegistry.clearSession(session.id);
++        // 派发主张账本跟着会话走：会话关了，账与提醒状态一起销毁。销毁挂在共用
++        // 服务生命周期上（Host 走 maker 的 session:closed），两侧同一条路。
++        orcaTeamServiceForEvents?.forgetSessionMemoryState(session.id);
+         getAgentIslandService()?.releaseSilentTurnHold(session.id);
+         sessionTurnBoundaryGenerationById.delete(session.id);
+         markSessionTurnEnded(session.id, undefined, {
+```
+
+**File**: `apps/host/src/agent/orca.test.mjs` (modified, +10/-0)
+```diff
+@@ -53,6 +53,7 @@ import { createFakeMaker } from '../test-support/input-queue-maker.mjs';
+ import { createInputQueue } from './input-queue.mjs';
+ import { createHostOrca } from './orca.ts';
+ import { createHostOrcaMcp } from './orca-mcp.ts';
++import { dispatchFactsForTurn, noteLeadDispatchFact } from '../../../desktop/src/main/maker-ipc/orcaDispatchClaims.ts';
+ import { createHostRemoteWorker } from './orca-remote-worker.ts';
+ import { createHostReviewContextResolver } from './review-context.ts';
+ import { createHostSessionHandoff } from './session-handoff.ts';
+@@ -299,6 +300,15 @@ test('controllers share the authoritative Orca team, permission decisions and pe
+       hasConfirmationChannel: id => host.hasOrcaConfirmationChannel(id), confirmationTimeoutMs, t: key => key, publish: hub.publish,
+     });
+     await orca.initialize();
++    // 派发主张账本（P1 2026-12-06）：Host 的记账主体就是 createHostOrca 暴露的同一个
++    // team；会话终结（main.ts 收口 session:closed）调 forgetSessionMemoryState 整本销毁，
++    // 不会随 Node 常驻进程无限累积。断言后清场，不污染后续派发流。
++    noteLeadDispatchFact('lead', {
++      dispatchId: 'client-host-1', turnGeneration: 0, workerId: 'worker',
++      workerLabel: 'Worker', delivery: 'direct', at: Date.now(),
++    });
++    orca.team.forgetSessionMemoryState('lead');
++    assert.equal(dispatchFactsForTurn('lead', 0).length, 0, 'host team forget clears the dispatch claim ledger');
+     bindOrcaTeamStoreOutput({ broadcastSessionPatch: (sessionId, patch) => hub.publish({ type: 'session_changed', sessionId, patch }),
+       compactSessionToolResults: async () => {} });
+     const approval = createOrcaWorkerApprovalContext({
+```
+
+**File**: `apps/host/src/main.ts` (modified, +10/-0)
+```diff
+@@ -1086,6 +1086,8 @@ let currentMcpProviders: McpProvider[] = [];
+ let taskRuntimePlugins: ReturnType<typeof createHostTaskRuntimePlugins> | null = null;
+ /** The maker's session-closed subscription of the current agent graph (runtime-selection.ts). */
+ let offMakerSessionClosed: (() => void) | null = null;
++/** The orca dispatch-claim ledger session-closed subscription (ownerOrca.team.forgetSessionMemoryState). */
++let offOrcaLedgerSessionClosed: (() => void) | null = null;
+ /** The desktop Git snapshot coordinator for this owner's tasks (agent/git-snapshot.ts). */
+ let gitSnapshot: HostGitSnapshot | null = null;
+ const hostLog = createLogger('host');
+@@ -1853,6 +1855,12 @@ async function ensureRuntime(ownerId: string): Promise<void> {
+     // delete, shutdown): the Maker emits it from the session's own close, as the desktop's per-session
+     // status listener finalizes it (sessionBindingLifecycle.ts).
+     offMakerSessionClosed = runtimeSelection.attachMaker(agentGraph.maker);
++    // The dispatch-claim ledger dies with the session: Host's every session close funnels through the
++    // Maker event above, so wire the shared team teardown here (desktop finalizes it via
++    // register.ts's clearTurnState — both sides call team.forgetSessionMemoryState).
++    offOrcaLedgerSessionClosed = agentGraph.maker.on(event => {
++      if (event.type === 'session:closed') ownerOrca.team.forgetSessionMemoryState(event.sessionId);
++    });
+     gitSnapshot = createHostGitSnapshot(agentGraph.maker);
+     agentAuth = createHostAgentAuth({ maker: agentGraph.maker, readApiKey: () => gateway?.credential ?? null,
+       publish: (channel, payload) => eventHub.publish({ type: 'plugin_push', channel, payload }) });
+@@ -3778,6 +3786,8 @@ async function disposeOwnerRuntime(): Promise<void> {
+     hostConfirmations = null;
+     offMakerSessionClosed?.();
+     offMakerSessionClosed = null;
++    offOrcaLedgerSessionClosed?.();
++    offOrcaLedgerSessionClosed = null;
+     agentGraph = null;
+     currentMcpProviders = [];
+     gitSnapshot = null;
 ```
 
 ---
 
-### Incident Patch 3: `450374a2` (2026-11-26)
-**Commit Message**: Merge pull request #13023 from makecindy/feat/linux-remote-cursor
+### Incident Patch 2: `6e70a971` (2026-12-06)
+**Commit Message**: fix(desktop): 禁用主进程 undici v8 的 HTTP/2 协商，避免 node:http2 原生 OOM 崩溃 (#15944)
 
-feat(remote-desktop): Linux 被控端用本机鼠标显示远端光标，GNOME Wayland 支持控制，被控提示只用桌面浮窗
+* fix(desktop): pin main-process undici dispatchers to HTTP/1.1 to prevent node:http2 OOM crashes
 
-**File**: `apps/desktop/forge.config.ts` (modified, +6/-0)
+Undici v8 enables HTTP/2 ALPN by default (allowH2: true). On Electron 42 /
+Node 24, aborted or stalled HTTP/2 streams with request bodies during
+network disruptions can trigger a native node:http2 loop in
+Http2Session::SendPendingData -> CopyDataIntoOutgoing -> PushOutgoingBuffer,
+growing outgoing_buffers_ to 2 GiB (0x80000008) and terminating the main
+process via PartitionAlloc EXC_BREAKPOINT / SIGTRAP.
+
+- Install an HTTP/1.1-only global npm undici dispatcher at desktop main
+  bootstrap (after initLogger, before services issue outbound requests).
+- Explicitly set allowH2: false across outbound-fetch (direct agent,
+  outboundUndiciFetch direct fallback, SOCKS5 TLS connector & agent, and
+  HTTP/HTTPS ProxyAgent with proxyTls while preserving upstream TLS SNI),
+  refinerHttpDispatcher, and mobilePreview.
+- Add real-socket TLS ClientHello ALPN & SNI regression tests covering
+  global, direct, HTTP CONNECT proxy, SOCKS5 proxy, and refiner paths.
+
+Assisted-by: Cindy (https://cindy.app)
+Signed-off-by: Chris <[REDACT
+
+**File**: `apps/desktop/src/main/bootstrap-electron.ts` (modified, +4/-0)
 ```diff
-@@ -1126,6 +1126,12 @@ function buildRemoteDesktopInput(platform: ForgePlatform, arch: ForgeArch): void
-         path.join(temporary, 'cindy-linux-desktop-capture'),
-         path.join(destDir, 'cindy-linux-desktop-capture'),
-       );
-+      // Optional GNOME (Mutter/PipeWire) capture: builders without its headers
-+      // skip it, and must not ship an earlier checkout's binary instead.
-+      const gnomeCapture = path.join(destDir, 'cindy-linux-gnome-capture');
-+      fs.rmSync(gnomeCapture, { force: true });
-+      if (fs.existsSync(path.join(temporary, 'cindy-linux-gnome-capture')))
-+        fs.copyFileSync(path.join(temporary, 'cindy-linux-gnome-capture'), gnomeCapture);
-       const clipboard = spawnSync(
-         process.execPath,
-         [
+@@ -1,3 +1,4 @@
++import { configureUndiciHttp1GlobalDispatcher } from './maker-host/undiciHttp1Policy.js';
+ import { createCompanyTokenReporting } from './usage/companyTokenReporting.desktop.js';
+ import { LOCKED_SECURE_WEB_PREFERENCES } from './security/secureWebPreferences.js';
+ import type { HostConnectionState } from '@cindy/maker-shared/host-event-stream';
+@@ -196,6 +197,9 @@ import {
+ 
+ let retryPiRuntimeAfterNetworkRecovery: (() => void) | null = null;
+ let disposePiRuntimeRecovery: (() => void) | null = null;
++// Pin npm undici (v8+) global dispatcher to HTTP/1.1 before any service issues requests.
++configureUndiciHttp1GlobalDispatcher();
++
+ // Background Pi recovery has a bounded download budget; startup only uses local assets.
+ const PI_AGENT_INSTALL_STARTUP_DEADLINE_MS = 60_000;
+ 
 ```
 
-**File**: `apps/desktop/native/remote-desktop/linux-capture/build.mjs` (modified, +54/-7)
+**File**: `apps/desktop/src/main/cindy-brain/mobilePreview.ts` (modified, +1/-1)
 ```diff
-@@ -12,6 +12,14 @@ function run(command, args) {
-     throw new Error(`Linux capture build failed: ${command}: ${result.stderr || result.error}`);
-   return result.stdout.trim();
+@@ -87,7 +87,7 @@ export class MobilePluginPreview {
+   }
  }
-+/** pkg-config flags, or null when a development package is absent. */
-+function optional(...packages) {
-+  const result = spawnSync('pkg-config', ['--cflags', '--libs', ...packages], {
-+    encoding: 'utf8',
-+    timeout: 60000,
-+  });
-+  return result.status === 0 ? result.stdout.trim().split(/\s+/).filter(Boolean) : null;
-+}
- const protocols = [
-   'wlr-screencopy-unstable-v1',
-   'ext-image-copy-capture-v1',
-@@ -30,27 +38,66 @@ for (const name of protocols) {
-     path.join(output, name + '.c'),
-   ]);
- }
--const flags = run('pkg-config', [
--  '--cflags',
--  '--libs',
--  'wayland-client',
--  'libturbojpeg',
--  'libpng',
--]).split(/\s+/);
-+const flags = run('pkg-config', ['--cflags', '--libs', 'wayland-client', 'libpng']).split(/\s+/);
-+// X11 capture needs XFIXES for the separate cursor; MIT-SHM (libXext) only
-+// speeds it up. Builders without these headers keep the Wayland helper and
-+// report X11 capture unavailable at runtime.
-+const x11 = optional('x11', 'xfixes');
-+const shm = x11 && optional('xext');
-+// Composite lets X11 capture keep Cindy's local-only notice out of the picture
-+// (x11.h). Without it the helper refuses such captures, and the notice stays off.
-+const composite = x11 && optional('xcomposite');
- const binary = path.join(output, 'cindy-linux-desktop-capture');
- run('cc', [
-   '-std=c11',
-   '-Wall',
-   '-Wextra',
-   '-Werror',
-   '-O2',
-+  ...(x11 ? ['-DCINDY_X11'] : []),
-+  ...(shm ? ['-DCINDY_XSHM'] : []),
-+  ...(composite ? ['-DCINDY_XCOMPOSITE'] : []),
-   path.join(source, 'main.c'),
-   ...protocols.map((name) => path.join(output, name + '.c')),
-   '-I',
-   output,
-   ...flags,
-+  ...(x11 ?? []),
-+  ...(shm ?? []),
-+  ...(composite ?? []),
-   '-lm',
-+  // JPEG backends are loaded at runtime (jpeg.h); none is a link dependency.
-+  '-ldl',
-   '-o',
-   binary + '.tmp',
- ]);
- fs.renameSync(binary + '.tmp', binary);
+ 
+-const directAgent = new Agent();
++const directAgent = new Agent({ allowH2: false });
+ const directFetch: typeof fetch = (url, init) =>
+   undiciFetch(String(url), { ...init, dispatcher: directAgent } as Parameters<
+     typeof undiciFetch
+```
+
+**File**: `apps/desktop/src/main/maker-host/__tests__/outboundFetch.test.ts` (modified, +12/-3)
+```diff
+@@ -652,8 +652,7 @@ describe('outboundFetch', () => {
+     expect(firstInit.redirect).toBe('manual');
+     expect(firstInit.dispatcher).toBeDefined();
+     expect(secondUrl).toBe('https://cdn.example.net/final');
+-    // 第二跳解析为直连 → 不带 dispatcher(走 undici 自己的全局池)。
+-    expect(secondInit.dispatcher).toBeUndefined();
++    expect(secondInit.dispatcher).toBeInstanceOf(UndiciAgent);
+     expect(resolverState.resolve).toHaveBeenCalledWith('https://cdn.example.net/final');
+   });
+ 
+@@ -836,9 +835,19 @@ describe('outboundUndiciFetch', () => {
+   it('keeps using undici on both paths (callers consume undici Response)', async () => {
+     await outboundUndiciFetch('https://api.openai.com/v1/models');
+     expect(undiciState.fetch).toHaveBeenCalledTimes(1);
++    const [, directInit] = undiciState.fetch.mock.calls[0] as unknown as [unknown, Record<string, unknown>];
++    expect(directInit.dispatcher).toBeInstanceOf(UndiciAgent);
++    const customDispatcher = new UndiciAgent({ allowH2: false });
++    try {
++      await outboundUndiciFetch('https://api.openai.com/v1/models', { dispatcher: customDispatcher });
++      const [, customInit] = undiciState.fetch.mock.calls[1] as unknown as [unknown, Record<string, unknown>];
++      expect(customInit.dispatcher).toBe(customDispatcher);
++    } finally {
++      await customDispatcher.close();
++    }
+     resolverState.resolve.mockResolvedValue('http://127.0.0.1:7890');
+     await outboundUndiciFetch('https://api.openai.com/v1/models');
+-    const [, init] = undiciState.fetch.mock.calls[1] as unknown as [unknown, Record<string, unknown>];
++    const [, init] = undiciState.fetch.mock.calls[2] as unknown as [unknown, Record<string, unknown>];
+     expect(pick(init.dispatcher, 'https://api.openai.com/v1/models')).toBeInstanceOf(ProxyAgent);
+   });
+ });
+```
+
+**File**: `apps/desktop/src/main/maker-host/__tests__/undiciHttp1Policy.test.ts` (added, +284/-0)
+```diff
+@@ -0,0 +1,284 @@
++import { createServer as createHttpServer } from 'node:http';
++import { createConnection, createServer as createTcpServer, type AddressInfo, type Socket } from 'node:net';
++import { afterEach, describe, expect, it } from 'vitest';
++import { Agent, fetch as undiciFetch, getGlobalDispatcher, setGlobalDispatcher } from 'undici';
 +
-+// GNOME (Mutter) capture is a separate binary so a missing PipeWire library
-+// can never stop the Wayland/X11 helper above from loading.
-+const gnome = path.join(output, 'cindy-linux-gnome-capture');
-+fs.rmSync(gnome, { force: true });
-+const gnomeFlags = optional('gio-2.0', 'libpipewire-0.3', 'xcursor', 'libpng');
-+if (gnomeFlags) {
-+  run('cc', [
-+    '-std=gnu11',
-+    '-Wall',
-+    '-Wextra',
-+    '-Werror',
-+    // PipeWire's inline SPA helpers trip these in their own headers.
-+    '-Wno-missing-field-initializers',
-+    '-Wno-unused-parameter',
-+    '-O2',
-+    path.join(source, 'gnome.c'),
-+    ...gnomeFlags,
-+    '-lm',
-+    '-ldl',
-+    '-o',
-+    gnome + '.tmp',
-+  ]);
-+  fs.renameSync(gnome + '.tmp', gnome);
-+} else {
-+  console.warn(
-+    'Linux capture: GNOME capture skipped (gio-2.0, libpipewire-0.3 or xcursor missing)',
++import { createOutboundTransport } from '../outbound-fetch.js';
++import { configureUndiciHttp1GlobalDispatcher } from '../undiciHttp1Policy.js';
++import { createRefinerHttpDispatcher } from '../../voice-input/refinerHttpDispatcher.js';
++
++interface ParsedClientHello {
++  alpn: string[];
++  sni: string | null;
++}
++
++/** Parses TLS ClientHello SNI (0x0000) and ALPN (0x0010) extensions from raw bytes. */
++function parseTlsClientHello(buf: Buffer): ParsedClientHello | null {
++  if (buf.length < 9 || buf[0] !== 0x16) return null;
++  const recordLen = buf.readUInt16BE(3);
++  if (buf.length < 5 + recordLen) return null;
++  let offset = 5;
++  if (buf[offset] !== 0x01) return null; // ClientHello
++  offset += 4; // handshake header
++  offset += 2 + 32; // legacy_version + random
++  if (offset >= buf.length) return null;
++  const sessionIdLen = buf[offset]!;
++  offset += 1 + sessionIdLen;
++  if (offset + 2 > buf.length) return null;
++  const cipherSuitesLen = buf.readUInt16BE(offset);
++  offset += 2 + cipherSuitesLen;
++  if (offset + 1 > buf.length) return null;
++  const compressionLen = buf[offset]!;
++  offset += 1 + compressionLen;
++  if (offset + 2 > buf.length) return { alpn: [], sni: null };
++  const extensionsEnd = Math.min(buf.length, offset + 2 + buf.readUInt16BE(offset));
++  offset += 2;
++
++  const alpn: string[] = [];
++  let sni: string | null = null;
++  while (offset + 4 <= extensionsEnd) {
++    const extType = buf.readUInt16BE(offset);
++    const extLen = buf.readUInt16BE(offset + 2);
++    const extStart = offset + 4;
++    const extEnd = extStart + extLen;
++    if (extEnd > extensionsEnd) break;
++
++    if (extType === 0x0000 && extLen >= 5) {
++      // server_name extension
++      let p = extStart + 2; // list length
++      while (p + 3 <= extEnd) {
++        const nameType = buf[p]!;
++        const nameLen = buf.readUInt16BE(p + 1);
++        p += 3;
++        if (p + nameLen > extEnd) break;
++        if (nameType === 0x00) sni = buf.subarray(p, p + nameLen).toString('ascii');
++        p += nameLen;
++      }
++    } else if (extType === 0x0010 && extLen >= 2) {
++      // ALPN extension
++      let p = extStart + 2; // list length
++      while (p + 1 <= extEnd) {
++        const protoLen = buf[p]!;
++        p += 1;
++        if (p + protoLen > extEnd) break;
++        alpn.push(buf.subarray(p, p + protoLen).toString('ascii'));
++        p += protoLen;
++      }
++    }
++    offset = extEnd;
++  }
++  return { alpn, sni };
++}
++
++/** Captures the first TLS ClientHello on a loopback TCP listener, then closes the socket. */
++async function startClientHelloCaptureServer(): Promise<{
++  port: number;
++  nextHello: () => Promise<ParsedClientHello>;
++  close: () => Promise<void>;
++}> {
++  const pendingResolvers: Array<(hello: ParsedClientHello) => void> = [];
++  const captured: ParsedClientHello[] = [];
++
++  const server = createTcpServer((socket: Socket) => {
++    const chunks: Buffer[] = [];
++    socket.on('data', (chunk) => {
++      chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);
++      const parsed = parseTlsClientHello(Buffer.concat(chunks));
++      if (!parsed) return;
++      socket.destroy();
++      const resolve = pendingResolvers.shift();
++      if (resolve) resolve(parsed);
++      else captured.push(parsed);
++    });
++    socket.on('error', () => {});
++  });
++
++  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
++  const { port } = server.address() as AddressInfo;
++
++  return {
++    port,
++    nextHello: () => {
++      const queued = captured.shift();
++      if (queued) return Promise.resolve(queued);
++      return new Promise<ParsedClientHello>((resolve) => {
++        pendingResolvers.push(resolve);
++      });
++    },
++    close: () => new Promise<void>((resolve) => server.close(() => resolve())),
++  };
++}
++
++/** Minimal HTTP CONNECT proxy forwarding every CONNECT tunnel to `targetPort` on 127.0.0.1. */
++async function startHttpConnectProxy(targetPort: number): Promise<{
++  url: string;
++  close: () => Promise<void>;
++}> {
++  const server = createHttpServer();
++  server.on('connect', (_req, clientSocket, head) => {
++    const upstream = createConnection({ host: '127.0.0.1', port: targetPort }, () => {
++      clientSocket.write('HTTP/1.1 200 Connection Established\r\n\r\n');
++      if (head.length > 0) upstream.write(head);
++      upstream.pipe(clientSocket);
++      clientSocket.pipe(upstream);
++    });
++    upstream.on('error', () => clientSocket.destroy());
++    clientSocket.on('error', () => upstream.destroy());
++  });
++  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
++  const { port } = ser
+```
+
+**File**: `apps/desktop/src/main/maker-host/outbound-fetch.ts` (modified, +19/-7)
+```diff
+@@ -112,9 +112,10 @@ const warnedOrigins = new Set<string>();
+ const proxyDecisionCache = new Map<string, { raw: string | null; expiresAt: number }>();
+ let directAgent: UndiciAgent | null = null;
+ 
+-/** 重定向落到 loopback / 已知直连 origin 时用的直连池(与代理池同握手调优)。 */
++/** 重定向落到 loopback / 已知直连 origin 时用的直连池(与代理池同握手调优,禁用 H2 防 node:http2 OOM)。 */
+ function getDirectAgent(): UndiciAgent {
+   directAgent ??= new UndiciAgent({
++    allowH2: false,
+     connect: { autoSelectFamilyAttemptTimeout: CONNECT_ATTEMPT_TIMEOUT_MS },
+   });
+   return directAgent;
+@@ -429,22 +430,30 @@ function createProxyDispatcher(
+     // 自带 connector 无法复用 —— 那时 TLS 段退回默认握手参数。
+     const tlsOptions =
+       typeof connect === 'function'
+-        ? { autoSelectFamilyAttemptTimeout: CONNECT_ATTEMPT_TIMEOUT_MS }
++        ? { autoSelectFamilyAttemptTimeout: CONNECT_ATTEMPT_TIMEOUT_MS, allowH2: false }
+         : {
+             ...((connect ?? {}) as Record<string, unknown>),
+             ...(targetServername ? { servername: targetServername } : {}),
++            allowH2: false,
+           };
+     return new UndiciAgent({
+       ...agentOptions,
++      allowH2: false,
+       connect: createSocks5Connector(proxy, tlsOptions),
+     });
+   }
++  // 注意：不要在没有 targetServername 时传 `requestTls: { allowH2: false }`。
++  // undici ProxyAgent 在 `this[kRequestTls]` 为真时会直接取 `this[kRequestTls].servername`，
++  // 不再回退到 `opts.servername`，会导致常规代理 HTTPS 请求丢失 TLS SNI。
++  // 顶层 `allowH2: false` 已让 ProxyAgent 走内建的 `kConnectEndpointHTTP1`（固定 HTTP/1.1）。
+   return new ProxyAgent({
+     ...agentOptions,
++    allowH2: false,
+     uri: proxy.url,
+     ...(proxy.authHeader ? { token: proxy.authHeader } : {}),
+     connect,
+-    ...(targetServername ? { requestTls: { servername: targetServername } } : {}),
++    proxyTls: { allowH2: false },
++    ...(targetServername ? { requestTls: { servername: targetServername, allowH2: false } } : {}),
+   });
+ }
+ 
+@@ -899,7 +908,7 @@ async function followRedirectsThroughProxy(
+   let method = String(request.init.method ?? 'GET');
+   let body = request.init.body as Buffer | undefined;
+   const headers = new Headers(request.init.headers as Array<[string, string]>);
+-  let dispatcher: Dispatcher | undefined = initialDispatcher;
++  let dispatcher = initialDispatcher;
+ 
+   for (let hop = 0; ; hop += 1) {
+     const res = (await undiciFetch(url as never, {
+@@ -908,7 +917,7 @@ async function followRedirectsThroughProxy(
+       ...(body ? { body } : {}),
+       redirect: 'manual',
+       ...(signal ? { signal } : {}),
+-      ...(dispatcher ? { dispatcher } : {}),
++      dispatcher,
+     } as never)) as unknown as {
+       status: number;
+       headers: { get(name: string): string | null };
+@@ -952,7 +961,8 @@ async function followRedirectsThroughProxy(
+     // 3xx 的 body 不会被消费,显式取消以归还连接。
+     await res.body?.cancel().catch(() => undefined);
+     url = next.href;
+-    dispatcher = await resolveOutboundDispatcher(url, { signal });
++    // Node Host does not install Desktop's global HTTP/1.1 dispatcher.
++    dispatcher = (await resolveOutboundDispatcher(url, { signal })) ?? getDirectAgent();
+   }
+ }
+ 
+@@ -1005,7 +1015,9 @@ const outboundUndiciFetch: typeof undiciFetch = async (input, init) => {
+     init as Parameters<typeof globalThis.fetch>[1],
+   );
+   const dispatcher = await resolveOutboundDispatcher(target, { signal });
+-  if (!dispatcher) return undiciFetch(input, init);
++  if (!dispatcher) {
++    return undiciFetch(input, init?.dispatcher ? init : { ...init, dispatcher: getDirectAgent() });
++  }
+   const request = await normalizeForUndici(
+     input as Parameters<typeof globalThis.fetch>[0],
+     init as Parameters<typeof globalThis.fetch>[1],
+```
+
+**File**: `apps/desktop/src/main/maker-host/undiciHttp1Policy.ts` (added, +32/-0)
+```diff
+@@ -0,0 +1,32 @@
++import { Agent, setGlobalDispatcher } from 'undici';
++
++/**
++ * Happy Eyeballs per-address attempt timeout matching `main/index.ts`
++ * (`setDefaultAutoSelectFamilyAttemptTimeout(2500)`) and `outbound-fetch.ts`.
++ */
++export const MAIN_UNDICI_CONNECT_ATTEMPT_TIMEOUT_MS = 2500;
++
++/**
++ * Pins npm `undici` (v8+) global dispatcher to HTTP/1.1 (`allowH2: false`).
++ *
++ * Undici v8 enabled HTTP/2 ALPN by default (`allowH2: true`). On Electron 42 /
++ * Node 24, aborted or stalled HTTP/2 streams with request bodies during network
++ * drops can trigger a native `node:http2` loop in
++ * `Http2Session::SendPendingData` -> `CopyDataIntoOutgoing` ->
++ * `PushOutgoingBuffer`, growing `outgoing_buffers_` to 2 GiB and crashing the
++ * main process with PartitionAlloc `EXC_BREAKPOINT` / `SIGTRAP`.
++ *
++ * Keeping the global dispatcher HTTP/1.1-only covers every main-process caller
++ * of npm `undici`'s `fetch` / `request` that does not pass a custom dispatcher
++ * (e.g. `plugin-publisher/putObject.ts`, `im/host.ts`).
++ */
++export function configureUndiciHttp1GlobalDispatcher(): Agent {
++  const dispatcher = new Agent({
++    allowH2: false,
++    connect: {
++      autoSelectFamilyAttemptTimeout: MAIN_UNDICI_CONNECT_ATTEMPT_TIMEOUT_MS,
++    },
++  });
++  setGlobalDispatcher(dispatcher);
++  return dispatcher;
++}
+```
+
+**File**: `apps/desktop/src/main/voice-input/refinerHttpDispatcher.ts` (modified, +2/-1)
+```diff
+@@ -54,9 +54,10 @@ export function createRefinerHttpDispatcher(): Agent {
+   return new Agent(refinerAgentOptions(resolveRefinerHttpDispatcherOptions()));
+ }
+ 
+-/** 上面两种池共用的 undici Agent 配置(直连池与代理池同调优)。 */
++/** 上面两种池共用的 undici Agent 配置(直连池与代理池同调优,显式固定 HTTP/1.1)。 */
+ function refinerAgentOptions(options: RefinerHttpDispatcherOptions): Agent.Options {
+   return {
++    allowH2: false,
+     keepAliveTimeout: options.keepAliveMs,
+     keepAliveMaxTimeout: 600_000,
+     connections: 4,
+```
+
+---
+
+### Incident Patch 3: `a3cd340f` (2026-12-06)
+**Commit Message**: fix(worktree): Host 只读分支状态不再运行 filter 与自定义 merge driver (#15940)
+
+* 🐛 fix(worktree): keep host status reads off clean filters
+
+- :bug: Host branch-sync status reads ran external programs that can write into the repository even under a profile hold (Git LFS stores objects under .git/lfs). `GIT_OPTIONAL_LOCKS=0` and the temporary object store only stop Git's own writes. `git status` now blanks every configured clean/process driver, so a stat-changed filtered file may be over-reported as dirty. It also no longer recurses into submodules, which read their own filter config; a populated submodule makes the status unknown. The diverged merge-tree preflight fails closed when a custom `merge.<name>.driver` is configured, or when `merge.renormalize` would run smudge or clean filters.
+
+Signed-off-by: Kros Dai <[REDACTED_EMAIL]>
+Amp-Thread-ID: https://ampcode.com/threads/T-01a24865-af3b-71ae-97df-f814b2481f3b
+
+* 🐛 fix(worktree): cover empty-named filter and merge drivers
+
+- :bug: Git accepts `[filter ""]` / `[merge ""]` selected by `filter=` / `merge=`, and runs them, but the driver probes required a non-empty name, so a Host read could still run them
+
+Signed-off-by: Kros Dai <[REDACTED_EMA
+
+**File**: `apps/desktop/src/main/worktree/branchSync.ts` (modified, +9/-2)
+```diff
+@@ -2,10 +2,12 @@ import path from 'node:path';
+ import { access, realpath } from 'node:fs/promises';
+ import { gitExec, GitExecError, type GitExecOpts, type GitExecResult } from './gitExec';
+ import {
++  assertMergeTreeRunsNoProgram,
+   assertReadOnlyGitReady,
+   createReadOnlyGitBudget,
+   isMissingObjectError,
+   readOnlyGitExec,
++  readOnlyStatusArgs,
+   ReadOnlyGitUnavailableError,
+   withTemporaryObjectStore,
+ } from './readOnlyGit';
+@@ -143,7 +145,8 @@ const MERGE_TREE_ARGS = ['merge-tree', '--write-tree', '--name-only', '--no-mess
+ /**
+  * Zero-mutation conflict preflight between local and remote refs via `git merge-tree --write-tree`.
+  * A read-only caller runs it against a disposable object store so the tree object never lands in
+- * the repository; if that store cannot be prepared the result stays conservative (conflict).
++ * the repository; if that store cannot be prepared, or a merge driver or renormalization would run
++ * an external program, the result stays conservative (conflict).
+  * Fail-closed: if git is too old or the command fails unexpectedly, report conflict=true.
+  */
+ export async function preflightDivergedMergeTree(
+@@ -156,6 +159,7 @@ export async function preflightDivergedMergeTree(
+   const args = [...MERGE_TREE_ARGS, localRef, remoteRef];
+   try {
+     if (git.readOnly) {
++      await assertMergeTreeRunsNoProgram(baseRepo, git.budget);
+       await withTemporaryObjectStore(baseRepo, git.budget, (extraEnv) => git.run(args, baseRepo, extraEnv));
+     } else {
+       await gitExec(args, baseRepo, localOpts);
+@@ -308,7 +312,10 @@ async function readBranchSyncStatusWithin(
+     ? dirtyPaths(
+         (
+           await git.run(
+-            ['status', '--porcelain', '-z', '--untracked-files=all'],
++            [
++              ...(git.readOnly ? await readOnlyStatusArgs(status.checkoutPath, git.budget) : ['status']),
++              '--porcelain', '-z', '--untracked-files=all',
++            ],
+             status.checkoutPath,
+           )
+         ).stdout,
+```
+
+**File**: `apps/desktop/src/main/worktree/readOnlyGit.ts` (modified, +84/-3)
+```diff
+@@ -3,10 +3,10 @@
+  *
+  * A Host read must never change the repository it is asked about: no index refresh, no
+  * auto-maintenance, no global trust repair, no lazy fetch of missing objects in a partial clone,
+- * and no loose objects from a merge-tree preflight. Desktop keeps its historical behaviour; only
+- * callers that opt into this budget get the stricter contract.
++ * no filter programs, and no loose objects from a merge-tree preflight. Desktop keeps its
++ * historical behaviour; only callers that opt into this budget get the stricter contract.
+  */
+-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
++import { lstat, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+ import os from 'node:os';
+ import path from 'node:path';
+ 
+@@ -163,6 +163,87 @@ export function readOnlyGitExec(
+   });
+ }
+ 
++/** Names of configured filter drivers that define one of `kinds` (e.g. `clean|process`). */
++async function configuredFilterDrivers(cwd: string, budget: ReadOnlyGitBudget, kinds: string): Promise<Set<string>> {
++  const names = await configOrAbsent(
++    ['config', '--name-only', '-z', '--get-regexp', `^filter\\..*\\.(${kinds})$`],
++    cwd,
++    readOnlyGitOptions(budget),
++  );
++  return new Set(
++    (names ?? '').split('\0').filter(Boolean).map((name) => name.slice('filter.'.length, name.lastIndexOf('.'))),
 +  );
 +}
-```
-
-**File**: `apps/desktop/native/remote-desktop/linux-capture/cursor_shape.h` (added, +58/-0)
-```diff
-@@ -0,0 +1,58 @@
-+/* Map an X cursor-theme name onto the viewer's standard shape keywords.
-+ * Toolkits name cursors either with CSS names (GTK, Chromium) or legacy X
-+ * cursor-font names (Qt, Xt, window managers). Unknown and unnamed cursors
-+ * return NULL so the viewer keeps its local arrow. */
-+#ifndef CINDY_CURSOR_SHAPE_H
-+#define CINDY_CURSOR_SHAPE_H
-+#include <stddef.h>
-+#include <string.h>
 +
-+#define CURSOR_SHAPE_NAMES 12
-+static const struct {
-+  const char *shape;
-+  const char *names[CURSOR_SHAPE_NAMES];
-+} cursor_shapes[] = {
-+    {"default", {"default", "left_ptr", "arrow", "top_left_arrow",
-+                 "left_arrow", "right_ptr", "draft_large", "draft_small"}},
-+    {"text", {"text", "xterm", "ibeam"}},
-+    {"vertical-text", {"vertical-text"}},
-+    {"pointer", {"pointer", "hand", "hand1", "hand2", "pointing_hand"}},
-+    {"crosshair",
-+     {"crosshair", "cross", "tcross", "cross_reverse", "diamond_cross",
-+      "cell", "plus", "target", "dotbox"}},
-+    {"grab", {"grab", "openhand", "hand_open"}},
-+    {"grabbing", {"grabbing", "closedhand", "hand_closed", "dnd-none"}},
-+    {"move", {"move", "fleur", "all-scroll", "size_all", "dnd-move"}},
-+    {"ew-resize",
-+     {"ew-resize", "col-resize", "e-resize", "w-resize", "sb_h_double_arrow",
-+      "h_double_arrow", "size_hor", "split_h", "right_side", "left_side"}},
-+    {"ns-resize",
-+     {"ns-resize", "row-resize", "n-resize", "s-resize", "sb_v_double_arrow",
-+      "v_double_arrow", "size_ver", "split_v", "top_side", "bottom_side"}},
-+    {"nwse-resize",
-+     {"nwse-resize", "nw-resize", "se-resize", "size_fdiag",
-+      "bd_double_arrow", "top_left_corner", "bottom_right_corner"}},
-+    {"nesw-resize",
-+     {"nesw-resize", "ne-resize", "sw-resize", "size_bdiag",
-+      "fd_double_arrow", "top_right_corner", "bottom_left_corner"}},
-+    {"not-allowed",
-+     {"not-allowed", "no-drop", "dnd-no-drop", "forbidden", "crossed_circle",
-+      "circle", "pirate", "X_cursor"}},
-+    {"copy", {"copy", "dnd-copy"}},
-+    {"alias", {"alias", "dnd-link", "link"}},
-+    {"wait", {"wait", "watch"}},
-+    {"progress", {"progress", "left_ptr_watch", "half-busy"}},
-+    {"help", {"help", "question_arrow", "whats_this", "left_ptr_help",
-+              "dnd-ask"}},
-+};
-+#define CURSOR_SHAPE_COUNT (sizeof(cursor_shapes) / sizeof(cursor_shapes[0]))
-+__attribute__((unused)) static const char *cursor_shape_for_name(const char *name) {
-+  if (!name || !*name)
-+    return NULL;
-+  for (size_t i = 0; i < CURSOR_SHAPE_COUNT; i++)
-+    for (size_t j = 0; j < CURSOR_SHAPE_NAMES && cursor_shapes[i].names[j]; j++)
-+      if (!strcmp(name, cursor_shapes[i].names[j]))
-+        return cursor_shapes[i].shape;
-+  return NULL;
-+}
-+#endif
-```
-
-**File**: `apps/desktop/native/remote-desktop/linux-capture/encode.h` (added, +120/-0)
-```diff
-@@ -0,0 +1,120 @@
-+/* Bounded encoders shared by the X11 and GNOME backends: base64 text for the
-+ * line protocol, a PNG cursor raster, and the 1920-pixel video downscale. */
-+#ifndef CINDY_CAPTURE_ENCODE_H
-+#define CINDY_CAPTURE_ENCODE_H
-+#include <png.h>
-+#include <stddef.h>
-+#include <stdint.h>
-+#include <stdlib.h>
-+
-+static char *cindy_base64(const unsigned char *bytes, size_t length) {
-+  static const char abc[] =
-+      "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-+  char *out = malloc(4 * ((length + 2) / 3) + 1);
-+  if (!out)
-+    return NULL;
-+  size_t j = 0;
-+  for (size_t i = 0; i < length; i += 3) {
-+    uint32_t n = (uint32_t)bytes[i] << 16;
-+    if (i + 1 < length)
-+      n |= (uint32_t)bytes[i + 1] << 8;
-+    if (i + 2 < length)
-+      n |= bytes[i + 2];
-+    out[j++] = abc[n >> 18];
-+    out[j++] = abc[(n >> 12) & 63];
-+    out[j++] = i + 1 < length ? abc[(n >> 6) & 63] : '=';
-+    out[j++] = i + 2 < length ? abc[n & 63] : '=';
-+  }
-+  out[j] = 0;
-+  return out;
-+}
-+/* Straight (non-premultiplied) RGBA to base64 PNG. The 48 KiB bound keeps
-+ * the text within the cursor protocol's 64 KiB limit. */
-+static char *cindy_png_base64(const unsigned char *rgba, int width,
-+                              int height) {
-+  png_image image = {.version = PNG_IMAGE_VERSION,
-+                     .width = (png_uint_32)width,
-+                     .height = (png_uint_32)height,
-+                     .format = PNG_FORMAT_RGBA};
-+  char *result = NULL;
-+  png_alloc_size_t size = 0;
-+  if (width > 0 && height > 0 && width <= 256 && height <= 256 &&
-+      png_image_write_to_memory(&image, NULL, &size, 0, rgba, 0, NULL) &&
-+      size <= 49152) {
-+    unsigned char *png = malloc(size);
-+    if (png && png_image_write_to_memory(&image, png, &size, 0, rgba, 0, NULL))
-+      result = cindy_base64(png, size);
-+    free(png);
-+  }
-+  png_image_free(&image);
-+  return result;
-+}
-+/* Premultiplied 8-bit channel to straight alpha. */
-+static unsigned char cindy_unpremultiply(unsigned value, unsigned alpha) {
-+  if (!alpha)
-+    return 0;
-+  unsigned v = (value * 255 + alpha / 2) / alpha;
-+  return (unsigned char)(v > 255 ? 255 : v);
-+}
-+/* Match the normal desktop video's 1920-pixel long-edge cap before IPC and
-+ * decoding. Bilinear sampling preserves aspect ratio and supports padded
-+ * rows. *scratch is allocated once (1920x1920x4) and reused by the caller. */
-+static const unsigned char *cindy_scale_pixels(const unsigned char *pixels,
-+                                               uint32_t source_width,
-+                                               uint32_t source_height,
-+                                               uint32_t source_stride,
-+                                               unsigned char **scratch,
-+                                               int *width, int *height,
-+                                               int *stride) {
-+  *width = (int)source_width;
-+  *height = (int)source_height;
-+  *stride = (int)source_stride;
-+  uint32_t edge = source_width > source_height ? source_width : source_height;
-+  if (edge <= 1920)
-+    return pixels;
-+  *width = (int)(source_width * 1920 / edge);
-+  *height = (int)(source_height * 1920 / edge);
-+  if (*width < 1)
-+    *width = 1;
-+  if (*height < 1)
-+    *height = 1;
-+  *stride = *width * 4;
-+  if (!*scratch)
-+    *scratch = malloc(1920 * 1920 * 4);
-+  if (!*scratch)
-+    return NULL;
-+  uint32_t xs[1920], weights[1920];
-+  for (int x = 0; x < *width; x++) {
-+    uint32_t pos =
-+        *width > 1
-+            ? (uint32_t)((uint64_t)x * (source_width - 1) * 256 / (*width - 1))
-+            : 0;
-+    xs[x] = pos >> 8;
-+    weights[x] = pos & 255;
-+  }
-+  for (int y = 0; y < *height; y++) {
-+    uint32_t pos = *height > 1 ? (uint32_t)((uint64_t)y * (source_height - 1) *
-+                                            256 / (*height - 1))
-+                               : 0;
-+    uint32_t sy = pos >> 8, wy = pos & 255;
-+    uint32_t next = sy + 1 < source_height ? sy + 1 : sy;
-+    const unsigned char *a = pixels + (size_t)sy * source_stride;
-+    const unsigned char *b = pixels + (size_t)next * source_stride;
-+    unsigned char *dest = *scratch + (size_t)y * (size_t)*stride;
-+    for (int x = 0; x < *width; x++) {
-+      uint32_t sx = xs[x], wx = weights[x],
-+               nx = sx + 1 < source_width ? sx + 1 : sx;
-+      for (int channel = 0; channel < 3; channel++) {
-+        uint32_t top =
-+            a[sx * 4 + channel] * (256 - wx) + a[nx * 4 + channel] * wx;
-+        uint32_t bottom =
-+            b[sx * 4 + channel] * (256 - wx) + b[nx * 4 + channel] * wx;
-+        dest[x * 4 + channel] =
-+            (unsigned char)((top * (256 - wy) + bottom * wy + 32768) >> 16);
-+      }
-+      dest[x * 4 + 3] = 255;
-+    }
-+  }
-+  return *scratch;
-+}
-+#endif
-```
-
-**File**: `apps/desktop/native/remote-desktop/linux-capture/gnome-test.py` (added, +224/-0)
-```diff
-@@ -0,0 +1,224 @@
-+"""Explicit GNOME (Mutter) Wayland integration test:
-+    python3 gnome-test.py <gnome-capture-helper> <input-helper>
-+Requires gnome-shell (46+), dbus-daemon, a running user PipeWire, python3-gi
-+and gdk-pixbuf. Starts its own headless GNOME Shell on a private session bus,
-+so it never records or drives the user's real desktop.
-+
-+Covers: probes without creating a session, monitor enumeration, cursor-free
-+monitor video (with an embedded-cursor control that must differ), cursor
-+position/hotspot/shape from stream metadata, absolute pointer input, keyboard
-+text, Chinese text pasted through the clipboard with the user's clipboard
-+restored (also after the helper exits), wheel, clean EOF teardown of both
-+helpers, and helper exit when the compositor goes away.
-+"""
-+import base64
-+import ctypes as C
-+import json
-+import os
-+from pathlib import Path
-+import subprocess
-+import sys
-+import tempfile
-+import threading
-+import time
-+
-+from gi.repository import Gio, GLib
-+
-+GP = C.CDLL('libgdk_pixbuf-2.0.so.0')
-+def api(name, result, args):
-+    f = getattr(GP, name); f.restype = result; f.argtypes = args; return f
-+api('gdk_pixbuf_new_from_file', C.c_void_p, [C.c_char_p, C.c_void_p])
-+for name in ('width', 'height', 'rowstride', 'n_channels'):
-+    api('gdk_pixbuf_get_' + name, C.c_int, [C.c_void_p])
-+api('gdk_pixbuf_get_pixels', C.POINTER(C.c_ubyte), [C.c_void_p])
-+api('g_object_unref', None, [C.c_void_p])
-+
-+capture_binary, input_binary = (str(Path(p).resolve()) for p in sys.argv[1:3])
-+with tempfile.TemporaryDirectory(prefix='cindy-gnome-test-') as temp:
-+    bus = subprocess.Popen(['dbus-daemon', '--session', '--nofork', '--print-address=1'],
-+                           stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
-+    address = bus.stdout.readline().strip()
-+    display = 'cindy-test-%d' % os.getpid()
-+    env = {**os.environ, 'DBUS_SESSION_BUS_ADDRESS': address, 'XDG_SESSION_TYPE': 'wayland',
-+           'XDG_CURRENT_DESKTOP': 'GNOME', 'WAYLAND_DISPLAY': display}
-+    env.pop('DISPLAY', None)
-+    shell = subprocess.Popen(['gnome-shell', '--headless', '--wayland', '--no-x11',
-+                              '--virtual-monitor', '1280x800', '--wayland-display', display],
-+                             env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-+    helpers = []
-+    try:
-+        connection = Gio.DBusConnection.new_for_address_sync(
-+            address, Gio.DBusConnectionFlags.AUTHENTICATION_CLIENT |
-+            Gio.DBusConnectionFlags.MESSAGE_BUS_CONNECTION, None, None)
-+        deadline = time.monotonic() + 20
-+        while time.monotonic() < deadline:
-+            owned = connection.call_sync('org.freedesktop.DBus', '/org/freedesktop/DBus',
-+                                         'org.freedesktop.DBus', 'NameHasOwner',
-+                                         GLib.Variant('(s)', ('org.gnome.Mutter.RemoteDesktop',)),
-+                                         None, 0, -1, None).unpack()[0]
-+            if owned: break
-+            time.sleep(0.2)
-+        assert owned, 'headless GNOME Shell did not start'
-+        time.sleep(2)  # let the shell finish its startup animation
-+
-+        for args in ([capture_binary, '--check'], [input_binary, '--gnome', '--check']):
-+            result = subprocess.run(args, env=env, capture_output=True, timeout=5)
-+            assert result.returncode == 0 and result.stdout == b'ready\n', (args, result)
-+        x11 = subprocess.run([capture_binary, '--check'], capture_output=True, timeout=5,
-+                             env={**env, 'XDG_SESSION_TYPE': 'x11', 'WAYLAND_DISPLAY': ''})
-+        assert x11.returncode != 0 and not x11.stdout, 'X11 session probe accepted'
-+        monitors = json.loads(subprocess.run([capture_binary, '--monitors'], env=env,
-+                                             capture_output=True, timeout=5).stdout)
-+        assert len(monitors) == 1 and monitors[0]['width'] == 1280 and monitors[0]['height'] == 800, monitors
-+        connector = monitors[0]['id']
-+        for bad in ('gnome:', 'gnome:a b', 'gnome:../x', 'hyprland:Meta-0'):
-+            result = subprocess.run([capture_binary, 'cursor-overlay', '1', '65', bad], env=env,
-+                                    input=b'f', capture_output=True, timeout=5)
-+            assert result.returncode == 2 and not result.stdout, (bad, result)
-+
-+        # Another application's clipboard, which pasting must leave in place.
-+        RD = 'org.gnome.Mutter.RemoteDesktop'; RDS = RD + '.Session'
-+        def rd(path, iface, method, args=None, fds=None):
-+            if fds is not None:
-+                return connection.call_with_unix_fd_list_sync(RD, path, iface, method, args,
-+                                                              None, 0, -1, fds, None)
-+            return connection.call_sync(RD, path, iface, method, args, None, 0, -1, None)
-+        owner = rd('/org/gnome/Mutter/RemoteDesktop', RD, 'CreateSession').unpack()[0]
-+        rd(
-```
-
-**File**: `apps/desktop/native/remote-desktop/linux-capture/gnome.c` (added, +819/-0)
-```diff
-@@ -0,0 +1,819 @@
-+/* GNOME Shell (Mutter) Wayland capture without the portal picker.
-+ *
-+ * Mutter's own org.gnome.Mutter.ScreenCast API records one monitor into a
-+ * PipeWire stream in the logged-in user's session; GNOME shows its usual
-+ * screen-sharing indicator while it runs. The cursor travels as PipeWire
-+ * metadata instead of pixels, so the video is cursor-free. Wayland never
-+ * exposes cursor names: the shape hint comes from matching the cursor raster
-+ * against the user's configured cursor theme.
-+ *
-+ * Same private, serial protocol as cindy-linux-desktop-capture: one 'f'
-+ * request, one bounded line (base64 JPEG, or a JSON frame with the cursor).
-+ * The latest frame is kept in memory only; no files, sockets or history.
-+ *
-+ *   --check            interfaces present, PipeWire and JPEG usable; no session
-+ *   --monitors         JSON list of logical monitors (connector, geometry)
-+ *   video|cursor-overlay <scale> <quality> gnome:<connector>
++/**
++ * Git inspects a submodule's worktree only when `<path>/.git` exists. That child `git status`
++ * reads the submodule's own config, whose filter drivers the parent cannot list or override.
 + */
-+#define _GNU_SOURCE
-+#include "cursor_shape.h"
-+#include "encode.h"
-+#include "jpeg.h"
-+#include <gio/gio.h>
-+#include <math.h>
-+#include <pipewire/pipewire.h>
-+#include <poll.h>
-+#include <signal.h>
-+#include <spa/buffer/meta.h>
-+#include <spa/param/video/format-utils.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <unistd.h>
-+/* Last: Xlib's macros (Status, Bool, None) must not reach GLib or SPA. */
-+#include <X11/Xcursor/Xcursor.h>
-+
-+#define SCREEN_CAST "org.gnome.Mutter.ScreenCast"
-+#define SCREEN_CAST_PATH "/org/gnome/Mutter/ScreenCast"
-+#define SCREEN_CAST_SESSION "org.gnome.Mutter.ScreenCast.Session"
-+#define CURSOR_META_SIZE(w, h)                                                 \
-+  (sizeof(struct spa_meta_cursor) + sizeof(struct spa_meta_bitmap) +           \
-+   (size_t)(w) * (h) * 4)
-+
-+static GDBusConnection *bus;
-+static struct {
-+  char *session;
-+  guint node;
-+  int closed, failed, overlay, quality, bgrx;
-+  double scale;
-+  struct pw_loop *loop;
-+  struct pw_context *context;
-+  struct pw_core *core;
-+  struct pw_stream *stream;
-+  struct spa_hook stream_listener, core_listener;
-+  uint32_t width, height;
-+  /* The latest complete frame, tightly packed. */
-+  unsigned char *frame, *scaled;
-+  size_t frame_size;
-+  unsigned long frame_serial, encoded_serial;
-+  char *line;
-+  /* Latest cursor state from stream metadata. */
-+  int cursor_known, cursor_visible, cursor_opaque, cursor_x, cursor_y,
-+      cursor_width, cursor_height, hot_x, hot_y;
-+  char *cursor_png;
-+  const char *cursor_shape;
-+} g;
-+
-+static GVariant *call(const char *name, const char *path, const char *iface,
-+                      const char *method, GVariant *args, const char *type) {
-+  GError *error = NULL;
-+  GVariant *result = g_dbus_connection_call_sync(
-+      bus, name, path, iface, method, args, type ? G_VARIANT_TYPE(type) : NULL,
-+      G_DBUS_CALL_FLAGS_NONE, 3000, NULL, &error);
-+  if (error)
-+    g_error_free(error);
-+  return result;
-+}
-+static int valid_connector(const char *name) {
-+  size_t n = strlen(name);
-+  if (!n || n > 80)
-+    return 0;
-+  for (size_t i = 0; i < n; i++)
-+    if (!(g_ascii_isalnum(name[i]) || name[i] == '_' || name[i] == '.' ||
-+          name[i] == '-'))
-+      return 0;
-+  return 1;
-+}
-+static void json_string(const char *text) {
-+  putchar('"');
-+  for (const unsigned char *p = (const unsigned char *)text; *p; p++) {
-+    if (*p == '"' || *p == '\\')
-+      printf("\\%c", *p);
-+    else if (*p < 0x20)
-+      printf("\\u%04x", *p);
-+    else
-+      putchar(*p);
-+  }
-+  putchar('"');
-+}
-+
-+/* Logical monitors in Mutter's layout. Sizes are logical (desktop points)
-+ * in the default logical layout mode; `scale` converts stream pixels. */
-+static int print_monitors(void) {
-+  GVariant *state = call(
-+      "org.gnome.Mutter.DisplayConfig", "/org/gnome/Mutter/DisplayConfig",
-+      "org.gnome.Mutter.DisplayConfig", "GetCurrentState", NULL,
-+      "(ua((ssss)a(siiddada{sv})a{sv})a(iiduba(ssss)a{sv})a{sv})");
-+  if (!state)
-+    return 1;
-+  GVariant *monitors = g_variant_get_child_value(state, 1);
-+  GVariant *logical = g_variant_get_child_value(state, 2);
-+  GVariant *properties = g_variant_get_child_value(state, 3);
-+  guint32 layout = 1;
-+  g_variant_lookup(properties, "layout-mode", "u", &layout);
-+  int first = 1, count = 0;
-+  putchar('[');
-+  for (gsize i = 0; i < g_variant_n_children(logical) && count < 32; i++) {
-+    gint32 x, y;
-+    gdouble scale;
-+    guint32 transform;
-+    gboolean primary;
-+    GVariant *members, *unused;
-+    g_variant_get_child(logical, i, "(iidub@a(ssss)@a{sv})", &x, &y, &scale,
-+                        &transform, &primary, &members, &unused);
-+    g_variant_unref(unused);
-+    const char *connector = NULL;
-+    if (g_variant_n_children(members))
-+      g_variant_get_child(members, 0, "(&s&s&s&s)", &connector, NULL, NULL,
-+                          NULL);
-+    /* The first member's current mode sizes a mirrored logical monitor. */
-+    gint32 width = 0, height =
-```
-
-**File**: `apps/desktop/native/remote-desktop/linux-capture/jpeg.h` (added, +152/-0)
-```diff
-@@ -0,0 +1,152 @@
-+/* JPEG encoding resolved at runtime. Stock Ubuntu has no libturbojpeg, but
-+ * every GTK desktop that runs Electron ships gdk-pixbuf with its system-matched
-+ * libjpeg. TurboJPEG stays the fast path wherever it is installed (Arch, the
-+ * managed cloud image); gdk-pixbuf keeps the helper usable everywhere else.
-+ * Neither backend writes files or keeps frames beyond the call. */
-+#ifndef CINDY_CAPTURE_JPEG_H
-+#define CINDY_CAPTURE_JPEG_H
-+#include <dlfcn.h>
-+#include <stddef.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+
-+/* TurboJPEG's stable ABI values (turbojpeg.h, unchanged since 1.2). */
-+enum {
-+  CINDY_TJPF_RGBX = 2,
-+  CINDY_TJPF_BGRX = 3,
-+  CINDY_TJSAMP_420 = 2,
-+  CINDY_TJFLAG_BOTTOMUP = 2,
-+  CINDY_TJFLAG_FASTDCT = 2048
-+};
-+struct jpeg_backend {
-+  void *library;
-+  void *handle;
-+  void *(*tj_init)(void);
-+  int (*tj_compress)(void *, const unsigned char *, int, int, int, int,
-+                     unsigned char **, unsigned long *, int, int, int);
-+  void (*tj_free)(unsigned char *);
-+  int (*tj_destroy)(void *);
-+  void *(*pixbuf_new)(const unsigned char *, int, int, int, int, int, int,
-+                      void *, void *);
-+  int (*pixbuf_save)(void *, char **, size_t *, const char *, char **,
-+                     char **, void **);
-+  void (*object_unref)(void *);
-+  void (*error_free)(void *);
-+  void (*g_free)(void *);
-+  unsigned char *rgb;
-+  size_t rgb_size;
-+};
-+static struct jpeg_backend jb;
-+static void *jpeg_symbol(const char *name) {
-+  return jb.library ? dlsym(jb.library, name) : NULL;
-+}
-+/* Libraries stay loaded: gdk-pixbuf registers GObject types and caches its
-+ * loaders, neither of which survives dlclose. The helper's exit releases them. */
-+static void jpeg_close(void) {
-+  if (jb.handle && jb.tj_destroy)
-+    jb.tj_destroy(jb.handle);
-+  free(jb.rgb);
-+  memset(&jb, 0, sizeof(jb));
-+}
-+static int jpeg_open(void) {
-+  if (jb.library)
-+    return 0;
-+  jb.library = dlopen("libturbojpeg.so.0", RTLD_NOW | RTLD_LOCAL);
-+  if (jb.library) {
-+    *(void **)&jb.tj_init = jpeg_symbol("tjInitCompress");
-+    *(void **)&jb.tj_compress = jpeg_symbol("tjCompress2");
-+    *(void **)&jb.tj_free = jpeg_symbol("tjFree");
-+    *(void **)&jb.tj_destroy = jpeg_symbol("tjDestroy");
-+    if (jb.tj_init && jb.tj_compress && jb.tj_free && jb.tj_destroy &&
-+        (jb.handle = jb.tj_init()))
-+      return 0;
-+    jpeg_close();
-+  }
-+  /* dlsym on the handle also searches its glib/gobject dependencies. */
-+  jb.library = dlopen("libgdk_pixbuf-2.0.so.0", RTLD_NOW | RTLD_LOCAL);
-+  if (!jb.library)
-+    return -1;
-+  *(void **)&jb.pixbuf_new = jpeg_symbol("gdk_pixbuf_new_from_data");
-+  *(void **)&jb.pixbuf_save = jpeg_symbol("gdk_pixbuf_save_to_bufferv");
-+  *(void **)&jb.object_unref = jpeg_symbol("g_object_unref");
-+  *(void **)&jb.error_free = jpeg_symbol("g_error_free");
-+  *(void **)&jb.g_free = jpeg_symbol("g_free");
-+  if (jb.pixbuf_new && jb.pixbuf_save && jb.object_unref && jb.error_free &&
-+      jb.g_free)
-+    return 0;
-+  jpeg_close();
-+  return -1;
-+}
-+/* Encode 32-bit pixels. `bgrx` selects byte order; `bottom_up` reads rows
-+ * upward. On success *out must be released with jpeg_release(). */
-+static int jpeg_encode(const unsigned char *pixels, int width, int stride,
-+                       int height, int bgrx, int bottom_up, int quality,
-+                       unsigned char **out, unsigned long *length) {
-+  *out = NULL;
-+  *length = 0;
-+  if (width <= 0 || height <= 0 || stride < width * 4 || quality < 1 ||
-+      quality > 100 || jpeg_open())
-+    return -1;
-+  if (jb.handle)
-+    return jb.tj_compress(jb.handle, pixels, width, stride, height,
-+                          bgrx ? CINDY_TJPF_BGRX : CINDY_TJPF_RGBX, out,
-+                          length, CINDY_TJSAMP_420, quality,
-+                          CINDY_TJFLAG_FASTDCT |
-+                              (bottom_up ? CINDY_TJFLAG_BOTTOMUP : 0))
-+               ? -1
-+               : 0;
-+  size_t row = (size_t)width * 3, size = row * (size_t)height;
-+  if (size > jb.rgb_size) {
-+    unsigned char *next = realloc(jb.rgb, size);
-+    if (!next)
-+      return -1;
-+    jb.rgb = next;
-+    jb.rgb_size = size;
-+  }
-+  int r = bgrx ? 2 : 0, b = bgrx ? 0 : 2;
-+  for (int y = 0; y < height; y++) {
-+    const unsigned char *source =
-+        pixels + (size_t)(bottom_up ? height - 1 - y : y) * (size_t)stride;
-+    unsigned char *dest = jb.rgb + (size_t)y * row;
-+    for (int x = 0; x < width; x++) {
-+      dest[x * 3] = source[x * 4 + r];
-+      dest[x * 3 + 1] = source[x * 4 + 1];
-+      dest[x * 3 + 2] = source[x * 4 + b];
++async function assertNoPopulatedSubmodule(cwd: string, budget: ReadOnlyGitBudget): Promise<void> {
++  let stdout: string;
++  try {
++    ({ stdout } = await readOnlyGitExec(['ls-files', '-z', '--stage'], cwd, budget));
++  } catch (error) {
++    if (error instanceof GitExecError && error.cause?.code === 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER') {
++      throw new ReadOnlyGitUnavailableError('index is too large to check for submodules');
 +    }
++    throw error;
 +  }
-+  /* GDK_COLORSPACE_RGB, no alpha, 8 bits per sample; the pixbuf borrows rgb. */
-+  void *pixbuf = jb.pixbuf_new(jb.rgb, 0, 0, 8, width, height, (int)row, NULL,
-+                               NULL);
-+  if (!pixbuf)
-+    return -1;
-+  char value[4];
-+  snprintf(value, sizeof(value), "%d", quality);
-+  char *keys[] = {"quality", NULL}, *va
++  for (const entry of stdout.split('\0')) {
++    if (!entry.startsWith('160000 ')) continue;
++    const gitlink = entry.slice(entry.indexOf('\t') + 1);
++    const populated = await lstat(path.join(cwd, gitlink, '.git')).then(() => true, () => false);
++    if (populated) throw new ReadOnlyGitUnavailableError('a populated submodule may run its own filters');
++  }
++}
++
++/**
++ * Leading options and subcommand for a dirty-state read (`git status`) that runs no filter
++ * program. A clean or process filter is external, and Git LFS stores objects under .git/lfs while
++ * it cleans, so every configured driver is blanked. Without the filter Git hashes the raw bytes: a
++ * filtered file whose stat changed may be reported as modified, an over-count rather than a write.
++ * Submodules are not recursed into; a populated one makes the dirty state unknown.
++ */
++export async function readOnlyStatusArgs(cwd: string, budget: ReadOnlyGitBudget): Promise<string[]> {
++  const drivers = await configuredFilterDrivers(cwd, budget, 'clean|process');
++  await assertNoPopulatedSubmodule(cwd, budget);
++  const args: string[] = [];
++  for (const driver of drivers) {
++    // `-c` splits at the first "=", so such a driver cannot be overridden.
++    if (driver.includes('=')) throw new ReadOnlyGitUnavailableError('filter driver name contains "="');
++    // A required driver with no command makes Git fail instead of comparing raw bytes.
++    args.push('-c', `filter.${driver}.clean=`, '-c', `filter.${driver}.process=`, '-c', `filter.${driver}.required=false`);
++  }
++  // Without recursion a populated submodule could appear between the check and the status.
++  return [...args, 'status', '--ignore-submodules=dirty'];
++}
++
++/**
++ * merge-tree runs a configured `merge.<name>.driver` on files both sides changed, and with
++ * `merge.renormalize` also their smudge and clean filters. A temporary object store redirects
++ * Git's own writes, not an external program's, so refuse the read. Built-in drivers such as
++ * `union` or `binary` run inside Git and need no configuration.
++ */
++export async function assertMergeTreeRunsNoProgram(cwd: string, budget: ReadOnlyGitBudget): Promise<void> {
++  const drivers = await configOrAbsent(
++    ['config', '--name-only', '-z', '--get-regexp', '^merge\\..*\\.driver$'],
++    cwd,
++    readOnlyGitOptions(budget),
++  );
++  if (drivers?.split('\0').some(Boolean)) {
++    throw new ReadOnlyGitUnavailableError('a custom merge driver would run');
++  }
++  const renormalize = await configOrAbsent(
++    ['config', '--type=bool', '--get', 'merge.renormalize'],
++    cwd,
++    readOnlyGitOptions(budget),
++  );
++  if (renormalize?.trim() !== 'true') return;
++  if ((await configuredFilterDrivers(cwd, budget, 'clean|smudge|process')).size > 0) {
++    throw new ReadOnlyGitUnavailableError('merge.renormalize would run filter drivers');
++  }
++}
++
+ /** Missing objects mean the answer cannot be proven without fetching; callers report unknown. */
+ 
 ```
 
-**File**: `apps/desktop/native/remote-desktop/linux-capture/main.c` (modified, +129/-79)
+**File**: `apps/host/src/ipc-bindings/batch6a-git-worktree-guards.test.mjs` (modified, +158/-2)
 ```diff
-@@ -1,20 +1,26 @@
- #define _GNU_SOURCE
- #include "cursor.h"
-+#include "encode.h"
-+#include "jpeg.h"
- #include "wlr-screencopy-unstable-v1.h"
-+#ifdef CINDY_X11
-+#include "x11.h"
-+#endif
- #include <errno.h>
- #include <signal.h>
- #include <stdint.h>
- #include <stdio.h>
- #include <stdlib.h>
- #include <string.h>
- #include <sys/mman.h>
--#include <turbojpeg.h>
- #include <unistd.h>
- #include <wayland-client.h>
- 
- /* Private, serial protocol: one 'f' request, one bounded base64 JPEG line.
-  * The connection and shm buffer survive requests, but no frame history does.
-  * Unsupported output layouts exit so the parent can use grim's composition.
-+ * An `x11:<x>,<y>,<width>,<height>` output selects root-window capture of that
-+ * pixel rectangle on an X11 session instead (see x11.h).
+@@ -3,9 +3,11 @@
+  * - 生产入口：Desktop Host IPC proxy → 回环 HTTP → 通用 route → git-worktree 生产绑定、真实 git 仓库、
+  *   真实 worktree 注册表/资料目录与临时 SQLite。
+  * - 依据／缺口：6A 首轮复审发现 hold 下 Git 读会写仓库、资料读会恢复 .bak 并建目录、路径只做语法校验、
+- *   注册表跨账号共享、取消后仍派发 Git。这里逐项给出可复现的反例。
++ *   注册表跨账号共享、取消后仍派发 Git；复审又发现 status 比较内容、递归子模块以及 merge-tree（自定义
++ *   merge driver、renormalize）会运行可写仓库的外部程序。这里逐项给出可复现的反例。
+  * - 最小失败输入：ahead/behind 各 1 的合成仓库、只有 worktrees.json.bak 的资料根、项目外的目录与
+- *   symlink、另一位账号绑定的注册项、取消中的 check-ref-format。
++ *   symlink、另一位账号绑定的注册项、取消中的 check-ref-format、同长度改动的 filter 文件、只在子模块
++ *   配置 filter 的已检出子模块、开启 merge.renormalize 或配置自定义 merge driver 且双方都改了同一文件的分叉。
+  * - tier：进程内联调，临时目录/临时 SQLite/真实回环，无窗口、无真实资料。
   */
- struct output_info {
-   struct wl_output *output;
-@@ -34,7 +40,7 @@ struct capture {
-   void *pixels;
-   unsigned char *scaled, *oriented;
-   size_t size;
--  int overlay, quality, cursor_free;
-+  int overlay, quality, cursor_free, x11;
-   struct output_info output_info[32];
-   const char *requested_output;
- };
-@@ -192,63 +198,11 @@ static const struct zwlr_screencopy_frame_v1_listener frame_listener = {
-     .flags = frame_flags,
-     .ready = frame_ready,
-     .failed = frame_failed};
--/* Match the normal desktop video's 1920-pixel long-edge cap before IPC and
-- * decoding. Bilinear sampling preserves aspect ratio and supports padded rows.
-- * The one scratch buffer is reused for the lifetime of this capture child. */
-+/* Scaling lives in encode.h, shared with the GNOME capture helper. */
- static const unsigned char *video_pixels(struct capture *c, int *width,
-                                          int *height, int *stride) {
--  *width = (int)c->width;
--  *height = (int)c->height;
--  *stride = (int)c->stride;
--  uint32_t edge = c->width > c->height ? c->width : c->height;
--  if (edge <= 1920)
--    return c->pixels;
--  *width = (int)(c->width * 1920 / edge);
--  *height = (int)(c->height * 1920 / edge);
--  if (*width < 1)
--    *width = 1;
--  if (*height < 1)
--    *height = 1;
--  *stride = *width * 4;
--  if (!c->scaled)
--    c->scaled = malloc(1920 * 1920 * 4);
--  if (!c->scaled)
--    return NULL;
--  uint32_t xs[1920], weights[1920];
--  for (int x = 0; x < *width; x++) {
--    uint32_t pos =
--        *width > 1
--            ? (uint32_t)((uint64_t)x * (c->width - 1) * 256 / (*width - 1))
--            : 0;
--    xs[x] = pos >> 8;
--    weights[x] = pos & 255;
--  }
--  for (int y = 0; y < *height; y++) {
--    uint32_t pos =
--        *height > 1
--            ? (uint32_t)((uint64_t)y * (c->height - 1) * 256 / (*height - 1))
--            : 0;
--    uint32_t sy = pos >> 8, wy = pos & 255;
--    uint32_t next = sy + 1 < c->height ? sy + 1 : sy;
--    const unsigned char *a = (const unsigned char *)c->pixels + sy * c->stride;
--    const unsigned char *b =
--        (const unsigned char *)c->pixels + next * c->stride;
--    unsigned char *dest = c->scaled + y * *stride;
--    for (int x = 0; x < *width; x++) {
--      uint32_t sx = xs[x], wx = weights[x],
--               nx = sx + 1 < c->width ? sx + 1 : sx;
--      for (int channel = 0; channel < 3; channel++) {
--        uint32_t top =
--            a[sx * 4 + channel] * (256 - wx) + a[nx * 4 + channel] * wx;
--        uint32_t bottom =
--            b[sx * 4 + channel] * (256 - wx) + b[nx * 4 + channel] * wx;
--        dest[x * 4 + channel] =
--            (unsigned char)((top * (256 - wy) + bottom * wy + 32768) >> 16);
--      }
--      dest[x * 4 + 3] = 255;
--    }
--  }
--  return c->scaled;
-+  return cindy_scale_pixels(c->pixels, c->width, c->height, c->stride,
-+                            &c->scaled, width, height, stride);
- }
- /* Screencopy buffers use output-buffer coordinates. Rotate into the displayed
-  * orientation after bounded scaling, applying Y_INVERT in buffer coordinates.
-@@ -287,26 +241,23 @@ static const unsigned char *oriented_pixels(struct capture *c, int *width,
-   }
-   return c->oriented;
- }
--static int send_jpeg(struct capture *c, tjhandle encoder) {
-+static int send_jpeg(struct capture *c) {
-   unsigned char *jpeg = NULL;
-   unsigned long length = 0;
--  int format = (c->format == WL_SHM_FORMAT_XRGB8888 ||
--                c->format == WL_SHM_FORMAT_ARGB8888)
--                   ? TJPF_BGRX
--                   : TJPF_RGBX;
--  int flags = TJFLAG_FASTDCT;
--  if (c->transform == WL_OUTPUT_TRANSFORM_NORMAL &&
--      (c->flags & ZWLR_SCREENCOPY_FRAME_V1_FLAGS_Y_INVERT))
--    flags |= TJFLAG_BOTTOMUP;
-+  int bgrx = c->format == WL_SHM_FORMAT_XRGB8888 ||
-+             c->format == WL_SHM_FORMAT_ARGB8888;
-+  int bottom_up = c->transform == WL_OUTPUT_TRANSFORM_NORMAL &&
-+                  (c->flags & ZWLR_SCREENCOPY_FRAME_V1_FLAGS_Y_INVERT);
-   int width, height, stride;
-   const unsigned char *pixels = oriented_pixels(c, &width, &height, &stride);
-   if (!pixels)
-     return -1;
-   int status = -1;
-   for (int quality = c->quality ? c->quality : 65; quality >= 25;
-        quality -= 20) {
--    if
+ import assert from 'node:assert/strict';
+@@ -297,6 +299,160 @@ test('host Git reads never modify the repository or the profile', { timeout: 30_
+   assert.deepEqual(harness.logs.filter(event => event.outcome === 'result_mismatch'), []);
+ });
+ 
++// An empty driver name (`[filter ""]` selected by `filter=`) is valid Git config and runs too.
++for (const driver of ['probe', '']) test(`the dirty-state read never runs a clean filter that writes into the repository (driver ${JSON.stringify(driver)})`, { timeout: 30_000 }, async context => {
++  const harness = await hostHarness(context, 'cindy-git-filter-');
++  const repo = path.join(harness.root, 'repo');
++  fs.mkdirSync(repo);
++  const git = gitIn(repo);
++  git('init', '-b', 'main');
++  git('config', 'user.email', 'fixture@example.invalid');
++  git('config', 'user.name', 'Fixture');
++  // Like Git LFS, the clean filter stores the content in the repository and outputs a pointer.
++  git('config', `filter.${driver}.clean`, 'git hash-object -w --stdin');
++  git('config', `filter.${driver}.required`, 'true');
++  fs.writeFileSync(path.join(repo, '.gitattributes'), `*.bin filter=${driver}\n`);
++  const tracked = path.join(repo, 'data.bin');
++  fs.writeFileSync(tracked, 'one\n');
++  git('add', '.gitattributes', 'data.bin');
++  git('commit', '-m', 'initial');
++  harness.insertSession('session-a', repo);
++  // Same size, older mtime: Git must compare content, which is where it would run the filter.
++  fs.writeFileSync(tracked, 'two\n');
++  fs.utimesSync(tracked, new Date(2_000_000_000), new Date(2_000_000_000));
++
++  const indexFile = path.join(repo, '.git', 'index');
++  const before = { objects: objectFingerprint(repo), index: sha256(indexFile) };
++  harness.setHeld(true);
++  try {
++    const status = await harness.invoke('worktree:branch-sync-status', [{ baseRepo: repo, branch: 'main' }]);
++    assert.equal(status.dirtyFiles, 1);
++  } finally { harness.setHeld(false); }
++  assert.deepEqual(objectFingerprint(repo), before.objects, 'the clean filter must not run during a read');
++  assert.equal(sha256(indexFile), before.index);
++});
++
++/** A filter or merge-driver command that leaves `marker` behind when Git runs it; no shell syntax. */
++function recordingFilter(marker) {
++  return 'git config --file "' + marker.split(path.sep).join('/') + '" probe.ran true';
++}
++
++test('a populated submodule with its own filter makes the dirty state unknown', { timeout: 30_000 }, async context => {
++  const harness = await hostHarness(context, 'cindy-git-submodule-');
++  const repo = path.join(harness.root, 'repo');
++  fs.mkdirSync(repo);
++  const git = gitIn(repo);
++  git('init', '-b', 'main');
++  git('config', 'user.email', 'fixture@example.invalid');
++  git('config', 'user.name', 'Fixture');
++  fs.writeFileSync(path.join(repo, 'README.md'), 'fixture\n');
++  git('add', 'README.md');
++  git('commit', '-m', 'initial');
++  const sub = path.join(repo, 'sub');
++  fs.mkdirSync(sub);
++  const subGit = gitIn(sub);
++  subGit('init', '-b', 'main');
++  subGit('config', 'user.email', 'fixture@example.invalid');
++  subGit('config', 'user.name', 'Fixture');
++  fs.writeFileSync(path.join(sub, '.gitattributes'), '*.bin filter=subonly\n');
++  const tracked = path.join(sub, 'data.bin');
++  fs.writeFileSync(tracked, 'one\n');
++  subGit('add', '.gitattributes', 'data.bin');
++  subGit('commit', '-m', 'sub');
++  git('-c', 'advice.addEmbeddedRepo=false', 'add', 'sub');
++  git('commit', '-m', 'add submodule');
++  // Only the submodule knows this driver, so the parent cannot list or override it.
++  const marker = path.join(sub, '.git', 'filter-ran');
++  subGit('config', 'filter.subonly.clean', recordingFilter(marker));
++  harness.insertSession('session-a', repo);
++  fs.writeFileSync(tracked, 'two\n');
++  fs.utimesSync(tracked, new Date(2_000_000_000), new Date(2_000_000_000));
++
++  harness.setHeld(true);
++  let status;
++  try {
++    status = await harness.invoke('worktree:branch-sync-status', [{ baseRepo: repo, branch: 'main' }]);
++  } finally { harness.setHeld(false); }
++  assert.equal(fs.existsSync(marker), false, 'the submodule filter must not run during a read');
++  assert.equal(status.divergedConflict, true, 'a skipped submodule is unknown, not clean');
++});
++
++test('a renormalizing diverged preflight never runs filter prog
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13240** (2026-11-26): fix(desktop): 统一两套空 HTTP 550 报错文案，修复 main 单测失败 (@DavidShenXD)
-- **PR #13194** (2026-11-26): feat(remote-connection): Agent-Net 卡片版本号旁支持检查并二次确认更新 (@MagicLizi)
-- **PR #13182** (2026-11-26): chore(repo): 普通 PR 改为 squash 合入，worktree 巡检识别 squash 合入的分支 (@MagicLizi)
-- **PR #13128** (2026-11-26): fix(desktop): 启动时账号切换不再让环境初始化失败 (@MagicLizi)
-- **PR #13110** (2026-11-26): fix(desktop): 无法预览的附件面板只显示原文件名和一个打开按钮 (@MagicLizi)
-- **PR #13090** (closed): feat(model-providers): add Command Code GOAT connection preset (@xuzini-xzn)
+- **PR #15948** (2026-12-06): chore(terminology): 统一全仓称谓规范，移除主仆用语并增加 CI 门禁 (@zqchris)
+- **PR #15944** (2026-12-06): fix(desktop): 禁用主进程 undici v8 的 HTTP/2 协商，避免 node:http2 原生 OOM 崩溃 (@zqchris)
+- **PR #15940** (2026-12-06): fix(worktree): Host 只读分支状态不再运行 filter 与自定义 merge driver (@xdanger)
+- **PR #15938** (2026-12-06): fix(git-context): Host 读取 .git 指针与 commondir 改为有界读取并在出错时拒绝授权 (@xdanger)
+- **PR #15937** (2026-12-06): fix(desktop): 其他窗口淘汰草稿缓存时不再清空本窗口未发送的草稿 (@xdanger)
+- **PR #15936** (2026-12-06): fix(worktree): GIT_NO_LAZY_FETCH 门槛改为 Git 2.45 (@xdanger)
 
 ---
 
@@ -2110,42 +2272,79 @@ feat(remote-desktop): Linux 被控端用本机鼠标显示远端光标，GNOME W
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. desktop): reconcile the two empty-550 error notices
+## X. orca): 回复引用了协议里不存在的派发结果值时，收口当场纠正
 
 **RULE**:
-When implementing operations in `apps/desktop/src/renderer/components/chat/__tests__/ErrorLocalization.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in makecindy/cindy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/src/main/maker-ipc/__tests__/orcaDispatchClaims.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in makecindy/cindy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b0bd3858`: desktop): reconcile the two empty-550 error notices. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d748e72c`: orca): 回复引用了协议里不存在的派发结果值时，收口当场纠正. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/renderer/components/chat/__tests__/ErrorLocalization.test.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/main/maker-ipc/__tests__/orcaDispatchClaims.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-// #12924, unit: the live and historical notices name an upstream 5xx status —
-// the exact empty HTTP 550 and any other message naming "550 status code" get
-// the same upstream-status notice (#12970) — while the dispatch refusal keeps
-// its own "not sent" text.
-const upstream550 = zhCN.chat.errorBanner.upstreamStatusError.replace('{{status}}', '550');
-  ['550 status code (no body)', upstream550],
-  ['ordinary failure mentioning 550 status code (no body)', upstream550],
-])('names the upstream 5xx status and keeps the dispatch refusal (%s)', async (message, expected) => {
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import {
+  consumeDispatchClaimReminder,
+  dispatchFactsForTurn,
+  dropLeadDispatchFact,
+  findUnbackedDispatchClaim,
+  noteLeadDispatchFact,
+  resetDispatchClaimState,
+  sessionInstanceToken,
+  type LeadDispatchFact,
+} from '../orcaDispatchClaims';
+
+function fact(overrides: Partial<LeadDispatchFact> = {}): LeadDispatchFact {
+  return {
+    workerId: 'worker-1',
+    workerLabel: 'research',
+    dispatchId: 'mq-1',
+    turnGeneration: 0,
+    delivery: 'queued',
+    at: Date.now(),
+    ...overrides,
+  };
+}
+
+afterEach(() => {
+  resetDispatchClaimState();
+});
+
+describe('host dispatch fact ledger', () => {
+  it('keeps a rebuilt instance first dispatch when the turn counter restarts', () => {
+    const oldSession = {};
+    const newSession = {};
+
+    noteLeadDispatchFact(
+      'lead-1',
+      fact({
+        dispatchId: 'mq-old',
+        turnGeneration: 8,
+        instanceToken: sessionInstanceToken(oldSession),
+      }),
+    );
+    expect(dispatchFactsForTurn('lead-1', 8)).toHaveLength(1);
+
+    noteLeadDispatchFact(
+      'lead-1',
+      fact({
+        dispatchId: 'mq-new',
+        turnGeneration: 1,
+        instanceToken: se
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// #12924, unit: the live and historical notices distinguish the observed
-// empty HTTP 550 from ordinary failures, while preserving the dispatch refusal.
-  ['550 status code (no body)', '模型服务返回 HTTP 550（无响应内容）'],
-  ['ordinary failure mentioning 550 status code (no body)', zhCN.chat.errorBanner.replyFailed],
-])('localizes the exact empty upstream 550 without changing other errors (%s)', async (message, expected) => {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b0bd3858` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d748e72c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

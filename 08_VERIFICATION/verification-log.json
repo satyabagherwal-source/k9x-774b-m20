@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-29TX",
-    "timestamp": "2026-12-04T11:16:50.373Z",
-    "repository": "Edge0/Edge0-145B-NVFP4",
-    "learningId": "learn-huggingface-edge0-edge0-145b-nvfp4",
-    "contentHash": "397e4587f6c741232e28b3a256a8e52774079cdf39aa5d69ca105b2a82bf38c7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-8GVN",
-    "timestamp": "2026-12-04T11:49:39.059Z",
-    "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
-    "learningId": "learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
-    "contentHash": "4879135d3ab0639ea94ef6f4d43289491c2827a36e2d5d60540b6809ce094e55",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-8L09",
-    "timestamp": "2026-12-04T11:49:44.409Z",
-    "repository": "risingwavelabs/risingwave",
-    "learningId": "learn-github-risingwavelabs-risingwave",
-    "contentHash": "6900c8a1371007559d622899b23ca01024d9f1001c8a2fd61af56d5e58e30070",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-2B1Y",
     "timestamp": "2026-12-04T12:12:51.190Z",
     "repository": "laion/clap-htsat-fused",
@@ -7490,6 +7445,51 @@
     "repository": "t8y2/dbx",
     "learningId": "learn-github-t8y2-dbx",
     "contentHash": "3b6dfd4ba2a1ae0af88c6f9749d9bce76c662cd9d877f88764d4d967f88e5251",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-QW5U",
+    "timestamp": "2026-12-06T03:15:26.418Z",
+    "repository": "canberkkkkkk/ema-lightning",
+    "learningId": "learn-huggingface-canberkkkkkk-ema-lightning",
+    "contentHash": "46bdf496ed9689f86e04cfcb745465b1f0ef2bc2e557bc24a3f1b8dd19f59941",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-QXE6",
+    "timestamp": "2026-12-06T03:15:28.014Z",
+    "repository": "Folkbench/folkbench",
+    "learningId": "learn-github-folkbench-folkbench",
+    "contentHash": "b4142900ec6926e1c065dfb9752d64be80661d511ffb582be1a968267406308c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-R255",
+    "timestamp": "2026-12-06T03:15:34.170Z",
+    "repository": "makecindy/cindy",
+    "learningId": "learn-github-makecindy-cindy",
+    "contentHash": "5dd20a2bb792b88050f4951557e3ebbabfa09c7ac11e48715f64c16faf9d0b6f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

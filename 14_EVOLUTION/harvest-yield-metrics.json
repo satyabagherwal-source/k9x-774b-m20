@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T03:05:16.177Z",
-  "total_cycles_completed": 15683,
-  "total_learnings_persisted": 15683,
-  "total_rules_promoted": 13560,
+  "last_updated": "2026-12-06T03:15:34.180Z",
+  "total_cycles_completed": 15686,
+  "total_learnings_persisted": 15686,
+  "total_rules_promoted": 13562,
   "history": [
-    {
-      "timestamp": "2026-12-05T10:04:05.325Z",
-      "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
-      "learningId": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T10:19:19.103Z",
-      "repository": "yshrsmz/BuildKonfig",
-      "learningId": "learn-github-yshrsmz-buildkonfig",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T10:20:17.900Z",
-      "repository": "Ashmotv/H3-Style-Transfer-LoRA",
-      "learningId": "learn-huggingface-ashmotv-h3-style-transfer-lora",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T10:34:10.536Z",
       "repository": "orcarouter/OrcaSAQ-2-27B",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-06T03:05:16.177Z",
       "repository": "t8y2/dbx",
       "learningId": "learn-github-t8y2-dbx",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T03:15:26.431Z",
+      "repository": "canberkkkkkk/ema-lightning",
+      "learningId": "learn-huggingface-canberkkkkkk-ema-lightning",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T03:15:28.026Z",
+      "repository": "Folkbench/folkbench",
+      "learningId": "learn-github-folkbench-folkbench",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T03:15:34.180Z",
+      "repository": "makecindy/cindy",
+      "learningId": "learn-github-makecindy-cindy",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

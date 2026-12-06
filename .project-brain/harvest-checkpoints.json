@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T03:05:16.180Z",
+  "last_updated": "2026-12-06T03:15:34.184Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -815,14 +815,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-canberkkkkkk-ema-lightning",
-      "content_hash": "e03a8025bdba4b75f4fc2445d9179514b1fd275a92da0857c173e027a56f1058",
-      "verified_at": "2026-12-02T04:52:51.397Z",
+      "content_hash": "46bdf496ed9689f86e04cfcb745465b1f0ef2bc2e557bc24a3f1b8dd19f59941",
+      "verified_at": "2026-12-06T03:15:26.436Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T04:52:51.397Z"
+      "last_updated": "2026-12-06T03:15:26.436Z"
     },
     "google/embeddinggemma-2": {
       "repository": "google/embeddinggemma-2",
@@ -16056,14 +16056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-makecindy-cindy",
-      "content_hash": "cf4208ac8754490469bc330776db35042df496162d0910732d03ce1d02a53b43",
-      "verified_at": "2026-12-03T13:07:14.133Z",
+      "content_hash": "5dd20a2bb792b88050f4951557e3ebbabfa09c7ac11e48715f64c16faf9d0b6f",
+      "verified_at": "2026-12-06T03:15:34.183Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T13:07:14.133Z"
+      "last_updated": "2026-12-06T03:15:34.183Z"
     },
     "Fei2411/DS-Bot": {
       "repository": "Fei2411/DS-Bot",
@@ -19116,14 +19116,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-folkbench-folkbench",
-      "content_hash": "0e349bae391920426380d6d5c5e92a3d794d150b791611f3b6a1b49cb73c114f",
-      "verified_at": "2026-12-04T23:04:29.007Z",
+      "content_hash": "b4142900ec6926e1c065dfb9752d64be80661d511ffb582be1a968267406308c",
+      "verified_at": "2026-12-06T03:15:28.029Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T23:04:29.007Z"
+      "last_updated": "2026-12-06T03:15:28.029Z"
     },
     "IFM/PAN2": {
       "repository": "IFM/PAN2",
