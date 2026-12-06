@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T22:35:51.725Z",
-  "total_cycles_completed": 15839,
-  "total_learnings_persisted": 15839,
-  "total_rules_promoted": 13713,
+  "last_updated": "2026-12-06T22:46:37.695Z",
+  "total_cycles_completed": 15841,
+  "total_learnings_persisted": 15841,
+  "total_rules_promoted": 13715,
   "history": [
-    {
-      "timestamp": "2026-12-06T00:00:36.237Z",
-      "repository": "biomejs/biome",
-      "learningId": "learn-github-biomejs-biome",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T00:14:05.109Z",
-      "repository": "google/gemma-4-26B-A4B-it",
-      "learningId": "learn-huggingface-google-gemma-4-26b-a4b-it",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T00:14:09.142Z",
       "repository": "oxc-project/oxc",
@@ -1403,6 +1389,20 @@
       "repository": "nativewind/nativewind",
       "learningId": "learn-github-nativewind-nativewind",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T22:46:33.055Z",
+      "repository": "midudev/preguntas-entrevista-react",
+      "learningId": "learn-github-midudev-preguntas-entrevista-react",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T22:46:37.695Z",
+      "repository": "rustls/rustls",
+      "learningId": "learn-github-rustls-rustls",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

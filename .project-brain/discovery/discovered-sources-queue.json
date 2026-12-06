@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T21:19:52.454Z",
+  "updated_at": "2026-12-06T22:46:45.354Z",
   "stats": {
-    "total_discovered": 15097,
-    "approved_pending_harvest": 14357,
+    "total_discovered": 15123,
+    "approved_pending_harvest": 14383,
     "harvested_count": 0,
     "rejected_count": 740,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14349,
+      "COMMUNITY_AND_EXPERT": 14368,
       "OFFICIAL_DOCUMENTATION": 433,
-      "STANDARDS_AND_SPECIFICATIONS": 194,
+      "STANDARDS_AND_SPECIFICATIONS": 201,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 97,
       "LEGAL_AND_REGULATORY": 3,
@@ -326984,6 +326984,578 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
         "fileName": "chaos-mesh-chaos-mesh-learnings.md"
+      }
+    },
+    "SRC-7877079CC16A": {
+      "id": "SRC-7877079CC16A",
+      "url": "https://github.com/midudev/preguntas-entrevista-react",
+      "title": "https://github.com/midudev/preguntas-entrevista-react",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T22:46:41.456Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md",
+        "fileName": "midudev-preguntas-entrevista-react-learnings.md"
+      }
+    },
+    "SRC-974643CC7B84": {
+      "id": "SRC-974643CC7B84",
+      "url": "https://www.reactjs.wiki/",
+      "title": "https://www.reactjs.wiki/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T22:46:41.566Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md",
+        "fileName": "midudev-preguntas-entrevista-react-learnings.md"
+      }
+    },
+    "SRC-75C9E33AE35E": {
+      "id": "SRC-75C9E33AE35E",
+      "url": "https://leanpub.com/markua/read",
+      "title": "https://leanpub.com/markua/read",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T22:46:41.674Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md",
+        "fileName": "midudev-preguntas-entrevista-react-learnings.md"
+      }
+    },
+    "SRC-80E28219DFAA": {
+      "id": "SRC-80E28219DFAA",
+      "url": "https://api.github.com/repos/midudev/preguntas-entrevista-react",
+      "title": "https://api.github.com/repos/midudev/preguntas-entrevista-react",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T22:46:41.781Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md",
+        "fileName": "midudev-preguntas-entrevista-react-learnings.md"
+      }
+    },
+    "SRC-2B7151CCA551": {
+      "id": "SRC-2B7151CCA551",
+      "url": "https://img.shields.io/github/stars/midudev/preguntas-entrevista-react.json",
+      "title": "https://img.shields.io/github/stars/midudev/preguntas-entrevista-react.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T22:46:41.911Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md",
+        "fileName": "midudev-preguntas-entrevista-react-learnings.md"
+      }
+    },
+    "SRC-E1C96F7CEEFF": {
+      "id": "SRC-E1C96F7CEEFF",
+      "url": "https://vercel.com/midudev-pro/preguntas-entrevista-react",
+      "title": "https://vercel.com/midudev-pro/preguntas-entrevista-react",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T22:46:42.058Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md",
+        "fileName": "midudev-preguntas-entrevista-react-learnings.md"
+      }
+    },
+    "SRC-5F15F59A21F0": {
+      "id": "SRC-5F15F59A21F0",
+      "url": "https://vercel.com/api/www/avatar?projectId=prj_oto0WkGp0PNyltl0mXiK5ReF76vG&teamId=team_9BRYiN1B61IdOMjgcUBeBJqe&s=32",
+      "title": "https://vercel.com/api/www/avatar?projectId=prj_oto0WkGp0PNyltl0mXiK5ReF76vG&teamId=team_9BRYiN1B61IdOMjgcUBeBJqe&s=32",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T22:46:42.167Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md",
+        "fileName": "midudev-preguntas-entrevista-react-learnings.md"
+      }
+    },
+    "SRC-420BDC8805A5": {
+      "id": "SRC-420BDC8805A5",
+      "url": "https://bench.rustls.dev/comparisons/1a35084b8b47ec0a5fb8b9575fcef90d8ec09059:7248f74e2739fc5691514c2f8a4ecbe78aac7687/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_server",
+      "title": "https://bench.rustls.dev/comparisons/1a35084b8b47ec0a5fb8b9575fcef90d8ec09059:7248f74e2739fc5691514c2f8a4ecbe78aac7687/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_server",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T22:46:43.371Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-3E36621D031A": {
+      "id": "SRC-3E36621D031A",
+      "url": "https://bench.rustls.dev/comparisons/1a35084b8b47ec0a5fb8b9575fcef90d8ec09059:7248f74e2739fc5691514c2f8a4ecbe78aac7687/cachegr",
+      "title": "https://bench.rustls.dev/comparisons/1a35084b8b47ec0a5fb8b9575fcef90d8ec09059:7248f74e2739fc5691514c2f8a4ecbe78aac7687/cachegr",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T22:46:43.474Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-9A603FEB2889": {
+      "id": "SRC-9A603FEB2889",
+      "url": "https://app.codecov.io/gh/rustls/rustls/pull/3502?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/rustls/rustls/pull/3502?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T22:46:43.582Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-729297958628": {
+      "id": "SRC-729297958628",
+      "url": "https://app.codecov.io/gh/rustls/rustls/commit/1a35084b8b47ec0a5fb8b9575fcef90d8ec09059?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/rustls/rustls/commit/1a35084b8b47ec0a5fb8b9575fcef90d8ec09059?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T22:46:43.711Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-92C6658289EF": {
+      "id": "SRC-92C6658289EF",
+      "url": "https://app.codecov.io/gh/rustls/rustls/commit/7248f74e2739fc5691514c2f8a4ecbe78aac7687?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/rustls/rustls/commit/7248f74e2739fc5691514c2f8a4ecbe78aac7687?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T22:46:43.811Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-5C79CAC2CB73": {
+      "id": "SRC-5C79CAC2CB73",
+      "url": "https://github.com/quinn-rs/quinn/issues/1235",
+      "title": "https://github.com/quinn-rs/quinn/issues/1235",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T22:46:43.917Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-418D5D801C52": {
+      "id": "SRC-418D5D801C52",
+      "url": "https://github.com/quinn-rs/quinn/issues/2740",
+      "title": "https://github.com/quinn-rs/quinn/issues/2740",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T22:46:44.024Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-9F472DD4F1C1": {
+      "id": "SRC-9F472DD4F1C1",
+      "url": "https://www.rfc-editor.org/rfc/rfc9368.html",
+      "title": "https://www.rfc-editor.org/rfc/rfc9368.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T22:46:44.125Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-D3C34CE73A24": {
+      "id": "SRC-D3C34CE73A24",
+      "url": "https://www.iana.org/go/rfc8734",
+      "title": "https://www.iana.org/go/rfc8734",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T22:46:44.227Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-0A6B4A1638A7": {
+      "id": "SRC-0A6B4A1638A7",
+      "url": "https://www.rfc-editor.org/info/rfc8734",
+      "title": "https://www.rfc-editor.org/info/rfc8734",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T22:46:44.344Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-DFB60D4C452B": {
+      "id": "SRC-DFB60D4C452B",
+      "url": "https://www.iana.org/go/rfc8998",
+      "title": "https://www.iana.org/go/rfc8998",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T22:46:44.442Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-B8A3423D1AA8": {
+      "id": "SRC-B8A3423D1AA8",
+      "url": "https://www.rfc-editor.org/info/rfc8998",
+      "title": "https://www.rfc-editor.org/info/rfc8998",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T22:46:44.545Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-277416E883D8": {
+      "id": "SRC-277416E883D8",
+      "url": "https://datatracker.ietf.org/doc/draft-rosomakho-tls-ecdhe-mlkem512",
+      "title": "https://datatracker.ietf.org/doc/draft-rosomakho-tls-ecdhe-mlkem512",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T22:46:44.731Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-86AB37D97664": {
+      "id": "SRC-86AB37D97664",
+      "url": "https://www.rfc-editor.org/info/rfc10024",
+      "title": "https://www.rfc-editor.org/info/rfc10024",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T22:46:44.849Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-EB9A42C179E6": {
+      "id": "SRC-EB9A42C179E6",
+      "url": "https://datatracker.ietf.org/doc/draft-yang-tls-hybrid-sm2-mlkem",
+      "title": "https://datatracker.ietf.org/doc/draft-yang-tls-hybrid-sm2-mlkem",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T22:46:44.946Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-EA3E2947C795": {
+      "id": "SRC-EA3E2947C795",
+      "url": "https://datatracker.ietf.org/doc/draft-preussmattsson-tls-mlkem1024-x448",
+      "title": "https://datatracker.ietf.org/doc/draft-preussmattsson-tls-mlkem1024-x448",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T22:46:45.048Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-48FD4C0DB27F": {
+      "id": "SRC-48FD4C0DB27F",
+      "url": "https://www.rfc-editor.org/rfc/rfc9368",
+      "title": "IETF RFC 9368",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T22:46:45.150Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-EE6F11FDE4C2": {
+      "id": "SRC-EE6F11FDE4C2",
+      "url": "https://www.rfc-editor.org/rfc/rfc8734",
+      "title": "IETF RFC 8734",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T22:46:45.249Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-D937585536B9": {
+      "id": "SRC-D937585536B9",
+      "url": "https://www.rfc-editor.org/rfc/rfc8998",
+      "title": "IETF RFC 8998",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T22:46:45.354Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
       }
     }
   }

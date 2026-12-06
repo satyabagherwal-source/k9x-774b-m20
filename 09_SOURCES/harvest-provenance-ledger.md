@@ -16794,3 +16794,5 @@ Every entry in this ledger must capture:
 | `learn-github-webrtc-rs-webrtc` | `https://github.com/webrtc-rs/webrtc` | `f2550d46` | Multi-dimensional audit evidence | 2026-12-06T22:17:18.970Z |
 | `learn-github-nativewind-nativewind` | `https://github.com/nativewind/nativewind` | `e2446dc5` | Multi-dimensional audit evidence | 2026-12-06T22:35:51.721Z |
 | `learn-dom-h-6926910d` | `project://nativewind-nativewind` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nativewind-nativewind-learnings.md` | 2026-12-06T22:36:18.528Z |
+| `learn-github-midudev-preguntas-entrevista-react` | `https://github.com/midudev/preguntas-entrevista-react` | `023c8fa8` | Multi-dimensional audit evidence | 2026-12-06T22:46:33.050Z |
+| `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `713a71d3` | Multi-dimensional audit evidence | 2026-12-06T22:46:37.688Z |

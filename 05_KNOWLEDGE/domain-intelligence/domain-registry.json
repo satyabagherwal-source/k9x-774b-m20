@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T22:36:22.565Z",
-  "total_records": 3540,
+  "last_updated": "2026-12-06T22:46:47.063Z",
+  "total_records": 3542,
   "domains": {
     "A": {
       "total": 34,
@@ -2096,7 +2096,7 @@
       ]
     },
     "H": {
-      "total": 889,
+      "total": 891,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2986,7 +2986,9 @@
         "domain_intelligence-technical-construction-intelligence-clementtsang-bottom-core-invariants",
         "domain_intelligence-technical-construction-intelligence-clementtsang-bottom-learnings-core-invariant",
         "DOM-H-87EBB5D4",
-        "DOM-H-6926910D"
+        "DOM-H-6926910D",
+        "domain_intelligence-technical-construction-intelligence-midudev-preguntas-entrevista-react-core-inva",
+        "domain_intelligence-technical-construction-intelligence-midudev-preguntas-entrevista-react-learnings"
       ]
     },
     "I": {
@@ -10273,8 +10275,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "2fd598985abb5e5735cd43e2f4efa73f67b79a3cb511fbf41f3e9d68cd41aa8f",
-      "created_at": "2026-12-06T22:36:22.565Z"
+      "content_hash": "8bf8cbe6b647cdf7e4004f014da6bf1610b490844d96113cae8d9c7db1d8f5da",
+      "created_at": "2026-12-06T22:46:47.063Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -25798,8 +25800,8 @@
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "repository": "rustls/rustls",
-      "content_hash": "acecb0240ece31b970b150cbb8492d0a01721021af2b7f6502a30b83dc28628f",
-      "created_at": "2026-12-04T23:04:39.779Z"
+      "content_hash": "b59b46fa6a719f7b0ede749efcf1c44fef4e51fe63eb75f050786fe2257058bf",
+      "created_at": "2026-12-06T22:46:38.243Z"
     },
     "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants",
@@ -25816,8 +25818,8 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-learnings-technical-construction-intelligence-rustls-rustls-learni.md",
       "repository": "rustls-rustls-learnings",
-      "content_hash": "22683537f5818042f87c3c8e996c840d7eb675b5b91f0caf2c2c7e43d64c8650",
-      "created_at": "2026-12-04T23:04:51.255Z"
+      "content_hash": "7e4dd77280f0f408cbe920e2893e3384f5e584b5e88b2f62f181e51525c621c2",
+      "created_at": "2026-12-06T22:46:45.958Z"
     },
     "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants",
@@ -61703,6 +61705,24 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-06T22:36:18.473Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-midudev-preguntas-entrevista-react-core-inva": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-midudev-preguntas-entrevista-react-core-inva",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: midudev/preguntas-entrevista-react Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-midudev-preguntas-entrevista-react-technical-construction-intelligence-midudev-p.md",
+      "repository": "midudev/preguntas-entrevista-react",
+      "content_hash": "0a75744d95f018b7a7c914175b8853da897b669f4e7b1e0929dc26377c1a43cf",
+      "created_at": "2026-12-06T22:46:33.559Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-midudev-preguntas-entrevista-react-learnings": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-midudev-preguntas-entrevista-react-learnings",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: midudev-preguntas-entrevista-react-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-midudev-preguntas-entrevista-react-learnings-technical-construction-intelligence.md",
+      "repository": "midudev-preguntas-entrevista-react-learnings",
+      "content_hash": "5fae03a726bbbfc42975c9d8070c80150df7f9d727faeb59f923f5ade8edb09f",
+      "created_at": "2026-12-06T22:46:42.740Z"
     }
   }
 }

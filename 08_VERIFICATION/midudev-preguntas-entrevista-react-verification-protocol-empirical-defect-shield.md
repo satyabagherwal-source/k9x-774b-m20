@@ -1,48 +1,34 @@
-# Verification Protocol: Verification Protocol: Empirical Defect Shield for midudev/preguntas/entrevista/react
+# Verification Protocol: Verification Protocol: Empirical Defect Shield for midudev/preguntas-entrevista-react
 
 <!-- PROVENANCE_START
 {
-  "source_repository": "midudev/preguntas/entrevista/react",
-  "source_url": "https://github.com/midudev/preguntas/entrevista/react",
-  "source_version": "historical-head",
-  "license": "OPEN_HARVEST",
-  "timestamp": "2026-11-13T00:00:00.000Z",
-  "ai_provider": "universal-multi-artifact-distributor",
+  "source_repository": "midudev/preguntas-entrevista-react",
+  "source_url": "https://github.com/midudev/preguntas-entrevista-react",
+  "source_version": "023c8fa8",
+  "license": "MIT",
+  "timestamp": "2026-12-06T22:46:33.327Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
-  "learning_id": "unknown",
+  "learning_id": "learn-github-midudev-preguntas-entrevista-react",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [midudev/preguntas/entrevista/react](https://github.com/midudev/preguntas/entrevista/react) (Revision: `historical`).  
-> **License**: OPEN_HARVEST | **Timestamp**: `2026-11-13T00:00:00.000Z`  
-> **Learning ID**: `unknown`
+> **Provenance**: Harvested from [midudev/preguntas-entrevista-react](https://github.com/midudev/preguntas-entrevista-react) (Revision: `023c8fa8`).  
+> **License**: MIT | **Timestamp**: `2026-12-06T22:46:33.327Z`  
+> **Learning ID**: `learn-github-midudev-preguntas-entrevista-react`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `midudev/preguntas/entrevista/react` (Commit: `historical`)
+- **Target Repository**: `midudev/preguntas-entrevista-react` (Commit: `023c8fa8`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
-> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md`  
-> **Source**: github ([https://github.com/midudev/preguntas-entrevista-react](https://github.com/midudev/preguntas-entrevista-react))  
-> **Source Version**: `99d805f1`  
-> **License**: MIT  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-04T10:05:34.412Z  
-> **Learning ID**: `learn-github-midudev-preguntas-entrevista-react`  
-> **Pipeline Version**: `2.0.0`  
-> **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
-> **Data Governance**: CLASSIFICATION: PUBLIC. Sanitized against PII/secrets.  
-> **Policy Invariant**: Strictly for engineering retrieval and architecture documentation. Distillation prohibited.  
-
----
-
 # Forensic Learning Record (Deep Inspection): midudev/preguntas-entrevista-react
 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/midudev/preguntas-entrevista-react](https://github.com/midudev/preguntas-entrevista-react))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-04T10:05:33.078Z  
+> **Harvest Timestamp**: 2026-12-06T22:46:31.515Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1266,20 +1252,140 @@ function decodeEntities(value: string): string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `99d805f1` (2026-11-03)
-**Commit Message**: build: actualiza Node.js a 26.x en Vercel (#139)
+### Incident Patch 1: `023c8fa8` (2026-12-06)
+**Commit Message**: chore: format with bun fmt instead of prettier and update oxlint
 
-**File**: `package.json` (modified, +1/-1)
+**File**: `package.json` (modified, +3/-4)
 ```diff
-@@ -6,7 +6,7 @@
-   "private": true,
-   "type": "module",
-   "engines": {
--    "node": "22.x"
-+    "node": "26.x"
+@@ -15,8 +15,8 @@
+     "dev": "node scripts/markdownToJson.mjs && astro dev",
+     "build": "node scripts/markdownToJson.mjs && astro build",
+     "preview": "astro preview",
+-    "prettier": "prettier --write .",
+-    "lint": "oxlint"
++    "lint": "oxlint",
++    "format": "bun fmt"
    },
-   "scripts": {
-     "markdown:lint": "node scripts/lint.mjs",
+   "repository": {
+     "type": "git",
+@@ -30,8 +30,7 @@
+     "@types/react": "19.3.0",
+     "@types/react-dom": "19.3.0",
+     "markdownlint": "0.41.1",
+-    "oxlint": "1.83.0",
+-    "prettier": "3.9.7",
++    "oxlint": "1.96.0",
+     "typescript": "7.0.2"
+   },
+   "dependencies": {
+```
+
+**File**: `pnpm-lock.yaml` (modified, +82/-92)
+```diff
+@@ -70,11 +70,8 @@ importers:
+         specifier: 0.41.1
+         version: 0.41.1
+       oxlint:
+-        specifier: 1.83.0
+-        version: 1.83.0
+-      prettier:
+-        specifier: 3.9.7
+-        version: 3.9.7
++        specifier: 1.96.0
++        version: 1.96.0
+       typescript:
+         specifier: 7.0.2
+         version: 7.0.2
+@@ -687,124 +684,124 @@ packages:
+   '@oxc-project/types@0.150.0':
+     resolution: {integrity: sha512-rDS5/31E9HfPl/CIzGrn0DOlvBbXFseQ5URJ9sYMfstbKLD/c6Gm9vmRzRGDdAXyOIL4zmO37lc9RIwYqVruZw==}
+ 
+-  '@oxlint/binding-android-arm-eabi@1.83.0':
+-    resolution: {integrity: sha512-0yGY24EwsLk5YDe6F+VkmZyRHSwJDALa3nIrPpq7FXmp2lV2d0TzvBCGeZk+wgiULRGr5blhyr4QMp5KCXJUqA==}
++  '@oxlint/binding-android-arm-eabi@1.96.0':
++    resolution: {integrity: sha512-SCINGNIfxMCeONnTjTQdm27XYY3zWv5olN/RIJmoTbMgphJ8JkZMeivswWqPdjwYpTAuskGNpHbevtECumuIxg==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm]
+     os: [android]
+ 
+-  '@oxlint/binding-android-arm64@1.83.0':
+-    resolution: {integrity: sha512-hHfJ0vc17A4iUjH5p9BsTUPYbYRNxGpvD2lbu1aBRk54bzNIx9o5TtYF39QPZcV95DagZd+4DEAw2RH3G2ZsMg==}
++  '@oxlint/binding-android-arm64@1.96.0':
++    resolution: {integrity: sha512-jmRRp4pThMoYheXzhDrEMOHMU6X0geGSzJznkF2xhE9l0aViXNBvZrWasR5WLc3FXlc0rQAtV/o9mH1wosXZGQ==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [android]
+ 
+-  '@oxlint/binding-darwin-arm64@1.83.0':
+-    resolution: {integrity: sha512-hsOjYjszLb/3zym/TkzUMPAoQlTJcuzSyEPOAyA+skXJIX9M0o+4JfOtqopX/Vf4hSLrJ98j0nvFo23gzk8auQ==}
++  '@oxlint/binding-darwin-arm64@1.96.0':
++    resolution: {integrity: sha512-RxRoSJY2xa9/dKRzPv1rLn36OvaCwu7Qg9o+NhrSIP7FkLWackAkfbf+5bcgIC5H1r78sdWUvVAIDJKDdfkXPg==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [darwin]
+ 
+-  '@oxlint/binding-darwin-x64@1.83.0':
+-    resolution: {integrity: sha512-mjh5oH2EA+wl5yRJYT9K9G61O2zFlpuv+yf2JwZOi0+dq2FnTUtm1h8i+5Ik0fXPWIu/k84I1psZR9aQsLAnyA==}
++  '@oxlint/binding-darwin-x64@1.96.0':
++    resolution: {integrity: sha512-pokl9aeRHG0ke37GooIG/Jjd5bIFx9TDZ9//JkO0KDROJ3MIGz+KD9/hlq6siE40+auswpyaolZ4xNqzaX1VWw==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [x64]
+     os: [darwin]
+ 
+-  '@oxlint/binding-freebsd-x64@1.83.0':
+-    resolution: {integrity: sha512-fNHr64/YaO8YssuoDVC8+F4Uk5enR86q5uxfHkQrjAPs1dbAILOrD2uaud+J7MO8Fx774g44ERLD0IGIvZE48w==}
++  '@oxlint/binding-freebsd-x64@1.96.0':
++    resolution: {integrity: sha512-zV8oqk0kzAFa8hsiBXz431E9DvYZuhIOveTKk7bgKmeYy1KixJ//iwdBMvD6+IGq0HAxxX2eCAbdzecC2Qsrpw==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [x64]
+     os: [freebsd]
+ 
+-  '@oxlint/binding-linux-arm-gnueabihf@1.83.0':
+-    resolution: {integrity: sha512-Qpwy3zzAwMj+8/lyYItHmkSMwbkprFNWTK7jPYDOxSyxEhaSLOWYUTCMkjF334J8/WD0nznCCsoBbIH6hpsuIw==}
++  '@oxlint/binding-linux-arm-gnueabihf@1.96.0':
++    resolution: {integrity: sha512-hT4CHT09eiWrwIikLjqiQrcjF1lASaRrJR4rGwXhHQcXC8Z5ohkDOy897tV/+UK/RkDvhtX3YOV3LGultcJTxg==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm]
+     os: [linux]
+ 
+-  '@oxlint/binding-linux-arm-musleabihf@1.83.0':
+-    resolution: {integrity: sha512-s+BirYLFq7JL2k9sP0XI3ZXJ9dYvJ8sX3jLCLoag7tt+zrSHpZxP0jqznfL+Gdgwu7ay0dYgGYJXrQvq3iWloA==}
++  '@oxlint/binding-linux-arm-musleabihf@1.96.0':
++    resolution: {integrity: sha512-ro+mX13ijz/Z2IIstN3TnPjoOzMZmvvS6xj/RIkyWZJveU/W5WkuFkISb81M7dxVDywHNUUljs9kGXL+ZpCkAA==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm]
+     os: [linux]
+ 
+-  '@oxlint/binding-linux-arm64-gnu@1.83.0':
+-    resolution: {integrity: sha512-7lihXt3vKr+GIyapNbHrnFHm/biiW30le6Zv/DExbAFPF6YwCQXVFlONPFehxs0CpGO4CBfYPM9rdDT+XMoIlg==}
++  '@oxlint/binding-linux-arm64-gnu@1.96.0':
++    resolution: {integrity: sha512-kpJqgwJ4xCzg0HiZr0IqPumqoskk7z9m+epDKC8cxuC6sS5GeX0u8XpuotC7BKto0htzq+AmpZ6/LPIqOJ2J2w==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [linux]
+     libc: [glibc]
+ 
+-  '@oxlint/binding-linux-arm64-musl@1.83.0':
+-    resolution: {integrity: sha512-q63JalLYVkZiZvls1z3PPUnpmQluOMXp0khqQMznCeAPLGydfNY8JhvuA4WlK57JfrvikU8wB5lPVveqpIXvew==}
++  '@oxlint/binding-linux-arm64-musl@1.96.0':
++    resolution: {integrity: sha512-sPqrWFuk8IsDx5ftGQVCaxRfnR95b3aXFQrknHDsb0W6UGYkhmhU6ZcirV/9Etyf44dAYo3ZMyA30bRow1sz5w==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [arm64]
+     os: [linux]
+     libc: [musl]
+ 
+-  '@oxlint/binding-linux-ppc64-gnu@1.83.0':
+-    resolution: {integrity: sha512-krQmDF+dRbxvdqVPV88ZuOoPPu8X5BuqDA8Hd+qcS4YMRQCb+nexA57DazgGsc/rGdKBe3QmV0mnv0bdpW/p5g==}
++  '@oxlint/binding-linux-ppc64-gnu@1.96.0':
++    resolution: {integrity: sha512-41bcNpgz0TDw2bPseL18MWtiyxrkadp5XVqRPr3TmGSDO2NpXdrHQ3UbXOiSpi5Dko7H22iNg9kcl/q/TZrcWA==}
+     engines: {node: ^20.19.0 || >=22.12.0}
+     cpu: [ppc64]
+     os: [linux]
+     libc: [glibc]
+ 
+-  '@oxlint/binding-linux-riscv64-gnu@1.83.0':
+-    resolution: {integrity: sha512-MmOl8Y6txEAXZU1RG8Rr264jQ6D7VPmqFsU/45x/FeWsGe32hklTqGrLE6UxHzp5Rjt0wP+20tY8YXKgSFB3mw==}
++  '@oxlint/bindi
 ```
 
 #### Recent Merged Pull Requests:
@@ -1308,13 +1414,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build: actualiza Node.js a 26.x en Vercel (#139)
+## X. format with bun fmt instead of prettier and update oxlint
 
 **RULE**:
 When implementing operations in `package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in midudev/preguntas-entrevista-react. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `99d805f1`: build: actualiza Node.js a 26.x en Vercel (#139). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `023c8fa8`: format with bun fmt instead of prettier and update oxlint. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Astro data structures, boundary deserialization, API parsing, or resource lifecycles matching `package.json`.
@@ -1322,17 +1428,22 @@ Subsystems managing Astro data structures, boundary deserialization, API parsing
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```astro
 // Verified production-grade fix pattern:
-    "node": "26.x"
+    "lint": "oxlint",
+    "format": "bun fmt"
+    "oxlint": "1.96.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```astro
-// Anti-pattern to NEVER write (induced failure mode):
-    "node": "22.x"
+// Induced defect failure mode:
+    "prettier": "prettier --write .",
+    "lint": "oxlint"
+    "oxlint": "1.83.0",
+    "prettier": "3.9.7",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `99d805f1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `023c8fa8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

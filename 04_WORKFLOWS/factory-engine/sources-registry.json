@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T22:35:56.003Z",
-    "lastVerified": "2026-12-06T22:35:56.003Z",
+    "lastChecked": "2026-12-06T22:46:41.207Z",
+    "lastVerified": "2026-12-06T22:46:41.207Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -326,8 +326,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T21:46:51.993Z",
-    "lastVerified": "2026-12-06T21:46:51.993Z",
+    "lastChecked": "2026-12-06T22:46:36.683Z",
+    "lastVerified": "2026-12-06T22:46:36.683Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1005,22 +1005,21 @@
     "lastVerified": "2026-12-06T18:19:03.239Z"
   },
   "rustls-rustls": {
-    "name": "rustls",
+    "name": "rustls/rustls",
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T16:22:46.516Z",
-    "lastVerified": "2026-12-06T16:22:46.516Z",
+    "lastChecked": "2026-12-06T22:46:36.271Z",
+    "lastVerified": "2026-12-06T22:46:36.271Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
-    "contentHash": "a948a509794608b0f659c3225d445a51f263d98ba16221223ab960ee2e72dc84",
+    "contentHash": "d69961926794340e21e0a093fe3cf8266879c00788da3f2b25ef0ec33460eb2a",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "1a35084b"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "influxdata-influxdb": {
     "name": "influxdb",
@@ -2652,8 +2651,8 @@
     "officialUrl": "https://github.com/Permify/permify",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T22:11:23.411Z",
-    "lastVerified": "2026-12-05T22:11:23.411Z",
+    "lastChecked": "2026-12-06T22:46:29.234Z",
+    "lastVerified": "2026-12-06T22:46:29.234Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-permify-permify",
@@ -4309,11 +4308,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "midudev-preguntas-entrevista-react": {
-    "name": "preguntas-entrevista-react",
+    "name": "midudev/preguntas-entrevista-react",
     "officialUrl": "https://github.com/midudev/preguntas-entrevista-react",
-    "lastChecked": "2026-12-04T03:13:24.868Z",
-    "revisionIdentifier": "99d805f1",
-    "lastVerified": "2026-12-04T03:13:24.868Z"
+    "sourceType": "github",
+    "technology": "Astro",
+    "lastChecked": "2026-12-06T22:46:31.515Z",
+    "lastVerified": "2026-12-06T22:46:31.515Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-midudev-preguntas-entrevista-react",
+    "contentHash": "6871cabbefb2e616e07dbf2f94086c7204eb31ffcb205629a111a2f17421b8e6",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "go-eagle-eagle": {
     "name": "eagle",
@@ -5259,9 +5268,9 @@
   "tokio-rs-console": {
     "name": "console",
     "officialUrl": "https://github.com/tokio-rs/console",
-    "lastChecked": "2026-12-05T13:49:15.142Z",
+    "lastChecked": "2026-12-06T22:46:21.737Z",
     "revisionIdentifier": "b59758e5",
-    "lastVerified": "2026-12-05T13:49:15.142Z"
+    "lastVerified": "2026-12-06T22:46:21.737Z"
   },
   "hf-deepseek-ai-deepseek-v3": {
     "name": "deepseek-ai/DeepSeek-V3",
@@ -6727,8 +6736,8 @@
     "officialUrl": "https://github.com/MariaDB/server",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-05T20:32:35.630Z",
-    "lastVerified": "2026-12-05T20:32:35.630Z",
+    "lastChecked": "2026-12-06T22:46:34.682Z",
+    "lastVerified": "2026-12-06T22:46:34.682Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mariadb-server",
@@ -9973,9 +9982,9 @@
   "alfa546-crawler": {
     "name": "Crawler",
     "officialUrl": "https://github.com/alfa546/Crawler",
-    "lastChecked": "2026-12-02T19:01:53.883Z",
+    "lastChecked": "2026-12-06T22:46:24.202Z",
     "revisionIdentifier": "8d10a017",
-    "lastVerified": "2026-12-02T19:01:53.883Z"
+    "lastVerified": "2026-12-06T22:46:24.202Z"
   },
   "thebaselab-codeapp": {
     "name": "codeapp",

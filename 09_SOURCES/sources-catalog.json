@@ -2693,10 +2693,10 @@
     "repository": "rustls/rustls",
     "platform": "github",
     "sourceUrl": "https://github.com/rustls/rustls",
-    "sourceVersion": "1a35084b",
+    "sourceVersion": "713a71d3",
     "license": "NOASSERTION",
-    "contentHash": "a948a509794608b0f659c3225d445a51f263d98ba16221223ab960ee2e72dc84",
-    "lastHarvestedAt": "2026-12-04T23:04:39.267Z",
+    "contentHash": "d69961926794340e21e0a093fe3cf8266879c00788da3f2b25ef0ec33460eb2a",
+    "lastHarvestedAt": "2026-12-06T22:46:37.688Z",
     "learningId": "learn-github-rustls-rustls"
   },
   "liyupi-yu-ai-agent": {
@@ -5053,10 +5053,10 @@
     "repository": "midudev/preguntas-entrevista-react",
     "platform": "github",
     "sourceUrl": "https://github.com/midudev/preguntas-entrevista-react",
-    "sourceVersion": "99d805f1",
+    "sourceVersion": "023c8fa8",
     "license": "MIT",
-    "contentHash": "ad8d209cee9e442eec64672dabbcac79c3382128097eefd9782ef809a98d4f6f",
-    "lastHarvestedAt": "2026-11-04T10:05:35.243Z",
+    "contentHash": "6871cabbefb2e616e07dbf2f94086c7204eb31ffcb205629a111a2f17421b8e6",
+    "lastHarvestedAt": "2026-12-06T22:46:33.050Z",
     "learningId": "learn-github-midudev-preguntas-entrevista-react"
   },
   "orange-cyberdefense-goad": {

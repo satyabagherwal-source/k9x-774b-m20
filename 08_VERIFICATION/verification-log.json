@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-FEO8",
-    "timestamp": "2026-12-04T23:34:53.192Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "d735af27f38700360838c7f0b5da8cda957bed92a644a06e1885d3f784319209",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-S8RM",
-    "timestamp": "2026-12-04T23:44:52.066Z",
-    "repository": "strata-engine/Inkling-2-Mini-Strata",
-    "learningId": "learn-huggingface-strata-engine-inkling-2-mini-strata",
-    "contentHash": "302e58c525c4d751e570f1978860fa815963c72a18558be225e8a424d0de6235",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-SADT",
     "timestamp": "2026-12-04T23:44:54.161Z",
     "repository": "EL4CTEO/fast-anything",
@@ -7492,6 +7462,36 @@
     "contentHash": "651a076609ee34cc2c32ed4c0fa96ad920dbb82251a3f2363107356e19999b8e",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-KY8L",
+    "timestamp": "2026-12-06T22:46:33.045Z",
+    "repository": "midudev/preguntas-entrevista-react",
+    "learningId": "learn-github-midudev-preguntas-entrevista-react",
+    "contentHash": "6871cabbefb2e616e07dbf2f94086c7204eb31ffcb205629a111a2f17421b8e6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-L1TF",
+    "timestamp": "2026-12-06T22:46:37.683Z",
+    "repository": "rustls/rustls",
+    "learningId": "learn-github-rustls-rustls",
+    "contentHash": "d69961926794340e21e0a093fe3cf8266879c00788da3f2b25ef0ec33460eb2a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

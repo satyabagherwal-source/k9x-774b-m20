@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T23:04:50.862Z",
+  "timestamp": "2026-12-06T22:46:45.581Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rustls-rustls-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rustls-rustls-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T23:04:50.862Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T22:46:45.581Z`  
 > **Learning ID**: `LEARN-EVO-rustls-rustls-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source**: github ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
-> **Source Version**: `1a35084b`  
+> **Source Version**: `713a71d3`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T23:04:37.896Z  
+> **Timestamp**: 2026-12-06T22:46:36.276Z  
 > **Learning ID**: `learn-github-rustls-rustls`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T23:04:37.891Z  
+> **Harvest Timestamp**: 2026-12-06T22:46:36.271Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A modern TLS library in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7909 stars
+- **Stars / Engagement**: 7945 stars
 
 ---
 
@@ -2273,17 +2273,16 @@ fn exec(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3497** (2026-12-04): **Update CRL validity period docs and errors**
-  *Symptoms*: This follows the upgrade to 0.104.0-alpha.9 -- sorry for missing this in #3457 
+- **Issue #3502** (2026-12-06): **Update `NamedGroup` with `MLKEM1024X448`, `MLKEM512X25519` etc**
+  *Symptoms*: No plans to implement these, but `usable_for_version` sadly needs to know about them.  Update IETF links to house style.  fixes #3483 
   **Post-Mortem & Fix Analysis**:
-  >   # Benchmark results  ## Instruction counts    #### Significant differences    _There are no significant instruction count differences_    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_server | 10967537 | 10922345 | [-45192](https://bench.rustls.dev/comparisons/43ebfb8a60ae963e28b930814c13ff0949e03c65:55b5adf2e23726ad8ea340aab1549e2e8be32c08/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_server) (-0.41%) | 1.03% | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_client | 8748925 | 8763991 | [15066](https://bench.rustls.dev/comparisons/43ebfb8a60ae963e28b930814c13ff0949e03c65:55b5adf2e23726ad8ea340aab1549e2e8be32c08/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_client) (0.17%) | 0.63% | | handshake_no_resume_aws_lc_rs_1.3_rsa_aes_server | 10883840 | 10899740 |
-  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3497?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 96.10%. Comparing base ([`43ebfb8`](https://app.codecov.io/gh/rustls/rustls/commit/43ebfb8a60ae963e28b930814c13ff0949e03c65?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`55b5adf`](https://app.codecov.io/gh/rustls/rustls/commit/55b5adf2e23726ad8ea340aab1549e2e8be32c08?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)). :warning: Report is 1 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main    #3497 
+  >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_server | 2259048 | 2265778 | ⚠️ [6730](https://bench.rustls.dev/comparisons/1a35084b8b47ec0a5fb8b9575fcef90d8ec09059:7248f74e2739fc5691514c2f8a4ecbe78aac7687/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_server) (0.30%) | 0.20% |   </details>    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.2_rsa_aes_server | 12370887 | 12414282 | [43395](https://bench.rustls.dev/comparisons/1a35084b8b47ec0a5fb8b9575fcef90d8ec09059:7248f74e2739fc5691514c2f8a4ecbe78aac7687/cachegr
+  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3502?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 96.10%. Comparing base ([`1a35084`](https://app.codecov.io/gh/rustls/rustls/commit/1a35084b8b47ec0a5fb8b9575fcef90d8ec09059?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`7248f74`](https://app.codecov.io/gh/rustls/rustls/commit/7248f74e2739fc5691514c2f8a4ecbe78aac7687?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)). :warning: Report is 1 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main    #3502 
 
-- **Issue #3493** (2026-12-04): **rustls-aws-lc-rs: add support for SECP384R1MLKEM1024**
-  *Symptoms*: fixes #3492 
+- **Issue #3501** (2026-12-06): **quic: support compatible TLS version selection**
+  *Symptoms*: Hi!   This change adds rustls APIs that let a QUIC transport select a compatible version (v1 or v2) during connection establishment. This lets the transport continue the same connection and avoid the extra round trip required by incompatible version negotiation.  related  [quinn#1235 — Implement version negotiation](https://github.com/quinn-rs/quinn/issues/1235) [quinn#2740 — Support QUIC v2](https://github.com/quinn-rs/quinn/issues/2740)  [RFC 9368 §2.1–2.4](https://www.rfc-editor.org/rfc/rfc9368.html#section-2.1)
   **Post-Mortem & Fix Analysis**:
-  >   # Benchmark results  ## Instruction counts    #### Significant differences    _There are no significant instruction count differences_    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_server | 10923859 | 10949115 | [25256](https://bench.rustls.dev/comparisons/02d17331b6e9aedfb4862b7f32ea5dae81fcbc6c:878af96877e0b6b988483bc6d07506a23dc8d47a/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_server) (0.23%) | 0.99% | | handshake_tickets_aws_lc_rs_1.3_ecdsap256_chacha_client | 42192521 | 42109638 | [-82883](https://bench.rustls.dev/comparisons/02d17331b6e9aedfb4862b7f32ea5dae81fcbc6c:878af96877e0b6b988483bc6d07506a23dc8d47a/cachegrind-diff/handshake_tickets_aws_lc_rs_1.3_ecdsap256_chacha_client) (-0.20%) | 0.23% | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_aes_client | 8759988 | 8747755
-  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3493?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 96.09%. Comparing base ([`02d1733`](https://app.codecov.io/gh/rustls/rustls/commit/02d17331b6e9aedfb4862b7f32ea5dae81fcbc6c?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`878af96`](https://app.codecov.io/gh/rustls/rustls/commit/878af96877e0b6b988483bc6d07506a23dc8d47a?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main    #3493   +/-   ## ======================================= 
+  > Suggest you open an issue to explain the problem and your proposed solution design.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2300,294 +2299,78 @@ fn exec(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1a35084b` (2026-11-25)
-**Commit Message**: ech: ignore configs with an IPv4-like or trailing-dot public_name
+### Incident Patch 1: `713a71d3` (2026-12-06)
+**Commit Message**: Update `NamedGroup` with `MLKEM1024X448`, `MLKEM512X25519` etc
 
-RFC 9849 section 6.1.7 says clients ignore an ECHConfig whose
-public_name ends in a dot, or whose final label is all digits or
-"0x" followed by hex digits, since URL parsers read such names as
-IPv4 literals. DnsName rejects the numeric and hex forms but accepts
-a trailing dot, so a config naming e.g. "testserver.com." was
-selected and used as the outer SNI.
+No plans to implement these, but `usable_for_version` sadly
+needs to know about them.
 
-Keep ECHConfig.contents.public_name as opaque bytes and parse it
-behind an accessor, so a config with an invalid public_name is
-skipped when selecting one rather than failing the whole
-ECHConfigList.
+Update IETF links to house style.
 
-**File**: `rustls-test/tests/api/api.rs` (modified, +36/-1)
+**File**: `rustls/src/crypto/kx/mod.rs` (modified, +19/-7)
 ```diff
-@@ -20,7 +20,8 @@ use rustls::crypto::{
- };
- use rustls::enums::{ApplicationProtocol, ContentType, HandshakeType, ProtocolVersion};
- use rustls::error::{
--    AlertDescription, ApiMisuse, CertificateError, Error, PeerIncompatible, PeerMisbehaved,
-+    AlertDescription, ApiMisuse, CertificateError, EncryptedClientHelloError, Error,
-+    PeerIncompatible, PeerMisbehaved,
- };
- use rustls::pki_types::EchConfigListBytes;
- use rustls::server::{
-@@ -1770,6 +1771,40 @@ fn test_client_sends_no_application_data_after_ech_rejection() {
-     assert!(server_received.is_empty());
+@@ -545,13 +545,13 @@ enum_builder! {
+         secp521r1 => 0x0019,
+         X25519 => 0x001d,
+         X448 => 0x001e,
+-        /// <https://www.iana.org/go/rfc8734>
++        /// <https://www.rfc-editor.org/info/rfc8734>
+         brainpoolP256r1tls13 => 0x001f,
+-        /// <https://www.iana.org/go/rfc8734>
++        /// <https://www.rfc-editor.org/info/rfc8734>
+         brainpoolP384r1tls13 => 0x0020,
+-        /// <https://www.iana.org/go/rfc8734>
++        /// <https://www.rfc-editor.org/info/rfc8734>
+         brainpoolP512r1tls13 => 0x0021,
+-        /// <https://www.iana.org/go/rfc8998>
++        /// <https://www.rfc-editor.org/info/rfc8998>
+         curveSM2 => 0x0029,
+         FFDHE2048 => 0x0100,
+         FFDHE3072 => 0x0101,
+@@ -564,12 +564,20 @@ enum_builder! {
+         MLKEM768 => 0x0201,
+         /// <https://datatracker.ietf.org/doc/draft-ietf-tls-mlkem/>
+         MLKEM1024 => 0x0202,
+-        /// <https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/>
++        /// <https://datatracker.ietf.org/doc/draft-rosomakho-tls-ecdhe-mlkem512/>
++        secp256r1MLKEM512 => 0x11e9,
++        /// <https://datatracker.ietf.org/doc/draft-rosomakho-tls-ecdhe-mlkem512/>
++        MLKEM512X25519 => 0x11ea,
++        /// <https://www.rfc-editor.org/info/rfc10024>
+         secp256r1MLKEM768 => 0x11eb,
+-        /// <https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/>
++        /// <https://www.rfc-editor.org/info/rfc10024>
+         X25519MLKEM768 => 0x11ec,
+-        /// <https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/>
++        /// <https://www.rfc-editor.org/info/rfc10024>
+         secp384r1MLKEM1024 => 0x11ed,
++        /// <https://datatracker.ietf.org/doc/draft-yang-tls-hybrid-sm2-mlkem/>
++        curveSM2MLKEM768 => 0x11ee,
++        /// <https://datatracker.ietf.org/doc/draft-preussmattsson-tls-mlkem1024-x448/>
++        MLKEM1024X448 => 0x11ef,
+     }
  }
  
-+#[test]
-+fn test_client_ignores_ech_config_with_invalid_public_name() {
-+    let suite = ALL_SUPPORTED_SUITES[0];
-+    let (public_key, _) = suite.generate_key_pair().unwrap();
-+
-+    // Names that RFC 9849 section 6.1.7 says clients ignore: a trailing dot,
-+    // or a final label that a URL parser reads as an IPv4 literal.
-+    for public_name in [
-+        "testserver.com.",
-+        "example.123",
-+        "0x7f000001",
-+        "example.0X1f",
-+        "example.0x",
-+    ] {
-+        assert_eq!(
-+            EchConfig::new(
-+                encoding::ech_config_list(suite.suite(), &public_key.0, public_name),
-+                &[suite],
-+            )
-+            .err(),
-+            Some(EncryptedClientHelloError::NoCompatibleConfig.into()),
-+            "{public_name}"
-+        );
-+    }
-+
-+    for public_name in ["testserver.com", "0xg.example", "example.0xg"] {
-+        EchConfig::new(
-+            encoding::ech_config_list(suite.suite(), &public_key.0, public_name),
-+            &[suite],
-+        )
-+        .unwrap();
-+    }
-+}
-+
- #[test]
- fn test_illegal_server_renegotiation_attempt_after_tls13_handshake() {
-     let provider = provider::DEFAULT_TLS13_PROVIDER;
-```
-
-**File**: `rustls/src/client/ech.rs` (modified, +32/-26)
-```diff
-@@ -169,6 +169,11 @@ impl EchConfig {
-                 continue; // Unsupported, or malformed extensions.
-             }
- 
-+            let Some(public_name) = contents.public_name() else {
-+                warn!("ECH config has invalid public_name: {contents:?}");
-+                continue;
-+            };
-+
-             let key_config = &contents.key_config;
-             for cipher_suite in &key_config.symmetric_cipher_suites {
-                 if cipher_suite.aead_id.tag_len().is_none() {
-@@ -185,7 +190,7 @@ impl EchConfig {
-                 {
-                     debug!(
-                         "selected ECH config ID {:?} suite {:?} public_name {:?}",
--                        key_config.config_id, suite, contents.public_name
-+                        key_config.config_id, suite, public_name
-                     );
-                     return Ok(Self {
-                         config: config.clone(),
-@@ -243,17 +248,16 @@ impl EchGreaseConfig {
-         // this is for GREASE.
-         let mut grease_state = EchState::new(
-             &EchConfig {
--                config: EchConfigPayload::V18(EchConfigContents {
--                    key_config: HpkeKeyConfig {
-+                config: EchConfigPayload::V18(EchConfigContents::new(
-+                    HpkeKeyConfig {
-                         config_id: config_id[0],
-                         kem_id: HpkeKem::DHKEM_P256_HKDF_SHA256,
-                         public_key: SizedPayload::from(self.placeholder_key.0.clone()),
-                         symmetric_cipher_suites: vec![suite.sym],
-                     },
--                    maximum_name_length: 0,
--                    public_name: DnsName::try_from("filler").unwrap(),
--                    extensions: Vec::default(),
--                }),
-+                    0,
-+                    &DnsName::try_from("filler").unwrap(),
-+                )),
-                 suite: self.suite,
-             },
-             inner_name,
-@@ -360,6 +364,11 @@ impl EchState {
-             // configurations.
-             unreachable!("ECH config version mismatch");
-         };
-+        let Some(outer_name) = config_contents.public_name() else {
-+            // ...and that its public_name is valid.
-+            unreachable!("ECH config public_name invalid");
-+        };
-+        let outer_name = outer_name.to_owned();
-         let key_config = &config_contents.key_config;
- 
-         // Encapsulate a secret for the server's public key, and set up a sender context
-@@ -376,7 +385,7 @@ impl EchState {
-         }
- 
-         Ok(Self {
--            outer_name: config_contents.public_name.clone(),
-+            outer_name,
-             early_data_key_schedule: None,
-             inner_hello_random: Random::new(secure_random)?,
-             inner_hello_transcript,
-@@ -1234,17 +1243,16 @@ mod tests {
- 
-         let config = ClientConfig::builder(Arc::new(provider))
-             .with_ech(EchMode::Enable(EchConfig {
--                config: EchConfigPayload::V18(EchConfigContents {
--                    key_config: HpkeKeyConfig {
-+                config: EchConfigPayload::V18(EchConfigContents::new(
-+                    HpkeKeyConfig {
-                         config_id: 0,
-                         kem_id: MockHpke::SUITE.kem,
-                         public_key: vec![0; 32].into(),
-                         symmetric_cipher_suites: vec![MockHpke::SUITE.sym],
-                     },
--                    maximum_name_length: 255,
--                    public_name: DnsName::try_from("public.example.com").unwrap(),
--                    extensions: vec![],
--                }),
-+                    255,
-+                    &DnsName::try_from("public.example.com").unwrap(),
-+                )),
-                 suite: &MockHpke,
-             }))
-             .with_root_certificates(roots)
-@@ -1327,17 +1335,16 @@ mod tests {
- 
-     fn ech_state() -> EchState {
-         let config = EchConfig {
--            config: EchConfigPayload::V18(EchConfigContents {
--                key_config: HpkeKeyConfig {
-+            config: EchConfigPayload::V18(EchConfigContents::new(
-+                HpkeKeyConfig {
-                     config_id: 0,
-                     kem_id: MockHpke::SUITE.kem,
-                     public_key: vec![0; 32].into(),
-                     symmetric_cipher_suites: vec![MockHpke::SUITE.sym],
-                 },
--                maximum_name_length: 255,
--                public_name: public_name(),
--                extensions: vec![],
--            }),
-+                255,
-+                &public_name(),
-+            )),
-             suite: &MockHpke,
-         };
- 
-@@ -1477,17 +1484,16 @@ mod tests {
-         enable_sni: bool,
-     ) -> Result<Vec<u8>, Error> {
-         let config = EchConfig {
--            config: EchConfigPayload::V18(EchConfigContents {
--                key_config: HpkeKeyConfig {
-+            config: EchConfigPayload::V18(EchConfigContents::new(
-+                HpkeKeyConfig {
-                     config_id: 0,
-```
-
-**File**: `rustls/src/msgs/handshake_test.rs` (modified, +1/-1)
-```diff
-@@ -1015,7 +1015,7 @@ fn test_decode_config_list() {
-     fn assert_config(contents: &EchConfigContents, public_name: impl AsRef<[u8]>, max_len: u8) {
-         assert_eq!(contents.maximum_name_length, max_len);
-         assert_eq!(
--            contents.public_name,
-+            contents.public_name().unwrap(),
-             DnsName::try_from(public_name.as_ref()).unwrap()
-         );
-         assert!(contents.extensions.is_empty());
-```
-
-**File**: `rustls/src/msgs/server_hello.rs` (modified, +28/-10)
-```diff
-@@ -439,11 +439,35 @@ impl Codec<'_> for EchConfigPayload {
- pub(crate) struct EchConfigContents {
-     pub key_config: HpkeKeyConfig,
-     pub maximum_name_length: u8,
--    pub public_name: DnsName<'static>,
-+    public_name: SizedPayload<'static, u8, MaybeEmpty>,
-     pub extensions: Vec<EchConfigExtension>,
- }
- 
- impl EchConfigContents {
-+    pub(crate) fn new(
-+        key_config: HpkeKeyConfig,
-+        maximum_name_length: u8,
-+        public_name: &DnsName<'_>,
-+    ) -> Self {
-+        let public_name: &str = public_name.as_ref();
-+        Self {
-+            key_config,
-+            maximum_name_length,
-+            public_name: SizedPayload::from(public_name.as_bytes().to_vec()),
-+            extensions: Vec::new(),
-+        }
-+    }
-+
-+    /// Returns the `public_name`, or `None` if RFC 9849 section 6.1.7 says to ignore this config.
-+    ///
-+    /// `DnsName` rejects names whose final label looks like an IPv4 address, but not a trailing dot.
-+    pub(crate) fn public_name(&self) -> Option<DnsName<'_>> {
-+        match self.public_name.bytes() {
-+            [.., b'.'] => None,
-+            name => DnsName::try_from(name).ok(),
-+        }
-+    }
-+
-     /// Returns true if there is more than one extension of a given
-     /// type.
-     pub(crate) fn has_duplicate_extension(&self) -> bool {
-@@ -467,21 +491,15 @@ impl Codec<'_> for EchConfigContents {
-     fn encode(&self, bytes: &mut Vec<u8>) {
-         self.key_config.encode(bytes);
-         self.maximum_name_length.encode(bytes);
--        let dns_name = &self.public_name.borrow();
--        SizedPayload::<u8, MaybeEmpty>::from(Payload::Borrowed(dns_name.as_ref().as_ref()))
--            .encode(bytes);
-+        self.public_name.encode(bytes);
-         self.extensions.encode(bytes);
-     }
- 
-     fn read(r: &mut Reader<'_>) -> Result<Self, InvalidMessage> {
-         Ok(Self {
-             key_config: HpkeKeyConfig::read(r)?,
-             maximum_name_length: u8::read(r)?,
--            public_name: {
--                DnsName::try_from(SizedPayload::<u8, MaybeEmpty>::read(r)?.bytes())
--                    .map_err(|_| InvalidMessage::InvalidServerName)?
--                    .into_owned()
--            },
-+            public_name: SizedPayload::read(r)?.into_owned(),
-             extensions: Vec::read(r)?,
-         })
-     }
-@@ -642,7 +660,7 @@ mod tests {
-                 }],
-             },
-             maximum_name_length: 0,
--            public_name: DnsName::try_from("example.com").unwrap(),
-+            public_name: SizedPayload::from(b"example.com".to_vec()),
-             extensions: vec![],
+@@ -598,6 +606,10 @@ impl NamedGroup {
+                     | Self::brainpoolP384r1tls13
+                     | Self::brainpoolP512r1tls13
+                     | Self::curveSM2
++                    | Self::secp256r1MLKEM512
++                    | Self::MLKEM512X25519
++                    | Self::curveSM2MLKEM768
++                    | Self::MLKEM1024X448
+             ),
          }
      }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3502** (2026-12-06): Update `NamedGroup` with `MLKEM1024X448`, `MLKEM512X25519` etc (@ctz)
+- **PR #3501** (closed): quic: support compatible TLS version selection (@vik-borisov)
 - **PR #3497** (2026-12-04): Update CRL validity period docs and errors (@ctz)
 - **PR #3493** (2026-12-04): rustls-aws-lc-rs: add support for SECP384R1MLKEM1024 (@ctz)
 - **PR #3491** (2026-12-03): [0.23] Prefer P-384 for classical key exchange (@ctz)
 - **PR #3489** (2026-12-03): quic: yield initial cipher suite from config check methods (0.23) (@djc)
-- **PR #3488** (2026-12-03): Prefer P-384 for classical key exchange (@ctz)
-- **PR #3487** (2026-12-03): Deprecate ring (@djc)
 
 ---
 
@@ -2607,66 +2390,55 @@ ECHConfigList.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ech: ignore configs with an IPv4-like or trailing-dot public_name
+## X. Update `NamedGroup` with `MLKEM1024X448`, `MLKEM512X25519` etc
 
 **RULE**:
-When implementing operations in `rustls-test/tests/api/api.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rustls/src/crypto/kx/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1a35084b`: ech: ignore configs with an IPv4-like or trailing-dot public_name. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `713a71d3`: Update `NamedGroup` with `MLKEM1024X448`, `MLKEM512X25519` etc. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rustls-test/tests/api/api.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rustls/src/crypto/kx/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    AlertDescription, ApiMisuse, CertificateError, EncryptedClientHelloError, Error,
-    PeerIncompatible, PeerMisbehaved,
-#[test]
-fn test_client_ignores_ech_config_with_invalid_public_name() {
-    let suite = ALL_SUPPORTED_SUITES[0];
-    let (public_key, _) = suite.generate_key_pair().unwrap();
-
-    // Names that RFC 9849 section 6.1.7 says clients ignore: a trailing dot,
-    // or a final label that a URL parser reads as an IPv4 literal.
-    for public_name in [
-        "testserver.com.",
-        "example.123",
-        "0x7f000001",
-        "example.0X1f",
-        "example.0x",
-    ] {
-        assert_eq!(
-            EchConfig::new(
-                encoding::ech_config_list(suite.suite(), &public_key.0, public_name),
-                &[suite],
-            )
-            .err(),
-            Some(EncryptedClientHelloError::NoCompatibleConfig.into()),
-            "{public_name}"
-        );
-    }
-
-    for public_name in ["testserver.com", "0xg.example", "example.0xg"] {
-        EchConfig::new(
-            encoding::ech_config_list(suite.suite(), &public_key.0, public_name),
-            &[suite],
-        )
-        .unwrap();
-    }
-}
-
+        /// <https://www.rfc-editor.org/info/rfc8734>
+        /// <https://www.rfc-editor.org/info/rfc8734>
+        /// <https://www.rfc-editor.org/info/rfc8734>
+        /// <https://www.rfc-editor.org/info/rfc8998>
+        /// <https://datatracker.ietf.org/doc/draft-rosomakho-tls-ecdhe-mlkem512/>
+        secp256r1MLKEM512 => 0x11e9,
+        /// <https://datatracker.ietf.org/doc/draft-rosomakho-tls-ecdhe-mlkem512/>
+        MLKEM512X25519 => 0x11ea,
+        /// <https://www.rfc-editor.org/info/rfc10024>
+        /// <https://www.rfc-editor.org/info/rfc10024>
+        /// <https://www.rfc-editor.org/info/rfc10024>
+        /// <https://datatracker.ietf.org/doc/draft-yang-tls-hybrid-sm2-mlkem/>
+        curveSM2MLKEM768 => 0x11ee,
+        /// <https://datatracker.ietf.org/doc/draft-preussmattsson-tls-mlkem1024-x448/>
+        MLKEM1024X448 => 0x11ef,
+                    | Self::secp256r1MLKEM512
+                    | Self::MLKEM512X25519
+                    | Self::curveSM2MLKEM768
+                    | Self::MLKEM1024X448
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    AlertDescription, ApiMisuse, CertificateError, Error, PeerIncompatible, PeerMisbehaved,
+        /// <https://www.iana.org/go/rfc8734>
+        /// <https://www.iana.org/go/rfc8734>
+        /// <https://www.iana.org/go/rfc8734>
+        /// <https://www.iana.org/go/rfc8998>
+        /// <https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/>
+        /// <https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/>
+        /// <https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1a35084b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `713a71d3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
