@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T03:25:36.107Z",
+  "last_updated": "2026-12-06T03:35:36.632Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -155,14 +155,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
-      "content_hash": "59d5240b6303d3bc25561bc394112d498bdffc131c2f04036485872b02100598",
-      "verified_at": "2026-12-02T05:11:01.892Z",
+      "content_hash": "16e5bbd1b0d325c4e9ed8559969990d75b19eff8035ed00288d3d7f9f29516b8",
+      "verified_at": "2026-12-06T03:35:35.060Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T05:11:01.892Z"
+      "last_updated": "2026-12-06T03:35:35.060Z"
     },
     "LiquidAI/d1-3B": {
       "repository": "LiquidAI/d1-3B",
@@ -19551,14 +19551,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xevrion-hatchzip",
-      "content_hash": "a5ba2f3d78bdfa682281216f4176bf34f040b17fff0fb975ac5170482c445732",
-      "verified_at": "2026-12-04T23:24:47.158Z",
+      "content_hash": "2b52b9915d28bae0970067bd90b7793b840675ea459d403f9cb7bef4168ea2c3",
+      "verified_at": "2026-12-06T03:35:36.631Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T23:24:47.159Z"
+      "last_updated": "2026-12-06T03:35:36.631Z"
     },
     "thejagstudio/tessera-small": {
       "repository": "thejagstudio/tessera-small",

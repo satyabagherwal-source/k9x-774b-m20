@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T03:25:36.103Z",
-  "total_cycles_completed": 15688,
-  "total_learnings_persisted": 15688,
-  "total_rules_promoted": 13563,
+  "last_updated": "2026-12-06T03:35:36.628Z",
+  "total_cycles_completed": 15690,
+  "total_learnings_persisted": 15690,
+  "total_rules_promoted": 13564,
   "history": [
-    {
-      "timestamp": "2026-12-05T10:34:22.305Z",
-      "repository": "doobidoo/mcp-memory-service",
-      "learningId": "learn-github-doobidoo-mcp-memory-service",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T10:48:37.332Z",
-      "repository": "RustCrypto/hashes",
-      "learningId": "learn-github-rustcrypto-hashes",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T10:48:41.926Z",
       "repository": "TaichuAI/ZDTaichu5.0-9B",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-06T03:25:36.103Z",
       "repository": "erkamyaman/rust-anything",
       "learningId": "learn-github-erkamyaman-rust-anything",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T03:35:35.057Z",
+      "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
+      "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T03:35:36.628Z",
+      "repository": "xevrion/hatchzip",
+      "learningId": "learn-github-xevrion-hatchzip",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

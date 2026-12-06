@@ -16609,3 +16609,5 @@ Every entry in this ledger must capture:
 | `learn-github-makecindy-cindy` | `https://github.com/makecindy/cindy` | `6e70a971` | Multi-dimensional audit evidence | 2026-12-06T03:15:34.174Z |
 | `learn-huggingface-unsloth-embeddinggemma-2-gguf` | `https://huggingface.co/unsloth/embeddinggemma-2-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-06T03:25:33.705Z |
 | `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `cd835764` | Multi-dimensional audit evidence | 2026-12-06T03:25:36.097Z |
+| `learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark` | `https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-06T03:35:35.052Z |
+| `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `15630953` | Multi-dimensional audit evidence | 2026-12-06T03:35:36.622Z |

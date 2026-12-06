@@ -4,22 +4,22 @@
 {
   "source_repository": "xevrion/hatchzip",
   "source_url": "https://github.com/xevrion/hatchzip",
-  "source_version": "d452c3b3",
+  "source_version": "15630953",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T23:24:47.440Z",
+  "timestamp": "2026-12-06T03:35:36.921Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-xevrion-hatchzip",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [xevrion/hatchzip](https://github.com/xevrion/hatchzip) (Revision: `d452c3b3`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T23:24:47.440Z`  
+> **Provenance**: Harvested from [xevrion/hatchzip](https://github.com/xevrion/hatchzip) (Revision: `15630953`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T03:35:36.921Z`  
 > **Learning ID**: `learn-github-xevrion-hatchzip`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `xevrion/hatchzip` (Commit: `d452c3b3`)
+- **Target Repository**: `xevrion/hatchzip` (Commit: `15630953`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T23:24:45.668Z  
+> **Harvest Timestamp**: 2026-12-06T03:35:35.202Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: HatchZip is a free, open-source archive extractor for Windows, macOS and Linux that extracts ZIP, 7z, RAR, tar and split archives in place, so it needs free space for the extracted files only. Desktop app and CLI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 3359 stars
+- **Stars / Engagement**: 3385 stars
 
 ---
 
@@ -47,6 +47,134 @@ PROVENANCE_END -->
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: pyproject.toml, Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `crates/core/src/archive/fixtures/7z/generate.py`
+```
+"""Regenerate the 7z fixtures with Python 3 and 7-Zip (`7zz`, or set SEVENZIP)."""
+
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+SEVENZIP = os.environ.get("SEVENZIP", "7zz")
+
+
+def noise(length, seed):
+    x = seed
+    out = bytearray()
+    for _ in range(length):
+        x = (x * 1103515245 + 12345) & 0x7FFFFFFF
+        out.append((x >> 16) & 0xFF)
+    return bytes(out)
+
+
+def text(length, seed):
+    words = [noise(2 + i % 5, 1000 + i).hex() for i in range(32)]
+    x = seed
+    out = bytearray()
+    line = 0
+    while len(out) < length:
+        picked = []
+        for _ in range(3):
+            x = (x * 1103515245 + 12345) & 0x7FFFFFFF
+            picked.append(words[(x >> 16) % len(words)])
+        out += f"{line:06} {' '.join(picked)} loads the level and its textures\n".encode()
+        line += 1
+    return bytes(out[:length])
+
+
+# The larger tree: enough output for 7-Zip's own block size at -mx=1, 1 MiB.
+LARGE = {
+    "game/data/a.txt": text(600_000, 1),
+    "game/data/b.txt": text(900_000, 2),
+    "game/data/noise.bin": noise(40_000, 3),
+    "game/data/c.txt": text(700_000, 4),
+    "game/readme.txt": b"7z restart point fixture\n",
+}
+
+# The smaller tree. 7-Zip sorts a solid block by extension, so the random
+# file comes last, from 450,000 on: it lies across the 524,288 mark, and the
+# 128 KiB block that starts there cannot be compressed.
+SMALL = {
+    "game/a.txt": text(200_000, 5),
+    "game/noise.bin": noise(90_000, 6),
+    "game/b.txt": text(250_000, 7),
+    "game/readme.txt": b"7z restart point fixture\n",
+}
+
+# Text alone, for the archive written on one thread.
+PLAIN = {
+    "game/a.txt": text(200_000, 5),
+    "game/b.txt": text(250_000, 7),
+    "game/readme.txt": b"7z restart point fixture\n",
+}
+
+# Six files for one solid block, in the order 7-Zip packs them: random
+# files, which a compressor can only store, between text files. Their output
+# lies at 0, 3,000, 15,000, 25,000, 39,000 and 41,000 of the block.
+SOLID = {
+    "game/a.bin": noise(3_000, 11),
+    "game/b.bin": noise(12_000, 12),
+    "game/c.txt": text(10_000, 13),
+    "game/d.txt": text(14_000, 14),
+    "game/e.bin": noise(2_000, 15),
+    "game/f.txt": text(8_000, 16),
+}
+
+# One text file, for a block of one file.
+ALONE = {
+    "game/a.txt": text(30_000, 17),
+}
+
+# What the method fixtures hold, a few KiB.
+TINY = {
+    "game/text.txt": text(20_000, 8),
+    "game/tool.exe": b"MZ" + bytes(range(256)) * 20,
+}
+
+
+def make(name, files, *switches):
+    target = HERE / name
+    target.unlink(missing_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        for path, data in files.items():
+            file = Path(tmp) / path
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_bytes(data)
+            # A fixed time, so a rebuilt fixture has the same header.
+            os.utime(file, (1_700_000_000, 1_700_000_000))
+        for folder in sorted(Path(tmp).rglob("*")):
+            if folder.is_dir():
+                os.utime(folder, (1_700_000_000, 1_700_000_000))
+        subprocess.run(
+            [SEVENZIP, "a", "-bso0", "-bsp0", str(target), "game", *switches],
+            cwd=tmp,
+            check=True,
+        )
+
+
+if shutil.which(SEVENZIP) is None:
+    raise SystemExit(f"{SEVENZIP} is not on PATH")
+
+make("resets.7z", LARGE, "-mx=1", "-mmt=4")
+make("dense.7z", SMALL, "-m0=lzma2:d=64k:c=128k", "-mmt=4")
+make("one-piece.7z", PLAIN, "-m0=lzma2:d=64k", "-mmt=1")
+make("lzma.7z", TINY, "-m0=lzma")
+make("ppmd.7z", TINY, "-m0=ppmd")
+make("filter.7z", TINY, "-m0=bcj", "-m1=lzma2")
+make("bcj2.7z", TINY, "-m0=bcj2", "-m1=lzma2", "-m2=lzma", "-m3=lzma", "-mb0:1", "-mb0s1:2", "-mb0s2:3")
+make("encrypted.7z", TINY, "-mx=1", "-pfixture")
+# 4 KiB LZMA2 blocks, so the random files lie in chunks of their own. Without
+# `-ms=100f1g`, 7-Zip gives every stored file a block to itself.
+make("solid-lzma2.7z", SOLID, "-m0=lzma2:d=4k:c=4k", "-mmt=2", "-ms=on")
+make("solid-copy.7z", SOLID, "-m0=copy", "-ms=100f1g")
+make("solid-deflate.7z", SOLID, "-m0=deflate", "-ms=on")
+make("one-file.7z", ALONE, "-m0=lzma2:d=64k", "-mmt=1")
+
+```
 
 ### Core Architecture Module: `crates/core/src/archive/fixtures/zst/generate.py`
 ```
@@ -222,12 +350,287 @@ if __name__ == "__main__":
 
 ```
 
+### Core Architecture Module: `crates/core/src/archive/lzma2.rs`
+```
+//! LZMA2 chunk headers, followed without decoding anything.
+//!
+//! An LZMA2 stream is a list of chunks and a zero byte. Every chunk's header
+//! gives its packed and unpacked length, so the list can be followed without
+//! decoding. A chunk that resets the dictionary borrows nothing from the
+//! output before it: a fresh decoder started there gives the bytes one that
+//! came from the stream's start would give. Those chunks are the only places
+//! inside a 7z solid block where decoding can restart with nothing saved,
+//! and [`map`] finds them. It only reads.
+//!
+//! The headers lie a chunk apart, 64 KiB of packed data at most, so reaching
+//! them all means reading about as much as the stream holds, whichever way
+//! it is read. [`map`] reads the stream once, front to back, and a
+//! [`Budget`] can end the walk early; the [`Map`] then says how far it got.
+//!
+//! The bytes come from an archive nobody vouches for. Sizes are added with
+//! checks, the [`Budget`] caps how many headers are followed, and the points
+//! kept in memory are capped as well.
+
+use std::fmt;
+use std::io::{self, Read, Seek, SeekFrom};
+
+/// The most chunk headers one [`Budget`] covers. A chunk holds at most 2 MiB
+/// of output and 64 KiB packed, so this covers at most 256 GiB of packed
+/// data; 7-Zip 26.05 wrote a chunk per 48 KB of data that does not compress,
+/// about 200 GB in all. A stream of the smallest chunks the format allows
+/// reaches it in 16 MiB, which is what it is for.
+pub const MAX_CHUNKS: u64 = 1 << 22;
+
+/// The most restart points kept for one stream: 16 MiB of them. Left to
+/// choose the spacing, 7-Zip 26.05 put them 1 MiB of output apart at its
+/// lowest level and 128 MiB apart at its default.
+pub const MAX_POINTS: usize = 1 << 20;
+
+/// How much work a walk may do: how many more chunk headers may be read,
+/// and a question asked before every read of the archive that ends the walk
+/// when the answer is yes. One budget is shared by every stream of an
+/// archive, so many blocks cannot multiply the work.
+pub struct Budget<'a> {
+    chunks: u64,
+    stop: &'a dyn Fn() -> bool,
+}
+
+impl Default for Budget<'_> {
+    fn default() -> Self {
+        Self::of(MAX_CHUNKS)
+    }
+}
+
+impl<'a> Budget<'a> {
+    pub fn of(chunks: u64) -> Self {
+        Self {
+            chunks,
+            stop: &|| false,
+        }
+    }
+
+    /// Ends the walk once `stop` answers yes: a time limit, or a caller that
+    /// no longer wants the answer. It is asked before each read, of
+    /// [`WINDOW`] bytes at most, and a read under way is not interrupted.
+    pub fn until(self, stop: &'a dyn Fn() -> bool) -> Self {
+        Self { stop, ..self }
+    }
+
+    fn take(&mut self) -> bool {
+        match self.chunks.checked_sub(1) {
+            Some(left) => {
+                self.chunks = left;
+                true
+            }
+            None => false,
+        }
+    }
+}
+
+/// A chunk that resets the dictionary, other than the one a stream starts
+/// with. Both offsets count from the stream's start.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Point {
+    /// Where the chunk's control byte lies in the packed stream.
+    pub packed: u64,
+    /// Where its output begins in the stream's output.
+    pub output: u64,
+}
+
+#[derive(Debug, PartialEq, Eq)]
+pub struct Map {
+    /// In stream order. Empty when the only dictionary reset is the one at
+    /// the start, which every stream has.
+    pub points: Vec<Point>,
+    pub chunks: u64,
+    pub packed_len: u64,
+    pub output_len: u64,
+    /// The output of the chunks that were followed, counted from the
+    /// stream's start: `output_len` for a complete map.
+    pub output_seen: u64,
+    /// Whether the walk reached the stream's end. If the [`Budget`] ended
+    /// it before that, `points` and `chunks` cover `output_seen` bytes of
+    /// output and nothing is known about the rest, not even that it is a
+    /// valid stream.
+    pub complete: bool,
+}
+
+impl Map {
+    /// The longest stretch of output that must be decoded in one go: between
+    /// two neighbouring points, before the earliest one, or after the last
+    /// one. For a map that is not complete this covers only what was seen,
+    /// so the stream's longest stretch is this or longer.
+    pub fn widest(&self) -> u64 {
+        let mut from = 0;
+        let mut widest = 0;
+        for end in self
+            .points
+            .iter()
+            .map(|p| p.output)
+            .chain([self.output_seen])
+        {
+            widest = widest.max(end.saturating_sub(from));
+            from = end;
+        }
+        widest
+    }
+}
+
+#[derive(Debug)]
+pub enum Error {
+    /// The archive could not be read.
+    Read(io::Error),
+    /// The bytes are not an LZMA2 stream of the length and output given.
+    Invalid(&'static str),
+    /// More chunks or restart points than are followed.
+    TooLong,
+}
+
+impl fmt::Display for Error {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Error::Read(e) => write!(f, "reading the LZMA2 chunk headers: {e}"),
+            Error::Invalid(what) => write!(f, "the LZMA2 data is not valid: {what}"),
+            Error::TooLong => f.write_str("the LZMA2 data has more chunks than are followed"),
+        }
+    }
+}
+
+impl std::error::Error for Error {}
+
+/// The dictionary size a 7z LZMA2 coder's property byte names, as the xz
+/// format defines it: one bit of mantissa, five of exponent.
+pub fn dict_size(props: u8) -> Option<u32> {
+    match u32::from(props) {
+        40 => Some(u32::MAX),
+        bits @ 0..40 => Some((2 | (bits & 1)) << (bits / 2 + 11)),
+        _ => None,
+    }
+}
+
+/// Whether a chunk's LZMA properties byte (`lc`, `lp`, `pb`) is one an LZMA2
+/// decoder accepts: `lc + lp` may not exceed 4.
+fn props_valid(props: u8) -> bool {
+    if props > (4 * 5 + 4) * 9 + 8 {
+        return false;
+    }
+    let rest = props % (9 * 5);
+    rest / 9 + rest % 9 <= 4
+}
+
+/// The longest chunk header: control, two sizes, properties.
+const HEADER: usize = 6;
+
+/// How much is read at once. The stream is read whole, in order, in pieces
+/// of this size, and the headers are picked out of them. Reading only the
+/// headers, with a seek to each, was measured to take about 10 times as long
+/// on a block that is not in the page cache (docs/formats.md): every header
+/// is then a read of its own from the disk, a chunk after the last. It is
+/// also the most that is read between two questions to the [`Budget`].
+pub const WINDOW: usize = 256 * 1024;
+
+/// The stream's bytes around the last header read. It only moves forward.
+struct Window {
+    buf: Vec<u8>,
+    /// Offset in the stream of `buf[0]`.
+    at: u64,
+    have: usize,
+}
+
+impl Window {
+    /// Reads on until the `want` bytes at `pos` are held, and says whether
+    /// they are: `false` when the budget ended the walk before a read. The
+    /// caller has checked that the bytes lie inside the stream, which is
+    /// `len` bytes from `start` in `reader`, and never asks for a `pos`
+    /// before one it asked for earlier.
+    fn reach<R: Read + Seek>(
+        &mut self,
+        reader: &mut R,
+        (start, len): (u64, u64),
+        (pos, want): (u64, usize),
+        budget: &Budget,
+    ) -> Result<bool, Error> {
+        loop {
+            let end = self.at + self.have as u64;
+            if pos.saturating_add(want as u64) <= end {
+                return Ok(true);
+            }
+            if (budget.stop)() {
+                return Ok(false);
+            }
+            // A header that lies across the end of what is held keeps its
+            // bytes; anything else held is chunk data and is dropped.
+            let keep = end.saturating_sub(pos).min(self.have as u64) as usize;
+            self.buf.copy_within(self.have - keep..self.have, 0);
+            self.at = end - keep as u64;
+            self.have = keep;
+            let fill = (len - end).min((WINDOW - keep) as u64) as usize + keep;
+            let from = start
+                .checked_add(end)
+                .ok_or(Error::Invalid("it lies past the end of any file"))?;
+            reader.seek(SeekFrom::Start(from)).map_err(Error::Read)?;
+            while self.have < fill {
+                match reader.read(&mut self.buf[self.have..fill]) {
+                    Ok(0) => break,
+                    Ok(n) => self.have += n,
+                    Err(e) if e.kind() == io::ErrorKind::Interrupted => {}
+                    Err(e) => return Err(Error::Read(e)),
+                }
+            }
+            if self.have == keep {
+                return Err(Error::Invalid("the archive ends before it does"));
+            }
+        }
+    }
+
+    /// The `want` bytes at `pos`, which [`reach`](Self::reach) said are held.
+    fn bytes(&self, pos: u64, want: usize) -> &[u8] {
+        let skip = (pos - self.at) as usize;
+        &self.buf[skip..skip + want]
+    }
+}
+
+/// Follows the chunk headers of the LZMA2 stream that is `len` bytes at
+/// `start` in `reader`, and returns where decoding can restart.
+///
+/// The stream is accepted only if a decoder could accept it too: it starts
+/// with a dictionary reset, every reset is followed by new properties before
+/// LZMA data, every chunk lies inside the stream, the end marker is its last
+/// byte, and the chunks' output adds up to exactly `output`.
+///
+/// If the budget ends the walk before the stream's end, the map covers the
+/// chunks followed until then and says so ([`Map::complete`]). Running out
+/// of chunk headers or points is [`Error::TooLong`] and gives no map.
+pub fn map<R: Read + Seek>(
+    reader: &mut R,
+    start: u64,
+    len: u64,
+    output: u64,
+    budget: &mut Budget,
+) -> Result<Map, Error> {
+    // What the next chunk must reset, as 7-Zip's and xz's decoders track it.
+    #[derive(PartialEq)]
+    enum Need {
+        Dictionary,
+        Properties,
+        Nothing,
+    }
+
+    let mut window = Window {
+        buf: vec![0; WINDOW.min(usize::try_from(len).unwrap_or(WINDOW))],
+        at: 0,
+        have: 0,
+    };
+    let mut 
+```
+
 ### Core Architecture Module: `crates/core/src/archive/mod.rs`
 ```
 //! What the engine needs from an archive format: the archive split into
 //! units, byte ranges that can be truncated away once every file in them is
 //! safely on disk, and a way to decode one unit.
 
+pub mod lzma2;
 #[cfg(feature = "rar")]
 mod rar;
 pub mod resumable;
@@ -241,8 +644,10 @@ pub mod tarzst;
 mod xz;
 mod zip;
 
+pub(crate) use zip::read_back as read_back_zip;
+
 use std::fs;
-use std::io::{Read, Seek, SeekFrom};
+use std::io::{self, Read, Seek, SeekFrom};
 use std::path::{Component, Path, PathBuf};
 use std::sync::Arc;
 use std::time::SystemTime;
@@ -352,175 +757,149 @@ impl std::fmt::Display for Damaged {
 
 impl std::error::Error for Damaged {}
 
+/// An entry's data does not decode, or decodes to something other than what
+/// the archive records for it. Unlike [`Damaged`], this is found while the
+/// entry is extracted, when part of the archive may already be gone. Only a
+/// unit its format vouches for ([`Format::damage_proof`]) gets this error,
+/// and a run allowed to ([`crate::session::skip_damaged`]) saves what decoded
+/// and goes on. It prints as the error it holds.
+#[derive(Debug)]
+pub struct DamagedData {
+    pub error: anyhow::Error,
+    pub fault: Fault,
+}
+
+impl DamagedData {
+    /// The decoder could not go on, or what came out is not as long as the
+    /// archive records.
+    pub(crate) fn because(why: &'static str) -> anyhow::Error {
+        Self::of(anyhow::anyhow!(why), Fault::Decode)
+    }
+
+    /// Everything decoded, to something other than the checksum says.
+    pub(crate) fn checksum(why: &'static str) -> anyhow::Error {
+        Self::of(anyhow::anyhow!(why), Fault::Checksum)
+    }
+
+    pub(crate) fn of(error: anyhow::Error, fault: Fault) -> anyhow::Error {
+        Self { error, fault }.into()
+    }
+}
+
+impl std::fmt::Display for DamagedData {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{:#}", self.error)
+    }
+}
+
+impl std::error::Error for DamagedData {}
+
+/// How an entry's data turned out to be damaged.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Fault {
+    /// The decoder read the entry to its end without a fault, and only the
+    /// checksum of what came out is wrong. The decoder is as it would be
+    /// after any other entry, so in a solid block the entries after this one
+    /// still decode.
+    Checksum,
+    /// The same, said by a decoder that checks a whole unit of one entry
+    /// itself and reads no further once it has: there is nothing after the
+    /// entry to go on to.
+    UnitChecksum,
+    /// The decoder could not go on, or stopped at another length than the
+    /// archive records. Nothing after that point in the same stream can be
+    /// decoded.
+    Decode,
+}
+
+impl Fault {
+    /// Whether the unit's decoder can hand out the entries after this one.
+    pub fn goes_on(self) -> bool {
+        self == Self::Checksum
+    }
+}
+
+/// What a failure to decode a unit's data proves: see
+/// [`Format::damage_proof`] and [`read_fault`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Proof {
+    /// Compressed data that ends before its decoder is done is damage too.
+    /// Not where a decoder answers a failed allocation the same way, as the
+    /// bzip2 crate does.
+    pub end: bool,
+}
+
+/// A 7z entry in a block of several decoded to its end, to something other
+/// than the CRC-32 the archive records for it. HatchZip takes this checksum
+/// itself, so that the block's decoder is untouched by a mismatch: see
+/// `sevenz::Checked`.
+#[derive(Debug)]
+pub struct WrongChecksum;
+
+impl std::fmt::Display for WrongChecksum {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("its data does not match its checksum (CRC mismatch)")
+    }
+}
+
+impl std::error::Error for WrongChecksum {}
+
+/// What the zip crate says when an entry it read to the end fails its CRC-32.
+const ZIP_CHECKSUM: &str = "Invalid checksum";
+/// What lzma-rust2 says about a match that reaches back before the data.
+const LZMA_DISTANCE: &str = "dist overflow";
+
+/// Whether `e`, a failed read of an entry's data in a unit with `proof`,
+/// says the data is damaged, and how. Only what the decoders in this build
+/// report for data they cannot decode counts. Anything else stops the run
+/// as the error it is, with nothing cut: the system's own failures, which
+/// carry its error number, and a decoder that could not get memory, which
+/// lzma-rust2 reports from a read as [`io::ErrorKind::OutOfMemory`] since it
+/// grows its dictionary while decoding.
+///
+/// - `InvalidData`: lzma-rust2, PPMd and sevenz-rust2 on data that does not
+///   decode, the zip crate on a CRC-32 that does not match.
+/// - `InvalidInput`: lzma-rust2 on an LZMA2 chunk header that is none,
+///   flate2 on a deflate stream that does not decode, and the bzip2 crate
+///   around its own error, of which only the two data errors count. flate2
+///   reports every failure of inflate alike, but zlib-rs, the backend this
+///   build is pinned to, takes all the memory it needs when the stream is
+///   set up, so while reading it fails on the data alone.
+/// - `UnexpectedEof`: compressed data that ends early, where
+///   [`Proof::end`] says a decoder means nothing else by it.
+pub fn read_fault(e: &io::Error, proof: Proof) -> Option<Fault> {
+    use io::ErrorKind as Kind;
+    if e.raw_os_error().is_some() {
+        return None;
+    }
+    let inner = e.get_ref();
+    if inner.is_some_and(|i| i.is::<WrongChecksum>()) {
+        return Some(Fault::Checksum);
+    }
+    if let Some(bz) = inner.and_then(|i| i.downcast_ref::<bzip2::Error>()) {
+        return matches!(bz, bzip2::Error::Data | bzip2::Error::DataMagic).then_some(Fault::Decode);
+    }
+    if let Some(sz) = inner.and_then(|i| i.downcast_ref::<sevenz_rust2::Error>()) {
+        // What sevenz-rust2 says once a block of one file is out whole, the
+        // only blocks whose check is left to it. Its reader fails every
+        // read after that.
+        return matches!(sz, sevenz_rust2::Error::ChecksumVerificationFailed)
+            .then_some(Fault::UnitChecksum);
+    }
+    match e.kind() {
+        Kind::InvalidData if e.to_string() == ZIP_CHECKSUM => Some(Fault::Checksum),
+        Kind::InvalidData | Kind::InvalidInput => Some(Fault::Decode),
+        Kind::UnexpectedEof if proof.end => Some(Fault::Decode),
+        Kind::Other if e.to_string() == LZMA_DISTANCE => Some(Fault::Decode),
+        _ => None,
+    }
+}
+
 /// The archive is valid but uses something this build does not extract: an
 /// unknown or unprovided check, an unknown filter, several xz streams, or a
 /// dictionary too large to hold. Front ends report it as unsupported, never
 /// as damage.
-#[derive(Debug)]
-pub struct Unsupported(pub anyhow::Error);
-
-impl std::fmt::Display for Unsupported {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{:#}", self.0)
-    }
-}
-
-impl std::error::Error for Unsupported {}
-
-/// The format name of RAR archives in the journal.
-pub const RAR: &str = "rar";
-
-/// The format name of native split ZIPs (`.z01`, ..., `.zip`) in the journal.
-pub const SPLIT_ZIP: &str = zip::SPLIT;
-
-/// Whether this build extracts RAR archives. Builds without UnRAR refuse
-/// them before anything is touched.
-pub const RAR_SUPPORTED: bool = cfg!(feature = "rar");
-
-/// Why a build without UnRAR refuses a RAR archive.
-pub fn no_rar() -> anyhow::Error {
-    anyhow::anyhow!(
-        "this build of HatchZip does not include RAR support, and the archive was not \
-         modified. Download the release build from hatchzip.dev or \
-         github.com/xevrion/hatchzip/releases"
-    )
-}
-
-/// How the password of an encrypted archive is proven before anything is
-/// touched.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum PasswordCheck {
-    /// Decode the start of the smallest encrypted unit: a wrong password
-    /// fails at once, or within the first blocks.
-    Sample,
-    /// The headers hold a check value for the password, so
-    /// [`Format::prove_password`] answers without decoding anything.
-    Headers,
-    /// Only the checksum at the end of a file can tell, so the smallest
-    /// encrypted unit is decoded whole, writing nothing.
-    WholeUnit,
-}
-
-impl Unit {
-    /// Saturates instead of wrapping: sizes come straight from the archive.
-    pub fn size(&self) -> u64 {
-        self.items
-            .iter()
-            .fold(0u64, |sum, i| sum.saturating_add(i.size))
-    }
-}
-
-pub trait Format: Send + Sync {
-    /// A worker decodes units on one thread. `threads` is a hint for codecs
-    /// that can decode a single stream on several cores.
-    fn worker(&self, threads: u32) -> Result<Box<dyn Worker + '_>>;
-
-    /// For a unit holding one file whose data [`resumable`] can decode from
-    /// the middle: where that data lies. Such units can free their archive
-    /// bytes while they are extracted instead of only once they are done.
-    fn stream(&self, _unit: &Unit) -> Result<Option<Stream>> {
-        Ok(None)
-    }
-
-    /// For an archive that is one compressed stream, decodable only from the
-    /// front: its single unit, extracted front to back while the bytes behind
-    /// the decoder are freed.
-    fn solid(&self) -> Option<&dyn SolidStream> {
-        None
-    }
-
-    /// The decoder finds a unit only by reading everything before it, and
-    /// one handle can't be shared between threads. A batch is then decoded
-    /// on one thread by one worker, lowest unit first, so the worker can
-    /// walk forward instead of starting over for every unit.
-    fn serial(&self) -> bool {
-        false
-    }
-
-    /// Why the archive can't be extracted in place, if it can't: it can
-    /// still be extracted while it is kept.
-    fn refuses_in_place(&self) -> Option<String> {
-        None
-    }
-
-    fn password_check(&self) -> PasswordCheck {
-        PasswordCheck::Sample
-    }
-
-    /// Finds out which of the encodings a password may have is right, for
-    /// the workers made afterwards, from `unit`, writing nothing. A unit of
-    /// more than `limit` bytes is not decoded for that.
-    fn settle_password(&self, _unit: &Unit, _limit: u64) {}
-
-    /// Proves the password from the headers alone; only called when
-    /// [`password_check`](Self::password_check) says it can.
-    fn prove_password(&self) -> Result<()> {
-        Ok(())
-    }
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Codec {
-    Stored,
-    /// Raw deflate, as ZIP stores it.
-    Deflate,
-}
-
-#[derive(Clone, Debug)]
-pub struct Stream {
-    /// Where the file's data begins. The headers before it stay untouched
-    /// until the unit is committed, so the archive still parses on resume.
-    pub data_start: u64,
-    /// Length of the data in the archive.
-    pub packed: u64,
-    pub codec: Codec,
-    /// CRC-32 of the output, if the format records one.
-    pub crc: Option<u32>,
-}
-
-pub trait Worker {
-    /// Decodes `unit`, handing each item to `sink` in order.
-    fn extract(&mut self, unit: &Unit, sink: &mut dyn Sink) -> Result<()>;
-}
-
-pub trait Sink {
-    fn item(&mut self, item: &Item, data: &mut dyn Read) -> Result<()>;
-}
-
-pub struct Opened {
-    pub name: &'static str,
-    pub format: Box<dyn Format>,
-    pub units: Vec<Unit>,
-    /// Everything from here to the end is saved before anything is reclaimed.
-    pub tail_start: u64,
-}
-
-/// Parses the archive. `resume` carries the format recorded by an earlier
-/// run, the tail it saved and its resume point, which a compressed tar is
-/// read from; a fresh run sniffs the format instead. The password is only
-/// needed for encrypted archives; whether it is right is found out when a
-/// unit is decoded (see `Job::check_password`).
-pub fn open(
-    storage: &Arc<Storage>,
-    resume: Option<(&str, Arc<Tail>, Option<&Resume>)>,
-    password: Option<&str>,
-) -> Result<Opened> {
-    let (name, tail, point) = match resume {
-        Some((name, tail, point)) => (name.to_string(), Some(tail), point),
-        None => (sniff(storage)?.to_string(), None, None),
-    };
-    match name.as_str() {
-        "zip" => zip::open(storage, tail, password),
-        zip::SPLIT => zip::open_split(storage, tail, password),
-        "7z" => sevenz::open(storage, tail, password),
-        "tar" => tar::open(storage, tail),
-        #[cfg(feature = "rar")]
-        RAR => rar::open(storage, tail.is_some(), password),
-        #[cfg(not(feature = "rar"))]
-        RAR => Err(no_rar()),
-        targz::NAME => targz::open(storage, point),
-        tarbz2::NAME => tarbz2::open(storage, point),
-        tarxz::NAME
+#[derive(D
 ```
 
 ### Core Architecture Module: `crates/core/src/archive/rar.rs`
@@ -1043,7 +1422,7 @@ use anyhow::{Context, Result, anyhow, bail};
 use libz_rs_sys as z;
 
 use super::storage::Reader;
-use super::{Codec, Stream};
+use super::{Codec, DamagedData, Fault, Stream};
 
 /// How much output from just before a resume point a decoder needs to start
 /// there: the deflate window.
@@ -1296,15 +1675,18 @@ impl Inflate {
         Ok(window)
     }
 
-    fn read(&mut self, buf: &mut [u8]) -> Result<usize> {
-        
+    fn read(&mut self, buf: &mut [u8]) -> Resu
 ```
 
 ### Core Architecture Module: `crates/core/src/archive/sevenz.rs`
 ```
 //! 7z keeps its header at the end, like ZIP, and stores its packed data as
-//! blocks in order. A solid block can only be decoded from its start, so the
-//! unit is the whole block, and it is freed once all its files are out.
+//! blocks in order. A solid block is decoded from its start, so the unit is
+//! the whole block, and it is freed once all its files are out.
+//!
+//! An LZMA2 block may hold chunks that reset the dictionary, where decoding
+//! could start afresh. Nothing uses them yet: [`lzma2_stream`] and
+//! `Format::restarts` only find them, for `check` to report.
 
 use std::io::{self, Read, Seek, SeekFrom};
 use std::sync::Arc;
@@ -1315,10 +1697,11 @@ use sevenz_rust2::{
     Archive, ArchiveEntry, ArchiveWriter, Block, BlockDecoder, Password, SIGNATURE_HEADER_SIZE,
 };
 
+use super::lzma2;
 use super::storage::{Reader, Storage, Tail};
 use super::{
-    Format, Item, Kind, Opened, PasswordNeeded, Sink, Unit, Unsupported, Worker, WrongPassword,
-    is_symlink_mode, safe_path,
+    BlockRestarts, Format, Item, Kind, Opened, PasswordNeeded, Proof, Restarts, Sink, Unit,
+    Unmapped, Unsupported, Worker, WrongChecksum, WrongPassword, is_symlink_mode, safe_path,
 };
 
 /// Files with no data (directories, empty files) live only in the header.
@@ -1327,11 +1710,22 @@ use super::{
 const NO_DATA: usize = usize::MAX;
 
 const AES: &[u8] = &[0x06, 0xF1, 0x07, 0x01];
+const BCJ2: &[u8] = &[0x03, 0x03, 0x01, 0x1B];
 
 struct SevenZ {
     storage: Arc<Storage>,
     archive: Archive,
     password: Password,
+    checks: Checks,
+}
+
+/// The CRC-32 checks HatchZip makes itself, taken out of `archive` so that
+/// sevenz-rust2 does not make them: see [`take_over_checks`].
+struct Checks {
+    /// By file, as the header numbers them: the CRC-32 the archive records.
+    crcs: Vec<Option<u64>>,
+    /// By block: what a failure to decode it proves, if its checks are here.
+    proofs: Vec<Option<Proof>>,
 }
 
 pub fn open(
@@ -1381,11 +1775,13 @@ pub fn open(
 
     let mut covered = vec![false; archive.files.len()];
     let mut units = Vec::with_capacity(archive.blocks.len() + 1);
+    let mut spans = Vec::with_capacity(archive.blocks.len());
     for (block, &start) in starts.iter().enumerate() {
         // Exactly the slice the decoder will walk, so items line up with
         // what it hands back.
         let first = archive.stream_map.block_first_file_index[block];
         let count = BlockDecoder::new(1, block, &archive, &password, &mut reader).entry_count();
+        spans.push(first..first + count);
         let files = archive
             .files
             .get(first..first + count)
@@ -1429,155 +1825,114 @@ pub fn open(
         });
     }
 
+    let mut archive = archive;
+    let checks = take_over_checks(&mut archive, &spans);
     Ok(Opened {
         name: "7z",
         format: Box::new(SevenZ {
             storage: storage.clone(),
             archive,
             password,
+            checks,
         }),
         units,
         tail_start,
     })
 }
 
-fn inconsistent() -> anyhow::Error {
-    anyhow!("this 7z archive's header is inconsistent")
+/// Whether a block in these methods fails to decode, once its decoder is
+/// built, only when its data is damaged, and what such a failure looks
+/// like ([`super::read_fault`]). Zstandard, Brotli and LZ4 can refuse valid
+/// data while reading it, such as a window larger than the decoder allows,
+/// and an encrypted block fails the same way with a wrong password, so
+/// those are never taken for damaged. The decoders that are vouched for
+/// can still run out of memory while reading, which they report as
+/// something else than damaged data, except the bzip2 crate, which then
+/// says its input ended early: a bzip2 block that ends early proves nothing.
+fn vouched(block: &Block) -> Option<Proof> {
+    use sevenz_rust2::EncoderMethod as Method;
+    let filters = [
+        Method::ID_DELTA,
+        Method::ID_BCJ_X86,
+        Method::ID_BCJ_PPC,
+        Method::ID_BCJ_IA64,
+        Method::ID_BCJ_ARM,
+        Method::ID_BCJ_ARM64,
+        Method::ID_BCJ_ARM_THUMB,
+        Method::ID_BCJ_SPARC,
+        Method::ID_BCJ_RISCV,
+        Method::ID_BCJ2,
+    ];
+    let codecs = [
+        Method::ID_COPY,
+        Method::ID_LZMA,
+        Method::ID_LZMA2,
+        Method::ID_BZIP2,
+        Method::ID_DEFLATE,
+        Method::ID_PPMD,
+    ];
+    let ids = || block.coders.iter().map(|c| c.encoder_method_id());
+    ids()
+        .all(|id| filters.contains(&id) || codecs.contains(&id))
+        .then(|| Proof {
+            end: !ids().any(|id| id == Method::ID_BZIP2),
+        })
 }
 
-/// Refuses a coder this build cannot decode, naming it. `fresh` says the
-/// archive has not been touched yet, which a resumed run cannot claim.
-fn refuse_unsupported_methods(archive: &Archive, fresh: bool) -> Result<()> {
-    for coder in archive.blocks.iter().flat_map(|block| &block.coders) {
-        let id = coder.encoder_method_id();
-        if coder_supported(id) {
+/// Takes the CRC-32 checks of every block [`vouched`] for out of `archive`,
+/// for [`Checked`] to make. sevenz-rust2's own check answers a mismatch in
+/// place of the entry's last read, which loses the bytes of that read, and
+/// fails every read after it, so one file with a wrong checksum would end
+/// its whole block. A solid block whose decoder never faulted still decodes
+/// after such a file, and each file after it has a checksum of its own to
+/// be judged by.
+///
+/// A block is taken over only if every file with data in it has a checksum:
+/// then its files' checks cover all of its output, and the block's own,
+/// which sevenz-rust2 would report inside its last file, adds nothing. Any
+/// other block of several files is left to sevenz-rust2 and never taken for
+/// damaged. A block of one file stays with sevenz-rust2 as well, which
+/// checks it as a whole however the archive records the checksum: that
+/// check hands out every byte before it reports, and nothing follows the
+/// file. `spans` gives the files of each block.
+fn take_over_checks(archive: &mut Archive, spans: &[std::ops::Range<usize>]) -> Checks {
+    let mut crcs = vec![None; archive.files.len()];
+    let mut proofs = vec![None; archive.blocks.len()];
+    for (block, span) in spans.iter().enumerate() {
+        let Some(proof) = vouched(&archive.blocks[block]) else {
+            continue;
+        };
+        let Some(files) = archive.files.get_mut(span.clone()) else {
+            continue;
+        };
+        if files.iter().filter(|f| f.has_stream).count() == 1 {
+            proofs[block] = Some(proof);
             continue;
         }
-        return Err(Unsupported(unsupported_method(id, fresh)).into());
-    }
-    Ok(())
-}
-
-fn unsupported_method(id: &[u8], fresh: bool) -> anyhow::Error {
-    let what = match sevenz_rust2::EncoderMethod::by_id(id) {
-        Some(method) => format!("the {} compression method", method.name()),
-        None => format!(
-            "a compression method this build does not know ({})",
-            id.iter()
-                .map(|b| format!("{b:02X}"))
-                .collect::<Vec<_>>()
-                .join(" ")
-        ),
-    };
-    // A resumed run already freed what it extracted, so only a fresh one can
-    // say nothing was modified.
-    let untouched = if fresh { " Nothing was modified" } else { "" };
-    anyhow!("this 7z archive uses {what}, which this build does not decode.{untouched}")
-}
-
-/// The methods sevenz-rust2's decoder builds with the features this crate
-/// turns on, kept in step with its `add_decoder` and `BlockDecoder`. Each
-/// gated entry follows a `sevenz-*` feature in `Cargo.toml`.
-fn coder_supported(id: &[u8]) -> bool {
-    use sevenz_rust2::EncoderMethod as Method;
-    if id == Method::ID_COPY
-        || id == Method::ID_LZMA
-        || id == Method::ID_LZMA2
-        || id == Method::ID_DELTA
-        || id == Method::ID_BCJ_X86
-        || id == Method::ID_BCJ_PPC
-        || id == Method::ID_BCJ_IA64
-        || id == Method::ID_BCJ_ARM
-        || id == Method::ID_BCJ_ARM64
-        || id == Method::ID_BCJ_ARM_THUMB
-        || id == Method::ID_BCJ_SPARC
-        || id == Method::ID_BCJ_RISCV
-        || id == Method::ID_BCJ2
-    {
-        return true;
-    }
-    #[cfg(feature = "sevenz-aes256")]
-    if id == Method::ID_AES256_SHA256 {
-        return true;
-    }
-    #[cfg(feature = "sevenz-bzip2")]
-    if id == Method::ID_BZIP2 {
-        return true;
-    }
-    #[cfg(feature = "sevenz-brotli")]
-    if id == Method::ID_BROTLI {
-        return true;
-    }
-    #[cfg(feature = "sevenz-deflate")]
-    if id == Method::ID_DEFLATE {
-        return true;
-    }
-    #[cfg(feature = "sevenz-lz4")]
-    if id == Method::ID_LZ4 {
-        return true;
-    }
-    #[cfg(feature = "sevenz-ppmd")]
-    if id == Method::ID_PPMD {
-        return true;
-    }
-    #[cfg(feature = "sevenz-zstd")]
-    if id == Method::ID_ZSTD {
-        return true;
-    }
-    false
-}
-
-/// Where each block's packed data begins, and where the packed data of the
-/// last one ends. A block's data runs up to the start of the next.
-fn block_starts(archive: &Archive) -> Result<(Vec<u64>, u64)> {
-    let packed = SIGNATURE_HEADER_SIZE
-        .checked_add(archive.pack_pos())
-        .ok_or_else(inconsistent)?;
-    let data_end = archive
-        .pack_sizes()
-        .iter()
-        .try_fold(packed, |end, &size| end.checked_add(size))
-        .ok_or_else(inconsistent)?;
-    let offsets = archive.stream_map.pack_stream_offsets();
-    let starts = archive
-        .stream_map
-        .block_first_pack_stream_index()
-        .iter()
-        .map(|&first| offsets.get(first).map(|o| packed + o))
-        .collect::<Option<Vec<u64>>>()
-        .filter(|s| s.len() == archive.blocks.len())
-        .ok_or_else(inconsistent)?;
-    Ok((starts, data_end))
-}
-
-/// Refuses layouts that extracting in place would break. A resumed run reads
-/// the header again after blocks are truncated, so the header, and the
-/// packed data of an encoded one, must lie in the tail saved before anything
-/// is truncated. Packed streams that no block uses are refused as well: they
-/// would go with the last block, and nothing checks what they hold.
-fn check_layout(archive: &Archive, reader: &mut Reader, data_end: u64) -> Result<()> {
-    let first_pack = archive.stream_map.block_first_pack_stream_index();
-    let mut used = 0;
-    for (block, &first) in archive.blocks.iter().zip(first_pack) {
-        if first != used {
-            return Err(inconsistent());
+        if !files.iter().all(|f| f.has_crc || !f.has_stream) {
+            continue;
         }
-        used += packed_streams(block);
+        for (file, crc) in files.iter_mut().zip(&mut crcs[span.clone()]) {
+            if file.has_stream {
+                *crc = Some(file.crc);
+                file.has_crc = false;
+            }
+        }
+        archive.blocks[block].has_crc = false;
+        proofs[block] = Some(proof);
     }
-    if used > archive.pack_sizes().len() {
-        return Err(inconsistent());
-    }
-    if used < archive.pack_sizes().len() {
-        bail!(
-            "this 7z archive holds packed data that no block uses, which cannot be extracted in \
-             place safely. Nothing was modified"
-        );
-    }
-    if header_starts(reader)?.into_iter().any(|at| at < data_end) {
-        bail!(
-            "the header of this 7z archive lies among its packed data instead of after it, so \
-             extracting in place would destroy it before the extraction completes. Nothing was \
-             mo
+    Checks { crcs, proofs }
+}
+
+/// An entry's data as the block's decoder hands it out, with its CRC-32
+/// taken on the way. A mismatch is reported once every byte has been
+/// handed on, as the error of the read that would have said the data is
+/// over, and leaves the decoder under it as it is.
+///
+/// The check is settled as soon as the entry's last byte is out, and the
+/// decoder is never asked for more. sevenz-rust2 reads one byte past the
+/// last entry of a block to make sure nothing follows, which decodes the
+/// end of the stream; a fault there b
 ```
 
 ### Core Architecture Module: `crates/core/src/archive/storage.rs`
@@ -1634,6 +1989,12 @@ pub struct Reads {
     /// How much the current pass reads in all: the archive's length, or
     /// less when a resumed compressed tar is read from its resume point.
     pub total: AtomicU64,
+    /// Reads that did not return what the archive holds: one the system
+    /// failed, or one answered with zeros because a volume could not be
+    /// opened or ended early. Opening a half-extracted archive counts some,
+    /// reading past where it was cut. While a unit is decoded none are
+    /// expected, so a run that sees one takes no decoding failure for damage.
+    pub gaps: AtomicU64,
 }
 
 impl Reads {
@@ -1858,19 +2219,7 @@ impl Storage {
             let punched = if i == 0 {
                 platform::punch_hole(&self.first, offset, len)
             } else {
-                OpenOptions::new()
-                    .write(true)
-                    .open(&p.path)
-                    .and_then(|f| platform::punch_hole(&f, offset, len))
-            };
-            if !punched.with_context(|| format!("freeing space in {}", p.path.display()))? {
-                return Ok(false);
-            }
-        }
-        Ok(true)
-    }
-
-    /// Like [`set_len`](Self::set_len), but also cuts vol
+                OpenOptio
 ```
 
 ### Core Architecture Module: `crates/core/src/archive/tar.rs`
@@ -1881,9 +2230,8 @@ impl Storage {
 //! stops at the truncation point, where the zeros read like the end of the
 //! archive.
 
-use std::collections::HashMap;
 use std::io::{Cursor, Read, Seek, SeekFrom};
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::sync::Arc;
 
 use ::tar::EntryType;
@@ -1941,7 +2289,7 @@ pub fn open(storage: &Arc<Storage>, tail: Option<Arc<Tail>>) -> Result<Opened> {
             target,
         });
     }
-    size_links(units.iter_mut().flat_map(|u: &mut Unit| &mut u.items));
+    super::size_links(units.iter_mut().flat_map(|u: &mut Unit| &mut u.items));
 
     Ok(Opened {
         name: "tar",
@@ -1959,7 +2307,7 @@ pub fn open(storage: &Arc<Storage>, tail: Option<Arc<Tail>>) -> Result<Opened> {
 /// nothing: "./", and pax global headers, which carry defaults such as the
 /// commit id `git archive` records. Shared with compressed tar, so both
 /// refuse and accept exactly the same entries. A hard link's size is left
-/// at 0 for [`size_links`] to fill in.
+/// at 0 for [`super::size_links`] to fill in.
 pub(super) fn describe<R: Read>(
     e: &mut ::tar::Entry<'_, R>,
 ) -> Result<Option<(Item, Option<Vec<u8>>)>> {
@@ -2039,24 +2387,6 @@ fn pax_mtime<R: Read>(e: &mut ::tar::Entry<'_, R>) -> Option<i64> {
     value.is_finite().then(|| value.floor() as i64)
 }
 
-/// Gives every hard link the size of the file it points to. Links are
-/// copied where the filesystem can't hard link, so the space check counts
-/// them at that size, and the file may come after the link in the archive,
-/// so this waits for the whole listing.
-pub(super) fn size_links<'a>(items: impl IntoIterator<Item = &'a mut Item>) {
-    let mut items: Vec<&mut Item> = items.into_iter().collect();
-    let files: HashMap<PathBuf, u64> = items
-        .iter()
-        .filter(|i| i.kind == Kind::File)
-        .map(|i| (i.path.clone(), i.size))
-        .collect();
-    for item in &mut items {
-        if let Kind::HardLink(target) = &item.kind {
-            item.size = files.get(target).copied().unwrap_or(0);
-        }
-    }
-}
-
 impl Format for Tar {
     fn worker(&self, _threads: u32) -> Result<Box<dyn Worker + '_>> {
         Ok(Box::new(TarWorker {
@@ -2118,578 +2448,6 @@ pub fn closing(hard_links: &[(&Path, &Path)]) -> Result<Vec<u8>> {
 
 ```
 
-### Core Architecture Module: `crates/core/src/archive/tarbz2.rs`
-```
-//! Bzip2 blocks feed the shared tar parser. Boundaries are accepted only
-//! after a synthetic one-block stream decodes and verifies its CRC.
-
-use std::io::{self, Cursor, Read, Seek, SeekFrom};
-use std::sync::Arc;
-
-use anyhow::{Context, Result, anyhow, bail};
-
-use super::storage::{Reader, Storage};
-use super::targz::{BUF, CodecKind, Event, Feed, Profile, StreamPoint, TarAt, TarStream};
-use super::{Format, Item, Kind, Opened, Sink, SolidStream, SolidWalker, Unit, Worker};
-use crate::journal::Resume;
-
-pub const NAME: &str = "tar.bz2";
-const BLOCK: u64 = 0x3141_5926_5359;
-const END: u64 = 0x1772_4538_5090;
-const MASK: u64 = (1 << 48) - 1;
-
-static MAGIC_PAIRS: [u64; 1024] = magic_pairs();
-
-const fn magic_pairs() -> [u64; 1024] {
-    let mut table = [0; 1024];
-    let magics = [BLOCK, END];
-    let mut i = 0;
-    while i < magics.len() {
-        // Across all eight alignments, a whole-byte pair can start at
-        // any of the first 33 bits of a magic.
-        let mut shift = 0;
-        while shift <= 32 {
-            let pair = ((magics[i] >> shift) & 0xffff) as usize;
-            table[pair / 64] |= 1 << (pair % 64);
-            shift += 1;
-        }
-        i += 1;
-    }
-    table
-}
-
-/// Trial decodes allowed per block before it is refused as damaged.
-const MAX_CANDIDATES: u32 = 64;
-
-const NO_STREAM: &str = "the file does not start with a bzip2 stream; the archive is damaged and was not changed. Download it again";
-
-fn find_magic(bytes: &[u8], base: u64, from_bit: u64) -> Option<(u64, u64)> {
-    let mut next = from_bit.max(base * 8);
-    if bytes.len() < 6 {
-        return None;
-    }
-    let last = (base + bytes.len() as u64) * 8 - 48;
-    if next > last {
-        return None;
-    }
-    let mut pair = (next.div_ceil(16) * 2 - base) as usize;
-    while pair + 1 < bytes.len() {
-        let value = usize::from(u16::from_be_bytes([bytes[pair], bytes[pair + 1]]));
-        if MAGIC_PAIRS[value / 64] & (1 << (value % 64)) != 0 {
-            let bit = (base + pair as u64) * 8;
-            // Five whole bytes guarantee an even-offset pair in every magic.
-            // Its first such pair tests its start before any later match;
-            // the cursor prevents overlapping pairs from testing starts twice.
-            next = next.max(bit.saturating_sub(32));
-            let stop = bit.min(last);
-            while next <= stop {
-                let candidate = next;
-                next += 1;
-                let byte = (candidate / 8 - base) as usize;
-                let mut word = [0; 8];
-                word[1..7].copy_from_slice(&bytes[byte..byte + 6]);
-                word[7] = bytes.get(byte + 6).copied().unwrap_or(0);
-                let magic = (u64::from_be_bytes(word) >> (8 - candidate % 8)) & MASK;
-                if magic == BLOCK || magic == END {
-                    return Some((candidate, magic));
-                }
-            }
-        }
-        pair += 2;
-    }
-    None
-}
-
-pub struct Solid {
-    storage: Arc<Storage>,
-    /// The point the scan began at: a resumed run's, or the start.
-    from: Option<Resume>,
-    profile: Profile,
-}
-
-impl Solid {
-    /// Decodes from `from`, or from the start of the archive.
-    pub fn walk(&self, from: Option<&Resume>) -> Result<Walker> {
-        Walker::new(&self.storage, from)
-    }
-}
-
-/// Walks the archive from `from`, or from its start, listing what is left
-/// and measuring it. Damage anywhere is found here, before anything is
-/// touched.
-pub struct Walker {
-    inner: TarStream<Bzip2>,
-}
-
-impl Walker {
-    fn new(storage: &Storage, from: Option<&Resume>) -> Result<Self> {
-        let reader = storage.reader(None);
-        let end = storage.original_len();
-        let bz = match from {
-            None => Bzip2::new(reader, end, &BzPoint::start())?,
-            Some(r) => {
-                let s = r.stream.as_ref().ok_or_else(|| {
-                    anyhow!("the journal's resume point does not belong to a compressed tar")
-                })?;
-                if s.kind != CodecKind::Bzip2 {
-                    bail!(
-                        "the journal's resume point belongs to {}, not this archive's \
-                         compressed stream",
-                        match s.kind {
-                            CodecKind::Gzip => "a gzip member of",
-                            CodecKind::Xz => "an xz block of",
-                            CodecKind::Bzip2 => "a bzip2 block of",
-                            CodecKind::Zstd => "a zstd frame of",
-                        }
-                    );
-                }
-                if !matches!(s.at, TarAt::File { .. }) && r.written != 0 {
-                    bail!(
-                        "the journal's resume point claims a file is open where none is; the archive will not be modified"
-                    );
-                }
-                Bzip2::new(
-                    reader,
-                    end,
-                    &BzPoint {
-                        bit: r.bit,
-                        stream_start: s.member_start,
-                        crc: s.combined_crc.ok_or_else(|| anyhow!("the journal lacks the bzip2 combined CRC; restore the original journal before resuming"))?,
-                        level: s.level.ok_or_else(|| anyhow!("the journal lacks the bzip2 level; restore the original journal before resuming"))?,
-                    },
-                )?
-            }
-        };
-        Ok(Self {
-            inner: TarStream::new(bz, from)?,
-        })
-    }
-
-    fn next(&mut self, max: usize) -> Result<Event<'_>> {
-        self.inner.next(max)
-    }
-
-    fn point(&self) -> Result<Resume> {
-        self.inner.point()
-    }
-
-    fn point_byte(&self) -> Option<u64> {
-        self.inner.point_byte()
-    }
-}
-
-impl SolidWalker for Walker {
-    fn next(&mut self, max: usize) -> Result<Event<'_>> {
-        self.next(max)
-    }
-
-    fn point(&self) -> Result<Resume> {
-        self.point()
-    }
-
-    fn point_byte(&self) -> Option<u64> {
-        self.point_byte()
-    }
-}
-
-/// Walks the archive from `from`, or from its start, listing what is left
-/// and measuring it. Damage anywhere is found here, before anything is
-/// touched.
-pub fn open(storage: &Arc<Storage>, from: Option<&Resume>) -> Result<Opened> {
-    let mut solid = Solid {
-        storage: storage.clone(),
-        from: from.cloned(),
-        profile: Profile::default(),
-    };
-    let name = storage
-        .primary()
-        .file_name()
-        .unwrap_or_default()
-        .to_string_lossy()
-        .into_owned();
-    storage.expect_reads(storage.original_len() - from.map_or(0, |r| r.bit / 8));
-    let (items, profile) = super::scan(&solid, from)
-        .map_err(|e| anyhow::Error::new(super::Damaged(e)))
-        .with_context(|| format!("checking {name} (nothing was changed)"))?;
-    solid.profile = profile;
-    Ok(Opened {
-        name: NAME,
-        format: Box::new(TarBz2 { solid }),
-        // Even with no entries left there is one unit, so that a resume point
-        // past the last entry still belongs to something.
-        units: vec![Unit {
-            start: 0,
-            key: 0,
-            items,
-            encrypted: false,
-        }],
-        // Nothing is saved: the stream is never truncated from the end.
-        tail_start: storage.original_len(),
-    })
-}
-
-struct TarBz2 {
-    solid: Solid,
-}
-
-impl Format for TarBz2 {
-    fn worker(&self, _threads: u32) -> Result<Box<dyn Worker + '_>> {
-        Ok(Box::new(TarBz2Worker { solid: &self.solid }))
-    }
-
-    fn solid(&self) -> Option<&dyn SolidStream> {
-        Some(&self.solid)
-    }
-}
-
-impl SolidStream for Solid {
-    fn profile(&self) -> &Profile {
-        &self.profile
-    }
-
-    fn walk(&self, from: Option<&Resume>) -> Result<Box<dyn SolidWalker>> {
-        Ok(Box::new(self.walk(from)?))
-    }
-}
-
-/// Decodes the whole stream in one go, for `test` and `--verify-first`. The
-/// extraction itself goes through the engine's streaming path instead.
-struct TarBz2Worker<'a> {
-    solid: &'a Solid,
-}
-
-impl Worker for TarBz2Worker<'_> {
-    fn extract(&mut self, _unit: &Unit, sink: &mut dyn Sink) -> Result<()> {
-        let mut w = self.solid.walk(self.solid.from.as_ref())?;
-        loop {
-            match w.next(BUF)? {
-                Event::Entry { item, done, .. } if item.kind == Kind::File => {
-                    // A resumed run's open file: only its rest is here.
-                    let left = Item {
-                        size: item.size - done,
-                        ..item
-                    };
-                    let mut data = FileData {
-                        walker: &mut w,
-                        ended: false,
-                    };
-                    sink.item(&left, &mut data)?;
-                    let mut rest = [0u8; 4096];
-                    while data.read(&mut rest)? > 0 {}
-                }
-                Event::Entry { item, link, .. } => {
-                    sink.item(&item, &mut Cursor::new(link.unwrap_or_default()))?;
-                }
-                Event::Data(_) | Event::FileEnd | Event::Point => {}
-                Event::End => return Ok(()),
-            }
-        }
-    }
-}
-
-/// One file's data, read through the walker.
-struct FileData<'a> {
-    walker: &'a mut Walker,
-    ended: bool,
-}
-
-impl Read for FileData<'_> {
-    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-        while !self.ended && !buf.is_empty() {
-            match self.walker.next(buf.len()) {
-                Ok(Event::Data(d)) => {
-                    buf[..d.len()].copy_from_slice(d);
-                    return Ok(d.len());
-                }
-                Ok(Event::Point) => {}
-                Ok(Event::FileEnd) => self.ended = true,
-                Ok(_) => return Err(io::Error::other("the tar entry ended unexpectedly")),
-                Err(e) => return Err(io::Error::other(format!("{e:#}"))),
-            }
-        }
-        Ok(0)
-    }
-}
-
-impl Feed for Bzip2 {
-    fn fill(&mut self, buf: &mut [u8]) -> Result<usize> {
-        self.read(buf)
-    }
-    fn restartable
-```
-
-### Core Architecture Module: `crates/core/src/archive/targz.rs`
-```
-//! A gzip-compressed tar is one compressed stream holding every entry, and a
-//! gzip stream can only be decoded from the front. So unlike every other
-//! format it is not split into units extracted from the end: the whole
-//! archive is one unit, extracted front to back, and the engine frees the
-//! compressed bytes behind the decoder by punching holes, at resume points
-//! (see `Run::stream_solid` in the engine).
-//!
-//! [`Walker`] decodes the stream and parses the tar inside it into events,
-//! and says where decoding can restart: at a deflate block boundary or a
-//! gzip member's start that falls where the tar parser's state is simple to
-//! write down. Opening the archive walks it once, start to end, before
-//! anything is touched: that lists the entries, checks every gzip CRC-32 and
-//! length, and measures how far the output runs ahead of the compressed
-//! bytes, which the space check needs. A resumed run walks from its resume
-//! point instead, since the bytes before it may be gone. The extraction
-//! walks the same way with the same buffer sizes, so it meets exactly the
-//! points the scan measured.
-//!
-//! The tar parser's own state machine is in [`TarStream`], driven by the
-//! decoder hooks of [`Feed`]. `tarxz` runs the same thing over xz blocks,
-//! so both compressed tars parse identically down to their events.
-
-use std::io::{self, Cursor, Read};
-use std::path::PathBuf;
-use std::sync::Arc;
-
-use anyhow::{Context, Result, anyhow, bail};
-use serde::{Deserialize, Serialize};
-
-use super::resumable::{GzPoint, Gzip};
-use super::storage::Storage;
-use super::{Format, Item, Kind, Opened, Sink, SolidStream, SolidWalker, Unit, Worker, safe_path};
-use crate::fsutil;
-use crate::journal::Resume;
-
-pub const NAME: &str = "tar.gz";
-
-/// Decoded output is handed out in pieces of at most this much.
-pub(super) const BUF: usize = 1024 * 1024;
-
-/// Long-name and pax records in front of one entry, together. GNU tar and
-/// pax write a few hundred bytes; anything this large is refused.
-pub(super) const MAX_HEADER: u64 = 1024 * 1024;
-
-/// The decoder's and the tar parser's state at a resume point, beyond the
-/// bit position and output length the journal's [`Resume`] already holds.
-#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq)]
-pub struct StreamPoint {
-    /// Which codec the point belongs to, so a journal can never be read as
-    /// the wrong compressed tar's: a `.tar.xz` point says `xz`. Older
-    /// tar.gz journals have no field and read as `gzip`, which was the only
-    /// codec then.
-    #[serde(default, skip_serializing_if = "CodecKind::is_gzip")]
-    pub kind: CodecKind,
-    /// Gzip or bzip2: the point is where a gzip member's or a bzip2
-    /// stream's header begins, not a block boundary inside one. Written even
-    /// at its default, and so are the three below: 0.1.8 reads this journal
-    /// structure and has no defaults, so a field left out makes it report
-    /// the journal as damaged. Only fields added after 0.1.8 may be omitted.
-    #[serde(default)]
-    pub member_start: bool,
-    /// Gzip: CRC-32 and length of the member's output before the point,
-    /// which its trailer is checked against.
-    #[serde(default)]
-    pub member_crc: u32,
-    #[serde(default)]
-    pub member_len: u64,
-    /// Gzip: the member's last 32 KiB of output before the point, which
-    /// deflate back-references may reach into. It is part tar headers and
-    /// part several files, so unlike a single ZIP entry's window it can't
-    /// be read back from one output file. Xz needs no window: a block
-    /// borrows nothing from before it.
-    #[serde(default, with = "hex")]
-    pub window: Vec<u8>,
-    /// Xz: which block of the stream the point is at, where its header
-    /// begins. Zstd: how many frames preceded the point, so a resumed run
-    /// still knows the stream had more than one. The pieces before it never
-    /// need decoding again.
-    #[serde(default, skip_serializing_if = "is_zero_u64")]
-    pub block: u64,
-    /// Bzip2: the stream's level digit and the combined CRC of its blocks
-    /// before the point, which the stream trailer is checked against.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub level: Option<u8>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub combined_crc: Option<u32>,
-    /// Offset of the point in the uncompressed tar.
-    pub tar_pos: u64,
-    pub at: TarAt,
-}
-
-/// Which compressed-stream codec owns a resume point. The stream state it
-/// carries belongs to exactly one; a point read under another kind is
-/// refused, before anything is touched.
-#[derive(Serialize, Deserialize, Clone, Copy, Debug, Default, PartialEq, Eq)]
-#[serde(rename_all = "lowercase")]
-pub enum CodecKind {
-    #[default]
-    Gzip,
-    Xz,
-    Bzip2,
-    Zstd,
-}
-
-impl CodecKind {
-    pub fn is_gzip(&self) -> bool {
-        *self == Self::Gzip
-    }
-}
-
-fn is_zero_u64(v: &u64) -> bool {
-    *v == 0
-}
-
-/// Where the point falls in the tar.
-#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq)]
-#[serde(rename_all = "snake_case")]
-pub enum TarAt {
-    /// At the start of an entry's header records.
-    Boundary,
-    /// Inside the data of a regular file, which starts at `data_start` in
-    /// the tar. How much of it is written is the resume point's `written`.
-    File {
-        path: PathBuf,
-        size: u64,
-        mode: Option<u32>,
-        /// Seconds from 1970, negative before it.
-        mtime: Option<i64>,
-        data_start: u64,
-    },
-    /// Inside bytes that extract to nothing: padding, or the data of an
-    /// entry that is not a regular file. `left` of them remain.
-    Skip { left: u64 },
-    /// Past the end-of-archive marker, where only zeros may follow.
-    End,
-}
-
-/// What a scan measured about the output, relative to where it started, in
-/// bytes on disk (each file rounded up to 4 KiB).
-#[derive(Clone, Debug, Default)]
-pub struct Profile {
-    /// Regular files, as they are written.
-    pub files: u64,
-    /// Links, made at the very end. Counted at their target's size, since
-    /// they are copied where the filesystem has no hard links.
-    pub links: u64,
-    /// The most the files written so far ever exceed the compressed bytes
-    /// consumed, at any point where decoding can restart. Negative while
-    /// the output stays below the compressed size.
-    pub lead: i128,
-    /// The most file output between two consecutive such points, or
-    /// between the start or end and the nearest one: how far the output can
-    /// run ahead before anything can be freed.
-    pub gap: u64,
-}
-
-pub struct Solid {
-    storage: Arc<Storage>,
-    /// The point the scan began at: a resumed run's, or the start.
-    from: Option<Resume>,
-    profile: Profile,
-}
-
-impl Solid {
-    /// Decodes from `from`, or from the start of the archive.
-    pub fn walk(&self, from: Option<&Resume>) -> Result<Walker> {
-        Walker::new(&self.storage, from)
-    }
-}
-
-pub enum Event<'a> {
-    /// An entry begins. A regular file's data follows as `Data`, then
-    /// `FileEnd`; `done` is how much of it an earlier run already wrote. For
-    /// a symlink, `link` is its target.
-    Entry {
-        item: Item,
-        link: Option<Vec<u8>>,
-        done: u64,
-    },
-    Data(&'a [u8]),
-    FileEnd,
-    /// Decoding can restart right here; [`Walker::point`] describes how.
-    Point,
-    /// The tar ended, and so did the compressed stream, every check done.
-    End,
-}
-
-/// The parser's state between events, shared by the tar.xz walker.
-pub(super) enum State {
-    /// Collecting an entry's header records.
-    Header(Vec<u8>),
-    File {
-        item: Item,
-        data_start: u64,
-        left: u64,
-        pad: u64,
-    },
-    Skip(u64),
-    Trailer,
-}
-
-impl State {
-    /// Whether the parser's state here can be written down in a
-    /// [`StreamPoint`]. Inside an entry's header records it can't.
-    pub(super) fn at_rest(&self) -> bool {
-        match self {
-            State::Header(held) => held.is_empty(),
-            State::File { .. } | State::Skip(_) | State::Trailer => true,
-        }
-    }
-}
-
-/// The decoder hooks a [`TarStream`] needs from its compressed stream.
-pub(super) trait Feed {
-    /// Fills `buf` with more decoded bytes; 0 means the stream is over. A
-    /// call returns at most enough bytes to reach somewhere a point falls.
-    fn fill(&mut self, buf: &mut [u8]) -> Result<usize>;
-    /// Whether the bytes the last [`fill`](Self::fill) ended at make a
-    /// resume point.
-    fn restartable(&self) -> bool;
-    /// The resume point those bytes make, as the journal stores it. `at`
-    /// and `written` describe where the tar got to, which the codec stores
-    /// beside its own state.
-    fn point(&self, tar_pos: u64, at: TarAt, written: u64) -> Result<Resume>;
-    /// The archive byte a resume point here would restart in. Cheap, for
-    /// the scan, which only measures.
-    fn point_byte(&self) -> Option<u64>;
-}
-
-impl Feed for Gzip {
-    fn fill(&mut self, buf: &mut [u8]) -> Result<usize> {
-        self.read(buf)
-    }
-
-    fn restartable(&self) -> bool {
-        self.restart_bit().is_some()
-    }
-
-    fn point(&self, tar_pos: u64, at: TarAt, written: u64) -> Result<Resume> {
-        let point = self
-            .restart_point()?
-            .ok_or_else(|| anyhow!("the compressed stream cannot be resumed here"))?;
-        Ok(Resume {
-            unit: 0,
-            written,
-            bit: point.bit,
-            crc: 0,
-            stream: Some(Box::new(StreamPoint {
-                kind: CodecKind::Gzip,
-                member_start: point.member_start,
-                member_crc: point.crc,
-                member_len: point.len,
-                window: point.window,
-                block: 0,
-                level: None,
-                combined_crc: None,
-                tar_pos,
-                at,
-            })),
-        })
-    }
-
-    fn point_byte(&self) -> Option<u64> {
-        self.restart_bit().map(|(bit, _)| bit / 8)
-    }
-}
-
-/// The
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -2723,314 +2481,372 @@ impl Feed for Gzip {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d452c3b3` (2026-12-04)
-**Commit Message**: fix(core): match split ZIP and 4-digit volumes in SFV checks (#203)
+### Incident Patch 1: `1db58097` (2026-12-05)
+**Commit Message**: fix(cli): refuse a --keep-free too large to count (#211)
 
-**File**: `crates/core/src/sfv.rs` (modified, +103/-5)
+A size that saturates the u64 cast overflowed every space check that
+added it: a debug build crashed computing the plan, and a release one
+wrapped, so check reported that the archive fit. The parser now refuses
+a value that does not fit a u64, and the plan and its fits helpers add
+saturating, so a library caller passing one still gets a plan that
+says nothing fits.
+
+**File**: `crates/cli/src/cli.rs` (modified, +12/-1)
 ```diff
-@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
- 
- use anyhow::{Context, Result, bail};
- 
--use crate::archive::storage::{Reads, Storage};
-+use crate::archive::storage::{Reads, Storage, split_zip_last};
- 
- /// An entry parsed from an `.sfv` file.
- #[derive(Debug, Clone, PartialEq, Eq)]
-@@ -33,6 +33,9 @@ pub(crate) fn parse_sfv(content: &str) -> Vec<SfvEntry> {
-             continue;
-         };
-         let crc_str = crc_part.trim();
-+        if crc_str.len() != 8 || !crc_str.bytes().all(|b| b.is_ascii_hexdigit()) {
-+            continue;
-+        }
-         let Ok(crc32) = u32::from_str_radix(crc_str, 16) else {
-             continue;
-         };
-@@ -91,6 +94,11 @@ pub(crate) fn find_sfv(storage: &Storage) -> Option<(PathBuf, Vec<SfvEntry>)> {
-         candidates.push(dir.join(format!("{}.sfv", name.to_string_lossy())));
-     }
-     candidates.push(primary.with_extension("sfv"));
-+    if let Some(last) = split_zip_last(primary)
-+        && let Some(name) = last.file_name()
-+    {
-+        candidates.push(dir.join(format!("{}.sfv", name.to_string_lossy())));
-+    }
- 
-     if let Some(stem) = primary.file_name().and_then(|n| n.to_str())
-         && let Some((base, _)) = stem.rsplit_once('.')
-@@ -234,11 +242,18 @@ fn same_volume_set(primary: &str, candidate: &str) -> bool {
-     let Some((stem, ext)) = primary.rsplit_once('.') else {
-         return false;
+@@ -311,7 +311,13 @@ pub fn parse_size(s: &str) -> Result<u64, String> {
+         "T" | "TB" => 1e12,
+         _ => return Err(format!("unknown unit in '{s}'. Use B, KB, MB, GB or TB")),
      };
--    if ext.len() == 3 && ext.bytes().all(|b| b.is_ascii_digit()) {
-+    if ext.len() >= 3 && ext.bytes().all(|b| b.is_ascii_digit()) && stem.contains('.') {
-         return candidate.rsplit_once('.').is_some_and(|(s, e)| {
--            s == stem && e.len() == 3 && e.bytes().all(|b| b.is_ascii_digit())
-+            s == stem
-+                && e.bytes().all(|b| b.is_ascii_digit())
-+                && (e.len() == ext.len() || (e.len() > ext.len() && !e.starts_with('0')))
-         });
-     }
-+    if ext == "z01" && !stem.is_empty() {
-+        return candidate
-+            .rsplit_once('.')
-+            .is_some_and(|(s, e)| s == stem && (e == "zip" || is_split_zip_part(e)));
+-    Ok((num * mult) as u64)
++    let bytes = num * mult;
++    // Saturating to u64::MAX would overflow every space check that adds
++    // the value, so a size that does not fit one is refused here.
++    if bytes >= u64::MAX as f64 {
++        return Err(format!("'{s}' is too large a size"));
 +    }
-     if ext == "rar" {
-         if let Some((base, digits)) = stem.rsplit_once(".part")
-             && !digits.is_empty()
-@@ -262,6 +277,16 @@ fn same_volume_set(primary: &str, candidate: &str) -> bool {
-     false
++    Ok(bytes as u64)
  }
  
-+fn is_split_zip_part(ext: &str) -> bool {
-+    let Some(digits) = ext.strip_prefix('z') else {
-+        return false;
-+    };
-+    digits.len() >= 2
-+        && digits.bytes().all(|b| b.is_ascii_digit())
-+        && !(digits.len() > 2 && digits.starts_with('0'))
-+        && digits.bytes().any(|b| b != b'0')
+ #[cfg(test)]
+@@ -333,5 +339,10 @@ mod tests {
+         assert_eq!(parse_size("1.5 TB"), Ok(1_500_000_000_000));
+         assert!(parse_size("ten").is_err());
+         assert!(parse_size("5PB").is_err());
++        // A value that saturates would overflow every space check that
++        // adds it, so it is refused here instead.
++        for absurd in ["18446744073709551615", "99999999999999999999999", "19EB"] {
++            assert!(parse_size(absurd).is_err(), "{absurd}");
++        }
+     }
+ }
+```
+
+**File**: `crates/cli/src/main.rs` (modified, +5/-1)
+```diff
+@@ -387,7 +387,11 @@ fn report(
+             );
+         }
+     } else {
+-        let short = human(plan.needed + plan.keep_free - plan.free);
++        let short = human(
++            plan.needed
++                .saturating_add(plan.keep_free)
++                .saturating_sub(plan.free),
++        );
+         println!(
+             "{ERROR}Insufficient disk space:{ERROR:#} {short} more is required. Free up space or lower --keep-free."
+         );
+```
+
+**File**: `crates/cli/tests/keep.rs` (modified, +16/-0)
+```diff
+@@ -479,3 +479,19 @@ fn the_space_plan_for_keeping_counts_every_file() {
+     assert_tree(&out, &files);
+     assert_consumed(&archive);
+ }
++
++/// A `--keep-free` too large to count is refused as a value. Added to the
++/// space checks it overflowed, which made a debug build crash and a
++/// release one wrap into a plan that said the archive fit.
++#[test]
++fn an_absurd_keep_free_is_refused_as_a_value() {
++    let tmp = TempDir::new().unwrap();
++    let archive = zip_of(tmp.path(), "game.zip", &sample_files());
++    let a = archive.to_str().unwrap();
++    for absurd in ["18446744073709551615", "99999999999999999999999"] {
++        let run = hatchzip(&["check", a, "--keep-free", absurd], &[]);
++        assert!(!run.status.success(), "{absurd}");
++        let text = String::from_utf8_lossy(&run.stderr);
++        assert!(text.contains("too large"), "{absurd}: {text}");
++    }
++}
+```
+
+**File**: `crates/core/src/session.rs` (modified, +5/-3)
+```diff
+@@ -782,11 +782,11 @@ pub struct SpacePlan {
+ impl SpacePlan {
+     /// Whether an extraction that keeps the archive would fit too.
+     pub fn normal_fits(&self) -> bool {
+-        self.free >= self.normal_needs + self.keep_free
++        self.free >= self.normal_needs.saturating_add(self.keep_free)
+     }
+ 
+     pub fn in_place_fits(&self) -> bool {
+-        self.free >= self.in_place_needs + self.keep_free
++        self.free >= self.in_place_needs.saturating_add(self.keep_free)
+     }
+ }
+ 
+@@ -865,7 +865,9 @@ pub fn plan(
+     } else {
+         (in_place_needs, in_place_end)
+     };
+-    let fits = free >= needed + keep_free;
++    // Saturating: a reserve of u64::MAX, which a library caller could
++    // still pass, means nothing fits rather than everything.
++    let fits = free >= needed.saturating_add(keep_free);
+     Ok(SpacePlan {
+         free,
+         needed,
+```
+
+---
+
+### Incident Patch 2: `07f360da` (2026-12-05)
+**Commit Message**: fix(core): keep a listing's reserved margin from overflowing (#230)
+
+**File**: `crates/core/src/listing.rs` (modified, +18/-1)
+```diff
+@@ -194,7 +194,7 @@ impl Listing {
+         } else {
+             (in_place_needs, in_place_end)
+         };
+-        let fits = free >= needed + keep_free;
++        let fits = fits_with_margin(free, needed, keep_free);
+         Ok(SpacePlan {
+             free,
+             needed,
+@@ -217,6 +217,13 @@ impl Listing {
+     }
+ }
+ 
++/// A caller supplies `keep_free` directly, without the CLI's size parser.
++/// Adding it to `needed` must never wrap: a wrapped margin would report a
++/// fit when the disk plainly cannot hold the files and the margin.
++fn fits_with_margin(free: u64, needed: u64, keep_free: u64) -> bool {
++    free >= needed.saturating_add(keep_free)
 +}
 +
- #[cfg(test)]
- mod tests {
-     use super::*;
-@@ -412,17 +437,90 @@ game.7z.002 4F3D612A
-     fn volume_names_match_only_the_same_set() {
-         for (first, next) in [
-             ("game.7z.001", "game.7z.003"),
-+            ("game.7z.0001", "game.7z.0002"),
-+            ("game.7z.001", "game.7z.1000"),
-+            ("game.z01", "game.z02"),
-+            ("game.z01", "game.z100"),
-+            ("game.z01", "game.zip"),
-+            ("GAME.Z01", "GAME.ZIP"),
-             ("game.part01.rar", "game.part02.rar"),
-             ("game.rar", "game.r00"),
-         ] {
--            assert!(same_volume_set(first, next));
-+            assert!(same_volume_set(first, next), "{first} vs {next}");
-         }
-         for (first, other) in [
-             ("game.zip", "game-notes.txt"),
-+            ("game.zip", "game.z01"),
-             ("game.7z.001", "game.7z.notes"),
-+            ("game.7z.001", "game.7z.0002"),
-+            ("notes.001", "notes.002"),
-+            ("game.z01", "game.z00"),
-+            ("game.z01", "game.z001"),
-+            ("game.z01", "game-other.zip"),
-             ("game.rar", "game-extra.r00"),
-         ] {
--            assert!(!same_volume_set(first, other));
-+            assert!(!same_volume_set(first, other), "{first} vs {other}");
-         }
+ /// The entry as the engine extracts it, or `None` for a folder entry that
+ /// names the output folder itself, such as the `./` at the top of many
+ /// tarballs.
+@@ -319,6 +326,16 @@ mod tests {
+         format!("{:#}", zip_like(entries).err().expect("refused"))
      }
-+
+ 
++    /// A margin from a caller instead of the CLI must not wrap into a fit.
++    /// Without saturating, 1 + u64::MAX wraps to 0 and any disk fits.
 +    #[test]
-+    fn ignores_non_eight_digit_or_signed_crc_tokens() {
-+        let content = "\
-+game.zip 1234
-+game.zip +1234567
-+Archive version 2
-+game.zip 123456789
-+valid.zip 0A1B2C3D
-+";
-+        assert_eq!(
-+            parse_sfv(content),
-+            vec![SfvEntry {
-+                file_name: "valid.zip".into(),
-+                crc32: 0x0A1B2C3D,
-+            }]
++    fn a_margin_that_overflows_never_wraps_into_a_fit() {
++        assert!(fits_with_margin(100, 40, 60));
++        assert!(!fits_with_margin(100, 41, 60));
++        assert!(!fits_with_margin(u64::MAX - 1, 1, u64::MAX));
++        assert!(fits_with_margin(u64::MAX, 1, u64::MAX));
++    }
++
+     /// `a/../b` and `C:/evil` are refused here though the ZIP parser
+     /// resolves them inside the folder: the listing is the stricter one.
+     #[test]
+```
+
+---
+
+### Incident Patch 3: `cbd62362` (2026-12-05)
+**Commit Message**: fix(core): refuse a run whose archive left before it finished (#210)
+
+**File**: `crates/cli/tests/common/mod.rs` (modified, +23/-0)
+```diff
+@@ -258,6 +258,29 @@ pub fn zip_of(dir: &Path, name: &str, files: &Files) -> PathBuf {
+     path
+ }
+ 
++/// A ZIP of `files` with every entry stored, so the byte layout is exactly
++/// the sizes written. Used where a test needs to know where a cut lands.
++pub fn zip_of_stored(dir: &Path, name: &str, files: &Files) -> PathBuf {
++    use std::io::Write;
++    use zip::CompressionMethod;
++    use zip::write::{SimpleFileOptions, ZipWriter};
++
++    let mut w = ZipWriter::new(std::io::Cursor::new(Vec::new()));
++    w.add_directory(format!("{EMPTY_DIR}/"), SimpleFileOptions::default())
++        .unwrap();
++    for (n, data) in files {
++        w.start_file(
++            n,
++            SimpleFileOptions::default().compression_method(CompressionMethod::Stored),
++        )
++        .unwrap();
++        w.write_all(data).unwrap();
++    }
++    let path = dir.join(name);
++    fs::write(&path, w.finish().unwrap().into_inner()).unwrap();
++    path
++}
++
+ /// A 7z at `<dir>/<name>`. Solid ones get three blocks, so there is
+ /// something to commit between them.
+ pub fn sevenz_of(dir: &Path, name: &str, files: &Files, solid: bool) -> PathBuf {
+```
+
+**File**: `crates/cli/tests/formats.rs` (modified, +57/-0)
+```diff
+@@ -1171,6 +1171,63 @@ fn assert_split_refused(given: &Path, first: &Path, says: &str) {
+     assert!(!stub_of(first).exists());
+ }
+ 
++/// A split set whose first part goes missing while entries are still in it
++/// is refused rather than finished: the run only ever shortens that part,
++/// so the person took it, and putting it back resumes. Finishing as though
++/// the extraction were done would delete the saved index the rest needs.
++#[test]
++fn a_missing_first_part_with_entries_left_is_refused() {
++    // Six stored entries whose sizes place the 200_000-byte boundary of
++    // `Split::default` inside the fifth, so the first four sit in `.z01`.
++    let mut files = Files::new();
++    for (i, size) in [40_000, 40_000, 40_000, 40_000, 100_000, 10_000]
++        .into_iter()
++        .enumerate()
++    {
++        files.insert(format!("game/a{i}"), noise(size, i as u64));
++    }
++    let tmp = TempDir::new().unwrap();
++    let whole = zip_of_stored(tmp.path(), "whole.zip", &files);
++    let bytes = fs::read(&whole).unwrap();
++    fs::remove_file(&whole).unwrap();
++    let first = write_split_zip(
++        tmp.path(),
++        "game",
++        &split_zip_segments(&bytes, &Split::default()),
++        false,
++    );
++    let out = tmp.path().join("out");
++
++    // Three one-entry commits from the end: the cuts delete `.z02`, and
++    // the crash lands before the third cut.
++    let crashed = extract(
++        &first,
++        &out,
++        &[
++            ("HATCHZIP_BATCH_ENTRIES", "1"),
++            ("HATCHZIP_CRASH_AT", "after-journal"),
++            ("HATCHZIP_CRASH_AFTER", "3"),
++        ],
++    );
++    assert!(!crashed.status.success());
++
++    let saved = fs::read(&first).unwrap();
++    fs::remove_file(&first).unwrap();
++    let run = extract(&first, &out, &[]);
++    let text = String::from_utf8_lossy(&run.stderr);
++    assert!(!run.status.success(), "{text}");
++    assert!(text.contains("before the extraction finished"), "{text}");
++    for p in side_files(&first) {
++        assert!(p.exists(), "{} was removed", p.display());
++    }
++
++    // The first part back, and the same command finishes the set.
++    fs::write(&first, saved).unwrap();
++    assert_ok(&extract(&first, &out, &[]));
++    assert_tree(&out, &files);
++    assert_split_gone(&first);
++}
++
+ #[test]
+ fn a_native_split_zip_with_a_part_missing_or_extra_is_refused() {
+     let files = sample_files();
+```
+
+**File**: `crates/cli/tests/replace.rs` (modified, +41/-0)
+```diff
+@@ -236,6 +236,47 @@ fn a_crashed_run_resumes() {
+     }
+ }
+ 
++/// A run whose archive is moved or deleted partway through never pretends
++/// to finish: it is refused until the archive comes back, and what it moved
++/// aside waits in the folder instead of being deleted.
++#[test]
++fn a_missing_archive_is_refused_until_it_comes_back() {
++    let (_tmp, archive, out) = setup();
++    let crashed = replace(
++        &archive,
++        &out,
++        &[
++            ("HATCHZIP_CRASH_AT", "set-aside"),
++            ("HATCHZIP_CRASH_AFTER", "1"),
++        ],
++    );
++    assert!(!crashed.status.success());
++    let aside = out.join(ASIDE);
++    assert!(aside.is_dir(), "nothing was moved aside");
++
++    let saved = fs::read(&archive).unwrap();
++    fs::remove_file(&archive).unwrap();
++    let run = replace(&archive, &out, &[]);
++    let text = stderr(&run);
++    assert!(!run.status.success(), "{text}");
++    assert!(text.contains("before the extraction finished"), "{text}");
++    // The journal waits for the archive, and every file the person had is
++    // either where it was or safe in the aside folder.
++    assert!(archive.with_extension("zip.hatchzip").exists(), "journal");
++    for (name, _) in old() {
++        assert!(
++            out.join(&name).exists() || aside.join(&name).exists(),
++            "{name} was lost"
 +        );
 +    }
 +
-+    #[test]
-+    fn missing_split_zip_part_in_zip_sfv_is_refused_before_reading() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let first = dir.path().join("game.z01");
-+        let last = dir.path().join("game.zip");
-+        fs::write(&first, b"part1").unwrap();
-+        fs::write(&last, b"index").unwrap();
-+        fs::write(
-+            dir.path().join("game.zip.sfv"),
-+            format!(
-+                "game.z01 {:08X}\ngame.z02 12345678\ngame.zip {:08X}\n",
-+                crc32fast::hash(b"part1"),
-+                crc32fast::hash(b"index")
-+            ),
-+        )
-+        .unwrap();
-+        let storage = Storage::open(&first, false).unwrap();
-+        let error =
-```
-
----
-
-### Incident Patch 2: `c6e25805` (2026-12-03)
-**Commit Message**: build(deps): update the yanked pin-project-lite to 0.2.19 (#199)
-
-**File**: `Cargo.lock` (modified, +2/-2)
-```diff
-@@ -3862,9 +3862,9 @@ dependencies = [
- 
- [[package]]
- name = "pin-project-lite"
--version = "0.2.17"
-+version = "0.2.19"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
-+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
- 
- [[package]]
- name = "pin-utils"
-```
-
----
-
-### Incident Patch 3: `f5e943e6` (2026-12-03)
-**Commit Message**: fix(platform): compare Windows volume GUIDs in same_filesystem (#198)
-
-**File**: `crates/core/src/platform/windows.rs` (modified, +76/-23)
-```diff
-@@ -194,20 +194,53 @@ pub fn set_len_now(file: &File, len: u64) -> io::Result<()> {
-     Ok(())
- }
- 
-+/// Compares backing volume GUIDs (DOS share prefixes on network paths).
- pub fn same_filesystem(a: &Path, b: &Path) -> bool {
-+    use std::os::windows::fs::OpenOptionsExt;
-+    use windows_sys::Win32::Storage::FileSystem::{
-+        FILE_FLAG_BACKUP_SEMANTICS, FILE_READ_ATTRIBUTES, VOLUME_NAME_DOS, VOLUME_NAME_GUID,
-+    };
-+
-     let volume = |p: &Path| {
--        fs::canonicalize(p)
--            .ok()
--            .and_then(|p| match p.components().next() {
--                Some(Component::Prefix(prefix)) => {
--                    Some(prefix.as_os_str().to_string_lossy().to_lowercase())
--                }
--                _ => None,
--            })
-+        let f = fs::OpenOptions::new()
-+            .access_mode(FILE_READ_ATTRIBUTES)
-+            .custom_flags(FILE_FLAG_BACKUP_SEMANTICS)
-+            .open(p)
-+            .ok()?;
-+        let path = final_path_with(&f, VOLUME_NAME_GUID)
-+            .or_else(|| final_path_with(&f, VOLUME_NAME_DOS))?;
-+        volume_prefix(&path)
-     };
-     volume(a).is_some_and(|v| Some(v) == volume(b))
- }
- 
-+fn volume_prefix(path: &str) -> Option<String> {
-+    match Path::new(path).components().next() {
-+        Some(Component::Prefix(prefix)) => {
-+            Some(prefix.as_os_str().to_string_lossy().to_lowercase())
-+        }
-+        _ => None,
-+    }
++    // With the archive back, the same command finishes the run.
++    fs::write(&archive, saved).unwrap();
++    assert_ok(&replace(&archive, &out, &[]));
++    assert_tree(&out, &expected());
++    assert_consumed(&archive);
 +}
 +
-+fn final_path_with(file: &File, flags: u32) -> Option<String> {
-+    use std::os::windows::io::AsRawHandle;
-+    use windows_sys::Win32::Storage::FileSystem::GetFinalPathNameByHandleW;
-+
-+    let handle = file.as_raw_handle();
-+    let needed = unsafe { GetFinalPathNameByHandleW(handle, std::ptr::null_mut(), 0, flags) };
-+    if needed == 0 {
-+        return None;
-+    }
-+    let mut buf = vec![0u16; needed as usize];
-+    let len =
-+        unsafe { GetFinalPathNameByHandleW(handle, buf.as_mut_ptr(), buf.len() as u32, flags) };
-+    if len == 0 || len >= buf.len() as u32 {
-+        return None;
-+    }
-+    Some(String::from_utf16_lossy(&buf[..len as usize]))
-+}
-+
- pub fn apply_mode(_file: &File, _mode: Option<u32>) -> io::Result<()> {
-     Ok(())
+ fn restore(archive: &Path, out: &Path) -> Output {
+     run(&["restore"], archive, out, &[])
  }
-@@ -270,24 +303,12 @@ fn punch_unit(path: &Path) -> u64 {
- /// The same, for the archive itself: the volume is taken from its handle,
- /// since the caller has no path to give.
- fn punch_unit_of(file: &File) -> u64 {
--    use std::os::windows::io::AsRawHandle;
--    use windows_sys::Win32::Storage::FileSystem::{GetFinalPathNameByHandleW, VOLUME_NAME_DOS};
-+    use windows_sys::Win32::Storage::FileSystem::VOLUME_NAME_DOS;
- 
--    let handle = file.as_raw_handle();
--    let needed =
--        unsafe { GetFinalPathNameByHandleW(handle, std::ptr::null_mut(), 0, VOLUME_NAME_DOS) };
--    if needed == 0 {
-+    let Some(path) = final_path_with(file, VOLUME_NAME_DOS) else {
-         return PUNCH_UNIT_FALLBACK;
--    }
--    let mut buf = vec![0u16; needed as usize];
--    let len = unsafe {
--        GetFinalPathNameByHandleW(handle, buf.as_mut_ptr(), buf.len() as u32, VOLUME_NAME_DOS)
-     };
--    if len == 0 || len >= buf.len() as u32 {
--        return PUNCH_UNIT_FALLBACK;
--    }
--    let name = plain_path(&String::from_utf16_lossy(&buf[..len as usize]));
--    punch_unit(Path::new(&name))
-+    punch_unit(Path::new(&plain_path(&path)))
+```
+
+**File**: `crates/core/src/engine.rs` (modified, +3/-2)
+```diff
+@@ -2196,8 +2196,9 @@ fn remove_after_extract(batch: &[Unit], out: &Path) {
  }
  
- /// A path from `GetFinalPathNameByHandleW` without the verbatim prefix the
-@@ -698,4 +719,36 @@ mod tests {
-             tmp.path().join("probe.txt").exists()
-         );
-     }
-+
-+    #[test]
-+    fn same_filesystem_identifies_volume_even_while_archive_is_locked() {
-+        let tmp = tempfile::tempdir().unwrap();
-+        let archive = tmp.path().join("archive.bin");
-+        let out = tmp.path().join("out");
-+        fs::write(&archive, b"data").unwrap();
-+        fs::create_dir(&out).unwrap();
-+
-+        assert!(super::same_filesystem(&archive, &out));
-+        let _lock = super::open_exclusive(&archive).unwrap();
-+        assert!(super::same_filesystem(&archive, &out));
-+        assert!(!super::same_filesystem(
-+            &archive,
-+            &tmp.path().join("missing")
-+        ));
-+    }
-+
-+    #[test]
-+    fn volume_prefix_distinguishes_volume_guids_and_unc_shares() {
-+        let a = super::volume_prefix(r"\\?\Volume{AAAA}\a");
-+        assert!(a.is_some());
-+        assert_eq!(a, super::volume_prefix(r"\\?\Volume{aaaa}\b"));
-+        assert_ne!(a, super::volume_prefix(r"\\?\Volume{bbbb}\a"));
-+
-+        let share = super::volume_prefix(r"\\?\UNC\Host\Share\a");
-+        assert!(share.is_some());
-+        assert_eq!(share, super::volume_prefix(r"\\?\UNC\host\share\b"));
-+        assert_ne!(share, super::volume_prefix(r"\\?\UNC\host\other\a"));
-+
-+        assert_eq!(super::volume_prefix(r"relative\path"), None);
-+    }
- }
+ /// A run that crashed after deleting the archive but before cleaning up only
+-/// has its links and side files left to deal with. Returns a warning for the
+-/// person if the folders could not be set.
++/// has its links and side files left to deal with; `session::open` hands
++/// one over only once every entry is journaled as extracted. Returns a
++/// warning for the person if the folders could not be set.
+ pub fn finish_orphaned(journal: &mut Journal, paths: &Paths) -> Result<Option<String>> {
+     let out = journal.output.clone();
+     make_links_and_settle(journal, paths, &out)?;
+```
+
+**File**: `crates/core/src/session.rs` (modified, +14/-0)
+```diff
+@@ -223,6 +223,20 @@ pub fn open(
+                     paths.journal.display()
+                 );
+             }
++            // The first part is only ever shortened, and deleted with the
++            // rest once everything is out, so a run that never journaled
++            // its last commit did not delete it: the person took it, and
++            // the entries still in it can be extracted once it is back.
++            // Finishing here instead would delete the saved index those
++            // entries need and call the extraction complete.
++            if !journal.done {
++                bail!(
++                    "{} was moved or deleted before the extraction finished. Put it back to \
++                     resume, or delete {} to discard the progress",
++                    journal.parts[0].0.display(),
++                    paths.journal.display()
++                );
++            }
+             return Ok(State::Orphan(journal));
+         }
+         // The final commit was journaled: every unit is extracted, and only
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #203** (2026-12-04): fix(core): check SFV lists for native split ZIPs and 4-digit parts (@samyyy2311)
-- **PR #202** (2026-12-04): docs(site): say AI agents can use HatchZip through its agent skill (@xevrion)
-- **PR #201** (2026-12-04): feat: an agent skill and Claude Code plugin for extracting archives on a nearly full disk (@xevrion)
-- **PR #200** (2026-12-03): docs: point to HatchZip Link for extracting from a URL (@xevrion)
-- **PR #199** (2026-12-03): build(deps): update the yanked pin-project-lite to 0.2.19 (@xevrion)
-- **PR #198** (2026-12-03): fix(platform): compare Windows volume GUIDs in same_filesystem (@samyyy2311)
+- **PR #238** (2026-12-05): feat: go past damaged entries with --skip-damaged, saving what decodes as name.damaged (@xevrion)
+- **PR #230** (2026-12-05): fix(core): keep a listing's reserved margin from overflowing (@nikkexe0-del)
+- **PR #229** (2026-12-05): refactor(core): move OS state paths into platform and fix stale docs (@nikkexe0-del)
+- **PR #228** (2026-12-05): feat(core): read each file back before its bytes are cut from the archive (@xevrion)
+- **PR #226** (2026-12-05): feat(core): map LZMA2 restart points in 7z solid blocks and report them in check (@xevrion)
+- **PR #225** (2026-12-05): docs: mark the archive folder tree shipped (@garvrao80)
 
 ---
 
@@ -3050,64 +2866,42 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): match split ZIP and 4-digit volumes in SFV checks
+## X. cli): refuse a --keep-free too large to count
 
 **RULE**:
-When implementing operations in `crates/core/src/sfv.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/cli/src/cli.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d452c3b3`: core): match split ZIP and 4-digit volumes in SFV checks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1db58097`: cli): refuse a --keep-free too large to count. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/sfv.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/cli/src/cli.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use crate::archive::storage::{Reads, Storage, split_zip_last};
-        if crc_str.len() != 8 || !crc_str.bytes().all(|b| b.is_ascii_hexdigit()) {
-            continue;
+    let bytes = num * mult;
+    // Saturating to u64::MAX would overflow every space check that adds
+    // the value, so a size that does not fit one is refused here.
+    if bytes >= u64::MAX as f64 {
+        return Err(format!("'{s}' is too large a size"));
+    }
+    Ok(bytes as u64)
+        // A value that saturates would overflow every space check that
+        // adds it, so it is refused here instead.
+        for absurd in ["18446744073709551615", "99999999999999999999999", "19EB"] {
+            assert!(parse_size(absurd).is_err(), "{absurd}");
         }
-    if let Some(last) = split_zip_last(primary)
-        && let Some(name) = last.file_name()
-    {
-        candidates.push(dir.join(format!("{}.sfv", name.to_string_lossy())));
-    }
-    if ext.len() >= 3 && ext.bytes().all(|b| b.is_ascii_digit()) && stem.contains('.') {
-            s == stem
-                && e.bytes().all(|b| b.is_ascii_digit())
-                && (e.len() == ext.len() || (e.len() > ext.len() && !e.starts_with('0')))
-    if ext == "z01" && !stem.is_empty() {
-        return candidate
-            .rsplit_once('.')
-            .is_some_and(|(s, e)| s == stem && (e == "zip" || is_split_zip_part(e)));
-    }
-fn is_split_zip_part(ext: &str) -> bool {
-    let Some(digits) = ext.strip_prefix('z') else {
-        return false;
-    };
-    digits.len() >= 2
-        && digits.bytes().all(|b| b.is_ascii_digit())
-        && !(digits.len() > 2 && digits.starts_with('0'))
-        && digits.bytes().any(|b| b != b'0')
-}
-
-            ("game.7z.0001", "game.7z.0002"),
-            ("game.7z.001", "game.7z.1000
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use crate::archive::storage::{Reads, Storage};
-    if ext.len() == 3 && ext.bytes().all(|b| b.is_ascii_digit()) {
-            s == stem && e.len() == 3 && e.bytes().all(|b| b.is_ascii_digit())
-            assert!(same_volume_set(first, next));
-            assert!(!same_volume_set(first, other));
+    Ok((num * mult) as u64)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d452c3b3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1db58097` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T03:25:48.055Z",
+  "last_updated": "2026-12-06T03:35:49.355Z",
   "total_verified_learnings": 9231,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31212,
+  "total_items": 31215,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220903,9 +220903,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "1aef6126bd4e280ad7510b652aa684e7b5f3c25778c9a2049f676282e69278c9",
+      "content_hash": "22c0e14d3e4062e59af27423a668fde60e456dec2022b928179563151ed4e340",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T01:30:42.391Z"
+      "persisted_at": "2026-12-06T03:35:49.132Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220915,9 +220915,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "7bb02b7da044707f2d9a49965269d0dc1bae6512bf862b47c2666ce3ce0dbad8",
+      "content_hash": "ca216f9c05a1429c686f97d73cbc6d968c55f7b1b08f5eabb361f53a16aec216",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T01:30:42.752Z"
+      "persisted_at": "2026-12-06T03:35:49.355Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -241588,7 +241588,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark",
       "source_version": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
-      "content_hash": "59d5240b6303d3bc25561bc394112d498bdffc131c2f04036485872b02100598",
+      "content_hash": "16e5bbd1b0d325c4e9ed8559969990d75b19eff8035ed00288d3d7f9f29516b8",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings.md",
       "promoted_rules": [],
@@ -241597,7 +241597,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T05:11:01.588Z",
+      "verified_at": "2026-12-06T03:35:34.741Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241614,9 +241614,9 @@
       "title": "Research & Knowledge Intelligence: autotrust/GLM5.3-Flash-E224-DGX-Spark Core Invariants",
       "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
       "source_version": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
-      "content_hash": "bd4c080a4dae3450a09e7c253a71485c5ba16945411612624f3c3425c3ee7c2a",
+      "content_hash": "8040e52b7d48df503481b2afb4e7632be721d82565364a6f8c70a418d1b7cc7d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T05:11:02.141Z"
+      "persisted_at": "2026-12-06T03:35:35.333Z"
     },
     "learn-github-meta-folly": {
       "learning_id": "learn-github-meta-folly",
@@ -242059,9 +242059,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings Core Invariants",
       "repository": "hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings",
       "source_version": "HEAD",
-      "content_hash": "a843cf55b61d8f6ad339756420deb770cdd65006b8af249133a21dd22aba1111",
+      "content_hash": "082905cb7c7c0fcbbc9c838862b15a8eb398e4fee1260f36f2846101ea2c86ea",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T05:11:22.733Z"
+      "persisted_at": "2026-12-06T03:35:48.159Z"
     },
     "domain_intelligence-architecture-intelligence-gkd-kit-gkd-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-gkd-kit-gkd-learnings-core-invariants",
@@ -308589,8 +308589,8 @@
       "slug": "xevrion-hatchzip",
       "platform": "github",
       "source_url": "https://github.com/xevrion/hatchzip",
-      "source_version": "d452c3b3",
-      "content_hash": "a5ba2f3d78bdfa682281216f4176bf34f040b17fff0fb975ac5170482c445732",
+      "source_version": "15630953",
+      "content_hash": "2b52b9915d28bae0970067bd90b7793b840675ea459d403f9cb7bef4168ea2c3",
       "dossier_path": "07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
       "promoted_rules": [
@@ -308653,6 +308653,11 @@
           "number": 12317,
           "title": "match split ZIP and 4-digit volumes in SFV checks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12522,
+          "title": "refuse a --keep-free too large to count",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -308660,7 +308665,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T23:24:46.835Z",
+      "verified_at": "2026-12-06T03:35:36.316Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -308702,10 +308707,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-xevrion-hatchzip-technical-construction-intelligence-xevrion-hatchzip-core-invar.md",
       "title": "Technical Construction Intelligence: xevrion/hatchzip Core Invariants",
       "repository": "xevrion/hatchzip",
-      "source_version": "128a7345",
-      "content_hash": "2cbb3588ae6ebf7d2ff33251cb995998561f82720d878f7afb4e1c802fc572c2",
+      "source_version": "15630953",
+      "content_hash": "5d430d30d61d5847ff92597278f623c1894a6636d7a07216cca506b8ac9de6a4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T15:10:45.155Z"
+      "persisted_at": "2026-12-06T03:35:37.166Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-xevrion-hatchzip": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xevrion-hatchzip",
@@ -308714,10 +308719,10 @@
       "relative_path": "08_VERIFICATION/xevrion-hatchzip-verification-protocol-empirical-defect-shield-for-xevrion-hatch.md",
       "title": "Verification Protocol: Empirical Defect Shield for xevrion/hatchzip",
       "repository": "xevrion/hatchzip",
-      "source_version": "d452c3b3",
-      "content_hash": "50a57224b43f113ea274dcc3e011db5bcb08af5277e8cf44ea848d1b69ab4504",
+      "source_version": "15630953",
+      "content_hash": "64c8e55bbf082836bae88dd226d43e1ada49c0408fcff07153ef1b9a13818042",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T23:24:47.960Z"
+      "persisted_at": "2026-12-06T03:35:37.407Z"
     },
     "rule-9378": {
       "learning_id": "rule-9378",
@@ -308765,9 +308770,9 @@
       "title": "Technical Construction Intelligence: xevrion-hatchzip-learnings Core Invariants",
       "repository": "xevrion-hatchzip-learnings",
       "source_version": "HEAD",
-      "content_hash": "006a53ec5fa16c6402596b64b7fa90aa84fcc6dedda254aa261ebd5ebd8b2e64",
+      "content_hash": "98b9ef074494fce590106cb9ba76269a56cc921eb92e0a7c1057a42669d4d869",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T15:10:58.611Z"
+      "persisted_at": "2026-12-06T03:35:47.390Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-xevrion-hatchzip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xevrion-hatchzip-learnings",
@@ -308777,9 +308782,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for xevrion-hatchzip-learnings",
       "repository": "xevrion-hatchzip-learnings",
       "source_version": "HEAD",
-      "content_hash": "6b2edad3c6db73e51b5c9101a365614fd75547028f17489a239b4ebdd1b06309",
+      "content_hash": "b5970ae73038268d07a54eeb2de9f8263f5d0eb18d8e54cf65126c133be481d3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T23:24:59.444Z"
+      "persisted_at": "2026-12-06T03:35:47.622Z"
     },
     "rule-9379": {
       "learning_id": "rule-9379",
@@ -358033,13 +358038,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-47FB-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-H3F3-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d5aa960e29c6a577c6343329c47a37cfcc730921f1b89cd299ab175e9290323",
+      "content_hash": "28d034bbd67c896934e4eadda898025f194a6d91761b6af5ea1944270a9919ce",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T03:25:47.544Z"
+      "persisted_at": "2026-12-06T03:35:48.879Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -433209,6 +433214,44 @@
       "content_hash": "fed72ebdac71c6e464da554e2540824a8faca1b12181a6110389e36da6255025",
       "domain_letter": "G",
       "persisted_at": "2026-12-06T03:25:45.638Z"
+    },
+    "rule-12522": {
+      "learning_id": "rule-12522",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12522,
+      "title": "refuse a --keep-free too large to count",
+      "source_url": "https://github.com/xevrion/hatchzip",
+      "source_version": "15630953",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T03:35:36.316Z"
+    },
+    "candidate_directive-refuse-a-keep-free-too-large-to-count": {
+      "item_id": "candidate_directive-refuse-a-keep-free-too-large-to-count",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GU6U-refuse-a-keep-free-too-large-to-count.md",
+      "title": "refuse a --keep-free too large to count",
+      "repository": "xevrion/hatchzip",
+      "source_version": "15630953",
+      "content_hash": "47f92347be60b3ba834b552124edddeddabb9033b729f1b744a19e0cb048ddb6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T03:35:36.922Z"
+    },
+    "candidate_directive-cli-refuse-a-keep-free-too-large-to-count": {
+      "item_id": "candidate_directive-cli-refuse-a-keep-free-too-large-to-count",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H22E-cli-refuse-a-keep-free-too-large-to-count.md",
+      "title": "cli): refuse a --keep-free too large to count",
+      "repository": "xevrion-hatchzip-learnings",
+      "source_version": "HEAD",
+      "content_hash": "80c63d6531cf55b23d723bb192f2c8185986be97523f8957191a693ea76dffc4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T03:35:47.130Z"
     }
   },
   "ai-builder-brain": {

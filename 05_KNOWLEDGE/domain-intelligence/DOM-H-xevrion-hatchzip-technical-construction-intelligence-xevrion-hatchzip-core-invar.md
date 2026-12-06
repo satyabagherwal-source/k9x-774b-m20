@@ -4,24 +4,24 @@
 {
   "source_repository": "xevrion/hatchzip",
   "source_url": "https://github.com/xevrion/hatchzip",
-  "source_version": "128a7345",
+  "source_version": "15630953",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T15:10:44.901Z",
+  "timestamp": "2026-12-06T03:35:36.918Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-xevrion-hatchzip",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [xevrion/hatchzip](https://github.com/xevrion/hatchzip) (Revision: `128a7345`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T15:10:44.901Z`  
+> **Provenance**: Harvested from [xevrion/hatchzip](https://github.com/xevrion/hatchzip) (Revision: `15630953`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T03:35:36.918Z`  
 > **Learning ID**: `learn-github-xevrion-hatchzip`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from xevrion/hatchzip:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T15:10:43.109Z  
+> **Harvest Timestamp**: 2026-12-06T03:35:35.202Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: HatchZip is a free, open-source archive extractor for Windows, macOS and Linux that extracts ZIP, 7z, RAR, tar and split archives in place, so it needs free space for the extracted files only. Desktop app and CLI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 3339 stars
+- **Stars / Engagement**: 3385 stars
 
 ---
 
@@ -50,6 +50,134 @@ The following architectural invariants have been empirically discovered and reco
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: pyproject.toml, Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `crates/core/src/archive/fixtures/7z/generate.py`
+```
+"""Regenerate the 7z fixtures with Python 3 and 7-Zip (`7zz`, or set SEVENZIP)."""
+
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+SEVENZIP = os.environ.get("SEVENZIP", "7zz")
+
+
+def noise(length, seed):
+    x = seed
+    out = bytearray()
+    for _ in range(length):
+        x = (x * 1103515245 + 12345) & 0x7FFFFFFF
+        out.append((x >> 16) & 0xFF)
+    return bytes(out)
+
+
+def text(length, seed):
+    words = [noise(2 + i % 5, 1000 + i).hex() for i in range(32)]
+    x = seed
+    out = bytearray()
+    line = 0
+    while len(out) < length:
+        picked = []
+        for _ in range(3):
+            x = (x * 1103515245 + 12345) & 0x7FFFFFFF
+            picked.append(words[(x >> 16) % len(words)])
+        out += f"{line:06} {' '.join(picked)} loads the level and its textures\n".encode()
+        line += 1
+    return bytes(out[:length])
+
+
+# The larger tree: enough output for 7-Zip's own block size at -mx=1, 1 MiB.
+LARGE = {
+    "game/data/a.txt": text(600_000, 1),
+    "game/data/b.txt": text(900_000, 2),
+    "game/data/noise.bin": noise(40_000, 3),
+    "game/data/c.txt": text(700_000, 4),
+    "game/readme.txt": b"7z restart point fixture\n",
+}
+
+# The smaller tree. 7-Zip sorts a solid block by extension, so the random
+# file comes last, from 450,000 on: it lies across the 524,288 mark, and the
+# 128 KiB block that starts there cannot be compressed.
+SMALL = {
+    "game/a.txt": text(200_000, 5),
+    "game/noise.bin": noise(90_000, 6),
+    "game/b.txt": text(250_000, 7),
+    "game/readme.txt": b"7z restart point fixture\n",
+}
+
+# Text alone, for the archive written on one thread.
+PLAIN = {
+    "game/a.txt": text(200_000, 5),
+    "game/b.txt": text(250_000, 7),
+    "game/readme.txt": b"7z restart point fixture\n",
+}
+
+# Six files for one solid block, in the order 7-Zip packs them: random
+# files, which a compressor can only store, between text files. Their output
+# lies at 0, 3,000, 15,000, 25,000, 39,000 and 41,000 of the block.
+SOLID = {
+    "game/a.bin": noise(3_000, 11),
+    "game/b.bin": noise(12_000, 12),
+    "game/c.txt": text(10_000, 13),
+    "game/d.txt": text(14_000, 14),
+    "game/e.bin": noise(2_000, 15),
+    "game/f.txt": text(8_000, 16),
+}
+
+# One text file, for a block of one file.
+ALONE = {
+    "game/a.txt": text(30_000, 17),
+}
+
+# What the method fixtures hold, a few KiB.
+TINY = {
+    "game/text.txt": text(20_000, 8),
+    "game/tool.exe": b"MZ" + bytes(range(256)) * 20,
+}
+
+
+def make(name, files, *switches):
+    target = HERE / name
+    target.unlink(missing_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        for path, data in files.items():
+            file = Path(tmp) / path
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_bytes(data)
+            # A fixed time, so a rebuilt fixture has the same header.
+            os.utime(file, (1_700_000_000, 1_700_000_000))
+        for folder in sorted(Path(tmp).rglob("*")):
+            if folder.is_dir():
+                os.utime(folder, (1_700_000_000, 1_700_000_000))
+        subprocess.run(
+            [SEVENZIP, "a", "-bso0", "-bsp0", str(target), "game", *switches],
+            cwd=tmp,
+            check=True,
+        )
+
+
+if shutil.which(SEVENZIP) is None:
+    raise SystemExit(f"{SEVENZIP} is not on PATH")
+
+make("resets.7z", LARGE, "-mx=1", "-mmt=4")
+make("dense.7z", SMALL, "-m0=lzma2:d=64k:c=128k", "-mmt=4")
+make("one-piece.7z", PLAIN, "-m0=lzma2:d=64k", "-mmt=1")
+make("lzma.7z", TINY, "-m0=lzma")
+make("ppmd.7z", TINY, "-m0=ppmd")
+make("filter.7z", TINY, "-m0=bcj", "-m1=lzma2")
+make("bcj2.7z", TINY, "-m0=bcj2", "-m1=lzma2", "-m2=lzma", "-m3=lzma", "-mb0:1", "-mb0s1:2", "-mb0s2:3")
+make("encrypted.7z", TINY, "-mx=1", "-pfixture")
+# 4 KiB LZMA2 blocks, so the random files lie in chunks of their own. Without
+# `-ms=100f1g`, 7-Zip gives every stored file a block to itself.
+make("solid-lzma2.7z", SOLID, "-m0=lzma2:d=4k:c=4k", "-mmt=2", "-ms=on")
+make("solid-copy.7z", SOLID, "-m0=copy", "-ms=100f1g")
+make("solid-deflate.7z", SOLID, "-m0=deflate", "-ms=on")
+make("one-file.7z", ALONE, "-m0=lzma2:d=64k", "-mmt=1")
+
+```
 
 ### Core Architecture Module: `crates/core/src/archive/fixtures/zst/generate.py`
 ```
@@ -225,12 +353,287 @@ if __name__ == "__main__":
 
 ```
 
+### Core Architecture Module: `crates/core/src/archive/lzma2.rs`
+```
+//! LZMA2 chunk headers, followed without decoding anything.
+//!
+//! An LZMA2 stream is a list of chunks and a zero byte. Every chunk's header
+//! gives its packed and unpacked length, so the list can be followed without
+//! decoding. A chunk that resets the dictionary borrows nothing from the
+//! output before it: a fresh decoder started there gives the bytes one that
+//! came from the stream's start would give. Those chunks are the only places
+//! inside a 7z solid block where decoding can restart with nothing saved,
+//! and [`map`] finds them. It only reads.
+//!
+//! The headers lie a chunk apart, 64 KiB of packed data at most, so reaching
+//! them all means reading about as much as the stream holds, whichever way
+//! it is read. [`map`] reads the stream once, front to back, and a
+//! [`Budget`] can end the walk early; the [`Map`] then says how far it got.
+//!
+//! The bytes come from an archive nobody vouches for. Sizes are added with
+//! checks, the [`Budget`] caps how many headers are followed, and the points
+//! kept in memory are capped as well.
+
+use std::fmt;
+use std::io::{self, Read, Seek, SeekFrom};
+
+/// The most chunk headers one [`Budget`] covers. A chunk holds at most 2 MiB
+/// of output and 64 KiB packed, so this covers at most 256 GiB of packed
+/// data; 7-Zip 26.05 wrote a chunk per 48 KB of data that does not compress,
+/// about 200 GB in all. A stream of the smallest chunks the format allows
+/// reaches it in 16 MiB, which is what it is for.
+pub const MAX_CHUNKS: u64 = 1 << 22;
+
+/// The most restart points kept for one stream: 16 MiB of them. Left to
+/// choose the spacing, 7-Zip 26.05 put them 1 MiB of output apart at its
+/// lowest level and 128 MiB apart at its default.
+pub const MAX_POINTS: usize = 1 << 20;
+
+/// How much work a walk may do: how many more chunk headers may be read,
+/// and a question asked before every read of the archive that ends the walk
+/// when the answer is yes. One budget is shared by every stream of an
+/// archive, so many blocks cannot multiply the work.
+pub struct Budget<'a> {
+    chunks: u64,
+    stop: &'a dyn Fn() -> bool,
+}
+
+impl Default for Budget<'_> {
+    fn default() -> Self {
+        Self::of(MAX_CHUNKS)
+    }
+}
+
+impl<'a> Budget<'a> {
+    pub fn of(chunks: u64) -> Self {
+        Self {
+            chunks,
+            stop: &|| false,
+        }
+    }
+
+    /// Ends the walk once `stop` answers yes: a time limit, or a caller that
+    /// no longer wants the answer. It is asked before each read, of
+    /// [`WINDOW`] bytes at most, and a read under way is not interrupted.
+    pub fn until(self, stop: &'a dyn Fn() -> bool) -> Self {
+        Self { stop, ..self }
+    }
+
+    fn take(&mut self) -> bool {
+        match self.chunks.checked_sub(1) {
+            Some(left) => {
+                self.chunks = left;
+                true
+            }
+            None => false,
+        }
+    }
+}
+
+/// A chunk that resets the dictionary, other than the one a stream starts
+/// with. Both offsets count from the stream's start.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Point {
+    /// Where the chunk's control byte lies in the packed stream.
+    pub packed: u64,
+    /// Where its output begins in the stream's output.
+    pub output: u64,
+}
+
+#[derive(Debug, PartialEq, Eq)]
+pub struct Map {
+    /// In stream order. Empty when the only dictionary reset is the one at
+    /// the start, which every stream has.
+    pub points: Vec<Point>,
+    pub chunks: u64,
+    pub packed_len: u64,
+    pub output_len: u64,
+    /// The output of the chunks that were followed, counted from the
+    /// stream's start: `output_len` for a complete map.
+    pub output_seen: u64,
+    /// Whether the walk reached the stream's end. If the [`Budget`] ended
+    /// it before that, `points` and `chunks` cover `output_seen` bytes of
+    /// output and nothing is known about the rest, not even that it is a
+    /// valid stream.
+    pub complete: bool,
+}
+
+impl Map {
+    /// The longest stretch of output that must be decoded in one go: between
+    /// two neighbouring points, before the earliest one, or after the last
+    /// one. For a map that is not complete this covers only what was seen,
+    /// so the stream's longest stretch is this or longer.
+    pub fn widest(&self) -> u64 {
+        let mut from = 0;
+        let mut widest = 0;
+        for end in self
+            .points
+            .iter()
+            .map(|p| p.output)
+            .chain([self.output_seen])
+        {
+            widest = widest.max(end.saturating_sub(from));
+            from = end;
+        }
+        widest
+    }
+}
+
+#[derive(Debug)]
+pub enum Error {
+    /// The archive could not be read.
+    Read(io::Error),
+    /// The bytes are not an LZMA2 stream of the length and output given.
+    Invalid(&'static str),
+    /// More chunks or restart points than are followed.
+    TooLong,
+}
+
+impl fmt::Display for Error {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Error::Read(e) => write!(f, "reading the LZMA2 chunk headers: {e}"),
+            Error::Invalid(what) => write!(f, "the LZMA2 data is not valid: {what}"),
+            Error::TooLong => f.write_str("the LZMA2 data has more chunks than are followed"),
+        }
+    }
+}
+
+impl std::error::Error for Error {}
+
+/// The dictionary size a 7z LZMA2 coder's property byte names, as the xz
+/// format defines it: one bit of mantissa, five of exponent.
+pub fn dict_size(props: u8) -> Option<u32> {
+    match u32::from(props) {
+        40 => Some(u32::MAX),
+        bits @ 0..40 => Some((2 | (bits & 1)) << (bits / 2 + 11)),
+        _ => None,
+    }
+}
+
+/// Whether a chunk's LZMA properties byte (`lc`, `lp`, `pb`) is one an LZMA2
+/// decoder accepts: `lc + lp` may not exceed 4.
+fn props_valid(props: u8) -> bool {
+    if props > (4 * 5 + 4) * 9 + 8 {
+        return false;
+    }
+    let rest = props % (9 * 5);
+    rest / 9 + rest % 9 <= 4
+}
+
+/// The longest chunk header: control, two sizes, properties.
+const HEADER: usize = 6;
+
+/// How much is read at once. The stream is read whole, in order, in pieces
+/// of this size, and the headers are picked out of them. Reading only the
+/// headers, with a seek to each, was measured to take about 10 times as long
+/// on a block that is not in the page cache (docs/formats.md): every header
+/// is then a read of its own from the disk, a chunk after the last. It is
+/// also the most that is read between two questions to the [`Budget`].
+pub const WINDOW: usize = 256 * 1024;
+
+/// The stream's bytes around the last header read. It only moves forward.
+struct Window {
+    buf: Vec<u8>,
+    /// Offset in the stream of `buf[0]`.
+    at: u64,
+    have: usize,
+}
+
+impl Window {
+    /// Reads on until the `want` bytes at `pos` are held, and says whether
+    /// they are: `false` when the budget ended the walk before a read. The
+    /// caller has checked that the bytes lie inside the stream, which is
+    /// `len` bytes from `start` in `reader`, and never asks for a `pos`
+    /// before one it asked for earlier.
+    fn reach<R: Read + Seek>(
+        &mut self,
+        reader: &mut R,
+        (start, len): (u64, u64),
+        (pos, want): (u64, usize),
+        budget: &Budget,
+    ) -> Result<bool, Error> {
+        loop {
+            let end = self.at + self.have as u64;
+            if pos.saturating_add(want as u64) <= end {
+                return Ok(true);
+            }
+            if (budget.stop)() {
+                return Ok(false);
+            }
+            // A header that lies across the end of what is held keeps its
+            // bytes; anything else held is chunk data and is dropped.
+            let keep = end.saturating_sub(pos).min(self.have as u64) as usize;
+            self.buf.copy_within(self.have - keep..self.have, 0);
+            self.at = end - keep as u64;
+            self.have = keep;
+            let fill = (len - end).min((WINDOW - keep) as u64) as usize + keep;
+            let from = start
+                .checked_add(end)
+                .ok_or(Error::Invalid("it lies past the end of any file"))?;
+            reader.seek(SeekFrom::Start(from)).map_err(Error::Read)?;
+            while self.have < fill {
+                match reader.read(&mut self.buf[self.have..fill]) {
+                    Ok(0) => break,
+                    Ok(n) => self.have += n,
+                    Err(e) if e.kind() == io::ErrorKind::Interrupted => {}
+                    Err(e) => return Err(Error::Read(e)),
+                }
+            }
+            if self.have == keep {
+                return Err(Error::Invalid("the archive ends before it does"));
+            }
+        }
+    }
+
+    /// The `want` bytes at `pos`, which [`reach`](Self::reach) said are held.
+    fn bytes(&self, pos: u64, want: usize) -> &[u8] {
+        let skip = (pos - self.at) as usize;
+        &self.buf[skip..skip + want]
+    }
+}
+
+/// Follows the chunk headers of the LZMA2 stream that is `len` bytes at
+/// `start` in `reader`, and returns where decoding can restart.
+///
+/// The stream is accepted only if a decoder could accept it too: it starts
+/// with a dictionary reset, every reset is followed by new properties before
+/// LZMA data, every chunk lies inside the stream, the end marker is its last
+/// byte, and the chunks' output adds up to exactly `output`.
+///
+/// If the budget ends the walk before the stream's end, the map covers the
+/// chunks followed until then and says so ([`Map::complete`]). Running out
+/// of chunk headers or points is [`Error::TooLong`] and gives no map.
+pub fn map<R: Read + Seek>(
+    reader: &mut R,
+    start: u64,
+    len: u64,
+    output: u64,
+    budget: &mut Budget,
+) -> Result<Map, Error> {
+    // What the next chunk must reset, as 7-Zip's and xz's decoders track it.
+    #[derive(PartialEq)]
+    enum Need {
+        Dictionary,
+        Properties,
+        Nothing,
+    }
+
+    let mut window = Window {
+        buf: vec![0; WINDOW.min(usize::try_from(len).unwrap_or(WINDOW))],
+        at: 0,
+        have: 0,
+    };
+    let mut 
+```
+
 ### Core Architecture Module: `crates/core/src/archive/mod.rs`
 ```
 //! What the engine needs from an archive format: the archive split into
 //! units, byte ranges that can be truncated away once every file in them is
 //! safely on disk, and a way to decode one unit.
 
+pub mod lzma2;
 #[cfg(feature = "rar")]
 mod rar;
 pub mod resumable;
@@ -244,8 +647,10 @@ pub mod tarzst;
 mod xz;
 mod zip;
 
+pub(crate) use zip::read_back as read_back_zip;
+
 use std::fs;
-use std::io::{Read, Seek, SeekFrom};
+use std::io::{self, Read, Seek, SeekFrom};
 use std::path::{Component, Path, PathBuf};
 use std::sync::Arc;
 use std::time::SystemTime;
@@ -355,175 +760,149 @@ impl std::fmt::Display for Damaged {
 
 impl std::error::Error for Damaged {}
 
+/// An entry's data does not decode, or decodes to something other than what
+/// the archive records for it. Unlike [`Damaged`], this is found while the
+/// entry is extracted, when part of the archive may already be gone. Only a
+/// unit its format vouches for ([`Format::damage_proof`]) gets this error,
+/// and a run allowed to ([`crate::session::skip_damaged`]) saves what decoded
+/// and goes on. It prints as the error it holds.
+#[derive(Debug)]
+pub struct DamagedData {
+    pub error: anyhow::Error,
+    pub fault: Fault,
+}
+
+impl DamagedData {
+    /// The decoder could not go on, or what came out is not as long as the
+    /// archive records.
+    pub(crate) fn because(why: &'static str) -> anyhow::Error {
+        Self::of(anyhow::anyhow!(why), Fault::Decode)
+    }
+
+    /// Everything decoded, to something other than the checksum says.
+    pub(crate) fn checksum(why: &'static str) -> anyhow::Error {
+        Self::of(anyhow::anyhow!(why), Fault::Checksum)
+    }
+
+    pub(crate) fn of(error: anyhow::Error, fault: Fault) -> anyhow::Error {
+        Self { error, fault }.into()
+    }
+}
+
+impl std::fmt::Display for DamagedData {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{:#}", self.error)
+    }
+}
+
+impl std::error::Error for DamagedData {}
+
+/// How an entry's data turned out to be damaged.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Fault {
+    /// The decoder read the entry to its end without a fault, and only the
+    /// checksum of what came out is wrong. The decoder is as it would be
+    /// after any other entry, so in a solid block the entries after this one
+    /// still decode.
+    Checksum,
+    /// The same, said by a decoder that checks a whole unit of one entry
+    /// itself and reads no further once it has: there is nothing after the
+    /// entry to go on to.
+    UnitChecksum,
+    /// The decoder could not go on, or stopped at another length than the
+    /// archive records. Nothing after that point in the same stream can be
+    /// decoded.
+    Decode,
+}
+
+impl Fault {
+    /// Whether the unit's decoder can hand out the entries after this one.
+    pub fn goes_on(self) -> bool {
+        self == Self::Checksum
+    }
+}
+
+/// What a failure to decode a unit's data proves: see
+/// [`Format::damage_proof`] and [`read_fault`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Proof {
+    /// Compressed data that ends before its decoder is done is damage too.
+    /// Not where a decoder answers a failed allocation the same way, as the
+    /// bzip2 crate does.
+    pub end: bool,
+}
+
+/// A 7z entry in a block of several decoded to its end, to something other
+/// than the CRC-32 the archive records for it. HatchZip takes this checksum
+/// itself, so that the block's decoder is untouched by a mismatch: see
+/// `sevenz::Checked`.
+#[derive(Debug)]
+pub struct WrongChecksum;
+
+impl std::fmt::Display for WrongChecksum {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("its data does not match its checksum (CRC mismatch)")
+    }
+}
+
+impl std::error::Error for WrongChecksum {}
+
+/// What the zip crate says when an entry it read to the end fails its CRC-32.
+const ZIP_CHECKSUM: &str = "Invalid checksum";
+/// What lzma-rust2 says about a match that reaches back before the data.
+const LZMA_DISTANCE: &str = "dist overflow";
+
+/// Whether `e`, a failed read of an entry's data in a unit with `proof`,
+/// says the data is damaged, and how. Only what the decoders in this build
+/// report for data they cannot decode counts. Anything else stops the run
+/// as the error it is, with nothing cut: the system's own failures, which
+/// carry its error number, and a decoder that could not get memory, which
+/// lzma-rust2 reports from a read as [`io::ErrorKind::OutOfMemory`] since it
+/// grows its dictionary while decoding.
+///
+/// - `InvalidData`: lzma-rust2, PPMd and sevenz-rust2 on data that does not
+///   decode, the zip crate on a CRC-32 that does not match.
+/// - `InvalidInput`: lzma-rust2 on an LZMA2 chunk header that is none,
+///   flate2 on a deflate stream that does not decode, and the bzip2 crate
+///   around its own error, of which only the two data errors count. flate2
+///   reports every failure of inflate alike, but zlib-rs, the backend this
+///   build is pinned to, takes all the memory it needs when the stream is
+///   set up, so while reading it fails on the data alone.
+/// - `UnexpectedEof`: compressed data that ends early, where
+///   [`Proof::end`] says a decoder means nothing else by it.
+pub fn read_fault(e: &io::Error, proof: Proof) -> Option<Fault> {
+    use io::ErrorKind as Kind;
+    if e.raw_os_error().is_some() {
+        return None;
+    }
+    let inner = e.get_ref();
+    if inner.is_some_and(|i| i.is::<WrongChecksum>()) {
+        return Some(Fault::Checksum);
+    }
+    if let Some(bz) = inner.and_then(|i| i.downcast_ref::<bzip2::Error>()) {
+        return matches!(bz, bzip2::Error::Data | bzip2::Error::DataMagic).then_some(Fault::Decode);
+    }
+    if let Some(sz) = inner.and_then(|i| i.downcast_ref::<sevenz_rust2::Error>()) {
+        // What sevenz-rust2 says once a block of one file is out whole, the
+        // only blocks whose check is left to it. Its reader fails every
+        // read after that.
+        return matches!(sz, sevenz_rust2::Error::ChecksumVerificationFailed)
+            .then_some(Fault::UnitChecksum);
+    }
+    match e.kind() {
+        Kind::InvalidData if e.to_string() == ZIP_CHECKSUM => Some(Fault::Checksum),
+        Kind::InvalidData | Kind::InvalidInput => Some(Fault::Decode),
+        Kind::UnexpectedEof if proof.end => Some(Fault::Decode),
+        Kind::Other if e.to_string() == LZMA_DISTANCE => Some(Fault::Decode),
+        _ => None,
+    }
+}
+
 /// The archive is valid but uses something this build does not extract: an
 /// unknown or unprovided check, an unknown filter, several xz streams, or a
 /// dictionary too large to hold. Front ends report it as unsupported, never
 /// as damage.
-#[derive(Debug)]
-pub struct Unsupported(pub anyhow::Error);
-
-impl std::fmt::Display for Unsupported {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{:#}", self.0)
-    }
-}
-
-impl std::error::Error for Unsupported {}
-
-/// The format name of RAR archives in the journal.
-pub const RAR: &str = "rar";
-
-/// The format name of native split ZIPs (`.z01`, ..., `.zip`) in the journal.
-pub const SPLIT_ZIP: &str = zip::SPLIT;
-
-/// Whether this build extracts RAR archives. Builds without UnRAR refuse
-/// them before anything is touched.
-pub const RAR_SUPPORTED: bool = cfg!(feature = "rar");
-
-/// Why a build without UnRAR refuses a RAR archive.
-pub fn no_rar() -> anyhow::Error {
-    anyhow::anyhow!(
-        "this build of HatchZip does not include RAR support, and the archive was not \
-         modified. Download the release build from hatchzip.dev or \
-         github.com/xevrion/hatchzip/releases"
-    )
-}
-
-/// How the password of an encrypted archive is proven before anything is
-/// touched.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum PasswordCheck {
-    /// Decode the start of the smallest encrypted unit: a wrong password
-    /// fails at once, or within the first blocks.
-    Sample,
-    /// The headers hold a check value for the password, so
-    /// [`Format::prove_password`] answers without decoding anything.
-    Headers,
-    /// Only the checksum at the end of a file can tell, so the smallest
-    /// encrypted unit is decoded whole, writing nothing.
-    WholeUnit,
-}
-
-impl Unit {
-    /// Saturates instead of wrapping: sizes come straight from the archive.
-    pub fn size(&self) -> u64 {
-        self.items
-            .iter()
-            .fold(0u64, |sum, i| sum.saturating_add(i.size))
-    }
-}
-
-pub trait Format: Send + Sync {
-    /// A worker decodes units on one thread. `threads` is a hint for codecs
-    /// that can decode a single stream on several cores.
-    fn worker(&self, threads: u32) -> Result<Box<dyn Worker + '_>>;
-
-    /// For a unit holding one file whose data [`resumable`] can decode from
-    /// the middle: where that data lies. Such units can free their archive
-    /// bytes while they are extracted instead of only once they are done.
-    fn stream(&self, _unit: &Unit) -> Result<Option<Stream>> {
-        Ok(None)
-    }
-
-    /// For an archive that is one compressed stream, decodable only from the
-    /// front: its single unit, extracted front to back while the bytes behind
-    /// the decoder are freed.
-    fn solid(&self) -> Option<&dyn SolidStream> {
-        None
-    }
-
-    /// The decoder finds a unit only by reading everything before it, and
-    /// one handle can't be shared between threads. A batch is then decoded
-    /// on one thread by one worker, lowest unit first, so the worker can
-    /// walk forward instead of starting over for every unit.
-    fn serial(&self) -> bool {
-        false
-    }
-
-    /// Why the archive can't be extracted in place, if it can't: it can
-    /// still be extracted while it is kept.
-    fn refuses_in_place(&self) -> Option<String> {
-        None
-    }
-
-    fn password_check(&self) -> PasswordCheck {
-        PasswordCheck::Sample
-    }
-
-    /// Finds out which of the encodings a password may have is right, for
-    /// the workers made afterwards, from `unit`, writing nothing. A unit of
-    /// more than `limit` bytes is not decoded for that.
-    fn settle_password(&self, _unit: &Unit, _limit: u64) {}
-
-    /// Proves the password from the headers alone; only called when
-    /// [`password_check`](Self::password_check) says it can.
-    fn prove_password(&self) -> Result<()> {
-        Ok(())
-    }
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Codec {
-    Stored,
-    /// Raw deflate, as ZIP stores it.
-    Deflate,
-}
-
-#[derive(Clone, Debug)]
-pub struct Stream {
-    /// Where the file's data begins. The headers before it stay untouched
-    /// until the unit is committed, so the archive still parses on resume.
-    pub data_start: u64,
-    /// Length of the data in the archive.
-    pub packed: u64,
-    pub codec: Codec,
-    /// CRC-32 of the output, if the format records one.
-    pub crc: Option<u32>,
-}
-
-pub trait Worker {
-    /// Decodes `unit`, handing each item to `sink` in order.
-    fn extract(&mut self, unit: &Unit, sink: &mut dyn Sink) -> Result<()>;
-}
-
-pub trait Sink {
-    fn item(&mut self, item: &Item, data: &mut dyn Read) -> Result<()>;
-}
-
-pub struct Opened {
-    pub name: &'static str,
-    pub format: Box<dyn Format>,
-    pub units: Vec<Unit>,
-    /// Everything from here to the end is saved before anything is reclaimed.
-    pub tail_start: u64,
-}
-
-/// Parses the archive. `resume` carries the format recorded by an earlier
-/// run, the tail it saved and its resume point, which a compressed tar is
-/// read from; a fresh run sniffs the format instead. The password is only
-/// needed for encrypted archives; whether it is right is found out when a
-/// unit is decoded (see `Job::check_password`).
-pub fn open(
-    storage: &Arc<Storage>,
-    resume: Option<(&str, Arc<Tail>, Option<&Resume>)>,
-    password: Option<&str>,
-) -> Result<Opened> {
-    let (name, tail, point) = match resume {
-        Some((name, tail, point)) => (name.to_string(), Some(tail), point),
-        None => (sniff(storage)?.to_string(), None, None),
-    };
-    match name.as_str() {
-        "zip" => zip::open(storage, tail, password),
-        zip::SPLIT => zip::open_split(storage, tail, password),
-        "7z" => sevenz::open(storage, tail, password),
-        "tar" => tar::open(storage, tail),
-        #[cfg(feature = "rar")]
-        RAR => rar::open(storage, tail.is_some(), password),
-        #[cfg(not(feature = "rar"))]
-        RAR => Err(no_rar()),
-        targz::NAME => targz::open(storage, point),
-        tarbz2::NAME => tarbz2::open(storage, point),
-        tarxz::NAME
+#[derive(D
 ```
 
 ### Core Architecture Module: `crates/core/src/archive/rar.rs`
@@ -1046,7 +1425,7 @@ use anyhow::{Context, Result, anyhow, bail};
 use libz_rs_sys as z;
 
 use super::storage::Reader;
-use super::{Codec, Stream};
+use super::{Codec, DamagedData, Fault, Stream};
 
 /// How much output from just before a resume point a decoder needs to start
 /// there: the deflate window.
@@ -1299,15 +1678,18 @@ impl Inflate {
         Ok(window)
     }
 
-    fn read(&mut self, buf: &mut [u8]) -> Result<usize> {
-        
+    fn read(&mut self, buf: &mut [u8]) -> Resu
 ```
 
 ### Core Architecture Module: `crates/core/src/archive/sevenz.rs`
 ```
 //! 7z keeps its header at the end, like ZIP, and stores its packed data as
-//! blocks in order. A solid block can only be decoded from its start, so the
-//! unit is the whole block, and it is freed once all its files are out.
+//! blocks in order. A solid block is decoded from its start, so the unit is
+//! the whole block, and it is freed once all its files are out.
+//!
+//! An LZMA2 block may hold chunks that reset the dictionary, where decoding
+//! could start afresh. Nothing uses them yet: [`lzma2_stream`] and
+//! `Format::restarts` only find them, for `check` to report.
 
 use std::io::{self, Read, Seek, SeekFrom};
 use std::sync::Arc;
@@ -1318,10 +1700,11 @@ use sevenz_rust2::{
     Archive, ArchiveEntry, ArchiveWriter, Block, BlockDecoder, Password, SIGNATURE_HEADER_SIZE,
 };
 
+use super::lzma2;
 use super::storage::{Reader, Storage, Tail};
 use super::{
-    Format, Item, Kind, Opened, PasswordNeeded, Sink, Unit, Unsupported, Worker, WrongPassword,
-    is_symlink_mode, safe_path,
+    BlockRestarts, Format, Item, Kind, Opened, PasswordNeeded, Proof, Restarts, Sink, Unit,
+    Unmapped, Unsupported, Worker, WrongChecksum, WrongPassword, is_symlink_mode, safe_path,
 };
 
 /// Files with no data (directories, empty files) live only in the header.
@@ -1330,11 +1713,22 @@ use super::{
 const NO_DATA: usize = usize::MAX;
 
 const AES: &[u8] = &[0x06, 0xF1, 0x07, 0x01];
+const BCJ2: &[u8] = &[0x03, 0x03, 0x01, 0x1B];
 
 struct SevenZ {
     storage: Arc<Storage>,
     archive: Archive,
     password: Password,
+    checks: Checks,
+}
+
+/// The CRC-32 checks HatchZip makes itself, taken out of `archive` so that
+/// sevenz-rust2 does not make them: see [`take_over_checks`].
+struct Checks {
+    /// By file, as the header numbers them: the CRC-32 the archive records.
+    crcs: Vec<Option<u64>>,
+    /// By block: what a failure to decode it proves, if its checks are here.
+    proofs: Vec<Option<Proof>>,
 }
 
 pub fn open(
@@ -1384,11 +1778,13 @@ pub fn open(
 
     let mut covered = vec![false; archive.files.len()];
     let mut units = Vec::with_capacity(archive.blocks.len() + 1);
+    let mut spans = Vec::with_capacity(archive.blocks.len());
     for (block, &start) in starts.iter().enumerate() {
         // Exactly the slice the decoder will walk, so items line up with
         // what it hands back.
         let first = archive.stream_map.block_first_file_index[block];
         let count = BlockDecoder::new(1, block, &archive, &password, &mut reader).entry_count();
+        spans.push(first..first + count);
         let files = archive
             .files
             .get(first..first + count)
@@ -1432,155 +1828,114 @@ pub fn open(
         });
     }
 
+    let mut archive = archive;
+    let checks = take_over_checks(&mut archive, &spans);
     Ok(Opened {
         name: "7z",
         format: Box::new(SevenZ {
             storage: storage.clone(),
             archive,
             password,
+            checks,
         }),
         units,
         tail_start,
     })
 }
 
-fn inconsistent() -> anyhow::Error {
-    anyhow!("this 7z archive's header is inconsistent")
+/// Whether a block in these methods fails to decode, once its decoder is
+/// built, only when its data is damaged, and what such a failure looks
+/// like ([`super::read_fault`]). Zstandard, Brotli and LZ4 can refuse valid
+/// data while reading it, such as a window larger than the decoder allows,
+/// and an encrypted block fails the same way with a wrong password, so
+/// those are never taken for damaged. The decoders that are vouched for
+/// can still run out of memory while reading, which they report as
+/// something else than damaged data, except the bzip2 crate, which then
+/// says its input ended early: a bzip2 block that ends early proves nothing.
+fn vouched(block: &Block) -> Option<Proof> {
+    use sevenz_rust2::EncoderMethod as Method;
+    let filters = [
+        Method::ID_DELTA,
+        Method::ID_BCJ_X86,
+        Method::ID_BCJ_PPC,
+        Method::ID_BCJ_IA64,
+        Method::ID_BCJ_ARM,
+        Method::ID_BCJ_ARM64,
+        Method::ID_BCJ_ARM_THUMB,
+        Method::ID_BCJ_SPARC,
+        Method::ID_BCJ_RISCV,
+        Method::ID_BCJ2,
+    ];
+    let codecs = [
+        Method::ID_COPY,
+        Method::ID_LZMA,
+        Method::ID_LZMA2,
+        Method::ID_BZIP2,
+        Method::ID_DEFLATE,
+        Method::ID_PPMD,
+    ];
+    let ids = || block.coders.iter().map(|c| c.encoder_method_id());
+    ids()
+        .all(|id| filters.contains(&id) || codecs.contains(&id))
+        .then(|| Proof {
+            end: !ids().any(|id| id == Method::ID_BZIP2),
+        })
 }
 
-/// Refuses a coder this build cannot decode, naming it. `fresh` says the
-/// archive has not been touched yet, which a resumed run cannot claim.
-fn refuse_unsupported_methods(archive: &Archive, fresh: bool) -> Result<()> {
-    for coder in archive.blocks.iter().flat_map(|block| &block.coders) {
-        let id = coder.encoder_method_id();
-        if coder_supported(id) {
+/// Takes the CRC-32 checks of every block [`vouched`] for out of `archive`,
+/// for [`Checked`] to make. sevenz-rust2's own check answers a mismatch in
+/// place of the entry's last read, which loses the bytes of that read, and
+/// fails every read after it, so one file with a wrong checksum would end
+/// its whole block. A solid block whose decoder never faulted still decodes
+/// after such a file, and each file after it has a checksum of its own to
+/// be judged by.
+///
+/// A block is taken over only if every file with data in it has a checksum:
+/// then its files' checks cover all of its output, and the block's own,
+/// which sevenz-rust2 would report inside its last file, adds nothing. Any
+/// other block of several files is left to sevenz-rust2 and never taken for
+/// damaged. A block of one file stays with sevenz-rust2 as well, which
+/// checks it as a whole however the archive records the checksum: that
+/// check hands out every byte before it reports, and nothing follows the
+/// file. `spans` gives the files of each block.
+fn take_over_checks(archive: &mut Archive, spans: &[std::ops::Range<usize>]) -> Checks {
+    let mut crcs = vec![None; archive.files.len()];
+    let mut proofs = vec![None; archive.blocks.len()];
+    for (block, span) in spans.iter().enumerate() {
+        let Some(proof) = vouched(&archive.blocks[block]) else {
+            continue;
+        };
+        let Some(files) = archive.files.get_mut(span.clone()) else {
+            continue;
+        };
+        if files.iter().filter(|f| f.has_stream).count() == 1 {
+            proofs[block] = Some(proof);
             continue;
         }
-        return Err(Unsupported(unsupported_method(id, fresh)).into());
-    }
-    Ok(())
-}
-
-fn unsupported_method(id: &[u8], fresh: bool) -> anyhow::Error {
-    let what = match sevenz_rust2::EncoderMethod::by_id(id) {
-        Some(method) => format!("the {} compression method", method.name()),
-        None => format!(
-            "a compression method this build does not know ({})",
-            id.iter()
-                .map(|b| format!("{b:02X}"))
-                .collect::<Vec<_>>()
-                .join(" ")
-        ),
-    };
-    // A resumed run already freed what it extracted, so only a fresh one can
-    // say nothing was modified.
-    let untouched = if fresh { " Nothing was modified" } else { "" };
-    anyhow!("this 7z archive uses {what}, which this build does not decode.{untouched}")
-}
-
-/// The methods sevenz-rust2's decoder builds with the features this crate
-/// turns on, kept in step with its `add_decoder` and `BlockDecoder`. Each
-/// gated entry follows a `sevenz-*` feature in `Cargo.toml`.
-fn coder_supported(id: &[u8]) -> bool {
-    use sevenz_rust2::EncoderMethod as Method;
-    if id == Method::ID_COPY
-        || id == Method::ID_LZMA
-        || id == Method::ID_LZMA2
-        || id == Method::ID_DELTA
-        || id == Method::ID_BCJ_X86
-        || id == Method::ID_BCJ_PPC
-        || id == Method::ID_BCJ_IA64
-        || id == Method::ID_BCJ_ARM
-        || id == Method::ID_BCJ_ARM64
-        || id == Method::ID_BCJ_ARM_THUMB
-        || id == Method::ID_BCJ_SPARC
-        || id == Method::ID_BCJ_RISCV
-        || id == Method::ID_BCJ2
-    {
-        return true;
-    }
-    #[cfg(feature = "sevenz-aes256")]
-    if id == Method::ID_AES256_SHA256 {
-        return true;
-    }
-    #[cfg(feature = "sevenz-bzip2")]
-    if id == Method::ID_BZIP2 {
-        return true;
-    }
-    #[cfg(feature = "sevenz-brotli")]
-    if id == Method::ID_BROTLI {
-        return true;
-    }
-    #[cfg(feature = "sevenz-deflate")]
-    if id == Method::ID_DEFLATE {
-        return true;
-    }
-    #[cfg(feature = "sevenz-lz4")]
-    if id == Method::ID_LZ4 {
-        return true;
-    }
-    #[cfg(feature = "sevenz-ppmd")]
-    if id == Method::ID_PPMD {
-        return true;
-    }
-    #[cfg(feature = "sevenz-zstd")]
-    if id == Method::ID_ZSTD {
-        return true;
-    }
-    false
-}
-
-/// Where each block's packed data begins, and where the packed data of the
-/// last one ends. A block's data runs up to the start of the next.
-fn block_starts(archive: &Archive) -> Result<(Vec<u64>, u64)> {
-    let packed = SIGNATURE_HEADER_SIZE
-        .checked_add(archive.pack_pos())
-        .ok_or_else(inconsistent)?;
-    let data_end = archive
-        .pack_sizes()
-        .iter()
-        .try_fold(packed, |end, &size| end.checked_add(size))
-        .ok_or_else(inconsistent)?;
-    let offsets = archive.stream_map.pack_stream_offsets();
-    let starts = archive
-        .stream_map
-        .block_first_pack_stream_index()
-        .iter()
-        .map(|&first| offsets.get(first).map(|o| packed + o))
-        .collect::<Option<Vec<u64>>>()
-        .filter(|s| s.len() == archive.blocks.len())
-        .ok_or_else(inconsistent)?;
-    Ok((starts, data_end))
-}
-
-/// Refuses layouts that extracting in place would break. A resumed run reads
-/// the header again after blocks are truncated, so the header, and the
-/// packed data of an encoded one, must lie in the tail saved before anything
-/// is truncated. Packed streams that no block uses are refused as well: they
-/// would go with the last block, and nothing checks what they hold.
-fn check_layout(archive: &Archive, reader: &mut Reader, data_end: u64) -> Result<()> {
-    let first_pack = archive.stream_map.block_first_pack_stream_index();
-    let mut used = 0;
-    for (block, &first) in archive.blocks.iter().zip(first_pack) {
-        if first != used {
-            return Err(inconsistent());
+        if !files.iter().all(|f| f.has_crc || !f.has_stream) {
+            continue;
         }
-        used += packed_streams(block);
+        for (file, crc) in files.iter_mut().zip(&mut crcs[span.clone()]) {
+            if file.has_stream {
+                *crc = Some(file.crc);
+                file.has_crc = false;
+            }
+        }
+        archive.blocks[block].has_crc = false;
+        proofs[block] = Some(proof);
     }
-    if used > archive.pack_sizes().len() {
-        return Err(inconsistent());
-    }
-    if used < archive.pack_sizes().len() {
-        bail!(
-            "this 7z archive holds packed data that no block uses, which cannot be extracted in \
-             place safely. Nothing was modified"
-        );
-    }
-    if header_starts(reader)?.into_iter().any(|at| at < data_end) {
-        bail!(
-            "the header of this 7z archive lies among its packed data instead of after it, so \
-             extracting in place would destroy it before the extraction completes. Nothing was \
-             mo
+    Checks { crcs, proofs }
+}
+
+/// An entry's data as the block's decoder hands it out, with its CRC-32
+/// taken on the way. A mismatch is reported once every byte has been
+/// handed on, as the error of the read that would have said the data is
+/// over, and leaves the decoder under it as it is.
+///
+/// The check is settled as soon as the entry's last byte is out, and the
+/// decoder is never asked for more. sevenz-rust2 reads one byte past the
+/// last entry of a block to make sure nothing follows, which decodes the
+/// end of the stream; a fault there b
 ```
 
 ### Core Architecture Module: `crates/core/src/archive/storage.rs`
@@ -1637,6 +1992,12 @@ pub struct Reads {
     /// How much the current pass reads in all: the archive's length, or
     /// less when a resumed compressed tar is read from its resume point.
     pub total: AtomicU64,
+    /// Reads that did not return what the archive holds: one the system
+    /// failed, or one answered with zeros because a volume could not be
+    /// opened or ended early. Opening a half-extracted archive counts some,
+    /// reading past where it was cut. While a unit is decoded none are
+    /// expected, so a run that sees one takes no decoding failure for damage.
+    pub gaps: AtomicU64,
 }
 
 impl Reads {
@@ -1861,19 +2222,7 @@ impl Storage {
             let punched = if i == 0 {
                 platform::punch_hole(&self.first, offset, len)
             } else {
-                OpenOptions::new()
-                    .write(true)
-                    .open(&p.path)
-                    .and_then(|f| platform::punch_hole(&f, offset, len))
-            };
-            if !punched.with_context(|| format!("freeing space in {}", p.path.display()))? {
-                return Ok(false);
-            }
-        }
-        Ok(true)
-    }
-
-    /// Like [`set_len`](Self::set_len), but also cuts vol
+                OpenOptio
 ```
 
 ### Core Architecture Module: `crates/core/src/archive/tar.rs`
@@ -1884,9 +2233,8 @@ impl Storage {
 //! stops at the truncation point, where the zeros read like the end of the
 //! archive.
 
-use std::collections::HashMap;
 use std::io::{Cursor, Read, Seek, SeekFrom};
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::sync::Arc;
 
 use ::tar::EntryType;
@@ -1944,7 +2292,7 @@ pub fn open(storage: &Arc<Storage>, tail: Option<Arc<Tail>>) -> Result<Opened> {
             target,
         });
     }
-    size_links(units.iter_mut().flat_map(|u: &mut Unit| &mut u.items));
+    super::size_links(units.iter_mut().flat_map(|u: &mut Unit| &mut u.items));
 
     Ok(Opened {
         name: "tar",
@@ -1962,7 +2310,7 @@ pub fn open(storage: &Arc<Storage>, tail: Option<Arc<Tail>>) -> Result<Opened> {
 /// nothing: "./", and pax global headers, which carry defaults such as the
 /// commit id `git archive` records. Shared with compressed tar, so both
 /// refuse and accept exactly the same entries. A hard link's size is left
-/// at 0 for [`size_links`] to fill in.
+/// at 0 for [`super::size_links`] to fill in.
 pub(super) fn describe<R: Read>(
     e: &mut ::tar::Entry<'_, R>,
 ) -> Result<Option<(Item, Option<Vec<u8>>)>> {
@@ -2042,24 +2390,6 @@ fn pax_mtime<R: Read>(e: &mut ::tar::Entry<'_, R>) -> Option<i64> {
     value.is_finite().then(|| value.floor() as i64)
 }
 
-/// Gives every hard link the size of the file it points to. Links are
-/// copied where the filesystem can't hard link, so the space check counts
-/// them at that size, and the file may come after the link in the archive,
-/// so this waits for the whole listing.
-pub(super) fn size_links<'a>(items: impl IntoIterator<Item = &'a mut Item>) {
-    let mut items: Vec<&mut Item> = items.into_iter().collect();
-    let files: HashMap<PathBuf, u64> = items
-        .iter()
-        .filter(|i| i.kind == Kind::File)
-        .map(|i| (i.path.clone(), i.size))
-        .collect();
-    for item in &mut items {
-        if let Kind::HardLink(target) = &item.kind {
-            item.size = files.get(target).copied().unwrap_or(0);
-        }
-    }
-}
-
 impl Format for Tar {
     fn worker(&self, _threads: u32) -> Result<Box<dyn Worker + '_>> {
         Ok(Box::new(TarWorker {
@@ -2121,578 +2451,6 @@ pub fn closing(hard_links: &[(&Path, &Path)]) -> Result<Vec<u8>> {
 
 ```
 
-### Core Architecture Module: `crates/core/src/archive/tarbz2.rs`
-```
-//! Bzip2 blocks feed the shared tar parser. Boundaries are accepted only
-//! after a synthetic one-block stream decodes and verifies its CRC.
-
-use std::io::{self, Cursor, Read, Seek, SeekFrom};
-use std::sync::Arc;
-
-use anyhow::{Context, Result, anyhow, bail};
-
-use super::storage::{Reader, Storage};
-use super::targz::{BUF, CodecKind, Event, Feed, Profile, StreamPoint, TarAt, TarStream};
-use super::{Format, Item, Kind, Opened, Sink, SolidStream, SolidWalker, Unit, Worker};
-use crate::journal::Resume;
-
-pub const NAME: &str = "tar.bz2";
-const BLOCK: u64 = 0x3141_5926_5359;
-const END: u64 = 0x1772_4538_5090;
-const MASK: u64 = (1 << 48) - 1;
-
-static MAGIC_PAIRS: [u64; 1024] = magic_pairs();
-
-const fn magic_pairs() -> [u64; 1024] {
-    let mut table = [0; 1024];
-    let magics = [BLOCK, END];
-    let mut i = 0;
-    while i < magics.len() {
-        // Across all eight alignments, a whole-byte pair can start at
-        // any of the first 33 bits of a magic.
-        let mut shift = 0;
-        while shift <= 32 {
-            let pair = ((magics[i] >> shift) & 0xffff) as usize;
-            table[pair / 64] |= 1 << (pair % 64);
-            shift += 1;
-        }
-        i += 1;
-    }
-    table
-}
-
-/// Trial decodes allowed per block before it is refused as damaged.
-const MAX_CANDIDATES: u32 = 64;
-
-const NO_STREAM: &str = "the file does not start with a bzip2 stream; the archive is damaged and was not changed. Download it again";
-
-fn find_magic(bytes: &[u8], base: u64, from_bit: u64) -> Option<(u64, u64)> {
-    let mut next = from_bit.max(base * 8);
-    if bytes.len() < 6 {
-        return None;
-    }
-    let last = (base + bytes.len() as u64) * 8 - 48;
-    if next > last {
-        return None;
-    }
-    let mut pair = (next.div_ceil(16) * 2 - base) as usize;
-    while pair + 1 < bytes.len() {
-        let value = usize::from(u16::from_be_bytes([bytes[pair], bytes[pair + 1]]));
-        if MAGIC_PAIRS[value / 64] & (1 << (value % 64)) != 0 {
-            let bit = (base + pair as u64) * 8;
-            // Five whole bytes guarantee an even-offset pair in every magic.
-            // Its first such pair tests its start before any later match;
-            // the cursor prevents overlapping pairs from testing starts twice.
-            next = next.max(bit.saturating_sub(32));
-            let stop = bit.min(last);
-            while next <= stop {
-                let candidate = next;
-                next += 1;
-                let byte = (candidate / 8 - base) as usize;
-                let mut word = [0; 8];
-                word[1..7].copy_from_slice(&bytes[byte..byte + 6]);
-                word[7] = bytes.get(byte + 6).copied().unwrap_or(0);
-                let magic = (u64::from_be_bytes(word) >> (8 - candidate % 8)) & MASK;
-                if magic == BLOCK || magic == END {
-                    return Some((candidate, magic));
-                }
-            }
-        }
-        pair += 2;
-    }
-    None
-}
-
-pub struct Solid {
-    storage: Arc<Storage>,
-    /// The point the scan began at: a resumed run's, or the start.
-    from: Option<Resume>,
-    profile: Profile,
-}
-
-impl Solid {
-    /// Decodes from `from`, or from the start of the archive.
-    pub fn walk(&self, from: Option<&Resume>) -> Result<Walker> {
-        Walker::new(&self.storage, from)
-    }
-}
-
-/// Walks the archive from `from`, or from its start, listing what is left
-/// and measuring it. Damage anywhere is found here, before anything is
-/// touched.
-pub struct Walker {
-    inner: TarStream<Bzip2>,
-}
-
-impl Walker {
-    fn new(storage: &Storage, from: Option<&Resume>) -> Result<Self> {
-        let reader = storage.reader(None);
-        let end = storage.original_len();
-        let bz = match from {
-            None => Bzip2::new(reader, end, &BzPoint::start())?,
-            Some(r) => {
-                let s = r.stream.as_ref().ok_or_else(|| {
-                    anyhow!("the journal's resume point does not belong to a compressed tar")
-                })?;
-                if s.kind != CodecKind::Bzip2 {
-                    bail!(
-                        "the journal's resume point belongs to {}, not this archive's \
-                         compressed stream",
-                        match s.kind {
-                            CodecKind::Gzip => "a gzip member of",
-                            CodecKind::Xz => "an xz block of",
-                            CodecKind::Bzip2 => "a bzip2 block of",
-                            CodecKind::Zstd => "a zstd frame of",
-                        }
-                    );
-                }
-                if !matches!(s.at, TarAt::File { .. }) && r.written != 0 {
-                    bail!(
-                        "the journal's resume point claims a file is open where none is; the archive will not be modified"
-                    );
-                }
-                Bzip2::new(
-                    reader,
-                    end,
-                    &BzPoint {
-                        bit: r.bit,
-                        stream_start: s.member_start,
-                        crc: s.combined_crc.ok_or_else(|| anyhow!("the journal lacks the bzip2 combined CRC; restore the original journal before resuming"))?,
-                        level: s.level.ok_or_else(|| anyhow!("the journal lacks the bzip2 level; restore the original journal before resuming"))?,
-                    },
-                )?
-            }
-        };
-        Ok(Self {
-            inner: TarStream::new(bz, from)?,
-        })
-    }
-
-    fn next(&mut self, max: usize) -> Result<Event<'_>> {
-        self.inner.next(max)
-    }
-
-    fn point(&self) -> Result<Resume> {
-        self.inner.point()
-    }
-
-    fn point_byte(&self) -> Option<u64> {
-        self.inner.point_byte()
-    }
-}
-
-impl SolidWalker for Walker {
-    fn next(&mut self, max: usize) -> Result<Event<'_>> {
-        self.next(max)
-    }
-
-    fn point(&self) -> Result<Resume> {
-        self.point()
-    }
-
-    fn point_byte(&self) -> Option<u64> {
-        self.point_byte()
-    }
-}
-
-/// Walks the archive from `from`, or from its start, listing what is left
-/// and measuring it. Damage anywhere is found here, before anything is
-/// touched.
-pub fn open(storage: &Arc<Storage>, from: Option<&Resume>) -> Result<Opened> {
-    let mut solid = Solid {
-        storage: storage.clone(),
-        from: from.cloned(),
-        profile: Profile::default(),
-    };
-    let name = storage
-        .primary()
-        .file_name()
-        .unwrap_or_default()
-        .to_string_lossy()
-        .into_owned();
-    storage.expect_reads(storage.original_len() - from.map_or(0, |r| r.bit / 8));
-    let (items, profile) = super::scan(&solid, from)
-        .map_err(|e| anyhow::Error::new(super::Damaged(e)))
-        .with_context(|| format!("checking {name} (nothing was changed)"))?;
-    solid.profile = profile;
-    Ok(Opened {
-        name: NAME,
-        format: Box::new(TarBz2 { solid }),
-        // Even with no entries left there is one unit, so that a resume point
-        // past the last entry still belongs to something.
-        units: vec![Unit {
-            start: 0,
-            key: 0,
-            items,
-            encrypted: false,
-        }],
-        // Nothing is saved: the stream is never truncated from the end.
-        tail_start: storage.original_len(),
-    })
-}
-
-struct TarBz2 {
-    solid: Solid,
-}
-
-impl Format for TarBz2 {
-    fn worker(&self, _threads: u32) -> Result<Box<dyn Worker + '_>> {
-        Ok(Box::new(TarBz2Worker { solid: &self.solid }))
-    }
-
-    fn solid(&self) -> Option<&dyn SolidStream> {
-        Some(&self.solid)
-    }
-}
-
-impl SolidStream for Solid {
-    fn profile(&self) -> &Profile {
-        &self.profile
-    }
-
-    fn walk(&self, from: Option<&Resume>) -> Result<Box<dyn SolidWalker>> {
-        Ok(Box::new(self.walk(from)?))
-    }
-}
-
-/// Decodes the whole stream in one go, for `test` and `--verify-first`. The
-/// extraction itself goes through the engine's streaming path instead.
-struct TarBz2Worker<'a> {
-    solid: &'a Solid,
-}
-
-impl Worker for TarBz2Worker<'_> {
-    fn extract(&mut self, _unit: &Unit, sink: &mut dyn Sink) -> Result<()> {
-        let mut w = self.solid.walk(self.solid.from.as_ref())?;
-        loop {
-            match w.next(BUF)? {
-                Event::Entry { item, done, .. } if item.kind == Kind::File => {
-                    // A resumed run's open file: only its rest is here.
-                    let left = Item {
-                        size: item.size - done,
-                        ..item
-                    };
-                    let mut data = FileData {
-                        walker: &mut w,
-                        ended: false,
-                    };
-                    sink.item(&left, &mut data)?;
-                    let mut rest = [0u8; 4096];
-                    while data.read(&mut rest)? > 0 {}
-                }
-                Event::Entry { item, link, .. } => {
-                    sink.item(&item, &mut Cursor::new(link.unwrap_or_default()))?;
-                }
-                Event::Data(_) | Event::FileEnd | Event::Point => {}
-                Event::End => return Ok(()),
-            }
-        }
-    }
-}
-
-/// One file's data, read through the walker.
-struct FileData<'a> {
-    walker: &'a mut Walker,
-    ended: bool,
-}
-
-impl Read for FileData<'_> {
-    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-        while !self.ended && !buf.is_empty() {
-            match self.walker.next(buf.len()) {
-                Ok(Event::Data(d)) => {
-                    buf[..d.len()].copy_from_slice(d);
-                    return Ok(d.len());
-                }
-                Ok(Event::Point) => {}
-                Ok(Event::FileEnd) => self.ended = true,
-                Ok(_) => return Err(io::Error::other("the tar entry ended unexpectedly")),
-                Err(e) => return Err(io::Error::other(format!("{e:#}"))),
-            }
-        }
-        Ok(0)
-    }
-}
-
-impl Feed for Bzip2 {
-    fn fill(&mut self, buf: &mut [u8]) -> Result<usize> {
-        self.read(buf)
-    }
-    fn restartable
-```
-
-### Core Architecture Module: `crates/core/src/archive/targz.rs`
-```
-//! A gzip-compressed tar is one compressed stream holding every entry, and a
-//! gzip stream can only be decoded from the front. So unlike every other
-//! format it is not split into units extracted from the end: the whole
-//! archive is one unit, extracted front to back, and the engine frees the
-//! compressed bytes behind the decoder by punching holes, at resume points
-//! (see `Run::stream_solid` in the engine).
-//!
-//! [`Walker`] decodes the stream and parses the tar inside it into events,
-//! and says where decoding can restart: at a deflate block boundary or a
-//! gzip member's start that falls where the tar parser's state is simple to
-//! write down. Opening the archive walks it once, start to end, before
-//! anything is touched: that lists the entries, checks every gzip CRC-32 and
-//! length, and measures how far the output runs ahead of the compressed
-//! bytes, which the space check needs. A resumed run walks from its resume
-//! point instead, since the bytes before it may be gone. The extraction
-//! walks the same way with the same buffer sizes, so it meets exactly the
-//! points the scan measured.
-//!
-//! The tar parser's own state machine is in [`TarStream`], driven by the
-//! decoder hooks of [`Feed`]. `tarxz` runs the same thing over xz blocks,
-//! so both compressed tars parse identically down to their events.
-
-use std::io::{self, Cursor, Read};
-use std::path::PathBuf;
-use std::sync::Arc;
-
-use anyhow::{Context, Result, anyhow, bail};
-use serde::{Deserialize, Serialize};
-
-use super::resumable::{GzPoint, Gzip};
-use super::storage::Storage;
-use super::{Format, Item, Kind, Opened, Sink, SolidStream, SolidWalker, Unit, Worker, safe_path};
-use crate::fsutil;
-use crate::journal::Resume;
-
-pub const NAME: &str = "tar.gz";
-
-/// Decoded output is handed out in pieces of at most this much.
-pub(super) const BUF: usize = 1024 * 1024;
-
-/// Long-name and pax records in front of one entry, together. GNU tar and
-/// pax write a few hundred bytes; anything this large is refused.
-pub(super) const MAX_HEADER: u64 = 1024 * 1024;
-
-/// The decoder's and the tar parser's state at a resume point, beyond the
-/// bit position and output length the journal's [`Resume`] already holds.
-#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq)]
-pub struct StreamPoint {
-    /// Which codec the point belongs to, so a journal can never be read as
-    /// the wrong compressed tar's: a `.tar.xz` point says `xz`. Older
-    /// tar.gz journals have no field and read as `gzip`, which was the only
-    /// codec then.
-    #[serde(default, skip_serializing_if = "CodecKind::is_gzip")]
-    pub kind: CodecKind,
-    /// Gzip or bzip2: the point is where a gzip member's or a bzip2
-    /// stream's header begins, not a block boundary inside one. Written even
-    /// at its default, and so are the three below: 0.1.8 reads this journal
-    /// structure and has no defaults, so a field left out makes it report
-    /// the journal as damaged. Only fields added after 0.1.8 may be omitted.
-    #[serde(default)]
-    pub member_start: bool,
-    /// Gzip: CRC-32 and length of the member's output before the point,
-    /// which its trailer is checked against.
-    #[serde(default)]
-    pub member_crc: u32,
-    #[serde(default)]
-    pub member_len: u64,
-    /// Gzip: the member's last 32 KiB of output before the point, which
-    /// deflate back-references may reach into. It is part tar headers and
-    /// part several files, so unlike a single ZIP entry's window it can't
-    /// be read back from one output file. Xz needs no window: a block
-    /// borrows nothing from before it.
-    #[serde(default, with = "hex")]
-    pub window: Vec<u8>,
-    /// Xz: which block of the stream the point is at, where its header
-    /// begins. Zstd: how many frames preceded the point, so a resumed run
-    /// still knows the stream had more than one. The pieces before it never
-    /// need decoding again.
-    #[serde(default, skip_serializing_if = "is_zero_u64")]
-    pub block: u64,
-    /// Bzip2: the stream's level digit and the combined CRC of its blocks
-    /// before the point, which the stream trailer is checked against.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub level: Option<u8>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub combined_crc: Option<u32>,
-    /// Offset of the point in the uncompressed tar.
-    pub tar_pos: u64,
-    pub at: TarAt,
-}
-
-/// Which compressed-stream codec owns a resume point. The stream state it
-/// carries belongs to exactly one; a point read under another kind is
-/// refused, before anything is touched.
-#[derive(Serialize, Deserialize, Clone, Copy, Debug, Default, PartialEq, Eq)]
-#[serde(rename_all = "lowercase")]
-pub enum CodecKind {
-    #[default]
-    Gzip,
-    Xz,
-    Bzip2,
-    Zstd,
-}
-
-impl CodecKind {
-    pub fn is_gzip(&self) -> bool {
-        *self == Self::Gzip
-    }
-}
-
-fn is_zero_u64(v: &u64) -> bool {
-    *v == 0
-}
-
-/// Where the point falls in the tar.
-#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq)]
-#[serde(rename_all = "snake_case")]
-pub enum TarAt {
-    /// At the start of an entry's header records.
-    Boundary,
-    /// Inside the data of a regular file, which starts at `data_start` in
-    /// the tar. How much of it is written is the resume point's `written`.
-    File {
-        path: PathBuf,
-        size: u64,
-        mode: Option<u32>,
-        /// Seconds from 1970, negative before it.
-        mtime: Option<i64>,
-        data_start: u64,
-    },
-    /// Inside bytes that extract to nothing: padding, or the data of an
-    /// entry that is not a regular file. `left` of them remain.
-    Skip { left: u64 },
-    /// Past the end-of-archive marker, where only zeros may follow.
-    End,
-}
-
-/// What a scan measured about the output, relative to where it started, in
-/// bytes on disk (each file rounded up to 4 KiB).
-#[derive(Clone, Debug, Default)]
-pub struct Profile {
-    /// Regular files, as they are written.
-    pub files: u64,
-    /// Links, made at the very end. Counted at their target's size, since
-    /// they are copied where the filesystem has no hard links.
-    pub links: u64,
-    /// The most the files written so far ever exceed the compressed bytes
-    /// consumed, at any point where decoding can restart. Negative while
-    /// the output stays below the compressed size.
-    pub lead: i128,
-    /// The most file output between two consecutive such points, or
-    /// between the start or end and the nearest one: how far the output can
-    /// run ahead before anything can be freed.
-    pub gap: u64,
-}
-
-pub struct Solid {
-    storage: Arc<Storage>,
-    /// The point the scan began at: a resumed run's, or the start.
-    from: Option<Resume>,
-    profile: Profile,
-}
-
-impl Solid {
-    /// Decodes from `from`, or from the start of the archive.
-    pub fn walk(&self, from: Option<&Resume>) -> Result<Walker> {
-        Walker::new(&self.storage, from)
-    }
-}
-
-pub enum Event<'a> {
-    /// An entry begins. A regular file's data follows as `Data`, then
-    /// `FileEnd`; `done` is how much of it an earlier run already wrote. For
-    /// a symlink, `link` is its target.
-    Entry {
-        item: Item,
-        link: Option<Vec<u8>>,
-        done: u64,
-    },
-    Data(&'a [u8]),
-    FileEnd,
-    /// Decoding can restart right here; [`Walker::point`] describes how.
-    Point,
-    /// The tar ended, and so did the compressed stream, every check done.
-    End,
-}
-
-/// The parser's state between events, shared by the tar.xz walker.
-pub(super) enum State {
-    /// Collecting an entry's header records.
-    Header(Vec<u8>),
-    File {
-        item: Item,
-        data_start: u64,
-        left: u64,
-        pad: u64,
-    },
-    Skip(u64),
-    Trailer,
-}
-
-impl State {
-    /// Whether the parser's state here can be written down in a
-    /// [`StreamPoint`]. Inside an entry's header records it can't.
-    pub(super) fn at_rest(&self) -> bool {
-        match self {
-            State::Header(held) => held.is_empty(),
-            State::File { .. } | State::Skip(_) | State::Trailer => true,
-        }
-    }
-}
-
-/// The decoder hooks a [`TarStream`] needs from its compressed stream.
-pub(super) trait Feed {
-    /// Fills `buf` with more decoded bytes; 0 means the stream is over. A
-    /// call returns at most enough bytes to reach somewhere a point falls.
-    fn fill(&mut self, buf: &mut [u8]) -> Result<usize>;
-    /// Whether the bytes the last [`fill`](Self::fill) ended at make a
-    /// resume point.
-    fn restartable(&self) -> bool;
-    /// The resume point those bytes make, as the journal stores it. `at`
-    /// and `written` describe where the tar got to, which the codec stores
-    /// beside its own state.
-    fn point(&self, tar_pos: u64, at: TarAt, written: u64) -> Result<Resume>;
-    /// The archive byte a resume point here would restart in. Cheap, for
-    /// the scan, which only measures.
-    fn point_byte(&self) -> Option<u64>;
-}
-
-impl Feed for Gzip {
-    fn fill(&mut self, buf: &mut [u8]) -> Result<usize> {
-        self.read(buf)
-    }
-
-    fn restartable(&self) -> bool {
-        self.restart_bit().is_some()
-    }
-
-    fn point(&self, tar_pos: u64, at: TarAt, written: u64) -> Result<Resume> {
-        let point = self
-            .restart_point()?
-            .ok_or_else(|| anyhow!("the compressed stream cannot be resumed here"))?;
-        Ok(Resume {
-            unit: 0,
-            written,
-            bit: point.bit,
-            crc: 0,
-            stream: Some(Box::new(StreamPoint {
-                kind: CodecKind::Gzip,
-                member_start: point.member_start,
-                member_crc: point.crc,
-                member_len: point.len,
-                window: point.window,
-                block: 0,
-                level: None,
-                combined_crc: None,
-                tar_pos,
-                at,
-            })),
-        })
-    }
-
-    fn point_byte(&self) -> Option<u64> {
-        self.restart_bit().map(|(bit, _)| bit / 8)
-    }
-}
-
-/// The
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -2726,921 +2484,372 @@ impl Feed for Gzip {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e0914268` (2026-12-02)
-**Commit Message**: build(deps): bump the minor-and-patch group with 6 updates (#180)
+### Incident Patch 1: `1db58097` (2026-12-05)
+**Commit Message**: fix(cli): refuse a --keep-free too large to count (#211)
 
-Bumps the minor-and-patch group with 6 updates:
+A size that saturates the u64 cast overflowed every space check that
+added it: a debug build crashed computing the plan, and a release one
+wrapped, so check reported that the archive fit. The parser now refuses
+a value that does not fit a u64, and the plan and its fits helpers add
+saturating, so a library caller passing one still gets a plan that
+says nothing fits.
 
-| Package | From | To |
-| --- | --- | --- |
-| [anyhow](https://github.com/dtolnay/anyhow) | `1.0.104` | `1.0.105` |
-| [zip](https://github.com/zip-rs/zip2) | `9.8.1` | `9.8.2` |
-| [clap](https://github.com/clap-rs/clap) | `4.6.7` | `4.6.9` |
-| [clap_complete](https://github.com/clap-rs/clap) | `4.6.11` | `4.6.12` |
-| [clap_mangen](https://github.com/clap-rs/clap) | `0.3.3` | `0.3.4` |
-| [ctrlc](https://github.com/Detegr/rust-ctrlc) | `3.5.2` | `3.5.3` |
-
-
-Updates `anyhow` from 1.0.104 to 1.0.105
-- [Release notes](https://github.com/dtolnay/anyhow/releases)
-- [Commits](https://github.com/dtolnay/anyhow/compare/1.0.104...1.0.105)
-
-Updates `zip` from 9.8.1 to 9.8.2
-- [Release notes](https://github.com/zip-rs/zip2/releases)
-- [Changelog](https://github.com/zip-rs/zip2/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/zip-rs/zip2/compare/v9.8.1...v9.8.2)
-
-Updates `clap` from 4.6.7 to 4.6.9
-- [Release notes](https://github.com/clap-rs/clap/releases)
-- [Changelog](https://github.com/clap-rs/clap/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/clap-rs/clap/compa
-
-**File**: `Cargo.lock` (modified, +37/-37)
+**File**: `crates/cli/src/cli.rs` (modified, +12/-1)
 ```diff
-@@ -284,9 +284,9 @@ dependencies = [
+@@ -311,7 +311,13 @@ pub fn parse_size(s: &str) -> Result<u64, String> {
+         "T" | "TB" => 1e12,
+         _ => return Err(format!("unknown unit in '{s}'. Use B, KB, MB, GB or TB")),
+     };
+-    Ok((num * mult) as u64)
++    let bytes = num * mult;
++    // Saturating to u64::MAX would overflow every space check that adds
++    // the value, so a size that does not fit one is refused here.
++    if bytes >= u64::MAX as f64 {
++        return Err(format!("'{s}' is too large a size"));
++    }
++    Ok(bytes as u64)
+ }
  
- [[package]]
- name = "anyhow"
--version = "1.0.104"
-+version = "1.0.105"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
-+checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+ #[cfg(test)]
+@@ -333,5 +339,10 @@ mod tests {
+         assert_eq!(parse_size("1.5 TB"), Ok(1_500_000_000_000));
+         assert!(parse_size("ten").is_err());
+         assert!(parse_size("5PB").is_err());
++        // A value that saturates would overflow every space check that
++        // adds it, so it is refused here instead.
++        for absurd in ["18446744073709551615", "99999999999999999999999", "19EB"] {
++            assert!(parse_size(absurd).is_err(), "{absurd}");
++        }
+     }
+ }
+```
+
+**File**: `crates/cli/src/main.rs` (modified, +5/-1)
+```diff
+@@ -387,7 +387,11 @@ fn report(
+             );
+         }
+     } else {
+-        let short = human(plan.needed + plan.keep_free - plan.free);
++        let short = human(
++            plan.needed
++                .saturating_add(plan.keep_free)
++                .saturating_sub(plan.free),
++        );
+         println!(
+             "{ERROR}Insufficient disk space:{ERROR:#} {short} more is required. Free up space or lower --keep-free."
+         );
+```
+
+**File**: `crates/cli/tests/keep.rs` (modified, +16/-0)
+```diff
+@@ -479,3 +479,19 @@ fn the_space_plan_for_keeping_counts_every_file() {
+     assert_tree(&out, &files);
+     assert_consumed(&archive);
+ }
++
++/// A `--keep-free` too large to count is refused as a value. Added to the
++/// space checks it overflowed, which made a debug build crash and a
++/// release one wrap into a plan that said the archive fit.
++#[test]
++fn an_absurd_keep_free_is_refused_as_a_value() {
++    let tmp = TempDir::new().unwrap();
++    let archive = zip_of(tmp.path(), "game.zip", &sample_files());
++    let a = archive.to_str().unwrap();
++    for absurd in ["18446744073709551615", "99999999999999999999999"] {
++        let run = hatchzip(&["check", a, "--keep-free", absurd], &[]);
++        assert!(!run.status.success(), "{absurd}");
++        let text = String::from_utf8_lossy(&run.stderr);
++        assert!(text.contains("too large"), "{absurd}: {text}");
++    }
++}
+```
+
+**File**: `crates/core/src/session.rs` (modified, +5/-3)
+```diff
+@@ -782,11 +782,11 @@ pub struct SpacePlan {
+ impl SpacePlan {
+     /// Whether an extraction that keeps the archive would fit too.
+     pub fn normal_fits(&self) -> bool {
+-        self.free >= self.normal_needs + self.keep_free
++        self.free >= self.normal_needs.saturating_add(self.keep_free)
+     }
  
- [[package]]
- name = "arboard"
-@@ -426,7 +426,7 @@ checksum = "4f8abc12baad266b1c8cec146854c195b5864b4221d4b2ca7296a7ae82d9e451"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 3.0.9",
-+ "syn 3.0.10",
- ]
+     pub fn in_place_fits(&self) -> bool {
+-        self.free >= self.in_place_needs + self.keep_free
++        self.free >= self.in_place_needs.saturating_add(self.keep_free)
+     }
+ }
  
- [[package]]
-@@ -461,7 +461,7 @@ checksum = "82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 3.0.9",
-+ "syn 3.0.10",
- ]
- 
- [[package]]
-@@ -689,7 +689,7 @@ checksum = "6a1f896587b6f2c069c73d2f0913e2d590c3990285cd2f0b6aa02b786b4c679c"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 3.0.9",
-+ "syn 3.0.10",
- ]
- 
- [[package]]
-@@ -838,9 +838,9 @@ dependencies = [
- 
- [[package]]
- name = "clap"
--version = "4.6.7"
-+version = "4.6.9"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "aa8876b300ab35ba921adea3dfd70157a46249b33f95c9084ae5709785478946"
-+checksum = "844c5c0b65be192cb68d570cca1b21a6444431d24e39c084dc0336177015337c"
- dependencies = [
-  "clap_builder",
-  "clap_derive",
-@@ -860,23 +860,23 @@ dependencies = [
- 
- [[package]]
- name = "clap_complete"
--version = "4.6.11"
-+version = "4.6.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "037e2a1a92236d0aff7e845093f64661d6df4c02c9fcc61a60e9e1d736fa392f"
-+checksum = "6a35200383f20018d41c14d1ab19c1727c697f544492143f7d93aa39f0187848"
- dependencies = [
-  "clap",
- ]
- 
- [[package]]
- name = "clap_derive"
--version = "4.6.7"
-+version = "4.6.9"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f9c751b79415d4e559e3d1fcf128e09e720eb673a06d26cf6f392d37d75b66e0"
-+checksum = "b4c174f11f949b9ca8c60580925e282b9cbd5454750e506f08648b2038080cd7"
- dependencies = [
-  "heck",
-  "proc-macro2",
-  "quote",
-- "syn 3.0.9",
-+ "syn 3.0.10",
- ]
- 
- [[package]]
-@@ -887,9 +887,9 @@ checksum = "1c133bc6a41be0d194c306b5506d15e6feeea7b1d6604bd3f8310dfb2ca96486"
- 
- [[package]]
- name = "clap_mangen"
--version = "0.3.3"
-+version = "0.3.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "211d617eaa4b735c96c9e0228fcbdb5120ef623f2b8cb67ffb84c3e02dbc28a4"
-+checksum = "a3b6a8907b1723f211693e27b9af5899b86a9512ef5b08bd4a15b6bceb30da6d"
- dependencies = [
-  "clap",
-  "roff",
-@@ -989,7 +989,7 @@ checksum = "93d5848843a221ac268cfdd6bfd14e68d5d3dfa79d52c880aafab93f9517fb74"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 3.0.9",
-+ "syn 3.0.10",
- ]
- 
- [[package]]
-@@ -1152,9 +1152,9 @@ dependencies = [
- 
- [[package]]
- name = "ctrlc"
--version = "3.5.2"
-+version = "3.5.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e0b1fab2ae45819af2d0731d60f2afe17227ebb1a1538a236da84c93e9a60162"
-+checksum = "11247e6c4f83c2b15748f4873805483deaa2bbc855e773817c07a9f987f55c62"
- dependencies = [
-  "dispatch2",
-  "nix",
-@@ -1256,7 +1256,7 @@ checksum = "c6232dd377dcc64799954cbd3a9bb882e9cdc1308ccd87b1c098f1fb2eaf82a8"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 3.0.9",
-+ "syn 3.0.10",
- ]
- 
- [[package]]
-@@ -1598,7 +1598,7 @@ checksum = "ea5190182e6915eb873ddbc16e23b711b6eb1f9c00a0d0a3a91b5f6228475225"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 3.0.9",
-+ "syn 3.0.10",
- ]
- 
- [[package]]
-@@ -1695,7 +1695,7 @@ checksum = "9fb9654ba8355388abeb8dcb4fc62f511300867002afc858860463bdd9fe0c44"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 3.0.9",
-+ "syn 3.0.10",
- ]
- 
- [[package]]
-@@ -2321,7 +2321,7 @@ checksum = "73f5a8a076de52f53be80caa826599ed2107b54c9d4a421e66dc06cf893a984c"
- dependencies = [
-  "quote",
-  "serde_json",
-- "syn 3.0.9",
-+ "syn 3.0.10",
- ]
- 
- [[package]]
-@@ -4437,7 +4437,7 @@ checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 3.0.9",
-+ "syn 3.0.10",
- ]
- 
- [[package]]
-@@ -4461,7 +4461,7 @@ checksum = "8d3b1629de253c70a0508c3899572da79ca359fdab27c7920ff00406df418906"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 3.0.9",
-+ "syn 3.0.10",
- ]
- 
- [[package]]
-@@ -4880,9 +4880,9 @@ dependencies = [
- 
- [[package]]
- name = "syn"
--version = "3.0.9"
-+version = "3.0.10"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d78c8dee4c7bf0e14673097256fed6142ce9d3b85a408189d07482442145823b"
-+checksum = "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
- dependencies = [
-  "proc-macro2",
-  "quote",
-@@ -4897,7 +4897,7 @@ checksum = "901704edd0dfe137f1987838ee4f259e4e063c31371bdb423f7ae38ec6f77f02"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 3.0.9",
-+ "syn 3.0.10",
- ]
- 
- [[package]]
-@@ -4991,7 +4991,7 @@ checksum = "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "sy
+@@ -865,7 +865,9 @@ pub fn plan(
+     } else {
+         (in_place_needs, in_place_end)
+     };
+-    let fits = free >= needed + keep_free;
++    // Saturating: a reserve of u64::MAX, which a library caller could
++    // still pass, means nothing fits rather than everything.
++    let fits = free >= needed.saturating_add(keep_free);
+     Ok(SpacePlan {
+         free,
+         needed,
 ```
 
 ---
 
-### Incident Patch 2: `8f3d4312` (2026-12-03)
-**Commit Message**: build: publish the CLI to PyPI as a wheel (#189)
+### Incident Patch 2: `07f360da` (2026-12-05)
+**Commit Message**: fix(core): keep a listing's reserved margin from overflowing (#230)
 
-* build: publish the CLI to PyPI as a wheel
-
-* build: use the manylinux 2_28 image for the ARM Linux wheel
-
-* docs: say the ARM Linux wheel needs glibc 2.28
-
-**File**: `.github/workflows/release.yml` (modified, +151/-0)
+**File**: `crates/core/src/listing.rs` (modified, +18/-1)
 ```diff
-@@ -643,6 +643,112 @@ jobs:
-             dist/HatchZip-x86_64.AppImage*
-           if-no-files-found: error
+@@ -194,7 +194,7 @@ impl Listing {
+         } else {
+             (in_place_needs, in_place_end)
+         };
+-        let fits = free >= needed + keep_free;
++        let fits = fits_with_margin(free, needed, keep_free);
+         Ok(SpacePlan {
+             free,
+             needed,
+@@ -217,6 +217,13 @@ impl Listing {
+     }
+ }
  
-+  # `pip install hatchzip`: the CLI as a wheel per platform, built by maturin
-+  # from pyproject.toml with the `rar` feature, plus an sdist. Built on every
-+  # run, so a dry run checks them too; published to PyPI by the `pypi` job
-+  # below, only on a tag and only once PUBLISH_PYPI is true. The Linux wheels
-+  # are built in the manylinux and musllinux containers, aarch64 cross
-+  # compiled. The macOS wheel holds one universal binary for both
-+  # architectures. These binaries are not the Developer ID signed ones from
-+  # the macos job: see "PyPI" in packaging/README.md. Their artifacts are
-+  # named pypi-*, so they are not attached to the GitHub release.
-+  pypi-wheels:
-+    name: wheel ${{ matrix.name }}
-+    runs-on: ${{ matrix.os }}
-+    timeout-minutes: 45
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        include:
-+          - name: linux-x86_64-manylinux
-+            os: ubuntu-24.04
-+            target: x86_64-unknown-linux-gnu
-+            manylinux: '2014'
-+            test: true
-+          - name: linux-x86_64-musllinux
-+            os: ubuntu-24.04
-+            target: x86_64-unknown-linux-musl
-+            manylinux: musllinux_1_2
-+            test: false
-+          - name: linux-aarch64-manylinux
-+            os: ubuntu-24.04
-+            target: aarch64-unknown-linux-gnu
-+            # The 2014 image's ARM cross compiler predates C++14, which
-+            # UnRAR needs.
-+            manylinux: '2_28'
-+            test: false
-+          - name: linux-aarch64-musllinux
-+            os: ubuntu-24.04
-+            target: aarch64-unknown-linux-musl
-+            manylinux: musllinux_1_2
-+            test: false
-+          - name: macos-universal2
-+            os: macos-15
-+            target: universal2-apple-darwin
-+            manylinux: ''
-+            test: true
-+          - name: windows-x86_64
-+            os: windows-2025
-+            target: x86_64-pc-windows-msvc
-+            manylinux: ''
-+            test: true
-+    defaults:
-+      run:
-+        shell: bash
-+    steps:
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+        with:
-+          persist-credentials: false
-+      - name: build
-+        uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
-+        with:
-+          maturin-version: v1.16.0
-+          command: build
-+          target: ${{ matrix.target }}
-+          manylinux: ${{ matrix.manylinux || 'auto' }}
-+          args: --release --locked --out dist
-+      # Installed from the wheel into a fresh venv, the way a user gets it,
-+      # then the same smoke test as the other downloads, RAR set included.
-+      # The other wheels can't be installed on these runners.
-+      - name: install and smoke test
-+        if: matrix.test
-+        run: |
-+          if [ "$RUNNER_OS" = Windows ]; then
-+            python -m venv "$RUNNER_TEMP/venv"
-+            py="$RUNNER_TEMP/venv/Scripts/python.exe" exe="$RUNNER_TEMP/venv/Scripts/hatchzip.exe"
-+          else
-+            python3 -m venv "$RUNNER_TEMP/venv"
-+            py="$RUNNER_TEMP/venv/bin/python" exe="$RUNNER_TEMP/venv/bin/hatchzip"
-+          fi
-+          "$py" -m pip install --quiet --no-index --only-binary :all: --find-links dist hatchzip
-+          "$exe" --version
-+          "$py" .github/scripts/smoke.py "$exe"
-+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-+        with:
-+          name: pypi-wheel-${{ matrix.name }}
-+          path: dist/*.whl
-+          if-no-files-found: error
++/// A caller supplies `keep_free` directly, without the CLI's size parser.
++/// Adding it to `needed` must never wrap: a wrapped margin would report a
++/// fit when the disk plainly cannot hold the files and the margin.
++fn fits_with_margin(free: u64, needed: u64, keep_free: u64) -> bool {
++    free >= needed.saturating_add(keep_free)
++}
 +
-+  pypi-sdist:
-+    name: sdist
-+    runs-on: ubuntu-24.04
-+    timeout-minutes: 10
-+    steps:
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+        with:
-+          persist-credentials: false
-+      - name: build
-+        uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
-+        with:
-+          maturin-version: v1.16.0
-+          command: sdist
-+          args: --out dist
-+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-+        with:
-+          name: pypi-sdist
-+          path: dist/*.tar.gz
-+          if-no-files-found: error
-+
-   publish:
-     needs: [linux, linux-arm, windows, macos, linux-packages]
-     if: startsWith(github.ref, 'refs/tags/')
-@@ -715,3 +821,48 @@ jobs:
-             src/packaging/snap
-             src/packaging/winget
-           if-no-files-found: error
-+
-+  # Uploads the wheels and the sdist to PyPI with Trusted Publishing: PyPI
-+  # trusts this workflow, in this repository, in the `pypi` environment, so
-+  # no token is stored anywhere. Off until the variable PUBLISH_PYPI is true;
-+  # the one-time setup is "PyPI" in packaging/README.md. Runs after the
-+  # GitHub release is published, so PyPI never gets a version the releases
-+  # page doesn't have. A version PyPI already has is skipped,
-```
-
-**File**: `README.md` (modified, +8/-1)
-```diff
-@@ -179,6 +179,14 @@ This builds the command line tool from [crates.io](https://crates.io/crates/hatc
+ /// The entry as the engine extracts it, or `None` for a folder entry that
+ /// names the output folder itself, such as the `./` at the top of many
+ /// tarballs.
+@@ -319,6 +326,16 @@ mod tests {
+         format!("{:#}", zip_like(entries).err().expect("refused"))
+     }
  
- With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall), `cargo binstall hatchzip` downloads the release build for your system instead of compiling it, with RAR support, on Linux, macOS and Windows (x64; Arm on Linux and macOS).
- 
-+### With pip (from 0.1.13)
++    /// A margin from a caller instead of the CLI must not wrap into a fit.
++    /// Without saturating, 1 + u64::MAX wraps to 0 and any disk fits.
++    #[test]
++    fn a_margin_that_overflows_never_wraps_into_a_fit() {
++        assert!(fits_with_margin(100, 40, 60));
++        assert!(!fits_with_margin(100, 41, 60));
++        assert!(!fits_with_margin(u64::MAX - 1, 1, u64::MAX));
++        assert!(fits_with_margin(u64::MAX, 1, u64::MAX));
++    }
 +
-+```sh
-+pipx install hatchzip
-+```
-+
-+This installs the command line tool from [PyPI](https://pypi.org/project/hatchzip/), with RAR support, on Linux (x64 and Arm, glibc and musl), macOS and Windows (x64). `uv tool install hatchzip` and `pip install hatchzip` in a virtual environment work too. The package holds the program itself, built from the same source with the same features as the other downloads, and runs no Python code.
-+
- ### With Nix
- 
- Run HatchZip directly:
-@@ -208,7 +216,6 @@ You can also install it into your profile:
- nix profile install github:xevrion/hatchzip#hatchzip-rar
- ```
- 
--
- ### From source
- 
- With [Rust](https://rustup.rs) (the version is pinned in `rust-toolchain.toml` and installed automatically):
-```
-
-**File**: `packaging/README.md` (modified, +83/-0)
-```diff
-@@ -13,6 +13,7 @@ runs, so any step can be repeated by hand.
- | `HatchZip-aarch64.dmg`, `HatchZip-x86_64.dmg` | `HatchZip.app`, with the CLI and man page inside | `hdiutil`, `codesign`, [dmgbuild](https://dmgbuild.readthedocs.io) | macOS |
- | `hatchzip_amd64.deb`, `hatchzip-x86_64.rpm` | App, CLI, `hz` link, man pages, completions, menu entry, icons | [nfpm](https://nfpm.goreleaser.com) | Ubuntu 22.04 |
- | `HatchZip-x86_64.AppImage` | App | [linuxdeploy](https://github.com/linuxdeploy/linuxdeploy), [appimagetool](https://github.com/AppImage/appimagetool) | Ubuntu 22.04 |
-+| PyPI `hatchzip` wheels and sdist (not on the releases page) | The CLI | [maturin](https://www.maturin.rs); see [PyPI](#pypi) | Each OS |
- 
- Every file gets a `.sha256` next to it. Every package is installed and run
- before anything is published: in clean Ubuntu 22.04 and Fedora containers
-@@ -406,6 +407,88 @@ A Developer ID certificate is valid for five years. Apps signed with it
- keep working after it expires, since the signature is timestamped; new
- releases need a new certificate in `MACOS_CERT_P12`.
- 
-+## PyPI
-+
-+`pip install hatchzip` (or `pipx install hatchzip`, `uv tool install
-+hatchzip`) puts the `hatchzip` command on PATH. `pyproject.toml` at the root
-+of the repository has maturin build the CLI crate as a plain program inside
-+a wheel (`bindings = "bin"`), with the `rar` feature and the version from
-+Cargo; there is no Python module. The wheel holds `hatchzip` and the three
-+license files; not `hz`, the man page or the completions, which
-+`hatchzip man` and `hatchzip completions <shell>` print.
-+
-+The release workflow builds, on every run:
-+
-+| Wheel | Built on |
-+|---|---|
-+| Linux x86_64, manylinux2014 (glibc 2.17 or newer); Linux aarch64, manylinux_2_28 (glibc 2.28 or newer) | The manylinux containers, aarch64 cross compiled (the 2014 ARM cross compiler can't build UnRAR's C++14) |
-+| Linux x86_64 and aarch64, musllinux 1.2 (Alpine and others) | The musl cross containers |
-+| macOS universal2 (Intel and Apple Silicon in one binary) | macOS 15 |
-+| Windows x64 | Windows Server 2025 |
-+
-+plus an sdist, which pip builds from source on any other system with Rust
-+and a C++ compiler. The Linux x86_64 glibc, macOS and Windows wheels are
-+installed into a fresh venv and smoke tested like the other downloads.
-+
-+On a tag, the `pypi` job uploads them after the GitHub release is
-+published, with [Trusted
-+Publishing](https://docs.pypi.org/trusted-publishers/): PyPI trusts
-+`release.yml` in `xevrion/hatchzip`, run in the `pypi` environment, so no
-+API token exists anywhere. It does nothing until the repository variable
-+`PUBLISH_PYPI` is `true`. PyPI never lets a file be replaced, so a version
-+it already has is skipped; a broken release is fixed with a new version.
-+
-+These wheels are built by maturin, not repackaged from the release
-+tarballs, so their binaries are not the ones the signing steps above sign.
-+On macOS that is fine in practice: pip writes the files itself and doesn't
-+mark them as downloaded, so Gatekeeper doesn't check them, and the Apple
-+Silicon half carries the linker's ad hoc signature, which is all macOS
-+needs to run it. On Windows the program in the wheel is unsigned, like
-+every Windows download until Windows signing is set up.
-+
-+### Setting it up, once
-+
-+The name is free on PyPI today, but a pending publisher does not reserve
-+it: the name is only taken by the first upload, by whoever uploads first.
-+So do this before tagging 0.1.13, and let that release publish it.
-+
-+1. Create an account at <https://pypi.org/account/register/>, verify the
-+   email address, and turn on two-factor authentication (Account settings,
-+   Two factor authentication). PyPI requires 2FA before it lets an account
-+   publish.
-+2. Go to <https://pypi.org/manage/account/publishing/> and, under "Add a
-+   new pending publisher", choose GitHub and fill in:
-+
-+   | Field | Value |
-+   |---|---|
-+   | PyPI Project Name | `hatchzip` |
-+   | Owner | `xevrion` |
-+   | Repository name | `hatchzip` |
-+   | Workflow name | `release.yml` |
-+   | Environment name | `pypi` |
-+
-+3. In the repository, Settings, Environments, New environment, named
-+   `pypi`. Under "Deployment branches and tags", choose "Selected branches
-+   and tags" and add the tag rule `v*`, so nothing but a release tag can
-+   publish. Required reviewers are optional: with yourself as one, every
-+   upload waits for a click in the run.
-+4. Settings, Secrets and variables, Actions, Variables, New repository
-+   variable: `PUBLISH_PYPI` = `true`.
-+5. Tag the release as usual. When the run is done,
-+   <https://pypi.org/project/hatchzip/> exists, the pending publisher has
-+   become the project's trusted publisher, and `pipx install hatchzip`
-+   works. If the `pypi` job failed, fix the setup and rerun only that job.
-+
-+To stop publishing, set `PUBLISH_PYPI` to anything else; to cut PyPI off
-+entirely, remove the trusted publisher on the project's Publishing page.
-+
-+To build a
-```
-
-**File**: `packaging/pypi/README.md` (added, +44/-0)
-```diff
-@@ -0,0 +1,44 @@
-+# HatchZip
-+
-+Extract huge archives in place. The archive shrinks as your files hatch, so
-+you only need free space for the output, not for the output and the
-+archive.
-+
-+This package installs the `hatchzip` command line tool, built from the
-+same source as the other downloads, with RAR support, for Linux (x86_64
-+and aarch64, glibc and musl), macOS (Intel and Apple Silicon) and Windows
-+(x64). There is no Python module to import.
-+
-+```sh
-+pipx install hatchzip
-+# or
-+uv tool install hatchzip
-+# or, in a virtual environment
-+pip install hatchzip
-+```
-+
-+Then:
-+
-+```sh
-+hatchzip check game.zip      # will it fit? Changes nothing
-+hatchzip extract game.zip    # extract in place
-+hatchzip --help
-+```
-+
-+`extract` removes the archive as it extracts it, after asking. Add
-+`--keep-archive` to keep it, which then needs free space for the archive
-+and every extracted file.
-+
-+It reads ZIP, 7z, tar, `.tar.gz`, `.tar.bz2`, `.tar.xz`, `.tar.zst`, RAR
-+volume sets and split archives. It checks that the extraction will fit
-+before it changes anything, and can be stopped or crash at any moment and
-+pick up where it left off.
-+
-+The desktop app, the installers and the other ways to install are on
-+[hatchzip.dev](https://hatchzip.dev) and in the
-+[README](https://github.com/xevrion/hatchzip#installation).
-+
-+## License
-+
-+MIT or Apache-2.0, at your option. RAR support uses UnRAR's source under
-+its own license, included in the package as `LICENSE-UNRAR`.
-```
-
-**File**: `pyproject.toml` (added, +48/-0)
-```diff
-@@ -0,0 +1,48 @@
-+# `pip install hatchzip` puts the `hatchzip` command on PATH. maturin builds
-+# the CLI crate as a plain program inside a wheel (`bindings = "bin"`), so
-+# there is no Python module and nothing to import. The release workflow
-+# builds the wheels and the sdist; see "PyPI" in packaging/README.md.
-+#
-+# It lives at the root so the readme and every license file sit inside the
-+# project folder, which the sdist and the wheel metadata require.
-+
-+[build-system]
-+requires = ["maturin>=1.9.4,<2.0"]
-+build-backend = "maturin"
-+
-+[project]
-+name = "hatchzip"
-+# Taken from the workspace version in Cargo.toml.
-+dynamic = ["version"]
-+description = "Extract huge archives in place: the archive shrinks as your files hatch, so you only need room for the output."
-+readme = "packaging/pypi/README.md"
-+requires-python = ">=3.8"
-+license = "MIT OR Apache-2.0"
-+# UnRAR's license too: the wheels are built with the `rar` feature, like
-+# every other download.
-+license-files = ["LICENSE-MIT", "LICENSE-APACHE", "LICENSE-UNRAR"]
-+keywords = ["zip", "7z", "rar", "tar", "extract", "archive", "unzip", "disk-space"]
-+classifiers = [
-+    "Development Status :: 4 - Beta",
-+    "Environment :: Console",
-+    "Intended Audience :: End Users/Desktop",
-+    "Intended Audience :: System Administrators",
-+    "Operating System :: MacOS",
-+    "Operating System :: Microsoft :: Windows",
-+    "Operating System :: POSIX :: Linux",
-+    "Programming Language :: Rust",
-+    "Topic :: System :: Archiving :: Compression",
-+    "Topic :: Utilities",
-+]
-+
-+[project.urls]
-+Homepage = "https://hatchzip.dev"
-+Source = "https://github.com/xevrion/hatchzip"
-+Issues = "https://github.com/xevrion/hatchzip/issues"
-+Changelog = "https://github.com/xevrion/hatchzip/releases"
-+Documentation = "https://github.com/xevrion/hatchzip#usage"
-+
-+[tool.maturin]
-+bindings = "bin"
-+manifest-path = "crates/cli/Cargo.toml"
-+features = ["rar"]
+     /// `a/../b` and `C:/evil` are refused here though the ZIP parser
+     /// resolves them inside the folder: the listing is the stricter one.
+     #[test]
 ```
 
 ---
 
-### Incident Patch 3: `1125d498` (2026-12-03)
-**Commit Message**: feat(gui): add Swedish translation (#183)
+### Incident Patch 3: `cbd62362` (2026-12-05)
+**Commit Message**: fix(core): refuse a run whose archive left before it finished (#210)
 
-**File**: `README.md` (modified, +2/-2)
+**File**: `crates/cli/tests/common/mod.rs` (modified, +23/-0)
 ```diff
-@@ -61,11 +61,11 @@ To keep the archive when there is room for both, choose **Extract here (keep arc
+@@ -258,6 +258,29 @@ pub fn zip_of(dir: &Path, name: &str, files: &Files) -> PathBuf {
+     path
+ }
  
- Open them with **File > Settings…** (Ctrl+, or Cmd+, on macOS), or the gear at the top right of the window. Every change applies at once and is saved; the main window's own controls and the right-click menu's windows use the same settings.
- 
--The app is in English, Spanish, Hindi, Russian, Simplified Chinese and Turkish. It follows the system language until another is chosen under **Language**.
-+The app is in English, Spanish, Hindi, Russian, Simplified Chinese, Swedish and Turkish. It follows the system language until another is chosen under **Language**.
- 
- | Section | Setting | Default |
- |---|---|---|
--| General | **Language**: the system's, or English, Spanish, Hindi, Russian, Simplified Chinese or Turkish | The system language |
-+| General | **Language**: the system's, or English, Spanish, Hindi, Russian, Simplified Chinese, Swedish or Turkish | The system language |
- | General | **Appearance**: System, Light or Dark | System |
- | General | **After extracting**: do nothing, or open the destination folder | Do nothing |
- | General | **Close the progress window when extraction completes**, for the window the right-click menu opens | On |
++/// A ZIP of `files` with every entry stored, so the byte layout is exactly
++/// the sizes written. Used where a test needs to know where a cut lands.
++pub fn zip_of_stored(dir: &Path, name: &str, files: &Files) -> PathBuf {
++    use std::io::Write;
++    use zip::CompressionMethod;
++    use zip::write::{SimpleFileOptions, ZipWriter};
++
++    let mut w = ZipWriter::new(std::io::Cursor::new(Vec::new()));
++    w.add_directory(format!("{EMPTY_DIR}/"), SimpleFileOptions::default())
++        .unwrap();
++    for (n, data) in files {
++        w.start_file(
++            n,
++            SimpleFileOptions::default().compression_method(CompressionMethod::Stored),
++        )
++        .unwrap();
++        w.write_all(data).unwrap();
++    }
++    let path = dir.join(name);
++    fs::write(&path, w.finish().unwrap().into_inner()).unwrap();
++    path
++}
++
+ /// A 7z at `<dir>/<name>`. Solid ones get three blocks, so there is
+ /// something to commit between them.
+ pub fn sevenz_of(dir: &Path, name: &str, files: &Files, solid: bool) -> PathBuf {
 ```
 
-**File**: `crates/gui/examples/screenshots.rs` (modified, +1/-4)
+**File**: `crates/cli/tests/formats.rs` (modified, +57/-0)
 ```diff
-@@ -37,9 +37,6 @@ use hatchzip_gui::{
- use i_slint_backend_testing::ElementHandle;
- use slint::{ComponentHandle, LogicalSize, Timer};
+@@ -1171,6 +1171,63 @@ fn assert_split_refused(given: &Path, first: &Path, says: &str) {
+     assert!(!stub_of(first).exists());
+ }
  
--/// The bundled languages, by the codes the Settings window saves.
--const LANGUAGES: [&str; 6] = ["en", "es", "hi", "ru", "tr", "zh_CN"];
--
- /// The `min-width` and `min-height` in `ui/main-window.slint` and
- /// `ui/settings-window.slint`.
- const MAIN_MIN: (f32, f32) = (640.0, 440.0);
-@@ -90,7 +87,7 @@ fn run(out: PathBuf) -> Result<usize> {
- 
- async fn every_scene(out: &Path, drops: &Drops) -> Result<usize> {
-     let mut count = 0;
--    for language in LANGUAGES {
-+    for &(language, _) in locale::NAMES {
-         // Before any window of this pass exists, since the Rust side words
-         // some text once, when a window is built or a state is set.
-         locale::select(Some(language));
++/// A split set whose first part goes missing while entries are still in it
++/// is refused rather than finished: the run only ever shortens that part,
++/// so the person took it, and putting it back resumes. Finishing as though
++/// the extraction were done would delete the saved index the rest needs.
++#[test]
++fn a_missing_first_part_with_entries_left_is_refused() {
++    // Six stored entries whose sizes place the 200_000-byte boundary of
++    // `Split::default` inside the fifth, so the first four sit in `.z01`.
++    let mut files = Files::new();
++    for (i, size) in [40_000, 40_000, 40_000, 40_000, 100_000, 10_000]
++        .into_iter()
++        .enumerate()
++    {
++        files.insert(format!("game/a{i}"), noise(size, i as u64));
++    }
++    let tmp = TempDir::new().unwrap();
++    let whole = zip_of_stored(tmp.path(), "whole.zip", &files);
++    let bytes = fs::read(&whole).unwrap();
++    fs::remove_file(&whole).unwrap();
++    let first = write_split_zip(
++        tmp.path(),
++        "game",
++        &split_zip_segments(&bytes, &Split::default()),
++        false,
++    );
++    let out = tmp.path().join("out");
++
++    // Three one-entry commits from the end: the cuts delete `.z02`, and
++    // the crash lands before the third cut.
++    let crashed = extract(
++        &first,
++        &out,
++        &[
++            ("HATCHZIP_BATCH_ENTRIES", "1"),
++            ("HATCHZIP_CRASH_AT", "after-journal"),
++            ("HATCHZIP_CRASH_AFTER", "3"),
++        ],
++    );
++    assert!(!crashed.status.success());
++
++    let saved = fs::read(&first).unwrap();
++    fs::remove_file(&first).unwrap();
++    let run = extract(&first, &out, &[]);
++    let text = String::from_utf8_lossy(&run.stderr);
++    assert!(!run.status.success(), "{text}");
++    assert!(text.contains("before the extraction finished"), "{text}");
++    for p in side_files(&first) {
++        assert!(p.exists(), "{} was removed", p.display());
++    }
++
++    // The first part back, and the same command finishes the set.
++    fs::write(&first, saved).unwrap();
++    assert_ok(&extract(&first, &out, &[]));
++    assert_tree(&out, &files);
++    assert_split_gone(&first);
++}
++
+ #[test]
+ fn a_native_split_zip_with_a_part_missing_or_extra_is_refused() {
+     let files = sample_files();
 ```
 
-**File**: `crates/gui/src/locale.rs` (modified, +4/-1)
+**File**: `crates/cli/tests/replace.rs` (modified, +41/-0)
 ```diff
-@@ -7,7 +7,7 @@
+@@ -236,6 +236,47 @@ fn a_crashed_run_resumes() {
+     }
+ }
  
- /// The folders under `translations/`. `every_translation_folder_is_listed`
- /// below checks that they match.
--pub const LANGUAGES: &[&str] = &["es", "hi", "ru", "tr", "zh_CN"];
-+pub const LANGUAGES: &[&str] = &["es", "hi", "ru", "sv", "tr", "zh_CN"];
- 
- /// Settings > Language lists these, each in its own language and script so
- /// a reader finds theirs whatever the app is showing. `en` is the source
-@@ -17,6 +17,7 @@ pub const NAMES: &[(&str, &str)] = &[
-     ("es", "Español"),
-     ("hi", "हिन्दी"),
-     ("ru", "Русский"),
-+    ("sv", "Svenska"),
-     ("tr", "Türkçe"),
-     ("zh_CN", "简体中文"),
- ];
-@@ -224,6 +225,8 @@ mod tests {
-         assert_eq!(first(&["hi-IN"]), "hi");
-         assert_eq!(first(&["es-MX"]), "es");
-         assert_eq!(first(&["ru-RU"]), "ru");
-+        assert_eq!(first(&["sv-SE"]), "sv");
-+        assert_eq!(first(&["sv-FI"]), "sv");
-         assert_eq!(first(&["tr-TR"]), "tr");
-         assert_eq!(first(&["fr-FR"]), "");
-         assert_eq!(first(&[]), "");
++/// A run whose archive is moved or deleted partway through never pretends
++/// to finish: it is refused until the archive comes back, and what it moved
++/// aside waits in the folder instead of being deleted.
++#[test]
++fn a_missing_archive_is_refused_until_it_comes_back() {
++    let (_tmp, archive, out) = setup();
++    let crashed = replace(
++        &archive,
++        &out,
++        &[
++            ("HATCHZIP_CRASH_AT", "set-aside"),
++            ("HATCHZIP_CRASH_AFTER", "1"),
++        ],
++    );
++    assert!(!crashed.status.success());
++    let aside = out.join(ASIDE);
++    assert!(aside.is_dir(), "nothing was moved aside");
++
++    let saved = fs::read(&archive).unwrap();
++    fs::remove_file(&archive).unwrap();
++    let run = replace(&archive, &out, &[]);
++    let text = stderr(&run);
++    assert!(!run.status.success(), "{text}");
++    assert!(text.contains("before the extraction finished"), "{text}");
++    // The journal waits for the archive, and every file the person had is
++    // either where it was or safe in the aside folder.
++    assert!(archive.with_extension("zip.hatchzip").exists(), "journal");
++    for (name, _) in old() {
++        assert!(
++            out.join(&name).exists() || aside.join(&name).exists(),
++            "{name} was lost"
++        );
++    }
++
++    // With the archive back, the same command finishes the run.
++    fs::write(&archive, saved).unwrap();
++    assert_ok(&replace(&archive, &out, &[]));
++    assert_tree(&out, &expected());
++    assert_consumed(&archive);
++}
++
+ fn restore(archive: &Path, out: &Path) -> Output {
+     run(&["restore"], archive, out, &[])
+ }
 ```
 
-**File**: `crates/gui/tests/language.rs` (modified, +4/-2)
+**File**: `crates/core/src/engine.rs` (modified, +3/-2)
 ```diff
-@@ -90,6 +90,7 @@ fn choosing_a_language_switches_the_window_and_is_saved() {
-             "Español",
-             "हिन्दी",
-             "Русский",
-+            "Svenska",
-             "Türkçe",
-             "简体中文"
-         ]
-@@ -99,7 +100,8 @@ fn choosing_a_language_switches_the_window_and_is_saved() {
-     assert!(ui.get_formats().contains("Supported formats"));
-     assert!(ui.get_summary().contains("1 entry"), "{}", ui.get_summary());
+@@ -2196,8 +2196,9 @@ fn remove_after_extract(batch: &[Unit], out: &Path) {
+ }
  
--    choose(&settings, 6);
-+    let chinese = names.iter().position(|name| name == "简体中文").unwrap() as i32;
-+    choose(&settings, chinese);
-     assert!(
-         ui.get_formats().contains("支持的格式"),
-         "{}",
-@@ -116,7 +118,7 @@ fn choosing_a_language_switches_the_window_and_is_saved() {
-         "{}",
-         ui.get_shell_menu_label()
-     );
--    assert_eq!(settings.get_language_index(), 6);
-+    assert_eq!(settings.get_language_index(), chinese);
-     // The first entry is worded again; the names stay in their own scripts
-     // whatever is showing.
-     assert_eq!(
+ /// A run that crashed after deleting the archive but before cleaning up only
+-/// has its links and side files left to deal with. Returns a warning for the
+-/// person if the folders could not be set.
++/// has its links and side files left to deal with; `session::open` hands
++/// one over only once every entry is journaled as extracted. Returns a
++/// warning for the person if the folders could not be set.
+ pub fn finish_orphaned(journal: &mut Journal, paths: &Paths) -> Result<Option<String>> {
+     let out = journal.output.clone();
+     make_links_and_settle(journal, paths, &out)?;
 ```
 
-**File**: `crates/gui/translations/README.md` (modified, +1/-0)
+**File**: `crates/core/src/session.rs` (modified, +14/-0)
 ```diff
-@@ -7,6 +7,7 @@ The desktop app is translated with Slint's `@tr()` and gettext catalogs. Each la
- | Español | `es` |
- | हिन्दी (Hindi) | `hi` |
- | Русский (Russian) | `ru` |
-+| Svenska (Swedish) | `sv` |
- | Türkçe (Turkish) | `tr` |
- | 简体中文 (Simplified Chinese) | `zh_CN` |
- 
-```
-
-**File**: `crates/gui/translations/sv/LC_MESSAGES/hatchzip-gui.po` (added, +626/-0)
-```diff
-@@ -0,0 +1,626 @@
-+msgid ""
-+msgstr ""
-+"Content-Type: text/plain; charset=UTF-8\n"
-+"Language: sv\n"
-+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-+
-+msgid "Name"
-+msgstr "Namn"
-+
-+msgid "Size"
-+msgstr "Storlek"
-+
-+msgid "File"
-+msgstr "Fil"
-+
-+msgid "Open…"
-+msgstr "Öppna…"
-+
-+msgid "Quit"
-+msgstr "Avsluta"
-+
-+msgid "Settings"
-+msgstr "Inställningar"
-+
-+msgid "Verify archive before extracting"
-+msgstr "Kontrollera arkivet före uppackning"
-+
-+msgid "Remove the archive during extraction"
-+msgstr "Ta bort arkivet under uppackningen"
-+
-+msgid "Close the progress window when extraction completes"
-+msgstr "Stäng förloppsfönstret när uppackningen är klar"
-+
-+msgid "Language"
-+msgstr "Språk"
-+
-+msgid "Use the system language"
-+msgstr "Använd systemspråket"
-+
-+msgid "Help"
-+msgstr "Hjälp"
-+
-+msgid "Check for updates"
-+msgstr "Sök efter uppdateringar"
-+
-+msgid "About HatchZip"
-+msgstr "Om HatchZip"
-+
-+msgid "Version {}"
-+msgstr "Version {}"
-+
-+msgid "Extracts large archives in place. The archive is removed progressively during extraction, so only the space for the extracted files is required."
-+msgstr "Packar upp stora arkiv på plats. Arkivet tas bort stegvis under uppackningen, så det behövs bara ledigt utrymme för de uppackade filerna."
-+
-+msgid "Licensed under MIT or Apache-2.0"
-+msgstr "Licensierat under MIT eller Apache-2.0"
-+
-+msgid "Drop the archive to open it"
-+msgstr "Släpp arkivet här för att öppna det"
-+
-+msgid "No archive open"
-+msgstr "Inget arkiv är öppet"
-+
-+msgid "The archive is removed progressively during extraction, so only the space for the extracted files is required."
-+msgstr "Arkivet tas bort stegvis under uppackningen, så det behövs bara ledigt utrymme för de uppackade filerna."
-+
-+msgid "Open archive…"
-+msgstr "Öppna arkiv…"
-+
-+msgid "Open another archive…"
-+msgstr "Öppna ett annat arkiv…"
-+
-+msgid "All entries have been extracted."
-+msgstr "Alla poster har packats upp."
-+
-+msgid "This archive is empty."
-+msgstr "Arkivet är tomt."
-+
-+msgid "Extract to"
-+msgstr "Packa upp till"
-+
-+msgid "Browse…"
-+msgstr "Bläddra…"
-+
-+msgid "Reserved space"
-+msgstr "Utrymme i reserv"
-+
-+msgid "GB. Enter a number, such as 2 or 0.5."
-+msgstr "GB. Ange ett tal, till exempel 2 eller 0,5."
-+
-+msgid "The archive is removed progressively during extraction. An interrupted extraction can be resumed."
-+msgstr "Arkivet tas bort stegvis under uppackningen. Du kan återuppta uppackningen om den avbryts."
-+
-+msgid "The archive is kept unchanged, so space is required for all extracted files. An interrupted extraction can be resumed."
-+msgstr "Arkivet behålls oförändrat, så det behövs ledigt utrymme för alla uppackade filer. Du kan återuppta uppackningen om den avbryts."
-+
-+msgid "Test"
-+msgstr "Testa"
-+
-+msgid "Restore archive"
-+msgstr "Återställ arkivet"
-+
-+msgid "Extract"
-+msgstr "Packa upp"
-+
-+msgid "Resume extraction"
-+msgstr "Återuppta uppackningen"
-+
-+msgid "Finish"
-+msgstr "Slutför"
-+
-+msgid "Or drag an archive onto this window. Supported formats: ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.zst, and split archives."
-+msgstr "Du kan också dra ett arkiv till fönstret. Format som stöds: ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.zst och delade arkiv."
-+
-+msgid "Or drag an archive onto this window. Supported formats: ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.zst, RAR, and split archives."
-+msgstr "Du kan också dra ett arkiv till fönstret. Format som stöds: ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.zst, RAR och delade arkiv."
-+
-+msgid "Opening {}…"
-+msgstr "Öppnar {}…"
-+
-+msgid "Unable to open {}"
-+msgstr "Det gick inte att öppna {}"
-+
-+msgid "This archive is partially extracted to {}."
-+msgstr "Arkivet har delvis packats upp till {}."
-+
-+msgid " The archive is kept."
-+msgstr " Arkivet behålls."
-+
-+msgid "All entries have been extracted to {}. Select Finish to remove the remaining temporary files."
-+msgstr "Alla poster har packats upp till {}. Välj Slutför för att ta bort de tillfälliga filer som finns kvar."
-+
-+msgid "Show in the Explorer context menu"
-+msgstr "Visa i Utforskarens högerklicksmeny"
-+
-+msgid "Show in the file manager's context menu"
-+msgstr "Visa i filhanterarens högerklicksmeny"
-+
-+msgid "Show in the Finder context menu"
-+msgstr "Visa i Finders högerklicksmeny"
-+
-+msgid "Open archive"
-+msgstr "Öppna arkiv"
-+
-+msgid "Archives"
-+msgstr "Arkiv"
-+
-+msgid "All files"
-+msgstr "Alla filer"
-+
-+msgid "Select destination folder"
-+msgstr "Välj målmapp"
-+
-+msgid "Context menu entries added."
-+msgstr "Alternativen har lagts till i högerklicksmenyn."
-+
-+msgid "Context menu entries removed."
-+msgstr "Alternativen har tagits bort från högerklicksmenyn."
-+
-+msgid "Move HatchZip to the Applications folder and open it from there, then turn this on again."
-+msgstr "Flytta HatchZip till mappen Program och öppna det därifrån. Aktivera sedan alternativet igen."
-+
-+msgid "No entries remaining"
-+msgstr "Inga poster kvar"
-+
-+msgid "Reading archive… {}%"
-+msgstr "Läser arkivet… {} %"
-+
-+msgid "{} archive"
-+msgstr "{}-arkiv"
-+
-+m
-```
-
-**File**: `site/index.html` (modified, +1/-1)
-```diff
-@@ -163,7 +163,7 @@ <h2 id="features">What it does</h2>
- <li>A compressed tar (<code>.tar.gz</code>, <code>.tar.bz2</code>, <code>.tar.xz</code> or <code>.tar.zst</code>) is read once from start to end before anything changes, so a damaged one is refused untouched. It then gives its space back as it extracts on NTFS (Windows), APFS (macOS), ext4, XFS, btrfs and other filesystems that can free part of a file. On FAT32 and exFAT it still extracts and resumes, but needs room for the archive and the files at once.</li>
- <li>Checks that the extraction will fit before it changes anything.</li>
- <li>Shows what is inside as a folder tree in the app, with folder sizes, before anything changes.</li>
--<li>The desktop app is in English, Spanish, Hindi, Russian, Simplified Chinese and Turkish. It follows the system language, and Language in Settings picks another.</li>
-+<li>The desktop app is in English, Spanish, Hindi, Russian, Simplified Chinese, Swedish and Turkish. It follows the system language, and Language in Settings picks another.</li>
- <li>Every option of the desktop app is in one Settings window, opened from the File menu, the gear at the top right of the window, or Ctrl+, (Command+, on a Mac). It holds the language and appearance, what happens after extracting, whether the archive is removed, the reserved space, the default destination, what to do when a file already exists, and the right-click menu.</li>
- <li>Can also extract normally and keep the archive, when there is room for both: <code>--keep-archive</code>, an option in the app, or Extract here (keep archive) in the right-click menu. If keeping it does not fit, it says how much extracting in place needs instead.</li>
- <li>Extracts several archives one after another, checking the space for each just before it starts. The first one that does not complete stops the run, with a list of what was extracted and what was not.</li>
-```
-
-**File**: `site/llms.txt` (modified, +1/-1)
-```diff
-@@ -35,7 +35,7 @@ How it works: it extracts from the end of the archive and cuts each finished par
- - `hatchzip restore game.zip`: turn a half-extracted archive back into a normal archive
- - `hatchzip list`, `hatchzip test`: list or verify without changing anything
- - `hatchzip list --json`, `hatchzip check --json`: one JSON document for scripts (`{"version": 1, "archives": [...]}`), with each archive's entries or disk-space plan; see the README for the fields
--- Desktop app: in English, Spanish, Hindi, Russian, Simplified Chinese and Turkish, following the system language; Settings, Language picks another. Every option is in the Settings window (File menu or the gear, Ctrl+, or Command+, on a Mac): General (language, appearance, after extracting, close the progress window), Extraction (remove the archive, verify first, reserved space, default destination, when a file already exists), Integration (the right-click menu), Advanced (settings file, reset)
-+- Desktop app: in English, Spanish, Hindi, Russian, Simplified Chinese, Swedish and Turkish, following the system language; Settings, Language picks another. Every option is in the Settings window (File menu or the gear, Ctrl+, or Command+, on a Mac): General (language, appearance, after extracting, close the progress window), Extraction (remove the archive, verify first, reserved space, default destination, when a file already exists), Integration (the right-click menu), Advanced (settings file, reset)
- - Exit codes: 0 done, 1 error, 2 usage, 3 not enough space, 4 damaged archive, 5 password needed or wrong, 130 stopped (run again to resume)
- 
- ## Limits
+@@ -223,6 +223,20 @@ pub fn open(
+                     paths.journal.display()
+                 );
+             }
++            // The first part is only ever shortened, and deleted with the
++            // rest once everything is out, so a run that never journaled
++            // its last commit did not delete it: the person took it, and
++            // the entries still in it can be extracted once it is back.
++            // Finishing here instead would delete the saved index those
++            // entries need and call the extraction complete.
++            if !journal.done {
++                bail!(
++                    "{} was moved or deleted before the extraction finished. Put it back to \
++                     resume, or delete {} to discard the progress",
++                    journal.parts[0].0.display(),
++                    paths.journal.display()
++                );
++            }
+             return Ok(State::Orphan(journal));
+         }
+         // The final commit was journaled: every unit is extracted, and only
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #195** (2026-12-03): chore: release 0.1.13 (@xevrion)
-- **PR #194** (2026-12-03): fix(scripts): use the saved HatchZip path when resuming a cut (@garvrao80)
-- **PR #191** (2026-12-02): docs(site): say Windows signing is still pending on the code signing page (@xevrion)
-- **PR #189** (2026-12-03): build: publish the CLI to PyPI as a wheel (@xevrion)
-- **PR #188** (2026-12-02): test: add a pull-the-plug script that verifies every file after cuts (@xevrion)
-- **PR #186** (2026-12-02): docs: sponsorship policy, governance and funding goals (@xevrion)
+- **PR #238** (2026-12-05): feat: go past damaged entries with --skip-damaged, saving what decodes as name.damaged (@xevrion)
+- **PR #230** (2026-12-05): fix(core): keep a listing's reserved margin from overflowing (@nikkexe0-del)
+- **PR #229** (2026-12-05): refactor(core): move OS state paths into platform and fix stale docs (@nikkexe0-del)
+- **PR #228** (2026-12-05): feat(core): read each file back before its bytes are cut from the archive (@xevrion)
+- **PR #226** (2026-12-05): feat(core): map LZMA2 restart points in 7z solid blocks and report them in check (@xevrion)
+- **PR #225** (2026-12-05): docs: mark the archive folder tree shipped (@garvrao80)
 
 ---
 
@@ -3660,82 +2869,42 @@ Updates `clap` from 4.6.7 to 4.6.9
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump the minor-and-patch group with 6 updates
+## X. cli): refuse a --keep-free too large to count
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/cli/src/cli.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e0914268`: build(deps): bump the minor-and-patch group with 6 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1db58097`: cli): refuse a --keep-free too large to count. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/cli/src/cli.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "1.0.105"
-checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
- "syn 3.0.10",
- "syn 3.0.10",
- "syn 3.0.10",
-version = "4.6.9"
-checksum = "844c5c0b65be192cb68d570cca1b21a6444431d24e39c084dc0336177015337c"
-version = "4.6.12"
-checksum = "6a35200383f20018d41c14d1ab19c1727c697f544492143f7d93aa39f0187848"
-version = "4.6.9"
-checksum = "b4c174f11f949b9ca8c60580925e282b9cbd5454750e506f08648b2038080cd7"
- "syn 3.0.10",
-version = "0.3.4"
-checksum = "a3b6a8907b1723f211693e27b9af5899b86a9512ef5b08bd4a15b6bceb30da6d"
- "syn 3.0.10",
-version = "3.5.3"
-checksum = "11247e6c4f83c2b15748f4873805483deaa2bbc855e773817c07a9f987f55c62"
- "syn 3.0.10",
- "syn 3.0.10",
- "syn 3.0.10",
- "syn 3.0.10",
- "syn 3.0.10",
- "syn 3.0.10",
-version = "3.0.10"
-checksum = "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
- "syn 3.0.10",
+    let bytes = num * mult;
+    // Saturating to u64::MAX would overflow every space check that adds
+    // the value, so a size that does not fit one is refused here.
+    if bytes >= u64::MAX as f64 {
+        return Err(format!("'{s}' is too large a size"));
+    }
+    Ok(bytes as u64)
+        // A value that saturates would overflow every space check that
+        // adds it, so it is refused here instead.
+        for absurd in ["18446744073709551615", "99999999999999999999999", "19EB"] {
+            assert!(parse_size(absurd).is_err(), "{absurd}");
+        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "1.0.104"
-checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
- "syn 3.0.9",
- "syn 3.0.9",
- "syn 3.0.9",
-version = "4.6.7"
-checksum = "aa8876b300ab35ba921adea3dfd70157a46249b33f95c9084ae5709785478946"
-version = "4.6.11"
-checksum = "037e2a1a92236d0aff7e845093f64661d6df4c02c9fcc61a60e9e1d736fa392f"
-version = "4.6.7"
-checksum = "f9c751b79415d4e559e3d1fcf128e09e720eb673a06d26cf6f392d37d75b66e0"
- "syn 3.0.9",
-version = "0.3.3"
-checksum = "211d617eaa4b735c96c9e0228fcbdb5120ef623f2b8cb67ffb84c3e02dbc28a4"
- "syn 3.0.9",
-version = "3.5.2"
-checksum = "e0b1fab2ae45819af2d0731d60f2afe17227ebb1a1538a236da84c93e9a60162"
- "syn 3.0.9",
- "syn 3.0.9",
- "syn 3.0.9",
- "syn 3.0.9",
- "syn 3.0.9",
- "syn 3.0.9",
-version = "3.0.9"
-checksum = "d78c8dee4c7bf0e14673097256fed6142ce9d3b85a408189d07482442145823b"
- "syn 3.0.9",
- "sy
+    Ok((num * mult) as u64)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e0914268` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1db58097` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

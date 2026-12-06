@@ -175,8 +175,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark",
     "sourceVersion": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
     "license": "Open-Source",
-    "contentHash": "59d5240b6303d3bc25561bc394112d498bdffc131c2f04036485872b02100598",
-    "lastHarvestedAt": "2026-12-02T05:11:01.884Z",
+    "contentHash": "16e5bbd1b0d325c4e9ed8559969990d75b19eff8035ed00288d3d7f9f29516b8",
+    "lastHarvestedAt": "2026-12-06T03:35:35.052Z",
     "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark"
   },
   "hf-liquidai-d1-3b": {
@@ -12973,10 +12973,10 @@
     "repository": "xevrion/hatchzip",
     "platform": "github",
     "sourceUrl": "https://github.com/xevrion/hatchzip",
-    "sourceVersion": "d452c3b3",
+    "sourceVersion": "15630953",
     "license": "Apache-2.0",
-    "contentHash": "a5ba2f3d78bdfa682281216f4176bf34f040b17fff0fb975ac5170482c445732",
-    "lastHarvestedAt": "2026-12-04T23:24:47.149Z",
+    "contentHash": "2b52b9915d28bae0970067bd90b7793b840675ea459d403f9cb7bef4168ea2c3",
+    "lastHarvestedAt": "2026-12-06T03:35:36.622Z",
     "learningId": "learn-github-xevrion-hatchzip"
   },
   "hf-thejagstudio-tessera-small": {
