@@ -16618,3 +16618,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf` | `https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-06T04:07:11.458Z |
 | `learn-github-indexable-inc-blaze` | `https://github.com/indexable-inc/blaze` | `5b501c89` | Multi-dimensional audit evidence | 2026-12-06T04:07:14.592Z |
 | `learn-github-jarvis322-macos-sysdata` | `https://github.com/Jarvis322/macos-sysdata` | `780a8ad8` | Multi-dimensional audit evidence | 2026-12-06T04:07:18.901Z |
+| `learn-huggingface-autotrust-gev-26b-decide-nvfp4` | `https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-06T04:17:24.148Z |
+| `learn-github-rtk-ai-rtk` | `https://github.com/rtk-ai/rtk` | `96c09ae6` | Multi-dimensional audit evidence | 2026-12-06T04:17:26.432Z |
+| `learn-github-a2ui-project-a2ui` | `https://github.com/a2ui-project/a2ui` | `aaf3b14e` | Multi-dimensional audit evidence | 2026-12-06T04:17:31.796Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `0726cd67` | Multi-dimensional audit evidence | 2026-12-06T04:17:37.517Z |
+| `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `58f356d9` | Multi-dimensional audit evidence | 2026-12-06T04:17:39.416Z |

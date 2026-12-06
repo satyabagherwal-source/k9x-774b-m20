@@ -16585,3 +16585,8 @@
 | `CYCLE-20261206-LG0T` | `2026-12-06T04:07:11.453Z` | `orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings.md` | Yes (`cdffad2b...`) |
 | `CYCLE-20261206-LIFV` | `2026-12-06T04:07:14.587Z` | `indexable-inc/blaze` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12525` | Yes (`4e16dd69...`) |
 | `CYCLE-20261206-LLRK` | `2026-12-06T04:07:18.896Z` | `Jarvis322/macos-sysdata` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12526` | Yes (`498fbb56...`) |
+| `CYCLE-20261206-YKRZ` | `2026-12-06T04:17:24.143Z` | `autotrust/GEV-26B-Decide-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-nvfp4-learnings.md` | Yes (`355f5737...`) |
+| `CYCLE-20261206-YMJF` | `2026-12-06T04:17:26.427Z` | `rtk-ai/rtk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`03576113...`) |
+| `CYCLE-20261206-YQOF` | `2026-12-06T04:17:31.791Z` | `a2ui-project/a2ui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12527` | Yes (`68151392...`) |
+| `CYCLE-20261206-YV3C` | `2026-12-06T04:17:37.512Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`2a54fdc3...`) |
+| `CYCLE-20261206-YWK3` | `2026-12-06T04:17:39.411Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12528` | Yes (`c7dd9bae...`) |

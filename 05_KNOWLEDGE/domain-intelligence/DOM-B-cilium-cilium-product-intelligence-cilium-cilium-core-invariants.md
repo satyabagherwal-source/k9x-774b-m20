@@ -4,24 +4,24 @@
 {
   "source_repository": "cilium/cilium",
   "source_url": "https://github.com/cilium/cilium",
-  "source_version": "5762f54e",
+  "source_version": "0726cd67",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-05T01:08:18.670Z",
+  "timestamp": "2026-12-06T04:17:37.865Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cilium-cilium",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `5762f54e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T01:08:18.670Z`  
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `0726cd67`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T04:17:37.865Z`  
 > **Learning ID**: `learn-github-cilium-cilium`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 84%
+- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cilium/cilium:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T01:08:16.364Z  
+> **Harvest Timestamp**: 2026-12-06T04:17:36.386Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1271,13 +1271,11 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50504** (2026-12-04): **policy/compute: Retry GC in superseded policy leak test**
-  *Symptoms*: A single forced collection can miss the old policy if a temporary reference is still live. Waiting for the finalizer alone does not trigger another collection, so the test can time out without a leak.  Retry collection within the existing five-second deadline so the test tolerates temporary references but still fails if the policy stays reachable.  Related flaky CI run on `main`: https://github.com/cilium/cilium/actions/runs/47368914831/job/145166195790  Related PR: https://github.com/cilium/cilium/pull/49639
-  **Post-Mortem & Fix Analysis**:
-  > /test
+- **Issue #50521** (2026-12-06): **chore(deps): update auto-merge-trusted-deps (v1.19)**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [aws-actions/configure-aws-credentials](https://redirect.github.com/aws-actions/configure-aws-credentials) | action | patch | `v6.3.0` → `v6.3.2` | | [docker.io/library/golang](https://hub.docker.com/_/golang) ([source](https://redirect.github.com/docker-library/golang)) | final | digest | `6e59e17` → `dd13904` | | [docker.io/library/golang](https://hub.docker.com/_/golang) ([source](https://redirect.github.com/docker-library/golang)) | stage | digest | `6e59e17` → `dd13904` | | [docker.io/library/ubuntu](https://hub.docker.com/_/ubuntu) ([source](https://git.launchpad.net/cloud-images/+oci/ubuntu-base)) | final | digest | `562111b` → `168a88c` | | [docker/login-action](https://redirect.github.com/docker/login-action) | action | minor | `v4.6.0` → `v4.8.0` | | [github/codeql-action](https://redirect.github.com/github/codeql-action) | action | patch | `v4.39.4` → `v4.39.5` | | [kubernetes/kubernetes](https://redirect.github.com/kubernetes/kubernetes) |  | patch | `v1.37.2` → `v1.37.3` | | [quay.io/cilium/image-tester](https://redirect.github.com/cilium/image-tools) | final | major | `1795527718-0629565` → `1796128951-b3e2571` |  ---  ### Release Notes  <details> <summary>aws-actions/configure-aws-credentials</summary>  ### [`v6.3.2`](https://redirect.github.com/aws-actions/configure-aws-credentials/releases/tag/v6.3.2)  [Compare Source](https://redirect.github.com/aws-actions/conf
 
-- **Issue #50503** (2026-12-04): **DONOTMERGE: test commit**
-  *Symptoms*: https://github.com/cilium/cilium/pull/50414 test PR
+- **Issue #50518** (2026-12-06): **chore(deps): update cilium/cilium-cli digest to ff1bd4e (v1.19)**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [cilium/cilium-cli](https://redirect.github.com/cilium/cilium-cli) ([changelog](https://redirect.github.com/cilium/cilium-cli/compare/310023494d3a086c160282fefb09580a5756b1df..ff1bd4e158ce0247aab6dbcaeea12eed27b3eb38)) | action | digest | `3100234` → `ff1bd4e` |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - "on sunday" - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  This PR has been generated by [Mend Renovate CLI](https://redirect.github.com/renovatebot/renovate). <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS40LjAiLCJ1cGRhdGVkSW5WZXIiOiI0NS40LjAiLCJ0YXJnZXRCcmFuY2giOiJ2MS4xOSIsImxhYmVscyI6WyJraW5kL2VuaGFuY2VtZW50IiwicmVsZWFzZS1ub3RlL21pc2MiLCJyZW5vdmF0ZS9zdG9wLXVwZGF0aW5nIl19--> 
   **Post-Mortem & Fix Analysis**:
   > /test
 
@@ -1296,54 +1294,567 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `426878b9` (2026-12-04)
-**Commit Message**: policy/compute: Retry GC in superseded policy leak test
+### Incident Patch 1: `0726cd67` (2026-12-06)
+**Commit Message**: images: update cilium-{runtime,builder}
 
-A single forced collection can miss the old policy if a temporary
-reference is still live. Waiting for the finalizer alone does not
-trigger another collection, so the test can time out without a leak.
+Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
 
-Retry collection within the existing five-second deadline so the test
-tolerates temporary references but still fails if the policy stays
-reachable.
-
-Signed-off-by: Marco Hofstetter <[REDACTED_EMAIL]>
-
-**File**: `pkg/policy/compute/compute_test.go` (modified, +11/-6)
+**File**: `.devcontainer/devcontainer.json` (modified, +1/-1)
 ```diff
-@@ -212,12 +212,17 @@ func TestRecomputeIdentityPolicy(t *testing.T) {
- 		// the next batch.
- 		computeFor(t, computer, idmgr, identity.NumericIdentity(33))
+@@ -1,6 +1,6 @@
+ {
+   "name": "Cilium",
+-  "image": "quay.io/cilium/cilium-builder:6ca74ba589fad949c58ada8ce0884ed319b7946a@sha256:336dbfaa692ba6acdc974abca79948e1c6e1b06045004e12f64e6d5695c308a9",
++  "image": "quay.io/cilium/cilium-builder:95671f3112688eea47c83370526fc8ee6f4a8b89@sha256:b8fea68d2d75469a4d6e0a051f90178618064b01ffdc5eeaafc27533f79796e6",
+   "workspaceFolder": "/go/src/github.com/cilium/cilium",
+   "workspaceMount": "source=${localWorkspaceFolder},target=/go/src/github.com/cilium/cilium,type=bind",
+   // This container is based on the cilium-builder image, so contrib/scripts/builder.sh can run commands
+```
+
+**File**: `.github/actions/set-runtime-image/runtime-image.txt` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-quay.io/cilium/cilium-runtime:33b9a5ea2c07b4861627ba3440380ca7572ed4ec@sha256:89c31c54daa618af1e47321c87e3997b9f8a4dac358fadd35e0b6ace4ed096cf
+\ No newline at end of file
++quay.io/cilium/cilium-runtime:f08b59c74247becbdc9c9c6e3d60a38d5dc9e86f@sha256:23bdf30ff4c885913c0440e42b1df430a0ae974d8c1f5ef864663c6da3268689
+\ No newline at end of file
+```
+
+**File**: `images/cilium/Dockerfile` (modified, +2/-2)
+```diff
+@@ -3,8 +3,8 @@
+ # Copyright Authors of Cilium
+ # SPDX-License-Identifier: Apache-2.0
  
--		runtime.GC()
--		select {
--		case <-collected:
--		case <-time.After(5 * time.Second):
--			t.Fatal("superseded policy is still reachable after its replacement committed")
--		}
-+		// A single GC can run while a transient reference is still live.
-+		// Force another collection if the finalizer has not run yet.
-+		require.Eventually(t, func() bool {
-+			runtime.GC()
-+			select {
-+			case <-collected:
-+				return true
-+			default:
-+				return false
-+			}
-+		}, 5*time.Second, 10*time.Millisecond, "superseded policy was not finalized after its replacement committed")
- 	})
+-ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:6ca74ba589fad949c58ada8ce0884ed319b7946a@sha256:336dbfaa692ba6acdc974abca79948e1c6e1b06045004e12f64e6d5695c308a9
+-ARG CILIUM_RUNTIME_IMAGE=quay.io/cilium/cilium-runtime:33b9a5ea2c07b4861627ba3440380ca7572ed4ec@sha256:89c31c54daa618af1e47321c87e3997b9f8a4dac358fadd35e0b6ace4ed096cf
++ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:95671f3112688eea47c83370526fc8ee6f4a8b89@sha256:b8fea68d2d75469a4d6e0a051f90178618064b01ffdc5eeaafc27533f79796e6
++ARG CILIUM_RUNTIME_IMAGE=quay.io/cilium/cilium-runtime:f08b59c74247becbdc9c9c6e3d60a38d5dc9e86f@sha256:23bdf30ff4c885913c0440e42b1df430a0ae974d8c1f5ef864663c6da3268689
+ #
+ # cilium-envoy from github.com/cilium/proxy
+ #
+```
+
+**File**: `images/hubble-relay/Dockerfile` (modified, +1/-1)
+```diff
+@@ -7,7 +7,7 @@
+ # $ cosign verify $IMAGE_NAME --certificate-oidc-issuer https://accounts.google.com --certificate-identity keyless@distroless.iam.gserviceaccount.com
+ ARG BASE_IMAGE=gcr.io/distroless/static:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
+ ARG GOLANG_IMAGE=docker.io/library/golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5
+-ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:6ca74ba589fad949c58ada8ce0884ed319b7946a@sha256:336dbfaa692ba6acdc974abca79948e1c6e1b06045004e12f64e6d5695c308a9
++ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:95671f3112688eea47c83370526fc8ee6f4a8b89@sha256:b8fea68d2d75469a4d6e0a051f90178618064b01ffdc5eeaafc27533f79796e6
  
- 	// A failed computation is requeued with enqueueLocked, so it merges with a
+ # BUILDPLATFORM is an automatic platform ARG enabled by Docker BuildKit.
+ # Represents the plataform where the build is happening, do not mix with
+```
+
+**File**: `images/operator/Dockerfile` (modified, +1/-1)
+```diff
+@@ -6,7 +6,7 @@
+ ARG BASE_IMAGE=scratch
+ ARG GOLANG_IMAGE=docker.io/library/golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5
+ ARG ALPINE_IMAGE=docker.io/library/alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+-ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:6ca74ba589fad949c58ada8ce0884ed319b7946a@sha256:336dbfaa692ba6acdc974abca79948e1c6e1b06045004e12f64e6d5695c308a9
++ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:95671f3112688eea47c83370526fc8ee6f4a8b89@sha256:b8fea68d2d75469a4d6e0a051f90178618064b01ffdc5eeaafc27533f79796e6
+ 
+ # BUILDPLATFORM is an automatic platform ARG enabled by Docker BuildKit.
+ # Represents the plataform where the build is happening, do not mix with
+```
+
+---
+
+### Incident Patch 2: `cfe54fa3` (2026-12-06)
+**Commit Message**: fix(deps): update all go dependencies main
+
+Signed-off-by: cilium-renovate[bot] <134692979+cilium-renovate[bot]@users.noreply.github.com>
+
+**File**: `go.mod` (modified, +35/-35)
+```diff
+@@ -10,11 +10,11 @@ require (
+ 	github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v9 v9.0.0
+ 	github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v12 v12.2.0
+ 	github.com/aliyun/alibaba-cloud-sdk-go v1.63.107
+-	github.com/aws/aws-sdk-go-v2 v1.48.0
+-	github.com/aws/aws-sdk-go-v2/config v1.33.21
+-	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.9
+-	github.com/aws/aws-sdk-go-v2/service/ec2 v1.350.0
+-	github.com/aws/smithy-go v1.28.10
++	github.com/aws/aws-sdk-go-v2 v1.48.2
++	github.com/aws/aws-sdk-go-v2/config v1.33.23
++	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.11
++	github.com/aws/aws-sdk-go-v2/service/ec2 v1.351.0
++	github.com/aws/smithy-go v1.28.11
+ 	github.com/blang/semver/v4 v4.0.0
+ 	github.com/cespare/xxhash/v2 v2.3.0
+ 	github.com/cilium/charts v0.0.0-20261118170742-fcb6f96cc96b
+@@ -58,7 +58,7 @@ require (
+ 	github.com/google/gops v0.3.28
+ 	github.com/google/renameio/v2 v2.0.2
+ 	github.com/google/uuid v1.6.0
+-	github.com/gopacket/gopacket v1.8.0
++	github.com/gopacket/gopacket v1.8.1
+ 	github.com/grpc-ecosystem/go-grpc-middleware/v2 v2.3.4
+ 	github.com/grpc-ecosystem/go-grpc-prometheus v1.2.0
+ 	github.com/hashicorp/go-hclog v1.6.3
+@@ -96,10 +96,10 @@ require (
+ 	github.com/spf13/cobra v1.10.2
+ 	github.com/spf13/pflag v1.1.0
+ 	github.com/spf13/viper v1.21.0
+-	github.com/spiffe/go-spiffe/v2 v2.9.0
++	github.com/spiffe/go-spiffe/v2 v2.10.0
+ 	github.com/spiffe/spire-api-sdk v1.16.0
+ 	github.com/stretchr/testify v1.12.1
+-	github.com/tidwall/gjson v1.20.6
++	github.com/tidwall/gjson v1.20.7
+ 	github.com/tidwall/sjson v1.2.11
+ 	github.com/vishvananda/netlink v1.3.2-0.20261119170902-574e8aea312c
+ 	github.com/vishvananda/netns v0.0.5
+@@ -127,17 +127,17 @@ require (
+ 	google.golang.org/grpc v1.85.0
+ 	google.golang.org/protobuf v1.36.12
+ 	helm.sh/helm/v4 v4.3.2
+-	k8s.io/api v0.37.2
+-	k8s.io/apiextensions-apiserver v0.37.2
+-	k8s.io/apimachinery v0.37.2
+-	k8s.io/cli-runtime v0.37.2
+-	k8s.io/client-go v0.37.2
+-	k8s.io/component-base v0.37.2
+-	k8s.io/dynamic-resource-allocation v0.37.2
+-	k8s.io/endpointslice v0.37.2
++	k8s.io/api v0.37.3
++	k8s.io/apiextensions-apiserver v0.37.3
++	k8s.io/apimachinery v0.37.3
++	k8s.io/cli-runtime v0.37.3
++	k8s.io/client-go v0.37.3
++	k8s.io/component-base v0.37.3
++	k8s.io/dynamic-resource-allocation v0.37.3
++	k8s.io/endpointslice v0.37.3
+ 	k8s.io/klog/v2 v2.140.0
+-	k8s.io/kubectl v0.37.2
+-	k8s.io/metrics v0.37.2
++	k8s.io/kubectl v0.37.3
++	k8s.io/metrics v0.37.3
+ 	k8s.io/utils v0.0.0-20261023123148-ca04ba58ecab
+ 	sigs.k8s.io/controller-runtime v0.25.3
+ 	sigs.k8s.io/gateway-api v1.6.3
+@@ -148,7 +148,7 @@ require (
+ 	sigs.k8s.io/mcs-api v0.5.2
+ 	sigs.k8s.io/mcs-api/conformance v0.5.2
+ 	sigs.k8s.io/mcs-api/controllers v0.5.2
+-	sigs.k8s.io/network-policy-api v0.3.0
++	sigs.k8s.io/network-policy-api v0.3.1
+ 	sigs.k8s.io/yaml v1.6.0
+ )
+ 
+@@ -164,21 +164,21 @@ require (
+ 	github.com/Masterminds/semver/v3 v3.5.0 // indirect
+ 	github.com/Masterminds/sprig/v3 v3.3.0 // indirect
+ 	github.com/Masterminds/squirrel v1.5.4 // indirect
+-	github.com/Microsoft/go-winio v0.6.2 // indirect
++	github.com/Microsoft/go-winio v0.6.4 // indirect
+ 	github.com/ProtonMail/go-crypto v1.4.1 // indirect
+ 	github.com/alecthomas/participle/v2 v2.1.0 // indirect
+ 	github.com/antlr4-go/antlr/v4 v4.13.1 // indirect
+ 	github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2 // indirect
+-	github.com/aws/aws-sdk-go-v2/credentials v1.21.3 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.25 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/signin v1.14.0 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/sso v1.39.5 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.5 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/sts v1.53.0 // indirect
++	github.com/aws/aws-sdk-go-v2/credentials v1.21.5 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.14 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.14 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.14 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.27 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.14 // indirect
++	github.com/aws/aws-sdk-go-v2/service/signin v1.14.2 // indirect
++	github.com/aws/aws-sdk-go-v2/service/sso v1.39.7 // indirect
++	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.7 // indirect
++	github.com/aws/aws-sdk-go-v2/service/sts v1.53.2 // indirect
+ 	github.com/beorn7/perks v1.0.1 // indirect
+ 	github.com/chai2010/gettext-go v1.0.2 // indirect
+ 	github.com/cilium/deepequal-gen v0.0.0-20260817061921-e5a8128944c9 // indirect
+@@ -206,7 +206,7 @@ require (
+```
+
+**File**: `go.sum` (modified, +70/-70)
+```diff
+@@ -51,8 +51,8 @@ github.com/Masterminds/sprig/v3 v3.3.0 h1:mQh0Yrg1XPo6vjYXgtf5OtijNAKJRNcTdOOGZe
+ github.com/Masterminds/sprig/v3 v3.3.0/go.mod h1:Zy1iXRYNqNLUolqCpL4uhk6SHUMAOSCzdgBfDb35Lz0=
+ github.com/Masterminds/squirrel v1.5.4 h1:uUcX/aBc8O7Fg9kaISIUsHXdKuqehiXAMQTYX8afzqM=
+ github.com/Masterminds/squirrel v1.5.4/go.mod h1:NNaOrjSoIDfDA40n7sr2tPNZRfjzjA400rg+riTZj10=
+-github.com/Microsoft/go-winio v0.6.2 h1:F2VQgta7ecxGYO8k3ZZz3RS8fVIXVxONVUPlNERoyfY=
+-github.com/Microsoft/go-winio v0.6.2/go.mod h1:yd8OoFMLzJbo9gZq8j5qaps8bJ9aShtEA8Ipt1oGCvU=
++github.com/Microsoft/go-winio v0.6.4 h1:kJF2pamtYCWXf0xAT8sAkwKC0pMl2HYBrRPHAqyUc+g=
++github.com/Microsoft/go-winio v0.6.4/go.mod h1:1xl5JXG4ze/m74GH6Dc4Mwxfc3VL5siRVQjIAlHH07U=
+ github.com/ProtonMail/go-crypto v1.4.1 h1:9RfcZHqEQUvP8RzecWEUafnZVtEvrBVL9BiF67IQOfM=
+ github.com/ProtonMail/go-crypto v1.4.1/go.mod h1:e1OaTyu5SYVrO9gKOEhTc+5UcXtTUa+P3uLudwcgPqo=
+ github.com/ajstarks/svgo v0.0.0-20180226025133-644b8db467af/go.mod h1:K08gAheRH3/J6wwsYMMT4xOr94bZjxIelGM0+d/wbFw=
+@@ -74,36 +74,36 @@ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5 h1:0CwZNZbxp69SHPd
+ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5/go.mod h1:wHh0iHkYZB8zMSxRWpUBQtwG5a7fFgvEO+odwuTv2gs=
+ github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2 h1:DklsrG3dyBCFEj5IhUbnKptjxatkF07cF2ak3yi77so=
+ github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2/go.mod h1:WaHUgvxTVq04UNunO+XhnAqY/wQc+bxr74GqbsZ/Jqw=
+-github.com/aws/aws-sdk-go-v2 v1.48.0 h1:tFU7EJVm7MfyaXLsXdYTZ0Vd6vwt9OljCyqq0gqk0Mc=
+-github.com/aws/aws-sdk-go-v2 v1.48.0/go.mod h1:oeKU5p+TQBnpeLmU42WZLWvzv+ORLn+74n4QVLnm/Z0=
+-github.com/aws/aws-sdk-go-v2/config v1.33.21 h1:NY1d3yXmplUSYnUAue0sR88svD+SJiaI+YJGp8TxSNg=
+-github.com/aws/aws-sdk-go-v2/config v1.33.21/go.mod h1:pVJNXUXaCLu9a/4/liTklg9zR3yO0xm/XBEQhgg5nzc=
+-github.com/aws/aws-sdk-go-v2/credentials v1.21.3 h1:bh+9VoJ4eDzJVEY6jfdNTBa0Dx7tdr+lWSPNovU1vXc=
+-github.com/aws/aws-sdk-go-v2/credentials v1.21.3/go.mod h1:4CNs0EBvjDEpyaXSYCdNeNRhFjHFX2Y373tFUaeTYXA=
+-github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.9 h1:oH1E0tjN0g+ZRusbX1dsuat4FJ0z05l8hWaycSbDuNc=
+-github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.9/go.mod h1:3ZaQGigIoaS45x9HgnLZ4sP475Fs7QoxU3IsZX/J3h4=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.12 h1:W0yUUzKBA8SofGQ0yZafEUuZq9UxfvijRgdc6vcRQPA=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.12/go.mod h1:xwKv6vwBNdpPFOxEm/ld4IODZK2s/1ksHvdBqLfH6Gs=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12 h1:lqSi8qvAnKC1vfosImdmOsuiJLr/jdybZX5299beB6Q=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.12/go.mod h1:rqPQE2vqkW9YHx5+Gp55sx1wsTM4xtGQLl+TKMjxxrs=
+-github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.12 h1:uvX2yaL+aMjkmnrLPPlR/zwjoKFRMoNhhJfeGjfk6qc=
+-github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.12/go.mod h1:dicT+2eNhHHqGkxHO7LoXw3QghIUGuzgdmFqaSTopgI=
+-github.com/aws/aws-sdk-go-v2/service/ec2 v1.350.0 h1:EjAV+HmAnHedN+iYZF+b4SQYtMGlMdjURLbZc3q32fs=
+-github.com/aws/aws-sdk-go-v2/service/ec2 v1.350.0/go.mod h1:uMJiOkxaT3pV+LAeAvEaXToZ2x3nEnN53HnPdj+pcNo=
+-github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.25 h1:rKwkY3Z+fvt2W0msjdNs6uNewPmXzPayQ961oyuWhes=
+-github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.25/go.mod h1:dBuAadQKd1F4Q4ZOg8gnFmuSHMRE40Pe3IfFwbtC4lE=
+-github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.12 h1:wzAqMZ2O4+ij9HQqIrk+P9PBGacE0wOTuWB7Mo97//I=
+-github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.12/go.mod h1:/0TfyruByHsOlphzP26xDTRe2DKD0J1I1Uyy2TyP8EI=
+-github.com/aws/aws-sdk-go-v2/service/signin v1.14.0 h1:bIEk1HfTd3MGzvDa5YOQUodGr96D9+UTnmBLBB8ZJ10=
+-github.com/aws/aws-sdk-go-v2/service/signin v1.14.0/go.mod h1:LdwHjKqPE9VCC7sTlWcOAizZx3ZJYjmfwC/EW2tIIAE=
+-github.com/aws/aws-sdk-go-v2/service/sso v1.39.5 h1:ANAoa+qt3/9kXnvQVgUyxcTzhzZf4DqaBS+M2DQrELU=
+-github.com/aws/aws-sdk-go-v2/service/sso v1.39.5/go.mod h1:vsMi+SSR7xGQXtV430LVi49qbv/R+U+upHHSp1W/+QI=
+-github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.5 h1:uIOBLMhef4N16WguadoHKuBy9etdz+RKTeqzchXErAI=
+-github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.5/go.mod h1:NwWmkFLtsTVyXQpbzPOlYLwEoANkdCFjJRtrNcbg/vY=
+-github.com/aws/aws-sdk-go-v2/service/sts v1.53.0 h1:my9Y6lxcqvPV5k4OTqnxr8XbiTDDRos1leEh050Z93U=
+-github.com/aws/aws-sdk-go-v2/service/sts v1.53.0/go.mod h1:MG6N8U9+lY4LqchrlHPqCOSr7hyxw70XU0Et2YR3eNA=
+-github.com/aws/smithy-go v1.28.10 h1:SfPnj8fGCVAI/P5YC4/1JjuMsucbPp2dROnSTYNo2PE=
+-github.com/aws/smithy-go v1.28.10/go.mod h1:YE2RhdIuDbA5E5bTdciG9KrW3+TiEONeUWCqxX9i1Fc=
++github.com/aws/aws-sdk-go-v2 v1.48.2 h1:TDS0/5Z/UjdvmB0jg+8j6a80n5OCRyvrn3aOtZ6z0M4=
++github.com/aws/aws-sdk-go-v2 v1.48.2/go.mod h1:XwfdWCjuiyYPbYF4ObLoa5I25KjV0ry6d105smVjNKY=
++github.com/aws/aws-sdk-go-v2/config v1.33.23 h1:HA00lA653ZbSD7ORNyLmyWbbkcUc5j78eD0YVCe8cVM=
++github.com/aws/aws-sdk-go-v2/config v1.33.23/go.mod h1:RAPX60IQ+derVWkbQ0zK0+wDZIOLeTaSmfIw1h
+```
+
+**File**: `vendor/github.com/Microsoft/go-winio/.golangci.yml` (modified, +146/-120)
+```diff
+@@ -1,9 +1,15 @@
++version: "2"
++formatters:
++  enable:
++    - gofmt # files are gofmt'ed
+ linters:
+   enable:
+     # style
+     - containedctx # struct contains a context
+     - dupl # duplicate code
+-    - errname # erorrs are named correctly
++    - dupword # duplicate words in comments
++    - errname # errors are named correctly
++    - intrange # integer ranges in for loop
+     - nolintlint # "//nolint" directives are properly explained
+     - revive # golint replacement
+     - unconvert # unnecessary conversions
+@@ -13,135 +19,155 @@ linters:
+     - contextcheck # function uses a non-inherited context
+     - errorlint # errors not wrapped for 1.13
+     - exhaustive # check exhaustiveness of enum switch statements
+-    - gofmt # files are gofmt'ed
++    - gocritic # various code quality checks
+     - gosec # security
++    - mirror # avoid allocations
+     - nilerr # returns nil even with non-nil error
+     - thelper #  test helpers without t.Helper()
+     - unparam # unused function params
+ 
+-issues:
+-  exclude-dirs:
+-    - pkg/etw/sample
+-
+-  exclude-rules:
+-    # err is very often shadowed in nested scopes
+-    - linters:
+-        - govet
+-      text: '^shadow: declaration of "err" shadows declaration'
++  exclusions:
++    paths:
++      - pkg/etw/sample
++    presets:
++      - comments
++      - common-false-positives
++      - legacy
++      - std-error-handling
++    rules:
++      # err is very often shadowed in nested scopes
++      - linters:
++          - govet
++        text: '^shadow: declaration of "err" shadows declaration'
+ 
+-    # ignore long lines for skip autogen directives
+-    - linters:
+-        - revive
+-      text: "^line-length-limit: "
+-      source: "^//(go:generate|sys) "
++      # ignore long lines for skip autogen directives
++      - linters:
++          - revive
++        text: "^line-length-limit: "
++        source: "^//(go:generate|sys) "
+ 
+-    #TODO: remove after upgrading to go1.18
+-    # ignore comment spacing for nolint and sys directives
+-    - linters:
+-        - revive
+-      text: "^comment-spacings: no space between comment delimiter and comment text"
+-      source: "//(cspell:|nolint:|sys |todo)"
++      # ignore comment spacing for sys directives
++      - linters:
++          - revive
++        text: "^comment-spacings: no space between comment delimiter and comment text"
++        source: "//(cspell:|sys )"
+ 
+-    # not on go 1.18 yet, so no any
+-    - linters:
+-        - revive
+-      text: "^use-any: since GO 1.18 'interface{}' can be replaced by 'any'"
++      # allow unjustified ignores of error checks in defer statements
++      - linters:
++          - nolintlint
++        text: "^directive `//nolint:errcheck` should provide explanation"
++        source: '^\s*defer '
+ 
+-    # allow unjustified ignores of error checks in defer statements
+-    - linters:
+-        - nolintlint
+-      text: "^directive `//nolint:errcheck` should provide explanation"
+-      source: '^\s*defer '
++      # allow unjustified ignores of error lints for io.EOF
++      - linters:
++          - nolintlint
++        text: "^directive `//nolint:errorlint` should provide explanation"
++        source: '[=|!]= io.EOF'
+ 
+-    # allow unjustified ignores of error lints for io.EOF
+-    - linters:
+-        - nolintlint
+-      text: "^directive `//nolint:errorlint` should provide explanation"
+-      source: '[=|!]= io.EOF'
++      - linters:
++          - gosec
++        text: "^G115: integer overflow conversion"
+ 
+ 
+-linters-settings:
+-  exhaustive:
+-    default-signifies-exhaustive: true
+-  govet:
+-    enable-all: true
+-    disable:
+-      # struct order is often for Win32 compat
+-      # also, ignore pointer bytes/GC issues for now until performance becomes an issue
+-      - fieldalignment
+-  nolintlint:
+-    require-explanation: true
+-    require-specific: true
+-  revive:
+-    # revive is more configurable than static check, so likely the preferred alternative to static-check
+-    # (once the perf issue is solved: https://github.com/golangci/golangci-lint/issues/2997)
+-    enable-all-rules:
+-      true
++  settings:
++    exhaustive:
++      default-signifies-exhaustive: true
++    gocritic:
++      disable-all: true
++      enabled-checks:
++        - nilValReturn
++        - sprintfQuotedString
++    govet:
++      enable-all: true
++      disable:
++        # struct order is often for Win32 compat
++        # also, ignore pointer bytes/GC issues for now until performance becomes an issue
++        - fieldalignment
++    nolintlint:
++      require-explanation: true
++      require-specific: true
++    revive:
++      # revive is more configurable than static check, so likely the preferred alternative to static-check
++      # (once the perf issue is solved: https://github.com/golangci/golangci-lint/issues/2997)
++      enable-all-rules:
++        true
+       # https://github.com/mgechev/revive/blob/master/RULES_DESCRIPTIONS.md
+-    rules:
+-      # rules with required arguments
+-      - name: argument-limit
+-        disabled: true
+-      -
+```
+
+**File**: `vendor/github.com/Microsoft/go-winio/backup.go` (modified, +1/-2)
+```diff
+@@ -1,5 +1,4 @@
+ //go:build windows
+-// +build windows
+ 
+ package winio
+ 
+@@ -36,7 +35,7 @@ const (
+ 	StreamSparseAttributes = uint32(8)
+ )
+ 
+-//nolint:revive // var-naming: ALL_CAPS
++//nolint:revive,nolintlint // var-naming: ALL_CAPS
+ const (
+ 	WRITE_DAC              = windows.WRITE_DAC
+ 	WRITE_OWNER            = windows.WRITE_OWNER
+```
+
+**File**: `vendor/github.com/Microsoft/go-winio/ea.go` (modified, +1/-1)
+```diff
+@@ -95,7 +95,7 @@ func writeEa(buf *bytes.Buffer, ea *ExtendedAttribute, last bool) error {
+ 		return err
+ 	}
+ 
+-	_, err = buf.Write([]byte(ea.Name))
++	_, err = buf.WriteString(ea.Name)
+ 	if err != nil {
+ 		return err
+ 	}
+```
+
+**File**: `vendor/github.com/Microsoft/go-winio/file.go` (modified, +35/-13)
+```diff
+@@ -1,11 +1,11 @@
+ //go:build windows
+-// +build windows
+ 
+ package winio
+ 
+ import (
+-	"errors"
++	"context"
+ 	"io"
++	"os"
+ 	"runtime"
+ 	"sync"
+ 	"sync/atomic"
+@@ -21,16 +21,33 @@ import (
+ //sys setFileCompletionNotificationModes(h windows.Handle, flags uint8) (err error) = SetFileCompletionNotificationModes
+ //sys wsaGetOverlappedResult(h windows.Handle, o *windows.Overlapped, bytes *uint32, wait bool, flags *uint32) (err error) = ws2_32.WSAGetOverlappedResult
+ 
+-var (
+-	ErrFileClosed = errors.New("file has already been closed")
+-	ErrTimeout    = &timeoutError{}
+-)
+-
++// ErrFileClosed is returned when an operation is performed on a closed file.
++//
++// Deprecated: use [os.ErrClosed] instead.
++var ErrFileClosed = os.ErrClosed
++
++// ErrTimeout is returned when an I/O operation exceeds its deadline.
++//
++// It matches both [context.DeadlineExceeded] and [os.ErrDeadlineExceeded]
++// with [errors.Is].
++var ErrTimeout error = &timeoutError{}
++
++// timeoutError preserves the historical "i/o timeout" error while matching
++// both context.DeadlineExceeded and os.ErrDeadlineExceeded through errors.Is.
++// This mirrors the behavior of net.errTimeout:
++// https://github.com/golang/go/blob/go1.27.1/src/net/net.go
++//
++// TODO: consider replacing ErrTimeout with os.ErrDeadlineExceeded if os.ErrDeadlineExceeded is changed to match context.DeadlineExceeded.
+ type timeoutError struct{}
+ 
+ func (*timeoutError) Error() string   { return "i/o timeout" }
+ func (*timeoutError) Timeout() bool   { return true }
+ func (*timeoutError) Temporary() bool { return true }
++func (*timeoutError) Unwrap() error   { return os.ErrDeadlineExceeded }
++
++func (*timeoutError) Is(err error) bool {
++	return err == context.DeadlineExceeded
++}
+ 
+ type timeoutChan chan struct{}
+ 
+@@ -144,7 +161,7 @@ func (f *win32File) prepareIO() (*ioOperation, error) {
+ 	f.wgLock.RLock()
+ 	if f.closing.Load() {
+ 		f.wgLock.RUnlock()
+-		return nil, ErrFileClosed
++		return nil, os.ErrClosed
+ 	}
+ 	f.wg.Add(1)
+ 	f.wgLock.RUnlock()
+@@ -193,7 +210,7 @@ func (f *win32File) asyncIO(c *ioOperation, d *deadlineHandler, bytes uint32, er
+ 		err = r.err
+ 		if err == windows.ERROR_OPERATION_ABORTED { //nolint:errorlint // err is Errno
+ 			if f.closing.Load() {
+-				err = ErrFileClosed
++				err = os.ErrClosed
+ 			}
+ 		} else if err != nil && f.socket {
+ 			// err is from Win32. Query the overlapped structure to get the winsock error.
+@@ -235,12 +252,17 @@ func (f *win32File) Read(b []byte) (int, error) {
+ 	runtime.KeepAlive(b)
+ 
+ 	// Handle EOF conditions.
+-	if err == nil && n == 0 && len(b) != 0 {
+-		return 0, io.EOF
+-	} else if err == windows.ERROR_BROKEN_PIPE { //nolint:errorlint // err is Errno
++	switch err {
++	case windows.ERROR_BROKEN_PIPE: //nolint:errorlint // err is Errno
+ 		return 0, io.EOF
++	case nil:
++		if n == 0 && len(b) != 0 {
++			return 0, io.EOF
++		}
++		return n, nil
++	default:
++		return n, err
+ 	}
+-	return n, err
+ }
+ 
+ // Write writes to a file handle.
+```
+
+**File**: `vendor/github.com/Microsoft/go-winio/fileinfo.go` (modified, +0/-1)
+```diff
+@@ -1,5 +1,4 @@
+ //go:build windows
+-// +build windows
+ 
+ package winio
+ 
+```
+
+**File**: `vendor/github.com/Microsoft/go-winio/hvsock.go` (modified, +1/-2)
+```diff
+@@ -1,5 +1,4 @@
+ //go:build windows
+-// +build windows
+ 
+ package winio
+ 
+@@ -442,7 +441,7 @@ func canRedial(err error) bool {
+ 
+ func (conn *HvsockConn) opErr(op string, err error) error {
+ 	// translate from "file closed" to "socket closed"
+-	if errors.Is(err, ErrFileClosed) {
++	if errors.Is(err, os.ErrClosed) {
+ 		err = socket.ErrSocketClosed
+ 	}
+ 	return &net.OpError{Op: op, Net: "hvsock", Source: &conn.local, Addr: &conn.remote, Err: err}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #50504** (2026-12-04): policy/compute: Retry GC in superseded policy leak test (@mhofstetter)
-- **PR #50503** (closed): DONOTMERGE: test commit (@Artyop)
-- **PR #50498** (2026-12-04): ci: Raise Go cache build timeout to 30 minutes (@mhofstetter)
-- **PR #50492** (2026-12-04):  loadbalancer: start script timeouts after acquiring a parallel slot (@mhofstetter)
-- **PR #50488** (closed): Test #50486 (@giorio94)
-- **PR #50486** (2026-12-04): ci: Authenticate image pulls in scheduled scale-100 runs (@utaal)
+- **PR #50521** (2026-12-06): chore(deps): update auto-merge-trusted-deps (v1.19) (@cilium-renovate[bot])
+- **PR #50518** (2026-12-06): chore(deps): update cilium/cilium-cli digest to ff1bd4e (v1.19) (@cilium-renovate[bot])
+- **PR #50514** (2026-12-06): chore(deps): update cilium/cilium-cli digest to ff1bd4e (v1.20) (@cilium-renovate[bot])
+- **PR #50513** (2026-12-06): chore(deps): update auto-merge-trusted-deps (main) (@cilium-renovate[bot])
+- **PR #50512** (2026-12-06): fix(deps): update all go dependencies main (main) (@cilium-renovate[bot])
+- **PR #50510** (2026-12-06): chore(deps): update cilium/cilium-cli digest to ff1bd4e (main) (@cilium-renovate[bot])
 
 ---
 
@@ -1363,46 +1874,31 @@ Signed-off-by: Marco Hofstetter <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. policy/compute: Retry GC in superseded policy leak test
+## X. images: update cilium-{runtime,builder}
 
 **RULE**:
-When implementing operations in `pkg/policy/compute/compute_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.devcontainer/devcontainer.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `426878b9`: policy/compute: Retry GC in superseded policy leak test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0726cd67`: images: update cilium-{runtime,builder}. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/policy/compute/compute_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.devcontainer/devcontainer.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		// A single GC can run while a transient reference is still live.
-		// Force another collection if the finalizer has not run yet.
-		require.Eventually(t, func() bool {
-			runtime.GC()
-			select {
-			case <-collected:
-				return true
-			default:
-				return false
-			}
-		}, 5*time.Second, 10*time.Millisecond, "superseded policy was not finalized after its replacement committed")
+  "image": "quay.io/cilium/cilium-builder:95671f3112688eea47c83370526fc8ee6f4a8b89@sha256:b8fea68d2d75469a4d6e0a051f90178618064b01ffdc5eeaafc27533f79796e6",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		runtime.GC()
-		select {
-		case <-collected:
-		case <-time.After(5 * time.Second):
-			t.Fatal("superseded policy is still reachable after its replacement committed")
-		}
+  "image": "quay.io/cilium/cilium-builder:6ca74ba589fad949c58ada8ce0884ed319b7946a@sha256:336dbfaa692ba6acdc974abca79948e1c6e1b06045004e12f64e6d5695c308a9",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `426878b9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0726cd67` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

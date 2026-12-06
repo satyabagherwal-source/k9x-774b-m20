@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T04:07:26.341Z",
+  "last_updated": "2026-12-06T04:17:47.646Z",
   "total_records": 3461,
   "domains": {
     "A": {
@@ -9204,8 +9204,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "796dcc3d9a49397517a3b7f360554d9cd74eaeb5dd740d49bd08725aed4ad9a7",
-      "created_at": "2026-12-05T01:08:19.048Z"
+      "content_hash": "6cb2d41a1da76b3b1d10ac2f4dff27e12aab958b803fb2f7e6a07e45d6f4933e",
+      "created_at": "2026-12-06T04:17:38.222Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -9759,8 +9759,8 @@
       "title": "Architecture Intelligence: a2ui-project/a2ui Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-a2ui-project-a2ui-architecture-intelligence-a2ui-project-a2ui-core-invariants.md",
       "repository": "a2ui-project/a2ui",
-      "content_hash": "87b1fa23ee2db93d51d08f6d91ccf66ac9941c11debb23526e18ee2a7444daaf",
-      "created_at": "2026-12-03T14:10:14.493Z"
+      "content_hash": "a5a56b520f630388cb4590885b869f812d7af8403acbf50706647f2be8bfb0f2",
+      "created_at": "2026-12-06T04:17:32.469Z"
     },
     "domain_intelligence-architecture-intelligence-open-source-legal-opencontracts-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-open-source-legal-opencontracts-core-invariants",
@@ -9828,8 +9828,8 @@
       "title": "Architecture Intelligence: a2ui-project-a2ui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-a2ui-project-a2ui-learnings-architecture-intelligence-a2ui-project-a2ui-learning.md",
       "repository": "a2ui-project-a2ui-learnings",
-      "content_hash": "5a86996c5ec9b23802c32256fbe2e816549ff2ea29872f70904794793760ae81",
-      "created_at": "2026-12-03T14:10:31.646Z"
+      "content_hash": "43fd24586f9681f304693167874b2c29933e9e33400c6e6450c0f2130cebe303",
+      "created_at": "2026-12-06T04:17:47.646Z"
     },
     "domain_intelligence-architecture-intelligence-open-source-legal-opencontracts-learnings-core-invaria": {
       "record_id": "domain_intelligence-architecture-intelligence-open-source-legal-opencontracts-learnings-core-invaria",
@@ -18859,8 +18859,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/GEV-26B-Decide-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-gev-26b-decide-nvfp4-research-knowledge-intelligence-autotrust-gev-.md",
       "repository": "autotrust/GEV-26B-Decide-NVFP4",
-      "content_hash": "7ddbd2f058d4824ff0840e6a07db77b306382cbbf478863dc66e1bfa37b84160",
-      "created_at": "2026-12-02T05:54:42.036Z"
+      "content_hash": "80e965568f06b68614c1bdccb1b57ff194d8bd754c09161c4be470acc604a484",
+      "created_at": "2026-12-06T04:17:24.481Z"
     },
     "domain_intelligence-content-information-intelligence-pulumi-pulumi-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pulumi-pulumi-core-invariants",
@@ -18928,8 +18928,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-gev-26b-decide-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-gev-26b-decide-nvfp4-learnings-research-knowledge-intelligence-hf-a.md",
       "repository": "hf-autotrust-gev-26b-decide-nvfp4-learnings",
-      "content_hash": "62f8cdfb4663ed064453ad68595d92a543885db5a340432991027e5a16e94d1f",
-      "created_at": "2026-12-02T05:55:05.290Z"
+      "content_hash": "00caa6005df88e14e0c284fda1d9e13ba96b4e2982a8b0eeb84d24de9f34b075",
+      "created_at": "2026-12-06T04:17:45.095Z"
     },
     "domain_intelligence-content-information-intelligence-pulumi-pulumi-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pulumi-pulumi-learnings-core-invariants",
@@ -25578,8 +25578,8 @@
       "title": "Quality & Verification Intelligence: rtk-ai/rtk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rtk-ai-rtk-quality-verification-intelligence-rtk-ai-rtk-core-invariants.md",
       "repository": "rtk-ai/rtk",
-      "content_hash": "6b22ff756d1f3f274c8381f4cf7fb922597ef0e8d7ff64bddda712e56e27b988",
-      "created_at": "2026-12-01T10:56:21.528Z"
+      "content_hash": "662c73e0dca838a4bd14f734f9ef8f8c6167c08e49f923467b98ab9659ac5935",
+      "created_at": "2026-12-06T04:17:27.066Z"
     },
     "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-learnings-core-invariants",
@@ -25587,8 +25587,8 @@
       "title": "Quality & Verification Intelligence: rtk-ai-rtk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rtk-ai-rtk-learnings-quality-verification-intelligence-rtk-ai-rtk-learnings-core.md",
       "repository": "rtk-ai-rtk-learnings",
-      "content_hash": "75ae2f0372799edd110b45d95d142e45768a2659a938ad88c1df9d10286c8ccc",
-      "created_at": "2026-12-01T10:56:31.896Z"
+      "content_hash": "d705874c6b23d4b7942cf96cec1d4d061b5bbd97ed4d19f2d71fb1a04430d8cb",
+      "created_at": "2026-12-06T04:17:44.163Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria",
@@ -37920,8 +37920,8 @@
       "title": "Architecture Intelligence: lancedb/lancedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lancedb-lancedb-architecture-intelligence-lancedb-lancedb-core-invariants.md",
       "repository": "lancedb/lancedb",
-      "content_hash": "634bfcc9b1bcb3d1d0f08e604a5654673d200adc315adba82f80feb9bca30767",
-      "created_at": "2026-11-27T14:05:11.307Z"
+      "content_hash": "12291536525c8cfe9270f0c5ddbb35524f79c704f83738f6b93d333db908a474",
+      "created_at": "2026-12-06T04:17:40.020Z"
     },
     "domain_intelligence-architecture-intelligence-lancedb-lancedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-lancedb-lancedb-learnings-core-invariants",

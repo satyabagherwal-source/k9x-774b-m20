@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T04:07:26.029Z",
+  "last_updated": "2026-12-06T04:17:47.316Z",
   "directives": [
     {
       "id": "CD-001",
@@ -1687,14 +1687,14 @@
       "learning_id": "learn-github-svenstaro-miniserve"
     },
     {
-      "id": "CD-5E0D",
+      "id": "CD-Z00D",
       "directive_title": "Empirical Invariant Guard in Cargo.lock",
-      "source_repo": "sharkdp-fd-learnings",
+      "source_repo": "rtk-ai-rtk-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-5E0D-empirical-invariant-guard-in-cargo-lock.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-Z00D-empirical-invariant-guard-in-cargo-lock.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-05",
+      "date_staged": "2026-12-06",
       "domain_letter": "D"
     },
     {
@@ -19274,14 +19274,14 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-PHF4",
+      "id": "CD-YVD5",
       "directive_title": "update cilium-{runtime,builder}",
       "source_repo": "cilium/cilium",
-      "source_commit": "63b8a362",
-      "staged_file": "11_INBOX/candidate-directives/CD-PHF4-update-cilium-runtime-builder.md",
+      "source_commit": "0726cd67",
+      "staged_file": "11_INBOX/candidate-directives/CD-YVD5-update-cilium-runtime-builder.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-      "date_staged": "2026-12-01",
+      "date_staged": "2026-12-06",
       "domain_letter": "H"
     },
     {
@@ -112573,6 +112573,46 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-06",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-Z2NI",
+      "directive_title": "python/agent): double-quote strings in skill frontmatter",
+      "source_repo": "a2ui-project-a2ui-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Z2NI-python-agent-double-quote-strings-in-skill-frontmatter.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-YWTI",
+      "directive_title": "certify prepared fragments after the last live row is repaired",
+      "source_repo": "lancedb/lancedb",
+      "source_commit": "58f356d9",
+      "staged_file": "11_INBOX/candidate-directives/CD-YWTI-certify-prepared-fragments-after-the-last-live-row-is-repaired.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-06",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-DBC2A2",
+      "directive_title": "Empirical Invariant Guard in Cargo.lock",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rtk-ai-rtk",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DBC2A2-empirical-invariant-guard-in-cargo-lock.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-792462",
+      "directive_title": "python/agent): double-quote strings in skill frontmatter",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "a2ui-project-a2ui",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-792462-python-agent-double-quote-strings-in-ski.md",
+      "staged_date": "2026-12-06"
     }
   ]
 }

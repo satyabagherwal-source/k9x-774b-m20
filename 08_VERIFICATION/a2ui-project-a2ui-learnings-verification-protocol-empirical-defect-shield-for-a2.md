@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T14:10:31.230Z",
+  "timestamp": "2026-12-06T04:17:47.159Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-a2ui-project-a2ui-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [a2ui-project-a2ui-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T14:10:31.230Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T04:17:47.159Z`  
 > **Learning ID**: `LEARN-EVO-a2ui-project-a2ui-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md`  
 > **Source**: github ([https://github.com/a2ui-project/a2ui](https://github.com/a2ui-project/a2ui))  
-> **Source Version**: `9c3b32bc`  
+> **Source Version**: `aaf3b14e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T14:10:12.555Z  
+> **Timestamp**: 2026-12-06T04:17:30.245Z  
 > **Learning ID**: `learn-github-a2ui-project-a2ui`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/a2ui-project/a2ui](https://github.com/a2ui-project/a2ui))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T14:10:12.546Z  
+> **Harvest Timestamp**: 2026-12-06T04:17:30.239Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Open-source generative UI framework: agents stream layout data, and apps render it with native components in React, Angular, Lit, Flutter, SwiftUI and Jetpack Compose.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 19262 stars
+- **Stars / Engagement**: 19396 stars
 
 ---
 
@@ -2029,11 +2029,11 @@ class A2uiRendererCallsStore:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4561** (2026-12-03): **feat(python/builder,cli): enforce FunctionCall returnType statically and at runtime (#3607)**
-  *Symptoms*: ## Problem  _Replace this paragraph with a description of the problem this PR solves. List which issues are fixed by this PR. For larger changes, raising an issue first helps reduce redundant work._  ## Changes  _Replace this paragraph with a description of what this PR is changing or adding. Consider including before/after screenshots._  ## Pre-launch Checklist  One time:  - [ ] I signed the [CLA]. - [ ] I read the [Contributors Guide]. - [ ] I read the [Style Guide]. - [ ] I have built and run at least one [sample].  For this PR:  - [ ] I have updated the relevant CHANGELOG.md file. - [ ] I updated/added relevant documentation. - [ ] My code changes (if any) have tests. - [ ] If my branch is on a fork, I have verified that [scripts/e2e_test.sh](https://github.com/a2ui-project/a2ui/blob/main/scripts/e2e_test.sh) passes.  If you need help, consider asking for advice on the [discussion board].  <!-- Links -->  [CLA]: https://cla.developers.google.com/ [Contributors Guide]: https://github.com/a2ui-project/a2ui/blob/main/CONTRIBUTING.md [discussion board]: https://github.com/a2ui-project/a2ui/discussions [Style Guide]: https://github.com/a2ui-project/a2ui/blob/main/CONTRIBUTING.md#coding-style [sample]: https://github.com/a2ui-project/a2ui/blob/main/samples/README.md#samples
+- **Issue #4614** (2026-12-04): **chore(context7,skills): v1.0 is current; root imports and v1 basic catalog**
+  *Symptoms*: # Description  The `rules` in `context7.json`, which Context7 serves to every agent that queries it for A2UI, still say v0.9.1 is current and recommend `@a2ui/react/v0_9` imports. That's stale since 1.0 shipped.  - **context7.json:** v1.0 is current (v0.9.1/v0.9 previous, v0.8 deprecated); import from package roots; the v1.0 basic catalog is `@a2ui/web_core/catalogs/basic/v1` (Angular: `BasicCatalog` from `@a2ui/angular`); all `genui*` Flutter packages are listed as discontinued. Also indexes `specification/inference_formats` (Express). - **skills/a2ui/SKILL.md:** the minimal React snippet uses the v1.0 catalog; adds the v1.0 Lit catalog path; completes the list of discontinued Flutter packages.  README and llms.txt already match. `skills_lint` passes.  ## Pre-launch Checklist  - [ ] I signed the [CLA](https://cla.developers.google.com/). - [x] I updated/added relevant documentation. 
 
-- **Issue #4550** (2026-12-03): **feat(python,cli)!: self-stamp v1.0 builders & stateless MacroExpander**
-  *Symptoms*: ## Problem  In A2UI v1.0, surfaces can mix components from multiple catalogs by tagging each component with `@catalogId` and each catalog function call with `catalogId`. Previously, generated Python v1.0 builders omitted catalog IDs, which forced `MacroExpander` (the server-side engine that expands high-level macros into client primitive components) to hold mutable session state: a registry of client-supported catalogs, a 256-entry surface-to-default-catalog cache, a per-call `surface_catalogs` escape hatch, and post-expansion auto-stamping walks.  That mutable state made `MacroExpander` unsafe to share across concurrent requests and coupled macro expansion to catalog registration order. Having generated v1.0 builders carry their own catalog IDs eliminates that state completely.  ## Summary  1. **Self-stamping v1.0 Python builders:** Update `dart/a2ui_cli` (the Python builder code generator) and regenerate `a2ui.builder.v1_0.catalogs.basic` so v1.0 component builders and catalog function calls automatically emit their owning catalog URI when serialized to wire messages (leaving built-in `@`-prefixed system functions unannotated, supporting `catalog_id=None` opt-out, and leaving v0.9 builders unchanged). 2. **Pure, stateless `MacroExpander`:** Remove all mutable catalog registries, surface-tracking caches, and post-expansion auto-stamping walks, making one `MacroExpander` instance safe to share across concurrent requests and sessions. 3. **Defaultless v1.0 surfaces:** When low
+- **Issue #4601** (2026-12-05): **docs(web): update universal Web Components guide and React host docs**
+  *Symptoms*: **Architecture & Contract Brief** - **Root cause**: `docs/site/src/content/docs/guides/authoring-universal-components.mdx` already had `v1.0` and `v0.9.1` tabs from #3837, but lacked the `@a2ui/react` host wrapper notes (#3429), multi-version `A2uiLitElement` `api`-omission docs (#3427), and a data-bound wire payload (#3426). Its Lit-free `StatBadgeElement` example also implemented only the deprecated `context` setter, which Lit, React, and Angular do not assign when mounting a `ComponentNode`. - **Contract impact**: Documentation only across `docs/site/` and `typescript/renderers/react/README.md`. No runtime code, schemas, package exports, or `CHANGELOG.md` files changed. - **Verification**: `command_evidence` (pre-edit `rg` confirmed every gap, `docs/scripts/validate_doc_examples.py` validated both JSON blocks with 0 errors, per-tab checks verified `"@path"` in `v1.0` and `"path"` in `v0.9.1`, `tsc --noEmit --strict` compiled extracted `stat-card.shared.ts` and `stat-badge.ts` against both `v1.0` and `v0.9.1` `ComponentApi` types and live `web_core` sources, Prettier 3.8.4 reported no formatting changes, and `./scripts/fix_licenses.py --check` passed). - **Key judgment call**: `toWebComponentImplementation` and `TaggedCustomElementConstructor` remain unexported internal helpers in `@a2ui/web_core`. This PR keeps public exports unchanged, documents the public object-spread pattern instead of an unexported import, and uses `Part of #3426` so the issue stays open for any expor
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2050,1104 +2050,477 @@ class A2uiRendererCallsStore:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d01f7b3d` (2026-12-02)
-**Commit Message**: fix(swift): harden A2UISchemaGenerator against code injection (#4526)
+### Incident Patch 1: `e4caa7cf` (2026-12-03)
+**Commit Message**: fix(python/agent): double-quote strings in skill frontmatter (#4560)
 
-Fixes #4498
+Fixes #4559
 
 ## Summary
 
-Hardens the build-time Swift code generator `A2UISchemaGenerator` so
-malformed or untrusted JSON under `specification/` and `catalogs/basic/`
-cannot inject arbitrary Swift code into generated `A2UIJSON` or
-`BasicCatalog` sources.
+Make every string in the frontmatter that Python `Skill.to_markdown()`
+writes read back as the same string under YAML 1.1 and YAML 1.2, as
+`blueprints/features/skill_generator.blueprint.md` requires. The problem
+was reported in a review thread on #4527.
 
-## Reviewer Focus
+## Changes
 
-- `swift/core/Tools/A2UISchemaGeneratorCore/A2UISchemaGenerator.swift`:
-Moved via `git mv` from
-`swift/core/Tools/A2UISchemaGenerator/A2UISchemaGenerator.swift`
-(leaving `atomically: true` unchanged to ease rebasing against #4520).
-Check `validateIdentifier`, `validateSchemaURI`
-(`encodingInvalidCharacters: false`), `validateDocComment`,
-`escapeSwiftStringLiteral`, and `escapeSwiftMultilineString`
-(scalar-level scanning for `\` and `"""` runs plus
-control/format/separator scalars).
-- `Package.swift`: Adds internal `A2UISchemaGeneratorCore` (omitted from
-`products`) and `A2UISchemaGeneratorTests`; `A2UISchemaGeneratorPlugin`
-still resolves `context.tool(named: "A2UISchemaGenerator")` unchanged.
--
-`swift/core/Tests/A2UISchemaGeneratorTests/A2UISchemaGeneratorTests.swift`:
-Self-contained Swift Testing unit tests using `package` access and
-tempor
+- `skill.py`: added a private `yaml.Dumper` subclass that represents
+every `str` as a double-quoted scalar, and a private `str` subclass for
+the three top-level keys, which stay plain. `Skill.to_markdown()` uses
+both and passes `width=sys.maxsize`.
+- `test_skill_generator.py`: three tests. One asserts the exact text for
+the input from the review thread. One asserts that a long description
+stays on one line. One asserts that a description with a newline, a
+quote, and a backslash, and nested metadata, read back unchanged through
+`yaml.safe_load`, and that `yaml.dump` with the stock dumper is
+unaffected.
+- `python/a2ui_agent/CHANGELOG.md`: an `## Unreleased` entry.
 
-**File**: `Package.swift` (modified, +10/-0)
-```diff
-@@ -53,8 +53,13 @@ let package = Package(
-   ],
-   targets: [
-     // ── Build Tools & Plugins ──
-+    .target(
-+      name: "A2UISchemaGeneratorCore",
-+      path: "swift/core/Tools/A2UISchemaGeneratorCore"
-+    ),
-     .executableTarget(
-       name: "A2UISchemaGenerator",
-+      dependencies: ["A2UISchemaGeneratorCore"],
-       path: "swift/core/Tools/A2UISchemaGenerator"
-     ),
-     .plugin(
-@@ -115,6 +120,11 @@ let package = Package(
-     ),
- 
-     // ── Tests ──
-+    .testTarget(
-+      name: "A2UISchemaGeneratorTests",
-+      dependencies: ["A2UISchemaGeneratorCore"],
-+      path: "swift/core/Tests/A2UISchemaGeneratorTests"
-+    ),
-     .testTarget(
-       name: "A2UIJSONTests",
-       dependencies: ["A2UIJSON"],
+Before:
+
+```yaml
+---
+name: a2ui
+description: 1e3
+metadata:
+  version: 0o17
+---
 ```
 
-**File**: `swift/core/Tests/A2UISchemaGeneratorTests/A2UISchemaGeneratorTests.swift` (added, +507/-0)
+After:
+
+```yaml
+---
+name: "a2ui"
+description: "1e3"
+metadata:
+  "version": "0o17"
+
+
+**File**: `blueprints/features/skill_generator.blueprint.md` (modified, +4/-3)
 ```diff
-@@ -0,0 +1,507 @@
-+// Copyright 2024 Google LLC
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     https://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+import A2UISchemaGeneratorCore
-+import Foundation
-+import Testing
-+
-+struct A2UISchemaGeneratorTests {
-+  // MARK: - Identifiers
-+
-+  @Test func validIdentifiers() throws {
-+    let valid = [
-+      "Button",
-+      "DateTimeInput",
-+      "_Internal2",
-+      "a",
-+      "V10AgentToRendererSchema",
-+      "foo_bar_9",
-+    ]
-+    for name in valid {
-+      #expect(try A2UISchemaGenerator.validateIdentifier(name, context: "test") == name)
-+    }
-+  }
-+
-+  @Test func rejectsInvalidIdentifiers() {
-+    let invalid = [
-+      "",
-+      "123Bad",
-+      "0",
-+      "Bad-Name",
-+      "Bad Name",
-+      "Bad\"Name",
-+      "Bad\\Name",
-+      "Bad\nName",
-+      "Button\n",
-+      "Bad\rName",
-+      "Bad;print(1)",
-+      "Card = AnyComponentAPI(); //",
-+      "Bad\u{0301}",
-+      "Café",
-+    ]
-+    for name in invalid {
-+      #expect(
-+        throws: A2UISchemaGenerator.GeneratorError.invalidIdentifier(
-+          context: "test",
-+          value: name
-+        )
-+      ) {
-+        try A2UISchemaGenerator.validateIdentifier(name, context: "test")
-+      }
-+    }
-+  }
-+
-+  @Test func rejectsSwiftKeywordsAndWildcard() {
-+    let reserved = ["_", "class", "import", "let", "var", "return", "Self", "self", "Any", "nil"]
-+    for name in reserved {
-+      #expect(
-+        throws: A2UISchemaGenerator.GeneratorError.invalidIdentifier(
-+          context: "test",
-+          value: name
-+        )
-+      ) {
-+        try A2UISchemaGenerator.validateIdentifier(name, context: "test")
-+      }
-+    }
-+  }
-+
-+  // MARK: - Schema URIs
-+
-+  @Test func validSchemaURIs() throws {
-+    let valid = [
-+      "https://a2ui.org/specification/v1_0/agent_to_renderer.json",
-+      "https://a2ui.org/schemas/v0_9_1/common.json",
-+      "https://example.com:8443/schemas/v1/test.json?a=1#frag",
-+    ]
-+    for uri in valid {
-+      #expect(try A2UISchemaGenerator.validateSchemaURI(uri, context: "test") == uri)
-+    }
-+  }
-+
-+  @Test func rejectsInvalidSchemaURIs() {
-+    let invalid = [
-+      "",
-+      "http://a2ui.org/schema.json",
-+      "HTTPS://a2ui.org/schema.json",
-+      "javascript:alert(1)",
-+      "file:///etc/passwd",
-+      "https://",
-+      "https:///no-host.json",
-+      "https://a2ui.org/a b.json",
-+      "https://a2ui.org/a\tb.json",
-+      "https://a2ui.org/a\nb.json",
-+      "https://a2ui.org/a\rb.json",
-+      "https://a2ui.org/x\"; fatalError() //",
-+      "https://a2ui.org/a\\b.json",
-+      "https://a2ui.org/a\u{0000}b.json",
-+      "https://a2ui.org/a\u{007F}b.json",
-+      "https://a2ui.org/a\u{0085}b.json",
-+      "https://a2ui.org/a\u{00A0}b.json",
-+      "https://a2ui.org/a\u{2028}b.json",
-+      "https://a2ui.org/a\u{2029}b.json",
-+      "https://a2ui.org/a\u{202E}b.json",
-+      "https://a2ui.org/foo%ZZ",
-+      "https://a2ui.org/a<b>c",
-+      "https://a2ui.org/a{b}c",
-+      "https://a2ui.org/a`b",
-+      "https://a2ui.org/foo\u{0301}",
-+    ]
-+    for uri in invalid {
-+      #expect(
-+        throws: A2UISchemaGenerator.GeneratorError.invalidSchemaURI(
-+          context: "test",
-+          value: uri
-+        )
-+      ) {
-+        try A2UISchemaGenerator.validateSchemaURI(uri, context: "test")
-+      }
-+    }
-+  }
-+
-+  // MARK: - Doc Comments
-+
-+  @Test func validatesDocComments() throws {
-+    #expect(
-+      try A2UISchemaGenerator.validateDocComment("Valid doc comment.", context: "test")
-+        == "Valid doc comment."
-+    )
-+    let invalid = [
-+      "Line 1\nLine 2",
-+      "Line 1\rLine 2",
-+      "Tab\there",
-+      "Null\0byte",
-+      "Del\u{007F}char",
-+      "Nel\u{0085}break",
-+      "LineSep\u{2028}break",
-+      "ParaSep\u{2029}break",
-+      "Bidi\u{202E}override",
-+    ]
-+    for comment in invalid {
-+      #expect(
-+        throws: A2UISchemaGenerator.GeneratorError.invalidDocComment(
-+          context: "test",
-+          value: comment
-+        )
-+      ) {
-+        try A2UISchemaGenerator.validateDocComment(comment, context: "test")
-+      }
-+    }
-+  }
-+
-+  // MARK: - String & Multiline Escaping
-+
-+  @Test func escapesSwiftStringLiterals() {
-+    #expect(A2UISchemaGenerator.escapeSwiftStringLiteral("plain") == "plain")
-+    #expect(
-+      A2UISchemaGenerator.escapeSwiftStringLiteral("a\\b\"c\nd\re\tf\0")
-+        == "a\\\\b\\\"c\\nd\\re\\tf\\0"
-+    )
-+    #expect(
-+      A2UISchemaGenerator.escapeSwiftStringLiteral("\u{0007}\u{001B}\u{007F}\u{0085}\u{009B}")
-+ 
+@@ -138,13 +138,14 @@ class Skill {
+ - Serializes a YAML header enclosed within `---` delimiters, followed by two newlines and the stripped content ending with a newline.
+ - The YAML header MUST include `name` and `description`.
+ - If `metadata` is provided and non-empty, it is serialized under the `metadata:` key.
+-- A YAML parser MUST read every string in the header back as the same string, never as a key, a number, a date or a boolean, whether it follows YAML 1.1, as PyYAML does, or YAML 1.2. An SDK that writes the header itself double-quotes every string value and every key below the top level, rather than deciding case by case; one that writes it with a YAML library lets the library quote what needs it.
++- A YAML parser MUST read every string in the header back as the same string, never as a key, a number, a date or a boolean, whether it follows YAML 1.1, as PyYAML does, or YAML 1.2. An SDK double-quotes every string value and every key below the top level, rather than deciding case by case. A YAML library may write the header only if it is configured to do the same, since a library that quotes only what its own YAML version needs, as PyYAML does for YAML 1.1, leaves strings such as `1e3` plain.
+ - SDK-internal properties MUST NOT be included in frontmatter.
+ 
++<!-- prettier-ignore -->
+ ```markdown
+ ---
+-name: a2ui-core
+-description: Core A2UI protocol instructions and syntax rules for UI generation.
++name: "a2ui-core"
++description: "Core A2UI protocol instructions and syntax rules for UI generation."
+ ---
+ 
+ # Content Body...
 ```
 
-**File**: `swift/core/Tools/A2UISchemaGenerator/A2UISchemaGeneratorCLI.swift` (added, +23/-0)
+**File**: `python/a2ui_agent/CHANGELOG.md` (modified, +6/-0)
 ```diff
-@@ -0,0 +1,23 @@
-+// Copyright 2024 Google LLC
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     https://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+import A2UISchemaGeneratorCore
-+
-+/// CLI entrypoint for `A2UISchemaGeneratorPlugin`.
-+@main
-+enum A2UISchemaGeneratorCLI {
-+  static func main() throws {
-+    try A2UISchemaGenerator.run(arguments: Array(CommandLine.arguments.dropFirst()))
-+  }
-+}
+@@ -37,6 +37,12 @@
+   `raw_string_prefixes` argument on `BlockLexer`) so a raw string ending in `\`
+   does not swallow the closing `</a2ui>` tag
+   ([#4480](https://github.com/a2ui-project/a2ui/pull/4480)).
++- `Skill.to_markdown()` writes every string value in the YAML frontmatter, and
++  every key below the top level, in double quotes and on one line, so a string
++  such as `1e3` or `0o17` reads back as a string under YAML 1.2 as well as
++  YAML 1.1. For any other value, the parsed frontmatter is unchanged
++  ([#4559](https://github.com/a2ui-project/a2ui/issues/4559),
++  [#4560](https://github.com/a2ui-project/a2ui/pull/4560)).
+ 
+ ## 0.13.0 (2026-12-02)
+ 
 ```
 
-**File**: `swift/core/Tools/A2UISchemaGeneratorCore/A2UISchemaGenerator.swift` (renamed, +271/-42)
+**File**: `python/a2ui_agent/src/a2ui/skill/skill.py` (modified, +36/-4)
 ```diff
-@@ -16,45 +16,66 @@ import Foundation
- 
- /// Build-time generator that emits Swift JSON Schema definitions from `specification/` and
- /// `catalogs/basic/`.
--@main
--enum A2UISchemaGenerator {
-+package enum A2UISchemaGenerator {
-   private static let v091BaseURI = "https://a2ui.org/schemas/v0_9_1/common.json"
-   private static let v10BaseURI = "https://a2ui.org/specification/v1_0/common_types.json"
- 
--  private enum GeneratorError: Error, CustomStringConvertible {
-+  private static let swiftKeywords: Set<String> = [
-+    "Any", "Self", "_", "as", "associatedtype", "break", "case", "catch", "class", "continue",
-+    "default", "defer", "deinit", "do", "else", "enum", "extension", "fallthrough", "false",
-+    "fileprivate", "for", "func", "guard", "if", "import", "in", "init", "inout", "internal", "is",
-+    "let", "nil", "open", "operator", "precedencegroup", "private", "protocol", "public", "repeat",
-+    "rethrows", "return", "self", "static", "struct", "subscript", "super", "switch", "throw",
-+    "throws", "true", "try", "typealias", "var", "where", "while",
-+  ]
+@@ -20,7 +20,9 @@
+ import posixpath
+ import re
+ import shutil
++import sys
+ from typing import Any, Optional
 +
-+  package enum GeneratorError: Error, CustomStringConvertible, Equatable {
-     case invalidArguments(String)
-     case invalidJSON(String)
-+    case invalidIdentifier(context: String, value: String)
-+    case invalidSchemaURI(context: String, value: String)
-+    case invalidDocComment(context: String, value: String)
-+    case duplicatePropertyName(propertyName: String, componentName: String)
+ import yaml
  
--    var description: String {
-+    package var description: String {
-       switch self {
-       case .invalidArguments(let message):
-         return "Invalid arguments: \(message)"
-       case .invalidJSON(let path):
-         return "Expected JSON object at \(path)"
-+      case .invalidIdentifier(let context, let value):
-+        return "Invalid Swift identifier for \(context): \(String(reflecting: value))"
-+      case .invalidSchemaURI(let context, let value):
-+        return "Invalid schema URI for \(context): \(String(reflecting: value))"
-+      case .invalidDocComment(let context, let value):
-+        return "Invalid doc comment for \(context): \(String(reflecting: value))"
-+      case .duplicatePropertyName(let propertyName, let componentName):
-+        return
-+          "Duplicate generated property name \(String(reflecting: propertyName)) "
-+          + "for component \(String(reflecting: componentName))"
-       }
-     }
-   }
+ from a2ui.core import A2uiValidationError, CatalogApi
+@@ -30,6 +32,32 @@
+ _VERSION_SEGMENT = re.compile(r"v\d+([._]\d+)*")
  
--  static func main() throws {
--    let args = Array(CommandLine.arguments.dropFirst())
-+  package static func run(arguments: [String]) throws {
-     var target: String?
-     var repoRootPath: String?
-     var outputPath: String?
  
-     var index = 0
--    while index < args.count {
--      switch args[index] {
-+    while index < arguments.count {
-+      switch arguments[index] {
-       case "--target":
-         index += 1
--        if index < args.count { target = args[index] }
-+        if index < arguments.count { target = arguments[index] }
-       case "--repo-root":
-         index += 1
--        if index < args.count { repoRootPath = args[index] }
-+        if index < arguments.count { repoRootPath = arguments[index] }
-       case "--output":
-         index += 1
--        if index < args.count { outputPath = args[index] }
-+        if index < arguments.count { outputPath = arguments[index] }
-       default:
--        throw GeneratorError.invalidArguments("Unknown flag '\(args[index])'")
-+        throw GeneratorError.invalidArguments("Unknown flag '\(arguments[index])'")
-       }
-       index += 1
-     }
-@@ -96,14 +117,171 @@ enum A2UISchemaGenerator {
-     return dict
-   }
++class _PlainKey(str):
++    """A top-level frontmatter key, which is written without quotes."""
++
++
++class _FrontmatterDumper(yaml.Dumper):
++    """Writes every string double-quoted, apart from the top-level keys.
++
++    PyYAML quotes a string only when YAML 1.1 would read it as something else.
++    A string such as `1e3` or `0o17` is a number in YAML 1.2 only, so PyYAML
++    leaves it plain and a YAML 1.2 parser reads it back as a number. Quoting
++    every string keeps it a string for both.
++    """
++
++
++def _represent_quoted_str(dumper: yaml.Dumper, data: str) -> yaml.ScalarNode:
++    return dumper.represent_scalar("tag:yaml.org,2002:str", data, style='"')
++
++
++def _represent_plain_key(dumper: yaml.Dumper, data: _PlainKey) -> yaml.ScalarNode:
++    return dumper.represent_scalar("tag:yaml.org,2002:str", str(data))
++
++
++_FrontmatterDumper.add_representer(str, _represent_quoted_str)
++_FrontmatterDumper.add_representer(_PlainKey, _represent_plain_key)
++
++
+ def _clean_catalog_name(catalog: Any) -> str:
+     """Derives a clean, LLM-friendly catalog name from a catalog ID or URL."""
+     raw_id = getattr(catalog, "catalog_id", "basic")
+@@ -154,13 +182,17 @@ def filename(self, value: str) -> None:
+     def to_markdown(self) -> str:
+         """Serializes skill object back to complete markdown string with YAML frontmatter."""
+         fm: dict[str, Any] = {
+-            "name": self.name,
+-            "description": self.description,
++            _PlainKey("name"): self.name,
++            _PlainKey("description"): self.description,
+         }
+         if self.metadata:
+-            fm["metadata"] = self.metadata
++            fm[_PlainKey("metadata")] = self.metadata
  
--  private static func formatEmbeddedJSON(_ dict: [String: Any], indent: Int) throws -> String {
-+  // MARK: - Validation & Escaping Helpers
+-        yaml_str = yaml.dump(fm, sort_keys=False).strip()
++        # A width this large keeps each value on one line: PyYAML would
++        # otherwise fold a long double-quoted string with line continuations.
++        yaml_str = yaml.dump(
++            fm, Dumper=_FrontmatterDumper, sort_keys=False, width=sys.maxsize
++        ).strip()
+         return f"---\n{yaml_str}\n---\n\n{self.content.strip()}\n"
+ 
+     def __str__(self) -> str:
+```
+
+**File**: `python/a2ui_agent/tests/skill/test_skill_generator.py` (modified, +56/-0)
+```diff
+@@ -19,6 +19,8 @@
+ import unittest
+ from unittest.mock import MagicMock
+ 
++import yaml
 +
-+  private static func isASCIIIdentifierStart(_ scalar: Unicode.Scalar) -> Bool {
-+    (0x41...0x5A).contains(scalar.value)
-+      || (0x61...0x7A).contains(scalar.value)
-+      || scalar.value == 0x5F
-+  }
+ from a2ui.core import A2uiValidationError, Catalog
+ from a2ui.inference_formats.direct_json import DirectJsonFormat
+ from a2ui.inference_formats.express import ExpressFormat
+@@ -369,5 +371,59 @@ def test_direct_json_skills_hold_the_protocol_schemas_once(self):
+         self.assertEqual(snippet.count(catalog_section), 2)
+ 
+ 
++class TestSkillFrontmatter(unittest.TestCase):
++    """Tests the YAML frontmatter that Skill.to_markdown() writes."""
 +
-+  private static func isASCIIIdentifierContinue(_ scalar: Unicode.Scalar) -> Bool {
-+    isASCIIIdentifierStart(scalar) || (0x30...0x39).contains(scalar.value)
-+  }
++    def test_to_markdown_double_quotes_frontmatter_strings(self):
++        """Strings a YAML 1.2 parser would read as numbers are written quoted."""
++        skill_obj = Skill(
++            name="a2ui",
++            description="1e3",
++            content="body",
++            metadata={"version": "0o17"},
++        )
 +
-+  private static func isDisallowedControlOrSeparator(_ scalar: Unicode.Scalar) -> Bool {
-+    switch scalar.properties.generalCategory {
-+    case .control, .format, .lineSeparator, .paragraphSeparator:
-+      return true
-+    default:
-+      return false
-+    }
-+  }
++        self.assertEqual(
++            skill_obj.to_markdown(),
++            '---\nname: "a2ui"\ndescription: "1e3"\nmetadata:\n'
++            '  "version": "0o17"\n---\n\nbody\n',
++        )
 +
-+  private static func escapeControlScalar(_ scalar: Unicode.Scalar) -> String? {
-+    switch scalar.value {
-+    case 0x00:
-+      return "\\0"
-+    case 0x09:
-+      return "\\t"
-+    case 0x0A:
-+      return "\\n"
-+    case 0x0D:
-+      return "\\r"
-+    default:
-+      guard isDisallowedControlOrSeparator(scalar) else { return nil }
-+      let hex = String(scalar.value, radix: 16, uppercase: true)
-+      let padded = hex.count < 4 ? String(repeating: "0", count: 4 - hex.count) + hex : hex
-+      return "\\u{\(padded)}"
-+    }
-+  }
++    def test_to_markdown_writes_long_description_on_one_line(self):
++        """A long value is not folded across lines."""
++        description = " ".join(["Builds flight search and booking screens."] * 6)
++        self.assertGreater(len(description), 200)
 +
-+  package static func validateIdentifier(
++        markdown = Skill(
++            name="a2ui", description=description, content="body"
++        ).to_markdown()
++
++        self.assertIn(f'description: "{description}"\n', markdown)
++
++    def test_to_markdown_frontmatter_round_trips(self):
++        """Every value reads back unchanged, and only strings are quoted."""
++        description = 'Use when building:\na "quoted" value and a \\ backslash'
++        metadata = {
++            "ratio": "1.5e3",
++            "tags": ["a", "2026-01-01"],
++            "nested": {"count": 3, "enabled": True},
++        }
++
++        markdown = Skill(
++            name="a2ui", description=description, content="body", metadata=metadata
++        ).to_markdown()
++        header = markdown.split("---\n")[1]
++
++        self.assertEqual(
++            yaml.safe_load(header),
++            {"name": "a2ui", "description": description, "metadata": metadata},
++        )
++        self.assertIn('  "ratio": "1.5e3"\n', header)
++        self.assertIn('    "count": 3\n', header)
++        self.assertIn('    "enabled": true\n', header)
++        # The quoting is private to the skill writer.
++        self.assertEqual(yaml.dump({"a": "1e3"}), "a: 1e3\n")
++
++
+ if __name__ == "__main__":
+     unittest.main()
 ```
 
 ---
 
-### Incident Patch 2: `c57a959e` (2026-12-02)
-**Commit Message**: docs(blueprints): document swift/swiftui adapter overrides and missing commits (#4366)
-
-Fixes #4365
+### Incident Patch 2: `c7459da9` (2026-12-03)
+**Commit Message**: docs(spec): fix checks examples in the v0.9 and v0.9.1 protocol docs to match CheckRule (#4557)
 
 ## Summary
 
-Updates `blueprints/codebases/swift/swiftui/codebase.blueprint.md` to
-match the `swift/swiftui` and `swift/core` implementation on `main`.
-Replaces the outdated generic bullets with concrete architecture notes,
-conformance test coverage, and local technical decisions explaining why
-both commit pins remain behind `HEAD`.
-
-## Reviewer Focus
-
-- Both `module_blueprint_commit` (`b1dd6507`) and
-`implemented_features.node_resolution` (`b161f9bd`, matching
-`swift/core`) stay at their pre-gap commits. Advancing `node_resolution`
-past `9055207b` or `24d1bf9c` would mask two unmet adapter rules in
-`swift/swiftui`: eager `(node.properties, node.metadata)` reads in
-`ComponentNodeView.body` and unconditional `properties["accessibility"]`
-fallback in `Node.explicitAccessibilityAttributes`.
-- Under placeholder filtering (`28f0a416`), `A2UIRow` and `A2UIColumn`
-filter children via `Node.renderedChildren(for:in:defaultCatalogID:)`.
-By contrast, `A2UIList` keeps unfiltered children inside `LazyVStack`
-and `LazyHStack`, which leave no gap for `EmptyView` children
-(`b36f1a6d1`).
+Correct the `checks` examples in
+`specification/v0_9/docs/a2ui_protocol.md` and
+`specification/v0_9_1/docs/a2ui_protocol.md` so that each check wraps
+its function call in `condition`, as `CheckRule` requires. A review
+thread on #654 reported the missing `condition` wrapper in the v0.9
+contact-form example and was never addressed.
 
 ## Changes
 
+- "Example Stream" (`updateComponents` line): the two checks on
+`email_field` and the one on `phone_field` change from `{"call": ...,
+"args": ..., "message": ...}` to `{"condition": {"call": ..., "args":
+...}, "message": ...}`. Nothing else on the line changes.
+- "Registered functions" snippet: the two zip-code checks are wrapped in
+`condition` the same way.
+- The same two edits apply to both the v0.9 and the v0.9.1 doc. The
+v0.9.1 line keeps its own `version` and `catalogId` strings.
 
-**File**: `blueprints/codebases/swift/swiftui/codebase.blueprint.md` (modified, +66/-7)
+**File**: `specification/v0_9/docs/a2ui_protocol.md` (modified, +11/-7)
 ```diff
-@@ -17,18 +17,77 @@ local_development:
- The native SwiftUI rendering adaptation layer for A2UI.
+@@ -289,7 +289,7 @@ The following example demonstrates a complete interaction to render a Contact Fo
  
- - **A2UISwiftUI** (`swift/swiftui/Sources/A2UISwiftUI`): Bridge layer hosting the root `Surface`
--  view, recursive `ComponentNodeView`, dynamic binding helpers, and theme injection.
-+  view, recursive `ComponentNodeView`, `A2UIAccessibilityModifier`, dynamic binding helpers, and
-+  SwiftUI environment propagation (`a2uiTheme`, `a2uiSurfaceMetadata`, `a2uiCatalogs`,
-+  `a2uiDefaultCatalogID`).
- - **BasicCatalogSwiftUI** (`swift/swiftui/Sources/BasicCatalog`): Native SwiftUI component
-   implementations conforming to `ComponentImplementation` for all Basic Catalog elements.
--- **Swift Testing**: Validates view instantiation, property binding, dynamic child lists,
--  theme propagation, and stress scenarios.
-+- **Swift Testing** (`swift/swiftui/Tests/A2UISwiftUITests`): Unit and shared adapter conformance
-+  tests (`AdapterConformanceTests` running `core/adapter_conformance.yaml`,
-+  `adapter/adapter_conformance_v0_9.yaml`, and `core/accessibility.yaml` across resolved-node and
-+  hosted platform view drivers, `MarkdownSubsetConformanceTests` running
-+  `adapter/markdown_subset.yaml`, and `E2EScenarioTests` running `e2e/**/*.yaml`).
+ ```jsonl
+ {"version": "v0.9", "createSurface":{"surfaceId":"contact_form_1","catalogId":"https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json"}}
+-{"version": "v0.9", "updateComponents":{"surfaceId":"contact_form_1","components":[{"id":"root","component":"Card","child":"form_container"},{"id":"form_container","component":"Column","children":["header_row","name_row","email_group","phone_group","pref_group","divider_1","newsletter_checkbox","submit_button"],"justify":"start","align":"stretch"},{"id":"header_row","component":"Row","children":["header_icon","header_text"],"align":"center"},{"id":"header_icon","component":"Icon","name":"mail"},{"id":"header_text","component":"Text","text":"# Contact Us","variant":"h2"},{"id":"name_row","component":"Row","children":["first_name_group","last_name_group"],"justify":"spaceBetween"},{"id":"first_name_group","component":"Column","children":["first_name_label","first_name_field"],"weight":1},{"id":"first_name_label","component":"Text","text":"First Name","variant":"caption"},{"id":"first_name_field","component":"TextField","label":"First Name","value":{"path":"/contact/firstName"},"variant":"shortText"},{"id":"last_name_group","component":"Column","children":["last_name_label","last_name_field"],"weight":1},{"id":"last_name_label","component":"Text","text":"Last Name","variant":"caption"},{"id":"last_name_field","component":"TextField","label":"Last Name","value":{"path":"/contact/lastName"},"variant":"shortText"},{"id":"email_group","component":"Column","children":["email_label","email_field"]},{"id":"email_label","component":"Text","text":"Email Address","variant":"caption"},{"id":"email_field","component":"TextField","label":"Email","value":{"path":"/contact/email"},"variant":"shortText","checks":[{"call":"required","args":{"value":{"path":"/contact/email"}},"message":"Email is required."},{"call":"email","args":{"value":{"path":"/contact/email"}},"message":"Please enter a valid email address."}]},{"id":"phone_group","component":"Column","children":["phone_label","phone_field"]},{"id":"phone_label","component":"Text","text":"Phone Number","variant":"caption"},{"id":"phone_field","component":"TextField","label":"Phone","value":{"path":"/contact/phone"},"variant":"shortText","checks":[{"call":"regex","args":{"value":{"path":"/contact/phone"},"pattern":"^\\d{10}$"},"message":"Phone number must be 10 digits."}]},{"id":"pref_group","component":"Column","children":["pref_label","pref_picker"]},{"id":"pref_label","component":"Text","text":"Preferred Contact Method","variant":"caption"},{"id":"pref_picker","component":"ChoicePicker","variant":"mutuallyExclusive","options":[{"label":"Email","value":"email"},{"label":"Phone","value":"phone"},{"label":"SMS","value":"sms"}],"value":{"path":"/contact/preference"}},{"id":"divider_1","component":"Divider","axis":"horizontal"},{"id":"newsletter_checkbox","component":"CheckBox","label":"Subscribe to our newsletter","value":{"path":"/contact/subscribe"}},{"id":"submit_button_label","component":"Text","text":"Send Message"},{"id":"submit_button","component":"Button","child":"submit_button_label","variant":"primary","action":{"event":{"name":"submitContactForm","context":{"formId":"contact_form_1","clientTime":{"call":"formatDate","args":{"value": "2026-02-02T15:17:00Z", "format": "E MMM d, YYYY h:mm a"},"returnType":"string"},"isNewsletterSubscribed":{"path":"/contact/subscribe"}}}}}]}}
++{"version": "v0.9", "updateComponents":{"surfaceId":"contact_form_1","components":[{"id":"root","component":"Card","child":"form_container"},{"id":"form_container","component":"Column","children":["header_row","name_row","email_group","phone_group","pref_group","divider_1","newsletter_checkbox","submit_button"],"justify":"start","align":"stretch"},{"id":"header_row","component":"Row","children":["header_icon","header_text"],"align":"center"},{"id":"header_icon","component":"Icon","name":"mail"},{"id":"header_text","component":"Text","text":"# Contact Us","variant":"h2"},{"id":"name_row","component":"Row","children":["first_name_group","last_name_group"],"justify":"spaceBetween"},{"id":"first_name_group","component":"Column","children":["first_name_label","first_name_field"],"weight":1},{"id":"first_name_label","component":"Text","text":"First Name","variant":"caption"},{"id":"first_name_field","component":"TextField","label":"First Name","value":{"path":"/contact/firstName"},"variant":"shortText"},{"id":"last_name_group","component":"Column","children":["last_name_label","last_name_field"],"weight":1},{"id":"last_name_label","component":"Text","text":"Last Name","variant":"caption"},{"id":"last_name_field","component":"TextField","label":"Last Name","value":{"path":"/contact/lastName"},"variant":"shortText"},{"id":"email_group","component":"Column","children":["email_label","email_field"]},{"id":"email_label","component":"Text","text":"Ema
+```
+
+**File**: `specification/v0_9_1/docs/a2ui_protocol.md` (modified, +11/-7)
+```diff
+@@ -286,7 +286,7 @@ The following example demonstrates a complete interaction to render a Contact Fo
  
- ## **Local Technical Decisions & Overrides**
- 
--- **Declarative View Construction**: Maps core node signals and bindings to SwiftUI `@State`,
--  `@ObservedObject`, or environment keys.
--- **Dynamic Catalog Registration**: Components register builders producing SwiftUI views
--  keyed by component type names.
-+- **Reactivity model**: `Surface` observes `SurfaceViewModel` via `@ObservedObject`, while each
-+  `Node` wraps an `@MainActor` Swift `Observation` `NodeBox` tracking `properties` and `metadata`
-+  separately.
-+- **Resolver ownership**: `SurfaceViewModel` in `A2UICore` instantiates `NodeResolver`, and only
-+  `SurfaceViewModel.dispose()` disposes it. `Surface` neither creates nor disposes a resolver on
-+  unmount, so removing the view leaves resolver subscriptions active until the view model is
-+  disposed ([a2ui_framework_adapter.blueprint.md](../../../modules/a2ui_framework_adapter.blueprint.md)
-+  §4.1 and §7 deviation).
-+- **Explicit view catalogs and lookup fallback**: Because `SurfaceViewModel` stays UI-independent
-+  with schema-only `AnyComponentAPI` catalogs and `Node` carries no `impl`, `Surface` takes
-+  view-carrying `catalogs: [Catalog<ComponentImplementation>]` alongside `viewModel` (with
-+  `Surface.init` defaulting `defaultCatalogID` to the first passed catalog rather than
-+  `viewModel.defaultCatalogID`, while `Surface.makeWithBasicCatalogs(viewModel:)` uses
-+  `viewModel.defaultCatalogID`), and does not inject `SurfaceViewModel` itself into
-+  `EnvironmentValues`. When neither `node.catalogID` nor `defaultCatalogID` holds `node.type`,
-+  `Surface.implementation(for:using:defaultCatalogID:)` falls back across all passed catalogs in
-+  sorted catalog-ID order
-+  ([a2ui_framework_adapter.blueprint.md](../../../modules/a2ui_framework_adapter.blueprint.md) §1,
-+  §4.1, §4.2, and §6 deviation).
-+- **Built-in Markdown without a host view hook**: `A2UIText` renders Markdown directly through
-+  Foundation `AttributedString` and `MarkdownBlockView`
-+  (`swift/swiftui/Sources/BasicCatalog/MarkdownBlockView.swift`). `Surface` publishes no ambient
-+  host-supplied Markdown view builder or markup renderer into the SwiftUI environment, so
-+  `module_blueprint_commit` stops before `2e3d9bc4`.
-+- **Unresolved placeholders without `fallbacks` API**: `Surface` renders `EmptyView()` before
-+  `rootNode` arrives, and `ComponentNodeView` renders `EmptyView()` for `.pending`,
-+  `.unknownType`, and `.cyclic` placeholders. `A2UIRow` and `A2UIColumn` filter children through
-+  `Node.renderedChildren(for:in:defaultCatalogID:)` so unresolved nodes take no spacing or
-+  `Spacer` slots (`28f0a416`), while `A2UIList` iterates unfiltered `node.children(for: "children")`
-+  with a `.frame(...)` wrapper per child and relies on `LazyVStack` and `LazyHStack` giving an
-+  `EmptyView` child no gap (measured in commit `b36f1a6d`). The `fallbacks` (`A2UIFallbacks`) API
-+  in [a2ui_framework_adapter.blueprint.md](../../../modules/a2ui_framework_adapter.blueprint.md)
-+  §4.4 and §8 (`32c03e3a`) is not yet implemented on `Surface`.
-+- **Eager node metadata observation in `ComponentNodeView`**: `Surface` injects
-+  `viewModel.metadata` into `EnvironmentValues.a2uiSurfaceMetadata`, `ComponentImplementation`
-+  carries static `metadata` (though `Node` exposes no `impl`, so views must look it up via
-+  `a2uiCatalogs`), and `ResolvedAction` forwards call-time action `metadata`. However,
-+  `ComponentNodeView.body` evaluates `(node.properties, node.metadata)` unconditionally on every
-+  render, so a `@metadata`-only update also invalidates views that read only `properties`
-+  ([a2ui_framework_adapter.blueprint.md](../../../modules/a2ui_framework_adapter.blueprint.md) §3 in
-+  `9055207b`, holding both module
+ ```jsonl
+ {"version": "v0.9.1", "createSurface":{"surfaceId":"contact_form_1","catalogId":"https://a2ui.org/specification/v0_9_1/catalogs/basic/catalog.json"}}
+-{"version": "v0.9.1", "updateComponents":{"surfaceId":"contact_form_1","components":[{"id":"root","component":"Card","child":"form_container"},{"id":"form_container","component":"Column","children":["header_row","name_row","email_group","phone_group","pref_group","divider_1","newsletter_checkbox","submit_button"],"justify":"start","align":"stretch"},{"id":"header_row","component":"Row","children":["header_icon","header_text"],"align":"center"},{"id":"header_icon","component":"Icon","name":"mail"},{"id":"header_text","component":"Text","text":"# Contact Us","variant":"h2"},{"id":"name_row","component":"Row","children":["first_name_group","last_name_group"],"justify":"spaceBetween"},{"id":"first_name_group","component":"Column","children":["first_name_label","first_name_field"],"weight":1},{"id":"first_name_label","component":"Text","text":"First Name","variant":"caption"},{"id":"first_name_field","component":"TextField","label":"First Name","value":{"path":"/contact/firstName"},"variant":"shortText"},{"id":"last_name_group","component":"Column","children":["last_name_label","last_name_field"],"weight":1},{"id":"last_name_label","component":"Text","text":"Last Name","variant":"caption"},{"id":"last_name_field","component":"TextField","label":"Last Name","value":{"path":"/contact/lastName"},"variant":"shortText"},{"id":"email_group","component":"Column","children":["email_label","email_field"]},{"id":"email_label","component":"Text","text":"Email Address","variant":"caption"},{"id":"email_field","component":"TextField","label":"Email","value":{"path":"/contact/email"},"variant":"shortText","checks":[{"call":"required","args":{"value":{"path":"/contact/email"}},"message":"Email is required."},{"call":"email","args":{"value":{"path":"/contact/email"}},"message":"Please enter a valid email address."}]},{"id":"phone_group","component":"Column","children":["phone_label","phone_field"]},{"id":"phone_label","component":"Text","text":"Phone Number","variant":"caption"},{"id":"phone_field","component":"TextField","label":"Phone","value":{"path":"/contact/phone"},"variant":"shortText","checks":[{"call":"regex","args":{"value":{"path":"/contact/phone"},"pattern":"^\\d{10}$"},"message":"Phone number must be 10 digits."}]},{"id":"pref_group","component":"Column","children":["pref_label","pref_picker"]},{"id":"pref_label","component":"Text","text":"Preferred Contact Method","variant":"caption"},{"id":"pref_picker","component":"ChoicePicker","variant":"mutuallyExclusive","options":[{"label":"Email","value":"email"},{"label":"Phone","value":"phone"},{"label":"SMS","value":"sms"}],"value":{"path":"/contact/preference"}},{"id":"divider_1","component":"Divider","axis":"horizontal"},{"id":"newsletter_checkbox","component":"CheckBox","label":"Subscribe to our newsletter","value":{"path":"/contact/subscribe"}},{"id":"submit_button_label","component":"Text","text":"Send Message"},{"id":"submit_button","component":"Button","child":"submit_button_label","variant":"primary","action":{"event":{"name":"submitContactForm","context":{"formId":"contact_form_1","clientTime":{"call":"formatDate","args":{"value": "2026-02-02T15:17:00Z", "format": "E MMM d, YYYY h:mm a"},"returnType":"string"},"isNewsletterSubscribed":{"path":"/contact/subscribe"}}}}}]}}
++{"version": "v0.9.1", "updateComponents":{"surfaceId":"contact_form_1","components":[{"id":"root","component":"Card","child":"form_container"},{"id":"form_container","component":"Column","children":["header_row","name_row","email_group","phone_group","pref_group","divider_1","newsletter_checkbox","submit_button"],"justify":"start","align":"stretch"},{"id":"header_row","component":"Row","children":["header_icon","header_text"],"align":"center"},{"id":"header_icon","component":"Icon","name":"mail"},{"id":"header_text","component":"Text","text":"# Contact Us","variant":"h2"},{"id":"name_row","component":"Row","children":["first_name_group","last_name_group"],"justify":"spaceBetween"},{"id":"first_name_group","component":"Column","children":["first_name_label","first_name_field"],"weight":1},{"id":"first_name_label","component":"Text","text":"First Name","variant":"caption"},{"id":"first_name_field","component":"TextField","label":"First Name","value":{"path":"/contact/firstName"},"variant":"shortText"},{"id":"last_name_group","component":"Column","children":["last_name_label","last_name_field"],"weight":1},{"id":"last_name_label","component":"Text","text":"Last Name","variant":"caption"},{"id":"last_name_field","component":"TextField","label":"Last Name","value":{"path":"/contact/lastName"},"variant":"shortText"},{"id":"email_group","component":"Column","children":["email_label","email_field"]},{"id":"email_label","component":"Text","te
 ```
 
 ---
 
-### Incident Patch 3: `23461e63` (2026-12-02)
-**Commit Message**: feat(samples): migrate restaurant_finder Flutter client to a2ui_flutter and material_ui (#4281)
+### Incident Patch 3: `34435bb3` (2026-12-04)
+**Commit Message**: fix(python/core): don't read a plain v0.8 string as a child reference (#4581)
 
-Migrates `samples/client/flutter/restaurant_finder` off the deprecated
-`genui` and `genui_a2a` packages to `a2ui_core`, `a2ui_flutter`, and
-`package:material_ui/material_ui.dart` on protocol v0.9.
+> Stacked on #4578. Review only the top commit; the base will move to
+`main` once #4578 merges.
+
+## Problem
+
+v0.8 catalogs don't declare which properties reference child components,
+so the Python core reads children by property name: `child`, `children`,
+`explicitList`, `entryPointChild` and similar. It also treated **any
+string property that equals the id of a component on the surface** as a
+child reference. An enum value can match an id by chance, and topology
+checks then give wrong answers. The two `core/validator_v0_8.yaml` cases
+added in #3344 show both failure modes:
+
+- `test_v08_topology_plain_string_property_not_treated_as_child_ref`:
+`Text.usageHint: h1` made an orphan component `h1` reachable, so the
+orphan error was missed.
+- `test_v08_topology_plain_string_property_does_not_close_cycle`: in the
+tree `root → h1 → title`, `title.usageHint: h1` closed a cycle back to
+`h1`, and the processor rejected a valid surface.
+
+Python listed both as expected failures. TypeScript passes them. Dart
+and Swift don't implement v0.8.
 
 ## Changes
 
-- **Dependencies**
-- In `samples/client/flutter/restaurant_finder/app/pubspec.yaml`,
-removed `genui`, `genui_a2a`, and unused `dartantic_ai`; added `a2a:
-^4.3.1`, `a2ui_core: ^0.8.0`, `a2ui_flutter: ^0.4.0`, `material_ui:
-^1.0.0`, and `uuid: ^4.5.2`.
-- In `samples/client/flutter/restaurant_finder/e2e_test/pubspec.yaml`,
-removed unused `genui` and `genui_a2a`.
-- (The Dart `>=3.13.0` / Flutter `>=3.47.0` SDK bump and Dart 3.13
-reformatting live in the bottom-of-stack PR `#4303`,
-`chore/flutter-sdk-3-13-format`.)
+- `is_v0_8_heuristic_child_prop_key` no longer matches a plain str
 
-- **A2A transport (`app/lib/src/a2a/a2a_connector.dart`)**
-- Replaced `genui_a2a`'s `A2uiAgentConnector` with a local
-`A2uiAgentConnector` backed by `package:a2a`'s `A2AClient` (configured
-with `X-A2A-Extensions: https://a2ui.org/a2a-extension/a2ui/v0.9`,
-deduplicated `_agentCardFuture` fetching, and a configurable
-`streamTimeout` defaulting to 60s), streaming `AgentToRende
-
-**File**: `samples/client/flutter/restaurant_finder/app/lib/main.dart` (modified, +1/-0)
+**File**: `python/a2ui_core/CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -12,5 +12,6 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
+@@ -3,6 +3,7 @@
+ - **BREAKING CHANGE**: `ValidationConfig.root_id` is now `str | None = None` instead of `str = "root"` (so `STRICT_VALIDATION.root_id` and `RELAXED_VALIDATION.root_id` are `None`), and `SurfaceComponentsModel.validate_components_update` overrides `surface.root_id` whenever `config.root_id is not None`. Recommended migration: callers that read `ValidationConfig().root_id` or `STRICT_VALIDATION.root_id` as the default root component ID should use `ROOT_ID` from `a2ui.core.schema`, `"root"`, or `surface.root_id` instead ([#4507](https://github.com/a2ui-project/a2ui/issues/4507), [#4556](https://github.com/a2ui-project/a2ui/pull/4556)).
+ - **BREAKING CHANGE**: `ExpressionParser` now validates non-empty, non-`@`-prefixed function names and named-argument identifiers as UAX #31 identifiers (`XID_Start` or `_`, followed by `XID_Continue`), raising `A2uiExpressionError` for path characters (`/`, `.`, `-`), digits or non-`XID_Start` starts, and empty argument names before `:`. Recommended migration: rename custom expression function and argument names to start with `XID_Start` or `_` and drop `/`, `.`, and `-` from function names ([#2838](https://github.com/a2ui-project/a2ui/issues/2838), [#4448](https://github.com/a2ui-project/a2ui/pull/4448)).
+ - Reject non-finite values (`NaN`, `Infinity`, `-Infinity`) in the basic catalog's `numeric`, `formatNumber`, `formatCurrency`, and `pluralize` functions, and return `""` (or `other` for `pluralize`) instead of raising `ValueError` when bound strings cannot be parsed as numbers ([#4460](https://github.com/a2ui-project/a2ui/issues/4460)).
++- (v0_8) Topology checks no longer read a plain string property as a child reference because it equals the id of a component on the surface. A v0.8 child is referenced only through a child property (`child`, `children`, `explicitList`, `entryPointChild`, `contentChild`, `template.componentId`, and similar) ([#3344](https://github.com/a2ui-project/a2ui/pull/3344), [#4581](https://github.com/a2ui-project/a2ui/pull/4581)).
  
-+export 'src/a2a/a2a_connector.dart' show A2uiAgentConnector;
- export 'src/main.dart';
- export 'src/session.dart';
+ ## 0.8.0 (2026-12-02)
+ 
 ```
 
-**File**: `samples/client/flutter/restaurant_finder/app/lib/src/a2a/a2a_connector.dart` (added, +183/-0)
+**File**: `python/a2ui_core/src/a2ui/core/state/component_model.py` (modified, +3/-2)
 ```diff
-@@ -0,0 +1,183 @@
-+// Copyright 2024 Google LLC
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//      https://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+import 'dart:async';
-+
-+import 'package:a2a/a2a.dart';
-+import 'package:a2ui_core/a2ui_core.dart';
-+import 'package:logging/logging.dart';
-+import 'package:uuid/uuid.dart';
-+
-+const String _a2uiExtensionUri = 'https://a2ui.org/a2a-extension/a2ui/v0.9';
-+
-+/// Transport glue that connects to the A2A restaurant finder agent using
-+/// `package:a2a` and streams A2UI v0.9 messages over SSE.
-+///
-+/// A2UI is transport-agnostic—this file is only needed to talk to the sample's
-+/// A2A backend, and you can replace it with any transport you prefer.
-+class A2uiAgentConnector {
-+  A2uiAgentConnector({
-+    required this.url,
-+    A2AClient? client,
-+    this.streamTimeout = const Duration(seconds: 60),
-+  }) : _client =
-+           client ??
-+           A2AClient(
-+             url.toString(),
-+             customHeaders: const {'X-A2A-Extensions': _a2uiExtensionUri},
-+             agentCardBackgroundFetch: false,
-+           );
-+
-+  final Uri url;
-+  final Duration streamTimeout;
-+  final A2AClient _client;
-+  final Logger _logger = Logger('A2uiAgentConnector');
-+  final Uuid _uuid = const Uuid();
-+
-+  Future<void>? _agentCardFuture;
-+  String? _taskId;
-+  String? _contextId;
-+
-+  /// Sends a text turn to the A2A agent and yields its A2UI messages.
-+  Stream<AgentToRendererMessage> sendText(
-+    String text, {
-+    Map<String, Object?>? clientCapabilities,
-+  }) => _sendParts([
-+    A2ATextPart()..text = text,
-+  ], clientCapabilities: clientCapabilities);
-+
-+  /// Sends a resolved A2UI data payload (e.g. an action) to the A2A agent.
-+  Stream<AgentToRendererMessage> sendData(
-+    Map<String, Object?> data, {
-+    Map<String, Object?>? clientCapabilities,
-+  }) => _sendParts([
-+    A2ADataPart()..data = data,
-+  ], clientCapabilities: clientCapabilities);
-+
-+  Stream<AgentToRendererMessage> _sendParts(
-+    List<A2APart> parts, {
-+    Map<String, Object?>? clientCapabilities,
-+  }) async* {
-+    final Future<void> fetch = _agentCardFuture ??= _client
-+        .getAgentCard()
-+        .timeout(const Duration(seconds: 30));
-+    try {
-+      await fetch;
-+    } catch (_) {
-+      if (identical(_agentCardFuture, fetch)) {
-+        _agentCardFuture = null;
-+      }
-+      rethrow;
-+    }
-+
-+    final message = A2AMessage()
-+      ..messageId = _uuid.v4()
-+      ..role = 'user'
-+      ..parts = parts
-+      ..referenceTaskIds = _taskId == null ? null : [_taskId!]
-+      ..contextId = _contextId
-+      ..metadata = clientCapabilities == null
-+          ? null
-+          : {'a2uiClientCapabilities': clientCapabilities};
-+
-+    final params = A2AMessageSendParams()
-+      ..message = message
-+      ..extensions = [_a2uiExtensionUri];
-+
-+    await for (final A2ASendStreamMessageResponse event
-+        in _client.sendMessageStream(params).timeout(streamTimeout)) {
-+      for (final AgentToRendererMessage msg in _handleEvent(event)) {
-+        yield msg;
-+      }
-+    }
-+  }
-+
-+  Iterable<AgentToRendererMessage> _handleEvent(
-+    A2ASendStreamMessageResponse event,
-+  ) sync* {
-+    if (event.isError) {
-+      final A2AError? error = event is A2AJSONRPCErrorResponseSSM
-+          ? event.error
-+          : null;
-+      final int? code = error?.rpcErrorCode;
-+      final Object detail = code == null
-+          ? (error ?? event)
-+          : A2AError.asString(code);
-+      throw StateError('A2A Error: $detail');
-+    }
-+
-+    if (event is! A2ASendStreamMessageSuccessResponse) {
-+      return;
-+    }
-+    final Object? result = event.result;
-+
-+    if (result is A2ATaskStatusUpdateEvent) {
-+      _taskId = result.taskId;
-+      _contextId = result.contextId;
-+      final A2ATaskStatus? status = result.status;
-+      final A2ATaskState? state = status?.state;
-+      if (state == A2ATaskState.failed ||
-+          state == A2ATaskState.canceled ||
-+          state == A2ATaskState.rejected) {
-+        throw StateError('A2A Error: $state: ${status?.message}');
-+      }
-+      if (status?.message case final A2AMessage message) {
-+        yield* _processParts(message.parts);
-+      }
-+    } else if (result is A2ATask) {
-+      _taskId = result.id;
-+      _contextId = result.contextId;
-+      if (result.status.message case final A2AMessage message) {
-+        yield* _processParts(message.parts);
-+      }
-+      if (result.artifacts case final List<A2AArtifact> artifacts) {
-+        for (final artifact in artifacts) {
-+   
+@@ -128,9 +128,10 @@ def is_v0_8_heuristic_child_prop_key(
+         )
+     elif isinstance(val, dict):
+         return any(k in val for k in (CHILD_KEY, COMPONENT_ID_KEY))
+-    elif isinstance(val, str) and known_ids is not None:
+-        return val in known_ids
+ 
++    # A plain string is a child reference only under a child property name,
++    # checked above. Matching a component id is not enough: an enum such as
++    # Text.usageHint may name one by chance.
+     return False
+ 
+ 
 ```
 
-**File**: `samples/client/flutter/restaurant_finder/app/lib/src/main.dart` (modified, +3/-2)
+**File**: `python/a2ui_core/tests/conformance/suite_registry.py` (modified, +1/-10)
 ```diff
-@@ -12,9 +12,8 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
+@@ -129,13 +129,4 @@ def owner_for_case(rel_path: str, action: object) -> str | None:
  
--// ignore: deprecated_member_use, see https://github.com/a2ui-project/a2ui/issues/3235
--import 'package:flutter/material.dart';
- import 'package:logging/logging.dart';
-+import 'package:material_ui/material_ui.dart';
- 
- import 'screen.dart';
- 
-@@ -59,6 +58,8 @@ class _RestaurantFinderAppState extends State<RestaurantFinderApp> {
-         ),
-         useMaterial3: true,
-       ),
-+      // RestaurantScreen's state renders the UI via `_buildContent`, with
-+      // `_buildSurfaces` handling the A2UI surface rendering.
-       home: RestaurantScreen(
-         onToggleTheme: _toggleTheme,
-         themeMode: _themeMode,
+ # Individual `<suite>#<case>` entries that exercise a real behavioural gap in
+ # the Python core SDK. Executed strictly and recorded as `xfailed`.
+-EXPECTED_FAILURES: dict[str, str] = {
+-    "core/validator_v0_8.yaml#test_v08_topology_plain_string_property_not_treated_as_child_ref": (
+-        "Python core v0.8 topology checks read a string property as a child"
+-        " reference when it names a component on the surface."
+-    ),
+-    "core/validator_v0_8.yaml#test_v08_topology_plain_string_property_does_not_close_cycle": (
+-        "Python core v0.8 topology checks read a string property as a child"
+-        " reference when it names a component on the surface."
+-    ),
+-}
++EXPECTED_FAILURES: dict[str, str] = {}
 ```
 
-**File**: `samples/client/flutter/restaurant_finder/app/lib/src/primitives.dart` (modified, +1/-2)
+**File**: `python/a2ui_core/tests/test_component_graph_bound.py` (modified, +46/-15)
 ```diff
-@@ -12,8 +12,7 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
+@@ -56,9 +56,9 @@
+                 "allowedParents": ["Strict", "Box", "Surface"],
+             },
+             "Header": {"type": "object", "allowedParents": ["Box"]},
+-            # A type with no reference fields, whose children are guessed from
+-            # its properties (the legacy v0.8 heuristic): `note` names a child
+-            # when it names a component the surface holds.
++            # A type with no reference fields, whose children are read from its
++            # properties (the legacy v0.8 heuristic). `note` is a plain string,
++            # which is not a child even when it names a component.
+             "Leaf": {
+                 "type": "object",
+                 "properties": {"note": {"type": "string"}},
+@@ -489,14 +489,20 @@ def processor() -> MessageProcessor:
+         assert _components(incremental) == _components(whole), (seed, step)
  
--// ignore: deprecated_member_use, see https://github.com/a2ui-project/a2ui/issues/3235
--import 'package:flutter/material.dart';
-+import 'package:material_ui/material_ui.dart';
  
- class ThemeToggleButton extends StatelessWidget {
-   const ThemeToggleButton({required this.themeMode, required this.onToggle});
-```
-
-**File**: `samples/client/flutter/restaurant_finder/app/lib/src/screen.dart` (modified, +12/-8)
-```diff
-@@ -12,9 +12,9 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
- 
--// ignore: deprecated_member_use, see https://github.com/a2ui-project/a2ui/issues/3235
--import 'package:flutter/material.dart';
--import 'package:genui/genui.dart';
-+import 'package:a2ui_core/a2ui_core.dart';
-+import 'package:a2ui_flutter/a2ui_flutter.dart';
-+import 'package:material_ui/material_ui.dart';
- 
- import 'primitives.dart';
- import 'session.dart';
-@@ -162,11 +162,15 @@ class _RestaurantScreenState extends State<RestaurantScreen> {
-                   controller: _scrollController,
-                   padding: const EdgeInsets.all(12),
-                   itemCount: surfaceIds.length,
--                  itemBuilder: (context, i) => Surface(
--                    surfaceContext: _session.surfaceHost.contextFor(
--                      surfaceIds[i],
--                    ),
--                  ),
-+                  itemBuilder: (context, i) {
-+                    final SurfaceModel<ComponentImplementation>? surface =
-+                        _session.surfaceFor(surfaceIds[i]);
-+                    if (surface == null) return const SizedBox.shrink();
-+                    return A2uiSurface(
-+                      key: ObjectKey(surface),
-+                      surface: surface,
-+                    );
-+                  },
-                 ),
-         ),
-       ],
-```
-
-**File**: `samples/client/flutter/restaurant_finder/app/lib/src/session.dart` (modified, +84/-77)
-```diff
-@@ -14,41 +14,45 @@
- 
- import 'dart:async';
- 
-+import 'package:a2ui_core/a2ui_core.dart';
-+import 'package:a2ui_flutter/a2ui_flutter.dart';
-+import 'package:a2ui_flutter/v0_9/basic_catalog.dart';
- import 'package:flutter/foundation.dart';
--import 'package:genui/genui.dart';
--import 'package:genui_a2a/genui_a2a.dart';
- import 'package:logging/logging.dart';
- 
-+import 'a2a/a2a_connector.dart';
- import 'primitives.dart';
- 
- const String defaultServerUrl = 'http://localhost:10002';
- 
--// https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json
--// https://a2ui.org/specification/v0_9/standard_catalog.json
--
- class RestaurantSession extends ChangeNotifier {
--  RestaurantSession({String serverUrl = defaultServerUrl}) {
--    final List<Catalog> catalogs = [
--      BasicCatalogItems.asCatalog().copyWith(catalogId: _agentCatalogId),
--    ];
--    _connector = A2uiAgentConnector(url: Uri.parse(serverUrl));
--    _surfaceController = SurfaceController(catalogs: catalogs);
--    _init();
-+  RestaurantSession({
-+    String serverUrl = defaultServerUrl,
-+    A2uiAgentConnector? connector,
-+  }) {
-+    final CatalogImplementation catalog = basicCatalog();
-+    _connector = connector ?? A2uiAgentConnector(url: Uri.parse(serverUrl));
-+    _processor = MessageProcessor<ComponentImplementation>(
-+      catalogs: [catalog],
-+      defaultVersion: A2uiProtocolVersion.v0_9,
-+    );
-+    _capabilities = _processor
-+        .getRendererCapabilities(
-+          const CapabilitiesOptions(versions: [A2uiProtocolVersion.v0_9]),
-+        )
-+        .toJson();
-+    _actionSub = _processor.model.onAction.subscribe(_handleActionFromSurface);
-+    _createdSub = _processor.model.onSurfaceCreated.subscribe(
-+      (_) => notifyListeners(),
-+    );
-+    _deletedSub = _processor.model.onSurfaceDeleted.subscribe(
-+      (_) => notifyListeners(),
-+    );
-   }
- 
--  // The agent advertises its catalog under this id (see the Python
--  // BasicCatalog provider). The Dart `BasicCatalogItems.asCatalog()` defaults
--  // to `.../standard_catalog.json`, so we override the id to match.
--  //
--  // Catalog id is already fixed in genui at main branch, so, as soon
--  // as this fix gets released, the override will no longer be needed.
--  static const String _agentCatalogId =
--      'https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json';
--
-   late final A2uiAgentConnector _connector;
--  late final SurfaceController _surfaceController;
--
--  SurfaceHost get surfaceHost => _surfaceController;
-+  late final MessageProcessor<ComponentImplementation> _processor;
-+  late final Map<String, Object?> _capabilities;
- 
-   bool _isRequesting = false;
-   bool get isRequesting => _isRequesting;
-@@ -64,45 +68,30 @@ class RestaurantSession extends ChangeNotifier {
-   String? _error;
-   String? get error => _error;
- 
--  Iterable<String> get activeSurfaceIds => _surfaceController.activeSurfaceIds;
--
--  final _logger = Logger('RestaurantSession');
--  Timer? _loadingTimer;
--
--  late final StreamSubscription<A2uiMessage> _a2uiSub;
--  late final StreamSubscription<String> _textSub;
--  late final StreamSubscription<ChatMessage> _submitSub;
--  late final StreamSubscription<Object> _errorSub;
--  late final StreamSubscription<SurfaceUpdate> _surfaceSub;
--
--  void _init() {
--    _a2uiSub = _connector.stream.listen(_handleUiFromAgent);
--    _textSub = _connector.textStream.listen(_handleTextFromAgent);
--    _submitSub = _surfaceController.onSubmit.listen(_handleSubmitFromSurface);
--    _errorSub = _connector.errorStream.listen(_handleError);
--    _surfaceSub = _surfaceController.surfaceUpdates.listen(_onSurfaceChanged);
--  }
--
--  void _handleSubmitFromSurface(ChatMessage message) {
--    _sendMessageToAgent(message);
--  }
--
--  void _handleUiFromAgent(A2uiMessage message) {
--    _surfaceController.handleMessage(message);
--  }
-+  Iterable<String> get activeSurfaceIds =>
-+      _processor.model.allSurfaces.map((s) => s.id);
- 
--  void _handleTextFromAgent(String text) {
--    _logger.info('Text from agent: $text');
--  }
-+  SurfaceModel<ComponentImplementation>? surfaceFor(String surfaceId) =>
-+      _processor.model.getSurface(surfaceId);
- 
--  void _handleError(Object err) {
--    _error = err.toString();
--    _logger.severe('Error from agent', err, StackTrace.current);
--    notifyListeners();
--  }
-+  final Logger _logger = Logger('RestaurantSession');
-+  Timer? _loadingTimer;
- 
--  void _onSurfaceChanged(SurfaceUpdate _) {
--    notifyListeners();
-+  StreamIterator<AgentToRendererMessage>? _activeIterator;
-+  late final Subscription _actionSub;
-+  late final Subscription _createdSub;
-+  late final Subscription _deletedSub;
-+
-+  void _handleActionFromSurface(A2uiRendererAction action) {
-+    final Map<String, Object?> payload = ActionMessage(
-+      version: A2uiProtocolVersion.v0_9.jsonValue,
-+      action: action,
-+    ).toJson();
-+    unawaited(
-+      _sendToAgent(
-+        () => _connector.sendData(payload, clientCapabilities: _capabilities),
-+      ),
-+    );
-   }
- 
-   void _s
-```
-
-**File**: `samples/client/flutter/restaurant_finder/app/pubspec.yaml` (modified, +5/-3)
-```diff
-@@ -22,12 +22,14 @@ environment:
- resolution: workspace
- 
- dependencies:
--  dartantic_ai: ^3.1.0
-+  a2a: ^4.3.1
-+  a2ui_core: ^0.10.0
-+  a2ui_flutter: ^0.6.0
-   flutter:
-     sdk: flutter
--  genui: ^0.8.0
--  genui_a2a: ^0.8.0
-   logging: ^1.3.0
-+  material_ui: ^1.0.0
-+  uuid: ^4.5.2
- 
- dev_dependencies:
-   flutter_test:
-```
-
-**File**: `samples/client/flutter/restaurant_finder/app/test/session_test.dart` (added, +201/-0)
-```diff
-@@ -0,0 +1,201 @@
-+// Copyright 2024 Google LLC
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//      https://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+import 'package:a2ui_core/a2ui_core.dart';
-+import 'package:a2ui_flutter/a2ui_flutter.dart';
-+import 'package:flutter_test/flutter_test.dart';
-+import 'package:material_ui/material_ui.dart';
-+import 'package:restaurant_finder_client/main.dart';
-+
-+const String _v09CatalogId =
-+    'https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json';
-+
-+class _FakeConnector implements A2uiAgentConnector {
-+  _FakeConnector(this._responses);
-+
-+  final List<List<AgentToRendererMessage>> _responses;
-+  final List<String> sentTexts = [];
-+  final List<Map<String, Object?>> sentPayloads = [];
-+  int _index = 0;
-+
-+  @override
-+  Uri get url => Uri.parse('http://localhost:10002');
-+
-+  @override
-+  Duration get streamTimeout => const Duration(seconds: 60);
-+
-+  @override
-+  Stream<AgentToRendererMessage> sendText(
-+    String text, {
-+    Map<String, Object?>? clientCapabilities,
-+  }) {
-+    sentTexts.add(text);
-+    return _nextResponse();
-+  }
-+
-+  @override
-+  Stream<AgentToRendererMessage> sendData(
-+    Map<String, Object?> data, {
-+    Map<String, Object?>? clientCapabilities,
-+  }) {
-+    sentPayloads.add(data);
-+    return _nextResponse();
-+  }
-+
-+  Stream<AgentToRendererMessage> _nextResponse() async* {
-+    final List<AgentToRendererMessage> batch = _responses[_index++];
-+    for (final message in batch) {
-+      yield message;
-+    }
-+  }
+-# A v0.8 `Text` has no reference fields, so its references are guessed: a
+-# string property naming a component the surface holds is one. Here `a`'s
+-# `usageHint` names `h1` once the surface holds a component with that id.
++# v0.8 catalogs declare no reference fields, so references are read by property
++# name. `a` is a `Card` whose `child` names `h1`, so it refers to `h1` before
++# and after the surface holds a component with that id.
+ V08_ROOT = {
+     "id": "root",
+     "component": {"Column": {"children": {"explicitList": ["a"]}}},
+ }
+ V08_A = {
++    "id": "a",
++    "component": {"Card": {"child": "h1"}},
 +}
++# A plain string that names a component is not a reference: `usageHint` is an
++# enum whose value `h1` is also the id of a component.
++V08_A_HINT = {
+     "id": "a",
+     "component": {"Text": {"text": {"literalString": "A"}, "usageHint": "h1"}},
+ }
+@@ -528,14 +534,14 @@ def _v08_message(components: list[dict[str, Any]]) -> dict[str, Any]:
+     return {"surfaceUpdate": {"surfaceId": "s1", "components": components}}
+ 
+ 
+-def test_v08_guessed_reference_closes_cycle_under_strict_config() -> None:
++def test_v08_reference_closes_cycle_under_strict_config() -> None:
+     processor = _v08_processor(STRICT_VALIDATION)
+     with pytest.raises(A2uiRecursionError):
+         processor.process_messages([_v08_message([V08_ROOT, V08_A, V08_H1_COLUMN])])
+ 
+ 
+ @pytest.mark.parametrize("config_name", sorted(CONFIGS))
+-def test_v08_guessed_reference_closes_cycle_under_deferred_config(
++def test_v08_reference_closes_cycle_under_deferred_config(
+     config_name: str,
+ ) -> None:
+     processor = _v08_processor(CONFIGS[config_name])
+@@ -545,29 +551,54 @@ def test_v08_guessed_reference_closes_cycle_under_deferred_config(
+     assert "h1" not in processor.model.get_surface("s1").components_model
+ 
+ 
+-def test_v08_guessed_reference_makes_component_reachable_under_strict_config() -> None:
++def test_v08_reference_makes_component_reachable_under_strict_config() -> None:
+     processor = _v08_processor(STRICT_VALIDATION)
+     processor.process_messages([_v08_message([V08_ROOT, V08_A, V08_H1_TEXT])])
+     assert "h1" in processor.model.get_surface("s1").components_model
+ 
+ 
++def test_v08_plain_string_naming_a_component_is_not_a_reference() -> None:
++    processor = _v08_processor(STRICT_VALIDATION)
++    with pytest.raises(A2uiError, match="h1"):
++        processor.process_messages([_v08_message([V08_ROOT, V08_A_HINT, V08_H1_TEXT])])
++    assert "h1" not in processor.model.get_surface("s1").components_model
 +
-+List<AgentToRendererMessage> _surfaceMessages({
-+  required String surfaceId,
-+  required String heading,
-+  String? buttonLabel,
-+  String? actionName,
-+}) {
-+  final components = <Map<String, Object?>>[
-+    {
-+      'id': 'root',
-+      'component': 'Column',
-+      'children': [
-+        'heading',
-+        if (buttonLabel != null && actionName != null) 'action-btn',
-+      ],
-+    },
-+    {'id': 'heading', 'component': 'Text', 'text': heading},
-+    if (buttonLabel != null && actionName != null) ...[
-+      {'id': 'action-label', 'component': 'Text', 'text': buttonLabel},
-+      {
-+        'id': 'action-btn',
-+        'component': 'Button',
-+        'child': 'action-label',
-+        'action': {
-+          'event': {'name': actionName},
-+        },
-+      },
-+    ],
-+  ];
 +
-+  return [
-+    AgentToRendererMessage.fromJson({
-+      'version': 'v0.9',
-+      'createSurface': {'surfaceId': surfaceId, 'catalogId': _v09CatalogId},
-+    }),
-+    AgentToRendererMessage.fromJson({
-+      'version': 'v0.9',
-+      'updateComponents': {'surfaceId': surfaceId, 'components': components},
-+    }),
-+  ];
-+}
++def test_v08_plain_string_naming_an_ancestor_does_not_close_cycle() -> None:
++    processor = _v08_processor(STRICT_VALIDATION)
++    root = {
++        "id": "root",
++        "component": {"Column": {"children": {"explicitList": ["h1"]}}},
++    }
++    h1 = {
++        "id": "h1",
++        "component": {"Column": {"children": {"explicitList": ["a"]}}},
++    }
++    processor.process_messages([_v08_message([root, h1, V08_A_HINT])])
++    assert "a" in processor.model.get_surface("s1").components_model
 +
-+void main() {
-+  testWidgets(
-+    'surface actions clear prior surfaces before rendering the next step',
-+    (tester) async {
-+      final connector = _FakeConnector([
-+        _surfaceMessages(
-+          surfaceId: 'default',
-+          heading: 'Golden Dragon',
-+          buttonLabel: 'Book Now',
-+          actionName: 'book_restaurant',
-+        ),
-+        _surfaceMessages(
-+          surfaceId: 'booking-form',
-+          heading: 'Book a Table at Golden Dragon',
-+          buttonLabel: 'Submit Reservation',
-+          actionName: 'submit_booking',
-+        ),
-+        _surfaceMessages(
-+          surfaceId: 'confirmation',
-+          heading: 'Reservation Confirmed',
-+        ),
-+      ]);
-+      final session = RestaurantSession(connector: connector);
-+      addTearDown(session.dispose);
 +
-+      await tester.pumpWidget(
-+        MaterialApp(
-+          home: Scaffold(
-+            body: ListenableBuilder(
-+              listenable: session,
-+              builder: (context, _) => ListView(
-+                children: [
-+                  for (final String id in session.activeSurfaceIds)
-+                    if (session.surfaceFor(id) case final surface?)
-+                      A2uiSurface(key: ObjectKey(surface), surface: surface),
-+                ],
-+              ),
-+            ),
-+          ),
-+        ),
-+      );
-+
-+      await session.sendMessage('Find me 3 Chinese restaurants in New York.');
-+      await tester.pumpAndSettle();
-+
-+      expect(session.activeSurfaceIds, ['default']);
-+      expect(find.text('Golden Dragon'), findsOneWidget);
-+      expect(find.text('Book Now'), findsOneWidget);
-+
-+      await tester.tap(find.text('Book Now'));
-+      await tester.pumpAndSettle();
-+
-+      expect(connector.sentPayloads, hasLength(1));
-+      expect(
-+        (connector.sentPayloads.single['action']
-+            as Map<String, Object?>?)?['na
+ @pytest.mark.parametrize("config_name", sorted(CONFIGS))
++@pytest.mark.parametrize("a", [V08_A, V08_A_HINT], ids=["card", "usage_hint"])
+ @pytest.mark.parametrize("h1", [V08_H1_COLUMN, V08_H1_TEXT], ids=["column", "text"])
+ @pytest.mark.parametrize("order", list(itertools.permutations(range(3))))
+-def test_v08_guessed_reference_matches_whole_surface_check(
+-    config_name: str, h1: dict[str, Any], order: tuple[int, ...]
++def test_v08_reference_matches_whole_surface_check(
++    config_name: str,
++    a: dict[str, Any],
++    h1: dict[str, Any],
++    order: tuple[int, ...],
+ ) -> None:
+-    """The incremental check reads the guessed references a whole check reads.
++    """The incremental check reads the v0.8 references a whole check reads.
+ 
+-    The components arrive one per message in every order, so the reference
+-    is guessed both before and after the component it names arrives.
++    The components arrive one per message in every order, so a reference is
++    read both before and after the component it names arrives.
+     """
+     config = CONFIGS[config_na
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4561** (closed): feat(python/builder,cli): enforce FunctionCall returnType statically and at runtime (#3607) (@jacobsimionato)
-- **PR #4550** (2026-12-03): feat(python,cli)!: self-stamp v1.0 builders & stateless MacroExpander (@jacobsimionato)
-- **PR #4544** (2026-12-02): Exclude team member's PRs from triage process. (@polina-c)
-- **PR #4543** (closed): feat(python,docs): add a2ui.agent facade, inference_formats re-exports, and extending-the-sdk guide (@gspencergoog)
-- **PR #4532** (2026-12-03): refactor(python/builder,cli)!: omit unset schema defaults in builders (@jacobsimionato)
-- **PR #4531** (2026-12-03): feat(python/builder,cli): type-check FunctionCall returnType (#3607) (@jacobsimionato)
+- **PR #4614** (2026-12-04): chore(context7,skills): v1.0 is current; root imports and v1 basic catalog (@innkuika)
+- **PR #4601** (2026-12-05): docs(web): update universal Web Components guide and React host docs (@gspencergoog)
+- **PR #4592** (2026-12-04): test(python): normalize protocol versions in the conformance harnesses (@nan-yu)
+- **PR #4591** (closed): test(python/core): map core conformance suites to modules per action (@nan-yu)
+- **PR #4590** (2026-12-04): test(conformance): state error codes in expectError cases that relied on wording (@nan-yu)
+- **PR #4589** (2026-12-04): test(swift,conformance): check expectError.code and add codes to v0.9 topology cases (@nan-yu)
 
 ---
 
@@ -3167,40 +2540,36 @@ deduplicated `_agentCardFuture` fetching, and a configurable
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. swift): harden A2UISchemaGenerator against code injection
+## X. python/agent): double-quote strings in skill frontmatter
 
 **RULE**:
-When implementing operations in `Package.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in a2ui-project/a2ui. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `blueprints/features/skill_generator.blueprint.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in a2ui-project/a2ui. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d01f7b3d`: swift): harden A2UISchemaGenerator against code injection. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e4caa7cf`: python/agent): double-quote strings in skill frontmatter. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Package.swift`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `blueprints/features/skill_generator.blueprint.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    .target(
-      name: "A2UISchemaGeneratorCore",
-      path: "swift/core/Tools/A2UISchemaGeneratorCore"
-    ),
-      dependencies: ["A2UISchemaGeneratorCore"],
-    .testTarget(
-      name: "A2UISchemaGeneratorTests",
-      dependencies: ["A2UISchemaGeneratorCore"],
-      path: "swift/core/Tests/A2UISchemaGeneratorTests"
-    ),
+- A YAML parser MUST read every string in the header back as the same string, never as a key, a number, a date or a boolean, whether it follows YAML 1.1, as PyYAML does, or YAML 1.2. An SDK double-quotes every string value and every key below the top level, rather than deciding case by case. A YAML library may write the header only if it is configured to do the same, since a library that quotes only what its own YAML version needs, as PyYAML does for YAML 1.1, leaves strings such as `1e3` plain.
+<!-- prettier-ignore -->
+name: "a2ui-core"
+description: "Core A2UI protocol instructions and syntax rules for UI generation."
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+- A YAML parser MUST read every string in the header back as the same string, never as a key, a number, a date or a boolean, whether it follows YAML 1.1, as PyYAML does, or YAML 1.2. An SDK that writes the header itself double-quotes every string value and every key below the top level, rather than deciding case by case; one that writes it with a YAML library lets the library quote what needs it.
+name: a2ui-core
+description: Core A2UI protocol instructions and syntax rules for UI generation.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d01f7b3d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e4caa7cf` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

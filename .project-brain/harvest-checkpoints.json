@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T04:07:18.911Z",
+  "last_updated": "2026-12-06T04:17:39.426Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -260,14 +260,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
-      "content_hash": "c6ade85b7f454a34dd25df8b0acfce9fefbf4b6fd9b788a3cf3530f9e960bb84",
-      "verified_at": "2026-12-02T05:54:41.687Z",
+      "content_hash": "355f5737de4a161e840f52f4ea5f6b9982c5c6b36e6cdef16e72a5187c7349b6",
+      "verified_at": "2026-12-06T04:17:24.158Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T05:54:41.687Z"
+      "last_updated": "2026-12-06T04:17:24.158Z"
     },
     "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF": {
       "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "23587211558ce7b7b54518d600af8f35d4ed4cdb974e3b18885f46672a1c1113",
-      "verified_at": "2026-12-05T01:08:18.247Z",
+      "content_hash": "2a54fdc39809fc326964bc15c313cad3e8721bbc56aaeb66f7c0d9c03456b3f0",
+      "verified_at": "2026-12-06T04:17:37.526Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T01:08:18.247Z"
+      "last_updated": "2026-12-06T04:17:37.526Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -11196,14 +11196,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lancedb-lancedb",
-      "content_hash": "0765057f90c394420b77375fa6adff49367e20fd0c8ebf070ef5828d93f7f493",
-      "verified_at": "2026-12-05T05:37:42.494Z",
+      "content_hash": "c7dd9baeee78af33f16d32bb46027eeb4b65dfe6bf54bc31bac75daaebb7215b",
+      "verified_at": "2026-12-06T04:17:39.425Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T05:37:42.494Z"
+      "last_updated": "2026-12-06T04:17:39.425Z"
     },
     "agent-of-empires/agent-of-empires": {
       "repository": "agent-of-empires/agent-of-empires",
@@ -11796,14 +11796,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rtk-ai-rtk",
-      "content_hash": "2857a5b708092582c216e604934742a237101957d33479c11cf6ddd160ae30c8",
-      "verified_at": "2026-12-01T10:56:20.874Z",
+      "content_hash": "03576113b0221f2ad1af99568e0e3036192a1fe1af9b7df33d5f3b9b7fb4a56a",
+      "verified_at": "2026-12-06T04:17:26.441Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T10:56:20.874Z"
+      "last_updated": "2026-12-06T04:17:26.441Z"
     },
     "gao-sun/eul": {
       "repository": "gao-sun/eul",
@@ -18111,14 +18111,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-a2ui-project-a2ui",
-      "content_hash": "71084ad32482efa83c33293cbf91b7d4f85108a63fb65a2fc5964a40386958ae",
-      "verified_at": "2026-12-03T14:10:13.970Z",
+      "content_hash": "6815139224d02968c71cbed57475075078d66f0390eeeb821f2b76350e7c52e3",
+      "verified_at": "2026-12-06T04:17:31.806Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T14:10:13.970Z"
+      "last_updated": "2026-12-06T04:17:31.806Z"
     },
     "milind-soni/OpenMausBot": {
       "repository": "milind-soni/OpenMausBot",

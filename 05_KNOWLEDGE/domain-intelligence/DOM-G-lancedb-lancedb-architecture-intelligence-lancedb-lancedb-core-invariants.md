@@ -4,24 +4,24 @@
 {
   "source_repository": "lancedb/lancedb",
   "source_url": "https://github.com/lancedb/lancedb",
-  "source_version": "fdc8041b",
+  "source_version": "58f356d9",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-27T14:05:11.022Z",
+  "timestamp": "2026-12-06T04:17:39.750Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lancedb-lancedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `fdc8041b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-27T14:05:11.022Z`  
+> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `58f356d9`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T04:17:39.750Z`  
 > **Learning ID**: `learn-github-lancedb-lancedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lancedb/lancedb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T14:05:09.015Z  
+> **Harvest Timestamp**: 2026-12-06T04:17:37.809Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 11996 stars
+- **Stars / Engagement**: 12047 stars
 
 ---
 
@@ -77,6 +77,8 @@ export async function withTempDirectory(
 // SPDX-License-Identifier: Apache-2.0
 // SPDX-FileCopyrightText: Copyright The LanceDB Authors
 
+import { isAnyArrayBuffer, isFloat32Array } from "node:util/types";
+
 export type IntoSql =
   | string
   | number
@@ -87,7 +89,38 @@ export type IntoSql =
   | Buffer
   | IntoSql[];
 
-export function toSQL(value: IntoSql): string {
+const INT64_MIN = -(1n << 63n);
+const INT64_MAX = (1n << 63n) - 1n;
+
+export function toSQL(value: IntoSql | bigint | Float32Array): string {
+  if (typeof value === "bigint") {
+    if (value < INT64_MIN || value > INT64_MAX) {
+      throw new RangeError(
+        "bigint update value must fit in a signed 64-bit integer",
+      );
+    }
+    // Casting decimal text also keeps Int64's minimum out of the SQL float path.
+    return `CAST('${value}' AS BIGINT)`;
+  }
+  if (isFloat32Array(value)) {
+    const elements = Array.from(
+      Float32Array.prototype.values.call(value),
+      (element) => {
+        if (!Number.isFinite(element)) {
+          throw new RangeError(
+            "Float32Array update values must contain only finite numbers",
+          );
+        }
+        // A float literal for every element keeps SQL array inference independent of magnitude.
+        return Object.is(element, -0) ? "-0.0" : element.toExponential();
+      },
+    );
+    return `[${elements.join(", ")}]`;
+  }
+  return toSqlLiteral(value);
+}
+
+function toSqlLiteral(value: IntoSql): string {
   if (typeof value === "string") {
     return `'${value.replace(/'/g, "''")}'`;
   } else if (typeof value === "number") {
@@ -107,10 +140,11 @@ export function toSQL(value: IntoSql): string {
   } else if (value instanceof Date) {
     return `'${value.toISOString()}'`;
   } else if (Array.isArray(value)) {
-    return `[${value.map(toSQL).join(", ")}]`;
+    // Ordinary arrays still accept the existing SQL literal element types.
+    return `[${value.map(toSqlLiteral).join(", ")}]`;
   } else if (Buffer.isBuffer(value)) {
     return `X'${value.toString("hex")}'`;
-  } else if (value instanceof ArrayBuffer) {
+  } else if (isAnyArrayBuffer(value)) {
     return `X'${Buffer.from(value).toString("hex")}'`;
   } else {
     throw new Error(
@@ -753,6 +787,7 @@ def check_reranker_result(result):
 import binascii
 import functools
 import importlib
+import json
 import math
 import os
 import pathlib
@@ -770,6 +805,7 @@ import pyarrow as pa
 import pyarrow.fs as pa_fs
 
 from ._lancedb import validate_table_name as native_validate_table_name
+from .dependencies import _check_for_pandas, pandas as pd
 
 
 def safe_import_adlfs():
@@ -1045,31 +1081,29 @@ def infer_vector_column_dim(data_type: pa.DataType) -> Optional[int]:
     return None
 
 
+def _unwrap_rank1_tensor_type(dtype: pa.DataType) -> pa.DataType:
+    if isinstance(dtype, pa.FixedShapeTensorType) and len(dtype.shape) == 1:
+        return dtype.storage_type
+    return dtype
+
+
 def _validate_query_vector(query: Any) -> None:
     """Reject empty vector inputs before vector-column inference or execution."""
-    if (isinstance(query, list) and not query) or (
-        isinstance(query, np.ndarray) and query.size == 0
-    ):
-        raise ValueError("Query vector must not be empty")
-
-
-def _query_vector_dim(query: Optional[Any]) -> Optional[int]:
-    if query is None:
-        return None
+    if isinstance(query, (list, tuple)):
+        if not query:
+            raise ValueError("Query vector must not be empty")
+        if isinstance(query[0], (list, tuple, np.ndarray, pa.Array, pa.ChunkedArray)):
+            for item in query:
+                _validate_query_vector(item)
+        return
     if isinstance(query, np.ndarray):
-        if query.ndim == 0:
-            return None
-        return query.shape[-1]
-    if isinstance(query, (pa.Array, pa.ChunkedArray)):
-        if len(query) == 0:
-            return None
-        if pa.types.is_fixed_size_list(query.type):
-            return query.type.list_size
-        if pa.types.is_list(query.type) or pa.types.is_large_list(query.type):
-            first = query[0].as_py()
-            return len(first) if first is not None else None
-        return len(query)
-    if isinstance(query, (
+        if query.size == 0:
+            raise ValueError("Query vector must not be empty")
+        if (
+            query.dtype == object
+            and query.ndim == 1
+            and len(query) > 0
+            and isinst
 ```
 
 ### Core Architecture Module: `python/src/util.rs`
@@ -1277,11 +1311,11 @@ pub fn rename_column(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5236** (2026-11-26): **fix(ci): hand off Pages artifact to a separate deploy job**
-  *Symptoms*: The docs workflow uploads `github-pages` and deploys in the same job. On `0adfd22`, attempt 1 finished the upload and the deploy immediately found zero artifacts; attempt 2 uploaded again and the deploy found two artifacts with the same name. Four earlier main runs show the same zero-artifact race.  This uploads the site as `github-pages-<run_id>-<run_attempt>`, exposes that name as a `build` job output, and deploys from a separate `needs: build` job using the same name. A full workflow re-run gets a fresh name, while a deploy-only retry keeps the original build output and reuses the artifact uploaded by that build.  The existing action pins already expose the required inputs (`name` on `upload-pages-artifact`, `artifact_name` on `deploy-pages`), so this does not bump actions. Workflow triggers, permissions, concurrency, docs build steps, and the Pages environment URL are unchanged.  Validation: `actionlint .github/workflows/docs.yml`, YAML parsing, and `git diff --check` pass locally. Hosted checks run on this PR; the actual Pages upload and deploy are verified on main after merge because the workflow only deploys from `main`.  Evidence: - [attempt 1](https://github.com/lancedb/lancedb/actions/runs/45805006874/job/139857949931): upload succeeded, deploy logged `Found 0 artifact(s)`. - [attempt 2](https://github.com/lancedb/lancedb/actions/runs/45805006874/job/139875545904): upload succeeded, deploy logged `Found 2 artifact(s)` and failed with `Multiple artifacts named "githu
+- **Issue #5444** (2026-12-05): **fix(rust): certify prepared fragments after the last live row is repaired**
+  *Symptoms*: A computed column refresh can fill the last live dirty rows of a fragment while the prepared freshness state still contains an `AllExcept` entry. The planner then treats that fragment as dirty and the publisher cannot certify its assignment coverage.  Resolve the remaining dirty offsets against the preparation snapshot's physical rows and deletion vector. Drop the row state when the last live dirty row is repaired. The existing freshness reader can then skip that fragment on the next refresh. Retain the row state while any live row still needs repair.  The regression uses a fragment with a deleted offset and two successive publications. It independently reopens each publication and verifies that only the second closes the fragment's freshness and that the other live fragment stays dirty. All 81 Rust freshness tests passed.  [ENT-5141](https://linear.app/lancedb/issue/ENT-5141/publish-computed-column-refresh-data-and-metadata-in-one-lance-version) 
 
-- **Issue #5229** (2026-11-27): **fix(sql)!: request JSON for storage integration descriptions**
-  *Symptoms*: BREAKING CHANGE: Enterprise Storage Integration descriptions now explicitly request `DESCRIBE STORAGE INTEGRATION ... FORMAT JSON` and decode a complete JSON metadata document. The client previously decoded separate typed columns; use a server supporting JSON descriptions with this client.  ### TEXT and JSON examples  For interactive SQL, the corresponding human-readable description is shown below. The SDK continues to request `FORMAT JSON`.  ```sql DESCRIBE STORAGE INTEGRATION raw FORMAT TEXT; ```  For a GCP integration using a credential Secret, the complete illustrative `description` value is:  ```text Storage Integration name: raw database: example namespace_path: [] storage_provider: GCP storage_prefix: gs://example-bucket/raw/ aws_role_arn: NULL aws_access_key_id_secret: NULL aws_secret_access_key_secret: NULL aws_region: NULL aws_endpoint: NULL aws_account_id:  aws_iam_principal_arn:  aws_external_id: 00000000-0000-0000-0000-000000000004 created_at_millis: 1795350000000 access_verified: false trust_policy: NULL permissions_policy: NULL configuration_instructions: Store the GCP application credentials JSON in the referenced Secret and grant its identity Cloud Storage object read and write access to gs://example-bucket/raw/. azure_storage_account: NULL azure_tenant_id_secret: NULL azure_client_id_secret: NULL azure_client_secret_secret: NULL gcp_credentials_json_secret:   namespace_path:     [0]: credentials   name: gcp_key huggingface_token_secret: NULL azure_storage_ac
+- **Issue #5437** (2026-12-05): **fix(rust): allow disabling fast search per query**
+  *Symptoms*: ## Summary  Enterprise deployments can default to indexed-only search. Rust callers can override that default for one query by importing `lancedb::query::fast_search::FastSearchExt` and calling `with_fast_search(false)` on `Query` or `VectorQuery`. `true` enables indexed-only search. The last setting wins, including when mixed with `QueryBase::fast_search()`.  The extension uses the existing request setter. An Enterprise REST query with no setting inherits the deployment default. Searching otherwise eligible unindexed data can increase scan work.  Refs #5431.  ## Validation  - `cargo fmt --all --check` - `cargo test --profile ci --features remote -p lancedb --lib fast_search` - `cargo test --profile ci --features remote -p lancedb --doc fast_search::FastSearchExt` - Compiled an external Rust fixture exercising the public Boolean field, method and UFCS forms of `fast_search()`, a custom `QueryBase` implementation, and an existing downstream `with_fast_search` method. A separate scope exercised the explicit trait import. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1298,472 +1332,317 @@ pub fn rename_column(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0736ef02` (2026-11-27)
-**Commit Message**: fix: reject merge inserts on version-pinned tables (#4851)
+### Incident Patch 1: `2c02b43f` (2026-12-05)
+**Commit Message**: fix(rust): certify prepared fragments after the last live row is repaired (#5444)
 
-Local `merge_insert` skipped the mutability check, allowing a
-version-pinned handle to commit onto its branch's latest version. Add
-`ensure_mutable()` at the start of `NativeTable::merge_insert` so it
-returns the same `InvalidInput` error as other writes before processing
-the merge. This shared Rust path serves both Python and TypeScript local
-tables.
+A computed column refresh can fill the last live dirty rows of a
+fragment while the prepared freshness state still contains an
+`AllExcept` entry. The planner then treats that fragment as dirty and
+the publisher cannot certify its assignment coverage.
 
-Extend the existing branch-version and time-travel tests to cover pinned
-opens and checkouts on main and named branches. Assert that rejection
-preserves pinned data and the latest version, and that
-`checkout_latest()` restores merge writes.
+Resolve the remaining dirty offsets against the preparation snapshot's
+physical rows and deletion vector. Drop the row state when the last live
+dirty row is repaired. The existing freshness reader can then skip that
+fragment on the next refresh. Retain the row state while any live row
+still needs repair.
 
-Validation:
+The regression uses a fragment with a deleted offset and two successive
+publications. It independently reopens each publication and verifies
+that only the second closes the fragment's freshness and that the other
+live fragment stays dirty. All 81 Rust freshness tests passed.
 
-- Both regression tests failed before the fix, reproducing successful
-commits from pinned handles.
-- Table tests: 405 passed (`cargo test --quiet --locked --profile ci
---features remote -p lancedb --lib table::tests::`).
-- Merge tests: 20 passed (`cargo test --quiet --locked --profile ci
---features remote -p lancedb --lib table::merge::tests::`).
-- `cargo clippy --quiet --locked --profile ci --features remote -p
-lancedb --tests --examples` passed.
-- `cargo fmt --all` and `git diff --check` passed.
 
-Fixes #4844
+[ENT-5141](https://linear.app/lancedb/issue/ENT-5141/publish-computed-column-refresh-data-and-metadata-in-one-lance-version)
 
-<!-- lance-ga
-
-**File**: `rust/lancedb/src/table.rs` (modified, +45/-1)
+**File**: `rust/lancedb/src/table/freshness.rs` (modified, +60/-0)
 ```diff
-@@ -4805,6 +4805,7 @@ impl BaseTable for NativeTable {
-         params: MergeInsertBuilder,
-         new_data: Box<dyn RecordBatchReader + Send>,
-     ) -> Result<MergeResult> {
-+        self.dataset.ensure_mutable()?;
-         let source_schema = arrow_array::RecordBatchReader::schema(&new_data);
-         self.ensure_not_a_view("merge insert into").await?;
-         computed_columns::ensure_not_written(
-@@ -6005,6 +6006,22 @@ mod tests {
- 
-         // a pinned version is a detached head: writes are rejected
-         assert!(pinned.add(sample_rows(vec![9])).execute().await.is_err());
-+        let exp_head = head.version().await.unwrap();
-+        for pinned_table in [&pinned, &pinned_direct] {
-+            let mut merge = pinned_table.merge_insert(&["i"]);
-+            merge
-+                .when_matched_update_all(None)
-+                .when_not_matched_insert_all();
-+            let err = merge.execute(sample_rows(vec![300])).await.unwrap_err();
-+            assert!(matches!(err, Error::InvalidInput { message }
-+                if message == "table cannot be modified when a specific version is checked out"));
-+            assert_eq!(pinned_table.version().await.unwrap(), exp_v2);
-+            assert_eq!(pinned_table.count_rows(None).await.unwrap(), 2);
+@@ -2577,6 +2577,26 @@ pub async fn prepare_row_repair_publication(
+     }
+     state.invalidate_failure_rows(&outcomes);
+     apply_row_repair(&mut state.row_state, &selected, filled, skipped)?;
++    for id in outcomes.keys() {
++        let Some(dirty) = state.row_state.get(id) else {
++            continue;
++        };
++        let fragment = dataset
++            .get_fragment(*id as usize)
++            .ok_or_else(|| invalid(format!("row repair fragment {id} disappeared")))?;
++        let physical_rows = u32::try_from(fragment.physical_rows().await?)
++            .map_err(|_| invalid(format!("row repair fragment {id} has too many rows")))?;
++        let mut live = RoaringBitmap::new();
++        live.insert_range(0..physical_rows);
++        if let Some(deleted) = fragment.get_deletion_vector().await? {
++            live -= RoaringBitmap::from(deleted.as_ref());
 +        }
-+        assert_eq!(head.version().await.unwrap(), exp_head);
-+        assert_eq!(head.count_rows(None).await.unwrap(), 3);
-+        assert_eq!(table.version().await.unwrap(), main_v2);
-+        assert_eq!(table.count_rows(None).await.unwrap(), 4);
++        // AllExcept remains symbolic after marking its last live row clean.
++        // Remove that state so a fully repaired fragment can be certified.
++        if dirty.live_dirty_rows(&live).is_empty() {
++            state.row_state.remove(id);
++        }
++    }
+     let signatures = repairs
+         .iter()
+         .map(|(id, repair)| (*id, repair.signature.clone()))
+@@ -4440,6 +4460,46 @@ mod tests {
+         );
+     }
  
-         // version-only (no branch) time-travels main itself: its fork-point
-         // version holds only main's first row, and the shared version number
-@@ -6390,8 +6407,35 @@ mod tests {
-             .unwrap();
-         let version = table.version().await.unwrap();
-         table.add(some_sample_data()).execute().await.unwrap();
-+        let latest_version = table.version().await.unwrap();
-+        let opened = conn
-+            .open_table("my_table")
-+            .version(version)
-+            .execute()
++    #[tokio::test]
++    async fn prepared_row_repair_certifies_a_fragment_when_its_last_live_rows_are_filled() {
++        let dir = tempfile::tempdir().unwrap();
++        let uri = dir.path().to_str().unwrap();
++        let mut dataset = table(uri).await;
++        dataset.delete("id = 2").await.unwrap();
++        let definition = definition_version(EXPRESSION);
++        let first = RoaringBitmap::from_iter([0, 1]);
++        let mut tail = RoaringBitmap::new();
++        tail.insert_range(3..50);
++        for (rows, complete) in [(first, false), (tail, true)] {
++            let version = dataset.version().version;
++            let prepared = prepare_row_repair_publication(
++                &dataset,
++                COLUMN,
++                &definition,
++                &inputs(&dataset),
++                &RowRepairPublication {
++                    repairs: &BTreeMap::from([(0, repair(&dataset, 0, rows.clone()))]),
++                    filled: &BTreeMap::from([(0, rows)]),
++                    skipped: &BTreeMap::new(),
++                    failures: &FailureEvidence::default(),
++                },
++            )
 +            .await
 +            .unwrap();
-         table.checkout(version).await.unwrap();
--        assert!(table.add(some_sample_data()).execute().await.is_err())
-+        assert!(table.add(some_sample_data()).execute().await.is_err());
-+        for pinned_table in [&table, &opened] {
-+            let mut merge = pinned_table.merge_insert(&["i"]);
-+            merge
-+                .when_matched_update_all(None)
-+                .when_not_matched_insert_all();
-+            let err = merge.execute(sample_rows(vec![300])).await.unwrap_err();
-+            assert!(matches!(err, Error::InvalidInput { message }
-+                if message == "table cannot be modified when a specific version is checked out"));
-+            assert_eq!(pinned_table.version().await.unwrap(), version);
-+            assert_eq!(pinned_table.count_rows(None).await.unwrap(), 1);
++            assert_eq!(prepared.clean_fragments.contains(&0), complete);
++            dataset
++                .update_field_metadata()
++                .update(COLUMN, prepared.updates)
++                .unwrap()
++                .with_expected_latest_version(version)
++                .await
++                .unwrap();
++            let reader = Dataset::open(uri).await.unwrap();
++            assert_eq!(plan(&reader).await.needs_recompute(0), !complete);
++            assert!(plan(&reader).await.needs_recompute(1));
 +        }
++    }
 +
-+        table.checkout_latest().await.unwrap();
-+        assert_eq!(table.version().await.unwrap(), latest_version);
-+        assert_eq!(table.count_rows(None).await.unwrap(), 2);
-+        let mut merge = table.merge_insert(&["i"]);
-+        merge.when_not_matched_insert_all();
-+        let result = merge.execute(sample_rows(vec![300])).await.unwrap();
-+        assert_eq!(result.num_inserted_rows, 1);
-+        assert_eq!(table.count_rows(None).await.unwrap(), 3);
-     }
- 
      #[tokio::test]
+     async fn a_row_repair_clears_filled_rows_and_retains_skipped_rows() {
+         let dir = tempfile::tempdir().unwrap();
 ```
 
 ---
 
-### Incident Patch 2: `a663417f` (2026-11-27)
-**Commit Message**: fix: validate remote tag checkout branch and version (#4853)
+### Incident Patch 2: `3661ee3f` (2026-12-05)
+**Commit Message**: fix(remote): honor the checked-out version in table stats (#5335)
 
-Remote tag checkout discarded the tag's branch and pinned its version on
-the handle's own branch without checking that the version existed. This
-could read a different snapshot or leave the handle pinned to a
-nonexistent version.
+After `checkout(version)`, Enterprise `stats()` can report the latest
+version while `count_rows()` reads the checked-out snapshot.
 
-Resolve the complete tag reference and reject cross-branch tags with an
-error naming both branches. For a tag on the handle's branch, reuse
-numeric checkout to validate the version before committing the selector
-and freshness state. This also protects Python's
-`open_table(version=tag)`, which delegates to tag checkout. To read a
-tag on another branch, obtain that branch's handle first with
-`checkout_branch` in Rust or `table.branches.checkout(...)` in Python.
-The Python checkout docstrings and tag-based versioning guide document
-this requirement.
+Send the selected version and branch with the stats request. Keep the
+existing request shapes for unpinned handles and use the snapshot's
+freshness settings. Historical stats require an updated SDK and an
+updated server. An older server still returns the latest statistics for
+the selected branch.
 
-Add 17 regression cases covering cross-branch tags in both directions,
-main-branch aliases, same-branch reads, and failed validation on
-writable and pinned handles. Twelve cases failed against the original
-implementation. Update the existing freshness and schema-cache tests for
-the validation request.
+On managed Linux, the regression cases for pinned main, a pinned named
+branch, and snapshot handles failed on main. All six targeted tests
+passed with the fix, including `checkout_latest()` and the previous
+response shape.
 
-Validation:
+Refs ENT-2832.
 
-- `cargo test --locked --profile ci 
-
-**File**: `docs/web/management/table.mdx` (modified, +7/-0)
+**File**: `docs/src/js/classes/Table.md` (modified, +5/-1)
 ```diff
-@@ -1736,6 +1736,13 @@ page).
- The tags API supports the standard CRUD operations (create, list, update, delete),
- plus checking out by tag name.
+@@ -1867,7 +1867,11 @@ and the key cannot be changed once set.
+ abstract stats(): Promise<TableStatistics>
+ ```
  
-+A tag identifies both a branch and a version. On Enterprise tables, a tag must belong
-+to the handle's current branch; checking out a tag on another branch raises an
-+error without changing the current selection. Obtain a handle for the tag's
-+branch first: in Python, use `branch_table = table.branches.checkout("exp")`, then
-+`branch_table.checkout("baseline")` to read a tag named `baseline` on `exp`.
-+See [Branches](/tables/branching) for more on branch handles.
+-Returns table and fragment statistics
++Returns table and fragment statistics.
 +
- In Python, `tags.create()` accepts an optional `version`. If you omit it, the
- tag uses the version the table handle currently shows. That includes a handle
- checked out to an older version, so pass `version` explicitly when the tag must
++In LanceDB Enterprise, statistics for a checked-out version require
++server support for versioned table statistics. Older servers return
++statistics for the latest version of the selected branch.
+ 
+ #### Returns
+ 
 ```
 
-**File**: `python/python/lancedb/remote/table.py` (modified, +10/-0)
+**File**: `nodejs/lancedb/table.ts` (modified, +5/-1)
 ```diff
-@@ -332,6 +332,16 @@ def to_polars(self, batch_size=None) -> "pl.LazyFrame":
-         )
+@@ -1819,7 +1819,11 @@ export abstract class Table {
+    */
+   abstract indexStats(name: string): Promise<IndexStatistics | undefined>;
  
-     def checkout(self, version: Union[int, str]):
-+        """Check out a version number or tag as a read-only view in place.
-+
-+        A tag must belong to this handle's current branch. To read a tag on
-+        another branch, first obtain that branch's handle with
-+        `table.branches.checkout("branch_name")`, then call `checkout(tag)` on
-+        that handle. A tag on another branch raises an error without changing
-+        the current selection.
-+
-+        Call `checkout_latest()` to return to the latest version of this branch.
-+        """
-         result = LOOP.run(self._table.checkout(version))
-         self._checkout_version = self.version
-         return result
+-  /** Returns table and fragment statistics
++  /** Returns table and fragment statistics.
++   *
++   * In LanceDB Enterprise, statistics for a checked-out version require
++   * server support for versioned table statistics. Older servers return
++   * statistics for the latest version of the selected branch.
+    *
+    * @returns {TableStatistics} The table and fragment statistics
+    *
 ```
 
-**File**: `python/python/lancedb/table.py` (modified, +12/-0)
+**File**: `python/python/lancedb/table.py` (modified, +8/-0)
 ```diff
-@@ -4247,6 +4247,12 @@ def checkout(self, version: Union[int, str]):
-         out state. To return the table to a normal state use
-         `[Self::checkout_latest]`.
- 
-+        For Enterprise tables, a tag must belong to this handle's current branch.
-+        To read a tag on another branch, first obtain that branch's handle with
-+        `table.branches.checkout("branch_name")`, then call `checkout(tag)` on
-+        that handle. A tag on another branch raises an error without changing
-+        the current selection.
+@@ -2634,6 +2634,10 @@ def wait_for_index(
+     def stats(self) -> TableStatistics:
+         """
+         Retrieve table and fragment statistics.
 +
-         Parameters
-         ----------
-         version: int | str,
-@@ -10036,6 +10042,12 @@ async def checkout(self, version: int | str):
-         out state. To return the table to a normal state use
-         `[Self::checkout_latest]`.
++        In LanceDB Enterprise, statistics for a checked-out version require
++        server support for versioned table statistics. Older servers return
++        statistics for the latest version of the selected branch.
+         """
+         raise NotImplementedError("stats is not supported for this table type")
  
-+        For Enterprise tables, a tag must belong to this handle's current branch.
-+        To read a tag on another branch, first obtain that branch's handle with
-+        `await table.branches.checkout("branch_name")`, then call
-+        `await branch_table.checkout(tag)` on that handle. A tag on another
-+        branch raises an error without changing the current selection.
+@@ -8912,6 +8916,10 @@ async def wait_for_index(
+     async def stats(self) -> TableStatistics:
+         """
+         Retrieve table and fragment statistics.
 +
-         Parameters
-         ----------
-         version: int | str,
++        In LanceDB Enterprise, statistics for a checked-out version require
++        server support for versioned table statistics. Older servers return
++        statistics for the latest version of the selected branch.
+         """
+         return await self._inner.stats()
+ 
 ```
 
-**File**: `rust/lancedb/src/remote/table.rs` (modified, +248/-28)
+**File**: `rust/lancedb/src/remote/table.rs` (modified, +97/-22)
 ```diff
-@@ -1269,7 +1269,7 @@ impl<S: HttpSend> RemoteTable<S> {
+@@ -3266,6 +3266,7 @@ impl<S: HttpSend> BaseTable for RemoteTable<S> {
+         let schema = schema_from_description(schema)?;
+         let snapshot = self.with_branch(self.branch.clone());
+         *snapshot.version.write().await = Some(version);
++        snapshot.reset_freshness(None, true);
+         *snapshot.location.write().await = location;
+         snapshot.schema_cache.seed(schema);
+         Ok(Arc::new(snapshot))
+@@ -3285,6 +3286,7 @@ impl<S: HttpSend> BaseTable for RemoteTable<S> {
+         let schema = schema_from_description(schema)?;
+         let snapshot = self.with_branch(self.branch.clone());
+         *snapshot.version.write().await = Some(version);
++        snapshot.reset_freshness(None, true);
+         *snapshot.location.write().await = location;
+         snapshot.schema_cache.seed(schema);
+         Ok(Arc::new(snapshot))
+@@ -5476,13 +5478,20 @@ impl<S: HttpSend> BaseTable for RemoteTable<S> {
      }
  
-     /// Resolve a tag to its `(branch, version)` coordinate via the `tags/version`
--    /// endpoint, since the `/branches/create` contract accepts no `from_tag`.
-+    /// endpoint.
-     async fn resolve_tag_ref(&self, tag: &str) -> Result<(Option<String>, u64)> {
-         let request = self
+     async fn stats(&self) -> Result<TableStatistics> {
++        let read_snapshot = self.snapshot_read_state().await;
+         let mut request = self
              .client
-@@ -4286,22 +4286,19 @@ impl<S: HttpSend> BaseTable for RemoteTable<S> {
-         // Resolve the tag without attaching freshness headers; a stale
-         // `min_version` from a previous write should not ride along on an
-         // explicit time-travel request.
--        let request = self
--            .client
--            .post(&format!("/v1/table/{}/tags/version/", self.identifier));
--        let version = self
--            .resolve_tag_version_with_request(tag, request, false)
--            .await?;
--
--        let mut write_guard = self.version.write().await;
--        // Commit the selector and its freshness mode while holding the selector
--        // write lock, with no cancellation point between the two updates.
--        self.reset_freshness(None, true);
--        *write_guard = Some(version);
--        self.invalidate_schema_cache();
--        drop(write_guard);
-+        let (branch, version) = self.resolve_tag_ref(tag).await?;
-+        if branch != self.branch {
-+            return Err(Error::InvalidInput {
-+                message: format!(
-+                    "Tag '{tag}' belongs to branch '{}', but this table handle is scoped to branch '{}'. Check out the tag's branch first.",
-+                    branch.as_deref().unwrap_or("main"),
-+                    self.branch.as_deref().unwrap_or("main"),
-+                ),
-+            });
-+        }
- 
--        Ok(())
-+        // Validate the version before pinning the handle.
-+        self.checkout(version).await
-     }
-     /// Only `OptimizeAction::Compact` with supported `options` and no custom
-     /// `remap_options` is supported remotely: it submits a durable
-@@ -16191,12 +16188,13 @@ mod tests {
-             .checkout_tag("v2")
-             .await
-             .expect("checkout_tag should succeed");
-+        assert_eq!(call_count.load(Ordering::SeqCst), 2);
- 
-         // Schema call after checkout_tag should re-fetch (cache was invalidated)
-         let schema3 = table.schema().await.unwrap();
-         assert_eq!(
-             call_count.load(Ordering::SeqCst),
--            2,
-+            3,
-             "Cache should have been invalidated and re-fetched"
-         );
-         assert_ne!(
-@@ -18130,12 +18128,13 @@ mod tests {
-     }
- 
-     #[tokio::test]
--    async fn test_freshness_checkout_tag_resolve_sends_no_min_version() {
--        // Same invariant for checkout_tag: the tag-resolve request must not
--        // pick up a stale min_version from a prior write.
-+    async fn test_freshness_checkout_tag_validation_sends_no_min_version() {
-+        // Neither the tag lookup nor the version validation should pick up a
-+        // stale min_version from a prior write.
-         let (handler, captured) = path_capturing_handler(|path| match path {
-             "/v1/table/my_table/update/" => r#"{"rows_updated":1,"version":7}"#.to_string(),
-             "/v1/table/my_table/tags/version/" => r#"{"version":5}"#.to_string(),
-+            "/v1/table/my_table/describe/" => r#"{"version":5,"schema":{"fields":[]}}"#.to_string(),
-             _ => panic!("unexpected path: {}", path),
-         });
-         let table = Table::new_with_handler("my_table", handler);
-@@ -18144,14 +18143,20 @@ mod tests {
-         table.checkout_tag("v_initial").await.unwrap();
- 
-         let captured = captured.lock().unwrap();
--        let resolve_headers = captured
--            .get("/v1/table/my_table/tags/version/")
--            .expect("tags/version should have been called by checkout_tag");
--        assert!(
--            !resolve_headers.contains_key("x-lancedb-min-version"),
--            "checkout_tag resolve must not carry stale min_version",
--        );
--        assert!(!resolve_headers.contains_key("x-lancedb-min-timestamp"));
-+        for path in [
-+            "/v1/table/my_table/tags/version/",
-+            "/v1/table/my_table/describe/",
-+        ] {
-+            let headers = captured
-+                .get(path)
-+                .expect("checkout_tag should call endpoint");
-+            assert!(
-+                !headers.contains_key("x-lancedb-min-version"),
-+                "{path} must not carry stale min_version",
-+            );
-+            assert!(!headers.contains_key("x-lancedb-min-timestamp"));
-+            assert!(!headers.contains_key("x-lancedb-min-read-version"));
-+        }
-     }
- 
-     #[tokio::test]
-@@ -19017,6 +19022,221 @@ mod tests {
+             .post(&format!("/v1/table/{}/stats/", self.identifier));
+-        if let Some(branch) = &self.branch {
++        if let Some(version) = read_snapshot.version {
++            let mut body = serde_json::json!({ "version": version });
++            self.apply_branch_body(&mut body);
++            request = request.json(&body);
++        } else if let Some(branch) = &self.branch {
+             request = request.json(&serde_json::json!({ "branch": branch }));
          }
+-        let (request_id, response) = self.send(request, true).await?;
++        let (request_id, response) = self
++            .send_with_freshness(request, true, read_snapshot.freshness)
++            .await?;
+         let response = self.check_table_response(&request_id, response).await?;
+         let body = response.text().await.err_to_http(request_id.clone())?;
+ 
+@@ -21189,38 +21198,104 @@ mod tests {
+         assert!(branch.index_stats("my_index").await.unwrap().is_some());
      }
  
+-    #[tokio::test]
+-    async fn test_branch_stats_attaches_body_while_main_omits_it() {
 +    #[rstest]
-+    #[case(None, Some("exp"))]
-+    #[case(Some("exp"), None)]
-+    #[case(Some("exp"), Some("main"))]
-+    #[case(Some("exp"), Some("other"))]
++    #[case(false, false, None)]
++    #[case(true, false, Some(serde_json::json!({"branch": "exp"})))]
++    #[case(false, true, Some(serde_json::json!({"version": 2})))]
++    #[case(true, true, Some(serde_json::json!({"branch": "exp", "version": 2})))]
 +    #[tokio::test]
-+    async fn test_checkout_tag_rejects_other_
++    async fn test_stats_sends_branch_and_checkout_version(
++        #[case] on_branch: bool,
++        #[case] pinned: bool,
++        #[case] expected_body: Option<serde_json::Value>,
++    ) {
+         use lance::dataset::refs::Ref;
+-        // stats has a bespoke conditional body: a main handle stays a bodyless
+-        // POST, while a branch handle attaches {"branch": ...}.
+         let stats_body = r#"{"total_bytes":1,"num_rows":3,"num_indices":0,"fragment_stats":{"num_fragments":1,"num_small_fragments":0,"lengths":{"min":3,"max":3,"mean":3,"p25":3,"p50":3,"p75":3,"p99":3}}}"#;
+-        let table =
+-            Table::new_with_handler("my_table", move |request| match request.url().path() {
++        let table = Table::new_with_handler_and_interval(
++            "my_table",
++            move |request| match request.url().path() {
+                 "/v1/table/my_table/branches/create/" => http::Response::builder()
+                     .status(200)
+-                    .body(stats_body.to_string())
++                    .body("{}".to_string())
++                    .unwrap(),
++                "/v1/table/my_table/describe/" => http::Response::builder()
++                    .status(200)
++                    .body(r#"{"version":2,"schema":{"fields":[]}}"#.to_string())
+                     .unwrap(),
+                 "/v1/table/my_table/stats/" => {
+-                    match request.body() {
+-                        // main handle: byte-identical to the pre-branch wire format.
+-                        None => {}
+-                        // branch handle: branch travels in the body.
+-                        Some(_) => assert_eq!(request_body_json(&request)["branch"], "exp"),
+-                    }
++                    let body = request.body().map(|_| request_body_json(&request));
++                    assert_eq!(body, expected_body);
++                    assert_eq!(
++                        request.headers().contains_key(MIN_TIMESTAMP_HEADER),
++                        !pinned
++                    );
+                     http::Response::builder()
+                         .status(200)
+                         .body(stats_body.to_string())
+                         .unwrap()
+                 }
+                 path => panic!("unexpected request path: {path}"),
+-            });
+-        table.stats().await.unwrap();
+-        let branch = table
+-            .create_branch("exp", Ref::Version(None, None))
+-            .await
+-            .unwrap();
+-        branch.stats().await.unwrap();
++            },
++          
 ```
 
-**File**: `rust/lancedb/src/table.rs` (modified, +4/-0)
+**File**: `rust/lancedb/src/table.rs` (modified, +5/-1)
 ```diff
-@@ -3075,6 +3075,10 @@ impl Table {
+@@ -3718,7 +3718,11 @@ impl Table {
+         self.inner.current_branch()
+     }
  
-     /// Checks out a specific version of the Table by tag
-     ///
-+    /// On Enterprise tables, the tag must belong to this handle's branch. Use
-+    /// [`Self::checkout_branch`] to obtain a handle for another branch first.
-+    /// A failed Enterprise tag checkout leaves the handle unchanged.
+-    /// Retrieve statistics on the table
++    /// Retrieve table and fragment statistics.
 +    ///
-     /// Any read operation on the table will now access the data at the version referenced by the tag.
-     /// As a consequence, calling this method will disable any read consistency interval
-     /// that was previously set.
-```
-
----
-
-### Incident Patch 3: `fdfbb98a` (2026-11-27)
-**Commit Message**: fix(python): give tied FTS scores full weight in hybrid normalization (#4858)
-
-## Why
-
-Hybrid search normalizes FTS scores with min-max. When all FTS scores
-are equal (one match, or a tie), the range is 0 and every score became
-0. `LinearCombinationReranker` treats 0 as a missing FTS match. So a
-lone keyword match could rank below documents without the keyword. Fixes
-#4857.
-
-## What changed
-
-- `_normalize_scores` takes a `tie_value` for the zero-range case. The
-default stays 0, so vector distances are unchanged.
-- The FTS leg passes `tie_value=1.0`, so tied FTS matches count as the
-best FTS result.
-
-## Scope
-
-- Covers the zero-range case for both `normalize="score"` and
-`normalize="rank"`.
-- Leaves out how `_rank` breaks ties among equal scores. That is a
-separate question.
-
-## Blast Radius
-
-The change only affects hybrid queries where every FTS hit has the same
-score. RRF and MRR use list position, so their results don't change.
-LinearCombination and custom score-based rerankers now give those hits
-full FTS weight.
-
-## Verification
-
-- A new test in `test_hybrid_query.py` fails on main in both normalize
-modes and passes with the fix.
-- `pytest python/tests -m "not slow and not s3_t
-
-**File**: `python/python/lancedb/query.py` (modified, +10/-5)
-```diff
-@@ -3491,7 +3491,9 @@ def _combine_hybrid_results(
-             fts_results = fts_results.set_column(
-                 score_i,
-                 fts_results.field(score_i),
--                LanceHybridQueryBuilder._normalize_scores(fts_results.column(score_i)),
-+                LanceHybridQueryBuilder._normalize_scores(
-+                    fts_results.column(score_i), tie_value=1.0
-+                ),
-             )
- 
-         results = reranker.rerank_hybrid(fts_query, vector_results, fts_results)
-@@ -3552,7 +3554,9 @@ def _rank(results: pa.Table, column: str, ascending: bool = True):
-         return results
- 
-     @staticmethod
--    def _normalize_scores(scores: pa.Array, invert=False) -> pa.Array:
-+    def _normalize_scores(
-+        scores: pa.Array, invert=False, tie_value: float = 0.0
-+    ) -> pa.Array:
-         if len(scores) == 0:
-             return scores
-         # normalize the scores by subtracting the min and dividing by the max
-@@ -3561,9 +3565,10 @@ def _normalize_scores(scores: pa.Array, invert=False) -> pa.Array:
- 
-         if not pc.equal(rng, pa.scalar(0.0)).as_py():
-             scores = pc.divide(pc.subtract(scores, min), rng)
--        elif not pc.equal(max, pa.scalar(0.0)).as_py():
--            # If rng is 0, then we at least want the scores to be 0
--            scores = pc.subtract(scores, min)
-+        else:
-+            # All scores are equal, so they are equally relevant. Distances
-+            # tie at 0 (best), while higher-is-better scores tie at 1.
-+            scores = pc.add(pc.subtract(scores, min), pa.scalar(tie_value, scores.type))
- 
-         if invert:
-             scores = pc.subtract(1, scores)
-```
-
-**File**: `python/python/tests/test_hybrid_query.py` (modified, +31/-0)
-```diff
-@@ -604,6 +604,37 @@ def test_normalize_scores():
-             )
- 
- 
-+@pytest.mark.parametrize("normalize", ["score", "rank"])
-+def test_hybrid_single_fts_match_keeps_fts_weight(tmp_path, normalize):
-+    from lancedb.rerankers import LinearCombinationReranker
-+
-+    db = lancedb.connect(tmp_path)
-+    table = db.create_table(
-+        "test",
-+        [
-+            {"text": "apple banana", "vector": [0.0, 0.0]},
-+            {"text": "zebra unicorn", "vector": [0.1, 0.0]},
-+            {"text": "cherry grape", "vector": [5.0, 5.0]},
-+        ],
-+    )
-+    table.create_fts_index("text")
-+
-+    results = (
-+        table.search(query_type="hybrid")
-+        .vector([0.0, 0.0])
-+        .text("zebra")
-+        .rerank(LinearCombinationReranker(weight=0.3), normalize=normalize)
-+        .limit(3)
-+        .to_arrow()
-+    )
-+
-+    assert results["text"].to_pylist() == [
-+        "zebra unicorn",
-+        "apple banana",
-+        "cherry grape",
-+    ]
-+
-+
- def test_hybrid_query_rejects_query_with_vector(sync_table: Table):
-     # Pins the full message: the space between "hybrid search." and "But" is
-     # load-bearing (see the _validate_query literal concatenation).
++    /// In LanceDB Enterprise, statistics for a checked-out version require
++    /// server support for versioned table statistics. Older servers return
++    /// statistics for the latest version of the selected branch.
+     pub async fn stats(&self) -> Result<TableStatistics> {
+         self.inner.stats().await
+     }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5246** (2026-11-27): chore: update lance dependency to v16.0.0-beta.5 (@lancedb-robot)
-- **PR #5242** (2026-11-27): chore: update lance dependency to v16.0.0-beta.4 (@lancedb-robot)
-- **PR #5238** (2026-11-26): feat(nodejs): open source-bearing blob descriptors (@Xuanwo)
-- **PR #5237** (2026-11-26): chore: update lance dependency to v16.0.0-beta.3 (@lancedb-robot)
-- **PR #5236** (2026-11-26): fix(ci): hand off Pages artifact to a separate deploy job (@Xuanwo)
-- **PR #5234** (2026-11-26): chore: update lance dependency to v16.0.0-beta.2 (@lancedb-robot)
+- **PR #5448** (2026-12-06): feat(python): declare Function result stability (@Xuanwo)
+- **PR #5447** (2026-12-06): docs: use a current Gemini model in the Genkit retriever example (@leninworld)
+- **PR #5446** (2026-12-05): docs(python): use a current watsonx.ai model in the IBM embedding examples (@leninworld)
+- **PR #5445** (2026-12-05): docs(python): correct reranker model defaults in docstrings and docs (@leninworld)
+- **PR #5444** (2026-12-05): fix(rust): certify prepared fragments after the last live row is repaired (@Xuanwo)
+- **PR #5442** (2026-12-05): feat(rust): prepare computed column freshness for atomic publication (@Xuanwo)
 
 ---
 
@@ -1783,55 +1662,56 @@ modes and passes with the fix.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. reject merge inserts on version-pinned tables
+## X. rust): certify prepared fragments after the last live row is repaired
 
 **RULE**:
-When implementing operations in `rust/lancedb/src/table.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust/lancedb/src/table/freshness.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0736ef02`: reject merge inserts on version-pinned tables. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2c02b43f`: rust): certify prepared fragments after the last live row is repaired. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/lancedb/src/table.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/lancedb/src/table/freshness.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        self.dataset.ensure_mutable()?;
-        let exp_head = head.version().await.unwrap();
-        for pinned_table in [&pinned, &pinned_direct] {
-            let mut merge = pinned_table.merge_insert(&["i"]);
-            merge
-                .when_matched_update_all(None)
-                .when_not_matched_insert_all();
-            let err = merge.execute(sample_rows(vec![300])).await.unwrap_err();
-            assert!(matches!(err, Error::InvalidInput { message }
-                if message == "table cannot be modified when a specific version is checked out"));
-            assert_eq!(pinned_table.version().await.unwrap(), exp_v2);
-            assert_eq!(pinned_table.count_rows(None).await.unwrap(), 2);
+    for id in outcomes.keys() {
+        let Some(dirty) = state.row_state.get(id) else {
+            continue;
+        };
+        let fragment = dataset
+            .get_fragment(*id as usize)
+            .ok_or_else(|| invalid(format!("row repair fragment {id} disappeared")))?;
+        let physical_rows = u32::try_from(fragment.physical_rows().await?)
+            .map_err(|_| invalid(format!("row repair fragment {id} has too many rows")))?;
+        let mut live = RoaringBitmap::new();
+        live.insert_range(0..physical_rows);
+        if let Some(deleted) = fragment.get_deletion_vector().await? {
+            live -= RoaringBitmap::from(deleted.as_ref());
         }
-        assert_eq!(head.version().await.unwrap(), exp_head);
-        assert_eq!(head.count_rows(None).await.unwrap(), 3);
-        assert_eq!(table.version().await.unwrap(), main_v2);
-        assert_eq!(table.count_rows(None).await.unwrap(), 4);
-        let latest_version = table.version().await.unwrap();
-        let opened = conn
-            .open_table("my_table")
-            .version(version)
-            .execute()
-            .await
-            .unwrap();
-        asse
+        // AllExcept remains symbolic after marking its last live row clean.
+        // Remove that state so a fully repaired fragment can be certified.
+        if dirty.live_dirty_rows(&live).is_empty() {
+            state.row_state.remove(id);
+        }
+    }
+    #[tokio::test]
+    async fn prepared_row_repair_certifies_a_fragment_when_its_last_live_rows_are_filled() {
+        let dir = tempfile::tempdir().unwrap();
+        let uri = dir.path().to_str().unwrap();
+        let mut dataset = table(uri).await;
+        da
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        assert!(table.add(some_sample_data()).execute().await.is_err())
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0736ef02` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2c02b43f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

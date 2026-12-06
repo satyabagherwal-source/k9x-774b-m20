@@ -245,8 +245,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4",
     "sourceVersion": "hf-autotrust-gev-26b-decide-nvfp4",
     "license": "Open-Source",
-    "contentHash": "c6ade85b7f454a34dd25df8b0acfce9fefbf4b6fd9b788a3cf3530f9e960bb84",
-    "lastHarvestedAt": "2026-12-02T05:54:41.676Z",
+    "contentHash": "355f5737de4a161e840f52f4ea5f6b9982c5c6b36e6cdef16e72a5187c7349b6",
+    "lastHarvestedAt": "2026-12-06T04:17:24.148Z",
     "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4"
   },
   "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "5762f54e",
+    "sourceVersion": "0726cd67",
     "license": "Apache-2.0",
-    "contentHash": "23587211558ce7b7b54518d600af8f35d4ed4cdb974e3b18885f46672a1c1113",
-    "lastHarvestedAt": "2026-12-05T01:08:18.234Z",
+    "contentHash": "2a54fdc39809fc326964bc15c313cad3e8721bbc56aaeb66f7c0d9c03456b3f0",
+    "lastHarvestedAt": "2026-12-06T04:17:37.517Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -7433,10 +7433,10 @@
     "repository": "lancedb/lancedb",
     "platform": "github",
     "sourceUrl": "https://github.com/lancedb/lancedb",
-    "sourceVersion": "858d0140",
+    "sourceVersion": "58f356d9",
     "license": "Apache-2.0",
-    "contentHash": "0765057f90c394420b77375fa6adff49367e20fd0c8ebf070ef5828d93f7f493",
-    "lastHarvestedAt": "2026-12-05T05:37:42.483Z",
+    "contentHash": "c7dd9baeee78af33f16d32bb46027eeb4b65dfe6bf54bc31bac75daaebb7215b",
+    "lastHarvestedAt": "2026-12-06T04:17:39.416Z",
     "learningId": "learn-github-lancedb-lancedb"
   },
   "agent-of-empires-agent-of-empires": {
@@ -7843,10 +7843,10 @@
     "repository": "rtk-ai/rtk",
     "platform": "github",
     "sourceUrl": "https://github.com/rtk-ai/rtk",
-    "sourceVersion": "c089965b",
+    "sourceVersion": "96c09ae6",
     "license": "Apache-2.0",
-    "contentHash": "2857a5b708092582c216e604934742a237101957d33479c11cf6ddd160ae30c8",
-    "lastHarvestedAt": "2026-12-01T10:56:20.863Z",
+    "contentHash": "03576113b0221f2ad1af99568e0e3036192a1fe1af9b7df33d5f3b9b7fb4a56a",
+    "lastHarvestedAt": "2026-12-06T04:17:26.432Z",
     "learningId": "learn-github-rtk-ai-rtk"
   },
   "gao-sun-eul": {
@@ -12033,10 +12033,10 @@
     "repository": "a2ui-project/a2ui",
     "platform": "github",
     "sourceUrl": "https://github.com/a2ui-project/a2ui",
-    "sourceVersion": "9c3b32bc",
+    "sourceVersion": "aaf3b14e",
     "license": "Apache-2.0",
-    "contentHash": "71084ad32482efa83c33293cbf91b7d4f85108a63fb65a2fc5964a40386958ae",
-    "lastHarvestedAt": "2026-12-03T14:10:13.961Z",
+    "contentHash": "6815139224d02968c71cbed57475075078d66f0390eeeb821f2b76350e7c52e3",
+    "lastHarvestedAt": "2026-12-06T04:17:31.796Z",
     "learningId": "learn-github-a2ui-project-a2ui"
   },
   "milind-soni-openmausbot": {
