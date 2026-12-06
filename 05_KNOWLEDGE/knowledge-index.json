@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T19:08:08.611Z",
+  "last_updated": "2026-12-06T19:23:39.145Z",
   "total_verified_learnings": 9238,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31604,
+  "total_items": 31606,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "bbb17751b6ae048f1bfde74a653ddcc3e37ed472e89c17385539a60b3b1dbfe8",
+      "content_hash": "4e7153707a3b942ca5b9b3c3d191e4ef3e9042798b484090319065e7710c4725",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T18:33:33.950Z"
+      "persisted_at": "2026-12-06T19:23:38.795Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "2467aed6e7f00332a0a5121017d5b255cb915e788fac54a5923dffa2527526d7",
+      "content_hash": "63d1276e502402f2b5639f89b50511298961bf1703839f9ed473a9aa9bb44880",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T18:33:34.270Z"
+      "persisted_at": "2026-12-06T19:23:39.145Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -220998,9 +220998,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "d188cc181bfd5a56de72c4923ab4785e8b9653134de5bf67b47b8b3ea6559bf3",
+      "content_hash": "144db693a7ac39b7bd042b260fad9b0408be0d317fd9c85a4d8fa8503fa0c092",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T18:58:01.307Z"
+      "persisted_at": "2026-12-06T19:23:37.065Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221010,9 +221010,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "c38e8e7122934b2ec403186e15ee18c1cc3bbd26f25eaeca2baf63e1d1badd52",
+      "content_hash": "0a4af4997cc592bb4d322ba1bcfbef8ac52e6d4847399cbb9b915eac95a32dee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T18:58:01.653Z"
+      "persisted_at": "2026-12-06T19:23:37.485Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -238815,8 +238815,8 @@
       "slug": "trinodb-trino",
       "platform": "github",
       "source_url": "https://github.com/trinodb/trino",
-      "source_version": "8676e492",
-      "content_hash": "96b4c6d633366f8f957ebab044a23224553bedd9357d039a97385bd65a9e15eb",
+      "source_version": "2cdf8023",
+      "content_hash": "c881f384222cd23520c182c5e736dfe40e69a7d6f101348e05db4853999cba95",
       "dossier_path": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "promoted_rules": [
@@ -238929,6 +238929,11 @@
           "number": 12466,
           "title": "Estimate data size of string columns in VALUES",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12652,
+          "title": "Document Type operator requirements",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238936,7 +238941,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T17:47:30.590Z",
+      "verified_at": "2026-12-06T19:23:29.195Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238978,10 +238983,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "repository": "trinodb/trino",
-      "source_version": "8676e492",
-      "content_hash": "8e397f3b85e897a102663c09a43da9158b9c85750e6191e216e45cd86e1e7f76",
+      "source_version": "2cdf8023",
+      "content_hash": "c3b68719accf6185e94a7dfddf91a9a99e77bbb3a0275dd336e30a06c8d1567b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T17:47:31.712Z"
+      "persisted_at": "2026-12-06T19:23:30.476Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino",
@@ -238990,10 +238995,10 @@
       "relative_path": "08_VERIFICATION/trinodb-trino-verification-protocol-empirical-defect-shield-for-trinodb-trino.md",
       "title": "Verification Protocol: Empirical Defect Shield for trinodb/trino",
       "repository": "trinodb/trino",
-      "source_version": "8676e492",
-      "content_hash": "b81fe0fc756dac7af7dca7003551c81bb21cf0b14b67b42a7e706c3af574aa34",
+      "source_version": "2cdf8023",
+      "content_hash": "3a73491d81742af3597d11329abfa68d6a29cb1b316e880f7a14b4e28b24448b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T17:47:32.027Z"
+      "persisted_at": "2026-12-06T19:23:30.865Z"
     },
     "candidate_directive-semantic-preserve-catch-and-var-binding-identities": {
       "item_id": "candidate_directive-semantic-preserve-catch-and-var-binding-identities",
@@ -263272,9 +263277,9 @@
       "title": "Architecture Intelligence: trinodb-trino-learnings Core Invariants",
       "repository": "trinodb-trino-learnings",
       "source_version": "HEAD",
-      "content_hash": "9b407d29d4365c15453fa59c332d6cdd7faf2cb7cba034288ba5aa1727d654e6",
+      "content_hash": "25d7d365be87b5ac7020c555bd1f1b222fa1c7aa8463c61cf1a2b5ff6649fe16",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T17:47:39.292Z"
+      "persisted_at": "2026-12-06T19:23:35.255Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino-learnings",
@@ -263284,9 +263289,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for trinodb-trino-learnings",
       "repository": "trinodb-trino-learnings",
       "source_version": "HEAD",
-      "content_hash": "13988f12f07a591e2ebcf76b6b45a8aa4445247957b8b596ed5aa08eba514bca",
+      "content_hash": "9a9326d2b2f5b1a2718bfe0763c67a343e44f07e01fe05f183ecb7a4da481b85",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T17:47:39.625Z"
+      "persisted_at": "2026-12-06T19:23:35.665Z"
     },
     "learn-github-adobe-structured-data-validator": {
       "learning_id": "learn-github-adobe-structured-data-validator",
@@ -358639,13 +358644,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-F1W9-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BYX9-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf4374ee475bc1a1ec4e1d9a5a8fed99c0340f2cebdc55f64b9882ccf31dcf5b",
+      "content_hash": "6e3f2baf13a22c68d9e32fc0bae9ab7372dbe072ea134d371eaffdc44352a45e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T18:58:00.922Z"
+      "persisted_at": "2026-12-06T19:23:36.717Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -369627,13 +369632,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JLP6-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-C08G-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c557fdf6a43430d68722f13739eb9fcf1758b6bffea9fba754487e1be76136c6",
+      "content_hash": "006437dfc64c602e67f109a0d3324c2b53db64c231b8c4144e83c76216829372",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T18:33:33.601Z"
+      "persisted_at": "2026-12-06T19:23:38.420Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -438938,6 +438943,32 @@
       "content_hash": "e69b4d57b17c5aafd2b42dc619a2bcb74e822d1bb77b1fa7ca26b33f1b974343",
       "domain_letter": "L",
       "persisted_at": "2026-12-06T19:08:06.384Z"
+    },
+    "rule-12652": {
+      "learning_id": "rule-12652",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12652,
+      "title": "Document Type operator requirements",
+      "source_url": "https://github.com/trinodb/trino",
+      "source_version": "2cdf8023",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T19:23:29.195Z"
+    },
+    "candidate_directive-document-type-operator-requirements": {
+      "item_id": "candidate_directive-document-type-operator-requirements",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BXIK-document-type-operator-requirements.md",
+      "title": "Document Type operator requirements",
+      "repository": "trinodb-trino-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ef51c824a987e52be4d07c8e4aed01f6ddfacc97fde92f16373b87ee60683066",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T19:23:34.897Z"
     }
   },
   "ai-builder-brain": {

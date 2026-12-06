@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T19:07:59.756Z",
+  "last_updated": "2026-12-06T19:23:29.675Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7731,14 +7731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trinodb-trino",
-      "content_hash": "96b4c6d633366f8f957ebab044a23224553bedd9357d039a97385bd65a9e15eb",
-      "verified_at": "2026-12-05T17:47:30.992Z",
+      "content_hash": "c881f384222cd23520c182c5e736dfe40e69a7d6f101348e05db4853999cba95",
+      "verified_at": "2026-12-06T19:23:29.674Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T17:47:30.992Z"
+      "last_updated": "2026-12-06T19:23:29.674Z"
     },
     "pinterest/gestalt": {
       "repository": "pinterest/gestalt",

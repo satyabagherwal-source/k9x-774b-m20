@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-06T18:33:32.742Z",
+    "lastChecked": "2026-12-06T19:23:25.921Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-06T18:33:32.742Z"
+    "lastVerified": "2026-12-06T19:23:25.921Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T19:08:03.273Z",
-    "lastVerified": "2026-12-06T19:08:03.273Z",
+    "lastChecked": "2026-12-06T19:23:33.724Z",
+    "lastVerified": "2026-12-06T19:23:33.724Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1428,8 +1428,8 @@
     "officialUrl": "https://github.com/goharbor/harbor",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T19:30:39.521Z",
-    "lastVerified": "2026-12-05T19:30:39.521Z",
+    "lastChecked": "2026-12-06T19:23:18.488Z",
+    "lastVerified": "2026-12-06T19:23:18.488Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-goharbor-harbor",
@@ -2052,8 +2052,8 @@
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T11:03:50.703Z",
-    "lastVerified": "2026-12-06T11:03:50.703Z",
+    "lastChecked": "2026-12-06T19:23:20.985Z",
+    "lastVerified": "2026-12-06T19:23:20.985Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
@@ -3349,9 +3349,9 @@
   "i18next-react-i18next": {
     "name": "react-i18next",
     "officialUrl": "https://github.com/i18next/react-i18next",
-    "lastChecked": "2026-12-04T00:32:42.192Z",
+    "lastChecked": "2026-12-06T19:23:15.920Z",
     "revisionIdentifier": "46d42fc3",
-    "lastVerified": "2026-12-04T00:32:42.192Z"
+    "lastVerified": "2026-12-06T19:23:15.920Z"
   },
   "kumahq-kuma": {
     "name": "kuma",
@@ -4309,9 +4309,9 @@
   "pimalaya-himalaya": {
     "name": "himalaya",
     "officialUrl": "https://github.com/pimalaya/himalaya",
-    "lastChecked": "2026-12-05T10:34:03.946Z",
+    "lastChecked": "2026-12-06T19:23:10.921Z",
     "revisionIdentifier": "4a408ddc",
-    "lastVerified": "2026-12-05T10:34:03.946Z"
+    "lastVerified": "2026-12-06T19:23:10.921Z"
   },
   "hf-openai-whisper-large-v3": {
     "name": "openai/whisper-large-v3",
@@ -5755,14 +5755,14 @@
     "officialUrl": "https://github.com/trinodb/trino",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-05T17:47:29.087Z",
-    "lastVerified": "2026-12-05T17:47:29.087Z",
+    "lastChecked": "2026-12-06T19:23:27.596Z",
+    "lastVerified": "2026-12-06T19:23:27.596Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trinodb-trino",
-    "contentHash": "96b4c6d633366f8f957ebab044a23224553bedd9357d039a97385bd65a9e15eb",
+    "contentHash": "c881f384222cd23520c182c5e736dfe40e69a7d6f101348e05db4853999cba95",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9680,9 +9680,9 @@
   "seobserver-crawlobserver": {
     "name": "crawlobserver",
     "officialUrl": "https://github.com/SEObserver/crawlobserver",
-    "lastChecked": "2026-12-02T16:25:25.815Z",
+    "lastChecked": "2026-12-06T19:23:13.392Z",
     "revisionIdentifier": "64b6a78344",
-    "lastVerified": "2026-12-02T16:25:25.815Z"
+    "lastVerified": "2026-12-06T19:23:13.392Z"
   },
   "productdevbook-port-killer": {
     "name": "port-killer",

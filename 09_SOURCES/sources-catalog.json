@@ -5073,10 +5073,10 @@
     "repository": "trinodb/trino",
     "platform": "github",
     "sourceUrl": "https://github.com/trinodb/trino",
-    "sourceVersion": "8676e492",
+    "sourceVersion": "2cdf8023",
     "license": "Apache-2.0",
-    "contentHash": "96b4c6d633366f8f957ebab044a23224553bedd9357d039a97385bd65a9e15eb",
-    "lastHarvestedAt": "2026-12-05T17:47:30.980Z",
+    "contentHash": "c881f384222cd23520c182c5e736dfe40e69a7d6f101348e05db4853999cba95",
+    "lastHarvestedAt": "2026-12-06T19:23:29.663Z",
     "learningId": "learn-github-trinodb-trino"
   },
   "pinterest-gestalt": {

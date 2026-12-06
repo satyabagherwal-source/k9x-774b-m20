@@ -16773,3 +16773,4 @@ Every entry in this ledger must capture:
 | `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `a6a11ac7` | Multi-dimensional audit evidence | 2026-12-06T18:57:51.359Z |
 | `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `58353ec0` | Multi-dimensional audit evidence | 2026-12-06T19:07:56.404Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `996c426f` | Multi-dimensional audit evidence | 2026-12-06T19:07:59.747Z |
+| `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `2cdf8023` | Multi-dimensional audit evidence | 2026-12-06T19:23:29.663Z |

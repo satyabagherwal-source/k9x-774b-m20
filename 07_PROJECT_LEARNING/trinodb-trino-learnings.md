@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source**: github ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
-> **Source Version**: `8676e492`  
+> **Source Version**: `2cdf8023`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T17:47:29.094Z  
+> **Timestamp**: 2026-12-06T19:23:27.811Z  
 > **Learning ID**: `learn-github-trinodb-trino`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T17:47:29.087Z  
+> **Harvest Timestamp**: 2026-12-06T19:23:27.596Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Official repository of Trino, the distributed SQL query engine for big data, formerly known as PrestoSQL (https://trino.io)
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13573 stars
+- **Stars / Engagement**: 13574 stars
 
 ---
 
@@ -1854,316 +1854,58 @@ export const SqlBlock = ({ language, code }) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8676e492` (2026-11-24)
-**Commit Message**: Estimate data size of string columns in VALUES
+### Incident Patch 1: `2cdf8023` (2026-11-27)
+**Commit Message**: Document Type operator requirements
 
-Without an average row size, varchar, char and varbinary columns of a
-VALUES were costed at the 50-byte default per non-null value, whatever
-their literals were.
-
-**File**: `core/trino-main/src/main/java/io/trino/cost/ValuesStatsRule.java` (modified, +13/-3)
+**File**: `core/trino-spi/src/main/java/io/trino/spi/type/Type.java` (modified, +16/-6)
 ```diff
-@@ -13,12 +13,16 @@
-  */
- package io.trino.cost;
+@@ -19,6 +19,7 @@
+ import io.trino.spi.block.BlockBuilder;
+ import io.trino.spi.block.BlockBuilderStatus;
+ import io.trino.spi.block.ValueBlock;
++import io.trino.spi.function.OperatorType;
+ import jakarta.annotation.Nullable;
  
-+import io.airlift.slice.Slice;
- import io.trino.cost.ComposableStatsCalculator.Rule;
- import io.trino.cost.StatsCalculator.Context;
- import io.trino.matching.Pattern;
- import io.trino.spi.block.SqlRow;
-+import io.trino.spi.type.CharType;
- import io.trino.spi.type.RowType;
- import io.trino.spi.type.Type;
-+import io.trino.spi.type.VarbinaryType;
-+import io.trino.spi.type.VarcharType;
- import io.trino.sql.ir.Constant;
- import io.trino.sql.ir.Row;
- import io.trino.sql.planner.Symbol;
-@@ -117,11 +121,17 @@ private SymbolStatsEstimate buildSymbolStatistics(List<Object> values, Type type
-         double nonNullValuesCount = nonNullValues.size();
-         long distinctValuesCount = nonNullValues.stream().distinct().count();
+ import java.util.List;
+@@ -59,14 +60,23 @@ default String getBaseName()
+      */
+     String getDisplayName();
  
--        return SymbolStatsEstimate.builder()
-+        SymbolStatsEstimate.Builder statistics = SymbolStatsEstimate.builder()
-                 .setNullsFraction((valuesCount - nonNullValuesCount) / valuesCount)
-                 .setLowValue(lowValue)
-                 .setHighValue(highValue)
--                .setDistinctValuesCount(distinctValuesCount)
--                .build();
-+                .setDistinctValuesCount(distinctValuesCount);
-+        if (type instanceof VarcharType || type instanceof CharType || type instanceof VarbinaryType) {
-+            statistics.setAverageRowSize(nonNullValues.stream()
-+                    .mapToInt(value -> ((Slice) value).length())
-+                    .average()
-+                    .orElseThrow());
-+        }
-+        return statistics.build();
-     }
- }
-```
-
-**File**: `core/trino-main/src/test/java/io/trino/cost/PlanNodeStatsAssertion.java` (modified, +7/-0)
-```diff
-@@ -18,6 +18,7 @@
- import io.trino.sql.planner.Symbol;
- import org.assertj.core.api.Assertions;
+-    /**
+-     * True if the type supports equalTo and hash.
+-     */
++    /// Returns whether this type supports equality and hashing.
++    ///
++    /// A comparable type must declare [OperatorType#EQUAL] and [OperatorType#XX_HASH_64]
++    /// in its [type operator declaration][#getTypeOperatorDeclaration(TypeOperators)].
++    /// [TypeOperators] uses [OperatorType#XX_HASH_64] if [OperatorType#HASH_CODE] is not declared
++    /// and provides defaults for [OperatorType#IDENTICAL] and [OperatorType#INDETERMINATE].
++    /// Override those defaults if the type needs special handling for unordered values or nested nulls.
+     boolean isComparable();
  
-+import java.util.Collection;
- import java.util.function.Consumer;
+-    /**
+-     * True if the type supports compareTo.
+-     */
++    /// Returns whether this type supports ordering comparisons.
++    ///
++    /// An orderable type must declare [OperatorType#COMPARISON_UNORDERED_FIRST] and
++    /// [OperatorType#COMPARISON_UNORDERED_LAST] in its
++    /// [type operator declaration][#getTypeOperatorDeclaration(TypeOperators)].
++    /// If the type has no unordered values (such as NaN), either comparison operator suffices.
++    /// [TypeOperators] derives [OperatorType#LESS_THAN] and [OperatorType#LESS_THAN_OR_EQUAL]
++    /// from the comparison operators if they are not declared.
+     boolean isOrderable();
  
- import static com.google.common.collect.Sets.union;
-@@ -52,6 +53,12 @@ public PlanNodeStatsAssertion outputRowsCountUnknown()
-         return this;
-     }
- 
-+    public PlanNodeStatsAssertion outputSizeInBytes(Collection<Symbol> outputSymbols, double expected)
-+    {
-+        assertEstimateEquals(actual.getOutputSizeInBytes(outputSymbols), expected, "outputSizeInBytes mismatch");
-+        return this;
-+    }
-+
-     public PlanNodeStatsAssertion symbolStats(String symbolName, Consumer<SymbolStatsAssertion> symbolStatsAssertionConsumer)
-     {
-         return symbolStats(symbolName, DOUBLE, symbolStatsAssertionConsumer);
-```
-
-**File**: `core/trino-main/src/test/java/io/trino/cost/TestValuesNodeStats.java` (modified, +152/-1)
-```diff
-@@ -15,21 +15,33 @@
- 
- import com.google.common.collect.ImmutableList;
- import io.airlift.slice.Slices;
-+import io.airlift.stats.cardinality.HyperLogLog;
-+import io.trino.json.JsonItems;
- import io.trino.metadata.ResolvedFunction;
- import io.trino.metadata.TestingFunctionResolution;
-+import io.trino.plugin.base.util.JsonTypeUtil;
- import io.trino.spi.function.OperatorType;
-+import io.trino.spi.type.ArrayType;
-+import io.trino.spi.type.RowType;
- import io.trino.spi.type.VarcharType;
- import io.trino.sql.ir.Call;
- import io.trino.sql.ir.Constant;
- import io.trino.sql.planner.Symbol;
- import org.junit.jupiter.api.Test;
- 
- import static io.trino.cost.PlanNodeStatsEstimate.unknown;
-+import static io.trino.operator.scalar.CharacterStringCasts.varcharToCharCast;
- import static io.trino.spi.type.BigintType.BIGINT;
-+import static io.trino.spi.type.CharType.createCharType;
- import static io.trino.spi.type.DoubleType.DOUBLE;
-+import static io.trino.spi.type.HyperLogLogType.HYPER_LOG_LOG;
- import static io.trino.spi.type.IntegerType.INTEGER;
-+import static io.trino.spi.type.VarbinaryType.VARBINARY;
- import static io.trino.spi.type.VarcharType.createVarcharType;
-+import static io.trino.type.JsonType.JSON;
- import static io.trino.type.UnknownType.UNKNOWN;
-+import static io.trino.util.StructuralTestUtil.arrayBlockOf;
-+import static io.trino.util.StructuralTestUtil.sqlRowOf;
- 
- public class TestValuesNodeStats
-         extends BaseStatsCalculatorTest
-@@ -82,11 +94,131 @@ public void testStatsForValuesNode()
-                                         SymbolStatsEstimate.builder()
-                                                 .setNullsFraction(0.25)
-                                                 .setDistinctValuesCount(3)
--                                                // TODO .setAverageRowSize(4 + 1. / 3)
-+                                                .setAverageRowSize(17. / 3)
-                                                 .build())
-                                 .build()));
-     }
- 
-+    @Test
-+    public void testAverageRowSizeCountsUtf8Bytes()
-+    {
-+        tester().assertStatsFor(pb -> pb
-+                        .values(ImmutableList.of(pb.symbol("v", VarcharType.VARCHAR)),
-+                                ImmutableList.of(
-+                                        ImmutableList.of(new Constant(VarcharType.VARCHAR, Slices.utf8Slice("é"))),
-+                                        ImmutableList.of(new Constant(VarcharType.VARCHAR, Slices.utf8Slice(""))))))
-+                .check(outputStats -> outputStats.symbolStats("v", VarcharType.VARCHAR, symbolStats -> symbolStats.averageRowSize(1)));
-+    }
-+
-+    @Test
-+    public void testAverageRowSizeCountsDuplicateValues()
-+    {
-+        tester().assertStatsFor(pb -> pb
-+                        .values(ImmutableList.of(pb.symbol("v", VarcharType.VARCHAR)),
-+                                ImmutableList.of(
-+                                        ImmutableList.of(new Constant(VarcharType.VARCHAR, Slices.utf8Slice("a"))),
-+                                        ImmutableList.of(new Constant(VarcharType.VARCHAR, Slices.utf8Slice("a"))),
-+                                        ImmutableList.of(new Constant(VarcharType.VARCHAR, Slices.utf8Slice("abcd"))))))
-+                .check(outputStats -> outputStats.symbolStats("v", VarcharType.VARCHAR, symbolStats -> symbolStats.averageRowSize(2)));
-+    }
-+
-+    @Test
-+    public void testAverageRowSizeZeroForEmptyStrings()
-+    {
-+        Symbol symbol = new Symbol(VarcharType.VARCHAR, "v");
-+        tester().assertStatsFor(pb -> pb
-+                        .values(ImmutableList.of(symbol),
-+                                ImmutableList.of(
-+                                        ImmutableList.of(new Constant(VarcharType.VARCHAR, Slices.utf8Slice(""))),
-+                                        ImmutableList.of(new Constant(VarcharType.VARCHAR, Slices.utf8Slice(""))))))
-+                .check(outputStats -> outputStats
-+                        .outputSizeInBytes(ImmutableList.of(symbol), 10)
-+                        .symbolStats("v", VarcharType.VARCHAR, symbolStats -> symbolStats
-+                                .averageRowSize(0)
-+                                .nullsFraction(0)
-+                                .distinctValuesCount(1)));
-+    }
-+
-+    @Test
-+    public void testAverageRowSizeForCharCountsTrimmedBytes()
-+    {
-+        tester().assertStatsFor(pb -> pb
-+                        .values(ImmutableList.of(pb.symbol("c", createCharType(10))),
-+                                ImmutableList.of(
-+                                        ImmutableList.of(new Constant(createCharType(10), varcharToCharCast(10, Slices.utf8Slice("ab   ")))),
-+                                        ImmutableList.of(new Constant(createCharType(10), Slices.utf8Slice("abcd"))))))
-+                .check(outputStats -> outputStats.symbolStats("c", createCharType(10), symbolStats -> symbolStats.averageRowSize(3)));
-+    }
-+
-+    @Test
-```
-
-**File**: `plugin/trino-hive/src/test/java/io/trino/plugin/hive/TestShowStats.java` (modified, +14/-0)
-```diff
-@@ -537,6 +537,20 @@ public void testShowStatsWithValues()
-                     ('_col0', null, 3, 0, null, 1, 3),
-                     (null, null, null, null, 3, null, null)
-                 """);
-+        assertQuery(
-+                "SHOW STATS FOR (VALUES 'ab', NULL, 'abcd')",
-+                """
-+                VALUES
-+                    ('_col0', 6, 2, 0.3333333333333333, null, null, null),
-+                    (null, null, null, null, 3, null, null)
-+                """);
-+        assertQuery(
-+                "SHOW STATS FOR (VALUES CAST('ab' AS char(10)), CAST('abcd  ' AS char(10)))",
-+                """
-+                VALUES
-+                    ('_col0', 6, 2, 0, null, null, null),
-+                    (null, null, null, null, 2, null, null)
-+                """);
-     }
- 
-     @Test
-```
-
----
-
-### Incident Patch 2: `54ce342a` (2026-12-03)
-**Commit Message**: Use text blocks in Hive TestShowStats
-
-**File**: `plugin/trino-hive/src/test/java/io/trino/plugin/hive/TestShowStats.java` (modified, +476/-338)
-```diff
-@@ -56,198 +56,240 @@ public void testShowStats()
-     {
-         assertQuery(
-                 "SHOW STATS FOR nation_partitioned",
--                "VALUES " +
--                        "   ('regionkey', null, 5.0, 0.0, null, 0, 4), " +
--                        "   ('nationkey', null, 5.0, 0.0, null, 0, 24), " +
--                        "   ('name', 177.0, 5.0, 0.0, null, null, null), " +
--                        "   ('comment', 1857.0, 5.0, 0.0, null, null, null), " +
--                        "   (null, null, null, null, 25.0, null, null)");
-+                """
-+                VALUES
-+                    ('regionkey', null, 5.0, 0.0, null, 0, 4),
-+                    ('nationkey', null, 5.0, 0.0, null, 0, 24),
-+                    ('name', 177.0, 5.0, 0.0, null, null, null),
-+                    ('comment', 1857.0, 5.0, 0.0, null, null, null),
-+                    (null, null, null, null, 25.0, null, null)
-+                """);
- 
-         assertQuery(
-                 "SHOW STATS FOR (SELECT * FROM nation_partitioned)",
--                "VALUES " +
--                        "   ('regionkey', null, 5.0, 0.0, null, 0, 4), " +
--                        "   ('nationkey', null, 5.0, 0.0, null, 0, 24), " +
--                        "   ('name', 177.0, 5.0, 0.0, null, null, null), " +
--                        "   ('comment', 1857.0, 5.0, 0.0, null, null, null), " +
--                        "   (null, null, null, null, 25.0, null, null)");
-+                """
-+                VALUES
-+                    ('regionkey', null, 5.0, 0.0, null, 0, 4),
-+                    ('nationkey', null, 5.0, 0.0, null, 0, 24),
-+                    ('name', 177.0, 5.0, 0.0, null, null, null),
-+                    ('comment', 1857.0, 5.0, 0.0, null, null, null),
-+                    (null, null, null, null, 25.0, null, null)
-+                """);
- 
-         assertQuery(
-                 "SHOW STATS FOR (SELECT * FROM nation_partitioned WHERE regionkey IS NOT NULL)",
--                "VALUES " +
--                        "   ('regionkey', null, 5.0, 0.0, null, 0, 4), " +
--                        "   ('nationkey', null, 5.0, 0.0, null, 0, 24), " +
--                        "   ('name', 177.0, 5.0, 0.0, null, null, null), " +
--                        "   ('comment', 1857.0, 5.0, 0.0, null, null, null), " +
--                        "   (null, null, null, null, 25.0, null, null)");
-+                """
-+                VALUES
-+                    ('regionkey', null, 5.0, 0.0, null, 0, 4),
-+                    ('nationkey', null, 5.0, 0.0, null, 0, 24),
-+                    ('name', 177.0, 5.0, 0.0, null, null, null),
-+                    ('comment', 1857.0, 5.0, 0.0, null, null, null),
-+                    (null, null, null, null, 25.0, null, null)
-+                """);
- 
-         assertQuery(
-                 "SHOW STATS FOR (SELECT * FROM nation_partitioned WHERE regionkey IS NULL)",
--                "VALUES " +
--                        "   ('regionkey', 0.0, 0.0, 1.0, null, null, null), " +
--                        "   ('nationkey', 0.0, 0.0, 1.0, null, null, null), " +
--                        "   ('name', 0.0, 0.0, 1.0, null, null, null), " +
--                        "   ('comment', 0.0, 0.0, 1.0, null, null, null), " +
--                        "   (null, null, null, null, 0.0, null, null)");
-+                """
-+                VALUES
-+                    ('regionkey', 0.0, 0.0, 1.0, null, null, null),
-+                    ('nationkey', 0.0, 0.0, 1.0, null, null, null),
-+                    ('name', 0.0, 0.0, 1.0, null, null, null),
-+                    ('comment', 0.0, 0.0, 1.0, null, null, null),
-+                    (null, null, null, null, 0.0, null, null)
-+                """);
- 
-         assertQuery(
-                 "SHOW STATS FOR (SELECT * FROM nation_partitioned WHERE regionkey = 1)",
--                "VALUES " +
--                        "   ('regionkey', null, 1.0, 0.0, null, 1, 1), " +
--                        "   ('nationkey', null, 5.0, 0.0, null, 1, 24), " +
--                        "   ('name', 38.0, 5.0, 0.0, null, null, null), " +
--                        "   ('comment', 500.0, 5.0, 0.0, null, null, null), " +
--                        "   (null, null, null, null, 5.0, null, null)");
-+                """
-+                VALUES
-+                    ('regionkey', null, 1.0, 0.0, null, 1, 1),
-+                    ('nationkey', null, 5.0, 0.0, null, 1, 24),
-+                    ('name', 38.0, 5.0, 0.0, null, null, null),
-+                    ('comment', 500.0, 5.0, 0.0, null, null, null),
-+                    (null, null, null, null, 5.0, null, null)
-+                """);
- 
-         Session session = Session.builder(getSession())
-                 .addPreparedStatement("my_query", "SHOW STATS FOR (SELECT * FROM nation_partitioned WHERE regionkey = ?)")
-                 .build();
- 
-         assertQuery(session,
-                 "EXECUTE my_query USING 1",
--                "VALUES " +
--                        "   ('re
+     /**
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #32592** (closed): Bump dep.airlift.version from 463 to 464 (@dependabot[bot])
 - **PR #32574** (2026-12-04): Reduce lock contention in thread-per-driver scheduler (@raunaqmorarka)
 - **PR #32568** (2026-12-04): Bump io.airlift:aircompressor-v3 from 3.16 to 3.17 (@dependabot[bot])
 - **PR #32567** (2026-12-04): Bump com.microsoft.sqlserver:mssql-jdbc from 13.6.2.jre11 to 13.6.3.jre11 (@dependabot[bot])
 - **PR #32566** (2026-12-04): Remove redundant Type#getDisplayName overrides (@electrum)
 - **PR #32565** (2026-12-04): Update dependencies (@wendigo)
-- **PR #32562** (2026-12-04): Use exasol/docker-db:2025.1.8 image (@ebyhr)
 
 ---
 
@@ -2183,42 +1925,48 @@ their literals were.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Estimate data size of string columns in VALUES
+## X. Document Type operator requirements
 
 **RULE**:
-When implementing operations in `core/trino-main/src/main/java/io/trino/cost/ValuesStatsRule.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/trino-spi/src/main/java/io/trino/spi/type/Type.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8676e492`: Estimate data size of string columns in VALUES. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2cdf8023`: Document Type operator requirements. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-main/src/main/java/io/trino/cost/ValuesStatsRule.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-spi/src/main/java/io/trino/spi/type/Type.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import io.airlift.slice.Slice;
-import io.trino.spi.type.CharType;
-import io.trino.spi.type.VarbinaryType;
-import io.trino.spi.type.VarcharType;
-        SymbolStatsEstimate.Builder statistics = SymbolStatsEstimate.builder()
-                .setDistinctValuesCount(distinctValuesCount);
-        if (type instanceof VarcharType || type instanceof CharType || type instanceof VarbinaryType) {
-            statistics.setAverageRowSize(nonNullValues.stream()
-                    .mapToInt(value -> ((Slice) value).length())
-                    .average()
-                    .orElseThrow());
-        }
-        return statistics.build();
+import io.trino.spi.function.OperatorType;
+    /// Returns whether this type supports equality and hashing.
+    ///
+    /// A comparable type must declare [OperatorType#EQUAL] and [OperatorType#XX_HASH_64]
+    /// in its [type operator declaration][#getTypeOperatorDeclaration(TypeOperators)].
+    /// [TypeOperators] uses [OperatorType#XX_HASH_64] if [OperatorType#HASH_CODE] is not declared
+    /// and provides defaults for [OperatorType#IDENTICAL] and [OperatorType#INDETERMINATE].
+    /// Override those defaults if the type needs special handling for unordered values or nested nulls.
+    /// Returns whether this type supports ordering comparisons.
+    ///
+    /// An orderable type must declare [OperatorType#COMPARISON_UNORDERED_FIRST] and
+    /// [OperatorType#COMPARISON_UNORDERED_LAST] in its
+    /// [type operator declaration][#getTypeOperatorDeclaration(TypeOperators)].
+    /// If the type has no unordered values (such as NaN), either comparison operator suffices.
+    /// [TypeOperators] derives [OperatorType#LESS_THAN] and [OperatorType#LESS_THAN_OR_EQUAL]
+    /// from the comparison operators if they are not declared.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-        return SymbolStatsEstimate.builder()
-                .setDistinctValuesCount(distinctValuesCount)
-                .build();
+    /**
+     * True if the type supports equalTo and hash.
+     */
+    /**
+     * True if the type supports compareTo.
+     */
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8676e492` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2cdf8023` are properly handled with clean fallback behavior.

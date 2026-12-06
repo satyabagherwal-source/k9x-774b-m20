@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T19:08:08.611Z",
+  "last_updated": "2026-12-06T19:23:38.795Z",
   "total_records": 3532,
   "domains": {
     "A": {
@@ -10265,8 +10265,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "bbb17751b6ae048f1bfde74a653ddcc3e37ed472e89c17385539a60b3b1dbfe8",
-      "created_at": "2026-12-06T18:33:33.950Z"
+      "content_hash": "4e7153707a3b942ca5b9b3c3d191e4ef3e9042798b484090319065e7710c4725",
+      "created_at": "2026-12-06T19:23:38.795Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -12923,8 +12923,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "d188cc181bfd5a56de72c4923ab4785e8b9653134de5bf67b47b8b3ea6559bf3",
-      "created_at": "2026-12-06T18:58:01.307Z"
+      "content_hash": "144db693a7ac39b7bd042b260fad9b0408be0d317fd9c85a4d8fa8503fa0c092",
+      "created_at": "2026-12-06T19:23:37.065Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -17790,8 +17790,8 @@
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "repository": "trinodb/trino",
-      "content_hash": "8e397f3b85e897a102663c09a43da9158b9c85750e6191e216e45cd86e1e7f76",
-      "created_at": "2026-12-05T17:47:31.712Z"
+      "content_hash": "c3b68719accf6185e94a7dfddf91a9a99e77bbb3a0275dd336e30a06c8d1567b",
+      "created_at": "2026-12-06T19:23:30.476Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -24472,8 +24472,8 @@
       "title": "Architecture Intelligence: trinodb-trino-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-learnings-architecture-intelligence-trinodb-trino-learnings-core-i.md",
       "repository": "trinodb-trino-learnings",
-      "content_hash": "9b407d29d4365c15453fa59c332d6cdd7faf2cb7cba034288ba5aa1727d654e6",
-      "created_at": "2026-12-05T17:47:39.292Z"
+      "content_hash": "25d7d365be87b5ac7020c555bd1f1b222fa1c7aa8463c61cf1a2b5ff6649fe16",
+      "created_at": "2026-12-06T19:23:35.255Z"
     },
     "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants",
