@@ -1485,8 +1485,8 @@
     "sourceUrl": "https://huggingface.co/vllm-sr/d3",
     "sourceVersion": "hf-vllm-sr-d3",
     "license": "Open-Source",
-    "contentHash": "c3911f69e2b6c04c178ca5a810f5ac1baee98ea305f59e11555059ff046b46e8",
-    "lastHarvestedAt": "2026-12-02T09:53:28.432Z",
+    "contentHash": "50c8f3c8a5fa4bf5855bf3b24df8c31d49f1ec32d11f5b3abef6df38c18ad13b",
+    "lastHarvestedAt": "2026-12-06T07:59:08.092Z",
     "learningId": "learn-huggingface-vllm-sr-d3"
   },
   "nguyenphutrong-quotio": {
@@ -10323,10 +10323,10 @@
     "repository": "appwrite/appwrite",
     "platform": "github",
     "sourceUrl": "https://github.com/appwrite/appwrite",
-    "sourceVersion": "5970af86",
+    "sourceVersion": "c5e48045",
     "license": "BSD-3-Clause",
-    "contentHash": "0d56e91de29947f4923715a61e9b07b5c2ad19e2c79b01274588a034a80a8b89",
-    "lastHarvestedAt": "2026-12-03T17:54:08.339Z",
+    "contentHash": "d894975c62aadd37394097dcb4087466952a95215d3c7069cc6401ad575348b4",
+    "lastHarvestedAt": "2026-12-06T07:59:15.727Z",
     "learningId": "learn-github-appwrite-appwrite"
   },
   "expo-expo": {

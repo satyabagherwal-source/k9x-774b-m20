@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T07:49:10.628Z",
+  "last_updated": "2026-12-06T07:59:15.736Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2301,14 +2301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-vllm-sr-d3",
-      "content_hash": "c3911f69e2b6c04c178ca5a810f5ac1baee98ea305f59e11555059ff046b46e8",
-      "verified_at": "2026-12-02T09:53:28.443Z",
+      "content_hash": "50c8f3c8a5fa4bf5855bf3b24df8c31d49f1ec32d11f5b3abef6df38c18ad13b",
+      "verified_at": "2026-12-06T07:59:08.100Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T09:53:28.443Z"
+      "last_updated": "2026-12-06T07:59:08.100Z"
     },
     "nguyenphutrong/quotio": {
       "repository": "nguyenphutrong/quotio",
@@ -15501,14 +15501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-appwrite-appwrite",
-      "content_hash": "0d56e91de29947f4923715a61e9b07b5c2ad19e2c79b01274588a034a80a8b89",
-      "verified_at": "2026-12-03T17:54:08.349Z",
+      "content_hash": "d894975c62aadd37394097dcb4087466952a95215d3c7069cc6401ad575348b4",
+      "verified_at": "2026-12-06T07:59:15.735Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T17:54:08.349Z"
+      "last_updated": "2026-12-06T07:59:15.735Z"
     },
     "expo/expo": {
       "repository": "expo/expo",

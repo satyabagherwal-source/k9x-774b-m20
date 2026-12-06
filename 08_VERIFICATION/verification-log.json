@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-D3QR",
-    "timestamp": "2026-12-04T18:25:09.939Z",
-    "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",
-    "learningId": "learn-huggingface-akhaliq-minimax-h3-image-character-swap",
-    "contentHash": "98a1c3f26a6ccd99cbe161219899dc3ec1fe0c4ba6b85e93a0bd006ffa65e450",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-D6LK",
-    "timestamp": "2026-12-04T18:25:13.640Z",
-    "repository": "biomejs/biome",
-    "learningId": "learn-github-biomejs-biome",
-    "contentHash": "7ddc15306f952d146d21b0e06a91ba87c6c99223096a7ad61153daf30bc9d93e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-D9HF",
     "timestamp": "2026-12-04T18:25:17.379Z",
     "repository": "erkamyaman/unslop-anything",
@@ -7490,6 +7460,36 @@
     "repository": "freenet/freenet-core",
     "learningId": "learn-github-freenet-freenet-core",
     "contentHash": "856a247dbc890b7eacbf875a4e7208bed2945eb8d23fe664001077c93829b558",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-VQ5Y",
+    "timestamp": "2026-12-06T07:59:08.086Z",
+    "repository": "vllm-sr/d3",
+    "learningId": "learn-huggingface-vllm-sr-d3",
+    "contentHash": "50c8f3c8a5fa4bf5855bf3b24df8c31d49f1ec32d11f5b3abef6df38c18ad13b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-VW21",
+    "timestamp": "2026-12-06T07:59:15.721Z",
+    "repository": "appwrite/appwrite",
+    "learningId": "learn-github-appwrite-appwrite",
+    "contentHash": "d894975c62aadd37394097dcb4087466952a95215d3c7069cc6401ad575348b4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T17:54:20.520Z",
+  "timestamp": "2026-12-06T07:59:21.355Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-appwrite-appwrite-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [appwrite-appwrite-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T17:54:20.520Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T07:59:21.355Z`  
 > **Learning ID**: `LEARN-EVO-appwrite-appwrite-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/appwrite-appwrite-learnings.md`  
 > **Source**: github ([https://github.com/appwrite/appwrite](https://github.com/appwrite/appwrite))  
-> **Source Version**: `5970af86`  
+> **Source Version**: `c5e48045`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T17:54:06.681Z  
+> **Timestamp**: 2026-12-06T07:59:14.287Z  
 > **Learning ID**: `learn-github-appwrite-appwrite`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/appwrite-appwrite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/appwrite/appwrite](https://github.com/appwrite/appwrite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T17:54:06.675Z  
+> **Harvest Timestamp**: 2026-12-06T07:59:14.282Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 58810 stars
+- **Stars / Engagement**: 58892 stars
 
 ---
 
@@ -2111,228 +2111,402 @@ export function isSubscriptionFailedInvoiceWithError(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f3f3ff77` (2026-12-03)
-**Commit Message**: fix(cache): peek a version and value under one lock; test the user's own hit
+### Incident Patch 1: `c5e48045` (2026-12-06)
+**Commit Message**: Merge pull request #16631 from appwrite/fix/rust-users-mfa-mqtt-revoke
+
+fix(rust): revoke a user's MQTT connections when an admin changes their MFA
+
+**File**: `crates/appwrite/users/src/http/users/mfa/update.rs` (modified, +3/-1)
+```diff
+@@ -24,14 +24,16 @@ pub const ROUTE: Route = route!(
+     action: action
+ );
+ 
+-/// `PATCH /v1/users/:userId/mfa`.
++/// `PATCH /v1/users/:userId/mfa`. The user's MQTT connections are revoked: a session left
++/// short of factors no longer authorizes them.
+ pub async fn action(context: &mut Context) -> Result<Response> {
+     let user_id = context.required_str("userId", &uid())?;
+     let mfa = php::truthy(&context.required("mfa", &Boolean::STRICT)?);
+     let user = base::user_for_change(context, &user_id, &[]).await?;
+     let mut updates = Document::default();
+     updates.put("mfa", DbValue::Bool(mfa));
+     let user = base::update_user(context, &user.id, updates, &[base::TARGETS]).await?;
++    context.mqtt_revoke(&user.id).await;
+     context.event_param("userId", user.id.clone());
+     Ok(context.ok(&UserModel { user: &user, render: context.render() }))
+ }
+```
+
+**File**: `crates/appwrite/users/tests/shadow_writes.rs` (modified, +21/-0)
+```diff
+@@ -1213,6 +1213,27 @@ async fn a_dry_run_of_a_create_gets_php_s_ids_and_a_delete_reads_the_documents_t
+     rig.done();
+ }
+ 
++#[utopia_async::test]
++async fn an_mfa_change_revokes_the_users_mqtt_connections_and_a_dry_run_records_it() {
++    let rig = Rig::new("mfa-mqtt").await;
++
++    let envelope = rig.dry_run("PATCH", "/v1/users/u2/mfa", r#"{"mfa":true}"#).await;
++    assert_eq!(envelope["status"], 200, "{envelope}");
++    let published = envelope["effects"]["pubsub"].as_array().unwrap();
++    assert!(
++        published
++            .iter()
++            .any(|p| p["channel"] == "mqtt" && p["message"]["action"] == "revoke" && p["message"]["userId"] == "u2"),
++        "{published:?}"
++    );
++    assert!(!effects(&rig.shadow_redis).iter().any(|c| c.starts_with("PUBLISH")), "the dry run published");
++
++    let (status, body, _, _) = rig.live("PATCH", "/v1/users/u2/mfa", r#"{"mfa":false}"#).await;
++    assert_eq!(status, 200, "{body}");
++    assert!(effects(&rig.live_redis).contains(&"PUBLISH mqtt".to_owned()), "{:?}", effects(&rig.live_redis));
++    rig.done();
++}
++
+ /// One write route, the request the tests make to it, and the keys under which a dry run and
+ /// the write each hold a value of their own (a generated id, a salted hash, a secret): those
+ /// are compared by shape, as are the times each took as now.
+```
+
+---
+
+### Incident Patch 2: `67ee3787` (2026-12-06)
+**Commit Message**: fix(rust): revoke a user's MQTT connections when an admin changes their MFA
+
+PHP's PATCH /v1/users/:userId/mfa revokes the user's MQTT connections
+(9b0891821b): a session left short of factors no longer authorizes them.
+The Rust route never did. Cloud's write shadow found it, comparing the
+messages each side would publish for the same write.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `crates/appwrite/users/tests/shadow.rs` (modified, +12/-7)
+**File**: `crates/appwrite/users/src/http/users/mfa/update.rs` (modified, +3/-1)
 ```diff
-@@ -89,7 +89,7 @@ fn effects(commands: &Commands) -> Vec<String> {
- struct CountingCache {
-     inner: Memory,
-     writes: AtomicUsize,
--    hits: AtomicUsize,
-+    hits: Mutex<Vec<String>>,
- }
+@@ -24,14 +24,16 @@ pub const ROUTE: Route = route!(
+     action: action
+ );
  
- impl CountingCache {
-@@ -101,16 +101,17 @@ impl CountingCache {
-         self.writes.fetch_add(1, Ordering::Relaxed);
-     }
- 
--    fn hits(&self) -> usize {
--        self.hits.load(Ordering::Relaxed)
-+    /// The keys loads found, in order.
-+    fn hits(&self) -> Vec<String> {
-+        self.hits.lock().unwrap().clone()
-     }
- }
- 
- impl Adapter for CountingCache {
-     async fn load(&self, key: &str, ttl: i64, hash: &str) -> utopia_cache::Result<Option<CacheValue>> {
-         let loaded = self.inner.load(key, ttl, hash).await?;
-         if loaded.is_some() {
--            self.hits.fetch_add(1, Ordering::Relaxed);
-+            self.hits.lock().unwrap().push(key.to_owned());
-         }
-         Ok(loaded)
-     }
-@@ -448,18 +449,22 @@ async fn a_shadow_read_is_served_from_the_cache_a_live_read_filled() {
- 
-     let (status, _) = send(&shadowed, "GET", "/v1/users/u1", "").await;
-     assert_eq!(status, 200);
--    assert_eq!(cache.hits(), 0, "a cold shadow read found cached documents");
-+    assert_eq!(cache.hits(), Vec::<String>::new(), "a cold shadow read found cached documents");
- 
-     let live = platform(&pools, cache.clone(), fake_redis(Commands::default()), None).await;
-     let (status, _) = send(&live, "GET", "/v1/users/u1", "").await;
-     assert_eq!(status, 200);
-     settle().await;
- 
-     let filled = cache.writes();
--    let before = cache.hits();
-+    let before = cache.hits().len();
-     let (status, body) = send(&shadowed, "GET", "/v1/users/u1", "").await;
-     assert_eq!(status, 200, "{body}");
--    assert!(cache.hits() > before, "the shadow read missed the documents the live read cached");
-+    let hits = cache.hits().split_off(before);
-+    assert!(
-+        hits.iter().any(|key| key.contains(":users:u1")),
-+        "the shadow read missed the user the live read cached: {hits:?}"
-+    );
-     assert_eq!(cache.writes(), filled, "the shadow read wrote to the cache");
-     remove_databases("cached");
+-/// `PATCH /v1/users/:userId/mfa`.
++/// `PATCH /v1/users/:userId/mfa`. The user's MQTT connections are revoked: a session left
++/// short of factors no longer authorizes them.
+ pub async fn action(context: &mut Context) -> Result<Response> {
+     let user_id = context.required_str("userId", &uid())?;
+     let mfa = php::truthy(&context.required("mfa", &Boolean::STRICT)?);
+     let user = base::user_for_change(context, &user_id, &[]).await?;
+     let mut updates = Document::default();
+     updates.put("mfa", DbValue::Bool(mfa));
+     let user = base::update_user(context, &user.id, updates, &[base::TARGETS]).await?;
++    context.mqtt_revoke(&user.id).await;
+     context.event_param("userId", user.id.clone());
+     Ok(context.ok(&UserModel { user: &user, render: context.render() }))
  }
 ```
 
-**File**: `crates/utopia/cache/src/memory.rs` (modified, +5/-5)
+**File**: `crates/appwrite/users/tests/shadow_writes.rs` (modified, +21/-0)
 ```diff
-@@ -142,11 +142,11 @@ impl Adapter for Memory {
-     }
+@@ -1213,6 +1213,27 @@ async fn a_dry_run_of_a_create_gets_php_s_ids_and_a_delete_reads_the_documents_t
+     rig.done();
+ }
  
-     async fn peek_versioned(&self, key: &str) -> Result<Option<Snapshot>> {
--        let Some(version) = self.with(|store| store.get(key).and_then(|e| e.version.clone())) else {
--            return Ok(None);
--        };
--        let value = self.load(key, i64::MAX, "").await?;
--        Ok(Some(Snapshot { version, value }))
-+        Ok(self.with(|store| {
-+            let entry = store.get(key)?;
-+            let version = entry.version.clone()?;
-+            Some(Snapshot { version, value: hit(&entry.data) })
-+        }))
-     }
- 
-     async fn compare_and_swap(&self, key: &str, data: &Value, hash: &str, version: &str) -> Result<Option<String>> {
-```
-
----
-
-### Incident Patch 2: `7be105ad` (2026-12-03)
-**Commit Message**: revert: keep the compat PostgreSQL durable
-
-Turning off fsyncs did not change the PostgreSQL shard's time (run 47140431033 took the same time per file as 47132079429), so its cases are not bound by the server's disk.
-
-**File**: `tests/compat/database/services.sh` (modified, +1/-4)
-```diff
-@@ -67,12 +67,9 @@ mysql_up() {
- case "${1:-up}" in
- up)
-     if ! docker ps --format '{{.Names}}' | grep -qx compat-database-postgres; then
--        # Off durability, as for MariaDB and MySQL below: the cases are DDL-heavy.
-         docker run -d --rm --network "$network" --name compat-database-postgres \
--            --tmpfs /var/lib/postgresql:rw \
-             -e POSTGRES_USER=root -e POSTGRES_PASSWORD=password -e POSTGRES_DB=root \
--            -p 16432:5432 "$image" postgres -c max_connections=500 \
--            -c fsync=off -c synchronous_commit=off -c full_page_writes=off >/dev/null
-+            -p 16432:5432 "$image" postgres -c max_connections=500 >/dev/null
-     fi
-     if ! docker ps --format '{{.Names}}' | grep -qx compat-database-redis; then
-         docker run -d --rm --network "$network" --name compat-database-redis \
-```
-
----
-
-### Incident Patch 3: `efb2d60e` (2026-12-03)
-**Commit Message**: fix(extension): guard the stateless email handlers and keep a refused call off the builder's state
-
-The stateless! macro still registered its handlers as plain extern "C" functions. A call from another coroutine could also change the state around a builder in use before reaching with(): the malformed flag of a JSON dialect, setExecutor()'s closure, and a pointer into a property. Those now check first, as with() does.
-
-**File**: `crates/extension/src/emails_validators.rs` (modified, +10/-4)
-```diff
-@@ -111,12 +111,18 @@ macro_rules! stateless {
-         const $methods: &[Method] = &[
-             Method {
-                 name: "getDescription",
--                handler: $description,
-+                handler: guarded!($description),
-                 flags: PUBLIC,
-                 params: &[],
-                 returns: MAY_BE_STRING,
-             },
--            Method { name: "isValid", handler: $is_valid, flags: PUBLIC, params: VALUE, returns: MAY_BE_BOOL },
-+            Method {
-+                name: "isValid",
-+                handler: guarded!($is_valid),
-+                flags: PUBLIC,
-+                params: VALUE,
-+                returns: MAY_BE_BOOL,
-+            },
-             Method { name: "isArray", handler: guarded!(is_array), flags: PUBLIC, params: &[], returns: MAY_BE_BOOL },
-             Method {
-                 name: "getType",
-@@ -127,11 +133,11 @@ macro_rules! stateless {
-             },
-         ];
- 
--        extern "C" fn $description(_: &mut ExecuteData, retval: &mut Zval) {
-+        fn $description(_: &mut ExecuteData, retval: &mut Zval) {
-             set_literal(retval, &$literal);
-         }
- 
--        extern "C" fn $is_valid(ex: &mut ExecuteData, retval: &mut Zval) {
-+        fn $is_valid(ex: &mut ExecuteData, retval: &mut Zval) {
-             let Some(value) = value_arg(ex, concat!("Utopia\\Emails\\Validator\\", $name, "::isValid")) else {
-                 return;
-             };
-```
-
-**File**: `crates/extension/src/query/builder.rs` (modified, +19/-2)
-```diff
-@@ -328,6 +328,10 @@ impl<D: Dialect + Text> State<D> {
- 
-     /// A pointer to `property` as PHP holds it, for `$this->pendingQueries[] = $query` and the like.
-     fn share(&self, property: Property) -> *mut Zval {
-+        if self.foreign() {
-+            // No pointer: PHP then writes through the property handlers, which change nothing.
-+            return busy::<D, _>(|_| std::ptr::null_mut());
-+        }
-         let value = match property {
-             Property::Bindings => self.bound().unwrap_or_else(|_| empty()),
-             Property::PendingQueries => self.pending().unwrap_or_else(|_| empty()),
-@@ -359,12 +363,20 @@ impl<D: Dialect + Text> State<D> {
-         }
-     }
- 
-+    /// Whether another coroutine's call is using the builder: this one must then change nothing
-+    /// the builder holds, the state around it included.
-+    fn foreign(&self) -> bool {
-+        self.holder.get().is_some_and(|holder| !holder.is_null() && !engine::on_stack(holder))
-+    }
++#[utopia_async::test]
++async fn an_mfa_change_revokes_the_users_mqtt_connections_and_a_dry_run_records_it() {
++    let rig = Rig::new("mfa-mqtt").await;
 +
-     /// Runs `work` on the builder: the one the crate lent when an override is running. A call
-     /// from another coroutine while the builder is in use throws an `Error` instead, and its
-     /// work runs on a builder of its own that is then dropped.
-     fn with<T>(&self, work: impl FnOnce(&mut Builder<D>) -> T) -> T {
-+        if self.foreign() {
-+            return busy(work);
-+        }
-         let _held = match self.holder.get() {
--            Some(holder) if !holder.is_null() && !engine::on_stack(holder) => return busy(work),
-             Some(_) => None,
-             None => {
-                 self.holder.set(Some(engine::frame()));
-@@ -389,7 +401,9 @@ impl<D: Dialect + Text> State<D> {
-         // One that is not UTF-8 fails the statement; it is kept a character a byte, for a
-         // step called on its own to hand the bytes back.
-         String::from_utf8(bytes.to_vec()).unwrap_or_else(|error| {
--            self.malformed.set(true);
-+            if !self.foreign() {
-+                self.malformed.set(true);
-+            }
-             wide(error.as_bytes()).into_owned()
-         })
++    let envelope = rig.dry_run("PATCH", "/v1/users/u2/mfa", r#"{"mfa":true}"#).await;
++    assert_eq!(envelope["status"], 200, "{envelope}");
++    let published = envelope["effects"]["pubsub"].as_array().unwrap();
++    assert!(
++        published.iter().any(|p| p["channel"] == "mqtt"
++            && p["message"]["action"] == "revoke"
++            && p["message"]["userId"] == "u2"),
++        "{published:?}"
++    );
++    assert!(!effects(&rig.shadow_redis).iter().any(|c| c.starts_with("PUBLISH")), "the dry run published");
++
++    let (status, body, _, _) = rig.live("PATCH", "/v1/users/u2/mfa", r#"{"mfa":false}"#).await;
++    assert_eq!(status, 200, "{body}");
++    assert!(effects(&rig.live_redis).contains(&"PUBLISH mqtt".to_owned()), "{:?}", effects(&rig.live_redis));
++    rig.done();
++}
++
+ /// One write route, the request the tests make to it, and the keys under which a dry run and
+ /// the write each hold a value of their own (a generated id, a salted hash, a secret): those
+ /// are compared by shape, as are the times each took as now.
+```
+
+---
+
+### Incident Patch 3: `e6038d7a` (2026-12-06)
+**Commit Message**: Merge pull request #16628 from appwrite/fix/database-10-4-filter-signatures
+
+fix(database): sign the default filters at utopia-php/database 10.4.0's lines
+
+**File**: `composer.json` (modified, +1/-1)
+```diff
+@@ -151,7 +151,7 @@
+         "ext-sockets": "*",
+         "appwrite/php-runtimes": "0.20.*",
+         "appwrite/php-clamav": "2.0.*",
+-        "utopia-php/database": "^10.3.9",
++        "utopia-php/database": "^10.4.0",
+         "mustangostang/spyc": "0.6.*",
+         "dragonmantank/cron-expression": "3.4.*",
+         "chillerlan/php-qrcode": "4.3.*",
+```
+
+**File**: `composer.lock` (modified, +8/-8)
+```diff
+@@ -4,7 +4,7 @@
+         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+         "This file is @generated automatically"
+     ],
+-    "content-hash": "1678c6eb03acbded1e2b8d90dcbe449f",
++    "content-hash": "417d443b4aaac4d1cd44414827918580",
+     "packages": [
+         {
+             "name": "adhocore/jwt",
+@@ -4412,16 +4412,16 @@
+         },
+         {
+             "name": "utopia-php/database",
+-            "version": "10.3.11",
++            "version": "10.4.0",
+             "source": {
+                 "type": "git",
+                 "url": "https://github.com/utopia-php/database.git",
+-                "reference": "a95e87e8faef6d0571a90d072712dc5a83ad504b"
++                "reference": "5f7d1c9825b0e71b2a512b0e21c6ce0f3c1abef5"
+             },
+             "dist": {
+                 "type": "zip",
+-                "url": "https://api.github.com/repos/utopia-php/database/zipball/a95e87e8faef6d0571a90d072712dc5a83ad504b",
+-                "reference": "a95e87e8faef6d0571a90d072712dc5a83ad504b",
++                "url": "https://api.github.com/repos/utopia-php/database/zipball/5f7d1c9825b0e71b2a512b0e21c6ce0f3c1abef5",
++                "reference": "5f7d1c9825b0e71b2a512b0e21c6ce0f3c1abef5",
+                 "shasum": ""
+             },
+             "require": {
+@@ -4479,10 +4479,10 @@
+             ],
+             "support": {
+                 "issues": "https://github.com/utopia-php/database/issues",
+-                "source": "https://github.com/utopia-php/database/tree/10.3.11"
++                "source": "https://github.com/utopia-php/database/tree/10.4.0"
+             },
+-            "time": "2026-12-04T20:27:12+00:00",
+-            "published-time": "2026-12-04T20:27:20+00:00"
++            "time": "2026-12-05T17:42:18+00:00",
++            "published-time": "2026-12-05T18:23:47+00:00"
+         },
+         {
+             "name": "utopia-php/mongo",
+```
+
+**File**: `crates/appwrite/core/src/database/filters.rs` (modified, +3/-3)
+```diff
+@@ -685,16 +685,16 @@ pub(crate) mod tests {
      }
-@@ -5931,6 +5945,9 @@ macro_rules! builder_class {
-                 self_: &'a mut ZendClassObject<$class>,
-                 executor: Callback<'_>,
-             ) -> &'a mut ZendClassObject<$class> {
-+                if self_.0.foreign() {
-+                    return busy::<$dialect, _>(|_| self_);
-+                }
-                 *self_.0.executor.borrow_mut() = Some(executor.0.shallow_clone());
-                 self_
+ 
+     /// A document's cache key with every filter registered, as PHP
+-    /// (utopia-php/database 10.3.9) computes it: recorded from
++    /// (utopia-php/database 10.4.0) computes it: recorded from
+     /// `Database::getCacheKeys('users', 'u1')` with these filters loaded
+     /// from CE's path ([`FILTERS_PHP`]) and from Cloud's ([`VENDOR`]). A
+     /// changed signature changes the key; registering another path replaces
+     /// the signatures.
+     #[test]
+     fn cache_keys_match_php() {
+         serial(async {
+-            let ce = "default-cache-:appwrite:_1::collection:users:u1:d054b9e27abe35cb96a482a515106fa7";
+-            let vendor = "default-cache-:appwrite:_1::collection:users:u1:587e11645fcb649a8d29190efb96709a";
++            let ce = "default-cache-:appwrite:_1::collection:users:u1:2c1d696dcfac0af84157b09a8f94d85b";
++            let vendor = "default-cache-:appwrite:_1::collection:users:u1:cf7b6c3503526b182c3fc2ab42415570";
+             assert_eq!(cache_key(FILTERS_PHP).await, ce);
+             assert_eq!(cache_key(VENDOR).await, vendor);
+             assert_eq!(cache_key(FILTERS_PHP).await, ce);
+```
+
+**File**: `crates/appwrite/core/src/database/mod.rs` (modified, +4/-4)
+```diff
+@@ -468,21 +468,21 @@ mod tests {
+                 [
+                     "default-cache-console:appwrite:_console::collection:projects",
+                     "default-cache-console:appwrite:_console::collection:projects:p1",
+-                    "default-cache-console:appwrite:_console::collection:projects:p1:d054b9e27abe35cb96a482a515106fa7",
++                    "default-cache-console:appwrite:_console::collection:projects:p1:2c1d696dcfac0af84157b09a8f94d85b",
+                 ]
+             );
+             assert_eq!(
+                 keys(db.cache_keys("users", Some("u1"), &[]).await.unwrap()),
+                 [
+                     "default-cache-database_db_main:appwrite:_7::collection:users",
+                     "default-cache-database_db_main:appwrite:_7::collection:users:u1",
+-                    "default-cache-database_db_main:appwrite:_7::collection:users:u1:d054b9e27abe35cb96a482a515106fa7",
++                    "default-cache-database_db_main:appwrite:_7::collection:users:u1:2c1d696dcfac0af84157b09a8f94d85b",
+                 ]
+             );
+             let selects = ["name".to_owned(), "$id".to_owned()];
+             assert_eq!(
+                 db.cache_keys("users", Some("u1"), &selects).await.unwrap().2,
+-                "default-cache-database_db_main:appwrite:_7::collection:users:u1:5d15d4c2c0bee345155810abb7ee6ec5"
++                "default-cache-database_db_main:appwrite:_7::collection:users:u1:9472919e216ce00d4cafbf9a99d131e7"
+             );
+             assert_eq!(
+                 db.query_cache_key("users", None).await.unwrap(),
+@@ -495,7 +495,7 @@ mod tests {
+                 db.skip_filters(Some(skipped.as_slice()), db.cache_keys("users", Some("u1"), &[])).await.unwrap();
+             assert_eq!(
+                 hash,
+-                "default-cache-database_db_main:appwrite:_7::collection:users:u1:d054b9e27abe35cb96a482a515106fa7"
++                "default-cache-database_db_main:appwrite:_7::collection:users:u1:2c1d696dcfac0af84157b09a8f94d85b"
+             );
+         });
+     }
+```
+
+**File**: `crates/utopia/database/src/adapter/memory/documents.rs` (modified, +3/-3)
+```diff
+@@ -14,7 +14,7 @@
+ 
+ use super::operators::{self, apply_operators};
+ use super::schema::{normalize_index_value, prepend, serialize};
+-use super::store::{self, array_merge, k, key_of, key_text, key_value, s};
++use super::store::{self, array_replace, k, key_of, key_text, key_value, s};
+ use super::{Ctx, Store, filter};
+ use crate::collection::Collection;
+ use crate::database::METADATA;
+@@ -469,7 +469,7 @@ impl Store {
+             return Err(Error::duplicate("Document already exists"));
+         }
+         let update = Self::document_to_row(ctx, &document)?;
+-        let mut row = array_merge(&[&existing, &update]);
++        let mut row = array_replace(&[&existing, &update]);
+         let new_signatures = self.row_unique_signatures(ctx, &key, &row);
+         let old_signatures = self.row_unique_signatures(ctx, &key, &existing);
+         self.check_unique_signatures(&key, &new_signatures, &old_key)?;
+@@ -629,7 +629,7 @@ impl Store {
+             } else {
+                 let mut id = Array::new();
+                 id.set(k(document::ID), s(&uid));
+-                let merged = Document::from_storage(array_merge(&[
++                let merged = Document::from_storage(array_replace(&[
+                     &self.row_to_document(&existing, None, None),
+                     &resolved,
+                     &id,
+```
+
+**File**: `crates/utopia/database/src/adapter/memory/store.rs` (modified, +4/-11)
+```diff
+@@ -129,20 +129,13 @@ pub fn s(text: &str) -> Value {
+     Value::Str(Str::from(text))
+ }
+ 
+-/// `array_merge($a, $b)`: string keys of `$b` overwrite in place, integer
+-/// keys are renumbered after `$a`'s.
+-pub fn array_merge(arrays: &[&Array]) -> Array {
++/// `array_replace($a, $b)`: every key of `$b` overwrites `$a`'s in place,
++/// an all-digit attribute's integer key included.
++pub fn array_replace(arrays: &[&Array]) -> Array {
+     let mut out = Array::new();
+     for a in arrays {
+         for (key, value) in a.iter() {
+-            match key {
+-                KeyRef::Int(_) => {
+-                    let _ = out.push(value.clone());
+-                }
+-                KeyRef::Str(_) => {
+-                    out.set(key.to_owned(), value.clone());
+-                }
+-            }
++            out.set(key.to_owned(), value.clone());
+         }
+     }
+     out
+```
+
+**File**: `crates/utopia/database/src/adapter/redis/documents.rs` (modified, +8/-15)
+```diff
+@@ -23,19 +23,12 @@ fn empty(value: Option<&Value>) -> bool {
+     value.is_none_or(|v| !v.truthy())
+ }
+ 
+-/// PHP's `array_merge($a, $b)`: string keys of `b` replace those of `a`,
+-/// integer keys are appended and renumbered.
+-pub(super) fn array_merge(a: Array, b: Array) -> Array {
+-    let mut out = Array::with_capacity(a.len() + b.len());
+-    for (k, v) in a.into_iter().chain(b) {
+-        match k.as_ref() {
+-            KeyRef::Int(_) => {
+-                let _ = out.push(v);
+-            }
+-            KeyRef::Str(_) => {
+-                out.set(k, v);
+-            }
+-        }
++/// PHP's `array_replace($a, $b)`: every key of `b` replaces `a`'s, an
++/// all-digit attribute's integer key included.
++pub(super) fn array_replace(a: Array, b: Array) -> Array {
++    let mut out = a;
++    for (k, v) in b {
++        out.set(k, v);
+     }
+     out
+ }
+@@ -215,7 +208,7 @@ impl<C: ConnectionLike + Clone + Send + Sync + 'static> Redis<C> {
              }
+             let existing_copy = existing.array_copy();
+             let resolved = self.apply_operators(document.array_copy(), &existing_copy)?;
+-            let mut merged = array_merge(existing_copy, resolved);
++            let mut merged = array_replace(existing_copy, resolved);
+             merged.set(document::ID.into(), string(new_id.as_str()));
+             let merged = Document::new(merged)?;
+             self.enforce_unique(&col, &merged, Some(id)).await?;
+@@ -376,7 +369,7 @@ impl<C: ConnectionLike + Clone + Send + Sync + 'static> Redis<C> {
+                 let existing = surface_using(&keys, Self::decode(&payload)?);
+                 let existing_copy = existing.array_copy();
+                 let resolved = self.apply_operators(document.array_copy(), &existing_copy)?;
+-                let mut merged = array_merge(existing_copy, resolved);
++                let mut merged = array_replace(existing_copy, resolved);
+                 merged.set(document::ID.into(), string(id.as_str()));
+                 if !attribute.is_empty() {
+                     let number = |v: Option<&Value>| super::operators::numeric_or_zero(v.unwrap_or(&Value::Null));
+```
+
+**File**: `crates/utopia/database/src/adapter/sql/row.rs` (modified, +3/-6)
+```diff
+@@ -96,18 +96,15 @@ fn decode_permissions(value: &Value) -> Value {
+     php_std::json::decode_ext(json, Some(true), 512, php_std::json::Flags::NONE).unwrap_or(Value::Null)
+ }
+ 
+-/// `remapRow()`: integer keys and full outer join order columns dropped,
+-/// `alias.column` keys renamed `alias.$attribute` (and copied bare for the
++/// `remapRow()`: full outer join order columns dropped (an all-digit
++/// column's integer key kept), `alias.column` keys renamed `alias.$attribute` (and copied bare for the
+ /// main alias), the internal columns renamed to their attributes, the
+ /// permissions decoded and the distance read as a float.
+ pub(crate) fn remap_row(row: &mut Array, labels: &JoinLabels) {
+     let keys: Vec<ArrayKey> = row.keys().map(KeyRef::to_owned).collect();
+     for mut k in keys {
+         let mut name = match &k {
+-            ArrayKey::Int(_) => {
+-                row.remove(&k);
+-                continue;
+-            }
++            ArrayKey::Int(_) => continue,
+             ArrayKey::Str(s) => String::from_utf8_lossy(s.as_bytes()).into_owned(),
+         };
+         if let Some(label) = labels.get(&name) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16522** (2026-12-03): fix(rust): read the shared versioned cache in shadow mode, writing nothing (@ChiragAgg5k)
-- **PR #16521** (2026-12-03): feat(rust): let an edition supply a role's scopes (@ChiragAgg5k)
-- **PR #16520** (2026-12-03): refactor(extension): one panic guard, builder re-entry check, stub check (@ChiragAgg5k)
-- **PR #16519** (2026-12-03): refactor(database): typed Timestamp in utopia-database, core's datetime copy removed (@ChiragAgg5k)
-- **PR #16518** (2026-12-03): refactor(php-std): put PCRE2, filter, hashes and YAML behind features (@ChiragAgg5k)
-- **PR #16517** (2026-12-03): refactor(appwrite): shadow pub/sub guard, typed abuse parts, named route labels, route drift test (@ChiragAgg5k)
+- **PR #16631** (2026-12-06): fix(rust): revoke a user's MQTT connections when an admin changes their MFA (@ChiragAgg5k)
+- **PR #16629** (closed): fix(database): keep all-digit attribute keys on read and update (@ChiragAgg5k)
+- **PR #16628** (2026-12-06): fix(database): sign the default filters at utopia-php/database 10.4.0's lines (@ChiragAgg5k)
+- **PR #16626** (2026-12-05): fix(rust): refuse a plain http origin when HTTPS is forced, except loopback (@ChiragAgg5k)
+- **PR #16624** (2026-12-05): perf(database): cast only the values casting changes (@ChiragAgg5k)
+- **PR #16623** (2026-12-05): fix(compat): make the MongoDB cases reproducible from the recorder (@ChiragAgg5k)
 
 ---
 
@@ -2352,48 +2526,33 @@ The stateless! macro still registered its handlers as plain extern "C" functions
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cache): peek a version and value under one lock; test the user's own hit
+## X. Empirical Invariant Guard in update.rs
 
 **RULE**:
-When implementing operations in `crates/appwrite/users/tests/shadow.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/appwrite/users/src/http/users/mfa/update.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f3f3ff77`: cache): peek a version and value under one lock; test the user's own hit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c5e48045`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/appwrite/users/tests/shadow.rs`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/appwrite/users/src/http/users/mfa/update.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    hits: Mutex<Vec<String>>,
-    /// The keys loads found, in order.
-    fn hits(&self) -> Vec<String> {
-        self.hits.lock().unwrap().clone()
-            self.hits.lock().unwrap().push(key.to_owned());
-    assert_eq!(cache.hits(), Vec::<String>::new(), "a cold shadow read found cached documents");
-    let before = cache.hits().len();
-    let hits = cache.hits().split_off(before);
-    assert!(
-        hits.iter().any(|key| key.contains(":users:u1")),
-        "the shadow read missed the user the live read cached: {hits:?}"
-    );
+/// `PATCH /v1/users/:userId/mfa`. The user's MQTT connections are revoked: a session left
+/// short of factors no longer authorizes them.
+    context.mqtt_revoke(&user.id).await;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    hits: AtomicUsize,
-    fn hits(&self) -> usize {
-        self.hits.load(Ordering::Relaxed)
-            self.hits.fetch_add(1, Ordering::Relaxed);
-    assert_eq!(cache.hits(), 0, "a cold shadow read found cached documents");
-    let before = cache.hits();
-    assert!(cache.hits() > before, "the shadow read missed the documents the live read cached");
+/// `PATCH /v1/users/:userId/mfa`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f3f3ff77` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c5e48045` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

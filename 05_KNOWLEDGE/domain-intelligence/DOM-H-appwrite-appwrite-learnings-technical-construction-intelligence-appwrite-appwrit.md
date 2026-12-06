@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-24T06:12:11.792Z",
+  "timestamp": "2026-12-06T07:59:21.355Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-appwrite-appwrite-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [appwrite-appwrite-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-24T06:12:11.792Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T07:59:21.355Z`  
 > **Learning ID**: `LEARN-EVO-appwrite-appwrite-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: B (Product Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), E (Creative Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from appwrite-appwrite-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/appwrite-appwrite-learnings.md`  
 > **Source**: github ([https://github.com/appwrite/appwrite](https://github.com/appwrite/appwrite))  
-> **Source Version**: `1426a10d`  
+> **Source Version**: `c5e48045`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-24T06:11:16.747Z  
+> **Timestamp**: 2026-12-06T07:59:14.287Z  
 > **Learning ID**: `learn-github-appwrite-appwrite`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/appwrite-appwrite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/appwrite/appwrite](https://github.com/appwrite/appwrite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T06:11:16.740Z  
+> **Harvest Timestamp**: 2026-12-06T07:59:14.282Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 58551 stars
+- **Stars / Engagement**: 58892 stars
 
 ---
 
@@ -2114,1299 +2114,402 @@ export function isSubscriptionFailedInvoiceWithError(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `32af507c` (2026-11-24)
-**Commit Message**: fix(console): resize dedicated TablesDB databases through the product API
+### Incident Patch 1: `c5e48045` (2026-12-06)
+**Commit Message**: Merge pull request #16631 from appwrite/fix/rust-users-mfa-mqtt-revoke
 
-Changing the specification of a TablesDB database that already runs on
-dedicated compute always failed with 400 database_not_serverless.
+fix(rust): revoke a user's MQTT connections when an admin changes their MFA
 
-The console decided "already dedicated" by reading GET /v1/mysql/{id}.
-Cloud keeps product databases off the raw engine API, so that route is a
-404 for every TablesDB database (and the id-filtered mysql list is
-empty). The lookup therefore always answered "serverless" and the console
-posted a serverless-to-dedicated migration, which cloud rightly rejects
-for a database that is already dedicated.
-
-Read the specification from tablesDB.get instead: cloud sources it from
-the dedicated backing, so a non-serverless value means the database is
-dedicated and the change is a tablesDB.update resize. A failed lookup now
-surfaces instead of being read as "serverless".
-
-createTablesDatabaseMigration also fell back to mysql.createMigration on
-a 404. That engine route hides product databases the same way, so the
-fallback could only replace the real error with a second 404; it is gone.
-
-The unused currentSpecification parameter is dropped, which removes its
-entry from the type baseline.
-
-
-
-**File**: `apps/console/src/components/pages/projects/$projectId/databases/settings/DatabaseSpecificationCard.tsx` (modified, +0/-1)
+**File**: `crates/appwrite/users/src/http/users/mfa/update.rs` (modified, +3/-1)
 ```diff
-@@ -122,7 +122,6 @@ export function DatabaseSpecificationCard({
-         databaseId,
-         dbKind,
-         specification,
--        database.specification,
-         database.name,
-       ),
-     onSuccess: async (result) => {
+@@ -24,14 +24,16 @@ pub const ROUTE: Route = route!(
+     action: action
+ );
+ 
+-/// `PATCH /v1/users/:userId/mfa`.
++/// `PATCH /v1/users/:userId/mfa`. The user's MQTT connections are revoked: a session left
++/// short of factors no longer authorizes them.
+ pub async fn action(context: &mut Context) -> Result<Response> {
+     let user_id = context.required_str("userId", &uid())?;
+     let mfa = php::truthy(&context.required("mfa", &Boolean::STRICT)?);
+     let user = base::user_for_change(context, &user_id, &[]).await?;
+     let mut updates = Document::default();
+     updates.put("mfa", DbValue::Bool(mfa));
+     let user = base::update_user(context, &user.id, updates, &[base::TARGETS]).await?;
++    context.mqtt_revoke(&user.id).await;
+     context.event_param("userId", user.id.clone());
+     Ok(context.ok(&UserModel { user: &user, render: context.render() }))
+ }
 ```
 
-**File**: `apps/console/src/lib/react-query/hooks/databases.ts` (modified, +31/-74)
+**File**: `crates/appwrite/users/tests/shadow_writes.rs` (modified, +21/-0)
 ```diff
-@@ -72,12 +72,8 @@ import {
-   hasTablesDatabaseMigrationCutover,
-   parseTablesDatabaseMigrationIdFromError,
- } from '@/lib/databases/tables-database-migration'
--import {
--  isAppwriteHttpStatus,
--  isHttpNotFoundError,
--} from '@/lib/utils/error-formatting'
-+import { isHttpNotFoundError } from '@/lib/utils/error-formatting'
- import { translate } from '@/lib/i18n/translate'
--import { readDatabaseSpecification } from '@/lib/databases/database-compute'
- import { waitForDatabaseRealtimeEvent } from '@/lib/realtime/wait-for-database-realtime'
- import { normalizeDedicatedRealtimeEngine } from '@/lib/realtime/dedicated-database-cache'
- import { buildPostgresListSchemasSql } from '@/lib/postgres-sql'
-@@ -1593,12 +1589,6 @@ export async function updateProjectDatabase(
-   return await projectSdk.tablesDB.update(payload)
+@@ -1213,6 +1213,27 @@ async fn a_dry_run_of_a_create_gets_php_s_ids_and_a_delete_reads_the_documents_t
+     rig.done();
  }
  
--/**
-- * Migrate a serverless TablesDB database onto a dedicated specification.
-- * Only valid while the database is still serverless (`database_not_serverless`
-- * if already dedicated). Dedicated tier changes use
-- * `updateTablesDatabaseSpecification` instead.
-- */
- export async function deleteTablesDatabaseMigration(
-   projectId: string,
-   databaseId: string,
-@@ -1646,6 +1636,12 @@ async function startTablesDatabaseProductMigration(
-   })
- }
- 
-+/**
-+ * Migrate a serverless TablesDB database onto a dedicated specification.
-+ * Only valid while the database is still serverless (`database_not_serverless`
-+ * if already dedicated). Dedicated tier changes use
-+ * `updateProductDatabaseSpecification` instead.
-+ */
- export async function createTablesDatabaseMigration(
-   projectId: string,
-   databaseId: string,
-@@ -1662,77 +1658,39 @@ export async function createTablesDatabaseMigration(
- 
-   await clearAbortableTablesDatabaseMigrations(projectId, databaseId)
- 
--  const runProductMigration = async () => {
--    try {
--      return await startTablesDatabaseProductMigration(
--        projectSdk,
--        databaseId,
--        trimmed,
--      )
--    } catch (tablesMigrationError) {
--      const message =
--        tablesMigrationError instanceof Error
--          ? tablesMigrationError.message
--          : String(tablesMigrationError ?? '')
--      const alreadyExists =
--        message.toLowerCase().includes('migration record already exists') ||
--        message.toLowerCase().includes('already exists for this database')
--      if (alreadyExists) {
--        const migrationId =
--          parseTablesDatabaseMigrationIdFromError(tablesMigrationError)
--        if (migrationId) {
--          await deleteTablesDatabaseMigration(
--            projectId,
--            databaseId,
--            migrationId,
--          )
--        } else {
--          await clearAbortableTablesDatabaseMigrations(projectId, databaseId)
--        }
--        return startTablesDatabaseProductMigration(
--          projectSdk,
--          databaseId,
--          trimmed,
--        )
--      }
--      throw tablesMigrationError
--    }
--  }
--
-   try {
--    return await runProductMigration()
--  } catch (tablesMigrationError) {
--    const routeMissing =
--      isAppwriteHttpStatus(tablesMigrationError, 404) ||
--      isHttpNotFoundError(tablesMigrationError)
--    if (!routeMissing) {
--      throw tablesMigrationError
-+    return await startTablesDatabaseProductMigration(
-+      projectSdk,
-+      databaseId,
-+      trimmed,
-+    )
-+  } catch (error) {
-+    const message = (
-+      error instanceof Error ? error.message : String(error ?? '')
-+    ).toLowerCase()
-+    const alreadyExists =
-+      message.includes('migration record already exists') ||
-+      message.includes('already exists for this database')
-+    if (!alreadyExists) throw error
++#[utopia_async::test]
++async fn an_mfa_change_revokes_the_users_mqtt_connections_and_a_dry_run_records_it() {
++    let rig = Rig::new("mfa-mqtt").await;
 +
-+    const migrationId = parseTablesDatabaseMigrationIdFromError(error)
-+    if (migrationId) {
-+      await deleteTablesDatabaseMigration(projectId, databaseId, migrationId)
-+    } else {
-+      await clearAbortableTablesDatabaseMigrations(projectId, databaseId)
-     }
-+    return startTablesDatabaseProductMigration(projectSdk, databaseId, trimmed)
-   }
--
--  // Cloud may expose shared→dedicated for TablesDB-backed compute on the MySQL
--  // engine migration route before (or instead of) tablesDB /migrations.
--  return projectSdk.mysql.createMigration({
--    databaseId,
--    targetType: 'dedicated',
--    specification: trimmed,
--  })
- }
- 
--/** True when TablesDB already runs on dedicated MySQL compute (not shared/serverless). */
-+/** True when TablesDB itself reports a dedicated specification (not shared/serverless). */
- async function isTablesDatabaseOnDedicatedCompute(
-   projectId: string,
-   databaseId: string,
- ): Promise<boolean> {
--  const engineDb = await fetchDedicatedDatabaseById(projectId, databaseId, {
--    type: 'engine',
--    engine: 'mysql',
--  })
--  if (!engineDb?.$id) return false
--  const spec = readDatabaseSpecification(engineDb.specification)
--  if (!spec || isServerlessDatabaseSpecId(spec)) return false
--  const status = coerceTrimmedString(engineDb.status).toLowerCase()
--  return status 
-```
-
-**File**: `apps/console/tests/unit/tablesdb-specification-change.test.ts` (added, +158/-0)
-```diff
-@@ -0,0 +1,158 @@
-+import { afterAll, describe, expect, mock, test } from 'bun:test'
-+import { AppwriteException } from '@appwrite.io/console'
-+import * as actualSdk from '@/lib/appwrite/sdk'
-+import { updateProductDatabaseSpecification } from '@/lib/react-query/hooks/databases'
++    let envelope = rig.dry_run("PATCH", "/v1/users/u2/mfa", r#"{"mfa":true}"#).await;
++    assert_eq!(envelope["status"], 200, "{envelope}");
++    let published = envelope["effects"]["pubsub"].as_array().unwrap();
++    assert!(
++        published
++            .iter()
++            .any(|p| p["channel"] == "mqtt" && p["message"]["action"] == "revoke" && p["message"]["userId"] == "u2"),
++        "{published:?}"
++    );
++    assert!(!effects(&rig.shadow_redis).iter().any(|c| c.starts_with("PUBLISH")), "the dry run published");
 +
-+const PROJECT_ID = 'proj0000000000000000001'
-+const DATABASE_ID = 'db000000000000000000001'
-+const TARGET_SPECIFICATION = 's-2vcpu-4gb'
++    let (status, body, _, _) = rig.live("PATCH", "/v1/users/u2/mfa", r#"{"mfa":false}"#).await;
++    assert_eq!(status, 200, "{body}");
++    assert!(effects(&rig.live_redis).contains(&"PUBLISH mqtt".to_owned()), "{:?}", effects(&rig.live_redis));
++    rig.done();
++}
 +
-+type Call = { service: string; method: string; params: unknown }
-+
-+/**
-+ * Cloud keeps product databases off the raw engine API: `GET /v1/mysql/{id}`
-+ * is a 404 for every TablesDB database, dedicated or not. Whether a TablesDB
-+ * database already runs on dedicated compute can only be read from TablesDB.
-+ */
-+describe('updateProductDatabaseSpecification', () => {
-+  // Copy the real module now: the namespace import is live and points at the mock once it is set.
-+  const realSdk = { ...actualSdk }
-+
-+  afterAll(() => {
-+    mock.module('@/lib/appwrite/sdk', () => realSdk)
-+  })
-+
-+  function mockSdk(options: {
-+    specification?: string
-+    createMigration?: () => Promise<unknown>
-+  }) {
-+    const calls: Call[] = []
-+    const record =
-+      <T>(service: string, method: string, result: () => T | Promise<T>) =>
-+      async (params: unknown) => {
-+        calls.push({ service, method, params })
-+        return result()
-+      }
-+    const engineNotFound = () => {
-+      throw new AppwriteException(
-+        'Database not found',
-+        404,
-+        'dedicated_database_not_found',
-+      )
-+    }
-+
-+    mock.module('@/lib/appwrite/sdk', () => ({
-+      ...actualSdk,
-+      sdk: {
-+        forProject: () => ({
-+          tablesDB: {
-+            get: record('tablesDB', 'get', () => ({
-+              $id: DATABASE_ID,
-+              name: 'Orders',
-+              ...(options.specification === undefined
-+                ? {}
-+                : { specification: options.specification }),
-+            })),
-+            update: record('tablesDB', 'update', () => ({
-+              $id: DATABASE_ID,
-+              specification: TARGET_SPECIFICATION,
-+            })),
-+            listMigrations: record('tablesDB', 'listMigrations', () => ({
-+              migrations: [],
-+              total: 0,
-+            })),
-+            createMigration: record(
-+              'tablesDB',
-+              'createMigration',
-+              options.createMigration ??
-+                (() => ({ $id: 'migration1', phase: 'pending' })),
-+            ),
-+          },
-+          mysql: {
-+            get: record('mysql', 'get', engineNotFound),
-+            list: record('mysql', 'list', () => ({ databases: [], total: 0 })),
-+            createMigration: record('mysql', 'createMigration', engineNotFound),
-+          },
-+        }),
-+      },
-+    }))
-+
-+    return calls
-+  }
-+
-+  function methodsOn(calls: Call[], service: string): string[] {
-+    return calls
-+      .filter((call) => call.service === service)
-+      .map((call) => call.method)
-+  }
-+
-+  test('resizes a dedicated TablesDB database through tablesDB.update', async () => {
-+    const calls = mockSdk({ specification: 's-1vcpu-1gb' })
-+
-+    await updateProductDatabaseSpecification(
-+      PROJECT_ID,
-+      DATABASE_ID,
-+      'tablesdb',
-+      TARGET_SPECIFICATION,
-+    )
-+
-+    expect(methodsOn(calls, 'tablesDB')).toEqual(['get', 'update'])
-+    expect(calls.at(-1)?.params).toEqual({
-+      databaseId: DATABASE_ID,
-+      specification: TARGET_SPECIFICATION,
-+    })
-+    expect(methodsOn(calls, 'mysql')).toEqual([])
-+  })
-+
-+  test.each([['shared'], ['serverless'], [undefined]])(
-+    'migrates a serverless TablesDB database (specification %p)',
-+    async (specification) => {
-+      const calls = mockSdk({ specification })
-+
-+      await updateProductDatabaseSpecification(
-+        PROJECT_ID,
-+        DATABASE_ID,
-+        'tablesdb',
-+        TARGET_SPECIFICATION,
-+      )
-+
-+      expect(methodsOn(calls, 'tablesDB')).toEqual([
-+        'get',
-+        'listMigrations',
-+        'createMigration',
-+      ])
-+      expect(calls.at(-1)?.params).toEqual({
-+        databaseId: DATABASE_ID,
-+        specification: TARGET_SPECIFICATION,
-+        autoCutover: true,
-+      })
-+      expect(methodsOn(calls, 'mysql')).toEqual([])
-+    },
-+  )
-+
-+  test('surfaces a migration 404 instead of retrying on the mysql engine', async () => {
-+    const calls = mockSdk({
-+      specification: 'shared',
-+      createMigration: () => {
-+        throw new AppwriteException(
-+          'Database not found',
-+          404,
-+          'database_not_found',
-+        )
-+      },
-+    })
-+
-+    const attempt = updateProductDatabaseSpecification(
-+      PROJECT_ID,
-+      DATABASE_ID,
-+      'tablesdb',
-+      TARGET_SPECIFICATION,
-+    )
-+
-+    await expect(attempt).rejects.toMatchObject({
-+      code: 404,
-+      type: 'database_not_found',
-+    })
-+    expect(methodsOn(calls, 'mysql')).toEqual([])
-+  })
-+})
-```
-
-**File**: `apps/console/types-baseline.json` (modified, +0/-1)
-```diff
-@@ -1145,7 +1145,6 @@
-     "TS2339: Property 'pricing' does not exist on type 'DedicatedDatabaseSpecificationList'.": 1,
-     "TS2339: Property 'status' does not exist on type 'Database & { enabled: boolean; createdAt: string; updatedAt: string; hasBackupPolicy: boolean; backupPolicy: Record<string, unknown> | null; backupPolicyCount: number; databaseType: DatabaseType; }'.": 2,
-     "TS2724: '\"node_modules/@appwrite.io/console/types/models\".Models' has no exported member named 'DedicatedDatabaseSpecificationPricing'. Did you mean 'DedicatedDatabaseSpecification'?": 1,
--    "TS6133: 'currentSpecification' is declared but its value is never read.": 1,
-     "TS6133: 'useEffect' is declared but its value is never read.": 1
-   },
-   "src/lib/react-query/hooks/functions.ts": {
+ /// One write route, the request the tests make to it, and the keys under which a dry run and
+ /// the write each hold a value of their own (a generated id, a salted hash, a secret): those
+ /// are compared by shape, as are the times each took as now.
 ```
 
 ---
 
-### Incident Patch 2: `458b4a59` (2026-11-23)
-**Commit Message**: revert(extension): the Rust side of #15328
+### Incident Patch 2: `67ee3787` (2026-12-06)
+**Commit Message**: fix(rust): revoke a user's MQTT connections when an admin changes their MFA
 
-The commit before this takes #15328 (per-dialect string literals and a
-declared LIKE escape) back out of the PHP package, so this pull request
-changes no PHP behaviour. With utopia-php/database 10.2.3 the package's
-SQLite builder and the library's own each appended ESCAPE, and SQLite
-refused the statement; that happened with the extension off.
+PHP's PATCH /v1/users/:userId/mfa revokes the user's MQTT connections
+(9b0891821b): a session left short of factors no longer authorizes them.
+The Rust route never did. Cloud's write shadow found it, comparing the
+messages each side would publish for the same write.
 
-The Rust port had been written to match #15328, so it follows:
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-- Reverts 589edcebd8: the tokenizers, parser, serializers and schemas
-  read and write string literals as main's PHP does. StringLiteral is
-  gone, and the shared filter module stays as it was.
-- The builders escape LIKE with a backslash and declare no escape,
-  setJsonRemove is main's JSON_REMOVE, toRawSql quotes through each
-  dialect's quoteString, and toAst/fromAst carry no escape clause.
-- compileLikePredicate(), likeEscape() and createTokenizer() are not
-  methods of main's builders, so they and their steps go: 74 remain.
-- MySQL, MariaDB and ClickHouse use the base AST serializer, as main's
-  createAstSerializer() does.
-
-Both corpora match main's package: 15,797 builder cases and 55,481
-query lines. utopia-php/database's suite f
-
-**File**: `crates/extension/README.md` (modified, +7/-28)
+**File**: `crates/appwrite/users/src/http/users/mfa/update.rs` (modified, +3/-1)
 ```diff
-@@ -550,28 +550,6 @@ written as `a = b = c`, which reads back as `(a = b) = c`. `packages/query/src/A
- is now the fixed version, with two tests in `tests/AST/SerializerTest.php` that fail on the old
- one.
+@@ -24,14 +24,16 @@ pub const ROUTE: Route = route!(
+     action: action
+ );
  
--### String literals
--
--`Utopia\Query\StringLiteral` is a PHP enum and stays one. The tokenizers, the parser, the
--serializers and the schemas each take a case of it (or their dialect's default), and the crate has
--the same four rules as `utopia_query::StringLiteral`: `quote()` for what the serializers and the
--DDL write, `unquote()` for what the parser reads. A backslash escapes or not, PostgreSQL's
--`E'...'` is its own token, a NUL or a backslash after a byte of 0x80 or above is refused where
--the dialect refuses it, and `LIKE` keeps its `ESCAPE` clause through `Binary::$escape`.
--
--The parser reads escapes in bytes, as PHP does. The extension hands it text with a character
--for each byte, so it asks the crate's parser for `widened()` text: `E'\u00e9'` is then the two
--bytes of `é`, each its own character, and comes back out as those two bytes.
--
--The corpus runs 1,903 cases of this on both: 29 literals through six tokenizers and the parser
--under each of the four rules, 18 strings through six serializers under each rule and through the
--DDL of five dialects, `LIKE ... ESCAPE` read and written, and statements with input after them.
--One known difference: the rules given to a tokenizer, a serializer or a schema are a protected
--property `$literal` in PHP, which a subclass can read. The extension keeps them in Rust.
--
--The crate's builders do not have these rules yet. They are not in the extension, so nothing
--here reaches them, and they are to be brought level when the builders move.
--
- ### The schemas
- 
- `Schema` and `Schema\SQL` (both abstract), the dialects `Schema\MySQL`, `PostgreSQL`, `SQLite`,
-@@ -656,13 +634,13 @@ compares each public one, and the interfaces each builder implements.
- What a subclass can rely on:
- 
- - A protected method it overrides is the one the build calls, in the order PHP calls them: `build()`,
--  the `compile*()` methods, the clause hooks, the validators and every other helper, 77 in all,
-+  the `compile*()` methods, the clause hooks, the validators and every other helper, 74 in all,
-   `quote()` and `getBindingValues()` among them.
-   `parent::compileFilter()` runs the native one. An override is handed the package's own objects: a
-   `Query`, a `Case\Expression`, a `Statement`, a `ParsedQuery`, and `$parts` by reference. Nothing
-   is converted for a method no subclass overrides.
--- `createTokenizer()` and `createAstSerializer()` are among them: `toAst()` reads a CTE with the
--  tokenizer a subclass returns, and `fromAst()` writes what stays raw SQL with its serializer.
-+- `createAstSerializer()` is among them: `fromAst()` writes what stays raw SQL with the serializer
-+  a subclass returns.
- - `bindings`, `pendingQueries` and `resolvedAttributeCache` are protected properties it reads,
-   assigns and changes in place (`$this->pendingQueries[] = $query`), as the package's own traits do.
-   PHP is handed a copy the builder holds, and the next native call reads it back.
-@@ -695,11 +673,12 @@ Known differences:
- - `resolvedAttributeCache` has no order.
- - The classes declare a constructor and no `__clone()`. PHP's declare the reverse.
- 
--Four things check them. `tests/query-builders.php` is a corpus like the others: 15,827 cases, the
--same on PHP and on the extension. The package's own 5,828 tests pass on the native builders, but for
-+Four things check them. `tests/query-builders.php` is a corpus like the others: 15,797 cases, the
-+same on PHP and on the extension. The package's own 5,628 tests pass on the native builders, but for
- two that read the PHP class's source and private state and are skipped there. utopia-php/database
- 10.2.3 subclasses four of the builders, overrides 23 of their methods and serializes queries for its
--cache keys. Its 13,217 unit tests give the same result on the native builders as on PHP.
-+cache keys. Its 13,217 unit tests fail the same nine on main's PHP package, on this one and on the
-+native builders: the nine need a database server.
- `tests/query-coroutines.php` builds 720 statements in Swoole coroutines whose overrides and
- callbacks sleep in the middle of a build, so builds interleave on one thread. Each builder carries
- the PHP object that owns it for that reason: kept per thread, 476 of the 720 lost their overrides.
+-/// `PATCH /v1/users/:userId/mfa`.
++/// `PATCH /v1/users/:userId/mfa`. The user's MQTT connections are revoked: a session left
++/// short of factors no longer authorizes them.
+ pub async fn action(context: &mut Context) -> Result<Response> {
+     let user_id = context.required_str("userId", &uid())?;
+     let mfa = php::truthy(&context.required("mfa", &Boolean::STRICT)?);
+     let user = base::user_for_change(context, &user_id, &[]).await?;
+     let mut updates = Document::default();
+     updates.put("mfa", DbValue::Bool(mfa));
+     let user = base::update_user(context, &user.id, updates, &[base::TARGETS]).await?;
++    context.mqtt_revoke(&user.id).await;
+     context.event_param("userId", user.id.clone());
+     Ok(context.ok(&UserModel { user: &user, render: context.render() }))
+ }
 ```
 
-**File**: `crates/extension/src/query/ast.rs` (modified, +25/-42)
+**File**: `crates/appwrite/users/tests/shadow_writes.rs` (modified, +21/-0)
 ```diff
-@@ -28,10 +28,10 @@ use ext_php_rs::types::{ZendHashTable, ZendObject, ZendStr, Zval};
- use ext_php_rs::zend::{ClassEntry, ExecutorGlobals, ce};
- use utopia_query::ast;
- use utopia_query::tokenizer::{Token, TokenType};
--use utopia_query::{NullsPosition, OrderDirection, StringLiteral, Value};
-+use utopia_query::{NullsPosition, OrderDirection, Value};
+@@ -1213,6 +1213,27 @@ async fn a_dry_run_of_a_create_gets_php_s_ids_and_a_delete_reads_the_documents_t
+     rig.done();
+ }
  
-+use super::exception;
- use super::tokenizer::{case, class};
--use super::{Rules, exception};
- use crate::emails::{construct, string};
- use crate::string::PhpString;
- 
-@@ -168,7 +168,7 @@ const NODES: [(Node, &str, &[&str]); 25] = [
-     (Node::WindowDefinition, "Definition\\Window", &["name", "specification"]),
-     (Node::Aliased, "Expression\\Aliased", &["expression", "alias"]),
-     (Node::Between, "Expression\\Between", &["expression", "low", "high", "negated"]),
--    (Node::Binary, "Expression\\Binary", &["left", "operator", "right", "escape"]),
-+    (Node::Binary, "Expression\\Binary", &["left", "operator", "right"]),
-     (Node::CaseWhen, "Expression\\CaseWhen", &["condition", "result"]),
-     (Node::Cast, "Expression\\Cast", &["expression", "type"]),
-     (Node::Conditional, "Expression\\Conditional", &["operand", "whens", "else"]),
-@@ -466,7 +466,6 @@ impl Reader<'_> {
-                 left: self.boxed(slot(node, 0, "left")?)?,
-                 operator: text(slot(node, 1, "operator")?, "operator")?,
-                 right: self.boxed(slot(node, 2, "right")?)?,
--                escape: self.maybe(slot(node, 3, "escape")?)?.map(Box::new),
-             }
-             .into(),
-             Some(Node::CaseWhen) => self.when(value)?.into(),
-@@ -739,12 +738,7 @@ impl Builder<'_> {
-             ),
-             ast::Expression::Binary(binary) => self.make(
-                 Node::Binary,
--                [
--                    self.expression(&binary.left),
--                    words(&binary.operator),
--                    self.expression(&binary.right),
--                    self.maybe(binary.escape.as_deref()),
--                ],
-+                [self.expression(&binary.left), words(&binary.operator), self.expression(&binary.right)],
-             ),
-             ast::Expression::CaseWhen(when) => self.when(when),
-             ast::Expression::Cast(cast) => {
-@@ -924,13 +918,12 @@ fn tokens<'a>(classes: &Classes, table: &'a ZendHashTable) -> PhpResult<(Vec<Tok
- #[php_class]
- #[php(name = "Utopia\\Query\\AST\\Parser")]
- #[derive(Clone)]
--pub struct Parser(StringLiteral);
-+pub struct Parser;
- 
- #[php_impl]
- impl Parser {
--    #[php(defaults(literal = "Rules(StringLiteral::Backslash)"))]
--    pub fn __construct(literal: Rules) -> Self {
--        Self(literal.0)
-+    pub fn __construct() -> Self {
-+        Self
++#[utopia_async::test]
++async fn an_mfa_change_revokes_the_users_mqtt_connections_and_a_dry_run_records_it() {
++    let rig = Rig::new("mfa-mqtt").await;
++
++    let envelope = rig.dry_run("PATCH", "/v1/users/u2/mfa", r#"{"mfa":true}"#).await;
++    assert_eq!(envelope["status"], 200, "{envelope}");
++    let published = envelope["effects"]["pubsub"].as_array().unwrap();
++    assert!(
++        published.iter().any(|p| p["channel"] == "mqtt"
++            && p["message"]["action"] == "revoke"
++            && p["message"]["userId"] == "u2"),
++        "{published:?}"
++    );
++    assert!(!effects(&rig.shadow_redis).iter().any(|c| c.starts_with("PUBLISH")), "the dry run published");
++
++    let (status, body, _, _) = rig.live("PATCH", "/v1/users/u2/mfa", r#"{"mfa":false}"#).await;
++    assert_eq!(status, 200, "{body}");
++    assert!(effects(&rig.live_redis).contains(&"PUBLISH mqtt".to_owned()), "{:?}", effects(&rig.live_redis));
++    rig.done();
++}
++
+ /// One write route, the request the tests make to it, and the keys under which a dry run and
+ /// the write each hold a value of their own (a generated id, a salted hash, a secret): those
+ /// are compared by shape, as are the times each took as now.
+```
+
+---
+
+### Incident Patch 3: `e6038d7a` (2026-12-06)
+**Commit Message**: Merge pull request #16628 from appwrite/fix/database-10-4-filter-signatures
+
+fix(database): sign the default filters at utopia-php/database 10.4.0's lines
+
+**File**: `composer.json` (modified, +1/-1)
+```diff
+@@ -151,7 +151,7 @@
+         "ext-sockets": "*",
+         "appwrite/php-runtimes": "0.20.*",
+         "appwrite/php-clamav": "2.0.*",
+-        "utopia-php/database": "^10.3.9",
++        "utopia-php/database": "^10.4.0",
+         "mustangostang/spyc": "0.6.*",
+         "dragonmantank/cron-expression": "3.4.*",
+         "chillerlan/php-qrcode": "4.3.*",
+```
+
+**File**: `composer.lock` (modified, +8/-8)
+```diff
+@@ -4,7 +4,7 @@
+         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+         "This file is @generated automatically"
+     ],
+-    "content-hash": "1678c6eb03acbded1e2b8d90dcbe449f",
++    "content-hash": "417d443b4aaac4d1cd44414827918580",
+     "packages": [
+         {
+             "name": "adhocore/jwt",
+@@ -4412,16 +4412,16 @@
+         },
+         {
+             "name": "utopia-php/database",
+-            "version": "10.3.11",
++            "version": "10.4.0",
+             "source": {
+                 "type": "git",
+                 "url": "https://github.com/utopia-php/database.git",
+-                "reference": "a95e87e8faef6d0571a90d072712dc5a83ad504b"
++                "reference": "5f7d1c9825b0e71b2a512b0e21c6ce0f3c1abef5"
+             },
+             "dist": {
+                 "type": "zip",
+-                "url": "https://api.github.com/repos/utopia-php/database/zipball/a95e87e8faef6d0571a90d072712dc5a83ad504b",
+-                "reference": "a95e87e8faef6d0571a90d072712dc5a83ad504b",
++                "url": "https://api.github.com/repos/utopia-php/database/zipball/5f7d1c9825b0e71b2a512b0e21c6ce0f3c1abef5",
++                "reference": "5f7d1c9825b0e71b2a512b0e21c6ce0f3c1abef5",
+                 "shasum": ""
+             },
+             "require": {
+@@ -4479,10 +4479,10 @@
+             ],
+             "support": {
+                 "issues": "https://github.com/utopia-php/database/issues",
+-                "source": "https://github.com/utopia-php/database/tree/10.3.11"
++                "source": "https://github.com/utopia-php/database/tree/10.4.0"
+             },
+-            "time": "2026-12-04T20:27:12+00:00",
+-            "published-time": "2026-12-04T20:27:20+00:00"
++            "time": "2026-12-05T17:42:18+00:00",
++            "published-time": "2026-12-05T18:23:47+00:00"
+         },
+         {
+             "name": "utopia-php/mongo",
+```
+
+**File**: `crates/appwrite/core/src/database/filters.rs` (modified, +3/-3)
+```diff
+@@ -685,16 +685,16 @@ pub(crate) mod tests {
      }
  
-     pub fn parse(&self, tokens: &ZendHashTable) -> PhpResult<Zval> {
-@@ -941,11 +934,7 @@ impl Parser {
+     /// A document's cache key with every filter registered, as PHP
+-    /// (utopia-php/database 10.3.9) computes it: recorded from
++    /// (utopia-php/database 10.4.0) computes it: recorded from
+     /// `Database::getCacheKeys('users', 'u1')` with these filters loaded
+     /// from CE's path ([`FILTERS_PHP`]) and from Cloud's ([`VENDOR`]). A
+     /// changed signature changes the key; registering another path replaces
+     /// the signatures.
+     #[test]
+     fn cache_keys_match_php() {
+         serial(async {
+-            let ce = "default-cache-:appwrite:_1::collection:users:u1:d054b9e27abe35cb96a482a515106fa7";
+-            let vendor = "default-cache-:appwrite:_1::collection:users:u1:587e11645fcb649a8d29190efb96709a";
++            let ce = "default-cache-:appwrite:_1::collection:users:u1:2c1d696dcfac0af84157b09a8f94d85b";
++            let vendor = "default-cache-:appwrite:_1::collection:users:u1:cf7b6c3503526b182c3fc2ab42415570";
+             assert_eq!(cache_key(FILTERS_PHP).await, ce);
+             assert_eq!(cache_key(VENDOR).await, vendor);
+             assert_eq!(cache_key(FILTERS_PHP).await, ce);
+```
+
+**File**: `crates/appwrite/core/src/database/mod.rs` (modified, +4/-4)
+```diff
+@@ -468,21 +468,21 @@ mod tests {
+                 [
+                     "default-cache-console:appwrite:_console::collection:projects",
+                     "default-cache-console:appwrite:_console::collection:projects:p1",
+-                    "default-cache-console:appwrite:_console::collection:projects:p1:d054b9e27abe35cb96a482a515106fa7",
++                    "default-cache-console:appwrite:_console::collection:projects:p1:2c1d696dcfac0af84157b09a8f94d85b",
+                 ]
+             );
+             assert_eq!(
+                 keys(db.cache_keys("users", Some("u1"), &[]).await.unwrap()),
+                 [
+                     "default-cache-database_db_main:appwrite:_7::collection:users",
+                     "default-cache-database_db_main:appwrite:_7::collection:users:u1",
+-                    "default-cache-database_db_main:appwrite:_7::collection:users:u1:d054b9e27abe35cb96a482a515106fa7",
++                    "default-cache-database_db_main:appwrite:_7::collection:users:u1:2c1d696dcfac0af84157b09a8f94d85b",
+                 ]
+             );
+             let selects = ["name".to_owned(), "$id".to_owned()];
+             assert_eq!(
+                 db.cache_keys("users", Some("u1"), &selects).await.unwrap().2,
+-                "default-cache-database_db_main:appwrite:_7::collection:users:u1:5d15d4c2c0bee345155810abb7ee6ec5"
++                "default-cache-database_db_main:appwrite:_7::collection:users:u1:9472919e216ce00d4cafbf9a99d131e7"
+             );
+             assert_eq!(
+                 db.query_cache_key("users", None).await.unwrap(),
+@@ -495,7 +495,7 @@ mod tests {
+                 db.skip_filters(Some(skipped.as_slice()), db.cache_keys("users", Some("u1"), &[])).await.unwrap();
+             assert_eq!(
+                 hash,
+-                "default-cache-database_db_main:appwrite:_7::collection:users:u1:d054b9e27abe35cb96a482a515106fa7"
++                "default-cache-database_db_main:appwrite:_7::collection:users:u1:2c1d696dcfac0af84157b09a8f94d85b"
+             );
+         });
+     }
+```
+
+**File**: `crates/utopia/database/src/adapter/memory/documents.rs` (modified, +3/-3)
+```diff
+@@ -14,7 +14,7 @@
+ 
+ use super::operators::{self, apply_operators};
+ use super::schema::{normalize_index_value, prepend, serialize};
+-use super::store::{self, array_merge, k, key_of, key_text, key_value, s};
++use super::store::{self, array_replace, k, key_of, key_text, key_value, s};
+ use super::{Ctx, Store, filter};
+ use crate::collection::Collection;
+ use crate::database::METADATA;
+@@ -469,7 +469,7 @@ impl Store {
+             return Err(Error::duplicate("Document already exists"));
          }
-         // The statement is dropped where it was made: on the stack with room for it.
-         roomy(levels, INLINE_PARSE_LEVELS, || {
--            ast::Parser::new()
--                .with_literal(self.0)
--                .widened()
--                .parse(&read)
--                .map(|select| Builder(&classes).select(&select))
-+            ast::Parser::new().parse(&read).map(|select| Builder(&classes).select(&select))
-         })
-         .map_err(|error| failed(&error))
-     }
-@@ -1004,11 +993,6 @@ pub(super) fn expression_node(expression: &ast::Expression) -> PhpResult<Zval> {
-     Ok(Builder(&classes).expression(expression))
- }
- 
--/// A `Statement\Select` PHP's own parser returned, as the crate's.
--pub(super) fn read_select(select: &Zval) -> PhpResult<ast::Select> {
--    read(&Statement(select))
--}
--
- /// The package's `Statement\Select` as the crate's, for a builder's `fromAst()`.
- pub(super) fn read(statement: &Statement<'_>) -> PhpResult<ast::Select> {
-     let classes = classes()?;
-@@ -1020,21 +1004,20 @@ pub(super) fn read(statement: &Statement<'_>) -> PhpResult<ast::Select> {
- /// The methods every serializer class declares: a parent's method reads its own Rust type,
- /// so each class has its own.
- macro_rules! serializer_methods {
--    ($class:ident, $serializer:expr, $rules:literal) => {
-+    ($class:ident, $serializer:expr) => {
-         #[php_impl]
-         impl $class {
--            #[php(defaults(literal = $rules))]
--            pub fn __construct(literal: Rules) -> Self {
--                Self(literal.0)
-+            pub fn __construct() -> Self {
-+                Self
-             }
- 
-             pub fn serialize(&self, stmt: Statement<'_>) -> PhpResult<Zval> {
--                written($serializer.with_literal(self.0), stmt.0, true)
-+                written($serializer, stmt.0, true)
-             }
- 
-             #[php(name = "serializeExpression")]
-             pub fn serialize_expression(&self, expression: Expression<'_>) -> PhpResult<Zval> {
--                written($serializer.with_literal(self.0), expression.0, false)
-+                written($serializer, expression.0, false)
-             }
- 
-             
+         let update = Self::document_to_row(ctx, &document)?;
+-        let mut row = array_merge(&[&existing, &update]);
++        let mut row = array_replace(&[&existing, &update]);
+         let new_signatures = self.row_unique_signatures(ctx, &key, &row);
+         let old_signatures = self.row_unique_signatures(ctx, &key, &existing);
+         self.check_unique_signatures(&key, &new_signatures, &old_key)?;
+@@ -629,7 +629,7 @@ impl Store {
+             } else {
+                 let mut id = Array::new();
+                 id.set(k(document::ID), s(&uid));
+-                let merged = Document::from_storage(array_merge(&[
++                let merged = Document::from_storage(array_replace(&[
+                     &self.row_to_document(&existing, None, None),
+                     &resolved,
+                     &id,
 ```
 
-**File**: `crates/extension/src/query/builder.rs` (modified, +2/-65)
+**File**: `crates/utopia/database/src/adapter/memory/store.rs` (modified, +4/-11)
 ```diff
-@@ -140,33 +140,19 @@ pub trait Text: Dialect {
-         Ok(None)
-     }
- 
--    /// The class `createTokenizer()` makes: the dialect's own, or the standard one.
--    const TOKENIZER: &'static str = "Utopia\\Query\\Tokenizer\\Tokenizer";
--
-     /// The class `createAstSerializer()` makes.
-     const SERIALIZER: &'static str = "Utopia\\Query\\AST\\Serializer";
+@@ -129,20 +129,13 @@ pub fn s(text: &str) -> Value {
+     Value::Str(Str::from(text))
  }
  
--impl Text for MySqlDialect {
--    const TOKENIZER: &'static str = "Utopia\\Query\\Tokenizer\\MySQL";
--    const SERIALIZER: &'static str = "Utopia\\Query\\AST\\Serializer\\MySQL";
--}
--impl Text for MariaDbDialect {
--    const TOKENIZER: &'static str = "Utopia\\Query\\Tokenizer\\MariaDB";
--    const SERIALIZER: &'static str = "Utopia\\Query\\AST\\Serializer\\MariaDB";
--}
-+impl Text for MySqlDialect {}
-+impl Text for MariaDbDialect {}
- impl Text for PostgreSqlDialect {
--    const TOKENIZER: &'static str = "Utopia\\Query\\Tokenizer\\PostgreSQL";
-     const SERIALIZER: &'static str = "Utopia\\Query\\AST\\Serializer\\PostgreSQL";
- }
- impl Text for SqliteDialect {
--    const TOKENIZER: &'static str = "Utopia\\Query\\Tokenizer\\SQLite";
-     const SERIALIZER: &'static str = "Utopia\\Query\\AST\\Serializer\\SQLite";
- }
- impl Text for ClickHouseDialect {
--    const TOKENIZER: &'static str = "Utopia\\Query\\Tokenizer\\ClickHouse";
--    const SERIALIZER: &'static str = "Utopia\\Query\\AST\\Serializer\\ClickHouse";
--
-     fn formatted(builder: &mut Builder<Self>) -> Result<Option<FormattedInsertStatement>, Error> {
-         builder.formatted_insert()
-     }
-@@ -779,12 +765,6 @@ impl<D: Dialect + Text> State<D> {
-                 }
-             });
-         }
--        // `createTokenizer()` takes nothing: the SQL is for the tokenizer it returns.
--        if step == Step::CreateTokenizer {
--            let [Arg::Str(sql)] = arguments else { return None };
--            let tokenizer = invoke(object, function, &mut [])?;
--            return self.tokenized(&tokenizer, sql).ok().map(|read| Ret::Select(Box::new(read)));
--        }
-         let returned = invoke(object, function, &mut zvals)?;
-         let strings = |list: &Zval| -> Vec<String> {
-             let items = list.dereference().array().into_iter().flat_map(ZendHashTable::values);
-@@ -849,22 +829,6 @@ impl<D: Dialect + Text> State<D> {
-         Ok(())
-     }
- 
--    /// `$sql` read as PHP reads a CTE: the tokenizer's tokens, filtered, through the package's parser
--    /// with the dialect's string rules.
--    fn tokenized(&self, tokenizer: &Zval, sql: &str) -> PhpResult<utopia_query::ast::Select> {
--        let tokenizer = tokenizer.object().ok_or_else(pending)?;
--        let tokens =
--            tokenizer.try_call_method("tokenize", vec![&string(&bytes(D::JSON, sql))]).map_err(|_| pending())?;
--        let filter =
--            ZendCallable::try_from_name("Utopia\\Query\\Tokenizer\\Tokenizer::filter").map_err(PhpException::from)?;
--        let tokens = filter.try_call(vec![&tokens]).map_err(|_| pending())?;
--        let rules = utopia_query::StringLiteral::CASES.iter().find(|(rules, _)| *rules == D::LITERAL);
--        let rules = enum_case("Utopia\\Query\\StringLiteral", rules.map_or("Backslash", |found| found.1))?;
--        let parser = construct(class("Utopia\\Query\\AST\\Parser")?, &mut [rules])?;
--        let select = parser.try_call_method("parse", vec![&tokens]).map_err(|_| pending())?;
--        super::ast::read_select(&select)
--    }
--
-     /// The crate's `CASE` as the package's `Case\Expression`, built through its own methods.
-     fn case_object(&self, case: &CaseExpression) -> PhpResult<Zval> {
-         let made = construct(class(CASE)?, &mut [])?;
-@@ -4511,28 +4475,6 @@ macro_rules! builder_class {
-                 self_.0.step(Step::CompileGroupByTimeBucket, &[Arg::Str(&attribute), Arg::Str(&interval)])
-             }
- 
--            #[php(name = "compileLikePredicate", vis = "protected", defaults(not = "Bool(false)"))]
--            pub fn compile_like_predicate(
--                self_: &mut ZendClassObject<$class>,
--                attribute: PhpString<'_>,
--                not: Bool,
--            ) -> PhpResult<Bytes> {
--                let object = std::ptr::from_mut(&mut self_.std);
--                self_.0.running(object);
--                let attribute = self_.0.text(attribute.bytes());
--                let not = not.0;
--                self_.0.step(Step::CompileLikePredicate, &[Arg::Str(&attribute), Arg::Bool(not)])
--            }
--
--            #[php(name = "likeEscape", vis = "protected")]
--            pub fn like_escape(
--                self_: &mut ZendClassObject<$class>,
--            ) -> PhpResult<Bytes> {
--                let object = std::ptr::from_mut(&mut self_.std);
--                self_.0.running(object);
--                self_.0.step(Step::LikeEscape, &[])
--            }
--
-             #[php(name = "compileComparison", vis = "protected", optional = column)]
-             pub fn compile_comparison(
-                 self_: &mut ZendClassObject<$class>,
-@@ -4942,11 +4884,6 @@
-```
-
-**File**: `crates/extension/src/query/features.rs` (modified, +0/-1)
-```diff
-@@ -383,7 +383,6 @@ const TYPES: &[(&str, usize, Declared)] = &[
-     ("multiply", 2, INT_OR_FLOAT),
-     ("unsetFields", 1, Declared::Types(engine::MAY_BE_STRING)),
-     ("createAstSerializer", 0, Declared::Class("Utopia\\Query\\AST\\Serializer", 0)),
--    ("createTokenizer", 0, Declared::Class("Utopia\\Query\\Tokenizer\\Tokenizer", 0)),
-     ("compileInsertBody", 0, Declared::Types(engine::MAY_BE_ARRAY)),
-     ("compileAssignments", 0, Declared::Types(engine::MAY_BE_ARRAY)),
-     ("validateAndGetColumns", 0, Declared::Types(engine::MAY_BE_ARRAY)),
-```
-
-**File**: `crates/extension/src/query/mod.rs` (modified, +1/-27)
-```diff
-@@ -10,12 +10,9 @@ pub mod schema;
- pub mod tokenizer;
- pub mod value;
- 
--use ext_php_rs::convert::{FromZval, IntoZval, StubLiteral};
-+use ext_php_rs::convert::IntoZval;
- use ext_php_rs::exception::PhpException;
--use ext_php_rs::flags::DataType;
--use ext_php_rs::types::Zval;
- use ext_php_rs::zend::{ClassEntry, ce};
--use utopia_query::StringLiteral;
- 
- use crate::emails::{construct, string};
- 
-@@ -30,26 +27,3 @@ pub fn exception(error: &utopia_query::Error) -> PhpException {
-         Err(failed) => failed,
-     }
- }
--
--/// A `Utopia\Query\StringLiteral` argument: the enum is the package's own PHP, and a case
--/// object keeps its name in its first slot.
--pub struct Rules(pub StringLiteral);
--
--impl<'a> FromZval<'a> for Rules {
--    const TYPE: DataType = DataType::object("Utopia\\Query\\StringLiteral");
--
--    fn from_zval(zval: &'a Zval) -> Option<Self> {
--        let object = zval.object().filter(|object| {
--            ClassEntry::try_find("Utopia\\Query\\StringLiteral").is_some_and(|class| object.instance_of(class))
--        })?;
--        let name = ast::slots(object).first()?.str()?;
--        StringLiteral::CASES.iter().find(|(_, case)| *case == name).map(|(rules, _)| Rules(*rules))
--    }
--}
--
--impl StubLiteral for Rules {
--    fn stub_literal(&self) -> String {
--        let name = StringLiteral::CASES.iter().find(|(rules, _)| *rules == self.0).map_or("Backslash", |found| found.1);
--        format!("\\Utopia\\Query\\StringLiteral::{name}")
--    }
--}
-```
-
-**File**: `crates/extension/src/query/schema.rs` (modified, +10/-16)
-```diff
-@@ -1399,25 +1399,19 @@ schema_methods!(
- 
-         #[php(name = "createCollation", defaults(deterministic = "Bool(true)"))]
-         pub fn create_collation(&self, name: PhpString<'_>, options: Arr<'_>, deterministic: Bool) -> PhpResult<Zval> {
--            let name = inward(false, name.bytes())?;
--            let compile = |pairs: &[(String, String)]| {
--                let pairs: Vec<_> = pairs.iter().map(|(name, option)| (name.as_str(), option.as_str())).collect();
--                PostgreSql::new().create_collation(&name, &pairs, deterministic.0)
--            };
-             let mut pairs = Vec::new();
-             for (name, option) in options.table().into_iter().flat_map(ZendHashTable::iter) {
--                let name = key(false, &name)?;
--                match scalar(false, option, "options") {
--                    Ok(option) => pairs.push((name, option)),
--                    // PHP refuses a key before it reads the value under it, and an earlier
--                    // option before a later one.
--                    Err(wrong) => {
--                        pairs.push((name, String::new()));
--                        return Err(compile(&pairs).err().map_or(wrong, |error| thrown(false, &error)));
--                    }
+-/// `array_merge($a, $b)`: string keys of `$b` overwrite in place, integer
+-/// keys are renumbered after `$a`'s.
+-pub fn array_merge(arrays: &[&Array]) -> Array {
++/// `array_replace($a, $b)`: every key of `$b` overwrites `$a`'s in place,
++/// an all-digit attribute's integer key included.
++pub fn array_replace(arrays: &[&Array]) -> Array {
+     let mut out = Array::new();
+     for a in arrays {
+         for (key, value) in a.iter() {
+-            match key {
+-                KeyRef::Int(_) => {
+-                    let _ = out.push(value.clone());
 -                }
-+                // PHP writes these into a string: nothing for `null`, `Array` for an array.
-+                let option = match option {
-+                    option if option.is_null() => String::new(),
-+                    option if option.is_array() => "Array".to_owned(),
-+                    option => scalar(false, option, "options")?,
-+                };
-+                pairs.push((key(false, &name)?, option));
-             }
--            statement::<PostgreSql>(&self.0, compile(&pairs), None)
-+            let pairs: Vec<_> = pairs.iter().map(|(name, option)| (name.as_str(), option.as_str())).collect();
-+            let name = inward(false, name.bytes())?;
-+            statement::<PostgreSql>(&self.0, PostgreSql::new().create_collation(&name, &pairs, deterministic.0), None)
+-                KeyRef::Str(_) => {
+-                    out.set(key.to_owned(), value.clone());
+-                }
+-            }
++            out.set(key.to_owned(), value.clone());
          }
- 
-         #[php(name = "alterColumnType", defaults(using = "\"\""))]
-```
-
-**File**: `crates/extension/src/query/tokenizer.rs` (modified, +21/-19)
-```diff
-@@ -7,10 +7,9 @@ use ext_php_rs::exception::PhpException;
- use ext_php_rs::prelude::*;
- use ext_php_rs::types::{ZendHashTable, ZendObject, ZendStr, Zval};
- use ext_php_rs::zend::{ClassEntry, ce};
--use utopia_query::StringLiteral;
- use utopia_query::tokenizer::{TokenType, Tokenizer as Dialect};
- 
--use super::{Rules, exception};
-+use super::exception;
- use crate::emails::{construct, string};
- use crate::string::PhpString;
- 
-@@ -76,16 +75,15 @@ fn filter(tokens: &ZendHashTable) -> PhpResult<Vec<Zval>> {
- /// The methods every tokenizer class declares: a parent's method reads its own Rust type,
- /// so each class has its own.
- macro_rules! tokenizer_methods {
--    ($class:ident, $dialect:expr, $rules:literal, $quote:literal) => {
-+    ($class:ident, $dialect:expr, $quote:literal) => {
-         #[php_impl]
-         impl $class {
--            #[php(defaults(literal = $rules))]
--            pub fn __construct(literal: Rules) -> Self {
--                Self(literal.0)
-+            pub fn __construct() -> Self {
-+                Self
-             }
- 
-             pub fn tokenize(&self, sql: PhpString<'_>) -> PhpResult<Vec<Zval>> {
--                tokenize($dialect.with_literal(self.0), sql.bytes())
-+                tokenize($dialect, sql.bytes())
-             }
- 
-             pub fn filter(tokens: &ZendHashTable) -> PhpResult<Vec<Zval>> {
-@@ -100,48 +98,52 @@ macro_rules! tokenizer_methods {
-     };
- }
- 
-+/// `Utopia\Query\Tokenizer\Tokenizer`: the standard tokenizer.
-+///
-+/// No class here derives `Default`: with it, ext-php-rs 0.16.5 makes `new` of a PHP subclass
-+/// an object of the Rust class.
- #[php_class]
- #[php(name = "Utopia\\Query\\Tokenizer\\Tokenizer")]
- #[derive(Clone)]
--pub struct Tokenizer(StringLiteral);
--tokenizer_methods!(Tokenizer, Dialect::new(), "Rules(StringLiteral::Backslash)", "`");
-+pub struct Tokenizer;
-+tokenizer_methods!(Tokenizer, Dialect::new(), "`");
- 
- /// `Utopia\Query\Tokenizer\MySQL`: also reads `#` line comments.
- #[php_class]
- #[php(name = "Utopia\\Query\\Tokenizer\\MySQL")]
- #[php(extends(Tokenizer))]
- #[derive(Clone)]
--pub struct MySql(StringLiteral);
--tokenizer_methods!(MySql, Dialect::mysql(), "Rules(StringLiteral::Backslash)", "`");
-+pub struct MySql;
-+tokenizer_methods!(MySql, Dialect::mysql(), "`");
- 
- /// `Utopia\Query\Tokenizer\MariaDB`: as MySQL.
- #[php_class]
- #[php(name = "Utopia\\Query\\Tokenizer\\MariaDB")]
- #[php(extends(MySql))]
- #[derive(Clone)]
--pub struct MariaDb(StringLiteral);
--tokenizer_methods!(MariaDb, Dialect::mariadb(), "Rules(StringLiteral::Backslash)", "`");
-+pub struct MariaDb;
-+tokenizer_methods!(MariaDb, Dialect::mariadb(), "`");
- 
- /// `Utopia\Query\Tokenizer\PostgreSQL`: double-quoted identifiers and multi-character operators.
- #[php_class]
- #[php(name = "Utopia\\Query\\Tokenizer\\PostgreSQL")]
- #[php(extends(Tokenizer))]
- #[derive(Clone)]
--pub struct PostgreSql(StringLiteral);
--tokenizer_methods!(PostgreSql, Dialect::postgresql(), "Rules(StringLiteral::Extended)", "\"");
-+pub struct PostgreSql;
-+tokenizer_methods!(PostgreSql, Dialect::postgresql(), "\"");
- 
- /// `Utopia\Query\Tokenizer\SQLite`: double-quoted identifiers.
- #[php_class]
- #[php(name = "Utopia\\Query\\Tokenizer\\SQLite")]
- #[php(extends(Tokenizer))]
- #[derive(Clone)]
--pub struct Sqlite(StringLiteral);
--tokenizer_methods!(Sqlite, Dialect::sqlite(), "Rules(StringLiteral::Standard)", "`");
-+pub struct Sqlite;
-+tokenizer_methods!(Sqlite, Dialect::sqlite(), "\"");
- 
- /// `Utopia\Query\Tokenizer\ClickHouse`: as the standard tokenizer.
- #[php_class]
- #[php(name = "Utopia\\Query\\Tokenizer\\ClickHouse")]
- #[php(extends(Tokenizer))]
- #[derive(Clone)]
--pub struct ClickHouse(StringLiteral);
--tokenizer_methods!(ClickHouse, Dialect::clickhouse(), "Rules(StringLiteral::BackslashUtf8)", "`");
-+pub struct ClickHouse;
-+tokenizer_methods!(ClickHouse, Dialect::clickhouse(), "`");
-```
-
-**File**: `crates/extension/tests/query.php` (modified, +0/-100)
-```diff
-@@ -2174,98 +2174,6 @@ public function build(): Utopia\Query\Builder\Statement
- }
- emit('view of a hollow statement', outcome(fn () => (new Utopia\Query\Schema\MySQL())->createView('v', new HollowBuilder())));
- 
--// --- String literals -----------------------------------------------------------------------
--
--// Each dialect writes and reads a string literal by its own rules, and takes another's when given one.
--$rules = Utopia\Query\StringLiteral::cases();
--$texts = [
--    '', 'plain', "it's", 'back\\slash', '\\', 'a\\', "nul\0byte", "é\\", "\xff\\", "\xe9\\x", "a\\\xff", "\x80", 'tab\\tnl\\n',
--    "\\'", "''", '%_\\%\\_', '日本\\語', "line\nbreak",
--];
--$literals = [
--    "''", "'a'", "'it''s'", "'a\\'b'", "'a\\\\b'", "'\\n\\t\\r\\b\\0\\Z\\a\\f\\v\\%\\_\\q'", "'\\x41\\x4\\xg\\xff'", "'\\101\\7\\400\\8'",
--    "'\\u00e9\\u12\\U0001F600\\U0000d800\\uD800'", "'\\U00110000'", "E'a\\nb'", "e'\\x41'", "E'\\u00e9'", "E'\\0'", "E'\\101'", "E''", "E'it''s'",
--    "'\xff'", "'\xff\\n'", "E'\xe9\\xe9\\u00e9'", "'a\\", "'a'b'", "'", "E'", "E'\\'", "'nul\0'", "'\\0'", 'E', "'a' 'b'",
--];
--foreach ($rules as $rule) {
--    $classes = [Tokenizer\Tokenizer::class, Tokenizer\MySQL::class, Tokenizer\MariaDB::class, Tokenizer\PostgreSQL::class, Tokenizer\SQLite::class, Tokenizer\ClickHouse::class];
--    foreach ($classes as $class) {
--        $read = [];
--        foreach ($literals as $literal) {
--            $read[] = outcome(fn () => (new $class($rule))->tokenize('SELECT ' . $literal . ' # c' . "\n" . ', `a`, "b" -- d'));
--        }
--        emit('literal tokens ' . $rule->name . ' ' . $class, $read);
--    }
--    $parsed = [];
--    foreach ($literals as $literal) {
--        foreach ([Tokenizer\Tokenizer::class, Tokenizer\PostgreSQL::class] as $class) {
--            $parsed[] = outcome(fn () => (new AST\Parser($rule))->parse(Tokenizer\Tokenizer::filter((new $class($rule))->tokenize('SELECT ' . $literal))));
--        }
--    }
--    emit('literal parsed ' . $rule->name, $parsed);
--    $written = [];
--    foreach ([AST\Serializer::class, AST\Serializer\MySQL::class, AST\Serializer\MariaDB::class, AST\Serializer\PostgreSQL::class, AST\Serializer\SQLite::class, AST\Serializer\ClickHouse::class] as $class) {
--        foreach ($texts as $text) {
--            $written[] = outcome(fn () => (new $class($rule))->serializeExpression(new AST\Literal($text)));
--        }
--    }
--    emit('literal written ' . $rule->name, $written);
--}
--// The defaults of each class, and a literal read back from what was written.
--$defaults = [];
--foreach ([[Tokenizer\Tokenizer::class, AST\Serializer::class], [Tokenizer\MySQL::class, AST\Serializer\MySQL::class], [Tokenizer\PostgreSQL::class, AST\Serializer\PostgreSQL::class], [Tokenizer\SQLite::class, AST\Serializer\SQLite::class], [Tokenizer\ClickHouse::class, AST\Serializer\ClickHouse::class]] as [$tokenizer, $serializer]) {
--    foreach ($texts as $text) {
--        $defaults[] = outcome(fn () => (new $serializer())->serializeExpression(new AST\Literal($text)));
--        $defaults[] = outcome(fn () => (new $tokenizer())->tokenize("SELECT 'a\\'b', E'c\\'d', e'f'"));
--    }
--}
--emit('literal defaults', $defaults);
--
--// LIKE keeps its ESCAPE clause, and nothing may follow a statement but one semicolon.
--$likes = [];
--foreach ([
--    "SELECT a LIKE 'x!%' ESCAPE '!'", "SELECT a NOT LIKE b ESCAPE c", "SELECT a ILIKE 'x' escape '\\\\' AND b", "SELECT a NOT ILIKE 'x' ESCAPE '!' OR b LIKE 'y'",
--    "SELECT a LIKE 'x' ESCAPE", "SELECT a LIKE 'x' ESCAPE '!' ESCAPE '?'", 'SELECT escape FROM t', 'SELECT a = b ESCAPE c', 'SELECT 1;', 'SELECT 1;;', 'SELECT 1; SELECT 2',
--    'SELECT 1 2', 'SELECT 1 FROM t )', 'SELECT a FROM t WHERE x LIKE y ESCAPE z ORDER BY a;',
--] as $sql) {
--    foreach ([[new Tokenizer\Tokenizer(), new AST\Parser(), new AST\Serializer()], [new Tokenizer\PostgreSQL(), new AST\Parser(Utopia\Query\StringLiteral::Extended), new AST\Serializer\PostgreSQL()]] as [$tokenizer, $reader, $writer]) {
--        $likes[] = outcome(fn () => $reader->parse(Tokenizer\Tokenizer::filter($tokenizer->tokenize($sql))));
--        $likes[] = outcome(fn () => $writer->serialize($reader->parse(Tokenizer\Tokenizer::filter($tokenizer->tokenize($sql)))));
--    }
--}
--$likes[] = outcome(fn () => (new AST\Serializer())->serializeExpression(new AST\Expression\Binary(new AST\Reference\Column('a'), 'LIKE', new AST\Literal('x'), new AST\Expression\Binary(new AST\Literal('!'), 'OR', new AST\Literal('?')))));
--emit('like escape and trailing input', $likes);
--
--// DDL inlines its strings through the same rules.
--$inlined = [];
--foreach ($schemas as $dialect => $schema) {
--    foreach ($texts as $text) {
--        $inlined[] = outcome(function () use ($schema, $text) {
--            $table = $schema->table('t');
--            $table->string('a')->default($text)->comment($text);
--            $table->enum('e', [$text, 'b']);
--
--            return $table->create();
--        });
--        if ($schema instanceof Schema\Feature\TableComments) {
--
-```
-
----
-
-### Incident Patch 3: `1d2e2b65` (2026-11-24)
-**Commit Message**: Merge pull request #15981 from appwrite/fix-tablesdb-dedicated-spec-change-fbb4bc
-
-fix(console): resize dedicated TablesDB databases through the product API
-
-**File**: `apps/console/src/components/pages/projects/$projectId/databases/settings/DatabaseSpecificationCard.tsx` (modified, +0/-1)
-```diff
-@@ -122,7 +122,6 @@ export function DatabaseSpecificationCard({
-         databaseId,
-         dbKind,
-         specification,
--        database.specification,
-         database.name,
-       ),
-     onSuccess: async (result) => {
-```
-
-**File**: `apps/console/src/lib/react-query/hooks/databases.ts` (modified, +31/-74)
-```diff
-@@ -72,12 +72,8 @@ import {
-   hasTablesDatabaseMigrationCutover,
-   parseTablesDatabaseMigrationIdFromError,
- } from '@/lib/databases/tables-database-migration'
--import {
--  isAppwriteHttpStatus,
--  isHttpNotFoundError,
--} from '@/lib/utils/error-formatting'
-+import { isHttpNotFoundError } from '@/lib/utils/error-formatting'
- import { translate } from '@/lib/i18n/translate'
--import { readDatabaseSpecification } from '@/lib/databases/database-compute'
- import { waitForDatabaseRealtimeEvent } from '@/lib/realtime/wait-for-database-realtime'
- import { normalizeDedicatedRealtimeEngine } from '@/lib/realtime/dedicated-database-cache'
- import { buildPostgresListSchemasSql } from '@/lib/postgres-sql'
-@@ -1593,12 +1589,6 @@ export async function updateProjectDatabase(
-   return await projectSdk.tablesDB.update(payload)
- }
- 
--/**
-- * Migrate a serverless TablesDB database onto a dedicated specification.
-- * Only valid while the database is still serverless (`database_not_serverless`
-- * if already dedicated). Dedicated tier changes use
-- * `updateTablesDatabaseSpecification` instead.
-- */
- export async function deleteTablesDatabaseMigration(
-   projectId: string,
-   databaseId: string,
-@@ -1646,6 +1636,12 @@ async function startTablesDatabaseProductMigration(
-   })
- }
- 
-+/**
-+ * Migrate a serverless TablesDB database onto a dedicated specification.
-+ * Only valid while the database is still serverless (`database_not_serverless`
-+ * if already dedicated). Dedicated tier changes use
-+ * `updateProductDatabaseSpecification` instead.
-+ */
- export async function createTablesDatabaseMigration(
-   projectId: string,
-   databaseId: string,
-@@ -1662,77 +1658,39 @@ export async function createTablesDatabaseMigration(
- 
-   await clearAbortableTablesDatabaseMigrations(projectId, databaseId)
- 
--  const runProductMigration = async () => {
--    try {
--      return await startTablesDatabaseProductMigration(
--        projectSdk,
--        databaseId,
--        trimmed,
--      )
--    } catch (tablesMigrationError) {
--      const message =
--        tablesMigrationError instanceof Error
--          ? tablesMigrationError.message
--          : String(tablesMigrationError ?? '')
--      const alreadyExists =
--        message.toLowerCase().includes('migration record already exists') ||
--        message.toLowerCase().includes('already exists for this database')
--      if (alreadyExists) {
--        const migrationId =
--          parseTablesDatabaseMigrationIdFromError(tablesMigrationError)
--        if (migrationId) {
--          await deleteTablesDatabaseMigration(
--            projectId,
--            databaseId,
--            migrationId,
--          )
--        } else {
--          await clearAbortableTablesDatabaseMigrations(projectId, databaseId)
--        }
--        return startTablesDatabaseProductMigration(
--          projectSdk,
--          databaseId,
--          trimmed,
--        )
--      }
--      throw tablesMigrationError
--    }
--  }
--
-   try {
--    return await runProductMigration()
--  } catch (tablesMigrationError) {
--    const routeMissing =
--      isAppwriteHttpStatus(tablesMigrationError, 404) ||
--      isHttpNotFoundError(tablesMigrationError)
--    if (!routeMissing) {
--      throw tablesMigrationError
-+    return await startTablesDatabaseProductMigration(
-+      projectSdk,
-+      databaseId,
-+      trimmed,
-+    )
-+  } catch (error) {
-+    const message = (
-+      error instanceof Error ? error.message : String(error ?? '')
-+    ).toLowerCase()
-+    const alreadyExists =
-+      message.includes('migration record already exists') ||
-+      message.includes('already exists for this database')
-+    if (!alreadyExists) throw error
-+
-+    const migrationId = parseTablesDatabaseMigrationIdFromError(error)
-+    if (migrationId) {
-+      await deleteTablesDatabaseMigration(projectId, databaseId, migrationId)
-+    } else {
-+      await clearAbortableTablesDatabaseMigrations(projectId, databaseId)
      }
-+    return startTablesDatabaseProductMigration(projectSdk, databaseId, trimmed)
-   }
--
--  // Cloud may expose shared→dedicated for TablesDB-backed compute on the MySQL
--  // engine migration route before (or instead of) tablesDB /migrations.
--  return projectSdk.mysql.createMigration({
--    databaseId,
--    targetType: 'dedicated',
--    specification: trimmed,
--  })
+     out
+```
+
+**File**: `crates/utopia/database/src/adapter/redis/documents.rs` (modified, +8/-15)
+```diff
+@@ -23,19 +23,12 @@ fn empty(value: Option<&Value>) -> bool {
+     value.is_none_or(|v| !v.truthy())
  }
  
--/** True when TablesDB already runs on dedicated MySQL compute (not shared/serverless). */
-+/** True when TablesDB itself reports a dedicated specification (not shared/serverless). */
- async function isTablesDatabaseOnDedicatedCompute(
-   projectId: string,
-   databaseId: string,
- ): Promise<boolean> {
--  const engineDb = await fetchDedicatedDatabaseById(projectId, databaseId, {
--    type: 'engine',
--    engine: 'mysql',
--  })
--  if (!engineDb?.$id) return false
--  const spec = readDatabaseSpecification(engineDb.specification)
--  if (!spec || isServerlessDatabaseSpecId(spec)) return false
--  const status = coerceTrimmedString(engineDb.status).toLowerCase()
--  return status 
+-/// PHP's `array_merge($a, $b)`: string keys of `b` replace those of `a`,
+-/// integer keys are appended and renumbered.
+-pub(super) fn array_merge(a: Array, b: Array) -> Array {
+-    let mut out = Array::with_capacity(a.len() + b.len());
+-    for (k, v) in a.into_iter().chain(b) {
+-        match k.as_ref() {
+-            KeyRef::Int(_) => {
+-                let _ = out.push(v);
+-            }
+-            KeyRef::Str(_) => {
+-                out.set(k, v);
+-            }
+-        }
++/// PHP's `array_replace($a, $b)`: every key of `b` replaces `a`'s, an
++/// all-digit attribute's integer key included.
++pub(super) fn array_replace(a: Array, b: Array) -> Array {
++    let mut out = a;
++    for (k, v) in b {
++        out.set(k, v);
+     }
+     out
+ }
+@@ -215,7 +208,7 @@ impl<C: ConnectionLike + Clone + Send + Sync + 'static> Redis<C> {
+             }
+             let existing_copy = existing.array_copy();
+             let resolved = self.apply_operators(document.array_copy(), &existing_copy)?;
+-            let mut merged = array_merge(existing_copy, resolved);
++            let mut merged = array_replace(existing_copy, resolved);
+             merged.set(document::ID.into(), string(new_id.as_str()));
+             let merged = Document::new(merged)?;
+             self.enforce_unique(&col, &merged, Some(id)).await?;
+@@ -376,7 +369,7 @@ impl<C: ConnectionLike + Clone + Send + Sync + 'static> Redis<C> {
+                 let existing = surface_using(&keys, Self::decode(&payload)?);
+                 let existing_copy = existing.array_copy();
+                 let resolved = self.apply_operators(document.array_copy(), &existing_copy)?;
+-                let mut merged = array_merge(existing_copy, resolved);
++                let mut merged = array_replace(existing_copy, resolved);
+                 merged.set(document::ID.into(), string(id.as_str()));
+                 if !attribute.is_empty() {
+                     let number = |v: Option<&Value>| super::operators::numeric_or_zero(v.unwrap_or(&Value::Null));
 ```
 
-**File**: `apps/console/tests/unit/tablesdb-specification-change.test.ts` (added, +158/-0)
+**File**: `crates/utopia/database/src/adapter/sql/row.rs` (modified, +3/-6)
 ```diff
-@@ -0,0 +1,158 @@
-+import { afterAll, describe, expect, mock, test } from 'bun:test'
-+import { AppwriteException } from '@appwrite.io/console'
-+import * as actualSdk from '@/lib/appwrite/sdk'
-+import { updateProductDatabaseSpecification } from '@/lib/react-query/hooks/databases'
-+
-+const PROJECT_ID = 'proj0000000000000000001'
-+const DATABASE_ID = 'db000000000000000000001'
-+const TARGET_SPECIFICATION = 's-2vcpu-4gb'
-+
-+type Call = { service: string; method: string; params: unknown }
-+
-+/**
-+ * Cloud keeps product databases off the raw engine API: `GET /v1/mysql/{id}`
-+ * is a 404 for every TablesDB database, dedicated or not. Whether a TablesDB
-+ * database already runs on dedicated compute can only be read from TablesDB.
-+ */
-+describe('updateProductDatabaseSpecification', () => {
-+  // Copy the real module now: the namespace import is live and points at the mock once it is set.
-+  const realSdk = { ...actualSdk }
-+
-+  afterAll(() => {
-+    mock.module('@/lib/appwrite/sdk', () => realSdk)
-+  })
-+
-+  function mockSdk(options: {
-+    specification?: string
-+    createMigration?: () => Promise<unknown>
-+  }) {
-+    const calls: Call[] = []
-+    const record =
-+      <T>(service: string, method: string, result: () => T | Promise<T>) =>
-+      async (params: unknown) => {
-+        calls.push({ service, method, params })
-+        return result()
-+      }
-+    const engineNotFound = () => {
-+      throw new AppwriteException(
-+        'Database not found',
-+        404,
-+        'dedicated_database_not_found',
-+      )
-+    }
-+
-+    mock.module('@/lib/appwrite/sdk', () => ({
-+      ...actualSdk,
-+      sdk: {
-+        forProject: () => ({
-+          tablesDB: {
-+            get: record('tablesDB', 'get', () => ({
-+              $id: DATABASE_ID,
-+              name: 'Orders',
-+              ...(options.specification === undefined
-+                ? {}
-+                : { specification: options.specification }),
-+            })),
-+            update: record('tablesDB', 'update', () => ({
-+              $id: DATABASE_ID,
-+              specification: TARGET_SPECIFICATION,
-+            })),
-+            listMigrations: record('tablesDB', 'listMigrations', () => ({
-+              migrations: [],
-+              total: 0,
-+            })),
-+            createMigration: record(
-+              'tablesDB',
-+              'createMigration',
-+              options.createMigration ??
-+                (() => ({ $id: 'migration1', phase: 'pending' })),
-+            ),
-+          },
-+          mysql: {
-+            get: record('mysql', 'get', engineNotFound),
-+            list: record('mysql', 'list', () => ({ databases: [], total: 0 })),
-+            createMigration: record('mysql', 'createMigration', engineNotFound),
-+          },
-+        }),
-+      },
-+    }))
-+
-+    return calls
-+  }
-+
-+  function methodsOn(calls: Call[], service: string): string[] {
-+    return calls
-+      .filter((call) => call.service === service)
-+      .map((call) => call.method)
-+  }
-+
-+  test('resizes a dedicated TablesDB database through tablesDB.update', async () => {
-+    const calls = mockSdk({ specification: 's-1vcpu-1gb' })
-+
-+    await updateProductDatabaseSpecification(
-+      PROJECT_ID,
-+      DATABASE_ID,
-+      'tablesdb',
-+      TARGET_SPECIFICATION,
-+    )
-+
-+    expect(methodsOn(calls, 'tablesDB')).toEqual(['get', 'update'])
-+    expect(calls.at(-1)?.params).toEqual({
-+      databaseId: DATABASE_ID,
-+      specification: TARGET_SPECIFICATION,
-+    })
-+    expect(methodsOn(calls, 'mysql')).toEqual([])
-+  })
-+
-+  test.each([['shared'], ['serverless'], [undefined]])(
-+    'migrates a serverless TablesDB database (specification %p)',
-+    async (specification) => {
-+      const calls = mockSdk({ specification })
-+
-+      await updateProductDatabaseSpecification(
-+        PROJECT_ID,
-+        DATABASE_ID,
-+        'tablesdb',
-+        TARGET_SPECIFICATION,
-+      )
-+
-+      expect(methodsOn(calls, 'tablesDB')).toEqual([
-+        'get',
-+        'listMigrations',
-+        'createMigration',
-+      ])
-+      expect(calls.at(-1)?.params).toEqual({
-+        databaseId: DATABASE_ID,
-+        specification: TARGET_SPECIFICATION,
-+        autoCutover: true,
-+      })
-+      expect(methodsOn(calls, 'mysql')).toEqual([])
-+    },
-+  )
-+
-+  test('surfaces a migration 404 instead of retrying on the mysql engine', async () => {
-+    const calls = mockSdk({
-+      specification: 'shared',
-+      createMigration: () => {
-+        throw new AppwriteException(
-+          'Database not found',
-+          404,
-+          'database_not_found',
-+        )
-+      },
-+    })
-+
-+    const attempt = updateProductDatabaseSpecification(
-+      PROJECT_ID,
-+      DATABASE_ID,
-+      'tablesdb',
-+      TARGET_SPECIFICATION,
-+    )
-+
-+    await expect(attempt).rejects.toMatchObject({
-+      code: 404,
-+      type: 'database_not_found',
-+    })
-+    expect(methodsOn(calls, 'mysql')).toEqual([])
-+  })
-+})
-```
-
-**File**: `apps/console/types-baseline.json` (modified, +0/-1)
-```diff
-@@ -1145,7 +1145,6 @@
-     "TS2339: Property 'pricing' does not exist on type 'DedicatedDatabaseSpecificationList'.": 1,
-     "TS2339: Property 'status' does not exist on type 'Database & { enabled: boolean; createdAt: string; updatedAt: string; hasBackupPolicy: boolean; backupPolicy: Record<string, unknown> | null; backupPolicyCount: number; databaseType: DatabaseType; }'.": 2,
-     "TS2724: '\"node_modules/@appwrite.io/console/types/models\".Models' has no exported member named 'DedicatedDatabaseSpecificationPricing'. Did you mean 'DedicatedDatabaseSpecification'?": 1,
--    "TS6133: 'currentSpecification' is declared but its value is never read.": 1,
-     "TS6133: 'useEffect' is declared but its value is never read.": 1
-   },
-   "src/lib/react-query/hooks/functions.ts": {
+@@ -96,18 +96,15 @@ fn decode_permissions(value: &Value) -> Value {
+     php_std::json::decode_ext(json, Some(true), 512, php_std::json::Flags::NONE).unwrap_or(Value::Null)
+ }
+ 
+-/// `remapRow()`: integer keys and full outer join order columns dropped,
+-/// `alias.column` keys renamed `alias.$attribute` (and copied bare for the
++/// `remapRow()`: full outer join order columns dropped (an all-digit
++/// column's integer key kept), `alias.column` keys renamed `alias.$attribute` (and copied bare for the
+ /// main alias), the internal columns renamed to their attributes, the
+ /// permissions decoded and the distance read as a float.
+ pub(crate) fn remap_row(row: &mut Array, labels: &JoinLabels) {
+     let keys: Vec<ArrayKey> = row.keys().map(KeyRef::to_owned).collect();
+     for mut k in keys {
+         let mut name = match &k {
+-            ArrayKey::Int(_) => {
+-                row.remove(&k);
+-                continue;
+-            }
++            ArrayKey::Int(_) => continue,
+             ArrayKey::Str(s) => String::from_utf8_lossy(s.as_bytes()).into_owned(),
+         };
+         if let Some(label) = labels.get(&name) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15982** (2026-11-24): test(console): load react dom before any test registers a window (@abnegate)
-- **PR #15981** (2026-11-24): fix(console): resize dedicated TablesDB databases through the product API (@abnegate)
-- **PR #15979** (2026-11-24): chore(docker): update appwrite/base to 2.5.2, pin composer and drop its CA install (@loks0n)
-- **PR #15976** (2026-11-23): ci(benchmark): pull the base commit's image instead of rebuilding it (@ChiragAgg5k)
-- **PR #15975** (2026-11-23): test(storage): request preview sizes until two land on the filesystem (@ChiragAgg5k)
-- **PR #15973** (closed): ci: select E2E suites from a change under crates/ (@loks0n)
+- **PR #16631** (2026-12-06): fix(rust): revoke a user's MQTT connections when an admin changes their MFA (@ChiragAgg5k)
+- **PR #16629** (closed): fix(database): keep all-digit attribute keys on read and update (@ChiragAgg5k)
+- **PR #16628** (2026-12-06): fix(database): sign the default filters at utopia-php/database 10.4.0's lines (@ChiragAgg5k)
+- **PR #16626** (2026-12-05): fix(rust): refuse a plain http origin when HTTPS is forced, except loopback (@ChiragAgg5k)
+- **PR #16624** (2026-12-05): perf(database): cast only the values casting changes (@ChiragAgg5k)
+- **PR #16623** (2026-12-05): fix(compat): make the MongoDB cases reproducible from the recorder (@ChiragAgg5k)
 
 ---
 
@@ -3420,6 +2523,39 @@ fix(console): resize dedicated TablesDB databases through the product API
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. Empirical Invariant Guard in update.rs
+
+**RULE**:
+When implementing operations in `crates/appwrite/users/src/http/users/mfa/update.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c5e48045`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/appwrite/users/src/http/users/mfa/update.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+/// `PATCH /v1/users/:userId/mfa`. The user's MQTT connections are revoked: a session left
+/// short of factors no longer authorizes them.
+    context.mqtt_revoke(&user.id).await;
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+/// `PATCH /v1/users/:userId/mfa`.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c5e48045` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

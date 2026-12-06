@@ -16645,3 +16645,5 @@
 | `CYCLE-20261206-IO31` | `2026-12-06T07:48:58.861Z` | `dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings.md` | Yes (`a70d5e5c...`) |
 | `CYCLE-20261206-IP1Z` | `2026-12-06T07:49:00.119Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12561` | Yes (`6f7e692c...`) |
 | `CYCLE-20261206-IX5G` | `2026-12-06T07:49:10.612Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12562` | Yes (`856a247d...`) |
+| `CYCLE-20261206-VQ5Y` | `2026-12-06T07:59:08.086Z` | `vllm-sr/d3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-vllm-sr-d3-learnings.md` | Yes (`50c8f3c8...`) |
+| `CYCLE-20261206-VW21` | `2026-12-06T07:59:15.721Z` | `appwrite/appwrite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12563` | Yes (`d894975c...`) |

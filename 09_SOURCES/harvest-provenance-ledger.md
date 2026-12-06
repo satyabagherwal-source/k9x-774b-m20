@@ -16678,3 +16678,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8` | `https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8` | `hf-dealign` | Multi-dimensional audit evidence | 2026-12-06T07:48:58.866Z |
 | `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `d2204194` | Multi-dimensional audit evidence | 2026-12-06T07:49:00.125Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `680b00da` | Multi-dimensional audit evidence | 2026-12-06T07:49:10.617Z |
+| `learn-huggingface-vllm-sr-d3` | `https://huggingface.co/vllm-sr/d3` | `hf-vllm-sr` | Multi-dimensional audit evidence | 2026-12-06T07:59:08.092Z |
+| `learn-github-appwrite-appwrite` | `https://github.com/appwrite/appwrite` | `c5e48045` | Multi-dimensional audit evidence | 2026-12-06T07:59:15.727Z |

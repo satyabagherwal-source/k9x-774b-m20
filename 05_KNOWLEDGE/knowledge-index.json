@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T07:49:18.249Z",
+  "last_updated": "2026-12-06T07:59:23.537Z",
   "total_verified_learnings": 9232,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31314,
+  "total_items": 31316,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114513,10 +114513,10 @@
       "relative_path": "08_VERIFICATION/appwrite-appwrite-verification-protocol-empirical-defect-shield-for-appwrite-app.md",
       "title": "Verification Protocol: Empirical Defect Shield for appwrite/appwrite",
       "repository": "appwrite/appwrite",
-      "source_version": "5970af86",
-      "content_hash": "12e0b4cbd3ee0028645df5c4ca11acb142c6c165827b0d8b191812983039fd59",
+      "source_version": "c5e48045",
+      "content_hash": "496d354d87d7e9e08e495d903100cee4592877cb7bfde284d0ba824804990558",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T17:54:09.652Z"
+      "persisted_at": "2026-12-06T07:59:16.746Z"
     },
     "candidate_directive-add-patch-cluster-consensus_state-api-to-fix-consensus-state-11411": {
       "item_id": "candidate_directive-add-patch-cluster-consensus_state-api-to-fix-consensus-state-11411",
@@ -114586,9 +114586,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for appwrite-appwrite-learnings",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f70db40acf0ee2486e3a04d92ef7f75eb8eddc29c6f9124e73bad7a24c583bf",
+      "content_hash": "d338764d87380949e94724dab7ce5ce4b8b4ac7513a45ef1bb1c9003cc5d1328",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T17:54:21.458Z"
+      "persisted_at": "2026-12-06T07:59:22.231Z"
     },
     "domain_intelligence-architecture-intelligence-provablehq-snarkos-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-provablehq-snarkos-learnings-core-invariants",
@@ -232983,9 +232983,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "44644a2f0ff2c846d8c27cc652d9b46f2ef3a131bade65c87f640918878d4725",
+      "content_hash": "19972c1c41e806b85943318249132b17efa83b6df1d31247530e934525d3a3bb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T05:15:36.428Z"
+      "persisted_at": "2026-12-06T07:59:23.297Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -232995,9 +232995,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "8f563db2b1e2b07012dcf46fdae867ac869b2d63cac0762c415db7bad098dd67",
+      "content_hash": "27db0a4fa3d0f9f46ee316577ed8548b4fdc065cd7f1f4b8106c0e42db6b0fc9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T05:15:36.763Z"
+      "persisted_at": "2026-12-06T07:59:23.537Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -249815,7 +249815,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/vllm-sr/d3",
       "source_version": "hf-vllm-sr-d3",
-      "content_hash": "c3911f69e2b6c04c178ca5a810f5ac1baee98ea305f59e11555059ff046b46e8",
+      "content_hash": "50c8f3c8a5fa4bf5855bf3b24df8c31d49f1ec32d11f5b3abef6df38c18ad13b",
       "dossier_path": "07_PROJECT_LEARNING/hf-vllm-sr-d3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-vllm-sr-d3-learnings.md",
       "promoted_rules": [],
@@ -249824,7 +249824,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T09:53:28.047Z",
+      "verified_at": "2026-12-06T07:59:07.764Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249841,9 +249841,9 @@
       "title": "Research & Knowledge Intelligence: vllm-sr/d3 Core Invariants",
       "repository": "vllm-sr/d3",
       "source_version": "hf-vllm-sr-d3",
-      "content_hash": "3e5ad6c7f4fb173774aca581630ca842e9b838d4606dac2c3fc58d317800b3c8",
+      "content_hash": "b5843810ace912041b09e9530ba7728f58b18f865de0c235a9c26b5d761d3f58",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T00:25:12.693Z"
+      "persisted_at": "2026-12-06T07:59:08.383Z"
     },
     "learn-github-milvus-io-milvus": {
       "learning_id": "learn-github-milvus-io-milvus",
@@ -250022,9 +250022,9 @@
       "title": "Research & Knowledge Intelligence: hf-vllm-sr-d3-learnings Core Invariants",
       "repository": "hf-vllm-sr-d3-learnings",
       "source_version": "HEAD",
-      "content_hash": "addf292c011d3b6376e5599a909a45b5bfa9ad843c7c984dab315213db7f0de2",
+      "content_hash": "1a7a3b6d5b1bd1b8b01c6181af958f0dcacda9bbae93e15123f311cf7e5175a3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T09:53:39.385Z"
+      "persisted_at": "2026-12-06T07:59:20.014Z"
     },
     "learn-github-fallow-rs-fallow": {
       "learning_id": "learn-github-fallow-rs-fallow",
@@ -281902,8 +281902,8 @@
       "slug": "appwrite-appwrite",
       "platform": "github",
       "source_url": "https://github.com/appwrite/appwrite",
-      "source_version": "5970af86",
-      "content_hash": "0d56e91de29947f4923715a61e9b07b5c2ad19e2c79b01274588a034a80a8b89",
+      "source_version": "c5e48045",
+      "content_hash": "d894975c62aadd37394097dcb4087466952a95215d3c7069cc6401ad575348b4",
       "dossier_path": "07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
       "promoted_rules": [
@@ -281946,6 +281946,11 @@
           "number": 12060,
           "title": "peek a version and value under one lock; test the user's own hit",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12563,
+          "title": "Empirical Invariant Guard in update.rs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -281953,7 +281958,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T17:54:07.968Z",
+      "verified_at": "2026-12-06T07:59:15.427Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -300023,10 +300028,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-appwrite-appwrite-technical-construction-intelligence-appwrite-appwrite-core-inv.md",
       "title": "Technical Construction Intelligence: appwrite/appwrite Core Invariants",
       "repository": "appwrite/appwrite",
-      "source_version": "1426a10d",
-      "content_hash": "ad59811f3f5054b8f38d839b4a96d026fabd5b2e4d3cc41140e4d83b6de9a769",
+      "source_version": "c5e48045",
+      "content_hash": "f4efb39371542c6d233ac891c4f4f48dbd90f19a465000738f02fa69534e2ad5",
       "domain_letter": "H",
-      "persisted_at": "2026-11-24T06:11:17.946Z"
+      "persisted_at": "2026-12-06T07:59:16.272Z"
     },
     "learn-github-kubernetes-sigs-aws-load-balancer-controller": {
       "learning_id": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
@@ -300306,9 +300311,9 @@
       "title": "Technical Construction Intelligence: appwrite-appwrite-learnings Core Invariants",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "f7ab9b5cce872c9edc63a6c54429580b085324c3f43694682dd7efbc7f769ed8",
+      "content_hash": "2ddaa23228f2dc450e478da0c977babc33a41de46c2d0bdc682d56aa45b491ae",
       "domain_letter": "H",
-      "persisted_at": "2026-11-24T06:12:11.995Z"
+      "persisted_at": "2026-12-06T07:59:21.767Z"
     },
     "domain_intelligence-architecture-intelligence-kubernetes-sigs-aws-load-balancer-controller-learnings": {
       "item_id": "domain_intelligence-architecture-intelligence-kubernetes-sigs-aws-load-balancer-controller-learnings",
@@ -326189,10 +326194,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/appwrite-appwrite-agent-contract-appwrite-appwrite-autonomous-specialist-persona.md",
       "title": "Agent Contract: appwrite/appwrite Autonomous Specialist Persona",
       "repository": "appwrite/appwrite",
-      "source_version": "5970af86",
-      "content_hash": "ffee0d0f9a4a2958a0c3896c830a4494c4ed24053d7a72dbbb965a69edcad043",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-03T17:54:09.341Z"
+      "source_version": "c5e48045",
+      "content_hash": "afb5160feafc2f2b54a8ff1bcf8035e8c6b138679f4cadda9ff6968cad88f747",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T07:59:16.518Z"
     },
     "rule-9768": {
       "learning_id": "rule-9768",
@@ -326278,9 +326283,9 @@
       "title": "Agent Contract: appwrite-appwrite-learnings Autonomous Specialist Persona",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "a897c0e52c05216b509ffda863e867b3a0ccd5b3d53c155ca30e77a315bb4cfd",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-03T17:54:21.220Z"
+      "content_hash": "6ea0e6503eef8df488564e3229fdc174cb6bcadd53130ac97ee3406924d99f33",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T07:59:22.019Z"
     },
     "rule-9770": {
       "learning_id": "rule-9770",
@@ -358228,13 +358233,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5Q7Z-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-W1P4-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "9ff3e33a2474771cff5ac293ce2527ac25de832ef561b49685c85bf875fe3f59",
+      "content_hash": "4309d30fa3414e7951d98109667f86c858fa10204b3006dac21ba16d51de24f7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T06:42:55.871Z"
+      "persisted_at": "2026-12-06T07:59:23.035Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -434741,6 +434746,32 @@
       "content_hash": "9272c6df501817647a73b60860ca08b1d02674b3536a5e38df63cca1eb0d6249",
       "domain_letter": "L",
       "persisted_at": "2026-12-06T07:49:17.586Z"
+    },
+    "rule-12563": {
+      "learning_id": "rule-12563",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12563,
+      "title": "Empirical Invariant Guard in update.rs",
+      "source_url": "https://github.com/appwrite/appwrite",
+      "source_version": "c5e48045",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T07:59:15.427Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-update-rs": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-update-rs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W0IZ-empirical-invariant-guard-in-update-rs.md",
+      "title": "Empirical Invariant Guard in update.rs",
+      "repository": "appwrite-appwrite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7b49a5b5900f0d5d496b72747ff8713d7069abeaefab7cc80a8055c1d3f028df",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-06T07:59:21.518Z"
     }
   },
   "ai-builder-brain": {
