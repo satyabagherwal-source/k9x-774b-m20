@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T20:16:01.658Z",
-  "total_verified_learnings": 9239,
+  "last_updated": "2026-12-06T20:26:17.403Z",
+  "total_verified_learnings": 9240,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31620,
+  "total_items": 31627,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -228646,8 +228646,8 @@
       "slug": "keybase-client",
       "platform": "github",
       "source_url": "https://github.com/keybase/client",
-      "source_version": "a3ae8c3c",
-      "content_hash": "63d6b52d432cdc54b3bc5ffd2110844feba9bcf67d33a7b183443f654f0af8b6",
+      "source_version": "59b24b9c",
+      "content_hash": "c998a3e2d8ddd1542d3b76f7ba5e1dbb1843359a9153e920cc127abffb216f58",
       "dossier_path": "07_PROJECT_LEARNING/keybase-client-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/keybase-client-learnings.md",
       "promoted_rules": [
@@ -228685,6 +228685,11 @@
           "number": 12147,
           "title": "android-share test: wait for what each check expects instead of a fixed number o",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12657,
+          "title": "CLAUDE.md: reviews judge proportionality and rounds must shrink the diff",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228692,7 +228697,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T01:28:22.017Z",
+      "verified_at": "2026-12-06T20:25:59.397Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228734,10 +228739,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keybase-client-architecture-intelligence-keybase-client-core-invariants.md",
       "title": "Architecture Intelligence: keybase/client Core Invariants",
       "repository": "keybase/client",
-      "source_version": "a3ae8c3c",
-      "content_hash": "ebb97fa87211a937c6804e5342abcb7eb575906f92a50a337b4e5ed9a6e0fd6c",
+      "source_version": "59b24b9c",
+      "content_hash": "85b39b36bf8149af98dfcd49199e917cd75656ff2ec916ce48405d8f26f91a78",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T01:28:22.849Z"
+      "persisted_at": "2026-12-06T20:26:00.233Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client",
@@ -228746,10 +228751,10 @@
       "relative_path": "08_VERIFICATION/keybase-client-verification-protocol-empirical-defect-shield-for-keybase-client.md",
       "title": "Verification Protocol: Empirical Defect Shield for keybase/client",
       "repository": "keybase/client",
-      "source_version": "a3ae8c3c",
-      "content_hash": "6ec95ffb5798795227f6d03b13c6cfcf21f5f2fa21875aa80769c7c074e848f1",
+      "source_version": "59b24b9c",
+      "content_hash": "f303d71bd56fc7565e8f0e2251e89232df6713640fdb8db7c1f4d6a6fc598be7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T01:28:23.071Z"
+      "persisted_at": "2026-12-06T20:26:00.469Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-learnings-core-invari",
@@ -228771,9 +228776,9 @@
       "title": "Architecture Intelligence: keybase-client-learnings Core Invariants",
       "repository": "keybase-client-learnings",
       "source_version": "HEAD",
-      "content_hash": "7ee54cf19f8ae67bcc7f55b737258a56e071e463cfcd0e9dfc3ffb39f3a98150",
+      "content_hash": "f923b94626562ef1a71ff885c7ded951fe126fdb67919a05056a8dafd60f22a9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T01:28:27.097Z"
+      "persisted_at": "2026-12-06T20:26:15.600Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client-learnings",
@@ -228783,9 +228788,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for keybase-client-learnings",
       "repository": "keybase-client-learnings",
       "source_version": "HEAD",
-      "content_hash": "f277e22d268d540d3eaa1f451e8c40b52eb9c27c12f25131cd273fa2a7c05f36",
+      "content_hash": "c542dd71c3decd95961e186522769b19727ca078d1a1ecfea9345fc8f8ed07be",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T01:28:27.306Z"
+      "persisted_at": "2026-12-06T20:26:15.861Z"
     },
     "learn-huggingface-edge0-audio8-tts-realistic-0-6b": {
       "learning_id": "learn-huggingface-edge0-audio8-tts-realistic-0-6b",
@@ -241108,8 +241113,8 @@
       "slug": "yugabyte-yugabyte-db",
       "platform": "github",
       "source_url": "https://github.com/yugabyte/yugabyte-db",
-      "source_version": "0cb46741",
-      "content_hash": "d7f8477ebe6fb15b96aa3633cdef33762c77b5b5d843e7e466d1bf160f2a931b",
+      "source_version": "074fb5d6",
+      "content_hash": "7f3b9cb022d393e5ea360525599b352260e4c1fd60711010250899e0bb06fc2a",
       "dossier_path": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "promoted_rules": [
@@ -241212,6 +241217,11 @@
           "number": 12470,
           "title": "[#40126] YSQL: Fix crash when yb_xcluster_consistency_level is reset",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12658,
+          "title": "[#35655] YSQL: Preserve implicit tablegroup OIDs on major upgrade",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241219,7 +241229,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T18:39:47.911Z",
+      "verified_at": "2026-12-06T20:26:09.236Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241285,10 +241295,10 @@
       "relative_path": "08_VERIFICATION/yugabyte-yugabyte-db-verification-protocol-empirical-defect-shield-for-yugabyte-.md",
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte/yugabyte-db",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "0cb46741",
-      "content_hash": "59f2f196d2ec9dbc2f4b7052ced75ab32d6c28e1a38c4947857f7e4eac19d1b1",
+      "source_version": "074fb5d6",
+      "content_hash": "7a1aaabcfb7ae587b579aeef1598688d4e4353f21f1960c1da888fa8411eef36",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T18:39:48.966Z"
+      "persisted_at": "2026-12-06T20:26:10.354Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants",
@@ -241358,9 +241368,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte-yugabyte-db-learnings",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "25cd445380ebc7f344dc7905c560e5bd423e2b57f3d568f33b025dced0358536",
+      "content_hash": "db0eaf97948a93912375ae867d2875870700f3ee1cef451ecbb9ea49427cb31e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T18:39:54.216Z"
+      "persisted_at": "2026-12-06T20:26:17.403Z"
     },
     "learn-huggingface-unsloth-embeddinggemma-2-gguf": {
       "learning_id": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
@@ -315908,10 +315918,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-yugabyte-yugabyte-db-deployment-operations-intelligence-yugabyte-yugabyte-db-cor.md",
       "title": "Deployment & Operations Intelligence: yugabyte/yugabyte-db Core Invariants",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "c114e607",
-      "content_hash": "abc0c9d33f6502bbd19bd70d696db6ecf9899acfc5bcc0df4385f33f28764161",
+      "source_version": "074fb5d6",
+      "content_hash": "d6e8d8d0d6eed8c8e847c603bdd1aaa0c07c277a35494a241eafb4fb941bd710",
       "domain_letter": "L",
-      "persisted_at": "2026-11-29T23:40:03.021Z"
+      "persisted_at": "2026-12-06T20:26:10.117Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-thejagstudio-tessera-small-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-thejagstudio-tessera-small-learnings-core-inv",
@@ -387725,9 +387735,9 @@
       "title": "Deployment & Operations Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d90ba7955f02e0034ff3c236507a8f43a8564092f9c196ab720fb24767a1b61",
+      "content_hash": "0555bbcf5d2921df07673ae90fb53425f7242f88e50832a36e8985271d0fc597",
       "domain_letter": "L",
-      "persisted_at": "2026-11-29T23:40:07.716Z"
+      "persisted_at": "2026-12-06T20:26:17.144Z"
     },
     "rule-11296": {
       "learning_id": "rule-11296",
@@ -430556,10 +430566,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-deployment-operations-intelligence-mtkennerly-ludusavi-core-.md",
       "title": "Deployment & Operations Intelligence: mtkennerly/ludusavi Core Invariants",
       "repository": "mtkennerly/ludusavi",
-      "source_version": "d4d72396",
-      "content_hash": "72d44664b5bd0c584173440783648d7630299118c63786a858eff30412adda68",
+      "source_version": "831208df",
+      "content_hash": "5fa6434a8bf5566e86c6d3a4ff80cb687fc34bef14fdc57a4c81899d1d223332",
       "domain_letter": "L",
-      "persisted_at": "2026-12-05T11:47:44.017Z"
+      "persisted_at": "2026-12-06T20:25:55.614Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi",
@@ -430568,10 +430578,10 @@
       "relative_path": "12_DECISIONS/ADR-mtkennerly-ludusavi-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludu.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in mtkennerly/ludusavi",
       "repository": "mtkennerly/ludusavi",
-      "source_version": "d4d72396",
-      "content_hash": "ecd29c6d6d6b21f3e57387dec3f233800067cc02b2c6afbf1fbe1b15f3f87830",
+      "source_version": "831208df",
+      "content_hash": "f3cabe71f48f491e7d677ae2fccb98867076d56b8a89d902ff83cb15600c6938",
       "domain_letter": "L",
-      "persisted_at": "2026-12-05T11:47:44.365Z"
+      "persisted_at": "2026-12-06T20:25:55.859Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi",
@@ -430580,10 +430590,10 @@
       "relative_path": "08_VERIFICATION/mtkennerly-ludusavi-verification-protocol-empirical-defect-shield-for-mtkennerly.md",
       "title": "Verification Protocol: Empirical Defect Shield for mtkennerly/ludusavi",
       "repository": "mtkennerly/ludusavi",
-      "source_version": "d4d72396",
-      "content_hash": "0cc0498413ad73f236aa7e24aec1cef6d7736b0eebf7095d7df3d8a8dcbb2508",
+      "source_version": "831208df",
+      "content_hash": "7f6d403a807eb750fd849279a44e705958bde8c70fa5c004836177d416af03b6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T11:47:44.665Z"
+      "persisted_at": "2026-12-06T20:25:56.089Z"
     },
     "rule-12431": {
       "learning_id": "rule-12431",
@@ -430619,9 +430629,9 @@
       "title": "Deployment & Operations Intelligence: mtkennerly-ludusavi-learnings Core Invariants",
       "repository": "mtkennerly-ludusavi-learnings",
       "source_version": "HEAD",
-      "content_hash": "428d0389f2c0887f20e0a45bb9e1deedcec39b6c61fcf1ff5f5f856a574c881c",
+      "content_hash": "5d3d9f275fb859ad1ce02fd35fb2d85defe4fa764aa6e6c7bb9b352679a85d38",
       "domain_letter": "L",
-      "persisted_at": "2026-12-05T11:47:55.977Z"
+      "persisted_at": "2026-12-06T20:26:14.211Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi-learnings",
@@ -430631,9 +430641,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in mtkennerly-ludusavi-learnings",
       "repository": "mtkennerly-ludusavi-learnings",
       "source_version": "HEAD",
-      "content_hash": "8df1f8778f327ab0fea03208d6ca6508e2c24aa2b9fea8a89f9c504bb0ad7c4b",
+      "content_hash": "e1d7d892f50cd8d31a040950f5bce59cefc757aa550591827ce9132d6c427ebe",
       "domain_letter": "L",
-      "persisted_at": "2026-12-05T11:47:56.294Z"
+      "persisted_at": "2026-12-06T20:26:14.451Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi-learnings",
@@ -430643,9 +430653,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mtkennerly-ludusavi-learnings",
       "repository": "mtkennerly-ludusavi-learnings",
       "source_version": "HEAD",
-      "content_hash": "43404064aabf6c20221a46aae3cbb09c92f52e022aeb27749543004fada56e2c",
+      "content_hash": "d9d8251d9df35cc47ff747d365301b8b0fda498a476d70f00af80123b544b6da",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T11:47:56.577Z"
+      "persisted_at": "2026-12-06T20:26:14.661Z"
     },
     "candidate_directive-a11y-keep-nested-list-collection-info-and-task-checkbox-role-out-of-the-merged": {
       "item_id": "candidate_directive-a11y-keep-nested-list-collection-info-and-task-checkbox-role-out-of-the-merged",
@@ -439174,6 +439184,117 @@
       "content_hash": "023495db2797fad1697cdcaa24062eef26ad30428891496e6c3c107d4b9b22ea",
       "domain_letter": "K",
       "persisted_at": "2026-12-06T20:15:58.638Z"
+    },
+    "learn-github-mtkennerly-ludusavi": {
+      "learning_id": "learn-github-mtkennerly-ludusavi",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "mtkennerly/ludusavi",
+      "repository": "mtkennerly/ludusavi",
+      "slug": "mtkennerly-ludusavi",
+      "platform": "github",
+      "source_url": "https://github.com/mtkennerly/ludusavi",
+      "source_version": "831208df",
+      "content_hash": "7818e1061374326fb618840cbf7bda415fa5061b1a416b18415f620faccc003a",
+      "dossier_path": "07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 12656,
+          "title": "Empirical Invariant Guard in parse.rs",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-06T20:25:54.737Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-12656": {
+      "learning_id": "rule-12656",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12656,
+      "title": "Empirical Invariant Guard in parse.rs",
+      "source_url": "https://github.com/mtkennerly/ludusavi",
+      "source_version": "831208df",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T20:25:54.737Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-parse-rs": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-parse-rs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KI0L-empirical-invariant-guard-in-parse-rs.md",
+      "title": "Empirical Invariant Guard in parse.rs",
+      "repository": "mtkennerly-ludusavi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "903cb6b5dfb1c8a7924d4baf8575c689deceb2299e6c268682c3378efece932e",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-06T20:26:13.945Z"
+    },
+    "rule-12657": {
+      "learning_id": "rule-12657",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12657,
+      "title": "CLAUDE.md: reviews judge proportionality and rounds must shrink the diff",
+      "source_url": "https://github.com/keybase/client",
+      "source_version": "59b24b9c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T20:25:59.397Z"
+    },
+    "candidate_directive-claude-md-reviews-judge-proportionality-and-rounds-must-shrink-the-diff": {
+      "item_id": "candidate_directive-claude-md-reviews-judge-proportionality-and-rounds-must-shrink-the-diff",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KJ3K-claude-md-reviews-judge-proportionality-and-rounds-must-shrink-the-diff.md",
+      "title": "CLAUDE.md: reviews judge proportionality and rounds must shrink the diff",
+      "repository": "keybase-client-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3a2206fe7d4c21d6f0a59328d7ffdd56a98b838c24e88455bffa58e70ebde385",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T20:26:15.347Z"
+    },
+    "rule-12658": {
+      "learning_id": "rule-12658",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12658,
+      "title": "[#35655] YSQL: Preserve implicit tablegroup OIDs on major upgrade",
+      "source_url": "https://github.com/yugabyte/yugabyte-db",
+      "source_version": "074fb5d6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T20:26:09.236Z"
+    },
+    "candidate_directive-35655-ysql-preserve-implicit-tablegroup-oids-on-major-upgrade": {
+      "item_id": "candidate_directive-35655-ysql-preserve-implicit-tablegroup-oids-on-major-upgrade",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KKAI-35655-ysql-preserve-implicit-tablegroup-oids-on-major-upgrade.md",
+      "title": "[#35655] YSQL: Preserve implicit tablegroup OIDs on major upgrade",
+      "repository": "yugabyte-yugabyte-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4a99bdc2f8c3f5d4855c04fa7e10bcb60ac4c9ce44aa506cba9a877341b1d15c",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-06T20:26:16.894Z"
     }
   },
   "ai-builder-brain": {

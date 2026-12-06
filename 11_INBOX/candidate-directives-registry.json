@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T20:16:00.335Z",
+  "last_updated": "2026-12-06T20:26:16.894Z",
   "directives": [
     {
       "id": "CD-001",
@@ -115340,6 +115340,66 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-0F8CF2-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-KI0L",
+      "directive_title": "Empirical Invariant Guard in parse.rs",
+      "source_repo": "mtkennerly-ludusavi-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KI0L-empirical-invariant-guard-in-parse-rs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-KJ3K",
+      "directive_title": "CLAUDE.md: reviews judge proportionality and rounds must shrink the diff",
+      "source_repo": "keybase-client-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KJ3K-claude-md-reviews-judge-proportionality-and-rounds-must-shrink-the-diff.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-KKAI",
+      "directive_title": "[#35655] YSQL: Preserve implicit tablegroup OIDs on major upgrade",
+      "source_repo": "yugabyte-yugabyte-db-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KKAI-35655-ysql-preserve-implicit-tablegroup-oids-on-major-upgrade.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-REV-C958A2",
+      "directive_title": "Empirical Invariant Guard in parse.rs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mtkennerly-ludusavi",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C958A2-empirical-invariant-guard-in-parse-rs.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-DF0E22",
+      "directive_title": "CLAUDE.md: reviews judge proportionality and rounds must shrink the diff",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "keybase-client",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DF0E22-claude-md-reviews-judge-proportionality-.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-0DE681",
+      "directive_title": "[#35655] YSQL: Preserve implicit tablegroup OIDs on major upgrade",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "yugabyte-yugabyte-db",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0DE681--35655-ysql-preserve-implicit-tablegroup.md",
       "staged_date": "2026-12-06"
     }
   ]

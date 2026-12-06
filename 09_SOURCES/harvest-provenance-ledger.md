@@ -16778,3 +16778,6 @@ Every entry in this ledger must capture:
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `090824dc` | Multi-dimensional audit evidence | 2026-12-06T19:58:13.577Z |
 | `learn-github-berty-berty` | `https://github.com/berty/berty` | `afe5ff18` | Multi-dimensional audit evidence | 2026-12-06T20:15:43.352Z |
 | `learn-github-chainlift-liftkit` | `https://github.com/Chainlift/liftkit` | `ec22b161` | Multi-dimensional audit evidence | 2026-12-06T20:15:50.614Z |
+| `learn-github-mtkennerly-ludusavi` | `https://github.com/mtkennerly/ludusavi` | `831208df` | Multi-dimensional audit evidence | 2026-12-06T20:25:55.049Z |
+| `learn-github-keybase-client` | `https://github.com/keybase/client` | `59b24b9c` | Multi-dimensional audit evidence | 2026-12-06T20:25:59.702Z |
+| `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `074fb5d6` | Multi-dimensional audit evidence | 2026-12-06T20:26:09.536Z |

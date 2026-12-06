@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T20:15:50.619Z",
-  "total_cycles_completed": 15827,
-  "total_learnings_persisted": 15827,
-  "total_rules_promoted": 13702,
+  "last_updated": "2026-12-06T20:26:09.541Z",
+  "total_cycles_completed": 15830,
+  "total_learnings_persisted": 15830,
+  "total_rules_promoted": 13705,
   "history": [
-    {
-      "timestamp": "2026-12-05T23:07:30.245Z",
-      "repository": "BAAI/bge-reranker-v2-m3",
-      "learningId": "learn-huggingface-baai-bge-reranker-v2-m3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T23:07:45.098Z",
-      "repository": "apache/pinot",
-      "learningId": "learn-github-apache-pinot",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T23:17:39.218Z",
-      "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
-      "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T23:17:54.365Z",
       "repository": "datalevin/datalevin",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-06T20:15:50.619Z",
       "repository": "Chainlift/liftkit",
       "learningId": "learn-github-chainlift-liftkit",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T20:25:55.055Z",
+      "repository": "mtkennerly/ludusavi",
+      "learningId": "learn-github-mtkennerly-ludusavi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T20:25:59.708Z",
+      "repository": "keybase/client",
+      "learningId": "learn-github-keybase-client",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T20:26:09.541Z",
+      "repository": "yugabyte/yugabyte-db",
+      "learningId": "learn-github-yugabyte-yugabyte-db",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

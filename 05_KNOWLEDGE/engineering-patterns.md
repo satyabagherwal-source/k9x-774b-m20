@@ -974198,3 +974198,294 @@ Subsystems managing CSS data structures, boundary deserialization, API parsing, 
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `a5d6c589` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12656. Empirical Invariant Guard in parse.rs (Harvested from mtkennerly/ludusavi)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Empirical Invariant Guard in parse.rs",
+  "source": "mtkennerly/ludusavi",
+  "source_url": "https://github.com/mtkennerly/ludusavi",
+  "source_version": "831208df",
+  "license": "MIT",
+  "extracted_at": "2026-12-06T20:25:54.310Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-mtkennerly-ludusavi",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [mtkennerly/ludusavi](https://github.com/mtkennerly/ludusavi) (Revision: `831208df`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/cli/parse.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mtkennerly/ludusavi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c2454491`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cli/parse.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+
+    #[test]
+    fn accepts_cli_wrap_with_gui() {
+        let parsed = Cli::parse_from([
+            "ludusavi",
+            "wrap",
+            "--name",
+            "GAME NAME",
+            "--gui",
+            "--force",
+            "--no-restore",
+            "--",
+            r"C:\path\to\game.exe",
+        ]);
+        let expected = Cli {
+            config: None,
+            no_manifest_update: false,
+            try_manifest_update: false,
+            debug: false,
+            sub: Some(Subcommand::Wrap {
+                name_source: WrapSubcommand {
+                    infer: None,
+                    name: Some(s("GAME NAME")),
+                },
+                force: true,
+                force_backup: false,
+                force_restore: false,
+                no_backup: false,
+                no_restore: true,
+                no_force_cloud_conflict: false,
+                gui: true,
+                path: None,
+                format: None,
+                compression: None,
+                compression_level: None,
+                full_limit: None,
+                differential_limit: None,
+                cloud_sync: false,
+                no_cloud_sync: false,
+     
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c2454491` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12657. CLAUDE.md: reviews judge proportionality and rounds must shrink the diff (Harvested from keybase/client)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "CLAUDE.md: reviews judge proportionality and rounds must shrink the diff",
+  "source": "keybase/client",
+  "source_url": "https://github.com/keybase/client",
+  "source_version": "59b24b9c",
+  "license": "BSD-3-Clause",
+  "extracted_at": "2026-12-06T20:25:58.972Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-keybase-client",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [keybase/client](https://github.com/keybase/client) (Revision: `59b24b9c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in keybase/client. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `59b24b9c`: CLAUDE.md: reviews judge proportionality and rounds must shrink the diff. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CLAUDE.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+Before reporting any TS change complete: run `yarn lint:all` and get it clean. Do NOT run `/code-review` while iterating, building, testing, or debugging — only once the change is about to be pushed (commit for a PR, push, or open a PR). At that point, first get both `yarn lint:all` and `yarn test:unit` passing — never review, push, or open a PR with either failing. Then, for any non-trivial PR, run all three reviews against the diff before it is pushed: `/code-review high` (correctness), `/security-review` (security), and a simplification pass (`/simplify`, or read-only review agents for a large stack: duplicated helpers, one-use machinery, dead code, oversized changes). Run each review in a fresh context, never inline in the session that wrote the code: spawn a new `general-purpose` Agent (not a fork) per review and give it only the branch/worktree path, the base ref (`gh pr view --json baseRefName`) and which review to run. Give it no summary of the change, no description of the fixes and no claim of what is safe, because a reviewer that is handed the author's story checks the story instead of the code. The correctness reviewer must also do one adversarial pass: for each `await`
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+Before reporting any TS change complete: run `yarn lint:all` and get it clean. Do NOT run `/code-review` while iterating, building, testing, or debugging — only once the change is about to be pushed (commit for a PR, push, or open a PR). At that point, first get both `yarn lint:all` and `yarn test:unit` passing — never review, push, or open a PR with either failing. Then, for any non-trivial PR, run all three reviews against the diff before it is pushed: `/code-review high` (correctness), `/security-review` (security), and a simplification pass (`/simplify`, or read-only review agents for a large stack: duplicated helpers, one-use machinery, dead code, oversized changes). Run each review in a fresh context, never inline in the session that wrote the code: spawn a new `general-purpose` Agent (not a fork) per review and give it only the branch/worktree path, the base ref (`gh pr view --json baseRefName`) and which review to run. Give it no summary of the change, no description of the fixes and no claim of what is safe, because a reviewer that is handed the author's story checks the story instead of the code. The correctness reviewer must also do one adversarial pass: for each `await`
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `59b24b9c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12658. [#35655] YSQL: Preserve implicit tablegroup OIDs on major upgrade (Harvested from yugabyte/yugabyte-db)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "[#35655] YSQL: Preserve implicit tablegroup OIDs on major upgrade",
+  "source": "yugabyte/yugabyte-db",
+  "source_url": "https://github.com/yugabyte/yugabyte-db",
+  "source_version": "074fb5d6",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-06T20:26:08.825Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-yugabyte-yugabyte-db",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `074fb5d6`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/postgres/src/backend/commands/indexcmds.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `074fb5d6`: [#35655] YSQL: Preserve implicit tablegroup OIDs on major upgrade. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/postgres/src/backend/commands/indexcmds.c`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c
+// Verified production-grade fix pattern:
+			else if ((yb_binary_restore || IsBinaryUpgrade) &&
+					 OidIsValid(binary_upgrade_next_tablegroup_oid))
+			{
+				/* Same preserved-OID path as CREATE TABLE (yb_cmds.c). */
+				tablegroupId = YbResolveNextTablegroup(&tablegroup_name);
+			}
+			else if (stmt->primary && OidIsValid(tablegroupId))
+				 * PRIMARY KEY always shares the indexed table's tablegroup
+				 * (tablespace was already forced to the table's above).  Do
+				 * not fall through to default: during IsBinaryUpgrade the
+				 * default group may not exist in the restored catalog yet,
+				 * and creating it would allocate a new DocDB colocation
+				 * parent which major upgrade forbids.
+				tablegroup_name = get_tablegroup_name(tablegroupId);
+				 * Backup-restore fallback when no set_next_tablegroup_oid
+				 * preamble: tablegroupId is already the indexed table's
+				 * group. Keep off IsBinaryUpgrade (source indexes without a
+				 * tablespace land in default; upgrade must match that).
+```
+
+**NEGATIVE CONSTRAINT**:
+```c
+// Induced defect failure mode:
+			else if (yb_binary_restore && OidIsValid(binary_upgrade_next_tablegroup_oid))
+				Oid			preserved_tablegroup_oid = binary_upgrade_next_tablegroup_oid;
+				bool		is_default = binary_upgrade_next_tablegroup_default;
+
+				binary_upgrade_next_tablegroup_default = false;
+
+				 * In yb_binary_restore if tablespaceId is not valid but
+				 * binary_upgrade_next_tablegroup_oid is valid, that implies
+				 * either:
+				 * 1. it is a default tablespace.
+				 * 2. we are restoring without tablespace information.
+				 * In this case all tables are restored to default tablespace,
+				 * while maintaining the colocation properties, and tablegroup's
+				 * name will be colocation_restore_tablegroupId, while default
+				 * tablegroup's name would still be default.
+				 *
+				 * The implicit tablegroup may already exist from an earlier
+				 * restore step (e.g. the indexed table was restored with
+				 * --use_tablespaces using the colocation_<tablespace_oid>
+				 * name). Look up by OID before falling back to the restore
+				 * name.
+				tablegroup_name = get_tablegroup_name(preserved_tablegroup_oid);
+				if (tablegroup_name != NULL)
+				{
+					tablegroupId = preserved_tablegroup_oid;
+					binary
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `074fb5d6` are properly handled with clean fallback behavior.

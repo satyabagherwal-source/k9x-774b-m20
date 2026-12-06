@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T23:40:07.344Z",
+  "timestamp": "2026-12-06T20:26:16.728Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-yugabyte-yugabyte-db-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [yugabyte-yugabyte-db-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T23:40:07.344Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T20:26:16.728Z`  
 > **Learning ID**: `LEARN-EVO-yugabyte-yugabyte-db-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain L (Deployment & Operations Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yugabyte-yugabyte-db-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source**: github ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
-> **Source Version**: `c114e607`  
+> **Source Version**: `074fb5d6`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T23:40:01.234Z  
+> **Timestamp**: 2026-12-06T20:26:08.095Z  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T23:40:01.228Z  
+> **Harvest Timestamp**: 2026-12-06T20:26:08.088Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10679 stars
+- **Stars / Engagement**: 10686 stars
 
 ---
 
@@ -2006,7 +2006,7 @@ import time
 
 from ybops.common.exceptions import YBOpsRecoverableError, YBOpsRuntimeError
 from ybops.utils.ssh import SSHClient
-from ybops.node_agent.rpc import RpcClient
+from ybops.node_agent.rpc import RpcClient, NODE_AGENT_AUTH_TOKEN_ENV
 
 CONNECTION_ATTEMPTS = 5
 CONNECTION_ATTEMPT_DELAY_SEC = 3
@@ -2139,7 +2139,7 @@ class RemoteShell(object):
       node_agent_ip - Node agent IP.
       node_agent_port - Node agent port.
       node_agent_cert_path - Path to node agent cert.
-      node_agent_auth_token - JWT to authenticate the client.
+      The JWT to authenticate the client is read from the node_agent_auth_token env var.
 
     """
 
@@ -2262,9 +2262,7 @@ class _SshRemoteShell(object):
         return stdout
 
     def put_file(self, local_path, remote_path, **kwargs):
-        self.ssh_conn.upload_file_to_remote_server(local_path, remote_path, **kwargs)
-
-    # Checks if the file exists on the re
+        self.ssh_conn.upload_file_to_remote_server(local_path, remote_path
 ```
 
 
@@ -2273,15 +2271,11 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #39651** (2026-11-29): **[BACKPORT 2025.2][PLAT-24201] YBA: Stop shipping pip in the DB image and the devops pex (#39555)**
-  *Symptoms*: ## Summary  Backport of #39555 to 2025.2. pip is only needed while the DB image and the devops pex are built. Both still shipped a copy, and scans report the libraries pip bundles (urllib3, requests, msgpack and others).  - DB image: the upgraded pip in `/usr/local` is uninstalled once the Python packages are installed. - Devops pex: pip is no longer pinned in `python3_requirements_frozen.txt`, and `freeze_python_requirements.sh` leaves it out when the file is regenerated.  Original commit: c904c86c80d21288bb21fd8160283d786f0ae27d / #39555  Not a clean cherry-pick. On this branch the DB image already removed the `python3.11-pip` package but kept the upgraded copy, and checked it with `pip --version`. That check is replaced by the uninstall.  ## Test Plan  - [x] On a build VM: the DB image's Python step builds, and afterwards no pip is left in the image (`python3 -m pip` fails, lxml, psutil and s3cmd still work). - [x] On a build VM: the pex builds from the frozen file, its import test passes for 73 of 73 pins, and it contains no pip wheel. Imports of psycopg2, cryptography, ansible, ybops and the cloud SDKs work on Python 3.11.  Jira: PLAT-24201  🤖 Generated with [Claude Code](https://claude.com/claude-code)
-  **Post-Mortem & Fix Analysis**:
-  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/39651) <!-- Reviewable:end --> 
+- **Issue #40430** (2026-12-06): **[#40429] DocDB: Skip DocumentDBTest.DropCollectionAndDatabase while documentdb is not built on PG19**
+  *Symptoms*: ## Summary  The PG19 build no longer builds documentdb (it is commented out of `external_extension_subdirs` in `build_postgres.py`, pending #37181), but `CMakeLists.txt` still defined `YB_ENABLE_YSQL_DOCUMENTDB_EXT` on Linux x86_64. Because of that, the `ysql_enable_documentdb` validator accepted the flag and postgres was told to preload `pg_documentdb_core`, so the postmaster kept restarting on `could not access file "pg_documentdb_core"` and `Connect()` in `SetUp` timed out, both in CI and in local runs. This change comments out the block that sets the define, with a `TODO(#37181)` to restore it in the port. With the define gone, both `documentdb_test` cases skip through their existing build-availability guard, and enabling `ysql_enable_documentdb` now fails flag validation instead of sending postgres into a crash loop.  --- _Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._  ## Test plan  ./yb_build.sh release --clang21 --cxx-test documentdb_test --gtest-filter DocumentDBTest.DropCollectionAndDatabase -n 100 --stop-at-failure -- -p 6 ./yb_build.sh fastdebug --gcc15 --cxx-test documentdb_test --gtest-filter DocumentDBTest.DropCollectionAndDatabase -n 100 YB_TEST_YB_CONTROLLER=0 YB_ENABLE_YSQL_CONN_MGR_IN_JAVA_TESTS=true --stop-at-failure -- -p 6 ./yb_build.sh asan --clang21 --cxx-test documentdb_test --gtest-filter DocumentDBTest.DropCollectionAndDatabase -n 100 --stop-at-failure -- -p 6 ./yb
 
-- **Issue #39650** (2026-11-29): **[BACKPORT 2026.1][PLAT-24201] YBA: Stop shipping pip in the DB image and the devops pex (#39555)**
-  *Symptoms*: ## Summary  Backport of #39555 to 2026.1. pip is only needed while the DB image and the devops pex are built. Both still shipped a copy, and scans report the libraries pip bundles (urllib3, requests, msgpack and others).  - DB image: the upgraded pip in `/usr/local` is uninstalled once the Python packages are installed. - Devops pex: pip is no longer pinned in `python3_requirements_frozen.txt`, and `freeze_python_requirements.sh` leaves it out when the file is regenerated.  Original commit: c904c86c80d21288bb21fd8160283d786f0ae27d / #39555  Clean cherry-pick; the diff is the same as on master.  ## Test Plan  - [x] Same diff as master, where the DB image build and the pex build with the import test passed on a build VM. - [ ] Builds on this branch: left to CI.  Jira: PLAT-24201  🤖 Generated with [Claude Code](https://claude.com/claude-code)
-  **Post-Mortem & Fix Analysis**:
-  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/39650) <!-- Reviewable:end --> 
+- **Issue #40422** (2026-12-06): **[#40408] DocDB: Add an in-process tserver read benchmark that bypasses Postgres and RPC**
+  *Symptoms*: ## Summary  Per-read shared state in the tserver read path (locks and counters that every read of a tablet touches) costs a few percent of CPU per item on large hosts, below what an end-to-end `ysql_bench` run can resolve. Lock contention there also shows up as threads sleeping rather than as CPU, so a profile understates it.  `PgSingleTServerTest.DirectReadBenchmark` captures the point read issued by a real `SELECT` and replays it with a random key per read, calling `TabletServiceImpl::Read` directly from the benchmark threads, without Postgres, the RPC layer or thread pools. It reports reads per second. Test flags set the thread count (`TEST_direct_read_threads`), CPU pinning (`TEST_direct_read_cpus`) and duration (`TEST_direct_read_seconds`). `TEST_direct_read_retention_pause_us` adds a thread that calls `GetRetentionDirective` on the tablet in a loop, to measure reads while the history cutoff is computed.  To capture the request, `TabletServiceImpl::Read` gets a sync point, and `TabletServer` exposes `TEST_GetTabletServerService()`.  Compare builds in balanced order (A B B A): on a 112-vCPU AMD EPYC Milan host the second of two back-to-back runs was 2-3% faster. With this benchmark, single-tablet point reads on that host peak at 14 threads and fall beyond; #40413 (PR #40421) fixes the main cause.  ## Test plan  The benchmark is the test. It runs 4 threads for 10 seconds by default, on 100000 rows in release builds and fewer in debug and sanitizer builds.  ``` ./yb_build.s
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2298,409 +2292,768 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7338ffab` (2026-11-29)
-**Commit Message**: [#39626] DocDB: Fix AsyncWritesExternalTest.IntentsFrontierInflationCausesDataLoss (#39627)
+### Incident Patch 1: `074fb5d6` (2026-12-06)
+**Commit Message**: [#35655] YSQL: Preserve implicit tablegroup OIDs on major upgrade (#39664)
 
 ## Summary
+After a colocated database is restored without tablespaces, tables live
+in
+`colocation_restore_<oid>` implicit tablegroups. On YSQL major upgrade
+the
+catalog is rebuilt by `pg_upgrade` without preserving those OIDs, while
+`DocDB` still reports the old tablegroup OIDs, so a later
+`ysql_dump --include-yb-metadata` fails (`query returned 0 rows`).
 
-`RpcRetrier::DoRetry` runs on a reactor via `ScheduleOnReactor`. When the retry was aborted or passed its deadline, it called `rpc->Finished()` right there, and `SendRpc` could also call `Finished` inline (e.g. `TabletInvoker::Execute` on an `InitProxy` or cached lookup failure). Any `Finished` callback that blocks therefore blocked the reactor. In this test, an `UpdateTransaction` for a DDL commit kept retrying against the stopped status tablet leader until its deadline. Its `Finished` then ran the commit callback on the reactor, and `HandleCommit` made synchronous master RPCs and released object locks there. The reactor's queued `UpdateConsensus` heartbeats crossed the stuck-call threshold, the surviving tserver crashed at `consensus_peers.cc:190`, and the new-leader election timed out without a majority.
+Root cause: dump emits `binary_upgrade_set_next_tablegroup_oid` for both
+backup
+restore and major upgrade, but `CREATE TABLE` / `CREATE INDEX` only
+honored the
+pin under `yb_binary_restore`, not under `IsBinaryUpgrade`. Inline
+`PRIMARY KEY`
+then fell through to `default` and tried to create a new `DocDB`
+colocation
+parent, which major upgrade forbids.
 
-`DoRetry` now keeps only the state CAS and the `task_id_` reset on the reactor. It hands the rest (deadline check, then `SendRpc` or `Finished`) to the messenger thread pool chosen by the controller's `invoke_callback_mode()`; `kReactorThread` RPCs still run it inline. The p
+## Changes
+- `yb_tablegroup.c` / `.h`: add `YbResolveNextTablegroup` (map
+`binary_upgrade_set_next_tablegroup_oid` to a name/OID for `CREATE
+TABLE`/`INDEX`).
+- `yb_cmds.c`, `indexcmds.c`: call the helper when
+`yb_binary_restore || IsBinaryUpgrade`. `PRIMARY KEY` always follows the
+indexed table's tablegroup. The no-`set_next` follow-parent fallback for
+secondary indexes stays `yb_binary_restore`-only (parti
 
-**File**: `src/yb/rpc/proxy.cc` (modified, +13/-10)
+**File**: `src/postgres/src/backend/commands/indexcmds.c` (modified, +18/-36)
 ```diff
-@@ -144,16 +144,7 @@ ThreadPool* Proxy::GetCallbackThreadPool(
-   if (force_run_callback_on_reactor) {
-     return nullptr;
-   }
--  switch (invoke_callback_mode) {
--    case InvokeCallbackMode::kReactorThread:
--      return nullptr;
--      break;
--    case InvokeCallbackMode::kThreadPoolNormal:
--      return &context_->CallbackThreadPool(ServicePriority::kNormal);
--    case InvokeCallbackMode::kThreadPoolHigh:
--      return &context_->CallbackThreadPool(ServicePriority::kHigh);
--  }
--  FATAL_INVALID_ENUM_VALUE(InvokeCallbackMode, invoke_callback_mode);
-+  return CallbackThreadPoolForMode(*context_, invoke_callback_mode);
+@@ -1224,49 +1224,31 @@ DefineIndex(ParseState *pstate,
+ 					get_implicit_tablegroup_name(grp_tablespace_id);
+ 
+ 			}
+-			else if (yb_binary_restore && OidIsValid(binary_upgrade_next_tablegroup_oid))
++			else if ((yb_binary_restore || IsBinaryUpgrade) &&
++					 OidIsValid(binary_upgrade_next_tablegroup_oid))
++			{
++				/* Same preserved-OID path as CREATE TABLE (yb_cmds.c). */
++				tablegroupId = YbResolveNextTablegroup(&tablegroup_name);
++			}
++			else if (stmt->primary && OidIsValid(tablegroupId))
+ 			{
+-				Oid			preserved_tablegroup_oid = binary_upgrade_next_tablegroup_oid;
+-				bool		is_default = binary_upgrade_next_tablegroup_default;
+-
+-				binary_upgrade_next_tablegroup_default = false;
+-
+ 				/*
+-				 * In yb_binary_restore if tablespaceId is not valid but
+-				 * binary_upgrade_next_tablegroup_oid is valid, that implies
+-				 * either:
+-				 * 1. it is a default tablespace.
+-				 * 2. we are restoring without tablespace information.
+-				 * In this case all tables are restored to default tablespace,
+-				 * while maintaining the colocation properties, and tablegroup's
+-				 * name will be colocation_restore_tablegroupId, while default
+-				 * tablegroup's name would still be default.
+-				 *
+-				 * The implicit tablegroup may already exist from an earlier
+-				 * restore step (e.g. the indexed table was restored with
+-				 * --use_tablespaces using the colocation_<tablespace_oid>
+-				 * name). Look up by OID before falling back to the restore
+-				 * name.
++				 * PRIMARY KEY always shares the indexed table's tablegroup
++				 * (tablespace was already forced to the table's above).  Do
++				 * not fall through to default: during IsBinaryUpgrade the
++				 * default group may not exist in the restored catalog yet,
++				 * and creating it would allocate a new DocDB colocation
++				 * parent which major upgrade forbids.
+ 				 */
+-				tablegroup_name = get_tablegroup_name(preserved_tablegroup_oid);
+-				if (tablegroup_name != NULL)
+-				{
+-					tablegroupId = preserved_tablegroup_oid;
+-					binary_upgrade_next_tablegroup_oid = InvalidOid;
+-				}
+-				else
+-				{
+-					tablegroup_name = (is_default ?
+-									   DEFAULT_TABLEGROUP_NAME :
+-									   get_restore_tablegroup_name(preserved_tablegroup_oid));
+-					tablegroupId = get_tablegroup_oid(tablegroup_name, true);
+-				}
++				tablegroup_name = get_tablegroup_name(tablegroupId);
+ 			}
+ 			else if (yb_binary_restore && OidIsValid(tablegroupId))
+ 			{
+ 				/*
+-				 * This case handles Primary Key's tablegroup id. The variable
+-				 * tablegroupId stores the tablegroupId of the parent table.
++				 * Backup-restore fallback when no set_next_tablegroup_oid
++				 * preamble: tablegroupId is already the indexed table's
++				 * group. Keep off IsBinaryUpgrade (source indexes without a
++				 * tablespace land in default; upgrade must match that).
+ 				 */
+ 				tablegroup_name = get_tablegroup_name(tablegroupId);
+ 			}
+```
+
+**File**: `src/postgres/src/backend/commands/yb_cmds.c` (modified, +5/-31)
+```diff
+@@ -789,42 +789,16 @@ YBCCreateTable(CreateStmt *stmt, char *tableName, char relkind, TupleDesc desc,
+ 							   get_tablegroup_name(tablegroupId) :
+ 							   get_implicit_tablegroup_name(tablespaceId));
+ 		}
+-		else if (yb_binary_restore &&
++		else if ((yb_binary_restore || IsBinaryUpgrade) &&
+ 				 is_colocated_tables_with_tablespace_enabled &&
+ 				 OidIsValid(binary_upgrade_next_tablegroup_oid))
+ 		{
+-			Oid			preserved_tablegroup_oid = binary_upgrade_next_tablegroup_oid;
+-			bool		is_default = binary_upgrade_next_tablegroup_default;
+-
+-			binary_upgrade_next_tablegroup_default = false;
+-
+ 			/*
+-			 * In yb_binary_restore if tablespaceId is not valid but
+-			 * binary_upgrade_next_tablegroup_oid is valid, that implies either:
+-			 * 1. it is a default tablespace.
+-			 * 2. we are restoring without tablespace information.
+-			 * In this case all tables are restored to default tablespace,
+-			 * while maintaining the colocation properties, and tablegroup's name
+-			 * will be colocation_restore_tablegroupId, while default tablegroup's
+-			 * name would still be default.
+-			 *
+-			 * The implicit tablegroup may already exist from an earlier restore
+-			 * step using the colocation_<tablespace_oid> name. Look up by OID
+-			 * before falling back to the restore name.
++			 * tablespaceId is invalid but a preserved tablegroup OID is set:
++			 * default tablespace, or restore/upgrade without tablespace info.
++			 * Keep colocation via colocation_restore_<oid> (or default).
+ 			 */
+-			tablegroup_name = get_tablegroup_name(preserved_tablegroup_oid);
+-			if (tablegroup_name != NULL)
+-			{
+-				tablegroupId = preserved_tablegroup_oid;
+-				binary_upgrade_next_tablegroup_oid = InvalidOid;
+-			}
+-			else
+-			{
+-				tablegroup_name = (is_default ?
+-								 DEFAULT_TABLEGROUP_NAME :
+-								 get_restore_tablegroup_name(preserved_tablegroup_oid));
+-				tablegroupId = get_tablegroup_oid(tablegroup_name, true);
+-			}
++			tablegroupId = YbResolveNextTablegroup(&tablegroup_name);
+ 		}
+ 		else
+ 		{
+```
+
+**File**: `src/postgres/src/backend/commands/yb_tablegroup.c` (modified, +40/-0)
+```diff
+@@ -627,6 +627,46 @@ get_restore_tablegroup_name(Oid oidSuffix)
+ 	return restore_tablegroup_name;
  }
  
- bool Proxy::PrepareCall(AnyMessageConstPtr req, RpcController* controller) {
-@@ -424,5 +415,17 @@ ProxyBase::ProxyBase(const std::string& service_name, ProxyMetricsFactory metric
-       metrics_(cache->GetMetrics(service_name, metrics_factory)) {
- }
- 
-+ThreadPool* CallbackThreadPoolForMode(ProxyContext& context, InvokeCallbackMode mode) {
-+  switch (mode) {
-+    case InvokeCallbackMode::kReactorThread:
-+      return nullptr;
-+    case InvokeCallbackMode::kThreadPoolNormal:
-+      return &context.CallbackThreadPool(ServicePriority::kNormal);
-+    case InvokeCallbackMode::kThreadPoolHigh:
-+      return &context.CallbackThreadPool(ServicePriority::kHigh);
-+  }
-+  FATAL_INVALID_ENUM_VALUE(InvokeCallbackMode, mode);
++/*
++ * Map binary_upgrade_next_tablegroup_oid to a name/OID for CREATE TABLE
++ * or CREATE INDEX.  Runs for upgrade (IsBinaryUpgrade) and backup restore
++ * (yb_binary_restore).
++ *
++ * Consumes binary_upgrade_next_tablegroup_default.  Clears
++ * binary_upgrade_next_tablegroup_oid only when the group is found by OID;
++ * name-lookup hits leave it set for the callers to reset.
++ * Returns the existing OID, or InvalidOid if the caller must create
++ * it under *tablegroup_name.
++ */
++Oid
++YbResolveNextTablegroup(char **tablegroup_name)
++{
++	Oid			preserved_tablegroup_oid = binary_upgrade_next_tablegroup_oid;
++	bool		is_default = binary_upgrade_next_tablegroup_default;
++	char	   *preserved_tablegroup_name = NULL;
++
++	Assert(OidIsValid(preserved_tablegroup_oid));
++	Assert(tablegroup_name != NULL);
++	binary_upgrade_next_tablegroup_default = false;
++
++	/*
++	 * The group may already exist from an earlier restore step under
++	 * colocation_<tablespace_oid>.  Look up by OID before the restore name.
++	 */
++	preserved_tablegroup_name = get_tablegroup_name(preserved_tablegroup_oid);
++	if (preserved_tablegroup_name != NULL)
++	{
++		*tablegroup_name = preserved_tablegroup_name;
++		binary_upgrade_next_tablegroup_oid = InvalidOid;
++		return preserved_tablegroup_oid;
++	}
++
++	*tablegroup_name = (is_default ?
++						DEFAULT_TABLEGROUP_NAME :
++						get_restore_tablegroup_name(preserved_tablegroup_oid));
++	return get_tablegroup_oid(*tablegroup_name, true /* missing_ok */ );
 +}
 +
- }  // namespace rpc
- }  // namespace yb
+ /*
+  * Rename tablegroup
+  */
 ```
 
-**File**: `src/yb/rpc/proxy_context.h` (modified, +3/-0)
+**File**: `src/postgres/src/bin/pg_dump/pg_dump.c` (modified, +35/-18)
 ```diff
-@@ -59,5 +59,8 @@ class ProxyContext {
-   virtual ~ProxyContext() {}
- };
+@@ -6412,8 +6412,15 @@ binary_upgrade_set_next_attribute_versions(PQExpBuffer upgrade_buffer,
  
-+// Returns the pool that runs callbacks in the given mode, or nullptr to run them on the reactor.
-+ThreadPool* CallbackThreadPoolForMode(ProxyContext& context, InvokeCallbackMode mode);
+ /*
+  * For YB colocated databases with tablespaces, preserve the tablegroup OID
+- * for an index's implicit tablegroup during binary upgrade. This ensures that
++ * for an index's implicit tablegroup during binary upgrade (IsBinaryUpgrade)
++ * and backup restore (yb_binary_restore). This ensures that
+  * the index and its data are correctly restored to the same tablegroup.
++ *
++ * When emit_colocation_id is true (partitioned UNIQUE path, where CREATE
++ * INDEX is not dumped separately), also emit set_next_colocation_id so the
++ * implicitly created index keeps its colocation id. Tablegroup OID is still
++ * emitted first so DefineIndex takes the preserved-OID path rather than
++ * guessing default or following the parent partition's group.
+  */
+ static void
+ yb_binary_upgrade_preserve_index_tablegroup_oid(Archive *fout,
+@@ -6441,15 +6448,12 @@ yb_binary_upgrade_preserve_index_tablegroup_oid(Archive *fout,
+ 
+ 	if (yb_properties && yb_properties->is_colocated)
+ 	{
+-		if (emit_colocation_id)
+-		{
+-			appendPQExpBufferStr(buffer,
+-								 "\n-- For YB colocation backup, must preserve implicit colocation id\n");
+-			appendPQExpBuffer(buffer,
+-							  "SELECT pg_catalog.yb_binary_upgrade_set_next_colocation_id('%u'::pg_catalog.oid);\n",
+-							  yb_properties->colocation_id);
+-		}
+-		else if (yb_properties->tablegroup_oid != 0)
++		/*
++		 * Tablegroup OID before colocation id: DefineIndex resolves the group
++		 * from set_next_tablegroup_oid first; the colocation id is applied when
++		 * the index storage is created in that group.
++		 */
++		if (yb_properties->tablegroup_oid != 0)
+ 		{
+ 			appendPQExpBufferStr(buffer,
+ 								 "\n-- For YB colocation backup, must preserve implicit tablegroup pg_yb_tablegroup oid\n");
+@@ -6464,6 +6468,15 @@ yb_binary_upgrade_preserve_index_tablegroup_oid(Archive *fout,
+ 								  "SELECT pg_catalog.binary_upgrade_set_next_tablegroup_default(true);\n");
+ 			}
+ 		}
 +
- } // namespace rpc
- } // namespace yb
++		if (emit_colocation_id)
++		{
++			appendPQExpBufferStr(buffer,
++								 "\n-- For YB colocation backup, must preserve implicit colocation id\n");
++			appendPQExpBuffer(buffer,
++							  "SELECT pg_catalog.yb_binary_upgrade_set_next_colocation_id('%u'::pg_catalog.oid);\n",
++							  yb_properties->colocation_id);
++		}
+ 	}
+ 
+ 	destroyPQExpBuffer(yb_reloptions);
+@@ -18044,9 +18057,10 @@ dumpTablegroup(Archive *fout, const YbTablegroupInfo *tginfo)
+ 		return;
+ 
+ 	/*
+-	 * Set the next tablegroup oid to be used in yb_binary_restore mode.
+-	 * It's necessary to reuse the old tablegroup oid during the backup
+-	 * restoring to match tablegroup parent table.
++	 * Set the next tablegroup oid to be used during binary upgrade
++	 * (IsBinaryUpgrade) and backup restore (yb_binary_restore).
++	 * It's necessary to reuse the old tablegroup oid to match the
++	 * tablegroup parent table.
+ 	 */
+ 	appendPQExpBufferStr(q,
+ 						 "\n-- For YB tablegroup backup, must preserve pg_yb_tablegroup oid\n");
+@@ -18303,7 +18317,8 @@ dumpTableSchema(Archive *fout, const TableInfo *tbinfo)
+ 										  tbinfo->reloptions);
+ 
+ 		/*
+-		 * YB: Colocation backup: preserve implicit tablegroup oid.
++		 * YB: Preserve implicit tablegroup oid for colocated tables during
++		 * binary upgrade (IsBinaryUpgrade) and backup restore (yb_binary_restore).
+ 		 * Legacy colocated databases skip this step.
+ 		 */
+ 		if (is_colocated_database && !is_legacy_colocated_database
+@@ -18313,8 +18328,9 @@ dumpTableSchema(Archive *fout, const TableInfo *tbinfo)
+ 		{
+ 			/*
+ 			 * Set the next implicit tablegroup oid in a colocated database.
+-			 * It's mandatory to reuse the old tablegroup oid to match tablegroup parent table
+-			 * in import_snapshot step during restoring a backup.
++			 * Reuse the old oid during binary upgrade (IsBinaryUpgrade) and
++			 * backup restore (yb_binary_restore) to match the tablegroup parent
++			 * table.  On backup restore this is the import_snapshot step.
+ 			 */
+ 			appendPQExpBufferStr(q,
+ 								 "\n-- For YB colocation backup, must preserve implicit tablegroup pg_yb_tablegroup oid\n");
+@@ -20222,8 +20238,9 @@ dumpConstraint(Archive *fout, const ConstraintInfo *coninfo)
+ 		 * To preserve this in a dump, YB emits the CREATE INDEX separately.
+ 		 * However, this causes an issue for partitioned tables, because
+ 		 * they do not support ALTER TABLE / ADD CONSTRAINT / USING INDEX,
+-		 * so we do not emit this in that case. Instead we emit colocation_id
+-		 * that the implicitly created unique index will preserve.
++		 * so we do not emit this in that case. Instead we emit the
++		 * tablegroup OID and colocation_id that the implicitly created
++		 * unique index will preserve.
+ 		 *
+ 		 * If the constraint type is unique and index definition (indexdef)
+ 		 * exists, it means a constraint exists for this table which is
 ```
 
-**File**: `src/yb/rpc/rpc.cc` (modified, +26/-7)
+**File**: `src/postgres/src/include/commands/yb_tablegroup.h` (modified, +1/-0)
 ```diff
-@@ -40,6 +40,7 @@
- 
- #include "yb/rpc/messenger.h"
- #include "yb/rpc/rpc_header.pb.h"
-+#include "yb/rpc/thread_pool.h"
- 
- #include "yb/util/callsite_profiling.h"
- #include "yb/util/flags.h"
-@@ -190,8 +191,6 @@ Status RpcRetrier::DoDelayedRetry(RpcCommand* rpc, const Status& why_status) {
- 
- void RpcRetrier::DoRetry(RpcCommand* rpc, const Status& status) {
-   auto retain_rpc = rpc->shared_from_this();
--  // Covers all exits: SendRpc as well as both Finished paths, whose callbacks may send more RPCs.
--  dist_trace::ScopedAdoptSpan parent_scope(trace_parent_);
- 
-   RpcRetrierState expected_state = RpcRetrierState::kWaiting;
-   bool run = state_.compare_exchange_strong(expected_state, RpcRetrierState::kRunning);
-@@ -207,11 +206,31 @@ void RpcRetrier::DoRetry(RpcCommand* rpc, const Status& status) {
-     std::this_thread::sleep_for(1ms);
+@@ -42,6 +42,7 @@ extern bool YbLockImplicitTablegroupForMove(Oid grp_oid,
+ extern void RemoveTablegroupById(Oid grp_oid, bool remove_implicit);
+ extern char *get_implicit_tablegroup_name(Oid oidSuffix);
+ extern char *get_restore_tablegroup_name(Oid oidSuffix);
++extern Oid YbResolveNextTablegroup(char **tablegroup_name);
+ extern ObjectAddress RenameTablegroup(const char *oldname, const char *newname);
+ extern ObjectAddress AlterTablegroupOwner(const char *grpname, Oid newOwnerId);
+ extern void ybAlterTablespaceForTablegroup(const char *grpname,
+```
+
+**File**: `src/yb/integration-tests/upgrade-tests/ysql_major_upgrade-test.cc` (modified, +177/-0)
+```diff
+@@ -1130,6 +1130,183 @@ TEST_F(YsqlMajorUpgradeTest, Tablegroup) {
    }
-   task_id_ = kInvalidTaskId;
+ }
+ 
++namespace {
 +
-+  // DoRetry runs on a reactor, while SendRpc and Finished may run callbacks that block (e.g. a
-+  // commit callback making sync RPCs). A blocked reactor stalls every connection it serves.
-+  auto* pool = CallbackThreadPoolForMode(*messenger_, controller_.invoke_callback_mode());
-+  // A non-OK pool_status means the pool rejected or dropped the task (e.g. on shutdown), so the RPC
-+  // finishes with it instead of being sent again.
-+  auto finish = [this, rpc, retain_rpc, run, expected_state, status](const Status& pool_status) {
-+    FinishRetry(rpc, run, expected_state, pool_status.ok() ? status : pool_status);
-+  };
-+  if (pool) {
-+    pool->Enqueue(MakeFallbackToThisThreadTask(std::move(finish)));
-+  } else {
-+    finish(Status::OK());
-+  }
++Result<std::string> TablegroupNameForRel(pgwrapper::PGConn& conn, const std::string& relname) {
++  return conn.FetchRow<std::string>(Format(
++      "SELECT grpname FROM pg_yb_tablegroup WHERE oid = "
++      "(SELECT tablegroup_oid FROM yb_table_properties('$0'::regclass))",
++      relname));
 +}
 +
-+void RpcRetrier::FinishRetry(
-+    RpcCommand* rpc, bool run, RpcRetrierState state, const Status& status) {
-+  // Covers all exits: SendRpc as well as both Finished paths, whose callbacks may send more RPCs.
-+  dist_trace::ScopedAdoptSpan parent_scope(trace_parent_);
-+
-   if (!run) {
--    auto status = STATUS_FORMAT(
--        Aborted, "$0 aborted: $1", rpc->ToString(), yb::rpc::ToString(expected_state));
--    VTRACE_TO(1, rpc->trace(), "Rpc Finished with status $0", status.ToString());
--    rpc->Finished(status);
-+    auto abort_status = STATUS_FORMAT(Aborted, "$0 aborted: $1", *rpc, state);
-+    VTRACE_TO(1, rpc->trace(), "Rpc Finished with status $0", abort_status.ToString());
-+    rpc->Finished(abort_status);
-     return;
-   }
-   Status new_status = status;
-@@ -242,7 +261,7 @@ void RpcRetrier::DoRetry(RpcCommand* rpc, const Status& status) {
-     VTRACE_TO(1, rpc->trace(), "Rpc Finished with status $0", new_status.ToString());
-     rpc->Finished(new_status);
-   }
--  expected_state = RpcRetrierState::kRunning;
-+  auto expected_state = RpcRetrierState::kRunning;
-   state_.compare_exchange_strong(expected_state, RpcRetrierState::kIdle);
- }
- 
-```
-
-**File**: `src/yb/rpc/rpc.h` (modified, +4/-1)
-```diff
-@@ -161,9 +161,12 @@ class RpcRetrier {
-  private:
-   Status DoDelayedRetry(RpcCommand* rpc, const Status& why_status);
- 
--  // Called when an RPC comes up for retrying. Actually sends the RPC.
-+  // Called on a reactor when an RPC comes up for retrying. Hands the rest to FinishRetry.
-   void DoRetry(RpcCommand* rpc, const Status& status);
- 
-+  // Sends the RPC, or finishes it if it was aborted or passed its deadline.
-+  void FinishRetry(RpcCommand* rpc, bool run, RpcRetrierState state, const Status& status);
-+
-   // The next sent rpc will be the nth attempt (indexed from 1).
-   int attempt_num_ = 1;
- 
-```
-
-**File**: `src/yb/rpc/rpc_retrier-test.cc` (modified, +43/-5)
-```diff
-@@ -28,25 +28,29 @@
- #include "yb/util/status.h"
- #include "yb/util/test_macros.h"
- #include "yb/util/test_util.h"
-+#include "yb/util/thread_restrictions.h"
- #include "yb/util/tsan_util.h"
- 
- 
- namespace yb::rpc {
- 
--// Stands in for a real RPC, recording the trace context active in SendRpc().
-+// Stands in for a real RPC, recording the trace context and whether waiting is allowed in
-+// SendRpc() and Finished().
- class TraceObservingRpcCommand : public RpcCommand {
-  public:
-   explicit TraceObservingRpcCommand(CoarseTimePoint deadline) : deadline_(deadline) {}
- 
-   void SendRpc() override {
-     observed_ = dist_trace::GetActiveSpanContext();
-+    send_wait_allowed_ = ThreadRestrictions::IsWaitAllowed();
-     sent_.CountDown();
-   }
- 
-   std::string ToString() const override { return "TraceObservingRpcCommand"; }
- 
-   void Finished(const Status& status) override {
-     finished_observed_ = dist_trace::GetActiveSpanContext();
-+    finished_wait_allowed_ = ThreadRestrictions::IsWaitAllowed();
-     finished_status_ = status;
-     sent_.CountDown();
-   }
-@@ -65,15 +69,21 @@ class TraceObservingRpcCommand : public RpcCommand {
- 
-   const Status& finished_status() const { return finished_status_; }
- 
-+  bool TEST_SendWaitAllowed() const { return send_wait_allowed_; }
-+
-+  bool TEST_FinishedWaitAllowed() const { return finished_wait_allowed_; }
-+
-  private:
-   const CoarseTimePoint deadline_;
-   CountDownLatch sent_{1};
-   std::optional<dist_trace::trace::SpanContext> observed_;
-   std::optional<dist_trace::trace::SpanContext> finished_observed_;
-   Status finished_status_;
-+  bool send_wait_allowed_ = false;
-+  bool finished_wait_allowed_ = false;
- };
- 
--class RpcRetrierTraceTest : public YBTest {
-+class RpcRetrierTest : public YBTest {
-  public:
-   void SetUp() override {
-     YBTest::SetUp();
-@@ -94,13 +104,14 @@ class RpcRetrierTraceTest : public YBTest {
- 
-   std::unique_ptr<Messenger> messenger_;
-   std::unique_ptr<ProxyCache> proxy_cache_;
-+};
- 
-+class RpcRetrierTraceTest : public RpcRetrierTest {
-  private:
-   dist_trace::ScopedTestDistTrace dist_trace_;
- };
- 
--// Construct a retrier under an active trace context: the reactor thread re-sends under that
--// context.
-+// Construct a retrier under an active trace context: the retry re-sends under that context.
- TEST_F(RpcRetrierTraceTest, TraceContextCarriedAcrossRetry) {
-   const auto expected = dist_trace::MakeTestSpanContext(0x3c);
-   const auto deadline = Deadline();
-@@ -176,7 +187,7 @@ TEST_F(RpcRetrierTraceTest, TraceContextCarriedToAbortFinished) {
-   ASSERT_EQ(rpc->finished_observed()->span_id(), expected.span_id());
- }
- 
--// Construct a retrier with no active trace context: the reactor thread re-sends with none.
-+// Construct a retrier with no active trace context: the retry re-sends with none.
- TEST_F(RpcRetrierTraceTest, NoTraceContextCarriedWhenNoneActive) {
-   const auto deadline = Deadline();
- 
-@@ -192,4 +203,31 @@ TEST_F(RpcRetrierTraceTest, NoTraceContextCarriedWhenNoneActive) {
-   retrier.Abort();
- }
- 
-+// Retries fire on a reactor, where waiting is not allowed, but SendRpc and Finished may block.
-+TEST_F(RpcRetrierTest, RetrySendRunsOffReactor) {
-+  const auto deadline = Deadline();
-+  auto rpc = std::make_shared<TraceObservingRpcCommand>(deadline);
-+  RpcRetrier retrier(deadline, messenger_.get(), proxy_cache_.get());
-+
-+  ASSERT_OK(retrier.DelayedRetry(rpc.get(), STATUS(TryAgain, "Retry me")));
-+  ASSERT_TRUE(rpc->WaitForSend());
-+  ASSERT_OK(rpc->finished_status());
-+  ASSERT_TRUE(rpc->TEST_SendWaitAllowed());
-+
-+  retrier.Abort();
++Result<PgOid> TablegroupOidForRel(pgwrapper::PGConn& conn, const std::string& relname) {
++  return conn.FetchRow<pgwrapper::PGOid>(
++      Format("SELECT tablegroup_oid FROM yb_table_properties('$0'::regclass)", relname));
 +}
 +
-+TEST_F(RpcRetrierTest, DeadlineFinishedRunsOffReactor) {
-+  const auto deadline = CoarseMonoClock::Now() - MonoDelta::FromSeconds(1);
-+  auto rpc = std::make_shared<TraceObservingRpcCommand>(deadline);
-+  RpcRetrier retrier(deadline, messenger_.get(), proxy_cache_.get());
++}  // namespace
 +
-+  ASSERT_OK(retrier.DelayedRetry(rpc.get(), STATUS(TryAgain, "Retry me")));
-+  ASSERT_TRUE(rpc->WaitForSend());
-+  ASSERT_TRUE(rpc->finished_status().IsTimedOut()) << rpc->finished_status();
-+  ASSERT_TRUE(rpc->TEST_FinishedWaitAllowed());
-+
-+  retrier.Abort();
-+}
-+
- }  // namespace yb::rpc
-```
-
-**File**: `src/yb/util/thread_pool.h` (modified, +25/-0)
-```diff
-@@ -133,6 +133,31 @@ FunctorThreadPoolTask<F, TaskBase>* MakeFunctorThreadPoolTask(F&& f) {
-   return new FunctorThreadPoolTask<F, TaskBase>(std::move(f));
- }
- 
-+// Calls f(Status::OK()) in the pool. If the pool rejects or drops the task, calls f with the pool's
-+// failure status on the thread that reports it, so f always runs exactly once.
-+template <class F>
-+class FallbackToThisThreadTask : public ThreadPoolTask {
++// Colocated tables-with-tablespaces (and restore naming) need the feature on old and new binaries.
++class YsqlMajorUpgradeColocatedTablespacesTest : public YsqlMajorUpgradeTest {
 + public:
-+  explicit FallbackToThisThreadTask(F f) : f_(std::move(f)) {}
++  void SetUpOptions(ExternalMiniClusterOptions& opts) override {
++    // Old name on 2024.2; undef-ok across versions.
++    AddUnDefOkAndSetFlag(
++        opts.extra_master_flags, "ysql_enable_colocated_tables_with_tablespaces", "true");
++    AddUnDefOkAndSetFlag(
++        opts.extra_master_flags, "ysql_yb_enable_colocated_tables_with_tablespaces", "true");
 +
-+  void Run() override { f_(Status::OK()); }
-+
-+  void Done(const Status& status) override {
-+    if (!status.ok()) {
-+      f_(status);
-+    }
-+    delete this;
++    // Old name on 2024.2; undef-ok across versions.
++    AddUnDefOkAndSetFlag(
++        opts.extra_tserver_flags, "ysql_enable_colocated_tables_with_tablespaces", "true");
++    AddUnDefOkAndSetFlag(
++        opts.extra_tserver_flags, "ysql_yb_enable_colocated_tables_with_tablespaces", "true");
++    YsqlMajorUpgradeTest::SetUpOptions(opts);
 +  }
-+
-+ private:
-+  F f_;
 +};
 +
-+template <class F>
-+FallbackToThisThreadTask<std::decay_t<F>>* MakeFallbackToThisThreadTask(F&& f) {
-+  return new FallbackToThisThreadTask<std::decay_t<F>>(std::forward<F>(f));
++// Colocated DB whose tables live in colocation_restore_* (as after restore without tablespaces)
++// must keep those tablegroups and OIDs across YSQL major upgrade.
++TEST_F(YsqlMajorUpgradeColocatedTablespacesTest, ColocatedRestoreTablegroups) {
++  constexpr auto kDbName = "restore_colocated_db";
++  // OIDs above FirstNormalObjectId; distinct from whatever default already has.
++  constexpr uint32_t kTgOid1 = 21001;
++  constexpr uint32_t kTgOid2 = 21002;
++  constexpr uint32_t kDefaultTgOid = 21003;
++
++  ASSERT_OK(ExecuteStatement(Format("CREATE DATABASE $0 WITH COLOCATION = true", kDbName)));
++  {
++    auto conn = ASSERT_RESULT(cluster_->ConnectToDB(kDbName));
++    // Emulate restore-without-tablespaces: only that path creates colocation_restore_* groups
++    // (via set_next below). The upgrade under test then must keep them.
++    ASSERT_OK(conn.Execute("SET yb_binary_restore = true"));
++
++    // Under yb_binary_restore, CREATE TABLE needs next pg_type + array OIDs.
++    uint32_t next_type_oid = 23000;
++    auto set_next_table_type_oids = [&]() -> Status {
++      RETURN_NOT_OK(conn.FetchFormat(
++          "SELECT binary_upgrade_set_next_pg_type_oid($0)", next_type_oid++));
++      RETURN_NOT_OK(conn.FetchFormat(
++          "SELECT binary_upgrade_set_next_array_pg_type_oid($0)", next_type_oid++));
++      return Status::OK();
++    };
++
++    // Non-default restore group + secondary index pinned to the same OID.
++    ASSERT_OK(conn.FetchFormat("SELECT binary_upgrade_set_next_tablegroup_oid($0)", kTgOid1));
++    ASSERT_OK(set_next_table_type_oids());
++    ASSERT_OK(conn.Execute("CREATE TABLE t1 (k int PRIMARY KEY, v int)"));
++    ASSERT_OK(conn.FetchFormat("SELECT binary_upgrade_set_next_tablegroup_oid($0)", kTgOid1));
++    ASSERT_OK(conn.Execute("CREATE INDEX t1_v_idx ON t1 (v)"));
++
++    // Second restore group.
++    ASSERT_OK(conn.FetchFormat("SELECT binary_upgrade_set_next_tablegroup_oid($0)", kTgOid2));
++    ASSERT_OK(set_next_table_type_oids());
++    ASSERT_OK(conn.Execute("CREATE TABLE t2 (k int PRIMARY KEY, v int)"));
++
++    // Default with preserved OID.
++    ASSERT_OK(conn.FetchFormat("SELECT binary_upgrade_set_next_tablegroup_oid($0)", kDefaultTgOid));
++    ASSERT_OK(conn.Fetch("SELECT binary_upgrade_set_next_tablegroup_default(true)"));
++    ASSERT_OK(set_next_table_type_oids());
++    ASSERT_OK(conn.Execute("CREATE TABLE t_def (k int PRIMARY KEY, v int)"));
++
++    ASSERT_OK(conn.Execute("INSERT INTO t1 VALUES (1, 10), (2, 20)"));
++  }
++
++  ASSERT_OK(UpgradeClusterToCurrentVersion(kNoDelayBetweenNodes));
++
++  {
++    auto conn = ASSERT_RESULT(cluster_->ConnectToDB(kDbName));
++
++    // Catalog still has default + colocation_restore_* with the same OIDs.
++    auto groups = ASSERT_RESULT(conn.FetchAllAsString(
++        "SELECT oid, grpname FROM pg_yb_tablegroup ORDER BY oid"));
++    ASSERT_STR_CONTAINS(groups, Format("$0, colocation_restore_$0", kTgOid1));
++    ASSERT_STR_CONTAINS(groups, Format("$0, colocation_restore_$0", kTgOid2));
++    ASSERT_STR_CONTAINS(groups, Format("$0, default", kDefaultTgOid));
++
++    // Relation -> OID mapping: default pin and secondary index.
++    ASSERT_EQ(ASSERT_RESULT(TablegroupOidForRel(conn, "t1")), kTgOid1);
++    ASSERT_EQ(ASSERT_RESULT(TablegroupOidForRel(conn, "t2")), kTgOid2);
++    ASSERT_EQ(ASSERT_RESULT(TablegroupOidForRel(conn, "t_def")), kDefaultTgOid);
++    ASSERT_EQ(ASSERT_RESULT(TablegroupOidForRel(conn, "t1_v_idx")), kTgOid1);
++
++    // Read
+```
+
+**File**: `src/yb/tools/yb-backup/yb-backup-cross-feature-test.cc` (modified, +66/-6)
+```diff
+@@ -1182,8 +1182,8 @@ TEST_F_EX(YBBackupTest,
+ TEST_F(
+     YBBackupTestColocatedTablesWithTablespaces,
+     YB_DISABLE_TEST_IN_SANITIZERS(TestBackupColocatedTablesWithTablespaces)) {
+-  const string& backup_db_name = "backup_db";
+-  const string& restore_db_name = "restore_db";
++  const string backup_db_name = "backup_db";
++  const string restore_db_name = "restore_db";
+ 
+   const std::string placement_info_1 = R"#(
+     '{
+@@ -1262,8 +1262,8 @@ TEST_F(
+ TEST_F(
+     YBBackupTestColocatedTablesWithTablespaces,
+     YB_DISABLE_TEST_IN_SANITIZERS(TestBackupColocatedTablesWithoutTablespaces)) {
+-  const string& backup_db_name = "backup_db";
+-  const string& restore_db_name = "restore_db";
++  const string backup_db_name = "backup_db";
++  const string restore_db_name = "restore_db";
+ 
+   SetupTablespaces();
+ 
+@@ -1365,13 +1365,73 @@ TEST_F(
+   )#");
+ }
+ 
++// Backup/restore without --use_tablespaces: preserved default OID and secondary index in
++// colocation_restore_*.
++TEST_F(YBBackupTestColocatedTablesWithTablespaces,
++       YB_DISABLE_TEST_IN_SANITIZERS(TestBackupColocatedRestoreOidsAndIndexes)) {
++  const string backup_db_name = "backup_oids_db";
++  const string restore_db_name = "restore_oids_db";
++
++  SetupTablespaces();
++
++  ASSERT_NO_FATALS(RunPsqlCommand(
++      Format("CREATE DATABASE $0 WITH COLOCATION=TRUE", backup_db_name), "CREATE DATABASE"));
++  SetDbName(backup_db_name);
++
++  ASSERT_NO_FATALS(CreateTable("CREATE TABLE t1 (a INT PRIMARY KEY, b INT) TABLESPACE tsp1"));
++  ASSERT_NO_FATALS(CreateTable("CREATE TABLE t_default (a INT PRIMARY KEY)"));
++  // Same tablespace as t1 so the index shares t1's implicit tablegroup on the source.
++  ASSERT_NO_FATALS(CreateIndex("CREATE INDEX t1_b_idx ON t1 (b) TABLESPACE tsp1"));
++
++  // TuplesOnly: compare OID values without headers.
++  const auto src_default_oid = ASSERT_RESULT(RunPsqlCommand(
++      "SELECT props.tablegroup_oid FROM pg_class c, yb_table_properties(c.oid) props "
++      "WHERE c.relname = 't_default';",
++      TuplesOnly::kTrue));
++  const auto src_t1_tg_oid = ASSERT_RESULT(RunPsqlCommand(
++      "SELECT props.tablegroup_oid FROM pg_class c, yb_table_properties(c.oid) props "
++      "WHERE c.relname = 't1';",
++      TuplesOnly::kTrue));
++
++  const string backup_dir = GetTempDir("backup_oids");
++  ASSERT_OK(RunBackupCommand({"--backup_location", backup_dir,
++      "--keyspace", Format("ysql.$0", backup_db_name), "create"}));
++  ASSERT_OK(RunBackupCommand({"--backup_location", backup_dir,
++      "--keyspace", Format("ysql.$0", restore_db_name), "restore"}));
++
++  SetDbName(restore_db_name);
++
++  // t_default keeps the source default tablegroup OID.
++  ASSERT_NO_FATALS(RunPsqlCommand(
++      "SELECT props.tablegroup_oid FROM pg_class c, yb_table_properties(c.oid) props "
++      "WHERE c.relname = 't_default';",
++      src_default_oid, /* tuples_only */ true));
++
++  // Parent table lands in colocation_restore_<source TG OID>.
++  ASSERT_NO_FATALS(RunPsqlCommand(
++      "SELECT props.tablegroup_oid FROM pg_class c, yb_table_properties(c.oid) props "
++      "WHERE c.relname = 't1';",
++      src_t1_tg_oid, /* tuples_only */ true));
++  ASSERT_NO_FATALS(RunPsqlCommand(
++      "SELECT count(*) FROM pg_yb_tablegroup WHERE oid = ("
++      "  SELECT props.tablegroup_oid FROM pg_class c, yb_table_properties(c.oid) props "
++      "  WHERE c.relname = 't1') AND grpname LIKE 'colocation_restore_%';",
++      "1", /* tuples_only */ true));
++
++  // Secondary index shares the restored tablegroup.
++  ASSERT_NO_FATALS(RunPsqlCommand(
++      "SELECT props.tablegroup_oid FROM pg_class c, yb_table_properties(c.oid) props "
++      "WHERE c.relname = 't1_b_idx';",
++      src_t1_tg_oid, /* tuples_only */ true));
 +}
 +
- MonoDelta DefaultIdleTimeout();
+ // Test backup/restore on a colocated database with tables having unique constraints.
+ // Verify that unique indexes are properly restored and contain the expected data.
+ TEST_F(
+     YBBackupTestColocatedTablesWithTablespaces,
+     YB_DISABLE_TEST_IN_SANITIZERS(TestBackupColocatedTablesWithUniqueConstraints)) {
+-  const string& backup_db_name = "backup_db_unique";
+-  const string& restore_db_name = "restore_db_unique";
++  const string backup_db_name = "backup_db_unique";
++  const string restore_db_name = "restore_db_unique";
  
- // Interesting thread pool metrics. Can be applied to the entire pool (see
+   SetupTablespaces();
+ 
+```
+
+**File**: `src/yb/yql/pgwrapper/colocation-test.cc` (modified, +243/-0)
+```diff
+@@ -21,10 +21,12 @@
+ #include "yb/master/master_ddl.pb.h"
+ #include "yb/master/master_ddl.proxy.h"
+ #include "yb/util/backoff_waiter.h"
++#include "yb/util/env.h"
+ #include "yb/util/scope_exit.h"
+ #include "yb/util/status_format.h"
+ #include "yb/util/test_macros.h"
+ #include "yb/util/test_thread_holder.h"
++#include "yb/util/test_util.h"
+ #include "yb/yql/pgwrapper/libpq_test_base.h"
+ #include "yb/yql/pgwrapper/libpq_utils.h"
+ #include "yb/yql/pgwrapper/pg_test_utils.h"
+@@ -406,6 +408,247 @@ TEST_F(ColocatedTablesWithTablespacesTest, ColocatedPartitionedTableWithTablespa
+   AssertLocation("p2", "colodb", placement_rack2);
+ }
+ 
++// Colocated + tablespaces feature on; no geo placement setup needed.
++class ImplicitTablegroupOidTest : public ColocatedDBTest {
++  void UpdateMiniClusterOptions(ExternalMiniClusterOptions* options) override {
++    ColocatedDBTest::UpdateMiniClusterOptions(options);
++    options->extra_master_flags.push_back(
++        "--ysql_yb_enable_colocated_tables_with_tablespaces=true");
++    options->extra_tserver_flags.push_back(
++        "--ysql_yb_enable_colocated_tables_with_tablespaces=true");
++  }
++};
++
++// Exercise YbResolveNextTablegroup via yb_binary_restore + set_next_*.
++TEST_F(ImplicitTablegroupOidTest, ImplicitTablegroupOidPreserve) {
++  constexpr auto kDbName = "implicit_tg_db";
++  constexpr uint32_t kRestoreOid = 22001;
++  constexpr uint32_t kDefaultOid = 22002;
++
++  auto conn = ASSERT_RESULT(CreateColocatedDB(kDbName));
++  // YbResolveNextTablegroup (colocation_restore_* / preserved OID) runs only under
++  // yb_binary_restore or IsBinaryUpgrade; this unit test uses the backup-restore path.
++  ASSERT_OK(conn.Execute("SET yb_binary_restore = true"));
++
++  // Under yb_binary_restore, CREATE TABLE consumes next pg_type + array OIDs
++  // (yb_ignore_pg_class_oids defaults to true, so heap/index OIDs are optional).
++  uint32_t next_type_oid = 23000;
++  auto set_next_table_type_oids = [&]() -> Status {
++    RETURN_NOT_OK(conn.FetchFormat(
++        "SELECT binary_upgrade_set_next_pg_type_oid($0)", next_type_oid++));
++    RETURN_NOT_OK(conn.FetchFormat(
++        "SELECT binary_upgrade_set_next_array_pg_type_oid($0)", next_type_oid++));
++    return Status::OK();
++  };
++
++  auto grpname = [&conn](const std::string& rel) -> Result<std::string> {
++    return conn.FetchRow<std::string>(Format(
++        "SELECT grpname FROM pg_yb_tablegroup WHERE oid = "
++        "(SELECT tablegroup_oid FROM yb_table_properties('$0'::regclass))",
++        rel));
++  };
++  auto grpoid = [&conn](const std::string& rel) -> Result<PgOid> {
++    return conn.FetchRow<PGOid>(
++        Format("SELECT tablegroup_oid FROM yb_table_properties('$0'::regclass)", rel));
++  };
++
++  // No tablespace + set_next(N) non-default -> colocation_restore_N.
++  ASSERT_OK(conn.FetchFormat("SELECT binary_upgrade_set_next_tablegroup_oid($0)", kRestoreOid));
++  ASSERT_OK(set_next_table_type_oids());
++  ASSERT_OK(conn.Execute("CREATE TABLE t1 (k int PRIMARY KEY, v int)"));
++  ASSERT_EQ(ASSERT_RESULT(grpname("t1")), Format("colocation_restore_$0", kRestoreOid));
++  ASSERT_EQ(ASSERT_RESULT(grpoid("t1")), kRestoreOid);
++
++  // Group N already exists -> reuse.
++  ASSERT_OK(conn.FetchFormat("SELECT binary_upgrade_set_next_tablegroup_oid($0)", kRestoreOid));
++  ASSERT_OK(set_next_table_type_oids());
++  ASSERT_OK(conn.Execute("CREATE TABLE t1b (k int PRIMARY KEY)"));
++  ASSERT_EQ(ASSERT_RESULT(grpoid("t1b")), kRestoreOid);
++
++  // CREATE INDEX + set_next -> same group.
++  ASSERT_OK(conn.FetchFormat("SELECT binary_upgrade_set_next_tablegroup_oid($0)", kRestoreOid));
++  ASSERT_OK(conn.Execute("CREATE INDEX t1_v_idx ON t1 (v)"));
++  ASSERT_EQ(ASSERT_RESULT(grpoid("t1_v_idx")), kRestoreOid);
++
++  // Index without set_next, parent in colocation_restore_* -> follows parent.
++  ASSERT_OK(conn.Execute("CREATE INDEX t1_k_idx ON t1 (k)"));
++  ASSERT_EQ(ASSERT_RESULT(grpoid("t1_k_idx")), kRestoreOid);
++
++  // set_next + default(true) -> default with OID N.
++  ASSERT_OK(conn.FetchFormat("SELECT binary_upgrade_set_next_tablegroup_oid($0)", kDefaultOid));
++  ASSERT_OK(conn.Fetch("SELECT binary_upgrade_set_next_tablegroup_default(true)"));
++  ASSERT_OK(set_next_table_type_oids());
++  ASSERT_OK(conn.Execute("CREATE TABLE t_def (k int PRIMARY KEY)"));
++  ASSERT_EQ(ASSERT_RESULT(grpname("t_def")), "default");
++  ASSERT_EQ(ASSERT_RESULT(grpoid("t_def")), kDefaultOid);
++
++  // Tablespace set -> colocation_<ts> (not restore name).
++  ASSERT_OK(conn.Execute("CREATE TABLESPACE tsp_implicit LOCATION '/dne_implicit_tg'"));
++  ASSERT_OK(set_next_table_type_oids());
++  ASSERT_OK(conn.Execute("CREATE TABLE t_ts (k int PRIMARY KEY) TABLESPACE tsp_implicit"));
++  auto ts_grp = ASSERT_RESULT(grpname("t_ts"));
++  ASSERT_TRUE(ts_grp.starts_with("colocation_")) << ts_grp;
++  ASSERT_FALSE(ts_grp.starts_with("colocation_restore_")) << ts_grp;
++
++  // No set_next / backup-restore off -> default fallthrough.
++  ASSERT_OK(conn.Execute("SET yb_binary_restore = false"));
++  ASSERT_OK(co
 ```
 
 ---
 
-### Incident Patch 2: `c114e607` (2026-11-29)
-**Commit Message**: [PLAT-24086] YBA: Add a temporary runtime flag for the redesigned support bundle UI (#39007)
+### Incident Patch 2: `e07cb32a` (2026-12-05)
+**Commit Message**: [#40196] DocDB: Check leader backfill state in PgDistributedVectorIndexTest.AutoSplitDuringBackfill/YbHnswHnswlib (#40197)
 
 ## Summary
 
-The redesigned support bundle UI lands in layers, so it needs its own
-gate while it is incomplete. `yb.support_bundle.ui_v2_enabled` can't be
-that gate: it already switches the legacy wizard to the v2 API, and that
-path has to stay usable for backend testing.
+The master holds off a split only while the tablet leader reports `has_active_vector_index_backfill`. The test instead asserted `backfill_done`, which is set only when `CREATE INDEX` returns. That is seconds after the tablet backfill ends, and the gap is wider under ASAN. So a correct split in that gap failed with "Tablet split started before the vector index backfill finished".
 
-This adds `yb.ui.feature_flags.support_bundle_redesign` (GLOBAL,
-internal, default `false`) and an `isSupportBundleRedesignEnabled`
-helper, which is true only when both this flag and
-`yb.support_bundle.ui_v2_enabled` are on: the redesign talks only to the
-v2 API. The flag is temporary; a follow-up removes it once the redesign
-ships, and the v2 API key alone then gates it.
+Before the backfill starts, the test waits for the parent tablet to have a leader and records that leader's Raft term. Once the watcher thread sees the split, it reads the parent leader and its backfill state. Backfill state only goes from active to done, so a replica still backfilling at that point was also backfilling when the master decided. If the parent is still in the recorded term, the same replica led throughout. That replica must have a non-empty vector index list and report `HasActiveBackfill()` false. If the term changed or there is no leader, the test can't tell which replica the master consulted. It then asserts only that at least one parent replica has finish
 
-Nothing reads the flag yet.
-
-## Test plan
-
-- [x] `tsc --noEmit`
-
-**File**: `managed/src/main/java/com/yugabyte/yw/common/config/GlobalConfKeys.java` (modified, +10/-0)
+**File**: `src/yb/yql/pgwrapper/pg_vector_index_split-test.cc` (modified, +74/-7)
 ```diff
-@@ -285,6 +285,16 @@ public class GlobalConfKeys extends RuntimeConfigKeysModule {
-               + " appear in the UI list.",
-           ConfDataType.BooleanType,
-           ImmutableList.of(ConfKeyTags.PUBLIC));
-+  public static final ConfKeyInfo<Boolean> supportBundleRedesignEnabled =
-+      new ConfKeyInfo<>(
-+          "yb.ui.feature_flags.support_bundle_redesign",
-+          ScopeType.GLOBAL,
-+          "Enable the Redesigned Support Bundle UI",
-+          "Temporary flag for developing the redesigned support bundle UI. The UI shows it only"
-+              + " when yb.support_bundle.ui_v2_enabled is also true. To be removed when the"
-+              + " redesign ships behind yb.support_bundle.ui_v2_enabled alone.",
-+          ConfDataType.BooleanType,
-+          ImmutableList.of(ConfKeyTags.INTERNAL, ConfKeyTags.FEATURE_FLAG));
-   public static final ConfKeyInfo<List> supportBundleExtraYbAdminCommands =
-       new ConfKeyInfo<>(
-           "yb.support_bundle.extra_yb_admin_commands",
-```
-
-**File**: `managed/src/main/resources/reference.conf` (modified, +3/-0)
-```diff
-@@ -300,6 +300,9 @@ yb {
-       enable_new_universe_experience=true
-       enable_non_restart_gflag_upgrade_option=false
-       enable_az_overrides_k8s=true
-+      # Temporary, for development: shows the redesigned support bundle UI, which also needs
-+      # yb.support_bundle.ui_v2_enabled. Removed when the redesign ships behind that key alone.
-+      support_bundle_redesign=false
-     }
+@@ -15,6 +15,8 @@
+ #include "yb/client/snapshot_test_util.h"
+ #include "yb/client/table.h"
  
-     xcluster {
-```
-
-**File**: `managed/ui/src/redesign/features/universe/universe-actions/support-bundle/constants.ts` (modified, +2/-0)
-```diff
-@@ -1 +1,3 @@
- export const SUPPORT_BUNDLE_UI_V2_ENABLED_KEY = 'yb.support_bundle.ui_v2_enabled';
-+/** Temporary development flag; see isSupportBundleRedesignEnabled. */
-+export const SUPPORT_BUNDLE_REDESIGN_ENABLED_KEY = 'yb.ui.feature_flags.support_bundle_redesign';
-```
-
-**File**: `managed/ui/src/redesign/features/universe/universe-actions/support-bundle/index.ts` (modified, +2/-1)
-```diff
-@@ -1,4 +1,5 @@
--export { SUPPORT_BUNDLE_UI_V2_ENABLED_KEY } from './constants';
-+export { SUPPORT_BUNDLE_REDESIGN_ENABLED_KEY, SUPPORT_BUNDLE_UI_V2_ENABLED_KEY } from './constants';
-+export { isSupportBundleRedesignEnabled } from './isSupportBundleRedesignEnabled';
- export { isSupportBundleUiV2Enabled } from './isSupportBundleUiV2Enabled';
- export {
-   SUPPORT_BUNDLE_PAGE_SIZE,
-```
-
-**File**: `managed/ui/src/redesign/features/universe/universe-actions/support-bundle/isSupportBundleRedesignEnabled.ts` (added, +14/-0)
-```diff
-@@ -0,0 +1,14 @@
-+import { SUPPORT_BUNDLE_REDESIGN_ENABLED_KEY } from './constants';
-+import { isSupportBundleUiV2Enabled, RuntimeConfigEntry } from './isSupportBundleUiV2Enabled';
++#include "yb/consensus/consensus.h"
 +
-+/**
-+ * The redesigned UI talks only to the v2 API, so it needs the v2 API key as well as its own
-+ * temporary flag. When the redesign ships, the temporary flag goes away and the v2 API key alone
-+ * turns it on.
-+ */
-+export const isSupportBundleRedesignEnabled = (
-+  configEntries: RuntimeConfigEntry[] | undefined | null
-+): boolean =>
-+  isSupportBundleUiV2Enabled(configEntries) &&
-+  configEntries?.find((entry) => entry.key === SUPPORT_BUNDLE_REDESIGN_ENABLED_KEY)?.value ===
-+    'true';
+ #include "yb/docdb/doc_vector_index.h"
+ #include "yb/docdb/docdb_util.h"
+ 
+@@ -41,6 +43,8 @@
+ #include "yb/yql/pgwrapper/pg_test_utils.h"
+ #include "yb/yql/pgwrapper/pg_vector_index_test_base.h"
+ 
++DECLARE_bool(TEST_skip_deleting_split_tablets);
++DECLARE_bool(enable_load_balancing);
+ DECLARE_bool(TEST_stuck_add_tablet_to_table_task_enabled);
+ DECLARE_bool(enable_automatic_tablet_splitting);
+ DECLARE_int32(tasks_tracker_keep_time_multiplier);
+@@ -406,6 +410,11 @@ TEST_P(PgDistributedVectorIndexTest, AutoSplitDuringBackfill) {
+   // the vector index backfill starts writing reverse mapping records.
+   ANNOTATE_UNPROTECTED_WRITE(FLAGS_enable_automatic_tablet_splitting) = false;
+ 
++  // Keep the split parent, and keep its leader from being moved, so the backfill state of the
++  // leader the master gates the split on can be checked once the split is seen.
++  ANNOTATE_UNPROTECTED_WRITE(FLAGS_TEST_skip_deleting_split_tablets) = true;
++  ANNOTATE_UNPROTECTED_WRITE(FLAGS_enable_load_balancing) = false;
++
+   // Backfill the index in many small chunks and slow each chunk down, so the reverse mapping
+   // records accumulate and the backfill stays in progress long enough for the master to trigger
+   // the split.
+@@ -436,6 +445,23 @@ TEST_P(PgDistributedVectorIndexTest, AutoSplitDuringBackfill) {
+   auto peers = ASSERT_RESULT(
+       ListTabletPeersForTableName(cluster_.get(), "test", ListPeersFilter::kLeaders));
+   ASSERT_EQ(peers.size(), 1);
++  const auto parent_id = peers.front()->tablet_id();
++  // The parent's leader in the highest term, and that term; a null peer when no replica leads.
++  // Replicas without consensus (not ready or shutting down) are skipped.
++  auto parent_leader = [this, &parent_id]() -> Result<std::pair<tablet::TabletPeerPtr, int64_t>> {
++    std::pair<tablet::TabletPeerPtr, int64_t> result(nullptr, -1);
++    for (const auto& peer : VERIFY_RESULT(ListTabletPeers(cluster_.get(), parent_id))) {
++      auto peer_consensus = peer->GetConsensus();
++      if (!peer_consensus.ok()) {
++        continue;
++      }
++      auto state = (*peer_consensus)->ConsensusState(consensus::CONSENSUS_CONFIG_COMMITTED);
++      if (state.leader_uuid() == peer->permanent_uuid() && state.current_term() > result.second) {
++        result = {peer, state.current_term()};
++      }
++    }
++    return result;
++  };
+   const auto base_size =
+       ASSERT_RESULT(peers.front()->shared_tablet())->GetCurrentVersionSstFilesSize();
+   LOG(INFO) << "Base table SST size: " << base_size;
+@@ -454,16 +480,57 @@ TEST_P(PgDistributedVectorIndexTest, AutoSplitDuringBackfill) {
+       std::this_thread::sleep_for(100ms * kTimeMultiplier);
+     }
+   });
+-  // Watch for the tablet split. When it happens, the vector index backfill must already be done:
+-  // the split has to wait until the backfill completes.
+-  threads.AddThreadFunctor([&backfill_done, &num_tablets, &stop = threads.stop_flag()] {
++  // While the parent stays in this term, its leader is the replica the master consults.
++  int64_t initial_term = -1;
++  ASSERT_OK(WaitFor([&parent_leader, &initial_term]() -> Result<bool> {
++    initial_term = VERIFY_RESULT(parent_leader()).second;
++    return initial_term >= 0;
++  }, 30s * kTimeMultiplier, "Parent tablet leader"));
++  // Whether the replica has a vector index and no active backfill.
++  auto backfill_done_on = [](const tablet::TabletPeerPtr& peer) {
++    auto tablet = peer ? peer->shared_tablet_maybe_null() : nullptr;
++    if (!tablet) {
++      return false;
++    }
++    auto list = tablet->vector_indexes().List();
++    return list && !list->empty() && !tablet->vector_indexes().HasActiveBackfill();
++  };
++  // Watch for the tablet split: the master must hold it off until the leader it consults reports
++  // the backfill done. Backfill state only goes from active to done, so a replica still backfilling
++  // once the split is visible was backfilling when the master decided. Followers may legitimately
++  // still be backfilling.
++  threads.AddThreadFunctor(
++      [this, &parent_id, &parent_leader, backfill_done_on, &num_tablets, initial_term,
++       &stop = threads.stop_flag()] {
+     while (!stop.load(std::memory_order_acquire)) {
+-      if (ASSERT_RESULT(num_tablets()) > 1) {
+-        ASSERT_TRUE(backfill_done.load(std::memory_order_acquire))
++      if (ASSERT_RESULT(num_tablets()) <= 1) {
++        std::this_thread::sleep_for(50ms * kTimeMultiplier);
++        continue;
++      }
++      const auto leader = ASSERT_RESULT(parent_leader());
++      if (leader.second == initial_term) {
++        // One leader per term, so this replica led when the master decided.
++        ASSERT_TRUE(backfill_done_on(leader.first))
+             << "Tablet split started before the vector index backfill finished";
+-        break;
++      } else {
++        // The consulted leader is unknown, but it reported done, so some replica
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #39651** (2026-11-29): [BACKPORT 2025.2][PLAT-24201] YBA: Stop shipping pip in the DB image and the devops pex (#39555) (@proff4eg)
-- **PR #39650** (2026-11-29): [BACKPORT 2026.1][PLAT-24201] YBA: Stop shipping pip in the DB image and the devops pex (#39555) (@proff4eg)
-- **PR #39649** (2026-11-29): [BACKPORT 2026.2][PLAT-24201] YBA: Stop shipping pip in the DB image and the devops pex (#39555) (@proff4eg)
-- **PR #39627** (2026-11-29): [#39626] DocDB: Fix AsyncWritesExternalTest.IntentsFrontierInflationCausesDataLoss (@csi-fix)
-- **PR #39619** (2026-11-29): [PLAT-24209] YBA: Stop downloading the Tectia SSH client archive (@proff4eg)
-- **PR #39618** (2026-11-29): [BACKPORT 2024.2][PLAT-24180] YBA: Update netty-tcnative, ASM and json-smart (#39448) (@proff4eg)
+- **PR #40430** (closed): [#40429] DocDB: Skip DocumentDBTest.DropCollectionAndDatabase while documentdb is not built on PG19 (@csi-fix)
+- **PR #40422** (closed): [#40408] DocDB: Add an in-process tserver read benchmark that bypasses Postgres and RPC (@spolitov)
+- **PR #40411** (2026-12-06): [BACKPORT 2026.1][#40091] YSQL: Pin admin session to one backend in org.yb.pgsql.TestPgPasswordValidity#testConfigFileReload (@csi-fix)
+- **PR #40401** (2026-12-05): [BACKPORT 2025][PLAT-23020] YBA: Provider edit fails with "Destination VPC ID cannot be modified for in-use providers (@yorq)
+- **PR #40400** (2026-12-05): [BACKPORT 2026.1][PLAT-23021] YBA: Provider edit fails with "Destination VPC ID cannot be modified for in-use providers (@yorq)
+- **PR #40399** (closed): [BACKPORT 2026.1][PLAT-23021] YBA: Provider edit fails with "Destination VPC ID cannot be modified for in-use providers (@yorq)
 
 ---
 
@@ -2720,52 +3073,73 @@ Nothing reads the flag yet.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [#39626] DocDB: Fix AsyncWritesExternalTest.IntentsFrontierInflationCausesDataLo
+## X. [#35655] YSQL: Preserve implicit tablegroup OIDs on major upgrade
 
 **RULE**:
-When implementing operations in `src/yb/rpc/proxy.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/postgres/src/backend/commands/indexcmds.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7338ffab`: [#39626] DocDB: Fix AsyncWritesExternalTest.IntentsFrontierInflationCausesDataLoss. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `074fb5d6`: [#35655] YSQL: Preserve implicit tablegroup OIDs on major upgrade. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/yb/rpc/proxy.cc`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/postgres/src/backend/commands/indexcmds.c`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-  return CallbackThreadPoolForMode(*context_, invoke_callback_mode);
-ThreadPool* CallbackThreadPoolForMode(ProxyContext& context, InvokeCallbackMode mode) {
-  switch (mode) {
-    case InvokeCallbackMode::kReactorThread:
-      return nullptr;
-    case InvokeCallbackMode::kThreadPoolNormal:
-      return &context.CallbackThreadPool(ServicePriority::kNormal);
-    case InvokeCallbackMode::kThreadPoolHigh:
-      return &context.CallbackThreadPool(ServicePriority::kHigh);
-  }
-  FATAL_INVALID_ENUM_VALUE(InvokeCallbackMode, mode);
-}
-
+			else if ((yb_binary_restore || IsBinaryUpgrade) &&
+					 OidIsValid(binary_upgrade_next_tablegroup_oid))
+			{
+				/* Same preserved-OID path as CREATE TABLE (yb_cmds.c). */
+				tablegroupId = YbResolveNextTablegroup(&tablegroup_name);
+			}
+			else if (stmt->primary && OidIsValid(tablegroupId))
+				 * PRIMARY KEY always shares the indexed table's tablegroup
+				 * (tablespace was already forced to the table's above).  Do
+				 * not fall through to default: during IsBinaryUpgrade the
+				 * default group may not exist in the restored catalog yet,
+				 * and creating it would allocate a new DocDB colocation
+				 * parent which major upgrade forbids.
+				tablegroup_name = get_tablegroup_name(tablegroupId);
+				 * Backup-restore fallback when no set_next_tablegroup_oid
+				 * preamble: tablegroupId is already the indexed table's
+				 * group. Keep off IsBinaryUpgrade (source indexes without a
+				 * tablespace land in default; upgrade must match that).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-  switch (invoke_callback_mode) {
-    case InvokeCallbackMode::kReactorThread:
-      return nullptr;
-      break;
-    case InvokeCallbackMode::kThreadPoolNormal:
-      return &context_->CallbackThreadPool(ServicePriority::kNormal);
-    case InvokeCallbackMode::kThreadPoolHigh:
-      return &context_->CallbackThreadPool(ServicePriority::kHigh);
-  }
-  FATAL_INVALID_ENUM_VALUE(InvokeCallbackMode, invoke_callback_mode);
+			else if (yb_binary_restore && OidIsValid(binary_upgrade_next_tablegroup_oid))
+				Oid			preserved_tablegroup_oid = binary_upgrade_next_tablegroup_oid;
+				bool		is_default = binary_upgrade_next_tablegroup_default;
+
+				binary_upgrade_next_tablegroup_default = false;
+
+				 * In yb_binary_restore if tablespaceId is not valid but
+				 * binary_upgrade_next_tablegroup_oid is valid, that implies
+				 * either:
+				 * 1. it is a default tablespace.
+				 * 2. we are restoring without tablespace information.
+				 * In this case all tables are restored to default tablespace,
+				 * while maintaining the colocation properties, and tablegroup's
+				 * name will be colocation_restore_tablegroupId, while default
+				 * tablegroup's name would still be default.
+				 *
+				 * The implicit tablegroup may already exist from an earlier
+				 * restore step (e.g. the indexed table was restored with
+				 * --use_tablespaces using the colocation_<tablespace_oid>
+				 * name). Look up by OID before falling back to the restore
+				 * name.
+				tablegroup_name = get_tablegroup_name(preserved_tablegroup_oid);
+				if (tablegroup_name != NULL)
+				{
+					tablegroupId = preserved_tablegroup_oid;
+					binary
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7338ffab` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `074fb5d6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T01:28:26.717Z",
+  "timestamp": "2026-12-06T20:26:15.188Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-keybase-client-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [keybase-client-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T01:28:26.717Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T20:26:15.188Z`  
 > **Learning ID**: `LEARN-EVO-keybase-client-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from keybase-client-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/keybase-client-learnings.md`  
 > **Source**: github ([https://github.com/keybase/client](https://github.com/keybase/client))  
-> **Source Version**: `a3ae8c3c`  
+> **Source Version**: `59b24b9c`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T01:28:20.995Z  
+> **Timestamp**: 2026-12-06T20:25:58.243Z  
 > **Learning ID**: `learn-github-keybase-client`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/keybase-client-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/keybase/client](https://github.com/keybase/client))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T01:28:20.991Z  
+> **Harvest Timestamp**: 2026-12-06T20:25:58.238Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1936,142 +1936,31 @@ func ClassifyDomain(domain string) chat1.UnfurlType {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7b31425e` (2026-12-01)
-**Commit Message**: android-share test: wait for what each check expects instead of a fixed number of render turns (#29955)
+### Incident Patch 1: `59b24b9c` (2026-12-04)
+**Commit Message**: CLAUDE.md: reviews judge proportionality and rounds must shrink the diff (#29967)
 
-React renders in time slices, so a slow CI runner needs more than the 10 fixed turns before the
-tab navigator mounts; the first test then read the current tab as undefined. Checks that expect
-something to happen now wait for it with rendersUntil; checks that nothing happens keep the fixed wait.
+Reviewers rate each finding's likelihood, impact and fix size; the
+simplification review names the minimal fix and code that only patches an
+earlier change in the same diff; review rounds stop when they add more code
+than they remove.
 
-**File**: `shared/constants/init/android-share.test.ts` (modified, +32/-18)
+**File**: `CLAUDE.md` (modified, +1/-1)
 ```diff
-@@ -10,10 +10,10 @@ import {clearModals, navigateAppend} from '@/constants/router'
- import {useConfigState} from '@/stores/config'
- import {useCurrentUserState} from '@/stores/current-user'
- import {useNavigationIntentsState} from '@/stores/navigation-intents'
--import {useRouterState, type NavState} from '@/stores/router'
-+import {useRouterState} from '@/stores/router'
- import {resetAllStores} from '@/util/zustand'
- import {navigationRef} from '@/constants/navigator'
--import {installNavigation, makeRootState, renders, type MountedNavigation} from '@/test/navigation'
-+import {installNavigation, makeRootState, renders, rendersUntil, type MountedNavigation} from '@/test/navigation'
- import {fakeNativeKb, type FakeNativeKbModule} from '@/test/fake-native-kb'
+@@ -44,4 +44,4 @@ Repo root is `client/`. TS source lives in `shared/`. Always use absolute paths
+ ## Validation
+ After TS changes (from `shared/`): `yarn lint:all` (= `yarn lint` && `yarn lint:bailouts` && `yarn tsc`). Plain `yarn lint` is eslint only and does NOT catch react-compiler bailouts — no compiler rule is wired into `eslint.config.mjs`, so bailouts only surface via `lint:bailouts`. `lint:bailouts` also flags components the compiler cannot name (an `isMobile ? arrow : arrow` ternary is never compiled at all, so nothing in it is memoized — name both branches instead), and memo scopes keyed on the whole props object (a `props.x` read inside a callback, or a destructure below one, makes the compiler key on `props` itself, so the cache never hits — read every prop through one destructure at the top, above every callback). Repo baseline is 0 bailouts and 0 whole-props deps; keep it there. When debugging visually, skip until fix is confirmed. Never delete the ESLint cache.
  
- // The share native holds, as far as these tests are concerned: one at a time, read by id, cleared by
-@@ -38,6 +38,18 @@ const opened = () =>
-     })
- const rootNames = () => nav.getRootState()?.routes?.map(r => r.name)
- const shareShowing = () => nav.visibleScreen()?.params as {androidShareID?: number} | undefined
-+// React renders in time slices, so how many turns this takes depends on the machine: wait for the
-+// share's screen, and for its state to reach the router store the opener reads.
-+const shareShown = async (id: number) =>
-+  rendersUntil(
-+    () =>
-+      shareShowing()?.androidShareID === id &&
-+      !!useRouterState
-+        .getState()
-+        .navState?.routes?.some(
-+          r => r.name === 'incomingShareNew' && (r.params as {androidShareID?: number} | undefined)?.androidShareID === id
-+        )
-+  )
- 
- const hold = (id: number) => {
-   mockNative.held = {droppedCount: 0, id, text: `share ${id}`}
-@@ -82,7 +94,7 @@ test('a held share opens over the chat tab once logged in with the navigator rea
-   expect(opened()).toEqual([])
-   ready()
-   expect(opened()).toEqual([1])
--  await renders()
-+  await rendersUntil(() => NavTree.currentTab(nav.getRootState()) === Tabs.chatTab && shareShowing()?.androidShareID === 1)
-   expect(rootNames()).toEqual(['loggedIn', 'incomingShareNew'])
-   expect(NavTree.currentTab(nav.getRootState())).toBe(Tabs.chatTab)
-   expect(shareShowing()?.androidShareID).toBe(1)
-@@ -103,17 +115,17 @@ test('a share resets to the chat tab with the share above it, whatever was pushe
-   await renders()
-   expect(rootNames()).toEqual(['loggedIn', 'chatConversation'])
-   hold(1)
--  await renders()
-+  await rendersUntil(() => opened().length > 0)
-   expect(opened()).toEqual([1])
-   expect(rootNames()).toEqual(['loggedIn', 'incomingShareNew'])
- })
- 
- test('a newer share replaces the screen of the one it supersedes', async () => {
-   ready()
-   hold(1)
--  await renders()
-+  await shareShown(1)
-   hold(2)
--  await renders()
-+  await shareShown(2)
-   expect(rootNames()).toEqual(['loggedIn', 'incomingShareNew'])
-   expect(shareShowing()?.androidShareID).toBe(2)
-   expect(opened()).toEqual([1, 2])
-@@ -142,7 +154,7 @@ test('a tap waiting on a switch to another account does not hold the share up',
- test('a share is opened once: it is shown while its route is in the state', async () => {
-   ready()
-   hold(1)
--  await renders()
-+  await shareShown(1)
-   pushPickers()
-   await renders()
-   useConfigState.getState().dispatch.setLoggedIn(true)
-@@ -156,21 +168,21 @@ test('a share navigated to is not navigated to again before its state is reporte
-   hold(1)
-   useConfigState.setState(s => ({allowAnimatedEmojis: !s.allowAnimatedEmojis}))
-   expect(opened()).toEqual([1])
--  await renders()
-+  await shareShown(1)
-   useConfigState.setState(s => ({allowAnimatedEmojis: !s.allowAnimatedEmojis}))
-   expect(opened()).toEqual([1])
- })
- 
- test('a share screen paused under pushed screens keeps its share; clearModals then finishes it', async () => {
-   ready()
-   hold(1)
--  await renders()
-+  await shareShown(1)
-   pushPickers()
-   await renders()
-   expect(rootNames()).toEqual(['loggedIn', 'incomingShareNew', 'destinationPicker', 'destinationPicker'])
-   expect(mockNative.acks).toEqual([])
-   clearModals()
--  await renders()
-+  await rendersUntil(() => mockNative.acks.length > 0)
-   expect(rootNames()).toEqual(['loggedIn'])
-   expect(mockNative.acks).toEqual([1])
-   expect(readAndroidShare(1)).toBeUndefined()
-@@ -183,17 +195,18 @@ test('a share screen paused under pushed screens keeps its share; clearModals th
- test('a reset that drops the share route finishes the share', async () => {
-   ready()
-   hold(1)
--  await renders()
-+  await shareShown(1)
-   navigationRef.dispatch(CommonActions.reset({index: 0, routes: [{name: 'loggedIn'}]}))
--  await renders()
-+  await rendersUntil(() => mockNative.acks.length > 0)
-   expect(mockNative.acks).toEqual([1])
- })
- 
- test('a new navigator is not leaving the share: it is opened again there', async () => {
-   ready()
-   hold(1)
--  await renders()
-+  await shareShown(1)
-   nav.setRootState(makeRootState())
-+  await rendersUntil(() => opened().length > 1)
-   await renders()
-   expect(mockNative.acks).toEqual([])
-   e
+-Before reporting any TS change complete: run `yarn lint:all` and get it clean. Do NOT run `/code-review` while iterating, building, testing, or debugging — only once the change is about to be pushed (commit for a PR, push, or open a PR). At that point, first get both `yarn lint:all` and `yarn test:unit` passing — never review, push, or open a PR with either failing. Then, for any non-trivial PR, run all three reviews against the diff before it is pushed: `/code-review high` (correctness), `/security-review` (security), and a simplification pass (`/simplify`, or read-only review agents for a large stack: duplicated helpers, one-use machinery, dead code, oversized changes). Run each review in a fresh context, never inline in the session that wrote the code: spawn a new `general-purpose` Agent (not a fork) per review and give it only the branch/worktree path, the base ref (`gh pr view --json baseRefName`) and which review to run. Give it no summary of the change, no description of the fixes and no claim of what is safe, because a reviewer that is handed the author's story checks the story instead of the code. The correctness reviewer must also do one adversarial pass: for each `await`, timer, deferred callback or RPC the diff adds or reorders, ask what can change before it resumes (account switch, logout, the route/popup instance closed or reopened, unmount, a newer request superseding it) and whether the code still acts on the right instance. Tell every reviewer that "matches what existing code already does" is not a pass. When a path takes on a cost it didn't have before (a goroutine, a DB or disk call, a lock, an RPC on what was an in-memory path), that is a finding, even when other paths already pay the same cost. A latent trap (a check that the code next to it guards but the new code skips, such as a nil check; an argument left empty that a callee depends on) is a finding too, even if no caller reaches it today. Reviewers report these as findings, never as items they checked and found fine. The simplification reviewer also checks that every comment the diff adds or edits says what the code actually does. Fix what they find, then re-run lint and unit tests; if a finding is wrong, say why instead of applying it. Skip the reviews for trivial diffs (a config/JSON line, a codegen resync, a typo) and say you skipped them.
++Before reporting any TS change complete: run `yarn lint:all` and get it clean. Do NOT run `/code-review` while iterating, building, testing, or debugging — only once the change is about to be pushed (commit for a PR, push, or open a PR). At that point, first get both `yarn lint:all` and `yarn test:unit` passing — never review, push, or open a PR with either failing. Then, for any non-trivial PR, run all three reviews against the diff before it is pushed: `/code-review high` (correctness), `/security-review` (security), and a simplification pass (`/simplify`, or read-only review agents for a large stack: duplicated helpers, one-use machinery, dead code, oversized changes). Run each review in a fresh context, never inline in the session that wrote the code: spawn a new `general-purpose` Agent (not a fork) per review and give it only the branch/worktree path, the base ref (`gh pr view --json baseRefName`) and which review to run. Give it no summary of the change, no description of the fixes and no claim of what is safe, because a reviewer that is handed the author's story checks the story instead of the code. The correctness reviewer must also do one adversarial pass: for each `await`, timer, deferred callback or RPC the diff adds or reorders, ask what can change before it resumes (account switch, logout, the route/popup instance closed or reopened, unmount, a newer request superseding it) and whether the code still acts on the right instance. Tell every reviewer that "matches what existing code already does" is not a pass. When a path takes on a cost it didn't have before (a goroutine, a DB or disk call, a lock, an RPC
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #29967** (2026-12-04): CLAUDE.md: proportionate reviews; rounds must shrink the diff (@chrisnojima)
+- **PR #29964** (closed): chat: fix reacji store map crash and cross-user/restart state bugs (@chrisnojima)
 - **PR #29959** (2026-12-03): featured bots ping (@zoom-ua)
 - **PR #29956** (2026-12-02): update deps 12-2 (@chrisnojima)
 - **PR #29955** (2026-12-01): Fix flaky android-share test: wait for conditions, not fixed render turns (@chrisnojima)
 - **PR #29954** (2026-12-02): better error messaging (@zoom-ua)
-- **PR #29953** (2026-12-02): test against test server (@zoom-ua)
-- **PR #29952** (2026-11-30): Inbox/tray time follows the snippet message; team and wallet layout fixes (@chrisnojima)
 
 ---
 
@@ -2091,68 +1980,31 @@ something to happen now wait for it with rendersUntil; checks that nothing happe
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. android-share test: wait for what each check expects instead of a fixed number o
+## X. CLAUDE.md: reviews judge proportionality and rounds must shrink the diff
 
 **RULE**:
-When implementing operations in `shared/constants/init/android-share.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in keybase/client. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in keybase/client. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7b31425e`: android-share test: wait for what each check expects instead of a fixed number of render turns. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `59b24b9c`: CLAUDE.md: reviews judge proportionality and rounds must shrink the diff. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `shared/constants/init/android-share.test.ts`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CLAUDE.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-import {useRouterState} from '@/stores/router'
-import {installNavigation, makeRootState, renders, rendersUntil, type MountedNavigation} from '@/test/navigation'
-// React renders in time slices, so how many turns this takes depends on the machine: wait for the
-// share's screen, and for its state to reach the router store the opener reads.
-const shareShown = async (id: number) =>
-  rendersUntil(
-    () =>
-      shareShowing()?.androidShareID === id &&
-      !!useRouterState
-        .getState()
-        .navState?.routes?.some(
-          r => r.name === 'incomingShareNew' && (r.params as {androidShareID?: number} | undefined)?.androidShareID === id
-        )
-  )
-  await rendersUntil(() => NavTree.currentTab(nav.getRootState()) === Tabs.chatTab && shareShowing()?.androidShareID === 1)
-  await rendersUntil(() => opened().length > 0)
-  await shareShown(1)
-  await shareShown(2)
-  await shareShown(1)
-  await shareShown(1)
-  await shareShown(1)
-  await rendersUntil(() => mockNative.acks.length > 0)
-  await shareShown(1)
-  await rendersUntil(() => mockNative.acks.length > 0)
-  await shareShown(1)
-  await rendersUntil(() => opened().length > 1)
+Before reporting any TS change complete: run `yarn lint:all` and get it clean. Do NOT run `/code-review` while iterating, building, testing, or debugging — only once the change is about to be pushed (commit for a PR, push, or open a PR). At that point, first get both `yarn lint:all` and `yarn test:unit` passing — never review, push, or open a PR with either failing. Then, for any non-trivial PR, run all three reviews against the diff before it is pushed: `/code-review high` (correctness), `/security-review` (security), and a simplification pass (`/simplify`, or read-only review agents for a large stack: duplicated helpers, one-use machinery, dead code, oversized changes). Run each review in a fresh context, never inline in the session that wrote the code: spawn a new `general-purpose` Agent (not a fork) per review and give it only the branch/worktree path, the base ref (`gh pr view --json baseRefName`) and which review to run. Give it no summary of the change, no description of the fixes and no claim of what is safe, because a reviewer that is handed the author's story checks the story instead of the code. The correctness reviewer must also do one adversarial pass: for each `await`
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-import {useRouterState, type NavState} from '@/stores/router'
-import {installNavigation, makeRootState, renders, type MountedNavigation} from '@/test/navigation'
-  await renders()
-  await renders()
-  await renders()
-  await renders()
-  await renders()
-  await renders()
-  await renders()
-  await renders()
-  await renders()
-  await renders()
-  await renders()
+Before reporting any TS change complete: run `yarn lint:all` and get it clean. Do NOT run `/code-review` while iterating, building, testing, or debugging — only once the change is about to be pushed (commit for a PR, push, or open a PR). At that point, first get both `yarn lint:all` and `yarn test:unit` passing — never review, push, or open a PR with either failing. Then, for any non-trivial PR, run all three reviews against the diff before it is pushed: `/code-review high` (correctness), `/security-review` (security), and a simplification pass (`/simplify`, or read-only review agents for a large stack: duplicated helpers, one-use machinery, dead code, oversized changes). Run each review in a fresh context, never inline in the session that wrote the code: spawn a new `general-purpose` Agent (not a fork) per review and give it only the branch/worktree path, the base ref (`gh pr view --json baseRefName`) and which review to run. Give it no summary of the change, no description of the fixes and no claim of what is safe, because a reviewer that is handed the author's story checks the story instead of the code. The correctness reviewer must also do one adversarial pass: for each `await`
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7b31425e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `59b24b9c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

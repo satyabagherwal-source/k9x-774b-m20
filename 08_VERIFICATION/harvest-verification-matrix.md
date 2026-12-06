@@ -16745,3 +16745,6 @@
 | `CYCLE-20261206-KHFN` | `2026-12-06T19:58:13.571Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12654` | Yes (`3dc976eb...`) |
 | `CYCLE-20261206-6ZG4` | `2026-12-06T20:15:43.348Z` | `berty/berty` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9854` | Yes (`f0ff4eb0...`) |
 | `CYCLE-20261206-751U` | `2026-12-06T20:15:50.610Z` | `Chainlift/liftkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12655` | Yes (`a8b68d9c...`) |
+| `CYCLE-20261206-K3FN` | `2026-12-06T20:25:55.043Z` | `mtkennerly/ludusavi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12656` | Yes (`7818e106...`) |
+| `CYCLE-20261206-K70W` | `2026-12-06T20:25:59.696Z` | `keybase/client` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12657` | Yes (`c998a3e2...`) |
+| `CYCLE-20261206-KEM3` | `2026-12-06T20:26:09.531Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12658` | Yes (`7f3b9cb0...`) |

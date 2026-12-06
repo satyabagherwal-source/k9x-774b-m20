@@ -4403,10 +4403,10 @@
     "repository": "keybase/client",
     "platform": "github",
     "sourceUrl": "https://github.com/keybase/client",
-    "sourceVersion": "a3ae8c3c",
+    "sourceVersion": "59b24b9c",
     "license": "BSD-3-Clause",
-    "contentHash": "63d6b52d432cdc54b3bc5ffd2110844feba9bcf67d33a7b183443f654f0af8b6",
-    "lastHarvestedAt": "2026-12-04T01:28:22.309Z",
+    "contentHash": "c998a3e2d8ddd1542d3b76f7ba5e1dbb1843359a9153e920cc127abffb216f58",
+    "lastHarvestedAt": "2026-12-06T20:25:59.702Z",
     "learningId": "learn-github-keybase-client"
   },
   "sealerio-sealer": {
@@ -4943,10 +4943,10 @@
     "repository": "mtkennerly/ludusavi",
     "platform": "github",
     "sourceUrl": "https://github.com/mtkennerly/ludusavi",
-    "sourceVersion": "d4d72396",
+    "sourceVersion": "831208df",
     "license": "MIT",
-    "contentHash": "175e38f4f9ec50e2c92fd52763f0bc5cd0676a253e073d996477230710337b8c",
-    "lastHarvestedAt": "2026-12-05T11:47:43.252Z",
+    "contentHash": "7818e1061374326fb618840cbf7bda415fa5061b1a416b18415f620faccc003a",
+    "lastHarvestedAt": "2026-12-06T20:25:55.049Z",
     "learningId": "learn-github-mtkennerly-ludusavi"
   },
   "nativewind-nativewind": {
@@ -5323,10 +5323,10 @@
     "repository": "yugabyte/yugabyte-db",
     "platform": "github",
     "sourceUrl": "https://github.com/yugabyte/yugabyte-db",
-    "sourceVersion": "0cb46741",
+    "sourceVersion": "074fb5d6",
     "license": "NOASSERTION",
-    "contentHash": "d7f8477ebe6fb15b96aa3633cdef33762c77b5b5d843e7e466d1bf160f2a931b",
-    "lastHarvestedAt": "2026-12-05T18:39:48.201Z",
+    "contentHash": "7f3b9cb022d393e5ea360525599b352260e4c1fd60711010250899e0bb06fc2a",
+    "lastHarvestedAt": "2026-12-06T20:26:09.536Z",
     "learningId": "learn-github-yugabyte-yugabyte-db"
   },
   "react95-react95": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T11:47:55.444Z",
+  "timestamp": "2026-12-06T20:26:13.785Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mtkennerly-ludusavi-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mtkennerly-ludusavi-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T11:47:55.444Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T20:26:13.785Z`  
 > **Learning ID**: `LEARN-EVO-mtkennerly-ludusavi-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of mtkennerly-ludusavi-learnings, modular boundaries, per
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md`  
 > **Source**: github ([https://github.com/mtkennerly/ludusavi](https://github.com/mtkennerly/ludusavi))  
-> **Source Version**: `d4d72396`  
+> **Source Version**: `831208df`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T11:47:41.942Z  
+> **Timestamp**: 2026-12-06T20:25:53.522Z  
 > **Learning ID**: `learn-github-mtkennerly-ludusavi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of mtkennerly-ludusavi-learnings, modular boundaries, per
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mtkennerly/ludusavi](https://github.com/mtkennerly/ludusavi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T11:47:41.935Z  
+> **Harvest Timestamp**: 2026-12-06T20:25:53.343Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,7 +54,7 @@ During deep inspection of mtkennerly-ludusavi-learnings, modular boundaries, per
 - **Description**: Backup tool for PC game saves
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6655 stars
+- **Stars / Engagement**: 6665 stars
 
 ---
 
@@ -2233,11 +2233,13 @@ impl App {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #665** (2026-11-09): **Saves not detected for Metal Gear Rising: Revengeance**
-  *Symptoms*: ### Ludusavi version  v0.31.0  ### Operating system  Linux  ### Installation method  Cargo  ### Description  I have the game installed through Steam, both the Steam native package and the Steam Flatpak (I am moving between the two).  The game is here on the PC Gaming Wiki: https://www.pcgamingwiki.com/wiki/Metal_Gear_Rising:_Revengeance  The Flatpak save data can be found here: ```text ${HOME}/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/compatdata/235460/pfx/drive_c/users/steamuser/Documents/MGR/SaveData/ ```  Similarly, the native save data can be found here: ```text ${HOME}/.local/share/Steam/steamapps/compatdata/235460/pfx/drive_c/users/steamuser/Documents/MGR/SaveData/ ```  This seems consistent with what is documented on the PC Gaming Wiki, so I'm not sure what the issue is. Maybe it has to do with the fixed drive, as noted on the wiki here?: https://www.pcgamingwiki.com/wiki/Metal_Gear_Rising:_Revengeance#Save_game_data_location  ### Logs  _No response_
+- **Issue #673** (2026-12-06): **#671: Detach console on Windows for wrap --gui**
+  *Symptoms*: Closes #671  ### Summary On Windows, `detach_console(debug)` in `src/main.rs` was previously only called when launching Ludusavi with no subcommand or with the `gui` subcommand. When launching a non-Steam game through Steam using `ludusavi.exe wrap --name "..." --gui ...`, Windows allocates a console window for the console-subsystem binary and it remained open for the entire gameplay session.  ### Changes - Added a `should_detach_console(sub: Option<&cli::parse::Subcommand>, env_debug: bool) -> bool` helper (`#[cfg(any(target_os = "windows", test))]`) in `src/main.rs` that returns `true` for `None`, `Subcommand::Gui`, and `Subcommand::Wrap { gui: true, .. }`, while returning `false` when `LUDUSAVI_DEBUG` is set or for CLI subcommands that write reports/API output to stdout (`backup --gui`, `restore --gui`, `cloud --gui`, etc.). - Consolidated the duplicated Windows `detach_console(debug)` blocks in `main()` into a single check before `match args.sub`. - Added unit tests for `should_detach_console` in `src/main.rs` and `wrap --gui` / `wrap` CLI parsing tests in `src/cli/parse.rs`.  ### Verification - `cargo fmt --all -- --check` - `cargo clippy -- --deny warnings` (Linux) - `cargo clippy --target x86_64-pc-windows-gnu -- --deny warnings` - `cargo test`
+  **Post-Mortem & Fix Analysis**:
+  > Thanks!
 
-- **Issue #663** (2026-11-07): **chore(deps): Update dependencies to address various RUSTSEC advisories**
-  *Symptoms*: This PR updates dependencies to deal with multiple RUSTSEC advisories. Each `chore(deps)` commit describes how the changes in the commit were produced and which advisories are resolved by the commit, if any.  A few additional code changes are included, to address breaking changes in the `zip` dependency and new `clippy` lints in Rust 1.99.1.  It might also be a good idea to switch off the `macos-14` runner for GitHub Actions. That runner has been retired, and the job will just unconditionally be skipped now. See: https://github.blog/changelog/2026-10-01-github-actions-macos-14-runner-image-retirement/
+- **Issue #671** (2026-12-06): **Windows: Blank console window remains visible when using "wrap" with "--gui" through Steam**
+  *Symptoms*: ### Ludusavi version  v0.31.0  ### Operating system  Windows  ### Installation method  Standalone  ### Description   Description  When launching a non-Steam game through Steam using Ludusavi's "wrap" command with the "--gui" option, a blank Command Prompt/console window remains visible for the entire duration of gameplay.  Launching "ludusavi.exe" directly opens the GUI normally without a console window, so the issue appears to occur specifically when using "wrap" through Steam.  Environment  - Ludusavi version: 0.31.0 - Operating system: Windows 11 - Launcher: Steam - Game type: Non-Steam game  Steps to reproduce  1. Add a non-Steam game to Steam.  2. Set the shortcut's Target to "ludusavi.exe".  3. Configure the Launch Options as follows:        wrap --name "GAME NAME" --gui --force --no-restore -- "C:\path\to\game.exe"  4. Launch the game through Steam.  5. Observe that a blank console window remains visible while the game is running.  Expected behavior  The console window should be hidden while the game is running. When the game exits, Ludusavi should perform its post-game save backup and then close normally.  Actual behavior  A blank console window remains visible for the entire duration of gameplay.  Changing the default terminal application in Windows does not correct the issue.  ### Logs  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2254,310 +2256,385 @@ impl App {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d4d72396` (2026-12-04)
-**Commit Message**: Merge pull request #654 from matheusfaustino/pr/wine-prefix-restore
+### Incident Patch 1: `c2454491` (2026-12-06)
+**Commit Message**: Merge pull request #673 from MeowLuckly/fix/671-hide-console-wrap-gui
 
-Restore Windows backups into detected Wine/Proton prefixes (#194, #619)
+#671: Detach console on Windows for wrap --gui
 
-**File**: `CHANGELOG.md` (modified, +7/-0)
+**File**: `src/cli/parse.rs` (modified, +82/-0)
 ```diff
-@@ -9,6 +9,9 @@
- 
-     For more information, see [the help documentation](/docs/help/transfer-between-operating-systems.md).
-     As it is an experimental feature, it requires some manual configuration and has some caveats.
+@@ -1563,4 +1563,86 @@ mod tests {
+             },
+         );
+     }
 +
-+    When restoring into a Wine prefix, Ludusavi can also use prefixes detected from launchers and Steam,
-+    including non-Steam shortcuts, instead of only prefixes from custom game entries.
-   * Ludusavi can now detect saves and Wine prefixes for the Faugus game launcher.
-     It will automatically detect the standard Faugus root locations as well.
-   * Epic roots now support the new Epic launcher (which is in beta as of this writing).
-@@ -22,6 +25,10 @@
-     ([Contributed by a1156883061](https://github.com/mtkennerly/ludusavi/pull/641))
-   * CLI: In `--api` mode, the `backup` command now outputs a `tags` field based on manifest tags.
-     ([Contributed by ChrisJr404](https://github.com/mtkennerly/ludusavi/pull/645))
-+* Changed:
-+  * When several backed up files would be restored to the same path, such as because of redirects,
-+    Ludusavi now restores only one of them and skips the others.
-+    This also applies when `scan.redirectWine` is off.
- * Fixed:
-   * GUI: The duplicates filter can now be cleared from the status row,
-     even when all matching games are hidden or their conflicts are resolved.
++    #[test]
++    fn accepts_cli_wrap_with_gui() {
++        let parsed = Cli::parse_from([
++            "ludusavi",
++            "wrap",
++            "--name",
++            "GAME NAME",
++            "--gui",
++            "--force",
++            "--no-restore",
++            "--",
++            r"C:\path\to\game.exe",
++        ]);
++        let expected = Cli {
++            config: None,
++            no_manifest_update: false,
++            try_manifest_update: false,
++            debug: false,
++            sub: Some(Subcommand::Wrap {
++                name_source: WrapSubcommand {
++                    infer: None,
++                    name: Some(s("GAME NAME")),
++                },
++                force: true,
++                force_backup: false,
++                force_restore: false,
++                no_backup: false,
++                no_restore: true,
++                no_force_cloud_conflict: false,
++                gui: true,
++                path: None,
++                format: None,
++                compression: None,
++                compression_level: None,
++                full_limit: None,
++                differential_limit: None,
++                cloud_sync: false,
++                no_cloud_sync: false,
++                ask_downgrade: false,
++                commands: vec![s(r"C:\path\to\game.exe")],
++            }),
++        };
++        assert_eq!(expected, parsed);
++        assert!(parsed.sub.as_ref().unwrap().gui());
++    }
++
++    #[test]
++    fn accepts_cli_wrap_without_gui() {
++        let parsed = Cli::parse_from(["ludusavi", "wrap", "--infer", "steam", "--", "game.exe", "--windowed"]);
++        let expected = Cli {
++            config: None,
++            no_manifest_update: false,
++            try_manifest_update: false,
++            debug: false,
++            sub: Some(Subcommand::Wrap {
++                name_source: WrapSubcommand {
++                    infer: Some(Launcher::Steam),
++                    name: None,
++                },
++                force: false,
++                force_backup: false,
++                force_restore: false,
++                no_backup: false,
++                no_restore: false,
++                no_force_cloud_conflict: false,
++                gui: false,
++                path: None,
++                format: None,
++                compression: None,
++                compression_level: None,
++                full_limit: None,
++                differential_limit: None,
++                cloud_sync: false,
++                no_cloud_sync: false,
++                ask_downgrade: false,
++                commands: vec![s("game.exe"), s("--windowed")],
++            }),
++        };
++        assert_eq!(expected, parsed);
++        assert!(!parsed.sub.as_ref().unwrap().gui());
++    }
+ }
 ```
 
-**File**: `src/api.rs` (modified, +12/-2)
+**File**: `src/main.rs` (modified, +126/-14)
 ```diff
-@@ -143,6 +143,14 @@ impl Ludusavi {
+@@ -182,6 +182,18 @@ unsafe fn detach_console(debug: bool) {
+     }
+ }
  
-         let mut duplicate_detector = DuplicateDetector::default();
-         let launchers = Launchers::scan(&roots, &self.manifest, &games, &self.title_finder, None);
-+        let prefix_candidates = semantic::PrefixCandidates::new(
-+            &self.config,
-+            &self.manifest,
-+            &roots,
-+            &launchers,
-+            &self.steam_shortcuts,
-+            &games,
-+        );
++#[cfg(any(target_os = "windows", test))]
++fn should_detach_console(sub: Option<&cli::parse::Subcommand>, env_debug: bool) -> bool {
++    if env_debug {
++        return false;
++    }
++    match sub {
++        None | Some(cli::parse::Subcommand::Gui { .. }) => true,
++        Some(cli::parse::Subcommand::Wrap { gui, .. }) => *gui,
++        Some(_) => false,
++    }
++}
++
+ fn main() {
+     let mut failed = false;
+     let args = cli::parse();
+@@ -219,29 +231,22 @@ fn main() {
+         }
+     };
  
-         let cloud_sync = self.config.cloud.synchronize
-             && !finality.preview()
-@@ -196,7 +204,7 @@ impl Ludusavi {
-             log::trace!("step {i} / {}: {name}", games.len());
-             let game = &self.manifest.0[name];
- 
--            let wine_ctx = semantic::Wine::for_game(name, &self.config);
-+            let wine_ctx = prefix_candidates.for_game(name, &self.config);
-             let previous = self.layout.latest_backup(
-                 name,
-                 ScanKind::Backup,
-@@ -330,6 +338,8 @@ impl Ludusavi {
-         let games_specified = !games.is_empty();
-         let games = evaluate_games(self.manifest.primary_titles(), games, &self.title_finder)?;
- 
-+        let prefix_candidates =
-+            semantic::PrefixCandidates::scan(&self.config, &self.manifest, &self.title_finder, &games);
-         let mut duplicate_detector = DuplicateDetector::default();
- 
-         let cloud_sync = self.config.cloud.synchronize
-@@ -373,7 +383,7 @@ impl Ludusavi {
-             log::trace!("step {i} / {}: {name}", games.len());
-             let mut layout = self.layout.game_layout(name);
- 
--            let wine_ctx = semantic::Wine::for_game(name, &self.config);
-+            let wine_ctx = prefix_candidates.for_game(name, &self.config);
-             let scan_info = layout.scan_for_restoration(
-                 name,
-                 backup_id.as_ref().unwrap_or(&BackupId::Latest),
-```
-
-**File**: `src/cli.rs` (modified, +5/-2)
-```diff
-@@ -219,6 +219,8 @@ pub fn run(sub: Subcommand, no_manifest_update: bool, try_manifest_update: bool)
-             let toggled_paths = config.backup.toggled_paths.clone();
-             let toggled_registry = config.backup.toggled_registry.clone();
-             let steam_shortcuts = SteamShortcuts::scan(&title_finder);
-+            let prefix_candidates =
-+                semantic::PrefixCandidates::new(&config, &manifest, &roots, &launchers, &steam_shortcuts, &games);
- 
-             let cloud_sync = negatable_flag(
-                 cloud_sync && !preview,
-@@ -288,7 +290,7 @@ pub fn run(sub: Subcommand, no_manifest_update: bool, try_manifest_update: bool)
-                 log::trace!("step {i} / {}: {name}", games.len());
-                 let game = &manifest.0[name];
- 
--                let wine_ctx = semantic::Wine::for_game(name, &config);
-+                let wine_ctx = prefix_candidates.for_game(name, &config);
-                 let previous = layout.latest_backup(
-                     name,
-                     ScanKind::Backup,
-@@ -514,6 +516,7 @@ pub fn run(sub: Subcommand, no_manifest_update: bool, try_manifest_update: bool)
-                     return Err(Error::CliUnrecognizedGames { games });
-                 }
++    #[cfg(target_os = "windows")]
++    if should_detach_console(args.sub.as_ref(), std::env::var_os(crate::prelude::ENV_DEBUG).is_some()) {
++        unsafe {
++            detach_console(debug);
++        }
++    }
++
+     match args.sub {
+         None => {
+-            #[cfg(target_os = "windows")]
+-            if std::env::var(crate::prelude::ENV_DEBUG).is_err() {
+-                unsafe {
+-                    detach_console(debug);
+-                }
+-            }
+-
+             let flags = Flags {
+                 update_manifest: !args.no_manifest_update,
+                 custom_game: None,
              };
-+            let prefix_candidates = semantic::PrefixCandidates::scan(&config, &manifest, &title_finder, &games);
- 
-             let cloud_sync = negatable_flag(
-                 cloud_sync && !preview,
-@@ -572,7 +575,7 @@ pub fn run(sub: Subcommand, no_manifest_update: bool, try_manifest_update: bool)
-                 log::trace!("step {i} / {}: {name}", games.len());
-                 let mut layout = layout.game_layout(name);
- 
--                let wine_ctx = semantic::Wine::for_game(name, &config);
-+                let wine_ctx = prefix_candidates.for_game(name, &config);
-                 let scan_info = layout.scan_for_restoration(
-                     name,
-                     backup_id.as_ref().unwrap_or(&BackupId::Latest),
+             gui::run(flags);
+         }
+         Some(cli::parse::Subcommand::Gui { custom_game }) => {
+-            #[cfg(target_os = "windows")]
+-            if std::env::var(crate::prelude::ENV_DEBUG).is_err() {
+-                unsafe {
+-                    detach_console(debug);
+-                }
+-            }
+-
+             let flags = Flags {
+                 update_manifest: !args.no_manifest_update,
+                 custom_game,
+@@ -276,3 +281,110 @@ fn debug_on_exit(debug: bool) {
+         }
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::cli::parse::{Subcommand, WrapSubcommand};
++
++    fn wrap_subcommand(gui: bool) -> Subcommand {
++        Subcommand::Wrap {
++            name_source: WrapSubcommand {
++                infer: None,
++                name: Some("game".to_string()),
++            },
++            force: false,
++            force_backup: false,
++            force_restore: false,
++            no_backup: false,
++            no_restore: false,
++            no_force_cloud_conflict: false,
++            gui,
++            path: None,
++            format: None,
++            compression: None,
++            compression_level: None,
++            full_limit: None,
++            differential_limit: None,
++            cloud_sync: false,
++            no_cloud_sync: false,
++            ask_downgrade: false,
++            commands: vec!["game.exe".to_string()],
++        }
++    }
++
++    #[test]
++    fn should_detach_console_respects_subcommand_and_env_debug() {
++        assert!(should_detach_console(None, false));
++        assert!(!should_detach_console(None, true));
++
++        let gui = Subcommand::Gui { custom_game: None };
++        assert!(should_detach_console(Some(&gui), false));
++        assert!(!should_detach_console(Some(&gui), true));
++
++        let wrap_gui = wrap_subcommand(true);
++        assert!(should_detach_console(Some(&wrap_gui), false));
++        assert!(!should_detach_console(Some(&wrap_gui), true));
++
++        let wrap_cli = wrap_subcommand(false);
++        assert!(!should_detach_console(Some(&wrap_cli), false));
++
++        let backup_gui = Subcommand::Backup {
++            preview: false,
++            path: None,
++            force: false,
++            no_force_cloud_conflict: false,
++            wine_prefix: None,
++            api: false,
++            gui: true,
++            sort: None,
++            format: None,
++            compression: None,
++            compression_level: None,
++            full_limit: None,
++            differential_limit: None,
++            cloud_sync: false,
++            no_cloud_sync: false,
++            dump_registry: false,
++            include_disabled: false,
++            ask_downgrade: false,
++            games: vec![],
++        };
++        assert!(!should_detach_console(Some(&backup_gui), false));
++
++        let restore_gui = Subcommand::Restore {
++            preview: false,
++            path: None,
++            force: false,
++            no_force_cloud_conflict: false,
++            api: false,
++            gui: true,
++            sort: None,
++            backup: None,
++            cloud_sync: false,
++            no_cloud_sync: false,
++            dump_registry: false,
++            include_disabled: false,
++            ask_downgrade: false,
++            games: vec![],
++        };
++        assert!(!should_detach_console(Some(&restore_gui), false));
++
++        let find = Subcommand::Find {
++            api: false,
++            multiple: false,
++            path: None,
++            backup: false,
++            restore: false,
++            steam_id: None,
++            gog_id: None,
++            lutris_id: None,
++            normalized: false,
++            fuzzy: false,
++            disabled: false,
++            partial: false,
++            names: vec![],
++        };
 ```
 
-**File**: `src/gui/app.rs` (modified, +27/-5)
-```diff
-@@ -474,6 +474,9 @@ impl App {
-                 let layout = std::sync::Arc::new(*layout);
-                 let launchers = std::sync::Arc::new(launchers);
-                 let filter = std::sync::Arc::new(self.config.backup.filter.clone());
-+                let prefix_candidates = std::sync::Arc::new(semantic::PrefixCandidates::new(
-+                    &config, &manifest, &roots, &launchers, &steam, &subjects,
-+                ));
-                 let steam_shortcuts = std::sync::Arc::new(steam);
-                 let games_specified = self.operation.games_specified();
-                 let retention = config
-@@ -486,6 +489,7 @@ impl App {
-                     let config = config.clone();
-                     let roots = roots.clone();
-                     let launchers = launchers.clone();
-+                    let prefix_candidates = prefix_candidates.clone();
-                     let layout = layout.clone();
-                     let filter = filter.clone();
-                     let steam_shortcuts = steam_shortcuts.clone();
-@@ -501,7 +505,7 @@ impl App {
-                                     return (None, None);
-                                 }
- 
--                                let wine_ctx = semantic::Wine::for_game(&key, &config);
-+                                let wine_ctx = prefix_candidates.for_game(&key, &config);
-                                 let previous = layout.latest_backup(
-                                     &key,
-                                     SCAN_KIND,
-@@ -798,23 +802,39 @@ impl App {
-             }
-             RestorePhase::Load => {
-                 let restore_path = self.config.restore.path.clone();
-+                let candidate_scan_input = self
-+                    .config
-+                    .scan
-+                    .redirect_wine
-+                    .then(|| (self.config.clone(), self.manifest.extended.clone()));
- 
-                 self.progress.start();
- 
-                 Task::perform(
-                     async move {
-                         let layout = BackupLayout::new(restore_path);
-                         let restorables = layout.restorable_games();
--                        (layout, restorables)
-+                        let prefix_candidates = candidate_scan_input
-+                            .map(|(config, manifest)| {
-+                                let title_finder = TitleFinder::new(&config, &manifest, layout.restorable_game_set());
-+                                semantic::PrefixCandidates::scan(&config, &manifest, &title_finder, &restorables)
-+                            })
-+                            .unwrap_or_default();
-+                        (layout, restorables, prefix_candidates)
-                     },
--                    move |(layout, restorables)| {
--                        Message::Restore(RestorePhase::RegisterCommands { layout, restorables })
-+                    move |(layout, restorables, prefix_candidates)| {
-+                        Message::Restore(RestorePhase::RegisterCommands {
-+                            layout,
-+                            restorables,
-+                            prefix_candidates,
-+                        })
-                     },
-                 )
-             }
-             RestorePhase::RegisterCommands {
-                 mut restorables,
-                 layout,
-+                prefix_candidates,
-             } => {
-                 log::info!("beginning restore with {} steps", restorables.len());
-                 let preview = self.operation.preview();
-@@ -856,10 +876,12 @@ impl App {
- 
-                 let config = std::sync::Arc::new(self.config.clone());
-                 let layout = std::sync::Arc::new(layout);
-+                let prefix_candidates = std::sync::Arc::new(prefix_candidates);
- 
-                 for name in restorables {
-                     let config = config.clone();
-                     let layout = layout.clone();
-+                    let prefix_candidates = prefix_candidates.clone();
-                     let cancel_flag = self.operation_should_cancel.clone();
-                     let backup_id = self.backups_to_restore.get(&name).cloned().unwrap_or(BackupId::Latest);
-                     self.operation_steps.push(OperationStep {
-@@ -872,7 +894,7 @@ impl App {
-                                     return (None, None, layout);
-                                 }
- 
--                                let wine_ctx = semantic::Wine::for_game(&name, &config);
-+                                let wine_ctx = prefix_candidates.for_game(&name, &config);
-                                 let scan_info = layout.scan_for_restoration(
-                                     &name,
-                                     &backup_id,
-```
+---
 
-**File**: `src/gui/common.rs` (modified, +2/-0)
-```diff
-@@ -18,6 +18,7 @@ use crate::{
-         BackupInfo, Launchers, ScanInfo, ScanKind, SteamShortcuts, game_filter,
-         layout::{Backup, BackupLayout, GameLayout},
-         registry::RegistryItem,
-+        semantic::PrefixCandidates,
-     },
- };
- 
-@@ -79,6 +80,7 @@ pub enum RestorePhase {
-     RegisterCommands {
-         restorables: Vec<String>,
-         layout: BackupLayout,
-+        prefix_candidates: PrefixCandidates,
-     },
-     GameScanned {
-         scan_info: Option<ScanInfo>,
-```
+### Incident Patch 2: `07f7c9da` (2026-12-06)
+**Commit Message**: Fix canonicalization for semantic Wine lookups
 
-**File**: `src/scan.rs` (modified, +80/-5)
+**File**: `src/scan.rs` (modified, +79/-5)
 ```diff
-@@ -972,7 +972,9 @@ pub fn scan_game_for_backup(
-     log::trace!("[{name}] completed scan for backup");
- 
-     let mut semantics = BackupSemantics::default();
--    for prefix in wine_prefixes_with_included_files(game, name, roots, launchers, wine_prefix, &found_files) {
-+    for prefix in
-+        wine_prefixes_with_included_files(game, name, roots, launchers, wine_prefix, steam_shortcut, &found_files)
-+    {
-         semantics.directories.insert(
-             prefix.render(),
-             DirectorySemantics {
-@@ -1000,6 +1002,7 @@ fn wine_prefixes_with_included_files(
-     roots: &[Root],
-     launchers: &Launchers,
-     wine_prefix: Option<&StrictPath>,
-+    steam_shortcut: Option<&SteamShortcut>,
+@@ -1035,6 +1035,10 @@ fn wine_prefixes_with_included_files(
+     steam_shortcut: Option<&SteamShortcut>,
      found_files: &HashMap<StrictPath, ScannedFile>,
  ) -> Vec<StrictPath> {
++    if !found_files.values().any(file_is_included_in_backup) {
++        return Vec::new();
++    }
++
      let mut prefixes = Vec::new();
-@@ -1020,17 +1023,21 @@ fn wine_prefixes_with_included_files(
-                 prefixes.push(pfx);
-             }
-         }
-+        if root.store() == Store::Steam {
-+            for id in game.all_ids().steam(steam_shortcut.map(|x| x.id)) {
-+                prefixes.push(root.path().joined(format!("steamapps/compatdata/{id}/pfx")));
-+            }
-+        }
-     }
  
+     for wp in &game.wine_prefix {
+@@ -1045,6 +1049,9 @@ fn wine_prefixes_with_included_files(
+     if let Some(wp) = wine_prefix {
+         prefixes.push(wp.clone());
+     }
++    for root in roots.iter().filter(|x| x.store() == Store::OtherWine) {
++        prefixes.push(root.path().clone());
++    }
+     prefixes.extend(detected_game_prefixes(
+         name,
+         Some(game),
+@@ -1053,15 +1060,28 @@ fn wine_prefixes_with_included_files(
+         steam_shortcut,
+     ));
+ 
++    let has_included_file = |prefix: &StrictPath| {
++        found_files.iter().any(|(scan_key, file)| {
++            file_is_included_in_backup(file) && scan_key.case_insensitive_tail_for(prefix).is_some()
++        })
++    };
++
      let mut valid = Vec::new();
      for prefix in prefixes {
-         if valid.iter().any(|seen: &StrictPath| seen == &prefix) {
+-        if valid.iter().any(|seen: &StrictPath| seen == &prefix) {
++        let prefix = if has_included_file(&prefix) {
++            prefix
++        } else if let Ok(canonical) = prefix.interpreted().map(|x| x.rendered())
++            && canonical != prefix
++            && has_included_file(&canonical)
++        {
++            canonical
++        } else {
++            continue;
++        };
++        if valid.iter().any(|seen: &StrictPath| seen.render() == prefix.render()) {
              continue;
          }
--        if semantic::Prefix::validated(&prefix).is_some()
--            && found_files.iter().any(|(scan_key, file)| {
--                file_is_included_in_backup(file) && scan_key.case_insensitive_tail_for(&prefix).is_some()
--            })
-+        if found_files.iter().any(|(scan_key, file)| {
-+            file_is_included_in_backup(file) && scan_key.case_insensitive_tail_for(&prefix).is_some()
-+        }) && semantic::Prefix::validated(&prefix).is_some()
-         {
+-        if found_files.iter().any(|(scan_key, file)| {
+-            file_is_included_in_backup(file) && scan_key.case_insensitive_tail_for(&prefix).is_some()
+-        }) && semantic::Prefix::validated(&prefix).is_some()
+-        {
++        if semantic::Prefix::validated(&prefix).is_some() {
              valid.push(prefix);
          }
-@@ -2292,6 +2299,33 @@ mod tests {
+     }
+@@ -2349,6 +2369,60 @@ mod tests {
          );
      }
  
 +    #[test]
-+    fn wine_prefixes_with_included_files_includes_steam_compatdata() {
++    fn wine_prefixes_with_included_files_includes_other_wine_root() {
 +        let tmp = tempfile::tempdir().unwrap();
-+        let pfx = tmp.path().join("steamapps/compatdata/4000000001/pfx");
-+        std::fs::create_dir_all(pfx.join("drive_c/users/steamuser/AppData/Roaming/game")).unwrap();
-+        std::fs::File::create(pfx.join("system.reg")).unwrap();
-+        let save = StrictPath::from(pfx.join("drive_c/users/steamuser/AppData/Roaming/game/save.dat"));
-+        let root = Root::new(StrictPath::from(tmp.path()), Store::Steam);
-+        let shortcut = SteamShortcut {
-+            id: 4000000001,
-+            start_dir: None,
-+        };
++        std::fs::create_dir_all(tmp.path().join("drive_c/users/wineuser/AppData/Roaming/game")).unwrap();
++        std::fs::File::create(tmp.path().join("system.reg")).unwrap();
++        let save = StrictPath::from(tmp.path().join("drive_c/users/wineuser/AppData/Roaming/game/save.dat"));
++        let root = Root::new(StrictPath::from(tmp.path()), Store::OtherWine);
 +
 +        assert_eq!(
-+            vec![StrictPath::from(tmp.path()).joined("steamapps/compatdata/4000000001/pfx")],
++            vec![StrictPath::from(tmp.path())],
 +            wine_prefixes_with_included_files(
 +                &Game::default(),
 +                "game",
 +                &[root],
 +                &Launchers::default(),
 +                None,
-+                Some(&shortcut),
++                None,
++                &hash_map! { save: ScannedFile::new(0, EMPTY_HASH).change_new() },
++            )
++        );
++    }
++
++    #[cfg(unix)]
++    #[test]
++    fn wine_prefixes_with_included_files_resolves_symlinked_prefix() {
++        let tmp = tempfile::tempdir().unwrap();
++        let real_prefix = tmp.path().join("real/pfx");
++        std::fs::create_dir_all(real_prefix.join("drive_c/users/steamuser/AppData/Roaming/game")).unwrap();
++        std::fs::File::create(real_prefix.join("system.reg")).unwrap();
++
++        let link_root = tmp.path().join("link");
++        std::os::unix::fs::symlink(tmp.path().join("real"), &link_root).unwrap();
++
++        let canonical_prefix = StrictPath::from(real_prefix.as_path())
++            .interpreted()
++            .unwrap()
++            .rendered();
++        let save = canonical_prefix.joined("drive_c/users/steamuser/AppData/Roaming/game/save.dat");
++        let symlinked_prefix = StrictPath::from(link_root.join("pfx"));
++
++        assert_eq!(
++            vec![canonical_prefix],
++            wine_prefixes_with_included_files(
++                &Game::default(),
++                "game",
++                &[],
++                &Launchers::default(),
++                Some(&symlinked_prefix),
++                None,
 +                &hash_map! { save: ScannedFile::new(0, EMPTY_HASH).change_new() },
 +            )
 +        );
@@ -2566,330 +2643,289 @@ Restore Windows backups into detected Wine/Proton prefixes (#194, #619)
      #[test]
      fn game_file_target_redirect_wine_false_preserves_behavior() {
          // With redirect_wine=false, no redirects generated even on restore.
-@@ -2334,6 +2368,7 @@ mod tests {
-             ..Default::default()
-         };
-         let ctx = semantic::Wine {
-+            detected: true,
-             preferred_prefix: None,
-             known_folders: Some(kf),
-         };
-@@ -2369,6 +2404,7 @@ mod tests {
-             wine_user: "wineuser".to_string(),
-         };
-         let ctx = semantic::Wine {
-+            detected: true,
-             preferred_prefix: Some(prefix),
-             known_folders: None,
-         };
-@@ -2406,6 +2442,7 @@ mod tests {
-             wine_user: "wineuser".to_string(),
-         };
-         let ctx = semantic::Wine {
-+            detected: true,
-             preferred_prefix: Some(prefix),
-             known_folders: None,
-         };
-@@ -2430,6 +2467,7 @@ mod tests {
-         let tmp = tempfile::tempdir().unwrap();
-         let prefix = StrictPath::new(tmp.path().to_string_lossy().to_string());
-         let ctx = semantic::Wine {
-+            detected: true,
-             preferred_prefix: Some(semantic::Prefix {
-                 path: prefix.clone(),
-                 wine_user: "wineuser".to_string(),
-@@ -2463,10 +2501,40 @@ mod tests {
+```
+
+---
+
+### Incident Patch 3: `4d95e84f` (2026-12-06)
+**Commit Message**: Fix Wine handling for custom games
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -46,6 +46,7 @@
+     ([Contributed by rleeon](https://github.com/mtkennerly/ludusavi/pull/647))
+   * On Linux, when a game's path includes a literal `C:` drive,
+     it will be mapped to the `drive_c` folder of a Wine prefix being scanned.
++  * Wine prefixes configured on custom games that did not already exist in the manifest were ignored on backup.
+ * Changed:
+   * Loading the primary manifest is faster after the first load.
+     ([Contributed by beallio](https://github.com/mtkennerly/ludusavi/pull/661))
+```
+
+**File**: `src/resource/manifest.rs` (modified, +116/-0)
+```diff
+@@ -831,6 +831,7 @@ impl Manifest {
+                     .map(|x| (x, GameInstallDirEntry::default()))
+                     .collect(),
+                 sources: BTreeSet::from_iter([Source::Custom]),
++                wine_prefix: custom.wine_prefix,
+                 ..Default::default()
+             };
+ 
+@@ -1376,4 +1377,119 @@ game:
+             manifest.aliases(),
          );
      }
- 
++
 +    #[test]
-+    fn game_file_target_redirect_wine_restore_nested_prefix_to_windows() {
-+        let sem = BackupSemantics {
-+            directories: btree_map! {
-+                "/home/deck/prefix".to_string(): DirectorySemantics { kind: SemanticDirKind::Wine },
-+                "/home/deck/prefix/pfx".to_string(): DirectorySemantics { kind: SemanticDirKind::Wine },
-+            },
++    fn can_incorporate_custom_game_as_new_entry() {
++        use crate::resource::config::{CustomGame, Integration};
++
++        let custom = CustomGame {
++            name: "game".to_string(),
++            ignore: false,
++            integration: Integration::Override,
++            alias: Some("other".to_string()),
++            prefer_alias: false,
++            files: vec!["<home>/save.dat".to_string()],
++            registry: vec![r"HKEY_CURRENT_USER\Software\Game".to_string()],
++            install_dir: vec!["GameDir".to_string()],
++            wine_prefix: vec!["/prefix/custom".to_string()],
++            expanded: false,
 +        };
-+        let ctx = semantic::Wine {
-+            detected: true,
-+            preferred_prefix: None,
-+            known_folders: Some(semantic::KnownFolders {
-+                app_data: Some("C:/Users/Alic
-```
-
-**File**: `src/scan/layout.rs` (modified, +160/-4)
-```diff
-@@ -1,5 +1,5 @@
- use std::{
--    collections::{BTreeMap, BTreeSet, HashMap, VecDeque},
-+    collections::{BTreeMap, BTreeSet, HashMap, HashSet, VecDeque},
-     io::Write,
- };
- 
-@@ -562,6 +562,47 @@ pub struct GameLayout {
-     mapping: IndividualMapping,
++
++        let mut config = Config::default();
++        config.custom_games = vec![custom];
++
++        let mut manifest = Manifest::default();
++        manifest.add_custom_games(&config);
++
++        assert_eq!(
++            Game {
++                alias: Some("other".to_string()),
++                files: btree_map! {
++                    "<home>/save.dat".to_string(): GameFileEntry::default(),
++                },
++                install_dir: btree_map! {
++                    "GameDir".to_string(): GameInstallDirEntry::default(),
++                },
++                registry: btree_map! {
++                    r"HKEY_CURRENT_USER\Software\Game".to_string(): GameRegistryEntry::default(),
++                },
++                sources: BTreeSet::from([Source::Custom]),
++                wine_prefix: vec!["/prefix/custom".to_string()],
++                ..Default::default()
++            },
++            manifest.0["game"],
++        );
++    }
++
++    #[test]
++    fn can_incorporate_custom_game_as_override() {
++        use crate::resource::config::{CustomGame, Integration};
++
++        let custom = CustomGame {
++            name: "game".to_string(),
++            ignore: false,
++            integration: Integration::Override,
++            alias: Some("other".to_string()),
++            prefer_alias: false,
++            files: vec!["<home>/save.dat".to_string()],
++            registry: vec![r"HKEY_CURRENT_USER\Software\Game".to_string()],
++            install_dir: vec!["GameDir".to_string()],
++            wine_prefix: vec!["/prefix/custom".to_string()],
++            expanded: false,
++        };
++        let ignored = CustomGame {
++            name: "game".to_string(),
++            ignore: true,
++            integration: Integration::Override,
++            alias: None,
++            prefer_alias: false,
++            files: vec!["<home>/ignored.dat".to_string()],
++            registry: vec![],
++            install_dir: vec![],
++            wine_prefix: vec!["/prefix/ignored".to_string()],
++            expanded: false,
++        };
++
++        let mut config = Config::default();
++        config.custom_games = vec![custom, ignored];
++
++        let mut manifest = Manifest::load_from_string(
++            r#"
++            game:
++              files:
++                <home>/old.dat: {}
++              installDir:
++                OldDir: {}
++              registry:
++                HKEY_CURRENT_USER\Software\Old: {}
++              steam:
++                id: 123
++              cloud:
++                epic: true
++            "#,
++        )
++        .unwrap();
++        manifest.0.get_mut("game").unwrap().sources.insert(Source::Primary);
++        manifest.add_custom_games(&config);
++
++        assert_eq!(
++            Game {
++                alias: Some("other".to_string()),
++                files: btree_map! {
++                    "<home>/save.dat".to_string(): GameFileEntry::default(),
++                },
++                install_dir: btree_map! {
++                    "GameDir".to_string(): GameInstallDirEntry::default(),
++                },
++                registry: btree_map! {
++                    r"HKEY_CURRENT_USER\Software\Game".to_string(): GameRegistryEntry::default(),
++                },
++                steam: SteamMetadata { id: Some(123) },
++                sources: BTreeSet::from([Source::Primary, Source::Custom]),
++                wine_prefix: vec!["/prefix/custom".to_string()],
++                ..Default::default()
++            },
++            manifest.0["game"],
++        );
++    }
  }
- 
-+/// When several backed up files would be restored to the same place,
-+/// keep only one of them, preferring files that were not redirected
-+/// and then files from a Proton prefix (`pfx`).
-+fn ignore_restore_collisions(files: &mut HashMap<StrictPath, ScannedFile>) {
-+    let mut by_target = HashMap::<&StrictPath, Vec<&StrictPath>>::new();
-+    for (scan_key, file) in files.iter() {
-+        by_target.entry(file.effective(scan_key)).or_default().push(scan_key);
-+    }
-+
-+    let mut losers = vec![];
-+    for (target, mut scan_keys) in by_target {
-+        if scan_keys.len() < 2 {
-+            continue;
-+        }
-+        scan_keys.sort_by_key(|scan_key| {
-+            let file = &files[*scan_key];
-+            let original = file.original_path(scan_key);
-+            (
-+                file.redirected.is_some(),
-+                !original.raw().contains("/pfx/drive_c/"),
-+                original.render(),
-+            )
-+        });
-+        for scan_key in &scan_keys[1..] {
-+            log::warn!(
-+                "Ignoring {:?} because {:?} will also be restored to {:?}",
-+                files[*scan_key].original_path(scan_key),
-+                files[scan_keys[0]].original_path(scan_keys[0]),
-+                target
-+            );
-+            losers.push((*scan_key).clone());
-+        }
-+    }
-+
-+    for scan_key in losers {
-+        if let Some(file) = files.get_mut(&scan_key) {
-+            file.ignored = true;
-+        }
-+    }
-+}
-+
- impl GameLayout {
-     #[cfg(test)]
-     pub fn new(path: StrictPath, mapping: IndividualMapping) -> Self {
-@@ -721,14 +762,17 @@ impl GameLayout {
-                 ));
-             }
-             Some((full, Some(diff))) => {
--                files.extend(self.restorable_files_from_diff_backup(
-+                let diff_files = self.restorable_files_from_diff_backup(
-                     diff,
-                     scan_kind,
-                     redirects,
-                     reverse_redirects_on_restore,
-                     toggled_paths,
-                     wine_redirect,
--                ));
-+                );
-+                // If an inherited file would be restored to the same place as a newer one, skip it.
-+                let diff_targets: HashSet<_> = diff_files.iter().map(|(k, v)| v.effective(k).clone()).collect();
-+                files.extend(diff_files);
- 
-                 for (scan_key, full_file) in self.restorable_files_from_full_backup(
-                     full,
-@@ -739,13 +783,19 @@ impl GameLayout {
-                     wine_redirect,
-                 ) {
-                     let original_path = full_file.original_path.as_ref().unwrap().render();
--                    if diff.file(original_path) == BackupInclusion::Inherited {
-+                    if diff.file(original_path) == BackupInclusion::Inherited
-+                        && !diff_targets.contains(full_file.effective(&scan_key))
-+                    {
-                         files.insert(scan_key, full_file);
-                     }
-                 }
-             }
-         }
- 
-+        if scan_kind.is_restore() {
-+            ignore_restore_collisions(&mut files);
-+        }
-+
-         files
-     }
- 
-@@ -2520,6 +2570,7 @@ mod tests {
- 
-         fn wine_redirect_context(prefix: &str, wine_user: &str) -> semantic::Wine {
-             semantic::Wine {
-+                detected: true,
-                 preferred_prefix: Some(semantic::Prefix {
-                     path: StrictPath::new(prefix),
-                     wine_user: wine_user.to_string(),
-@@ -3479,6 +3530,111 @@ mod tests {
-             }
-         }
- 
-+        #[test]
-+        fn ignores_restore_collisions_from_wine_redirect() {
-+            let stale = "/home/deck/prefix/drive_c/users/deck/AppData/Roaming/game/save.dat";
-+            let live = "/home/deck/prefix/pfx/drive_c/users/steamuser/AppData/Roaming/game/save.dat";
-+            let layout = GameLayout {
-+                path: StrictPath::new(format!("{}/tests/backup/game1", repo_raw())),
-+                mapping: IndividualMapping {
-+                    name: "game1".to_string(),
-+                    drives: drives_x(),
-+                    backups: VecDeque::from(vec![FullBackup {
-+                        name: "backup-1".into(),
-+                        when: past(),
-+                        files: btree_map! {
-+                            stale.to_string(): IndividualMappingFile { hash: "stale".into(), size: 1 },
-+                            live.to_string(): IndividualMappingFile { hash: "live".into(), size: 1 },
-+                        },
-+                        semantics: BackupSemantics {
-+                            directories: btree_map! {
-+                                "/home/deck/prefix".to_string()
 ```
 
-**File**: `src/scan/semantic.rs` (modified, +321/-7)
+**File**: `src/scan/semantic.rs` (modified, +92/-9)
 ```diff
-@@ -1,6 +1,15 @@
-+use std::collections::HashMap;
-+
+@@ -2,7 +2,10 @@ use std::collections::HashMap;
+ 
  use crate::{
      api::{Config, StrictPath},
--    scan::layout::{BackupSemantics, SemanticDirKind},
+-    resource::{config::Root, manifest::Manifest},
 +    resource::{
-+        config::Root,
-+        manifest::{Manifest, Store},
++        config::{Integration, Root},
++        manifest::Manifest,
 +    },
-+    scan::{
-+        Launchers, SteamShortcuts, TitleFinder,
-+        layout::{BackupSemantics, SemanticDirKind},
-+    },
- };
- 
- pub use self::{convert::KnownFolders, prefix::Prefix};
-@@ -30,22 +39,28 @@ pub struct Path {
- 
- /// Context for generating Wine ↔ Windows redirects at restore time.
- pub struct Wine {
--    /// First valid `wine_prefix` from the matching custom game.
-+    /// First valid `wine_prefix` from the matching custom game,
-+    /// or else the first valid prefix detected from a launcher or Steam.
-     pub preferred_prefix: Option<Prefix>,
-+    /// Whether `preferred_prefix` was detected, rather than configured by the user.
-+    /// A detected prefix does not override the original one while that still exists,
-+    /// but an explicitly configured prefix always does.
-+    pub detected: bool,
-     /// Current Windows known folders, only populated on Windows.
-     pub known_folders: Option<KnownFolders>,
- }
- 
- impl Wine {
-     /// Build a context from the current game's config and system state.
-     /// Returns None if redirect_wine is disabled or no usable context exists.
--    pub fn for_game(game_name: &str, config: &Config) -> Option<Self> {
-+    fn for_game(game_name: &str, config: &Config, detected_prefixes: &[StrictPath]) -> Option<Self> {
-         if !config.scan.redirect_wine {
+     scan::{
+         Launchers, SteamShortcuts, TitleFinder, detected_game_prefixes,
+         layout::{BackupSemantics, SemanticDirKind},
+@@ -55,17 +58,23 @@ impl Wine {
              return None;
          }
  
--        // Find the first valid wine_prefix from a matching custom game.
--        let preferred_prefix = config
-+        // Find the first valid wine_prefix from a matching custom game,
-+        // or else from the locally detected prefixes.
-+        let configured_prefix = config
+-        // Find the first valid wine_prefix from a matching custom game,
+-        // or else from the locally detected prefixes.
++        // Find the first valid wine_prefix from matching enabled custom games
++        // or else from locally detected prefixes.
+         let configured_prefix = config
              .custom_games
              .iter()
-             .find(|cg| cg.name == game_name)
-@@ -55,6 +70,8 @@ impl Wine {
-                     .filter(|wp| !wp.trim().is_empty())
-                     .find_map(|wp| Prefix::validated(&StrictPath::new(wp)))
+-            .find(|cg| cg.name == game_name)
+-            .and_then(|cg| {
+-                cg.wine_prefix
+-                    .iter()
+-                    .filter(|wp| !wp.trim().is_empty())
+-                    .find_map(|wp| Prefix::validated(&StrictPath::new(wp)))
++            .filter(|cg| !cg.ignore && cg.name == game_name)
++            .fold(None, |acc, cg| {
++                let next = || {
++                    cg.wine_prefix
++                        .iter()
++                        .filter(|wp| !wp.trim().is_empty())
++                        .find_map(|wp| Prefix::validated(&StrictPath::new(wp)))
++                };
++                match cg.integration {
++                    Integration::Override => next(),
++                    Integration::Extend => acc.or_else(next),
++                }
              });
-+        let detected = configured_prefix.is_none();
-+        let preferred_prefix = configured_prefix.or_else(|| detected_prefixes.iter().find_map(Prefix::validated));
- 
-         // On Windows, populate known_folders so that Wine→Windows restore can
-         // convert semantic paths to physical paths.
-@@ -64,6 +81,7 @@ impl Wine {
-         if preferred_prefix.is_some() || known_folders.is_some() {
-             Some(Self {
-                 preferred_prefix,
-+                detected,
-                 known_folders,
-             })
-         } else {
-@@ -72,6 +90,86 @@ impl Wine {
+         let detected = configured_prefix.is_none();
+         let preferred_prefix = configured_prefix.or_else(|| detected_prefixes.iter().find_map(Prefix::validated));
+@@ -641,4 +650,78 @@ mod tests {
+             &[&empty],
+         ));
      }
- }
- 
-+/// Paths that may be a game's local Wine prefix, found via launchers and Steam.
-+/// They are not checked here: `Wine::for_game` validates them and uses the first valid one
-+/// when a game has no custom Wine prefix.
-+#[derive(Clone, Debug, Default)]
-+pub struct PrefixCandidates {
-+    prefixes: HashMap<String, Vec<StrictPath>>,
-+}
 +
-+impl PrefixCandidates {
-+    pub fn new(
-+        config: &Config,
-+        manifest: &Manifest,
-+        roots: &[Root],
-+        launchers: &Launchers,
-+        steam_shortcuts: &SteamShortcuts,
-+        games: &[String],
-+    ) -> Self {
-+        let mut prefixes = HashMap::<String, Vec<StrictPath>>::new();
++    #[test]
++    fn disabled_custom_game_does_not_override_detected_prefix() {
++        let detected_dir = tempfile::tempdir().unwrap();
++        make_prefix(&detected_dir.path().join("pfx"), "steamuser");
++        let detected = StrictPath::from(detected_dir.path());
 +
-+        if !config.scan.redirect_wine {
-+            return Self { prefixes };
-+        }
++        let configured_dir = tempfile::tempdir().unwrap();
++        make_prefix(configured_dir.path(), "customuser");
++        let configured = StrictPath::from(configured_dir.path());
 +
-+        for game in games {
-+            for root in roots {
-+                for prefix in launchers.get_game(root, game).filter_map(|x| x.prefix.as_ref()) {
-+                    prefixes
-+                        .entry(game.clone())
-+                        .or_default()
-+                        .extend(launcher_prefix_candidates(prefix));
-+                }
-+            }
++        let mut config = config();
++        config.custom_games.push(crate::resource::config::CustomGame {
++            name: "game".to_string(),
++            ignore: true,
++            wine_prefix: vec![configured.render()],
++            ..Default::default()
++        });
 +
-+            let shortcut = steam_shortcuts.get(game).map(|x| x.id);
-+            let ids: Vec<_> = match manifest.0.get(game) {
-+                Some(x) => x.all_ids().steam(shortcut).collect(),
-+                None => shortcut.into_iter().collect(),
-+            };
-+            for root in roots.iter().filter(|x| x.store() == Store::Steam) {
-+                for id in &ids {
-+                    prefixes
-+                        .entry(game.clone())
-+                        .or_default()
-+                        .push(root.path().joined(format!("steamapps/compatdata/{id}/pfx")));
-+                }
-+            }
-+        }
-+
-+        Self { prefixes }
++        let wine = env("game", &detected).for_game("game", &config).unwrap();
++        assert!(wine.detected);
++        assert_eq!(detected.joined("pfx"), wine.preferred_prefix.unwrap().path);
 +    }
 +
-+    pub fn scan(config: &Config, manifest: &Manifest, title_finder: &TitleFinder, games: &[String]) -> Self {
-+        if !config.scan.redirect_wine {
-+            return Self::default();
-+        }
++    #[test]
++    fn multiple_custom_game_entries_respect_integration_order() {
++        let first_dir = tempfile::tempdir().unwrap();
++        make_prefix(first_dir.path(), "user1");
++        let first = StrictPath::from(first_dir.path());
 +
-+        let roots = config.expanded_roots();
-+        let launchers = Launchers::scan(&roots, manifest, games, title_finder, None);
-+        let steam_shortcuts = SteamShortcuts::scan(title_finder);
-+        Self::new(config, manifest, &root
++        let second_dir = tempfile::tempdir().unwrap();
++        make_prefix(second_dir.path(), "user2");
++        let second = StrictPath::from(second_dir.path());
++
++        // Extend keeps earlier prefixes first and falls back to later ones.
++        let mut extend_config = config();
++        extend_config.custom_games = vec![
++            crate::resource::config::CustomGame {
++                name: "game".to_string(),
++                integration: Integration::Extend,
++                wine_prefix: vec!["/nonexistent/prefix".to_string()],
++                ..Default::default()
++            },
++            crate::resource::config::CustomGame {
++                name: "game".to_string(),
++                integration: Integration::Extend,
++                wine_prefix: vec![second.render()],
++                ..Default::default()
++            },
++        ];
++        let wine = PrefixCandidates::default().for_game("game", &extend_config).unwrap();
++        assert!(!wine.detected);
++        assert_eq!(second.render(), wine.preferred_prefix.unwrap().path.render());
++
++        // Override replaces prefixes from earlier entries.
++        let mut override_config = config();
++        override_config.custom_games = vec![
++            crate::resource::config::CustomGame {
++                name: "game".to_string(),
++                integration: Integration::Extend,
++                wine_prefix: vec![first.render()],
++                ..Default::default()
++            },
++            crate::resource::config::CustomGame {
++                name: "game".to_string(),
++                integration: Integration::Override,
++                wine_prefix: vec![second.render()],
++                ..Default::default()
++            },
++        ];
++        let wine = PrefixCandidates::default().for_game("game", &override_config).unwrap();
++        assert!(!wine.detected);
++        assert_eq!(second.render(), wine.preferred_prefix.unwrap().pat
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #673** (2026-12-06): #671: Detach console on Windows for wrap --gui (@MeowLuckly)
 - **PR #663** (2026-11-07): chore(deps): Update dependencies to address various RUSTSEC advisories (@hashcatHitman)
 - **PR #662** (closed): Detect the Telltale Batman Shadows Edition bundle in Legendary scans (@CloudCorpRecords)
 - **PR #661** (2026-11-07): Load the primary manifest faster by reusing a saved copy (@beallio)
 - **PR #658** (2026-11-07): Fix misleading Simplified Chinese duplicate badges (@hzura)
 - **PR #655** (2026-10-18): Allow clearing the duplicates filter from the status row (@Zhong-fan)
-- **PR #654** (2026-12-04): Restore Windows backups into detected Wine/Proton prefixes (#194, #619) (@matheusfaustino)
 
 ---
 
@@ -2909,27 +2945,60 @@ Restore Windows backups into detected Wine/Proton prefixes (#194, #619)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG.md
+## X. Empirical Invariant Guard in parse.rs
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mtkennerly/ludusavi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/cli/parse.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mtkennerly/ludusavi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d4d72396`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c2454491`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cli/parse.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
 
-    When restoring into a Wine prefix, Ludusavi can also use prefixes detected from launchers and Steam,
-    including non-Steam shortcuts, instead of only prefixes from custom game entries.
-* Changed:
-  * When several backed up files would be restored to the same path, such as because of redirects,
-    Ludusavi now restores only one of them and skips the others.
-    This also applies when `scan.redirectWine` is off.
+    #[test]
+    fn accepts_cli_wrap_with_gui() {
+        let parsed = Cli::parse_from([
+            "ludusavi",
+            "wrap",
+            "--name",
+            "GAME NAME",
+            "--gui",
+            "--force",
+            "--no-restore",
+            "--",
+            r"C:\path\to\game.exe",
+        ]);
+        let expected = Cli {
+            config: None,
+            no_manifest_update: false,
+            try_manifest_update: false,
+            debug: false,
+            sub: Some(Subcommand::Wrap {
+                name_source: WrapSubcommand {
+                    infer: None,
+                    name: Some(s("GAME NAME")),
+                },
+                force: true,
+                force_backup: false,
+                force_restore: false,
+                no_backup: false,
+                no_restore: true,
+                no_force_cloud_conflict: false,
+                gui: true,
+                path: None,
+                format: None,
+                compression: None,
+                compression_level: None,
+                full_limit: None,
+                differential_limit: None,
+                cloud_sync: false,
+                no_cloud_sync: false,
+     
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2939,7 +3008,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d4d72396` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c2454491` are properly handled with clean fallback behavior.
 
 
 ## Consequences

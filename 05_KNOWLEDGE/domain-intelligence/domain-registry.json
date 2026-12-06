@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T20:16:01.658Z",
+  "last_updated": "2026-12-06T20:26:17.144Z",
   "total_records": 3536,
   "domains": {
     "A": {
@@ -14907,8 +14907,8 @@
       "title": "Architecture Intelligence: keybase/client Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keybase-client-architecture-intelligence-keybase-client-core-invariants.md",
       "repository": "keybase/client",
-      "content_hash": "ebb97fa87211a937c6804e5342abcb7eb575906f92a50a337b4e5ed9a6e0fd6c",
-      "created_at": "2026-12-04T01:28:22.849Z"
+      "content_hash": "85b39b36bf8149af98dfcd49199e917cd75656ff2ec916ce48405d8f26f91a78",
+      "created_at": "2026-12-06T20:26:00.233Z"
     },
     "DOM-D-C791DEC9": {
       "record_id": "DOM-D-C791DEC9",
@@ -14967,8 +14967,8 @@
       "title": "Architecture Intelligence: keybase-client-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keybase-client-learnings-architecture-intelligence-keybase-client-learnings-core.md",
       "repository": "keybase-client-learnings",
-      "content_hash": "7ee54cf19f8ae67bcc7f55b737258a56e071e463cfcd0e9dfc3ffb39f3a98150",
-      "created_at": "2026-12-04T01:28:27.097Z"
+      "content_hash": "f923b94626562ef1a71ff885c7ded951fe126fdb67919a05056a8dafd60f22a9",
+      "created_at": "2026-12-06T20:26:15.600Z"
     },
     "domain_intelligence-design-intelligence-edge0-audio8-tts-realistic-air-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-edge0-audio8-tts-realistic-air-core-invariants",
@@ -36675,8 +36675,8 @@
       "title": "Deployment & Operations Intelligence: yugabyte/yugabyte-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-yugabyte-yugabyte-db-deployment-operations-intelligence-yugabyte-yugabyte-db-cor.md",
       "repository": "yugabyte/yugabyte-db",
-      "content_hash": "abc0c9d33f6502bbd19bd70d696db6ecf9899acfc5bcc0df4385f33f28764161",
-      "created_at": "2026-11-29T23:40:03.021Z"
+      "content_hash": "d6e8d8d0d6eed8c8e847c603bdd1aaa0c07c277a35494a241eafb4fb941bd710",
+      "created_at": "2026-12-06T20:26:10.117Z"
     },
     "DOM-D-55B2E30A": {
       "record_id": "DOM-D-55B2E30A",
@@ -51475,8 +51475,8 @@
       "title": "Deployment & Operations Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-yugabyte-yugabyte-db-learnings-deployment-operations-intelligence-yugabyte-yugab.md",
       "repository": "yugabyte-yugabyte-db-learnings",
-      "content_hash": "5d90ba7955f02e0034ff3c236507a8f43a8564092f9c196ab720fb24767a1b61",
-      "created_at": "2026-11-29T23:40:07.716Z"
+      "content_hash": "0555bbcf5d2921df07673ae90fb53425f7242f88e50832a36e8985271d0fc597",
+      "created_at": "2026-12-06T20:26:17.144Z"
     },
     "DOM-D-07C185E1": {
       "record_id": "DOM-D-07C185E1",
@@ -59458,8 +59458,8 @@
       "title": "Deployment & Operations Intelligence: mtkennerly/ludusavi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-deployment-operations-intelligence-mtkennerly-ludusavi-core-.md",
       "repository": "mtkennerly/ludusavi",
-      "content_hash": "72d44664b5bd0c584173440783648d7630299118c63786a858eff30412adda68",
-      "created_at": "2026-12-05T11:47:44.017Z"
+      "content_hash": "5fa6434a8bf5566e86c6d3a4ff80cb687fc34bef14fdc57a4c81899d1d223332",
+      "created_at": "2026-12-06T20:25:55.614Z"
     },
     "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-learnings-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-learnings-core-invariants",
@@ -59467,8 +59467,8 @@
       "title": "Deployment & Operations Intelligence: mtkennerly-ludusavi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-learnings-deployment-operations-intelligence-mtkennerly-ludu.md",
       "repository": "mtkennerly-ludusavi-learnings",
-      "content_hash": "428d0389f2c0887f20e0a45bb9e1deedcec39b6c61fcf1ff5f5f856a574c881c",
-      "created_at": "2026-12-05T11:47:55.977Z"
+      "content_hash": "5d3d9f275fb859ad1ce02fd35fb2d85defe4fa764aa6e6c7bb9b352679a85d38",
+      "created_at": "2026-12-06T20:26:14.211Z"
     },
     "domain_intelligence-architecture-intelligence-unsloth-qwen3-8-27b-gguf-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-unsloth-qwen3-8-27b-gguf-core-invariants",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T20:15:50.622Z",
+  "last_updated": "2026-12-06T20:26:09.545Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6726,14 +6726,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-keybase-client",
-      "content_hash": "63d6b52d432cdc54b3bc5ffd2110844feba9bcf67d33a7b183443f654f0af8b6",
-      "verified_at": "2026-12-04T01:28:22.317Z",
+      "content_hash": "c998a3e2d8ddd1542d3b76f7ba5e1dbb1843359a9153e920cc127abffb216f58",
+      "verified_at": "2026-12-06T20:25:59.710Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T01:28:22.317Z"
+      "last_updated": "2026-12-06T20:25:59.710Z"
     },
     "sealerio/sealer": {
       "repository": "sealerio/sealer",
@@ -7536,14 +7536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mtkennerly-ludusavi",
-      "content_hash": "175e38f4f9ec50e2c92fd52763f0bc5cd0676a253e073d996477230710337b8c",
-      "verified_at": "2026-12-05T11:47:43.263Z",
+      "content_hash": "7818e1061374326fb618840cbf7bda415fa5061b1a416b18415f620faccc003a",
+      "verified_at": "2026-12-06T20:25:55.057Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T11:47:43.263Z"
+      "last_updated": "2026-12-06T20:25:55.057Z"
     },
     "nativewind/nativewind": {
       "repository": "nativewind/nativewind",
@@ -8106,14 +8106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yugabyte-yugabyte-db",
-      "content_hash": "d7f8477ebe6fb15b96aa3633cdef33762c77b5b5d843e7e466d1bf160f2a931b",
-      "verified_at": "2026-12-05T18:39:48.209Z",
+      "content_hash": "7f3b9cb022d393e5ea360525599b352260e4c1fd60711010250899e0bb06fc2a",
+      "verified_at": "2026-12-06T20:26:09.544Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T18:39:48.209Z"
+      "last_updated": "2026-12-06T20:26:09.544Z"
     },
     "React95/React95": {
       "repository": "React95/React95",
