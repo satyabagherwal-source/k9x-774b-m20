@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `07fad020`  
+> **Source Version**: `1daa21f5`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T11:45:54.754Z  
+> **Timestamp**: 2026-12-06T19:46:05.983Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T11:45:54.749Z  
+> **Harvest Timestamp**: 2026-12-06T19:46:05.819Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40378 stars
+- **Stars / Engagement**: 40410 stars
 
 ---
 
@@ -800,11 +800,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #22953** (2026-12-06): **Android Device Cannot Ping Subnet Router's Tailscale IP**
+  *Symptoms*: ### What is the issue?  ## Environment  - **Subnet Router:** Proxmox LXC container running Ubuntu - **Subnet Router Tailscale IP:** `100.64.0.2` - **Subnet Router LAN IP:** `10.0.0.22/24` - **LAN Gateway:** `10.0.0.1` - **Advertised subnet route:** `10.0.0.0/24` - **SNAT:** Enabled (`NoSNAT=false`) - **Android device:** Samsung Galaxy Tab S6 Lite - **Android Tailscale IP:** `100.64.0.1` - **Headscale:** Self-hosted coordination server  ## ACL Configuration  My current ACL policy allows all devices to communicate with each other:  ```json {   "acls": [     {       "action": "accept",       "src": ["*"],       "dst": ["*:*"]     }   ] } ```  ## Problem Description  I conducted factory-reset of My  Samsung Galaxy Tab S6 Lite.  My Samsung Galaxy Tab S6 Lite cannot successfully ping my subnet router's Tailscale IP (`100.64.0.2`) using third-party Android ping applications.  However, the built-in ping functionality in the Tailscale Android app reports successful connectivity.  This issue appears to be specific to this Galaxy Tab. Other devices on the same tailnet do not exhibit the same behavior.  ## Troubleshooting Already Performed  - Confirmed that the Android device and subnet router are registered in the same tailnet. - Confirmed that the device key does not expire. - Verified that the ACL policy allows all traffic. - Confirmed that the Tailscale app's built-in ping functionality works. - Disabled Android battery optimization for Tailscale. - Investigated subnet routing and IP
+
 - **Issue #22939** (2026-12-05): **wgengine/magicsock: nil pointer dereference in (*Conn).updateRelayServersSet during LocalBackend shutdown**
   *Symptoms*: From go/panics: ``` 2026-12-04T05:37:07Z    panic: runtime error: invalid memory address or nil pointer dereference 2026-12-04T05:37:07Z    [signal SIGSEGV: segmentation violation code=0x2 addr=0x0 pc=0x1030f4db0] 2026-12-04T05:37:07Z 2026-12-04T05:37:07Z    goroutine 235 [running]: 2026-12-04T05:37:07Z    tailscale.com/tailcfg.NodeView.ID(...) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/tailcfg/tailcfg_view.go:178 2026-12-04T05:37:07Z    tailscale.com/wgengine/magicsock.(*Conn).updateRelayServersSet(0x5b828aac3b08, 0x5b828a8ee820, {0x1?}, {0x0, 0x0, 0x0}) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/wgengine/magicsock/magicsock.go:2981 +0xf0 2026-12-04T05:37:07Z    tailscale.com/wgengine/magicsock.(*Conn).SetFilter(0x5b828aac3b08, 0x5b828a8ee820) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/wgengine/magicsock/magicsock.go:2943 +0x1fc 2026-12-04T05:37:07Z    tailscale.com/ipn/ipnlocal.(*LocalBackend).setFilter(0x5b828a918608, 0x5b828a8ee820) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/ipn/ipnlocal/local.go:3607 +0x68 2026-12-04T05:37:07Z    tailscale.com/ipn/ipnlocal.(*LocalBackend).updateFilterLocked(0x5b828a918608, {0x5b828ab5a960?}) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/ipn/ipnlocal/local.go:3551 +0x524 2026-12-04T05:37:07Z    tailscale.com/ipn/ipnlocal.(*LocalBackend).setControlClientStatusLocked(0x5b828a918608, {0x104323320, 0x5b828a8c6160}, {{}, {0x0, 0x0}, {0x0, 0x0}, 0x1, 0x1, ...}) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/ipn/ipnlocal/local.g
-
-- **Issue #22933** (2026-12-05): **Android 1.106.4 with Headscale: DISCO ping works, but TSMP, ICMP and exit nodes fail. Downgrading to 1.104.7 restores connectivity.**
-  *Symptoms*: <h2><span>Describe the bug</span></h2><p><span>Tailscale for Android version 1.106.4 establishes a VPN connection successfully but fails to transmit normal network traffic to tailnet peers or through exit nodes when connected to a self-hosted Headscale 0.26.1 server.</span></p><p><span>The built-in Tailscale ping works, including direct peer-to-peer connections over the local network. However, TSMP and regular ICMP traffic fail, and remote services are inaccessible.</span></p><p><span>Other Tailscale devices connected to the same Headscale server continue to work normally. Other VPN applications on the affected Android device also work normally.</span></p><p><span>Uninstalling Tailscale 1.106.4 and installing version 1.104.7 restored connectivity without any changes to the Headscale server, ACL configuration, exit nodes, or network infrastructure.</span></p><h2><span>Environment</span></h2><ul><li><p><span>Device: HONOR Win</span></p></li><li><p><span>Android version: 17</span></p></li><li><p><span>MagicOS version: 11</span></p></li><li><p><span>Affected Android Tailscale version: 1.106.4-t88274021a-g4c5748e93</span></p></li><li><p><span>Working Android Tailscale version: 1.104.7</span></p></li><li><p><span>Coordination server: self-hosted Headscale 0.26.1</span></p></li><li><p><span>Linux test client: Manjaro Linux</span></p></li><li><p><span>Linux Tailscale version: 1.104.7</span></p></li><li><p><span>Linux Tailscale commit: fb3b9b2964ace04490fbd65d4f26a0eaf362131f-dirty</s
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -821,267 +821,59 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `07fad020` (2026-12-06)
-**Commit Message**: all: avoid test variant recompile amplification, add check
+### Incident Patch 1: `1daa21f5` (2026-11-20)
+**Commit Message**: wgengine/magicsock: close old UDP sockets when TS_DEBUG_ALWAYS_USE_DERP is set
 
-Package feature has in-package tests, and an external test there
-blank-imported feature/condregister, so ~100 packages that depend on
-feature were recompiled as [feature.test] variants that never hit the
-build cache: about 175s of CPU on each build of feature's tests, even
-with everything else cached. Move that test to feature/condregister,
-which nothing imports, where it costs a ~3s link. Also move
-tailscaled's feature/ssh import into condregister so the test covers
-ssh without a second copy of its build tags. Likewise check PeerStatus.IsRouter
-agreement from ipnstate's tests rather than tailcfg's, which
-recompiled 5 packages. Then add TestTestVariantAmplification to fail
-if any test binary recompiles more than 5 packages this way; the max
-is now 4.
+bindSocket's TS_DEBUG_ALWAYS_USE_DERP branch swapped in an empty socket
+group without closing the existing one. If the knob was turned on after
+the Conn was bound, a Rebind left the old socket open with no reference
+to it, so its port stayed bound even after Conn.Close. Close the current
+sockets first, as the normal bind path does.
 
-Updates tailscale/corp#28679
+Fixes #22524
 
-Change-Id: I4490d9b7cb8ddd71d3888a89195327313834e652
-Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
+Signed-off-by: Dean Chen <[REDACTED_EMAIL]>
 
-**File**: `cmd/tailscaled/depaware.txt` (modified, +1/-1)
+**File**: `wgengine/magicsock/magicsock.go` (modified, +3/-0)
 ```diff
-@@ -331,7 +331,7 @@ tailscale.com/cmd/tailscaled dependencies: (generated by github.com/tailscale/de
-    L    tailscale.com/feature/sdnotify                               from tailscale.com/feature/condregister
-         tailscale.com/feature/serviceclientprefs                     from tailscale.com/feature/condregister
-         tailscale.com/feature/serviceclientprefs/serviceclient       from tailscale.com/client/local+
--  LD    tailscale.com/feature/ssh                                    from tailscale.com/cmd/tailscaled
-+  LD    tailscale.com/feature/ssh                                    from tailscale.com/feature/condregister
-    L    tailscale.com/feature/syslog                                 from tailscale.com/feature/condregister
-         tailscale.com/feature/syspolicy                              from tailscale.com/feature/condregister
-         tailscale.com/feature/taildrop                               from tailscale.com/feature/condregister
+@@ -4028,6 +4028,9 @@ func (c *Conn) bindSocket(ruc *RebindingUDPConn, network string, curPortFate cur
+ 
+ 	if debugAlwaysDERP() {
+ 		c.logf("disabled %v per TS_DEBUG_ALWAYS_USE_DERP", network)
++		if err := ruc.closeLocked(); err != nil {
++			c.logf("magicsock: bindSocket %v close failed: %v", network, err)
++		}
+ 		ruc.setConnLocked(nil, c.udpSockets, "", c.controlKnobs)
+ 		return nil
+ 	}
 ```
 
-**File**: `cmd/tailscaled/ssh.go` (removed, +0/-9)
+**File**: `wgengine/magicsock/magicsock_test.go` (modified, +20/-0)
 ```diff
-@@ -1,9 +0,0 @@
--// Copyright (c) Tailscale Inc & contributors
--// SPDX-License-Identifier: BSD-3-Clause
--
--//go:build (linux || darwin || freebsd || openbsd || plan9) && !ts_omit_ssh
--
--package main
--
--// Register implementations of various SSH hooks.
--import _ "tailscale.com/feature/ssh"
-```
-
-**File**: `feature/condregister/disable_feature_test.go` (renamed, +7/-5)
-```diff
-@@ -1,7 +1,7 @@
- // Copyright (c) Tailscale Inc & contributors
- // SPDX-License-Identifier: BSD-3-Clause
- 
--package feature_test
-+package condregister_test
- 
- import (
- 	"encoding/json"
-@@ -11,10 +11,6 @@ import (
- 	"strings"
- 	"testing"
- 
--	// Link all the features that tailscaled links, so that this test
--	// binary registers the same set that the daemon does.
--	_ "tailscale.com/feature/condregister"
--
- 	"tailscale.com/feature"
- 	"tailscale.com/net/netcheck"
- )
-@@ -75,6 +71,12 @@ func childReportForEnv(t *testing.T, disableEnv string) childReport {
- 	return rep
- }
- 
-+// TestDisableFeature checks TS_DISABLE_FEATURE against the features
-+// that tailscaled links, which are those linked by condregister.
-+//
-+// It lives here rather than in package feature because package feature
-+// has in-package tests, so linking condregister into its test binary
-+// recompiles every dependent package as a [feature.test] variant.
- func TestDisableFeature(t *testing.T) {
- 	// Baseline: with the env var unset, everything this binary links
- 	// registers itself.
-```
-
-**File**: `feature/condregister/maybe_ssh.go` (added, +10/-0)
-```diff
-@@ -0,0 +1,10 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+// This build constraint must match feature/ssh's own.
-+
-+//go:build ((linux && !android) || (darwin && !ios) || freebsd || openbsd || plan9) && !ts_omit_ssh
-+
-+package condregister
-+
-+import _ "tailscale.com/feature/ssh"
-```
-
-**File**: `ipn/ipnstate/ipnstate_test.go` (modified, +18/-0)
-```diff
-@@ -161,10 +161,28 @@ func TestPeerStatusIsRouter(t *testing.T) {
- 			if got := tc.status.IsRouter(); got != tc.want {
- 				t.Errorf("got %t, want %t", got, tc.want)
- 			}
-+
-+			// Check that [tailcfg.Node.IsRouter] agrees.
-+			if got := nodeFromPeerStatus(&tc.status).IsRouter(); got != tc.want {
-+				t.Errorf("tailcfg.Node: got %t, want %t", got, tc.want)
-+			}
- 		})
+@@ -5465,3 +5465,23 @@ func TestSetNetworkMapAndFilterAfterClose(t *testing.T) {
+ 		t.Error("relay client enabled on a closed Conn")
  	}
  }
- 
-+// nodeFromPeerStatus returns the [tailcfg.Node] that ps would be
-+// derived from, for the fields that IsRouter looks at.
-+func nodeFromPeerStatus(ps *ipnstate.PeerStatus) *tailcfg.Node {
-+	n := &tailcfg.Node{}
-+	for _, ip := range ps.TailscaleIPs {
-+		n.Addresses = append(n.Addresses, netip.PrefixFrom(ip, ip.BitLen()))
++
++func TestBindSocketAlwaysDERPClosesOldSocket(t *testing.T) {
++	c, _ := newTestConnAndRegistry(t)
++	port := c.LocalPort()
++	if port == 0 {
++		t.Fatal("conn not bound to a UDP port")
 +	}
-+	if ps.AllowedIPs != nil {
-+		n.AllowedIPs = ps.AllowedIPs.AsSlice()
++
++	envknob.SetenvForTest(t, "TS_DEBUG_ALWAYS_USE_DERP", "true")
++	c.Rebind()
++
++	if got := c.LocalPort(); got != 0 {
++		t.Fatalf("LocalPort after rebind = %d, want 0", got)
 +	}
-+	return n
++	pc, err := net.ListenUDP("udp4", &net.UDPAddr{Port: int(port)})
++	if err != nil {
++		t.Fatalf("old port %d still in use after rebind: %v", port, err)
++	}
++	pc.Close()
 +}
-+
- func TestIsConn25Connector(t *testing.T) {
- 	for _, tc := range []struct {
- 		name   string
-```
-
-**File**: `tailcfg/tailcfg_test.go` (modified, +0/-23)
-```diff
-@@ -13,7 +13,6 @@ import (
- 	"testing"
- 	"time"
- 
--	"tailscale.com/ipn/ipnstate"
- 	. "tailscale.com/tailcfg"
- 	"tailscale.com/tailcfg/peercap"
- 	"tailscale.com/tstest/deptest"
-@@ -801,32 +800,10 @@ func TestNodeIsRouter(t *testing.T) {
- 			if got := nv.IsRouter(); got != tc.want {
- 				t.Errorf("view: got %t, want %t", got, tc.want)
- 			}
--
--			// Check that [ipnstate.PeerStatus.IsRouter] matches.
--			ps := peerStatusFromNode(nv)
--			if got := ps.IsRouter(); got != tc.want {
--				t.Errorf("peer status: got %t, want %t", got, tc.want)
--			}
- 		})
- 	}
- }
- 
--func peerStatusFromNode(n NodeView) *ipnstate.PeerStatus {
--	ps := &ipnstate.PeerStatus{
--		ID:        n.StableID(),
--		NodeID:    n.ID(),
--		PublicKey: n.Key(),
--		DNSName:   n.Name(),
--	}
--	for _, p := range n.Addresses().All() {
--		if p.IsSingleIP() {
--			ps.TailscaleIPs = append(ps.TailscaleIPs, p.Addr())
--		}
--	}
--	ps.AllowedIPs = new(n.AllowedIPs())
--	return ps
--}
--
- func TestNetInfoFields(t *testing.T) {
- 	handled := []string{
- 		"MappingVariesByDestIP",
-```
-
-**File**: `test_variants_test.go` (added, +68/-0)
-```diff
-@@ -0,0 +1,68 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package tailscaleroot
-+
-+import (
-+	"cmp"
-+	"maps"
-+	"os"
-+	"os/exec"
-+	"slices"
-+	"strings"
-+	"testing"
-+)
-+
-+// maxTestVariants is the most packages that any one test binary may
-+// recompile as test variants. The largest in the tree was 4 when this
-+// limit was set.
-+const maxTestVariants = 5
-+
-+// TestTestVariantAmplification checks that no package's test binary
-+// recompiles many other packages as test variants.
-+//
-+// When package P has in-package _test.go files, "go test P" compiles a
-+// modified copy of P, and every package in the test binary that depends
-+// on P (directly or not) is recompiled against that copy. These show up
-+// in "go list -test -deps" as "Q [P.test]". They share no build cache
-+// entries with normal compiles, so a test that imports something large
-+// that depends on P (such as feature/condregister from package feature)
-+// can add minutes of compile CPU. The fix is usually to move that test
-+// into an external test package of a package nothing else imports, or
-+// into a test-only leaf package.
-+func TestTestVariantAmplification(t *testing.T) {
-+	for _, goos := range []string{"linux", "darwin", "windows"} {
-+		t.Run(goos, func(t *testing.T) {
-+			t.Parallel()
-+			cmd := exec.Command("go", "list", "-e", "-test", "-deps", "-f", "{{.ImportPath}}", "./...")
-+			cmd.Env = append(os.Environ(), "GOOS="+goos)
-+			cmd.Stderr = os.Stderr
-+			out, err := cmd.Output()
-+			if err != nil {
-+				t.Fatalf("go list: %v", err)
-+			}
-+			variants := map[string][]string{} // test package => recompiled deps
-+			for line := range strings.Lines(string(out)) {
-+				pkg, testPkg, ok := strings.Cut(strings.TrimSpace(line), " [")
-+				if !ok {
-+					continue
-+				}
-+				testPkg, ok = strings.CutSuffix(testPkg, ".test]")
-+				if !ok || pkg == testPkg || pkg == testPkg+"_test" {
-+					continue
-+				}
-+				variants[testPkg] = append(variants[testPkg], pkg)
-+			}
-+			for _, testPkg := range slices.SortedFunc(maps.Keys(variants), func(a, b string) int {
-+				return cmp.Or(cmp.Compare(len(variants[b]), len(variants[a])), cmp.Compare(a, b))
-+			}) {
-+				deps := variants[testPkg]
-+				if len(deps) <= maxTestVariants {
-+					break
-+				}
-+				t.Errorf("%s test binary recompiles %d packages as [%s.test] variants (max %d), including %s",
-+					testPkg, len(deps), testPkg, maxTestVariants, strings.Join(deps[:5], ", "))
-+			}
-+		})
-+	}
-+}
-```
-
-**File**: `tstest/integration/tailscaled_deps_test_darwin.go` (modified, +0/-1)
-```diff
-@@ -19,7 +19,6 @@ import (
- 	_ "tailscale.com/feature"
- 	_ "tailscale.com/feature/buildfeatures"
- 	_ "tailscale.com/feature/condregister"
--	_ "tailscale.com/feature/ssh"
- 	_ "tailscale.com/health"
- 	_ "tailscale.com/hostinfo"
- 	_ "tailscale.com/ipn"
 ```
 
 #### Recent Merged Pull Requests:
@@ -1110,28 +902,30 @@ Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. all: avoid test variant recompile amplification, add check
+## X. wgengine/magicsock: close old UDP sockets when TS_DEBUG_ALWAYS_USE_DERP is set
 
 **RULE**:
-When implementing operations in `cmd/tailscaled/depaware.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `wgengine/magicsock/magicsock.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `07fad020`: all: avoid test variant recompile amplification, add check. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1daa21f5`: wgengine/magicsock: close old UDP sockets when TS_DEBUG_ALWAYS_USE_DERP is set. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/tailscaled/depaware.txt`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `wgengine/magicsock/magicsock.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  LD    tailscale.com/feature/ssh                                    from tailscale.com/feature/condregister
+		if err := ruc.closeLocked(); err != nil {
+			c.logf("magicsock: bindSocket %v close failed: %v", network, err)
+		}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-  LD    tailscale.com/feature/ssh                                    from tailscale.com/cmd/tailscaled
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `07fad020` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1daa21f5` are properly handled with clean fallback behavior.

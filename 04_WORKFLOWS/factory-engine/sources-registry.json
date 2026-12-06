@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T19:33:43.041Z",
-    "lastVerified": "2026-12-06T19:33:43.041Z",
+    "lastChecked": "2026-12-06T19:46:11.691Z",
+    "lastVerified": "2026-12-06T19:46:11.691Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -234,9 +234,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-06T18:57:50.563Z",
+    "lastChecked": "2026-12-06T19:46:06.309Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-06T18:57:50.563Z"
+    "lastVerified": "2026-12-06T19:46:06.309Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1585,8 +1585,8 @@
     "officialUrl": "https://github.com/nats-io/nats-server",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T19:50:25.920Z",
-    "lastVerified": "2026-12-05T19:50:25.920Z",
+    "lastChecked": "2026-12-06T19:45:58.930Z",
+    "lastVerified": "2026-12-06T19:45:58.930Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nats-io-nats-server",
@@ -2208,14 +2208,14 @@
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T11:45:54.749Z",
-    "lastVerified": "2026-12-06T11:45:54.749Z",
+    "lastChecked": "2026-12-06T19:46:05.819Z",
+    "lastVerified": "2026-12-06T19:46:05.819Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "444df486b6e43edffc54d32dd4b9d5cb00e0bddcc6bb747f3018c49fd980cb6f",
+    "contentHash": "7bcc42303cdd2a7b96d7f72cb57bd09cf57728e6dcea7504c9d5045ad8105e46",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3470,9 +3470,9 @@
   "margelo-react-native-vision-camera": {
     "name": "react-native-vision-camera",
     "officialUrl": "https://github.com/margelo/react-native-vision-camera",
-    "lastChecked": "2026-12-04T00:55:04.253Z",
+    "lastChecked": "2026-12-06T19:45:56.325Z",
     "revisionIdentifier": "d54fc486",
-    "lastVerified": "2026-12-04T00:55:04.253Z"
+    "lastVerified": "2026-12-06T19:45:56.325Z"
   },
   "okteto-okteto": {
     "name": "okteto",
@@ -4420,9 +4420,9 @@
   "aome510-spotify-player": {
     "name": "spotify-player",
     "officialUrl": "https://github.com/aome510/spotify-player",
-    "lastChecked": "2026-12-05T11:18:31.863Z",
+    "lastChecked": "2026-12-06T19:45:51.350Z",
     "revisionIdentifier": "8d17edec",
-    "lastVerified": "2026-12-05T11:18:31.863Z"
+    "lastVerified": "2026-12-06T19:45:51.350Z"
   },
   "hf-minimaxai-minimax-h3": {
     "name": "MiniMaxAI/MiniMax-H3",
@@ -5875,8 +5875,8 @@
     "officialUrl": "https://github.com/citusdata/citus",
     "sourceType": "github",
     "technology": "C",
-    "lastChecked": "2026-12-05T18:09:02.201Z",
-    "lastVerified": "2026-12-05T18:09:02.201Z",
+    "lastChecked": "2026-12-06T19:46:03.873Z",
+    "lastVerified": "2026-12-06T19:46:03.873Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-citusdata-citus",
@@ -9718,9 +9718,9 @@
   "crawlseo-crawlseo": {
     "name": "crawlseo",
     "officialUrl": "https://github.com/crawlseo/crawlseo",
-    "lastChecked": "2026-12-02T16:45:02.681Z",
+    "lastChecked": "2026-12-06T19:45:53.800Z",
     "revisionIdentifier": "4d8d7ea2",
-    "lastVerified": "2026-12-02T16:45:02.681Z"
+    "lastVerified": "2026-12-06T19:45:53.800Z"
   },
   "sventiigi-whatsnewkit": {
     "name": "WhatsNewKit",

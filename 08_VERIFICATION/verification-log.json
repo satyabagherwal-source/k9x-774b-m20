@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-ZTHF",
-    "timestamp": "2026-12-04T22:54:46.275Z",
-    "repository": "nats-io/nats-server",
-    "learningId": "learn-github-nats-io-nats-server",
-    "contentHash": "6f459ac274812b5e54df4ef47ebc53eb223eba578e0ed2f9ef21a56dfb019ce0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-ZXDE",
     "timestamp": "2026-12-04T22:54:51.314Z",
     "repository": "dragonflydb/dragonfly",
@@ -7490,6 +7475,21 @@
     "repository": "trinodb/trino",
     "learningId": "learn-github-trinodb-trino",
     "contentHash": "c881f384222cd23520c182c5e736dfe40e69a7d6f101348e05db4853999cba95",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-4XDY",
+    "timestamp": "2026-12-06T19:46:07.750Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "7bcc42303cdd2a7b96d7f72cb57bd09cf57728e6dcea7504c9d5045ad8105e46",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

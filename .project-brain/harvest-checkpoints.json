@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T19:23:29.675Z",
+  "last_updated": "2026-12-06T19:46:07.768Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "444df486b6e43edffc54d32dd4b9d5cb00e0bddcc6bb747f3018c49fd980cb6f",
-      "verified_at": "2026-12-06T11:45:56.266Z",
+      "content_hash": "7bcc42303cdd2a7b96d7f72cb57bd09cf57728e6dcea7504c9d5045ad8105e46",
+      "verified_at": "2026-12-06T19:46:07.767Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T11:45:56.266Z"
+      "last_updated": "2026-12-06T19:46:07.767Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",

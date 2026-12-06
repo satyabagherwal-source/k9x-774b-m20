@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T19:23:29.671Z",
-  "total_cycles_completed": 15823,
-  "total_learnings_persisted": 15823,
-  "total_rules_promoted": 13698,
+  "last_updated": "2026-12-06T19:46:07.763Z",
+  "total_cycles_completed": 15824,
+  "total_learnings_persisted": 15824,
+  "total_rules_promoted": 13699,
   "history": [
-    {
-      "timestamp": "2026-12-05T22:42:31.140Z",
-      "repository": "kgateway-dev/kgateway",
-      "learningId": "learn-github-kgateway-dev-kgateway",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T22:54:09.073Z",
       "repository": "sentence-transformers/all-mpnet-base-v2",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-06T19:23:29.671Z",
       "repository": "trinodb/trino",
       "learningId": "learn-github-trinodb-trino",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T19:46:07.763Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

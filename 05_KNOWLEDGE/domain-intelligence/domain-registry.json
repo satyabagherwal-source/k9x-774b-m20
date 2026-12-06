@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T19:33:46.703Z",
+  "last_updated": "2026-12-06T19:46:16.107Z",
   "total_records": 3532,
   "domains": {
     "A": {
@@ -9347,8 +9347,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "7b872b5904ee1ed43daa64fe9655de8a8674236c946f0eab4aee985c83870a7d",
-      "created_at": "2026-12-06T19:33:45.025Z"
+      "content_hash": "101b7f4a35a532fbe04501b76cb0e0abff30e8c922b592fe156f77be8031a64a",
+      "created_at": "2026-12-06T19:46:16.107Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -9419,8 +9419,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "67822dec9373226b1a5d8b0101c68ddd05f6ed323400b78786a8e8bccae89713",
-      "created_at": "2026-12-05T23:49:26.348Z"
+      "content_hash": "41b4828957f6d1de4d31850e84cca6ab9f2de4bd3654532f801b29e9f5d4b6e7",
+      "created_at": "2026-12-06T19:46:08.484Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -10265,8 +10265,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "dc4f0130c106536141b8bf4e116cb9d800c26332674c10938cfe674e0f1a889d",
-      "created_at": "2026-12-06T19:33:43.895Z"
+      "content_hash": "762c873adfcca59f17b32281b617fb23aa3a4def0ace871ae980a22c717a66d7",
+      "created_at": "2026-12-06T19:46:14.453Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -14446,8 +14446,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "5887e09c2e5d31a5d8c35608a78c73346030d019a8d6c3ac7cfc242026b31738",
-      "created_at": "2026-12-05T23:49:32.501Z"
+      "content_hash": "46b3e5dd453194ed265b8c10d507defe53599fa52dc21358e00cac40eccb0366",
+      "created_at": "2026-12-06T19:46:12.834Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",

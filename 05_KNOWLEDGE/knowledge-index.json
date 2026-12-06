@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T19:33:47.109Z",
+  "last_updated": "2026-12-06T19:46:16.427Z",
   "total_verified_learnings": 9238,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31606,
+  "total_items": 31608,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "7b872b5904ee1ed43daa64fe9655de8a8674236c946f0eab4aee985c83870a7d",
+      "content_hash": "101b7f4a35a532fbe04501b76cb0e0abff30e8c922b592fe156f77be8031a64a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T19:33:45.025Z"
+      "persisted_at": "2026-12-06T19:46:16.107Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "094f8c30ffd7ae09ef4d8a8339d20fa426bbfad314936447f24d69c407739065",
+      "content_hash": "e40a1364d5f616b21d1d12a243cfd477b362f19a0b0e3adc8496af9aadc444dd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T19:33:45.235Z"
+      "persisted_at": "2026-12-06T19:46:16.427Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -112418,10 +112418,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "5bab2a00",
-      "content_hash": "67822dec9373226b1a5d8b0101c68ddd05f6ed323400b78786a8e8bccae89713",
+      "source_version": "1daa21f5",
+      "content_hash": "41b4828957f6d1de4d31850e84cca6ab9f2de4bd3654532f801b29e9f5d4b6e7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T23:49:26.348Z"
+      "persisted_at": "2026-12-06T19:46:08.484Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale",
@@ -112430,10 +112430,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "07fad020",
-      "content_hash": "58f55b1311d78694426e9262525769e021a044bd3a1303e8c39a1f08c1cba601",
+      "source_version": "1daa21f5",
+      "content_hash": "422ec3ff2620aeb88c33fa4a6ed0212285587f5b66eba55e234591610704bc71",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T11:45:57.195Z"
+      "persisted_at": "2026-12-06T19:46:08.807Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc4f0130c106536141b8bf4e116cb9d800c26332674c10938cfe674e0f1a889d",
+      "content_hash": "762c873adfcca59f17b32281b617fb23aa3a4def0ace871ae980a22c717a66d7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T19:33:43.895Z"
+      "persisted_at": "2026-12-06T19:46:14.453Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a8079fa4d88d32936e9f12d650d9e068154dbe54befe58cf8dd6c8eacef289b3",
+      "content_hash": "e968aa360889ad7fbc97511fcb3becb5e67d717b3e6d60ba0fb30d0324ed9e96",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T19:33:44.125Z"
+      "persisted_at": "2026-12-06T19:46:14.776Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -226751,8 +226751,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "07fad020",
-      "content_hash": "444df486b6e43edffc54d32dd4b9d5cb00e0bddcc6bb747f3018c49fd980cb6f",
+      "source_version": "1daa21f5",
+      "content_hash": "7bcc42303cdd2a7b96d7f72cb57bd09cf57728e6dcea7504c9d5045ad8105e46",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -227050,6 +227050,11 @@
           "number": 12615,
           "title": "avoid test variant recompile amplification, add check",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12653,
+          "title": "wgengine/magicsock: close old UDP sockets when TS_DEBUG_ALWAYS_USE_DERP is set",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227057,7 +227062,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T11:45:55.924Z",
+      "verified_at": "2026-12-06T19:46:07.368Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227148,9 +227153,9 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "5887e09c2e5d31a5d8c35608a78c73346030d019a8d6c3ac7cfc242026b31738",
+      "content_hash": "46b3e5dd453194ed265b8c10d507defe53599fa52dc21358e00cac40eccb0366",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T23:49:32.501Z"
+      "persisted_at": "2026-12-06T19:46:12.834Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings",
@@ -227160,9 +227165,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tailscale-tailscale-learnings",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "6225f274d81eb3a4ba400e72d8731a61cfbdde5c47c5884426af3ca9c0908c30",
+      "content_hash": "8c4404490fc286068378c3d2109d47acad19118dfd46079c32402f440c9ae188",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T23:49:32.753Z"
+      "persisted_at": "2026-12-06T19:46:13.182Z"
     },
     "learn-huggingface-stabilityai-stable-diffusion-3-medium": {
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
@@ -369632,13 +369637,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-OZ84-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-52A1-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "31f6836f5491db8164fa3f53c005056e8202f7860af52b062a919d0891068c05",
+      "content_hash": "44b59ff8a0d41a4cbe5173602c47f5dee61860376e7c2c32c4a79bd1d9b166b5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T19:33:43.640Z"
+      "persisted_at": "2026-12-06T19:46:14.096Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -437111,13 +437116,13 @@
       "item_id": "candidate_directive-tooltips-fix-exception-when-a-hovered-channel-name-is-removed",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-P04K-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-53KV-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
       "title": "tooltips: Fix exception when a hovered channel name is removed.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "a79200bdab0c5c93516ffb314252822a7bab05b12cf36850767f92339ee58c04",
+      "content_hash": "2bcb58bc23d9ead81b56e8e3d3e5535dd4e2e706415a19eeebda01174914183f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T19:33:44.805Z"
+      "persisted_at": "2026-12-06T19:46:15.776Z"
     },
     "rule-12616": {
       "learning_id": "rule-12616",
@@ -438969,6 +438974,32 @@
       "content_hash": "ef51c824a987e52be4d07c8e4aed01f6ddfacc97fde92f16373b87ee60683066",
       "domain_letter": "G",
       "persisted_at": "2026-12-06T19:23:34.897Z"
+    },
+    "rule-12653": {
+      "learning_id": "rule-12653",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12653,
+      "title": "wgengine/magicsock: close old UDP sockets when TS_DEBUG_ALWAYS_USE_DERP is set",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "1daa21f5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T19:46:07.368Z"
+    },
+    "candidate_directive-wgengine-magicsock-close-old-udp-sockets-when-ts_debug_always_use_derp-is-set": {
+      "item_id": "candidate_directive-wgengine-magicsock-close-old-udp-sockets-when-ts_debug_always_use_derp-is-set",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-511P-wgengine-magicsock-close-old-udp-sockets-when-ts_debug_always_use_derp-is-set.md",
+      "title": "wgengine/magicsock: close old UDP sockets when TS_DEBUG_ALWAYS_USE_DERP is set",
+      "repository": "tailscale-tailscale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1a44e8390a20c66c9f3b8c2130e2a2342a557264f18e96d2920d223c0a281e11",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T19:46:12.494Z"
     }
   },
   "ai-builder-brain": {
