@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T05:36:34.830Z",
+  "updated_at": "2026-12-06T05:47:33.206Z",
   "stats": {
-    "total_discovered": 14818,
-    "approved_pending_harvest": 14085,
+    "total_discovered": 14839,
+    "approved_pending_harvest": 14102,
     "harvested_count": 0,
-    "rejected_count": 733,
+    "rejected_count": 737,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14085,
-      "OFFICIAL_DOCUMENTATION": 422,
-      "STANDARDS_AND_SPECIFICATIONS": 190,
+      "COMMUNITY_AND_EXPERT": 14103,
+      "OFFICIAL_DOCUMENTATION": 424,
+      "STANDARDS_AND_SPECIFICATIONS": 191,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 97,
       "LEGAL_AND_REGULATORY": 3,
@@ -320895,6 +320895,440 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md",
         "fileName": "metrolistgroup-metrolist-learnings.md"
+      }
+    },
+    "SRC-622131DF5F68": {
+      "id": "SRC-622131DF5F68",
+      "url": "https://github.com/ducaale/xh",
+      "title": "https://github.com/ducaale/xh",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:47:30.554Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ducaale-xh-learnings.md",
+        "fileName": "ducaale-xh-learnings.md"
+      }
+    },
+    "SRC-3E8282817295": {
+      "id": "SRC-3E8282817295",
+      "url": "https://docs.rs/bytes/1.0.1/bytes/struct.Bytes.html",
+      "title": "https://docs.rs/bytes/1.0.1/bytes/struct.Bytes.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:47:30.681Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ducaale-xh-learnings.md",
+        "fileName": "ducaale-xh-learnings.md"
+      }
+    },
+    "SRC-6CA489377C85": {
+      "id": "SRC-6CA489377C85",
+      "url": "https://www.gnu.org/software/bash/manual/html_node/Tilde-Expansion.html",
+      "title": "https://www.gnu.org/software/bash/manual/html_node/Tilde-Expansion.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:47:30.810Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ducaale-xh-learnings.md",
+        "fileName": "ducaale-xh-learnings.md"
+      }
+    },
+    "SRC-062B57AEA41D": {
+      "id": "SRC-062B57AEA41D",
+      "url": "https://stackoverflow.com/a/45145246/5915221",
+      "title": "https://stackoverflow.com/a/45145246/5915221",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:47:30.933Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ducaale-xh-learnings.md",
+        "fileName": "ducaale-xh-learnings.md"
+      }
+    },
+    "SRC-5864844CF815": {
+      "id": "SRC-5864844CF815",
+      "url": "https://infra.spec.whatwg.org/",
+      "title": "https://infra.spec.whatwg.org/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:47:31.056Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ducaale-xh-learnings.md",
+        "fileName": "ducaale-xh-learnings.md"
+      }
+    },
+    "SRC-BEEB8D8A0E69": {
+      "id": "SRC-BEEB8D8A0E69",
+      "url": "https://github.com/BurntSushi/termcolor/pull/56",
+      "title": "https://github.com/BurntSushi/termcolor/pull/56",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:47:31.179Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ducaale-xh-learnings.md",
+        "fileName": "ducaale-xh-learnings.md"
+      }
+    },
+    "SRC-5BDC34CA8640": {
+      "id": "SRC-5BDC34CA8640",
+      "url": "https://docs.rs/env_logger/0.11.3/env_logger",
+      "title": "https://docs.rs/env_logger/0.11.3/env_logger",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:47:31.303Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ducaale-xh-learnings.md",
+        "fileName": "ducaale-xh-learnings.md"
+      }
+    },
+    "SRC-8CA94EFB634D": {
+      "id": "SRC-8CA94EFB634D",
+      "url": "http://proxy.host:8080/",
+      "title": "http://proxy.host:8080/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-06T05:47:31.426Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ducaale-xh-learnings.md",
+        "fileName": "ducaale-xh-learnings.md"
+      }
+    },
+    "SRC-7B85E8BBCCD9": {
+      "id": "SRC-7B85E8BBCCD9",
+      "url": "https://github.com/seanmonstar/reqwest/blob/9bd4e90ec3401c2c5bc435c58954f3d52ab53e99/src/async_impl/decoder.rs",
+      "title": "https://github.com/seanmonstar/reqwest/blob/9bd4e90ec3401c2c5bc435c58954f3d52ab53e99/src/async_impl/decoder.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:47:31.570Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ducaale-xh-learnings.md",
+        "fileName": "ducaale-xh-learnings.md"
+      }
+    },
+    "SRC-16FD3611BBC7": {
+      "id": "SRC-16FD3611BBC7",
+      "url": "https://github.com/httpie/httpie/blob/84c7327057/httpie/downloads.py",
+      "title": "https://github.com/httpie/httpie/blob/84c7327057/httpie/downloads.py",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:47:31.685Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ducaale-xh-learnings.md",
+        "fileName": "ducaale-xh-learnings.md"
+      }
+    },
+    "SRC-DCCBE2A539EA": {
+      "id": "SRC-DCCBE2A539EA",
+      "url": "https://tools.ietf.org/html/rfc7233",
+      "title": "https://tools.ietf.org/html/rfc7233",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:47:31.813Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ducaale-xh-learnings.md",
+        "fileName": "ducaale-xh-learnings.md"
+      }
+    },
+    "SRC-A96BA5FA2B5B": {
+      "id": "SRC-A96BA5FA2B5B",
+      "url": "https://github.com/ducaale/xh/blob/master/FAQ.md",
+      "title": "https://github.com/ducaale/xh/blob/master/FAQ.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:47:31.939Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ducaale-xh-learnings.md",
+        "fileName": "ducaale-xh-learnings.md"
+      }
+    },
+    "SRC-58C140952388": {
+      "id": "SRC-58C140952388",
+      "url": "https://github.com/hyperium/hyper/blob/f46b175bf71b202fbb907c4970b5743881b891e1/src/proto/h1/role.rs",
+      "title": "https://github.com/hyperium/hyper/blob/f46b175bf71b202fbb907c4970b5743881b891e1/src/proto/h1/role.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:47:32.062Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ducaale-xh-learnings.md",
+        "fileName": "ducaale-xh-learnings.md"
+      }
+    },
+    "SRC-D8D66F6034EA": {
+      "id": "SRC-D8D66F6034EA",
+      "url": "https://github.com/sharkdp/bat/blob/3a85fd767bd1f03debd0a60ac5bc08548f95bc9d/src/terminal.rs",
+      "title": "https://github.com/sharkdp/bat/blob/3a85fd767bd1f03debd0a60ac5bc08548f95bc9d/src/terminal.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:47:32.184Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ducaale-xh-learnings.md",
+        "fileName": "ducaale-xh-learnings.md"
+      }
+    },
+    "SRC-8DDCF12DC4E6": {
+      "id": "SRC-8DDCF12DC4E6",
+      "url": "https://gist.github.com/egmontkob/eb114294efbcd5adb1944c9f3cb5feda",
+      "title": "https://gist.github.com/egmontkob/eb114294efbcd5adb1944c9f3cb5feda",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:47:32.306Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ducaale-xh-learnings.md",
+        "fileName": "ducaale-xh-learnings.md"
+      }
+    },
+    "SRC-7295FFF76A4B": {
+      "id": "SRC-7295FFF76A4B",
+      "url": "http://localhost:8080/jwt/with-redirect",
+      "title": "http://localhost:8080/jwt/with-redirect",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-06T05:47:32.429Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ducaale-xh-learnings.md",
+        "fileName": "ducaale-xh-learnings.md"
+      }
+    },
+    "SRC-CE57B7935A3A": {
+      "id": "SRC-CE57B7935A3A",
+      "url": "http://localhost:9080/other-url",
+      "title": "http://localhost:9080/other-url",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-06T05:47:32.551Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ducaale-xh-learnings.md",
+        "fileName": "ducaale-xh-learnings.md"
+      }
+    },
+    "SRC-7DFC13856033": {
+      "id": "SRC-7DFC13856033",
+      "url": "https://stackoverflow.com/a/43336097/5915221",
+      "title": "https://stackoverflow.com/a/43336097/5915221",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:47:32.692Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ducaale-xh-learnings.md",
+        "fileName": "ducaale-xh-learnings.md"
+      }
+    },
+    "SRC-E779E6D74BBD": {
+      "id": "SRC-E779E6D74BBD",
+      "url": "https://raw.githubusercontent.com/ducaale/xh/master/install.ps1",
+      "title": "https://raw.githubusercontent.com/ducaale/xh/master/install.ps1",
+      "status": "REJECTED_BINARY_EXECUTABLE_REJECTED",
+      "rejection_reasons": [
+        "BINARY_EXECUTABLE_REJECTED"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-06T05:47:32.856Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ducaale-xh-learnings.md",
+        "fileName": "ducaale-xh-learnings.md"
+      }
+    },
+    "SRC-96D41B2816E3": {
+      "id": "SRC-96D41B2816E3",
+      "url": "https://github.com/DerGoogler/MMRL-CLI/releases",
+      "title": "https://github.com/DerGoogler/MMRL-CLI/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:47:32.983Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ducaale-xh-learnings.md",
+        "fileName": "ducaale-xh-learnings.md"
+      }
+    },
+    "SRC-6447C4AA9F84": {
+      "id": "SRC-6447C4AA9F84",
+      "url": "https://www.rfc-editor.org/rfc/rfc7233",
+      "title": "IETF RFC 7233",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:47:33.206Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ducaale-xh-learnings.md",
+        "fileName": "ducaale-xh-learnings.md"
       }
     }
   }

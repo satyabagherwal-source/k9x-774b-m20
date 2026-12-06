@@ -585,8 +585,8 @@
     "sourceUrl": "https://huggingface.co/nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
     "sourceVersion": "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2",
     "license": "Open-Source",
-    "contentHash": "b74f0a74524e3eae2c0c266985ff19301a8bbaa59d923c88d0cbab4dcd27c565",
-    "lastHarvestedAt": "2026-12-02T07:12:53.641Z",
+    "contentHash": "e16e3b48a68b12d4e02d9263bc4dfc860805b926e8c7fc48c249d785029e65e8",
+    "lastHarvestedAt": "2026-12-06T05:47:19.083Z",
     "learningId": "learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2"
   },
   "hf-psrben-visionhope": {
@@ -2383,10 +2383,10 @@
     "repository": "ducaale/xh",
     "platform": "github",
     "sourceUrl": "https://github.com/ducaale/xh",
-    "sourceVersion": "8b21cc07",
+    "sourceVersion": "bea6e356",
     "license": "MIT",
-    "contentHash": "18be4ac7f83f7b18d8b5a91575b9402727f3d04b590516c8ba0489084c938352",
-    "lastHarvestedAt": "2026-11-08T00:27:10.881Z",
+    "contentHash": "647e1b38286a0b2ecc2a198e4a87d25b3998bb42a764682455f04f0ef88fe7d2",
+    "lastHarvestedAt": "2026-12-06T05:47:20.938Z",
     "learningId": "learn-github-ducaale-xh"
   },
   "nervjs-taro": {
@@ -12723,10 +12723,10 @@
     "repository": "yazinsai/OpenOats",
     "platform": "github",
     "sourceUrl": "https://github.com/yazinsai/OpenOats",
-    "sourceVersion": "c7661f1a",
+    "sourceVersion": "286e6a23",
     "license": "MIT",
-    "contentHash": "46afb2ed22d954635a17b03e36eeb4a6ea7273ce815e1590fea498cdb9e98b58",
-    "lastHarvestedAt": "2026-12-03T15:35:58.564Z",
+    "contentHash": "bb193b677862830900d845abd3dba120132b1ae2276358b8e11bb25b26d4209c",
+    "lastHarvestedAt": "2026-12-06T05:47:25.775Z",
     "learningId": "learn-github-yazinsai-openoats"
   },
   "mdiri-ai-soduwork": {

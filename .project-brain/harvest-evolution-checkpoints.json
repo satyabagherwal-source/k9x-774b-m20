@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T05:36:36.354Z",
+  "last_updated": "2026-12-06T05:47:36.355Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-06T02:11:31.338Z",
@@ -2768,7 +2768,7 @@
       "staged_for_review": 0
     },
     "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings.md": {
-      "processed_at": "2026-12-02T07:13:10.102Z",
+      "processed_at": "2026-12-06T05:47:34.344Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3203,7 +3203,7 @@
       "staged_for_review": 0
     },
     "yazinsai-openoats-learnings.md": {
-      "processed_at": "2026-12-03T15:36:12.547Z",
+      "processed_at": "2026-12-06T05:47:35.016Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4461,9 +4461,14 @@
       "processed_at": "2026-12-05T19:16:27.746Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "ducaale-xh-learnings.md": {
+      "processed_at": "2026-12-06T05:47:30.499Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8244,
+  "total_dossiers_evaluated": 8247,
   "total_canonical_promoted": 764,
-  "total_staged_for_review": 6146
+  "total_staged_for_review": 6149
 }

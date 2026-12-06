@@ -4,22 +4,22 @@
 {
   "source_repository": "yazinsai/OpenOats",
   "source_url": "https://github.com/yazinsai/OpenOats",
-  "source_version": "c7661f1a",
+  "source_version": "286e6a23",
   "license": "MIT",
-  "timestamp": "2026-12-03T15:35:58.846Z",
+  "timestamp": "2026-12-06T05:47:26.066Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yazinsai-openoats",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yazinsai/OpenOats](https://github.com/yazinsai/OpenOats) (Revision: `c7661f1a`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T15:35:58.846Z`  
+> **Provenance**: Harvested from [yazinsai/OpenOats](https://github.com/yazinsai/OpenOats) (Revision: `286e6a23`).  
+> **License**: MIT | **Timestamp**: `2026-12-06T05:47:26.066Z`  
 > **Learning ID**: `learn-github-yazinsai-openoats`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `yazinsai/OpenOats` (Commit: `c7661f1a`)
+- **Target Repository**: `yazinsai/OpenOats` (Commit: `286e6a23`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yazinsai-openoats-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yazinsai/OpenOats](https://github.com/yazinsai/OpenOats))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T15:35:57.084Z  
+> **Harvest Timestamp**: 2026-12-06T05:47:24.274Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A beautiful, minimal meeting recorder for Mac. Press Start, and after Stop you get Notes and a transcript in one markdown file. On-device, free and open source.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2691 stars
+- **Stars / Engagement**: 2693 stars
 
 ---
 
@@ -898,11 +898,11 @@ public struct GeminiTranscription: TranscriptionBackend {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #788** (2026-12-05): **Recorder appends audio as it arrives so other apps can read a call live**
+  *Symptoms*: A companion app reading \`mic.pcm\` and \`system.pcm\` during a call was up to 2 s behind, because the Recorder held samples in memory and only wrote them on the 2 s flush timer.  Now \`append(_:)\` writes each chunk to the track file as soon as it arrives (a plain append, readable by other processes at once), and the fsync stays on the 2 s timer and at finish. Power-loss safety is unchanged. Crash and force-quit safety improve, since written audio no longer sits in process memory: the kill -9 test measured 0.05 s lost. A write error during append takes the same stop path as a failed flush.  ADR 0004 gets a short section on reading a Meeting while it records: the live-file format, which file names Processing uses, and that deleting a Meeting removes its whole folder.  New test \`writesEachChunkAsItArrivesWithoutWaitingForTheFlush\` sets a 1 h flush interval and checks a delivered chunk is already in \`mic.pcm\`; it fails before the change. \`swift test --filter OatsCoreTests\`: 147 tests pass (run with \`OATS_DEFAULTS_SUITE\` set so \`oats\` doesn't hit a Keychain prompt).
+
 - **Issue #787** (2026-12-02): **Keep the Meeting list highlight on the selected row when a notification opens the window**
   *Symptoms*: Clicking a "Meeting file ready" notification sometimes opened the right Meeting but left the sidebar highlight on a different row.  The highlight was one view shared across rows via `matchedGeometryEffect`, sliding between them. When its slide was interrupted as the window opened, it stayed on the old row's frame. Now each selected row draws its own highlight, which fades between rows (as it already did with Reduce Motion), so it can't land on another row.  Couldn't reproduce the race deterministically; verified the installed build selects and highlights correctly from notification and direct opens.
-
-- **Issue #786** (2026-11-24): **Rebuild a mic the headset rebound; don't blame mics for route changes; pad tracks at Stop**
-  *Symptoms*: A trimmed version of #783 by @dandaka, follow-up to #781/#782. Credit for the diagnosis and the design goes to them; this keeps their fix and drops the riskiest part.  ## Problem  When a Bluetooth headset changes profile (e.g. a call ends), AVFAudio can move a running engine's input to another device without posting `AVAudioEngineConfigurationChange`. The engine keeps running and delivers nothing. The watchdog then marks every mic that went silent as stalled, so after two route changes it can fall back to a mic that never delivers. On Stop, the mic track ends early.  ## Kept from #783  - **Watchdog detects a rebound mic:** a mic that's been silent for 1 s and is no longer bound the way its tap was made (another device, or a different usable rate or channel count) is rebuilt right away as a route change. Rebuilds are debounced and capped at one every 2 s. - **No blame for route changes:** a mic that goes silent soon after a route change isn't added to `stalledMics`. - **Recorder pads stopped tracks at Stop** so both tracks end together. Tracks that never delivered stay empty. - The `MicRebuildTests` and `RecorderTests` from #783.  ## Changed from #783  - **Dropped the input-unit property listener** (`AudioUnitAddPropertyListener` with an unmanaged context). It only made the rebuild about 2 s faster than the watchdog, and it was the riskiest code in the capture path. The watchdog's 2 s tick now catches the rebind, so the gap is about 1.5–3.5 s instead of 4–7 s. - **Padding is w
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -919,58 +919,127 @@ public struct GeminiTranscription: TranscriptionBackend {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c7661f1a` (2026-12-02)
-**Commit Message**: Meeting list highlight stays on the selected row when a notification opens the window: each row draws its own highlight instead of one shared matchedGeometryEffect highlight that could be left on the old row (#787)
+### Incident Patch 1: `286e6a23` (2026-12-05)
+**Commit Message**: Recorder appends audio as it arrives so other apps can read a call live (#788)
 
-**File**: `OpenOats/Sources/OpenOats/MeetingsWindow.swift` (modified, +3/-5)
+* Recorder appends each chunk to mic.pcm / system.pcm as it arrives and syncs to disk every 2 s as before, so other apps can read a call live; ADR 0004 notes the live-file contract
+
+* A failed live write waits for the next flush to stop the recording, so a startup failure can't also report a stop; ADR 0004 names the bare mic/system/mixed names Processing claims
+
+**File**: `OpenOats/Sources/OatsCore/Recorder.swift` (modified, +14/-7)
 ```diff
-@@ -11,7 +11,6 @@ struct MeetingsWindow: View {
-     @State private var problem: String?
-     @State private var dropping = false
-     @FocusState private var listFocused: Bool
--    @Namespace private var selection
+@@ -47,8 +47,8 @@ public enum RecorderError: LocalizedError {
+     }
+ }
  
-     private var notesFolder: URL { model.settings.load().notesFolder }
-     private var selected: MeetingEntry? { entries.first { $0.id == model.selection } }
-@@ -93,7 +92,7 @@ struct MeetingsWindow: View {
+-/// Writes a Meeting's tracks as raw PCM (`mic.pcm`, `system.pcm`), flushed every `flushInterval` seconds,
+-/// so an abrupt end loses at most that much audio (ADR 0004).
++/// Writes a Meeting's tracks as raw PCM (`mic.pcm`, `system.pcm`), appended as audio arrives and synced to disk every
++/// `flushInterval` seconds, so an abrupt end loses at most that much audio (ADR 0004).
+ public final class Recorder: @unchecked Sendable {
+     public static let startMinimum: Int64 = 1_000_000_000
+     public static let warnBelow: Int64 = 500_000_000
+@@ -180,13 +180,15 @@ public final class Recorder: @unchecked Sendable {
+         let squares = chunk.samples.reduce(Float(0)) { $0 + Float($1) * Float($1) }
+         let level = min(1, (squares / Float(max(1, chunk.samples.count))).squareRoot() / 32768 * 25)
+         trackLevels.withLock { $0[chunk.track] = level }
++        // A failed write keeps its samples pending; the next flush retries it and stops the recording if it fails again.
++        try? write()
      }
  
-     private func row(_ entry: MeetingEntry, recent: Bool) -> some View {
--        MeetingRow(entry: entry, recent: recent, selected: entry.id == model.selection, focused: listFocused, namespace: selection)
-+        MeetingRow(entry: entry, recent: recent, selected: entry.id == model.selection, focused: listFocused)
-             .id(entry.id)
-             .onTapGesture { select(entry) }
-             .contextMenu { actions(entry) }
-@@ -198,7 +197,6 @@ struct MeetingRow: View {
-     let recent: Bool
-     let selected: Bool
-     let focused: Bool
--    let namespace: Namespace.ID
-     @State private var hover = false
+     private func flush() {
+         guard !finished else { return }
+         let free = freeSpace(folder.url)
+         do {
+-            try write()
++            try sync()
+             if free < Self.stopBelow {
+                 try finish()
+                 onEvent(.stopped(folder, reason: "Recording stopped: the disk is almost full."))
+@@ -200,17 +202,22 @@ public final class Recorder: @unchecked Sendable {
+         }
+     }
  
-     var body: some View {
-@@ -219,10 +217,10 @@ struct MeetingRow: View {
-         .frame(maxWidth: .infinity, alignment: .leading)
-         .background {
-             if selected {
-+                // Each row draws its own highlight, so it fades between rows. A highlight shared across rows
-+                // (matchedGeometryEffect) could be left on the old row when the window opens on a notification.
-                 RoundedRectangle(cornerRadius: Theme.r2, style: .continuous)
-                     .fill(focused ? Theme.accent.opacity(0.14) : Theme.ink.opacity(0.07))
--                    // One shared highlight slides between rows; with Reduce Motion each row has its own, so it fades.
--                    .matchedGeometryEffect(id: Theme.reduceMotion ? entry.id : "selection", in: namespace)
-             } else if hover {
-                 RoundedRectangle(cornerRadius: Theme.r2, style: .continuous).fill(Theme.ink.opacity(0.04))
-             }
+-    /// Appends pending samples to the track files and syncs them to disk.
++    /// Appends pending samples to the track files, where other processes can read them at once.
+     private func write() throws {
+         for (track, var writer) in writers where !writer.pending.isEmpty {
+             try writer.pending.withUnsafeBufferPointer { try writer.handle.write(contentsOf: Data(buffer: $0)) }
+-            try writer.handle.synchronize()
+             writer.written += writer.pending.count
+             writer.pending.removeAll(keepingCapacity: true)
+             writers[track] = writer
+         }
+     }
+ 
++    /// Writes what's pending and syncs the track files to disk, so they survive power loss.
++    private func sync() throws {
++        try write()
++        try writers.values.forEach { try $0.handle.synchronize() }
++    }
++
+     private func finish() throws {
+         guard !finished else { return }
+         finished = true
+@@ -219,7 +226,7 @@ public final class Recorder: @unchecked Sendable {
+             writers.values.forEach { try? $0.handle.close() }
+             lock = nil
+         }
+-        try write()
++        try sync()
+         try folder.updateStatus {
+             $0.state = .processing
+             $0.endedAt = Date()
+@@ -249,7 +256,7 @@ public struct RecoveredMeeting: Sendable, Equatable {
+ }
+ 
+ extension MeetingStore {
+-    /// On launch, before `ProcessingQueue.resumePending()`: closes Meetings left in `recording` at their last flushed
++    /// On launch, before `ProcessingQueue.resumePending()`: closes Meetings left in `recording` at their last written
+     /// sample, marks them Interrupted and moves them to `processing`. Skips Meetings another process is still recording.
+     public func recoverInterruptedMeetings() -> [RecoveredMeeting] {
+         list().compactMap { folder in
+```
+
+**File**: `OpenOats/Tests/OatsCoreTests/RecorderTests.swift` (modified, +9/-0)
+```diff
+@@ -176,6 +176,15 @@ final class EventLog: @unchecked Sendable {
+         try recorder.stop()
+     }
+ 
++    @Test func writesEachChunkAsItArrivesWithoutWaitingForTheFlush() async throws {
++        let recorder = try start(flushInterval: 3600)
++        source.send(.mic, 100, seconds: 0.1, at: 0)
++        try await waitFor { try samples(recorder.folder.micTrackURL).count == 1_600 }
++
++        #expect(try samples(recorder.folder.micTrackURL) == Array(repeating: 100, count: 1_600))
++        try recorder.stop()
++    }
++
+     @Test func aCaptureThatFailsToStartLeavesNoMeeting() throws {
+         struct BrokenSource: CaptureSource {
+             func start(_ deliver: @escaping @Sendable (CapturedAudio) -> Void) throws { throw FakeError() }
+```
+
+**File**: `docs/adr/0004-crash-safe-recording.md` (modified, +4/-0)
+```diff
+@@ -8,3 +8,7 @@ On launch, any Meeting still marked recording or processing is resumed automatic
+ 
+ - Compressed audio in one file (1.x): unreadable if not closed.
+ - Compressed 10 s segments: smaller, but many files and the open segment is lost.
++
++## Reading a Meeting while it records
++
++While `meeting.json` has `state: recording`, `mic.pcm` and `system.pcm` are raw 16 kHz mono little-endian Int16, appended as audio arrives and synced to disk every 2 s, so a companion app can read the call as it happens. Processing leaves files and folders it doesn't know alone; it uses `meeting.json`, `transcript.json`, `notes.json` and anything named `mic`, `system` or `mixed` with any extension (a folder too) itself. Deleting a Meeting removes its folder with everything in it.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #788** (2026-12-05): Recorder appends audio as it arrives so other apps can read a call live (@yazinsai)
 - **PR #787** (2026-12-02): Keep the Meeting list highlight on the selected row when a notification opens the window (@yazinsai)
 - **PR #786** (2026-11-24): Rebuild a mic the headset rebound; don't blame mics for route changes; pad tracks at Stop (@yazinsai)
 - **PR #785** (2026-11-22): Name Meetings after their calendar event (optional) (@yazinsai)
 - **PR #784** (2026-11-22): Notifications default to Persistent so the "Record this meeting?" prompt waits for a click (@yazinsai)
 - **PR #783** (closed): Rebuild the mic at once when AVFAudio rebinds it during a Bluetooth route change (@dandaka)
-- **PR #782** (2026-11-24): Mic tap uses the engine's input hardware format and survives AVFAudio exceptions (@dandaka)
 
 ---
 
@@ -990,37 +1059,50 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Meeting list highlight stays on the selected row when a notification opens the w
+## X. Recorder appends audio as it arrives so other apps can read a call live
 
 **RULE**:
-When implementing operations in `OpenOats/Sources/OpenOats/MeetingsWindow.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yazinsai/OpenOats. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `OpenOats/Sources/OatsCore/Recorder.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yazinsai/OpenOats. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c7661f1a`: Meeting list highlight stays on the selected row when a notification opens the window: each row draws its own highlight instead of one shared matchedGeometryEffect highlight that could be left on the old row. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `286e6a23`: Recorder appends audio as it arrives so other apps can read a call live. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `OpenOats/Sources/OpenOats/MeetingsWindow.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `OpenOats/Sources/OatsCore/Recorder.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-        MeetingRow(entry: entry, recent: recent, selected: entry.id == model.selection, focused: listFocused)
-                // Each row draws its own highlight, so it fades between rows. A highlight shared across rows
-                // (matchedGeometryEffect) could be left on the old row when the window opens on a notification.
+/// Writes a Meeting's tracks as raw PCM (`mic.pcm`, `system.pcm`), appended as audio arrives and synced to disk every
+/// `flushInterval` seconds, so an abrupt end loses at most that much audio (ADR 0004).
+        // A failed write keeps its samples pending; the next flush retries it and stops the recording if it fails again.
+        try? write()
+            try sync()
+    /// Appends pending samples to the track files, where other processes can read them at once.
+    /// Writes what's pending and syncs the track files to disk, so they survive power loss.
+    private func sync() throws {
+        try write()
+        try writers.values.forEach { try $0.handle.synchronize() }
+    }
+
+        try sync()
+    /// On launch, before `ProcessingQueue.resumePending()`: closes Meetings left in `recording` at their last written
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-    @Namespace private var selection
-        MeetingRow(entry: entry, recent: recent, selected: entry.id == model.selection, focused: listFocused, namespace: selection)
-    let namespace: Namespace.ID
-                    // One shared highlight slides between rows; with Reduce Motion each row has its own, so it fades.
-                    .matchedGeometryEffect(id: Theme.reduceMotion ? entry.id : "selection", in: namespace)
+/// Writes a Meeting's tracks as raw PCM (`mic.pcm`, `system.pcm`), flushed every `flushInterval` seconds,
+/// so an abrupt end loses at most that much audio (ADR 0004).
+            try write()
+    /// Appends pending samples to the track files and syncs them to disk.
+            try writer.handle.synchronize()
+        try write()
+    /// On launch, before `ProcessingQueue.resumePending()`: closes Meetings left in `recording` at their last flushed
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c7661f1a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `286e6a23` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T05:36:27.560Z",
-  "total_cycles_completed": 15725,
-  "total_learnings_persisted": 15725,
-  "total_rules_promoted": 13590,
+  "last_updated": "2026-12-06T05:47:25.781Z",
+  "total_cycles_completed": 15728,
+  "total_learnings_persisted": 15728,
+  "total_rules_promoted": 13592,
   "history": [
-    {
-      "timestamp": "2026-12-05T14:10:17.055Z",
-      "repository": "open-policy-agent/opa",
-      "learningId": "learn-github-open-policy-agent-opa",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T14:11:50.985Z",
-      "repository": "unsloth/Qwen3.8-27B-GGUF",
-      "learningId": "learn-huggingface-unsloth-qwen3-8-27b-gguf",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T14:25:49.370Z",
-      "repository": "strata-engine/Qwen4-35B-A3B-Strata",
-      "learningId": "learn-huggingface-strata-engine-qwen4-35b-a3b-strata",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T14:25:52.013Z",
       "repository": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-06T05:36:27.560Z",
       "repository": "encoredev/encore",
       "learningId": "learn-github-encoredev-encore",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T05:47:19.089Z",
+      "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
+      "learningId": "learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T05:47:20.944Z",
+      "repository": "ducaale/xh",
+      "learningId": "learn-github-ducaale-xh",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T05:47:25.781Z",
+      "repository": "yazinsai/OpenOats",
+      "learningId": "learn-github-yazinsai-openoats",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

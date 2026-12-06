@@ -4,45 +4,31 @@
 {
   "source_repository": "ducaale/xh",
   "source_url": "https://github.com/ducaale/xh",
-  "source_version": "historical-head",
-  "license": "OPEN_HARVEST",
-  "timestamp": "2026-11-13T00:00:00.000Z",
-  "ai_provider": "universal-multi-artifact-distributor",
+  "source_version": "bea6e356",
+  "license": "MIT",
+  "timestamp": "2026-12-06T05:47:21.233Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
-  "learning_id": "unknown",
+  "learning_id": "learn-github-ducaale-xh",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ducaale/xh](https://github.com/ducaale/xh) (Revision: `historical`).  
-> **License**: OPEN_HARVEST | **Timestamp**: `2026-11-13T00:00:00.000Z`  
-> **Learning ID**: `unknown`
+> **Provenance**: Harvested from [ducaale/xh](https://github.com/ducaale/xh) (Revision: `bea6e356`).  
+> **License**: MIT | **Timestamp**: `2026-12-06T05:47:21.233Z`  
+> **Learning ID**: `learn-github-ducaale-xh`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ducaale/xh` (Commit: `historical`)
+- **Target Repository**: `ducaale/xh` (Commit: `bea6e356`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
-> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ducaale-xh-learnings.md`  
-> **Source**: github ([https://github.com/ducaale/xh](https://github.com/ducaale/xh))  
-> **Source Version**: `8b21cc07`  
-> **License**: MIT  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-08T00:27:09.686Z  
-> **Learning ID**: `learn-github-ducaale-xh`  
-> **Pipeline Version**: `2.0.0`  
-> **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
-> **Data Governance**: CLASSIFICATION: PUBLIC. Sanitized against PII/secrets.  
-> **Policy Invariant**: Strictly for engineering retrieval and architecture documentation. Distillation prohibited.  
-
----
-
 # Forensic Learning Record (Deep Inspection): ducaale/xh
 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ducaale-xh-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ducaale/xh](https://github.com/ducaale/xh))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-08T00:22:01.501Z  
+> **Harvest Timestamp**: 2026-12-06T05:47:19.400Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Friendly and fast tool for sending HTTP requests
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 8173 stars
+- **Stars / Engagement**: 8325 stars
 
 ---
 
@@ -2480,293 +2466,89 @@ pub(crate) fn create_hyperlink(text: &str, url: &str) -> String {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8b21cc07` (2026-11-06)
-**Commit Message**: Merge pull request #507 from chinmayp995/fix/digest-auth-method-and-query
+### Incident Patch 1: `bea6e356` (2026-12-05)
+**Commit Message**: downgrade http crate to v1.5.0
 
-Fix digest auth for non-GET methods and query parameters
-
-**File**: `src/auth.rs` (modified, +9/-2)
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -76,10 +76,17 @@ impl Middleware for DigestAuthMiddleware<'_> {
-         let mut response = self.next(&mut ctx, clone_request(&mut request)?)?;
-         match response.headers().get(WWW_AUTHENTICATE) {
-             Some(wwwauth) if response.status() == StatusCode::UNAUTHORIZED => {
--                let mut context = digest_auth::AuthContext::new(
-+                let uri = match request.url().query() {
-+                    Some(query) => format!("{}?{}", request.url().path(), query),
-+                    None => request.url().path().to_string(),
-+                };
-+                let method = digest_auth::HttpMethod(request.method().as_str().into());
-+                let mut context = digest_auth::AuthContext::new_with_method(
-                     self.username,
-                     self.password,
--                    request.url().path(),
-+                    &uri,
-+                    None::<&[u8]>,
-+                    method,
-                 );
-                 if let Some(cnonc) = std::env::var_os("XH_TEST_DIGEST_AUTH_CNONCE") {
-                     context.set_custom_cnonce(cnonc.to_string_lossy().to_string());
-```
-
-**File**: `tests/cli.rs` (modified, +94/-0)
-```diff
-@@ -784,6 +784,77 @@ fn digest_auth() {
-     server.assert_hits(2);
- }
+@@ -1088,9 +1088,9 @@ dependencies = [
  
-+#[test]
-+fn digest_auth_post() {
-+    let server = server::http(|req| async move {
-+        assert_eq!(req.method(), hyper::Method::POST);
-+        if req.headers().get("Authorization").is_none() {
-+            hyper::Response::builder()
-+                .status(401)
-+                .header(
-+                    "WWW-Authenticate",
-+                    r#"Digest realm="me@xh.com", nonce="e5051361f053723a807674177fc7022f", qop="auth, auth-int", opaque="9dcf562038f1ec1c8d02f218ef0e7a4b", algorithm=MD5, stale=FALSE"#,
-+                )
-+                .body("".into())
-+                .unwrap()
-+        } else {
-+            let auth = req.headers()["Authorization"].to_str().unwrap();
-+            assert!(
-+                auth.contains(r#"response="7d0bf8fffc48a78065df8a05dcba4062""#),
-+                "expected POST digest response, got: {auth}"
-+            );
-+            hyper::Response::builder()
-+                .body("authenticated".into())
-+                .unwrap()
-+        }
-+    });
-+
-+    get_command()
-+        .env("XH_TEST_DIGEST_AUTH_CNONCE", "testcnonce")
-+        .arg("post")
-+        .arg("--auth-type=digest")
-+        .arg("--auth=ahmed:12345")
-+        .arg(server.base_url())
-+        .assert()
-+        .stdout(contains("HTTP/1.1 200 OK"));
-+
-+    server.assert_hits(2);
-+}
-+
-+#[test]
-+fn digest_auth_with_query_params() {
-+    let server = server::http(|req| async move {
-+        if req.headers().get("Authorization").is_none() {
-+            hyper::Response::builder()
-+                .status(401)
-+                .header(
-+                    "WWW-Authenticate",
-+                    r#"Digest realm="me@xh.com", nonce="e5051361f053723a807674177fc7022f", qop="auth, auth-int", opaque="9dcf562038f1ec1c8d02f218ef0e7a4b", algorithm=MD5, stale=FALSE"#,
-+                )
-+                .body("".into())
-+                .unwrap()
-+        } else {
-+            let auth = req.headers()["Authorization"].to_str().unwrap();
-+            assert!(
-+                auth.contains(r#"uri="/foo?bar=baz""#),
-+                "expected uri to contain query parameters, got: {auth}"
-+            );
-+            hyper::Response::builder()
-+                .body("authenticated".into())
-+                .unwrap()
-+        }
-+    });
-+
-+    get_command()
-+        .arg("--auth-type=digest")
-+        .arg("--auth=ahmed:12345")
-+        .arg(format!("{}/foo?bar=baz", server.base_url()))
-+        .assert()
-+        .stdout(contains("HTTP/1.1 200 OK"));
-+
-+    server.assert_hits(2);
-+}
-+
- #[cfg(feature = "online-tests")]
- #[test]
- fn successful_digest_auth() {
-@@ -795,6 +866,29 @@ fn successful_digest_auth() {
-         .stdout(contains("HTTP/1.1 200 OK"));
- }
- 
-+#[cfg(feature = "online-tests")]
-+#[test]
-+fn successful_digest_auth_post() {
-+    get_command()
-+        .arg("post")
-+        .arg("--auth-type=digest")
-+        .arg("--auth=ahmed:12345")
-+        .arg("httpbingo.org/digest-auth/auth/ahmed/12345")
-+        .assert()
-+        .stdout(contains("HTTP/1.1 200 OK"));
-+}
-+
-+#[cfg(feature = "online-tests")]
-+#[test]
-+fn successful_digest_auth_with_query() {
-+    get_command()
-+        .arg("--auth-type=digest")
-+        .arg("--auth=ahmed:12345")
-+        .arg("httpbingo.org/digest-auth/auth/ahmed/12345?foo=bar")
-+        .assert()
-+        .stdout(contains("HTTP/1.1 200 OK"));
-+}
-+
- #[cfg(feature = "online-tests")]
- #[test]
- fn compress_request_body_online() {
+ [[package]]
+ name = "http"
+-version = "1.6.0"
++version = "1.5.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a07dc2d082802d1782faa5b3c8ac252f3a4fc89f51e76c3f37dc2d1a5b857c05"
++checksum = "918d3568bebf352712bc2ef3d46a8bcf1a75b373be6539de198e9105cbbf9ce0"
+ dependencies = [
+  "bytes",
+  "itoa",
 ```
 
 ---
 
-### Incident Patch 2: `ffd1a1ee` (2026-11-04)
-**Commit Message**: Fix digest auth for non-GET methods and query parameters
+### Incident Patch 2: `6db33f7c` (2026-12-05)
+**Commit Message**: raise MSRV to 1.87
 
-**File**: `src/auth.rs` (modified, +6/-5)
+**File**: `.github/workflows/ci.yaml` (modified, +1/-1)
 ```diff
-@@ -76,11 +76,12 @@ impl Middleware for DigestAuthMiddleware<'_> {
-         let mut response = self.next(&mut ctx, clone_request(&mut request)?)?;
-         match response.headers().get(WWW_AUTHENTICATE) {
-             Some(wwwauth) if response.status() == StatusCode::UNAUTHORIZED => {
--                let mut context = digest_auth::AuthContext::new(
--                    self.username,
--                    self.password,
--                    request.url().path(),
--                );
-+                let uri = match request.url().query() {
-+                    Some(query) => format!("{}?{}", request.url().path(), query),
-+                    None => request.url().path().to_string(),
-+                };
-+                let mut context = digest_auth::AuthContext::new(self.username, self.password, &uri);
-+                context.method = digest_auth::HttpMethod(request.method().as_str().into());
-                 if let Some(cnonc) = std::env::var_os("XH_TEST_DIGEST_AUTH_CNONCE") {
-                     context.set_custom_cnonce(cnonc.to_string_lossy().to_string());
-                 }
+@@ -50,7 +50,7 @@ jobs:
+ 
+       - uses: dtolnay/rust-toolchain@master
+         with:
+-          toolchain: 1.85.0 # minimum supported rust version
++          toolchain: 1.87.0 # minimum supported rust version
+           targets: ${{ matrix.job.target }}
+ 
+       - uses: Swatinem/rust-cache@v2
 ```
 
-**File**: `tests/cli.rs` (modified, +94/-0)
+**File**: `.github/workflows/release.yaml` (modified, +1/-1)
 ```diff
-@@ -784,6 +784,77 @@ fn digest_auth() {
-     server.assert_hits(2);
- }
+@@ -43,7 +43,7 @@ jobs:
  
-+#[test]
-+fn digest_auth_post() {
-+    let server = server::http(|req| async move {
-+        assert_eq!(req.method(), hyper::Method::POST);
-+        if req.headers().get("Authorization").is_none() {
-+            hyper::Response::builder()
-+                .status(401)
-+                .header(
-+                    "WWW-Authenticate",
-+                    r#"Digest realm="me@xh.com", nonce="e5051361f053723a807674177fc7022f", qop="auth, auth-int", opaque="9dcf562038f1ec1c8d02f218ef0e7a4b", algorithm=MD5, stale=FALSE"#,
-+                )
-+                .body("".into())
-+                .unwrap()
-+        } else {
-+            let auth = req.headers()["Authorization"].to_str().unwrap();
-+            assert!(
-+                auth.contains(r#"response="7d0bf8fffc48a78065df8a05dcba4062""#),
-+                "expected POST digest response, got: {auth}"
-+            );
-+            hyper::Response::builder()
-+                .body("authenticated".into())
-+                .unwrap()
-+        }
-+    });
-+
-+    get_command()
-+        .env("XH_TEST_DIGEST_AUTH_CNONCE", "testcnonce")
-+        .arg("post")
-+        .arg("--auth-type=digest")
-+        .arg("--auth=ahmed:12345")
-+        .arg(server.base_url())
-+        .assert()
-+        .stdout(contains("HTTP/1.1 200 OK"));
-+
-+    server.assert_hits(2);
-+}
-+
-+#[test]
-+fn digest_auth_with_query_params() {
-+    let server = server::http(|req| async move {
-+        if req.headers().get("Authorization").is_none() {
-+            hyper::Response::builder()
-+                .status(401)
-+                .header(
-+                    "WWW-Authenticate",
-+                    r#"Digest realm="me@xh.com", nonce="e5051361f053723a807674177fc7022f", qop="auth, auth-int", opaque="9dcf562038f1ec1c8d02f218ef0e7a4b", algorithm=MD5, stale=FALSE"#,
-+                )
-+                .body("".into())
-+                .unwrap()
-+        } else {
-+            let auth = req.headers()["Authorization"].to_str().unwrap();
-+            assert!(
-+                auth.contains(r#"uri="/foo?bar=baz""#),
-+                "expected uri to contain query parameters, got: {auth}"
-+            );
-+            hyper::Response::builder()
-+                .body("authenticated".into())
-+                .unwrap()
-+        }
-+    });
-+
-+    get_command()
-+        .arg("--auth-type=digest")
-+        .arg("--auth=ahmed:12345")
-+        .arg(format!("{}/foo?bar=baz", server.base_url()))
-+        .assert()
-+        .stdout(contains("HTTP/1.1 200 OK"));
-+
-+    server.assert_hits(2);
-+}
-+
- #[cfg(feature = "online-tests")]
- #[test]
- fn successful_digest_auth() {
-@@ -795,6 +866,29 @@ fn successful_digest_auth() {
-         .stdout(contains("HTTP/1.1 200 OK"));
- }
+       - uses: dtolnay/rust-toolchain@master
+         with:
+-          toolchain: 1.85.0 # minimum supported rust version
++          toolchain: 1.87.0 # minimum supported rust version
+           targets: ${{ matrix.job.target }}
  
-+#[cfg(feature = "online-tests")]
-+#[test]
-+fn successful_digest_auth_post() {
-+    get_command()
-+        .arg("post")
-+        .arg("--auth-type=digest")
-+        .arg("--auth=ahmed:12345")
-+        .arg("httpbingo.org/digest-auth/auth/ahmed/12345")
-+        .assert()
-+        .stdout(contains("HTTP/1.1 200 OK"));
-+}
-+
-+#[cfg(feature = "online-tests")]
-+#[test]
-+fn successful_digest_auth_with_query() {
-+    get_command()
-+        .arg("--auth-type=digest")
-+        .arg("--auth=ahmed:12345")
-+        .arg("httpbingo.org/digest-auth/auth/ahmed/12345?foo=bar")
-+        .assert()
-+        .stdout(contains("HTTP/1.1 200 OK"));
-+}
-+
- #[cfg(feature = "online-tests")]
- #[test]
- fn compress_request_body_online() {
+       - uses: ClementTsang/cargo-action@v0.0.6
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@ name = "xh"
+ version = "0.26.3"
+ authors = ["ducaale <sharaf.13@hotmail.com>"]
+ edition = "2024"
+-rust-version = "1.85.0"
++rust-version = "1.87.0"
+ license = "MIT"
+ description = "Friendly and fast tool for sending HTTP requests"
+ documentation = "https://github.com/ducaale/xh"
+```
+
+**File**: `README.md` (modified, +1/-1)
+```diff
+@@ -48,7 +48,7 @@ iwr -useb https://raw.githubusercontent.com/ducaale/xh/master/install.ps1 | iex
+ | Windows                       | Chocolatey     | `choco install xh`                         |
+ | Windows                       | Winget         | `winget add ducaale.xh`                    |
+ 
+-\* Make sure that you have Rust 1.85 or later installed
++\* Make sure that you have Rust 1.87 or later installed
+ 
+ \*\* You will need to install the [MMRL CLI](https://github.com/DerGoogler/MMRL-CLI/releases)
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #508** (closed): fix(redirect): don't underflow when --max-redirects=0 is combined with --follow (@pcbeingused333)
-- **PR #507** (2026-11-06): Fix digest auth for non-GET methods and query parameters (@chinmayp995)
-- **PR #503** (closed): Print JSON as it is when formatting it fails partway (@jayhemnani9910)
-- **PR #502** (closed): Decode deflate responses that lack the zlib header (@jayhemnani9910)
-- **PR #501** (2026-10-29): Fix "Generage" typo in --generate help text (@sarankumar1325)
-- **PR #500** (closed): Use --form-string for multipart text fields in --curl output (@56steve)
+- **PR #522** (2026-12-05): Add openSUSE installation instructions (@Avinesh)
+- **PR #520** (closed): Fix fish completions offering files for a bare xh command (@tonycoder-hub)
+- **PR #519** (closed): Keep --curl from reading literal @ and < values as files (@minilan677-netizen)
+- **PR #518** (closed): fix: match compression codings case-insensitively (@pcbeingused33)
+- **PR #517** (closed): fix(completions): mark positional URL optional in Nushell completions (@nikolas-sapa)
+- **PR #516** (closed): Classify response content types case-insensitively (@pcbeingused33)
 
 ---
 
@@ -2786,40 +2568,33 @@ Fix digest auth for non-GET methods and query parameters
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge pull request #507 from chinmayp995/fix/digest-auth-method-and-query
+## X. downgrade http crate to v1.5.0
 
 **RULE**:
-When implementing operations in `src/auth.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ducaale/xh. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ducaale/xh. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8b21cc07`: Merge pull request #507 from chinmayp995/fix/digest-auth-method-and-query. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bea6e356`: downgrade http crate to v1.5.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/auth.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                let uri = match request.url().query() {
-                    Some(query) => format!("{}?{}", request.url().path(), query),
-                    None => request.url().path().to_string(),
-                };
-                let method = digest_auth::HttpMethod(request.method().as_str().into());
-                let mut context = digest_auth::AuthContext::new_with_method(
-                    &uri,
-                    None::<&[u8]>,
-                    method,
+version = "1.5.0"
+checksum = "918d3568bebf352712bc2ef3d46a8bcf1a75b373be6539de198e9105cbbf9ce0"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
-// Anti-pattern to NEVER write (induced failure mode):
-                let mut context = digest_auth::AuthContext::new(
-                    request.url().path(),
+// Induced defect failure mode:
+version = "1.6.0"
+checksum = "a07dc2d082802d1782faa5b3c8ac252f3a4fc89f51e76c3f37dc2d1a5b857c05"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8b21cc07` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bea6e356` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

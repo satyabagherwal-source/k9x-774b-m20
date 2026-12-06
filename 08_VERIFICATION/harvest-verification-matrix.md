@@ -16615,3 +16615,6 @@
 | `CYCLE-20261206-S2JB` | `2026-12-06T05:36:19.415Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12544` | Yes (`66ba7c76...`) |
 | `CYCLE-20261206-S77Z` | `2026-12-06T05:36:25.487Z` | `MetrolistGroup/Metrolist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12545` | Yes (`bf34961f...`) |
 | `CYCLE-20261206-S8T6` | `2026-12-06T05:36:27.546Z` | `encoredev/encore` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12546` | Yes (`4cbaed0f...`) |
+| `CYCLE-20261206-67J9` | `2026-12-06T05:47:19.077Z` | `nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings.md` | Yes (`e16e3b48...`) |
+| `CYCLE-20261206-68YT` | `2026-12-06T05:47:20.933Z` | `ducaale/xh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12547` | Yes (`647e1b38...`) |
+| `CYCLE-20261206-6CP5` | `2026-12-06T05:47:25.769Z` | `yazinsai/OpenOats` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12548` | Yes (`bb193b67...`) |

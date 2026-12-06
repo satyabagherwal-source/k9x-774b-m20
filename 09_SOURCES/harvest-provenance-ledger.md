@@ -16648,3 +16648,6 @@ Every entry in this ledger must capture:
 | `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `0cf5d8c6` | Multi-dimensional audit evidence | 2026-12-06T05:36:19.422Z |
 | `learn-github-metrolistgroup-metrolist` | `https://github.com/MetrolistGroup/Metrolist` | `4d0cc506` | Multi-dimensional audit evidence | 2026-12-06T05:36:25.493Z |
 | `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `a75e30b4` | Multi-dimensional audit evidence | 2026-12-06T05:36:27.552Z |
+| `learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2` | `https://huggingface.co/nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2` | `hf-nerkyor` | Multi-dimensional audit evidence | 2026-12-06T05:47:19.083Z |
+| `learn-github-ducaale-xh` | `https://github.com/ducaale/xh` | `bea6e356` | Multi-dimensional audit evidence | 2026-12-06T05:47:20.938Z |
+| `learn-github-yazinsai-openoats` | `https://github.com/yazinsai/OpenOats` | `286e6a23` | Multi-dimensional audit evidence | 2026-12-06T05:47:25.775Z |

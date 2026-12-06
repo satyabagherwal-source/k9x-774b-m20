@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T05:36:36.028Z",
-  "total_verified_learnings": 9231,
+  "last_updated": "2026-12-06T05:47:36.135Z",
+  "total_verified_learnings": 9232,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31268,
+  "total_items": 31277,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -246219,7 +246219,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
       "source_version": "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2",
-      "content_hash": "b74f0a74524e3eae2c0c266985ff19301a8bbaa59d923c88d0cbab4dcd27c565",
+      "content_hash": "e16e3b48a68b12d4e02d9263bc4dfc860805b926e8c7fc48c249d785029e65e8",
       "dossier_path": "07_PROJECT_LEARNING/hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings.md",
       "promoted_rules": [],
@@ -246228,7 +246228,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T07:12:53.376Z",
+      "verified_at": "2026-12-06T05:47:18.732Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246245,9 +246245,9 @@
       "title": "Research & Knowledge Intelligence: nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2 Core Invariants",
       "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
       "source_version": "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2",
-      "content_hash": "04d80a5fa95136e97d4ed57e7e5c15ed489136dadcdcede27f490103bbf1c953",
+      "content_hash": "67af682820d09ec30a75cd7bec1514747c5b9137c949e3d04071ab8d596ae513",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T07:12:53.878Z"
+      "persisted_at": "2026-12-06T05:47:19.376Z"
     },
     "learn-github-onejs-one": {
       "learning_id": "learn-github-onejs-one",
@@ -246504,9 +246504,9 @@
       "title": "Research & Knowledge Intelligence: hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings Core Invariants",
       "repository": "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings",
       "source_version": "HEAD",
-      "content_hash": "f11dd87728a4e1beb0a9ebf19017487019a8d4d92a68f7c8a5b3f738cbf6fe63",
+      "content_hash": "fee687cbff04d85265c2728e8e96fa16a731bdf44a6441d4e56e33dc4c809055",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T07:13:10.377Z"
+      "persisted_at": "2026-12-06T05:47:34.683Z"
     },
     "candidate_directive-one-render-blocking-head-scripts-ahead-of-the-css-links-in-the-root-layout": {
       "item_id": "candidate_directive-one-render-blocking-head-scripts-ahead-of-the-css-links-in-the-root-layout",
@@ -269944,8 +269944,8 @@
       "slug": "yazinsai-openoats",
       "platform": "github",
       "source_url": "https://github.com/yazinsai/OpenOats",
-      "source_version": "c7661f1a",
-      "content_hash": "46afb2ed22d954635a17b03e36eeb4a6ea7273ce815e1590fea498cdb9e98b58",
+      "source_version": "286e6a23",
+      "content_hash": "bb193b677862830900d845abd3dba120132b1ae2276358b8e11bb25b26d4209c",
       "dossier_path": "07_PROJECT_LEARNING/yazinsai-openoats-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yazinsai-openoats-learnings.md",
       "promoted_rules": [
@@ -269983,6 +269983,11 @@
           "number": 12037,
           "title": "Meeting list highlight stays on the selected row when a notification opens the w",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12548,
+          "title": "Recorder appends audio as it arrives so other apps can read a call live",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -269990,7 +269995,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T15:35:58.256Z",
+      "verified_at": "2026-12-06T05:47:25.464Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -270044,10 +270049,10 @@
       "relative_path": "08_VERIFICATION/yazinsai-openoats-verification-protocol-empirical-defect-shield-for-yazinsai-ope.md",
       "title": "Verification Protocol: Empirical Defect Shield for yazinsai/OpenOats",
       "repository": "yazinsai/OpenOats",
-      "source_version": "c7661f1a",
-      "content_hash": "c65f1d8e6a4279fdd2c9aa22dbd205e7c8252bd93ca98351429b42879a8d7205",
+      "source_version": "286e6a23",
+      "content_hash": "40f97b2ab72cb28d0092cf3cae9f65383dd7649da437a0bd6f5861810d4e7d1f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T15:35:59.375Z"
+      "persisted_at": "2026-12-06T05:47:26.565Z"
     },
     "rule-8765": {
       "learning_id": "rule-8765",
@@ -270107,9 +270112,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yazinsai-openoats-learnings",
       "repository": "yazinsai-openoats-learnings",
       "source_version": "HEAD",
-      "content_hash": "8419c6f387babfa99823ce5d06f79260b70662c9f1a2ce1ba28335b1571ee045",
+      "content_hash": "96d42adb2291d7cddf8c21fa740be6aca6e3452e4294d795bf880653c5484472",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T15:36:13.639Z"
+      "persisted_at": "2026-12-06T05:47:36.135Z"
     },
     "rule-8766": {
       "learning_id": "rule-8766",
@@ -325682,10 +325687,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yazinsai-openoats-technical-construction-intelligence-yazinsai-openoats-core-inv.md",
       "title": "Technical Construction Intelligence: yazinsai/OpenOats Core Invariants",
       "repository": "yazinsai/OpenOats",
-      "source_version": "c7661f1a",
-      "content_hash": "5ac59fd87e45d1413f84a26c41dd21a213573787e0f32e6b96dbe87c3e9bd944",
+      "source_version": "286e6a23",
+      "content_hash": "5459746fe9595e27480932c4f70906c2d98b97c058a0f935204d8da4e716dc9d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T15:35:59.101Z"
+      "persisted_at": "2026-12-06T05:47:26.318Z"
     },
     "rule-9758": {
       "learning_id": "rule-9758",
@@ -325905,9 +325910,9 @@
       "title": "Technical Construction Intelligence: yazinsai-openoats-learnings Core Invariants",
       "repository": "yazinsai-openoats-learnings",
       "source_version": "HEAD",
-      "content_hash": "52615e9aeea7c0af5928b2e826087fabff5e8ec208d2aa5937b265582db67a52",
+      "content_hash": "71127a0506fb33395d6963182b2823ef522e22d8bb193a7c5cf3fce130275f15",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T15:36:13.392Z"
+      "persisted_at": "2026-12-06T05:47:35.885Z"
     },
     "rule-9761": {
       "learning_id": "rule-9761",
@@ -434061,6 +434066,139 @@
       "content_hash": "16d2b856c888030c923bdcf3ab2029f2a09f71bbfffab20939e2424f906d171f",
       "domain_letter": "G",
       "persisted_at": "2026-12-06T05:36:35.266Z"
+    },
+    "learn-github-ducaale-xh": {
+      "learning_id": "learn-github-ducaale-xh",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "ducaale/xh",
+      "repository": "ducaale/xh",
+      "slug": "ducaale-xh",
+      "platform": "github",
+      "source_url": "https://github.com/ducaale/xh",
+      "source_version": "bea6e356",
+      "content_hash": "647e1b38286a0b2ecc2a198e4a87d25b3998bb42a764682455f04f0ef88fe7d2",
+      "dossier_path": "07_PROJECT_LEARNING/ducaale-xh-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/ducaale-xh-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 12547,
+          "title": "downgrade http crate to v1.5.0",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-06T05:47:20.622Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-12547": {
+      "learning_id": "rule-12547",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12547,
+      "title": "downgrade http crate to v1.5.0",
+      "source_url": "https://github.com/ducaale/xh",
+      "source_version": "bea6e356",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T05:47:20.622Z"
+    },
+    "candidate_directive-downgrade-http-crate-to-v1-5-0": {
+      "item_id": "candidate_directive-downgrade-http-crate-to-v1-5-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6IPK-downgrade-http-crate-to-v1-5-0.md",
+      "title": "downgrade http crate to v1.5.0",
+      "repository": "ducaale-xh-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9e2e56e92d472dbc34d216da04a6889e7b2ed4a34677f86de1f1235b85d2d1bf",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T05:47:33.564Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ducaale-xh-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-ducaale-xh-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ducaale-xh-technical-construction-intelligence-ducaale-xh-core-invariants.md",
+      "title": "Technical Construction Intelligence: ducaale/xh Core Invariants",
+      "repository": "ducaale/xh",
+      "source_version": "bea6e356",
+      "content_hash": "fd6dfb095e05b3842ace6e80ef37aa93e42bf736c7534a01bd24dde4812839a3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T05:47:21.494Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-ducaale-xh": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ducaale-xh",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/ducaale-xh-verification-protocol-empirical-defect-shield-for-ducaale-xh.md",
+      "title": "Verification Protocol: Empirical Defect Shield for ducaale/xh",
+      "repository": "ducaale/xh",
+      "source_version": "bea6e356",
+      "content_hash": "6f61067767ec6e309606a693b8ae2d97f54b95dfad4e2bff0e48bde65790981b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T05:47:21.745Z"
+    },
+    "rule-12548": {
+      "learning_id": "rule-12548",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12548,
+      "title": "Recorder appends audio as it arrives so other apps can read a call live",
+      "source_url": "https://github.com/yazinsai/OpenOats",
+      "source_version": "286e6a23",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T05:47:25.464Z"
+    },
+    "candidate_directive-recorder-appends-audio-as-it-arrives-so-other-apps-can-read-a-call-live": {
+      "item_id": "candidate_directive-recorder-appends-audio-as-it-arrives-so-other-apps-can-read-a-call-live",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6KAS-recorder-appends-audio-as-it-arrives-so-other-apps-can-read-a-call-live.md",
+      "title": "Recorder appends audio as it arrives so other apps can read a call live",
+      "repository": "yazinsai-openoats-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f9c1cae402d1367aa3193883258e0c7cf17d273bb2b62e70a602a964dc80c26d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T05:47:35.620Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ducaale-xh-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-ducaale-xh-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ducaale-xh-learnings-technical-construction-intelligence-ducaale-xh-learnings-co.md",
+      "title": "Technical Construction Intelligence: ducaale-xh-learnings Core Invariants",
+      "repository": "ducaale-xh-learnings",
+      "source_version": "HEAD",
+      "content_hash": "98469520ce943932fe5b4777bd9ae6e08450b3682cb42cb0447cf0aa3a0638ce",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T05:47:33.832Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-ducaale-xh-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ducaale-xh-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/ducaale-xh-learnings-verification-protocol-empirical-defect-shield-for-ducaale-x.md",
+      "title": "Verification Protocol: Empirical Defect Shield for ducaale-xh-learnings",
+      "repository": "ducaale-xh-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cc52365257e023c2d239ac52d8861bf26aec64fd8e323834ad706cdef5d2bc11",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T05:47:34.082Z"
     }
   },
   "ai-builder-brain": {

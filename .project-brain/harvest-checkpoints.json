@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T05:36:27.565Z",
+  "last_updated": "2026-12-06T05:47:25.785Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1880,14 +1880,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2",
-      "content_hash": "b74f0a74524e3eae2c0c266985ff19301a8bbaa59d923c88d0cbab4dcd27c565",
-      "verified_at": "2026-12-02T07:12:53.649Z",
+      "content_hash": "e16e3b48a68b12d4e02d9263bc4dfc860805b926e8c7fc48c249d785029e65e8",
+      "verified_at": "2026-12-06T05:47:19.091Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T07:12:53.649Z"
+      "last_updated": "2026-12-06T05:47:19.091Z"
     },
     "ZHangZHengEric/Sage": {
       "repository": "ZHangZHengEric/Sage",
@@ -3711,14 +3711,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ducaale-xh",
-      "content_hash": "18be4ac7f83f7b18d8b5a91575b9402727f3d04b590516c8ba0489084c938352",
-      "verified_at": "2026-11-08T00:27:10.887Z",
+      "content_hash": "647e1b38286a0b2ecc2a198e4a87d25b3998bb42a764682455f04f0ef88fe7d2",
+      "verified_at": "2026-12-06T05:47:20.947Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-08T00:27:10.887Z"
+      "last_updated": "2026-12-06T05:47:20.947Z"
     },
     "NervJS/taro": {
       "repository": "NervJS/taro",
@@ -19176,14 +19176,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yazinsai-openoats",
-      "content_hash": "46afb2ed22d954635a17b03e36eeb4a6ea7273ce815e1590fea498cdb9e98b58",
-      "verified_at": "2026-12-03T15:35:58.574Z",
+      "content_hash": "bb193b677862830900d845abd3dba120132b1ae2276358b8e11bb25b26d4209c",
+      "verified_at": "2026-12-06T05:47:25.784Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T15:35:58.574Z"
+      "last_updated": "2026-12-06T05:47:25.784Z"
     },
     "mdiri-ai/SoduWork": {
       "repository": "mdiri-ai/SoduWork",

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T05:36:35.650Z",
-  "total_records": 3463,
+  "last_updated": "2026-12-06T05:47:35.885Z",
+  "total_records": 3465,
   "domains": {
     "A": {
       "total": 34,
@@ -2070,7 +2070,7 @@
       ]
     },
     "H": {
-      "total": 854,
+      "total": 856,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2925,7 +2925,9 @@
         "domain_intelligence-technical-construction-intelligence-kividbio-kividb-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-typewhisper-typewhisper-mac-core-invariants",
         "domain_intelligence-technical-construction-intelligence-typewhisper-typewhisper-mac-learnings-core-i",
-        "DOM-H-B16AA299"
+        "DOM-H-B16AA299",
+        "domain_intelligence-technical-construction-intelligence-ducaale-xh-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-ducaale-xh-learnings-core-invariants"
       ]
     },
     "I": {
@@ -19558,8 +19560,8 @@
       "title": "Research & Knowledge Intelligence: nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro.md",
       "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
-      "content_hash": "04d80a5fa95136e97d4ed57e7e5c15ed489136dadcdcede27f490103bbf1c953",
-      "created_at": "2026-12-02T07:12:53.878Z"
+      "content_hash": "67af682820d09ec30a75cd7bec1514747c5b9137c949e3d04071ab8d596ae513",
+      "created_at": "2026-12-06T05:47:19.376Z"
     },
     "domain_intelligence-architecture-intelligence-onejs-one-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-onejs-one-core-invariants",
@@ -19576,8 +19578,8 @@
       "title": "Research & Knowledge Intelligence: hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro.md",
       "repository": "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings",
-      "content_hash": "f11dd87728a4e1beb0a9ebf19017487019a8d4d92a68f7c8a5b3f738cbf6fe63",
-      "created_at": "2026-12-02T07:13:10.377Z"
+      "content_hash": "fee687cbff04d85265c2728e8e96fa16a731bdf44a6441d4e56e33dc4c809055",
+      "created_at": "2026-12-06T05:47:34.683Z"
     },
     "DOM-F-053419E8": {
       "record_id": "DOM-F-053419E8",
@@ -38751,8 +38753,8 @@
       "title": "Technical Construction Intelligence: yazinsai/OpenOats Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yazinsai-openoats-technical-construction-intelligence-yazinsai-openoats-core-inv.md",
       "repository": "yazinsai/OpenOats",
-      "content_hash": "5ac59fd87e45d1413f84a26c41dd21a213573787e0f32e6b96dbe87c3e9bd944",
-      "created_at": "2026-12-03T15:35:59.101Z"
+      "content_hash": "5459746fe9595e27480932c4f70906c2d98b97c058a0f935204d8da4e716dc9d",
+      "created_at": "2026-12-06T05:47:26.318Z"
     },
     "domain_intelligence-technical-construction-intelligence-comfy-org-moss-image-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-comfy-org-moss-image-core-invariants",
@@ -38821,8 +38823,8 @@
       "title": "Technical Construction Intelligence: yazinsai-openoats-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yazinsai-openoats-learnings-technical-construction-intelligence-yazinsai-openoat.md",
       "repository": "yazinsai-openoats-learnings",
-      "content_hash": "52615e9aeea7c0af5928b2e826087fabff5e8ec208d2aa5937b265582db67a52",
-      "created_at": "2026-12-03T15:36:13.392Z"
+      "content_hash": "71127a0506fb33395d6963182b2823ef522e22d8bb193a7c5cf3fce130275f15",
+      "created_at": "2026-12-06T05:47:35.885Z"
     },
     "domain_intelligence-architecture-intelligence-etcd-io-etcd-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-etcd-io-etcd-core-invariants",
@@ -60041,6 +60043,24 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-06T05:03:51.616Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ducaale-xh-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-ducaale-xh-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: ducaale/xh Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ducaale-xh-technical-construction-intelligence-ducaale-xh-core-invariants.md",
+      "repository": "ducaale/xh",
+      "content_hash": "fd6dfb095e05b3842ace6e80ef37aa93e42bf736c7534a01bd24dde4812839a3",
+      "created_at": "2026-12-06T05:47:21.494Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ducaale-xh-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-ducaale-xh-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: ducaale-xh-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ducaale-xh-learnings-technical-construction-intelligence-ducaale-xh-learnings-co.md",
+      "repository": "ducaale-xh-learnings",
+      "content_hash": "98469520ce943932fe5b4777bd9ae6e08450b3682cb42cb0447cf0aa3a0638ce",
+      "created_at": "2026-12-06T05:47:33.832Z"
     }
   }
 }

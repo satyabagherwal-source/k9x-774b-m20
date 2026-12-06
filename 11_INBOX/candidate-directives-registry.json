@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T05:36:35.266Z",
+  "last_updated": "2026-12-06T05:47:35.620Z",
   "directives": [
     {
       "id": "CD-001",
@@ -112963,6 +112963,55 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-06",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-6IPK",
+      "directive_title": "downgrade http crate to v1.5.0",
+      "source_repo": "ducaale-xh-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6IPK-downgrade-http-crate-to-v1-5-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-6KAS",
+      "directive_title": "Recorder appends audio as it arrives so other apps can read a call live",
+      "source_repo": "yazinsai-openoats-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6KAS-recorder-appends-audio-as-it-arrives-so-other-apps-can-read-a-call-live.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-1FD095",
+      "directive_title": "downgrade http crate to v1.5.0",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ducaale-xh",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1FD095-downgrade-http-crate-to-v1-5-0.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-7BC3CA",
+      "directive_title": "Forensic Learning Record (Deep Inspection): nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7BC3CA-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-EAA045",
+      "directive_title": "Recorder appends audio as it arrives so other apps can read a call live",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "yazinsai-openoats",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EAA045-recorder-appends-audio-as-it-arrives-so-.md",
+      "staged_date": "2026-12-06"
     }
   ]
 }
