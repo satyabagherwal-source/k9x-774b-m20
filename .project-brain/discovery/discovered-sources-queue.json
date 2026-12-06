@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T14:07:53.554Z",
+  "updated_at": "2026-12-06T14:24:16.695Z",
   "stats": {
-    "total_discovered": 15002,
-    "approved_pending_harvest": 14263,
+    "total_discovered": 15006,
+    "approved_pending_harvest": 14266,
     "harvested_count": 0,
-    "rejected_count": 739,
+    "rejected_count": 740,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14257,
+      "COMMUNITY_AND_EXPERT": 14261,
       "OFFICIAL_DOCUMENTATION": 431,
       "STANDARDS_AND_SPECIFICATIONS": 193,
       "ENGINEERING_BLOGS": 8,
@@ -324901,6 +324901,87 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings.md",
         "fileName": "hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings.md"
+      }
+    },
+    "SRC-E86B766B025A": {
+      "id": "SRC-E86B766B025A",
+      "url": "https://github.com/prometheus/proposals/pull/48",
+      "title": "https://github.com/prometheus/proposals/pull/48",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T14:24:16.234Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
+        "fileName": "prometheus-prometheus-learnings.md"
+      }
+    },
+    "SRC-D340E42B9703": {
+      "id": "SRC-D340E42B9703",
+      "url": "https://prometheus.io/docs/prometheus/latest/feature_flags",
+      "title": "https://prometheus.io/docs/prometheus/latest/feature_flags",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T14:24:16.380Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
+        "fileName": "prometheus-prometheus-learnings.md"
+      }
+    },
+    "SRC-70209A365234": {
+      "id": "SRC-70209A365234",
+      "url": "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/deltatocumulativeprocessor",
+      "title": "https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/deltatocumulativeprocessor",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T14:24:16.552Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
+        "fileName": "prometheus-prometheus-learnings.md"
+      }
+    },
+    "SRC-E5A4BDFD5011": {
+      "id": "SRC-E5A4BDFD5011",
+      "url": "http://localhost:9090/api/v1/features",
+      "title": "http://localhost:9090/api/v1/features",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-06T14:24:16.695Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
+        "fileName": "prometheus-prometheus-learnings.md"
       }
     }
   }

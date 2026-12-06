@@ -4,22 +4,22 @@
 {
   "source_repository": "prometheus/prometheus",
   "source_url": "https://github.com/prometheus/prometheus",
-  "source_version": "683552c0",
+  "source_version": "13e2a415",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T18:11:24.872Z",
+  "timestamp": "2026-12-06T14:24:10.602Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-prometheus-prometheus",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [prometheus/prometheus](https://github.com/prometheus/prometheus) (Revision: `683552c0`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T18:11:24.872Z`  
+> **Provenance**: Harvested from [prometheus/prometheus](https://github.com/prometheus/prometheus) (Revision: `13e2a415`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T14:24:10.602Z`  
 > **Learning ID**: `learn-github-prometheus-prometheus`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `prometheus/prometheus` (Commit: `683552c0`)
+- **Target Repository**: `prometheus/prometheus` (Commit: `13e2a415`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T18:11:22.689Z  
+> **Harvest Timestamp**: 2026-12-06T14:24:08.173Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The Prometheus monitoring system and time series database.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 68170 stars
+- **Stars / Engagement**: 68217 stars
 
 ---
 
@@ -1793,11 +1793,11 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #20722** (2026-12-06): **otlp: add feature flag for OpenMetrics float formatting of le and quantile labels**
+  *Symptoms*: #### Which issue(s) does the PR fix:  Part of #20717  #### What does this PR do?  I added the opt-in `--enable-feature=otlp-openmetrics-float-labels` feature flag to format classic histogram `le` and summary `quantile` labels ingested via the OTLP receiver using `labels.FormatOpenMetricsFloat` instead of `strconv.FormatFloat(..., 'f', -1, 64)`.  With the flag enabled, bounds and quantiles such as `0`, `1`, `10`, `0.00001`, and `1e6` format as `0.0`, `1.0`, `10.0`, `1e-05`, and `1e+06` (with `+Inf` unchanged), matching Prometheus 3.0's scrape normalization and NHCB-to-classic conversion. With the flag disabled (the default in Prometheus 3.x), existing series identities are preserved.  The flag is also exposed via `/api/v1/features` as `otlp_receiver.openmetrics_float_labels`. A follow-up PR targeting `release-4.0` will enable this behavior by default in Prometheus 4.0.  #### Alternatives Considered  - Adding a permanent `otlp:` YAML configuration option: I kept this as a `--enable-feature` flag instead of a permanent config setting per OTel-Prom SIG consensus on #20717 so Prometheus 3.x users have a migration window before it becomes the standard behavior in 4.0.  #### Release notes for end users (**ALL** commits must be considered). *Reviewers should verify clarity and quality.*  ```release-notes [FEATURE] OTLP: Add `otlp-openmetrics-float-labels` feature flag to format classic histogram `le` and summary `quantile` labels as OpenMetrics canonical floats. ``` 
+
 - **Issue #20716** (2026-12-04): **fix: Improve repo sync source dir setup**
   *Symptoms*: Use `--show-toplevel` to get the full working directory of the source tree rather than `--show-cdup` which returns an empty string if we're already at the top level. * Add a test to make sure the `LICENSE` file exists in the source_dir.  <!--     - Please give your PR a title in the form "area: short description".  For example "tsdb: reduce disk usage by 95%"      - Please sign CNCF's Developer Certificate of Origin and sign-off your commits by adding the -s / --signoff flag to `git commit`. See https://github.com/apps/dco for more information.      - If the PR adds or changes a behaviour or fixes a bug of an exported API it would need a unit/e2e test.      - Where possible use only exported APIs for tests to simplify the review and make it as close as possible to an actual library usage.      - Performance improvements would need a benchmark test to prove it.      - All exposed objects should have a comment.      - All comments should start with a capital letter and end with a full stop.  -->  #### Which issue(s) does the PR fix: <!-- If it applies. Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`. More at https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword -->  #### Release notes for end users (**ALL** commits must be considered). *Reviewers should verify clarity and quality.*  <!-- Write NONE on
-
-- **Issue #20714** (2026-12-04): **release-3.17: storage/remote: support experimental queue_config.shard_by_labels**
-  *Symptoms*: Backports [prometheus/prometheus#20687](https://github.com/prometheus/prometheus/pull/20687) onto `release-3.17`.  Cherry-picked from merge commit [1eedadb42](https://github.com/prometheus/prometheus/commit/1eedadb42842171fc3d76b1c24b32cc7a7154eb7) with no conflicts.  #### Release notes for end users (**ALL** commits must be considered). *Reviewers should verify clarity and quality.*  ```release-notes [FEATURE] Remote write: Add experimental `queue_config.shard_by_labels` to shard remote-write queues by configured label values. ``` 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1814,392 +1814,191 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `78539e9c` (2026-12-04)
-**Commit Message**: chore(deps): update dependency react-router to v7.18.5 [security] (#20659)
+### Incident Patch 1: `13e2a415` (2026-12-06)
+**Commit Message**: otlp: add feature flag for OpenMetrics float formatting of le and quantile labels (#20722)
 
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+Signed-off-by: David Ashpole <[REDACTED_EMAIL]>
 
-
-
----
-
-### Incident Patch 2: `3914081c` (2026-12-04)
-**Commit Message**: storage: fix crash when info() is evaluated with remote read (#20695)
-
-* storage: let a secondary querier select after its first Next
-
-info() selects its info series once it has evaluated its first argument,
-after the first Next of the sets selected before. A secondary querier, which
-the server wraps remote read in, panicked on such a Select. As the merge
-querier runs each secondary's Select in its own goroutine, the panic crashed
-the process, for queries and for rules using info(), whenever a remote_read
-endpoint covered the query's range.
-
-Such a Select can't join the secondary's all-or-nothing check of its sets,
-which has already run. Its set now returns nothing if that check found a
-failure, and otherwise reports its own failure as a warning on its first
-Next, without series.
-
-* storage: compare labels by content in the late-select test
-
-Use testutil.RequireEqual, which compares labels with labels.Equal, so
-the assertion doesn't depend on the labels' internal encoding.
-
----------
-
-Signed-off-by: Arve Knudsen <[REDACTED_EMAIL]>
-
-**File**: `promql/engine_test.go` (modified, +39/-0)
+**File**: `cmd/prometheus/features_test.go` (modified, +17/-0)
 ```diff
-@@ -7012,6 +7012,45 @@ func TestQueryStartTimestampsOverride(t *testing.T) {
- 	}
+@@ -177,3 +177,20 @@ func TestSetFeatureListOptions_OTLPDeltaToCumulativeDeprecated(t *testing.T) {
+ 	require.Contains(t, output.String(), "deprecated")
+ 	require.Contains(t, output.String(), "Use otlp-native-delta-ingestion instead")
  }
- 
-+func TestEngine_InfoWithSecondaryStorage(t *testing.T) {
-+	// Secondary storage stands in for a remote-read endpoint behind the fanout, which is how cmd/prometheus wires local
-+	// and remote storage. info() selects its info series once it has read its first argument, and that Select used to
-+	// panic in the fanout's goroutine, crashing the process. Each series' info series is in its own storage.
-+	primary := promqltest.LoadedStorage(t, `
-+load 1m
-+	metric{instance="a", job="1"} 1 2 3
-+	target_info{instance="a", job="1", node="n1"} 1 1 1
-+`)
-+	secondary := promqltest.LoadedStorage(t, `
-+load 1m
-+	metric{instance="b", job="1"} 1 2 3
-+	target_info{instance="b", job="1", node="n2"} 1 1 1
-+`)
-+	fanout := storage.NewFanout(promslog.NewNopLogger(), primary, secondary)
-+	ng := promqltest.NewTestEngineWithOpts(t, promql.EngineOpts{
-+		MaxSamples: 1000,
-+		Timeout:    10 * time.Second,
-+		Parser:     parser.NewParser(parser.Options{EnableExperimentalFunctions: true}),
-+	})
 +
-+	q, err := ng.NewInstantQuery(t.Context(), fanout, nil, `info(metric, {node=~".+"})`, time.Unix(120, 0))
-+	require.NoError(t, err)
-+	t.Cleanup(q.Close)
-+	res := q.Exec(t.Context())
-+	require.NoError(t, res.Err)
-+	vec, err := res.Vector()
-+	require.NoError(t, err)
-+
-+	got := make([]string, 0, len(vec))
-+	for _, s := range vec {
-+		got = append(got, s.Metric.String())
-+	}
-+	require.ElementsMatch(t, []string{
-+		`{__name__="metric", instance="a", job="1", node="n1"}`,
-+		`{__name__="metric", instance="b", job="1", node="n2"}`,
-+	}, got)
-+}
-+
- func TestEngine_NativeHistogramsAsClassic(t *testing.T) {
- 	const load = `
- load 1m
-```
-
-**File**: `storage/merge_test.go` (modified, +75/-0)
-```diff
-@@ -32,6 +32,7 @@ import (
- 	"github.com/prometheus/prometheus/tsdb/chunks"
- 	"github.com/prometheus/prometheus/tsdb/tsdbutil"
- 	"github.com/prometheus/prometheus/util/annotations"
-+	"github.com/prometheus/prometheus/util/testutil"
- )
- 
- func TestMergeQuerierWithChainMerger(t *testing.T) {
-@@ -1972,6 +1973,80 @@ func TestMergeQuerierWithSecondaries_ErrorHandling(t *testing.T) {
- 	}
- }
- 
-+func TestMergeQuerierWithSecondaries_SelectAfterNext(t *testing.T) {
-+	// The info function selects its info series once it has read its first argument, after the first Next of the
-+	// sets selected before. A secondary querier panicked on such a Select, in the merge querier's goroutine.
-+	errStorage := errors.New("storage error")
-+	warnStorage := errors.New("storage warning")
++func TestSetFeatureListOptions_OTLPOpenMetricsFloatLabels(t *testing.T) {
 +	for _, tc := range []struct {
-+		name string
-+		// The secondary's error on the first Select, and its response to the one after the first set's first Next.
-+		firstErr, secondErr error
-+		secondResp          []string
-+		secondWarnings      annotations.Annotations
-+
-+		expectedSeries           []labels.Labels
-+		expectedWarnings         []error
-+		expectedSecondarySelects int
++		name     string
++		features []string
++		want     bool
 +	}{
-+		{
-+			name:                     "secondary answers both",
-+			secondResp:               []string{"b"},
-+			expectedSeries:           []labels.Labels{labels.FromStrings("test", "a"), labels.FromStrings("test", "b")},
-+			expectedSecondarySelects: 2,
-+		},
-+		{
-+			// The second set's own failure is a warning, as the first set's would be.
-+			name:                     "secondary fails the second",
-+			secondErr:                errStorage,
-+			secondResp:               []string{"b"},
-+			expectedSeries:           []labels.Labels{labels.FromStrings("test", "a")},
-+			expectedWarnings:         []error{errStorage},
-+			expectedSecondarySelects: 2,
-+		},
-+		{
-+			// The second Select returns only a warning, as a nested secondary does once
-+			// the first Next has already reported the failure of the sets before it.
-+			name:                     "secondary returns only a warning",
-+			secondWarnings:           annotations.New().Add(warnStorage),
-+			expectedSeries:           []labels.Labels{labels.FromStrings("test", "a")},
-+			expectedWarnings:         []error{warnStorage},
-+			expectedSecondarySelects: 2,
-+		},
-+		{
-+			// The secondary's sets return all or nothing, so the second returns nothing either, without selecting.
-+			// The first set reported the failure.
-+			name:                     "secondary failed the first",
-+			firstErr:                 errStorage,
-+			expectedSeries:           []labels.Labels{labels.FromStrings("test", "a")},
-+			expectedSecondarySelects: 1,
-+		},
++		{name: "disabled by default", want: false},
++		{name: "enabled", features: []string{"otlp-openmetrics-float-labels"}, want: true},
 +	} {
 +		t.Run(tc.name, func(t *testing.T) {
-+			primary := &mockQuerier{resp: []string{"a"}}
-+			secondary := &mockQuerier{resp: []string{"b"}, err: tc.firstErr}
-+			q := NewMergeQuerier([]Querier{primary}, []Querier{secondary}, ChainedSeriesMerge)
-+
-+			// The first Next runs the secondary's check of its sets.
-+			first := q.Select(t.Context(), false, nil)
-+			require.True(t, first.Next())
-+
-+			secondary.resp = tc.secondResp
-+			secondary.err = tc.secondErr
-+			secondary.warnings = tc.secondWarnings
-+			second := q.Select(t.Context(), false, nil)
-+			var lbls []labels.Labels
-+			for second.Next() {
-+				lbls = append(lbls, second.At().Labels())
-+			}
-+			require.NoError(t, second.Err())
-+			testutil.RequireEqual(t, tc.expectedSeries, lbls)
-+			require.ElementsMatch(t, tc.expectedWarnings, second.Warnings().AsErrors())
-+			require.Len(t, secondary.sortedSeriesRequested, tc.expectedSecondarySelects)
++			c := &flagConfig{featureList: tc.features}
++			require.NoError(t, c.setFeatureListOptions(promslog.NewNopLogger()))
++			require.Equal(t, tc.want, c.web.EnableOTLPOpenMetricsFloatLabels)
 +		})
 +	}
 +}
-+
- // Check slice but ignore difference between nil and empty.
- func requireEqualSlice[T any](t require.TestingT, a, b []T, msgAndArgs ...any) {
- 	if len(a) == 0 {
 ```
 
-**File**: `storage/secondary.go` (modified, +27/-2)
+**File**: `cmd/prometheus/main.go` (modified, +4/-1)
 ```diff
-@@ -34,7 +34,11 @@ var errSecondarySearchUnsupported = errors.New("search is not supported by a sec
- // All other SeriesSet will be return no response as well. This ensures consistent partial response strategy, where you
- // have either full results or none from each secondary Querier.
- // NOTE: This works well only for implementations that only fail during first Next() (e.g fetch from network). If implementation fails
--// during further iterations, set will panic. If Select is invoked after first Next of any returned SeriesSet, querier will panic.
-+// during further iterations, set will panic.
-+//
-+// A Select invoked after the first Next of any returned SeriesSet, as the info function does for its info series, can't
-+// join that check, which has already run. Its SeriesSet returns nothing if the check found a failure, and otherwise
-+// reports its own failure on its first Next as a warning, without series.
- //
- // Not go-routine safe.
- // NOTE: Prometheus treats all remote storages as secondary / best effort.
-@@ -43,6 +47,7 @@ type secondaryQuerier struct {
+@@ -342,6 +342,9 @@ func (c *flagConfig) setFeatureListOptions(logger *slog.Logger) error {
+ 				// See proposal: https://github.com/prometheus/proposals/pull/48
+ 				c.web.NativeOTLPDeltaIngestion = true
+ 				logger.Info("Enabling native ingestion of delta OTLP metrics, storing the raw sample values without conversion. WARNING: Delta support is in an early stage of development. The ingestion and querying process is likely to change over time.")
++			case "otlp-openmetrics-float-labels":
++				c.web.EnableOTLPOpenMetricsFloatLabels = true
++				logger.Info("OTLP OpenMetrics float formatting for classic histogram le and summary quantile labels enabled.")
+ 			case "openmetrics2":
+ 				c.scrape.EnableOpenMetrics2 = true
+ 				logger.Info("Experimental OpenMetrics 2.0 scrape format enabled. To negotiate OpenMetrics 2.0 with targets, add OpenMetricsText2.0.0 and OpenMetricsText2.0.0-rc to scrape_protocols in the configuration. WARNING: OpenMetrics 2.0 is not stable yet, the parser will be made stricter before stabilization and the exposition format may still change.")
+@@ -683,7 +686,7 @@ func main() {
+ 	a.Flag("scrape.discovery-reload-interval", "Interval used by scrape manager to throttle target groups updates.").
+ 		Hidden().Default("5s").SetValue(&cfg.scrape.DiscoveryReloadInterval)
  
- 	once      sync.Once
- 	done      bool
-+	failed    bool // Whether a set failed on the first Next, emptying the others.
- 	asyncSets []genericSeriesSet
+-	a.Flag("enable-feature", "Comma separated feature names to enable. Valid options: auto-recording-metadata, concurrent-rule-eval, created-timestamp-zero-ingestion, delayed-compaction, exemplar-storage, extra-scrape-metrics, histograms-st-encoding, memory-snapshot-on-shutdown, metadata-default-time-range, metadata-relabeling, metadata-wal-records, old-ui, openmetrics2, otlp-deltatocumulative, otlp-native-delta-ingestion, promql-binop-fill-modifiers, promql-delayed-name-removal, promql-experimental-functions, promql-native-histograms-as-classic, promql-per-step-stats, promql-unquoted-utf8-names, query-cost, search-api, st-storage, st-synthesis, type-and-unit-labels, use-start-timestamps, use-uncached-io, xor2-encoding, zstd-scrape. See https://prometheus.io/docs/prometheus/latest/feature_flags/ for more details.").
++	a.Flag("enable-feature", "Comma separated feature names to enable. Valid options: auto-recording-metadata, concurrent-rule-eval, created-timestamp-zero-ingestion, delayed-compaction, exemplar-storage, extra-scrape-metrics, histograms-st-encoding, memory-snapshot-on-shutdown, metadata-default-time-range, metadata-relabeling, metadata-wal-records, old-ui, openmetrics2, otlp-deltatocumulative, otlp-native-delta-ingestion, otlp-openmetrics-float-labels, promql-binop-fill-modifiers, promql-delayed-name-removal, promql-experimental-functions, promql-native-histograms-as-classic, promql-per-step-stats, promql-unquoted-utf8-names, query-cost, search-api, st-storage, st-synthesis, type-and-unit-labels, use-start-timestamps, use-uncached-io, xor2-encoding, zstd-scrape. See https://prometheus.io/docs/prometheus/latest/feature_flags/ for more details.").
+ 		StringsVar(&cfg.featureList)
+ 
+ 	a.Flag("agent", "Run Prometheus in 'Agent mode'.").BoolVar(&agentMode)
+```
+
+**File**: `cmd/prometheus/testdata/features.json` (modified, +2/-1)
+```diff
+@@ -22,7 +22,8 @@
+   },
+   "otlp_receiver": {
+     "delta_conversion": false,
+-    "native_delta_ingestion": false
++    "native_delta_ingestion": false,
++    "openmetrics_float_labels": false
+   },
+   "prometheus": {
+     "agent_mode": false,
+```
+
+**File**: `docs/command-line/prometheus.md` (modified, +1/-1)
+```diff
+@@ -65,7 +65,7 @@ The Prometheus monitoring server
+ | <code class="text-nowrap">--query.timeout</code> | Maximum time a query may take before being aborted. Use with server mode only. | `2m` |
+ | <code class="text-nowrap">--query.max-concurrency</code> | Maximum number of queries executed concurrently. Use with server mode only. | `20` |
+ | <code class="text-nowrap">--query.max-samples</code> | Maximum number of samples a single query can load into memory. Note that queries will fail if they try to load more samples than this into memory, so this also limits the number of samples a query can return. Use with server mode only. | `50000000` |
+-| <code class="text-nowrap">--enable-feature</code> <code class="text-nowrap">...</code> | Comma separated feature names to enable. Valid options: auto-recording-metadata, concurrent-rule-eval, created-timestamp-zero-ingestion, delayed-compaction, exemplar-storage, extra-scrape-metrics, histograms-st-encoding, memory-snapshot-on-shutdown, metadata-default-time-range, metadata-relabeling, metadata-wal-records, old-ui, openmetrics2, otlp-deltatocumulative, otlp-native-delta-ingestion, promql-binop-fill-modifiers, promql-delayed-name-removal, promql-experimental-functions, promql-native-histograms-as-classic, promql-per-step-stats, promql-unquoted-utf8-names, query-cost, search-api, st-storage, st-synthesis, type-and-unit-labels, use-start-timestamps, use-uncached-io, xor2-encoding, zstd-scrape. See https://prometheus.io/docs/prometheus/latest/feature_flags/ for more details. |  |
++| <code class="text-nowrap">--enable-feature</code> <code class="text-nowrap">...</code> | Comma separated feature names to enable. Valid options: auto-recording-metadata, concurrent-rule-eval, created-timestamp-zero-ingestion, delayed-compaction, exemplar-storage, extra-scrape-metrics, histograms-st-encoding, memory-snapshot-on-shutdown, metadata-default-time-range, metadata-relabeling, metadata-wal-records, old-ui, openmetrics2, otlp-deltatocumulative, otlp-native-delta-ingestion, otlp-openmetrics-float-labels, promql-binop-fill-modifiers, promql-delayed-name-removal, promql-experimental-functions, promql-native-histograms-as-classic, promql-per-step-stats, promql-unquoted-utf8-names, query-cost, search-api, st-storage, st-synthesis, type-and-unit-labels, use-start-timestamps, use-uncached-io, xor2-encoding, zstd-scrape. See https://prometheus.io/docs/prometheus/latest/feature_flags/ for more details. |  |
+ | <code class="text-nowrap">--agent</code> | Run Prometheus in 'Agent mode'. |  |
+ | <code class="text-nowrap">--log.level</code> | Only log messages with the given severity or above. One of: [debug, info, warn, error] Deprecated: set runtime.log_level in the configuration file instead. | `info` |
+ | <code class="text-nowrap">--log.format</code> | Output format of log messages. One of: [logfmt, json] | `logfmt` |
+```
+
+**File**: `docs/feature_flags.md` (modified, +10/-0)
+```diff
+@@ -256,6 +256,16 @@ These may not work well if the `<range>` is not a multiple of the collection int
+ 
+ * If there are multiple samples being ingested at the same timestamp, only one of the points is kept - the samples are **not** summed together (this is how Prometheus works in general - duplicate timestamp samples are rejected). Any aggregation will have to be done before sending samples to Prometheus.
+ 
++## OTLP OpenMetrics float label formatting
++
++`--enable-feature=otlp-openmetrics-float-labels`
++
++Formats classic histogram `le` and summary `quantile` labels ingested via the OTLP receiver using OpenMetrics canonical float formatting (for example, `le="1.0"`, `le="1e-05"`, `quantile="0.0"`, `quantile="1.0"`) instead of Go's decimal `strconv.FormatFloat` formatting (`le="1"`, `le="0.00001"`, `quantile="0"`, `quantile="1"`).
++
++This matches [Prometheus 3.0's scrape normalization](migration.md#le-and-quantile-label-values) and NHCB-to-classic conversion, keeping series identity consistent between scraped and OTLP-ingested metrics. Because enabling this flag changes `le` and `quantile` label values for existing OTLP-ingested classic histograms and summaries, it is opt-in in Prometheus 3.x and planned to be enabled by default in Prometheus 4.0.
++
++Clients can detect the feature through [`/api/v1/features`](querying/api.md#features), where it is reported as `openmetrics_float_labels` in the `otlp_receiver` category.
++
+ ## Metadata Relabeling
+ 
+ `--enable-feature=metadata-relabeling`
+```
+
+**File**: `docs/querying/api.md` (modified, +6/-1)
+```diff
+@@ -2220,6 +2220,10 @@ To enable native delta ingestion, pass `--enable-feature=otlp-native-delta-inges
+ 
+ The previous `--enable-feature=otlp-deltatocumulative` flag, which converts delta metrics to cumulative metrics using the OpenTelemetry Collector's [deltatocumulative processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/deltatocumulativeprocessor), is deprecated and will be removed in a future major version.
+ 
++### OTLP OpenMetrics Float Labels
++
++To format classic histogram `le` and summary `quantile` labels as OpenMetrics canonical floats (matching Prometheus scrape normalization), pass `--enable-feature=otlp-openmetrics-float-labels`. See [OTLP OpenMetrics float label formatting](../feature_flags.md#otlp-openmetrics-float-label-formatting) for details.
++
+ ## Notifications
+ 
+ The following endpoints provide information about active status notifications concerning the Prometheus server itself.
+@@ -2318,7 +2322,8 @@ curl http://localhost:9090/api/v1/features
+     },
+     "otlp_receiver": {
+       "delta_conversion": false,
+-      "native_delta_ingestion": false
++      "native_delta_ingestion": false,
++      "openmetrics_float_labels": false
+     },
+     "prometheus": {
+       "agent_mode": false,
+```
+
+**File**: `storage/remote/otlptranslator/prometheusremotewrite/helper.go` (modified, +10/-2)
+```diff
+@@ -411,7 +411,7 @@ func (c *PrometheusConverter) addHistogramDataPoints(
+ 			if pt.Flags().NoRecordedValue() {
+ 				val = math.Float64frombits(value.StaleNaN)
+ 			}
+-			boundStr := strconv.FormatFloat(bound, 'f', -1, 64)
++			boundStr := formatFloatLabel(bound, settings.EnableOpenMetricsFloatLabels)
+ 			bucketLabels := c.addLabels(bucketMetricName, baseLabels, leStr, boundStr)
+ 			if _, err := c.appender.Append(0, bucketLabels, startTimestamp, timestamp, val, nil, nil, appOpts); err != nil {
+ 				return err
+@@ -603,7 +603,7 @@ func (c *PrometheusConverter) addSummaryDataPoints(
+ 			if pt.Flags().NoRecordedValue() {
+ 				val = math.Float64frombits(value.StaleNaN)
+ 			}
+-			percentileStr := strconv.FormatFloat(qt.Quantile(), 'f', -1, 64)
++			percentileStr := formatFloatLabel(qt.Quantile(), settings.EnableOpenMetricsFloatLabels)
+ 			qtlabels := c.addLabels(appOpts.MetricFamilyName, baseLabels, quantileStr, percentileStr)
+ 			if _, err := c.appender.Append(0, qtlabels, startTimestamp, timestamp, val, nil, nil, appOpts); err != nil {
+ 				return err
+@@ -614,6 +614,14 @@ func (c *PrometheusConverter) addSummaryDataPoints(
+ 	return nil
  }
  
-@@ -90,7 +95,7 @@ func (s *secondaryQuerier) SearchLabelValues(ctx context.Context, name string, h
- 
- func (s *secondaryQuerier) Select(ctx context.Context, sortSeries bool, hints *SelectHints, matchers ...*labels.Matcher) genericSeriesSet {
- 	if s.done {
--		panic("secondaryQuerier: Select invoked after first Next of any returned SeriesSet was done")
-+		return s.selectAfterFirstNext(ctx, sortSeries, hints, matchers...)
- 	}
- 
- 	s.asyncSets = append(s.asyncSets, s.genericQuerier.Select(ctx, sortSeries, hints, matchers...))
-@@ -114,6 +119,7 @@ func (s *secondaryQuerier) Select(ctx context.Context, sortSeries bool, hints *S
- 						}
- 						s.asyncSets[i] = noopGenericSeriesSet{}
- 					}
-+					s.failed = true
- 					break
- 				}
- 				// Exhausted set.
-@@ -131,6 +137,25 @@ func (s *secondaryQuerier) Select(ctx context.Context, sortSeries bool, hints *S
- 	}}
- }
- 
-+// selectAfterFirstNext selects once the first Next of a set has run the check of the sets selected before it.
-+func (s *secondaryQuerier) selectAfterFirstNext(ctx context.Context, sortSeries bool, hints *SelectHints, matchers ...*labels.Matcher) genericSeriesSet {
-+	if s.failed {
-+		// The other sets return nothing, so this one doesn't either, and needn't be selected.
-+		return noopGenericSeriesSet{}
++// formatFloatLabel formats a classic histogram le or summary quantile label value.
++func formatFloatLabel(v float64, openMetricsFloat bool) string {
++	if openMetricsFloat {
++		return labels.FormatOpenMetricsFloat(v)
 +	}
-+	set := s.genericQuerier.Select(ctx, sortSeries, hints, matchers...)
-+	return &lazyGenericSeriesSet{init: func() (genericSeriesSet, bool) {
-+		if set.Next() {
-+			return set, true
-+		}
-+		ws := set.Warnings()
-+		if err := set.Err(); err != nil {
-+			return warningsOnlySeriesSet(ws.Add(err)), false
-+		}
-+		return warningsOnlySeriesSet(ws), false
-+	}}
++	return strconv.FormatFloat(v, 'f', -1, 64)
 +}
 +
- type warningsOnErrorSearchSet struct {
- 	rs       SearchResultSet
- 	warnings annotations.Annotations
+ // addLabels returns a copy of baseLabels, adding to it the pair model.MetricNameLabel=name.
+ // If extras are provided, corresponding label pairs are also added to the returned slice.
+ // If extras is uneven length, the last (unpaired) extra will be ignored.
 ```
 
----
-
-### Incident Patch 3: `683552c0` (2026-12-04)
-**Commit Message**: Merge pull request #20303 from Sun-Wukhan/fix/duration-expr-rounding
-
-promql: round duration expression values to milliseconds
-
-**File**: `promql/durations.go` (modified, +11/-6)
+**File**: `storage/remote/otlptranslator/prometheusremotewrite/metrics_to_prw.go` (modified, +4/-0)
 ```diff
-@@ -97,14 +97,19 @@ func (v *durationVisitor) calculateDuration(expr parser.Expr, allowZeroOrNegativ
- 	if duration <= 0 && !allowZeroOrNegative {
- 		return 0, fmt.Errorf("%d:%d: duration must be greater than 0", expr.PositionRange().Start, expr.PositionRange().End)
- 	}
--	// duration is in seconds; the conversion below produces nanoseconds in an
--	// int64, so the safe input range is +/- math.MaxInt64 / 1e9 seconds. Match
--	// the bound used by the parser for duration literals (see
--	// offset_duration_expr in generated_parser.y).
--	if duration > 1<<63/1e9 || duration < -(1<<63)/1e9 {
-+	// Duration expressions are carried as float64 seconds, and a value such
-+	// as 1.001 (from 1s1ms) is stored as 1.0009999999999998898..., so round
-+	// to whole milliseconds rather than truncating, which would drop the
-+	// final millisecond. Check the rounded value against the largest whole
-+	// number of milliseconds that fits in a time.Duration: a duration whose
-+	// rounded value exceeds it, on either the positive or the negative side,
-+	// would overflow when converted to nanoseconds, so this single check
-+	// rejects every out-of-range duration.
-+	milliseconds := math.Round(duration * 1000)
-+	if milliseconds > float64(math.MaxInt64/int64(time.Millisecond)) || milliseconds < -float64(math.MaxInt64/int64(time.Millisecond)) {
- 		return 0, fmt.Errorf("%d:%d: duration is out of range", expr.PositionRange().Start, expr.PositionRange().End)
- 	}
--	result := time.Duration(duration*1000) * time.Millisecond
-+	result := time.Duration(milliseconds) * time.Millisecond
- 	// A positive expression can round down to zero milliseconds. For ranges and
- 	// explicit subquery steps that is equivalent to the rejected literal 0s, so
- 	// reject it after the conversion as well. Offsets may legitimately be zero.
-```
-
-**File**: `promql/durations_test.go` (modified, +58/-0)
-```diff
-@@ -308,6 +308,27 @@ func TestCalculateDuration(t *testing.T) {
- 			// representable as a time.Duration. The exact value is preserved.
- 			expected: time.Duration(1e9) * time.Second,
- 		},
-+		{
-+			name: "duration rounding up past the upper bound is rejected",
-+			// 9223372036.8546s rounds to 9223372036855ms, one millisecond
-+			// more than a time.Duration can hold; converting it would
-+			// overflow.
-+			expr:         &parser.NumberLiteral{Val: 9223372036.8546},
-+			errorMessage: "duration is out of range",
-+		},
-+		{
-+			name:                "duration rounding down past the lower bound is rejected",
-+			expr:                &parser.NumberLiteral{Val: -9223372036.8546},
-+			errorMessage:        "duration is out of range",
-+			allowZeroOrNegative: true,
-+		},
-+		{
-+			name: "duration just inside the rounded upper bound is accepted",
-+			// 9223372036.8544s rounds to 9223372036854ms, the largest whole
-+			// number of milliseconds a time.Duration can hold.
-+			expr:     &parser.NumberLiteral{Val: 9223372036.8544},
-+			expected: time.Duration(9223372036854) * time.Millisecond,
-+		},
- 	}
- 
- 	for _, tt := range tests {
-@@ -324,3 +345,40 @@ func TestCalculateDuration(t *testing.T) {
- 		})
- 	}
+@@ -60,6 +60,10 @@ type Settings struct {
+ 	// LabelNamePreserveMultipleUnderscores enables preserving of multiple
+ 	// consecutive underscores in label names when AllowUTF8 is false.
+ 	LabelNamePreserveMultipleUnderscores bool
++	// EnableOpenMetricsFloatLabels formats classic histogram le and summary
++	// quantile labels as OpenMetrics canonical floats instead of using
++	// strconv.FormatFloat.
++	EnableOpenMetricsFloatLabels bool
  }
-+
-+// Duration expressions must evaluate to exactly the same duration as the
-+// plain form: (1s1ms) is 1001ms, not 1000ms. The literal is carried as
-+// float64 seconds (1.001 is stored as 1.0009999999999998898...), so the
-+// conversion to time.Duration must round rather than truncate.
-+func TestDurationExprMillisecondExactness(t *testing.T) {
-+	p := parser.NewParser(parser.Options{})
-+	for _, tc := range []struct {
-+		query   string
-+		want    time.Duration
-+		wantErr string
-+	}{
-+		{query: "m offset (1s1ms)", want: 1001 * time.Millisecond},
-+		{query: "m offset (1s + 1ms)", want: 1001 * time.Millisecond},
-+		{query: "m offset (-1s1ms)", want: -1001 * time.Millisecond},
-+		{query: "m offset (2s500ms)", want: 2500 * time.Millisecond},
-+		{query: "m offset (1m1s1ms)", want: 61001 * time.Millisecond},
-+		// 9223372036.8546s rounds to a whole number of milliseconds that
-+		// overflows time.Duration, so it must be rejected instead of
-+		// wrapping to a negative duration.
-+		{query: "m offset (9223372036.8546 * 1s)", wantErr: "duration is out of range"},
-+		{query: "m offset (-9223372036.8546 * 1s)", wantErr: "duration is out of range"},
-+	} {
-+		expr, err := p.ParseExpr(tc.query)
-+		require.NoError(t, err)
-+		out, err := PreprocessExpr(expr, time.Unix(0, 0), time.Unix(3600, 0), time.Minute)
-+		if tc.wantErr != "" {
-+			require.Error(t, err, "query %q", tc.query)
-+			require.Contains(t, err.Error(), tc.wantErr, "query %q", tc.query)
-+			continue
-+		}
-+		require.NoError(t, err)
-+		vs, ok := out.(*parser.VectorSelector)
-+		require.True(t, ok, "expected vector selector for %q", tc.query)
-+		require.Equal(t, tc.want, vs.OriginalOffset, "query %q", tc.query)
-+	}
-+}
-```
-
-**File**: `promql/promqltest/testdata/duration_expression.test` (modified, +12/-0)
-```diff
-@@ -149,6 +149,18 @@ eval instant at 1000s metric1_total offset (-2 ^ 2)
  
- clear
- 
-+load 1ms
-+  m 0+1x4000
-+
-+# A duration expression offset selects the same sample as the equivalent
-+# plain duration: offset (1s1ms) is 1001ms, so at 3s it selects the sample
-+# at 1999ms, whose value is 1999 (truncating the offset to 1000ms would
-+# select the sample at 2000ms instead).
-+eval range from 3s to 3s step 1ms m offset (1s1ms)
-+  m{} 1999
-+
-+clear
-+
- load 1s
-   metric1_total 0+1x100
- 
+ // cachedResourceLabels holds precomputed labels constant for all datapoints in a ResourceMetrics.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #20722** (2026-12-06): otlp: add feature flag for OpenMetrics float formatting of le and quantile labels (@dashpole)
 - **PR #20716** (2026-12-04): fix: Improve repo sync source dir setup (@SuperQ)
 - **PR #20714** (2026-12-04): release-3.17: storage/remote: support experimental queue_config.shard_by_labels (@bwplotka)
 - **PR #20707** (closed): ci: fix repo sync cd to the repository root (@ultrotter)
 - **PR #20703** (2026-12-04): tsdb: abort index writer on failed compaction (@aknuds1)
 - **PR #20699** (2026-12-03): chore(deps): update bufbuild/buf-action action to v1.7.0 (@renovate[bot])
-- **PR #20698** (2026-12-03): chore(deps): update actions/setup-node action to v7.2.0 (@renovate[bot])
 
 ---
 
@@ -2219,48 +2018,37 @@ promql: round duration expression values to milliseconds
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. storage: fix crash when info() is evaluated with remote read
+## X. otlp: add feature flag for OpenMetrics float formatting of le and quantile label
 
 **RULE**:
-When implementing operations in `promql/engine_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/prometheus/features_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3914081c`: storage: fix crash when info() is evaluated with remote read. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `13e2a415`: otlp: add feature flag for OpenMetrics float formatting of le and quantile labels. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `promql/engine_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/prometheus/features_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-func TestEngine_InfoWithSecondaryStorage(t *testing.T) {
-	// Secondary storage stands in for a remote-read endpoint behind the fanout, which is how cmd/prometheus wires local
-	// and remote storage. info() selects its info series once it has read its first argument, and that Select used to
-	// panic in the fanout's goroutine, crashing the process. Each series' info series is in its own storage.
-	primary := promqltest.LoadedStorage(t, `
-load 1m
-	metric{instance="a", job="1"} 1 2 3
-	target_info{instance="a", job="1", node="n1"} 1 1 1
-`)
-	secondary := promqltest.LoadedStorage(t, `
-load 1m
-	metric{instance="b", job="1"} 1 2 3
-	target_info{instance="b", job="1", node="n2"} 1 1 1
-`)
-	fanout := storage.NewFanout(promslog.NewNopLogger(), primary, secondary)
-	ng := promqltest.NewTestEngineWithOpts(t, promql.EngineOpts{
-		MaxSamples: 1000,
-		Timeout:    10 * time.Second,
-		Parser:     parser.NewParser(parser.Options{EnableExperimentalFunctions: true}),
-	})
 
-	q, err := ng.NewInstantQuery(t.Context(), fanout, nil, `info(metric, {node=~".+"})`, time.Unix(120, 0))
-	require.NoError(t, err)
-	t.Cleanup(q.Close)
-	res := q.Exec(t.Context())
-	require.NoError(t, res.Err)
-	vec, err := res.Vector()
-	requ
+func TestSetFeatureListOptions_OTLPOpenMetricsFloatLabels(t *testing.T) {
+	for _, tc := range []struct {
+		name     string
+		features []string
+		want     bool
+	}{
+		{name: "disabled by default", want: false},
+		{name: "enabled", features: []string{"otlp-openmetrics-float-labels"}, want: true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			c := &flagConfig{featureList: tc.features}
+			require.NoError(t, c.setFeatureListOptions(promslog.NewNopLogger()))
+			require.Equal(t, tc.want, c.web.EnableOTLPOpenMetricsFloatLabels)
+		})
+	}
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2270,7 +2058,7 @@ load 1m
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3914081c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `13e2a415` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

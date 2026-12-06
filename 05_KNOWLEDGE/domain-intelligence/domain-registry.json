@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T14:07:56.556Z",
+  "last_updated": "2026-12-06T14:24:19.129Z",
   "total_records": 3522,
   "domains": {
     "A": {
@@ -9337,8 +9337,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "d7b1bc75016b238a90753ca0c967e093816e2af8f5867a4b5f44366afe67eb8a",
-      "created_at": "2026-12-06T11:46:35.206Z"
+      "content_hash": "0eadbdfd8d31ce1f63de72bf252b75dc48d8d4bead2af40753f282152f5bc702",
+      "created_at": "2026-12-06T14:24:19.129Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -12502,8 +12502,8 @@
       "title": "Design Intelligence: callstack/react-native-paper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-callstack-react-native-paper-design-intelligence-callstack-react-native-paper-co.md",
       "repository": "callstack/react-native-paper",
-      "content_hash": "1334c7e43b052c756f655941138b287100d5c9961061a25f2bf42b59708f5359",
-      "created_at": "2026-12-03T21:11:46.740Z"
+      "content_hash": "60eb006ac2c08af2a78f661e7488980a05666285ee71c60b44fe1e9bb844114f",
+      "created_at": "2026-12-06T14:24:09.096Z"
     },
     "domain_intelligence-technical-construction-intelligence-databendlabs-databend-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-databendlabs-databend-core-invariants",
@@ -12589,8 +12589,8 @@
       "title": "Design Intelligence: callstack-react-native-paper-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-callstack-react-native-paper-learnings-design-intelligence-callstack-react-nativ.md",
       "repository": "callstack-react-native-paper-learnings",
-      "content_hash": "a4bbe53c9ec2ad7c3ac37863f1b72d65c65b4af57d5c859e294666710d789dff",
-      "created_at": "2026-12-03T21:12:30.973Z"
+      "content_hash": "1d8b507e0c38df1d6f5b91de504aebed5a15049504d86b8554614c10d2d7b96b",
+      "created_at": "2026-12-06T14:24:15.218Z"
     },
     "domain_intelligence-architecture-intelligence-xudong-huang-may-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xudong-huang-may-core-invariants",
@@ -34256,8 +34256,8 @@
       "title": "Technical Construction Intelligence: prometheus/prometheus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-prometheus-prometheus-technical-construction-intelligence-prometheus-prometheus-.md",
       "repository": "prometheus/prometheus",
-      "content_hash": "e295b94f453d54d3b2e3e1988217417c5446d0ddbb06043702b3ae2d6d927768",
-      "created_at": "2026-12-04T18:11:25.266Z"
+      "content_hash": "685a15c20c4607745276bdeef46d9e887a1b0549ccc4c01570e0f72dd1bf2a5e",
+      "created_at": "2026-12-06T14:24:10.929Z"
     },
     "domain_intelligence-technical-construction-intelligence-hf-autotrust-jev-27b-vl-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-hf-autotrust-jev-27b-vl-learnings-core-invar",
@@ -34308,8 +34308,8 @@
       "title": "Technical Construction Intelligence: prometheus-prometheus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-prometheus-prometheus-learnings-technical-construction-intelligence-prometheus-p.md",
       "repository": "prometheus-prometheus-learnings",
-      "content_hash": "40de63e007de210ab2ea807eec346f7d50a1c417c211924267cb875ea4d0f2b1",
-      "created_at": "2026-11-20T11:09:14.948Z"
+      "content_hash": "a29a61e2b69e5a6b057979a4b6b6fb80a985b7cf5da6ecd2fdbad3dd729d8d19",
+      "created_at": "2026-12-06T14:24:17.476Z"
     },
     "domain_intelligence-research-knowledge-intelligence-reson8-rumble-2-flash-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-reson8-rumble-2-flash-core-invariants",

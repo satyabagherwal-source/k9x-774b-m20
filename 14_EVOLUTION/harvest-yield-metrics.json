@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T14:07:10.373Z",
-  "total_cycles_completed": 15803,
-  "total_learnings_persisted": 15803,
-  "total_rules_promoted": 13677,
+  "last_updated": "2026-12-06T14:24:10.191Z",
+  "total_cycles_completed": 15805,
+  "total_learnings_persisted": 15805,
+  "total_rules_promoted": 13679,
   "history": [
-    {
-      "timestamp": "2026-12-05T21:07:13.816Z",
-      "repository": "chaos-mesh/chaos-mesh",
-      "learningId": "learn-github-chaos-mesh-chaos-mesh",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T21:18:07.303Z",
-      "repository": "Aleph-Alpha/Bienenelfe-1",
-      "learningId": "learn-huggingface-aleph-alpha-kolibri-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T21:18:21.384Z",
       "repository": "RediSearch/RediSearch",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-06T14:07:10.373Z",
       "repository": "streetwriters/notesnook",
       "learningId": "learn-github-streetwriters-notesnook",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T14:24:08.324Z",
+      "repository": "callstack/react-native-paper",
+      "learningId": "learn-github-callstack-react-native-paper",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T14:24:10.191Z",
+      "repository": "prometheus/prometheus",
+      "learningId": "learn-github-prometheus-prometheus",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

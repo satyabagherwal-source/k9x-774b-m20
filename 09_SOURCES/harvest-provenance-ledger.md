@@ -16752,3 +16752,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-caveman-so-caveling-2-mini` | `https://huggingface.co/caveman-so/caveling-2-mini` | `hf-caveman` | Multi-dimensional audit evidence | 2026-12-06T14:07:02.564Z |
 | `learn-github-streetwriters-notesnook` | `https://github.com/streetwriters/notesnook` | `022f5f98` | Multi-dimensional audit evidence | 2026-12-06T14:07:10.365Z |
 | `learn-dom-d-ee0d4315` | `project://hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings.md` | 2026-12-06T14:07:53.467Z |
+| `learn-github-callstack-react-native-paper` | `https://github.com/callstack/react-native-paper` | `f36790da` | Multi-dimensional audit evidence | 2026-12-06T14:24:08.317Z |
+| `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `13e2a415` | Multi-dimensional audit evidence | 2026-12-06T14:24:10.184Z |

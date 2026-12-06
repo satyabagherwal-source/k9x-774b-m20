@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T21:12:30.518Z",
+  "timestamp": "2026-12-06T14:24:14.695Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-callstack-react-native-paper-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [callstack-react-native-paper-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T21:12:30.518Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T14:24:14.695Z`  
 > **Learning ID**: `LEARN-EVO-callstack-react-native-paper-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md`  
 > **Source**: github ([https://github.com/callstack/react-native-paper](https://github.com/callstack/react-native-paper))  
-> **Source Version**: `0d474347`  
+> **Source Version**: `f36790da`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T21:11:44.831Z  
+> **Timestamp**: 2026-12-06T14:24:06.513Z  
 > **Learning ID**: `learn-github-callstack-react-native-paper`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/callstack/react-native-paper](https://github.com/callstack/react-native-paper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T21:11:44.826Z  
+> **Harvest Timestamp**: 2026-12-06T14:24:06.324Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Material Design for React Native (Android & iOS)
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 14507 stars
+- **Stars / Engagement**: 14506 stars
 
 ---
 
@@ -509,7 +509,70 @@ export const isLeftRightSwapped = () => {
 
 ### Core Architecture Module: `src/components/Avatar/utils.ts`
 ```
+import { Platform } from 'react-native';
+import type { AccessibilityRole } from 'react-native';
+
+import type { AvatarImageSource } from './AvatarImage';
+
 export const DEFAULT_SIZE = 64;
+
+/**
+ * Whether the avatar received its own label through `accessibilityLabel` or
+ * `aria-label`.
+ */
+export const hasCustomLabel = (props: {
+  accessibilityLabel?: string;
+  'aria-label'?: string;
+}) =>
+  props.accessibilityLabel !== undefined || props['aria-label'] !== undefined;
+
+/**
+ * Props that let a labelled avatar announce its label.
+ * iOS reads a label only from an accessibility element, and merges one inside
+ * a pressable parent into the parent. Android reads the label without
+ * `accessible`, and `accessible` would make the avatar a second TalkBack stop
+ * inside a pressable parent, so Android leaves it out.
+ * `role="img"` gives the label a name on web, which ignores a label on an
+ * element without a role. A custom `accessibilityRole` is kept, because `role`
+ * would override it.
+ */
+export const getLabelledAvatarProps = (
+  accessibilityRole?: AccessibilityRole
+) => ({
+  ...(Platform.OS !== 'android' && { accessible: true as const }),
+  ...(accessibilityRole === undefined && { role: 'img' as const }),
+});
+
+/**
+ * Identity for retrying a failed avatar image.
+ * Function sources use `sourceKey`, or one stable key without it, so inline
+ * renderers do not reset state. `uri` and array sources are keyed by their
+ * URIs for the same reason.
+ */
+export const getAvatarImageSourceKey = (
+  source: AvatarImageSource,
+  sourceKey?: string | number
+) => {
+  if (typeof source === 'function') {
+    return sourceKey ?? 'function';
+  }
+
+  if (
+    source &&
+    typeof source === 'object' &&
+    !Array.isArray(source) &&
+    'uri' in source
+  ) {
+    return source.uri;
+  }
+
+  // An inline array is a new object on every render, so key it by its URIs.
+  if (Array.isArray(source)) {
+    return source.map((item) => item.uri).join('|');
+  }
+
+  return source;
+};
 
 ```
 
@@ -1348,11 +1411,11 @@ export const getNextStopIndex = (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5329** (2026-12-01): **Switching from a dynamic theme to another theme at runtime crashes Surface on Android**
-  *Symptoms*: ### Current behaviour  On Android 12 and later, switching `PaperProvider` from `DynamicLightTheme` or `DynamicDarkTheme` to another theme at runtime crashes components built on `Surface` whose background changes with the theme. The screen shows a red screen with:  ``` Exception in HostFunction: [Reanimated] No compatible type found for construction from: {"resource_paths": ["@android:color/system_accent2_100"]} ```  from Reanimated's `runCSSTransition`. `Surface` leaves `backgroundColor` out of its CSS transition only when the new background isn't a string, so a change from a `PlatformColor` (here `secondaryContainer` of `DynamicLightTheme`) to a string color still transitions from the `PlatformColor`, which Reanimated can't interpolate. Switching from a string theme to a dynamic theme works.  Any component whose `Surface` background comes from a dynamic theme role hits it: seen with a selected, elevated `Chip`, with `Appbar.Header`, and, since #5121, with an open `Menu` and a `Banner`. From `DynamicDarkTheme` the error names the dark role, for example `@android:color/system_surface_container_dark`. The red screen unmounts the whole tree, so the app needs a restart.  Apps often offer a "System, Light, Dark" theme setting, which is exactly this switch.  ### Expected behaviour  Switching between a dynamic theme and any other theme at runtime works, for example by not transitioning `backgroundColor` when either the old or the new value isn't a string.  ### How to reproduce?  1. 
+- **Issue #5340** (2026-12-04): **NavigationBar: tab labels are cut off at the largest Android font scale**
+  *Symptoms*: ### Current behaviour  At Android's largest font scale (2.0), the 64dp bar draws each tab label about 8dp lower than at 1.0 and cuts off the bottom of it. The labels default to `labelMaxFontSizeMultiplier` 1, so the glyphs keep their size, but the line box still grows with the font scale.  In 6.0.0-alpha.4, `BottomNavigation.Bar` showed the same labels whole at the same setting, so this came with `NavigationBar` (#5006).  ### Expected behaviour  The labels are fully visible at every font scale, for example with a line height that follows the capped font size.  ### How to reproduce?  1. Render a `NavigationBar` with three routes: ```tsx <NavigationBar   navigationState={state}   onTabPress={onTabPress}   getLabelText={({ route }) => route.title}   renderIcon={renderIcon} /> ``` 2. Set the system font scale to 2.0 (`adb shell settings put system font_scale 2.0`) and look at the bar.  ### Preview  A screenshot can be attached.  ### What have you tried so far?  Not checked on iOS. It is a known issue in the 6.0.0-alpha.5 release notes.  ### Your Environment  | software | version | | --- | --- | | ios | n/a | | android | 13 (API 33 emulator) | | react-native | 0.85.3 (New Architecture) | | react-native-paper | 6.0.0-alpha.5 (`main` at `56434eb`) | | node | n/a | | npm or yarn | n/a | | expo sdk | 56 (expo 56.0.24) | 
 
-- **Issue #5328** (2026-11-30): **TouchableRipple red-screens on Android when rippleColor comes from a dynamic theme**
-  *Symptoms*: ### Current behaviour  On Android 12 and later, a `TouchableRipple` whose `rippleColor` is a color from `DynamicLightTheme` or `DynamicDarkTheme` doesn't render: the screen shows a red screen with `Invariant Violation: Unexpected color given for Ripple color`, thrown by React Native's `Pressable`.  `rippleColor` is typed `ColorValue`, so this type checks, and the theming guide recommends the dynamic themes. On Android 12 and later their colors are `PlatformColor` values, and `TouchableRipple` passes the color straight to `android_ripple.color`, which only takes a color React Native can turn into a number. The default ripple (`stateLayerPressed`) is a plain string in the dynamic themes, so only an explicit `rippleColor` from the theme fails. Components that pass `rippleColor` on to `TouchableRipple` (`IconButton`, `Appbar.Action`, `TextInput.Icon`, `List.Item`, `DataTable.Row`) fail the same way.  ### Expected behaviour  A theme color from any Paper theme works as `rippleColor`, or `TouchableRipple` falls back to its default ripple when the native ripple can't take the color.  ### How to reproduce?  1. Render:  ```tsx import {   DynamicLightTheme,   PaperProvider,   Text,   TouchableRipple,   useTheme, } from 'react-native-paper';  function Row() {   const { colors } = useTheme();   return (     <TouchableRipple rippleColor={colors.primary} onPress={() => {}}>       <Text>Press me</Text>     </TouchableRipple>   ); }  export default function App() {   return (     <PaperProvid
+- **Issue #5336** (2026-12-04): **The npm package includes the internal test helper, which imports @testing-library/react-native**
+  *Symptoms*: ### Current behaviour  The npm package includes Paper's own Jest helper: `src/test-utils.tsx` and its build output `lib/module/test-utils.js` with its source map (about 4 kB in 6.0.0-alpha.4). It imports and re-exports `@testing-library/react-native`, which is a dev dependency of Paper, not a dependency or a peer dependency.  Nothing in the package imports the helper, so apps don't load it and nothing breaks today. But a tool that walks a package's files, or a deep import of `react-native-paper/src/test-utils`, would hit an import that can't be resolved.  Why it ships: - `package.json`'s `files` ships `src` and `lib`. - `src/.npmignore` leaves out only `__tests__`. - react-native-builder-bob's `module` target compiles every file under `src` that isn't in a test folder, so `lib/module/test-utils.js` is built too. - `tsconfig.build.json` already excludes `src/test-utils.tsx`, so only the type declarations leave it out.  ### Expected behaviour  The package contains no test helpers. `test-utils` is left out of `src` and `lib` in the tarball, as the `__tests__` folders are.  ### How to reproduce?  1. Run `npm pack react-native-paper@6.0.0-alpha.4 --dry-run`. 2. The file list includes `src/test-utils.tsx`, `lib/module/test-utils.js` and `lib/module/test-utils.js.map`. 3. `src/test-utils.tsx` imports `render`, `screen` and `RenderOptions` from `@testing-library/react-native` and ends with `export * from '@testing-library/react-native'`.  ### Preview  n/a  ### What have you tried so 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1369,580 +1432,571 @@ export const getNextStopIndex = (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0d474347` (2026-12-02)
-**Commit Message**: docs: fill the remaining migration guide gaps, add a Jest section (#5353)
+### Incident Patch 1: `bf6e74c2` (2026-12-04)
+**Commit Message**: fix(navigation-bar): keep tab labels whole at large Android font scales (#5358)
 
-Fill the gaps the 6.x guides still had:
-- Theming: on Android 12 and 13 some roles of the dynamic themes keep
-  the static palette, and the elevation levels never follow the system.
-  The elevation bullets now give the 6.x neutral tones.
-- Type isDynamicColorSupported as boolean, so a comparison with true
-  type checks.
-- Migration guide: the RadioButton.Item label cap, a typed TextInput
-  accessory helper, TextInput height and padding, HelperText's type,
-  the press corner roles, Drawer's aria-label, the outlined IconButton
-  hit slop, styles on Surface components and react-native-paper-dates.
-- Document the breaking changes the guide missed: requirements, the
-  ES module package, touch targets, snapshots, the removed helpers,
-  default colors, letter spacing, the navigation card color, the
-  react-navigation entry point, Modal and portals, Button's color and
-  Checkbox.
-- Add a Testing with Jest guide for Expo, the Community CLI and React
-  Native 0.81, and an Expo Router tab bar for NavigationBar.
-- Add the Worklets Babel step for the Community CLI, Community CLI apps
-  with Expo modules, and the ripple c
+On Android a NavigationBar tab label's line height now follows the capped font scale, so labels stay whole at the largest font scales.
 
-**File**: `docs/6.x/docs/guides/_meta.json` (modified, +1/-0)
+Fixes #5340
+
+**File**: `src/components/NavigationBar/NavigationBar.tsx` (modified, +16/-2)
 ```diff
-@@ -11,5 +11,6 @@
-   "react-navigation",
-   "rtl",
-   "ripple-effect",
-+  "testing",
-   "migration"
- ]
+@@ -1,5 +1,5 @@
+ import * as React from 'react';
+-import { Platform, StyleSheet, View } from 'react-native';
++import { Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
+ import type {
+   ColorValue,
+   NativeSyntheticEvent,
+@@ -313,6 +313,7 @@ const NavigationBarItem = <Route extends BaseRoute>({
+ }: ItemProps<Route>) => {
+   const { colors } = theme;
+   const { direction } = useLocale();
++  const { fontScale } = useWindowDimensions();
+ 
+   const [hovered, setHovered] = React.useState(false);
+   const [keyboardFocused, setKeyboardFocused] = React.useState(false);
+@@ -355,6 +356,16 @@ const NavigationBarItem = <Route extends BaseRoute>({
+   };
+ 
+   const font = theme.fonts.labelMedium;
++  // Android caps the font size at `maxFontSizeMultiplier` but converts
++  // `lineHeight` without that cap, so at large font scales the line box
++  // outgrows the 16dp label slot and the bar cuts the label off. Reduce the
++  // line height by the ratio of the capped to the system font scale. A
++  // multiplier below 1 means no cap.
++  const labelLineHeight =
++    Platform.OS === 'android' && labelMaxFontSizeMultiplier >= 1
++      ? (font.lineHeight * Math.min(fontScale, labelMaxFontSizeMultiplier)) /
++        fontScale
++      : font.lineHeight;
+ 
+   const stateLayerColor = getStateLayerColor({
+     theme,
+@@ -473,7 +484,10 @@ const NavigationBarItem = <Route extends BaseRoute>({
+         ellipsizeMode={numberOfLines ? 'tail' : undefined}
+         variant="labelMedium"
+         selectable={false}
+-        style={[labelStyle, { color: labelColor, ...font }]}
++        style={[
++          labelStyle,
++          { color: labelColor, ...font, lineHeight: labelLineHeight },
++        ]}
+       >
+         {getLabelText({ route })}
+       </Text>
 ```
 
-**File**: `docs/6.x/docs/guides/fonts.md` (modified, +3/-16)
+**File**: `src/components/__tests__/NavigationBar.test.tsx` (modified, +57/-1)
 ```diff
-@@ -440,19 +440,6 @@ export default function Main() {
- Although React Native Paper supports `fontWeight` and `fontStyle` properties, there are multiple limitations to custom
- fonts in React Native. Using custom [variable fonts](https://fonts.google.com/knowledge/introducing_type/introducing_variable_fonts)
- is especially problematic, with some platforms failing to render variants entirely. To ensure correct typography in your
--app, we suggest installing each font variant as a separate file. Below you'll find example on how to set up React Native Paper
--theme with custom fonts.
--
--Should you decide to use a variable font anyway, second example will show you how to test if the font is rendered correctly in React Native on all platforms.
--
--<details>
--  <summary>Variable fonts examples</summary>
--  <ul>
--    <li>
--      <a href="https://snack.expo.dev/@react-native-paper/font-styles-variants">How to apply custom fonts with variants</a>
--    </li>
--    <li>
--      <a href="https://snack.expo.dev/@react-native-paper/typography-tester">How to test variable fonts in React Native</a>
--    </li>
--  </ul>
--</details>
-+app, we suggest installing each font variant as a separate file.
-+
-+Should you decide to use a variable font anyway, test that it renders correctly on all the platforms your app supports.
-```
-
-**File**: `docs/6.x/docs/guides/getting-started.mdx` (modified, +10/-1)
-```diff
-@@ -21,6 +21,8 @@ React Native Paper 6.x is a prerelease published under the npm `alpha` tag, and
+@@ -1,5 +1,5 @@
+ import type { ComponentProps } from 'react';
+-import { Platform } from 'react-native';
++import { Platform, useWindowDimensions } from 'react-native';
  
- React Native Paper uses [react-native-safe-area-context](https://github.com/th3rdwave/react-native-safe-area-context) for handling safe area, [react-native-reanimated](https://docs.swmansion.com/react-native-reanimated/) and [react-native-worklets](https://docs.swmansion.com/react-native-worklets/) for animations.
+ import { afterEach, describe, expect, it, jest } from '@jest/globals';
+ import { fireEvent, userEvent } from '@testing-library/react-native';
+@@ -69,6 +69,62 @@ it('keeps stacked labels on one line', async () => {
+   expect(screen.getByText('Route: 0')).toHaveProp('ellipsizeMode', 'tail');
+ });
  
-+An app on the Community CLI with Expo modules installed (`npx install-expo-modules`) follows the Community CLI tab: it keeps its own `ios` and `android` folders and its Babel preset, so the Worklets Babel plugin, the pods and the icon font are set up there as for any Community CLI app. `npx expo install` works in such an app and installs the Reanimated, Worklets and safe area context versions of its Expo SDK, but the config plugin it adds for the icon package only takes effect with `npx expo prebuild`.
++describe('at a large font scale', () => {
++  const renderAtFontScale = async (
++    os: typeof Platform.OS,
++    props: Partial<ComponentProps<typeof NavigationBar>> = {}
++  ) => {
++    jest.replaceProperty(Platform, 'OS', os);
++    jest
++      .mocked(useWindowDimensions)
++      .mockReturnValue({ width: 393, height: 852, scale: 2, fontScale: 2 });
 +
- <Tabs groupId="expo-vs-cli">
-   <TabItem value="expo" label="Expo" default>
- 
-@@ -74,7 +76,14 @@ Minimum requirements:
- - `react-native-reanimated` **≥ 4.3.0** and `react-native-worklets` **≥ 0.8.1**, in the pair that supports your React Native version
- - `react-native-safe-area-context`: a version compatible with your React Native toolchain.
- 
--Follow the [React Native Reanimated installation guide](https://docs.swmansion.com/react-native-reanimated/docs/fundamentals/getting-started/).
-+Follow the [React Native Reanimated installation guide](https://docs.swmansion.com/react-native-reanimated/docs/fundamentals/getting-started/). Its Babel step adds the Worklets plugin to your `babel.config.js`, as the last plugin:
++    await render(
++      <NavigationBar
++        navigationState={createState(0, 3)}
++        onTabPress={jest.fn()}
++        {...props}
++      />
++    );
++  };
 +
-+```js
-+module.exports = {
-+  presets: ['module:@react-native/babel-preset'],
-+  plugins: ['react-native-worklets/plugin'],
-+};
-+```
- 
- If you're on a vanilla React Native project, you also need to install [@react-native-vector-icons/material-design-icons](https://github.com/oblador/react-native-vector-icons/tree/master/packages/material-design-icons).
- 
-```
-
-**File**: `docs/6.x/docs/guides/migration.md` (modified, +98/-16)
-```diff
-@@ -4,6 +4,10 @@ title: Migration from Paper 5.x to 6.x
- 
- ## General changes
- 
-+### Requirements
-+
-+Paper 6 requires React 19 and React Native's New Architecture. Its components take `ref` as a regular prop, which React passes to function components from React 19 on, and Reanimated 4, which Paper now uses for its animations, supports only the New Architecture. Paper's peer dependencies still accept any version of `react` and `react-native`, so npm and Yarn don't warn on React 18 or on the old architecture: check both before you upgrade. An app on the old architecture stays on 5.x until it moves to the New Architecture. The minimum React Native version, and the Reanimated and Worklets versions for each, are in [Getting Started](./getting-started#installation).
-+
- ### Animations
- 
- React Native Paper 6 uses [Reanimated](https://docs.swmansion.com/react-native-reanimated/) for most animations instead of the built-in React Native `Animated` API. So make sure to install `react-native-reanimated` and `react-native-worklets`, then complete the Reanimated setup:
-@@ -45,6 +49,10 @@ const MyComponent = () => {
- };
- ```
- 
-+### Package format
-+
-+Paper 6 ships ES modules only. The CommonJS build (`lib/commonjs`) is gone, and so are the `react-native` and `source` fields that pointed Metro at `src`: the package's `main` is `lib/module/index.js` and its types are `lib/typescript/src/index.d.ts`. Metro and Expo need no change. Jest doesn't transform `node_modules` by default, so a test that imports Paper fails with `SyntaxError: Unexpected token 'export'` until Paper is in `transformIgnorePatterns`, as [Testing with Jest](./testing) shows. Deep imports such as `react-native-paper/lib/commonjs/...` no longer resolve: only what `react-native-paper` exports is public API.
-+
- ### `PaperProvider` is required
- 
- In 5.x, most components rendered without a `PaperProvider` and used the default theme. In 6.x, most of them, such as `Text`, `Button`, `IconButton`, `TextInput`, `Icon` and `ProgressBar`, throw `useLocale must be used within a LocaleProvider` outside it. Wrap your app in `PaperProvider`, as [Usage](./getting-started#usage) in the getting started guide shows.
-@@ -122,6 +130,8 @@ The following component style props no longer support overriding their backgroun
- 
- You can use the component's color prop where available, or override the corresponding theme colors. See the component sections below for details.
- 
-+`Appbar`, `Appbar.Header`, `Banner`, `Button`, `Card`, `Chip`, `Dialog`, `Searchbar`, `Snackbar` and the `contentStyle` of `Menu` render on `Surface`, so as with [Surface](#surface), TypeScript reports `backgroundColor` and the border radius keys only in a style object written inline in the prop. A style kept in a variable type checks, so search your app's styles for them too.
-+
- Components no longer read values from the `style` prop to derive other styles, since this is not possible with animated styles. The affected props have been replaced with dedicated props:
- 
- - `Appbar` and `Appbar.Header`: `backgroundColor` and the border radius props (`borderRadius`, `borderTopLeftRadius` etc.) replace `style.backgroundColor` and the border radius in `style`
-@@ -187,6 +197,8 @@ These components used to also derive test IDs for internal, implementation-only
- 
- If you were relying on internal test IDs, update your tests not to rely on internal implementation details and only interact with elements or assert content your users can reach, e.g.: query by role, label, text etc., or `testID` props accepted by the component.
- 
-+Snapshots also change with the focus ring: `Checkbox.Item`, `RadioButton.Item`, `Switch` and `Drawer.CollapsedItem` render a ring overlay view even when they can't ring, `FAB` and `Switch` no longer render ring views of their own, and on web Paper's pressables carry `data-focus-ring` attributes and an inline `--rnp-focus-ring-color` style. Queries by role, label or text are unaffected.
-+
- Some components now accept explicit `testID` props for their interactable elements:
- 
- - `Chip`: `closeIconTestID` for the close icon button.
-@@ -239,7 +251,9 @@ In JavaScript, the old names import as `undefined` without an error: spreading `
- 
- Watch for `DarkTheme` in particular. 5.x had no `DarkTheme` export, so in a JavaScript app an import of it was `undefined` and Paper used its default theme instead. In 6.x the same import is the Material Design 3 dark theme, so the app can look different after the upgrade. React Navigation and `adaptNavigationTheme` also use the names `LightTheme`, `DarkTheme` and `DefaultTheme`, so when a file uses both, import Paper's themes under other names, e.g. `LightTheme as PaperLightTheme`.
- 
--If your app builds its Android dynamic colors from another library's scheme, such as `@pchmn/expo-material3-theme` (`{ ...LightTheme, colors: theme.light }`), it still type checks, but the scheme has none of the `*Fixed` roles that 6.x adds (see [Color roles](#color-roles)), so those roles keep Paper's
-```
-
-**File**: `docs/6.x/docs/guides/navigation-bar.md` (modified, +72/-0)
-```diff
-@@ -13,6 +13,8 @@ Install [`@react-navigation/native`](https://reactnavigation.org/docs/getting-st
- 
- ## Quick example
- 
-+This example is for React Navigation apps. Expo Router apps use the [Expo Router](#expo-router) variant below.
-+
- Pass a `NavigationBar` to the navigator's `tabBar` prop. The bar reads navigation state and dispatches `tabPress` events back. This example is written for React Navigation 7. In React Navigation 8, the `tabPress` event needs `data` and `tabBarIcon` can also be an icon object instead of a function, as the [example app's version](https://github.com/callstack/react-native-paper/blob/main/example/src/Examples/NavigationBarReactNavigationExample.tsx) shows:
- 
- ```tsx
-@@ -87,3 +89,73 @@ function MyTabs() {
-   );
- }
- ```
-+
-+## Expo Router
-+
-+In Expo Router, pass the bar to the `tabBar` prop of `Tabs` from `expo-router/js-tabs`. Its `tabBar` gets `state`, `descriptors`, `emitter`, `navigateToTab` and `insets`, with no `navigation`, so the bar emits `tabPress` through `emitter` and calls `navigateToTab` unless a listener prevented it:
-+
-+```tsx
-+import MaterialCommunityIcons from '@react-native-vector-icons/material-design-icons';
-+import { Tabs } from 'expo-router/js-tabs';
-+import { NavigationBar, PaperProvider } from 'react-native-paper';
-+
-+export default function TabLayout() {
-+  return (
-+    <PaperProvider>
-+      <Tabs
-+        tabBar={({ state, descriptors, emitter, navigateToTab, insets }) => (
-+          <NavigationBar
-+            navigationState={state}
-+            safeAreaInsets={insets}
-+            onTabPress={({ route }) => {
-+              const event = emitter.emit({
-+                type: 'tabPress',
-+                target: route.key,
-+                canPreventDefault: true,
-+              });
-+              if (!event.defaultPrevented) {
-+                navigateToTab(route.key);
-+              }
-+            }}
-+            renderIcon={({ route, focused, color }) =>
-+              descriptors[route.key].options.tabBarIcon?.({
-+                focused,
-+                // Expo Router types this as a string; Paper's color can be a PlatformColor.
-+                color: color as string,
-+                size: 24,
-+              }) ?? null
-+            }
-+            getLabelText={({ route }) => {
-+              const { options } = descriptors[route.key];
-+              return typeof options.tabBarLabel === 'string'
-+                ? options.tabBarLabel
-+                : typeof options.title === 'string'
-+                  ? options.title
-+                  : route.name;
-+            }}
-+          />
-+        )}
-+      >
-+        <Tabs.Screen
-+          name="index"
-+          options={{
-+            title: 'Home',
-+            tabBarIcon: ({ color }) => (
-+              <MaterialCommunityIcons name="home" color={color} size={26} />
-+            ),
-+          }}
-+        />
-+        <Tabs.Screen
-+          name="settings"
-+          options={{
-+            title: 'Settings',
-+            tabBarIcon: ({ color }) => (
-+              <MaterialCommunityIcons name="cog" color={color} size={26} />
-+            ),
-+          }}
-+        />
-+      </Tabs>
-+    </PaperProvider>
-+  );
-+}
-+```
-```
-
-**File**: `docs/6.x/docs/guides/react-navigation.md` (modified, +0/-2)
-```diff
-@@ -283,5 +283,3 @@ Final result:
- <img src="/react-native-paper/screenshots/react-navigation-appBar4.gif" width="300" />
- 
- That's all we need! We have app bar that contains everything we need to navigate through screens and access an additional menu on the main screen. As you can see, with Material design `Appbar` provided by `react-native-paper` used together with `react-navigation` we can easily create an app that looks and works great.
--
--Grab the Expo [snack](https://snack.expo.dev/@react-native-paper/integrate-appbar-with-react-navigation) if you want to check the whole code!
-```
-
-**File**: `docs/6.x/docs/guides/ripple-effect.md` (modified, +2/-0)
-```diff
-@@ -22,6 +22,8 @@ The `rippleColor` prop of `TouchableRipple` sets the color of the ripple effect.
- </TouchableRipple>
- ```
- 
-+On Android with React Native 0.85 or older, the native ripple can't take a `PlatformColor`. A `rippleColor` that is one, such as any color of `DynamicLightTheme` and `DynamicDarkTheme`, is replaced by Paper's default ripple color, `theme.colors.stateLayerPressed`, without a warning. So on those versions, apps on the dynamic themes don't get a ripple in their system colors.
-+
- ## Disable ripple effect in all components
- 
- To disable the ripple effect in **all** of Paper's components set `rippleEffectEnabled: false` on the `settings` prop of `PaperProvider`.
-```
-
-**File**: `docs/6.x/docs/guides/testing.md` (added, +109/-0)
-```diff
-@@ -0,0 +1,109 @@
-+---
-+title: Testing with Jest
-+---
-+
-+React Native Paper 6 ships ES modules and animates with Reanimated, so Jest needs a little setup before a test can render Paper's components. Pick the setup for your app, then render your components under `PaperProvider`.
-+
-+## Expo
-+
-+With the `jest-expo` preset, add Reanimated's Jest resolver:
-+
-+```json
-+{
-+  "jest": {
-+    "preset": "jest-expo",
-+    "resolver": "react-native-reanimated/jest/resolver"
-+  }
-+}
-+```
-+
-+## Community CLI
-+
-+With React Native's Jest preset, add Reanimated's resolver, let Jest transform Paper and the packages it uses, and transform the icon font so `@react-native-vector-icons/material-design-icons` loads:
-+
-+```js
-+// jest.config.js
-+module.exports = {
-+  preset: '@react-native/jest-preset',
-+  resolver: 'react-native-reanimated/jest/resolver',
-+  transformIgnorePatterns: [
-+    'node_modules/(?!((jest-)?react-native|@react-native(-community)?|react-native-paper|react-native-reanimated|react-native-worklets|@react-native-vector-icons)/)',
-+  ],
-+  transform: {
-+    '\\.ttf$': '@react-native/jest-preset/jest/assetFileTransformer.js',
-+  },
-+};
-+```
-+
-+Without `transformIgnorePatterns`, every suite that imports Paper fails with `SyntaxError: Unexpected token 'export'`. Without the `.ttf` transform, icons log a warning that `@react-native-vector-icons/material-design-icons` isn't installed and render a placeholder. The Worklets Babel plugin must be in your `babel.config.js` too, as [Getting Started](./getting-started#installation) shows.
-+
-+Reanimated ships its Jest resolver from 4.7.0. With an older Reanimated, such as 4.3 on React Native 0.81, use the resolver of `react-native-worklets` instead. On React Native 0.81, the preset is still called `react-native`:
-+
-+```js
-+// jest.config.js
-+module.exports = {
-+  preset: 'react-native',
-+  resolver: 'react-native-worklets/jest/resolver',
-+  transformIgnorePatterns: [
-+    'node_modules/(?!((jest-)?react-native|@react-native(-community)?|react-native-paper|react-native-reanimated|react-native-worklets|@react-native-vector-icons)/)',
-+  ],
-+  transform: {
-+    '\\.ttf$': 'react-native/jest/assetFileTransformer.js',
-+  },
-+};
-+```
-+
-+## Writing tests
-+
-+Render Paper's components inside `PaperProvider`, for example with the `wrapper` option of React Native Testing Library, as [`PaperProvider` is required](./migration#paperprovider-is-required) in the migration guide shows:
-+
-+```tsx
-+import { render, screen } from '@testing-library/react-native';
-+import { Button, PaperProvider } from 'react-native-paper';
-+
-+test('shows the button', async () => {
-+  await render(<Button onPress={() => {}}>Save</Button>, {
-+    wrapper: PaperProvider,
++  afterEach(() => {
++    jest.restoreAllMocks();
++    // Back to the font scale of 1 that `jest/testSetup.js` mocks.
++    jest
++      .mocked(useWindowDimensions)
++      .mockReturnValue({ width: 750, height: 0, scale: 1, fontScale: 1 });
 +  });
 +
-+  expect(screen.getByText('Save')).toBeOnTheScreen();
-+});
-+```
++  // Android converts `lineHeight` without the font size cap, so the label's
++  // line height is reduced by the ratio of the capped to the system font scale.
++  it.each([
++    ['the default multiplier of 1', undefined, 8],
++    ['a multiplier of 1.5', 1.5, 12],
++    ['no cap', 0, 16],
++  ])(
++    'sets the label line height on Android with %s',
++    async (_, labelMaxFontSizeMultiplier, lineHeight) => {
++      await renderAtFontScale('android', { labelMaxFontSizeMultiplier });
 +
-+TypeScript 6 no longer includes every installed `@types` package by default, so test files report `Cannot find name 'test'` until the `tsconfig.json` that covers them has `"types": ["jest"]` in its `compilerOptions`.
-+
-+### NavigationBar
-+
-+`NavigationBar` ignores presses until it gets its first layout event, which Jest never sends. Fire one on the bar before you press a tab:
-+
-+```tsx
-+import { fireEvent, render, screen } from '@testing-library/react-native';
-+import { NavigationBar, PaperProvider } from 'react-native-paper';
-+
-+const routes = [
-+  { key: 'home', title: 'Home', focusedIcon: 'home' },
-+  { key: 'settings', title: 'Settings', focusedIcon: 'cog' },
-+];
-+
-+test('switches tabs', async () => {
-+  const onTabPress = jest.fn();
-+
-+  await render(
-+    <NavigationBar
-+      testID="navigation-bar"
-+      navigationState={{ index: 0, routes }}
-+      onTabPress={onTabPress}
-+    />,
-+    { wrapper: PaperProvider }
++      expect(screen.getByText('Route: 0')).toHaveStyle({ lineHeight });
++    }
 +  );
 +
-+  await fireEvent(screen.getByTestId('navigation-bar'), 'layout', {
-+    nativeEvent: { layout: { x: 0, y: 0, width: 393, height: 64 } },
++  it('reduces the label line height in the horizontal variant on Android', async () => {
++    await renderAtFontScale('android', { variant: 'horizontal' });
++
++    expect(screen.getByText('Route: 0')).toHaveStyle({ lineHeight: 8 });
 +  });
-+  await fireEvent.press(screen.getByText('Settings'));
 +
-+  expect(onTabPress).toHaveBeenCalledTimes(1);
++  // iOS already applies `maxFontSizeMultiplier` to `lineHeight`.
++  it('leaves the label line height to the platform on iOS', async () => {
++    await renderAtFontScale('ios');
++
++    expect(screen.getByText('Route: 0')).toHaveStyle({ lineHeight: 16 });
++  });
 +});
-+```
 +
-+Both presets render as iOS, where the tabs have the `button` role. On Android and on the web they have the `tab` role.
+ it('exposes the tabs pattern through accessibility roles', async () => {
+   await render(
+     <NavigationBar
 ```
 
 ---
 
-### Incident Patch 2: `a41b9582` (2026-12-01)
-**Commit Message**: fix(surface): don't transition the background between a PlatformColor and a string (#5331)
+### Incident Patch 2: `e89c8baf` (2026-12-04)
+**Commit Message**: fix(fab-menu): show one hover layer on web menu items (#5338)
 
-On Android 12 and later, switching from `DynamicLightTheme` or `DynamicDarkTheme` to another theme at runtime red-screened any `Surface` whose background comes from the theme, with Reanimated 4.3 to 4.7: the background transition started from the previous `PlatformColor`, which Reanimated can't interpolate. `Surface` now transitions its background only between two string colors, so a switch from or to a dynamic theme changes it at once.
+On web, an open FAB.Menu's items drew TouchableRipple's hover on top of their own state layer, so a hovered item was about 13% darker instead of 8%. On web the items now pass a transparent ripple color, and their state layer draws the hover and the press, Space included. iOS and Android keep their ripple.
 
-Fixes #5329
+Fixes #5334
 
-**File**: `src/components/Surface.tsx` (modified, +13/-2)
+**File**: `src/components/FAB/Menu.tsx` (modified, +36/-22)
 ```diff
-@@ -224,6 +224,11 @@ const Surface = ({
+@@ -25,6 +25,7 @@ import { MenuTokens, STATE_LAYER_OPACITY, Tokens } from './tokens';
+ import type { Interaction, Size, Variant } from './tokens';
+ import { getNextStopIndex, resolveColors } from './utils';
+ import { useLocale } from '../../core/locale';
++import { SettingsContext } from '../../core/settings';
+ import { useInternalTheme } from '../../core/theming';
+ import { useReduceMotion } from '../../theme/accessibility/ReduceMotionContext';
+ import { tokens } from '../../theme/tokens';
+@@ -175,10 +176,6 @@ const { thickness: FOCUS_RING_THICKNESS, outerOffset: FOCUS_RING_OFFSET } =
+ const FOCUS_RING_FOOTPRINT = FOCUS_RING_OFFSET + FOCUS_RING_THICKNESS;
+ const ITEMS_SCROLL_INSET = FOCUS_RING_FOOTPRINT + 4;
  
-   const backgroundStyle = { backgroundColor };
+-// The state layer of an item replaces the hover tint of `TouchableRipple`,
+-// which is only there on web.
+-const webNoHoverTint: ViewStyle = { backgroundColor: 'transparent' };
+-
+ type AnimatedItemProps = {
+   expanded: boolean;
+   index: number;
+@@ -303,8 +300,11 @@ const MenuItem = ({
+     MenuTokens.listItem;
+   const borderRadius = resolveCornerRadius(theme, shape);
  
-+  const previousBackgroundColor = React.useRef(backgroundColor);
-+  React.useEffect(() => {
-+    previousBackgroundColor.current = backgroundColor;
-+  });
-+
-   // A CSS transition can't animate a value set by the animated style.
-   const transitionsRadius =
-     shapeTransitionDuration !== undefined && typeof borderRadius === 'number';
-@@ -257,9 +262,15 @@ const Surface = ({
-     customTransitionDuration ??
-     (reduceMotion ? 0 : theme.motion.duration.short3);
-   const transitionTimingFunction = cubicBezier(...theme.motion.easing.standard);
-+  // Reanimated can't animate a PlatformColor or DynamicColorIOS, and a
-+  // transition starts from the previous render's background, so the background
-+  // transitions only between two string colors. A theme switch from or to a
-+  // dynamic theme changes it at once.
-   const colorTransitionProperty =
--    // FIXME: Reanimated can't animate PlatformColor and DynamicColorIOS
--    typeof backgroundColor === 'string' ? ['backgroundColor' as const] : [];
-+    typeof previousBackgroundColor.current === 'string' &&
-+    typeof backgroundColor === 'string'
-+      ? ['backgroundColor' as const]
-+      : [];
++  const { rippleEffectEnabled } = React.useContext(SettingsContext);
++  const isWeb = Platform.OS === 'web';
+   const [hovered, setHovered] = React.useState(false);
+   const [focused, setFocused] = React.useState(false);
++  const [pressed, setPressed] = React.useState(false);
  
-   const getTransitionStyles = (
-     shadowProperties: (
+   // Items stay mounted while collapsed. Drop their interaction state with the
+   // menu, otherwise a pointer left over an item shows its state layer again on
+@@ -313,16 +313,22 @@ const MenuItem = ({
+     if (!expanded) {
+       setHovered(false);
+       setFocused(false);
++      setPressed(false);
+     }
+   }, [expanded]);
+ 
+-  // The press is left to the ripple of `TouchableRipple`: a flat layer for it
+-  // would stack on the ripple, and show with the ripple effect turned off.
+-  const interaction: Interaction = focused
+-    ? 'focus'
+-    : hovered
+-      ? 'hover'
+-      : 'enabled';
++  // On native the press is left to the ripple of `TouchableRipple`: a flat
++  // layer for it would stack on the ripple. On web the ripple is transparent,
++  // so the layer shows the press, unless the ripple effect is turned off.
++  const ownsPress = isWeb && Boolean(rippleEffectEnabled);
++  const interaction: Interaction =
++    pressed && ownsPress
++      ? 'pressed'
++      : focused
++        ? 'focus'
++        : hovered
++          ? 'hover'
++          : 'enabled';
+   const stateLayerStyle: AnimatedStyle<ViewStyle> = {
+     backgroundColor: colors.content,
+     opacity: STATE_LAYER_OPACITY[interaction],
+@@ -348,8 +354,13 @@ const MenuItem = ({
+ 
+   // React Native Web presses on Space only for `role="button"`, and the item is
+   // a `menuitem` in a web menu. A button needs no help, and would press twice.
++  // Space shows the press on the state layer, as Enter does.
+   const { keyHandlers: spaceKeyHandlers, onBlur: handleSpaceKeyBlur } =
+-    useSpaceKeyPress({ onPress });
++    useSpaceKeyPress({
++      onPress,
++      onPressIn: () => setPressed(true),
++      onPressOut: () => setPressed(false),
++    });
+ 
+   const itemRef = React.useCallback(
+     (node: React.ComponentRef<typeof View> | null) => registerRef(index, node),
+@@ -382,10 +393,18 @@ const MenuItem = ({
+             borderless
+             onPress={onPress}
+             focusRing="none"
+-            // The press matches the hover and focus layers, as in `Button`.
+-            rippleColor={getRippleColorFromContent({
+-              contentColor: colors.content,
+-            })}
++            // On native the press matches the hover and focus layers, as in
++            // `Button`. On web `TouchableRipple` paints its own hover tint on
++            // top of the state layer, and only a transparent ripple color
++            // turns it off. That hides the web press ripple too, so there the
++            // state layer draws the press.
++            rippleColor={
++              isWeb
++                ? 'transparent'
++                : getRippleColorFromContent({ contentColor: colors.content })
++            }
++            onPressIn={isWeb ? () => setPressed(true) : undefined}
++            onPressOut={isWeb ? () => setPressed(false) : undefined}
+             onFocus={(e) => {
+               focusTarget.onFocus?.(e);
+               setFocused(isKeyboardFocusEvent(e));
+@@ -406,12 +425,7 @@ const MenuItem = ({
+             // menu pattern asks, and the arrow keys move it.
+             focusable={expanded}
+             tabIndex={expanded && (Platform.OS !== 'web' || tabbable) ? 0 : -1}
+-            style={[
+-              { borderRadius },
+-              ...focusTarget.style,
+-              // The state layer replaces the hover tint of TouchableRipple.
+-              Platform.OS === 'web' ? webNoHoverTint : null,
+-            ]}
++            style={[{ borderRadius }, ...focusTarget.style]}
+             testID={testID}
+           >
+             <Content
 ```
 
-**File**: `src/components/__tests__/Surface.test.tsx` (modified, +156/-2)
+**File**: `src/components/__tests__/FABMenu.test.tsx` (modified, +128/-0)
 ```diff
-@@ -3,6 +3,7 @@ import {
-   Platform,
-   PlatformColor,
-   Pressable,
-+  type ColorValue,
- } from 'react-native';
- 
- import {
-@@ -21,8 +22,13 @@ import {
- } from 'react-native-reanimated';
- 
- import PaperProvider from '../../core/PaperProvider';
--import { render, screen } from '../../test-utils';
--import { LightTheme } from '../../theme/schemes';
-+import { render, screen, transitionOf } from '../../test-utils';
-+import { DarkTheme, LightTheme } from '../../theme/schemes';
-+import type { Theme } from '../../theme/types';
-+import Banner from '../Banner';
-+import Button from '../Button/Button';
-+import Chip from '../Chip/Chip';
-+import Menu from '../Menu/Menu';
- import Surface from '../Surface';
- 
- const SPOT_SHADOW_OPACITY = 0.19;
-@@ -70,6 +76,24 @@ const AnimatedVisualSurface = () => {
-   );
- };
- 
-+// The Android dynamic theme picks its colors when it loads, and Jest loads the
-+// fallback of the other platforms, so load it as on Android 14.
-+const loadAndroidDynamicTheme = (
-+  scheme: 'DynamicLightTheme' | 'DynamicDarkTheme'
-+) => {
-+  let theme: Theme = LightTheme;
-+  jest.isolateModules(() => {
-+    const {
-+      Platform: AndroidPlatform,
-+    }: typeof import('react-native') = require('react-native');
-+    jest.replaceProperty(AndroidPlatform, 'OS', 'android');
-+    jest.spyOn(AndroidPlatform, 'Version', 'get').mockReturnValue(34);
-+    const schemes: typeof import('../../theme/schemes/DynamicTheme.android') = require('../../theme/schemes/DynamicTheme.android');
-+    theme = schemes[scheme];
-+  });
-+  return theme;
-+};
-+
- afterEach(() => {
-   jest.restoreAllMocks();
- });
-@@ -245,6 +269,136 @@ describe('Surface', () => {
-         transitionProperty: expect.not.arrayContaining(['backgroundColor']),
-       });
+@@ -616,6 +616,134 @@ describe('dismissing the menu', () => {
+       expect(onDismiss).toHaveBeenCalledTimes(1);
      });
+ 
++    it('keeps the ripple hover off the items, so a hovered item shows one layer', async () => {
++      const spy = jest.spyOn(rippleUtils, 'getTouchableRippleColors');
 +
-+    describe('when the background changes', () => {
-+      const surfaceWith = (backgroundColor: ColorValue) => (
-+        <Surface testID="surface-container" backgroundColor={backgroundColor}>
-+          {null}
-+        </Surface>
++      await render(
++        <FAB.Menu
++          expanded
++          onDismiss={jest.fn()}
++          trigger={{ icon: 'plus' }}
++          items={makeItems()}
++        />
 +      );
-+      const transitionedProperties = () =>
-+        transitionOf(screen.getByTestId('surface-container'))
-+          .transitionProperty;
 +
-+      it('changes a PlatformColor background to a string one at once, then transitions the next change', async () => {
-+        await render(surfaceWith(PlatformColor('systemBlue')));
++      expect(spy).toHaveBeenCalledWith(
++        expect.objectContaining({ rippleColor: 'transparent' })
++      );
++      expect(spy).not.toHaveBeenCalledWith(
++        expect.objectContaining({
++          rippleColor: color(String(LightTheme.colors.onPrimaryContainer))
++            .alpha(tokens.md.sys.state.opacity.pressed)
++            .rgb()
++            .string(),
++        })
++      );
 +
-+        await screen.rerender(surfaceWith('red'));
-+        expect(transitionedProperties()).not.toContain('backgroundColor');
++      await fireEvent(screen.getByTestId('item-0'), 'hoverIn');
 +
-+        await screen.rerender(surfaceWith('blue'));
-+        expect(transitionedProperties()).toContain('backgroundColor');
++      expect(screen.getByTestId('item-0-state-layer')).toHaveStyle({
++        opacity: tokens.md.sys.state.opacity.hovered,
 +      });
 +
-+      it('changes a string background to a PlatformColor at once', async () => {
-+        await render(surfaceWith('red'));
++      spy.mockRestore();
++    });
 +
-+        await screen.rerender(surfaceWith(PlatformColor('systemBlue')));
-+        expect(transitionedProperties()).not.toContain('backgroundColor');
++    it('shows the press of an item on its state layer', async () => {
++      await render(
++        <FAB.Menu
++          expanded
++          onDismiss={jest.fn()}
++          trigger={{ icon: 'plus' }}
++          items={makeItems()}
++        />
++      );
++      const item = screen.getByTestId('item-0');
++      const stateLayer = screen.getByTestId('item-0-state-layer');
++
++      await fireEvent(item, 'hoverIn');
++      await fireEvent(item, 'pressIn');
++
++      expect(stateLayer).toHaveStyle({
++        opacity: tokens.md.sys.state.opacity.pressed,
 +      });
 +
-+      it('transitions a string background to another string', async () => {
-+        await render(surfaceWith('red'));
++      await fireEvent(item, 'pressOut');
 +
-+        await screen.rerender(surfaceWith('blue'));
-+        expect(transitionedProperties()).toContain('backgroundColor');
++      expect(stateLayer).toHaveStyle({
++        opacity: tokens.md.sys.state.opacity.hovered,
 +      });
 +    });
 +
-+    describe('when the theme switches from DynamicLightTheme to LightTheme', () => {
-+      let DynamicLightTheme: Theme;
++    it('shows the press of a menu item on its state layer while Space is held', async () => {
++      await render(
++        <FAB.Menu
++          expanded
++          onDismiss={jest.fn()}
++          trigger={{ icon: 'plus', 'aria-label': 'Actions' }}
++          items={makeItems()}
++        />
++      );
++      const item = screen.getByTestId('item-0');
++      const stateLayer = screen.getByTestId('item-0-state-layer');
++      const space = { nativeEvent: { key: ' ' }, preventDefault: jest.fn() };
 +
-+      beforeEach(() => {
-+        DynamicLightTheme = loadAndroidDynamicTheme('DynamicLightTheme');
++      await fireEvent(item, 'keyDown', space);
++
++      expect(stateLayer).toHaveStyle({
++        opacity: tokens.md.sys.state.opacity.pressed,
 +      });
 +
-+      it('changes the background of a selected, elevated Chip at once', async () => {
-+        const chipWith = (theme: Theme) => (
-+          <PaperProvider theme={theme}>
-+            <Chip selected elevated onPress={() => {}} testID="chip">
-+              Europe
-+            </Chip>
-+          </PaperProvider>
-+        );
++      await fireEvent(item, 'keyUp', space);
 +
-+        await render(chipWith(DynamicLightTheme));
++      expect(stateLayer).toHaveStyle({ opacity: 0 });
++    });
 +
-+        await screen.rerender(chipWith(LightTheme));
-+        // The chip's container is the touchable's parent.
-+        const chipSurface = screen.getByTestId('chip').parent;
-+        expect(chipSurface).toHaveStyle({
-+          backgroundColor: LightTheme.colors.secondaryContainer,
-+        });
-+        expect(transitionOf(chipSurface).transitionProperty).not.toContain(
-+          'backgroundColor'
-+        );
++    it('drops the Space press from the state layer when focus leaves the item', async () => {
++      await render(
++        <FAB.Menu
++          expanded
++          onDismiss={jest.fn()}
++          trigger={{ icon: 'plus', 'aria-label': 'Actions' }}
++          items={makeItems()}
++        />
++      );
++      const item = screen.getByTestId('item-0');
++      const stateLayer = screen.getByTestId('item-0-state-layer');
++
++      await fireEvent(item, 'keyDown', {
++        nativeEvent: { key: ' ' },
++        preventDefault: jest.fn(),
 +      });
 +
-+      it('changes the background of a visible Menu and a Banner at once', async () => {
-+        const menuAndBannerWith = (theme: Theme) => (
-+          <PaperProvider theme={theme}>
-+            <Banner visible testID="banner">
-+              Text
-+            </Banner>
-+            <Menu
-+              visible
-+              onDismiss={() => {}}
-+              anchor={<Button mode="outlined">Open menu</Button>}
-+              testID="menu"
-+            >
-+              <Menu.Item onPress={() => {}} title="Undo" />
-+            </Menu>
-+          </PaperProvider>
-+        );
++      expect(stateLayer).toHaveStyle({
++        opacity: tokens.md.sys.state.opacity.pressed,
++      });
 +
-+        await render(menuAndBannerWith(DynamicLightTheme));
++      await fireEvent(item, 'blur');
 +
-+        await screen.rerender(menuAndBannerWith(LightTheme));
-+        const menu = screen.getByTestId('menu');
-+        const banner = screen.
++      expect(stateLayer).toHaveStyle({ opacity: 0 });
++    });
++
++    it('shows no press on the state layer with the ripple effect turned off', async () => {
++      await render(
++        <PaperProvider settings={{ rippleEffectEnabled: false }}>
++          <FAB.Menu
++            expanded
++            onDismiss={jest.fn()}
++            trigger={{ icon: 'plus' }}
++            items={makeItems()}
++          />
++        </PaperProvider>
++      );
++
++      await fireEvent(screen.getByTestId('item-0'), 'pressIn');
++
++      expect(screen.getByTestId('item-0-state-layer')).toHaveStyle({
++        opacity: 0,
++      });
++    });
++
+     it('makes the items menu items when the trigger has a label', async () => {
+       await render(
+         <FAB.Menu
 ```
 
-**File**: `src/test-utils.tsx` (modified, +2/-2)
+**File**: `src/components/__tests__/__snapshots__/FABMenu.test.tsx.snap` (modified, +0/-18)
 ```diff
-@@ -43,10 +43,10 @@ export const ownFocusEvent = () => {
- export const transitionOf = (
-   element: ReturnType<typeof screen.getByTestId> | null
- ) => {
--  const { transitionDuration, transitionTimingFunction } =
-+  const { transitionProperty, transitionDuration, transitionTimingFunction } =
-     // eslint-disable-next-line no-restricted-properties -- test-only read of a plain style.
-     StyleSheet.flatten(element?.props.jestInlineStyle) ?? {};
--  return { transitionDuration, transitionTimingFunction };
-+  return { transitionProperty, transitionDuration, transitionTimingFunction };
- };
- 
- export * from '@testing-library/react-native';
+@@ -278,7 +278,6 @@ exports[`renders FAB.Menu closed 1`] = `
+                           {
+                             "borderRadius": 9999,
+                           },
+-                          null,
+                         ],
+                       ]
+                     }
+@@ -540,7 +539,6 @@ exports[`renders FAB.Menu closed 1`] = `
+                           {
+                             "borderRadius": 9999,
+                           },
+-                          null,
+                         ],
+                       ]
+                     }
+@@ -1261,7 +1259,6 @@ exports[`renders FAB.Menu not expanded when trigger is not visible 1`] = `
+                           {
+                             "borderRadius": 9999,
+                           },
+-                          null,
+                         ],
+                       ]
+                     }
+@@ -1523,7 +1520,6 @@ exports[`renders FAB.Menu not expanded when trigger is not visible 1`] = `
+                           {
+                             "borderRadius": 9999,
+                           },
+-                          null,
+                         ],
+                       ]
+                     }
+@@ -2247,7 +2243,6 @@ exports[`renders FAB.Menu open 1`] = `
+                           {
+                             "borderRadius": 9999,
+                           },
+-                          null,
+                         ],
+                       ]
+                     }
+@@ -2509,7 +2504,6 @@ exports[`renders FAB.Menu open 1`] = `
+                           {
+                             "borderRadius": 9999,
+                           },
+-                          null,
+                         ],
+                       ]
+                     }
+@@ -3231,7 +3225,6 @@ exports[`renders FAB.Menu with 6 items 1`] = `
+                           {
+                             "borderRadius": 9999,
+                           },
+-                          null,
+                         ],
+                       ]
+                     }
+@@ -3493,7 +3486,6 @@ exports[`renders FAB.Menu with 6 items 1`] = `
+                           {
+                             "borderRadius": 9999,
+                           },
+-                          null,
+                         ],
+                       ]
+                     }
+@@ -3755,7 +3747,6 @@ exports[`renders FAB.Menu with 6 items 1`] = `
+                           {
+                             "borderRadius": 9999,
+                           },
+-                          null,
+                         ],
+                       ]
+                     }
+@@ -4017,7 +4008,6 @@ exports[`renders FAB.Menu with 6 items 1`] = `
+                           {
+                             "borderRadius": 9999,
+                           },
+-                          null,
+                         ],
+                       ]
+                     }
+@@ -4279,7 +4269,6 @@ exports[`renders FAB.Menu with 6 items 1`] = `
+                           {
+                             "borderRadius": 9999,
+                           },
+-                          null,
+                         ],
+                       ]
+                     }
+@@ -4541,7 +4530,6 @@ exports[`renders FAB.Menu with 6 items 1`] = `
+                           {
+                             "borderRadius": 9999,
+                           },
+-                          null,
+                         ],
+                       ]
+                     }
+@@ -5264,7 +5252,6 @@ exports[`renders FAB.Menu with center alignment 1`] = `
+                           {
+                             "borderRadius": 9999,
+                           },
+-                          null,
+                         ],
+                       ]
+                     }
+@@ -5526,7 +5513,6 @@ exports[`renders FAB.Menu with center alignment 1`] = `
+                           {
+                             "borderRadius": 9999,
+                           },
+-                          null,
+                         ],
+                       ]
+                     }
+@@ -6247,7 +6233,6 @@ exports[`renders FAB.Menu with items having icons 1`] = `
+                           {
+                             "borderRadius": 9999,
+                           },
+-                          null,
+                         ],
+                       ]
+                     }
+@@ -6538,7 +6523,6 @@ exports[`renders FAB.Menu with items having icons 1`] = `
+                           {
+                             "borderRadius": 9999,
+                           },
+-                          null,
+                         ],
+                       ]
+                     }
+@@ -7290,7 +7274,6 @@ exports[`renders FAB.Menu with start alignment 1`] = `
+                           {
+                             "borderRadius": 9999,
+                           },
+-                          null,
+                         ],
+                       ]
+                     }
+@@ -7552,7 +7535,6 @@ exports[`r
+```
+
+---
+
+### Incident Patch 3: `eef6fc88` (2026-12-04)
+**Commit Message**: fix: leave the test helper out of the npm package (#5337)
+
+src/test-utils.tsx imports @testing-library/react-native, a dev dependency, but it shipped in the tarball as src/test-utils.tsx and lib/module/test-utils.js with its map. Exclude it from 'files' like the __tests__ folders.
+
+Fixes #5336
+
+**File**: `package.json` (modified, +2/-1)
+```diff
+@@ -8,7 +8,8 @@
+   "files": [
+     "src",
+     "lib",
+-    "babel.js"
++    "babel.js",
++    "!**/test-utils.*"
+   ],
+   "sideEffects": false,
+   "repository": {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5364** (2026-12-06): feat(theme)!: remove the unused elevation key (@Doberjohn)
+- **PR #5358** (2026-12-04): fix(navigation-bar): keep tab labels whole at large Android font scales (@akysil)
+- **PR #5357** (2026-12-04): docs(navigation-bar): say the Expo Router variant needs Expo Router 58 (@Doberjohn)
 - **PR #5353** (2026-12-02): docs: fill the remaining migration guide gaps, add a Jest section (@Doberjohn)
-- **PR #5335** (2026-12-01): docs: fix migration guide gaps and the RadioButton version fallbacks (@Doberjohn)
-- **PR #5333** (closed): docs(example): add aria-labels to icon-only IconButtons (@nihar777)
-- **PR #5332** (2026-11-30): fix(touchable-ripple): fall back to the default ripple for a PlatformColor rippleColor on Android (@Doberjohn)
-- **PR #5331** (2026-12-01): fix(surface): don't transition the background between a PlatformColor and a string (@Doberjohn)
-- **PR #5330** (closed): fix(surface): don't transition background from a dynamic color (@lukewalczak)
+- **PR #5338** (2026-12-04): fix(fab-menu): show one hover layer on web menu items (@Priyanshu0007)
+- **PR #5337** (2026-12-04): fix: leave the test helper out of the npm package (@Priyanshu0007)
 
 ---
 
@@ -1962,31 +2016,47 @@ Fixes #5329
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: fill the remaining migration guide gaps, add a Jest section
+## X. navigation-bar): keep tab labels whole at large Android font scales
 
 **RULE**:
-When implementing operations in `docs/6.x/docs/guides/_meta.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/react-native-paper. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/components/NavigationBar/NavigationBar.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/react-native-paper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0d474347`: docs: fill the remaining migration guide gaps, add a Jest section. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bf6e74c2`: navigation-bar): keep tab labels whole at large Android font scales. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/6.x/docs/guides/_meta.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/components/NavigationBar/NavigationBar.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  "testing",
+import { Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
+  const { fontScale } = useWindowDimensions();
+  // Android caps the font size at `maxFontSizeMultiplier` but converts
+  // `lineHeight` without that cap, so at large font scales the line box
+  // outgrows the 16dp label slot and the bar cuts the label off. Reduce the
+  // line height by the ratio of the capped to the system font scale. A
+  // multiplier below 1 means no cap.
+  const labelLineHeight =
+    Platform.OS === 'android' && labelMaxFontSizeMultiplier >= 1
+      ? (font.lineHeight * Math.min(fontScale, labelMaxFontSizeMultiplier)) /
+        fontScale
+      : font.lineHeight;
+        style={[
+          labelStyle,
+          { color: labelColor, ...font, lineHeight: labelLineHeight },
+        ]}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+import { Platform, StyleSheet, View } from 'react-native';
+        style={[labelStyle, { color: labelColor, ...font }]}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0d474347` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bf6e74c2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

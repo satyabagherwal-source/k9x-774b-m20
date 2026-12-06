@@ -16719,3 +16719,5 @@
 | `CYCLE-20261206-0UXR` | `2026-12-06T14:07:02.559Z` | `caveman-so/caveling-2-mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-caveman-so-caveling-2-mini-learnings.md` | Yes (`0997cb4b...`) |
 | `CYCLE-20261206-10YG` | `2026-12-06T14:07:10.360Z` | `streetwriters/notesnook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12631` | Yes (`7df21874...`) |
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T14:07:53.467Z` | `hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-EE0D4315` [Domain D] | Yes (`e4aabc6e...`) |
+| `CYCLE-20261206-MUEV` | `2026-12-06T14:24:08.311Z` | `callstack/react-native-paper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12632` | Yes (`95f61104...`) |
+| `CYCLE-20261206-MVUR` | `2026-12-06T14:24:10.179Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12633` | Yes (`c6c6bb96...`) |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T14:07:56.185Z",
+  "last_updated": "2026-12-06T14:24:18.789Z",
   "directives": [
     {
       "id": "CD-001",
@@ -114105,11 +114105,11 @@
       "domain_letter": "K"
     },
     {
-      "id": "CD-082I",
+      "id": "CD-N2HX",
       "directive_title": "tooltips: Fix exception when a hovered channel name is removed.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-082I-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-N2HX-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-06",
@@ -114410,6 +114410,59 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-06",
       "domain_letter": "I"
+    },
+    {
+      "id": "CD-MURE",
+      "directive_title": "keep tab labels whole at large Android font scales",
+      "source_repo": "callstack/react-native-paper",
+      "source_commit": "f36790da",
+      "staged_file": "11_INBOX/candidate-directives/CD-MURE-keep-tab-labels-whole-at-large-android-font-scales.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-06",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-MW6I",
+      "directive_title": "add feature flag for OpenMetrics float formatting of le and quantile label",
+      "source_repo": "prometheus/prometheus",
+      "source_commit": "13e2a415",
+      "staged_file": "11_INBOX/candidate-directives/CD-MW6I-add-feature-flag-for-openmetrics-float-formatting-of-le-and-quantile-label.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-06",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-MZHA",
+      "directive_title": "navigation-bar): keep tab labels whole at large Android font scales",
+      "source_repo": "callstack-react-native-paper-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MZHA-navigation-bar-keep-tab-labels-whole-at-large-android-font-scales.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-N185",
+      "directive_title": "otlp: add feature flag for OpenMetrics float formatting of le and quantile label",
+      "source_repo": "prometheus-prometheus-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-N185-otlp-add-feature-flag-for-openmetrics-float-formatting-of-le-and-quantile-label.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-REV-869335",
+      "directive_title": "tooltips: Fix exception when a hovered channel name is removed.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-869335-tooltips-fix-exception-when-a-hovered-ch.md",
+      "staged_date": "2026-12-06"
     }
   ]
 }
