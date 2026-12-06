@@ -16781,3 +16781,5 @@ Every entry in this ledger must capture:
 | `learn-github-mtkennerly-ludusavi` | `https://github.com/mtkennerly/ludusavi` | `831208df` | Multi-dimensional audit evidence | 2026-12-06T20:25:55.049Z |
 | `learn-github-keybase-client` | `https://github.com/keybase/client` | `59b24b9c` | Multi-dimensional audit evidence | 2026-12-06T20:25:59.702Z |
 | `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `074fb5d6` | Multi-dimensional audit evidence | 2026-12-06T20:26:09.536Z |
+| `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `d09d118c` | Multi-dimensional audit evidence | 2026-12-06T20:40:22.331Z |
+| `learn-dom-j-8e1e601f` | `project://greptimeteam-greptimedb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md` | 2026-12-06T20:41:05.744Z |

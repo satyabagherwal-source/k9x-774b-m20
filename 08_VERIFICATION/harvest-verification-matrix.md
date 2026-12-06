@@ -16748,3 +16748,5 @@
 | `CYCLE-20261206-K3FN` | `2026-12-06T20:25:55.043Z` | `mtkennerly/ludusavi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12656` | Yes (`7818e106...`) |
 | `CYCLE-20261206-K70W` | `2026-12-06T20:25:59.696Z` | `keybase/client` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12657` | Yes (`c998a3e2...`) |
 | `CYCLE-20261206-KEM3` | `2026-12-06T20:26:09.531Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12658` | Yes (`7f3b9cb0...`) |
+| `CYCLE-20261206-2OMT` | `2026-12-06T20:40:22.325Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12659` | Yes (`1e684416...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T20:41:05.744Z` | `greptimeteam-greptimedb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-8E1E601F` [Domain J] | Yes (`8b9089ff...`) |

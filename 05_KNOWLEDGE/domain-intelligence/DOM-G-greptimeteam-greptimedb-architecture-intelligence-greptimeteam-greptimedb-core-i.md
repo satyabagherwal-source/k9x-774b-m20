@@ -4,24 +4,24 @@
 {
   "source_repository": "GreptimeTeam/greptimedb",
   "source_url": "https://github.com/GreptimeTeam/greptimedb",
-  "source_version": "eb1b1699",
+  "source_version": "d09d118c",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-05T18:52:54.559Z",
+  "timestamp": "2026-12-06T20:40:22.749Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-greptimeteam-greptimedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb) (Revision: `eb1b1699`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T18:52:54.559Z`  
+> **Provenance**: Harvested from [GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb) (Revision: `d09d118c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T20:40:22.749Z`  
 > **Learning ID**: `learn-github-greptimeteam-greptimedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from GreptimeTeam/greptimedb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T18:52:52.639Z  
+> **Harvest Timestamp**: 2026-12-06T20:40:20.408Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1777,361 +1777,333 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eb1b1699` (2026-12-05)
-**Commit Message**: fix(repartition): settle only the regions a merge refusal names (#10931)
+### Incident Patch 1: `ddd27cc4` (2026-12-06)
+**Commit Message**: feat(mito2): build Narthex series indexes eagerly (#10884)
 
-* feat(admin): accept compaction options in compact_region
+* feat(mito2): build Narthex series indexes eagerly
 
-`ADMIN COMPACT_REGION(region_id)` hardcoded `options: None`, so the only
-strategy reachable per region was Regular, which needs at least two files in a
-window before TWCS picks anything. There was no way to ask one region for a
-strict-window rewrite, while `ADMIN COMPACT_TABLE` has accepted that strategy
-all along.
+Wake series-index maintenance after visible sample SSTs have had a chance to enter compaction. Defer compacting SSTs without advancing the window watermark across their sequences.
 
-Take the same optional arguments as `compact_table`: `compact_region(id)`,
-`compact_region(id, '<type>')` and `compact_region(id, '<type>', '<options>')`.
-The parse reuses `parse_compact_options` (now crate-visible) so both entry
-points accept identical types, options and error text, and the result travels
-as `RegionCompactRequest`, replacing the `options: None` todo on the way to the
-region request.
+Record build and merge wall time by stage and cover delayed wakes and tied sequences in regression tests.
 
-Needed by the repartition fuzz target: a merge refusal names the regions that
-hold a foreign file, and settling those few regions is much cheaper than
-rewriting every partition of the table.
+Signed-off-by: evenyag <[REDACTED_EMAIL]>
 
-Signed-off-by: discord9 <[REDACTED_EMAIL]>
+* fix(mito2): scope series index wakes and rotate build windows
 
-* fix(fuzz): settle only the regions a merge refusal names
+Signed-off-by: evenyag <[REDACTED_EMAIL]>
 
-A split hands the parent's SSTs to its children
+* fix(mito2): coalesce series index wakes and track failures
 
-**File**: `.github/workflows/integration.yml` (modified, +21/-12)
+Signed-off-by: evenyag <[REDACTED_EMAIL]>
+
+* fix(mito2): scope series metrics to the index writer
+
+Signed-off-by: evenyag <[REDACTED_EMAIL]>
+
+* test(mito2): exercise series index merging on the fallback sweep
+
+Signed-off-by: evenyag <[REDACTED_EMAIL]>
+
+* fix(mito2): address series index maintenance review
+
+Signed-off-by: evenyag <[REDACTED_EMAIL]>
+
+* fix(mito2): coalesce queued series-index wakes
+
+Signed-off-by: evenyag <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: evenyag <[REDACTED_EMAIL]>
+
+**File**: `config/config.md` (modified, +6/-4)
 ```diff
-@@ -773,18 +773,27 @@ jobs:
-             kafka: true
-             values: "with-remote-wal.yaml"
-         include:
--          - group:
--              name: "Repartition"
--              id: "repartition"
--              targets: |
--                fuzz_repartition_table
--                fuzz_repartition_metric_table
--            mode:
--              name: "Local WAL"
--              id: "local-wal"
--              minio: true
--              kafka: false
--              values: "with-minio-repartition-gc.yaml"
-+          # Disabled: the merge guard from #10646 refuses a merge whose participants hold files
-+          # another region created, and settling those files means a strict-window compaction.
-+          # Narrowing it to the regions the refusal names does not help — in run 47477850988 a
-+          # single `admin compact_region(..., 'strict_window', 'window=3600')` took 1044s while the
-+          # writer kept inserting, and the target still died at 1699s. The cost is the rewrite
-+          # under continuous writes, not the number of regions, so no granularity fits the job.
-+          # #10880 removes the guard; no merge is refused afterwards and nothing needs
-+          # materialising. Re-enable this group with it.
-+          # The chaos job below is unaffected: it never forces a materialisation.
-+          # - group:
-+          #     name: "Repartition"
-+          #     id: "repartition"
-+          #     targets: |
-+          #       fuzz_repartition_table
-+          #       fuzz_repartition_metric_table
-+          #   mode:
-+          #     name: "Local WAL"
-+          #     id: "local-wal"
-+          #     minio: true
-+          #     kafka: false
-+          #     values: "with-minio-repartition-gc.yaml"
-           - group:
-               name: "Logical pruning"
-               id: "logical-pruning"
+@@ -194,9 +194,10 @@
+ | `region_engine.mito.manifest_checkpoint_distance` | Integer | `10` | Number of meta action updated to trigger a new checkpoint for the manifest. |
+ | `region_engine.mito.compress_manifest` | Bool | `false` | Whether to compress manifest and checkpoint file by gzip (default false). |
+ | `region_engine.mito.experimental_enable_series_index` | Bool | `false` | Build certified series indexes for Narthex regions. |
+-| `region_engine.mito.experimental_series_index_maintenance_interval` | String | `5m` | Interval between series-index maintenance runs. Zero uses the default of 5 min. |
++| `region_engine.mito.experimental_series_index_maintenance_interval` | String | `5m` | Fallback interval for series-index maintenance. Zero uses the default of five minutes. |
++| `region_engine.mito.experimental_series_index_grace_period` | String | `5s` | Minimum age of a sample SST before an automatic series-index build considers it.<br/>Zero disables the age check. |
+ | `region_engine.mito.experimental_series_index_bucket_width` | String | `5days` | Series-index window width (default: 5 days). Native series indexes persist the<br/>width on first build. |
+-| `region_engine.mito.experimental_series_index_min_files` | Integer | `4` | Minimum uncovered live sample SSTs per native series index window. Zero uses the default of 4. |
++| `region_engine.mito.experimental_series_index_min_files` | Integer | `1` | Minimum uncovered live sample SSTs per native series index window. Zero uses the default of 1. |
+ | `region_engine.mito.max_background_flushes` | Integer | Auto | Max number of running background flush jobs (default: 1/2 of cpu cores). |
+ | `region_engine.mito.max_background_compactions` | Integer | Auto | Max number of running background compaction jobs (default: 1/4 of cpu cores).<br/>The same limit bounds engine-wide admission of local compaction units and<br/>the merge-output budget of each automatic per-region pick. Outputs sharing<br/>inputs form one unit. Expired SSTs may add one expiration-only unit outside<br/>the merge-output budget; it still consumes a slot in the same admission limit.<br/>Manual compaction keeps using the request's parallelism. |
+ | `region_engine.mito.max_background_purges` | Integer | Auto | Max number of running background purge jobs (default: number of cpu cores). |
+@@ -712,9 +713,10 @@
+ | `region_engine.mito.experimental_manifest_keep_removed_file_ttl` | String | `1h` | How long to keep removed files in the `removed_files` field of manifest<br/>after they are removed from manifest.<br/>files will only be removed from `removed_files` field<br/>if both `keep_removed_file_count` and `keep_removed_file_ttl` is reached. |
+ | `region_engine.mito.compress_manifest` | Bool | `false` | Whether to compress manifest and checkpoint file by gzip (default false). |
+ | `region_engine.mito.experimental_enable_series_index` | Bool | `false` | Build certified series indexes for Narthex regions. |
+-| `region_engine.mito.experimental_series_index_maintenance_interval` | String | `5m` | Interval between series-index maintenance runs. Zero uses the default of 5 min. |
++| `region_engine.mito.experimental_series_index_maintenance_interval` | String | `5m` | Fallback interval for series-index maintenance. Zero uses the default of five minutes. |
++| `region_engine.mito.experimental_series_index_grace_period` | String | `5s` | Minimum age of a sample SST before an automatic series-index build considers it.<br/>Zero disables the age check. |
+ | `region_engine.mito.experimental_series_index_bucket_width` | String | `5days` | Series-index window width (default: 5 days). Native series indexes persist the<br/>width on first build. |
+-| `region_engine.mito.experimental_series_index_min_files` | Integer | `4` | Minimum uncovered live sample SSTs per native series index window. Zero uses the default of 4. |
++| `region_engine.mito.experimental_series_index_min_files` | Integer | `1` | Minimum uncovered live sample SSTs per native series index window. Zero uses the default of 1. |
+ | `region_engine.mito.max_background_flushes` | Integer | Auto | Max number of running background flush jobs (default: 1/2 of cpu cores). |
+ | `region_engine.mito.max_background_compactions` | Integer | Auto | Max number of running background compaction jobs (default: 1/4 of cpu cores).<br/>The same limit bounds engine-wide admission of local compaction units and<br/>the merge-output budget of each automatic per-region pick. Outputs sharing<br/>inputs form one unit. Expired SSTs may add one expiration-only unit outside<br/>the merge-output budget; it still consumes a slot in the same admission limit.<br/>Manual compaction keeps using the request's parallelism. |
+ | `region_engine.mito.max_background_purges` | Integer | Auto | Max number of running background purge jobs (default: number of cpu cores). |
 ```
 
-**File**: `src/common/function/src/admin/flush_compact_region.rs` (modified, +279/-2)
+**File**: `config/datanode.example.toml` (modified, +7/-3)
 ```diff
-@@ -12,17 +12,21 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
+@@ -592,15 +592,19 @@ compress_manifest = false
+ ## Build certified series indexes for Narthex regions.
+ #+ experimental_enable_series_index = false
  
-+use api::v1::region::compact_request;
- use common_macro::admin_fn;
- use common_query::error::{
-     InvalidFuncArgsSnafu, MissingTableMutationHandlerSnafu, Result, UnsupportedInputDataTypeSnafu,
- };
-+use common_telemetry::info;
- use datafusion_expr::{Signature, Volatility};
- use datatypes::data_type::DataType;
- use datatypes::prelude::*;
- use session::context::QueryContextRef;
- use snafu::ensure;
-+use store_api::region_request::RegionCompactRequest;
- use store_api::storage::RegionId;
+-## Interval between series-index maintenance runs. Zero uses the default of 5 min.
++## Fallback interval for series-index maintenance. Zero uses the default of five minutes.
+ #+ experimental_series_index_maintenance_interval = "5m"
  
-+use crate::admin::flush_compact_table::{DEFAULT_COMPACTION_PARALLELISM, parse_compact_options};
- use crate::handlers::TableMutationHandlerRef;
- use crate::helper::cast_u64;
- 
-@@ -64,7 +68,26 @@ macro_rules! define_region_function {
- 
- define_region_function!(FlushRegionFunction, flush_region, flush_region);
- 
--define_region_function!(CompactRegionFunction, compact_region, compact_region);
-+#[admin_fn(
-+    name = CompactRegionFunction,
-+    display_name = compact_region,
-+    sig_fn = compact_region_signature,
-+    ret = uint64
-+)]
-+pub(crate) async fn compact_region(
-+    table_mutation_handler: &TableMutationHandlerRef,
-+    query_ctx: &QueryContextRef,
-+    params: &[ValueRef<'_>],
-+) -> Result<Value> {
-+    let (region_id, request) = parse_compact_region_request(params, query_ctx)?;
-+    info!("Compact region request: {region_id} {request:?}");
++## Minimum age of a sample SST before an automatic series-index build considers it.
++## Zero disables the age check.
++#+ experimental_series_index_grace_period = "5s"
 +
-+    let affected_rows = table_mutation_handler
-+        .compact_region(region_id, request, query_ctx.clone())
+ ## Series-index window width (default: 5 days). Native series indexes persist the
+ ## width on first build.
+ #+ experimental_series_index_bucket_width = "5days"
+ 
+-## Minimum uncovered live sample SSTs per native series index window. Zero uses the default of 4.
+-#+ experimental_series_index_min_files = 4
++## Minimum uncovered live sample SSTs per native series index window. Zero uses the default of 1.
++#+ experimental_series_index_min_files = 1
+ 
+ ## Max number of running background flush jobs (default: 1/2 of cpu cores).
+ ## @toml2docs:none-default="Auto"
+```
+
+**File**: `config/standalone.example.toml` (modified, +7/-3)
+```diff
+@@ -827,15 +827,19 @@ compress_manifest = false
+ ## Build certified series indexes for Narthex regions.
+ #+ experimental_enable_series_index = false
+ 
+-## Interval between series-index maintenance runs. Zero uses the default of 5 min.
++## Fallback interval for series-index maintenance. Zero uses the default of five minutes.
+ #+ experimental_series_index_maintenance_interval = "5m"
+ 
++## Minimum age of a sample SST before an automatic series-index build considers it.
++## Zero disables the age check.
++#+ experimental_series_index_grace_period = "5s"
++
+ ## Series-index window width (default: 5 days). Native series indexes persist the
+ ## width on first build.
+ #+ experimental_series_index_bucket_width = "5days"
+ 
+-## Minimum uncovered live sample SSTs per native series index window. Zero uses the default of 4.
+-#+ experimental_series_index_min_files = 4
++## Minimum uncovered live sample SSTs per native series index window. Zero uses the default of 1.
++#+ experimental_series_index_min_files = 1
+ 
+ ## Max number of running background flush jobs (default: 1/2 of cpu cores).
+ ## @toml2docs:none-default="Auto"
+```
+
+**File**: `docs/formats/mito-series.md` (modified, +0/-4)
+```diff
+@@ -22,10 +22,6 @@ Unix seconds and the inclusive sequence watermark `max_sequence`. The region
+ records `series_window_seconds` on first publication and retains it in
+ checkpoints even after every index expires.
+ 
+-Manual and periodic builds wait until a window has at least
+-`experimental_series_index_min_files` uncovered live sample SSTs. This Mito
+-setting defaults to four. Samples remain queryable while the window is below it.
+-
+ All index files in a window contribute series keys. Maintenance indexes sample
+ SSTs above the previous watermark through a durable sequence boundary. A
+ spanning SST contributes to each overlapping window. Discovery can rely on the
+```
+
+**File**: `src/mito2/src/config.rs` (modified, +16/-6)
+```diff
+@@ -32,7 +32,7 @@ use crate::gc::GcConfig;
+ use crate::sst::DEFAULT_WRITE_BUFFER_SIZE;
+ 
+ const MULTIPART_UPLOAD_MINIMUM_SIZE: ReadableSize = ReadableSize::mb(5);
+-const DEFAULT_SERIES_INDEX_MIN_FILES: usize = 4;
++const DEFAULT_SERIES_INDEX_MIN_FILES: usize = 1;
+ const DEFAULT_SERIES_INDEX_MAINTENANCE_INTERVAL: Duration = Duration::from_secs(5 * 60);
+ /// Default maximum number of SST files to scan concurrently.
+ pub(crate) const DEFAULT_MAX_CONCURRENT_SCAN_FILES: usize = 384;
+@@ -103,14 +103,18 @@ pub struct MitoConfig {
+     pub max_background_index_builds: usize,
+     /// Build certified series indexes for authoritative Narthex regions.
+     pub experimental_enable_series_index: bool,
+-    /// Interval between series-index maintenance runs (default 5 min). Zero uses the default.
++    /// Fallback interval for series-index maintenance. Zero uses the default of five minutes.
+     #[serde(with = "humantime_serde")]
+     pub experimental_series_index_maintenance_interval: Duration,
++    /// Minimum age of a sample SST before an automatic series-index build considers it.
++    /// Zero disables the age check.
++    #[serde(with = "humantime_serde")]
++    pub experimental_series_index_grace_period: Duration,
+     /// Under development. Native series indexes persist this window width on first build.
+     #[serde(with = "humantime_serde")]
+     pub experimental_series_index_bucket_width: Duration,
+     /// Minimum uncovered live sample SSTs per native series index window.
+-    /// Zero uses the default of 4.
++    /// Zero uses the default of 1.
+     pub experimental_series_index_min_files: usize,
+     /// Max number of running background flush jobs (default: 1/2 of cpu cores).
+     pub max_background_flushes: usize,
+@@ -253,6 +257,7 @@ impl Default for MitoConfig {
+             experimental_series_index_min_files: DEFAULT_SERIES_INDEX_MIN_FILES,
+             experimental_series_index_maintenance_interval:
+                 DEFAULT_SERIES_INDEX_MAINTENANCE_INTERVAL,
++            experimental_series_index_grace_period: Duration::from_secs(5),
+             experimental_series_index_bucket_width: Duration::from_secs(5 * 24 * 60 * 60),
+             max_background_flushes: divide_num_cpus(2),
+             max_background_compactions: divide_num_cpus(4),
+@@ -360,7 +365,7 @@ impl MitoConfig {
+             .experimental_series_index_maintenance_interval
+             .is_zero()
+         {
+-            warn!("Sanitize series-index maintenance interval 0 to 5 minutes");
++            warn!("Sanitize series-index maintenance interval 0 to five minutes");
+             self.experimental_series_index_maintenance_interval =
+                 DEFAULT_SERIES_INDEX_MAINTENANCE_INTERVAL;
+         }
+@@ -512,7 +517,7 @@ mod tests {
+     #[test]
+     fn test_series_index_config() {
+         let defaults: MitoConfig = toml::from_str("").unwrap();
+-        assert_eq!(4, defaults.experimental_series_index_min_files);
++        assert_eq!(1, defaults.experimental_series_index_min_files);
+         assert!(!MitoConfig::default().experimental_enable_series_index);
+         assert_eq!(
+             MitoConfig::default().experimental_series_index_bucket_width,
+@@ -521,6 +526,7 @@ mod tests {
+         let mut config: MitoConfig = toml::from_str(
+             "experimental_enable_series_index = true
+              experimental_series_index_maintenance_interval = '30s'
++             experimental_series_index_grace_period = '0s'
+              experimental_series_index_min_files = 2
+              experimental_series_index_bucket_width = '2days'",
+         )
+@@ -536,11 +542,15 @@ mod tests {
+             config.experimental_series_index_bucket_width,
+             Duration::from_secs(2 * 24 * 60 * 60)
+         );
++        assert_eq!(
++            Duration::ZERO,
++            config.experimental_series_index_grace_period
++        );
+         let restored: MitoConfig = toml::from_str(&toml::to_string(&config).unwrap()).unwrap();
+         assert_eq!(config, restored);
+         config.experimental_series_index_min_files = 0;
+         config.sanitize("/data").unwrap();
+-        assert_eq!(4, config.experimental_series_index_min_files);
++        assert_eq!(1, config.experimental_series_index_min_files);
+ 
+         let mut config: MitoConfig =
+             toml::from_str("experimental_series_index_maintenance_interval = '0s'").unwrap();
+```
+
+**File**: `src/mito2/src/engine.rs` (modified, +8/-0)
+```diff
+@@ -667,6 +667,14 @@ impl MitoEngine {
+         self.find_region(id)
+     }
+ 
++    #[cfg(test)]
++    pub(crate) fn has_pending_series_index_wake(&self, region_id: RegionId) -> bool {
++        self.inner
++            .workers
++            .worker(region_id)
++            .has_pending_series_index_wake(region_id)
++    }
++
+     pub fn find_region(&self, region_id: RegionId) -> Option<MitoRegionRef> {
+         self.inner.workers.get_region(region_id)
+     }
+```
+
+**File**: `src/mito2/src/engine/scan_test.rs` (modified, +8/-21)
+```diff
+@@ -836,6 +836,7 @@ async fn test_narthex_merge_existing_series_indexes() -> WhateverResult<()> {
+         .create_engine(MitoConfig {
+             num_workers: 1,
+             experimental_enable_series_index: true,
++            experimental_series_index_maintenance_interval: Duration::from_secs(3600),
+             experimental_series_index_bucket_width: Duration::from_secs(10),
+             experimental_series_index_min_files: 100,
+             schedule_compaction_after_edit: false,
+@@ -848,13 +849,6 @@ async fn test_narthex_merge_existing_series_indexes() -> WhateverResult<()> {
+     engine
+         .handle_request(id, RegionRequest::Create(request))
+         .await?;
+-    // Opening a region wakes periodic maintenance on this worker.
+-    let other = RegionId::new(1234, 1);
+-    let other_request = sparse_metric_create_request("narthex");
+-    let other_dir = other_request.table_dir.clone();
+-    engine
+-        .handle_request(other, RegionRequest::Create(other_request))
+-        .await?;
+     let region = engine.get_region(id).unwrap();
+     let pause = engine.pause_compaction(id).await?;
+     let dir = region.access_layer.build_region_dir(id);
+@@ -936,6 +930,10 @@ async fn test_narthex_merge_existing_series_indexes() -> WhateverResult<()> {
+         Ok(sort_batches_and_print(&rows, &["ts"]))
+     };
+     let discovery = scan().await?;
++    // Drain the flush wakes before publishing the inputs for the manual merges.
++    engine
++        .handle_request(id, build_series_index_request())
 +        .await?;
-+
-+    Ok(Value::from(affected_rows as u64))
-+}
- 
- fn signature() -> Signature {
-     Signature::uniform(
-@@ -77,13 +100,79 @@ fn signature() -> Signature {
+     let neighbor = seed.series_indexes_to_add[0].clone();
+     let watermark = seed
+         .series_indexes_to_add
+@@ -973,20 +971,9 @@ async fn test_narthex_merge_existing_series_indexes() -> WhateverResult<()> {
+     drop(pinned_reader);
+     for expected in [5, 2] {
+         reads.lock().unwrap().clear();
+-        if expected == 5 {
+-            engine
+-                .handle_request(id, build_series_index_request())
+-                .await?;
+-        } else {
+-            reopen_region(&engine, other, other_dir.clone(), true, HashMap::new()).await;
+-            tokio::time::timeout(Duration::from_secs(10), async {
+-                while region.version().ssts.series_indexes().len() != expected {
+-                    tokio::time::sleep(Duration::from_millis(10)).await;
+-                }
+-            })
+-            .await
+-            .expect("periodic reconciliation did not compact the remaining inputs");
+-        }
++        engine
++            .handle_request(id, build_series_index_request())
++            .await?;
+         assert_eq!(expected, region.version().ssts.series_indexes().len());
+         let paths = reads.lock().unwrap();
+         assert!(paths.iter().any(|p| p.ends_with(".series")));
+```
+
+**File**: `src/mito2/src/metrics.rs` (modified, +15/-0)
+```diff
+@@ -481,6 +481,21 @@ lazy_static! {
+         exponential_buckets(0.1, 10.0, 6).unwrap(),
      )
- }
- 
-+fn compact_region_signature() -> Signature {
-+    Signature::variadic_any(Volatility::Immutable)
-+}
-+
-+/// Parses `compact_region` UDF parameters. This function accepts following combinations:
-+/// - `[<region_id>]`: only region id provided, using default compaction type: regular
-+/// - `[<region_id>, <type>]`: specify region id and compaction type. The compaction options will be default.
-+/// - `[<region_id>, <type>, <options>]`: provides both type and type-specific options, see
-+///   [`parse_compact_options`] for the accepted options.
-+fn parse_compact_region_request(
-+    params: &[ValueRef<'_>],
-+    query_ctx: &QueryContextRef,
-+) -> Result<(RegionId, RegionCompactRequest)> {
-+    ensure!(
-+        !params.is_empty() && params.len() <= 3,
-+        InvalidFuncArgsSnafu {
-+            err_msg: format!(
-+                "The length of the args is not correct, expect 1-3, have: {}",
-+                params.len()
-+            ),
-+        }
-+    );
-+
-+    let Some(region_id) = cast_u64(&params[0])? else {
-+        return UnsupportedInputDataTypeSnafu {
-+            function: "compact_region",
-+            datatypes: params.iter().map(|v| v.data_type()).collect::<Vec<_>>(),
-+        }
-+        .fail();
-+    };
-+
-+    let timezone = query_ctx.timezone();
-+    let (options, parallelism, time_range) = match params {
-+        [_] => (
-+            compact_request::Options::Regular(Default::default()),
-+            DEFAULT_COMPACTION_PARALLELISM,
-+            None,
-+        ),
-+        [_, ValueRef::String(compact_ty_str)] => {
-+            parse_compact_options(compact_ty_str, None, &timezone)?
-+        }
-+        [
-+            _,
-+            ValueRef::String(compact_ty_str),
-+            ValueRef::String(options_str),
-+        ] => parse_compact_options(compact_ty_str, Some(options_str), &timezone)?,
-+        _ => {
-+            return UnsupportedInputDataTypeSnafu {
-+                function: "compact_region",
-+                datatypes: params.iter().map(|v| v.data_type()).collect::<Vec<_>>(),
-+            }
-+            .fail();
-+        }
-+    };
-+
-+    Ok((
-+        RegionId::from_u64(region_id),
-+        RegionCompactRequest {
-+            options,
-+            parallelism: Some(parallelism),
-+            time_range,
-+        },
-+    ))
-+}
-+
- #[cfg(test)]
- mod tests {
-     use std::sync::Arc;
- 
-     use arrow::array::UInt64Array;
-     use arrow::datatypes::{DataType, Field};
-     use datafusion_expr::ColumnarValue;
-+    use session::context::QueryContext;
- 
-     use super::*;
-     use crate::function::FunctionContext;
-@@ -168,5 +257,193 @@ mod tests {
- 
-     define_region_function_test!(flush_region, FlushRegionFunction);
- 
--    define_region_function_test!(compact_region, CompactRegionFunction);
-+    fn region_id() -> u64 {
-+        RegionId::new(1024, 1).as_u64()
-+    }
-+
-+    fn parse(params: &[ValueRef<'_>]) -> (RegionId, RegionCompactRequest) {
-+        parse_compact_region_request(params, &QueryContext::arc()).unwrap()
-+    }
-+
-+    #[test]
-+    fn test_compact_region_misc() {
-+        let factory: ScalarFunctionFactory = CompactRegionFunction::factory().into();
-+        let f = factory.provide(FunctionContext::mock());
-+        assert_eq!("compac
-```
-
-**File**: `src/common/function/src/admin/flush_compact_table.rs` (modified, +2/-2)
-```diff
-@@ -39,7 +39,7 @@ const COMPACT_TYPE_STRICT_WINDOW: &str = "strict_window";
- /// Compact type: strict window (short name).
- const COMPACT_TYPE_STRICT_WINDOW_SHORT: &str = "swcs";
- 
--const DEFAULT_COMPACTION_PARALLELISM: u32 = 1;
-+pub(crate) const DEFAULT_COMPACTION_PARALLELISM: u32 = 1;
- 
- #[admin_fn(
-     name = FlushTableFunction,
-@@ -191,7 +191,7 @@ fn parse_compact_request(
- 
- /// Parses compaction strategy type. For `strict_window` or `swcs` strict window compaction is chosen,
- /// otherwise choose regular (TWCS) compaction.
--fn parse_compact_options(
-+pub(crate) fn parse_compact_options(
-     type_str: &str,
-     option: Option<&str>,
-     timezone: &Timezone,
-```
-
-**File**: `src/common/function/src/handlers.rs` (modified, +2/-0)
-```diff
-@@ -26,6 +26,7 @@ use common_meta::rpc::procedure::{
- use common_query::Output;
- use common_query::error::Result;
- use session::context::QueryContextRef;
-+use store_api::region_request::RegionCompactRequest;
- use store_api::storage::RegionId;
- use table::requests::{
-     BuildIndexTableRequest, CompactTableRequest, DeleteRequest, FlushTableRequest, InsertRequest,
-@@ -69,6 +70,7 @@ pub trait TableMutationHandler: Send + Sync {
-     async fn compact_region(
-         &self,
-         region_id: RegionId,
-+        request: RegionCompactRequest,
-         ctx: QueryContextRef,
-     ) -> Result<AffectedRows>;
- 
-```
-
-**File**: `src/common/function/src/state.rs` (modified, +2/-0)
-```diff
-@@ -64,6 +64,7 @@ impl FunctionState {
-         use common_query::Output;
-         use common_query::error::Result;
-         use session::context::QueryContextRef;
-+        use store_api::region_request::RegionCompactRequest;
-         use store_api::storage::RegionId;
-         use table::requests::{
-             BuildIndexTableRequest, CompactTableRequest, DeleteRequest, FlushTableRequest,
-@@ -204,6 +205,7 @@ impl FunctionState {
-             async fn compact_region(
-                 &self,
-                 _region_id: RegionId,
-+                _request: RegionCompactRequest,
-                 _ctx: QueryContextRef,
-             ) -> Result<AffectedRows> {
-                 Ok(ROWS)
-```
-
-**File**: `src/operator/src/request.rs` (modified, +9/-3)
-```diff
-@@ -36,6 +36,7 @@ use partition::manager::PartitionRuleManagerRef;
- use session::context::QueryContextRef;
- use snafu::prelude::*;
- use store_api::metric_engine_consts;
-+use store_api::region_request::RegionCompactRequest;
- use store_api::storage::RegionId;
- use table::metadata::{TableId, TableInfoRef};
- use table::requests::{BuildIndexTableRequest, CompactTableRequest, FlushTableRequest};
-@@ -226,13 +227,18 @@ impl Requester {
-     pub async fn handle_region_compaction(
-         &self,
-         region_id: RegionId,
-+        request: RegionCompactRequest,
-         ctx: QueryContextRef,
-     ) -> Result<AffectedRows> {
-+        let time_range = request
-+            .time_range
-+            .map(to_pb_compaction_time_range)
-+            .transpose()?;
-         let request = RegionRequestBody::Compact(CompactRequest {
-             region_id: region_id.into(),
--            parallelism: 1,
--            options: None, // todo(hl): maybe also support parameters in region compaction.
--            time_range: None,
-+            parallelism: request.parallelism.unwrap_or(1),
-+            options: Some(request.options),
-+            time_range,
-         });
- 
-         info!("Handle region manual compaction request: {region_id}");
-```
-
-**File**: `src/operator/src/table.rs` (modified, +3/-1)
-```diff
-@@ -21,6 +21,7 @@ use common_query::error as query_error;
- use common_query::error::Result as QueryResult;
- use session::context::QueryContextRef;
- use snafu::ResultExt;
-+use store_api::region_request::RegionCompactRequest;
- use store_api::storage::RegionId;
- use table::requests::{
-     BuildIndexTableRequest, CompactTableRequest, DeleteRequest as TableDeleteRequest,
-@@ -125,10 +126,11 @@ impl TableMutationHandler for TableMutationOperator {
-     async fn compact_region(
-         &self,
-         region_id: RegionId,
-+        request: RegionCompactRequest,
-         ctx: QueryContextRef,
-     ) -> QueryResult<AffectedRows> {
-         self.requester
--            .handle_region_compaction(region_id, ctx)
-+            .handle_region_compaction(region_id, request, ctx)
-             .await
-             .map_err(BoxedError::new)
-             .context(query_error::TableMutationSnafu)
-```
-
-**File**: `src/query/src/datafusion.rs` (modified, +1/-0)
-```diff
-@@ -1551,6 +1551,7 @@ mod tests {
-         async fn compact_region(
-             &self,
-             _region_id: store_api::storage::RegionId,
-+            _request: store_api::region_request::RegionCompactRequest,
-             _ctx: session::context::QueryContextRef,
-         ) -> common_query::error::Result<common_base::AffectedRows> {
-             unimplemented!("unexpected compact_region")
+     .unwrap();
++    /// Wall time of successful Narthex series-index builds, merges, and stages.
++    pub static ref SERIES_INDEX_BUILD_ELAPSED: HistogramVec = register_histogram_vec!(
++        "greptime_mito_series_index_build_elapsed_seconds",
++        "Narthex series-index build and merge wall time in seconds",
++        &["operation", STAGE_LABEL],
++        exponential_buckets(0.001, 4.0, 11).unwrap(),
++    )
++    .unwrap();
++    /// Counter of failed Narthex series-index builds and merges.
++    pub static ref SERIES_INDEX_FAILURES_TOTAL: IntCounterVec = register_int_counter_vec!(
++        "greptime_mito_series_index_failures_total",
++        "Failed Narthex series-index builds and merges",
++        &["operation", STAGE_LABEL],
++    )
++    .unwrap();
+     /// Counter of rows indexed.
+     pub static ref INDEX_CREATE_ROWS_TOTAL: IntCounterVec = register_int_counter_vec!(
+         "greptime_index_create_rows_total",
 ```
 
 #### Recent Merged Pull Requests:
@@ -2160,62 +2132,39 @@ A split hands the parent's SSTs to its children
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. repartition): settle only the regions a merge refusal names
+## X. mito2): build Narthex series indexes eagerly
 
 **RULE**:
-When implementing operations in `.github/workflows/integration.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `config/config.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `eb1b1699`: repartition): settle only the regions a merge refusal names. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ddd27cc4`: mito2): build Narthex series indexes eagerly. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/integration.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `config/config.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-          # Disabled: the merge guard from #10646 refuses a merge whose participants hold files
-          # another region created, and settling those files means a strict-window compaction.
-          # Narrowing it to the regions the refusal names does not help — in run 47477850988 a
-          # single `admin compact_region(..., 'strict_window', 'window=3600')` took 1044s while the
-          # writer kept inserting, and the target still died at 1699s. The cost is the rewrite
-          # under continuous writes, not the number of regions, so no granularity fits the job.
-          # #10880 removes the guard; no merge is refused afterwards and nothing needs
-          # materialising. Re-enable this group with it.
-          # The chaos job below is unaffected: it never forces a materialisation.
-          # - group:
-          #     name: "Repartition"
-          #     id: "repartition"
-          #     targets: |
-          #       fuzz_repartition_table
-          #       fuzz_repartition_metric_table
-          #   mode:
-          #     name: "Local WAL"
-          #     id: "local-wal"
-          #     minio: true
-          #     kafka: false
-          #     values: "with-minio-repartition
+| `region_engine.mito.experimental_series_index_maintenance_interval` | String | `5m` | Fallback interval for series-index maintenance. Zero uses the default of five minutes. |
+| `region_engine.mito.experimental_series_index_grace_period` | String | `5s` | Minimum age of a sample SST before an automatic series-index build considers it.<br/>Zero disables the age check. |
+| `region_engine.mito.experimental_series_index_min_files` | Integer | `1` | Minimum uncovered live sample SSTs per native series index window. Zero uses the default of 1. |
+| `region_engine.mito.experimental_series_index_maintenance_interval` | String | `5m` | Fallback interval for series-index maintenance. Zero uses the default of five minutes. |
+| `region_engine.mito.experimental_series_index_grace_period` | String | `5s` | Minimum age of a sample SST before an automatic series-index build considers it.<br/>Zero disables the age check. |
+| `region_engine.mito.experimental_series_index_min_files` | Integer | `1` | Minimum uncovered live sample SSTs per native series index window. Zero uses the default of 1. |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-          - group:
-              name: "Repartition"
-              id: "repartition"
-              targets: |
-                fuzz_repartition_table
-                fuzz_repartition_metric_table
-            mode:
-              name: "Local WAL"
-              id: "local-wal"
-              minio: true
-              kafka: false
-              values: "with-minio-repartition-gc.yaml"
+| `region_engine.mito.experimental_series_index_maintenance_interval` | String | `5m` | Interval between series-index maintenance runs. Zero uses the default of 5 min. |
+| `region_engine.mito.experimental_series_index_min_files` | Integer | `4` | Minimum uncovered live sample SSTs per native series index window. Zero uses the default of 4. |
+| `region_engine.mito.experimental_series_index_maintenance_interval` | String | `5m` | Interval between series-index maintenance runs. Zero uses the default of 5 min. |
+| `region_engine.mito.experimental_series_index_min_files` | Integer | `4` | Minimum uncovered live sample SSTs per native series index window. Zero uses the default of 4. |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eb1b1699` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ddd27cc4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

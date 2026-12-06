@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-PIKV",
-    "timestamp": "2026-12-04T23:14:45.199Z",
-    "repository": "erkamyaman/rust-anything",
-    "learningId": "learn-github-erkamyaman-rust-anything",
-    "contentHash": "086dd70de46884e9291d905543954c2e8775fe9174ece0b9aa53f22b55263e26",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-POHF",
     "timestamp": "2026-12-04T23:14:52.851Z",
     "repository": "loft-sh/vcluster",
@@ -7490,6 +7475,21 @@
     "repository": "yugabyte/yugabyte-db",
     "learningId": "learn-github-yugabyte-yugabyte-db",
     "contentHash": "7f3b9cb022d393e5ea360525599b352260e4c1fd60711010250899e0bb06fc2a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-2OMT",
+    "timestamp": "2026-12-06T20:40:22.325Z",
+    "repository": "GreptimeTeam/greptimedb",
+    "learningId": "learn-github-greptimeteam-greptimedb",
+    "contentHash": "1e6844160c280b24f485953c56700866b41e2aa9e6b9746ac028fd434662dbce",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

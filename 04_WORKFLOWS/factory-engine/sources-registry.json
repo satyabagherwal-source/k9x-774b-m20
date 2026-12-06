@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T20:26:13.084Z",
-    "lastVerified": "2026-12-06T20:26:13.084Z",
+    "lastChecked": "2026-12-06T20:40:26.286Z",
+    "lastVerified": "2026-12-06T20:40:26.286Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -209,9 +209,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-06T13:26:18.840Z",
+    "lastChecked": "2026-12-06T20:40:14.008Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-06T13:26:18.840Z"
+    "lastVerified": "2026-12-06T20:40:14.008Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -234,9 +234,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-06T19:46:06.309Z",
+    "lastChecked": "2026-12-06T20:40:19.027Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-06T19:46:06.309Z"
+    "lastVerified": "2026-12-06T20:40:19.027Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1942,8 +1942,8 @@
     "officialUrl": "https://github.com/moby/buildkit",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T20:32:30.412Z",
-    "lastVerified": "2026-12-05T20:32:30.412Z",
+    "lastChecked": "2026-12-06T20:40:11.545Z",
+    "lastVerified": "2026-12-06T20:40:11.545Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-moby-buildkit",
@@ -3767,9 +3767,9 @@
   "ritz078-transform": {
     "name": "transform",
     "officialUrl": "https://github.com/ritz078/transform",
-    "lastChecked": "2026-12-04T01:38:12.040Z",
+    "lastChecked": "2026-12-06T20:40:09.010Z",
     "revisionIdentifier": "ff755793",
-    "lastVerified": "2026-12-04T01:38:12.040Z"
+    "lastVerified": "2026-12-06T20:40:09.010Z"
   },
   "dosco-graphjin": {
     "name": "dosco/deeporg",
@@ -4630,9 +4630,9 @@
   "kucherenko-jscpd": {
     "name": "jscpd",
     "officialUrl": "https://github.com/kucherenko/jscpd",
-    "lastChecked": "2026-12-05T11:58:56.505Z",
+    "lastChecked": "2026-12-06T20:40:04.057Z",
     "revisionIdentifier": "45390947",
-    "lastVerified": "2026-12-05T11:58:56.505Z"
+    "lastVerified": "2026-12-06T20:40:04.057Z"
   },
   "hf-tongyi-mai-z-image-turbo": {
     "name": "Tongyi-MAI/Z-Image-Turbo",
@@ -6139,12 +6139,12 @@
     "officialUrl": "https://github.com/GreptimeTeam/greptimedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T18:52:52.639Z",
-    "lastVerified": "2026-12-05T18:52:52.639Z",
+    "lastChecked": "2026-12-06T20:40:20.408Z",
+    "lastVerified": "2026-12-06T20:40:20.408Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-greptimeteam-greptimedb",
-    "contentHash": "5c8fde57b73eb8aa666dbcb32c3dbd5ba5708ad70f86f0cb0cd7119d1781c257",
+    "contentHash": "1e6844160c280b24f485953c56700866b41e2aa9e6b9746ac028fd434662dbce",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -9785,9 +9785,9 @@
   "logiover-website-seo-audit-crawler": {
     "name": "website-seo-audit-crawler",
     "officialUrl": "https://github.com/logiover/website-seo-audit-crawler",
-    "lastChecked": "2026-12-02T17:25:24.724Z",
+    "lastChecked": "2026-12-06T20:40:06.536Z",
     "revisionIdentifier": "9b22241e56",
-    "lastVerified": "2026-12-02T17:25:24.724Z"
+    "lastVerified": "2026-12-06T20:40:06.536Z"
   },
   "leetcode-mafia-cheetah": {
     "name": "cheetah",
