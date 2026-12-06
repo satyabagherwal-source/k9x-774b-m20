@@ -16741,3 +16741,7 @@ Every entry in this ledger must capture:
 | `learn-github-neuralnomadsai-codenomad` | `https://github.com/NeuralNomadsAI/CodeNomad` | `218b850e` | Multi-dimensional audit evidence | 2026-12-06T13:05:23.436Z |
 | `learn-github-addy0-com-free-open-technical-seo-crawler` | `https://github.com/Addy0-com/free-open-technical-SEO-crawler` | `4e7856fa` | Multi-dimensional audit evidence | 2026-12-06T13:05:25.090Z |
 | `learn-github-pubkey-rxdb` | `https://github.com/pubkey/rxdb` | `cea18363` | Multi-dimensional audit evidence | 2026-12-06T13:05:27.356Z |
+| `learn-github-melnixdev-seo-crawl-audit` | `https://github.com/MelnixDev/seo-crawl-audit` | `7817233f` | Multi-dimensional audit evidence | 2026-12-06T13:26:17.579Z |
+| `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `c973d3f2` | Multi-dimensional audit evidence | 2026-12-06T13:26:23.457Z |
+| `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `38ca2b3e` | Multi-dimensional audit evidence | 2026-12-06T13:26:28.169Z |
+| `learn-dom-j-774ae610` | `project://melnixdev-seo-crawl-audit` | `7817233f` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md` | 2026-12-06T13:26:57.005Z |

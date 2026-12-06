@@ -16708,3 +16708,7 @@
 | `CYCLE-20261206-TKO6` | `2026-12-06T13:05:23.430Z` | `NeuralNomadsAI/CodeNomad` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12623` | Yes (`aaf47dbb...`) |
 | `CYCLE-20261206-TLY5` | `2026-12-06T13:05:25.085Z` | `Addy0-com/free-open-technical-SEO-crawler` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12624` | Yes (`1806c221...`) |
 | `CYCLE-20261206-TNP2` | `2026-12-06T13:05:27.350Z` | `pubkey/rxdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12625` | Yes (`5f904272...`) |
+| `CYCLE-20261206-KGDJ` | `2026-12-06T13:26:17.575Z` | `MelnixDev/seo-crawl-audit` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md` | Yes (`d50d02b7...`) |
+| `CYCLE-20261206-KKWT` | `2026-12-06T13:26:23.453Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12626` | Yes (`be391f47...`) |
+| `CYCLE-20261206-KOJP` | `2026-12-06T13:26:28.165Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12627` | Yes (`ee83da7e...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T13:26:57.005Z` | `melnixdev-seo-crawl-audit` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-774AE610` [Domain J] | Yes (`0f73fcdf...`) |

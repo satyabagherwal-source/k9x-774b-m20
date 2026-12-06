@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-SH71",
-    "timestamp": "2026-12-04T20:57:05.293Z",
-    "repository": "microsoft/Aion-1.0-Instruct-2.3B",
-    "learningId": "learn-huggingface-microsoft-aion-1-0-instruct-2-3b",
-    "contentHash": "f828d869150beaffad266523f2612e7aefac632af01b2cfe7c0e014f75cf0192",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-SIBZ",
-    "timestamp": "2026-12-04T20:57:06.767Z",
-    "repository": "apache/arrow",
-    "learningId": "learn-github-apache-arrow",
-    "contentHash": "b87a43cb850df63bd6dc90568ef2196e95325f84872b8dc906298c59a61b202c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-SLNL",
-    "timestamp": "2026-12-04T20:57:11.073Z",
-    "repository": "SimonSchubert/LinuxCommandLibrary",
-    "learningId": "learn-github-simonschubert-linuxcommandlibrary",
-    "contentHash": "8caa8ff1e138040e469da38f54e188ba43a6567fd70a44eab067311f29e70ec9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-SNRA",
     "timestamp": "2026-12-04T20:57:13.798Z",
     "repository": "kube-rs/kube",
@@ -7490,6 +7445,51 @@
     "repository": "pubkey/rxdb",
     "learningId": "learn-github-pubkey-rxdb",
     "contentHash": "5f904272a652221d9aa4fa8c0a25cf425e63657ce822d4384f1ce1c683ac2eb8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-KGDJ",
+    "timestamp": "2026-12-06T13:26:17.575Z",
+    "repository": "MelnixDev/seo-crawl-audit",
+    "learningId": "learn-github-melnixdev-seo-crawl-audit",
+    "contentHash": "d50d02b72ddb6f1d436a2481ab11e6dcf22fbf2d90a088cf7d5ef5c98464ee30",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-KKWT",
+    "timestamp": "2026-12-06T13:26:23.453Z",
+    "repository": "temporalio/temporal",
+    "learningId": "learn-github-temporalio-temporal",
+    "contentHash": "be391f4758632399d491c6a8d92ccc60bc51bd922b841c07deb3f865bd987772",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-KOJP",
+    "timestamp": "2026-12-06T13:26:28.165Z",
+    "repository": "MaterializeInc/materialize",
+    "learningId": "learn-github-materializeinc-materialize",
+    "contentHash": "ee83da7e4d6423f75cf7e2ca57d3c113efdff50dadc71208b5ca831ce55e4878",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

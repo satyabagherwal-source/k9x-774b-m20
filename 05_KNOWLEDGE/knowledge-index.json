@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T13:05:41.993Z",
+  "last_updated": "2026-12-06T13:27:03.349Z",
   "total_verified_learnings": 9235,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31509,
+  "total_items": 31515,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216389,8 +216389,8 @@
       "slug": "temporalio-temporal",
       "platform": "github",
       "source_url": "https://github.com/temporalio/temporal",
-      "source_version": "20a637ed",
-      "content_hash": "697c6b9c62d44a1739123ffc69edf2cfc5eca84fde9ed070f5f3e6406970f0a4",
+      "source_version": "c973d3f2",
+      "content_hash": "be391f4758632399d491c6a8d92ccc60bc51bd922b841c07deb3f865bd987772",
       "dossier_path": "07_PROJECT_LEARNING/temporalio-temporal-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/temporalio-temporal-learnings.md",
       "promoted_rules": [
@@ -216483,6 +216483,11 @@
           "number": 12449,
           "title": "set the `await` timeout with an option",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12626,
+          "title": "Enable time skipping for CHASM Nexus retry backoff",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216490,7 +216495,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T15:03:11.350Z",
+      "verified_at": "2026-12-06T13:26:23.197Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216544,10 +216549,10 @@
       "relative_path": "08_VERIFICATION/temporalio-temporal-verification-protocol-empirical-defect-shield-for-temporalio.md",
       "title": "Verification Protocol: Empirical Defect Shield for temporalio/temporal",
       "repository": "temporalio/temporal",
-      "source_version": "20a637ed",
-      "content_hash": "45d0be531c87cd327b1785e54ea93fc2c979a2579ea0c0b0265a004ee85351fa",
+      "source_version": "c973d3f2",
+      "content_hash": "3181b5581ead7834903facffc489871a450f084a31da11672b440c71b6bd386c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T15:03:12.621Z"
+      "persisted_at": "2026-12-06T13:26:24.238Z"
     },
     "learn-github-alibaba-zvec": {
       "learning_id": "learn-github-alibaba-zvec",
@@ -216719,9 +216724,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for temporalio-temporal-learnings",
       "repository": "temporalio-temporal-learnings",
       "source_version": "HEAD",
-      "content_hash": "bdf06e67006ea6318d65a80a87a210485ee4ee6bb151154e15c2b92e0f4a9337",
+      "content_hash": "eb62fb216efda57342965a5948c63340ff5ec4cea4e855a040a2b1451043bf7a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T15:03:53.770Z"
+      "persisted_at": "2026-12-06T13:27:00.609Z"
     },
     "candidate_directive-turbo-constrain-record-int8-kernels-to-dispatched-isa": {
       "item_id": "candidate_directive-turbo-constrain-record-int8-kernels-to-dispatched-isa",
@@ -231121,8 +231126,8 @@
       "slug": "materializeinc-materialize",
       "platform": "github",
       "source_url": "https://github.com/MaterializeInc/materialize",
-      "source_version": "ee52b9a7",
-      "content_hash": "9b09b445d17b92f0a5f6b8c947157bbe0f031ae243772ec3a4e6e93893d82e53",
+      "source_version": "38ca2b3e",
+      "content_hash": "ee83da7e4d6423f75cf7e2ca57d3c113efdff50dadc71208b5ca831ce55e4878",
       "dossier_path": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "promoted_rules": [
@@ -231235,6 +231240,11 @@
           "number": 12440,
           "title": "Fix coordinator panic on huge wallclock lag histogram period",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12627,
+          "title": "update gcr.io/distroless/cc-debian13:debug-nonroot docker digest to 05f88",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -231242,7 +231252,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T12:51:26.997Z",
+      "verified_at": "2026-12-06T13:26:27.855Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231284,10 +231294,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-architecture-intelligence-materializeinc-materialize-.md",
       "title": "Architecture Intelligence: MaterializeInc/materialize Core Invariants",
       "repository": "MaterializeInc/materialize",
-      "source_version": "ee52b9a7",
-      "content_hash": "e5e1de6ab9ffd7b062c5152ec661821d5b38e3808f6df5d689f9746752c89d1a",
+      "source_version": "38ca2b3e",
+      "content_hash": "3c0ca0174a65606ed08869b5bc54561a829a297e07cc3ba2ff1defd0c66c7f0a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T12:51:27.810Z"
+      "persisted_at": "2026-12-06T13:26:28.737Z"
     },
     "agent_contract-agent-contract-materializeinc-materialize-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-materializeinc-materialize-autonomous-specialist-persona",
@@ -231296,10 +231306,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/materializeinc-materialize-agent-contract-materializeinc-materialize-autonomous-.md",
       "title": "Agent Contract: MaterializeInc/materialize Autonomous Specialist Persona",
       "repository": "MaterializeInc/materialize",
-      "source_version": "ee52b9a7",
-      "content_hash": "7d7dee5c94fb8f04862e304f30ba36596fae8e59e8e413c214fb2ea370dfa828",
+      "source_version": "38ca2b3e",
+      "content_hash": "21684925e6e17a286ca8221074aeed8648855873ac5a4b427b0469d284b9c39d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T12:51:28.033Z"
+      "persisted_at": "2026-12-06T13:26:28.946Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize",
@@ -231308,10 +231318,10 @@
       "relative_path": "08_VERIFICATION/materializeinc-materialize-verification-protocol-empirical-defect-shield-for-mat.md",
       "title": "Verification Protocol: Empirical Defect Shield for MaterializeInc/materialize",
       "repository": "MaterializeInc/materialize",
-      "source_version": "ee52b9a7",
-      "content_hash": "3a3b7044d2de6cd1698eb9542a21b6e3ca28f17e47d307f55d98eb134a9b5be9",
+      "source_version": "38ca2b3e",
+      "content_hash": "b0d232c61cab480fad20f00ef3a21450ecfce263293fe6315f1beb54c80b2600",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T12:51:28.231Z"
+      "persisted_at": "2026-12-06T13:26:29.142Z"
     },
     "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100": {
       "item_id": "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100",
@@ -252840,10 +252850,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-temporalio-temporal-architecture-intelligence-temporalio-temporal-core-invariant.md",
       "title": "Architecture Intelligence: temporalio/temporal Core Invariants",
       "repository": "temporalio/temporal",
-      "source_version": "624f45c6",
-      "content_hash": "60032695cdf5fc2519eedb785013df4b615c75fda2a9483453a5799872521156",
+      "source_version": "c973d3f2",
+      "content_hash": "aee863e7f4da82d71e1f434f0c38182e07d07ad1758f00b59181a2209dff75f4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T18:36:49.527Z"
+      "persisted_at": "2026-12-06T13:26:23.991Z"
     },
     "rule-7277": {
       "learning_id": "rule-7277",
@@ -252891,9 +252901,9 @@
       "title": "Architecture Intelligence: temporalio-temporal-learnings Core Invariants",
       "repository": "temporalio-temporal-learnings",
       "source_version": "HEAD",
-      "content_hash": "04ae81674314d1eb3bca767fca4b3f02c461efdb8b2dded3ef45de39baabff84",
+      "content_hash": "267cff14b4c110d820fc228273c6e23c3ba4ce559c87a9647f54237197884398",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T23:08:33.909Z"
+      "persisted_at": "2026-12-06T13:27:00.372Z"
     },
     "domain_intelligence-architecture-intelligence-projectdiscovery-nuclei-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-projectdiscovery-nuclei-learnings-core-invariants",
@@ -254717,8 +254727,8 @@
       "slug": "melnixdev-seo-crawl-audit",
       "platform": "github",
       "source_url": "https://github.com/MelnixDev/seo-crawl-audit",
-      "source_version": "25fd1633",
-      "content_hash": "1b96dd0698fc4b1dbbfe6764c1f59b863ee831aa7614a7ebd251d2558592dce3",
+      "source_version": "7817233f",
+      "content_hash": "d50d02b72ddb6f1d436a2481ab11e6dcf22fbf2d90a088cf7d5ef5c98464ee30",
       "dossier_path": "07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md",
       "promoted_rules": [
@@ -254758,7 +254768,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T12:41:48.516Z",
+      "verified_at": "2026-12-06T13:26:17.304Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254864,10 +254874,10 @@
       "relative_path": "08_VERIFICATION/melnixdev-seo-crawl-audit-verification-protocol-empirical-defect-shield-for-meln.md",
       "title": "Verification Protocol: Empirical Defect Shield for MelnixDev/seo-crawl-audit",
       "repository": "MelnixDev/seo-crawl-audit",
-      "source_version": "25fd1633",
-      "content_hash": "2177b74cb4a435082395cf8859cbbe08cfa923c9ecd7953e545f3a4e764083a5",
+      "source_version": "7817233f",
+      "content_hash": "6a0530357488f5cf55d759dc4cffd03894dc087916b44808f9eef48fef6ec40a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T12:41:49.549Z"
+      "persisted_at": "2026-12-06T13:26:18.434Z"
     },
     "candidate_directive-gix-config-reject-extra-tokens-after-implicit-values": {
       "item_id": "candidate_directive-gix-config-reject-extra-tokens-after-implicit-values",
@@ -254925,9 +254935,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for melnixdev-seo-crawl-audit-learnings",
       "repository": "melnixdev-seo-crawl-audit-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ef2b173357e5ad563a7ac13a1f36cc1b472b56b9c5ce0e24c51a83e7d618e7c",
+      "content_hash": "85d1f0d028cbaf345ba7de9ea8d933dc60d65a158aca6847c2ed66f2d36564ff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T12:42:07.716Z"
+      "persisted_at": "2026-12-06T13:26:59.396Z"
     },
     "rule-8600": {
       "learning_id": "rule-8600",
@@ -259925,9 +259935,9 @@
       "title": "Architecture Intelligence: materializeinc-materialize-learnings Core Invariants",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "98a9e5ac651f95268a2ad17515fe24c68a32c56d4e049fa39471f2f1436ef725",
+      "content_hash": "4ebe937a9a453c5e20344be91f09bbe8b85fcc37ce8731e37fddaab9439c1b0d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T12:49:00.343Z"
+      "persisted_at": "2026-12-06T13:27:02.903Z"
     },
     "agent_contract-agent-contract-materializeinc-materialize-learnings-autonomous-specialist-person": {
       "item_id": "agent_contract-agent-contract-materializeinc-materialize-learnings-autonomous-specialist-person",
@@ -259937,9 +259947,9 @@
       "title": "Agent Contract: materializeinc-materialize-learnings Autonomous Specialist Persona",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "db75405201b68e6d053cc0f4b64e03615b332e17a4fbb39862b155cddc417d51",
+      "content_hash": "002280621ec38a1fea110de0e8f063dcab457dbd823f4f105ebd1661f97390f5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T12:49:00.647Z"
+      "persisted_at": "2026-12-06T13:27:03.138Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize-lea",
@@ -259949,9 +259959,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for materializeinc-materialize-learnings",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "e4acbe9e0568bae384a7605d7dccdb299599983b1c4fcc36caecd78b9df1feef",
+      "content_hash": "5fd9208da342dcaeadd1673f538e4c2142a3ff16d9fc91b87c3d565b2823c9e0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T12:49:00.880Z"
+      "persisted_at": "2026-12-06T13:27:03.349Z"
     },
     "learn-github-mlua-rs-mlua": {
       "learning_id": "learn-github-mlua-rs-mlua",
@@ -311380,9 +311390,9 @@
       "title": "Search & Distribution Intelligence: melnixdev-seo-crawl-audit-learnings Core Invariants",
       "repository": "melnixdev-seo-crawl-audit-learnings",
       "source_version": "HEAD",
-      "content_hash": "d89ec8646da7ca82bf9a03221c3f7d64be418104513dff62a0fa45f53f5458ba",
+      "content_hash": "da2228d4a66d64503f0770d08d25a858b70c991638955366769910fa40eaa886",
       "domain_letter": "J",
-      "persisted_at": "2026-12-02T12:42:07.502Z"
+      "persisted_at": "2026-12-06T13:26:59.107Z"
     },
     "candidate_directive-test-add-introspection-benchmarks": {
       "item_id": "candidate_directive-test-add-introspection-benchmarks",
@@ -372395,10 +372405,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-melnixdev-seo-crawl-audit-search-distribution-intelligence-melnixdev-seo-crawl-a.md",
       "title": "Search & Distribution Intelligence: MelnixDev/seo-crawl-audit Core Invariants",
       "repository": "MelnixDev/seo-crawl-audit",
-      "source_version": "25fd1633",
-      "content_hash": "b81b60f4437974fc47b3d32a4c5d933910eec5fa2405a95309331c306a7daae7",
+      "source_version": "7817233f",
+      "content_hash": "4e2cd4c4468ecee39e999dd5194c05bdc9991d5e94957ca016ebf814aa02fe2e",
       "domain_letter": "J",
-      "persisted_at": "2026-12-02T12:41:49.323Z"
+      "persisted_at": "2026-12-06T13:26:18.157Z"
     },
     "candidate_directive-arrow_up-bump-com-helger-ph-css-from-8-4-0-to-8-4-1": {
       "item_id": "candidate_directive-arrow_up-bump-com-helger-ph-css-from-8-4-0-to-8-4-1",
@@ -437569,6 +437579,82 @@
       "content_hash": "ece20dbc913117e4204f945f9096885eb125d0290bcef2d7bb8dcec3be78f322",
       "domain_letter": "H",
       "persisted_at": "2026-12-06T13:05:36.266Z"
+    },
+    "candidate_directive-release-seo-crawl-audit-0-21-0": {
+      "item_id": "candidate_directive-release-seo-crawl-audit-0-21-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LC8C-release-seo-crawl-audit-0-21-0.md",
+      "title": "Release SEO Crawl Audit 0.21.0",
+      "repository": "melnixdev-seo-crawl-audit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5656667055373f78273ac5f81c5dd736f979fd3dea1afadb1fac9e4500f725cb",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-06T13:26:58.874Z"
+    },
+    "rule-12626": {
+      "learning_id": "rule-12626",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12626,
+      "title": "Enable time skipping for CHASM Nexus retry backoff",
+      "source_url": "https://github.com/temporalio/temporal",
+      "source_version": "c973d3f2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T13:26:23.197Z"
+    },
+    "candidate_directive-enable-time-skipping-for-chasm-nexus-retry-backoff": {
+      "item_id": "candidate_directive-enable-time-skipping-for-chasm-nexus-retry-backoff",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LD7J-enable-time-skipping-for-chasm-nexus-retry-backoff.md",
+      "title": "Enable time skipping for CHASM Nexus retry backoff",
+      "repository": "temporalio-temporal-learnings",
+      "source_version": "HEAD",
+      "content_hash": "515511d1195efc907169359615af3b12fc3109b1b3b5f33b93a755e02f07ec38",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T13:27:00.128Z"
+    },
+    "rule-12627": {
+      "learning_id": "rule-12627",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12627,
+      "title": "update gcr.io/distroless/cc-debian13:debug-nonroot docker digest to 05f88",
+      "source_url": "https://github.com/MaterializeInc/materialize",
+      "source_version": "38ca2b3e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T13:26:27.855Z"
+    },
+    "candidate_directive-update-gcr-io-distroless-cc-debian13-debug-nonroot-docker-digest-to-05f88": {
+      "item_id": "candidate_directive-update-gcr-io-distroless-cc-debian13-debug-nonroot-docker-digest-to-05f88",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KOS5-update-gcr-io-distroless-cc-debian13-debug-nonroot-docker-digest-to-05f88.md",
+      "title": "update gcr.io/distroless/cc-debian13:debug-nonroot docker digest to 05f88",
+      "repository": "MaterializeInc/materialize",
+      "source_version": "38ca2b3e",
+      "content_hash": "57dcba13ee1c7b09af03f3391216c8e5a72195b7d2b1ddc7d3afbfc18cb1e2c7",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-06T13:26:28.470Z"
+    },
+    "candidate_directive-deps-update-gcr-io-distroless-cc-debian13-debug-nonroot-docker-digest-to-05f88": {
+      "item_id": "candidate_directive-deps-update-gcr-io-distroless-cc-debian13-debug-nonroot-docker-digest-to-05f88",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LF50-deps-update-gcr-io-distroless-cc-debian13-debug-nonroot-docker-digest-to-05f88.md",
+      "title": "deps): update gcr.io/distroless/cc-debian13:debug-nonroot docker digest to 05f88",
+      "repository": "materializeinc-materialize-learnings",
+      "source_version": "HEAD",
+      "content_hash": "462a28eeea796f21133a883a27f4c8d7c749abe0478c10a5b2b9e97fad8e770f",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-06T13:27:02.629Z"
     }
   },
   "ai-builder-brain": {

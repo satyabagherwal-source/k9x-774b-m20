@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T13:05:42.281Z",
+  "last_updated": "2026-12-06T13:27:03.560Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-06T11:46:34.058Z",
@@ -213,7 +213,7 @@
       "staged_for_review": 1
     },
     "temporalio-temporal-learnings.md": {
-      "processed_at": "2026-12-05T15:03:52.428Z",
+      "processed_at": "2026-12-06T13:26:59.644Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -498,7 +498,7 @@
       "staged_for_review": 1
     },
     "materializeinc-materialize-learnings.md": {
-      "processed_at": "2026-12-04T12:48:59.249Z",
+      "processed_at": "2026-12-06T13:27:00.848Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2928,9 +2928,9 @@
       "staged_for_review": 1
     },
     "melnixdev-seo-crawl-audit-learnings.md": {
-      "processed_at": "2026-12-02T12:42:05.622Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-06T13:26:57.006Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "hf-liquidai-d1-2b-learnings.md": {
       "processed_at": "2026-12-04T01:28:25.927Z",
@@ -4483,7 +4483,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8325,
-  "total_canonical_promoted": 788,
-  "total_staged_for_review": 6197
+  "total_dossiers_evaluated": 8328,
+  "total_canonical_promoted": 789,
+  "total_staged_for_review": 6199
 }

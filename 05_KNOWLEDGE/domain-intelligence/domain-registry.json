@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T13:05:41.361Z",
-  "total_records": 3514,
+  "last_updated": "2026-12-06T13:27:02.903Z",
+  "total_records": 3515,
   "domains": {
     "A": {
       "total": 34,
@@ -3186,7 +3186,7 @@
       ]
     },
     "J": {
-      "total": 68,
+      "total": 69,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -3255,7 +3255,8 @@
         "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-open-seo-mcp-claude-skills-core-",
         "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-open-seo-mcp-claude-skills-learn",
         "DOM-J-4A1A2213",
-        "DOM-J-F98F3534"
+        "DOM-J-F98F3534",
+        "DOM-J-774AE610"
       ]
     },
     "K": {
@@ -15579,8 +15580,8 @@
       "title": "Architecture Intelligence: MaterializeInc/materialize Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-architecture-intelligence-materializeinc-materialize-.md",
       "repository": "MaterializeInc/materialize",
-      "content_hash": "e5e1de6ab9ffd7b062c5152ec661821d5b38e3808f6df5d689f9746752c89d1a",
-      "created_at": "2026-12-05T12:51:27.810Z"
+      "content_hash": "3c0ca0174a65606ed08869b5bc54561a829a297e07cc3ba2ff1defd0c66c7f0a",
+      "created_at": "2026-12-06T13:26:28.737Z"
     },
     "DOM-K-C3DCBF34": {
       "record_id": "DOM-K-C3DCBF34",
@@ -21343,8 +21344,8 @@
       "title": "Architecture Intelligence: temporalio/temporal Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-temporalio-temporal-architecture-intelligence-temporalio-temporal-core-invariant.md",
       "repository": "temporalio/temporal",
-      "content_hash": "60032695cdf5fc2519eedb785013df4b615c75fda2a9483453a5799872521156",
-      "created_at": "2026-12-03T18:36:49.527Z"
+      "content_hash": "aee863e7f4da82d71e1f434f0c38182e07d07ad1758f00b59181a2209dff75f4",
+      "created_at": "2026-12-06T13:26:23.991Z"
     },
     "DOM-D-3FA9CA89": {
       "record_id": "DOM-D-3FA9CA89",
@@ -21403,8 +21404,8 @@
       "title": "Architecture Intelligence: temporalio-temporal-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-temporalio-temporal-learnings-architecture-intelligence-temporalio-temporal-lear.md",
       "repository": "temporalio-temporal-learnings",
-      "content_hash": "04ae81674314d1eb3bca767fca4b3f02c461efdb8b2dded3ef45de39baabff84",
-      "created_at": "2026-12-02T23:08:33.909Z"
+      "content_hash": "267cff14b4c110d820fc228273c6e23c3ba4ce559c87a9647f54237197884398",
+      "created_at": "2026-12-06T13:27:00.372Z"
     },
     "domain_intelligence-architecture-intelligence-projectdiscovery-nuclei-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-projectdiscovery-nuclei-learnings-core-invariants",
@@ -23564,8 +23565,8 @@
       "title": "Architecture Intelligence: materializeinc-materialize-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-learnings-architecture-intelligence-materializeinc-ma.md",
       "repository": "materializeinc-materialize-learnings",
-      "content_hash": "98a9e5ac651f95268a2ad17515fe24c68a32c56d4e049fa39471f2f1436ef725",
-      "created_at": "2026-12-04T12:49:00.343Z"
+      "content_hash": "4ebe937a9a453c5e20344be91f09bbe8b85fcc37ce8731e37fddaab9439c1b0d",
+      "created_at": "2026-12-06T13:27:02.903Z"
     },
     "domain_intelligence-architecture-intelligence-mlua-rs-mlua-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mlua-rs-mlua-core-invariants",
@@ -35313,8 +35314,8 @@
       "title": "Search & Distribution Intelligence: MelnixDev/seo-crawl-audit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-melnixdev-seo-crawl-audit-search-distribution-intelligence-melnixdev-seo-crawl-a.md",
       "repository": "MelnixDev/seo-crawl-audit",
-      "content_hash": "b81b60f4437974fc47b3d32a4c5d933910eec5fa2405a95309331c306a7daae7",
-      "created_at": "2026-12-02T12:41:49.323Z"
+      "content_hash": "4e2cd4c4468ecee39e999dd5194c05bdc9991d5e94957ca016ebf814aa02fe2e",
+      "created_at": "2026-12-06T13:26:18.157Z"
     },
     "domain_intelligence-architecture-intelligence-siteline-swiftui-introspect-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-siteline-swiftui-introspect-core-invariants",
@@ -35331,8 +35332,8 @@
       "title": "Search & Distribution Intelligence: melnixdev-seo-crawl-audit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-melnixdev-seo-crawl-audit-learnings-search-distribution-intelligence-melnixdev-s.md",
       "repository": "melnixdev-seo-crawl-audit-learnings",
-      "content_hash": "d89ec8646da7ca82bf9a03221c3f7d64be418104513dff62a0fa45f53f5458ba",
-      "created_at": "2026-12-02T12:42:07.502Z"
+      "content_hash": "da2228d4a66d64503f0770d08d25a858b70c991638955366769910fa40eaa886",
+      "created_at": "2026-12-06T13:26:59.107Z"
     },
     "domain_intelligence-architecture-intelligence-siteline-swiftui-introspect-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-siteline-swiftui-introspect-learnings-core-invariants",
@@ -61205,6 +61206,54 @@
       "repository": "addy0-com-free-open-technical-seo-crawler-learnings",
       "content_hash": "1edaf5c94e6ffd46e3f0cbb8598a6f958a976a1eecc37b5a9c2817583942a89b",
       "created_at": "2026-12-06T13:05:35.639Z"
+    },
+    "DOM-J-774AE610": {
+      "record_id": "DOM-J-774AE610",
+      "domain_letter": "J",
+      "domain_id": "search_distribution",
+      "domain_name": "Search & Distribution Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        },
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "Release SEO Crawl Audit 0.21.0",
+      "content": "When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MelnixDev/seo-crawl-audit. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "0f73fcdf5987f9dbc87004a6bf650b593d398338678ebb76db7ff14edffd1107",
+      "summary": "Prevents defects observed in production commit `7817233f`: Release SEO Crawl Audit 0.21.0. Unvalidated execution paths cause runtime excepti -> When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/conc",
+      "provenance": {
+        "source_uri": "project://melnixdev-seo-crawl-audit/melnixdev-seo-crawl-audit-learnings.md",
+        "source_version": "7817233f",
+        "observed_at": "2026-12-06T13:26:16.933Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (melnixdev-seo-crawl-audit)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of melnixdev-seo-crawl-audit"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G",
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.65,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T13:26:56.970Z"
     }
   }
 }

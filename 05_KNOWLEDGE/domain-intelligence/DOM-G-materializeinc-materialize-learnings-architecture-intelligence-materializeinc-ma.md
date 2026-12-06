@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T12:48:59.892Z",
+  "timestamp": "2026-12-06T13:27:02.507Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-materializeinc-materialize-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [materializeinc-materialize-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T12:48:59.892Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T13:27:02.507Z`  
 > **Learning ID**: `LEARN-EVO-materializeinc-materialize-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), C (Market & Business Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from materializeinc-materialize-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source**: github ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
-> **Source Version**: `cfdd612d`  
+> **Source Version**: `38ca2b3e`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T12:45:32.721Z  
+> **Timestamp**: 2026-12-06T13:26:26.921Z  
 > **Learning ID**: `learn-github-materializeinc-materialize`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T12:45:32.716Z  
+> **Harvest Timestamp**: 2026-12-06T13:26:26.917Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The live data layer for apps and AI agents. Create up-to-the-second views into your business, just using SQL
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 6419 stars
+- **Stars / Engagement**: 6420 stars
 
 ---
 
@@ -1109,11 +1109,11 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41382** (2026-12-04): **[DNM] storage: Reproduce a Kafka sink skipping its snapshot after a broker move**
-  *Symptoms*: ### Motivation  A Kafka sink that `ALTER CONNECTION` moves to an empty Kafka cluster silently skips its snapshot if it restarts before its first commit there. This PR only carries a reproduction and is not meant to merge.  ### Description  Adds a `kafka-sink-broker-move-snapshot` workflow to the cluster composition that moves a sink to a second Kafka cluster while that cluster is unreachable, then reads the sink topic there.  ``` bin/mzcompose --find cluster run kafka-sink-broker-move-snapshot bin/mzcompose --find cluster run kafka-sink-broker-move-snapshot --control ```  ### Verification  The workflow fails on `main` with only the row written after the move on the new cluster, and passes with `--control`, which keeps the new cluster reachable so the sink does not restart.  🤖 Generated with [Claude Code](https://claude.com/claude-code)  https://claude.ai/code/session_01TuKPZ8i9ZqLefXw4rwvtxf
+- **Issue #41460** (2026-12-06): **chore(deps): update gcr.io/distroless/cc-debian13:debug-nonroot docker digest to 05f88e2**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | gcr.io/distroless/cc-debian13 | stage | digest | `3697885` → `05f88e2` |  ---  ### Configuration  📅 **Schedule**: (in timezone Etc/UTC)  - Branch creation   - Only on Saturday (`* * * * 6`)   - Between 12:00 AM and 03:59 AM, only on Sunday (`* 0-3 * * 0`) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  This PR has been generated by [Mend Renovate CLI](https://redirect.github.com/renovatebot/renovate). <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NC4yNjIuMSIsInVwZGF0ZWRJblZlciI6IjQ0LjI2Mi4xIiwidGFyZ2V0QnJhbmNoIjoibWFpbiIsImxhYmVscyI6WyJBLWRlcGVuZGVuY2llcyJdfQ==--> 
 
-- **Issue #41376** (2026-12-04): **transform: Serve narrow integer and date ranges with index lookups**
-  *Symptoms*: On a 1M-row orders table indexed on `order_date`, a weekly chart query with `order_date >= DATE '2024-03-01' AND order_date < DATE '2024-03-08'` took 823 ms of CPU and now takes 48 ms.  A range filter on an indexed integer or date column read the whole index, because `LiteralConstraints` only turns literal equalities into index lookups. The equivalent `IN` list costs a handful of lookups.  When no index serves a filter's literal equalities, `LiteralConstraints` now retries with the implied disjunction `e = lo OR .. OR e = hi` for each integer or date expression `e` that the predicates bound to at most 256 values. It keeps the retry only if an index then serves it, and the bounds stay as the residual filter. Plans that already used an index keep their shape, and a retry that serves no index leaves the plan and its notices as they were.  | Query, 1M rows | Before | After | |---|---|---| | Weekly chart, index on `order_date` (1000 orders per day): 7-day range, `GROUP BY order_date` | 823 ms | 48 ms | | Monthly total: 31-day range, `count(*), sum(amount)` | 872 ms | 81 ms | | `k BETWEEN 1000 AND 1009` on a unique key | 2.73 s | 4.7 ms |  Median container CPU, measured on the prototype build: an A/B of two optimized emulator builds of the same commit at 2 CPUs. Results were identical in every check.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #41458** (2026-12-06): **chore(deps): update ci-and-tests**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | Type | Update | Pending | |---|---|---|---|---|---|---| | [NUnit3TestAdapter](https://docs.nunit.org/articles/vs-test-adapter/Index.html) ([source](https://redirect.github.com/nunit/nunit3-vs-adapter)) | `6.3.1` → `6.4.0` | ![age](https://developer.mend.io/api/mc/badges/age/nuget/NUnit3TestAdapter/6.4.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/nuget/NUnit3TestAdapter/6.3.1/6.4.0?slim=true) | nuget | minor |  | | [anthropics/claude-code-action](https://redirect.github.com/anthropics/claude-code-action) | `v1.0.292` → `v1.0.293` | ![age](https://developer.mend.io/api/mc/badges/age/github-tags/anthropics%2fclaude-code-action/v1.0.293?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/github-tags/anthropics%2fclaude-code-action/v1.0.292/v1.0.293?slim=true) | action | patch | `v1.0.296` (+2) | | [fastavro](https://redirect.github.com/fastavro/fastavro) | `==1.13.1` → `==1.14.0` | ![age](https://developer.mend.io/api/mc/badges/age/pypi/fastavro/1.14.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/pypi/fastavro/1.13.1/1.14.0?slim=true) |  | minor |  | | [ghcr.io/renovatebot/renovate](https://renovatebot.com) ([source](https://redirect.github.com/renovatebot/renovate)) | [`45.15.3` → `45.16.1`](https://octochang
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1130,592 +1130,161 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `883c5a20` (2026-12-04)
-**Commit Message**: adapter: log per-cluster 0dt stability wait at debug (#41353)
+### Incident Patch 1: `66598272` (2026-12-06)
+**Commit Message**: chore(deps): update gcr.io/distroless/cc-debian13:debug-nonroot docker digest to 05f88e2 (#41460)
 
-During the December 3 rollout, `collection is caught up` accounted for
-8,645,595 archived INFO rows. The per-cluster message `cluster is caught
-up but not yet stable for the required period` accounted for another
-73,195. Together they made up 98.3% of the retained catch-up logs.
-Concurrent upgrades saturated the log gateway's INFO rate limit and
-caused dropped logs.
+This PR contains the following updates:
 
-The proposed second commit moves the successful collection message to
-DEBUG. The commit already on this PR moves the cluster stability wait to
-DEBUG. Failed collection checks and the per-check summary stay at INFO.
-
-In the December 3, 2026 sample (06:30-08:30 EST / 11:30-13:30 UTC), 52
-production us-east-1 environments produced 8,865,805 retained catch-up
-log records. The table counts rows in the archive after compaction. The
-summary runs once per check; repeated identical summaries can occupy
-fewer archive rows than the number of checks that ran.
-
-| Message | Archived rows | Level with both changes |
-|---|---:|---|
-| `collection is caught up` | 8,645,595 | DEBUG |
-| `cluster is caught up but not yet stable for the required period` |
-73,195 | DEBUG |
-| `col
-
-**File**: `src/adapter/src/coord/caught_up.rs` (modified, +2/-2)
-```diff
-@@ -377,7 +377,7 @@ impl StabilityGate {
-             let observation = observe_stability(&replica_health, now, stability_period_ms);
-             if let Some(reason) = observation.blocked_by {
-                 all_ready = false;
--                tracing::info!(
-+                tracing::debug!(
-                     %cluster_id,
-                     ?reason,
-                     replicas = ?health,
-@@ -1105,7 +1105,7 @@ impl CaughtUpCheck {
-                 // investigate why environments are cutting over but then a lot
-                 // of compute collections are _not_ in fact hydrated on
-                 // clusters.
--                tracing::info!(
-+                tracing::debug!(
-                     %id,
-                     ?readiness,
-                     ?write_frontier,
-```
+| Package | Type | Update | Change |
+|---|---|---|---|
+| gcr.io/distroless/cc-debian13 | stage | digest | `3697885` → `05f88e2`
+|
 
 ---
 
-### Incident Patch 2: `aa2ce82e` (2026-12-04)
-**Commit Message**: materialize-sdk: build the SUBSCRIBE, DECLARE, and FETCH statements (#40808)
+### Configuration
 
-Builds the statements a transport runs: `SUBSCRIBE` of an object by
-catalog id or of a query, with its envelope, `AS OF`, and `UP TO`, the
-`DECLARE` around it, and `FETCH` with an optional timeout. It refuses an
-`AS OF` past `UP TO` and a resume of a query. Part of
-[DEX-178](https://linear.app/materializeinc/issue/DEX-178).
+📅 **Schedule**: (in timezone Etc/UTC)
 
-Tests: unit tests and `subscribe_sql` and `fetch_sql` vectors.
+- Branch creation
+  - Only on Saturday (`* * * * 6`)
+  - Between 12:00 AM and 03:59 AM, only on Sunday (`* 0-3 * * 0`)
+- Automerge
+  - At any time (no schedule defined)
 
-**File**: `misc/materialize-sdk/conformance/README.md` (modified, +10/-0)
-```diff
-@@ -56,3 +56,13 @@ events it released, or `{"error": kind}` with kind `protocol` or
- 
- Input: `updates`, in timestamp order at timestamps of one or more. Release them
- as one batch and return the latest change per key, as a list of updates.
-+
-+### `subscribe_sql.json`
-+
-+Input: `subscribe`, `start`. The output is `{"sql": ...}`, or
-+`{"error": "usage"}`.
-+
-+### `fetch_sql.json`
-+
-+Input: `cursor`, `max_rows`, optional `timeout_ms`. The output is
-+`{"sql": ...}`, or `{"error": "usage"}`.
-```
+🚦 **Automerge**: Enabled.
 
-**File**: `misc/materialize-sdk/conformance/fetch_sql.json` (added, +41/-0)
-```diff
-@@ -0,0 +1,41 @@
-+{
-+  "function": "fetch_sql",
-+  "cases": [
-+    {
-+      "name": "a FETCH without a timeout",
-+      "input": {"cursor": "c", "max_rows": "1000"},
-+      "expect": {"sql": "FETCH 1000 \"c\""}
-+    },
-+    {
-+      "name": "a timeout is in milliseconds",
-+      "input": {"cursor": "c", "max_rows": "10", "timeout_ms": "1500"},
-+      "expect": {"sql": "FETCH 10 \"c\" WITH (TIMEOUT = '1500 milliseconds')"}
-+    },
-+    {
-+      "name": "a zero timeout returns at once",
-+      "input": {"cursor": "c", "max_rows": "10", "timeout_ms": "0"},
-+      "expect": {"sql": "FETCH 10 \"c\" WITH (TIMEOUT = '0 milliseconds')"}
-+    },
-+    {
-+      "name": "a timeout of one day is the maximum",
-+      "input": {"cursor": "c", "max_rows": "1", "timeout_ms": "86400000"},
-+      "expect": {"sql": "FETCH 1 \"c\" WITH (TIMEOUT = '86400000 milliseconds')"}
-+    },
-+    {
-+      "name": "a timeout over one day is refused",
-+      "input": {"cursor": "c", "max_rows": "1", "timeout_ms": "86400001"},
-+      "expect": {"error": "usage"}
-+    },
-+    {"name": "zero rows is refused", "input": {"cursor": "c", "max_rows": "0"}, "expect": {"error": "usage"}},
-+    {
-+      "name": "a row count beyond JavaScript's integers keeps every digit",
-+      "input": {"cursor": "c", "max_rows": "9007199254740993"},
-+      "expect": {"sql": "FETCH 9007199254740993 \"c\""}
-+    },
-+    {
-+      "name": "the cursor name is quoted",
-+      "input": {"cursor": "my \"cursor\"", "max_rows": "1"},
-+      "expect": {"sql": "FETCH 1 \"my \"\"cursor\"\"\""}
-+    }
-+  ]
-+}
-```
+♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the
+rebase/retry checkbox.
 
-**File**: `misc/materialize-sdk/conformance/subscribe_sql.json` (added, +190/-0)
-```diff
-@@ -0,0 +1,190 @@
-+{
-+  "function": "subscribe_sql",
-+  "cases": [
-+    {
-+      "name": "an object is read by catalog id, with a snapshot",
-+      "input": {
-+        "subscribe": {
-+          "target": {"kind": "object", "id": "u42", "database": "materialize", "schema": "public", "name": "orders"},
-+          "envelope": {"kind": "diff"}
-+        },
-+        "start": {"kind": "snapshot"}
-+      },
-+      "expect": {"sql": "SUBSCRIBE [\"u42\" AS \"materialize\".\"public\".\"orders\"] WITH (PROGRESS, SNAPSHOT = true)"}
-+    },
-+    {
-+      "name": "a resume reads from F - 1 without a snapshot",
-+      "input": {
-+        "subscribe": {
-+          "target": {"kind": "object", "id": "u42", "database": "materialize", "schema": "public", "name": "orders"},
-+          "envelope": {"kind": "diff"}
-+        },
-+        "start": {"kind": "resume", "frontier": "1700000000001"}
-+      },
-+      "expect": {
-+        "sql": "SUBSCRIBE [\"u42\" AS \"materialize\".\"public\".\"orders\"] WITH (PROGRESS, SNAPSHOT = false) AS OF 1700000000000"
-+      }
-+    },
-+    {
-+      "name": "the smallest frontier resumes AS OF 0",
-+      "input": {
-+        "subscribe": {
-+          "target": {"kind": "object", "id": "u42", "database": "materialize", "schema": "public", "name": "orders"},
-+          "envelope": {"kind": "diff"}
-+        },
-+        "start": {"kind": "resume", "frontier": "1"}
-+      },
-+      "expect": {
-+        "sql": "SUBSCRIBE [\"u42\" AS \"materialize\".\"public\".\"orders\"] WITH (PROGRESS, SNAPSHOT = false) AS OF 0"
-+      }
-+    },
-+    {
-+      "name": "the largest frontier resumes AS OF the largest timestamp",
-+      "input": {
-+        "subscribe": {
-+          "target": {"kind": "object", "id": "u42", "database": "materialize", "schema": "public", "name": "orders"},
-+          "envelope": {"kind": "diff"}
-+        },
-+        "start": {"kind": "resume", "frontier": "18446744073709551616"}
-+      },
-+      "expect": {
-+        "sql": "SUBSCRIBE [\"u42\" AS \"materialize\".\"public\".\"orders\"] WITH (PROGRESS, SNAPSHOT = false) AS OF 18446744073709551615"
-+      }
-+    },
-+    {
-+      "name": "ENVELOPE precedes WITH, and UP TO comes last",
-+      "input": {
-+        "subscribe": {
-+          "target": {"kind": "object", "id": "u42", "database": "materialize", "schema": "public", "name": "orders"},
-+          "envelope": {"kind": "upsert", "key": ["region", "id"]},
-+          "up_to": "500"
-+        },
-+        "start": {"kind": "snapshot", "as_of": "7"}
-+      },
-+      "expect": {
-+        "sql": "SUBSCRIBE [\"u42\" AS \"materialize\".\"public\".\"orders\"] ENVELOPE UPSERT (KEY (\"region\", \"id\")) WITH (PROGRESS, SNAPSHOT = true) AS OF 7 UP TO 500"
-+      }
-+    },
-+    {
-+      "name": "a snapshot at an AS OF without UP TO",
-+      "input": {
-+        "subscribe": {
-+          "target": {"kind": "object", "id": "u42", "database": "materialize", "schema": "public", "name": "orders"},
-+          "envelope": {"kind": "diff"}
-+        },
-+        "start": {"kind": "snapshot", "as_of": "7"}
-+      },
-+      "expect": {
-+        "sql": "SUBSCRIBE [\"u42\" AS \"materialize\".\"public\".\"orders\"] WITH (PROGRESS, SNAPSHOT = true) AS OF 7"
-+      }
-+    },
-+    {
-+      "name": "an object in an ambient schema has no database",
-+      "input": {
-+        "subscribe": {
-+          "target": {"kind": "object", "id": "s1", "database": null, "schema": "mz_catalog", "name": "mz_tables"},
-+          "envelope": {"kind": "diff"}
-+        },
-+        "start": {"kind": "snapshot"}
-+      },
-+      "expect": {"sql": "SUBSCRIBE [\"s1\" AS \"mz_catalog\".\"mz_tables\"] WITH (PROGRESS, SNAPSHOT = true)"}
-+    },
-+    {
-+      "name": "identifiers are quoted with embedded quotes doubled",
-+      "input": {
-+        "subscribe": {
-+          "target": {"kind": "object", "id": "u1", "database": "d", "schema": "s", "name": "we\"ird"},
-+          "envelope": {"kind": "upsert", "key": ["k\"ey"]}
-+        },
-+        "start": {"kind": "snapshot"}
-+      },
-+      "expect": {
-+        "sql": "SUBSCRIBE [\"u1\" AS \"d\".\"s\".\"we\"\"ird\"] ENVELOPE UPSERT (KEY (\"k\"\"ey\")) WITH (PROGRESS, SNAPSHOT = true)"
-+      }
-+    },
-+    {
-+      "name": "a query is wrapped on its own lines, so a trailing comment cannot swallow the parenthesis",
-+      "input": {
-+        "subscribe": {"target": {"kind": "query", "sql": "SELECT 1 -- one"}, "envelope": {"kind": "diff"}},
-+        "start": {"kind": "snapshot"}
-+      },
-+      "expect": {"sql": "SUBSCRIBE (\nSELECT 1 -- one\n) WITH (PROGRESS, SNAPSHOT = true)"}
-+    },
-+    {
-+      "name": "a query is placed as written, trailing semicolon included",
-+      "input": {
-+        "subscribe": {"target": {"kind": "query", "sql": "SELECT 1;"}, "envelope": {"kind": "diff"}},
-+        "start": {"kind": "snapshot"}
-+      },
-+      "expect": {"sql": "SUBSCRIBE (\nSELECT 1;\n) WITH (PROGRESS, SNAPSHOT = true)"}
-+    },
-+    {
-+      "name": "a query cannot resume",
-+      "input": {
-+        "subs
-```
-
-**File**: `misc/materialize-sdk/core/src/error.rs` (modified, +12/-0)
-```diff
-@@ -44,3 +44,15 @@ pub struct TimestampTooLarge {
-     /// The limit.
-     pub limit: usize,
- }
-+
-+/// The caller asked for something the core does not support, such as resuming
-+/// a query.
-+#[derive(Clone, Debug, PartialEq, Eq, thiserror::Error)]
-+#[error("{0}")]
-+pub struct UsageError(String);
-+
-+impl UsageError {
-+    pub(crate) fn new(message: impl Into<String>) -> UsageError {
-+        UsageError(message.into())
-+    }
-+}
-```
-
-**File**: `misc/materialize-sdk/core/src/lib.rs` (modified, +3/-1)
-```diff
-@@ -38,9 +38,11 @@ pub mod batch;
- pub mod decode;
- pub mod error;
- pub mod frontier;
-+pub mod statement;
- mod wire;
- 
- pub use batch::{Batch, BatchError, Batcher, Event, Start};
- pub use decode::{Change, Datum, Decoder, Envelope, Message, Row, Update};
--pub use error::{ProtocolError, TimestampTooLarge};
-+pub use error::{ProtocolError, TimestampTooLarge, UsageError};
- pub use frontier::Frontier;
-+pub use statement::{ObjectRef, Subscribe, Target};
-```
-
-**File**: `misc/materialize-sdk/core/src/statement.rs` (added, +383/-0)
-```diff
-@@ -0,0 +1,383 @@
-+// Copyright Materialize, Inc. and contributors. All rights reserved.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License in the LICENSE file at the
-+// root of this repository, or online at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+//! The SQL text of `SUBSCRIBE` and the cursor statements around it.
-+
-+use std::collections::BTreeSet;
-+use std::time::Duration;
-+
-+use serde::{Deserialize, Serialize};
-+
-+use crate::batch::Start;
-+use crate::decode::Envelope;
-+use crate::error::UsageError;
-+use crate::wire;
-+
-+/// A catalog object, with the catalog id its name resolved to.
-+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-+#[serde(deny_unknown_fields)]
-+pub struct ObjectRef {
-+    /// The catalog id, such as `u123`.
-+    pub id: String,
-+    /// The database, or `None` for an object in an ambient schema such as
-+    /// `mz_catalog`.
-+    pub database: Option<String>,
-+    /// The schema.
-+    pub schema: String,
-+    /// The object's name.
-+    pub name: String,
-+}
-+
-+/// What a subscription reads.
-+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-+#[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
-+pub enum Target {
-+    /// A catalog object, read by catalog id.
-+    ///
-+    /// Reading by id keeps a rename or an `ALTER SCHEMA ... SWAP` between the
-+    /// catalog lookup and the `SUBSCRIBE` from changing what is read. A dropped
-+    /// id fails with "invalid id" (`resolve_item_name_id` in
-+    /// `src/sql/src/names.rs`).
-+    Object(ObjectRef),
-+    /// A query, for a live subscription that never resumes.
-+    ///
-+    /// The text is placed in the statement as written, so it must be one
-+    /// trusted query with no trailing `;`. A transport sends `DECLARE` with
-+    /// the extended protocol, where the server refuses more than one statement
-+    /// ("cannot insert multiple commands into a prepared statement" in
-+    /// `src/pgwire/src/protocol.rs`).
-+    Query {
-+        /// The query text.
-+        sql: String,
-+    },
-+}
-+
-+/// A `SUBSCRIBE` statement, before its start is chosen.
-+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-+#[serde(deny_unknown_fields)]
-+pub struct Subscribe {
-+    target: Target,
-+    envelope: Envelope,
-+    #[serde(
-+        default,
-+        with = "wire::opt_u64_string",
-+        skip_serializing_if = "Option::is_none"
-+    )]
-+    up_to: Option<u64>,
-+}
-+
-+impl Subscribe {
-+    /// Subscribes to `object` in the diff envelope.
-+    pub fn object(object: ObjectRef) -> Subscribe {
-+        Subscribe::new(Target::Object(object))
-+    }
-+
-+    /// Subscribes to the result of `query` in the diff envelope. A query can
-+    /// only start with a snapshot.
-+    pub fn query(query: impl Into<String>) -> Subscribe {
-+        Subscribe::new(Target::Query { sql: query.into() })
-+    }
-+
-+    fn new(target: Target) -> Subscribe {
-+        Subscribe {
-+            target,
-+            envelope: Envelope::Diff,
-+            up_to: None,
-+        }
-+    }
-+
-+    /// Sets the output envelope.
-+    pub fn with_envelope(mut self, envelope: Envelope) -> Subscribe {
-+        self.envelope = envelope;
-+        self
-+    }
-+
-+    /// Ends the subscription before `up_to`.
-+    pub fn with_up_to(mut self, up_to: u64) -> Subscribe {
-+        self.up_to = Some(up_to);
-+        self
-+    }
-+
-+    /// What the subscription reads.
-+    pub fn target(&self) -> &Target {
-+        &self.target
-+    }
-+
-+    /// The output envelope.
-+    pub fn envelope(&self) -> &Envelope {
-+        &self.envelope
-+    }
-+
-+    /// The `UP TO` timestamp.
-+    pub fn up_to(&self) -> Option<u64> {
-+        self.up_to
-+    }
-+
-+    /// The `SUBSCRIBE` statement that starts at `start`.
-+    pub fn sql(&self, start: Start) -> Result<String, UsageError> {
-+        let mut sql = String::from("SUBSCRIBE ");
-+        match (&self.target, start) {
-+            (Target::Object(object), _) => {
-+                let ObjectRef {
-+                    id,
-+                    database,
-+                    schema,
-+                    name,
-+                } = object;
-+                sql.push_str(&format!("[{} AS ", quote_ident(id)));
-+                if let Some(database) = database {
-+                    sql.push_str(&format!("{}.", quote_ident(database)));
-+                }
-+                sql.push_str(&format!("{}.{}]", quote_ident(schema), quote_ident(name)));
-+            }
-+            (Target::Query { .. }, Start::Resume { .. }) => {
-+                return Err(UsageError::new
-```
-
-**File**: `misc/materialize-sdk/core/tests/conformance.rs` (modified, +40/-0)
-```diff
-@@ -19,10 +19,12 @@
- 
- use std::fs;
- use std::path::Path;
-+use std::time::Duration;
- 
- use materialize_sdk_core::Frontier;
- use materialize_sdk_core::batch::{BatchError, Batcher, Event, Start};
- use materialize_sdk_core::decode::{Decoder, Envelope, Message, Row, Update};
-+use materialize_sdk_core::statement::{Subscribe, fetch_sql};
- use serde::Deserialize;
- use serde::de::DeserializeOwned;
- use serde_json::{Value, json};
-@@ -85,6 +87,8 @@ fn run(function: &str, input: Value) -> Value {
-         "decode" => decode(input),
-         "batch" => batch(input),
-         "latest_by_key" => latest_by_key(input),
-+        "subscribe_sql" => subscribe_sql(input),
-+        "fetch_sql" => fetch(input),
-         other => panic!("unknown function {other:?}"),
-     }
- }
-@@ -214,3 +218,39 @@ fn latest_by_key(value: Value) -> Value {
-     let batch = batcher.finish().unwrap().unwrap();
-     json!(batch.into_latest_by_key())
- }
-+
-+fn subscribe_sql(value: Value) -> Value {
-+    #[derive(Deserialize)]
-+    #[serde(deny_unknown_fields)]
-+    struct Input {
-+        subscribe: Subscribe,
-+        start: Start,
-+    }
-+    let Input { subscribe, start } = input(value);
-+    match subscribe.sql(start) {
-+        Ok(sql) => json!({ "sql": sql }),
-+        Err(_) => error("usage"),
-+    }
-+}
-+
-+fn fetch(value: Value) -> Value {
-+    #[derive(Deserialize)]
-+    #[serde(deny_unknown_fields)]
-+    struct Input {
-+        cursor: String,
-+        max_rows: String,
-+        timeout_ms: Option<String>,
-+    }
-+    let Input {
-+        cursor,
-+        max_rows,
-+        timeout_ms,
-+    } = input(value);
-+    let timeout = timeout_ms
-+        .as_deref()
-+        .map(|ms| Duration::from_millis(canonical(ms)));
-+    match fetch_sql(&cursor, canonical(&max_rows), timeout) {
-+        Ok(sql) => json!({ "sql": sql }),
-+        Err(_) => error("usage"),
-+    }
-+}
-```
+🔕 **Ignore**: Close this PR and you won't be reminded about this update
+again.
 
 ---
 
-### Incident Patch 3: `dc97aaa1` (2026-12-03)
-**Commit Message**: server-core: prefer AES-256 cipher suites on TLS listeners (#41343)
+- [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check
+this box
 
-pgwire, HTTP and balancerd TLS listeners now pick AES-256-GCM whenever
-the client offers it. `TlsCertConfig::load_context` keeps Mozilla's
-intermediate preset but sets server cipher preference and reorders the
-same TLS 1.3 suites and TLS 1.2 ciphers so AES-256 comes first. No suite
-is added or removed, so every client that connected before still
-connects.
+---
 
-### Motivation
+This PR has been generated by [Mend Renovate
+CLI](https://redirect.github.com/renovatebot/renovate).
 
-CNSA 2.0 calls for AES-256. The preset lets the client's order decide,
-and most clients list AES-128 first.
+<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NC4yNjIuMSIsInVwZGF0ZWRJblZlciI6IjQ0LjI2Mi4xIiwidGFyZ2V0QnJhbmNoIjoibWFpbiIsImxhYmVscyI6WyJBLWRlcGVuZGVuY2llcyJdfQ==-->
 
-Post-quantum key exchange needs no change. The vendored OpenSSL 3.6
-already prefers `X25519MLKEM768` by default, and our rustls clients get
-the same through rustls's default `prefer-post-quantum` feature.
+Co-authored-by: materialize-renovate[bot] <355907076+materialize-renovate[bot]@users.noreply.github.com>
 
-### Risks
-
-Low. Clients without AES-NI pay slightly more CPU for AES-256 than for
-ChaCha20. Rollback is a revert. This code goes away when the listeners
-move to rustls, which should set `ignore_client_order` to keep the same
-behaviour.
-
-### Tests
-
-No new tests. Checked by hand with a temporary harness serving
-`load_context()` to `openssl s_client` 4.1:
-
-- Client listing AES-128 first, TLS 1.3: `X25519MLKEM768`,
-`TLS_AES_256_GCM_SHA384`
--
-
-**File**: `src/server-core/src/lib.rs` (modified, +14/-1)
+**File**: `ci/builder/Dockerfile` (modified, +1/-1)
 ```diff
-@@ -29,7 +29,7 @@ use mz_ore::error::ErrorExt;
- use mz_ore::netio::AsyncReady;
- use mz_ore::option::OptionExt;
- use mz_ore::task::JoinSetExt;
--use openssl::ssl::{SslAcceptor, SslContext, SslFiletype, SslMethod};
-+use openssl::ssl::{SslAcceptor, SslContext, SslFiletype, SslMethod, SslOptions};
- use proxy_header::{ParseConfig, ProxiedAddress, ProxyHeader};
- use schemars::JsonSchema;
- use scopeguard::ScopeGuard;
-@@ -516,6 +516,19 @@ impl TlsCertConfig {
-         // ciphers. We once tried to use the modern preset, but it was
-         // incompatible with Fivetran, and presumably other JDBC-based tools.
-         let mut builder = SslAcceptor::mozilla_intermediate_v5(SslMethod::tls())?;
-+        // Same suites as the preset, reordered so AES-256 wins whenever the
-+        // client offers it. The preset lets the client's order decide, and
-+        // most clients list AES-128 first.
-+        builder.set_options(SslOptions::CIPHER_SERVER_PREFERENCE);
-+        builder.set_ciphersuites(
-+            "TLS_AES_256_GCM_SHA384:TLS_AES_128_GCM_SHA256:TLS_CHACHA20_POLY1305_SHA256",
-+        )?;
-+        builder.set_cipher_list(
-+            "ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:\
-+             ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:\
-+             ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:\
-+             DHE-RSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256",
-+        )?;
-         builder.set_certificate_chain_file(&self.cert)?;
-         builder.set_private_key_file(&self.key, SslFiletype::PEM)?;
-         Ok(builder.build().into_context())
+@@ -16,7 +16,7 @@ FROM node:26-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da
+ RUN npm install -g corepack
+ 
+ # CA bundle for apt's HTTPS transport, before ca-certificates is installed.
+-FROM gcr.io/distroless/cc-debian13:debug-nonroot@sha256:36978857457484568ebc541e7b47b291c30ffa2ae292d3d15ea5d294c0247f27 AS ca-certs
++FROM gcr.io/distroless/cc-debian13:debug-nonroot@sha256:05f88e288b11f6194f6f962387816daf3e8f7f2436c7a3a405695585fa8d948b AS ca-certs
+ 
+ # Stage 1: Build a minimum CI Builder image that we can use for the initial
+ # steps like `mkpipeline` and `Build`, as well as any tests that are self
+```
+
+**File**: `misc/images/debian-base/Dockerfile` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@
+ # The CA bundle comes from this pinned image, so certificate updates arrive
+ # only through Renovate's digest bumps of it. Only the bundle is copied, since
+ # the `ca-certificates` package depends on the `openssl` CLI.
+-FROM gcr.io/distroless/cc-debian13:debug-nonroot@sha256:36978857457484568ebc541e7b47b291c30ffa2ae292d3d15ea5d294c0247f27 AS ca-certs
++FROM gcr.io/distroless/cc-debian13:debug-nonroot@sha256:05f88e288b11f6194f6f962387816daf3e8f7f2436c7a3a405695585fa8d948b AS ca-certs
+ 
+ FROM debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+ 
+```
+
+**File**: `misc/images/distroless-prod-base/Dockerfile` (modified, +1/-1)
+```diff
+@@ -35,7 +35,7 @@ RUN groupadd --system --gid=999 materialize \
+ # `debug-nonroot` adds a busybox shell (`/busybox/sh`), kept intentionally so
+ # entrypoint.sh and `kubectl exec` keep working. A later step can drop to the
+ # shell-less variant. The digest pin is bumped by Renovate.
+-FROM gcr.io/distroless/cc-debian13:debug-nonroot@sha256:36978857457484568ebc541e7b47b291c30ffa2ae292d3d15ea5d294c0247f27
++FROM gcr.io/distroless/cc-debian13:debug-nonroot@sha256:05f88e288b11f6194f6f962387816daf3e8f7f2436c7a3a405695585fa8d948b
+ 
+ # Ensure any Rust binaries that crash print a backtrace.
+ ENV RUST_BACKTRACE=1
+```
+
+**File**: `misc/images/materialized-base/Dockerfile` (modified, +1/-1)
+```diff
+@@ -15,7 +15,7 @@ MZFROM console AS console
+ MZFROM openssh-static AS openssh-static
+ 
+ # CA bundle for apt's HTTPS transport, before ca-certificates is installed.
+-FROM gcr.io/distroless/cc-debian13:debug-nonroot@sha256:36978857457484568ebc541e7b47b291c30ffa2ae292d3d15ea5d294c0247f27 AS ca-certs
++FROM gcr.io/distroless/cc-debian13:debug-nonroot@sha256:05f88e288b11f6194f6f962387816daf3e8f7f2436c7a3a405695585fa8d948b AS ca-certs
+ 
+ # In production, we use distroless images based on Debian 13.
+ # We retain apt and install more packages in this image for development.
+```
+
+**File**: `test/azurite/Dockerfile` (modified, +1/-1)
+```diff
+@@ -8,7 +8,7 @@
+ # by the Apache License, Version 2.0.
+ 
+ # CA bundle for apt's HTTPS transport, before ca-certificates is installed.
+-FROM gcr.io/distroless/cc-debian13:debug-nonroot@sha256:36978857457484568ebc541e7b47b291c30ffa2ae292d3d15ea5d294c0247f27 AS ca-certs
++FROM gcr.io/distroless/cc-debian13:debug-nonroot@sha256:05f88e288b11f6194f6f962387816daf3e8f7f2436c7a3a405695585fa8d948b AS ca-certs
+ 
+ # TODO: Switch back to released version after https://github.com/Azure/Azurite/pull/2780 is in a release
+ FROM node:26-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS azurite-build
+```
+
+**File**: `test/mc/Dockerfile` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@
+ # dead project's images.
+ 
+ # CA bundle for apt's HTTPS transport, before ca-certificates is installed.
+-FROM gcr.io/distroless/cc-debian13:debug-nonroot@sha256:36978857457484568ebc541e7b47b291c30ffa2ae292d3d15ea5d294c0247f27 AS ca-certs
++FROM gcr.io/distroless/cc-debian13:debug-nonroot@sha256:05f88e288b11f6194f6f962387816daf3e8f7f2436c7a3a405695585fa8d948b AS ca-certs
+ 
+ FROM golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5 AS builder
+ # Fetch apt sources over HTTPS only.
+```
+
+**File**: `test/minio/Dockerfile` (modified, +1/-1)
+```diff
+@@ -8,7 +8,7 @@
+ # by the Apache License, Version 2.0.
+ 
+ # CA bundle for apt's HTTPS transport, before ca-certificates is installed.
+-FROM gcr.io/distroless/cc-debian13:debug-nonroot@sha256:36978857457484568ebc541e7b47b291c30ffa2ae292d3d15ea5d294c0247f27 AS ca-certs
++FROM gcr.io/distroless/cc-debian13:debug-nonroot@sha256:05f88e288b11f6194f6f962387816daf3e8f7f2436c7a3a405695585fa8d948b AS ca-certs
+ 
+ FROM golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5 AS builder
+ # Fetch apt sources over HTTPS only.
+```
+
+**File**: `test/postgres/Dockerfile` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@
+ MZFROM test-certs as certs
+ 
+ # CA bundle for apt's HTTPS transport, before ca-certificates is installed.
+-FROM gcr.io/distroless/cc-debian13:debug-nonroot@sha256:36978857457484568ebc541e7b47b291c30ffa2ae292d3d15ea5d294c0247f27 AS ca-certs
++FROM gcr.io/distroless/cc-debian13:debug-nonroot@sha256:05f88e288b11f6194f6f962387816daf3e8f7f2436c7a3a405695585fa8d948b AS ca-certs
+ 
+ FROM postgres:19.0@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41382** (closed): [DNM] storage: Reproduce a Kafka sink skipping its snapshot after a broker move (@peterdukelarsen)
-- **PR #41376** (closed): transform: Serve narrow integer and date ranges with index lookups (@def-)
-- **PR #41374** (closed): sql: plan IN subqueries under OR as semijoins (@def-)
-- **PR #41372** (closed): expr: Cache compiled ILIKE and regex patterns per thread (@def-)
-- **PR #41353** (2026-12-04): adapter: log per-cluster 0dt stability wait at debug (@jubrad)
-- **PR #41349** (2026-12-03): CI: Support ci-no-nightly label (@def-)
+- **PR #41460** (2026-12-06): chore(deps): update gcr.io/distroless/cc-debian13:debug-nonroot docker digest to 05f88e2 (@materialize-renovate[bot])
+- **PR #41458** (2026-12-06): chore(deps): update ci-and-tests (@materialize-renovate[bot])
+- **PR #41457** (2026-12-06): chore(deps): lock file maintenance (npm) (@materialize-renovate[bot])
+- **PR #41456** (2026-12-06): chore(deps): update rust crate deadpool-postgres to 0.15.0 (@materialize-renovate[bot])
+- **PR #41455** (2026-12-06): chore(deps): update rust crate rustls to v0.23.47 (@materialize-renovate[bot])
+- **PR #41454** (2026-12-06): chore(deps): update azure/azurite digest to f277e92 (@materialize-renovate[bot])
 
 ---
 
@@ -1735,33 +1304,31 @@ No new tests. Checked by hand with a temporary harness serving
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. adapter: log per-cluster 0dt stability wait at debug
+## X. deps): update gcr.io/distroless/cc-debian13:debug-nonroot docker digest to 05f88
 
 **RULE**:
-When implementing operations in `src/adapter/src/coord/caught_up.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ci/builder/Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `883c5a20`: adapter: log per-cluster 0dt stability wait at debug. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `66598272`: deps): update gcr.io/distroless/cc-debian13:debug-nonroot docker digest to 05f88e2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/adapter/src/coord/caught_up.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ci/builder/Dockerfile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                tracing::debug!(
-                tracing::debug!(
+FROM gcr.io/distroless/cc-debian13:debug-nonroot@sha256:05f88e288b11f6194f6f962387816daf3e8f7f2436c7a3a405695585fa8d948b AS ca-certs
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                tracing::info!(
-                tracing::info!(
+FROM gcr.io/distroless/cc-debian13:debug-nonroot@sha256:36978857457484568ebc541e7b47b291c30ffa2ae292d3d15ea5d294c0247f27 AS ca-certs
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `883c5a20` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `66598272` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

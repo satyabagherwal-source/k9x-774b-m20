@@ -1763,10 +1763,10 @@
     "repository": "MelnixDev/seo-crawl-audit",
     "platform": "github",
     "sourceUrl": "https://github.com/MelnixDev/seo-crawl-audit",
-    "sourceVersion": "25fd1633",
+    "sourceVersion": "7817233f",
     "license": "MIT",
-    "contentHash": "1b96dd0698fc4b1dbbfe6764c1f59b863ee831aa7614a7ebd251d2558592dce3",
-    "lastHarvestedAt": "2026-12-02T12:41:48.777Z",
+    "contentHash": "d50d02b72ddb6f1d436a2481ab11e6dcf22fbf2d90a088cf7d5ef5c98464ee30",
+    "lastHarvestedAt": "2026-12-06T13:26:17.579Z",
     "learningId": "learn-github-melnixdev-seo-crawl-audit"
   },
   "istifano-seo-auditor": {
@@ -3923,10 +3923,10 @@
     "repository": "MaterializeInc/materialize",
     "platform": "github",
     "sourceUrl": "https://github.com/MaterializeInc/materialize",
-    "sourceVersion": "ee52b9a7",
+    "sourceVersion": "38ca2b3e",
     "license": "NOASSERTION",
-    "contentHash": "9b09b445d17b92f0a5f6b8c947157bbe0f031ae243772ec3a4e6e93893d82e53",
-    "lastHarvestedAt": "2026-12-05T12:51:27.285Z",
+    "contentHash": "ee83da7e4d6423f75cf7e2ca57d3c113efdff50dadc71208b5ca831ce55e4878",
+    "lastHarvestedAt": "2026-12-06T13:26:28.169Z",
     "learningId": "learn-github-materializeinc-materialize"
   },
   "react-bootstrap-react-bootstrap": {
@@ -6463,10 +6463,10 @@
     "repository": "temporalio/temporal",
     "platform": "github",
     "sourceUrl": "https://github.com/temporalio/temporal",
-    "sourceVersion": "20a637ed",
+    "sourceVersion": "c973d3f2",
     "license": "MIT",
-    "contentHash": "697c6b9c62d44a1739123ffc69edf2cfc5eca84fde9ed070f5f3e6406970f0a4",
-    "lastHarvestedAt": "2026-12-05T15:03:11.675Z",
+    "contentHash": "be391f4758632399d491c6a8d92ccc60bc51bd922b841c07deb3f865bd987772",
+    "lastHarvestedAt": "2026-12-06T13:26:23.457Z",
     "learningId": "learn-github-temporalio-temporal"
   },
   "mintplex-labs-anything-llm": {

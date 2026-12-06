@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T13:05:41.023Z",
+  "last_updated": "2026-12-06T13:27:02.629Z",
   "directives": [
     {
       "id": "CD-001",
@@ -114273,6 +114273,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7B1547-update-dependency-com-android-tools-buil.md",
       "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-LC8C",
+      "directive_title": "Release SEO Crawl Audit 0.21.0",
+      "source_repo": "melnixdev-seo-crawl-audit-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LC8C-release-seo-crawl-audit-0-21-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-LD7J",
+      "directive_title": "Enable time skipping for CHASM Nexus retry backoff",
+      "source_repo": "temporalio-temporal-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LD7J-enable-time-skipping-for-chasm-nexus-retry-backoff.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-KOS5",
+      "directive_title": "update gcr.io/distroless/cc-debian13:debug-nonroot docker digest to 05f88",
+      "source_repo": "MaterializeInc/materialize",
+      "source_commit": "38ca2b3e",
+      "staged_file": "11_INBOX/candidate-directives/CD-KOS5-update-gcr-io-distroless-cc-debian13-debug-nonroot-docker-digest-to-05f88.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-06",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-REV-80D5F3",
+      "directive_title": "Enable time skipping for CHASM Nexus retry backoff",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "temporalio-temporal",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-80D5F3-enable-time-skipping-for-chasm-nexus-ret.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-LF50",
+      "directive_title": "deps): update gcr.io/distroless/cc-debian13:debug-nonroot docker digest to 05f88",
+      "source_repo": "materializeinc-materialize-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LF50-deps-update-gcr-io-distroless-cc-debian13-debug-nonroot-docker-digest-to-05f88.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "L"
     }
   ]
 }

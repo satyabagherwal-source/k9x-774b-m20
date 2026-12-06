@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T13:05:31.613Z",
-    "lastVerified": "2026-12-06T13:05:31.613Z",
+    "lastChecked": "2026-12-06T13:26:31.888Z",
+    "lastVerified": "2026-12-06T13:26:31.888Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -208,9 +208,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-06T05:36:24.363Z",
+    "lastChecked": "2026-12-06T13:26:18.840Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-06T05:36:24.363Z"
+    "lastVerified": "2026-12-06T13:26:18.840Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -233,9 +233,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-06T11:45:56.031Z",
+    "lastChecked": "2026-12-06T13:26:23.604Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-06T11:45:56.031Z"
+    "lastVerified": "2026-12-06T13:26:23.604Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1730,9 +1730,9 @@
   "infinitered-reactotron": {
     "name": "reactotron",
     "officialUrl": "https://github.com/infinitered/reactotron",
-    "lastChecked": "2026-12-03T20:36:35.718Z",
+    "lastChecked": "2026-12-06T13:26:13.751Z",
     "revisionIdentifier": "acdd7c73",
-    "lastVerified": "2026-12-03T20:36:35.718Z"
+    "lastVerified": "2026-12-06T13:26:13.751Z"
   },
   "loft-sh-vcluster": {
     "name": "vcluster",
@@ -3011,12 +3011,12 @@
     "revisionIdentifier": "bea6675e"
   },
   "asciinema-asciinema": {
-    "name": "asciinema/asciinema",
+    "name": "asciinema",
     "officialUrl": "https://github.com/asciinema/asciinema",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T06:08:46.328Z",
-    "lastVerified": "2026-12-05T06:08:46.328Z",
+    "lastChecked": "2026-12-06T13:26:08.616Z",
+    "lastVerified": "2026-12-06T13:26:08.616Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-asciinema-asciinema",
@@ -3025,7 +3025,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "563c3a05"
   },
   "hf-alissonerdx-bfs-best-face-swap": {
     "name": "Alissonerdx/BFS-Best-Face-Swap",
@@ -4345,14 +4346,14 @@
     "officialUrl": "https://github.com/MaterializeInc/materialize",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T12:51:25.897Z",
-    "lastVerified": "2026-12-05T12:51:25.897Z",
+    "lastChecked": "2026-12-06T13:26:26.917Z",
+    "lastVerified": "2026-12-06T13:26:26.917Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-materializeinc-materialize",
-    "contentHash": "9b09b445d17b92f0a5f6b8c947157bbe0f031ae243772ec3a4e6e93893d82e53",
+    "contentHash": "ee83da7e4d6423f75cf7e2ca57d3c113efdff50dadc71208b5ca831ce55e4878",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7000,14 +7001,14 @@
     "officialUrl": "https://github.com/temporalio/temporal",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T15:03:10.137Z",
-    "lastVerified": "2026-12-05T15:03:10.137Z",
+    "lastChecked": "2026-12-06T13:26:22.225Z",
+    "lastVerified": "2026-12-06T13:26:22.225Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-temporalio-temporal",
-    "contentHash": "697c6b9c62d44a1739123ffc69edf2cfc5eca84fde9ed070f5f3e6406970f0a4",
+    "contentHash": "be391f4758632399d491c6a8d92ccc60bc51bd922b841c07deb3f865bd987772",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9217,12 +9218,12 @@
     "officialUrl": "https://github.com/MelnixDev/seo-crawl-audit",
     "sourceType": "github",
     "technology": "JavaScript",
-    "lastChecked": "2026-12-02T12:41:48.016Z",
-    "lastVerified": "2026-12-02T12:41:48.016Z",
+    "lastChecked": "2026-12-06T13:26:16.740Z",
+    "lastVerified": "2026-12-06T13:26:16.740Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-melnixdev-seo-crawl-audit",
-    "contentHash": "1b96dd0698fc4b1dbbfe6764c1f59b863ee831aa7614a7ebd251d2558592dce3",
+    "contentHash": "d50d02b72ddb6f1d436a2481ab11e6dcf22fbf2d90a088cf7d5ef5c98464ee30",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,

@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-06T12:42:08.370Z",
+  "updated_at": "2026-12-06T13:26:57.000Z",
   "statistics": {
-    "total_nodes": 792,
-    "total_edges": 297,
+    "total_nodes": 793,
+    "total_edges": 299,
     "domain_distribution": {
       "D": 439,
       "M": 1,
       "H": 175,
-      "J": 25,
+      "J": 26,
       "K": 60,
       "L": 14,
       "G": 1,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 290,
+      "CONSTRAINED_BY_ARCHITECTURE": 292,
       "VERIFIED_BY_TEST": 3,
       "STYLED_BY_DESIGN": 4
     }
@@ -17667,6 +17667,30 @@
       ],
       "created_at": "2026-12-06T12:42:08.370Z",
       "updated_at": "2026-12-06T12:42:08.370Z"
+    },
+    "DOM-J-774AE610": {
+      "id": "DOM-J-774AE610",
+      "domain": "J",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Release SEO Crawl Audit 0.21.0",
+      "summary": "Prevents defects observed in production commit `7817233f`: Release SEO Crawl Audit 0.21.0. Unvalidated execution paths cause runtime excepti -> When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/conc",
+      "confidence": 0.65,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://melnixdev-seo-crawl-audit/melnixdev-seo-crawl-audit-learnings.md",
+        "source_version": "7817233f",
+        "observed_at": "2026-12-06T13:26:16.933Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (melnixdev-seo-crawl-audit)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "J",
+        "Search & Distribution Intelligence",
+        "G",
+        "K"
+      ],
+      "created_at": "2026-12-06T13:26:57.000Z",
+      "updated_at": "2026-12-06T13:26:57.000Z"
     }
   },
   "edges": [
@@ -20639,6 +20663,26 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-L-57C26AD4 [L] with Domain K",
       "created_at": "2026-12-06T11:04:24.099Z"
+    },
+    {
+      "id": "EDGE-EB2CF3D7BB6C",
+      "sourceId": "DOM-J-774AE610",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-J-774AE610 [J] with Domain G",
+      "created_at": "2026-12-06T13:26:57.000Z"
+    },
+    {
+      "id": "EDGE-CD54FB4FFA37",
+      "sourceId": "DOM-J-774AE610",
+      "targetId": "NODE-K-domain-bridge-k",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-J-774AE610 [J] with Domain K",
+      "created_at": "2026-12-06T13:26:57.000Z"
     }
   ]
 }
