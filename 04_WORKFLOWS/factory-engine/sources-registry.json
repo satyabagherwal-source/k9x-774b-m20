@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T21:19:50.750Z",
-    "lastVerified": "2026-12-06T21:19:50.750Z",
+    "lastChecked": "2026-12-06T21:30:12.289Z",
+    "lastVerified": "2026-12-06T21:30:12.289Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -234,9 +234,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-06T20:40:19.027Z",
+    "lastChecked": "2026-12-06T21:30:12.277Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-06T20:40:19.027Z"
+    "lastVerified": "2026-12-06T21:30:12.277Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -569,8 +569,8 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T14:39:51.187Z",
-    "lastVerified": "2026-12-06T14:39:51.187Z",
+    "lastChecked": "2026-12-06T21:30:07.179Z",
+    "lastVerified": "2026-12-06T21:30:07.179Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -2271,9 +2271,9 @@
   "kubeedge-kubeedge": {
     "name": "kubeedge",
     "officialUrl": "https://github.com/kubeedge/kubeedge",
-    "lastChecked": "2026-12-05T21:18:11.027Z",
+    "lastChecked": "2026-12-06T21:30:04.609Z",
     "revisionIdentifier": "116fd32b",
-    "lastVerified": "2026-12-05T21:18:11.027Z"
+    "lastVerified": "2026-12-06T21:30:04.609Z"
   },
   "mitmproxy-mitmproxy": {
     "name": "mitmproxy",
@@ -3988,9 +3988,9 @@
   "react-native-image-picker-react-native-image-picker": {
     "name": "react-native-image-picker",
     "officialUrl": "https://github.com/react-native-image-picker/react-native-image-picker",
-    "lastChecked": "2026-12-04T02:22:52.034Z",
+    "lastChecked": "2026-12-06T21:30:02.099Z",
     "revisionIdentifier": "61c0cd41",
-    "lastVerified": "2026-12-04T02:22:52.034Z"
+    "lastVerified": "2026-12-06T21:30:02.099Z"
   },
   "go-chassis-go-chassis": {
     "name": "go-chassis",
@@ -4850,12 +4850,12 @@
     "lastVerified": "2026-12-06T16:12:41.485Z"
   },
   "grpc-grpc-rust": {
-    "name": "grpc/grpc-rust",
+    "name": "grpc-rust",
     "officialUrl": "https://github.com/grpc/grpc-rust",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T12:40:54.940Z",
-    "lastVerified": "2026-12-05T12:40:54.940Z",
+    "lastChecked": "2026-12-06T21:29:57.111Z",
+    "lastVerified": "2026-12-06T21:29:57.111Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-grpc-grpc-rust",
@@ -4864,7 +4864,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "d9304863"
   },
   "hf-openai-gpt-oss-20b": {
     "name": "openai/gpt-oss-20b",
@@ -6402,9 +6403,9 @@
   "lindb-lindb": {
     "name": "lindb",
     "officialUrl": "https://github.com/lindb/lindb",
-    "lastChecked": "2026-12-05T19:40:36.994Z",
+    "lastChecked": "2026-12-06T21:30:09.592Z",
     "revisionIdentifier": "612070e1",
-    "lastVerified": "2026-12-05T19:40:36.994Z"
+    "lastVerified": "2026-12-06T21:30:09.592Z"
   },
   "golutra-golutra": {
     "name": "golutra",
@@ -9852,9 +9853,9 @@
   "indexcraft-ai-seo-audit-agent": {
     "name": "ai-seo-audit-agent",
     "officialUrl": "https://github.com/indexcraft/ai-seo-audit-agent",
-    "lastChecked": "2026-12-02T18:07:57.528Z",
+    "lastChecked": "2026-12-06T21:29:59.643Z",
     "revisionIdentifier": "20d2e73081",
-    "lastVerified": "2026-12-02T18:07:57.528Z"
+    "lastVerified": "2026-12-06T21:29:59.643Z"
   },
   "sayaka-sh-spmp": {
     "name": "spmp",
