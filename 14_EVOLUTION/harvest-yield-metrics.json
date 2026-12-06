@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T11:03:50.991Z",
-  "total_cycles_completed": 15779,
-  "total_learnings_persisted": 15779,
-  "total_rules_promoted": 13655,
+  "last_updated": "2026-12-06T11:28:46.029Z",
+  "total_cycles_completed": 15781,
+  "total_learnings_persisted": 15781,
+  "total_rules_promoted": 13659,
   "history": [
-    {
-      "timestamp": "2026-12-05T18:52:35.537Z",
-      "repository": "Tongyi-MAI/Z-Image-Turbo",
-      "learningId": "learn-huggingface-tongyi-mai-z-image-turbo",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T18:52:54.213Z",
-      "repository": "GreptimeTeam/greptimedb",
-      "learningId": "learn-github-greptimeteam-greptimedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T19:05:30.067Z",
       "repository": "openai/gpt-oss-120b",
@@ -1403,6 +1389,20 @@
       "repository": "karakeep-app/karakeep",
       "learningId": "learn-github-karakeep-app-karakeep",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T11:25:29.096Z",
+      "repository": "maotoumao/MusicFree",
+      "learningId": "learn-github-maotoumao-musicfree",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T11:28:46.029Z",
+      "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

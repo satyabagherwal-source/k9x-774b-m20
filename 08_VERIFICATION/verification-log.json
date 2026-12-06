@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-KUV1",
-    "timestamp": "2026-12-04T19:55:10.525Z",
-    "repository": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
-    "learningId": "learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored",
-    "contentHash": "4ee726ce0101e0441383943d2c9e52ecc762adfc3b90b093bbae5a13c055fc81",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-L23A",
-    "timestamp": "2026-12-04T19:55:19.894Z",
-    "repository": "projectdiscovery/nuclei",
-    "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "9b9c0dfff88586630927fbb9bfe6a95c17759725643e8227e06546cb6a5a81db",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-L562",
     "timestamp": "2026-12-04T19:55:23.882Z",
     "repository": "GreptimeTeam/greptimedb",
@@ -7492,6 +7462,36 @@
     "contentHash": "992713d49dcdd284c183c2dce0a990c0d950d6de3f242c363fdd6559e8ceeb39",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-93EL",
+    "timestamp": "2026-12-06T11:25:29.085Z",
+    "repository": "maotoumao/MusicFree",
+    "learningId": "learn-github-maotoumao-musicfree",
+    "contentHash": "9fd881befc911b379848832325014afbfa3744079be53bd619b01866af31f941",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-DBCY",
+    "timestamp": "2026-12-06T11:28:46.018Z",
+    "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
+    "contentHash": "dd8512786d49215eeefff21d0123e64dc538beb72b2e97e0fa042d2d45d5c432",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

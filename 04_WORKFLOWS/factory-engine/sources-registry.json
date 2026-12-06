@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T11:03:55.701Z",
-    "lastVerified": "2026-12-06T11:03:55.701Z",
+    "lastChecked": "2026-12-06T11:28:50.364Z",
+    "lastVerified": "2026-12-06T11:28:50.364Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -144,8 +144,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T09:55:07.439Z",
-    "lastVerified": "2026-12-06T09:55:07.439Z",
+    "lastChecked": "2026-12-06T11:25:33.450Z",
+    "lastVerified": "2026-12-06T11:25:33.450Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1326,14 +1326,14 @@
     "officialUrl": "https://github.com/maotoumao/MusicFree",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-03T19:41:50.800Z",
-    "lastVerified": "2026-12-03T19:41:50.800Z",
+    "lastChecked": "2026-12-06T11:25:27.316Z",
+    "lastVerified": "2026-12-06T11:25:27.316Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-maotoumao-musicfree",
-    "contentHash": "3c7d2e50d638c91834614618114225051e0e5467c30b707feb474f9b898dfc34",
+    "contentHash": "9fd881befc911b379848832325014afbfa3744079be53bd619b01866af31f941",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 13,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2114,8 +2114,8 @@
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T04:41:10.864Z",
-    "lastVerified": "2026-12-06T04:41:10.865Z",
+    "lastChecked": "2026-12-06T11:25:28.549Z",
+    "lastVerified": "2026-12-06T11:25:28.549Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
@@ -2872,9 +2872,9 @@
   "rigellute-spotify-tui": {
     "name": "spotify-tui",
     "officialUrl": "https://github.com/Rigellute/spotify-tui",
-    "lastChecked": "2026-12-05T05:37:24.665Z",
+    "lastChecked": "2026-12-06T11:25:18.394Z",
     "revisionIdentifier": "c4dcf6b9",
-    "lastVerified": "2026-12-05T05:37:24.665Z"
+    "lastVerified": "2026-12-06T11:25:18.394Z"
   },
   "hf-xiaomimimo-mimo-v2.6-pro-rl": {
     "name": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
@@ -4045,9 +4045,9 @@
   "neural-maze-ava-whatsapp-agent-course": {
     "name": "ava-whatsapp-agent-course",
     "officialUrl": "https://github.com/neural-maze/ava-whatsapp-agent-course",
-    "lastChecked": "2026-12-05T11:59:08.988Z",
+    "lastChecked": "2026-12-06T11:25:31.082Z",
     "revisionIdentifier": "338fd687",
-    "lastVerified": "2026-12-05T11:59:08.988Z"
+    "lastVerified": "2026-12-06T11:25:31.082Z"
   },
   "svenstaro-miniserve": {
     "name": "miniserve",
@@ -6667,9 +6667,9 @@
   "databricks-click": {
     "name": "click",
     "officialUrl": "https://github.com/databricks/click",
-    "lastChecked": "2026-12-05T13:49:22.630Z",
+    "lastChecked": "2026-12-06T11:25:25.928Z",
     "revisionIdentifier": "47ff7d1b",
-    "lastVerified": "2026-12-05T13:49:22.630Z"
+    "lastVerified": "2026-12-06T11:25:25.928Z"
   },
   "mariadb-server": {
     "name": "server",
@@ -9021,13 +9021,13 @@
     "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-02T11:55:12.822Z",
-    "lastVerified": "2026-12-02T11:55:12.822Z",
+    "lastChecked": "2026-12-06T11:25:21.685Z",
+    "lastVerified": "2026-12-06T11:25:21.685Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
-    "contentHash": "c3d7b3d76447567fed6f9de34cf6bcd20a73f9c8d4efb46185bf8ab5bb79e743",
-    "promotedRulesCount": 0,
+    "contentHash": "dd8512786d49215eeefff21d0123e64dc538beb72b2e97e0fa042d2d45d5c432",
+    "promotedRulesCount": 3,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

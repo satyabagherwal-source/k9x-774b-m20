@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T11:04:27.589Z",
-  "total_records": 3498,
+  "last_updated": "2026-12-06T11:28:56.825Z",
+  "total_records": 3500,
   "domains": {
     "A": {
       "total": 34,
@@ -1352,7 +1352,7 @@
       ]
     },
     "F": {
-      "total": 153,
+      "total": 154,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1506,7 +1506,8 @@
         "domain_intelligence-design-intelligence-storybookjs-storybook-core-invariants",
         "domain_intelligence-design-intelligence-storybookjs-storybook-learnings-core-invariants",
         "DOM-F-E1B1C6BF",
-        "DOM-F-3A08EEDB"
+        "DOM-F-3A08EEDB",
+        "domain_intelligence-design-intelligence-deepseek-ai-deepseek-v4-1-flash-1017-core-invariants"
       ]
     },
     "G": {
@@ -2078,7 +2079,7 @@
       ]
     },
     "H": {
-      "total": 876,
+      "total": 877,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2955,7 +2956,8 @@
         "DOM-H-AC73FDC7",
         "DOM-H-783DBB12",
         "DOM-H-99C35B7C",
-        "DOM-H-72C72D78"
+        "DOM-H-72C72D78",
+        "domain_intelligence-technical-construction-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-lear"
       ]
     },
     "I": {
@@ -19148,8 +19150,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "9c27e53236648f9e4d1d8e337837944fb509f256418bff38c18cfb2a3fe0c807",
-      "created_at": "2026-12-06T09:31:29.376Z"
+      "content_hash": "017621488398a7e71e464e7458a44740b099618cd6d21d0b58d2d4cc75043db1",
+      "created_at": "2026-12-06T11:28:56.825Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -56212,8 +56214,8 @@
       "title": "Technical Construction Intelligence: maotoumao/MusicFree Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-maotoumao-musicfree-technical-construction-intelligence-maotoumao-musicfree-core.md",
       "repository": "maotoumao/MusicFree",
-      "content_hash": "5184994a1478e48c0572b7a2a599f922f18b4b1912293b9a83a6218b84331cea",
-      "created_at": "2026-12-03T19:41:52.752Z"
+      "content_hash": "4fae8d20867c3af1cc367102902cb9166e0cd192d9635310e7de0a1604cefc02",
+      "created_at": "2026-12-06T11:25:29.792Z"
     },
     "domain_intelligence-technical-construction-intelligence-maotoumao-musicfree-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-maotoumao-musicfree-learnings-core-invariant",
@@ -56221,8 +56223,8 @@
       "title": "Technical Construction Intelligence: maotoumao-musicfree-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-maotoumao-musicfree-learnings-technical-construction-intelligence-maotoumao-musi.md",
       "repository": "maotoumao-musicfree-learnings",
-      "content_hash": "14efd05447b6a504d5d7bb54fa5d32a4d7ebc94e137450f2035917c86ebf4427",
-      "created_at": "2026-12-03T19:42:03.349Z"
+      "content_hash": "b49a121c564598cd29fb98b2dd9ec3096e257943a6a24a36de205a4ab17d8237",
+      "created_at": "2026-12-06T11:28:54.502Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openuncensored-ergo-uncensored-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openuncensored-ergo-uncensored-core-invariants",
@@ -60954,6 +60956,24 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-06T11:04:24.061Z"
+    },
+    "domain_intelligence-design-intelligence-deepseek-ai-deepseek-v4-1-flash-1017-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-deepseek-ai-deepseek-v4-1-flash-1017-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: deepseek-ai/DeepSeek-V4.1-Flash-1017 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-deepseek-ai-deepseek-v4-1-flash-1017-design-intelligence-deepseek-ai-deepseek.md",
+      "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "content_hash": "2832d6bd4b4a4e47a862b80a700e16e53acfbe60b2e544e31b499a89ee6fb2d8",
+      "created_at": "2026-12-06T11:28:46.756Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-lear": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-lear",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-deepseek-ai-deepseek-v4-1-flash-1017-learnings-technical-construction-intelli.md",
+      "repository": "hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings",
+      "content_hash": "60fd5c300d83d6be5582feb82c40e3165b7af84bae577b68026c8bbb2890488a",
+      "created_at": "2026-12-06T11:28:52.035Z"
     }
   }
 }

@@ -16723,3 +16723,5 @@ Every entry in this ledger must capture:
 | `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `b5810043` | Multi-dimensional audit evidence | 2026-12-06T11:03:45.533Z |
 | `learn-github-karakeep-app-karakeep` | `https://github.com/karakeep-app/karakeep` | `481c712e` | Multi-dimensional audit evidence | 2026-12-06T11:03:50.985Z |
 | `learn-dom-l-57c26ad4` | `project://1jehuang-jcode` | `b5810043` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/1jehuang-jcode-learnings.md` | 2026-12-06T11:04:24.103Z |
+| `learn-github-maotoumao-musicfree` | `https://github.com/maotoumao/MusicFree` | `1726da1e` | Multi-dimensional audit evidence | 2026-12-06T11:25:29.090Z |
+| `learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-06T11:28:46.023Z |

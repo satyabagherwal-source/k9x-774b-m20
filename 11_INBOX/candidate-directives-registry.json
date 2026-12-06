@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T11:04:27.314Z",
+  "last_updated": "2026-12-06T11:28:55.040Z",
   "directives": [
     {
       "id": "CD-001",
@@ -114021,6 +114021,66 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-06",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-DHMI",
+      "directive_title": "修复旧版下载播放与插件说明并支持双语更新",
+      "source_repo": "maotoumao-musicfree-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DHMI-.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-E77D7C",
+      "directive_title": "Layer-Dependent Compressed RoPE Theta Drift (BUG-DS41-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-deepseek-ai-deepseek-v4.1-flash-1017",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E77D7C-layer-dependent-compressed-rope-theta-dr.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-DF97",
+      "directive_title": "Doubly-Stochastic Optimal Transport Routing (Sinkhorn Balance Invariant)",
+      "source_repo": "hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DF97-doubly-stochastic-optimal-transport-routing-sinkhorn-balance-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-DF98",
+      "directive_title": "Extreme YaRN RoPE Base Frequency Dynamic Invariant",
+      "source_repo": "hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DF98-extreme-yarn-rope-base-frequency-dynamic-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-30D79C",
+      "directive_title": "修复旧版下载播放与插件说明并支持双语更新",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "maotoumao-musicfree",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-30D79C--.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-48F898",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-48F898-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-06"
     }
   ]
 }

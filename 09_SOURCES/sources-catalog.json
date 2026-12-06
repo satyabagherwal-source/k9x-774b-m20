@@ -1695,8 +1695,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "sourceVersion": "hf-deepseek-ai-deepseek-v4.1-flash-1017",
     "license": "Open-Source",
-    "contentHash": "c3d7b3d76447567fed6f9de34cf6bcd20a73f9c8d4efb46185bf8ab5bb79e743",
-    "lastHarvestedAt": "2026-12-02T11:55:13.586Z",
+    "contentHash": "dd8512786d49215eeefff21d0123e64dc538beb72b2e97e0fa042d2d45d5c432",
+    "lastHarvestedAt": "2026-12-06T11:28:46.023Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017"
   },
   "tw93-pake": {
@@ -2553,10 +2553,10 @@
     "repository": "maotoumao/MusicFree",
     "platform": "github",
     "sourceUrl": "https://github.com/maotoumao/MusicFree",
-    "sourceVersion": "2d461dc4",
+    "sourceVersion": "1726da1e",
     "license": "AGPL-3.0",
-    "contentHash": "3c7d2e50d638c91834614618114225051e0e5467c30b707feb474f9b898dfc34",
-    "lastHarvestedAt": "2026-12-03T19:41:52.185Z",
+    "contentHash": "9fd881befc911b379848832325014afbfa3744079be53bd619b01866af31f941",
+    "lastHarvestedAt": "2026-12-06T11:25:29.090Z",
     "learningId": "learn-github-maotoumao-musicfree"
   },
   "nats-io-nats.go": {

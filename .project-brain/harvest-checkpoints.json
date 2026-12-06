@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T11:03:50.994Z",
+  "last_updated": "2026-12-06T11:28:46.034Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2676,14 +2676,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
-      "content_hash": "c3d7b3d76447567fed6f9de34cf6bcd20a73f9c8d4efb46185bf8ab5bb79e743",
-      "verified_at": "2026-12-02T11:55:13.595Z",
+      "content_hash": "dd8512786d49215eeefff21d0123e64dc538beb72b2e97e0fa042d2d45d5c432",
+      "verified_at": "2026-12-06T11:28:46.033Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T11:55:13.595Z"
+      "last_updated": "2026-12-06T11:28:46.033Z"
     },
     "tw93/Pake": {
       "repository": "tw93/Pake",
@@ -3966,14 +3966,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-maotoumao-musicfree",
-      "content_hash": "3c7d2e50d638c91834614618114225051e0e5467c30b707feb474f9b898dfc34",
-      "verified_at": "2026-12-03T19:41:52.193Z",
+      "content_hash": "9fd881befc911b379848832325014afbfa3744079be53bd619b01866af31f941",
+      "verified_at": "2026-12-06T11:25:29.100Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T19:41:52.193Z"
+      "last_updated": "2026-12-06T11:25:29.100Z"
     },
     "nats-io/nats.go": {
       "repository": "nats-io/nats.go",

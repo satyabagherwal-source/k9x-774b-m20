@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T11:04:26.940Z",
+  "updated_at": "2026-12-06T11:28:53.747Z",
   "stats": {
-    "total_discovered": 14920,
-    "approved_pending_harvest": 14181,
+    "total_discovered": 14927,
+    "approved_pending_harvest": 14188,
     "harvested_count": 0,
     "rejected_count": 739,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14181,
+      "COMMUNITY_AND_EXPERT": 14188,
       "OFFICIAL_DOCUMENTATION": 427,
       "STANDARDS_AND_SPECIFICATIONS": 191,
       "ENGINEERING_BLOGS": 8,
@@ -323097,6 +323097,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/karakeep-app-karakeep-learnings.md",
         "fileName": "karakeep-app-karakeep-learnings.md"
+      }
+    },
+    "SRC-30F3E2E59F0A": {
+      "id": "SRC-30F3E2E59F0A",
+      "url": "https://github.com/user-attachments/assets/cfdfccf3-f64d-4a30-a0ea-49519f090972",
+      "title": "https://github.com/user-attachments/assets/cfdfccf3-f64d-4a30-a0ea-49519f090972",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T11:28:52.887Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
+        "fileName": "maotoumao-musicfree-learnings.md"
+      }
+    },
+    "SRC-F7D6AA235FD1": {
+      "id": "SRC-F7D6AA235FD1",
+      "url": "https://github.com/user-attachments/assets/e722a271-9f75-4091-ad86-f0f87bcc2a01",
+      "title": "https://github.com/user-attachments/assets/e722a271-9f75-4091-ad86-f0f87bcc2a01",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T11:28:53.039Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
+        "fileName": "maotoumao-musicfree-learnings.md"
+      }
+    },
+    "SRC-2BE0BAAECA5B": {
+      "id": "SRC-2BE0BAAECA5B",
+      "url": "https://github.com/maotoumao/MusicFree/issues/727",
+      "title": "https://github.com/maotoumao/MusicFree/issues/727",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T11:28:53.213Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
+        "fileName": "maotoumao-musicfree-learnings.md"
+      }
+    },
+    "SRC-159E35EBA92E": {
+      "id": "SRC-159E35EBA92E",
+      "url": "https://github.com/maotoumao/MusicFree/issues/729",
+      "title": "https://github.com/maotoumao/MusicFree/issues/729",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T11:28:53.349Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
+        "fileName": "maotoumao-musicfree-learnings.md"
+      }
+    },
+    "SRC-16C01AEA644E": {
+      "id": "SRC-16C01AEA644E",
+      "url": "https://dl.catcat.work/musicfree",
+      "title": "https://dl.catcat.work/musicfree",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T11:28:53.475Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
+        "fileName": "maotoumao-musicfree-learnings.md"
+      }
+    },
+    "SRC-DEEBBD916BC7": {
+      "id": "SRC-DEEBBD916BC7",
+      "url": "https://musicfree.catcat.work`/",
+      "title": "https://musicfree.catcat.work`/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T11:28:53.600Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
+        "fileName": "maotoumao-musicfree-learnings.md"
+      }
+    },
+    "SRC-88D6A8E7880A": {
+      "id": "SRC-88D6A8E7880A",
+      "url": "https://musicfree.catcat.work/download%60%EF%BC%89%EF%BC%8C%E4%B9%8B%E5%90%8E%E6%98%AF%E6%89%8B%E5%8A%A8%E5%A1%AB%E7%9A%84%E9%A2%9D%E5%A4%96%E5%9C%B0%E5%9D%80%EF%BC%8C%E6%9C%80%E5%90%8E%E6%98%AF",
+      "title": "https://musicfree.catcat.work/download%60%EF%BC%89%EF%BC%8C%E4%B9%8B%E5%90%8E%E6%98%AF%E6%89%8B%E5%8A%A8%E5%A1%AB%E7%9A%84%E9%A2%9D%E5%A4%96%E5%9C%B0%E5%9D%80%EF%BC%8C%E6%9C%80%E5%90%8E%E6%98%AF",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T11:28:53.747Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
+        "fileName": "maotoumao-musicfree-learnings.md"
       }
     }
   }
