@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T02:45:02.042Z",
-  "total_cycles_completed": 15678,
-  "total_learnings_persisted": 15678,
-  "total_rules_promoted": 13557,
+  "last_updated": "2026-12-06T02:55:10.340Z",
+  "total_cycles_completed": 15680,
+  "total_learnings_persisted": 15680,
+  "total_rules_promoted": 13558,
   "history": [
-    {
-      "timestamp": "2026-12-05T09:51:20.199Z",
-      "repository": "HemmingwayAI/Hemmingway-1",
-      "learningId": "learn-huggingface-altworld-hemmingway-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T09:51:32.866Z",
-      "repository": "gocd/gocd",
-      "learningId": "learn-github-gocd-gocd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T10:01:45.657Z",
       "repository": "prof18/feed-flow",
@@ -1403,6 +1389,20 @@
       "repository": "tursodatabase/turso",
       "learningId": "learn-github-tursodatabase-turso",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T02:55:01.200Z",
+      "repository": "autotrust/GEV-26B-Decide",
+      "learningId": "learn-huggingface-autotrust-gev-26b-decide",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T02:55:10.340Z",
+      "repository": "gee1k/uPic",
+      "learningId": "learn-github-gee1k-upic",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

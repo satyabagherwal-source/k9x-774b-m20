@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gee1k-upic-learnings.md`  
 > **Source**: github ([https://github.com/gee1k/uPic](https://github.com/gee1k/uPic))  
-> **Source Version**: `c9d8b18f`  
+> **Source Version**: `541c5d31`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T12:57:14.606Z  
+> **Timestamp**: 2026-12-06T02:55:09.082Z  
 > **Learning ID**: `learn-github-gee1k-upic`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gee1k-upic-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gee1k/uPic](https://github.com/gee1k/uPic))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T12:57:14.436Z  
+> **Harvest Timestamp**: 2026-12-06T02:55:09.077Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 📤 uPic — Native image & file uploader for macOS, iOS, and iPadOS. Upload directly to your own storage.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3758 stars
+- **Stars / Engagement**: 3759 stars
 
 ---
 
@@ -61,14 +61,14 @@ public final class ContinuedUploadSession {
 
         public var errorDescription: String? {
             switch self {
-            case .notRegistered: L10n.tr("尚未注册后台上传任务；保持 uPic 在前台可继续上传。")
-            case .invalidConfiguration: L10n.tr("后台上传配置无效；保持 uPic 在前台可继续上传。")
+            case .notRegistered: L10n.tr("当前无法启用后台续传，请保持 uPic 在前台继续上传。")
+            case .invalidConfiguration: L10n.tr("后台续传暂不可用，请保持 uPic 在前台继续上传。")
             case .alreadyRunning: L10n.tr("已有一批上传正在使用后台运行时间。")
             case .foregroundRequired: L10n.tr("请在 uPic 前台发起上传，才能申请继续在后台运行。")
             case .capacityUnavailable: L10n.tr("系统暂未提供后台运行时间；请保持 uPic 在前台继续上传。")
             case .unavailable: L10n.tr("当前设备或系统设置不支持后台继续上传；请保持 uPic 在前台。")
             case .permissionDenied: L10n.tr("系统未允许此次后台上传；请保持 uPic 在前台继续上传。")
-            case .submissionFailed: L10n.tr("未能申请后台运行时间；请保持 uPic 在前台继续上传。")
+            case .submissionFailed: L10n.tr("未能启用后台续传，请保持 uPic 在前台继续上传。")
             }
         }
     }
@@ -266,14 +266,49 @@ enum EntitlementPolicy {
         // Bound the floating-point input before Int conversion, including a moved-back clock.
         return Int(ceil(min(trialDuration, seconds) / 86_400))
     }
+
+    static let sharedSnapshotRepublishInterval: TimeInterval = 60 * 60
+
+    /// Returns `false` when the candidate snapshot has identical authorization
+    /// fields and the previously published `verifiedAt` is still fresh (within
+    /// `minRepublishInterval`, well inside 24h trial / 30d permanent windows).
+    static func shouldPublishSharedSnapshot(candidate: SharedCommerceSnapshot,
+                                            previous: SharedCommerceSnapshot?,
+                                            minRepublishInterval: TimeInterval = sharedSnapshotRepublishInterval) -> Bool {
+        guard let previous else { return true }
+        guard previous.platform == candidate.platform,
+              previous.productID == candidate.productID,
+              previous.trialProductID == candidate.trialProductID,
+              previous.isPro == candidate.isPro,
+              previous.trialStartedAt == candidate.trialStartedAt,
+              previous.hasActiveTrialTransaction == candidate.hasActiveTrialTransaction else {
+            return true
+        }
+        let elapsedSinceVerified = candidate.verifiedAt.timeIntervalSince(previous.verifiedAt)
+        guard elapsedSinceVerified.isFinite, elapsedSinceVerified >= 0,
+              elapsedSinceVerified < minRepublishInterval else {
+            return true
+        }
+        let latestAge = candidate.latestSeen.timeIntervalSince(previous.verifiedAt)
+        guard latestAge.isFinite, latestAge >= 0, latestAge < minRepublishInterval else {
+            return true
+        }
+        return false
+    }
 }
 
 @MainActor @Observable public final class Entitlements {
     /// Ordinary extensions cannot use StoreKit. They read only state published
     /// by their containing application after Apple transaction verification.
     public enum Source: Sendable { case appStore, sharedSnapshot }
+    public static let defaultRefreshCooldown: TimeInterval = 30
     private let source: Source
     private let sharedCommerceStore: SharedCommerceStore
+    private let publishSnapshotHandler: (SharedCommerceSnapshot) throws -> Void
+    private let loadSnapshotHandler: (Date) throws -> SharedCommerceSnapshot?
+    private let scanOverride: (() async -> Bool)?
+    private var lastPublishedSnapshot: SharedCommerceSnapshot?
+    private var lastCompletedScanAt: ContinuousClock.Instant?
     private var extensionSnapshot: SharedCommerceSnapshot?
     public var isExtensionReader: Bool { source == .sharedSnapshot }
     public private(set) var isPro = false
@@ -309,7 +344,15 @@ enum EntitlementPolicy {
         if trialStartedAt == nil { return L10n.tr("尚未开始体验") }
         return remainingDays > 0 ? L10n.tr("体验还剩 \(remainingDays) 天") : L10n.tr("体验已结束")
     }
-    public init(vault: CredentialVault, productID: String, trialProductID: String, source: Source = .appStore) {
+    public convenience init(vault: CredentialVault, productID: String, trialProductID: String, source: Source = .appStore) {
+        self.init(vault: vault, productID: productID, trialProductID: trialProductID, source: source,
+                  publishSnapshot: nil, loadSnapshot: nil, scanOverride: nil)
+    }
+
+    init(vault: CredentialVault, productID: String, trialProductID: String, source: Source = .appStore,
+         publishSnapshot: ((SharedCommerceSnapshot) throws -> Void)?,
+         loadSnapshot: ((Date) throws -> SharedCommerceSnapshot?)?,
+         scanOverride: (() async -> Bool)?) {
         self.productID = productID; self.trialProductID = trialProductID
         self.source = source
         #if os(macOS)
@@ -317,9 +360,13 @@ enum EntitlementPolicy {
         #else
         let platform = SharedCommerceSnapshot.Platform.iOS
         #endif
-        sharedCommerceStore = SharedCommerceStore(vault: vault, platform: platform,
+        let store = SharedCommerceStore(vault: vault, platform: platform,
             productID: productID, trialProductID: trialProductID,
             role: source == .appStore ? .publisher : .reader)
+        sharedCommerceStore = store
+        self.publishSnapshotHandler = publishSnapshot ?? { try store.publish($0) }
+        self.loadSnapshotHandler = loadSnapshot ?? { try store.load(now: $0) }
+        self.scanOverride = scanOverride
         // This is a local clock-rollback guard, never evidence of ownership.
         // The old development Keychain trial is deliberately not consulted.
         clockDefaultsKey = vault.service + "." + trialProductID + ".lastSeen"
@@ -339,6 +386,7 @@ enum EntitlementPolicy {
     public func cancelTransactionObservation() {
         refreshTask?.cancel()
         if !isExtensionReader { StoreKitTransactionHub.shared.unsubscribe(self) }
+        lastCompletedScanAt = nil
         entitlementRevision &+= 1
     }
     /// Wait for an already-delivered event to finish before releasing its
@@ -351,63 +399,11 @@ enum EntitlementPolicy {
         if !isExtensionReader { await StoreKitTransactionHub.shared.drainFinishingTransactions() }
     }
     public func refresh() async {
-        await performRefresh(appTransaction: nil)
+        await performRefresh(appTransaction: nil, force: true, cooldown: 0)
     }
-    private func performRefresh(appTransaction: VerificationResult<AppTransaction>?) async {
-        guard !Task.isCancelled else { return }
-        if isExtensionReader { refreshSharedSnapshot(); return }
-        // Every caller awaits a committed snapshot. A refresh requested during
-        // a StoreKit scan schedules another scan before any waiter returns;
-        // callers must not proceed with stale Pro after a concurrent refund.
-        if let refreshTask {
-            refreshRequested = true
-            await refreshTask.value
-            // A new caller must not inherit a previous owner's cancelled scan.
-            if refreshTask.isCancelled, !Task.isCancelled { await performRefresh(appTransaction: appTransaction) }
-            return
-        }
-        let task = Task { [weak self] in
-            guard let self else { return }
-            var oneShotAppTransaction = appTransaction
-            repeat {
-                refreshRequested = false
-                // A verified event received during the scan is newer evidence.
-                // Do not immediately rescan an older receipt over that event.
-                let override = oneShotAppTransaction
-                oneShotAppTransaction = nil
-                guard await scanEntitlements(appTransactionOverride: override) else { break }
-            } while refreshRequested && !Task.isCancelled
-            refreshTask = nil
-        }
-        refreshTask = task
-        await task.value
-    }
-    private func scanEntitlements(appTransactionOverride: VerificationResult<AppTransaction>? = nil) async -> Bool {
-        guard !Task.isCancelled else { return false }
-        startObservingTransactions()
-        let revision = entitlementRevision
-        var currentPro = false
-        var legacyPro = false
-        var currentTrialDate: Date?
-        var firstTrialOriginalID: UInt64?
-        var trialSignedDate = Date.distantPast
-        for await result in Transaction.currentEntitlements {
-            if case .verified(let transaction) = result,
-               EntitlementPolicy.grantsPermanentPro(productID: transaction.productID, expectedProductID: productID,
-                   productType: transaction.productType, revocationDate: transaction.revocationDate,
-                   expirationDate: transaction.expirationDate) { currentPro = true }
-            if case .verified(let transaction) = result,
-               transaction.revocationDate == nil, transaction.expirationDate == nil,
-               let date = trialDate(transaction) {
-                if currentTrialDate == nil || date < currentTrialDate! {
-                    firstTrialOriginalID = transaction.originalID
-                    trialSignedDate = transaction.signedDate
-                }
-                currentTrialDate = min(currentTrialDate ?? date, date)
-            }
-        }
-        // Include expired/revoked acquisitions so restoring or refunding a
-        // t
+
+    public func refresh(force: Bool, cooldown: TimeInterval = Entitlements.defaultRefreshCooldown) async {
+        await performRefresh(appTransaction: nil, force: force, cooldown: co
 ```
 
 ### Core Architecture Module: `Packages/UPicKit/Sources/UPicEngine/NativeTransfer.swift`
@@ -424,8 +420,14 @@ public struct TransferReceipt: Codable, Sendable {
 
 /// A URLSession owns file transfers, not the JavaScript VM. Receipts survive process termination.
 public final class NativeTransfer: NSObject, URLSessionDataDelegate, URLSessionTaskDelegate, @unchecked Sendable {
+    private struct ProgressState {
+        var lastProgress: Double
+        var lastReportedAt: ContinuousClock.Instant
+    }
+
     public let identifier: String?
     private let directory: URL
+    private let fileActivity: FileRuntimeActivity.Factory
     private let lock = NSLock()
     private var buffers: [Int: Data] = [:]
     private var waiters: [UUID: [CheckedContinuation<TransferReceipt, Never>]] = [:]
@@ -433,11 +435,19 @@ public final class NativeTransfer: NSObject, URLSessionDataDelegate, URLSessionT
     private var completed: [UUID: TransferReceipt] = [:]
     private var cancellations: Set<UUID> = []
     private var responseErrors: [Int: String] = [:]
+    private var progressStates: [UUID: ProgressState] = [:]
     private var progressHandler: (@Sendable (UUID, Double) -> Void)?
     private var session: URLSession!
 
-    public init(directory: URL, identifier: String? = nil, sharedContainerIdentifier: String? = nil) throws {
+    public convenience init(directory: URL, identifier: String? = nil, sharedContainerIdentifier: String? = nil) throws {
+        try self.init(directory: directory, identifier: identifier, sharedContainerIdentifier: sharedContainerIdentifier,
+                      fileActivity: FileRuntimeActivity.begin, protocolClasses: nil)
+    }
+
+    init(directory: URL, identifier: String? = nil, sharedContainerIdentifier: String? = nil,
+         fileActivity: @escaping FileRuntimeActivity.Factory, protocolClasses: [AnyClass]? = nil) throws {
         self.directory = directory; self.identifier = identifier
+        self.fileActivity = fileActivity
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true,
                                                 attributes: [.posixPermissions: 0o700])
         try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: directory.path)
@@ -450,6 +460,7 @@ public final class NativeTransfer: NSObject, URLSessionDataDelegate, URLSessionT
         configuration.urlCredentialStorage = nil; configuration.urlCache = nil
         configuration.timeoutIntervalForRequest = 90
         configuration.timeoutIntervalForResource = 24 * 3600
+        if let protocolClasses { configuration.protocolClasses = protocolClasses }
         session = URLSession(configuration: configuration, delegate: self, delegateQueue: nil)
     }
 
@@ -474,7 +485,7 @@ public final class NativeTransfer: NSObject, URLSessionDataDelegate, URLSessionT
             if FileManager.default.fileExists(atPath: receiptURL(id).path) {
                 try FileManager.default.removeItem(at: receiptURL(id))
             }
-            completed.removeValue(forKey: id); cancellations.remove(id)
+            completed.removeValue(forKey: id); cancellations.remove(id); progressStates.removeValue(forKey: id)
         }
     }
     private func receiptURL(_ id: UUID) -> URL { directory.appendingPathComponent(id.uuidString + ".json") }
@@ -492,42 +503,53 @@ public final class NativeTransfer: NSObject, URLSessionDataDelegate, URLSessionT
         task?.cancel()
     }
     public func upload(id: UUID, request: URLRequest, file: URL) async -> TransferReceipt {
-        await withTaskCancellationHandler {
+        enum Action {
+            case resume(TransferReceipt)
+            case start(URLSessionUploadTask)
+        }
+        return await withTaskCancellationHandler {
             await withCheckedContinuation { continuation in
-                let task: URLSessionUploadTask? = lock.withLock {
+                let action: Action = lock.withLock {
                     guard !Task.isCancelled, !cancellations.contains(id) else {
-                        continuation.resume(returning: TransferReceipt(response: nil, error: nil, cancelled: true))
-                        return nil
+                        return .resume(TransferReceipt(response: nil, error: nil, cancelled: true))
                     }
                     if let receipt = completed[id] ?? persistedReceipt(for: id) {
-                        continuation.resume(returning: receipt)
-                        return nil // Reusing an ID requires an explicit forget/retry.
+                        return .resume(receipt) // Reusing an ID requires an explicit forget/retry.
                     }
                     guard tasks[id] == nil else {
-                        continuation.resume(returning: TransferReceipt(response: nil, error: L10n.tr("此任务已有正在运行的传输。"), cancelled: false))
-                        return nil
+                        return .resume(TransferReceipt(response: nil, error: L10n.tr("此任务已有正在运行的传输。"), cancelled: false))
                     }
                     let task = session.uploadTask(with: request, fromFile: file)
                     task.taskDescription = id.uuidString
                     completed.removeValue(forKey: id)
+                    progressStates.removeValue(forKey: id)
                     waiters[id, default: []].append(continuation)
                     tasks[id] = task
-                    return task
+                    return .start(task)
                 }
-                task?.resume()
+                switch action {
+                case .resume(let receipt):
+                    continuation.resume(returning: receipt)
+                case .start(let task):
+                    task.resume()
+                }
             }
         } onCancel: { self.cancelImmediately(id) }
     }
     public func waitForExisting(_ id: UUID) async -> TransferReceipt {
         await withTaskCancellationHandler {
             await withCheckedContinuation { continuation in
-                lock.withLock {
-                    if let receipt = completed[id] ?? persistedReceipt(for: id) { continuation.resume(returning: receipt) }
-                    else if tasks[id] != nil { waiters[id, default: []].append(continuation) }
-                    else {
-                        continuation.resume(returning: TransferReceipt(response: nil,
-                            error: L10n.tr("原传输已不在运行，且没有可恢复的结果。"), cancelled: false))
+                let immediateReceipt: TransferReceipt? = lock.withLock {
+                    if let receipt = completed[id] ?? persistedReceipt(for: id) { return receipt }
+                    if tasks[id] != nil {
+                        waiters[id, default: []].append(continuation)
+                        return nil
                     }
+                    return TransferReceipt(response: nil,
+                        error: L10n.tr("原传输已不在运行，且没有可恢复的结果。"), cancelled: false)
+                }
+                if let immediateReceipt {
+                    continuation.resume(returning: immediateReceipt)
                 }
             }
         } onCancel: { self.cancelImmediately(id) }
@@ -545,8 +567,30 @@ public final class NativeTransfer: NSObject, URLSessionDataDelegate, URLSessionT
     }
     public func urlSession(_ session: URLSession, task: URLSessionTask, didSendBodyData bytesSent: Int64,
                            totalBytesSent: Int64, totalBytesExpectedToSend: Int64) {
-        guard let id = task.taskDescription.flatMap(UUID.init(uuidString:)), totalBytesExpectedToSend > 0 else { return }
-        lock.withLock { progressHandler }?(id, min(1, Double(totalBytesSent) / Double(totalBytesExpectedToSend)))
+        guard let id = task.taskDescription.flatMap(UUID.init(uuidString:)) else { return }
+        reportProgress(id: id, totalBytesSent: totalBytesSent, totalBytesExpectedToSend: totalBytesExpectedToSend)
+    }
+    func reportProgress(id: UUID, totalBytesSent: Int64, totalBytesExpectedToSend: Int64,
+                        now: ContinuousClock.Instant = .now) {
+        guard totalBytesExpectedToSend > 0 else { return }
+        let progress = min(1.0, max(0.0, Double(totalBytesSent) / Double(totalBytesExpectedToSend)))
+        let handler: (@Sendable (UUID, Double) -> Void)? = lock.withLock {
+            guard let progressHandler else { return nil }
+            if let previous = progressStates[id] {
+                if progress >= 1.0 {
+                    guard previous.lastProgress < 1.0 else { return nil }
+                } else {
+                    let delta = progress - previous.lastProgress
+                    let elapsed = previous.lastReportedAt.duration(to: now)
+                    guard delta >= 0.02 && elapsed >= .milliseconds(100) else { return nil }
+                }
+            } else {
+                guard progress >= 1.0 || progress >= 0.02 else { return nil }
+            }
+            progressStates[id] = ProgressState(lastProgress: progress, lastReportedAt: now)
+            return progressHandler
+        }
+        handler?(id, progress)
     }
     public func urlSession(_ session: URLSession, task: URLSessionTask,
                            willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest,
@@ -554,38 +598,7 @@ public final class NativeTransfer: NSObject, URLSessionDataDelegate, URLSessionT
         completionHandler(nil) // Never forward provider credentials through redirects.
     }
     public func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: (any Error)?) {
-        guard let id = task.taskDescription.flatMap(UUID.init(uuidString:)) else { return }
-        lock.withLock {
-            let body = buffers.removeValue(forKey: task.taskIdentifier) ?? Data()
-            let responseError = responseErrors.removeValue(forKey: task.taskIdentifier)
-            let http = task.response as? HTTPURLResponse
-            let response = http.map { response in
-                PluginResponse(status: response.statusCode,
-                    headers: response.allHeaderFields.reduce(into: [:]) { $0[String(describing: $1.key).lowercased()] = String(describing: $1.value) },
-                    body: String(data: body, encoding: .utf8) ?? "")
-            }
-            var receipt = TransferReceipt(response: response, error: responseError ?? error?.localizedDescription,
-                                          cancelled: responseError == nil && (error as? URLError)?.code == .cancelled)
-            do {
-                try FileRuntimeActivity.critical(reason: "uPic Transfer Receipt") { activity in
-                    try activity.check()
-                    try JSONEncoder().encode(receipt).write(to: receiptURL(id), options: .atomic)
-                    try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: receiptURL(id).path)
-                }
-                completed.removeValue(forKey: id)
-            } catch {
-                receipt.response = nil
-                receipt.error = L10n.tr("无法保存传输结果，请检查本机存储空间。远端文件可能已经存在。")
-                // Retain only the small failure receipt if persistence fails, so a
-                // late observer still completes without retaining response bodies.
-                completed[id] = receipt
-            }
-            tasks.removeValue(forKey: id)
-            for waiter in waiters.removeValue(forKey: id) ?? [] { waiter.resume(returning: receipt) }
-        }
-    }
-}
-
+        guard let id = task.taskDescription.fl
 ```
 
 ### Core Architecture Module: `Packages/UPicKit/Sources/UPicEngine/NoRedirectHTTPClient.swift`
@@ -594,39 +607,57 @@ import UPicLocalization
 import Foundation
 import UPicDomain
 
-/// Executes one short-lived HTTP request without following redirects, cookies,
+/// Executes short-lived HTTP requests without following redirects, cookies,
 /// or shared credential storage. Used for WebDAV MKCOL preflight and remote delete.
+/// Reuses a shared `URLSession` for default requests so connection pools stay warm.
 final class NoRedirectHTTPClient: NSObject, URLSessionDataDelegate, URLSessionTaskDelegate, @unchecked Sendable {
     private static let maximumResponseBytes = 2 * 1024 * 1024
-    private let lock = NSLock()
-    private var continuation: CheckedContinuation<PluginResponse, any Error>?
-    private var session: URLSession?
-    private var task: URLSessionDataTask?
-    private var buffer = Data()
-    private var terminalError: (any Error)?
-    private var cancelled = false
+    static let shared = NoRedirectHTTPClient(protocolClasses: nil, ownsSession: false)
 
-    static func send(_ request: URLRequest, protocolClasses: [AnyClass]? = nil) async throws -> PluginResponse {
-        try Task.checkCancellation()
-        let client = NoRedirectHTTPClient()
-        return try await withTaskCancellationHandler {
-            try await withCheckedThrowingContinuation { continuation in
-                client.start(request, protocolClasses: protocolClasses, continuation: continuation)
+    private struct TaskState {
+        var continuation: CheckedContinuation<PluginResponse, any Error>
+        var task: URLSessionDataTask
+        var buffer = Data()
+        var terminalError: (any Error)?
+        var cancelled = false
+        var redirectDenied = false
+    }
+
+    private final class CancellationHandle: @unchecked Sendable {
+        private let lock = NSLock()
+        private var cancelled = false
+        private weak var client: NoRedirectHTTPClient?
+        private var taskID: Int?
+
+        func attach(client: NoRedirectHTTPClient, taskID: Int) -> Bool {
+            lock.withLock {
+                if cancelled { return false }
+                self.client = client
+                self.taskID = taskID
+                return true
             }
-        } onCancel: {
-            client.cancel()
+        }
+
+        func cancel() {
+            let target: (NoRedirectHTTPClient, Int)? = lock.withLock {
+                cancelled = true
+                guard let client, let taskID else { return nil }
+                return (client, taskID)
+            }
+            if let (client, taskID) = target {
+                client.cancelTask(id: taskID)
+            }
         }
     }
 
-    private func start(_ request: URLRequest, protocolClasses: [AnyClass]?,
-                       continuation: CheckedContinuation<PluginResponse, any Error>) {
-        lock.lock()
-        if cancelled {
-            lock.unlock()
-            continuation.resume(throwing: CancellationError())
-            return
-        }
-        self.continuation = continuation
+    private let lock = NSLock()
+    private let ownsSession: Bool
+    private var tasks: [Int: TaskState] = [:]
+    private(set) var session: URLSession!
+
+    init(protocolClasses: [AnyClass]? = nil, ownsSession: Bool = true) {
+        self.ownsSession = ownsSession
+        super.init()
         let configuration = URLSessionConfiguration.ephemeral
         configuration.httpCookieStorage = nil
         configuration.httpShouldSetCookies = false
@@ -635,20 +666,58 @@ final class NoRedirectHTTPClient: NSObject, URLSessionDataDelegate, URLSessionTa
         configuration.timeoutIntervalForRequest = 30
         configuration.timeoutIntervalForResource = 120
         if let protocolClasses { configuration.protocolClasses = protocolClasses }
-        let session = URLSession(configuration: configuration, delegate: self, delegateQueue: nil)
-        self.session = session
+        self.session = URLSession(configuration: configuration, delegate: self, delegateQueue: nil)
+    }
+
+    static func send(_ request: URLRequest, protocolClasses: [AnyClass]? = nil) async throws -> PluginResponse {
+        try Task.checkCancellation()
+        if let protocolClasses {
+            let client = NoRedirectHTTPClient(protocolClasses: protocolClasses, ownsSession: true)
+            return try await client.send(request)
+        }
+        return try await shared.send(request)
+    }
+
+    func send(_ request: URLRequest) async throws -> PluginResponse {
+        try Task.checkCancellation()
+        let cancellation = CancellationHandle()
+        return try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { continuation in
+                start(request, cancellation: cancellation, continuation: continuation)
+            }
+        } onCancel: {
+            cancellation.cancel()
+        }
+    }
+
+    func invalidate() {
+        session.invalidateAndCancel()
+    }
+
+    private func start(_ request: URLRequest, cancellation: CancellationHandle,
+                       continuation: CheckedContinuation<PluginResponse, any Error>) {
         var sanitized = request
         sanitized.httpShouldHandleCookies = false
         let task = session.dataTask(with: sanitized)
-        self.task = task
-        lock.unlock()
+        let taskID = task.taskIdentifier
+        lock.withLock {
+            tasks[taskID] = TaskState(continuation: continuation, task: task)
+        }
+        guard cancellation.attach(client: self, taskID: taskID) else {
+            let removed = lock.withLock { tasks.removeValue(forKey: taskID) }
+            if ownsSession { session.invalidateAndCancel() }
+            removed?.continuation.resume(throwing: CancellationError())
+            return
+        }
         task.resume()
     }
 
-    private func cancel() {
-        let active = lock.withLock { () -> URLSessionDataTask? in
-            cancelled = true
-            return task
+    private func cancelTask(id taskID: Int) {
+        let active: URLSessionDataTask? = lock.withLock {
+            guard var state = tasks[taskID] else { return nil }
+            state.cancelled = true
+            tasks[taskID] = state
+            return state.task
         }
         active?.cancel()
     }
@@ -656,48 +725,53 @@ final class NoRedirectHTTPClient: NSObject, URLSessionDataDelegate, URLSessionTa
     func urlSession(_ session: URLSession, task: URLSessionTask,
                     willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest,
                     completionHandler: @escaping @Sendable (URLRequest?) -> Void) {
+        lock.withLock {
+            tasks[task.taskIdentifier]?.redirectDenied = true
+        }
         // Never forward provider credentials across redirects.
         completionHandler(nil)
     }
 
     func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
         let oversized = lock.withLock { () -> Bool in
-            guard buffer.count + data.count <= Self.maximumResponseBytes else {
-                terminalError = UPicError.message(L10n.tr("存储服务响应超过允许的大小，无法确认上传结果。"))
+            guard var state = tasks[dataTask.taskIdentifier] else { return false }
+            guard state.buffer.count + data.count <= Self.maximumResponseBytes else {
+                state.terminalError = UPicError.message(L10n.tr("存储服务响应超过允许的大小，无法确认上传结果。"))
+                tasks[dataTask.taskIdentifier] = state
                 return true
             }
-            buffer.append(data)
+            state.buffer.append(data)
+            tasks[dataTask.taskIdentifier] = state
             return false
         }
         if oversized { dataTask.cancel() }
     }
 
     func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: (any Error)?) {
-        let (continuation, outcome): (CheckedContinuation<PluginResponse, any Error>?, Result<PluginResponse, any Error>) = lock.withLock {
-            let continuation = self.continuation
-            self.continuation = nil
-            self.session = nil
-            self.task = nil
-            let body = buffer
-            buffer = Data()
+        let completed: (CheckedContinuation<PluginResponse, any Error>, Result<PluginResponse, any Error>)? = lock.withLock {
+            guard let state = tasks.removeValue(forKey: task.taskIdentifier) else { return nil }
 
-            if cancelled || ((error as? URLError)?.code == .cancelled && terminalError == nil) {
-                return (continuation, .failure(CancellationError()))
+            if state.cancelled || ((error as? URLError)?.code == .cancelled && state.terminalError == nil) {
+                return (state.continuation, .failure(CancellationError()))
             }
-            if let failure = terminalError ?? error {
-                return (continuation, .failure(failure))
+            if let failure = state.terminalError ?? error {
+                return (state.continuation, .failure(failure))
             }
             guard let http = task.response as? HTTPURLResponse else {
-                return (continuation, .failure(UPicError.message(L10n.tr("未收到存储服务响应，请检查远端文件。"))))
+                return (state.continuation, .failure(UPicError.message(L10n.tr("未收到存储服务响应，请检查远端文件。"))))
             }
             let headers = http.allHeaderFields.reduce(into: [String: String]()) { partial, item in
                 partial[String(describing: item.key).lowercased()] = String(describing: item.value)
             }
-            return (continuation, .success(PluginResponse(status: http.statusCode, headers: headers,
-                                                          body: String(data: body, encoding: .utf8) ?? "")))
+            return (state.continuation, .success(PluginResponse(status: http.statusCode, headers: headers,
+                                                                body: String(data: state.buffer, encoding: .utf8) ?? "")))
         }
-        session.invalidateAndCancel()
-        continuation?.resume(with: outcome)
+        if ownsSession {
+            session.invalidateAndCancel()
+        }
+        if let (continuation, outcome) = completed {
+            continuation.resume(with: outcome)
+        }
     }
 }
 
@@ -759,7 +833,7 @@ public enum RemoteURLDownloader {
                          protocolClasses: [AnyClass]? = nil) async throws -> URL {
         try Task.checkCancellation()
         guard maximumBytes > 0 else {
-            throw UPicError.message(L10n.tr("远程文件超过允许下载的大小限制。"))
+            throw UPicError.message(L10n.tr("远端文件超过允许下载的大小限制。"))
         }
         try validateRemoteURL(url)
         guard directory.isFileURL,
@@ -1069,6 +1143,13 @@ public enum TemporaryUploadFiles {
         try writeData(data, filename: filename, checkCancellation: Task.checkCancellation)
     }
 
+    /// Creates a new private `uPicImport-<UUID>` directory managed by `cleanUp(_:)`.
+    public static func makeStagingDirectory() throws -> URL {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(prefix + UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
+        return root
+    }
+
     public static func cleanUp(_ files: [URL]) {
         for root in Set(files.compactMap(ownedRoot)) { try? FileManager.default.removeItem(at: root) }
     }
@@ -1090,12 +1171,14 @@ public enum TemporaryUploadFiles {
         return try createFile(filename: name, checkCancellation: checkCancellation) { writer in
             var remaining = initial.st_size
             while remaining > 0 {
-                try checkCancellation()
-                let block = try reader.read(upToCount: Int(min(remaining, Int64(blockSize)))) ?? Data()
-                guard !block.isEmpty else { throw UPicError.message(L10n.tr("文件在读取时发生变化，请重新选择。")) }
-                try checkCancellation()
-                try writer.write(contentsOf: block)
-                remaining -= Int64(block.count)
+                try autoreleasepool {
+                    try checkCancellation()
+                    let block = try reader.read(upToCount: Int(min(remaining, Int64(blockSize)))) ?? Data()
+                    guard !block.isEmpty else { throw UPicError.message(L10n.tr("文件在读取时发生变化，请重新选择。")) }
+                    try checkCancellation()
+                    try writer.write(contentsOf: block)
+                    remaining -= Int64(block.count)
+                }
             }
             var final = stat()
             guard fstat(descriptor, &final) == 0, final.st_size == initial.st_size,
@@ -1112,10 +1195,12 @@ public enum TemporaryUploadFiles {
         return try createFile(filename: name, checkCancellation: checkCancellation) { writer in
             var offset = data.startIndex
             while offset < data.endIndex {
-                try checkCancellation()
-                let end = min(offset + blockSize, data.endIndex)
-                try writer.write(contentsOf: data[offset..<end])
-                offset = end
+                try autoreleasepool {
+                    try checkCancellation()
+                    let end = min(offset + blockSize, data.endIndex)
+                    try writer.write(contentsOf: data[offset..<end])
+                    offset = end
+                }
             }
         }
     }
@@ -1201,7 +1286,7 @@ public enum UploadCheckpointError: LocalizedError, Equatable, Sendable {
         switch self {
         case .keychain: L10n.tr("暂时无法访问钥匙串中的上传恢复信息。")
         case .invalidData: L10n.tr("上传恢复信息已损坏，无法确认原始上传请求。")
-        case .immutableIdentifier: L10n.tr("此上传任务已有不同的恢复信息，请先明确重试。")
+        case .immutableIdentifier: L10n.tr("该上传任务状态已变更，请重新发起上传。")
         case .resourceLimit: L10n.tr("插件生成的上传恢复信息过大。")
         }
     }
@@ -1301,6 +1386,7 @@ public final class MemoryUploadCheckpointStore: UploadCheckpointing, @unchecked 
 import UPicLocalization
 import Foundation
 import Darwin
+import UniformTypeIdentifiers
 import UPicDomain
 import UPicPlugins
 import UPicData
@@ -1325,6 +1411,9 @@ public actor UploadCoordinator {
     private var generations: [UUID: UUID] = [:]
     private var processingAttempts: [UUID: UUID] = [:]
     private var cancellations: [UUID: UUID] = [:]
+    private var lastPersistedProgress: [UUID: Double] = [:]
+    private var needsRescheduleAfterSlotFrees = false
+    private var didPruneTaskLocks = false
     private struct ScopedAdmission: Equatable {
         let generation: UUID
         let attemptID: UUID
@@ -1335,6 +1424,7 @@ public actor UploadCoordinator {
     // may still present or auto-copy its own completed results.
     private var sessionJobs: [UUID: ScopedAdmission] = [:]
     private var presentationAttempts: [UUID: ScopedAdmission] = [:]
+    private static let maxConcurrentUploads = 3
     private static let activeStates: Set<UploadState> = [.queued, .preparing, .uploading, .finishing]
 
     public init(store: LibraryStore, catalog: PluginCatalog, runtime: any PluginExecuting,
@@ -1360,11 +1450,16 @@ public actor UploadCoordinator {
         let generation: UUID
         if let expectedGeneration { generation = expectedGeneration }
         else { generation = try await store.accountGeneration() }
-        guard try await store.snapshot(expectedGeneration: generation).destinations.contains(where: {
-            $0.id == destination.id && $0.revision == destination.revision && $0.deletedAt == nil
-        }) else { throw UPicError.message(L10n.tr("上传目标已更改，请重新选择后上传。")) }
-        let package = try await catalog.package(id: destination.pluginID)
-        guard try await catalog.isTrusted(package) else { throw UPicError.message(L10n.tr("请先在插件中确认此插件的发布者和权限。")) }
+        guard let currentDestination = try await store.destination(id: destination.id, expectedGeneration: generation),
+              currentDestination.revision == destination.revision else {
+            throw UPicError.message(L10n.tr("上传目标已更改，请重新选择后上传。"))
+        }
+        let package: PluginPackage
+        do {
+            package = try await catalog.authorizedPackage(id: destination.pluginID).package
+        } catch PluginFailure.untrusted {
+            throw UPicError.message(L10n.tr("请先在插件中确认此插件的发布者和权限。"))
+        }
         _ = try PluginConfiguration(destination.configuration, manifest: package.manifest,
                                     displayManifest: package.localizedManifest())
         let capability = package.manifest.effectiveFileSaveCapability
@@ -1396,7 +1491,8 @@ public actor UploadCoordinator {
                 jobs.append(UploadJob(id: id, batchID: batchID, position: position, destination: destination,
                     pluginVersion: package.manifest.version, filename: source.lastPathComponent, stagedFileName: file.lastPathComponent, objectKey: location.objectKey,
                     createdAt: namingDate, transferSessionID: transfer.identifier, uploadFilename: location.filename,
-                    originalByteCount: staged.originalByteCount, uploadedByteCount: staged.stagedByteCount))
+                    originalByteCount: staged.originalByteCount, uploadedByteCount: staged.stagedByteCount,
+                    stagedSHA256: staged.sha256, stagedMD5: staged.md5, hasCheckpoint: false))
             }
             try Task.checkCancellation()
             try await store.saveJobs(jobs, expectedGeneration: generation, requiringDestination: destination)
@@ -1426,60 +1522,55 @@ public actor UploadCoordinator {
     public func runPending() async {
         guard !Task.isCancelled else { return }
         guard let generation = try? await store.accountGeneration() else { return }
-        let admissionsBeforeSnapshot = scopedAdmissions
-        guard let snapshot = try? await store.snapshot(expectedGeneration: generation) else { return }
-        let currentJobs = Dictionary(uniqueKeysWithValues: snapshot.jobs.map { ($0.id, $0) })
-        for (id, admission) in admissionsBeforeSnapshot where admission.generation == generation &&
+        var attemptedAttempts: [UUID: UUID] = [:]
+        let initialBatch = await launchAvailableJobs(in: generation, excluding: &attemptedAttempts)
+        guard !initialBatch.isEmpty else { return }
+
+        // Cancelling this scheduler only stops launching additional jobs.
+        // Already-admitted unstructured upload tasks stop only through cancel/account/runtime expiration.
+        await withTaskGroup(of: Void.self) { group in
+            for task in initialBatch {
+                group.addTask { await task.value }
+            }
+            while await group.next() != nil {
+                guard !Task.isCancelled else { continue }
+                guard (try? await store.accountGeneration()) == generation else { continue }
+                let nextBatch = await launchAvailableJobs(in: generation, excluding: &attemptedAttempts)
+                for task in nextBatch {
+                    group.addTask { await task.value }
+                }
+            }
+        }
+    }
+
+    private func launchAvailableJobs(in generation: UUID,
+                                     excluding attemptedAttempts: inout [UUID: UUID]) async -> [Task<Void, Never>] {
+        guard !Task.isCancelled else { return [] }
+        let admissionsBeforeFetch = scopedAdmissions
+        guard let jobs = try? await store.jobs(expectedGeneration: generation) else { return [] }
+        guard !Task.isCancelled else { return [] }
+        let currentJobs = Dictionary(uniqueKeysWithValues: jobs.map { ($0.id, $0) })
+        for (id, admission) in admissionsBeforeFetch where admission.generation == generation &&
             (currentJobs[id]?.state.isTerminal != false || currentJobs[id]?.executionAttemptID != admission.attemptID) {
             retireAdmission(id, matching: admission)
             if currentJobs[id]?.state != .succeeded || currentJobs[id]?.executionAttemptID != admission.attemptID {
                 retireResultOwnership(id, matching: admission)
             }
         }
-        for id in processing where snapshot.jobs.first(where: { $0.id == id })?.state == .cancelled {
-            cancellations[id] = generation; processingTasks[id]?.cancel(); await transfer.cancel(id)
+        if !didPruneTaskLocks {
+            didPruneTaskLocks = true
+            let activeIDs = Set(jobs.lazy.filter { !$0.state.isTerminal }.map(\.id)).union(processing)
+            pruneStaleTaskLocks(keeping: activeIDs)
         }
-        for job in snapshot.jobs.sorted(by: { $0.createdAt < $1.createdAt }) where !job.state.isTerminal {
-            guard !Task.isCancelled else { break }
-            guard (try? await store.accountGeneration()) == generation else { break }
-            guard permitsExecution(of: job, generation: generation) else { continue }
-            guard !processing.contains(job.id) else { continue }
-            guard cancellations[job.id] != generation else { continue }
-            guard processing.count < 3 else { break }
-            processing.insert(job.id)
-            generations[job.id] = generation
-            processingAttempts[job.id] = job.executionAttemptID
-            // Register before the first suspension so another runPending pass
-            // cannot start this job while its disk work runs off this actor.
-            let task = Task { await self.process(job) }
-            processingTasks[job.id] = task
-            // Cancelling this scheduler only stops its next iteration. An
-            // admitted upload stops through cancel/account/runtime expiration.
-            await task.value
+        let externallyCancelled = processing.filter { currentJobs[$0]?.state == .cancelled }
+        for id in externallyCancelled {
+            cancellations[id] = generation
+            processingTasks[id]?.cancel()
+            transfer.cancelImmediately(id)
         }
-    }
-
-    private func permitsExecution(of job: UploadJob, generation: UUID) -> Bool {
-        executionScope == .library || (scopedAdmissions[job.id]?.generation == generation &&
-            scopedAdmissions[job.id]?.attemptID == job.executionAttemptID)
-    }
-
-    private func recordAdmissions(_ jobs: [UploadJob], generation: UUID) {
-        guard executionScope == .newJobsOnly else { return }
-        for job in jobs {
-            let admission = ScopedAdmission(generation: generation, attemptID: job.executionAttemptID)
-            scopedAdmissions[job.id] = admission
-            sessionJobs[job.id] = admission
-            presentationAttempts[job.id] = admission
-        }
-    }
-
-    private func retireAdmission(_ id: UUID, matching admission: ScopedAdmission?) {
-        guard let admission, scopedAdmissions[id] == admission else { return }
-        scopedAdmissions.removeValue(forKey: id)
-    }
-
-    private func retireResul
+        var started: [Task<Void, Never>] = []
+        var sawUnstartedEligible = false
+        for job in jobs where !job.stat
 ```
 
 
@@ -1509,511 +1600,1547 @@ public actor UploadCoordinator {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b24a7e87` (2026-12-03)
-**Commit Message**: fix(ci,tests): resolve macOS 26 localization, loopback DNS hang, and test contention
+### Incident Patch 1: `bd83fc60` (2026-12-05)
+**Commit Message**: fix(ios,ui): prevent 0xdead10cc background lock crash and History context menu flicker
 
-**File**: `.github/workflows/ci.yml` (modified, +1/-1)
+**File**: `Apps/iOS/UPicIOSApp.swift` (modified, +69/-11)
 ```diff
-@@ -124,7 +124,7 @@ jobs:
-       - name: Run all Swift Package tests
-         run: |
-           set -o pipefail
--          swift test --package-path Packages/UPicKit 2>&1 | tee artifacts/logs/swift-tests.log
-+          swift test --package-path Packages/UPicKit --no-parallel 2>&1 | tee artifacts/logs/swift-tests.log
-       - name: Build macOS App and share extension without signing
-         run: |
-           set -o pipefail
-```
-
-**File**: `Packages/UPicKit/Tests/UPicDomainTests/FileRuntimeActivityTests.swift` (modified, +26/-4)
-```diff
-@@ -42,14 +42,36 @@ private final class RuntimeProbe: @unchecked Sendable {
-         defer { _ = flock(owner, LOCK_UN); Darwin.close(owner); Darwin.close(waiter) }
-         #expect(flock(owner, LOCK_EX | LOCK_NB) == 0)
-         let activity = FileRuntimeActivity(granted: true)
--        DispatchQueue.global().asyncAfter(deadline: .now() + 0.02) { activity.expire() }
-+        final class ExpiryClock: @unchecked Sendable {
-+            let started = DispatchSemaphore(value: 0)
-+            let finished = DispatchSemaphore(value: 0)
-+            private let lock = NSLock()
-+            private var instant: ContinuousClock.Instant?
-+            var expiredAt: ContinuousClock.Instant? { lock.withLock { instant } }
-+            func markExpired() { lock.withLock { instant = ContinuousClock.now } }
-+        }
-+        let clock = ExpiryClock()
-+        // Use a dedicated thread rather than DispatchQueue.global() so CPU saturation
-+        // from concurrent test suites cannot starve expiry past acquireLock's deadline.
-+        Thread.detachNewThread {
-+            clock.started.signal()
-+            usleep(20_000)
-+            clock.markExpired()
-+            activity.expire()
-+            clock.finished.signal()
-+        }
-+        clock.started.wait()
-+        defer { clock.finished.wait() }
-         let start = ContinuousClock.now
-         #expect(throws: CancellationError.self) {
-             try FileRuntimeActivity.critical(reason: "waiting", factory: { _ in activity }) { scope in
--                try scope.acquireLock(waiter)
-+                try scope.acquireLock(waiter, timeout: 5)
+@@ -16,15 +16,22 @@ import UPicEngine
+                 LibraryStartupFailureView(error: error)
              }
-         }
--        #expect(start.duration(to: .now) < .milliseconds(500))
-+        let finishedAt = ContinuousClock.now
-+        let expiredAt = try #require(clock.expiredAt)
-+        #expect(expiredAt.duration(to: finishedAt) < .seconds(1))
-+        #expect(start.duration(to: finishedAt) < .seconds(4))
-         #expect(activity.isFinished)
-         #expect(flock(waiter, LOCK_EX | LOCK_NB) != 0 && errno == EWOULDBLOCK)
-     }
-@@ -64,7 +86,7 @@ private final class RuntimeProbe: @unchecked Sendable {
-         defer { activity.finish() }
-         let start = ContinuousClock.now
-         #expect(throws: POSIXError.self) { try activity.acquireLock(waiter, timeout: 0.03) }
--        #expect(start.duration(to: .now) < .milliseconds(500))
-+        #expect(start.duration(to: .now) < .seconds(1))
-     }
- 
-     @Test(arguments: [false, true])
-```
-
-**File**: `Packages/UPicKit/Tests/UPicEngineTests/RemoteDeleteAndExtendedUploadTests.swift` (modified, +39/-7)
-```diff
-@@ -28,7 +28,7 @@ private final class InlineLoopbackServer: @unchecked Sendable {
-         let ready = root.appendingPathComponent("ready.json")
-         let stderrLog = root.appendingPathComponent("stderr.log")
-         let pythonCode = #"""
--import argparse, json
-+import argparse, json, socketserver
- from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
- from pathlib import Path
- 
-@@ -37,9 +37,17 @@ class Server(ThreadingHTTPServer):
-     def __init__(self):
-         super().__init__(("127.0.0.1", 0), Handler)
-         self.events = []
-+    def server_bind(self):
-+        # Skip HTTPServer.server_bind()'s socket.getfqdn("127.0.0.1") reverse DNS lookup,
-+        # which can stall for 10-35s on macOS CI runners.
-+        socketserver.TCPServer.server_bind(self)
-+        host, port = self.server_address[:2]
-+        self.server_name = host
-+        self.server_port = port
- 
- class Handler(BaseHTTPRequestHandler):
-     protocol_version = "HTTP/1.1"
-+    def address_string(self): return self.client_address[0]
-     def log_message(self, *_): pass
- 
-     def reply(self, status, obj):
-@@ -117,33 +125,57 @@ server.serve_forever(poll_interval=0.05)
-         posix_spawn_file_actions_addopen(&actions, STDOUT_FILENO, "/dev/null", O_WRONLY, 0)
-         posix_spawn_file_actions_addopen(&actions, STDERR_FILENO, stderrLog.path, O_WRONLY | O_CREAT | O_TRUNC, 0o600)
- 
-+        var attributes: posix_spawnattr_t?
-+        posix_spawnattr_init(&attributes)
-+        defer { posix_spawnattr_destroy(&attributes) }
-+        var defaultSignals = sigset_t()
-+        sigfillset(&defaultSignals)
-+        var emptyMask = sigset_t()
-+        sigemptyset(&emptyMask)
-+        posix_spawnattr_setsigdefault(&attributes, &defaultSignals)
-+        posix_spawnattr_setsigmask(&attributes, &emptyMask)
-+        posix_spawnattr_setflags(&attributes, Int16(POSIX_SPAWN_SETSIGDEF | POSIX_SPAWN_SETSIGMASK | POSIX_SPAWN_CLOEXEC_DEFAULT))
-+
-         var arguments: [UnsafeMutablePointer<CChar>?] = []
-         for argument in ["/usr/bin/env", "python3", script.path, "--ready-file", ready.path] {
-             arguments.append(strdup(argument))
-         }
-         arguments.append(nil)
-         defer { for argument in arguments { free(argument) } }
- 
--        let path = ProcessInfo.processInfo.environment["PATH"] ?? "/usr/bin:/bin:/opt/homebrew/bin"
-+        let inherited = ProcessInfo.processInfo.environment
-+        let path = inherited["PATH"] ?? "/usr/bin:/bin:/opt/homebrew/bin"
-+        var environmentValues = ["PATH=" + path, "PYTHONIOENCODING=utf-8", "PYTHONDONTWRITEBYTECODE=1"]
-+        for key in ["HOME", "TMPDIR", "DEVELOPER_DIR"] {
-+            if let value = inherited[key] { environmentValues.append("\(key)=\(value)") }
-+        }
-         var environment: [UnsafeMutablePointer<CChar>?] = []
--        for value in ["PATH=" + path, "PYTHONIOENCODING=utf-8"] {
-+        for value in environmentValues {
-             environment.append(strdup(value))
-         }
-         environment.append(nil)
-         defer { for value in environment { free(value) } }
- 
-         var child: pid_t = 0
--        let status = posix_spawn(&child, "/usr/bin/env", &actions, nil, &arguments, &environment)
-+        let status = posix_spawn(&child, "/usr/bin/env", &actions, &attributes, &arguments, &environment)
-         guard status == 0 else { throw POSIXError(POSIXErrorCode(rawValue: status) ?? .EIO) }
-         self.pid = child
- 
--        let deadline = ContinuousClock.now.advanced(by: .seconds(10))
-+        let deadline = ContinuousClock.now.advanced(by: .seconds(15))
-         while !FileManager.default.fileExists(atPath: ready.path) {
-+            var waitStatus: Int32 = 0
-+            if waitpid(child, &waitStatus, WNOHANG) == child {
-+                reaped = true
-+                let stderr = ((try? String(contentsOf: stderrLog, encoding: .utf8)) ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-+                throw UPicError.message("Loopback server exited early (\(waitStatus)): \(stderr)")
-+            }
-             guard ContinuousClock.now < deadline else {
-                 kill(child, SIGKILL)
--                var waitStatus: Int32 = 0
-                 _ = waitpid(child, &waitStatus, 0)
--                throw UPicError.message("Loopback server startup timeout")
-+                reaped = true
-+                let stderr = ((try? String(contentsOf: stderrLog, encoding: .utf8)) ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-+                let message = stderr.isEmpty ? "Loopback server startup timeout" : "Loopback server startup timeout: \(stderr)"
-+                throw UPicError.message(message)
-             }
-             try await Task.sleep(for: .milliseconds(20))
-         }
-```
-
-**File**: `Packages/UPicKit/Tests/UPicEngineTests/TemporaryUploadFilesTests.swift` (modified, +13/-5)
-```diff
-@@ -56,7 +56,7 @@ struct TemporaryUploadFilesTests {
-         for invalid in [fixture.directory, link, fifo] {
-             await #expect(throws: (any Error).self) { try await TemporaryUploadFiles.copy(invalid) }
-         }
--        #expect(started.duration(to: .now) < .seconds(1))
-+        #expect(started.duration(to: .now) < .seconds(5))
-         #expect(try Data(contentsOf: source) == Data([1, 2, 3]))
-     }
- 
-@@ -114,15 +114,15 @@ struct TemporaryUploadFilesTests {
-         defer { fixture.cleanUp() }
-         let name = "running-cancellation-\(UUID()).bin"
-         let source = try fixture.file(name, Data())
--        let sourceSize: UInt64 = 1024 * 1024 * 1024
-+        let sourceSize: UInt64 = 4 * 1024 * 1024 * 1024
-         // A sparse file supplies a long copy without allocating a giant Data or
-         // filling the disk; cancel as soon as a partial output becomes visible.
-         let writer = try FileHandle(forWritingTo: source)
-         try writer.truncate(atOffset: sourceSize)
-         try writer.close()
-         let copying = Task { @MainActor in try await TemporaryUploadFiles.copy(source) }
-         var observedRoot: URL?
--        let deadline = ContinuousClock.now.advanced(by: .seconds(3))
-+        let deadline = ContinuousClock.now.advanced(by: .seconds(10))
-         while ContinuousClock.now < deadline {
-             await Task.yield()
-             if let root = TemporaryFileFixture.importRoots(containing: name).first,
-@@ -202,7 +202,15 @@ private struct TemporaryFileFixture {
-     }
-     func cleanUp() { try? FileManager.default.removeItem(at: directory) }
-     static func importRoots(containing name: String) -> Set<URL> {
--        Set((try? FileManager.default.contentsOfDirectory(at: FileManager.default.temporaryDirectory, includingPropertiesForKeys: nil))?
--            .filter { $0.lastPathComponent.hasPrefix("uPicImport-") && FileManager.default.fileExists(atPath: $0.appendingPathComponent(name).path) } ?? [])
-+        let base = FileManager.default.temporaryDirectory
-+        guard let entries = try? FileManager.default.contentsOfDirectory(atPath: base.path) else { return [] }
-+        var roots: Set<URL> = []
-+        for entry in entries where entry.hasPrefix("uPicImport-") {
-+            let root = base.appendingPathComponent(entry, isDirectory: true)
-+            if FileManager.default.fileExists(atPath: root.appendingPathComponent(name).path) {
-+                roots.insert(root)
-+            }
-+        }
-+        return roots
-     }
- }
-```
-
-**File**: `Packages/UPicKit/Tests/UPicEngineTests/UploadFilesTests.swift` (modified, +43/-15)
-```diff
-@@ -1,3 +1,4 @@
-+import Darwin
- import Foundation
- import Testing
- import UPicDomain
-@@ -271,10 +272,10 @@ struct UploadFilesTests {
-         let copying = Task.detached {
-             try UploadFiles.stage(source, directory: staging, id: id, options: .init())
-         }
--        let observedPartialWrite = await waitForPartialWrite(output)
--        copying.cancel()
-+        let watcher = PartialWriteCanceller(output: output, maxSize: Self.sparseFileSize) { copying.cancel() }
-         await #expect(throws: CancellationError.self) { try await copying.value }
--        #expect(observedPartialWrite, "The test must cancel a real in-progress copy, not merely a task before it starts.")
-+        watcher.finish()
-+        #expect(watcher.observedPartialWrite, "The test must cancel a real in-progress copy, not merely a task before it starts.")
-         #expect(!FileManager.default.fileExists(atPath: output.path))
-         #expect(try FileManager.default.contentsOfDirectory(atPath: staging.path).isEmpty)
-         try assertSparseSourcePreserved(source)
-@@ -288,10 +289,10 @@ struct UploadFilesTests {
-             try UploadFiles.multipart(file: source, info: info, body: .init(kind: .multipart, fileField: "file"),
-                                       to: output, boundary: "fixture")
-         }
--        let observedPartialWrite = await waitForPartialWrite(output)
--        composing.cancel()
-+        let watcher = PartialWriteCanceller(output: output, maxSize: Self.sparseFileSize) { composing.cancel() }
-         await #expect(throws: CancellationError.self) { try await composing.value }
--        #expect(observedPartialWrite)
-+        watcher.finish()
-+        #expect(watcher.observedPartialWrite)
-         #expect(!FileManager.default.fileExists(atPath: output.path))
-         try assertSparseSourcePreserved(source)
-     }
-@@ -479,7 +480,7 @@ struct UploadFilesTests {
-         #expect(px[0] > 240 && px[1] > 240 && px[2] > 240)
-     }
- 
--    private static let sparseFileSize: Int64 = 256 * 1024 * 1024
-+    private static let sparseFileSize: Int64 = 1024 * 1024 * 1024
-     private static let sparseMarker = Data("uPic-cancellation-fixture".utf8)
- 
-     private func largeSparseFile(in root: URL) throws -> URL {
-@@ -503,14 +504,41 @@ struct UploadFilesTests {
-         #expect(try handle.read(upToCount: Self.sparseMarker.count) == Self.sparseMarker)
-     }
- 
--    private func waitForPartialWrite(_ output: URL) async -> Bool {
--        let deadline = ContinuousClock.now.advanced(by: .seconds(5))
--        while ContinuousClock.now < deadline {
--            if let attributes = try? FileManager.default.attributesOfItem(atPath: output.path),
--               let size = attributes[.size] as? NSNumber,
--               size.int64Value >= 1024 * 1024, size.int64Value < Self.sparseFileSize { return true }
--            try? await Task.sleep(for: .milliseconds(1))
-+    /// Watches the output file from a dedicated thread and cancels the task the
-+    /// moment a partial write is visible, avoiding Swift cooperative-pool starvation
-+    /// under constrained CI CPUs.
-+    private final class PartialWriteCanceller: @unchecked Sendable {
-+        private let lock = NSLock()
-+        private var stopRequested = false
-+        private var observed = false
-+        private let finished = DispatchSemaphore(value: 0)
-+
-+        var observedPartialWrite: Bool { lock.withLock { observed } }
-+
-+        init(output: URL, maxSize: Int64, cancel: @escaping @Sendable () -> Void) {
-+            let path = output.path
-+            let started = DispatchSemaphore(value: 0)
-+            Thread.detachNewThread {
-+                started.signal()
-+                let deadline = ContinuousClock.now.advanced(by: .seconds(15))
-+                while ContinuousClock.now < deadline {
-+                    if self.lock.withLock({ self.stopRequested }) { break }
-+                    var info = stat()
-+                    if stat(path, &info) == 0, info.st_size >= 1024 * 1024, info.st_size < maxSize {
-+                        self.lock.withLock { self.observed = true }
-+                        cancel()
-+                        break
-+                    }
-+                    usleep(1_000)
+         }.onChange(of: scenePhase) { _, value in
+-            if value == .active {
+-                Task {
+-                    await AppEnvironment.model?.prepareAutomaticSync()
+-                    if let model = AppEnvironment.model {
+-                        UPicWidgetSnapshotPublisher.shared.publish(from: model)
+-                    }
++            switch value {
++            case .active:
++                delegate.cancelBackgroundDrain()
++                AppEnvironment.model?.setForegroundActive(true)
++                if let model = AppEnvironment.model {
++                    delegate.beginForegroundActivation(model: model)
+                 }
+-            } else if value == .background, let model = AppEnvironment.model {
+-                UPicWidgetSnapshotPublisher.shared.publish(from: model, force: true)
++            case .inactive:
++                AppEnvironment.model?.setForegroundActive(false)
++            case .background:
++                AppEnvironment.model?.setForegroundActive(false)
++                if let model = AppEnvironment.model {
++                    delegate.beginBackgroundDrain(model: model)
 +                }
-+                self.finished.signal()
-+            }
-+            started.wait()
-+        }
++            @unknown default:
++                break
+             }
+         }
+     }
+@@ -72,6 +79,56 @@ private struct IOSAppRootContainer: View {
+         init(ids: [UUID], generation: UUID) { jobIDs = Set(ids); self.generation = generation }
+     }
+     private var continuedScope: ContinuedScope?
++    private var foregroundActivationTask: Task<Void, Never>?
++    private var backgroundDrainTask: Task<Void, Never>?
++    private var backgroundTaskID: UIBackgroundTaskIdentifier = .invalid
 +
-+        func finish() {
-+            lock.withLock { stopRequested = true }
-+            finished.wait()
-         }
--        return false
-     }
- }
-```
-
-**File**: `Packages/UPicKit/Tests/UPicEngineTests/UploadIntegrationTests.swift` (modified, +34/-9)
-```diff
-@@ -28,30 +28,49 @@ private final class LoopbackProcess: @unchecked Sendable {
-         posix_spawn_file_actions_addopen(&actions, STDIN_FILENO, "/dev/null", O_RDONLY, 0)
-         posix_spawn_file_actions_addopen(&actions, STDOUT_FILENO, "/dev/null", O_WRONLY, 0)
-         posix_spawn_file_actions_addopen(&actions, STDERR_FILENO, diagnostics.path, O_WRONLY | O_CREAT | O_TRUNC, 0o600)
-+        var attributes: posix_spawnattr_t?
-+        posix_spawnattr_init(&attributes)
-+        defer { posix_spawnattr_destroy(&attributes) }
-+        var defaultSignals = sigset_t()
-+        sigfillset(&defaultSignals)
-+        var emptyMask = sigset_t()
-+        sigemptyset(&emptyMask)
-+        posix_spawnattr_setsigdefault(&attributes, &defaultSignals)
-+        posix_spawnattr_setsigmask(&attributes, &emptyMask)
-+        posix_spawnattr_setflags(&attributes, Int16(POSIX_SPAWN_SETSIGDEF | POSIX_SPAWN_SETSIGMASK | POSIX_SPAWN_CLOEXEC_DEFAULT))
-         var arguments: [UnsafeMutablePointer<CChar>?] = []
-         for argument in ["/usr/bin/env", "python3", script.path, "--ready-file", ready.path] {
-             arguments.append(strdup(argument))
-         }
-         arguments.append(nil)
-         defer { for argument in arguments { free(argument) } }
--        let path = ProcessInfo.processInfo.environment["PATH"] ?? "/usr/bin:/bin:/opt/homebrew/bin"
-+        let inherited = ProcessInfo.processInfo.environment
-+        let path = inherited["PATH"] ?? "/usr/bin:/bin:/opt/homebrew/bin"
-+        var environmentValues = ["PATH=" + path, "PYTHONIOENCODING=utf-8", "PYTHONDONTWRITEBYTECODE=1"]
-+        for key in ["HOME", "TMPDIR", "DEVELOPER_DIR"] {
-+            if let value = inherited[key] { environmentValues.append("\(key)=\(value)") }
++    func beginForegroundActivation(model: AppModel) {
++        foregroundActivationTask?.cancel()
++        foregroundActivationTask = Task { @MainActor [weak self] in
++            await model.prepareAutomaticSync()
++            guard !Task.isCancelled else { return }
++            UPicWidgetSnapshotPublisher.shared.publish(from: model)
++            self?.foregroundActivationTask = nil
 +        }
-         var environment: [UnsafeMutablePointer<CChar>?] = []
--        for value in ["PATH=" + path, "PYTHONIOENCODING=utf-8"] {
-+        for value in environmentValues {
-             environment.append(strdup(value))
-         }
-         environment.append(nil)
-         defer { for value in environment { free(value) } }
-         var child: pid_t = 0
--        let result = posix_spawn(&child, "/usr/bin/env", &actions, nil, &arguments, &environment)
-+        let result = posix_spawn(&child, "/usr/bin/env", &actions, &attributes, &arguments, &environment)
-         guard result == 0 else { throw POSIXError(POSIXErrorCode(rawValue: result) ?? .EIO) }
-         pid = child
-     }
- 
-+    func stderrText() -> String {
-+        ((try? String(contentsOf: diagnostics, encoding: .utf8)) ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
 +    }
 +
-     func checkRunning() throws {
-         var status: Int32 = 0
-         if waitpid(pid, &status, WNOHANG) == pid {
-             reaped = true
--            throw FixtureFailure.serverExited(status, (try? String(contentsOf: diagnostics, encoding: .utf8)) ?? "")
-+            throw FixtureFailure.serverExited(status, stderrText())
-         }
-     }
- 
-@@ -193,6 +212,8 @@ private final class UploadFixture: @unchecked Sendable {
-         self.source = source; self.payload = payload; self.destination = destination
-     }
- 
-+    private static let defaultPayload: Data = Data((0..<(1024 * 1024 + 257)).map { UInt8(truncatingIfNeeded: $0) })
++    func cancelBackgroundDrain() {
++        backgroundDrainTask?.cancel()
++        backgroundDrainTask = nil
++        endBackgroundDrainTask()
++    }
 +
-     static func make(path: String = "/upload", multipart: Bool = false, trusted: Bool = true,
-                      acceptedStatus: Int = 200, finishFailure: Bool = false,
-                      fileSaveCapability: FileSaveCapability? = nil) async throws -> UploadFixture {
-@@ -204,10 +225,14 @@ private final class UploadFixture: @unchecked Sendable {
-         let server = project.appendingPathComponent("Scripts/mock-upload-server.py")
-         let process = try LoopbackProcess(script: server, ready: ready, diagnostics: root.appendingPathComponent("server-error.log"))
-         do {
--            let deadline = ContinuousClock.now.advanced(by: .seconds(10))
-+            let deadline = ContinuousClock.now.advanced(by: .seconds(15))
-             while !FileManager.default.fileExists(atPath: ready.path) {
-                 try process.checkRunning()
--                guard ContinuousClock.now < deadline else { throw FixtureFailure.timeout("Python loopback server startup") }
-+                guard ContinuousClock.now < deadline else {
-+                    let details = process.stderrText()
-+                    let message = details.isEmpty ? "Python loopback server startup" : "Python loopback server startup: \(details)"
-+                    throw FixtureFailure.timeout(message)
-+                }
-                 try await Task.sleep(for: .milliseconds(20))
-             }
-             struct Ready: Decodable { var origin: String }
-@@ -264,7 +289,7 @@ private final class UploadFixture: @unchecked Sendable {
-                 transfer: transfer)
-             let source = root.appendingPathComponent("payload.bin")
-             // Cross the 1 MiB streaming buffer boundary and include arbitrary non-UTF-8 bytes.
--            let payload = Data((0
-```
-
-**File**: `Packages/UPicKit/Tests/UPicLocalizationTests/LocalizationTests.swift` (modified, +8/-1)
-```diff
-@@ -4,7 +4,14 @@ import Testing
- 
- struct LocalizationTests {
-     private func bundle(_ language: String) throws -> Bundle {
--        let url = try #require(L10n.resourceBundle.url(forResource: language, withExtension: "lproj"))
-+        // SwiftPM's native/llbuild resource processor lowercases .lproj directory names
-+        // (zh-hans.lproj), while Xcode and Swift Build preserve BCP-47 casing (zh-Hans.lproj).
-+        // Resolve through the bundle's localization list while still requiring an exact
-+        // case-insensitive match so a missing localization cannot silently fall back to English.
-+        let localization = try #require(
-+            L10n.resourceBundle.localizations.first { $0.caseInsensitiveCompare(language) == .orderedSame }
-+        )
-+        let url = try #require(L10n.resourceBundle.url(forResource: localization, withExtension: "lproj"))
-         return try #require(Bundle(url: url))
-     }
- 
-```
-
-**File**: `Packages/UPicKit/Tests/UPicUITests/SharedFilesTests.swift` (modified, +2/-2)
-```diff
-@@ -105,7 +105,7 @@ import Darwin
-                                         type: UTType.png.identifier, prefersSourceName: true, checkCancellation: {})
++    func beginBackgroundDrain(model: AppModel) {
++        foregroundActivationTask?.cancel()
++        foregroundActivationTask = nil
++        cancelBackgroundDrain()
++        let taskID = UIApplication.shared.beginBackgroundTask(withName: "uPic Background Drain") { [weak self] in
++            Task { @MainActor in
++                model.cancelActiveRefresh()
++                self?.backgroundDrainTask?.cancel()
++                self?.backgroundDrainTask = nil
++                UPicWidgetSnapshotPublisher.shared.cancelPending()
++                self?.endBackgroundDrainTask()
++            }
++        }
++        backgroundTaskID = taskID
++        backgroundDrainTask = Task { @MainActor [weak self] in
++            await model.drainActiveRefresh()
++            if !Task.isCancelled {
++                await UPicWidgetSnapshotPublisher.shared.publishAndWait(from: model, force: true)
++            }
++            self?.backgroundDrainTask = nil
++            self?.endBackgroundDrainTask()
++        }
++    }
++
++    private func endBackgroundDrainTask() {
++        guard backgroundTaskID != .invalid else { return }
++        let id = backgroundTaskID
++        backgroundTaskID = .invalid
++        UIApplication.shared.endBackgroundTask(id)
++    }
+     func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+         application.registerForRemoteNotifications()
+         UPicUploadActivityManager.shared.cleanupStaleActivities()
+@@ -138,8 +195,9 @@ private struct IOSAppRootContainer: View {
+             } else { continued.update(completed: tracked.reduce(0) { $0 + ($1.state.isTerminal ? 1 : $1.progress) }, total: Double(scope.jobIDs.count)) }
+         }
+         Task {
++            AppEnvironment.model?.setForegroundActive(application.applicationState != .background)
+             await AppEnvironment.model?.start()
+-            if let model = AppEnvironment.model {
++            if let model = AppEnvironment.model, application.applicationState != .background {
+                 UPicWidgetSnapshotPublisher.shared.publish(from: model)
              }
          }
--        #expect(start.duration(to: .now) < .seconds(1))
-+        #expect(start.duration(to: .now) < .seconds(5))
-         #expect(try FileManager.default.contentsOfDirectory(atPath: fixture.root.path).isEmpty)
-         #expect(try Data(contentsOf: source) == Data([8]))
+@@ -150,9 +208,9 @@ private struct IOSAppRootContainer: View {
+         // NSPersistentCloudKitContainer owns import scheduling. Refresh only the
+         // locally available state; receipt of a push does not prove new data.
+         Task { @MainActor in
+-            await AppEnvironment.model?.refresh()
+             if let model = AppEnvironment.model {
+-                UPicWidgetSnapshotPublisher.shared.publish(from: model)
++                await model.refresh(includePlugins: false)
++                await UPicWidgetS
+```
+
+**File**: `Apps/iOS/UPicWidgetSnapshotPublisher.swift` (modified, +22/-2)
+```diff
+@@ -85,8 +85,11 @@ import UPicUI
+         case .custom: "TPL"
+         }
+ 
+-        publishTask?.cancel()
+-        publishTask = Task {
++        let previous = publishTask
++        previous?.cancel()
++        let task = Task {
++            await previous?.value
++            guard !Task.isCancelled else { return }
+             await Self.writeSnapshot(
+                 records: formattedPairs,
+                 totalCount: snapshot.records.count,
+@@ -96,6 +99,23 @@ import UPicUI
+                 generation: generation
+             )
+         }
++        publishTask = task
++    }
++
++    func publishAndWait(from model: AppModel, force: Bool = false) async {
++        publish(from: model, force: force)
++        if let task = publishTask {
++            await withTaskCancellationHandler {
++                await task.value
++            } onCancel: {
++                task.cancel()
++            }
++        }
++    }
++
++    func cancelPending() {
++        publishTask?.cancel()
++        publishTask = nil
      }
-@@ -144,7 +144,7 @@ import Darwin
-         let start = ContinuousClock.now
-         receiving.cancel()
-         await #expect(throws: CancellationError.self) { try await receiving.value }
--        #expect(start.duration(to: .now) < .seconds(1))
-+        #expect(start.duration(to: .now) < .seconds(5))
-         #expect(provider.progress.isCancelled)
-         #expect(!FileManager.default.fileExists(atPath: stagedRoot.path))
  
+     private static func writeSnapshot(
+```
+
+**File**: `Packages/UPicKit/Sources/UPicDomain/Models.swift` (modified, +1/-1)
+```diff
+@@ -420,7 +420,7 @@ public struct UploadJob: Codable, Identifiable, Equatable, Sendable {
+     }
+ }
+ 
+-public struct LibrarySnapshot: Codable, Sendable {
++public struct LibrarySnapshot: Codable, Equatable, Sendable {
+     public var destinations: [Destination]
+     public var records: [UploadRecord]
+     public var jobs: [UploadJob]
+```
+
+**File**: `Packages/UPicKit/Sources/UPicPlugins/PluginCatalog.swift` (modified, +133/-0)
+```diff
+@@ -48,6 +48,26 @@ public struct PluginCatalogInventory: Equatable, Sendable {
+     public var issues: [PluginCatalogIssue]
+ }
+ 
++/// Complete UI-facing snapshot resolved under a single cross-process catalog lock.
++public struct PluginCatalogOverview: Equatable, Sendable {
++    public var current: [PluginPackage]
++    public var pending: [PluginPackage]
++    public var disabled: [PluginPackage]
++    public var installedVersions: [String: [PluginPackage]]
++    public var untrustedIDs: Set<String>
++    public var issues: [PluginCatalogIssue]
++}
++
++/// Lightweight lock-free metadata stamp of `catalog.json` used by foreground
++/// polling to avoid taking cross-process file locks when nothing changed.
++public struct PluginCatalogFingerprint: Equatable, Sendable {
++    let exists: Bool
++    let inode: UInt64
++    let size: Int64
++    let mtimeSec: Int
++    let mtimeNsec: Int
++}
++
+ /// Store packages and trust in a device-local App Group directory. Every read
+ /// refreshes under the same cross-process lock used by installs and trust edits.
+ public actor PluginCatalog {
+@@ -117,6 +137,119 @@ public actor PluginCatalog {
+         }
+     }
+ 
++    /// Lock-free `stat` check of `catalog.json` so periodic foreground polling can
++    /// skip acquiring cross-process `flock` locks when the catalog file is unchanged.
++    public func catalogFingerprint() -> PluginCatalogFingerprint {
++        let stateURL = root.appendingPathComponent("catalog.json")
++        var info = stat()
++        guard lstat(stateURL.path, &info) == 0 else {
++            return PluginCatalogFingerprint(exists: false, inode: 0, size: 0, mtimeSec: 0, mtimeNsec: 0)
++        }
++        return PluginCatalogFingerprint(
++            exists: true,
++            inode: info.st_ino,
++            size: info.st_size,
++            mtimeSec: info.st_mtimespec.tv_sec,
++            mtimeNsec: info.st_mtimespec.tv_nsec
++        )
++    }
++
++    /// Resolve the full plugin inventory, active/disabled/pending selections,
++    /// trust status, and issues under a single cross-process catalog lock.
++    public func overview() throws -> PluginCatalogOverview {
++        try Self.withStore(root: root) { state in
++            var inventory = try Self.inventory(root: root, records: state.packages)
++            inventory.issues += bootstrapIssues.filter { initial in
++                !inventory.issues.contains { $0.pluginID == initial.pluginID && $0.version == initial.version && $0.reason == initial.reason }
++            }
++            let versions = Dictionary(grouping: inventory.packages, by: \.manifest.id)
++            var current: [PluginPackage] = []
++            var pending: [PluginPackage] = []
++            var disabled: [PluginPackage] = []
++            var untrusted: Set<String> = []
++            var issues = inventory.issues
++            let packagesByKey = Dictionary(
++                inventory.packages.map { ("\($0.manifest.id)@\($0.manifest.version)", $0) },
++                uniquingKeysWith: { first, _ in first }
++            )
++            let recordsByKey = Dictionary(
++                state.packages.map { ("\($0.id)@\($0.version)", $0) },
++                uniquingKeysWith: { first, _ in first }
++            )
++            let ids = Set(inventory.packages.map(\.manifest.id) + inventory.issues.compactMap(\.pluginID))
++            for id in ids.sorted() {
++                try Task.checkCancellation()
++                try FileRuntimeActivity.checkCurrent()
++                var selectedVersion = state.selectedVersions?[id]
++                let isInstalled = state.packages.contains { $0.id == id }
++                if !isInstalled {
++                    let issue = PluginCatalogIssue(pluginID: id, version: selectedVersion, origin: .selection, error: PluginFailure.notInstalled)
++                    if !issues.contains(where: { $0.pluginID == id && $0.reason == issue.reason }) { issues.append(issue) }
++                    continue
++                }
++                if state.disabledPlugins?.contains(id) == true {
++                    if let selectedVersion {
++                        if let cached = packagesByKey["\(id)@\(selectedVersion)"] {
++                            disabled.append(cached)
++                        } else {
++                            do {
++                                let resolved = try Self.resolve(id: id, version: selectedVersion, root: root, state: state)
++                                disabled.append(resolved)
++                            } catch is CancellationError {
++                                throw CancellationError()
++                            } catch {
++                                let issue = PluginCatalogIssue(pluginID: id, version: selectedVersion, origin: .selection, error: error)
++                                if !issues.contains(where: { $0.pluginID == id && $0.reason == issue.reason }) { issues.append(issue) }
++                            }
++                        }
++                    } else if let first = versi
+```
+
+**File**: `Packages/UPicKit/Sources/UPicUI/AppModel.swift` (modified, +157/-53)
+```diff
+@@ -166,6 +166,11 @@ public struct ExternalOpenResult {
+     @ObservationIgnored private var preparationTask: Task<Void, Never>?
+     @ObservationIgnored private var preferenceUpdateTask: Task<Void, Never>?
+     @ObservationIgnored private var preferenceUpdateRevision: UUID?
++    @ObservationIgnored private var isForegroundActive = true
++    @ObservationIgnored private var foregroundWaiters: [UUID: CheckedContinuation<Void, Never>] = [:]
++    @ObservationIgnored private var activeRefreshTasks: [UUID: Task<Void, Never>] = [:]
++    @ObservationIgnored private var lastCatalogFingerprint: PluginCatalogFingerprint?
++    @ObservationIgnored private var lastPluginInventoryRefresh: Date = .distantPast
+     private var preparationRequested = false
+     private var didPrepareStore = false
+     private let usesICloud: Bool
+@@ -254,10 +259,73 @@ public struct ExternalOpenResult {
+     }
+     public func stopMonitoring() {
+         monitoringTask?.cancel(); monitoringTask = nil
++        resumeForegroundWaiters()
+         entitlements.cancelTransactionObservation()
+         if let accountObservation { NotificationCenter.default.removeObserver(accountObservation) }
+         accountObservation = nil
+     }
++
++    /// iOS pauses foreground polling while inactive/backgrounded so App Group file
++    /// locks (`NativePersistence` / `PluginCatalog`) are never acquired mid-suspension
++    /// (`RUNNINGBOARD 0xdead10cc`). macOS and extensions stay active by default.
++    public func setForegroundActive(_ active: Bool) {
++        guard isForegroundActive != active else { return }
++        isForegroundActive = active
++        if active {
++            resumeForegroundWaiters()
++        }
++    }
++
++    /// Waits for any in-flight `prepareAutomaticSync()` or `refresh()` calls to
++    /// finish and release their file locks before iOS completes a background
++    /// transition assertion.
++    public func drainActiveRefresh() async {
++        while !Task.isCancelled {
++            let prep = preparationTask
++            let pending = Array(activeRefreshTasks.values)
++            if prep == nil && pending.isEmpty { break }
++            if let prep { await prep.value }
++            for task in pending {
++                await task.value
++            }
++        }
++    }
++
++    /// Cancels in-flight sync preparation and refresh work when iOS signals
++    /// background task expiration so locks unwind before process suspension.
++    public func cancelActiveRefresh() {
++        preparationTask?.cancel()
++        for task in activeRefreshTasks.values {
++            task.cancel()
++        }
++    }
++
++    private func resumeForegroundWaiters() {
++        let waiters = foregroundWaiters
++        foregroundWaiters.removeAll()
++        for continuation in waiters.values {
++            continuation.resume()
++        }
++    }
++
++    private func waitUntilForegroundActive() async {
++        guard !isForegroundActive, !Task.isCancelled else { return }
++        let id = UUID()
++        await withTaskCancellationHandler {
++            await withCheckedContinuation { continuation in
++                if isForegroundActive || Task.isCancelled {
++                    continuation.resume()
++                } else {
++                    foregroundWaiters[id] = continuation
++                }
++            }
++        } onCancel: {
++            Task { @MainActor [weak self] in
++                self?.foregroundWaiters.removeValue(forKey: id)?.resume()
++            }
++        }
++    }
++
+     private func accountDidChange() async {
+         invalidateFileSelection()
+         // Sign-out may make CloudKit unavailable before it can identify a new
+@@ -269,6 +337,10 @@ public struct ExternalOpenResult {
+         await prepareAutomaticSync()
+     }
+     private func monitorChanges() async {
++        if !isForegroundActive {
++            await waitUntilForegroundActive()
++            guard !Task.isCancelled else { return }
++        }
+         await prepareAutomaticSync()
+         await entitlements.refresh()
+         guard !Task.isCancelled else { return }
+@@ -278,8 +350,32 @@ public struct ExternalOpenResult {
+         var lastQueueCheck = Date.distantPast
+         var lastCommerceCheck = Date.now
+         while !Task.isCancelled {
++            if !isForegroundActive {
++                let hasActiveJobs = snapshot.jobs.contains { !$0.state.isTerminal }
++                if !hasActiveJobs {
++                    await waitUntilForegroundActive()
++                    guard !Task.isCancelled else { break }
++                    await refresh(includePlugins: true)
++                    continue
++                }
++                do { try await Task.sleep(for: .seconds(1)) } catch { break }
++                guard !Task.isCancelled else { break }
++                if isForegroundActive {
++                    await refresh(includePlugins: true)
++                } else if snapshot.jobs.contains(where: { !$0.state.isTerminal }) {
++                    // Track active background upload
+```
+
+**File**: `Packages/UPicKit/Sources/UPicUI/HistoryView.swift` (modified, +9/-4)
+```diff
+@@ -922,15 +922,18 @@ struct HistoryView: View {
+         }
+         ShareLink(item: model.output(for: record)) { Label(L10n.tr("分享链接"), systemImage: "square.and.arrow.up") }
+         if let url = URL(string: record.url), HistoryPreviewRequest.isPublicLink(url) {
+-            Link(L10n.tr("在浏览器中打开"), destination: url)
++            Link(destination: url) {
++                Label(L10n.tr("在浏览器中打开"), systemImage: "safari")
++            }
+         }
+         reuploadMenu(for: record, generation: generation)
+         if !batchSelection.isActive {
+             Button(L10n.tr("选择多项"), systemImage: "checkmark.circle") {
+                 batchSelection.enter(selecting: record.id)
+             }
+         }
+-        Button(L10n.tr("删除历史记录"), role: .destructive) { requestRecordDeletion(record, generation: generation) }
++        Divider()
++        Button(L10n.tr("删除历史记录"), systemImage: "trash", role: .destructive) { requestRecordDeletion(record, generation: generation) }
+     }
+ 
+     @ViewBuilder private func historyRow(_ record: UploadRecord) -> some View {
+@@ -1541,7 +1544,9 @@ struct HistoryView: View {
+         }
+         ShareLink(item: model.output(for: record)) { Label(L10n.tr("分享链接"), systemImage: "square.and.arrow.up") }
+         if let url = URL(string: record.url), HistoryPreviewRequest.isPublicLink(url) {
+-            Link(L10n.tr("在浏览器中打开"), destination: url)
++            Link(destination: url) {
++                Label(L10n.tr("在浏览器中打开"), systemImage: "safari")
++            }
+         }
+         reuploadMenu(for: record, generation: generation)
+         if !batchSelection.isActive {
+@@ -1550,7 +1555,7 @@ struct HistoryView: View {
+             }
+         }
+         Divider()
+-        Button(L10n.tr("删除历史记录"), role: .destructive) { requestRecordDeletion(record, generation: generation) }
++        Button(L10n.tr("删除历史记录"), systemImage: "trash", role: .destructive) { requestRecordDeletion(record, generation: generation) }
+     }
+ 
+     private func macTable(records: [UploadRecord], generation: UUID?) -> some View {
+```
+
+**File**: `Packages/UPicKit/Tests/UPicUITests/AppModelRefreshLifecycleTests.swift` (added, +148/-0)
+```diff
+@@ -0,0 +1,148 @@
++import Foundation
++import Observation
++import Testing
++import UPicData
++import UPicDomain
++@testable import UPicPlugins
++@testable import UPicUI
++
++@Suite("AppModel refresh stability and iOS background lifecycle")
++@MainActor
++struct AppModelRefreshLifecycleTests {
++    private func makeFixtureDirectory() throws -> URL {
++        let dir = FileManager.default.temporaryDirectory
++            .appendingPathComponent("UPicRefreshLifecycle-\(UUID().uuidString)", isDirectory: true)
++        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
++        return dir
++    }
++
++    private func writePlugin(at root: URL, id: String, version: String) throws -> URL {
++        let dir = root.appendingPathComponent("\(id)-\(version)", isDirectory: true)
++        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
++        let manifest = """
++        {
++          "id": "\(id)",
++          "name": "\(id.uppercased())",
++          "version": "\(version)",
++          "sdkVersion": 1,
++          "publisher": "uPic Test",
++          "description": "Test plugin",
++          "entry": "plugin.js",
++          "allowedHosts": ["example.com"],
++          "endpointFields": [],
++          "fields": []
++        }
++        """
++        try Data(manifest.utf8).write(to: dir.appendingPathComponent("manifest.json"))
++        try Data("globalThis.uPicPlugin = { prepareUpload() { return { method: 'PUT', url: 'https://example.com/a', body: { kind: 'file' } }; }, parseResponse() { return { url: 'https://example.com/a' }; } };".utf8)
++            .write(to: dir.appendingPathComponent("plugin.js"))
++        return dir
++    }
++
++    @Test func unchangedRefreshTriggersZeroObservableInvalidations() async throws {
++        let dir = try makeFixtureDirectory()
++        defer { try? FileManager.default.removeItem(at: dir) }
++
++        let model = try AppModel(directory: dir, allowsCloudSync: false, entitlementSource: .sharedSnapshot)
++        await model.refresh()
++
++        final class InvalidationFlag: @unchecked Sendable {
++            private let lock = NSLock()
++            private var value = false
++            var triggered: Bool { lock.withLock { value } }
++            func mark() { lock.withLock { value = true } }
++        }
++        let invalidated = InvalidationFlag()
++        withObservationTracking {
++            _ = model.snapshot
++            _ = model.records
++            _ = model.destinations
++            _ = model.jobs
++            _ = model.snapshotGeneration
++            _ = model.plugins
++            _ = model.pendingPlugins
++            _ = model.disabledPlugins
++            _ = model.installedPluginVersions
++            _ = model.untrustedPluginIDs
++            _ = model.pluginIssues
++            _ = model.syncPhase
++            _ = model.syncMessage
++            _ = model.lastExport
++            _ = model.lastImport
++        } onChange: {
++            invalidated.mark()
++        }
++
++        // Calling refresh repeatedly when nothing changed must not invalidate
++        // SwiftUI views (which previously caused live iOS context menus to flicker).
++        await model.refresh()
++        await model.refresh(includePlugins: false)
++        #expect(!invalidated.triggered)
++
++        // Real mutations MUST still invalidate observation cleanly.
++        let generation = try #require(model.snapshotGeneration)
++        let destination = Destination(name: "Demo", pluginID: "s3")
++        try await model.store.saveDestination(destination, expectedGeneration: generation)
++        await model.refresh()
++        #expect(invalidated.triggered)
++        #expect(model.destinations.count == 1)
++    }
++
++    @Test func backgroundTransitionPausesMonitoringAndDrainsCleanly() async throws {
++        let dir = try makeFixtureDirectory()
++        defer { try? FileManager.default.removeItem(at: dir) }
++
++        let model = try AppModel(directory: dir, allowsCloudSync: false, entitlementSource: .sharedSnapshot)
++        model.setForegroundActive(false)
++        await model.start()
++
++        // While backgrounded with no active uploads, monitorChanges stays parked
++        // and does not acquire App Group locks for background polling.
++        try await Task.sleep(for: .milliseconds(150))
++        #expect(model.snapshotGeneration == nil)
++
++        // Returning to foreground immediately wakes monitorChanges and refreshes.
++        model.setForegroundActive(true)
++        let deadline = ContinuousClock.now.advanced(by: .seconds(3))
++        while model.snapshotGeneration == nil && ContinuousClock.now < deadline {
++            try await Task.sleep(for: .milliseconds(25))
++        }
++        #expect(model.snapshotGeneration != nil)
++
++        // Pausing again and draining completes cleanly with no deadlock.
++        model.setForegroundActive(false)
++        await model.drainActiveRefresh()
++        model.stopMonitoring()
++    }
++
++    @Test func pluginCatalogOverviewResolve
+```
+
+**File**: `Tests/UITests/HistoryAccessibilityUITests.swift` (modified, +64/-0)
+```diff
+@@ -347,8 +347,72 @@ final class HistoryAccessibilityUITests: XCTestCase {
+         }
+     }
+ 
++    @MainActor func testHistoryContextMenuStaysStableAcrossPollIntervals() async throws {
++        continueAfterFailure = true
++        XCUIDevice.shared.orientation = .portrait
++        let group = try XCTUnwrap(FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.svend.uPic"))
++        let directory = group.appendingPathComponent("HistoryContextMenuFixtures", isDirectory: true)
++            .appendingPathComponent(UUID().uuidString, isDirectory: true)
++        let store = try LibraryStore(directory: directory, allowsCloudSync: false)
++        let generation = try await store.accountGeneration()
++        let bytes = UIGraphicsImageRenderer(size: CGSize(width: 240, height: 180)).pngData { context in
++            UIColor.systemBlue.setFill(); context.fill(CGRect(x: 0, y: 0, width: 240, height: 180))
++            UIColor.white.setFill(); context.fill(CGRect(x: 60, y: 50, width: 120, height: 80))
++        }
++        let id = UUID()
++        let thumbnail = try await store.writeThumbnail(bytes, for: id)
++        let record = UploadRecord(
++            id: id,
++            destinationID: UUID(),
++            destinationName: "Cloudflare R2",
++            pluginID: "test.upic.history-context-menu",
++            filename: "IMG_2589.png",
++            mimeType: "image/png",
++            byteCount: 8_192,
++            url: "https://history-context-menu-fixture.invalid/IMG_2589.png",
++            thumbnailName: thumbnail
++        )
++        try await store.saveRecord(record, expectedGeneration: generation)
++
++        let app = XCUIApplication()
++        app.launchEnvironment["UPIC_TEST_DATA_DIR"] = directory.path
++        app.launchEnvironment.removeValue(forKey: "UPIC_TEST_STORAGE_NAME")
++        app.launchArguments = ["-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN"]
++        defer { app.terminate() }
++        app.launch()
++
++        let history = app.tabBars.buttons["历史"].firstMatch
++        guard require(history.waitForExistence(timeout: 20), "History tab must be available", in: app) else { return }
++        history.tap()
++
++        let card = app.descendants(matching: .any)["history.record.\(record.id.uuidString)"].firstMatch
++        guard require(card.waitForExistence(timeout: 10), "History card must appear", in: app) else { return }
++        card.press(forDuration: 1.2)
++
++        let openInBrowser = app.buttons["在浏览器中打开"].firstMatch
++        let copyAction = app.buttons["复制链接"].firstMatch
++        let shareAction = app.buttons["分享链接"].firstMatch
++        let deleteAction = app.buttons["删除历史记录"].firstMatch
++        guard require(openInBrowser.waitForExistence(timeout: 5), "Context menu must show Open in Browser", in: app),
++              require(copyAction.exists && shareAction.exists && deleteAction.exists, "Context menu actions must all appear", in: app) else { return }
++        capture("history-context-menu-open", app)
++
++        let initialFrame = openInBrowser.frame
++        // Hold the context menu open across >3 poll cycles (AppModel polls every 1s).
++        // Unchanged polls must not invalidate SwiftUI state or recreate the menu.
++        for sample in 1...6 {
++            try await Task.sleep(for: .milliseconds(500))
++            guard require(openInBrowser.exists && openInBrowser.isHittable,
++                          "Context menu must remain open and hittable on sample \(sample)", in: app) else { return }
++            XCTAssertEqual(openInBrowser.frame.minY, initialFrame.minY, accuracy: 2,
++                           "Context menu row geometry must stay stable across poll intervals")
++        }
++        capture("history-context-menu-after-3s", app)
++    }
++
+     @MainActor func testAX5HistoryShowsFullNamesCopyControlsAndReadableDetails() async throws {
+         continueAfterFailure = true
++        XCUIDevice.shared.orientation = .portrait
+         let previousPasteboardItems = UIPasteboard.general.items
+         defer { UIPasteboard.general.items = previousPasteboardItems }
+         let group = try XCTUnwrap(FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.svend.uPic"))
 ```
 
 ---
 
-### Incident Patch 2: `c9d8b18f` (2026-12-03)
-**Commit Message**: fix(plugin-sdk,ci): support npm 11/12 pack --json output and clean OIDC Trusted Publishing
+### Incident Patch 2: `c2f8a428` (2026-12-05)
+**Commit Message**: perf(engine,ui): memory-safe image flattening, file I/O, transfer lock, HTTP reuse, Keychain dedupe, and lazy clipboard
 
-**File**: `.github/workflows/publish-sdk.yml` (modified, +2/-3)
+**File**: `Apps/Shared/UploadIntent.swift` (modified, +7/-11)
 ```diff
-@@ -33,13 +33,12 @@ jobs:
-       - uses: actions/setup-node@v7
-         with:
-           node-version: '24'
--          registry-url: 'https://registry.npmjs.org'
-           package-manager-cache: false
+@@ -293,7 +293,7 @@ struct UPicShortcuts: AppShortcutsProvider {
+         guard configuration == .ready else {
+             throw UPicError.message(configuration.uploadIssue)
+         }
+-        await model.entitlements.refresh()
++        await model.entitlements.refreshIfNeeded()
+         try Task.checkCancellation()
+         guard try await model.store.accountGeneration() == generation else {
+             throw UPicError.message(L10n.tr("资料库正在切换，请稍后重试。"))
+@@ -436,18 +436,14 @@ enum UPicIntentContentLoader {
+         guard isPublicHTTPURL(url) else {
+             throw UPicError.message(String(localized: "请提供有效的 HTTP 或 HTTPS 链接。"))
+         }
+-        let stagingDir = FileManager.default.temporaryDirectory
+-            .appendingPathComponent("uPicRemote-\(UUID().uuidString)", isDirectory: true)
+-        try FileManager.default.createDirectory(
+-            at: stagingDir,
+-            withIntermediateDirectories: true,
+-            attributes: [.posixPermissions: 0o700]
+-        )
+-        defer { try? FileManager.default.removeItem(at: stagingDir) }
++        let ownedDir = try TemporaryUploadFiles.makeStagingDirectory()
++        var completed = false
++        defer { if !completed { try? FileManager.default.removeItem(at: ownedDir) } }
  
--      - name: Ensure npm supports OIDC Trusted Publishing
-+      - name: Verify npm supports OIDC Trusted Publishing
-         run: |
--          npm install -g npm@latest
-           npm --version
-+          node -e 'const [maj, min, pat] = require("node:child_process").execSync("npm --version", { encoding: "utf8" }).trim().split(".").map(Number); if (maj < 11 || (maj === 11 && (min < 5 || (min === 5 && pat < 1)))) { throw new Error(`npm >= 11.5.1 required for OIDC Trusted Publishing, got ${maj}.${min}.${pat}`); }'
+-        let downloaded = try await RemoteURLDownloader.download(from: url, into: stagingDir)
++        let downloaded = try await RemoteURLDownloader.download(from: url, into: ownedDir)
+         try Task.checkCancellation()
+-        return try await TemporaryUploadFiles.copy(downloaded, filename: downloaded.lastPathComponent)
++        completed = true
++        return downloaded
+     }
  
-       - name: Verify package metadata and tag version
-         env:
+     static func loadLatestScreenshotFile() async throws -> URL {
 ```
 
-**File**: `PluginSDK/tests/build.test.mjs` (modified, +2/-1)
+**File**: `Packages/UPicKit/Sources/UPicEngine/Entitlements.swift` (modified, +99/-17)
 ```diff
-@@ -275,7 +275,8 @@ test('a real npm tarball consumer typechecks every public export and runs all th
-     };
-     // A packed dependency must work without a symlink back to repository node_modules.
-     // npm pack also verifies the generated declarations through its real prepack hook.
--    const pack = JSON.parse(run('npm', ['pack', '--offline', '--json', '--pack-destination', f.root], sdkRoot))[0];
-+    const packed = JSON.parse(run('npm', ['pack', '--offline', '--json', '--pack-destination', f.root], sdkRoot));
-+    const pack = Array.isArray(packed) ? packed[0] : packed;
-     const tarball = join(f.root, pack.filename);
-     const tarListing = run('tar', ['-tvzf', tarball], f.root);
-     for (const binScript of ['scripts/build.mjs', 'scripts/package.mjs', 'scripts/update-metadata.mjs']) {
+@@ -48,14 +48,49 @@ enum EntitlementPolicy {
+         // Bound the floating-point input before Int conversion, including a moved-back clock.
+         return Int(ceil(min(trialDuration, seconds) / 86_400))
+     }
++
++    static let sharedSnapshotRepublishInterval: TimeInterval = 60 * 60
++
++    /// Returns `false` when the candidate snapshot has identical authorization
++    /// fields and the previously published `verifiedAt` is still fresh (within
++    /// `minRepublishInterval`, well inside 24h trial / 30d permanent windows).
++    static func shouldPublishSharedSnapshot(candidate: SharedCommerceSnapshot,
++                                            previous: SharedCommerceSnapshot?,
++                                            minRepublishInterval: TimeInterval = sharedSnapshotRepublishInterval) -> Bool {
++        guard let previous else { return true }
++        guard previous.platform == candidate.platform,
++              previous.productID == candidate.productID,
++              previous.trialProductID == candidate.trialProductID,
++              previous.isPro == candidate.isPro,
++              previous.trialStartedAt == candidate.trialStartedAt,
++              previous.hasActiveTrialTransaction == candidate.hasActiveTrialTransaction else {
++            return true
++        }
++        let elapsedSinceVerified = candidate.verifiedAt.timeIntervalSince(previous.verifiedAt)
++        guard elapsedSinceVerified.isFinite, elapsedSinceVerified >= 0,
++              elapsedSinceVerified < minRepublishInterval else {
++            return true
++        }
++        let latestAge = candidate.latestSeen.timeIntervalSince(previous.verifiedAt)
++        guard latestAge.isFinite, latestAge >= 0, latestAge < minRepublishInterval else {
++            return true
++        }
++        return false
++    }
+ }
+ 
+ @MainActor @Observable public final class Entitlements {
+     /// Ordinary extensions cannot use StoreKit. They read only state published
+     /// by their containing application after Apple transaction verification.
+     public enum Source: Sendable { case appStore, sharedSnapshot }
++    public static let defaultRefreshCooldown: TimeInterval = 30
+     private let source: Source
+     private let sharedCommerceStore: SharedCommerceStore
++    private let publishSnapshotHandler: (SharedCommerceSnapshot) throws -> Void
++    private let loadSnapshotHandler: (Date) throws -> SharedCommerceSnapshot?
++    private let scanOverride: (() async -> Bool)?
++    private var lastPublishedSnapshot: SharedCommerceSnapshot?
++    private var lastCompletedScanAt: ContinuousClock.Instant?
+     private var extensionSnapshot: SharedCommerceSnapshot?
+     public var isExtensionReader: Bool { source == .sharedSnapshot }
+     public private(set) var isPro = false
+@@ -91,17 +126,29 @@ enum EntitlementPolicy {
+         if trialStartedAt == nil { return L10n.tr("尚未开始体验") }
+         return remainingDays > 0 ? L10n.tr("体验还剩 \(remainingDays) 天") : L10n.tr("体验已结束")
+     }
+-    public init(vault: CredentialVault, productID: String, trialProductID: String, source: Source = .appStore) {
++    public convenience init(vault: CredentialVault, productID: String, trialProductID: String, source: Source = .appStore) {
++        self.init(vault: vault, productID: productID, trialProductID: trialProductID, source: source,
++                  publishSnapshot: nil, loadSnapshot: nil, scanOverride: nil)
++    }
++
++    init(vault: CredentialVault, productID: String, trialProductID: String, source: Source = .appStore,
++         publishSnapshot: ((SharedCommerceSnapshot) throws -> Void)?,
++         loadSnapshot: ((Date) throws -> SharedCommerceSnapshot?)?,
++         scanOverride: (() async -> Bool)?) {
+         self.productID = productID; self.trialProductID = trialProductID
+         self.source = source
+         #if os(macOS)
+         let platform = SharedCommerceSnapshot.Platform.macOS
+         #else
+         let platform = SharedCommerceSnapshot.Platform.iOS
+         #endif
+-        sharedCommerceStore = SharedCommerceStore(vault: vault, platform: platform,
++        let store = SharedCommerceStore(vault: vault, platform: platform,
+             productID: productID, trialProductID: trialProductID,
+             role: source == .appStore ? .publisher : .reader)
++        sharedCommerceStore = store
++        self.publishSnapshotHandler = publishSnapshot ?? { try store.publish($0) }
++        self.loadSnapshotHandler = loadSnapshot ?? { try store.load(now: $0) }
++        self.scanOverride = scanOverride
+         // This is a local clock-rollback guard, never evidence of ownership.
+         // The old development Keychain trial is deliberately not consulted.
+         clockDefaultsKey = vault.service + "." + trialProductID + ".lastSeen"
+@@ -121,6 +168,7 @@ enum EntitlementPolicy {
+     public func cancelTransactionObservation() {
+         refreshTask?.cancel()
+         if !isExtensionReader { StoreKitTransactionHub.shared.unsubscribe(self) }
++        lastCompletedScanAt = nil
+         ent
+```
+
+**File**: `Packages/UPicKit/Sources/UPicEngine/NativeTransfer.swift` (modified, +100/-40)
+```diff
+@@ -10,20 +10,34 @@ public struct TransferReceipt: Codable, Sendable {
+ 
+ /// A URLSession owns file transfers, not the JavaScript VM. Receipts survive process termination.
+ public final class NativeTransfer: NSObject, URLSessionDataDelegate, URLSessionTaskDelegate, @unchecked Sendable {
++    private struct ProgressState {
++        var lastProgress: Double
++        var lastReportedAt: ContinuousClock.Instant
++    }
++
+     public let identifier: String?
+     private let directory: URL
++    private let fileActivity: FileRuntimeActivity.Factory
+     private let lock = NSLock()
+     private var buffers: [Int: Data] = [:]
+     private var waiters: [UUID: [CheckedContinuation<TransferReceipt, Never>]] = [:]
+     private var tasks: [UUID: URLSessionUploadTask] = [:]
+     private var completed: [UUID: TransferReceipt] = [:]
+     private var cancellations: Set<UUID> = []
+     private var responseErrors: [Int: String] = [:]
++    private var progressStates: [UUID: ProgressState] = [:]
+     private var progressHandler: (@Sendable (UUID, Double) -> Void)?
+     private var session: URLSession!
+ 
+-    public init(directory: URL, identifier: String? = nil, sharedContainerIdentifier: String? = nil) throws {
++    public convenience init(directory: URL, identifier: String? = nil, sharedContainerIdentifier: String? = nil) throws {
++        try self.init(directory: directory, identifier: identifier, sharedContainerIdentifier: sharedContainerIdentifier,
++                      fileActivity: FileRuntimeActivity.begin, protocolClasses: nil)
++    }
++
++    init(directory: URL, identifier: String? = nil, sharedContainerIdentifier: String? = nil,
++         fileActivity: @escaping FileRuntimeActivity.Factory, protocolClasses: [AnyClass]? = nil) throws {
+         self.directory = directory; self.identifier = identifier
++        self.fileActivity = fileActivity
+         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true,
+                                                 attributes: [.posixPermissions: 0o700])
+         try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: directory.path)
+@@ -36,6 +50,7 @@ public final class NativeTransfer: NSObject, URLSessionDataDelegate, URLSessionT
+         configuration.urlCredentialStorage = nil; configuration.urlCache = nil
+         configuration.timeoutIntervalForRequest = 90
+         configuration.timeoutIntervalForResource = 24 * 3600
++        if let protocolClasses { configuration.protocolClasses = protocolClasses }
+         session = URLSession(configuration: configuration, delegate: self, delegateQueue: nil)
+     }
+ 
+@@ -60,7 +75,7 @@ public final class NativeTransfer: NSObject, URLSessionDataDelegate, URLSessionT
+             if FileManager.default.fileExists(atPath: receiptURL(id).path) {
+                 try FileManager.default.removeItem(at: receiptURL(id))
+             }
+-            completed.removeValue(forKey: id); cancellations.remove(id)
++            completed.removeValue(forKey: id); cancellations.remove(id); progressStates.removeValue(forKey: id)
+         }
+     }
+     private func receiptURL(_ id: UUID) -> URL { directory.appendingPathComponent(id.uuidString + ".json") }
+@@ -78,42 +93,53 @@ public final class NativeTransfer: NSObject, URLSessionDataDelegate, URLSessionT
+         task?.cancel()
+     }
+     public func upload(id: UUID, request: URLRequest, file: URL) async -> TransferReceipt {
+-        await withTaskCancellationHandler {
++        enum Action {
++            case resume(TransferReceipt)
++            case start(URLSessionUploadTask)
++        }
++        return await withTaskCancellationHandler {
+             await withCheckedContinuation { continuation in
+-                let task: URLSessionUploadTask? = lock.withLock {
++                let action: Action = lock.withLock {
+                     guard !Task.isCancelled, !cancellations.contains(id) else {
+-                        continuation.resume(returning: TransferReceipt(response: nil, error: nil, cancelled: true))
+-                        return nil
++                        return .resume(TransferReceipt(response: nil, error: nil, cancelled: true))
+                     }
+                     if let receipt = completed[id] ?? persistedReceipt(for: id) {
+-                        continuation.resume(returning: receipt)
+-                        return nil // Reusing an ID requires an explicit forget/retry.
++                        return .resume(receipt) // Reusing an ID requires an explicit forget/retry.
+                     }
+                     guard tasks[id] == nil else {
+-                        continuation.resume(returning: TransferReceipt(response: nil, error: L10n.tr("此任务已有正在运行的传输。"), cancelled: false))
+-                        return nil
++                        return .resume(TransferReceipt(response: nil, error: L10n.tr("此任务已有正在运行的传输。"), cancelled: false))
+                     }
+                     let task = session.uploadTask(with: request, f
+```
+
+**File**: `Packages/UPicKit/Sources/UPicEngine/NoRedirectHTTPClient.swift` (modified, +114/-53)
+```diff
+@@ -2,39 +2,57 @@ import UPicLocalization
+ import Foundation
+ import UPicDomain
+ 
+-/// Executes one short-lived HTTP request without following redirects, cookies,
++/// Executes short-lived HTTP requests without following redirects, cookies,
+ /// or shared credential storage. Used for WebDAV MKCOL preflight and remote delete.
++/// Reuses a shared `URLSession` for default requests so connection pools stay warm.
+ final class NoRedirectHTTPClient: NSObject, URLSessionDataDelegate, URLSessionTaskDelegate, @unchecked Sendable {
+     private static let maximumResponseBytes = 2 * 1024 * 1024
+-    private let lock = NSLock()
+-    private var continuation: CheckedContinuation<PluginResponse, any Error>?
+-    private var session: URLSession?
+-    private var task: URLSessionDataTask?
+-    private var buffer = Data()
+-    private var terminalError: (any Error)?
+-    private var cancelled = false
++    static let shared = NoRedirectHTTPClient(protocolClasses: nil, ownsSession: false)
+ 
+-    static func send(_ request: URLRequest, protocolClasses: [AnyClass]? = nil) async throws -> PluginResponse {
+-        try Task.checkCancellation()
+-        let client = NoRedirectHTTPClient()
+-        return try await withTaskCancellationHandler {
+-            try await withCheckedThrowingContinuation { continuation in
+-                client.start(request, protocolClasses: protocolClasses, continuation: continuation)
++    private struct TaskState {
++        var continuation: CheckedContinuation<PluginResponse, any Error>
++        var task: URLSessionDataTask
++        var buffer = Data()
++        var terminalError: (any Error)?
++        var cancelled = false
++        var redirectDenied = false
++    }
++
++    private final class CancellationHandle: @unchecked Sendable {
++        private let lock = NSLock()
++        private var cancelled = false
++        private weak var client: NoRedirectHTTPClient?
++        private var taskID: Int?
++
++        func attach(client: NoRedirectHTTPClient, taskID: Int) -> Bool {
++            lock.withLock {
++                if cancelled { return false }
++                self.client = client
++                self.taskID = taskID
++                return true
+             }
+-        } onCancel: {
+-            client.cancel()
+         }
+-    }
+ 
+-    private func start(_ request: URLRequest, protocolClasses: [AnyClass]?,
+-                       continuation: CheckedContinuation<PluginResponse, any Error>) {
+-        lock.lock()
+-        if cancelled {
+-            lock.unlock()
+-            continuation.resume(throwing: CancellationError())
+-            return
++        func cancel() {
++            let target: (NoRedirectHTTPClient, Int)? = lock.withLock {
++                cancelled = true
++                guard let client, let taskID else { return nil }
++                return (client, taskID)
++            }
++            if let (client, taskID) = target {
++                client.cancelTask(id: taskID)
++            }
+         }
+-        self.continuation = continuation
++    }
++
++    private let lock = NSLock()
++    private let ownsSession: Bool
++    private var tasks: [Int: TaskState] = [:]
++    private(set) var session: URLSession!
++
++    init(protocolClasses: [AnyClass]? = nil, ownsSession: Bool = true) {
++        self.ownsSession = ownsSession
++        super.init()
+         let configuration = URLSessionConfiguration.ephemeral
+         configuration.httpCookieStorage = nil
+         configuration.httpShouldSetCookies = false
+@@ -43,68 +61,111 @@ final class NoRedirectHTTPClient: NSObject, URLSessionDataDelegate, URLSessionTa
+         configuration.timeoutIntervalForRequest = 30
+         configuration.timeoutIntervalForResource = 120
+         if let protocolClasses { configuration.protocolClasses = protocolClasses }
+-        let session = URLSession(configuration: configuration, delegate: self, delegateQueue: nil)
+-        self.session = session
++        self.session = URLSession(configuration: configuration, delegate: self, delegateQueue: nil)
++    }
++
++    static func send(_ request: URLRequest, protocolClasses: [AnyClass]? = nil) async throws -> PluginResponse {
++        try Task.checkCancellation()
++        if let protocolClasses {
++            let client = NoRedirectHTTPClient(protocolClasses: protocolClasses, ownsSession: true)
++            return try await client.send(request)
++        }
++        return try await shared.send(request)
++    }
++
++    func send(_ request: URLRequest) async throws -> PluginResponse {
++        try Task.checkCancellation()
++        let cancellation = CancellationHandle()
++        return try await withTaskCancellationHandler {
++            try await withCheckedThrowingContinuation { continuation in
++                start(request, cancellation: cancellation, continuation: continuation)
++            }
++        } onCancel: {
++            cancellation.cancel()
++        }
++    }
++
++    func invalidate() {
++        session.invalidateAndCancel()
++    }
++
++    private func start(_ reques
+```
+
+**File**: `Packages/UPicKit/Sources/UPicEngine/RemoteURLDownloader.swift` (modified, +3/-4)
+```diff
+@@ -307,7 +307,9 @@ public enum RemoteURLDownloader {
+                     return true
+                 }
+                 do {
+-                    try handle.write(contentsOf: data)
++                    try autoreleasepool {
++                        try handle.write(contentsOf: data)
++                    }
+                     bytesWritten += Int64(data.count)
+                     return false
+                 } catch {
+@@ -332,9 +334,6 @@ public enum RemoteURLDownloader {
+                 var closeError: (any Error)?
+                 if let handle {
+                     do {
+-                        if !cancelled && terminalError == nil && error == nil {
+-                            try handle.synchronize()
+-                        }
+                         try handle.close()
+                     } catch {
+                         closeError = error
+```
+
+**File**: `Packages/UPicKit/Sources/UPicEngine/TemporaryUploadFiles.swift` (modified, +21/-10)
+```diff
+@@ -19,6 +19,13 @@ public enum TemporaryUploadFiles {
+         try writeData(data, filename: filename, checkCancellation: Task.checkCancellation)
+     }
+ 
++    /// Creates a new private `uPicImport-<UUID>` directory managed by `cleanUp(_:)`.
++    public static func makeStagingDirectory() throws -> URL {
++        let root = FileManager.default.temporaryDirectory.appendingPathComponent(prefix + UUID().uuidString, isDirectory: true)
++        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
++        return root
++    }
++
+     public static func cleanUp(_ files: [URL]) {
+         for root in Set(files.compactMap(ownedRoot)) { try? FileManager.default.removeItem(at: root) }
+     }
+@@ -40,12 +47,14 @@ public enum TemporaryUploadFiles {
+         return try createFile(filename: name, checkCancellation: checkCancellation) { writer in
+             var remaining = initial.st_size
+             while remaining > 0 {
+-                try checkCancellation()
+-                let block = try reader.read(upToCount: Int(min(remaining, Int64(blockSize)))) ?? Data()
+-                guard !block.isEmpty else { throw UPicError.message(L10n.tr("文件在读取时发生变化，请重新选择。")) }
+-                try checkCancellation()
+-                try writer.write(contentsOf: block)
+-                remaining -= Int64(block.count)
++                try autoreleasepool {
++                    try checkCancellation()
++                    let block = try reader.read(upToCount: Int(min(remaining, Int64(blockSize)))) ?? Data()
++                    guard !block.isEmpty else { throw UPicError.message(L10n.tr("文件在读取时发生变化，请重新选择。")) }
++                    try checkCancellation()
++                    try writer.write(contentsOf: block)
++                    remaining -= Int64(block.count)
++                }
+             }
+             var final = stat()
+             guard fstat(descriptor, &final) == 0, final.st_size == initial.st_size,
+@@ -62,10 +71,12 @@ public enum TemporaryUploadFiles {
+         return try createFile(filename: name, checkCancellation: checkCancellation) { writer in
+             var offset = data.startIndex
+             while offset < data.endIndex {
+-                try checkCancellation()
+-                let end = min(offset + blockSize, data.endIndex)
+-                try writer.write(contentsOf: data[offset..<end])
+-                offset = end
++                try autoreleasepool {
++                    try checkCancellation()
++                    let end = min(offset + blockSize, data.endIndex)
++                    try writer.write(contentsOf: data[offset..<end])
++                    offset = end
++                }
+             }
+         }
+     }
+```
+
+**File**: `Packages/UPicKit/Sources/UPicEngine/UploadFiles.swift` (modified, +400/-126)
+```diff
+@@ -16,11 +16,13 @@ public enum UploadFiles {
+         public let originalByteCount: Int64
+         public let stagedByteCount: Int64
+         public let md5: String
+-        public init(url: URL, originalByteCount: Int64, stagedByteCount: Int64, md5: String) {
++        public let sha256: String
++        public init(url: URL, originalByteCount: Int64, stagedByteCount: Int64, md5: String, sha256: String = "") {
+             self.url = url
+             self.originalByteCount = originalByteCount
+             self.stagedByteCount = stagedByteCount
+             self.md5 = md5
++            self.sha256 = sha256
+         }
+     }
+ 
+@@ -33,43 +35,40 @@ public enum UploadFiles {
+     }
+ 
+     public static func describe(_ url: URL, name: String) throws -> UploadFileInfo {
+-        try Task.checkCancellation()
+-        let handle = try FileHandle(forReadingFrom: url)
+-        defer { try? handle.close() }
+-        var sha = SHA256(), md5 = Insecure.MD5(), size: Int64 = 0
+-        while true {
+-            try Task.checkCancellation()
+-            guard let block = try handle.read(upToCount: 1024 * 1024), !block.isEmpty else { break }
+-            try Task.checkCancellation()
+-            sha.update(data: block); md5.update(data: block); size += Int64(block.count)
+-        }
+-        try Task.checkCancellation()
+-        return UploadFileInfo(name: name, size: size,
++        let measured = try measureAndHash(url)
++        return UploadFileInfo(name: name, size: measured.byteCount,
+             mimeType: mimeType(forExtension: (name as NSString).pathExtension),
+-            sha256: sha.finalize().map { String(format: "%02x", $0) }.joined(),
+-            md5: md5.finalize().map { String(format: "%02x", $0) }.joined())
++            sha256: measured.sha256,
++            md5: measured.md5)
+     }
+ 
+     public static func md5(of url: URL) throws -> String {
+         try measureAndHash(url).md5
+     }
+ 
+-    private static func measureAndHash(_ url: URL) throws -> (byteCount: Int64, md5: String) {
++    private static func measureAndHash(_ url: URL) throws -> (byteCount: Int64, sha256: String, md5: String) {
+         try Task.checkCancellation()
+         let handle = try FileHandle(forReadingFrom: url)
+         defer { try? handle.close() }
+-        var hasher = Insecure.MD5()
++        var sha = SHA256()
++        var md5 = Insecure.MD5()
+         var size: Int64 = 0
+         while true {
+-            try Task.checkCancellation()
+-            guard let block = try handle.read(upToCount: 1024 * 1024), !block.isEmpty else { break }
+-            try Task.checkCancellation()
+-            hasher.update(data: block)
+-            size += Int64(block.count)
++            let finished: Bool = try autoreleasepool {
++                try Task.checkCancellation()
++                guard let block = try handle.read(upToCount: 1024 * 1024), !block.isEmpty else { return true }
++                try Task.checkCancellation()
++                sha.update(data: block)
++                md5.update(data: block)
++                size += Int64(block.count)
++                return false
++            }
++            if finished { break }
+         }
+         try Task.checkCancellation()
+-        let digest = hasher.finalize().map { String(format: "%02x", $0) }.joined()
+-        return (size, digest)
++        let sha256Digest = sha.finalize().map { String(format: "%02x", $0) }.joined()
++        let md5Digest = md5.finalize().map { String(format: "%02x", $0) }.joined()
++        return (size, sha256Digest, md5Digest)
+     }
+ 
+     public static func stage(_ source: URL, directory: URL, id: UUID, options: ImageOptions) throws -> URL {
+@@ -108,34 +107,73 @@ public enum UploadFiles {
+               !suffix.contains("/"), !suffix.contains("\\") else { throw UPicError.message(L10n.tr("文件扩展名无效。")) }
+         let filename = id.uuidString + (suffix.isEmpty ? "" : "." + suffix)
+         let destination = directory.appendingPathComponent(filename)
++        if isOwnedTemporaryFile(source) {
++            try Task.checkCancellation()
++            let cloned = filename.withCString { cName in
++                fclonefileat(descriptor, directoryDescriptor, cName, 0)
++            }
++            if cloned == 0 {
++                do {
++                    let clonedFD = openat(directoryDescriptor, filename, O_RDONLY | O_NOFOLLOW | O_CLOEXEC)
++                    if clonedFD >= 0 {
++                        defer { close(clonedFD) }
++                        _ = fchmod(clonedFD, 0o600)
++                    }
++                    try Task.checkCancellation()
++                    let output = try transform(destination, options: options, supportedDestinations: supportedDestinations)
++                    do {
++                        let measured = try measureAndHash(output)
++                        let originalBytes = (output == destination) ? measured.byteCount : Int64(attributes.st_size)
++                        return StagedUploadFile(url: output, originalByteCount: originalBytes,
++  
+```
+
+**File**: `Packages/UPicKit/Sources/UPicUI/ClipboardImagePayload.swift` (modified, +53/-9)
+```diff
+@@ -92,17 +92,60 @@ public struct ClipboardImagePayload: Sendable, Equatable {
+     private static func isImageType(_ identifier: String) -> Bool {
+         UTType(identifier)?.conforms(to: .image) == true
+     }
++
++    /// Formats that may carry multi-frame animation and are not routinely
++    /// synthesized as static preview fallbacks by AppKit/UIKit alongside JPEG/HEIC.
++    private static let dedicatedAnimatedTypes: Set<String> = [
++        UTType.gif.identifier,
++        "public.heics",
++        "public.heifs",
++        UTType.webP.identifier,
++        "public.avis",
++    ]
++
+     private static func priority(for identifier: String) -> Int {
+         switch identifier {
+         case UTType.gif.identifier: 0
+         case UTType.heic.identifier, UTType.heif.identifier, "public.heics", "public.heifs": 10
+         case UTType.jpeg.identifier: 20
+         case UTType.png.identifier: 40
+         case UTType.tiff.identifier: 50
++        case UTType.image.identifier: 60
+         default: 30
+         }
+     }
+ 
++    /// Ranks advertised pasteboard image UTIs by `priority(for:)` first and
++    /// materializes only the highest-priority representation (plus any
++    /// dedicated animation-capable alternative so multi-frame GIF/WebP/HEICS
++    /// still beats a static poster frame) without eagerly realizing bulky
++    /// uncompressed TIFF or synthesized PNG previews on the main actor.
++    static func captureRepresentations(
++        advertisedTypes: [String],
++        checkCancellation: () throws -> Void = {},
++        fetchData: (String) -> Data?
++    ) throws -> [Representation] {
++        let ranked = advertisedTypes.enumerated()
++            .filter { isImageType($0.element) }
++            .sorted { lhs, rhs in
++                let lp = priority(for: lhs.element)
++                let rp = priority(for: rhs.element)
++                return lp == rp ? lhs.offset < rhs.offset : lp < rp
++            }
++        guard let primary = ranked.first else { return [] }
++        var captured: [Representation] = []
++        try checkCancellation()
++        captured.append(Representation(declaredType: primary.element, data: fetchData(primary.element)))
++        var seenTypes: Set<String> = [primary.element]
++        for candidate in ranked.dropFirst() {
++            guard dedicatedAnimatedTypes.contains(candidate.element),
++                  seenTypes.insert(candidate.element).inserted else { continue }
++            try checkCancellation()
++            captured.append(Representation(declaredType: candidate.element, data: fetchData(candidate.element)))
++        }
++        return captured
++    }
++
+     #if os(macOS)
+     /// Synchronous capture of the first image item (or TIFF fallback) from an
+     /// AppKit pasteboard. Safe to invoke inside `NSDraggingDestination.performDragOperation`
+@@ -114,9 +157,10 @@ public struct ClipboardImagePayload: Sendable, Equatable {
+ 
+     @MainActor public static func captureMacSnapshot(from pasteboard: NSPasteboard) -> MacImageSnapshot? {
+         for item in pasteboard.pasteboardItems ?? [] {
+-            let representations = item.types.filter { isImageType($0.rawValue) }.map {
+-                Representation(declaredType: $0.rawValue, data: item.data(forType: $0))
+-            }
++            let advertised = item.types.map(\.rawValue)
++            let representations = (try? captureRepresentations(advertisedTypes: advertised) { identifier in
++                item.data(forType: .init(identifier))
++            }) ?? []
+             if !representations.isEmpty {
+                 return MacImageSnapshot(representations: representations, fallbackTIFF: nil)
+             }
+@@ -153,13 +197,13 @@ public struct ClipboardImagePayload: Sendable, Equatable {
+             let itemSet = IndexSet(integer: index)
+             let identifiers = (pasteboard.types(forItemSet: itemSet)?.first ?? []).sorted()
+             // The items/value getters can decode encoded GIF/JPEG into UIImage.
+-            // Request the original Data for this one item before suspending;
++            // Request the highest-priority original Data lazily before suspending;
+             // otherwise converting that UIImage loses animation and encoding.
+-            var representations: [Representation] = []
+-            for identifier in identifiers where isImageType(identifier) {
+-                try Task.checkCancellation()
+-                let data = pasteboard.data(forPasteboardType: identifier, inItemSet: itemSet)?.first
+-                representations.append(Representation(declaredType: identifier, data: data))
++            let representations = try captureRepresentations(
++                advertisedTypes: identifiers,
++                checkCancellation: Task.checkCancellation
++            ) { identifier in
++                pasteboard.data(forPasteboardType: identifier, inItemSet: itemSet)?.first
+             }
+             if !representations.isEmpty { return try await select(from: representations) }
+             // Onl
 ```
 
 ---
 
-### Incident Patch 3: `c4cce5e7` (2026-12-03)
-**Commit Message**: chore(plugin-sdk): remove unused legacy signed-update.json test fixture
+### Incident Patch 3: `1041192f` (2026-12-05)
+**Commit Message**: fix(ui): guard monitorCoalesceTask token, cancellation/drain races, and remaining snapshot.preferences reads
 
-**File**: `PluginSDK/tests/fixtures/signed-update.json` (removed, +0/-18)
+**File**: `Packages/UPicKit/Sources/UPicUI/AppModel.swift` (modified, +67/-23)
 ```diff
-@@ -1,18 +0,0 @@
--{
--  "note": "Test-only public fixture generated with the signing CLI implementation; no private key retained.",
--  "source": {
--    "pluginID": "test.signed",
--    "indexURL": "https://example.invalid/update.json",
--    "publicKeyBase64": "lT6jvsMzdRHf1U1wwtFPprexcUxRoAWMy7PZ+qmwtsA="
--  },
--  "envelope": {
--    "payload": "eyJpZCI6InRlc3Quc2lnbmVkIiwidmVyc2lvbiI6IjEuMi4zIiwicGFja2FnZVVSTCI6Imh0dHBzOi8vZXhhbXBsZS5pbnZhbGlkL3Rlc3Quc2lnbmVkLTEuMi4zLnVwaWNwbHVnaW4iLCJzaGEyNTYiOiJmOGZiMmU2MDEyM2IxYjY1ZmNkYjNiZjI5YjI5OGEwNjM4ODZjNTcxNjE0YTdmMmZiZjhkNjJlYzYwZGJmMmJhIn0=",
--    "signature": "0xdz8HctJ3pwTMQOciybraeoZPZjTNZAkOGl2y49H+BH2GrkFU8rCFhCypCSRr+gt9pO6jfq1nGzhCQ5OmddAg=="
--  },
--  "offer": {
--    "id": "test.signed",
--    "version": "1.2.3",
--    "packageURL": "https://example.invalid/test.signed-1.2.3.upicplugin",
--    "sha256": "f8fb2e60123b1b65fcdb3bf29b298a063886c571614a7f2fbf8d62ec60dbf2ba"
--  }
--}
+@@ -192,6 +192,8 @@ public struct ExternalOpenResult {
+ 
+     @ObservationIgnored private var monitoringTask: Task<Void, Never>?
+     @ObservationIgnored private var monitorCoalesceTask: Task<Void, Never>?
++    @ObservationIgnored private var monitorCoalesceToken: UUID?
++    @ObservationIgnored private var activeMonitorFlushTasks: [UUID: Task<Void, Never>] = [:]
+     @ObservationIgnored private var pendingMonitorEvents = PendingMonitorEvents()
+     @ObservationIgnored private var accountObservation: (any NSObjectProtocol)?
+     @ObservationIgnored private var preparationTask: Task<Void, Never>?
+@@ -210,11 +212,14 @@ public struct ExternalOpenResult {
+     @ObservationIgnored private var clipboardGeneration: UUID?
+     @ObservationIgnored internal var monitorCoalesceDelay: Duration = .milliseconds(60)
+     @ObservationIgnored internal var monitorEventStreamsForTesting: (@MainActor () async -> (AsyncStream<LibraryChangeKind>, AsyncStream<Void>))?
++    @ObservationIgnored internal var shouldRefreshPluginsHookForTesting: (@MainActor () async -> Void)?
+     @ObservationIgnored internal private(set) var refreshCountForTesting = 0
+     @ObservationIgnored internal private(set) var syncStatusRefreshCountForTesting = 0
+     @ObservationIgnored internal private(set) var pluginInventoryRefreshCountForTesting = 0
+     @ObservationIgnored internal private(set) var prepareAutomaticSyncExecutionCountForTesting = 0
+     internal var copiedBatchIDsForTesting: Set<UUID> { copiedBatches }
++    internal var hasTrackedMonitorCoalesceTaskForTesting: Bool { monitorCoalesceTask != nil }
++    internal var activeMonitorFlushCountForTesting: Int { activeMonitorFlushTasks.count }
+     public static let groupID = "group.svend.uPic"
+ 
+     public init(bundle: Bundle = .main, directory: URL? = nil, backgroundIdentifier: String? = nil, allowsCloudSync: Bool = true,
+@@ -331,14 +336,23 @@ public struct ExternalOpenResult {
+     }
+     public func stopMonitoring() {
+         monitoringTask?.cancel(); monitoringTask = nil
+-        monitorCoalesceTask?.cancel(); monitorCoalesceTask = nil
++        cancelPendingMonitorFlushes()
+         pendingMonitorEvents = PendingMonitorEvents()
+         resumeForegroundWaiters()
+         entitlements.cancelTransactionObservation()
+         if let accountObservation { NotificationCenter.default.removeObserver(accountObservation) }
+         accountObservation = nil
+     }
+ 
++    private func cancelPendingMonitorFlushes() {
++        monitorCoalesceTask?.cancel()
++        monitorCoalesceTask = nil
++        monitorCoalesceToken = nil
++        for task in activeMonitorFlushTasks.values {
++            task.cancel()
++        }
++    }
++
+     /// iOS pauses event refreshes while inactive/backgrounded so App Group file
+     /// locks (`NativePersistence` / `PluginCatalog`) are never acquired mid-suspension
+     /// (`RUNNINGBOARD 0xdead10cc`). macOS and extensions stay active by default.
+@@ -351,32 +365,35 @@ public struct ExternalOpenResult {
+                 enqueueMonitorEvent(foregroundCatchUp: true)
+             }
+         } else if !hasActiveJobs {
+-            monitorCoalesceTask?.cancel()
+-            monitorCoalesceTask = nil
++            cancelPendingMonitorFlushes()
+         }
+     }
+ 
+-    /// Waits for any in-flight `prepareAutomaticSync()` or `refresh()` calls to
+-    /// finish and release their file locks before iOS completes a background
+-    /// transition assertion.
++    /// Waits for any in-flight `prepareAutomaticSync()`, monitor flushes, or
++    /// `refresh()` calls to finish and release their file locks before iOS
++    /// completes a background transition assertion.
+     public func drainActiveRefresh() async {
+         while !Task.isCancelled {
+             let prep = preparationTask
++            let flushes = Array(activeMonitorFlushTasks.values)
+             let pending = Array(activeRefreshTasks.values)
+-            if prep == nil && pending.isEmpty { break }
++            if prep == nil && flushes.isEmpty && pending.isEmpty { break }
+             if let prep { await prep.value }
++            for task in flushes {
++                await task.value
++            }
+             for task in pending {
+                 await task.value
+             }
+         }
+     }
+ 
+-    /// Cancels in-flight sync preparation and refresh work when iOS signals
+-    /// background task expiration so locks unwind before process suspension.
++    /// Cancels in-flight sync preparation, monitor flushes, and refresh work
++    /// when iOS signals background task expiration so locks unwind before
++    /// process suspension.
+     public func cancelActiveRefresh() {
+         preparationTask?.cancel()
+-        monitorCoalesceTask?.cancel()
+-        monitorCoalesceTask = nil
++        cancelPendingMonitorFlushes()
+         for task in activeRefreshTasks.values {
+             task.cancel()
+         }
+@@ -550,27 +567,37 @@ public struct ExternalOpenResult {
+         if immediate, let existing = monitorCoalesceTask {
+       
+```
+
+**File**: `Packages/UPicKit/Sources/UPicUI/HistoryPreviewView.swift` (modified, +1/-1)
+```diff
+@@ -432,7 +432,7 @@ enum HistoryCopyFormatting {
+                 url: record.url,
+                 filename: record.filename,
+                 template: customTemplate,
+-                encodeURLPath: model.snapshot.preferences.encodeURLPath,
++                encodeURLPath: model.preferences.encodeURLPath,
+                 urlSuffix: suffix
+             )
+         }
+```
+
+**File**: `Packages/UPicKit/Sources/UPicUI/MacConfigurationViews.swift` (modified, +4/-4)
+```diff
+@@ -35,7 +35,7 @@ struct MacDestinationsView: View {
+     }
+ 
+     private var selectedDestinationIsDefault: Bool {
+-        selectedID != nil && selectedID == model.snapshot.preferences.defaultDestinationID
++        selectedID != nil && selectedID == model.preferences.defaultDestinationID
+     }
+ 
+     var body: some View {
+@@ -52,7 +52,7 @@ struct MacDestinationsView: View {
+                             let service = StorageService.identify(destination, plugin: model.plugins.first { $0.manifest.id == destination.pluginID })
+                             let state = model.configurationState(for: destination)
+                             let subtitle = summary(for: destination, service: service, state: state)
+-                            let isDefault = destination.id == model.snapshot.preferences.defaultDestinationID
++                            let isDefault = destination.id == model.preferences.defaultDestinationID
+                             let isSelected = selectedID == destination.id
+                             HStack(spacing: 10) {
+                                 MacServiceIconTile(service: service, tileSize: 34, iconSize: 20)
+@@ -274,7 +274,7 @@ struct MacDestinationsView: View {
+     }
+     private func showAvailableTarget(preferred: UUID?) {
+         let id = model.destinations.first(where: { $0.id == preferred })?.id
+-            ?? model.destinations.first(where: { $0.id == model.snapshot.preferences.defaultDestinationID })?.id
++            ?? model.destinations.first(where: { $0.id == model.preferences.defaultDestinationID })?.id
+             ?? model.destinations.first?.id
+         // Keep the current query after saving a matching target. A rename,
+         // cancelled draft or deletion may require revealing its replacement.
+@@ -371,7 +371,7 @@ struct MacPreferencesView: View {
+             loginItem.refresh()
+         }
+         .task(id: model.snapshotGeneration) { await state.load(from: model) }
+-        .onChange(of: model.snapshot.preferences) { _, value in
++        .onChange(of: model.preferences) { _, value in
+             state.applyExternalUpdate(value, model: model)
+         }
+         .onChange(of: state.preferences) { oldValue, value in
+```
+
+**File**: `Packages/UPicKit/Sources/UPicUI/OutputTemplateEditor.swift` (modified, +1/-1)
+```diff
+@@ -502,7 +502,7 @@ struct OutputTemplateEditor: View {
+                 model.error = L10n.tr("资料库已切换，此模板未保存到新账户。")
+                 return
+             }
+-            guard model.snapshot.preferences.outputTemplate.utf8.elementsEqual(value.utf8) else { return }
++            guard model.preferences.outputTemplate.utf8.elementsEqual(value.utf8) else { return }
+             draft = OutputTemplateDraft(saved: value)
+             savedMessage = true
+         }
+```
+
+**File**: `Packages/UPicKit/Tests/UPicUITests/AppModelRefreshLifecycleTests.swift` (modified, +162/-0)
+```diff
+@@ -428,6 +428,168 @@ struct AppModelRefreshLifecycleTests {
+         #expect(model.existingRecord(for: jobs[4]) == nil)
+     }
+ 
++    @Test func rapidForegroundBackgroundCancellationPreservesReplacementTokenAndDrainsSafely() async throws {
++        let dir = try makeFixtureDirectory()
++        defer { try? FileManager.default.removeItem(at: dir) }
++
++        var libraryContinuation: AsyncStream<LibraryChangeKind>.Continuation?
++        var catalogContinuation: AsyncStream<Void>.Continuation?
++        let libraryStream = AsyncStream<LibraryChangeKind> { libraryContinuation = $0 }
++        let catalogStream = AsyncStream<Void> { catalogContinuation = $0 }
++
++        let model = try AppModel(directory: dir, allowsCloudSync: false, entitlementSource: .sharedSnapshot)
++        model.monitorCoalesceDelay = .milliseconds(10)
++        model.monitorEventStreamsForTesting = { (libraryStream, catalogStream) }
++
++        var hookContinuations: [CheckedContinuation<Void, Never>] = []
++        defer {
++            while !hookContinuations.isEmpty {
++                hookContinuations.removeFirst().resume()
++            }
++            libraryContinuation?.finish()
++            catalogContinuation?.finish()
++            model.stopMonitoring()
++        }
++
++        await model.prepareAutomaticSync()
++        await model.start()
++        try await Task.sleep(for: .milliseconds(50))
++
++        model.shouldRefreshPluginsHookForTesting = {
++            await withCheckedContinuation { continuation in
++                hookContinuations.append(continuation)
++            }
++        }
++
++        let baselineRefresh = model.refreshCountForTesting
++        let baselinePlugins = model.pluginInventoryRefreshCountForTesting
++
++        // Trigger flush task1 and wait until it suspends mid-flight before refresh().
++        catalogContinuation?.yield(())
++        let waitTask1 = ContinuousClock.now.advanced(by: .seconds(5))
++        while hookContinuations.count < 1 && ContinuousClock.now < waitTask1 {
++            try await Task.sleep(for: .milliseconds(10))
++        }
++        #expect(hookContinuations.count == 1)
++        #expect(model.hasTrackedMonitorCoalesceTaskForTesting)
++        #expect(model.activeMonitorFlushCountForTesting == 1)
++
++        // Rapid .inactive -> .active cancels task1 and immediately installs replacement task2.
++        model.setForegroundActive(false)
++        model.setForegroundActive(true)
++        let waitTask2 = ContinuousClock.now.advanced(by: .seconds(5))
++        while hookContinuations.count < 2 && ContinuousClock.now < waitTask2 {
++            try await Task.sleep(for: .milliseconds(10))
++        }
++        #expect(hookContinuations.count == 2)
++        #expect(model.activeMonitorFlushCountForTesting == 2)
++        #expect(model.hasTrackedMonitorCoalesceTaskForTesting)
++
++        // Release task1 first so its defer unwinds while task2 is still running.
++        // Token-guarded cleanup must NOT clobber task2's tracked reference, and
++        // task1 must exit without touching store/catalog locks.
++        hookContinuations.removeFirst().resume()
++        let waitTask1Exit = ContinuousClock.now.advanced(by: .seconds(5))
++        while model.activeMonitorFlushCountForTesting > 1 && ContinuousClock.now < waitTask1Exit {
++            try await Task.sleep(for: .milliseconds(10))
++        }
++        #expect(model.activeMonitorFlushCountForTesting == 1)
++        #expect(model.hasTrackedMonitorCoalesceTaskForTesting)
++        #expect(model.refreshCountForTesting == baselineRefresh)
++        #expect(model.pluginInventoryRefreshCountForTesting == baselinePlugins)
++
++        // Transitioning to background cancels task2, and drainActiveRefresh() must wait
++        // until task2 finishes unwinding (preventing any post-drain 0xdead10cc DB lock).
++        model.setForegroundActive(false)
++        var drainCompleted = false
++        let drainTask = Task { @MainActor in
++            await model.drainActiveRefresh()
++            drainCompleted = true
++        }
++        try await Task.sleep(for: .milliseconds(60))
++        #expect(!drainCompleted)
++
++        // Release task2; drain finishes cleanly with zero post-cancellation DB/catalog locks.
++        hookContinuations.removeFirst().resume()
++        await drainTask.value
++        #expect(drainCompleted)
++        #expect(model.activeMonitorFlushCountForTesting == 0)
++        #expect(!model.hasTrackedMonitorCoalesceTaskForTesting)
++        #expect(model.refreshCountForTesting == baselineRefresh)
++        #expect(model.pluginInventoryRefreshCountForTesting == baselinePlugins)
++    }
++
++    @Test func cancelledRefreshAndCancelActiveRefreshSkipStoreAndCatalogAccess() async throws {
++        let dir = try makeFixtureDirectory()
++        defer { try? FileManager.default.removeItem(at: dir) }
++
++        var libraryContinuation: AsyncStream<LibraryChangeKind>.Continuation?
++        var catalogContinuation: AsyncStream<Void>.Continuation?
++        let libraryStream = AsyncStrea
 ```
 
 #### Recent Merged Pull Requests:
@@ -2042,28 +3169,63 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci,tests): resolve macOS 26 localization, loopback DNS hang, and test contention
+## X. ios,ui): prevent 0xdead10cc background lock crash and History context menu flick
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gee1k/uPic. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Apps/iOS/UPicIOSApp.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gee1k/uPic. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b24a7e87`: ci,tests): resolve macOS 26 localization, loopback DNS hang, and test contention. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bd83fc60`: ios,ui): prevent 0xdead10cc background lock crash and History context menu flicker. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Apps/iOS/UPicIOSApp.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-          swift test --package-path Packages/UPicKit --no-parallel 2>&1 | tee artifacts/logs/swift-tests.log
+            switch value {
+            case .active:
+                delegate.cancelBackgroundDrain()
+                AppEnvironment.model?.setForegroundActive(true)
+                if let model = AppEnvironment.model {
+                    delegate.beginForegroundActivation(model: model)
+            case .inactive:
+                AppEnvironment.model?.setForegroundActive(false)
+            case .background:
+                AppEnvironment.model?.setForegroundActive(false)
+                if let model = AppEnvironment.model {
+                    delegate.beginBackgroundDrain(model: model)
+                }
+            @unknown default:
+                break
+    private var foregroundActivationTask: Task<Void, Never>?
+    private var backgroundDrainTask: Task<Void, Never>?
+    private var backgroundTaskID: UIBackgroundTaskIdentifier = .invalid
+
+    func beginForegroundActivation(model: AppModel) {
+        foregroundActivationTask?.cancel()
+        foregroundActivationTask = Task { @MainActor [weak self] in
+            await model.prepareAutomaticSync()
+            guard !Task.isCancelled else { return }
+            UPicWidgetSnapshotPublisher.shared.publish(from: model)
+            s
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-          swift test --package-path Packages/UPicKit 2>&1 | tee artifacts/logs/swift-tests.log
+            if value == .active {
+                Task {
+                    await AppEnvironment.model?.prepareAutomaticSync()
+                    if let model = AppEnvironment.model {
+                        UPicWidgetSnapshotPublisher.shared.publish(from: model)
+                    }
+            } else if value == .background, let model = AppEnvironment.model {
+                UPicWidgetSnapshotPublisher.shared.publish(from: model, force: true)
+            if let model = AppEnvironment.model {
+            await AppEnvironment.model?.refresh()
+                UPicWidgetSnapshotPublisher.shared.publish(from: model)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b24a7e87` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bd83fc60` are properly handled with clean fallback behavior.

@@ -16566,3 +16566,5 @@
 | `CYCLE-20261206-NNJO` | `2026-12-06T02:44:55.668Z` | `gauthierpiarrette/highball` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12514` | Yes (`826d0b84...`) |
 | `CYCLE-20261206-NRNB` | `2026-12-06T02:45:00.983Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12515` | Yes (`7a3d5f2b...`) |
 | `CYCLE-20261206-NSGE` | `2026-12-06T02:45:02.030Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md` | Yes (`08a8fe72...`) |
+| `CYCLE-20261206-0MRS` | `2026-12-06T02:55:01.192Z` | `autotrust/GEV-26B-Decide` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-learnings.md` | Yes (`d56d15e1...`) |
+| `CYCLE-20261206-0TTN` | `2026-12-06T02:55:10.331Z` | `gee1k/uPic` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12516` | Yes (`66e28760...`) |

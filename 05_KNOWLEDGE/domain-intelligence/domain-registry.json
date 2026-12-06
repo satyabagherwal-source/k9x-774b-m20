@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T02:45:10.020Z",
+  "last_updated": "2026-12-06T02:55:17.252Z",
   "total_records": 3461,
   "domains": {
     "A": {
@@ -18118,8 +18118,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/GEV-26B-Decide Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-gev-26b-decide-research-knowledge-intelligence-autotrust-gev-26b-de.md",
       "repository": "autotrust/GEV-26B-Decide",
-      "content_hash": "a058404bf39e93e482cad03efb01834faceb3d308b9c145e2c6c53089369d56b",
-      "created_at": "2026-12-02T04:33:32.405Z"
+      "content_hash": "773ec3535360dddde47b088dd014cd05ff61bc7d772b26639d871e97c3f85d0b",
+      "created_at": "2026-12-06T02:55:01.463Z"
     },
     "DOM-D-23D3BE33": {
       "record_id": "DOM-D-23D3BE33",
@@ -18220,8 +18220,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-gev-26b-decide-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-gev-26b-decide-learnings-research-knowledge-intelligence-hf-autotru.md",
       "repository": "hf-autotrust-gev-26b-decide-learnings",
-      "content_hash": "3d28f6421d9205257f195da7904a76c1070c8ecd60fe1b20009e711da441ca0b",
-      "created_at": "2026-12-02T04:33:45.293Z"
+      "content_hash": "c641b79eda983a38a5acd6342cb35eeb16d0580f95027cf863c30eeb515b496a",
+      "created_at": "2026-12-06T02:55:14.373Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-embeddinggemma-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-embeddinggemma-2-core-invariants",
@@ -19111,8 +19111,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "4cd42a54a8eb760fcd81b291fef8ffa2ce1f9f976d84eca9c92d67f96bfb5979",
-      "created_at": "2026-12-06T02:22:45.126Z"
+      "content_hash": "d4329f73025f72cabf24f97511f4cd2e33ea38bb8b3802e12525fe1b7127cf3c",
+      "created_at": "2026-12-06T02:55:17.252Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -55778,8 +55778,8 @@
       "title": "Technical Construction Intelligence: gee1k/uPic Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gee1k-upic-technical-construction-intelligence-gee1k-upic-core-invariants.md",
       "repository": "gee1k/uPic",
-      "content_hash": "5a3c9c64e79bc630b61c53d1b90f05d5fa144f364a0ee4ef9caa9eebde6c49f4",
-      "created_at": "2026-12-03T12:57:16.755Z"
+      "content_hash": "5a5f6ad7d3b96be6544d78d4907da0dc2ceb2ae7fe7a9e82f1041cb6adf63494",
+      "created_at": "2026-12-06T02:55:10.909Z"
     },
     "domain_intelligence-design-intelligence-shiguangschedule-shiguangschedule-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-shiguangschedule-shiguangschedule-core-invariants",
@@ -55796,8 +55796,8 @@
       "title": "Technical Construction Intelligence: gee1k-upic-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gee1k-upic-learnings-technical-construction-intelligence-gee1k-upic-learnings-co.md",
       "repository": "gee1k-upic-learnings",
-      "content_hash": "394e419342a02e29d8400f5d1627ff4c254398baf010e253ebf698249f44fd53",
-      "created_at": "2026-12-03T12:57:32.551Z"
+      "content_hash": "d775f401ef227d0352edd8b0e4892a847b26e955636f383fc6b733ec4b2ecfdd",
+      "created_at": "2026-12-06T02:55:15.404Z"
     },
     "domain_intelligence-design-intelligence-shiguangschedule-shiguangschedule-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-shiguangschedule-shiguangschedule-learnings-core-invariants",

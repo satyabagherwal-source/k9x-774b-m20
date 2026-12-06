@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-ZKV3",
-    "timestamp": "2026-12-04T10:18:45.471Z",
-    "repository": "amir1376/ab-download-manager",
-    "learningId": "learn-github-amir1376-ab-download-manager",
-    "contentHash": "eea0255829a878c16c05c529d332117c345ceb6fd90ebc5074e0534c54f3fd64",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-QKA5",
-    "timestamp": "2026-12-04T10:39:44.429Z",
-    "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
-    "learningId": "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized",
-    "contentHash": "31272d7ef65fea4413ddfd0c9edf91714c328d968b3bb06d47e0d00ea805c795",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-QTH3",
     "timestamp": "2026-12-04T10:39:56.343Z",
     "repository": "gocd/gocd",
@@ -7492,6 +7462,36 @@
     "contentHash": "08a8fe72a48cfc223ea150c1125c840304b084795ad2e86ceb6595f657488664",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-0MRS",
+    "timestamp": "2026-12-06T02:55:01.192Z",
+    "repository": "autotrust/GEV-26B-Decide",
+    "learningId": "learn-huggingface-autotrust-gev-26b-decide",
+    "contentHash": "d56d15e13208644dfe83fcb5b094238f0fc4abaefa060ee04205332d12be2f00",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-0TTN",
+    "timestamp": "2026-12-06T02:55:10.331Z",
+    "repository": "gee1k/uPic",
+    "learningId": "learn-github-gee1k-upic",
+    "contentHash": "66e287602a275dd978cfb9549d2666206349f3acebc2849debf6dc3c85a05f33",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

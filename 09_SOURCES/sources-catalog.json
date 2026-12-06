@@ -105,8 +105,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/GEV-26B-Decide",
     "sourceVersion": "hf-autotrust-gev-26b-decide",
     "license": "Open-Source",
-    "contentHash": "ecfad6ebfd37e98be54f2ee45e694dfebc5ee8402fbfefb95711cf91ff5b0284",
-    "lastHarvestedAt": "2026-12-02T04:33:32.140Z",
+    "contentHash": "d56d15e13208644dfe83fcb5b094238f0fc4abaefa060ee04205332d12be2f00",
+    "lastHarvestedAt": "2026-12-06T02:55:01.196Z",
     "learningId": "learn-huggingface-autotrust-gev-26b-decide"
   },
   "hf-convaiinnovations-laya": {
@@ -14023,10 +14023,10 @@
     "repository": "gee1k/uPic",
     "platform": "github",
     "sourceUrl": "https://github.com/gee1k/uPic",
-    "sourceVersion": "c9d8b18f",
+    "sourceVersion": "541c5d31",
     "license": "Apache-2.0",
-    "contentHash": "cbd9637fd4067c18d61e77da29697be42958c20935b28a19a6c5a88fabb47fd9",
-    "lastHarvestedAt": "2026-12-03T12:57:16.122Z",
+    "contentHash": "66e287602a275dd978cfb9549d2666206349f3acebc2849debf6dc3c85a05f33",
+    "lastHarvestedAt": "2026-12-06T02:55:10.335Z",
     "learningId": "learn-github-gee1k-upic"
   },
   "hf-openbmb-minicpm5-15b-a2.5b": {

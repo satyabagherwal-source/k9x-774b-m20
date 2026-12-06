@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T02:45:07.319Z",
+  "updated_at": "2026-12-06T02:55:14.815Z",
   "stats": {
-    "total_discovered": 14744,
-    "approved_pending_harvest": 14012,
+    "total_discovered": 14745,
+    "approved_pending_harvest": 14013,
     "harvested_count": 0,
     "rejected_count": 732,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14011,
+      "COMMUNITY_AND_EXPERT": 14012,
       "OFFICIAL_DOCUMENTATION": 422,
       "STANDARDS_AND_SPECIFICATIONS": 190,
       "ENGINEERING_BLOGS": 8,
@@ -319274,6 +319274,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matthart1983-netwatch-learnings.md",
         "fileName": "matthart1983-netwatch-learnings.md"
+      }
+    },
+    "SRC-4B7C429766DA": {
+      "id": "SRC-4B7C429766DA",
+      "url": "https://history-context-menu-fixture.invalid/IMG_2589.png",
+      "title": "https://history-context-menu-fixture.invalid/IMG_2589.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T02:55:14.815Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gee1k-upic-learnings.md",
+        "fileName": "gee1k-upic-learnings.md"
       }
     }
   }

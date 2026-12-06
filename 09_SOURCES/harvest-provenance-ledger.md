@@ -16599,3 +16599,5 @@ Every entry in this ledger must capture:
 | `learn-github-gauthierpiarrette-highball` | `https://github.com/gauthierpiarrette/highball` | `5b3f78f9` | Multi-dimensional audit evidence | 2026-12-06T02:44:55.673Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `42912e7a` | Multi-dimensional audit evidence | 2026-12-06T02:45:00.988Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `0cda97cf` | Multi-dimensional audit evidence | 2026-12-06T02:45:02.036Z |
+| `learn-huggingface-autotrust-gev-26b-decide` | `https://huggingface.co/autotrust/GEV-26B-Decide` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-06T02:55:01.196Z |
+| `learn-github-gee1k-upic` | `https://github.com/gee1k/uPic` | `541c5d31` | Multi-dimensional audit evidence | 2026-12-06T02:55:10.335Z |
