@@ -16528,3 +16528,7 @@
 | `CYCLE-20261205-DYNE` | `2026-12-05T23:49:25.802Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9127` | Yes (`52861a01...`) |
 | `CYCLE-20261206-S8LC` | `2026-12-06T00:00:31.872Z` | `nomic-ai/nomic-embed-text-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nomic-ai-nomic-embed-text-v1.5-learnings.md` | Yes (`362cae5c...`) |
 | `CYCLE-20261206-SBY8` | `2026-12-06T00:00:36.224Z` | `biomejs/biome` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12495` | Yes (`2106ac44...`) |
+| `CYCLE-20261206-9O2X` | `2026-12-06T00:14:05.097Z` | `google/gemma-4-26B-A4B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-gemma-4-26b-a4b-it-learnings.md` | Yes (`311b7e2d...`) |
+| `CYCLE-20261206-9R6Y` | `2026-12-06T00:14:09.130Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12496` | Yes (`916b772c...`) |
+| `CYCLE-20261206-9UGA` | `2026-12-06T00:14:13.354Z` | `TypeWhisper/typewhisper-mac` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12497` | Yes (`71a4462b...`) |
+| `CYCLE-20261206-9ZLI` | `2026-12-06T00:14:20.022Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12498` | Yes (`de9022b4...`) |

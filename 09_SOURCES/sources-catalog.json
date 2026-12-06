@@ -1185,8 +1185,8 @@
     "sourceUrl": "https://huggingface.co/google/gemma-4-26B-A4B-it",
     "sourceVersion": "hf-google-gemma-4-26b-a4b-it",
     "license": "Open-Source",
-    "contentHash": "e278c41bb41e01ca8e326000263808e97ed7f6c4aacde51c309dcd7ef3f279a5",
-    "lastHarvestedAt": "2026-12-02T02:09:20.499Z",
+    "contentHash": "311b7e2d576b24e615f626e51f7c1a6ec7c0d171eb1f411a2beb2253712b13d7",
+    "lastHarvestedAt": "2026-12-06T00:14:05.102Z",
     "learningId": "learn-huggingface-google-gemma-4-26b-a4b-it"
   },
   "infisical-infisical": {
@@ -6473,10 +6473,10 @@
     "repository": "Mintplex-Labs/anything-llm",
     "platform": "github",
     "sourceUrl": "https://github.com/Mintplex-Labs/anything-llm",
-    "sourceVersion": "b0144700",
+    "sourceVersion": "70a572f7",
     "license": "MIT",
-    "contentHash": "f0da7d6f717fc371205b4df2d4b9d1a3b0614728b019df30fd0c33ceafe9409d",
-    "lastHarvestedAt": "2026-11-24T18:52:03.633Z",
+    "contentHash": "de9022b4798994bf6422f4a6a772058efbda5deb9bbf82005b844f969f0aba99",
+    "lastHarvestedAt": "2026-12-06T00:14:20.028Z",
     "learningId": "learn-github-mintplex-labs-anything-llm"
   },
   "shadcn-ui-taxonomy": {
@@ -7723,10 +7723,10 @@
     "repository": "oxc-project/oxc",
     "platform": "github",
     "sourceUrl": "https://github.com/oxc-project/oxc",
-    "sourceVersion": "fb74db26",
+    "sourceVersion": "6586d515",
     "license": "MIT",
-    "contentHash": "fe69be43aa4d951301283b8792fd1fc2ef09eef445e508c5548416462e54a737",
-    "lastHarvestedAt": "2026-12-04T18:40:09.377Z",
+    "contentHash": "916b772ca1ff3b136ec57f0ce0d3e4be8b31a7ca5e9572748a30579d7215ba3a",
+    "lastHarvestedAt": "2026-12-06T00:14:09.135Z",
     "learningId": "learn-github-oxc-project-oxc"
   },
   "pointfreeco-swift-composable-architecture": {
@@ -10103,10 +10103,10 @@
     "repository": "TypeWhisper/typewhisper-mac",
     "platform": "github",
     "sourceUrl": "https://github.com/TypeWhisper/typewhisper-mac",
-    "sourceVersion": "2bd06da4",
+    "sourceVersion": "a3afa010",
     "license": "GPL-3.0",
-    "contentHash": "88c9531370c62c33330998b67b293c8062a0e056d67368cd380c7280f75e8e41",
-    "lastHarvestedAt": "2026-12-03T09:52:38.292Z",
+    "contentHash": "71a4462bb8667b8a607e614f68985783630c0e182d43024ae2a5f6fc8cef0380",
+    "lastHarvestedAt": "2026-12-06T00:14:13.360Z",
     "learningId": "learn-github-typewhisper-typewhisper-mac"
   },
   "vitest-dev-vitest": {

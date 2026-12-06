@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T00:00:36.242Z",
+  "last_updated": "2026-12-06T00:14:20.038Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1565,14 +1565,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-gemma-4-26b-a4b-it",
-      "content_hash": "e278c41bb41e01ca8e326000263808e97ed7f6c4aacde51c309dcd7ef3f279a5",
-      "verified_at": "2026-12-02T02:09:20.508Z",
+      "content_hash": "311b7e2d576b24e615f626e51f7c1a6ec7c0d171eb1f411a2beb2253712b13d7",
+      "verified_at": "2026-12-06T00:14:05.112Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T02:09:20.508Z"
+      "last_updated": "2026-12-06T00:14:05.112Z"
     },
     "intfloat/multilingual-e5-small": {
       "repository": "intfloat/multilingual-e5-small",
@@ -9801,14 +9801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mintplex-labs-anything-llm",
-      "content_hash": "f0da7d6f717fc371205b4df2d4b9d1a3b0614728b019df30fd0c33ceafe9409d",
-      "verified_at": "2026-11-24T18:52:03.652Z",
+      "content_hash": "de9022b4798994bf6422f4a6a772058efbda5deb9bbf82005b844f969f0aba99",
+      "verified_at": "2026-12-06T00:14:20.037Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-24T18:52:03.652Z"
+      "last_updated": "2026-12-06T00:14:20.037Z"
     },
     "shadcn-ui/taxonomy": {
       "repository": "shadcn-ui/taxonomy",
@@ -11631,14 +11631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oxc-project-oxc",
-      "content_hash": "fe69be43aa4d951301283b8792fd1fc2ef09eef445e508c5548416462e54a737",
-      "verified_at": "2026-12-04T18:40:09.387Z",
+      "content_hash": "916b772ca1ff3b136ec57f0ce0d3e4be8b31a7ca5e9572748a30579d7215ba3a",
+      "verified_at": "2026-12-06T00:14:09.145Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T18:40:09.387Z"
+      "last_updated": "2026-12-06T00:14:09.145Z"
     },
     "pointfreeco/swift-composable-architecture": {
       "repository": "pointfreeco/swift-composable-architecture",
@@ -15201,14 +15201,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-typewhisper-typewhisper-mac",
-      "content_hash": "88c9531370c62c33330998b67b293c8062a0e056d67368cd380c7280f75e8e41",
-      "verified_at": "2026-12-03T09:52:38.301Z",
+      "content_hash": "71a4462bb8667b8a607e614f68985783630c0e182d43024ae2a5f6fc8cef0380",
+      "verified_at": "2026-12-06T00:14:13.369Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T09:52:38.301Z"
+      "last_updated": "2026-12-06T00:14:13.369Z"
     },
     "vitest-dev/vitest": {
       "repository": "vitest-dev/vitest",

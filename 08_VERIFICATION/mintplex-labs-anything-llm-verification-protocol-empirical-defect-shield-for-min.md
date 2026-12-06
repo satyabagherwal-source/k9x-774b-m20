@@ -4,22 +4,22 @@
 {
   "source_repository": "Mintplex-Labs/anything-llm",
   "source_url": "https://github.com/Mintplex-Labs/anything-llm",
-  "source_version": "b0144700",
+  "source_version": "70a572f7",
   "license": "MIT",
-  "timestamp": "2026-11-24T18:52:03.884Z",
+  "timestamp": "2026-12-06T00:14:20.369Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mintplex-labs-anything-llm",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm) (Revision: `b0144700`).  
-> **License**: MIT | **Timestamp**: `2026-11-24T18:52:03.884Z`  
+> **Provenance**: Harvested from [Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm) (Revision: `70a572f7`).  
+> **License**: MIT | **Timestamp**: `2026-12-06T00:14:20.369Z`  
 > **Learning ID**: `learn-github-mintplex-labs-anything-llm`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Mintplex-Labs/anything-llm` (Commit: `b0144700`)
+- **Target Repository**: `Mintplex-Labs/anything-llm` (Commit: `70a572f7`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T18:52:02.435Z  
+> **Harvest Timestamp**: 2026-12-06T00:14:18.393Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience 
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 68603 stars
+- **Stars / Engagement**: 68941 stars
 
 ---
 
@@ -858,12 +858,22 @@ module.exports = { FFMPEGWrapper };
 ```
 const fs = require("fs");
 const path = require("path");
+const { fork } = require("child_process");
 const { v4 } = require("uuid");
 const defaultWhisper = "Xenova/whisper-small"; // Model Card: https://huggingface.co/Xenova/whisper-small
 const fileSize = {
   "Xenova/whisper-small": "250mb",
   "Xenova/whisper-large": "1.56GB",
 };
+
+const WORKER_PATH = path.resolve(__dirname, "localWhisperWorker.js");
+
+/**
+ * Transcriptions run one at a time: each one loads the whole model, so running
+ * several at once multiplies the peak memory.
+ * @type {Promise<unknown>}
+ */
+let transcriptionQueue = Promise.resolve();
 
 class LocalWhisper {
   constructor({ options }) {
@@ -1017,7 +1027,67 @@ class LocalWhisper {
     }
   }
 
-  async processFile(fullFilePath, filename) {
+  /**
+   * Transcribes the file in a short-lived child process. onnxruntime-node does
+   * not free a loaded model, so the child's exit is what returns the model's
+   * memory to the OS, and running out of memory only kills the child.
+   * @param {string} fullFilePath
+   * @param {string} filename
+   * @returns {Promise<{content: string|null, error: string|null}>}
+   */
+  processFile(fullFilePath, filename) {
+    const run = () => this.#transcribeInChildProcess(fullFilePath, filename);
+    const result = transcriptionQueue.then(run, run);
+    transcriptionQueue = result.catch(() => {});
+    return result;
+  }
+
+  #transcribeInChildProcess(fullFilePath, filename) {
+    return new Promise((resolve) => {
+      let result = null;
+      let settled = false;
+      const settle = (value) => {
+        if (settled) return;
+        settled = true;
+        resolve(value);
+      };
+
+      const child = fork(WORKER_PATH);
+      child.on("message", (message) => (result = message));
+      child.on("error", (error) => {
+        this.#log(`Transcription process failed: ${error.message}`);
+        settle({ content: null, error: error.message });
+      });
+      child.on("exit", (code, signal) => {
+        if (result) return settle(result);
+        const reason = signal ? `signal ${signal}` : `code ${code}`;
+        this.#log(`Transcription process exited without a result (${reason}).`);
+        settle({
+          content: null,
+          error: `The local Whisper transcription process exited unexpectedly (${reason}). It may have run out of memory.`,
+        });
+      });
+      try {
+        child.send({
+          fullFilePath,
+          filename,
+          options: { WhisperModelPref: this.model },
+        });
+      } catch (error) {
+        child.kill();
+        settle({ content: null, error: error.message });
+      }
+    });
+  }
+
+  /**
+   * Transcribes the file in the current process. Called by
+   * localWhisperWorker.js; use processFile() everywhere else.
+   * @param {string} fullFilePath
+   * @param {string} filename
+   * @returns {Promise<{content: string|null, error: string|null}>}
+   */
+  async transcribe(fullFilePath, filename) {
     try {
       const audioDataPromise = new Promise((resolve) =>
         this.#convertToWavAudioData(fullFilePath).then((audioData) =>
@@ -1053,6 +1123,27 @@ class LocalWhisper {
 module.exports = {
   LocalWhisper,
 };
+
+```
+
+### Core Architecture Module: `collector/utils/WhisperProviders/localWhisperWorker.js`
+```
+// Child process for LocalWhisper.processFile(): runs one transcription and exits.
+require("../logger")();
+
+process.once("message", async ({ fullFilePath, filename, options }) => {
+  let result;
+  try {
+    const { LocalWhisper } = require("./localWhisper");
+    result = await new LocalWhisper({ options }).transcribe(
+      fullFilePath,
+      filename
+    );
+  } catch (error) {
+    result = { content: null, error: error.message };
+  }
+  process.send(result, () => process.exit(0));
+});
 
 ```
 
@@ -1214,101 +1305,6 @@ module.exports = {
 
 ```
 
-### Core Architecture Module: `collector/utils/downloadURIToFile/index.js`
-```
-const { WATCH_DIRECTORY, ACCEPTED_MIMES } = require("../constants");
-const fs = require("fs");
-const path = require("path");
-const { pipeline } = require("stream/promises");
-const { validURL } = require("../url");
-const { default: slugify } = require("slugify");
-
-// Add a custom slugify extension for slashing to handle URLs with paths.
-slugify.extend({ "/": "-" });
-
-/**
- * Maps a MIME type to the preferred file extension using ACCEPTED_MIMES.
- * Returns null if the MIME type is not recognized or if there are no possible extensions.
- * @param {string} mimeType - The MIME type to resolve (e.g., "application/pdf")
- * @returns {string|null} - The file extension (e.g., ".pdf") or null
- */
-function mimeToExtension(mimeType) {
-  if (!mimeType || !ACCEPTED_MIMES.hasOwnProperty(mimeType)) return null;
-  const possibleExtensions = ACCEPTED_MIMES[mimeType] ?? [];
-  if (possibleExtensions.length === 0) return null;
-  return possibleExtensions[0];
-}
-
-/**
- * Download a file to the hotdir
- * @param {string} url - The URL of the file to download
- * @param {number} maxTimeout - The maximum timeout in milliseconds
- * @returns {Promise<{success: boolean, fileLocation: string|null, reason: string|null}>} - The path to the downloaded file
- */
-async function downloadURIToFile(url, maxTimeout = 10_000) {
-  if (!url || typeof url !== "string" || !validURL(url))
-    return { success: false, reason: "Not a valid URL.", fileLocation: null };
-
-  try {
-    const abortController = new AbortController();
-    const timeout = setTimeout(() => {
-      abortController.abort();
-      console.error(
-        `Timeout ${maxTimeout}ms reached while downloading file for URL:`,
-        url.toString()
-      );
-    }, maxTimeout);
-
-    const res = await fetch(url, { signal: abortController.signal })
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}: ${res.statusText}`);
-        return res;
-      })
-      .finally(() => clearTimeout(timeout));
-
-    const urlObj = new URL(url);
-    const sluggedPath = slugify(urlObj.pathname, { lower: true });
-    let filename = `${urlObj.hostname}-${sluggedPath}`;
-
-    const existingExt = path.extname(filename).toLowerCase();
-    const { SUPPORTED_FILETYPE_CONVERTERS } = require("../constants");
-
-    // If the filename does not already have a supported file extension,
-    // try to infer one from the response Content-Type header.
-    // This handles URLs like https://arxiv.org/pdf/2307.10265 where the
-    // path has no explicit extension but the server responds with
-    // Content-Type: application/pdf.
-    if (!SUPPORTED_FILETYPE_CONVERTERS.hasOwnProperty(existingExt)) {
-      const { parseContentType } = require("../../processLink/helpers");
-      const contentType = parseContentType(res.headers.get("Content-Type"));
-      const inferredExt = mimeToExtension(contentType);
-      if (inferredExt) {
-        console.log(
-          `[Collector] URL path has no recognized extension. Inferred ${inferredExt} from Content-Type: ${contentType}`
-        );
-        filename += inferredExt;
-      }
-    }
-
-    const localFilePath = path.join(WATCH_DIRECTORY, filename);
-    const writeStream = fs.createWriteStream(localFilePath);
-    await pipeline(res.body, writeStream);
-
-    console.log(`[SUCCESS]: File ${localFilePath} downloaded to hotdir.`);
-    return { success: true, fileLocation: localFilePath, reason: null };
-  } catch (error) {
-    console.error(`Error writing to hotdir: ${error} for URL: ${url}`);
-    return { success: false, reason: error.message, fileLocation: null };
-  }
-}
-
-module.exports = {
-  downloadURIToFile,
-  mimeToExtension,
-};
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1336,174 +1332,631 @@ module.exports = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b0144700` (2026-11-24)
-**Commit Message**: fix: preserve quoted paragraphs in Word exports (#7337)
+### Incident Patch 1: `9d53c518` (2026-12-06)
+**Commit Message**: fix: never delete referenced files when a cleanup job's database read fails (#7406)
 
-* fix: preserve quoted paragraphs in Word exports
+* fix: never delete generated files when the reference scan fails
 
-* chore: drop narrow docx test, document quoteParagraphs
+cleanup-generated-files and cleanup-generated-images delete every file
+on disk that no active chat or completed scheduled job run references.
+They collected those references through WorkspaceChats.where and
+ScheduledJobRun.where, which catch database errors and return []. A
+failed batch (e.g. "database is locked" during a large write) ended the
+scan early with a partial set, and the job then deleted generated
+files that chats still link to.
 
----------
+- Add jobs/helpers/referenced-storage-files.js, used by both jobs. It
+  queries Prisma directly and lets errors propagate, so the job aborts
+  without deleting anything when the references can't be read in full.
+- Page with `id > last id` instead of OFFSET, select only the JSON
+  column, and skip rows that cannot hold a reference. On 200k chats the
+  old scan took 119 s and grows quadratically, past the 5 min job
+  timeout on large instances; the new one takes under 1 s.
+- validApiKey: a database error while looking up the key now answers
+  503 "try again" instead of 403 "No valid api key found"
 
-Co-authored-by: Israel Kliger <[REDACTED_EMAIL]>
-Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
-
-**File**: `server/utils/agents/aibitat/plugins/create-files/docx/utils.js` (modified, +50/-16)
+**File**: `server/__tests__/endpoints/api/mcpServers.test.js` (modified, +1/-1)
 ```diff
-@@ -549,22 +549,29 @@ async function htmlToDocxElements(html, libs, log, theme = null) {
-         elements.push(await processTable(child, docx, log, colors));
-         elements.push(new Paragraph({ children: [] }));
-       } else if (tagName === "blockquote") {
--        const inlineChildren = await processInlineElements(
--          child,
--          docx,
--          { italics: true, color: "666666" },
--          log
--        );
--        elements.push(
--          new Paragraph({
--            children: inlineChildren,
--            indent: { left: 720 },
--            border: {
--              left: { style: "single", size: 24, color: colors.accent },
--            },
--            spacing: { before: 200, after: 200 },
--          })
--        );
-+        for (const block of quoteParagraphs(child)) {
-+          const inlineChildren = await processInlineElements(
-+            block,
-+            docx,
-+            { italics: true, color: "666666" },
-+            log
-+          );
-+          if (
-+            block.nodeType === block.DOCUMENT_FRAGMENT_NODE &&
-+            !inlineChildren.length
-+          )
-+            continue;
-+          elements.push(
-+            new Paragraph({
-+              children: inlineChildren,
-+              indent: { left: 720 },
-+              border: {
-+                left: { style: "single", size: 24, color: colors.accent },
-+              },
-+              spacing: { before: 200, after: 200 },
-+            })
-+          );
-+        }
-       } else if (tagName === "pre") {
-         const codeElement = child.querySelector("code");
-         const codeText = codeElement
-@@ -642,6 +649,33 @@ async function htmlToDocxElements(html, libs, log, theme = null) {
-   return elements;
- }
+@@ -26,7 +26,7 @@ jest.mock("../../../models/systemSettings", () => ({
+ }));
+ jest.mock("../../../models/apiKeys", () => ({
+   ApiKey: {
+-    get: jest.fn(async ({ secret }) =>
++    getBySecret: jest.fn(async (secret) =>
+       secret === "valid-key" ? { id: 1, secret } : null
+     ),
+   },
+```
+
+**File**: `server/jobs/cleanup-generated-files.js` (modified, +4/-104)
+```diff
+@@ -1,8 +1,8 @@
+ const { log, conclude } = require("./helpers/index.js");
+-const { WorkspaceChats } = require("../models/workspaceChats.js");
+-const { ScheduledJobRun } = require("../models/scheduledJobRun.js");
++const {
++  referencedStorageFilenames,
++} = require("./helpers/referenced-storage-files.js");
+ const createFilesLib = require("../utils/agents/aibitat/plugins/create-files/lib.js");
+-const { safeJsonParse } = require("../utils/http/index.js");
  
-+/**
-+ * Splits a blockquote into the nodes that should each become one quoted Word paragraph:
-+ * every direct <p>, plus a fragment for any loose content between them.
-+ * A blockquote with no direct <p> is yielded whole.
-+ * @param {Element} quote - The blockquote DOM element
-+ * @returns {Generator<Element|DocumentFragment>}
-+ */
-+function* quoteParagraphs(quote) {
-+  if (!Array.from(quote.children).some((node) => node.tagName === "P")) {
-+    yield quote;
-+    return;
-+  }
-+  let inline = quote.ownerDocument.createDocumentFragment();
-+  const hasContent = () =>
-+    inline.textContent.trim() || inline.querySelector("br, img");
-+  for (const node of Array.from(quote.childNodes)) {
-+    if (node.nodeName === "P") {
-+      if (hasContent()) yield inline;
-+      yield node;
-+      inline = quote.ownerDocument.createDocumentFragment();
-+    } else {
-+      inline.append(node);
+ // Ignore files younger than this so a freshly generated file isn't deleted in
+ // the window between writing it to disk and persisting its chat reference.
+@@ -19,7 +19,7 @@ const MIN_AGE_MS = 60 * 60 * 1000;
+     if (files.length === 0) return;
+ 
+     const now = Date.now();
+-    const activeFileRefs = await getActiveStorageFilenames();
++    const activeFileRefs = await referencedStorageFilenames();
+     const filesToDelete = [];
+     for (const filename of files) {
+       const fullPath = path.join(storageDirectory, filename);
+@@ -63,103 +63,3 @@ const MIN_AGE_MS = 60 * 60 * 1000;
+     conclude();
+   }
+ })();
+-
+-/**
+- * Retrieves all storage filenames referenced in active (include: true) workspace chats.
+- * Searches through the outputs array in chat responses.
+- * Uses pagination to avoid loading all chats into memory at once.
+- * @param {number} batchSize - Number of chats to process per batch (default: 50)
+- * @returns {Promise<Set<string>>}
+- */
+-async function getActiveStorageFilenames(batchSize = 50) {
+-  const [workspaceChats, scheduledJobRuns] = await Promise.all([
+-    workspaceChatGeneratedFilenames(batchSize),
+-    scheduledJobRunGeneratedFilenames(batchSize),
+-  ]);
+-
+-  return new Set([...workspaceChats, ...scheduledJobRuns]);
+-}
+-
+-async function workspaceChatGeneratedFilenames(batchSize = 50) {
+-  const storageFilenames = new Set();
+-  try {
+-    let offset = 0;
+-    let hasMore = true;
+-
+-    while (hasMore) {
+-      const chats = await WorkspaceChats.where(
+-        { include: true },
+-        batchSize,
+-        { id: "asc" },
+-        offset
+-      );
+-
+-      if (chats.length === 0) {
+-        hasMore = false;
+-        break;
+-      }
+-
+-      for (const chat of chats) {
+-        try {
+-          const response = safeJsonParse(chat.response, { outputs: [] });
+-          for (const output of response.outputs) {
+-            if (!output || !output.payload || !output.payload.storageFilename)
+-              continue;
+-            storageFilenames.add(output.payload.storageFilename);
+-          }
+-        } catch {
+-          continue;
+-        }
+-      }
+-
+-      offset += chats.length;
+-      hasMore = chats.length === batchSize;
+-    }
+-  } catch (error) {
+-    console.error("[workspaceChatGeneratedFilenames] Error:", error.message);
+-  }
+-
+-  return storageFilenames;
+-}
+-
+-async function scheduledJobRunGeneratedFilenames(batchSize = 50) {
+-  const storageFilenames = new Set();
+-  try {
+-    let offset = 0;
+-    let hasMore = true;
+-
+-    while (hasMore) {
+-      const runs = await ScheduledJobRun.where(
+-        { status: "completed" },
+-        batchSize,
+-        { id: "asc" },
+-        {},
+-        offset
+-      );
+-
+-      if (runs.length === 0) {
+-        hasMore = false;
+-        break;
+-      }
+-
+-      for (const run of runs) {
+-        try {
+-          const response = safeJsonParse(run.result, { outputs: [] });
+-          for (const output of response.outputs) {
+-            if (!output?.payload?.storageFilename) continue;
+-            storageFilenames.add(output.payload.storageFilename);
+-          }
+-        } catch {
+-          continue;
+-        }
+-      }
+-
+-      offset += runs.length;
+-      hasMore = runs.length === batchSize;
+-    }
+-  } catch (error) {
+-    console.error("[scheduledJobRunGeneratedFilenames] Error:", error.message);
+-  }
+-
+-  return storageFilenames;
+-}
+```
+
+**File**: `server/jobs/cleanup-generated-images.js` (modified, +8/-77)
+```diff
+@@ -1,13 +1,13 @@
+ const fs = require("fs");
+ const path = require("path");
+ const { log, conclude } = require("./helpers/index.js");
+-const { WorkspaceChats } = require("../models/workspaceChats.js");
+-const { ScheduledJobRun } = require("../models/scheduledJobRun.js");
++const {
++  referencedStorageFilenames,
++} = require("./helpers/referenced-storage-files.js");
+ const {
+   generatedImagesPath,
+   GENERATED_IMAGE_FILENAME_PATTERN,
+ } = require("../utils/files/index.js");
+-const { safeJsonParse } = require("../utils/http/index.js");
+ 
+ // Ignore images younger than this so a freshly generated file isn't deleted in
+ // the window between writing it to disk and persisting its chat reference.
+@@ -28,7 +28,11 @@ const MIN_AGE_MS = 60 * 60 * 1000;
+       );
+     if (candidates.length === 0) return;
+ 
+-    const referenced = await referencedImageFilenames();
++    // Only rows containing `img-` can reference a generated image.
++    const referenced = await referencedStorageFilenames({
++      contains: "img-",
++      accept: (name) => GENERATED_IMAGE_FILENAME_PATTERN.test(name),
++    });
+     const orphans = candidates.filter((name) => !referenced.has(name));
+     if (orphans.length === 0) return;
+ 
+@@ -50,76 +54,3 @@ const MIN_AGE_MS = 60 * 60 * 1000;
+     conclude();
+   }
+ })();
+-
+-/**
+- * Collects every generated-image filename referenced by an active chat or
+- * completed scheduled job run.
+- * @returns {Promise<Set<string>>}
+- */
+-async function referencedImageFilenames() {
+-  const filenames = new Set();
+-
+-  for await (const chat of activeImageChats()) {
+-    extractImageFilenames(chat.response, filenames);
+-  }
+-
+-  for await (const run of completedImageRuns()) {
+-    extractImageFilenames(run.result, filenames);
+-  }
+-
+-  return filenames;
+-}
+-
+-function extractImageFilenames(jsonString, into) {
+-  const { outputs } = safeJsonParse(jsonString, { outputs: [] });
+-  for (const output of outputs || []) {
+-    const storageFilename = output?.payload?.storageFilename;
+-    if (GENERATED_IMAGE_FILENAME_PATTERN.test(storageFilename))
+-      into.add(storageFilename);
+-  }
+-}
+-
+-/**
+- * Yields active chats that reference a generated image, one batch at a time, so
+- * the full chat table is never held in memory. The `img-` filter narrows the
+- * scan to chats that can actually hold an image reference.
+- * @param {number} batchSize - chats fetched per query
+- * @returns {AsyncGenerator<object>}
+- */
+-async function* activeImageChats(batchSize = 50) {
+-  let offset = 0;
+-  while (true) {
+-    const chats = await WorkspaceChats.where(
+-      { include: true, response: { contains: "img-" } },
+-      batchSize,
+-      { id: "asc" },
+-      offset
+-    );
+-    if (chats.length === 0) return;
+-    yield* chats;
+-    if (chats.length < batchSize) return;
+-    offset += chats.length;
+-  }
+-}
+-
+-/**
+- * Yields completed scheduled job runs that reference a generated image.
+- * @param {number} batchSize
+- * @returns {AsyncGenerator<object>}
+- */
+-async function* completedImageRuns(batchSize = 50) {
+-  let offset = 0;
+-  while (true) {
+-    const runs = await ScheduledJobRun.where(
+-      { status: "completed", result: { contains: "img-" } },
+-      batchSize,
+-      { id: "asc" },
+-      {},
+-      offset
+-    );
+-    if (runs.length === 0) return;
+-    yield* runs;
+-    if (runs.length < batchSize) return;
+-    offset += runs.length;
+-  }
+-}
+```
+
+**File**: `server/jobs/cleanup-orphan-documents.js` (modified, +14/-19)
+```diff
+@@ -2,7 +2,8 @@ const fs = require("fs");
+ const path = require("path");
+ const { default: slugify } = require("slugify");
+ const { log, conclude } = require("./helpers/index.js");
+-const { WorkspaceParsedFiles } = require("../models/workspaceParsedFiles.js");
++const { scanById } = require("./helpers/referenced-storage-files.js");
++const prisma = require("../utils/prisma");
+ const { directUploadsPath } = require("../utils/files");
+ const { safeJsonParse } = require("../utils/http/index.js");
+ 
+@@ -47,24 +48,18 @@ async function batchDeleteFiles(filesToDelete, batchSize = 500) {
+ (async () => {
+   try {
+     const filesToDelete = [];
+-    const knownFiles = await WorkspaceParsedFiles.where({}, null, null, {
+-      filename: true,
+-      metadata: true,
+-    }).then(
+-      (files) =>
+-        new Set(
+-          files.map((file) => {
+-            // Keep the file getContextFiles reads, since collector output names
+-            // (e.g. MBOX "-msg-N" files) can differ from the record filename.
+-            const metadata = safeJsonParse(file.metadata, {});
+-            if (typeof metadata?.location === "string" && metadata.location)
+-              return path.basename(metadata.location);
+-
+-            // Records without a location match the slugified direct-uploads name.
+-            return slugify(file.filename);
+-          })
+-        )
+-    );
++    const knownFiles = new Set();
++    for await (const file of scanById(prisma.workspace_parsed_files, {
++      select: { filename: true, metadata: true },
++    })) {
++      // Keep the file getContextFiles reads, since collector output names
++      // (e.g. MBOX "-msg-N" files) can differ from the record filename.
++      const metadata = safeJsonParse(file.metadata, {});
++      if (typeof metadata?.location === "string" && metadata.location)
++        knownFiles.add(path.basename(metadata.location));
++      // Records without a location match the slugified direct-uploads name.
++      else knownFiles.add(slugify(file.filename));
 +    }
+ 
+     if (!fs.existsSync(directUploadsPath))
+       return log("No direct uploads path found - exiting.");
+```
+
+**File**: `server/jobs/helpers/referenced-storage-files.js` (added, +70/-0)
+```diff
+@@ -0,0 +1,70 @@
++const prisma = require("../../utils/prisma");
++const { safeJsonParse } = require("../../utils/http");
++
++/**
++ * Yields every row matching `where` in id order, one batch at a time, paging by
++ * `id > last id`. Database errors are thrown, not swallowed: the cleanup jobs
++ * delete every file they did not see referenced.
++ * @param {object} delegate - a Prisma model delegate, e.g. prisma.workspace_chats
++ * @param {{where: object, select: object, batchSize?: number}} options
++ * @returns {AsyncGenerator<object>}
++ */
++async function* scanById(delegate, { where = {}, select, batchSize = 200 }) {
++  let lastId = 0;
++  while (true) {
++    const rows = await delegate.findMany({
++      where: { ...where, id: { gt: lastId } },
++      select: { ...select, id: true },
++      orderBy: { id: "asc" },
++      take: batchSize,
++    });
++    yield* rows;
++    if (rows.length < batchSize) return;
++    lastId = rows[rows.length - 1].id;
 +  }
-+  if (hasContent()) yield inline;
 +}
 +
- /**
-  * Creates a cover/title page section with colored background and centered title block.
-  * @param {Object} docx - The docx library
++/**
++ * Collects the `outputs[].payload.storageFilename` values referenced by active
++ * workspace chats and completed scheduled job runs. Throws if the database
++ * cannot be read completely.
++ * @param {object} [options]
++ * @param {string} [options.contains] - only rows whose JSON contains this text are read. Must be text every matching reference contains.
++ * @param {(filename: string) => boolean} [options.accept] - keep only filenames this returns true for
++ * @param {number} [options.batchSize]
++ * @returns {Promise<Set<string>>}
++ */
++async function referencedStorageFilenames({
++  contains = "storageFilename",
++  accept = () => true,
++  batchSize,
++} = {}) {
++  const filenames = new Set();
++  const collect = (json) => {
++    const { outputs } = safeJsonParse(json, { outputs: [] }) || {};
++    if (!Array.isArray(outputs)) return;
++    for (const output of outputs) {
++      const filename = output?.payload?.storageFilename;
++      if (typeof filename === "string" && filename && accept(filename))
++        filenames.add(filename);
++    }
++  };
++
++  for await (const chat of scanById(prisma.workspace_chats, {
++    where: { include: true, response: { contains } },
++    select: { response: true },
++    batchSize,
++  }))
++    collect(chat.response);
++
++  for await (const run of scanById(prisma.scheduled_job_runs, {
++    where: { status: "completed", result: { contains } },
++    select: { result: true },
++    batchSize,
++  }))
++    collect(run.result);
++
++  return filenames;
++}
++
++module.exports = { scanById, referencedStorageFilenames };
+```
+
+**File**: `server/models/apiKeys.js` (modified, +11/-0)
+```diff
+@@ -38,6 +38,17 @@ const ApiKey = {
+     }
+   },
+ 
++  /**
++   * Looks up an API key by its secret. Database errors are thrown so callers
++   * can tell a missing key from a failed lookup.
++   * @param {string} secret
++   * @returns {Promise<object|null>} the api_keys row, or null if no key has this secret.
++   */
++  getBySecret: async function (secret) {
++    if (typeof secret !== "string" || !secret) return null;
++    return await prisma.api_keys.findFirst({ where: { secret } });
++  },
++
+   count: async function (clause = {}) {
+     try {
+       const count = await prisma.api_keys.count({ where: clause });
+```
+
+**File**: `server/utils/middleware/validApiKey.js` (modified, +12/-1)
+```diff
+@@ -14,7 +14,18 @@ async function validApiKey(request, response, next) {
+     return;
+   }
+ 
+-  if (!(await ApiKey.get({ secret: bearerKey }))) {
++  let apiKey;
++  try {
++    apiKey = await ApiKey.getBySecret(bearerKey);
++  } catch (error) {
++    console.error("Could not validate API key:", error.message);
++    response.set("Retry-After", "5").status(503).json({
++      error: "Could not validate the API key right now. Please try again.",
++    });
++    return;
++  }
++
++  if (!apiKey) {
+     response.status(403).json({
+       error: "No valid api key found.",
+     });
 ```
 
 ---
 
-### Incident Patch 2: `593c0943` (2026-11-23)
-**Commit Message**: fix: expand system prompt variables written inside other braces (#7331)
+### Incident Patch 2: `d0986b40` (2026-12-05)
+**Commit Message**: fix: run local Whisper transcription in a short-lived child process (#7417)
 
-The placeholder pattern {([^}]+)} let a match start at any earlier
-opening brace, so in a prompt like {"user": "{user.name}"} the match ran
-from the outer brace and {user.name} was never expanded. Placeholders now
-cannot contain a brace, so the innermost {key} is matched.
+* fix: run local Whisper transcription in a short-lived child process
 
-**File**: `server/__tests__/models/systemPromptVariables.test.js` (modified, +20/-0)
+Local Whisper is the default transcription provider. Transcribing in the
+collector process left the collector holding about 2.5 GB after a single
+short clip (whisper-small: roughly 0.9-1.2 GB to load the model, the rest
+from inference), for as long as the collector ran. onnxruntime-node 1.14
+does not free a loaded model (the server's native embedder keeps one
+pipeline per model for that reason), and processFile() loaded a fresh
+pipeline for every file.
+
+processFile() now forks localWhisperWorker.js, which converts and
+transcribes the file with the existing code (now LocalWhisper.transcribe)
+and exits, so the OS gets all of that memory back. Also:
+
+- If the transcription runs out of memory, only the child is killed;
+  the collector reports an error for that file and keeps running.
+- Transcriptions run one at a time, since each one loads the whole
+  model and parallel runs multiply the peak.
+
+Measured on Windows with the same ~12 s speech clip transcribed three
+times in a row (ffmpeg conversion replaced by the prepared 16 kHz WAV,
+as ffmp
+
+**File**: `collector/utils/WhisperProviders/localWhisper.js` (modified, +71/-1)
 ```diff
-@@ -190,4 +190,24 @@ describe("SystemPromptVariables.expandSystemPromptVariables", () => {
-     );
-     expect(out).toBe("{unknownvariable} {unknownvariable}");
-   });
+@@ -1,12 +1,22 @@
+ const fs = require("fs");
+ const path = require("path");
++const { fork } = require("child_process");
+ const { v4 } = require("uuid");
+ const defaultWhisper = "Xenova/whisper-small"; // Model Card: https://huggingface.co/Xenova/whisper-small
+ const fileSize = {
+   "Xenova/whisper-small": "250mb",
+   "Xenova/whisper-large": "1.56GB",
+ };
+ 
++const WORKER_PATH = path.resolve(__dirname, "localWhisperWorker.js");
 +
-+  it("expands placeholders written inside other braces", async () => {
-+    const out = await SystemPromptVariables.expandSystemPromptVariables(
-+      'Reply as JSON: {"user": "{user.name}", "workspace": "{workspace.name}"}',
-+      mockUser.id,
-+      mockWorkspace.id
-+    );
-+    expect(out).toBe(
-+      `Reply as JSON: {"user": "${mockUser.username}", "workspace": "${mockWorkspace.name}"}`
-+    );
-+  });
++/**
++ * Transcriptions run one at a time: each one loads the whole model, so running
++ * several at once multiplies the peak memory.
++ * @type {Promise<unknown>}
++ */
++let transcriptionQueue = Promise.resolve();
 +
-+  it("expands a placeholder that follows an unclosed brace", async () => {
-+    const out = await SystemPromptVariables.expandSystemPromptVariables(
-+      "Never output a lone { character. You run in {mystaticvariable}"
-+    );
-+    expect(out).toBe(
-+      `Never output a lone { character. You run in ${mockSystemPromptVariables[0].value}`
-+    );
-+  });
- });
+ class LocalWhisper {
+   constructor({ options }) {
+     this.model = options?.WhisperModelPref ?? defaultWhisper;
+@@ -159,7 +169,67 @@ class LocalWhisper {
+     }
+   }
+ 
+-  async processFile(fullFilePath, filename) {
++  /**
++   * Transcribes the file in a short-lived child process. onnxruntime-node does
++   * not free a loaded model, so the child's exit is what returns the model's
++   * memory to the OS, and running out of memory only kills the child.
++   * @param {string} fullFilePath
++   * @param {string} filename
++   * @returns {Promise<{content: string|null, error: string|null}>}
++   */
++  processFile(fullFilePath, filename) {
++    const run = () => this.#transcribeInChildProcess(fullFilePath, filename);
++    const result = transcriptionQueue.then(run, run);
++    transcriptionQueue = result.catch(() => {});
++    return result;
++  }
++
++  #transcribeInChildProcess(fullFilePath, filename) {
++    return new Promise((resolve) => {
++      let result = null;
++      let settled = false;
++      const settle = (value) => {
++        if (settled) return;
++        settled = true;
++        resolve(value);
++      };
++
++      const child = fork(WORKER_PATH);
++      child.on("message", (message) => (result = message));
++      child.on("error", (error) => {
++        this.#log(`Transcription process failed: ${error.message}`);
++        settle({ content: null, error: error.message });
++      });
++      child.on("exit", (code, signal) => {
++        if (result) return settle(result);
++        const reason = signal ? `signal ${signal}` : `code ${code}`;
++        this.#log(`Transcription process exited without a result (${reason}).`);
++        settle({
++          content: null,
++          error: `The local Whisper transcription process exited unexpectedly (${reason}). It may have run out of memory.`,
++        });
++      });
++      try {
++        child.send({
++          fullFilePath,
++          filename,
++          options: { WhisperModelPref: this.model },
++        });
++      } catch (error) {
++        child.kill();
++        settle({ content: null, error: error.message });
++      }
++    });
++  }
++
++  /**
++   * Transcribes the file in the current process. Called by
++   * localWhisperWorker.js; use processFile() everywhere else.
++   * @param {string} fullFilePath
++   * @param {string} filename
++   * @returns {Promise<{content: string|null, error: string|null}>}
++   */
++  async transcribe(fullFilePath, filename) {
+     try {
+       const audioDataPromise = new Promise((resolve) =>
+         this.#convertToWavAudioData(fullFilePath).then((audioData) =>
 ```
 
-**File**: `server/models/systemPromptVariables.js` (modified, +5/-3)
+**File**: `collector/utils/WhisperProviders/localWhisperWorker.js` (added, +16/-0)
 ```diff
-@@ -248,8 +248,10 @@ const SystemPromptVariables = {
-       const allVariables = await this.getAll(userId);
-       const resolved = new Map();
- 
--      // Find all variable patterns in the string
--      const matches = str.match(/\{([^}]+)\}/g) || [];
-+      // Find all variable patterns in the string. A placeholder holds no
-+      // brace, so one written inside other braces ({"name": "{user.name}"})
-+      // is matched on its own instead of from the outer opening brace.
-+      const matches = str.match(/\{([^{}]+)\}/g) || [];
- 
-       // Process each match
-       for (const match of new Set(matches)) {
-@@ -341,7 +343,7 @@ const SystemPromptVariables = {
-         }
-       }
-       return str.replace(
--        /\{([^}]+)\}/g,
-+        /\{([^{}]+)\}/g,
-         (match) => resolved.get(match) ?? match
-       );
-     } catch (error) {
+@@ -0,0 +1,16 @@
++// Child process for LocalWhisper.processFile(): runs one transcription and exits.
++require("../logger")();
++
++process.once("message", async ({ fullFilePath, filename, options }) => {
++  let result;
++  try {
++    const { LocalWhisper } = require("./localWhisper");
++    result = await new LocalWhisper({ options }).transcribe(
++      fullFilePath,
++      filename
++    );
++  } catch (error) {
++    result = { content: null, error: error.message };
++  }
++  process.send(result, () => process.exit(0));
++});
+```
+
+---
+
+### Incident Patch 3: `02a59301` (2026-12-05)
+**Commit Message**: fix: keep the original send time on chats copied by a thread fork (#7441)
+
+* fix: keep the original send time on chats copied by a thread fork
+
+* remove comment and narrow test
+
+---------
+
+Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
+
+**File**: `server/endpoints/workspaces.js` (modified, +1/-0)
+```diff
+@@ -786,6 +786,7 @@ function workspaceEndpoints(app) {
+             response: JSON.stringify(chatResponse),
+             user_id: user?.id,
+             thread_id: newThread.id,
++            createdAt: chat.createdAt,
+           };
+         });
+         await WorkspaceChats.bulkCreate(chatsData);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7339** (closed): fix: strip only the leading protocol from chunkSource URLs (@Bensonbenyi)
-- **PR #7337** (2026-11-24): fix: preserve quoted paragraphs in Word exports (@Israel-Kli)
-- **PR #7333** (closed): fix: keep reasoning when a stream ends right after reasoning (@rtmalikian)
-- **PR #7331** (2026-11-23): fix: expand system prompt variables written inside other braces (@MohammadHijjawi97)
-- **PR #7329** (2026-11-23): chore: update Gemini fallback model to gemini-3.1-flash-lite (@timothycarambat)
-- **PR #7328** (2026-11-23): fix: Ensure LanceDB rerank fetches at least topN candidates before re… (@Bensonbenyi)
+- **PR #7448** (2026-12-05): fix: keep leading-zero codes as text and reject impossible dates in created Excel files (@timothycarambat)
+- **PR #7446** (2026-12-05): fix: lower default request body limit below V8 max string length (@timothycarambat)
+- **PR #7443** (2026-12-05): fix: highlight a flow variable path such as ${data.user.name} as valid (@Fahmid-Arman)
+- **PR #7441** (2026-12-05): fix: keep the original send time on chats copied by a thread fork (@Fahmid-Arman)
+- **PR #7439** (2026-12-05): fix: pass a custom skill's input.default to the skill until a value is saved (@Fahmid-Arman)
+- **PR #7437** (2026-12-05): fix: return base64 embeddings when the OpenAI-compatible endpoint is asked for them (@Fahmid-Arman)
 
 ---
 
@@ -1523,81 +1976,31 @@ cannot contain a brace, so the innermost {key} is matched.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. preserve quoted paragraphs in Word exports
+## X. never delete referenced files when a cleanup job's database read fails
 
 **RULE**:
-When implementing operations in `server/utils/agents/aibitat/plugins/create-files/docx/utils.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/__tests__/endpoints/api/mcpServers.test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b0144700`: preserve quoted paragraphs in Word exports. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9d53c518`: never delete referenced files when a cleanup job's database read fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/utils/agents/aibitat/plugins/create-files/docx/utils.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/__tests__/endpoints/api/mcpServers.test.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-        for (const block of quoteParagraphs(child)) {
-          const inlineChildren = await processInlineElements(
-            block,
-            docx,
-            { italics: true, color: "666666" },
-            log
-          );
-          if (
-            block.nodeType === block.DOCUMENT_FRAGMENT_NODE &&
-            !inlineChildren.length
-          )
-            continue;
-          elements.push(
-            new Paragraph({
-              children: inlineChildren,
-              indent: { left: 720 },
-              border: {
-                left: { style: "single", size: 24, color: colors.accent },
-              },
-              spacing: { before: 200, after: 200 },
-            })
-          );
-        }
-/**
- * Splits a blockquote into the nodes that should each become one quoted Word paragraph:
- * every direct <p>, plus a fragment for any loose content between them.
- * A blockquote with no direct <p> is yielded whole.
- * @param {Element} quote - The blockquote DOM element
- * @returns {Generator<Element|DocumentFragment>}
- */
-function* quoteParagraphs(quote) {
-  if (!Array.from(quote.children).some((node) => node.tagName === "P")) {
-    yield quote;
-    return;
-  }
-  let inline = qu
+    getBySecret: jest.fn(async (secret) =>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-        const inlineChildren = await processInlineElements(
-          child,
-          docx,
-          { italics: true, color: "666666" },
-          log
-        );
-        elements.push(
-          new Paragraph({
-            children: inlineChildren,
-            indent: { left: 720 },
-            border: {
-              left: { style: "single", size: 24, color: colors.accent },
-            },
-            spacing: { before: 200, after: 200 },
-          })
-        );
+    get: jest.fn(async ({ secret }) =>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b0144700` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9d53c518` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T00:00:44.147Z",
+  "updated_at": "2026-12-06T00:14:26.665Z",
   "stats": {
-    "total_discovered": 14698,
-    "approved_pending_harvest": 13966,
+    "total_discovered": 14702,
+    "approved_pending_harvest": 13970,
     "harvested_count": 0,
     "rejected_count": 732,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13969,
+      "COMMUNITY_AND_EXPERT": 13973,
       "OFFICIAL_DOCUMENTATION": 422,
       "STANDARDS_AND_SPECIFICATIONS": 190,
       "ENGINEERING_BLOGS": 8,
@@ -318262,6 +318262,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/biomejs-biome-learnings.md",
         "fileName": "biomejs-biome-learnings.md"
+      }
+    },
+    "SRC-CEDABDDAA0E2": {
+      "id": "SRC-CEDABDDAA0E2",
+      "url": "https://playground.oxc.rs/?t=lint&code=const+list+%3D+undefined%3B%0Aco",
+      "title": "https://playground.oxc.rs/?t=lint&code=const+list+%3D+undefined%3B%0Aco",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T00:14:24.212Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
+        "fileName": "oxc-project-oxc-learnings.md"
+      }
+    },
+    "SRC-EBA90A93DF9B": {
+      "id": "SRC-EBA90A93DF9B",
+      "url": "https://github.com/gajus/eslint-plugin-jsdoc/blob/a7b061ac1591afc29b9c53fa96da28bd5c00a333/test/rules/assertions/requireAsteriskPrefix.js",
+      "title": "https://github.com/gajus/eslint-plugin-jsdoc/blob/a7b061ac1591afc29b9c53fa96da28bd5c00a333/test/rules/assertions/requireAsteriskPrefix.js",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T00:14:24.387Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
+        "fileName": "oxc-project-oxc-learnings.md"
+      }
+    },
+    "SRC-D58E286E8AD5": {
+      "id": "SRC-D58E286E8AD5",
+      "url": "https://github.com/TypeWhisper/typewhisper-mac/blob/5ec36df5/TypeWhisper/Services/TextInsertionService.swift",
+      "title": "https://github.com/TypeWhisper/typewhisper-mac/blob/5ec36df5/TypeWhisper/Services/TextInsertionService.swift",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T00:14:26.544Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md",
+        "fileName": "typewhisper-typewhisper-mac-learnings.md"
+      }
+    },
+    "SRC-1648707B9F8D": {
+      "id": "SRC-1648707B9F8D",
+      "url": "https://example.test/",
+      "title": "https://example.test/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T00:14:26.665Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md",
+        "fileName": "typewhisper-typewhisper-mac-learnings.md"
       }
     }
   }

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T09:57:37.866Z",
+  "timestamp": "2026-12-06T00:14:26.867Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-typewhisper-typewhisper-mac-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [typewhisper-typewhisper-mac-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T09:57:37.866Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T00:14:26.867Z`  
 > **Learning ID**: `LEARN-EVO-typewhisper-typewhisper-mac-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md`  
 > **Source**: github ([https://github.com/TypeWhisper/typewhisper-mac](https://github.com/TypeWhisper/typewhisper-mac))  
-> **Source Version**: `2bd06da4`  
+> **Source Version**: `a3afa010`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T09:52:36.877Z  
+> **Timestamp**: 2026-12-06T00:14:11.734Z  
 > **Learning ID**: `learn-github-typewhisper-typewhisper-mac`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TypeWhisper/typewhisper-mac](https://github.com/TypeWhisper/typewhisper-mac))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T09:52:36.786Z  
+> **Harvest Timestamp**: 2026-12-06T00:14:11.727Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Local speech-to-text for macOS  on-device AI, fully private, optional cloud
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1955 stars
+- **Stars / Engagement**: 1960 stars
 
 ---
 
@@ -1929,11 +1929,11 @@ final class ExampleWebhookS
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2108** (2026-12-05): **Clipboard stays overwritten for ~1.5s after synthetic paste in terminals (double-paste on user Cmd+V)**
+  *Symptoms*: ### Platform  macOS  ### Description  With **Preserve Clipboard** enabled, dictating into a terminal (e.g. Ghostty `com.mitchellh.ghostty`) writes the dictation to `NSPasteboard.general`, sends synthetic `Cmd+V`, and puts the dictated text on screen. However, TypeWhisper keeps holding the dictated text on the clipboard for **~1.54 s** (`1,426–1,726 ms`, `n=60` in Ghostty) after `Cmd+V` lands.  When I see the dictated text appear and immediately hit `Cmd+V` to paste whatever I had copied beforehand, TypeWhisper hasn't restored my clipboard yet — so `Cmd+V` **pastes the dictated text a second time**.  ### Why it holds the clipboard for ~1.54 s  1. **Double-wait in [`schedulePendingClipboardRestore`](https://github.com/TypeWhisper/typewhisper-mac/blob/5ec36df5/TypeWhisper/Services/TextInsertionService.swift#L1176-L1192):**    PR #678 intentionally uses `terminalPasteFallbackRestoreDelay` (`900 ms`) for terminals (over `verifiedRestoreGraceDelay = 150 ms`) to prevent #677's premature-restore race when AX changes before the terminal reads `NSPasteboard`.    However, `schedulePendingClipboardRestore` awaits `verification.value` first (`~529 ms` median in Ghostty; `min 499.6 ms`, `max 570.1 ms`), then sleeps a fresh `900 ms` without subtracting elapsed time since `pastedAt` — even though `pastedAt` is passed in and `flushPendingClipboardRestore()` (line 1050) already uses `ContinuousClock.now.duration(to: pending.pastedAt + ...)`.    With ~100 ms `@MainActor` jitter, Ghostty takes `
+
 - **Issue #2071** (2026-12-02): **Cloud folder sync: editing a snippet on the Mac removes its Windows tags**
   *Symptoms*: Snippets on Windows can have tags, and cloud folder sync carries them in the `tags` field of each snippet operation. The Mac has no tags on snippets. `SnippetService.userDataSyncSnippets()` builds `UserDataSyncSnippet` values without tags, so every snippet operation the Mac writes contains `tags: []`, and tags that arrive from Windows are not stored.  When a snippet is edited on the Mac, its new operation has the newer `updatedAt` and wins on Windows. Windows then replaces the snippet's tags with the empty list.  **Steps** 1. Sync a Mac and a Windows PC through the same cloud folder. 2. On Windows, add tags to a snippet and wait for the sync. 3. On the Mac, change the snippet's replacement text and wait for the sync. 4. On Windows, the snippet has no tags any more.  **Expected** The Mac stores the tags it receives, even without showing them, and writes them back unchanged. 
-
-- **Issue #2058** (2026-11-29): **macOS 27.3: the system-wide focused element fails under per-app System & App Protection Override**
-  *Symptoms*: ## Problem  On macOS 27.3 beta 2 (26C5047e), an app that is allowed to control only selected apps (System & App Protection Override > Choose Apps) gets `-25204` (`kAXErrorCannotComplete`) from `AXUIElementCopyAttributeValue(AXUIElementCreateSystemWide(), kAXFocusedUIElementAttribute, …)`, also while an allowed app is in front. Asking the frontmost app's element (`AXUIElementCreateApplication(pid)`) works for allowed apps.  TypeWhisper reads the focused element through the system-wide element in `TextInsertionService` (`getTextSelection`, `queryFocusedTextElement`, and the element at line 1945) and in `IndicatorCoordinator`. With a per-app grant, everything built on it would fail: Accessibility insertion, selected text, the insertion context, live field updates, paste verification and the caret position for the indicator. Paste falls back to ⌘V.  Measured with a probe app in a VM, see the second comment in #2054. TypeWhisper itself was not tested with this grant yet.  ## Expected  With a per-app grant, TypeWhisper finds the focused element of the frontmost app when that app is allowed.  ## Notes  - `AXUIElementCreateApplication(frontmostPid)` + `kAXFocusedUIElementAttribute` worked for the allowed app (TextEdit) and returned `-25211` for an app outside the list. - Before macOS 27.3, the system-wide query should stay as it is. A fallback to the app element when the system-wide query fails would keep older systems unchanged. - Related: #2054. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1950,801 +1950,1247 @@ final class ExampleWebhookS
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `60bff1f7` (2026-12-02)
-**Commit Message**: (bug) Reuse this Mac's activation when the same license key is entered again (#2069)
+### Incident Patch 1: `1ff68479` (2026-12-04)
+**Commit Message**: (bug) Restart the Recorder microphone when it freezes or stops mid-recording (#1864)
 
-* (bug) Reuse this Mac's activation when the same license key is entered again
+* (bug) Restart the Recorder microphone when it freezes or stops mid-recording
 
-Entering a key that this Mac already activated created a new Polar
-activation each time, so a second click on Activate used up another
-device slot. The app now validates the stored activation for that key
-and only activates again when Polar reports it as gone.
+The Recorder never watched its microphone capture. When a capture froze into
+a looping buffer or stopped delivering audio, the recording kept running and
+the rest of the mic track was lost without a warning (#1863).
 
-The License key section shows the active key, masked, instead of an
-empty field, with a link to enter another key.
+A watchdog checks the microphone every second while it records. No audio for
+3 s (6 s for a capture's first buffer) means the capture stopped. Audio that
+repeats earlier samples almost bit for bit for 15 s means it froze; speech,
+room noise and sound replayed through loudspeakers never repeat that exactly.
 
-* (bug) Keep license activation and deactivation from overlapping
+The Recorder then restarts only the microphone capture, into the same file.
+The time without audio is filled with silence so the track stays in step with
+the recording, and the repeated stretch is silenced in the finished recording
+and in the audio the transcript is made from. The Recorder page and VoiceOver
+say where the track stopped updating and where it records again, and a
+notification tells users who are in their meeting app.
 
-A reused activation could be saved after a deactivation running at the
-same time had removed it on Polar. Deactivation now blocks activation
-while it waits, and the reverse. Cancel stays disabled while an
-activation request is running, so its result is not hidden.
+Debug builds can break the first capture on purpose
+(debugRecorderMicro
 
-* (bug) Let license work wait for a running deactivation
-
-The key field and Enter Another Key are disabled while a deactivation
-runs, instead of ignoring Activate. Managed provisioning skips the pass
-while a deactivation runs, and erasing data waits for running license
-requests before it releases the activations and wipes
-
-**File**: `TypeWhisper/Services/Cloud/KeychainService.swift` (modified, +4/-2)
+**File**: `TypeWhisper.xcodeproj/project.pbxproj` (modified, +8/-0)
 ```diff
-@@ -129,7 +129,8 @@ struct KeychainService: Sendable {
-     /// - Parameter prefix: The service-name prefix used to scope deletions.
-     /// - Throws: `KeychainError.deleteFailed` if one or more items could not
-     ///   be removed from the Keychain.
--    static func deleteAll(withServicePrefix prefix: String) throws {
-+    /// `keepingServices` are full service names that stay untouched.
-+    static func deleteAll(withServicePrefix prefix: String, keepingServices: Set<String> = []) throws {
-         let fullServicePrefix = servicePrefix + prefix
- 
-         let query: [String: Any] = [
-@@ -151,7 +152,8 @@ struct KeychainService: Sendable {
-         var failedStatus: OSStatus?
-         for item in items {
-             if let serviceName = item[kSecAttrService as String] as? String,
--               serviceName.hasPrefix(fullServicePrefix) {
-+               serviceName.hasPrefix(fullServicePrefix),
-+               !keepingServices.contains(serviceName) {
-                 let deleteQuery: [String: Any] = [
-                     kSecClass as String: kSecClassGenericPassword,
-                     kSecAttrService as String: serviceName
+@@ -108,6 +108,7 @@
+ 		E8FB3269B522A8923134AD9A /* TranscriptionNormalizationServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16CD1A34084E0761A8659612 /* TranscriptionNormalizationServiceTests.swift */; };
+ 		D4A100000000000000000001 /* RecorderTranscriptionBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4A100000000000000000002 /* RecorderTranscriptionBuffer.swift */; };
+ 		D4A100000000000000000003 /* RecorderTranscriptionBufferTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4A100000000000000000004 /* RecorderTranscriptionBufferTests.swift */; };
++		4212C7A7DA155D77AFA82B5D /* RecorderMicrophoneWatchdogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9F29F454C5C27E8F47FD18E /* RecorderMicrophoneWatchdogTests.swift */; };
+ 		F0A1B2C3D4E5F60718293A4B /* GeminiPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000000000000000141 /* GeminiPlugin.swift */; };
+ 		4D49535452414C0000000001 /* MistralAIPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D49535452414C0000000002 /* MistralAIPlugin.swift */; };
+ 		4D49535452414C0000000012 /* MistralModelCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D49535452414C0000000013 /* MistralModelCatalog.swift */; };
+@@ -689,6 +690,7 @@
+ 		AA00000000000000000339 /* it.json in Resources */ = {isa = PBXBuildFile; fileRef = BB00000000000000000339 /* it.json */; };
+ 		AA00000000000000000341 /* ja.json in Resources */ = {isa = PBXBuildFile; fileRef = BB00000000000000000341 /* ja.json */; };
+ 		AA00000000000000000250 /* AudioRecorderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000000000000000238 /* AudioRecorderService.swift */; };
++		D54100AAE7639F94B5DF8733 /* RecorderMicrophoneWatchdog.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBC0A01453559BC187745C43 /* RecorderMicrophoneWatchdog.swift */; };
+ 		50FAD27F3F99E35C5420D277 /* RecorderFolderStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 547CC3BB35A0FA398552A1BC /* RecorderFolderStore.swift */; };
+ 		AA00000000000000000251 /* AudioRecorderViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000000000000000239 /* AudioRecorderViewModel.swift */; };
+ 		AA00000000000000000252 /* AudioRecorderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00000000000000000240 /* AudioRecorderView.swift */; };
+@@ -1514,6 +1516,7 @@
+ 		206526FD5E41E23B077E3499 /* TranscriptionNormalizationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriptionNormalizationService.swift; sourceTree = "<group>"; };
+ 		D4A100000000000000000002 /* RecorderTranscriptionBuffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecorderTranscriptionBuffer.swift; sourceTree = "<group>"; };
+ 		BB00000000000000000238 /* AudioRecorderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRecorderService.swift; sourceTree = "<group>"; };
++		CBC0A01453559BC187745C43 /* RecorderMicrophoneWatchdog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecorderMicrophoneWatchdog.swift; sourceTree = "<group>"; };
+ 		547CC3BB35A0FA398552A1BC /* RecorderFolderStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecorderFolderStore.swift; sourceTree = "<group>"; };
+ 		BB00000000000000000239 /* AudioRecorderViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRecorderViewModel.swift; sourceTree = "<group>"; };
+ 		BB00000000000000000240 /* AudioRecorderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRecorderView.swift; sourceTree = "<group>"; };
+@@ -1562,6 +1565,7 @@
+ 		C10400000000000000000004 /* PermissionGuidePlacementTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PermissionGuidePlacementTests.swift; sourceTree = "<group>"; };
+ 		BB00000000000000000368 /* SelectableTextAccessibilityTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SelectableTextAccessibilityTests.swift; sourceTree = "<group>"; };
+ 		D4A100000000000000000004 /* RecorderTranscriptionBufferTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RecorderTranscriptionBufferTests.swift; sourceTree = "<group>"; };
++		D9F29F454C5C27E8F47FD18E /* RecorderMicrophoneWatchdogTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RecorderMicrophoneWatchdogTests.swift; sourceTree = "<group>"; };
+ 		91B4D7E2C5A809F1632E4B7F /* StreamingHandlerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StreamingHandlerTests.swift; sourceTree = "<group>"; };
+ 		9A584149706C7567496E0101 /* XAIPluginTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnow
 ```
 
-**File**: `TypeWhisper/Services/LicenseService.swift` (modified, +226/-62)
+**File**: `TypeWhisper/Services/AudioDeviceService.swift` (modified, +60/-4)
 ```diff
-@@ -165,6 +165,14 @@ final class LicenseService: ObservableObject {
-     private let keychainDelete: (CFDictionary) -> OSStatus
-     private let now: () -> Date
-     private var isRetiringActivations = false
-+    /// Set while a manual deactivation waits for Polar. Activation must not reuse or save the
-+    /// activation that is being removed, so the two never overlap.
-+    @Published private(set) var isDeactivating = false
-+    /// Set when a managed provisioning pass was skipped because another license request ran.
-+    private var isManagedProvisioningDeferred = false
-+    /// Set once "Erase all data" starts. No new activation may begin after that, because the
-+    /// wipe decides which records to keep before it deletes them.
-+    private(set) var isSuspendedForErase = false
- 
-     /// Old activations are only retried during validation passes (launch, Settings retry), so
-     /// these bound how often a long-unreachable or rejecting activation is requested.
-@@ -354,7 +362,7 @@ final class LicenseService: ObservableObject {
-     // MARK: - Polar License Key
- 
-     func activateAnyKey(_ key: String) async -> ActivatedEntitlement? {
--        guard !isLicenseManaged, !isActivating else { return nil }
-+        guard !isLicenseManaged, !isActivating, !isDeactivating, !isSuspendedForErase else { return nil }
-         let trimmedKey = key.trimmingCharacters(in: .whitespacesAndNewlines)
-         guard !trimmedKey.isEmpty else { return nil }
- 
-@@ -363,7 +371,10 @@ final class LicenseService: ObservableObject {
-         deactivationError = nil
-         supporterActivationError = nil
-         supporterDeactivationError = nil
--        defer { isActivating = false }
-+        defer {
-+            isActivating = false
-+            scheduleDeferredManagedProvisioning()
-+        }
- 
-         do {
-             let entitlement = try await activateKey(trimmedKey, expecting: .any)
-@@ -377,14 +388,17 @@ final class LicenseService: ObservableObject {
-     }
- 
-     func activateLicenseKey(_ key: String) async {
--        guard !isLicenseManaged, !isActivating else { return }
-+        guard !isLicenseManaged, !isActivating, !isDeactivating, !isSuspendedForErase else { return }
-         let trimmedKey = key.trimmingCharacters(in: .whitespacesAndNewlines)
-         guard !trimmedKey.isEmpty else { return }
- 
-         isActivating = true
-         activationError = nil
-         deactivationError = nil
--        defer { isActivating = false }
-+        defer {
-+            isActivating = false
-+            scheduleDeferredManagedProvisioning()
-+        }
- 
-         do {
-             _ = try await activateKey(trimmedKey, expecting: .commercial)
-@@ -395,6 +409,30 @@ final class LicenseService: ObservableObject {
-         }
-     }
- 
-+    /// The keys stored on this Mac, masked, so Settings can show which key is active without
-+    /// revealing it. Reads Keychain, so call it on demand rather than from a view body.
-+    func storedKeyHints() -> (license: String?, supporter: String?) {
-+        (
-+            license: loadLicenseFromKeychain().map { Self.maskedLicenseKey($0.key) },
-+            supporter: loadSupporterFromKeychain().map { Self.maskedLicenseKey($0.key) }
-+        )
-+    }
-+
-+    /// "TYPEWHISPER-••••-1A2B": keeps a short prefix up to the first dash and the last four characters.
-+    nonisolated static func maskedLicenseKey(_ key: String) -> String {
-+        let trimmed = key.trimmingCharacters(in: .whitespacesAndNewlines)
-+        let mask = "••••"
-+        guard trimmed.count > 8 else { return mask }
-+        let suffix = String(trimmed.suffix(4))
-+        if let dash = trimmed.firstIndex(of: "-") {
-+            let prefix = trimmed[..<dash]
-+            if !prefix.isEmpty, prefix.count <= 16, trimmed.distance(from: dash, to: trimmed.endIndex) > 5 {
-+                return "\(prefix)-\(mask)-\(suffix)"
-+            }
-+        }
-+        return "\(mask)\(suffix)"
-+    }
-+
-     func validateLicense() async {
-         guard let (key, activationId) = loadLicenseFromKeychain() else { return }
- 
-@@ -438,6 +476,23 @@ final class LicenseService: ObservableObject {
-         await retirePendingActivations()
-     }
- 
-+    /// Reruns a managed provisioning pass that was skipped while another license request ran.
-+    private func scheduleDeferredManagedProvisioning() {
-+        guard isManagedProvisioningDeferred, !isSuspendedForErase else { return }
-+        Task { @MainActor [weak self] in
-+            guard let self, self.isManagedProvisioningDeferred,
-+                  !self.isActivating, !self.isSupporterActivating, !self.isDeactivating else { return }
-+            self.isManagedProvisioningDeferred = false
-+            await self.validateIfNeeded()
-+        }
-+    }
-+
-+    /// Stops new activations for the rest of this process. Running requests still finish.
-+    func suspendForErase() {
-+        isSuspendedForErase = true
-+        isManagedProvisioningDeferred = false
-+    }
-+
-     private static func configuredLicenseKey(defa
-```
-
-**File**: `TypeWhisper/Services/UserDataEraser.swift` (modified, +59/-15)
-```diff
-@@ -26,13 +26,20 @@ enum UserDataEraser {
- 
-     private static let logger = Logger(subsystem: AppConstants.loggerSubsystem, category: "UserDataEraser")
- 
-+    struct Preparation {
-+        var failures: [Failure]
-+        /// Set when Polar did not confirm the release of every activation. The wipe leaves this
-+        /// Keychain service untouched, so the records survive and the slot can be freed later.
-+        var keptKeychainService: String?
-+    }
-+
-     /// Stops everything that could write user data while it is being deleted,
-     /// then frees remote activation slots. Returns failures to report together
-     /// with those of `eraseAll`.
-     static func prepareForErase(
-         apiServer: APIServerViewModel,
-         container: ServiceContainer
--    ) async -> [Failure] {
-+    ) async -> Preparation {
-         apiServer.stopServerAndCancelActiveRequests()
-         container.remoteLinkViewModel.endPairing()
-         container.remoteLinkViewModel.stop()
-@@ -47,35 +54,67 @@ enum UserDataEraser {
-         await waitUntil { !container.cloudFolderSyncController.isSyncing }
-         container.cloudFolderSyncController.deactivate()
- 
--        await releaseRemoteActivations(
-+        // From here on, no license activation may create a record the wipe would not know of.
-+        container.licenseService.suspendForErase()
-+        let release = await releaseRemoteActivations(
-             licenseService: container.licenseService,
-             premiumAccountService: container.premiumAccountService
-         )
--        return failures
-+        return Preparation(
-+            failures: failures + release.failures,
-+            keptKeychainService: release.keptKeychainService
-+        )
-     }
- 
-     /// Frees the license and supporter activation slots on Polar and detaches
-     /// this Mac from the premium account, so the slots can be used on another
--    /// Mac. Failures are ignored; the local wipe proceeds.
-+    /// Mac. The wipe proceeds either way, but an activation Polar did not
-+    /// release keeps its license record, so it can still be freed later.
-+    /// `licenseWaitTimeout` exists for tests; the app waits for running license requests.
-     static func releaseRemoteActivations(
-         licenseService: LicenseService,
--        premiumAccountService: PremiumAccountService
--    ) async {
-+        premiumAccountService: PremiumAccountService,
-+        licenseWaitTimeout: Duration? = nil
-+    ) async -> Preparation {
-+        // Deactivation is a no-op while another license request runs. Wait for it, so the wipe
-+        // never removes a record whose activation is still being created or released. There is
-+        // no fixed limit: a timeout could leave an activation Polar accepted without a record.
-+        // Each Polar request ends on its own, as URLSession fails it after 60 s without data.
-+        await waitUntil(timeout: licenseWaitTimeout) {
-+            !licenseService.isActivating && !licenseService.isSupporterActivating && !licenseService.isDeactivating
-+        }
-         await licenseService.deactivateLicense()
-         await licenseService.deactivateSupporterLicense()
-+        // Deactivation removes a record only after Polar confirmed the release.
-+        let hasUnreleased = licenseService.hasUnreleasedActivationRecords()
-+        var failures: [Failure] = []
-+        if hasUnreleased {
-+            failures.append(Failure(
-+                item: localizedAppText("License", de: "Lizenz", es: "Licencia"),
-+                message: localizedAppText(
-+                    "The license could not be released on the license server, so it stays activated on this Mac. Deactivate it later in TypeWhisper or in the Polar customer portal.",
-+                    de: "Die Lizenz konnte auf dem Lizenzserver nicht freigegeben werden und bleibt deshalb auf diesem Mac aktiviert. Deaktiviere sie später in TypeWhisper oder im Polar-Kundenportal.",
-+                    es: "No se pudo liberar la licencia en el servidor de licencias, así que sigue activada en este Mac. Desactívala más tarde en TypeWhisper o en el portal de clientes de Polar."
-+                )
-+            ))
-+        }
-         // `signOutFromAccount()` is a no-op while another account operation runs.
-         await waitUntil { !premiumAccountService.isWorking }
-         if premiumAccountService.isSignedIn {
-             await premiumAccountService.signOutFromAccount()
-         }
-+        return Preparation(
-+            failures: failures,
-+            keptKeychainService: hasUnreleased ? licenseService.activationKeychainService : nil
-+        )
-     }
- 
-     private static func waitUntil(
--        timeout: Duration = .seconds(30),
-+        timeout: Duration? = .seconds(30),
-         _ condition: () -> Bool
-     ) async {
--        let deadline = ContinuousClock.now + timeout
--        while !condition(), ContinuousClock.now < deadline {
-+        let deadline = timeout.map { ContinuousClock.now + $0 }
-+        while !condition(), deadli
-```
-
-**File**: `TypeWhisper/Views/AdvancedSettingsView.swift` (modified, +2/-2)
-```diff
-@@ -1071,11 +1071,11 @@ struct AdvancedSettingsView: View {
-     private func deleteAllData() {
-         isDeletingAllData = true
-         Task {
--            let failures = await UserDataEraser.prepareForErase(
-+            let preparation = await UserDataEraser.prepareForErase(
-                 apiServer: viewModel,
-                 container: ServiceContainer.shared
-             )
--            UserDataEraser.eraseAllAndQuit(earlierFailures: failures)
-+            UserDataEraser.eraseAllAndQuit(preparation)
-         }
-     }
- 
-```
-
-**File**: `TypeWhisper/Views/LicenseSettingsView.swift` (modified, +108/-12)
-```diff
-@@ -20,6 +20,9 @@ struct LicenseSettingsView: View {
- 
-     @State private var licenseKeyInput = ""
-     @State private var activationNotice: String?
-+    /// Shows the key field while a key is already active, to add or switch a key.
-+    @State private var showsKeyEntry = false
-+    @State private var storedKeyHints: (license: String?, supporter: String?) = (nil, nil)
-     @FocusState private var focusedField: FocusField?
- 
-     @State private var purchaseCadence: CommercialPurchaseCadence = .monthly
-@@ -410,6 +413,7 @@ struct LicenseSettingsView: View {
-                     actionButton(title: localizedAppText("Deactivate License on This Mac", de: "Lizenz auf diesem Mac deaktivieren"), systemImage: "trash", role: .destructive) {
-                         Task { await license.deactivateLicense() }
-                     }
-+                    .disabled(isLicenseRequestRunning)
-                 }
-                 .fixedSize()
- 
-@@ -478,6 +482,7 @@ struct LicenseSettingsView: View {
-                         ) {
-                             Task { await license.deactivateSupporterLicense() }
-                         }
-+                        .disabled(isLicenseRequestRunning)
-                     }
-                     .fixedSize()
- 
-@@ -504,6 +509,7 @@ struct LicenseSettingsView: View {
-                             await license.activateSupporterKey(licenseKeyInput)
-                             if license.isSupporter { licenseKeyInput = "" }
-                         }
-+                        .disabled(license.isDeactivating)
-                     } else {
-                         Text(localizedAppText(
-                             "If you already bought a supporter key, enter it below. GitHub Sponsors can still be claimed on the web.",
-@@ -551,19 +557,36 @@ struct LicenseSettingsView: View {
-                 .foregroundStyle(.secondary)
-                 .fixedSize(horizontal: false, vertical: true)
- 
--                keyActivationField(
--                    input: $licenseKeyInput,
--                    isActivating: license.isActivating,
--                    error: license.activationError
--                ) {
--                    await activateDetectedKey()
--                }
--                .frame(maxWidth: 520)
-+                if hasActiveKey && !showsKeyEntry {
-+                    activeKeysSummary
-+                } else {
-+                    keyActivationField(
-+                        input: $licenseKeyInput,
-+                        isActivating: license.isActivating,
-+                        error: license.activationError
-+                    ) {
-+                        await activateDetectedKey()
-+                    }
-+                    .disabled(license.isDeactivating)
-+                    .frame(maxWidth: 520)
- 
--                if let activationNotice {
--                    Label(activationNotice, systemImage: "checkmark.circle.fill")
--                        .foregroundStyle(.green)
--                        .font(.caption)
-+                    if let activationNotice {
-+                        Label(activationNotice, systemImage: "checkmark.circle.fill")
-+                            .foregroundStyle(.green)
-+                            .font(.caption)
-+                    }
-+
-+                    if hasActiveKey {
-+                        Button(localizedAppText("Cancel", de: "Abbrechen", es: "Cancelar")) {
-+                            licenseKeyInput = ""
-+                            license.activationError = nil
-+                            showsKeyEntry = false
-+                        }
-+                        // The request keeps running after Cancel, and its result would be hidden.
-+                        .disabled(license.isActivating)
-+                        .buttonStyle(.link)
-+                        .modifier(PointingHandCursorModifier())
-+                    }
-                 }
- 
-                 Button {
-@@ -584,6 +607,77 @@ struct LicenseSettingsView: View {
-         }
-     }
- 
-+    /// Deactivation is ignored while another license request runs, so its buttons wait for it.
-+    private var isLicenseRequestRunning: Bool {
-+        license.isActivating || license.isSupporterActivating || license.isDeactivating
-+    }
-+
-+    private var hasActiveKey: Bool {
-+        license.licenseStatus == .active || license.isSupporter
-+    }
-+
-+    private var storedKeyHintsTaskID: String {
-+        "\(license.licenseStatus.rawValue)-\(license.isSupporter)"
-+    }
-+
-+    /// Replaces the empty key field while a key is active, so a successful
-+    /// activation stays visible and the key is not entered a second time.
-+    private var activeKeysSummary: some View {
-+        VStack(alignment: .leading, spacing: 8) {
-+            if license.licenseStatus == .active {
-+                activeKeyRow(
-+                    title: license.licenseTier.map(activeTierTitle) ?? localizedAppText("Commercial license", de: "Kommerzielle Lizenz", es: "Licencia comercial"),
-+                    hint: stored
-```
-
-**File**: `TypeWhisperTests/CLISupportTests.swift` (modified, +157/-0)
-```diff
-@@ -1417,6 +1417,11 @@ final class CLISupportTests: XCTestCase {
-                     body = ""
-                 case .offline:
-                     throw URLError(.notConnectedToInternet)
-+                case .slow:
-+                    try await Task.sleep(for: .seconds(1))
-+                    deactivatedActivationIDs.append(activationID)
-+                    status = 204
-+                    body = ""
-                 case .http(let statusCode, let errorBody):
-                     status = statusCode
-                     body = errorBody
-@@ -1433,6 +1438,7 @@ final class CLISupportTests: XCTestCase {
-     private enum ManagedDeactivationResponse: Sendable {
-         case success
-         case offline
-+        case slow
-         case http(Int, String)
-     }
- 
-@@ -1550,6 +1556,157 @@ final class CLISupportTests: XCTestCase {
-         XCTAssertTrue(restarted.hasCommercialLicense)
-     }
- 
-+    @MainActor
-+    func testEnteringTheSameKeyAgainReusesThisMacsActivation() async throws {
-+        let fixture = try ManagedLicenseFixture(key: nil)
-+        defer { fixture.cleanup() }
-+
-+        let first = await fixture.service.activateAnyKey("TYPEWHISPER-ABCD-1234-WXYZ")
-+        let second = await fixture.service.activateAnyKey("  TYPEWHISPER-ABCD-1234-WXYZ\n")
-+
-+        XCTAssertEqual(first, .commercial(tier: .enterprise, isLifetime: true))
-+        XCTAssertEqual(second, first)
-+        XCTAssertNil(fixture.service.activationError)
-+        let paths = await fixture.server.paths
-+        XCTAssertEqual(paths, ["activate", "validate", "validate"])
-+        XCTAssertEqual(fixture.activeActivationID, "activation-1")
-+        XCTAssertEqual(fixture.service.storedKeyHints().license, "TYPEWHISPER-••••-WXYZ")
-+
-+        // Once Polar confirms the stored activation is gone, the key takes a new slot.
-+        await fixture.server.configure(missingActivation: true)
-+        let third = await fixture.service.activateAnyKey("TYPEWHISPER-ABCD-1234-WXYZ")
-+
-+        XCTAssertEqual(third, first)
-+        let pathsAfterRemoval = await fixture.server.paths
-+        XCTAssertEqual(pathsAfterRemoval, ["activate", "validate", "validate", "validate", "activate", "validate"])
-+        XCTAssertEqual(fixture.activeActivationID, "activation-2")
-+        let deactivated = await fixture.server.deactivationAttempts
-+        XCTAssertEqual(deactivated, [])
-+    }
-+
-+    @MainActor
-+    func testEraseKeepsLicenseRecordsThatPolarDidNotRelease() async throws {
-+        let fixture = try ManagedLicenseFixture(key: nil)
-+        defer { fixture.cleanup() }
-+        let premium = PremiumAccountService(
-+            defaults: fixture.defaults,
-+            keychainService: "\(fixture.suite).premium",
-+            isSignedInOverride: false,
-+            automaticallyRefresh: false
-+        )
-+        _ = await fixture.service.activateAnyKey("TYPEWHISPER-ABCD-1234-WXYZ")
-+
-+        // A failed release keeps the record, and it is written back after the wipe.
-+        await fixture.server.configureDeactivation(.offline)
-+        let failed = await UserDataEraser.releaseRemoteActivations(
-+            licenseService: fixture.service,
-+            premiumAccountService: premium
-+        )
-+        XCTAssertEqual(failed.keptKeychainService, fixture.suite)
-+        XCTAssertEqual(failed.failures.count, 1)
-+        XCTAssertEqual(fixture.activeActivationID, "activation-1")
-+
-+        // A Keychain that cannot be read counts as unreleased, so the wipe keeps it.
-+        let lockedKeychain = fixture.restartedService(keychainCopyMatching: { _, _ in errSecInteractionNotAllowed })
-+        XCTAssertTrue(lockedKeychain.hasUnreleasedActivationRecords())
-+
-+        // A release still running when the wait ends is not confirmed either.
-+        await fixture.server.configureDeactivation(.slow)
-+        let running = Task { await fixture.service.deactivateLicense() }
-+        try await Task.sleep(for: .milliseconds(100))
-+        let timedOut = await UserDataEraser.releaseRemoteActivations(
-+            licenseService: fixture.service,
-+            premiumAccountService: premium,
-+            licenseWaitTimeout: .milliseconds(100)
-+        )
-+        XCTAssertEqual(timedOut.keptKeychainService, fixture.suite)
-+        await running.value
-+
-+        // A confirmed release leaves nothing to restore.
-+        _ = await fixture.service.activateAnyKey("TYPEWHISPER-ABCD-1234-WXYZ")
-+        await fixture.server.configureDeactivation(.success)
-+        let released = await UserDataEraser.releaseRemoteActivations(
-+            licenseService: fixture.service,
-+            premiumAccountService: premium
-+        )
-+        XCTAssertNil(released.keptKeychainService)
-+        XCTAssertEqual(released.failures, [])
-+    }
-+
-+    @MainActor
-+    func testEraseSuspensionStopsNewActivations() async throws {
-+        let fixture = try ManagedLicenseFixture(key: nil)
-+        defer { fixture.cleanup() }
-+        fixture.service.suspendForErase()
-+
-+        let manual = await fi
-```
-
----
-
-### Incident Patch 2: `e5660a75` (2026-12-01)
-**Commit Message**: (chore) Let --debug-premium grant Premium on its own in Debug builds (#2068)
-
-* (chore) Let --debug-premium grant Premium on its own in Debug builds
-
-Debug builds launched with --debug-premium report an active Premium entitlement for that run. Nothing is stored or sent to the server. The Remote Link pairing path keeps its screenshot account.
-
-* Keep refreshes and license links on the real entitlement
-
-The Debug grant now only decides feature access, including both sync gates. Refreshes and license links check the account's own entitlement, and debugGrantsPremium exists in Release builds as false.
-
-* Wait for the Recorder start in the startup-stop test
-
-On a busy runner the start reached the recorder after the test's 1-second wait, so the stop came first and the start waited at the gate until the test timed out. The test now waits up to 10 seconds and fails instead of hanging.
-
-* Release the start gate when the startup test gives up
-
-The gate now stays open once released, so a start that arrives after the test stopped waiting passes too, and the test cancels its start task before returning.
-
-* Check the start gate after the last wait as well
-
-**File**: `TypeWhisper/App/TypeWhisperApp.swift` (modified, +4/-3)
-```diff
-@@ -1257,9 +1257,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
-     /// and opens the pairing sheet with its QR code, so it can be shown
-     /// without clicking. The secret stays in memory like a normal pairing.
-     private func openRemoteLinkPairingForDebugging() {
--        // `--debug-premium` grants Premium in memory for this run, like the
--        // screenshot fixtures, so a dev build without an account can pair.
--        if ProcessInfo.processInfo.arguments.contains("--debug-premium") {
-+        // `--debug-premium` grants Premium for this run (see
-+        // `PremiumAccountService.debugGrantsPremium`); the screenshot fixture
-+        // adds a signed-in account, so a dev build without one can pair.
-+        if PremiumAccountService.debugGrantsPremium {
-             ServiceContainer.shared.premiumAccountService.prepareScreenshotFixture(hasPremiumAccess: true)
-         }
-         let remoteLink = ServiceContainer.shared.remoteLinkViewModel
-```
-
-**File**: `TypeWhisper/Services/Sync/CloudFolderSyncSettingsView.swift` (modified, +29/-8)
-```diff
-@@ -313,7 +313,24 @@ final class PremiumAccountService: ObservableObject {
-     private static let productionEntitlementPublicKeyBase64 =
-         "8ZwFh+yrpkZZ1VsZgjpZcOz2h3jKpGG93MTdRaCPqXFn/Loqh8u36hB9FLho+ozwuHbaNeoN1MxM2/AJKyBNvQ=="
- 
--    var hasPremiumEntitlement: Bool { entitlement?.isActive == true }
-+    /// Whether Premium features are available: an active account entitlement,
-+    /// or the Debug grant of `--debug-premium`.
-+    var hasPremiumEntitlement: Bool { Self.debugGrantsPremium || hasActiveEntitlement }
-+
-+    /// The account's own entitlement, without the Debug grant, for refreshes
-+    /// and license links.
-+    private var hasActiveEntitlement: Bool { entitlement?.isActive == true }
-+
-+    /// Debug builds started with `--debug-premium` have Premium for that run,
-+    /// without an account. Nothing is stored or sent to the server. Always
-+    /// false in Release builds.
-+    static let debugGrantsPremium: Bool = {
-+        #if DEBUG
-+        ProcessInfo.processInfo.arguments.contains("--debug-premium")
-+        #else
-+        false
-+        #endif
-+    }()
- 
-     /// The verified entitlement exactly as the server signed it, for modules
-     /// that check it themselves. Nil without a signed-in account, also while
-@@ -496,7 +513,7 @@ final class PremiumAccountService: ObservableObject {
-     /// entitlement, otherwise once per `refreshInterval`.
-     func refreshIfNeeded() async {
-         guard isSignedIn else { return }
--        if hasPremiumEntitlement, !isRefreshDue(at: now()) { return }
-+        if hasActiveEntitlement, !isRefreshDue(at: now()) { return }
-         await refreshKeepingLastState()
-     }
- 
-@@ -643,7 +660,7 @@ final class PremiumAccountService: ObservableObject {
-         await perform {
-             let entitlement = try await attachCommercialLicense(proof)
-             try acceptEntitlement(entitlement)
--            guard hasPremiumEntitlement else {
-+            guard hasActiveEntitlement else {
-                 throw PremiumAccountServiceError.commercialLicenseLinkFailed
-             }
-             defaults.set(Date(), forKey: Keys.lastRefresh)
-@@ -926,7 +943,7 @@ extension PremiumAccountService {
-             ])
-         )
-         try acceptEntitlement(response.entitlement)
--        guard hasPremiumEntitlement else { throw AppStoreLicenseLink.Failure.notConnected }
-+        guard hasActiveEntitlement else { throw AppStoreLicenseLink.Failure.notConnected }
-         defaults.set(Date(), forKey: Keys.lastRefresh)
-     }
+@@ -3890,6 +3890,9 @@ func settledInputFormat(
+ protocol AudioInputDeviceDefaultControlling: AnyObject {
+     func defaultInputDeviceID() -> AudioDeviceID?
+     func setDefaultInputDeviceID(_ deviceID: AudioDeviceID) -> Bool
++    /// A device's UID, which unlike its ID survives a restart of `coreaudiod` (#2094).
++    func deviceUID(of deviceID: AudioDeviceID) -> String?
++    func deviceID(ofUID uid: String) -> AudioDeviceID?
  }
-@@ -993,7 +1010,8 @@ final class CloudFolderSyncController: ObservableObject {
-         #if APPSTORE
-         // An App Store purchase also unlocks sync; the account connects the devices.
-         AppConstants.isPremiumSyncSmokeTest
--            || (premiumAccountService.isSignedIn && AppStorePremiumService.shared?.hasPremiumAccess == true)
-+            || (premiumAccountService.isSignedIn
-+                && (AppStorePremiumService.shared?.hasPremiumAccess == true || PremiumAccountService.debugGrantsPremium))
-         #else
-         AppConstants.isPremiumSyncSmokeTest
-             || (premiumAccountService.isSignedIn && premiumAccountService.hasPremiumEntitlement)
-@@ -1072,11 +1090,14 @@ final class CloudFolderSyncController: ObservableObject {
-         #endif
-         // Entitlement refreshes republish unchanged values; only gaining access starts a sync.
-         #if APPSTORE
--        let premiumAccess = AppStorePremiumService.shared?.$hasPremiumAccess.eraseToAnyPublisher()
--            ?? Just(false).eraseToAnyPublisher()
-+        let premiumAccess = (AppStorePremiumService.shared?.$hasPremiumAccess.eraseToAnyPublisher()
-+            ?? Just(false).eraseToAnyPublisher())
-+            .map { $0 || PremiumAccountService.debugGrantsPremium }
-+            .eraseToAnyPublisher()
-         #else
-+        // The same access `canUseSync` sees, the Debug grant included.
-         let premiumAccess = premiumAccountService.$entitlement
--            .map { $0?.isActive == true }
-+            .map { $0?.isActive == true || PremiumAccountService.debugGrantsPremium }
-             .eraseToAnyPublisher()
-         #endif
-         entitlementCancellable = premiumAccess
-```
-
-**File**: `TypeWhisperTests/AudioRecorderViewModelTests.swift` (modified, +15/-1)
-```diff
-@@ -32,11 +32,13 @@ private actor RecorderStopFinalizationGate {
- private actor RecorderStartGate {
-     private var continuation: CheckedContinuation<URL, Never>?
-     private var started = false
-+    private var isOpen = false
-     private var outputURL: URL?
  
-     func wait(outputURL: URL) async -> URL {
-         started = true
-         self.outputURL = outputURL
-+        if isOpen { return outputURL }
-         return await withCheckedContinuation { continuation in
-             self.continuation = continuation
+ final class CoreAudioInputDeviceDefaultController: AudioInputDeviceDefaultControlling {
+@@ -3934,11 +3937,22 @@ final class CoreAudioInputDeviceDefaultController: AudioInputDeviceDefaultContro
          }
-@@ -46,7 +48,9 @@ private actor RecorderStartGate {
-         started
+         return status == noErr
+     }
++
++    func deviceUID(of deviceID: AudioDeviceID) -> String? {
++        AudioDeviceService.deviceUID(for: deviceID)
++    }
++
++    func deviceID(ofUID uid: String) -> AudioDeviceID? {
++        AudioDeviceService.audioDeviceID(fromUID: uid)
++    }
+ }
+ 
+ protocol AudioInputDeviceActivating: AnyObject {
+     @discardableResult
+     func activate(deviceID: AudioDeviceID, reason: String) -> Bool
++    /// Makes a held activation's input the default again after macOS moved the default
++    /// elsewhere or the input came back under a new ID. The last `restore` still undoes it.
++    func reactivate(deviceID: AudioDeviceID, reason: String) -> Bool
+     func restore(reason: String)
+ }
+ 
+@@ -3957,8 +3971,10 @@ extension AudioInputDeviceActivating {
+ 
+ final class AudioInputDeviceActivationGuard: AudioInputDeviceActivating, @unchecked Sendable {
+     private struct Activation {
+-        let deviceID: AudioDeviceID
+-        let previousDeviceID: AudioDeviceID?
++        var deviceID: AudioDeviceID
++        var previousDeviceID: AudioDeviceID?
++        /// Finds the previous input again when it is listed under a new ID by the time of the restore.
++        var previousDeviceUID: String?
+         var retainCount: Int
      }
  
-+    /// Lets a waiting start continue, and one that arrives later pass at once.
-     func resume() {
-+        isOpen = true
-         guard let continuation, let outputURL else { return }
-         continuation.resume(returning: outputURL)
-         self.continuation = nil
-@@ -1956,8 +1960,18 @@ final class AudioRecorderViewModelTests: XCTestCase {
-         defer { observation.cancel() }
- 
-         let startTask = Task { try await viewModel.apiStartRecording(micEnabled: true, systemAudioEnabled: true) }
--        for _ in 0..<100 where !(await startGate.hasStarted()) {
-+        // A busy machine can take a while to reach the recorder. A stop before
-+        // that would leave the start waiting at the gate for good.
-+        var startupDidSuspend = await startGate.hasStarted()
-+        for _ in 0..<1000 where !startupDidSuspend {
-             try await Task.sleep(for: .milliseconds(10))
-+            startupDidSuspend = await startGate.hasStarted()
-+        }
-+        XCTAssertTrue(startupDidSuspend, "The start reached the recorder")
-+        guard startupDidSuspend else {
-+            await startGate.resume()
-+            startTask.cancel()
-+            return
+@@ -3999,13 +4015,45 @@ final class AudioInputDeviceActivationGuard: AudioInputDeviceActivating, @unchec
+             return false
          }
-         viewModel.stopRecording()
-         await startGate.resume()
+ 
++        let previousDeviceUID = previousDeviceID.flatMap { controller.deviceUID(of: $0) }
+         lock.withLock {
+-            activation = Activation(deviceID: deviceID, previousDeviceID: previousDeviceID, retainCount: 1)
++            activation = Activation(
++                deviceID: deviceID,
++                previousDeviceID: previousDeviceID,
++                previousDeviceUID: previousDeviceUID,
++                retainCount: 1
++            )
+         }
+         deviceHelperLogger.info("Temporarily activated input device \(deviceID) for \(reason, privacy: .public)")
+         return true
+     }
+ 
++    func reactivate(deviceID: AudioDeviceID, reason: String) -> Bool {
++        guard lock.withLock({ activation != nil }) else {
++            return activate(deviceID: deviceID, reason: reason)
++        }
++
++        let replacedDeviceID = controller.defaultInputDeviceID()
++        var replacedDeviceUID: String?
++        if replacedDeviceID != deviceID {
++            replacedDeviceUID = replacedDeviceID.flatMap { controller.deviceUID(of: $0) }
++            guard controller.setDefaultInputDeviceID(deviceID) else { return false }
++            deviceHelperLogger.info("Activated input device \(deviceID) again for \(reason, privacy: .public)")
++        }
++        lock.withLock {
++            guard var currentActivation = activation else { return }
++            currentActivation.deviceID = deviceID
++            // The default was the input already when the activation began. Restoring now undoes
++            // this change instead.
++            if currentActivation.previousDeviceID == nil, replacedDeviceID != deviceID {
++                currentActivation.previousDeviceID = replacedDeviceID
++                currentActivation.previousDeviceUID = replacedDeviceUID
++            }
++            activation = currentActivation
++        }
++        return true
++    }
++
+     func restore(reason: String) {
+         lock.lock()
+         guard var currentActivation = activation else {
+@@ -4029,7 +4077,15 @@ final class AudioInputDeviceActivationGuard: AudioInputDeviceActivating, @unchec
+             return
+         }
+ 
+-        if controller.setDefaultInputDeviceID(previousDeviceID) {
++        var restoredDeviceID = previousDeviceID
++        if let previousDeviceUID = currentActivation.previousDeviceUID {
++            guard let currentDeviceID = controller.deviceID(ofUID: previousDeviceUID) else {
++                deviceHelperLogger.info("Leaving default input unchanged after \(reason, privacy: .public) because the previous input is gone")
++                return
++            }
++            restoredDeviceID = currentDeviceID
++        }
++        if controller.setDefaultInputDeviceID(restoredDeviceID) {
+             deviceHelperLogger.info("Restored default input device after \(reason, privacy: .public)")
+         }
+     }
+```
+
+**File**: `TypeWhisper/Services/AudioRecorderService.swift` (modified, +1074/-149)
+```diff
+@@ -627,13 +627,18 @@ final class AudioRecorderService: ObservableObject, @unchecked Sendable {
+         /// When the microphone carried the user's own speech; empty unless
+         /// microphone and system audio were both captured.
+         var ownSpeech: [ClosedRange<TimeInterval>] = []
++        /// Frames of the mic file that repeated the audio of a frozen capture; the finished
++        /// recording has silence there.
++        var micSilencedFrameRanges: [Range<AVAudioFramePosition>] = []
+     }
+ 
+     @Published private(set) var isRecording = false
+     @Published private(set) var duration: TimeInterval = 0
+     @Published private(set) var micLevel: Float = 0
+     @Published private(set) var systemLevel: Float = 0
+     @Published private(set) var systemAudioWarningMessage: String?
++    /// The latest time the microphone track stopped updating in this recording.
++    @Published private(set) var microphoneIncident: RecorderMicrophoneIncident?
+ 
+     /// Caps how often `micLevel`/`systemLevel` are actually published while
+     /// recording. Audio buffers can arrive tens of times per second (mic
+@@ -658,15 +663,37 @@ final class AudioRecorderService: ObservableObject, @unchecked Sendable {
+     var stopRecordingOverride: ((_ outputURL: URL) async throws -> URL?)?
+     var currentBufferOverride: (() -> [Float])?
+     var hasMicrophonePermissionOverride: Bool?
+-
+-    private var audioEngine: AVAudioEngine?
+-    private var micInputCaptureSession: AudioInputCaptureSession?
++    /// The clock of the microphone watchdog, in uptime nanoseconds, which stops while the Mac
++    /// sleeps. Tests move it by hand.
++    var microphoneWatchdogUptime: @Sendable () -> UInt64 = { DispatchTime.now().uptimeNanoseconds }
++    /// Looks up the current CoreAudio ID of an input by its UID.
++    var microphoneDeviceIDResolver: @Sendable (String) -> AudioDeviceID? = {
++        AudioDeviceService.audioDeviceID(fromUID: $0)
++    }
++    /// Tests run the watchdog's checks themselves.
++    var runsMicrophoneWatchdogTimer = true
++#if DEBUG
++    /// Runs between a buffer's mic file write and its transcription audio, so tests can restart
++    /// the capture in between.
++    var microphoneFileWriteHook: (@Sendable () -> Void)?
++#endif
++    /// Writes audio and silence into the mic file. Tests make it fail.
++    var microphoneFileWriter: @Sendable (_ buffer: AVAudioPCMBuffer, _ file: AVAudioFile) throws -> Void = {
++        try $1.write(from: $0)
++    }
++    /// Stands in for the frames a frozen capture's repeats left silenced when tests own the
++    /// capture through the overrides above.
++    var micSilencedFrameRangesOverride: [Range<AVAudioFramePosition>] = []
++
++    /// The running microphone capture, which the watchdog replaces when it stops updating.
++    private let micCaptureLock = OSAllocatedUnfairLock(uncheckedState: MicrophoneCaptureState())
++    private let micWatchdogQueue = DispatchQueue(label: "com.typewhisper.recorder-mic-watchdog", qos: .utility)
+     private let micDefaultInputController: AudioInputDeviceDefaultControlling = CoreAudioInputDeviceDefaultController()
+     private let micTransportResolver: AudioDeviceTransportResolving = CoreAudioDeviceTransportResolver()
+     private let micBluetoothInputRouteStabilizer: BluetoothInputRouteStabilizing
+     private let micInputCaptureFactory: AudioInputCaptureFactory
+     private let micInputActivationGuard: AudioInputDeviceActivating
+-    private let micFileLock = OSAllocatedUnfairLock<AVAudioFile?>(uncheckedState: nil)
++    private let micFileLock = OSAllocatedUnfairLock(uncheckedState: MicrophoneFileState())
+     private var scStream: SCStream?
+     private var streamOutput: SystemAudioStreamOutput?
+     private var systemLevelSetter: SystemLevelSetter?
+@@ -878,6 +905,9 @@ final class AudioRecorderService: ObservableObject, @unchecked Sendable {
+         microphoneStartDate = nil
+         systemAudioStartDate = nil
+         resetSystemAudioMonitoring(systemAudioEnabled: systemAudioEnabled)
++        DispatchQueue.main.async { [weak self] in
++            self?.microphoneIncident = nil
++        }
+ 
+         // Clear transcription buffer
+         transcriptionBufferLock.withLock { $0.reset() }
+@@ -940,6 +970,10 @@ final class AudioRecorderService: ObservableObject, @unchecked Sendable {
+                 await rollbackFailedStart()
+                 throw error
+             }
++
++            if micEnabled {
++                startMicrophoneWatchdog()
++            }
+         }
+ 
+         // Start duration timer
+@@ -983,15 +1017,14 @@ final class AudioRecorderService: ObservableObject, @unchecked Sendable {
+ 
+         // Test overrides own their capture lifecycle. Production capture must be fully
+         // stopped before any live-session or file finalization work begins.
+-        if !usesFinalizationOverride, stoppedMicEnabled {
+-            audioEngine?.inputNode.removeTap(onBus: 0)
+-            audioEngine?.stop()
+-            audioEngine = nil
+-            // The HAL sess
+```
+
+**File**: `TypeWhisper/Services/RecorderMicrophoneWatchdog.swift` (added, +488/-0)
+```diff
+@@ -0,0 +1,488 @@
++import Accelerate
++@preconcurrency import AVFoundation
++import Foundation
++import UserNotifications
++import os
++
++private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "typewhisper-mac", category: "RecorderMicrophoneWatchdog")
++
++/// The Recorder's microphone track stopped updating during a recording (#1863).
++struct RecorderMicrophoneIncident: Equatable, Sendable {
++    enum Cause: Equatable, Sendable {
++        /// The capture kept delivering the same short piece of audio, as a frozen looping buffer does.
++        case repeatedAudio
++        /// The capture stopped delivering audio.
++        case noAudio
++    }
++
++    /// Counts the incidents of one recording, starting at 1.
++    let number: Int
++    let cause: Cause
++    /// Where the microphone track stopped updating, in seconds from the start of the recording.
++    let stoppedAt: TimeInterval
++    /// Where the restarted microphone records again; nil until it delivers audio.
++    var resumedAt: TimeInterval?
++    /// Restart attempts that failed so far; the Recorder keeps trying.
++    var failedRestarts = 0
++    /// The recording stopped before the microphone recorded again.
++    var recordingEnded = false
++
++    var warningMessage: String {
++        let stopped = Self.formattedPosition(stoppedAt)
++        let whatHappened: String = switch cause {
++        case .repeatedAudio:
++            localizedAppText(
++                "At \(stopped) in the recording, the microphone started repeating the same audio.",
++                de: "Ab \(stopped) in der Aufnahme hat das Mikrofon immer wieder dasselbe Audio geliefert.",
++                ja: "録音の\(stopped)の時点で、マイクが同じ音声を繰り返し始めました。",
++                zh: "录音进行到 \(stopped) 时，麦克风开始重复同一段音频。",
++                es: "En \(stopped) de la grabación, el micrófono empezó a repetir el mismo audio."
++            )
++        case .noAudio:
++            localizedAppText(
++                "At \(stopped) in the recording, the microphone stopped delivering audio.",
++                de: "Ab \(stopped) in der Aufnahme hat das Mikrofon kein Audio mehr geliefert.",
++                ja: "録音の\(stopped)の時点で、マイクから音声が届かなくなりました。",
++                zh: "录音进行到 \(stopped) 时，麦克风停止传送音频。",
++                es: "En \(stopped) de la grabación, el micrófono dejó de enviar audio."
++            )
++        }
++
++        let outcome: String
++        if let resumedAt {
++            let resumed = Self.formattedPosition(resumedAt)
++            outcome = localizedAppText(
++                "TypeWhisper restarted it at \(resumed); the microphone track is silent in between.",
++                de: "TypeWhisper hat es bei \(resumed) neu gestartet; dazwischen ist die Mikrofonspur still.",
++                ja: "TypeWhisperが\(resumed)にマイクを再起動しました。その間のマイクトラックは無音です。",
++                zh: "TypeWhisper 已在 \(resumed) 重新启动麦克风，其间的麦克风音轨为静音。",
++                es: "TypeWhisper lo reinició en \(resumed); la pista del micrófono queda en silencio entre ambos momentos."
++            )
++        } else if recordingEnded {
++            outcome = localizedAppText(
++                "The recording ended before TypeWhisper could restart it; the microphone track is silent from there.",
++                de: "Die Aufnahme endete, bevor TypeWhisper es neu starten konnte; ab dort ist die Mikrofonspur still.",
++                ja: "TypeWhisperがマイクを再起動する前に録音が終了しました。その時点以降のマイクトラックは無音です。",
++                zh: "录音在 TypeWhisper 重新启动麦克风之前结束，此后的麦克风音轨为静音。",
++                es: "La grabación terminó antes de que TypeWhisper pudiera reiniciarlo; desde ahí la pista del micrófono queda en silencio."
++            )
++        } else if failedRestarts > 0 {
++            outcome = localizedAppText(
++                "TypeWhisper could not restart it yet and keeps trying. Check the microphone.",
++                de: "TypeWhisper konnte es noch nicht neu starten und versucht es weiter. Prüfe das Mikrofon.",
++                ja: "TypeWhisperはまだマイクを再起動できず、再試行を続けています。マイクを確認してください。",
++                zh: "TypeWhisper 尚未能重新启动麦克风，正在继续尝试。请检查麦克风。",
++                es: "TypeWhisper todavía no pudo reiniciarlo y sigue intentándolo. Revisa el micrófono."
++            )
++        } else {
++            outcome = localizedAppText(
++                "TypeWhisper is restarting the microphone.",
++                de: "TypeWhisper startet das Mikrofon neu.",
++                ja: "TypeWhisperがマイクを再起動しています。",
++                zh: "TypeWhisper 正在重新启动麦克风。",
++                es: "TypeWhisper está reiniciando el micrófono."
++            )
++        }
++
++        var sentences = [whatHappened, outcome]
++        if number > 1 {
++            sentences.append(localizedAppText(
++                "This happened \(number) times in this recording.",
++                de: "In dieser Aufnahme ist das \(number)-mal passiert.",
++                ja: "この録音では\(number)回発生しました。",
++                zh: "此录音中已发生 \(number) 次。",
++                es: "Esto ha ocurrido \(number) veces en esta grabación."
++            ))
++  
+```
+
+**File**: `TypeWhisper/Services/RecorderTranscriptionBuffer.swift` (modified, +15/-0)
+```diff
+@@ -137,6 +137,21 @@ struct RecorderTranscriptionBuffer {
+         systemSamples.append(contentsOf: samples)
+     }
+ 
++    /// Stands in for the time a restarted microphone delivered nothing.
++    mutating func appendMicSilence(count: Int) {
++        guard count > 0 else { return }
++        micSamples.append(contentsOf: repeatElement(0, count: count))
++    }
++
++    /// Silences the microphone samples from `index` on, which repeated audio of a frozen capture.
++    mutating func silenceMic(from index: Int) {
++        let start = max(0, index)
++        guard start < micSamples.count else { return }
++        micSamples.withUnsafeMutableBufferPointer { samples in
++            UnsafeMutableBufferPointer(rebasing: samples[start...]).update(repeating: 0)
++        }
++    }
++
+     func currentBuffer(
+         micEnabled: Bool,
+         systemAudioEnabled: Bool,
+```
+
+**File**: `TypeWhisper/ViewModels/AudioRecorderViewModel.swift` (modified, +51/-4)
+```diff
+@@ -490,6 +490,8 @@ final class AudioRecorderViewModel: ObservableObject {
+     @Published var recordings: [RecordingItem] = []
+     @Published var errorMessage: String?
+     @Published var systemAudioWarningMessage: String?
++    /// Says where the microphone track stopped updating and whether it was restarted.
++    @Published var microphoneWarningMessage: String?
+     @Published var partialText: String = ""
+     /// The live preview runs, or a stopped recording's transcript is not saved yet.
+     @Published var isTranscribing: Bool = false
+@@ -609,6 +611,10 @@ final class AudioRecorderViewModel: ObservableObject {
+     private let streamingHandler: StreamingHandler
+     private let livePreviewStartObserver: (() -> Void)?
+     private let accessibilityAnnouncementService: AccessibilityAnnouncementService?
++    private let microphoneIncidentNotifier: RecorderMicrophoneIncidentNotifying
++    /// The incident of this recording that was notified last, and whether it had been restarted
++    /// or the recording had ended by then.
++    private var notifiedMicrophoneIncident: (number: Int, settled: Bool)?
+     private var cancellables = Set<AnyCancellable>()
+     private var currentOutputURL: URL?
+     private var activeCalendarMeetingHandle: CalendarMeetingRecordingHandle?
+@@ -652,9 +658,11 @@ final class AudioRecorderViewModel: ObservableObject {
+         recorderCompletionsLoader: RecorderCompletionsLoader? = nil,
+         recordingFileTrasher: RecordingFileTrasher? = nil,
+         livePreviewStartObserver: (() -> Void)? = nil,
+-        accessibilityAnnouncementService: AccessibilityAnnouncementService? = nil
++        accessibilityAnnouncementService: AccessibilityAnnouncementService? = nil,
++        microphoneIncidentNotifier: RecorderMicrophoneIncidentNotifying? = nil
+     ) {
+         self.recorderService = recorderService
++        self.microphoneIncidentNotifier = microphoneIncidentNotifier ?? RecorderMicrophoneIncidentNotifier()
+         self.audioDeviceService = audioDeviceService
+         self.modelManager = modelManager
+         self.dictionaryService = dictionaryService
+@@ -807,6 +815,11 @@ final class AudioRecorderViewModel: ObservableObject {
+             .sink { [weak self] value in self?.systemAudioWarningMessage = value }
+             .store(in: &cancellables)
+ 
++        recorderService.$microphoneIncident
++            .receive(on: DispatchQueue.main)
++            .sink { [weak self] incident in self?.showMicrophoneIncident(incident) }
++            .store(in: &cancellables)
++
+         // Recorder errors and warnings appear on the Recorder page, which VoiceOver
+         // users rarely have in front of them while a recording runs. Duplicates are
+         // removed before nil is dropped, so a message that was cleared in between
+@@ -827,6 +840,14 @@ final class AudioRecorderViewModel: ObservableObject {
+             }
+             .store(in: &cancellables)
+ 
++        $microphoneWarningMessage
++            .removeDuplicates()
++            .compactMap { $0 }
++            .sink { [weak self] message in
++                self?.accessibilityAnnouncementService?.announceWarning(message, isUrgent: true)
++            }
++            .store(in: &cancellables)
++
+         modelManager.objectWillChange
+             .receive(on: DispatchQueue.main)
+             .sink { [weak self] _ in
+@@ -838,6 +859,25 @@ final class AudioRecorderViewModel: ObservableObject {
+             .store(in: &cancellables)
+     }
+ 
++    /// Shows where the microphone track stopped updating. The notification comes once the
++    /// restart worked or failed, and again when a failed restart works later or the recording
++    /// ends first.
++    func showMicrophoneIncident(_ incident: RecorderMicrophoneIncident?) {
++        // A new recording clears the warning itself.
++        guard let incident else { return }
++        microphoneWarningMessage = incident.warningMessage
++
++        let settled = incident.resumedAt != nil || incident.recordingEnded
++        guard settled || incident.failedRestarts > 0 else { return }
++        if let notified = notifiedMicrophoneIncident,
++           notified.number == incident.number,
++           notified.settled || !settled {
++            return
++        }
++        notifiedMicrophoneIncident = (incident.number, settled)
++        microphoneIncidentNotifier.notify(incident)
++    }
++
+     func observePluginManager() {
+         guard let pluginManager = PluginManager.shared else { return }
+         pluginManager.objectWillChange
+@@ -971,6 +1011,8 @@ final class AudioRecorderViewModel: ObservableObject {
+ 
+         errorMessage = nil
+         systemAudioWarningMessage = nil
++        microphoneWarningMessage = nil
++        notifiedMicrophoneIncident = nil
+         partialText = ""
+         // The preview is this recording's now, also while an earlier transcript is pending.
+         recordingGeneration += 1
+@@ -1141,8 +1183,11 @@ final class AudioRecorderViewModel: ObservableObject {
+                 let engine = st
+```
+
+**File**: `TypeWhisper/Views/AudioRecorderView.swift` (modified, +20/-12)
+```diff
+@@ -120,18 +120,11 @@ struct AudioRecorderView: View {
+                 }
+ 
+                 if let warning = viewModel.systemAudioWarningMessage {
+-                    Label(warning, systemImage: "speaker.slash")
+-                        .foregroundStyle(.orange)
+-                        .font(.callout)
+-                        .accessibilityElement(children: .ignore)
+-                        .accessibilityAddTraits(.isStaticText)
+-                        .accessibilityLabel(localizedAppText(
+-                            "Warning: \(warning)",
+-                            de: "Warnung: \(warning)",
+-                            ja: "警告: \(warning)",
+-                            zh: "警告：\(warning)",
+-                            es: "Advertencia: \(warning)"
+-                        ))
++                    warningLabel(warning, systemImage: "speaker.slash")
++                }
++
++                if let warning = viewModel.microphoneWarningMessage {
++                    warningLabel(warning, systemImage: "mic.slash")
+                 }
+             }
+ 
+@@ -422,6 +415,21 @@ struct AudioRecorderView: View {
+         pluginManager.loadedPlugins.contains { $0.manifest.id == "com.typewhisper.livetranscript" && $0.isEnabled }
+     }
+ 
++    private func warningLabel(_ warning: String, systemImage: String) -> some View {
++        Label(warning, systemImage: systemImage)
++            .foregroundStyle(.orange)
++            .font(.callout)
++            .accessibilityElement(children: .ignore)
++            .accessibilityAddTraits(.isStaticText)
++            .accessibilityLabel(localizedAppText(
++                "Warning: \(warning)",
++                de: "Warnung: \(warning)",
++                ja: "警告: \(warning)",
++                zh: "警告：\(warning)",
++                es: "Advertencia: \(warning)"
++            ))
++    }
++
+     private func recorderSummaryRow(title: String, value: String) -> some View {
+         HStack(spacing: 8) {
+             Text(title)
+```
+
+**File**: `TypeWhisperTests/AudioEngineRecoverySupportTests.swift` (modified, +713/-1)
+```diff
+@@ -4,6 +4,7 @@ import AudioUnit
+ import Combine
+ import os
+ import XCTest
++import os
+ @testable import TypeWhisper
+ 
+ private final class TestClock: @unchecked Sendable {
+@@ -6303,6 +6304,677 @@ final class AudioRecorderServiceInputOnlyCaptureTests: XCTestCase {
+         let micFile = try AVAudioFile(forReading: micURL)
+         XCTAssertEqual(micFile.length, AVAudioFramePosition(frameCounts.reduce(0) { $0 + Int($1) }))
+     }
++
++    /// #1863: a microphone that stops delivering is restarted, and the time it delivered nothing
++    /// stays in the mic track as silence, so the track keeps in step with the recording. The
++    /// restart finds the input under its new ID, as after a `coreaudiod` restart (#2094). Audio
++    /// the stalled capture hands over only when it stops was captured earlier, so the silence
++    /// runs from its end, not from when it arrived.
++    func testStalledMicrophoneIsRestartedAndItsGapIsSilent() async throws {
++        let format = try XCTUnwrap(AVAudioFormat(
++            commonFormat: .pcmFormatFloat32,
++            sampleRate: 48_000,
++            channels: 1,
++            interleaved: false
++        ))
++        let factory = HALBackedAudioInputCaptureFactory(format: format)
++        let recordingsDirectory = FileManager.default.temporaryDirectory
++            .appendingPathComponent("AudioRecorderServiceInputOnlyCaptureTests-\(UUID().uuidString)", isDirectory: true)
++        addTeardownBlock {
++            try? FileManager.default.removeItem(at: recordingsDirectory)
++        }
++        let service = AudioRecorderService(
++            inputActivationGuard: FakeAudioInputDeviceActivator(),
++            inputCaptureFactory: factory
++        )
++        service.recordingsDirectoryOverride = recordingsDirectory
++        service.hasMicrophonePermissionOverride = true
++        service.runsMicrophoneWatchdogTimer = false
++        let uptime = OSAllocatedUnfairLock<UInt64>(initialState: 1_000_000_000)
++        service.microphoneWatchdogUptime = { uptime.withLock { $0 } }
++
++        _ = try await service.startRecording(
++            micEnabled: true,
++            systemAudioEnabled: false,
++            format: .wav,
++            microphoneSelection: ResolvedRecordingInputSelection(
++                deviceUID: "usb-mic",
++                deviceID: AudioDeviceID(950),
++                deviceName: "USB Mic",
++                usesBluetoothTransport: false
++            )
++        )
++        factory.operations.renderDataHook = { buffers, frameCount in
++            fillRenderedChannels(buffers, with: [[Float](repeating: 0.25, count: Int(frameCount))])
++        }
++        for _ in 0..<4 {
++            XCTAssertEqual(factory.operations.invokeStoredCallback(frameCount: 480), noErr)
++        }
++
++        // Periodic delivery is disabled, so the capture looks as if it never delivered.
++        uptime.withLock { $0 += 7_000_000_000 }
++        service.microphoneDeviceIDResolver = { $0 == "usb-mic" ? AudioDeviceID(951) : nil }
++        service.testingCheckMicrophoneHealth()
++        XCTAssertEqual(factory.sessionCount, 2)
++        XCTAssertEqual(factory.deviceIDs, [950, 951])
++
++        // The restarted capture's audio arrives two seconds after the restart, 9 s into the
++        // recording. The first capture's 1,920 frames reached the file only at the restart, but
++        // were captured at the start.
++        uptime.withLock { $0 += 2_000_000_000 }
++        for _ in 0..<4 {
++            XCTAssertEqual(factory.operations.invokeStoredCallback(frameCount: 480), noErr)
++        }
++        let stopped = await service.stopCapture()
++        let micURL = try XCTUnwrap(stopped.micTempURL)
++        addTeardownBlock {
++            try? FileManager.default.removeItem(at: micURL)
++        }
++
++        let gapFrames = 9 * 48_000 - 1_920 - 480
++        let micFile = try AVAudioFile(forReading: micURL)
++        XCTAssertEqual(micFile.length, AVAudioFramePosition(1_920 + gapFrames + 1_920))
++        let buffer = try XCTUnwrap(AVAudioPCMBuffer(
++            pcmFormat: micFile.processingFormat,
++            frameCapacity: AVAudioFrameCount(micFile.length)
++        ))
++        try micFile.read(into: buffer)
++        guard buffer.frameLength == AVAudioFrameCount(1_920 + gapFrames + 1_920) else {
++            XCTFail("The mic file has \(buffer.frameLength) frames")
++            return
++        }
++        let samples = try XCTUnwrap(buffer.floatChannelData?[0])
++        XCTAssertEqual(samples[1_919], 0.25, accuracy: 0.001)
++        XCTAssertEqual(samples[1_920], 0)
++        XCTAssertEqual(samples[1_920 + gapFrames - 1], 0)
++        XCTAssertEqual(samples[1_920 + gapFrames], 0.25, accuracy: 0.001)
++
++        let incident = await MainActor.run { service.microphoneIncident }
++        XCTAssertEqual(incident?.cause, .noAudio)
++        XCTAssertEqual(incident?.stoppedAt, 0)
++        XCTAssertEqual(incident?.resumedAt ?? 0, Double(1_920 + gapFrames) / 48_000, accuracy: 0.001)
++    }
++
++    /// #1863: a capture that froze i
 ```
 
 ---
 
-### Incident Patch 3: `5ec36df5` (2026-12-02)
-**Commit Message**: (bug) Skip Auto Enter when the paste provably missed the focused field (#2074)
+### Incident Patch 2: `d53bd06a` (2026-12-04)
+**Commit Message**: (bug) Let a dictation fall back after a stalled LLM request times out instead of sending it again (#2099)
 
-* (bug) Skip Auto Enter when the paste provably missed the focused field
+Context
+Issue #1769: with Groq as the cleanup provider and Gemini as its fallback, a
+dictation on a weak connection waited up to 54 s on the LLM step although the
+transcript was ready after 1 s. The workflow request went out on a pooled
+connection idle for 40 s, got a 200 header and no body, timed out after 30.5 s
+(-1001), was sent again at once and finished 22.5 s later. Gemini, next in the
+fallback list, never ran. That day's 28 dictations: LLM step p50 0.95 s,
+p90 15 s, max 52.7 s.
 
-Closes #1860
+The wait doubles in PluginHTTPClient: after any transient error on the shared
+session it resets the session and sends the request once more, timeouts
+included. PluginOpenAIChatHelper sends every chat completion through that path,
+so the second attempt held the dictation for another full timeout before
+PromptProcessingService could try the next provider or the post-processing
+pipeline could insert the raw transcript.
 
-* Keep Auto Enter when the field doesn't expose its selection
+Change
+- PluginHTTPClient.dataFailingOverAfterTimeout (internal): like
+  data(for:resourceTimeout:), but a request that timed out is not sent again.
+  The stalled shared session is 
 
-* Skip Auto Enter only when a landed paste would have changed the field
-
-**File**: `TypeWhisper/Services/TextInsertionService.swift` (modified, +21/-2)
+**File**: `TypeWhisperPluginSDK/Sources/TypeWhisperPluginSDK/HostServices.swift` (modified, +33/-2)
 ```diff
-@@ -682,6 +682,17 @@ final class TextInsertionService {
-             value != nil || selectedText != nil || selectedRange != nil
-         }
+@@ -266,6 +266,26 @@ public enum PluginHTTPClient {
+         )
+     }
  
-+        /// Whether a paste that landed must change an attribute this read exposes, so that an
-+        /// unchanged field proves the paste missed. A paste moves the caret, replaces selected
-+        /// text, and adds to the value when nothing is selected. A field that exposes only its
-+        /// value, or only an empty selection, can look unchanged after a paste that landed: the
-+        /// paste may have replaced selected text with the same text, or moved an unreadable caret.
-+        var showsLandedPaste: Bool {
-+            selectedRange != nil
-+                || selectedText?.isEmpty == false
-+                || (selectedText?.isEmpty == true && value != nil)
-+        }
++    /// Like `data(for:resourceTimeout:)`, for a request the user waits on while the
++    /// caller has a fallback, such as the chat completion that cleans up a dictation.
++    /// After a timeout it is not sent again: the immediate retry doubled a wait that
++    /// had already reached the request's timeout, and the caller's next provider or
++    /// the unprocessed text answers sooner (#1769). The stalled pooled connection is
++    /// still dropped, and every other transient failure, such as a stale connection
++    /// lost at once, keeps the one immediate retry.
++    static func dataFailingOverAfterTimeout(
++        for request: URLRequest,
++        resourceTimeout: TimeInterval?
++    ) async throws -> (Data, URLResponse) {
++        try ensureNetworkAccessIsAllowed()
++        return try await dataWithRetries(
++            for: request,
++            policy: .default,
++            dedicatedConfiguration: dedicatedConfiguration(forResourceTimeout: resourceTimeout),
++            retriesAfterTimeout: false
++        )
++    }
 +
-         /// Whether this read still exposes every text attribute `earlier` exposed. Only then can
-         /// comparing the two show that the text stayed unchanged.
-         func keepsReadableText(of earlier: FocusedTextState) -> Bool {
-@@ -1879,8 +1890,16 @@ final class TextInsertionService {
-         }
+     /// Uploads that may take longer than the shared session's 600 s get their own session.
+     private static func dedicatedConfiguration(forResourceTimeout resourceTimeout: TimeInterval?) -> URLSessionConfiguration? {
+         guard let resourceTimeout, resourceTimeout > longRunningResourceTimeout else { return nil }
+@@ -396,7 +416,8 @@ public enum PluginHTTPClient {
+         for request: URLRequest,
+         policy: PluginHTTPRetryPolicy,
+         dedicatedConfiguration: URLSessionConfiguration? = nil,
+-        sendsOnce: Bool = false
++        sendsOnce: Bool = false,
++        retriesAfterTimeout: Bool = true
+     ) async throws -> (Data, URLResponse) {
+         let deadline = ContinuousClock.now + retrySchedulingBudget
+         let method = request.httpMethod ?? "GET"
+@@ -523,6 +544,11 @@ public enum PluginHTTPClient {
+                     throw describingRejectedLargeUpload(error, request: request)
+                 }
  
-         if autoEnter {
--            try? await Task.sleep(for: autoEnterDelay)
--            simulateReturn()
-+            // A native field that provably stayed unchanged still holds its earlier content, so
-+            // Return would submit that instead of the dictation (#1860). Every other result keeps
-+            // Return: the paste may still have landed there.
-+            if verification == .unverified(.focusedTextUnchanged),
-+               pasteVerificationState?.focusedTextState?.showsLandedPaste == true {
-+                logger.info("insertText skipped Auto Enter: the paste missed the focused field")
-+            } else {
-+                try? await Task.sleep(for: autoEnterDelay)
-+                simulateReturn()
-+            }
-         }
++                if !retriesAfterTimeout && code == .timedOut {
++                    logger.error("\(method) \(url) timed out after \(elapsed), not retrying so the caller can fall back: \(error.localizedDescription)")
++                    throw error
++                }
++
+                 // Compatibility, and it applies under BOTH policies: one immediate
+                 // retry after the reset, for ANY transient error. This is exactly what
+                 // this client did before the ladder existed, and narrowing it would be
+@@ -1920,7 +1946,12 @@ public struct PluginOpenAIChatHelper: Sendable {
+         request.timeoutInterval = requestTimeout
+         request.httpBody = try JSONSerialization.data(withJSONObject: requestBody)
  
-         lastInsertionTiming = InsertionTiming(
+-        let (data, response) = try await PluginHTTPClient.data(for: request, resourceTimeout: requestTimeout)
++        // A dictation waits on this reply and falls back to the next LLM provider or
++        // to its raw text, so a timeout ends the attempt instead of sending again.
++        let (data, response) = try await PluginHTTPClient.dataFailingOverAfterTimeout(
++            for: request,
++            resourceTimeout: requestTimeout
++        )
+ 
+         guard let httpResponse = response as? HTTPURLResponse else {
+             throw PluginChatError.networkError("Invalid response")
 ```
 
-**File**: `TypeWhisperTests/TypeWhisperIntegrationTests.swift` (modified, +44/-0)
+**File**: `TypeWhisperPluginSDK/Tests/TypeWhisperPluginSDKTests/PluginHTTPClientTests.swift` (modified, +58/-0)
 ```diff
-@@ -7263,6 +7263,50 @@ final class TypeWhisperIntegrationTests: XCTestCase {
+@@ -442,6 +442,64 @@ final class PluginHTTPClientTests: XCTestCase {
+         XCTAssertEqual(store.sessions.flatMap(\.requestedPaths), ["/transcribe", "/transcribe"])
+     }
+ 
++    func testFailingOverAfterTimeoutDoesNotSendAgainAndDropsTheStalledSession() async throws {
++        // #1769: a cleanup request on a stalled connection timed out after 30 s and was
++        // sent again at once, so the dictation waited 54 s and the next provider never ran.
++        let store = MockHTTPSessionStore()
++        PluginHTTPClient.configureForTesting { _ in
++            if store.sessions.isEmpty {
++                return store.makeSession(outcomes: [.failure(URLError(.timedOut))])
++            }
++            return store.makeSession(outcomes: [.success(Self.okResponse())])
++        }
++        PluginHTTPClient.configureRetryForTesting(sleeper: { _ in })
++
++        do {
++            _ = try await PluginHTTPClient.dataFailingOverAfterTimeout(for: Self.request(path: "/chat"), resourceTimeout: 30)
++            XCTFail("a request that fails over must not be sent again after a timeout")
++        } catch {
++            XCTAssertEqual((error as? URLError)?.code, .timedOut)
++        }
++        XCTAssertEqual(store.sessions.flatMap(\.requestedPaths), ["/chat"])
++        XCTAssertTrue(store.sessions[0].didInvalidate, "the next request must not reuse the stalled connection")
++    }
++
++    func testFailingOverAfterTimeoutStillRetriesAStaleConnection() async throws {
++        let store = MockHTTPSessionStore()
++        PluginHTTPClient.configureForTesting { _ in
++            if store.sessions.isEmpty {
++                return store.makeSession(outcomes: [.failure(URLError(.networkConnectionLost))])
++            }
++            return store.makeSession(outcomes: [.success(Self.okResponse())])
++        }
++        PluginHTTPClient.configureRetryForTesting(sleeper: { _ in })
++
++        let (_, response) = try await PluginHTTPClient.dataFailingOverAfterTimeout(for: Self.request(path: "/chat"), resourceTimeout: 30)
++
++        XCTAssertEqual((response as? HTTPURLResponse)?.statusCode, 200)
++        XCTAssertEqual(store.sessions.flatMap(\.requestedPaths), ["/chat", "/chat"])
++    }
++
++    func testChatHelperDoesNotSendAgainAfterATimeout() async throws {
++        let store = MockHTTPSessionStore()
++        PluginHTTPClient.configureForTesting { _ in
++            if store.sessions.isEmpty {
++                return store.makeSession(outcomes: [.failure(URLError(.timedOut))])
++            }
++            return store.makeSession(outcomes: [.success(Self.okResponse())])
++        }
++        PluginHTTPClient.configureRetryForTesting(sleeper: { _ in })
++        let helper = PluginOpenAIChatHelper(baseURL: "https://example.test")
++
++        do {
++            _ = try await helper.process(apiKey: "test-key", model: "m", systemPrompt: "s", userText: "u")
++            XCTFail("a timed-out chat request must reach the caller's fallback, not be sent again")
++        } catch {
++            XCTAssertEqual((error as? URLError)?.code, .timedOut)
++        }
++        XCTAssertEqual(store.sessions.flatMap(\.requestedPaths), ["/v1/chat/completions"])
++    }
++
+     func testTimeoutStillGetsTheCompatibilityImmediateRetry() async throws {
+         // This asserted the OPPOSITE until CodeRabbit caught it. Narrowing the
+         // immediate retry to stale-pool codes ALTERED pre-existing behaviour rather
+```
+
+**File**: `TypeWhisperTests/TypeWhisperIntegrationTests.swift` (modified, +33/-0)
+```diff
+@@ -339,6 +339,7 @@ final class TypeWhisperIntegrationTests: XCTestCase {
+             case delayedResponse(String, milliseconds: Int)
+             case rateLimit
+             case networkFailure
++            case timedOut
+             case apiFailure(String)
+             case waitForCancellation
          }
+@@ -462,6 +463,8 @@ final class TypeWhisperIntegrationTests: XCTestCase {
+                 throw LLMError.providerError("HTTP 429 Too Many Requests")
+             case .networkFailure:
+                 throw URLError(.notConnectedToInternet)
++            case .timedOut:
++                throw URLError(.timedOut)
+             case .apiFailure(let message):
+                 throw LLMError.providerError(message)
+             case .waitForCancellation:
+@@ -18161,6 +18164,36 @@ final class TypeWhisperIntegrationTests: XCTestCase {
+         XCTAssertEqual(fallback.processCallCount, 0)
      }
  
 +    @MainActor
-+    func testAutoEnterSkipsReturnWhenThePasteMissedANativeField() async throws {
-+        // A chat field that still holds an earlier draft must not be submitted (#1860). An
-+        // unchanged field proves the miss only when a landed paste would have changed what it
-+        // exposes: its selected range, a non-empty selection, or its value next to an empty one.
-+        typealias FocusedState = (value: String?, selectedText: String?, selectedRange: NSRange?)
-+        let cases: [(label: String, pasteLands: Bool, state: (String) -> FocusedState, returns: Int)] = [
-+            ("missed, range readable", false, { ($0, "", NSRange(location: $0.count, length: 0)) }, 0),
-+            ("landed, range readable", true, { ($0, "", NSRange(location: $0.count, length: 0)) }, 1),
-+            ("missed, value and empty selection", false, { ($0, "", nil) }, 0),
-+            ("unchanged, value only", false, { ($0, nil, nil) }, 1),
-+            ("unchanged, empty selection only", false, { _ in (nil, "", nil) }, 1),
-+        ]
-+        for testCase in cases {
-+            let service = TextInsertionService()
-+            let field = AXUIElementCreateApplication(1)
-+            let window = AXUIElementCreateApplication(2)
-+            let pasteboard = NSPasteboard.withUniqueName()
-+            var value = "Earlier draft"
-+            service.accessibilityGrantedOverride = true
-+            service.pasteboardProvider = { pasteboard }
-+            service.captureActiveAppOverride = { ("Chat", "com.example.chat", nil) }
-+            service.focusedTextElementOverride = { field }
-+            service.accessibilityRoleOverride = { $0 == field ? "AXTextArea" : "AXWindow" }
-+            service.accessibilityParentOverride = { $0 == field ? window : nil }
-+            service.focusedTextStateOverride = { _ in testCase.state(value) }
-+            service.pasteVerificationAttempts = 1
-+            service.pasteVerificationPollingDelay = .milliseconds(1)
-+            service.pasteSimulatorOverride = { if testCase.pasteLands { value += " Hello" } }
-+            service.autoEnterDelay = .milliseconds(1)
-+            var returnCount = 0
-+            service.returnSimulatorOverride = { returnCount += 1 }
++    func testWorkflowWithoutProviderMovesToNextFallbackAfterTimeout() async throws {
++        let appSupportDirectory = try TestSupport.makeTemporaryDirectory()
++        defer { TestSupport.remove(appSupportDirectory) }
++        let isolatedDefaults = Self.makeEmptyLLMFallbackDefaults()
++        defer { isolatedDefaults.defaults.removePersistentDomain(forName: isolatedDefaults.suiteName) }
 +
-+            let result = try await service.insertText("Hello", autoEnter: true)
++        let stalled = MockLLMProviderPlugin()
++        stalled.configuredProviderId = "stalled-provider"
++        stalled.queuedProcessOutcomes = [.timedOut]
++        let next = MockLLMProviderPlugin()
++        next.configuredProviderId = "next-provider"
++        next.queuedProcessOutcomes = [.response("cleaned by next provider")]
 +
-+            XCTAssertEqual(
-+                result,
-+                .pasted(verification: testCase.pasteLands ? .verified : .unverified(.focusedTextUnchanged)),
-+                testCase.label
-+            )
-+            XCTAssertEqual(returnCount, testCase.returns, testCase.label)
-+        }
++        Self.installLLMFallbackTestProviders([stalled, next], appSupportDirectory: appSupportDirectory)
++        let service = PromptProcessingService(userDefaults: isolatedDefaults.defaults)
++        service.addLLMFallback(providerId: stalled.providerId)
++        service.addLLMFallback(providerId: next.providerId)
++
++        let result = try await service.processWorkflow(
++            prompt: "Fix grammar",
++            text: "hello world",
++            behavior: WorkflowBehavior()
++        )
++
++        XCTAssertEqual(result, "cleaned by next provider")
++        XCTAssertEqual(stalled.processCallCount, 1)
++        XCTAssertEqual(next.processCallCount, 1)
 +    }
 +
      @MainActor
-     func testUnchangedInputProxyDoesNotReportMissedTextField() async throws {
-         // kitty exposes its terminal as a text area whose value can be set but that takes no
+     func testPromptProcessingCancellationDoesNotStartNextFallbackAttempt() async throws {
+         let appSupportDirectory = try TestSupport.makeTemporaryDirectory()
+```
+
+**File**: `docs/release-notes/unreleased.md` (modified, +1/-0)
+```diff
+@@ -9,6 +9,7 @@
+ - Cerebras 1.1.0: A new Reasoning Effort setting picks how long a reasoning model thinks before it answers: Low, Medium or High for GPT-OSS 120B, and the levels Cerebras offers for Qwen 3.8, Kimi K3, Kimi K3.1 Pro, ZAI GLM 5.3 Flash and Gemma 4. Low answers faster and uses fewer tokens, which suits cleaning up dictations. Until a level is picked, requests keep Cerebras' default, Medium for GPT-OSS 120B. Workflows can pick their own level. Without a fetched model list, the model picker offers only GPT-OSS 120B. Cerebras deprecated Llama 3.1 8B, Qwen 3 235B Instruct and ZAI GLM 4.7: a model picked in the add-on settings switches from them to GPT-OSS 120B, and a model list fetched earlier no longer offers them. A workflow set to one of them reports the model as unavailable, so pick another model there.
+ - Qwen3 ASR 1.3.0: **Import Model…** accepts Qwen3-ASR checkpoints in the native Transformers layout, such as the official `Qwen/Qwen3-ASR-1.7B-hf`. Importing one failed before, so these models had to be converted to MLX first. MLX conversions and Qwen's original checkpoints import as before.
+ - OpenAI 1.5.0: Text-to-speech now runs through OpenAI's Realtime API with `gpt-realtime-2.1-mini`, because OpenAI shuts down `gpt-4o-mini-tts` and the other speech models on January 6, 2027. The model is told to read the text aloud word for word, and the voice instructions change only how it speaks. The Realtime API does not offer Fable, Nova and Onyx, so 10 voices remain. A saved one stays selected, shows as not available in the plugin settings and fails with a message to choose another voice instead of switching to one on its own. Without a fetched model list, prompts no longer offer GPT-4.1 Nano and o4-mini, which OpenAI shut down on October 23, 2026. From February 26, 2027, when OpenAI shuts them down, Whisper 1, GPT-4o Transcribe and GPT-4o Mini Transcribe leave the transcription model list and translation is no longer offered. A saved one then transcribes with GPT Transcribe, also in workflows saved with one, which show GPT Transcribe.
++- Workflows: When a cloud LLM provider stalls, a dictation no longer waits for the same request to be sent a second time. A request to Groq, Gemini, Cerebras, Fireworks, Vercel AI Gateway or an OpenAI Chat Completions model that timed out was sent again at once, so one stalled connection held the text for up to a minute and the next provider in the fallback list never ran. Now a workflow without a provider of its own, which uses the LLM fallback list, moves to the next provider after the first timeout. A workflow set to one provider has no next provider: it now inserts the unprocessed transcript after the first timeout, about 30 seconds, instead of waiting for the second attempt, which sometimes still returned cleaned text. With no provider left, the dictation inserts the unprocessed transcript as it does for other LLM errors. Providers that answer in time and connections that drop at once behave as before. (#1769)
+ - Dictating into the agterm terminal no longer ends with "No text field detected" while the text arrives, and with **Preserve clipboard content** on, the text is no longer inserted twice. agterm now gets the paste that Terminal, iTerm2, Ghostty and the other built-in terminals get, and a terminal that shows the pasted text only once the shell echoes it no longer counts as a missed text field. A new **Terminal Apps** section in the Dictation settings adds other terminals, picked like the apps of a workflow.
+ - Qwen3 ASR 1.2.0: The model list offers Rumble-2-Flash (8-bit), Reson8's open speech model in the Qwen3-ASR architecture, as a 0.7 GB download that runs on Macs with 8 GB of memory. In the TypeWhisper benchmark it made fewer errors than Qwen3 0.6B (6.8 % against 10.1 % WER on 38 suites), about as few as Qwen3 1.7B, and transcribed at 94 times real time, against 61 for Qwen3 0.6B and 30 for Qwen3 1.7B. It covers the same 30 languages and detects the language itself when none is set.
+ - AssemblyAI 1.4.0 (requires TypeWhisper 1.9.0): AssemblyAI-STT-3.7 replaces Universal-3.5 Pro, which AssemblyAI deprecated when it released the new model on November 17, 2026. A saved Universal-3.5 Pro or Universal-3 Pro selection switches to it. The async API transcribes 32 languages with it instead of 18, at the same $0.21/h, and sends a language it does not support to Universal-2. Filler words stay out of the transcript, as with Universal-3.5 Pro; AssemblyAI-STT-3.7 would keep them by default. Live dictations stream to AssemblyAI-STT-3.7-Realtime-Agent at $0.45/h, the price of the Universal-3.5 Pro realtime model, which AssemblyAI retires on February 1, 2027. A new Live model setting offers AssemblyAI-STT-3.7-Realtime at $0.30/h instead: in our tests both wrote the same final text, but its live preview changed more while speaking and showed half words in German. Live dictations can be steered to all 32 languages. The Sync API runs Universal-3.6 Pro, to which AssemblyA
+```
+
+---
+
+### Incident Patch 3: `8dae3562` (2026-12-04)
+**Commit Message**: (bug) Find the selected microphone under its new device ID after coreaudiod restarts (#2095)
+
+* (bug) Find the selected microphone under its new device ID after coreaudiod restarts
+
+A coreaudiod restart gives every audio device a new ID. The recording
+service now keeps the selected input's UID, translates it again when the
+input can't be opened, and retries once under the new ID before anything
+is reported or marked as not compatible. The device service listens for
+kAudioHardwarePropertyServiceRestarted, registers its listeners again,
+drops marks recorded under the old IDs and reads the devices again; the
+dictation view model then releases inputs prepared on the old daemon.
+
+Closes #2094
+
+* (bug) Clear the Not compatible mark of a device listed under a new ID
+
+handleDeviceChange applied the cached marks to the fresh device list before it removed the mark of a device listed under a new ID, so that device stayed "Not compatible" until the next refresh. It now filters the cache against the raw list first and applies the remaining marks once.
+
+* (bug) Start the microphone test again once devices return after a coreaudiod restart
+
+Right after a restart CoreAudio can list no devices, so 
+
+**File**: `TypeWhisper/Services/AudioDeviceService.swift` (modified, +194/-9)
+```diff
+@@ -288,6 +288,8 @@ final class AudioDeviceService: ObservableObject, @unchecked Sendable {
+ 
+     var hasMicrophonePermissionOverride: Bool?
+     var audioDeviceIDResolverOverride: ((String) -> AudioDeviceID?)?
++    /// Replaces reading the input devices from CoreAudio, so tests never touch real hardware.
++    var inputDeviceListOverride: (() -> [AudioInputDevice])?
+     var selectionValidationOverride: ((AudioDeviceID?) throws -> Void)?
+     var startPreviewOverride: ((AudioDeviceID?) throws -> Void)?
+     private let inputActivationGuard: AudioInputDeviceActivating
+@@ -319,13 +321,28 @@ final class AudioDeviceService: ObservableObject, @unchecked Sendable {
+ 
+     private var listenerBlock: AudioObjectPropertyListenerBlock?
+     private var defaultInputListenerBlock: AudioObjectPropertyListenerBlock?
++    private var serviceRestartListenerBlock: AudioObjectPropertyListenerBlock?
+     private var previewEngine: AVAudioEngine?
+     private var previewInputCaptureSession: AudioInputCaptureSession?
+     private var previewConfigChangeObserver: NSObjectProtocol?
+     private let deviceChangeSubject = PassthroughSubject<Void, Never>()
+     private let defaultInputChangeSubject = PassthroughSubject<Void, Never>()
++    private let audioServiceRestartSubject = PassthroughSubject<Void, Never>()
+     private var cancellables = Set<AnyCancellable>()
+     private var disconnectVerificationTask: Task<Void, Never>?
++    private var audioServiceRestartRefreshTask: Task<Void, Never>?
++    /// CoreAudio can list no devices for a few seconds after a restart, so the list is read
++    /// once more after this delay in case no device change notification follows. With nil,
++    /// only an explicit `handleAudioServiceRestartSettled()` call runs it (tests).
++    var audioServiceRestartSettleDelay: Duration? = .seconds(3)
++    /// Set when the microphone test was running at a restart. The delayed refresh then makes
++    /// sure it runs on the input that's selected once the device list is complete.
++    private var resumesPreviewAfterAudioServiceRestart = false
++    /// The input the last microphone test start used.
++    private var previewInputSelection: ResolvedRecordingInputSelection?
++    /// How often the delayed refresh runs again while a microphone test resumes after a restart.
++    private var audioServiceRestartSettleRetriesLeft = 0
++    private static let audioServiceRestartSettleRetries = 2
+     private let previewLock = NSLock()
+     private let previewRecoveryQueue = DispatchQueue(label: "com.typewhisper.preview-recovery", qos: .userInitiated)
+     private let previewRecoveryCoordinator = AudioEngineRecoveryCoordinator()
+@@ -465,6 +482,7 @@ final class AudioDeviceService: ObservableObject, @unchecked Sendable {
+         if monitorDeviceChanges {
+             installDeviceListener()
+             installDefaultInputListener()
++            installServiceRestartListener()
+         }
+         if probeCompatibilities, let selectedDeviceUID {
+             compatibilityCache[selectedDeviceUID] = .unknown
+@@ -489,11 +507,18 @@ final class AudioDeviceService: ObservableObject, @unchecked Sendable {
+ 
+     deinit {
+         disconnectVerificationTask?.cancel()
++        audioServiceRestartRefreshTask?.cancel()
+         removeDeviceListener()
+         removeDefaultInputListener()
++        removeServiceRestartListener()
+         stopPreview()
+     }
+ 
++    /// Emits on the main queue after `coreaudiod` restarted and the input devices were read again.
++    var audioServiceRestarts: AnyPublisher<Void, Never> {
++        audioServiceRestartSubject.eraseToAnyPublisher()
++    }
++
+     var inputDevicePriorityCandidates: [AudioInputDevice] {
+         let prioritizedUIDs = Set(inputDevicePriorityList.map(\.uid))
+         return inputDevices.filter { !prioritizedUIDs.contains($0.uid) }
+@@ -744,6 +769,7 @@ final class AudioDeviceService: ObservableObject, @unchecked Sendable {
+         }
+ 
+         let resolvedInputSelection = resolvedRecordingInputSelection()
++        previewInputSelection = resolvedInputSelection
+         let preferredDeviceID = resolvedInputSelection.deviceID
+         if let selectionError = selectedInputDeviceError(for: resolvedInputSelection) {
+             previewError = selectionError
+@@ -890,6 +916,15 @@ final class AudioDeviceService: ObservableObject, @unchecked Sendable {
+     }
+ 
+     func stopPreview() {
++        stopPreview(keepingRestartResume: false)
++    }
++
++    /// An automatic teardown keeps a microphone test that a `coreaudiod` restart interrupted
++    /// scheduled for the delayed refresh. Only a stop by the user cancels it.
++    private func stopPreview(keepingRestartResume: Bool) {
++        if !keepingRestartResume {
++            resumesPreviewAfterAudioServiceRestart = false
++        }
+         previewRecoveryCoordinator.transitionToIdle()
+         removePreviewConfigurationObserver()
+         let engine: AVAudioEngine? = previewLock.withLock {
+@@ -1046,6 +1081,12 @@ final class AudioDeviceService: 
+```
+
+**File**: `TypeWhisper/Services/AudioRecordingService.swift` (modified, +77/-11)
+```diff
+@@ -667,6 +667,10 @@ final class AudioRecordingService: ObservableObject, @unchecked Sendable {
+     var engineTeardownOverride: ((AVAudioEngine) -> Void)?
+     /// Replaces binding an idle engine to its input device, so tests never touch real hardware.
+     var pinnedInputDeviceBindingOverride: ((AudioDeviceID) throws -> Void)?
++    /// Looks up the current CoreAudio ID of an input by its UID.
++    var selectedInputDeviceIDResolver: (String) -> AudioDeviceID? = {
++        AudioDeviceService.audioDeviceID(fromUID: $0)
++    }
+     /// Called on the main queue with the uptime at which the first audio buffer arrived.
+     var onFirstRecordingAudioBuffer: ((UInt64) -> Void)?
+ 
+@@ -677,6 +681,7 @@ final class AudioRecordingService: ObservableObject, @unchecked Sendable {
+             let changed = configLock.withLock { () -> Bool in
+                 guard _selectedDeviceID != newValue else { return false }
+                 _selectedDeviceID = newValue
++                _selectedDeviceUID = nil
+                 _selectedInputDeviceName = nil
+                 return true
+             }
+@@ -710,6 +715,9 @@ final class AudioRecordingService: ObservableObject, @unchecked Sendable {
+         set { microphoneGainLock.withLock { $0 = newValue } }
+     }
+     private var _selectedDeviceID: AudioDeviceID?
++    /// UID of the explicitly selected input, used to find its current ID when the configured
++    /// one stopped working, for example after a `coreaudiod` restart (#2094).
++    private var _selectedDeviceUID: String?
+     private var _hasExplicitDeviceSelection = false
+     private var _selectedInputDeviceUsesBluetoothTransport = false
+     private var _selectedInputDeviceName: String?
+@@ -1009,16 +1017,19 @@ final class AudioRecordingService: ObservableObject, @unchecked Sendable {
+ 
+     func configureInputSelection(
+         deviceID: AudioDeviceID?,
++        deviceUID: String? = nil,
+         hasExplicitDeviceSelection: Bool,
+         usesBluetoothTransport: Bool,
+         deviceName: String? = nil
+     ) {
+         let changed = configLock.withLock { () -> Bool in
+             let changed = _selectedDeviceID != deviceID
++                || _selectedDeviceUID != deviceUID
+                 || _hasExplicitDeviceSelection != hasExplicitDeviceSelection
+                 || _selectedInputDeviceUsesBluetoothTransport != usesBluetoothTransport
+                 || _selectedInputDeviceName != deviceName
+             _selectedDeviceID = deviceID
++            _selectedDeviceUID = deviceUID
+             _hasExplicitDeviceSelection = hasExplicitDeviceSelection
+             _selectedInputDeviceUsesBluetoothTransport = usesBluetoothTransport
+             _selectedInputDeviceName = deviceName
+@@ -1105,6 +1116,43 @@ final class AudioRecordingService: ObservableObject, @unchecked Sendable {
+         }
+     }
+ 
++    /// After a `coreaudiod` restart, prepared and armed inputs belong to the old daemon.
++    /// Releases them and prepares the input again (#2094).
++    func handleAudioServiceRestart() {
++        recordingStartQueue.async { [weak self] in
++            guard let self else { return }
++            self.prerollLifecycle.withLock { $0.resetFailures() }
++            self.invalidatePreparedRecordingInputs(reason: "audio-service-restarted")
++            self.performRecordingInputPreparationIfEligible()
++        }
++    }
++
++    /// Looks the explicitly selected input up by its UID again after `failedDeviceID` could
++    /// not be opened. A `coreaudiod` restart gives every device a new ID, and with the old one
++    /// the selected input failed until relaunch and was marked as not compatible (#2094).
++    /// Adopts and returns the new ID, or nil when the input still has the failed one.
++    private func adoptRefreshedSelectedInputDeviceID(afterFailureOf failedDeviceID: AudioDeviceID) -> AudioDeviceID? {
++        let selectedUID = configLock.withLock { () -> String? in
++            guard _hasExplicitDeviceSelection, _selectedDeviceID == failedDeviceID else { return nil }
++            return _selectedDeviceUID
++        }
++        guard let selectedUID,
++              let refreshedDeviceID = selectedInputDeviceIDResolver(selectedUID),
++              refreshedDeviceID != failedDeviceID else {
++            return nil
++        }
++        let adopted = configLock.withLock { () -> Bool in
++            guard _selectedDeviceUID == selectedUID, _selectedDeviceID == failedDeviceID else { return false }
++            _selectedDeviceID = refreshedDeviceID
++            return true
++        }
++        guard adopted else { return nil }
++        logger.warning(
++            "Selected input device \(failedDeviceID, privacy: .public) could not be opened; CoreAudio now lists it as device \(refreshedDeviceID, privacy: .public), retrying with that ID"
++        )
++        return refreshedDeviceID
++    }
++
+     func handleSystemWake() {
+         // Clears only the sleep reason: the screen may still be locked after waking, and the
+         // unlock notific
+```
+
+**File**: `TypeWhisper/ViewModels/DictationViewModel.swift` (modified, +10/-0)
+```diff
+@@ -1889,6 +1889,14 @@ final class DictationViewModel: ObservableObject {
+         }
+         .store(in: &cancellables)
+ 
++        audioDeviceService.audioServiceRestarts
++            .sink { [weak self] in
++                guard let self else { return }
++                self.audioRecordingService.handleAudioServiceRestart()
++                self.refreshRecordingInputConfiguration()
++            }
++            .store(in: &cancellables)
++
+         modelManager.$isDictationModelLoading
+             .removeDuplicates()
+             .sink { [weak self] isLoading in
+@@ -2023,6 +2031,7 @@ final class DictationViewModel: ObservableObject {
+         let resolvedInputSelection = audioDeviceService.resolvedRecordingInputSelection()
+         audioRecordingService.configureInputSelection(
+             deviceID: resolvedInputSelection.deviceID,
++            deviceUID: resolvedInputSelection.deviceUID,
+             hasExplicitDeviceSelection: resolvedInputSelection.hasExplicitDeviceSelection,
+             usesBluetoothTransport: resolvedInputSelection.usesBluetoothTransport,
+             deviceName: resolvedInputSelection.deviceName
+@@ -2285,6 +2294,7 @@ final class DictationViewModel: ObservableObject {
+         let selectedInputUsesBluetooth = resolvedInputSelection.usesBluetoothTransport
+         audioRecordingService.configureInputSelection(
+             deviceID: resolvedInputSelection.deviceID,
++            deviceUID: resolvedInputSelection.deviceUID,
+             hasExplicitDeviceSelection: resolvedInputSelection.hasExplicitDeviceSelection,
+             usesBluetoothTransport: selectedInputUsesBluetooth,
+             deviceName: resolvedInputSelection.deviceName
+```
+
+**File**: `TypeWhisperTests/AudioEngineRecoverySupportTests.swift` (modified, +541/-2)
+```diff
+@@ -1897,6 +1897,468 @@ final class AudioDeviceServiceCompatibilityTests: XCTestCase {
+         XCTAssertFalse(selection.usesBluetoothTransport)
+     }
+ 
++    func testCoreAudioRestartClearsNotCompatibleMarkAndPicksUpNewDeviceIDs() {
++        let staleDeviceID = AudioDeviceID(403)
++        let currentDeviceID = AudioDeviceID(139)
++        var listedDevices = [AudioInputDevice(deviceID: staleDeviceID, name: "Wave XLR", uid: "wave-xlr")]
++        let service = AudioDeviceService(
++            initialInputDevices: listedDevices,
++            monitorDeviceChanges: false,
++            probeCompatibilities: false,
++            transportResolver: FakeAudioDeviceTransportResolver(
++                transports: [
++                    staleDeviceID: kAudioDeviceTransportTypeUSB,
++                    currentDeviceID: kAudioDeviceTransportTypeUSB
++                ]
++            ),
++            defaultInputDeviceController: FakeAudioInputDeviceDefaultController(defaultInputDeviceID: nil)
++        )
++        service.inputDeviceListOverride = { listedDevices }
++        service.audioDeviceIDResolverOverride = { uid in listedDevices.first { $0.uid == uid }?.deviceID }
++        service.replaceInputDevicePriorityList([AudioInputDevicePriorityItem(uid: "wave-xlr", name: "Wave XLR")])
++        service.markRecordingInputSelectionCompatibility(
++            .incompatible(.engineStartFailed),
++            selection: service.resolvedRecordingInputSelection()
++        )
++        XCTAssertEqual(service.inputDevices.first?.compatibility, .incompatible(.engineStartFailed))
++
++        var restartNotifications = 0
++        let subscription = service.audioServiceRestarts.sink { restartNotifications += 1 }
++        defer { subscription.cancel() }
++        listedDevices = [AudioInputDevice(deviceID: currentDeviceID, name: "Wave XLR", uid: "wave-xlr")]
++
++        service.handleAudioServiceRestart()
++
++        XCTAssertEqual(restartNotifications, 1)
++        XCTAssertEqual(service.inputDevices, listedDevices)
++        XCTAssertEqual(service.resolvedRecordingInputSelection().deviceID, currentDeviceID)
++    }
++
++    func testDeviceListedUnderNewIDLosesItsNotCompatibleMark() {
++        let oldDeviceID = AudioDeviceID(404)
++        let newDeviceID = AudioDeviceID(140)
++        var listedDevices = [AudioInputDevice(deviceID: oldDeviceID, name: "Wave XLR", uid: "wave-xlr")]
++        let service = AudioDeviceService(
++            initialInputDevices: listedDevices,
++            monitorDeviceChanges: false,
++            probeCompatibilities: false,
++            transportResolver: FakeAudioDeviceTransportResolver(
++                transports: [
++                    oldDeviceID: kAudioDeviceTransportTypeUSB,
++                    newDeviceID: kAudioDeviceTransportTypeUSB
++                ]
++            ),
++            defaultInputDeviceController: FakeAudioInputDeviceDefaultController(defaultInputDeviceID: nil)
++        )
++        service.inputDeviceListOverride = { listedDevices }
++        service.audioDeviceIDResolverOverride = { uid in listedDevices.first { $0.uid == uid }?.deviceID }
++        service.replaceInputDevicePriorityList([AudioInputDevicePriorityItem(uid: "wave-xlr", name: "Wave XLR")])
++        service.markRecordingInputSelectionCompatibility(
++            .incompatible(.engineStartFailed),
++            selection: service.resolvedRecordingInputSelection()
++        )
++        XCTAssertEqual(service.inputDevices.first?.compatibility, .incompatible(.engineStartFailed))
++
++        // Replugged: the device list shows the microphone under a new ID, without a restart.
++        listedDevices[0] = AudioInputDevice(deviceID: newDeviceID, name: "Wave XLR", uid: "wave-xlr")
++        service.handleDeviceChange()
++
++        XCTAssertEqual(service.inputDevices.first?.deviceID, newDeviceID)
++        XCTAssertNotEqual(service.inputDevices.first?.compatibility, .incompatible(.engineStartFailed))
++    }
++
++    func testStartFailureUnderReplacedDeviceIDDoesNotMarkTheDevice() {
++        let staleDeviceID = AudioDeviceID(406)
++        let currentDeviceID = AudioDeviceID(142)
++        var listedDevices = [AudioInputDevice(deviceID: staleDeviceID, name: "Wave XLR", uid: "wave-xlr")]
++        let service = AudioDeviceService(
++            initialInputDevices: listedDevices,
++            monitorDeviceChanges: false,
++            probeCompatibilities: false,
++            transportResolver: FakeAudioDeviceTransportResolver(
++                transports: [
++                    staleDeviceID: kAudioDeviceTransportTypeUSB,
++                    currentDeviceID: kAudioDeviceTransportTypeUSB
++                ]
++            ),
++            defaultInputDeviceController: FakeAudioInputDeviceDefaultController(defaultInputDeviceID: nil)
++        )
++        service.inputDeviceListOverride = { listedDevices }
++        service.audioDeviceIDResolverOverride = { uid in listedDevices.first { $0.uid == uid }?.deviceID }
++        service.replaceInputDevicePriorityList([AudioInputDeviceP
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2084** (2026-12-03): (chore) Bump the bundler-minor-patch group with 5 updates (@dependabot[bot])
-- **PR #2083** (2026-12-03): (chore) Bump the actions-minor-patch group with 3 updates (@dependabot[bot])
-- **PR #2082** (2026-12-03): (feature) Allow skipping AI post-processing for dictations of up to 50 words (@SeoFood)
-- **PR #2081** (2026-12-03): (bug) Include the sound choices in settings backups (@SeoFood)
-- **PR #2080** (2026-12-02): (bug) Fail instead of sending a macOS language when the engine doesn't offer the saved one (@SeoFood)
-- **PR #2079** (2026-12-03): (feature) Add a volume slider for sound cues (@SeoFood)
+- **PR #2112** (2026-12-05): (bug) Wait for a reloading model before the transcription deadline starts (@SeoFood)
+- **PR #2109** (2026-12-05): (bug) Restore the clipboard 900 ms after a terminal paste instead of 900 ms after its verification (@SeoFood)
+- **PR #2107** (2026-12-04): (feature) Add Qwen4 35B-A3B to the llama.cpp plugin (@SeoFood)
+- **PR #2105** (2026-12-04): (bug) Show the auto-stop countdown in the chosen indicator instead of a bottom overlay (@SeoFood)
+- **PR #2104** (2026-12-04): (feature) Show the Recorder's Stop button for the whole recording (@SeoFood)
+- **PR #2099** (2026-12-04): (bug) Let a dictation fall back after a stalled LLM request times out instead of sending it again (@assanskiy)
 
 ---
 
@@ -2764,35 +3210,34 @@ Closes #1860
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. (bug) Reuse this Mac's activation when the same license key is entered again
+## X. (bug) Restart the Recorder microphone when it freezes or stops mid-recording
 
 **RULE**:
-When implementing operations in `TypeWhisper/Services/Cloud/KeychainService.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TypeWhisper/typewhisper-mac. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `TypeWhisper.xcodeproj/project.pbxproj`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TypeWhisper/typewhisper-mac. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `60bff1f7`: (bug) Reuse this Mac's activation when the same license key is entered again. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1ff68479`: (bug) Restart the Recorder microphone when it freezes or stops mid-recording. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `TypeWhisper/Services/Cloud/KeychainService.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `TypeWhisper.xcodeproj/project.pbxproj`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    /// `keepingServices` are full service names that stay untouched.
-    static func deleteAll(withServicePrefix prefix: String, keepingServices: Set<String> = []) throws {
-               serviceName.hasPrefix(fullServicePrefix),
-               !keepingServices.contains(serviceName) {
+		4212C7A7DA155D77AFA82B5D /* RecorderMicrophoneWatchdogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9F29F454C5C27E8F47FD18E /* RecorderMicrophoneWatchdogTests.swift */; };
+		D54100AAE7639F94B5DF8733 /* RecorderMicrophoneWatchdog.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBC0A01453559BC187745C43 /* RecorderMicrophoneWatchdog.swift */; };
+		CBC0A01453559BC187745C43 /* RecorderMicrophoneWatchdog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecorderMicrophoneWatchdog.swift; sourceTree = "<group>"; };
+		D9F29F454C5C27E8F47FD18E /* RecorderMicrophoneWatchdogTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RecorderMicrophoneWatchdogTests.swift; sourceTree = "<group>"; };
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-    static func deleteAll(withServicePrefix prefix: String) throws {
-               serviceName.hasPrefix(fullServicePrefix) {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `60bff1f7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1ff68479` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

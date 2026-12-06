@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T00:00:47.463Z",
-  "total_records": 3457,
+  "last_updated": "2026-12-06T00:14:27.323Z",
+  "total_records": 3459,
   "domains": {
     "A": {
       "total": 34,
@@ -2068,7 +2068,7 @@
       ]
     },
     "H": {
-      "total": 851,
+      "total": 853,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2920,7 +2920,9 @@
         "DOM-H-9ED8140F",
         "domain_intelligence-technical-construction-intelligence-kividbio-kividb-core-invariants",
         "DOM-H-4F509766",
-        "domain_intelligence-technical-construction-intelligence-kividbio-kividb-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-kividbio-kividb-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-typewhisper-typewhisper-mac-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-typewhisper-typewhisper-mac-learnings-core-i"
       ]
     },
     "I": {
@@ -10121,8 +10123,8 @@
       "title": "Technical Construction Intelligence: Mintplex-Labs/anything-llm Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mintplex-labs-anything-llm-technical-construction-intelligence-mintplex-labs-any.md",
       "repository": "Mintplex-Labs/anything-llm",
-      "content_hash": "4d4af807013a0f0e3febe3ed8679f1442926de787e4bc8ca6a5a6748bbf7e27e",
-      "created_at": "2026-11-24T18:52:04.080Z"
+      "content_hash": "d2d06285d0d34c12b9528de9c8962be2435be0d72e8cc95a6d4bbdeebc370d62",
+      "created_at": "2026-12-06T00:14:20.640Z"
     },
     "DOM-D-AFA4F352": {
       "record_id": "DOM-D-AFA4F352",
@@ -16674,8 +16676,8 @@
       "title": "Research & Knowledge Intelligence: google/gemma-4-26B-A4B-it Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-gemma-4-26b-a4b-it-research-knowledge-intelligence-google-gemma-4-26b-.md",
       "repository": "google/gemma-4-26B-A4B-it",
-      "content_hash": "1331d0cb11fd7faf50abca48a4c28d4636be59db0bfe7ab088ca0887113664e0",
-      "created_at": "2026-12-02T02:09:20.763Z"
+      "content_hash": "52d2ce24dc1074ef7aaa81d8c25e06aa697c4099c973d05be1267900dddde96b",
+      "created_at": "2026-12-06T00:14:05.418Z"
     },
     "domain_intelligence-deployment-operations-intelligence-bahdotsh-wrkflw-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-bahdotsh-wrkflw-core-invariants",
@@ -16761,8 +16763,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-gemma-4-26b-a4b-it-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-gemma-4-26b-a4b-it-learnings-research-knowledge-intelligence-hf-google.md",
       "repository": "hf-google-gemma-4-26b-a4b-it-learnings",
-      "content_hash": "052d0113cc584083975d186fa3e5b70a85a78172c56f1adf2e80feeb21ec0659",
-      "created_at": "2026-12-02T02:09:32.222Z"
+      "content_hash": "574ce68e6895b2de8d898de131f1a3e59a8d0af1d8829cb5940936e838694b4c",
+      "created_at": "2026-12-06T00:14:26.082Z"
     },
     "domain_intelligence-technical-construction-intelligence-czy0729-bangumi-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-czy0729-bangumi-learnings-core-invariants",
@@ -25138,8 +25140,8 @@
       "title": "Technical Construction Intelligence: oxc-project/oxc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-technical-construction-intelligence-oxc-project-oxc-core-invaria.md",
       "repository": "oxc-project/oxc",
-      "content_hash": "96faa05476905f35caf4fc5f81e597bf4b6f4fcafea51727723084f11690a100",
-      "created_at": "2026-12-04T18:40:10.082Z"
+      "content_hash": "894d3e383089484cc757961b965fefd3fd0abd0e8c8ec93dc60edcda6a440e62",
+      "created_at": "2026-12-06T00:14:09.736Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -25147,8 +25149,8 @@
       "title": "Technical Construction Intelligence: oxc-project-oxc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-learnings-technical-construction-intelligence-oxc-project-oxc-le.md",
       "repository": "oxc-project-oxc-learnings",
-      "content_hash": "b217218ddec75aa61eed5da442996d507590424705471c715df12eaa12e0b2cf",
-      "created_at": "2026-12-04T18:40:16.103Z"
+      "content_hash": "0b5a416ec3f44408c2944f8c7731a7917c137eaa2c1b5c4e1ab72841414decfd",
+      "created_at": "2026-12-06T00:14:25.146Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-core-invariants",
@@ -59931,6 +59933,24 @@
       "repository": "kividbio-kividb-learnings",
       "content_hash": "a17a75e7c097bae8309a6469784fbb33936679d02165cf53e41f0dddea521338",
       "created_at": "2026-12-05T23:39:19.968Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-typewhisper-typewhisper-mac-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-typewhisper-typewhisper-mac-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: TypeWhisper/typewhisper-mac Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-typewhisper-typewhisper-mac-technical-construction-intelligence-typewhisper-type.md",
+      "repository": "TypeWhisper/typewhisper-mac",
+      "content_hash": "8e4e9d6711c18a056b25ecf4de508663574dd642795f2f49991d1de6767ac393",
+      "created_at": "2026-12-06T00:14:13.987Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-typewhisper-typewhisper-mac-learnings-core-i": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-typewhisper-typewhisper-mac-learnings-core-i",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: typewhisper-typewhisper-mac-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-typewhisper-typewhisper-mac-learnings-technical-construction-intelligence-typewh.md",
+      "repository": "typewhisper-typewhisper-mac-learnings",
+      "content_hash": "775fb534b352960a9a236b1d61e6ca7db4eadfee32cc2140f1d367d80cea4562",
+      "created_at": "2026-12-06T00:14:27.323Z"
     }
   }
 }

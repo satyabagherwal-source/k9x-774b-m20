@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oxc-project-oxc-learnings.md`  
 > **Source**: github ([https://github.com/oxc-project/oxc](https://github.com/oxc-project/oxc))  
-> **Source Version**: `fb74db26`  
+> **Source Version**: `6586d515`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T18:40:07.926Z  
+> **Timestamp**: 2026-12-06T00:14:07.571Z  
 > **Learning ID**: `learn-github-oxc-project-oxc`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oxc-project-oxc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oxc-project/oxc](https://github.com/oxc-project/oxc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T18:40:07.920Z  
+> **Harvest Timestamp**: 2026-12-06T00:14:07.565Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ⚓ A collection of high-performance JavaScript tools.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 23763 stars
+- **Stars / Engagement**: 23792 stars
 
 ---
 
@@ -1067,17 +1067,11 @@ impl ConfigScopes {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #30801** (2026-12-04): **perf(codegen): avoid duplicate precedence lookups in `BinaryExpressionVisitor`**
-  *Symptoms*: `BinaryExpressionVisitor::check_and_prepare` previously looked up `e.operator().precedence()` for the wrapping check, then called `self.operator.lower_precedence()` twice and `self.operator.precedence()` again for associativity. In release builds (`rustc 1.100.1`, aarch64), LLVM emitted two separate indirect jump tables (`LJTI72_0` and `LJTI72_1`) for the `lower_precedence()` calls plus a duplicate 22-byte precedence table lookup.  Reuse `operator.precedence()`, derive the adjacent lower `Precedence` directly from it via an exhaustive match (which LLVM folds to `sub w2, w25, #1`), and fold `**` right-associativity into the existing `BinaryOperator::Exponential` match arm.  ## Before / After Assembly  `cargo rustc -p oxc_codegen --release --lib -- --emit=asm` (`BinaryExpressionVisitor::gen_expr` with `check_and_prepare` inlined, aarch64):  ### Before (715 lines, 2 indirect jump tables + 2 precedence lookup tables)  ```asm LBB72_11: 	mov	w2, #11 	adr	x8, LBB72_12 	ldrb	w9, [x17, x25]               ; LJTI72_0: 1st lower_precedence() 	add	x8, x8, x9, lsl #2 	br	x8 LBB72_12: 	mov	w2, #12 LBB72_13: 	strb	w2, [sp, #36]                ; self.left_precedence 	mov	w9, #11 	mov	x10, x25 	adr	x14, LBB72_14 	ldrb	w8, [x0, x25]                ; LJTI72_1: 2nd lower_precedence() 	add	x14, x14, x8, lsl #2 	mov	x11, x25 	mov	x12, x25 	mov	x13, x25 	mov	x8, x25 	br	x14 ... LBB72_38: 	strb	w9, [sp, #37]                ; self.right_precedence 	cmp	w8, #13 	b.gt	LBB72_41 	b.lo	LBB72_45 	mov	w2, #1
-  **Post-Mortem & Fix Analysis**:
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"d3b31ae18e3fb2b74ece9fb10b4dd1f3e6a9664e","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-04T17:01:36.417764Z">2026-12-04T17:01:36.417764Z</relative-time> | `d3b31ae` | PR opened |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as ready - Comm
-  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance** > [!WARNING] > oxc-project has exceeded the Hobby plan limit of 5 active contributors. [Upgrade your plan](https://app.codspeed.io/settings/organizations/oxc-project/billing?utm_source=github&utm_medium=comment-v2&utm_content=contributor_cap) or [apply to the open source program](https://app.codspeed.io/oss-program-application?owner=oxc-project&utm_source=github&utm_medium=comment-v2&utm_content=contributor_cap) by December 18, 2026 to keep using CodSpeed.    `✅ 86` untouched benchmarks   `⏩ 24` skipped benchmarks[^skipped]        ---  <sub>Comparing <code>codex/codegen-binary-lower-precedence</code> (d3b31ae) with <code>main</code> (1439958)</sub>  <a href="https://app.codspeed.io/oxc-project/oxc/branches/codex%2Fcodegen-binary-lower-precedence?utm_source=github&utm_medium=comment-v2&utm_content=button">   <picture>     <source media="(prefers-color-scheme: dark)" srcset="https://codspee
+- **Issue #30828** (2026-12-05): **fix(react-compiler): infer primitive binary operands for call results**
+  *Symptoms*: ## Summary  - Infer `Type::Primitive` for operands of coercing binary operators (including `>>>`) when the operand's unresolved type variable comes from an eligible call return (`CallExpression`, `MethodCall`, or `TaggedTemplateExpression`). - Stops calls such as `Date.now()` and `performance.now()` used in comparisons or arithmetic from being treated as potentially allocating and cached behind a memo sentinel.  ```jsx // Input export function Countdown({ deadline }) {   const isOpen = Date.now() < deadline;   return <span data-open={isOpen} />; } ```  ```jsx // Before: Date.now() is memoized behind a sentinel and never recomputes if ($[0] === Symbol.for("react.memo_cache_sentinel")) {   t1 = Date.now();   $[0] = t1; } else {   t1 = $[0]; } const isOpen = t1 < deadline;  // After: recomputed on every render const isOpen = Date.now() < deadline; ```  ## Details  - `Unifier` tracks call-return type variables (`call_return_type_ids`) only when the callee does not alias a non-call type variable, preserving mutation tracking for mutable-branch values read from properties or callbacks (e.g. `fixtures/sprout/arithmetic-coercion-mutable-branch.js`). - Coerced binary operand type IDs are recorded during `generate` and resolved only when materializing non-return identifier types in `apply_function`, skipping `func.returns`. This prevents `Type::Primitive` from flowing through `substitutions`, collapsing `Phi`s, or turning inner-function return signatures into `ValueKind::Primitive` in 
 
-- **Issue #30795** (2026-12-04): **perf(parser): use lexer-only lookahead in cover parameter checks**
-  *Symptoms*: Replaces `self.lookahead` with `self.lexer.checkpoint()` and `self.lexer.next_token()` in `parse_cover_element` (for optional `async`/`await`/`yield` parameters) and `is_optional_rest_parameter`. For `async`/`await`/`yield`, this also avoids peeking `?` and immediately re-lexing it inside `lookahead`.  
-  **Post-Mortem & Fix Analysis**:
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"5842c53d28ef39a060e6b1137b0974c172b0c3b5","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-04T11:50:18.319874Z">2026-12-04T11:50:18.319874Z</relative-time> | `5842c53` | Draft marked ready |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as rea
-  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance** > [!WARNING] > oxc-project has exceeded the Hobby plan limit of 5 active contributors. [Upgrade your plan](https://app.codspeed.io/settings/organizations/oxc-project/billing?utm_source=github&utm_medium=comment-v2&utm_content=contributor_cap) or [apply to the open source program](https://app.codspeed.io/oss-program-application?owner=oxc-project&utm_source=github&utm_medium=comment-v2&utm_content=contributor_cap) by December 18, 2026 to keep using CodSpeed.    `✅ 91` untouched benchmarks   `⏩ 19` skipped benchmarks[^skipped]        ---  <sub>Comparing <code>codex/parser-lexer-lookahead-cover-params</code> (5842c53) with <code>codex/parser-lexer-lookahead-for-using</code> (e653146)</sub>  <a href="https://app.codspeed.io/oxc-project/oxc/branches/codex%2Fparser-lexer-lookahead-cover-params?utm_source=github&utm_medium=comment-v2&utm_content=button">   <picture>     <source media="(prefers-co
+- **Issue #30827** (2026-12-05): **perf(allocator): hoist locals in `Vec::extend_desugared` and specialize `extend_from_slice` / `Extend<&T>`**
+  *Symptoms*: ## Summary  - Hoist `ptr`, `len`, and `cap` into locals in `Vec::extend_desugared`, syncing `self.len` only before `reserve_slow` and on loop exit (safe because `oxc_allocator::Vec` forbids `Drop` elements at compile time). Move `iterator.size_hint()` into the cold branch so `reserve_slow` no longer borrows `&iterator` (avoiding per-element iterator stack spills and monomorphizing `reserve_slow` per iterator type). - Specialize `Vec::extend_from_slice` to reserve once and clone into `&mut [MaybeUninit<T>]` via a separate `#[inline(always)]` helper with slice parameters so LLVM emits `noalias` metadata, letting trivial `Clone` impls lower to `memcpy` and eliminating per-element capacity checks and length stores. - Specialize `Extend<&T>` to reserve `size_hint().0` upfront and copy into `&mut [MaybeUninit<T>]` via a separate `#[inline(always)]` helper (`noalias`), with an out-of-line cold `extend_tail` fallback for inaccurate `size_hint` implementations, allowing slice iterators to vectorize without per-element capacity or overlap checks.  ### Assembly (`aarch64-apple-darwin`, `rustc 1.100.1 -C opt-level=3 -C panic=abort`)  Probes:  ```rust #[derive(Clone)] pub enum Elem {     A,     B(u64),     C(u32, u32), }  #[unsafe(no_mangle)] pub fn extend_filter<'a>(v: &mut Vec<'a, u32>, src: &[u32]) {     v.extend(src.iter().copied().filter(|&x| x != 0)); }  #[unsafe(no_mangle)] pub fn extend_slice_clone<'a>(v: &mut Vec<'a, Elem>, src: &[Elem]) {     v.extend_from_slice(src); }  #[unsaf
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1094,227 +1088,984 @@ impl ConfigScopes {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `64eeab6a` (2026-12-04)
-**Commit Message**: fix(linter/eslint/no-unused-vars): report discarded self-updates in loop bodies (#30785)
+### Incident Patch 1: `27bfdfb8` (2026-12-05)
+**Commit Message**: fix(linter/react/forward-ref-uses-ref): preserve syntax when adding ref or unwrapping forwardRef (#29804)
+
+Both suggestions could produce invalid code:
+
+- "add `ref` parameter" rebuilds the parameter list as text. It strips
+the `)`, trailing whitespace and a trailing `,`, then appends `, ref)`.
+When a comment follows the parameter, the `,` isn't stripped and a
+second comma is added (`(a,/* c */, ref)`), or the new `, ref)` ends up
+inside a line comment (`(a // c, ref)`) and the closing `)` is gone.
+- "remove `forwardRef` wrapper" replaces the call with the function. An
+arrow function with parenthesized parameters starts with `(`, so at the
+start of a statement it continues the previous line:
+`foo\nforwardRef((a) => {})` became `foo\n(a) => {}`.
+
+### Example
+
+Input (`example.js`):
+
+```js
+forwardRef(function (
+  props, // InputProps
+) {
+  return null
+})
+```
+
+Run `oxlint --react-plugin -A all -D react/forward-ref-uses-ref
+--fix-suggestions example.js`, then `node --check example.js`.
+
+When there are two suggestions, the CLI applies the first one, which
+removes the wrapper. So this example uses an anonymous function in
+statement position, where removing the wrapper isn't offered (#1538
+
+**File**: `apps/oxlint/src/lsp/snapshots/fixtures_lsp_multiple_suggestions@forward_ref.ts.snap` (modified, +3/-3)
+```diff
+@@ -44,14 +44,14 @@ TextEdit: TextEdit {
+     range: Range {
+         start: Position {
+             line: 0,
+-            character: 11,
++            character: 17,
+         },
+         end: Position {
+             line: 0,
+-            character: 18,
++            character: 17,
+         },
+     },
+-    new_text: "(props, ref)",
++    new_text: ", ref",
+ }
+ 
+ 
+```
+
+**File**: `crates/oxc_linter/src/rules/react/forward_ref_uses_ref.rs` (modified, +26/-15)
+```diff
+@@ -7,7 +7,11 @@ use oxc_macros::declare_oxc_lint;
+ use oxc_span::{GetSpan, Span};
+ 
+ use crate::{
+-    AstNode, ast_util::outermost_paren_parent, context::LintContext, fixer::RuleFixer, rule::Rule,
++    AstNode,
++    ast_util::{could_be_asi_hazard, outermost_paren_parent},
++    context::LintContext,
++    fixer::RuleFixer,
++    rule::Rule,
+ };
+ 
+ fn forward_ref_uses_ref_diagnostic(span: Span) -> OxcDiagnostic {
+@@ -119,24 +123,25 @@ fn check_forward_ref_inner<'a>(
+     };
+ 
+     let add_ref_parameter_fix = |fixer: RuleFixer<'_, 'a>| {
+-        let fixed = ctx.source_range(params.span);
+-        // remove the trailing `)` and `,` if they exist
+-        let fixed = fixed.strip_suffix(')').unwrap_or(fixed).trim_end();
+-        let mut fixed = fixed.strip_suffix(',').unwrap_or(fixed).to_string();
+-
+-        if !fixed.starts_with('(') {
+-            fixed.insert(0, '(');
+-        }
+-        fixed.push_str(", ref)");
+-
+-        fixer.replace(params.span, fixed).with_message("add `ref` parameter")
++        let param = &params.items[0];
++        let fix = if ctx.source_range(params.span).starts_with('(') {
++            fixer.insert_text_after(param, ", ref")
++        } else {
++            fixer.replace(param.span, format!("({}, ref)", ctx.source_range(param.span)))
++        };
++        fix.with_message("add `ref` parameter")
+     };
+ 
+     if can_remove_forward_ref {
+         ctx.diagnostics_with_multiple_fixes(
+             forward_ref_uses_ref_diagnostic(span),
+             (FixKind::Suggestion, |fixer: RuleFixer<'_, 'a>| {
+-                fixer.replace_with(call_expr, exp).with_message("remove `forwardRef` wrapper")
++                let text = ctx.source_range(exp.span());
++                let semi =
++                    if text.starts_with('(') && could_be_asi_hazard(node, ctx) { ";" } else { "" };
++                fixer
++                    .replace(call_expr.span, format!("{semi}{text}"))
++                    .with_message("remove `forwardRef` wrapper")
+             }),
+             (FixKind::Suggestion, add_ref_parameter_fix),
+         );
+@@ -267,9 +272,15 @@ fn test() {
+             .into(),
+         // Anonymous functions in statement context - one fix (add ref only)
+         ("forwardRef(function (a) {})", "forwardRef(function (a, ref) {})").into(),
+-        ("forwardRef(function(a,) {})", "forwardRef(function(a, ref) {})").into(),
+-        ("forwardRef(function(a, ) {})", "forwardRef(function(a, ref) {})").into(),
++        ("forwardRef(function(a,) {})", "forwardRef(function(a, ref,) {})").into(),
++        ("forwardRef(function(a, ) {})", "forwardRef(function(a, ref, ) {})").into(),
+         ("React.forwardRef(function(a) {})", "React.forwardRef(function(a, ref) {})").into(),
++        ("forwardRef(function(a,/* c */) {})", "forwardRef(function(a, ref,/* c */) {})").into(),
++        ("forwardRef(function(a // c\n) {})", "forwardRef(function(a, ref // c\n) {})").into(),
++        ("forwardRef(function(a, // c\n) {})", "forwardRef(function(a, ref, // c\n) {})").into(),
++        ("foo\nforwardRef((a) => {})", ("foo\n;(a) => {}", "foo\nforwardRef((a, ref) => {})"))
++            .into(),
++        ("foo\nforwardRef(a => {})", ("foo\na => {}", "foo\nforwardRef((a, ref) => {})")).into(),
+     ];
+ 
+     Tester::new(ForwardRefUsesRef::NAME, ForwardRefUsesRef::PLUGIN, pass, fail)
+```
+
+---
+
+### Incident Patch 2: `23e50057` (2026-12-05)
+**Commit Message**: fix(linter/unicorn/prefer-at): preserve optional chaining in fixes (#30711)
+
+The `unicorn/prefer-at` autofix dropped optional chaining: `oxlint
+--fix` rewrote `list?.[list.length - 1]` to `list.at(-1)`. When `list`
+is `undefined` or `null`, the original expression evaluates to
+`undefined`, but the fixed code throws `TypeError: Cannot read
+properties of undefined (reading 'at')` — a fix that changes program
+behavior.
+
+The replaced span of an optional computed member covers the `?.`, but
+the fix builders always re-emitted a plain `.at(...)`.
+`create_at_fix`/`create_at_fix_with_arg` now take the rewritten
+expression's optionality and re-emit `?.at(...)` when the original was
+optional-chained. All fix sites thread the actual flag:
+`array?.[array.length - N]`, `array?.[0]`/`array?.[5 + 9]` under
+`checkAllIndexAccess`, `string?.charAt(...)`, and `array?.slice(-N)[0]`.
+Optional lodash forms (`_.last?.(array)`, `_?.last(array)`) are now
+skipped, matching upstream, since rewriting them would drop the
+chaining.
+
+Input:
+
+```js
+const list = undefined;
+console.log(list?.[list.length - 1]);
+```
+
+(playground for this example:
+https://playground.oxc.rs/?t=lint&code=const+list+%3D+undefined%3B%0Aco
+
+**File**: `crates/oxc_linter/src/rules/unicorn/prefer_at.rs` (modified, +70/-7)
+```diff
+@@ -164,6 +164,7 @@ impl PreferAt {
+                             computed.object.span(),
+                             computed.span(),
+                             negative_value,
++                            computed.optional,
+                         )
+                     },
+                 );
+@@ -177,7 +178,13 @@ impl PreferAt {
+                     return fixer.noop();
+                 }
+ 
+-                create_at_fix(&fixer, computed.object.span(), computed.span(), index)
++                create_at_fix(
++                    &fixer,
++                    computed.object.span(),
++                    computed.span(),
++                    index,
++                    computed.optional,
++                )
+             });
+         } else if self.check_all_index_access
+             && is_addition_index_expression(&computed.expression)
+@@ -196,6 +203,7 @@ impl PreferAt {
+                             computed.object.span(),
+                             computed.span(),
+                             fixer.source_range(computed.expression.span()),
++                            computed.optional,
+                         )
+                     },
+                 );
+@@ -302,14 +310,28 @@ impl PreferAt {
+             && is_same_expression(static_member.object.get_inner_expression(), object, ctx)
+         {
+             ctx.diagnostic_with_fix(prefer_at_diagnostic(call_expr.span, "charAt()"), |fixer| {
+-                create_at_fix(&fixer, static_member.object.span(), call_expr.span, negative_value)
++                // `string?.charAt(string.length - 1)` must become
++                // `string?.at(-1)`, preserving the optional chaining.
++                create_at_fix(
++                    &fixer,
++                    static_member.object.span(),
++                    call_expr.span,
++                    negative_value,
++                    static_member.optional,
++                )
+             });
+         } else if check_all_index_access {
+             if let Some(index) = get_positive_index(arg) {
+                 ctx.diagnostic_with_fix(
+                     prefer_at_diagnostic(call_expr.span, "charAt()"),
+                     |fixer| {
+-                        create_at_fix(&fixer, static_member.object.span(), call_expr.span, index)
++                        create_at_fix(
++                            &fixer,
++                            static_member.object.span(),
++                            call_expr.span,
++                            index,
++                            static_member.optional,
++                        )
+                     },
+                 );
+             } else {
+@@ -488,7 +510,15 @@ impl PreferAt {
+                 if is_arguments_object(&static_member.object) {
+                     return fixer.noop();
+                 }
+-                create_at_fix(&fixer, static_member.object.span(), computed.span(), value)
++                // `array?.slice(-1)[0]` must become `array?.at(-1)`, preserving
++                // the optional chaining on the slice member.
++                create_at_fix(
++                    &fixer,
++                    static_member.object.span(),
++                    computed.span(),
++                    value,
++                    static_member.optional,
++                )
+             });
+             return true;
+         }
+@@ -730,8 +760,9 @@ fn create_at_fix(
+     object_span: Span,
+     full_span: Span,
+     index: i64,
++    is_optional: bool,
+ ) -> RuleFix {
+-    create_at_fix_with_arg(fixer, object_span, full_span, &index.to_string())
++    create_at_fix_with_arg(fixer, object_span, full_span, &index.to_string(), is_optional)
+ }
+ 
+ fn create_slice_at_fix(
+@@ -743,7 +774,7 @@ fn create_slice_at_fix(
+     if full_span.start < object_span.start {
+         fixer.replace(full_span, format!("({}.at({index}))", fixer.source_range(object_span)))
+     } else {
+-        create_at_fix(fixer, object_span, full_span, index)
++        create_at_fix(fixer, object_span, full_span, index, false)
+     }
+ }
+ 
+@@ -752,8 +783,12 @@ fn create_at_fix_with_arg(
+     object_span: Span,
+     full_span: Span,
+     argument: &str,
++    is_optional: bool,
+ ) -> RuleFix {
+-    let new_code = format!("{}.at({})", fixer.source_range(object_span), argument);
++    // For an optional computed member (`array?.[index]`), the replaced span
++    // covers the `?.`, so it must be re-emitted to preserve optional chaining.
++    let optional = if is_optional { "?." } else { "." };
++    let new_code = format!("{}{optional}at({})", fixer.source_range(object_span), argument);
+     fixer.replace(full_span, new_code)
+ }
+ 
+@@ -764,6 +799,12 @@ fn check_lodash_last<'a>(
+     ctx: &LintContext<'a>,
+ ) {
+     if let Some(ident) = static_member.object.get_identifier_reference() {
++        // Upstream only matches non-optional calls like `_.last(array)`;
++        // `_.last?.(array)` and `_?.last(array)` are left untouched, since
++        // rewriting them would drop the optional chaining.
++        if static_membe
+```
+
+---
+
+### Incident Patch 3: `18a2ee2b` (2026-12-04)
+**Commit Message**: feat(linter/jsdoc/require-asterisk-prefix): enforce JSDoc asterisk prefixes (#30288)
 
 ## Summary
 
-- Gate the loop-body exemption in `Symbol::is_self_reassignment` so
-discarded self-updates (`sum += item`, `n++`) inside loop bodies are
-still reported as unused, matching ESLint's `isReadForItself`.
-- Preserve the loop-body exemption for RHS reads (`chain =
-chain.extend()`, `a = a + 1`, `a += a`, `a = a++`) and logical
-assignments (`a ||= 1`).
+- Implements the `jsdoc/require-asterisk-prefix` rule with autofix
+support, matching `eslint-plugin-jsdoc`'s `require-asterisk-prefix`.
+- Supports `"always"` (default), `"never"`, and `"any"` modes along with
+per-tag overrides under `tags.{always,never,any}` (including
+`*description`).
+- Reports the first offending line per JSDoc block and fixes all
+offending lines in the block in a single pass while preserving relative
+indentation for `@example` blocks, nested lists, and multiline types.
 
-## Example
-
-```js
-export function total(items) {
-  let sum = 0;
-  for (const item of items) {
-    sum += item;
-  }
-}
-
-export function count(items) {
-  let n = 0;
-  for (let i = 0; i < items.length; i++) {
-    n++;
-  }
-}
+```diff
+ /**
+-  @param value The input value.
++  * @param value The input value.
+  */
+ function read(value) {}
 ```
 
-- **Before:** Neither `sum` nor `n` is reported.
-- **After:** Both `sum` and `n` are reported as unused
-(`eslint(no-unused-vars)`).
+## Details
 
-Fixes #30766
+- Respects `settings.jsdoc.ignoreInternal` and
+`settings.jsdoc.ignorePrivate`, and skips fenced code blocks when
+tracking the active `@tag`.
+- Ports all 28 upstream fixtures (12 valid, 16 invalid) from
+[`eslint-plugin-jsdoc`](https://github.com/gajus/eslint-plugin-jsdoc/blob/a7b061ac1591afc29b9c53fa96da28bd5c00a333/test/rules/assertions/requireAsteriskPrefix.js)
+plus edge-case coverage for CRLF, inline JSDoc openers, closing-line
+tags, and mixed `always`/`never` blocks.
 
-**File**: `crates/oxc_linter/src/rules/eslint/no_unused_vars/tests/oxc.rs` (modified, +9/-0)
+I u
+
+**File**: `apps/oxlint/src-js/package/config.generated.ts` (modified, +25/-0)
 ```diff
-@@ -215,6 +215,10 @@ fn test_vars_self_use() {
-         "let a = 0; export function f() { return () => { g(a += 1); }; }",
-         "let a = 0; export function f() { return () => { return a += 1; }; }",
-         "let cancel = () => {}; export function f() { return () => { cancel = cancel?.(); }; }",
-+        "export function f() { let a = 0; for (let i = 0; i < 10; i++) { a = a + 1; } }",
-+        "export function f() { let a = 0; for (let i = 0; i < 10; i++) { a += a; } }",
-+        "export function f() { let a = 0; for (let i = 0; i < 10; i++) { a ||= 1; } }",
-+        "export function f() { let a = 0; for (let i = 0; i < 10; i++) { a = a++; } }",
-     ];
-     let fail = vec![
-         "
-@@ -259,6 +263,11 @@ fn test_vars_self_use() {
-         "let a = 0; export function F() { return <button onClick={() => { a += 1; }} />; }",
-         "export function f() { let a = 0; return () => { a++; }; }",
-         "export function f() { return () => { let a = 0; a = a + 1; }; }",
-+        "export function total(items) { let sum = 0; for (const item of items) { sum += item; } }",
-+        "export function count(items) { let n = 0; for (let i = 0; i < items.length; i++) { n++; } }",
-+        "export function whileLoop(items) { let sum = 0; while (items.length) { sum += items.pop(); } }",
-+        "export function doWhileLoop(cond) { let n = 0; do { n++; } while (cond); }",
-+        "export function forInLoop(obj) { let n = 0; for (const k in obj) { n++; void k; } }",
-     ];
+@@ -109,6 +109,7 @@ export type TestCaseName = "it" | "test";
+ export type JestFnType = "hook" | "describe" | "test" | "expect" | "jest" | "unknown";
+ export type SnapshotHintMode = "always" | "multi";
+ export type DummyRule = AllowWarnDeny | [AllowWarnDeny, ...unknown[]];
++export type AsteriskPrefixStyle = "always" | "never" | "any";
+ export type AltTextElements = "img" | "object" | "area" | 'input[type="image"]';
+ export type AnchorIsValidAspect = "noHref" | "invalidHref" | "preferButton";
+ export type Assert = "htmlFor" | "nesting" | "both" | "either";
+@@ -1034,6 +1035,8 @@ export interface DummyRuleMap {
+   "jsdoc/implements-on-classes"?: RuleNoConfig;
+   "jsdoc/no-blank-blocks"?: RuleNoConfig | [AllowWarnDeny, NoBlankBlocks];
+   "jsdoc/no-defaults"?: RuleNoConfig | [AllowWarnDeny, NoDefaultsConfig];
++  "jsdoc/require-asterisk-prefix"?:
++    RuleNoConfig | [AllowWarnDeny, AsteriskPrefixStyle] | [AllowWarnDeny, AsteriskPrefixStyle, AsteriskPrefixOptions];
+   "jsdoc/require-param"?: RuleNoConfig | [AllowWarnDeny, RequireParamConfig];
+   "jsdoc/require-param-description"?: RuleNoConfig | [AllowWarnDeny, RequireParamDescriptionConfig];
+   "jsdoc/require-param-name"?: RuleNoConfig;
+@@ -1886,6 +1889,8 @@ export interface DummyRuleMap {
+     | [AllowWarnDeny, EmptyTagsConfig]
+     | [AllowWarnDeny, NoBlankBlocks]
+     | [AllowWarnDeny, NoDefaultsConfig]
++    | [AllowWarnDeny, AsteriskPrefixStyle]
++    | [AllowWarnDeny, AsteriskPrefixStyle, AsteriskPrefixOptions]
+     | [AllowWarnDeny, RequireParamConfig]
+     | [AllowWarnDeny, RequireParamDescriptionConfig]
+     | [AllowWarnDeny, RequireParamTypeConfig]
+@@ -2964,6 +2969,26 @@ export interface NoDefaultsConfig {
+    */
+   noOptionalParamNames?: boolean;
+ }
++export interface AsteriskPrefixOptions {
++  /**
++   * Override the default for a tag (without `@`) or the block's `*description`.
++   */
++  tags?: AsteriskPrefixTags;
++}
++export interface AsteriskPrefixTags {
++  /**
++   * Require an asterisk on the lines of these tags.
++   */
++  always?: string[];
++  /**
++   * Allow either style on the lines of these tags.
++   */
++  any?: string[];
++  /**
++   * Forbid an asterisk on the lines of these tags.
++   */
++  never?: string[];
++}
+ export interface RequireParamConfig {
+   /**
+    * Whether to check constructor methods.
+```
+
+**File**: `crates/oxc_linter/src/generated/rule_runner_impls.rs` (modified, +5/-0)
+```diff
+@@ -4703,6 +4703,11 @@ impl RuleRunner for crate::rules::jsdoc::no_defaults::NoDefaults {
+     const RUN_FUNCTIONS: RuleRunFunctionsImplemented = RuleRunFunctionsImplemented::Run;
+ }
  
-     Tester::new(NoUnusedVars::NAME, NoUnusedVars::PLUGIN, pass, fail)
++impl RuleRunner for crate::rules::jsdoc::require_asterisk_prefix::RequireAsteriskPrefix {
++    const NODE_TYPES: Option<&AstTypesBitset> = None;
++    const RUN_FUNCTIONS: RuleRunFunctionsImplemented = RuleRunFunctionsImplemented::RunOnce;
++}
++
+ impl RuleRunner for crate::rules::jsdoc::require_param::RequireParam {
+     const NODE_TYPES: Option<&AstTypesBitset> =
+         Some(&AstTypesBitset::from_types(&[AstType::ArrowFunctionExpression, AstType::Function]));
 ```
 
-**File**: `crates/oxc_linter/src/rules/eslint/no_unused_vars/usage.rs` (modified, +12/-5)
+**File**: `crates/oxc_linter/src/generated/rules_enum.rs` (modified, +195/-170)
 ```diff
-@@ -453,6 +453,7 @@ impl<'a> Symbol<'_, 'a> {
-         // symbol, or for some other logically-relevant purpose?
-         let mut is_used_by_others = true;
-         let mut saw_self_update = false;
-+        let mut is_discarded_self_update = false;
-         let ref_span = self.get_ref_span(reference);
- 
-         for node in self.nodes().ancestors(reference.node_id()) {
-@@ -501,6 +502,9 @@ impl<'a> Symbol<'_, 'a> {
-                         if !is_member_expr {
-                             is_used_by_others = false;
-                             saw_self_update = true;
-+                            if self.is_unused_expression(node.id()) {
-+                                is_discarded_self_update = true;
-+                            }
-                         }
-                     }
-                 // RHS usage when LHS != reference's symbol is definitely used by
-@@ -533,13 +537,16 @@ impl<'a> Symbol<'_, 'a> {
-                                 // only to update `a`. If the result is discarded, this read is not a
-                                 // usage in any variable scope. ESLint does the same. A logical
-                                 // assignment such as `a ||= 1` keeps the variable scope check.
--                                let is_discarded_self_update = id.node_id() == reference.node_id()
-+                                let is_discarded_compound_self_update = id.node_id()
-+                                    == reference.node_id()
-                                     && !operator.is_assign()
-                                     && !operator.is_logical()
-                                     && self.is_unused_expression(node.id());
--                                if !is_discarded_self_update
--                                    && self.get_parent_variable_scope(Symbol::get_ref_scope(reference))
--                                        != self.get_parent_variable_scope(self.scope_id())
-+                                if is_discarded_compound_self_update {
-+                                    is_discarded_self_update = true;
-+                                } else if self
-+                                    .get_parent_variable_scope(Symbol::get_ref_scope(reference))
-+                                    != self.get_parent_variable_scope(self.scope_id())
-                                 {
-                                     return false;
-                                 }
-@@ -618,7 +625,7 @@ impl<'a> Symbol<'_, 'a> {
-                 // An expression statement discards its value, so stop here. This is also
-                 // true in a returned callback, such as `return () => { foo++; }`.
-                 AstKind::ExpressionStatement(_) => {
--                    if self.is_in_loop_body(node.id()) {
-+                    if !is_discarded_self_update && self.is_in_loop_body(node.id()) {
-                         return false;
-                     }
-                     break;
+@@ -302,6 +302,7 @@ pub use crate::rules::jsdoc::empty_tags::EmptyTags as JsdocEmptyTags;
+ pub use crate::rules::jsdoc::implements_on_classes::ImplementsOnClasses as JsdocImplementsOnClasses;
+ pub use crate::rules::jsdoc::no_blank_blocks::NoBlankBlocks as JsdocNoBlankBlocks;
+ pub use crate::rules::jsdoc::no_defaults::NoDefaults as JsdocNoDefaults;
++pub use crate::rules::jsdoc::require_asterisk_prefix::RequireAsteriskPrefix as JsdocRequireAsteriskPrefix;
+ pub use crate::rules::jsdoc::require_param::RequireParam as JsdocRequireParam;
+ pub use crate::rules::jsdoc::require_param_description::RequireParamDescription as JsdocRequireParamDescription;
+ pub use crate::rules::jsdoc::require_param_name::RequireParamName as JsdocRequireParamName;
+@@ -1630,6 +1631,7 @@ pub enum RuleEnum {
+     JsdocImplementsOnClasses(JsdocImplementsOnClasses),
+     JsdocNoBlankBlocks(JsdocNoBlankBlocks),
+     JsdocNoDefaults(JsdocNoDefaults),
++    JsdocRequireAsteriskPrefix(JsdocRequireAsteriskPrefix),
+     JsdocRequireParam(JsdocRequireParam),
+     JsdocRequireParamDescription(JsdocRequireParamDescription),
+     JsdocRequireParamName(JsdocRequireParamName),
+@@ -2519,176 +2521,177 @@ const JSDOC_EMPTY_TAGS_ID: usize = 713usize;
+ const JSDOC_IMPLEMENTS_ON_CLASSES_ID: usize = 714usize;
+ const JSDOC_NO_BLANK_BLOCKS_ID: usize = 715usize;
+ const JSDOC_NO_DEFAULTS_ID: usize = 716usize;
+-const JSDOC_REQUIRE_PARAM_ID: usize = 717usize;
+-const JSDOC_REQUIRE_PARAM_DESCRIPTION_ID: usize = 718usize;
+-const JSDOC_REQUIRE_PARAM_NAME_ID: usize = 719usize;
+-const JSDOC_REQUIRE_PARAM_TYPE_ID: usize = 720usize;
+-const JSDOC_REQUIRE_PROPERTY_ID: usize = 721usize;
+-const JSDOC_REQUIRE_PROPERTY_DESCRIPTION_ID: usize = 722usize;
+-const JSDOC_REQUIRE_PROPERTY_NAME_ID: usize = 723usize;
+-const JSDOC_REQUIRE_PROPERTY_TYPE_ID: usize = 724usize;
+-const JSDOC_REQUIRE_RETURNS_ID: usize = 725usize;
+-const JSDOC_REQUIRE_RETURNS_DESCRIPTION_ID: usize = 726usize;
+-const JSDOC_REQUIRE_RETURNS_TYPE_ID: usize = 727usize;
+-const JSDOC_REQUIRE_TEMPLATE_DESCRIPTION_ID: usize = 728usize;
+-const JSDOC_REQUIRE_THROWS_DESCRIPTION_ID: usize = 729usize;
+-const JSDOC_REQUIRE_THROWS_TYPE_ID: usize = 730usize;
+-const JSDOC_REQUIRE_YIELDS_ID: usize = 731usize;
+-const JSDOC_REQUIRE_YIELDS_DESCRIPTION_ID: usize = 732usize;
+-const JSDOC_REQUIRE_YIELDS_TYPE_ID: usize = 733usize;
+-const PROMISE_ALWAYS_RETURN_ID: usize = 734usize;
+-const PROMISE_AVOID_NEW_ID: usize = 735usize;
+-const PROMISE_CATCH_OR_RETURN_ID: usize = 736usize;
+-const PROMISE_NO_CALLBACK_IN_PROMISE_ID: usize = 737usize;
+-const PROMISE_NO_MULTIPLE_RESOLVED_ID: usize = 738usize;
+-const PROMISE_NO_NESTING_ID: usize = 739usize;
+-const PROMISE_NO_NEW_STATICS_ID: usize = 740usize;
+-const PROMISE_NO_PROMISE_IN_CALLBACK_ID: usize = 741usize;
+-const PROMISE_NO_RETURN_IN_FINALLY_ID: usize = 742usize;
+-const PROMISE_NO_RETURN_WRAP_ID: usize = 743usize;
+-const PROMISE_PARAM_NAMES_ID: usize = 744usize;
+-const PROMISE_PREFER_AWAIT_TO_CALLBACKS_ID: usize = 745usize;
+-const PROMISE_PREFER_AWAIT_TO_THEN_ID: usize = 746usize;
+-const PROMISE_PREFER_CATCH_ID: usize = 747usize;
+-const PROMISE_SPEC_ONLY_ID: usize = 748usize;
+-const PROMISE_VALID_PARAMS_ID: usize = 749usize;
+-const VITEST_CONSISTENT_EACH_FOR_ID: usize = 750usize;
+-const VITEST_CONSISTENT_TEST_FILENAME_ID: usize = 751usize;
+-const VITEST_CONSISTENT_TEST_IT_ID: usize = 752usize;
+-const VITEST_CONSISTENT_VITEST_VI_ID: usize = 753usize;
+-const VITEST_EXPECT_EXPECT_ID: usize = 754usize;
+-const VITEST_HOISTED_APIS_ON_TOP_ID: usize = 755usize;
+-const VITEST_MAX_EXPECTS_ID: usize = 756usize;
+-const VITEST_MAX_NESTED_DESCRIBE_ID: usize = 757usize;
+-const VITEST_NO_ALIAS_METHODS_ID: usize = 758usize;
+-const VITEST_NO_COMMENTED_OUT_TESTS_ID: usize = 759usize;
+-const VITEST_NO_CONDITIONAL_EXPECT_ID: usize = 760usize;
+-const VITEST_NO_CONDITIONAL_IN_TEST_ID: usize = 761usize;
+-const VITEST_NO_CONDITIONAL_TESTS_ID: usize = 762usize;
+-const VITEST_NO_DISABLED_TESTS_ID: usize = 763usize;
+-const VITEST_NO_DUPLICATE_HOOKS_ID: usize = 764usize;
+-const VITEST_NO_FOCUSED_TESTS_ID: usize = 765usize;
+-const VITEST_NO_HOOKS_ID: usize = 766usize;
+-const VITEST_NO_IDENTICAL_TITLE_ID: usize = 767usize;
+-const VITEST_NO_IMPORT_NODE_TEST_ID: usize = 768usize;
+-const VITEST_NO_IMPORTING_VITEST_GLOBALS_ID: usize = 769usize;
+-const VITEST_NO_INTERPOLATION_IN_SNAPSHOTS_ID: usize = 770usize;
+-const VITEST_NO_LARGE_SNAPSHOTS_ID: usize = 771usize;
+-const VITEST_NO_MOCKS_IMPORT_ID: usize = 772usize;
+-const VITEST_NO_RESTRICTED_MATCHERS_ID: usize = 773usize;
+-const VITEST_NO_RESTRICTED_VI_METHODS_ID: usize = 774usize;
+-const VITEST_NO_STANDALONE_EXPECT_ID: usize = 775usize;
+-const VITEST_NO_TEST_PREFIXES_ID: usize = 776usize;
+-const VITEST_NO_TEST_RETURN_STATEMENT_ID: usize = 777usize;
+-const VITEST_NO_UNNEEDED_ASYNC_EXPECT_FUNCTION_ID: usize = 778usize;
+-const VITEST_PADDING_AROUND_AFTER_ALL_BLOCKS_ID: usize = 779usize;
+-const VITEST_PADDING_AROUND_AFTER_EACH_BLOCKS_ID: usize = 780usize;
+-const VITEST_PADDING_AROU
 ```
 
-**File**: `crates/oxc_linter/src/snapshots/eslint_no_unused_vars@oxc-vars-self-use.snap` (modified, +45/-0)
+**File**: `crates/oxc_linter/src/rules.rs` (modified, +1/-0)
 ```diff
-@@ -213,3 +213,48 @@ source: crates/oxc_linter/src/tester.rs
-    ·                                          ╰── 'a' is declared here
-    ╰────
-   help: Did you mean to use this variable?
-+
-+  ⚠ eslint(no-unused-vars): Variable 'sum' is assigned a value but never used. Unused variables should start with a '_'.
-+   ╭─[no_unused_vars.tsx:1:36]
-+ 1 │ export function total(items) { let sum = 0; for (const item of items) { sum += item; } }
-+   ·                                    ─┬─                                  ─┬─
-+   ·                                     │                                    ╰── it was last assigned here
-+   ·                                     ╰── 'sum' is declared here
-+   ╰────
-+  help: Did you mean to use this variable?
-+
-+  ⚠ eslint(no-unused-vars): Variable 'n' is assigned a value but never used. Unused variables should start with a '_'.
-+   ╭─[no_unused_vars.tsx:1:36]
-+ 1 │ export function count(items) { let n = 0; for (let i = 0; i < items.length; i++) { n++; } }
-+   ·                                    ┬                                               ┬
-+   ·                                    │                                               ╰── it was last assigned here
-+   ·                                    ╰── 'n' is declared here
-+   ╰────
-+  help: Did you mean to use this variable?
-+
-+  ⚠ eslint(no-unused-vars): Variable 'sum' is assigned a value but never used. Unused variables should start with a '_'.
-+   ╭─[no_unused_vars.tsx:1:40]
-+ 1 │ export function whileLoop(items) { let sum = 0; while (items.length) { sum += items.pop(); } }
-+   ·                                        ─┬─                             ─┬─
-+   ·                                         │                               ╰── it was last assigned here
-+   ·                                         ╰── 'sum' is declared here
-+   ╰────
-+  help: Did you mean to use this variable?
-+
-+  ⚠ eslint(no-unused-vars): Variable 'n' is assigned a value but never used. Unused variables should start with a '_'.
-+   ╭─[no_unused_vars.tsx:1:41]
-+ 1 │ export function doWhileLoop(cond) { let n = 0; do { n++; } while (cond); }
-+   ·                                         ┬           ┬
-+   ·                                         │           ╰── it was last assigned here
-+   ·                                         ╰── 'n' is declared here
-+   ╰────
-+  help: Did you mean to use this variable?
-+
-+  ⚠ eslint(no-unused-vars): Variable 'n' is assigned a value but never used. Unused variables should start with a '_'.
-+   ╭─[no_unused_vars.tsx:1:38]
-+ 1 │ export function forInLoop(obj) { let n = 0; for (const k in obj) { n++; void k; } }
-+   ·                                      ┬                             ┬
-+   ·                                      │                             ╰── it was last assigned here
-+   ·                                      ╰── 'n' is declared here
-+   ╰────
-+  help: Did you mean to use this variable?
+@@ -812,6 +812,7 @@ pub(crate) mod jsdoc {
+     pub mod implements_on_classes;
+     pub mod no_blank_blocks;
+     pub mod no_defaults;
++    pub mod require_asterisk_prefix;
+     pub mod require_param;
+     pub mod require_param_description;
+     pub mod require_param_name;
 ```
 
----
-
-### Incident Patch 2: `afe608ed` (2026-12-04)
-**Commit Message**: perf(parser): fast-path array types in `parse_postfix_type_rest` (#30783)
-
-Check `self.eat(Kind::RBrack)` before `self.is_start_of_type()` in
-`parse_postfix_type_rest` so `T[]` array types avoid running the 40-arm
-`is_start_of_type` check on every `[]`.
-
-`Kind::RBrack` cannot start a type, and invalid tokens after `[` still
-fall through to `self.expect(Kind::RBrack)` with the same diagnostic and
-AST recovery.
-
-**File**: `crates/oxc_parser/src/ts/types.rs` (modified, +3/-1)
+**File**: `crates/oxc_linter/src/rules/jsdoc/require_asterisk_prefix.rs` (added, +629/-0)
 ```diff
-@@ -433,7 +433,9 @@ impl<'a, C: Config> ParserImpl<'a, C> {
-                 }
-                 Kind::LBrack => {
-                     self.bump_any();
--                    if self.is_start_of_type() {
-+                    if self.eat(Kind::RBrack) {
-+                        ty = TSType::new_ts_array_type(self.end_span(start), ty, self);
-+                    } else if self.is_start_of_type() {
-                         let index_type = self.parse_ts_type();
-                         self.expect(Kind::RBrack);
-                         ty = TSType::new_ts_indexed_access_type(
+@@ -0,0 +1,629 @@
++use schemars::JsonSchema;
++use serde::Deserialize;
++
++use oxc_ast::ast::CommentContent;
++use oxc_diagnostics::OxcDiagnostic;
++use oxc_macros::declare_oxc_lint;
++use oxc_semantic::JSDoc;
++use oxc_span::Span;
++use oxc_syntax::{identifier::is_white_space, line_terminator::is_line_terminator};
++
++use crate::{
++    context::LintContext,
++    rule::{Rule, TupleRuleConfig},
++    utils::{should_ignore_as_internal, should_ignore_as_private},
++};
++
++fn expected_prefix_diagnostic(span: Span) -> OxcDiagnostic {
++    OxcDiagnostic::warn("Expected JSDoc line to have the prefix.").with_label(span)
++}
++
++fn unexpected_prefix_diagnostic(span: Span) -> OxcDiagnostic {
++    OxcDiagnostic::warn("Expected JSDoc line to have no prefix.").with_label(span)
++}
++
++#[derive(Debug, Default, Clone, Deserialize)]
++pub struct RequireAsteriskPrefix(Box<RequireAsteriskPrefixConfig>);
++
++/// The default prefix style and optional overrides for individual tags.
++#[derive(Debug, Default, Clone, Deserialize, JsonSchema)]
++#[serde(default)]
++struct RequireAsteriskPrefixConfig(AsteriskPrefixStyle, AsteriskPrefixOptions);
++
++#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Deserialize, JsonSchema)]
++#[serde(rename_all = "lowercase")]
++enum AsteriskPrefixStyle {
++    #[default]
++    Always,
++    Never,
++    Any,
++}
++
++#[derive(Debug, Default, Clone, Deserialize, JsonSchema)]
++#[serde(default, deny_unknown_fields)]
++struct AsteriskPrefixOptions {
++    /// Override the default for a tag (without `@`) or the block's `*description`.
++    tags: AsteriskPrefixTags,
++}
++
++#[derive(Debug, Default, Clone, Deserialize, JsonSchema)]
++#[serde(default, deny_unknown_fields)]
++struct AsteriskPrefixTags {
++    /// Require an asterisk on the lines of these tags.
++    always: Vec<String>,
++    /// Forbid an asterisk on the lines of these tags.
++    never: Vec<String>,
++    /// Allow either style on the lines of these tags.
++    any: Vec<String>,
++}
++
++declare_oxc_lint!(
++    /// ### What it does
++    ///
++    /// Requires each line inside a JSDoc block to start with an asterisk by default.
++    /// Set the first option to `"never"` to forbid prefixes or `"any"` to allow either style.
++    /// The `tags` option can override the style for individual tags and the block description.
++    ///
++    /// ### Why is this bad?
++    ///
++    /// A consistent prefix makes documentation comments easier to read.
++    ///
++    /// ### Examples
++    ///
++    /// Examples of **incorrect** code for this rule:
++    /// ```js
++    /// /**
++    ///  @param name The user's name.
++    ///  */
++    /// function greet(name) {}
++    /// ```
++    ///
++    /// Examples of **correct** code for this rule:
++    /// ```js
++    /// /**
++    ///  * @param name The user's name.
++    ///  */
++    /// function greet(name) {}
++    /// ```
++    RequireAsteriskPrefix,
++    jsdoc,
++    style,
++    fix,
++    config = RequireAsteriskPrefixConfig,
++    version = "next",
++    short_description = "Require a consistent asterisk prefix on JSDoc lines.",
++);
++
++impl Rule for RequireAsteriskPrefix {
++    fn from_configuration(value: serde_json::Value) -> Result<Self, serde_json::Error> {
++        serde_json::from_value::<TupleRuleConfig<Self>>(value).map(TupleRuleConfig::into_inner)
++    }
++
++    fn run_once(&self, ctx: &LintContext) {
++        let settings = &ctx.settings().jsdoc;
++        for comment in ctx.semantic().comments() {
++            if !matches!(comment.content, CommentContent::Jsdoc | CommentContent::JsdocLegal) {
++                continue;
++            }
++            let span = comment.content_span().shrink_left(1);
++            let body = ctx.source_range(span);
++            if !body.contains('\n') || !body.starts_with(js_whitespace) {
++                continue;
++            }
++            if settings.ignore_internal || settings.ignore_private {
++                let jsdoc = JSDoc::new(body, span);
++                if should_ignore_as_internal(&jsdoc, settings)
++                    || should_ignore_as_private(&jsdoc, settings)
++                {
++                    continue;
++                }
++            }
++            self.check_block(body, span, ctx);
++        }
++    }
++}
++
++enum LineEdit<'a> {
++    Remove(Span),
++    Add { span: Span, has_content: bool, extra_indent: &'a str },
++}
++
++impl RequireAsteriskPrefix {
++    fn check_block<'a>(&self, body: &'a str, span: Span, ctx: &LintContext<'a>) {
++        let mut line_start = span.start;
++        let mut tag_name = "*description";
++        let mut fenced = false;
++        let mut lines = body.split('\n').peekable();
++
++        let mut opener_indent: Option<(usize, u8)> = None;
++        let mut first_problem: Option<(Span, bool)> = None;
++        let mut edits: Vec<LineEdit<'a>> = Vec::new();
++
++        while let Some(line) = lines.next() {
++            let start = line_start;
++            line_start += u32::try_from(line.len()).unwrap() + 1;
++            let opening = start == span.start;
++            let line = line.trim_en
 ```
 
----
-
-### Incident Patch 3: `e573b7cf` (2026-12-04)
-**Commit Message**: docs(parser): fix `async` typo in `parse_async_statement` doc comment (#30782)
-
-**File**: `crates/oxc_parser/src/js/statement.rs` (modified, +1/-1)
+**File**: `crates/oxc_linter/src/snapshots/jsdoc_require_asterisk_prefix.snap` (added, +236/-0)
 ```diff
-@@ -946,7 +946,7 @@ impl<'a, C: Config> ParserImpl<'a, C> {
+@@ -0,0 +1,236 @@
++---
++source: crates/oxc_linter/src/tester.rs
++---
++
++  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
++   ╭─[require_asterisk_prefix.tsx:4:9]
++ 3 │         /**
++ 4 │          @param {Number} foo
++   ·         ▲
++ 5 │          */
++   ╰────
++  help: Add asterisk prefix
++
++  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
++   ╭─[require_asterisk_prefix.tsx:4:9]
++ 3 │         /**
++ 4 │          @param {Number} foo
++   ·         ▲
++ 5 │          */
++   ╰────
++  help: Add asterisk prefix
++
++  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
++   ╭─[require_asterisk_prefix.tsx:5:1]
++ 4 │          * Desc
++ 5 │ 
++   · ▲
++ 6 │          */
++   ╰────
++  help: Add asterisk prefix
++
++  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
++   ╭─[require_asterisk_prefix.tsx:5:9]
++ 4 │          *
++ 5 │          Desc
++   ·         ▲
++ 6 │          */
++   ╰────
++  help: Add asterisk prefix
++
++  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have no prefix.
++   ╭─[require_asterisk_prefix.tsx:4:9]
++ 3 │         /**
++ 4 │          * Desc
++   ·         ▲
++ 5 │          *
++   ╰────
++  help: Remove asterisk prefix
++
++  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
++   ╭─[require_asterisk_prefix.tsx:4:9]
++ 3 │         /**
++ 4 │          @param {Number} foo
++   ·         ▲
++ 5 │          */
++   ╰────
++  help: Add asterisk prefix
++
++  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have no prefix.
++   ╭─[require_asterisk_prefix.tsx:4:9]
++ 3 │         /**
++ 4 │          * @param {Number} foo
++   ·         ▲
++ 5 │          */
++   ╰────
++  help: Remove asterisk prefix
++
++  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have no prefix.
++   ╭─[require_asterisk_prefix.tsx:4:9]
++ 3 │         /**
++ 4 │          * @param {Number} foo
++   ·         ▲
++ 5 │          */
++   ╰────
++  help: Remove asterisk prefix
++
++  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
++   ╭─[require_asterisk_prefix.tsx:4:9]
++ 3 │         /**
++ 4 │          @param {Number} foo
++   ·         ▲
++ 5 │          */
++   ╰────
++  help: Add asterisk prefix
++
++  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
++   ╭─[require_asterisk_prefix.tsx:3:9]
++ 2 │         /**
++ 3 │           @param {Number} foo
++   ·         ▲
++ 4 │          */function quux (foo) {
++   ╰────
++  help: Add asterisk prefix
++
++  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have no prefix.
++   ╭─[require_asterisk_prefix.tsx:4:9]
++ 3 │         /**
++ 4 │          * @param {Number} foo
++   ·         ▲
++ 5 │          */
++   ╰────
++  help: Remove asterisk prefix
++
++  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have no prefix.
++   ╭─[require_asterisk_prefix.tsx:3:9]
++ 2 │         /**
++ 3 │           *@param {Number} foo
++   ·         ▲
++ 4 │          */function quux (foo) {
++   ╰────
++  help: Remove asterisk prefix
++
++  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
++   ╭─[require_asterisk_prefix.tsx:5:9]
++ 4 │          * @example
++ 5 │            if (a) {
++   ·         ▲
++ 6 │              add(1, 2);
++   ╰────
++  help: Add asterisk prefix
++
++  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
++   ╭─[require_asterisk_prefix.tsx:4:9]
++ 3 │          * Options:
++ 4 │            - first
++   ·         ▲
++ 5 │              - nested
++   ╰────
++  help: Add asterisk prefix
++
++  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
++   ╭─[require_asterisk_prefix.tsx:4:9]
++ 3 │          * @param {{
++ 4 │              a: string
++   ·         ▲
++ 5 │            }} foo The foo.
++   ╰────
++  help: Add asterisk prefix
++
++  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have no prefix.
++   ╭─[require_asterisk_prefix.tsx:3:9]
++ 2 │         /**
++ 3 │          * Adds.
++   ·         ▲
++ 4 │          * @example
++   ╰────
++  help: Remove asterisk prefix
++
++  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
++   ╭─[require_asterisk_prefix.tsx:2:1]
++ 1 │ /**
++ 2 │     text
++   · ▲
++ 3 │  */
++   ╰────
++  help: Add asterisk prefix
++
++  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
++   ╭─[require_asterisk_prefix.tsx:2:14]
++ 1 │ const x = 1; /**
++ 2 │  @param name Description.
++   ·              ▲
++ 3 │  */
++   ╰────
++  help: Add asterisk prefix
++
++  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
++   ╭─[require_asterisk_prefix.tsx:2:1]
++ 1 │ /**
++ 2 │ @param */
++   · ▲
++   ╰────
++  help: Add asterisk prefix
++
++  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
++   ╭─[require_asterisk_prefix.tsx:2:1]
++ 1 │ /**
++ 2 │ first
++   · ▲
++ 3 │ second
++   ╰────
++  help: Add asterisk prefix
++
++  ⚠ jsdoc(require-asterisk-prefix): Expected JSDoc line to have the prefix.
++   ╭─[require_asterisk_prefix.tsx:3:1]
++ 2 │  * @param {{
+
+```
+
+**File**: `npm/oxlint/configuration_schema.json` (modified, +94/-0)
+```diff
+@@ -971,6 +971,62 @@
          }
-     }
- 
--    /// Parse statements that start with `sync`.
-+    /// Parse statements that start with `async`.
-     fn parse_async_statement(&mut self, start: u32, stmt_ctx: StatementContext) -> Statement<'a> {
-         let token = self.lexer.peek_token();
-         if token.kind() == Kind::Function && !token.is_on_new_line() {
+       ]
+     },
++    "AsteriskPrefixOptions": {
++      "type": "object",
++      "properties": {
++        "tags": {
++          "description": "Override the default for a tag (without `@`) or the block's `*description`.",
++          "allOf": [
++            {
++              "$ref": "#/definitions/AsteriskPrefixTags"
++            }
++          ],
++          "markdownDescription": "Override the default for a tag (without `@`) or the block's `*description`."
++        }
++      },
++      "additionalProperties": false
++    },
++    "AsteriskPrefixStyle": {
++      "type": "string",
++      "enum": [
++        "always",
++        "never",
++        "any"
++      ]
++    },
++    "AsteriskPrefixTags": {
++      "type": "object",
++      "properties": {
++        "always": {
++          "description": "Require an asterisk on the lines of these tags.",
++          "default": [],
++          "type": "array",
++          "items": {
++            "type": "string"
++          },
++          "markdownDescription": "Require an asterisk on the lines of these tags."
++        },
++        "any": {
++          "description": "Allow either style on the lines of these tags.",
++          "default": [],
++          "type": "array",
++          "items": {
++            "type": "string"
++          },
++          "markdownDescription": "Allow either style on the lines of these tags."
++        },
++        "never": {
++          "description": "Forbid an asterisk on the lines of these tags.",
++          "default": [],
++          "type": "array",
++          "items": {
++            "type": "string"
++          },
++          "markdownDescription": "Forbid an asterisk on the lines of these tags."
++        }
++      },
++      "additionalProperties": false
++    },
+     "AutocompleteValidConfig": {
+       "type": "object",
+       "properties": {
+@@ -3702,6 +3758,29 @@
+             }
+           ]
+         },
++        "jsdoc/require-asterisk-prefix": {
++          "anyOf": [
++            {
++              "$ref": "#/definitions/RuleNoConfig"
++            },
++            {
++              "type": "array",
++              "items": [
++                {
++                  "$ref": "#/definitions/AllowWarnDeny"
++                },
++                {
++                  "$ref": "#/definitions/AsteriskPrefixStyle"
++                },
++                {
++                  "$ref": "#/definitions/AsteriskPrefixOptions"
++                }
++              ],
++              "maxItems": 3,
++              "minItems": 2
++            }
++          ]
++        },
+         "jsdoc/require-param": {
+           "anyOf": [
+             {
+@@ -18629,6 +18708,21 @@
+       },
+       "additionalProperties": false
+     },
++    "RequireAsteriskPrefixConfig": {
++      "description": "The default prefix style and optional overrides for individual tags.",
++      "type": "array",
++      "items": [
++        {
++          "$ref": "#/definitions/AsteriskPrefixStyle"
++        },
++        {
++          "$ref": "#/definitions/AsteriskPrefixOptions"
++        }
++      ],
++      "maxItems": 2,
++      "minItems": 2,
++      "markdownDescription": "The default prefix style and optional overrides for individual tags."
++    },
+     "RequireDescription": {
+       "type": "string",
+       "enum": [
+```
+
+**File**: `tasks/track_linter_timings/linter_timings.snap` (modified, +1/-0)
+```diff
+@@ -249,6 +249,7 @@ jsdoc/empty-tags                                        |      7
+ jsdoc/implements-on-classes                             |  16812
+ jsdoc/no-blank-blocks                                   |      7
+ jsdoc/no-defaults                                       |  16812
++jsdoc/require-asterisk-prefix                           |      7
+ jsdoc/require-param                                     |  16812
+ jsdoc/require-param-description                         |  16812
+ jsdoc/require-param-name                                |  16812
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #30801** (2026-12-04): perf(codegen): avoid duplicate precedence lookups in `BinaryExpressionVisitor` (@camc314)
-- **PR #30795** (2026-12-04): perf(parser): use lexer-only lookahead in cover parameter checks (@camc314)
-- **PR #30794** (2026-12-04): perf(parser): use lexer-only lookahead for `for (using ...)` (@camc314)
-- **PR #30793** (2026-12-04): perf(parser): use lexer-only lookahead for mapped types and tuple labels (@camc314)
-- **PR #30792** (2026-12-04): perf(parser): use lexer-only lookahead in `is_index_signature` (@camc314)
-- **PR #30791** (2026-12-04): perf(parser): use lexer-only lookahead in `at_start_of_ts_declaration` (@camc314)
+- **PR #30828** (2026-12-05): fix(react-compiler): infer primitive binary operands for call results (@camc314)
+- **PR #30827** (2026-12-05): perf(allocator): hoist locals in `Vec::extend_desugared` and specialize `extend_from_slice` / `Extend<&T>` (@camc314)
+- **PR #30825** (2026-12-05): perf(allocator/bitset): iterate `BitSet::ones` word-at-a-time (@camc314)
+- **PR #30821** (closed): fix(codegen): escape a `using` binding named `of` in `for...of` heads (@farisbasha)
+- **PR #30819** (2026-12-05): refactor(parser): avoid duplicate `cur_kind()` read for `lhs_parenthesized` (@camc314)
+- **PR #30817** (2026-12-05): perf(parser): avoid `export type` lookahead in `parse_export_declaration` (@camc314)
 
 ---
 
@@ -1334,36 +2085,32 @@ AST recovery.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. linter/eslint/no-unused-vars): report discarded self-updates in loop bodies
+## X. linter/react/forward-ref-uses-ref): preserve syntax when adding ref or unwrappin
 
 **RULE**:
-When implementing operations in `crates/oxc_linter/src/rules/eslint/no_unused_vars/tests/oxc.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/oxlint/src/lsp/snapshots/fixtures_lsp_multiple_suggestions@forward_ref.ts.snap`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `64eeab6a`: linter/eslint/no-unused-vars): report discarded self-updates in loop bodies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `27bfdfb8`: linter/react/forward-ref-uses-ref): preserve syntax when adding ref or unwrapping forwardRef. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/oxc_linter/src/rules/eslint/no_unused_vars/tests/oxc.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/oxlint/src/lsp/snapshots/fixtures_lsp_multiple_suggestions@forward_ref.ts.snap`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        "export function f() { let a = 0; for (let i = 0; i < 10; i++) { a = a + 1; } }",
-        "export function f() { let a = 0; for (let i = 0; i < 10; i++) { a += a; } }",
-        "export function f() { let a = 0; for (let i = 0; i < 10; i++) { a ||= 1; } }",
-        "export function f() { let a = 0; for (let i = 0; i < 10; i++) { a = a++; } }",
-        "export function total(items) { let sum = 0; for (const item of items) { sum += item; } }",
-        "export function count(items) { let n = 0; for (let i = 0; i < items.length; i++) { n++; } }",
-        "export function whileLoop(items) { let sum = 0; while (items.length) { sum += items.pop(); } }",
-        "export function doWhileLoop(cond) { let n = 0; do { n++; } while (cond); }",
-        "export function forInLoop(obj) { let n = 0; for (const k in obj) { n++; void k; } }",
+            character: 17,
+            character: 17,
+    new_text: ", ref",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            character: 11,
+            character: 18,
+    new_text: "(props, ref)",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `64eeab6a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `27bfdfb8` are properly handled with clean fallback behavior.

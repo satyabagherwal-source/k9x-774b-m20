@@ -16561,3 +16561,7 @@ Every entry in this ledger must capture:
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `5bab2a00` | Multi-dimensional audit evidence | 2026-12-05T23:49:25.807Z |
 | `learn-huggingface-nomic-ai-nomic-embed-text-v1-5` | `https://huggingface.co/nomic-ai/nomic-embed-text-v1.5` | `hf-nomic-a` | Multi-dimensional audit evidence | 2026-12-06T00:00:31.878Z |
 | `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `0ccda566` | Multi-dimensional audit evidence | 2026-12-06T00:00:36.230Z |
+| `learn-huggingface-google-gemma-4-26b-a4b-it` | `https://huggingface.co/google/gemma-4-26B-A4B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-06T00:14:05.102Z |
+| `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `6586d515` | Multi-dimensional audit evidence | 2026-12-06T00:14:09.135Z |
+| `learn-github-typewhisper-typewhisper-mac` | `https://github.com/TypeWhisper/typewhisper-mac` | `a3afa010` | Multi-dimensional audit evidence | 2026-12-06T00:14:13.360Z |
+| `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `70a572f7` | Multi-dimensional audit evidence | 2026-12-06T00:14:20.028Z |
