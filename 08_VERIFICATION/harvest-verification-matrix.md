@@ -16605,3 +16605,5 @@
 | `CYCLE-20261206-KR0U` | `2026-12-06T05:02:38.286Z` | `Qwen/Qwen-Image-2.1-Turbo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12538, Rule 12539, Rule 12540` | Yes (`59c02bc9...`) |
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T05:03:15.198Z` | `hf-qwen-qwen-image-2.1-turbo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-225C7595` [Domain K] | Yes (`b9045b63...`) |
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T05:03:51.655Z` | `hf-qwen-qwen-image-2.1-turbo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-B16AA299` [Domain H] | Yes (`48db3b9e...`) |
+| `CYCLE-20261206-12NE` | `2026-12-06T05:15:19.850Z` | `Phocinae/Phocinae-Largha-150M-v1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-phocinae-phocinae-largha-150m-v1-learnings.md` | Yes (`0a0efdaf...`) |
+| `CYCLE-20261206-19JJ` | `2026-12-06T05:15:28.783Z` | `jithin-sabu/purge-app` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12541` | Yes (`3d741547...`) |

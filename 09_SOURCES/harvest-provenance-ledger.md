@@ -16638,3 +16638,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen-image-2-1-turbo` | `https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-06T05:02:38.291Z |
 | `learn-dom-k-225c7595` | `project://hf-qwen-qwen-image-2.1-turbo` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-turbo-learnings.md` | 2026-12-06T05:03:15.198Z |
 | `learn-dom-h-b16aa299` | `project://hf-qwen-qwen-image-2.1-turbo` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-turbo-learnings.md` | 2026-12-06T05:03:51.655Z |
+| `learn-huggingface-phocinae-phocinae-largha-150m-v1` | `https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1` | `hf-phocina` | Multi-dimensional audit evidence | 2026-12-06T05:15:19.855Z |
+| `learn-github-jithin-sabu-purge-app` | `https://github.com/jithin-sabu/purge-app` | `92d641bd` | Multi-dimensional audit evidence | 2026-12-06T05:15:28.788Z |

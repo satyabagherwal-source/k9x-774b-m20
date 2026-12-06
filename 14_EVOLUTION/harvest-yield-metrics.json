@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T05:02:38.297Z",
-  "total_cycles_completed": 15715,
-  "total_learnings_persisted": 15715,
-  "total_rules_promoted": 13584,
+  "last_updated": "2026-12-06T05:15:28.795Z",
+  "total_cycles_completed": 15717,
+  "total_learnings_persisted": 15717,
+  "total_rules_promoted": 13585,
   "history": [
-    {
-      "timestamp": "2026-12-05T12:51:22.725Z",
-      "repository": "mitmproxy/mitmproxy",
-      "learningId": "learn-github-mitmproxy-mitmproxy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T12:51:27.291Z",
-      "repository": "MaterializeInc/materialize",
-      "learningId": "learn-github-materializeinc-materialize",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T13:02:03.848Z",
       "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
@@ -1403,6 +1389,20 @@
       "repository": "Qwen/Qwen-Image-2.1-Turbo",
       "learningId": "learn-huggingface-qwen-qwen-image-2-1-turbo",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T05:15:19.862Z",
+      "repository": "Phocinae/Phocinae-Largha-150M-v1",
+      "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T05:15:28.795Z",
+      "repository": "jithin-sabu/purge-app",
+      "learningId": "learn-github-jithin-sabu-purge-app",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

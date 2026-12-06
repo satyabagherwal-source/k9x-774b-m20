@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-06T04:29:34.540Z",
+    "lastChecked": "2026-12-06T05:15:31.380Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-06T04:29:34.540Z"
+    "lastVerified": "2026-12-06T05:15:31.380Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T05:02:42.400Z",
-    "lastVerified": "2026-12-06T05:02:42.400Z",
+    "lastChecked": "2026-12-06T05:15:32.710Z",
+    "lastVerified": "2026-12-06T05:15:32.710Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -684,12 +684,12 @@
     "revisionIdentifier": "0e7061a7"
   },
   "iii-hq-iii": {
-    "name": "iii-hq/iii",
+    "name": "iii",
     "officialUrl": "https://github.com/iii-hq/iii",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T01:08:05.237Z",
-    "lastVerified": "2026-12-05T01:08:05.237Z",
+    "lastChecked": "2026-12-06T05:15:16.392Z",
+    "lastVerified": "2026-12-06T05:15:16.392Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-iii-hq-iii",
@@ -698,7 +698,8 @@
     "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "0c4e78ad"
   },
   "hf-black-forest-labs-flux.1-dev": {
     "name": "black-forest-labs/FLUX.1-dev",
@@ -2333,8 +2334,8 @@
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T00:14:11.695Z",
-    "lastVerified": "2026-12-06T00:14:11.695Z",
+    "lastChecked": "2026-12-06T05:15:26.382Z",
+    "lastVerified": "2026-12-06T05:15:26.382Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -2435,9 +2436,9 @@
   "volcengine-minecontext": {
     "name": "MineContext",
     "officialUrl": "https://github.com/volcengine/MineContext",
-    "lastChecked": "2026-12-05T06:30:42.237Z",
+    "lastChecked": "2026-12-06T05:15:28.706Z",
     "revisionIdentifier": "171c7a9e",
-    "lastVerified": "2026-12-05T06:30:42.237Z"
+    "lastVerified": "2026-12-06T05:15:28.706Z"
   },
   "tach-org-tach": {
     "name": "tach",
@@ -5055,12 +5056,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "aws-aws-cdk": {
-    "name": "aws/aws-cdk",
+    "name": "aws-cdk",
     "officialUrl": "https://github.com/aws/aws-cdk",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-05T08:10:56.254Z",
-    "lastVerified": "2026-12-05T08:10:56.254Z",
+    "lastChecked": "2026-12-06T05:15:24.006Z",
+    "lastVerified": "2026-12-06T05:15:24.006Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aws-aws-cdk",
@@ -5069,7 +5070,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "60c35278"
   },
   "gluesql-gluesql": {
     "name": "gluesql",
@@ -7970,12 +7972,12 @@
     "officialUrl": "https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-02T06:44:37.065Z",
-    "lastVerified": "2026-12-02T06:44:37.065Z",
+    "lastChecked": "2026-12-06T05:15:18.830Z",
+    "lastVerified": "2026-12-06T05:15:18.830Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
-    "contentHash": "3fb7844a7b85a867fb18cb056619b78997e040303fa6954f25801f56a2a344c8",
+    "contentHash": "0a0efdaf7c96c7a50a403c648ee365aab295c928274c5bd5a6fd5bb5f975714c",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -12374,14 +12376,14 @@
     "officialUrl": "https://github.com/jithin-sabu/purge-app",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-03T15:00:47.388Z",
-    "lastVerified": "2026-12-03T15:00:47.388Z",
+    "lastChecked": "2026-12-06T05:15:27.014Z",
+    "lastVerified": "2026-12-06T05:15:27.014Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-jithin-sabu-purge-app",
-    "contentHash": "04f1f8082dbbd7afe77113654d66508e9936e6c90217bccebdf87c945be6d940",
+    "contentHash": "3d741547314f99f57336279aa378139e8000880c47e69488fca253498e9f47d1",
     "promotedRulesCount": 1,
-    "recentFixesCount": 12,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

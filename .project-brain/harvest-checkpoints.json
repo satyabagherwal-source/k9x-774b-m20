@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T05:02:38.300Z",
+  "last_updated": "2026-12-06T05:15:28.800Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1835,14 +1835,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
-      "content_hash": "3fb7844a7b85a867fb18cb056619b78997e040303fa6954f25801f56a2a344c8",
-      "verified_at": "2026-12-02T06:44:37.844Z",
+      "content_hash": "0a0efdaf7c96c7a50a403c648ee365aab295c928274c5bd5a6fd5bb5f975714c",
+      "verified_at": "2026-12-06T05:15:19.866Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T06:44:37.844Z"
+      "last_updated": "2026-12-06T05:15:19.866Z"
     },
     "microsoft/FrogNano-4B-2609": {
       "repository": "microsoft/FrogNano-4B-2609",
@@ -18936,14 +18936,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jithin-sabu-purge-app",
-      "content_hash": "04f1f8082dbbd7afe77113654d66508e9936e6c90217bccebdf87c945be6d940",
-      "verified_at": "2026-12-03T15:00:48.812Z",
+      "content_hash": "3d741547314f99f57336279aa378139e8000880c47e69488fca253498e9f47d1",
+      "verified_at": "2026-12-06T05:15:28.799Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T15:00:48.812Z"
+      "last_updated": "2026-12-06T05:15:28.799Z"
     },
     "autotrust/AutoTrust-Decider-Pro-Vision-27B": {
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",

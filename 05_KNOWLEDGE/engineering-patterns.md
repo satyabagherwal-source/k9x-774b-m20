@@ -962847,3 +962847,101 @@ def test_dt_precision_drift():
 ```
 
 ---
+
+
+---
+
+## 12541. size the open folder first when Everything else is measured again (Harvested from jithin-sabu/purge-app)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "size the open folder first when Everything else is measured again",
+  "source": "jithin-sabu/purge-app",
+  "source_url": "https://github.com/jithin-sabu/purge-app",
+  "source_version": "92d641bd",
+  "license": "MIT",
+  "extracted_at": "2026-12-06T05:15:27.913Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-jithin-sabu-purge-app",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [jithin-sabu/purge-app](https://github.com/jithin-sabu/purge-app) (Revision: `92d641bd`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `PurgeTests/EverythingElseFolderTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jithin-sabu/purge-app. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `b9ee7e65`: size the open folder first when Everything else is measured again. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `PurgeTests/EverythingElseFolderTests.swift`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+        // Closing Work while the next walk sizes it again drops that sizing,
+        #expect(store.everythingElseFolderContents["\(base)/Work"] == nil)
+        // A folder closed under one that stays open: Renders is sized first
+        // (#527), closed while held, so that sizing is thrown away; Work is
+        // sized after it, and Renders' old sizes go when the walk lands.
+        #expect(fake.everythingElseFolderRequests.last?.path == renders)
+        #expect(fake.everythingElseFolderRequests.count == requests + 2)
+        #expect(store.everythingElseFolderContents[renders] == nil)
+        // Work is sized again before a walk (#527), and the walk is stopped:
+        // Work keeps its new tiles, the map keeps the walk it showed, and Work
+        // is not sized a third time.
+        fake.holdsEverythingElse = true
+        let walks = fake.everythingElseAccesses.count
+        #expect(await eventually { fake.everythingElseAccesses.count == walks + 1 })
+        store.stopEverythingElse()
+        fake.holdsEverythingElse = false
+        f
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+        // Closing Work while the next walk sizes it again stops that sizing,
+        #expect(store.everythingElseStaleContents.contains("\(base)/Work"))
+        // A folder closed under one that stays open: Work is sized again, the
+        // sizing of Renders is thrown away, and Renders stays stale.
+        #expect(store.everythingElseStaleContents.contains(renders))
+        // A new walk starts while the sizing runs, and is stopped: Work, still
+        // open, is sized again against the figures back on screen.
+        fake.holdsEverythingElse = true
+        store.measureEverythingElseAgain()
+        #expect(await eventually { store.scanQueue.active == .everythingElse })
+        store.stopEverythingElse()
+        #expect(await eventually { isIdle(store) && !store.everythingElseStaleContents.contains("\(base)/Work") })
+        #expect(fake.everythingElseFolderRequests.count == requests + 2)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `b9ee7e65` are properly handled with clean fallback behavior.

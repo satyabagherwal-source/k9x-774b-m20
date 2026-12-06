@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T05:03:55.484Z",
+  "last_updated": "2026-12-06T05:15:36.094Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54518,11 +54518,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-8OYI",
+      "id": "CD-1F6L",
       "directive_title": "Bump version number",
-      "source_repo": "zoontek-react-native-permissions-learnings",
+      "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-8OYI-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-1F6L-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-06",
@@ -112818,6 +112818,35 @@
       "source_repo": "saltstack-salt",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D431C1-split-cffi-more-itertools-pycparser-by-p.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-1DT2",
+      "directive_title": "size the open folder first when Everything else is measured again",
+      "source_repo": "jithin-sabu-purge-app-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1DT2-size-the-open-folder-first-when-everything-else-is-measured-again.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-0C1645",
+      "directive_title": "size the open folder first when Everything else is measured again",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "jithin-sabu-purge-app",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0C1645-size-the-open-folder-first-when-everythi.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-9FDAB2",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9FDAB2-bump-version-number.md",
       "staged_date": "2026-12-06"
     }
   ]
