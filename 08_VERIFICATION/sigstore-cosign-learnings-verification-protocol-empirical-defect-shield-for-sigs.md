@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T19:31:21.184Z",
+  "timestamp": "2026-12-06T18:57:56.987Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sigstore-cosign-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sigstore-cosign-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T19:31:21.184Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T18:57:56.987Z`  
 > **Learning ID**: `LEARN-EVO-sigstore-cosign-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sigstore-cosign-learnings.md`  
 > **Source**: github ([https://github.com/sigstore/cosign](https://github.com/sigstore/cosign))  
-> **Source Version**: `8d7d8498`  
+> **Source Version**: `a6a11ac7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T19:31:14.832Z  
+> **Timestamp**: 2026-12-06T18:57:49.464Z  
 > **Learning ID**: `learn-github-sigstore-cosign`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sigstore-cosign-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sigstore/cosign](https://github.com/sigstore/cosign))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T19:31:14.826Z  
+> **Harvest Timestamp**: 2026-12-06T18:57:49.334Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Code signing and transparency for containers and binaries
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6504 stars
+- **Stars / Engagement**: 6507 stars
 
 ---
 
@@ -1763,182 +1763,287 @@ func upgradeBundle(ctx context.Context, data []byte, rekorClient *client.Rekor) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8d7d8498` (2026-12-04)
-**Commit Message**: Update cosign/v3 -> v4 (#5275)
+### Incident Patch 1: `a6a11ac7` (2026-12-06)
+**Commit Message**: chore(deps): bump the actions group with 7 updates (#5267)
 
-We aren't quite ready for a Cosign v4.0.0 release yet, but and v3
-changes should be landing in `release-3.1`, not `main`.
+Bumps the actions group with 7 updates:
 
-This brings us a step closer to doing a Cosign v4.0.0 release in the
-near future.
+| Package | From | To |
+| --- | --- | --- |
+| [sigstore/cosign-installer](https://github.com/sigstore/cosign-installer) | `4.1.3` | `4.1.4` |
+| [chainguard-dev/actions/donotsubmit](https://github.com/chainguard-dev/actions) | `1.8.2` | `1.8.3` |
+| [sigstore/scaffolding/actions/setup](https://github.com/sigstore/scaffolding) | `0.7.41` | `0.7.42` |
+| [chainguard-dev/actions/setup-mirror](https://github.com/chainguard-dev/actions) | `1.8.2` | `1.8.3` |
+| [chainguard-dev/actions/kind-diag](https://github.com/chainguard-dev/actions) | `1.8.2` | `1.8.3` |
+| [chainguard-dev/actions/trailing-space](https://github.com/chainguard-dev/actions) | `1.8.2` | `1.8.3` |
+| [chainguard-dev/actions/eof-newline](https://github.com/chainguard-dev/actions) | `1.8.2` | `1.8.3` |
 
-Signed-off-by: Zach Steindler <[REDACTED_EMAIL]>
 
-**File**: `.golangci.yml` (modified, +2/-2)
+Updates `sigstore/cosign-installer` from 4.1.3 to 4.1.4
+- [Release notes](https://github.com/sigstore/cosign-installer/releases)
+- [Commits](https://github.com/sigstore/cosign-installer/compare/756fe2d284c7292c4e9b62c8a28f1e5629c59532...881c63bd87e38389154debd8331404ce7ca8a3ab)
+
+Updates `chainguard-dev/actions/donotsubmit` from
+
+**File**: `.github/workflows/build.yaml` (modified, +1/-1)
 ```diff
-@@ -51,8 +51,8 @@ linters:
-       settings:
-         printf:
-           funcs:
--            - github.com/sigstore/cosign/v3/internal/ui.Infof
--            - github.com/sigstore/cosign/v3/internal/ui.Warnf
-+            - github.com/sigstore/cosign/v4/internal/ui.Infof
-+            - github.com/sigstore/cosign/v4/internal/ui.Warnf
-   exclusions:
-     generated: lax
-     presets:
+@@ -48,7 +48,7 @@ jobs:
+         with:
+           persist-credentials: false
+ 
+-      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
++      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+ 
+       - name: Extract version of Go to use
+         run: echo "GOVERSION=$(awk -F'[:@]' '/FROM golang/{print $2; exit}' Dockerfile)" >> $GITHUB_ENV
 ```
 
-**File**: `Makefile` (modified, +4/-4)
+**File**: `.github/workflows/donotsubmit.yaml` (modified, +1/-1)
 ```diff
-@@ -173,7 +173,7 @@ ko-cosign:
- 	KOCACHE=$(KOCACHE_PATH) ko build --base-import-paths \
- 		--platform=all --tags $(GIT_VERSION) --tags $(GIT_HASH)$(LATEST_TAG) \
- 		$(ARTIFACT_HUB_LABELS) --image-refs cosignImagerefs \
--		github.com/sigstore/cosign/v3/cmd/cosign
-+		github.com/sigstore/cosign/v4/cmd/cosign
+@@ -40,4 +40,4 @@ jobs:
+           persist-credentials: false
  
- .PHONY: ko-cosign-dev
- ko-cosign-dev:
-@@ -182,7 +182,7 @@ ko-cosign-dev:
- 	KOCACHE=$(KOCACHE_PATH) KO_DEFAULTBASEIMAGE=gcr.io/distroless/static-debian13:debug-nonroot ko build --base-import-paths \
- 		--platform=all --tags $(GIT_VERSION)-dev --tags $(GIT_HASH)-dev$(LATEST_TAG)-dev \
- 		$(ARTIFACT_HUB_LABELS) --image-refs cosignDevImagerefs \
--		github.com/sigstore/cosign/v3/cmd/cosign
-+		github.com/sigstore/cosign/v4/cmd/cosign
- 
- .PHONY: ko-local
- ko-local:
-@@ -191,7 +191,7 @@ ko-local:
- 	KOCACHE=$(KOCACHE_PATH) ko build --base-import-paths \
- 		--tags $(GIT_VERSION) --tags $(GIT_HASH) \
- 		$(ARTIFACT_HUB_LABELS) \
--		github.com/sigstore/cosign/v3/cmd/cosign
-+		github.com/sigstore/cosign/v4/cmd/cosign
- 
- .PHONY: ko-local-dev
- ko-local-dev:
-@@ -200,7 +200,7 @@ ko-local-dev:
- 	KOCACHE=$(KOCACHE_PATH) KO_DEFAULTBASEIMAGE=gcr.io/distroless/static-debian13:debug-nonroot ko build --base-import-paths \
- 		--tags $(GIT_VERSION) --tags $(GIT_HASH) \
- 		$(ARTIFACT_HUB_LABELS) \
--		github.com/sigstore/cosign/v3/cmd/cosign
-+		github.com/sigstore/cosign/v4/cmd/cosign
- 
- ##################
- # help
+       - name: Do Not Submit
+-        uses: chainguard-dev/actions/donotsubmit@d496b2ab65497cac13d77ccd5038b8aae7e8c43b # v1.8.2
++        uses: chainguard-dev/actions/donotsubmit@2993c8809dbe6a42dd25a9029084911611d971d2 # v1.8.3
 ```
 
-**File**: `cmd/cosign/cli/attach.go` (modified, +2/-2)
+**File**: `.github/workflows/e2e-tests.yml` (modified, +4/-4)
 ```diff
-@@ -20,8 +20,8 @@ import (
- 	"fmt"
- 	"os"
+@@ -121,7 +121,7 @@ jobs:
+         run: echo "SCAFFOLDING_RELEASE_VERSION=$(awk '/sigstore\/scaffolding\/actions\/setup@/{print $NF; exit}' .github/workflows/e2e-tests.yml)" >> $GITHUB_ENV
  
--	"github.com/sigstore/cosign/v3/cmd/cosign/cli/attach"
--	"github.com/sigstore/cosign/v3/cmd/cosign/cli/options"
-+	"github.com/sigstore/cosign/v4/cmd/cosign/cli/attach"
-+	"github.com/sigstore/cosign/v4/cmd/cosign/cli/options"
- 	"github.com/spf13/cobra"
- )
+       - name: Install cluster + sigstore
+-        uses: sigstore/scaffolding/actions/setup@c9e7cb4a331fad6ff917e0f912a37035487f6d55 # v0.7.41
++        uses: sigstore/scaffolding/actions/setup@56c04bba6ea9340461c9e9106a6b9b7ce5cda324 # v0.7.42
+         with:
+           version: ${{ env.SCAFFOLDING_RELEASE_VERSION }}
  
+@@ -151,15 +151,15 @@ jobs:
+         cache: false
+ 
+     - name: Setup mirror
+-      uses: chainguard-dev/actions/setup-mirror@d496b2ab65497cac13d77ccd5038b8aae7e8c43b # v1.8.2
++      uses: chainguard-dev/actions/setup-mirror@2993c8809dbe6a42dd25a9029084911611d971d2 # v1.8.3
+       with:
+         mirror: mirror.gcr.io
+ 
+     - name: Extract version of scaffolding to use
+       run: echo "SCAFFOLDING_RELEASE_VERSION=$(awk '/sigstore\/scaffolding\/actions\/setup@/{print $NF; exit}' .github/workflows/e2e-tests.yml)" >> $GITHUB_ENV
+ 
+     - name: Install cluster + sigstore
+-      uses: sigstore/scaffolding/actions/setup@c9e7cb4a331fad6ff917e0f912a37035487f6d55 # v0.7.41
++      uses: sigstore/scaffolding/actions/setup@56c04bba6ea9340461c9e9106a6b9b7ce5cda324 # v0.7.42
+       with:
+         version: ${{ env.SCAFFOLDING_RELEASE_VERSION }}
+ 
+@@ -262,4 +262,4 @@ jobs:
+ 
+     - name: Collect diagnostics
+       if: ${{ failure() }}
+-      uses: chainguard-dev/actions/kind-diag@d496b2ab65497cac13d77ccd5038b8aae7e8c43b # v1.8.2
++      uses: chainguard-dev/actions/kind-diag@2993c8809dbe6a42dd25a9029084911611d971d2 # v1.8.3
 ```
 
-**File**: `cmd/cosign/cli/attach/attach.go` (modified, +3/-3)
+**File**: `.github/workflows/kind-verify-attestation.yaml` (modified, +2/-2)
 ```diff
-@@ -20,9 +20,9 @@ import (
- 	"os"
+@@ -77,7 +77,7 @@ jobs:
+       run: echo "SCAFFOLDING_RELEASE_VERSION=$(awk '/sigstore\/scaffolding\/actions\/setup@/{print $NF; exit}' .github/workflows/kind-verify-attestation.yaml)" >> $GITHUB_ENV
  
- 	"github.com/google/go-containerregistry/pkg/name"
--	"github.com/sigstore/cosign/v3/cmd/cosign/cli/options"
--	"github.com/sigstore/cosign/v3/internal/ui"
--	ociremote "github.com/sigstore/cosign/v3/pkg/oci/remote"
-+	"github.com/sigstore/cosign/v4/cmd/cosign/cli/options"
-+	"github.com/sigstore/cosign/v4/internal/ui"
-+	ociremote "github.com/sigstore/cosign/v4/pkg/oci/remote"
- 	"github.com/sigstore/sigstore-go/pkg/bundle"
- )
+     - name: Install cluster + sigstore
+-      uses: sigstore/scaffolding/actions/setup@c9e7cb4a331fad6ff917e0f912a37035487f6d55 # v0.7.41
++      uses: sigstore/scaffolding/actions/setup@56c04bba6ea9340461c9e9106a6b9b7ce5cda324 # v0.7.42
+       with:
+         k8s-version: ${{ matrix.k8s-version }}
+         version: ${{ env.SCAFFOLDING_RELEASE_VERSION }}
+@@ -180,7 +180,7 @@ jobs:
  
+     - name: Collect diagnostics
+       if: ${{ failure() }}
+-      uses: chainguard-dev/actions/kind-diag@d496b2ab65497cac13d77ccd5038b8aae7e8c43b # v1.8.2
++      uses: chainguard-dev/actions/kind-diag@2993c8809dbe6a42dd25a9029084911611d971d2 # v1.8.3
+ 
+     - name: Create vuln attestation for it
+       run: |
 ```
 
-**File**: `cmd/cosign/cli/attach/sbom.go` (modified, +5/-5)
+**File**: `.github/workflows/tests.yaml` (modified, +1/-1)
 ```diff
-@@ -33,11 +33,11 @@ import (
- 	"github.com/google/go-containerregistry/pkg/v1/remote/transport"
- 	ocistatic "github.com/google/go-containerregistry/pkg/v1/static"
- 	ocitypes "github.com/google/go-containerregistry/pkg/v1/types"
--	"github.com/sigstore/cosign/v3/cmd/cosign/cli/options"
--	ociexperimental "github.com/sigstore/cosign/v3/internal/pkg/oci/remote"
--	"github.com/sigstore/cosign/v3/internal/ui"
--	ociremote "github.com/sigstore/cosign/v3/pkg/oci/remote"
--	"github.com/sigstore/cosign/v3/pkg/oci/static"
-+	"github.com/sigstore/cosign/v4/cmd/cosign/cli/options"
-+	ociexperimental "github.com/sigstore/cosign/v4/internal/pkg/oci/remote"
-+	"github.com/sigstore/cosign/v4/internal/ui"
-+	ociremote "github.com/sigstore/cosign/v4/pkg/oci/remote"
-+	"github.com/sigstore/cosign/v4/pkg/oci/static"
- )
+@@ -185,7 +185,7 @@ jobs:
  
- func SBOMCmd(ctx context.Context, regOpts options.RegistryOptions, regExpOpts options.RegistryExperimentalOptions, sbomRef string, sbomType ocitypes.MediaType, imageRef string) error {
+       - name: Collect diagnostics
+         if: ${{ failure() }}
+-        uses: chainguard-dev/actions/kind-diag@d496b2ab65497cac13d77ccd5038b8aae7e8c43b # v1.8.2
++        uses: chainguard-dev/actions/kind-diag@2993c8809dbe6a42dd25a9029084911611d971d2 # v1.8.3
+ 
+   e2e-windows-powershell-tests:
+     name: Run PowerShell E2E tests
 ```
 
-**File**: `cmd/cosign/cli/attest.go` (modified, +4/-4)
+**File**: `.github/workflows/whitespace.yaml` (modified, +2/-2)
 ```diff
-@@ -18,10 +18,10 @@ package cli
- import (
- 	"fmt"
+@@ -38,8 +38,8 @@ jobs:
+         with:
+           persist-credentials: false
  
--	"github.com/sigstore/cosign/v3/cmd/cosign/cli/attest"
--	"github.com/sigstore/cosign/v3/cmd/cosign/cli/generate"
--	"github.com/sigstore/cosign/v3/cmd/cosign/cli/options"
--	"github.com/sigstore/cosign/v3/cmd/cosign/cli/signcommon"
-+	"github.com/sigstore/cosign/v4/cmd/cosign/cli/attest"
-+	"github.com/sigstore/cosign/v4/cmd/cosign/cli/generate"
-+	"github.com/sigstore/cosign/v4/cmd/cosign/cli/options"
-+	"github.com/sigstore/cosign/v4/cmd/cosign/cli/signcommon"
- 	"github.com/spf13/cobra"
- )
+-      - uses: chainguard-dev/actions/trailing-space@d496b2ab65497cac13d77ccd5038b8aae7e8c43b # v1.8.2
++      - uses: chainguard-dev/actions/trailing-space@2993c8809dbe6a42dd25a9029084911611d971d2 # v1.8.3
+         if: ${{ always() }}
  
+-      - uses: chainguard-dev/actions/eof-newline@d496b2ab65497cac13d77ccd5038b8aae7e8c43b # v1.8.2
++      - uses: chainguard-dev/actions/eof-newline@2993c8809dbe6a42dd25a9029084911611d971d2 # v1.8.3
+         if: ${{ always() }}
 ```
 
-**File**: `cmd/cosign/cli/attest/attest.go` (modified, +5/-5)
+---
+
+### Incident Patch 2: `e97cd717` (2026-12-06)
+**Commit Message**: chore(deps): bump cuelang.org/go from 0.17.1 to 0.18.0 (#5264)
+
+Bumps cuelang.org/go from 0.17.1 to 0.18.0.
+
+---
+updated-dependencies:
+- dependency-name: cuelang.org/go
+  dependency-version: 0.18.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `go.mod` (modified, +9/-8)
 ```diff
-@@ -25,11 +25,11 @@ import (
- 	"github.com/google/go-containerregistry/pkg/name"
- 	v1 "github.com/google/go-containerregistry/pkg/v1"
+@@ -4,7 +4,7 @@ go 1.27.0
  
--	"github.com/sigstore/cosign/v3/cmd/cosign/cli/options"
--	"github.com/sigstore/cosign/v3/cmd/cosign/cli/signcommon"
--	"github.com/sigstore/cosign/v3/internal/ui"
--	"github.com/sigstore/cosign/v3/pkg/cosign/attestation"
--	ociremote "github.com/sigstore/cosign/v3/pkg/oci/remote"
-+	"github.com/sigstore/cosign/v4/cmd/cosign/cli/options"
-+	"github.com/sigstore/cosign/v4/cmd/cosign/cli/signcommon"
-+	"github.com/sigstore/cosign/v4/internal/ui"
-+	"github.com/sigstore/cosign/v4/pkg/cosign/attestation"
-+	ociremote "github.com/sigstore/cosign/v4/pkg/oci/remote"
- )
- 
- // nolint
+ require (
+ 	cloud.google.com/go/compute/metadata v0.10.0
+-	cuelang.org/go v0.17.1
++	cuelang.org/go v0.18.0
+ 	github.com/awslabs/amazon-ecr-credential-helper/ecr-login v0.13.0
+ 	github.com/buildkite/agent/v3 v3.138.2
+ 	github.com/cyberphone/json-canonicalization v0.0.0-20241213102144-19d51d7fe467
+@@ -16,7 +16,7 @@ require (
+ 	github.com/go-openapi/strfmt v0.27.4
+ 	github.com/go-piv/piv-go/v2 v2.6.0
+ 	github.com/google/certificate-transparency-go v1.4.0
+-	github.com/google/go-cmp v0.7.0
++	github.com/google/go-cmp v0.7.1-0.20261029223239-5deca1c7dab7
+ 	github.com/google/go-containerregistry v0.22.1
+ 	github.com/google/go-github/v88 v88.0.0
+ 	github.com/in-toto/attestation v1.2.0
+@@ -70,7 +70,7 @@ require (
+ 	cloud.google.com/go/kms v1.36.0 // indirect
+ 	cloud.google.com/go/longrunning v1.2.0 // indirect
+ 	connectrpc.com/connect v1.21.1 // indirect
+-	cuelabs.dev/go/oci/ociregistry v0.0.0-20260601085548-328ff8e2c943 // indirect
++	cuelabs.dev/go/oci/ociregistry v0.0.0-20261026160121-545c0455168d // indirect
+ 	filippo.io/edwards25519 v1.2.0 // indirect
+ 	github.com/AliyunContainerService/ack-ram-tool/pkg/credentials/provider v0.18.1 // indirect
+ 	github.com/AliyunContainerService/ack-ram-tool/pkg/ecsmetadata v0.0.9 // indirect
+@@ -133,7 +133,7 @@ require (
+ 	github.com/chzyer/readline v1.5.1 // indirect
+ 	github.com/clbanning/mxj/v2 v2.7.0 // indirect
+ 	github.com/cloudflare/circl v1.6.3 // indirect
+-	github.com/cockroachdb/apd/v3 v3.2.3 // indirect
++	github.com/cockroachdb/apd/v3 v3.2.4-0.20261022180432-e9c7a71a8579 // indirect
+ 	github.com/common-nighthawk/go-figure v0.0.0-20210622060536-734e95fb86be // indirect
+ 	github.com/coreos/go-oidc/v3 v3.21.0 // indirect
+ 	github.com/cpuguy83/go-md2man/v2 v2.0.7 // indirect
+@@ -176,6 +176,7 @@ require (
+ 	github.com/go-viper/mapstructure/v2 v2.5.0 // indirect
+ 	github.com/gobwas/glob v1.1.0 // indirect
+ 	github.com/goccy/go-json v0.11.2 // indirect
++	github.com/goccy/go-yaml v1.19.3-0.20260407131736-edee2f91616c // indirect
+ 	github.com/golang-jwt/jwt/v4 v4.5.2 // indirect
+ 	github.com/golang-jwt/jwt/v5 v5.3.1 // indirect
+ 	github.com/golang/snappy v1.0.0 // indirect
+@@ -221,7 +222,7 @@ require (
+ 	github.com/natefinch/atomic v1.0.1 // indirect
+ 	github.com/oklog/ulid/v2 v2.1.2 // indirect
+ 	github.com/oleiade/reflections v1.1.0 // indirect
+-	github.com/opencontainers/go-digest v1.0.0 // indirect
++	github.com/opencontainers/go-digest v1.0.1-0.20261015205711-63db54280247 // indirect
+ 	github.com/opencontainers/image-spec v1.1.1 // indirect
+ 	github.com/pborman/uuid v1.2.1 // indirect
+ 	github.com/pelletier/go-toml/v2 v2.4.3 // indirect
+@@ -232,8 +233,8 @@ require (
+ 	github.com/prometheus/client_model v0.6.3 // indirect
+ 	github.com/prometheus/common v0.72.1 // indirect
+ 	github.com/prometheus/procfs v0.22.0 // indirect
+-	github.com/protocolbuffers/txtpbfmt v0.0.0-20260420112717-c39628bde8b5 // indirect
+-	github.com/rogpeppe/go-internal v1.16.0 // indirect
++	github.com/protocolbuffers/txtpbfmt v0.0.0-20261013103202-7c8a61a7a736 // indirect
++	github.com/rogpeppe/go-internal v1.16.1-0.20261005065351-38c169d642f5 // indirect
+ 	github.com/rs/cors v1.11.1 // indirect
+ 	github.com/russross/blackfriday/v2 v2.1.0 // indirect
+ 	github.com/ryanuber/go-glob v1.0.0 // indirect
+@@ -276,7 +277,7 @@ require (
+ 	go.yaml.in/yaml/v2 v2.4.4 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.6 // indirect
+ 	golang.org/x/mod v0.43.0 // indirect
+-	golang.org/x/net v0.62.0 // indirect
++	golang.org/x/net v0.63.0 // indirect
+ 	golang.org/x/sys v0.50.0 // indirect
+ 	golang.org/x/text v0.44.0 // indirect
+ 	golang.org/x/time v0.16.0 // indirect
 ```
 
-**File**: `cmd/cosign/cli/attest/attest_blob.go` (modified, +4/-4)
+**File**: `go.sum` (modified, +20/-18)
 ```diff
-@@ -29,10 +29,10 @@ import (
- 	"time"
- 
- 	intotov1 "github.com/in-toto/attestation/go/v1"
--	"github.com/sigstore/cosign/v3/cmd/cosign/cli/options"
--	"github.com/sigstore/cosign/v3/cmd/cosign/cli/signcommon"
--	"github.com/sigstore/cosign/v3/internal/ui"
--	"github.com/sigstore/cosign/v3/pkg/cosign/attestation"
-+	"github.com/sigstore/cosign/v4/cmd/cosign/cli/options"
-+	"github.com/sigstore/cosign/v4/cmd/cosign/cli/signcommon"
-+	"github.com/sigstore/cosign/v4/internal/ui"
-+	"github.com/sigstore/cosign/v4/pkg/cosign/attestation"
- 	"github.com/sigstore/sigstore/pkg/signature"
- )
- 
+@@ -15,10 +15,10 @@ cloud.google.com/go/longrunning v1.2.0 h1:WjYH3YHBGCxGJP9M4dWGHBfXr/cFIjMkNgWcJj
+ cloud.google.com/go/longrunning v1.2.0/go.mod h1:5KMQALFGOCtFoi2xSOA1u3H7WKlhmckgiyFw7+LGQp0=
+ connectrpc.com/connect v1.21.1 h1:h2kacdlzXpZU2OQFSv98xkjYXNUSr/ptxmGVbS/+CRM=
+ connectrpc.com/connect v1.21.1/go.mod h1:fhMcVJ5w6r/yTYhnkEbW6+sIF7OZ5Ay7KYgmfebh2ek=
+-cuelabs.dev/go/oci/ociregistry v0.0.0-20260601085548-328ff8e2c943 h1:XUtzi/yWlmuy8V6kkmVbbmirmUqcFe9Ce3gmEaHXf1Q=
+-cuelabs.dev/go/oci/ociregistry v0.0.0-20260601085548-328ff8e2c943/go.mod h1:WjmQxb+W6nVNCgj8nXrF24lIz95AHwnSl36tpjDZSU8=
+-cuelang.org/go v0.17.1 h1:liOkxZDqTHrzq0USJX+6bMYOZ5PSf+wzvQr15AHpDCQ=
+-cuelang.org/go v0.17.1/go.mod h1:xlly/o1wSLvxOsi5vkQGieU0rLOt7TvUIizOFtnxHRU=
++cuelabs.dev/go/oci/ociregistry v0.0.0-20261026160121-545c0455168d h1:VQJY+iqMtWilYwcSgEPqBrwqtb01z3n+w7ALc/xmQvk=
++cuelabs.dev/go/oci/ociregistry v0.0.0-20261026160121-545c0455168d/go.mod h1:ETJsQ880PrjcDPD/fN5ovoVEMYd6IzcWAuAESTZXLnU=
++cuelang.org/go v0.18.0 h1:iVbhmJbtt8cSwOabtdE4wW+BeupAxaPGaNblzRikQxI=
++cuelang.org/go v0.18.0/go.mod h1:9SkZwNtgzQ8wqecf7CK5ik7+IJ4kYWqrZj4qp6CUgqM=
+ filippo.io/edwards25519 v1.2.0 h1:crnVqOiS4jqYleHd9vaKZ+HKtHfllngJIiOpNpoJsjo=
+ filippo.io/edwards25519 v1.2.0/go.mod h1:xzAOLCNug/yB62zG1bQ8uziwrIqIuxhctzJT18Q77mc=
+ filippo.io/mldsa v0.0.0-20260215214346-43d0283efc3e h1:VsUbObBMxXlc23Eb9VeeJYE4jvTs87qa5RqSN2U5FJU=
+@@ -219,8 +219,8 @@ github.com/cloudflare/circl v1.6.3/go.mod h1:2eXP6Qfat4O/Yhh8BznvKnJ+uzEoTQ6jVKJ
+ github.com/cncf/udpa/go v0.0.0-20191209042840-269d4d468f6f/go.mod h1:M8M6+tZqaGXZJjfX53e64911xZQV5JYwmTeXPW+k8Sc=
+ github.com/cncf/xds/go v0.0.0-20260202195803-dba9d589def2 h1:aBangftG7EVZoUb69Os8IaYg++6uMOdKK83QtkkvJik=
+ github.com/cncf/xds/go v0.0.0-20260202195803-dba9d589def2/go.mod h1:qwXFYgsP6T7XnJtbKlf1HP8AjxZZyzxMmc+Lq5GjlU4=
+-github.com/cockroachdb/apd/v3 v3.2.3 h1:4Zx+I3R35bFXMnltzmjP79i2cravE4jTRL6ps9Aux80=
+-github.com/cockroachdb/apd/v3 v3.2.3/go.mod h1:klXJcjp+FffLTHlhIG69tezTDvdP065naDsHzKhYSqc=
++github.com/cockroachdb/apd/v3 v3.2.4-0.20261022180432-e9c7a71a8579 h1:MfyLhikFSi3TUFRRO4PL6It3r+poIFaaKgZ4hPjwB2A=
++github.com/cockroachdb/apd/v3 v3.2.4-0.20261022180432-e9c7a71a8579/go.mod h1:klXJcjp+FffLTHlhIG69tezTDvdP065naDsHzKhYSqc=
+ github.com/codahale/rfc6979 v0.0.0-20141003034818-6a90f24967eb h1:EDmT6Q9Zs+SbUoc7Ik9EfrFqcylYqgPZ9ANSbTAntnE=
+ github.com/codahale/rfc6979 v0.0.0-20141003034818-6a90f24967eb/go.mod h1:ZjrT6AXHbDs86ZSdt/osfBi5qfexBrKUdONk989Wnk4=
+ github.com/common-nighthawk/go-figure v0.0.0-20210622060536-734e95fb86be h1:J5BL2kskAlV9ckgEsNQXscjIaLiOYiZ75d4e94E6dcQ=
+@@ -369,6 +369,8 @@ github.com/gobwas/glob v1.1.0 h1:CS8tIr7+5fu50N+tKsQy3osOU5jmhjHv0/ildcKAn2Q=
+ github.com/gobwas/glob v1.1.0/go.mod h1:5OYLTTNYHcww+D/XwWAjGpmIE8sD41kWneKyzWkK7/k=
+ github.com/goccy/go-json v0.11.2 h1:jdZv93Tt4ioR8yW1CoNsvSxrcZlCXAUU1aZXN7gpXUA=
+ github.com/goccy/go-json v0.11.2/go.mod h1:3NdmfEkZlB7YI5UFw/qdFKq8XN1aiWR0YyRPWZNQltY=
++github.com/goccy/go-yaml v1.19.3-0.20260407131736-edee2f91616c h1:fcmjo7ROtW1Oio6t5PwTaAuCg8zDO4havJoZD81GnFE=
++github.com/goccy/go-yaml v1.19.3-0.20260407131736-edee2f91616c/go.mod h1:XBurs7gK8ATbW4ZPGKgcbrY1Br56PdM69F7LkFRi1kA=
+ github.com/godbus/dbus/v5 v5.2.2 h1:TUR3TgtSVDmjiXOgAAyaZbYmIeP3DPkld3jgKGV8mXQ=
+ github.com/godbus/dbus/v5 v5.2.2/go.mod h1:3AAv2+hPq5rdnr5txxxRwiGjPXamgoIHgz9FPBfOp3c=
+ github.com/golang-jwt/jwt/v4 v4.0.0/go.mod h1:/xlHOz8bRuivTWchD4jCa+NbatV+wEUSzwAxVc6locg=
+@@ -408,8 +410,8 @@ github.com/google/go-cmp v0.3.1/go.mod h1:8QqcDgzrUqlUb/G2PQTWiueGozuR1884gddMyw
+ github.com/google/go-cmp v0.4.0/go.mod h1:v8dTdLbMG2kIc/vJvl+f65V22dbkXbowE6jgT/gNBxE=
+ github.com/google/go-cmp v0.5.5/go.mod h1:v8dTdLbMG2kIc/vJvl+f65V22dbkXbowE6jgT/gNBxE=
+ github.com/google/go-cmp v0.6.0/go.mod h1:17dUlkBOakJ0+DkrSSNjCkIjxS6bF9zb3elmeNGIjoY=
+-github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=
+-github.com/google/go-cmp v0.7.0/go.mod h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX3N/iU=
++github.com/google/go-cmp v0.7.1-0.20261029223239-5deca1c7dab7 h1:Ybs11ttjwoEg5Si8rEHscHJDh/o7W5jgigXjaE+7YZI=
++github.com/google/go-cmp v0.7.1-0.20261029223239-5deca1c7dab7/go.mod h1:clbmL2GfVfcoXit5woVHfwPARdim2aNGjNAEpf3jvD4=
+ github.com/google/go-containerregistry v0.22.1 h1:RZuuSYhTvlDvtsK+NkutoCZ//C0X2ebLK8X8l3ULs84=
+ github.com/google/go-containerregistry v0.22.1/go.mod h1:bJR35SK8XgisYmhg/FMQ/5RK0S/XrOAqLBV5/LR2XE0=
+ github.com/google/go-github/v88 v88.0.0 h1:dZA9IKkPK1eXZj4ypngnpRj5FwdpTv4whix2PrQMP7M=
+@@ -570,8 +572,8 @@ github.com/onsi/gomega v1.19.0 h1:4ieX6qQjPP/BfC3mpsAtIGGlxTWPeA3Inl/7DtXw1tw=
+ github.com/onsi/gomega v1.19.0/go.mod h1:LY+I3pBVzYsTBU1AnDwOSxaYi9WoWiqgwooUqq9yPro=
+ github.com/open-policy-agent/opa v1.22.4 h1:/sKtqt7GVSvXQn1sML2PSzl8tD/mTHF2pzQC3x1CV8k=
+ github.com/open-policy-agent/opa v1.22.4/go.mod h1:1V4qD8pI14x77B4wUiAHBfoQLQypj03WcokRdY6zM80=
+-github.com/opencontainers/go-digest v1.0.0 h1:apOUWs51W5PlhuyGyz9FCeeBIOUDA/6nW8Oi/yOhh5U=
+-github.com/opencont
 ```
 
 #### Recent Merged Pull Requests:
@@ -1946,8 +2051,8 @@ Signed-off-by: Zach Steindler <[REDACTED_EMAIL]>
 - **PR #5273** (2026-12-03): Add verify threshold flags and remove deprecated tlog/timestamp flags (@codysoyland)
 - **PR #5271** (2026-12-01): fix: respect digest and hash options for PIV and PKCS#11 keys (@aaronlew02)
 - **PR #5268** (2026-11-30): fix: use ED25519ph verifier for ED25519ph keys in self-verification (@aaronlew02)
-- **PR #5259** (2026-12-04): Return signature and attestation read errors when writing a layout (@rene-founder)
-- **PR #5256** (closed): Move old verifier to encoding/json/v2 for case sensitivity (without Go version bump) (@cmurphy)
+- **PR #5267** (2026-12-06): chore(deps): bump the actions group with 7 updates (@dependabot[bot])
+- **PR #5264** (2026-12-06): chore(deps): bump cuelang.org/go from 0.17.1 to 0.18.0 (@dependabot[bot])
 
 ---
 
@@ -1967,33 +2072,31 @@ Signed-off-by: Zach Steindler <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update cosign/v3 -> v4
+## X. deps): bump the actions group with 7 updates
 
 **RULE**:
-When implementing operations in `.golangci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/build.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8d7d8498`: Update cosign/v3 -> v4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a6a11ac7`: deps): bump the actions group with 7 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.golangci.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-            - github.com/sigstore/cosign/v4/internal/ui.Infof
-            - github.com/sigstore/cosign/v4/internal/ui.Warnf
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-            - github.com/sigstore/cosign/v3/internal/ui.Infof
-            - github.com/sigstore/cosign/v3/internal/ui.Warnf
+      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8d7d8498` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a6a11ac7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

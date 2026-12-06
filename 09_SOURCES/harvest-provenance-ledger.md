@@ -16770,3 +16770,4 @@ Every entry in this ledger must capture:
 | `learn-github-sqlpage-sqlpage` | `https://github.com/sqlpage/SQLPage` | `5bff60c6` | Multi-dimensional audit evidence | 2026-12-06T18:08:54.279Z |
 | `learn-github-gnekt-my-brain-is-full-crew` | `https://github.com/gnekt/My-Brain-Is-Full-Crew` | `888efffb` | Multi-dimensional audit evidence | 2026-12-06T18:43:19.689Z |
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `09ffffe9` | Multi-dimensional audit evidence | 2026-12-06T18:43:38.441Z |
+| `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `a6a11ac7` | Multi-dimensional audit evidence | 2026-12-06T18:57:51.359Z |

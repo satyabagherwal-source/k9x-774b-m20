@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-9OYX",
-    "timestamp": "2026-12-04T22:34:27.369Z",
-    "repository": "genkit-ai/genkit",
-    "learningId": "learn-github-genkit-ai-genkit",
-    "contentHash": "8be2227ff82f4985fddae9ce4c111b9c00ac14a3c68c5bb8548334287c9c5966",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-L2D6",
     "timestamp": "2026-12-04T22:43:17.946Z",
     "repository": "SulphurAI/Sulphur-3",
@@ -7490,6 +7475,21 @@
     "repository": "rqlite/rqlite",
     "learningId": "learn-github-rqlite-rqlite",
     "contentHash": "6e487ce6b16a70668f2f4aceab15e9aaf6cf401e82b786984debda1fe774bdfb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-EUIG",
+    "timestamp": "2026-12-06T18:57:51.352Z",
+    "repository": "sigstore/cosign",
+    "learningId": "learn-github-sigstore-cosign",
+    "contentHash": "ee0e496924b9823b9f17449f59c969cb0b89734279a58fa56795f6f37839eb17",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -3523,10 +3523,10 @@
     "repository": "sigstore/cosign",
     "platform": "github",
     "sourceUrl": "https://github.com/sigstore/cosign",
-    "sourceVersion": "8d7d8498",
+    "sourceVersion": "a6a11ac7",
     "license": "Apache-2.0",
-    "contentHash": "39b4bc24f0cc9990b8a30b1cea5f31b8dfbf23287cf35e659a68d88866819882",
-    "lastHarvestedAt": "2026-12-04T19:31:16.358Z",
+    "contentHash": "ee0e496924b9823b9f17449f59c969cb0b89734279a58fa56795f6f37839eb17",
+    "lastHarvestedAt": "2026-12-06T18:57:51.359Z",
     "learningId": "learn-github-sigstore-cosign"
   },
   "llphant-llphant": {

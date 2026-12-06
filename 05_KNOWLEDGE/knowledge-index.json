@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T18:43:45.659Z",
+  "last_updated": "2026-12-06T18:58:01.653Z",
   "total_verified_learnings": 9238,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31593,
+  "total_items": 31596,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220993,9 +220993,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "491c23cb1b147995c9bbfc01ef75e650b6c1051a158a2833b9eaa1e264d9107c",
+      "content_hash": "d188cc181bfd5a56de72c4923ab4785e8b9653134de5bf67b47b8b3ea6559bf3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T18:19:13.055Z"
+      "persisted_at": "2026-12-06T18:58:01.307Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221005,9 +221005,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "1867a1b86628b1b8219e46febfa9ae788525132bcdc8b47671bc30031270a22f",
+      "content_hash": "c38e8e7122934b2ec403186e15ee18c1cc3bbd26f25eaeca2baf63e1d1badd52",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T18:19:13.308Z"
+      "persisted_at": "2026-12-06T18:58:01.653Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -233133,9 +233133,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "0dafb8a113a73ded8f2867fc52573d6d4f58834047dc980efa0313ceb11ff8cb",
+      "content_hash": "c94bbebd06c44c114336d61a7ac69d84a607030dbd65249c946752dc4a5b6be8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T18:19:11.794Z"
+      "persisted_at": "2026-12-06T18:57:59.582Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -233145,9 +233145,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "c2255457ee61047005d95f66f98318aacc31ae65cebc6380f6fec50e8181b718",
+      "content_hash": "ef392e9423534135ba79bccafdada1dc203fc43dc5597c4a54a6d9fac9089f31",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T18:19:12.046Z"
+      "persisted_at": "2026-12-06T18:57:59.926Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -274025,8 +274025,8 @@
       "slug": "sigstore-cosign",
       "platform": "github",
       "source_url": "https://github.com/sigstore/cosign",
-      "source_version": "8d7d8498",
-      "content_hash": "39b4bc24f0cc9990b8a30b1cea5f31b8dfbf23287cf35e659a68d88866819882",
+      "source_version": "a6a11ac7",
+      "content_hash": "ee0e496924b9823b9f17449f59c969cb0b89734279a58fa56795f6f37839eb17",
       "dossier_path": "07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
       "promoted_rules": [
@@ -274119,6 +274119,11 @@
           "number": 12277,
           "title": "Update cosign/v3 -> v4",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12649,
+          "title": "bump the actions group with 7 updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -274126,7 +274131,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T19:31:16.037Z",
+      "verified_at": "2026-12-06T18:57:50.901Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -274168,10 +274173,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "repository": "sigstore/cosign",
-      "source_version": "8d7d8498",
-      "content_hash": "1afbba676d90109c0e158bbef41122bdde8b830a925e22b0f0e775e041b62ecd",
+      "source_version": "a6a11ac7",
+      "content_hash": "671ce08dc66321577720169aff22da0bfdfe7122f4ec8521cc2952a563efc357",
       "domain_letter": "I",
-      "persisted_at": "2026-12-04T19:31:16.910Z"
+      "persisted_at": "2026-12-06T18:57:52.208Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign",
@@ -274180,10 +274185,10 @@
       "relative_path": "08_VERIFICATION/sigstore-cosign-verification-protocol-empirical-defect-shield-for-sigstore-cosig.md",
       "title": "Verification Protocol: Empirical Defect Shield for sigstore/cosign",
       "repository": "sigstore/cosign",
-      "source_version": "8d7d8498",
-      "content_hash": "428913112d73e75c9555c816ad0b0bbd5bf2cd56f16712d5b2ec870921fa2042",
+      "source_version": "a6a11ac7",
+      "content_hash": "a5432bf03a85d7f29fcf693ef39a9f43cac75812cb9f594209979a05eff6f598",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T19:31:17.156Z"
+      "persisted_at": "2026-12-06T18:57:52.596Z"
     },
     "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized": {
       "item_id": "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized",
@@ -274229,9 +274234,9 @@
       "title": "Content & Information Intelligence: sigstore-cosign-learnings Core Invariants",
       "repository": "sigstore-cosign-learnings",
       "source_version": "HEAD",
-      "content_hash": "c9cd3fe95afc72729c2d623b6f70ac2f2a76451a3d41a7ab2bbfe1855c8fd16c",
+      "content_hash": "f73ad9765d29315767e5188ec6d8da2694a5b0235d37f7ffed191950cfcbfbf6",
       "domain_letter": "I",
-      "persisted_at": "2026-12-04T19:31:21.603Z"
+      "persisted_at": "2026-12-06T18:57:57.628Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign-learnings",
@@ -274241,9 +274246,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sigstore-cosign-learnings",
       "repository": "sigstore-cosign-learnings",
       "source_version": "HEAD",
-      "content_hash": "34685a669a4cbc65260fb18e988be212efc4a24b3414e7c8c721253bf5120733",
+      "content_hash": "87fb5798747ad9666023c554c7ecbcdfa3fe357fdf26767bc383d681e3fdecb8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T19:31:21.845Z"
+      "persisted_at": "2026-12-06T18:57:58.031Z"
     },
     "rule-8811": {
       "learning_id": "rule-8811",
@@ -358624,13 +358629,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-15I8-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-F1W9-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "7fd5ef6932a4837ead721a04b879b3b237eb099a11c5fbd4b290c3f0a8daa6d7",
+      "content_hash": "bf4374ee475bc1a1ec4e1d9a5a8fed99c0340f2cebdc55f64b9882ccf31dcf5b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T18:19:12.800Z"
+      "persisted_at": "2026-12-06T18:58:00.922Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -438785,6 +438790,44 @@
       "content_hash": "a907bac91e9879039e52e375e2d2d8ef76b192ebf60c7d40f0ca5e46a42881e2",
       "domain_letter": "K",
       "persisted_at": "2026-12-06T18:43:43.182Z"
+    },
+    "rule-12649": {
+      "learning_id": "rule-12649",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12649,
+      "title": "bump the actions group with 7 updates",
+      "source_url": "https://github.com/sigstore/cosign",
+      "source_version": "a6a11ac7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T18:57:50.901Z"
+    },
+    "candidate_directive-bump-the-actions-group-with-7-updates": {
+      "item_id": "candidate_directive-bump-the-actions-group-with-7-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EUTQ-bump-the-actions-group-with-7-updates.md",
+      "title": "bump the actions group with 7 updates",
+      "repository": "sigstore/cosign",
+      "source_version": "a6a11ac7",
+      "content_hash": "502f49a98d560be36fabcb49c10c26fdd6d5d92feefad09db7a4d7c69b94a6a7",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-06T18:57:51.759Z"
+    },
+    "candidate_directive-deps-bump-the-actions-group-with-7-updates": {
+      "item_id": "candidate_directive-deps-bump-the-actions-group-with-7-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EZ0C-deps-bump-the-actions-group-with-7-updates.md",
+      "title": "deps): bump the actions group with 7 updates",
+      "repository": "sigstore-cosign-learnings",
+      "source_version": "HEAD",
+      "content_hash": "24bf1514b9b88abff0f5a3ca066ee244ab752ec0da74f31dba932d526b5a690e",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-06T18:57:57.184Z"
     }
   },
   "ai-builder-brain": {

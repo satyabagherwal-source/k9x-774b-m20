@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T18:43:41.888Z",
-    "lastVerified": "2026-12-06T18:43:41.888Z",
+    "lastChecked": "2026-12-06T18:57:55.474Z",
+    "lastVerified": "2026-12-06T18:57:55.474Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -234,9 +234,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-06T18:08:50.829Z",
+    "lastChecked": "2026-12-06T18:57:50.563Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-06T18:08:50.829Z"
+    "lastVerified": "2026-12-06T18:57:50.563Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1242,8 +1242,8 @@
     "officialUrl": "https://github.com/pingcap/tidb",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T19:05:34.016Z",
-    "lastVerified": "2026-12-05T19:05:34.016Z",
+    "lastChecked": "2026-12-06T18:57:43.112Z",
+    "lastVerified": "2026-12-06T18:57:43.112Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pingcap-tidb",
@@ -1861,22 +1861,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "sigstore-cosign": {
-    "name": "cosign",
+    "name": "sigstore/cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T10:22:42.032Z",
-    "lastVerified": "2026-12-06T10:22:42.032Z",
+    "lastChecked": "2026-12-06T18:57:49.334Z",
+    "lastVerified": "2026-12-06T18:57:49.334Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
-    "contentHash": "39b4bc24f0cc9990b8a30b1cea5f31b8dfbf23287cf35e659a68d88866819882",
+    "contentHash": "ee0e496924b9823b9f17449f59c969cb0b89734279a58fa56795f6f37839eb17",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "8d7d8498"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j",
@@ -3229,9 +3228,9 @@
   "runanywhereai-runanywhere-sdks": {
     "name": "runanywhere-sdks",
     "officialUrl": "https://github.com/RunanywhereAI/runanywhere-sdks",
-    "lastChecked": "2026-12-04T00:07:53.044Z",
+    "lastChecked": "2026-12-06T18:57:40.533Z",
     "revisionIdentifier": "87865ea8",
-    "lastVerified": "2026-12-04T00:07:53.044Z"
+    "lastVerified": "2026-12-06T18:57:40.533Z"
   },
   "cdk-team-cdk": {
     "name": "CDK",
@@ -4209,9 +4208,9 @@
   "timvisee-ffsend": {
     "name": "ffsend",
     "officialUrl": "https://github.com/timvisee/ffsend",
-    "lastChecked": "2026-12-05T10:01:36.146Z",
+    "lastChecked": "2026-12-06T18:57:35.525Z",
     "revisionIdentifier": "85aae2f3",
-    "lastVerified": "2026-12-05T10:01:36.146Z"
+    "lastVerified": "2026-12-06T18:57:35.525Z"
   },
   "hf-hexgrad-kokoro-82m": {
     "name": "hexgrad/Kokoro-82M",
@@ -5599,12 +5598,12 @@
     "lastVerified": "2026-12-06T06:42:46.881Z"
   },
   "apple-foundationdb": {
-    "name": "apple/foundationdb",
+    "name": "foundationdb",
     "officialUrl": "https://github.com/apple/foundationdb",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-05T17:21:42.978Z",
-    "lastVerified": "2026-12-05T17:21:42.978Z",
+    "lastChecked": "2026-12-06T18:57:48.082Z",
+    "lastVerified": "2026-12-06T18:57:48.082Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apple-foundationdb",
@@ -5613,7 +5612,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "83b126ae"
   },
   "nvidia-cuda-rust": {
     "name": "NVIDIA/cuda-rust",
@@ -9651,9 +9651,9 @@
   "iaincollins-structured-data-testing-tool": {
     "name": "structured-data-testing-tool",
     "officialUrl": "https://github.com/iaincollins/structured-data-testing-tool",
-    "lastChecked": "2026-12-02T16:04:50.377Z",
+    "lastChecked": "2026-12-06T18:57:38.025Z",
     "revisionIdentifier": "8300079044",
-    "lastVerified": "2026-12-02T16:04:50.377Z"
+    "lastVerified": "2026-12-06T18:57:38.025Z"
   },
   "maziyarpanahi-openmed": {
     "name": "openmed",

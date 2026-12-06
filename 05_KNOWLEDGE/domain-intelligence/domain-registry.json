@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T18:43:45.442Z",
+  "last_updated": "2026-12-06T18:58:01.307Z",
   "total_records": 3530,
   "domains": {
     "A": {
@@ -12921,8 +12921,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "491c23cb1b147995c9bbfc01ef75e650b6c1051a158a2833b9eaa1e264d9107c",
-      "created_at": "2026-12-06T18:19:13.055Z"
+      "content_hash": "d188cc181bfd5a56de72c4923ab4785e8b9653134de5bf67b47b8b3ea6559bf3",
+      "created_at": "2026-12-06T18:58:01.307Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -16321,8 +16321,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "0dafb8a113a73ded8f2867fc52573d6d4f58834047dc980efa0313ceb11ff8cb",
-      "created_at": "2026-12-06T18:19:11.794Z"
+      "content_hash": "c94bbebd06c44c114336d61a7ac69d84a607030dbd65249c946752dc4a5b6be8",
+      "created_at": "2026-12-06T18:57:59.582Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -26316,8 +26316,8 @@
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "repository": "sigstore/cosign",
-      "content_hash": "1afbba676d90109c0e158bbef41122bdde8b830a925e22b0f0e775e041b62ecd",
-      "created_at": "2026-12-04T19:31:16.910Z"
+      "content_hash": "671ce08dc66321577720169aff22da0bfdfe7122f4ec8521cc2952a563efc357",
+      "created_at": "2026-12-06T18:57:52.208Z"
     },
     "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants",
@@ -26334,8 +26334,8 @@
       "title": "Content & Information Intelligence: sigstore-cosign-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-learnings-content-information-intelligence-sigstore-cosign-learn.md",
       "repository": "sigstore-cosign-learnings",
-      "content_hash": "c9cd3fe95afc72729c2d623b6f70ac2f2a76451a3d41a7ab2bbfe1855c8fd16c",
-      "created_at": "2026-12-04T19:31:21.603Z"
+      "content_hash": "f73ad9765d29315767e5188ec6d8da2694a5b0235d37f7ffed191950cfcbfbf6",
+      "created_at": "2026-12-06T18:57:57.628Z"
     },
     "domain_intelligence-content-information-intelligence-encode-httpx-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-encode-httpx-core-invariants",

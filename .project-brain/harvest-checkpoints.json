@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T18:43:38.449Z",
+  "last_updated": "2026-12-06T18:57:51.371Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5406,14 +5406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sigstore-cosign",
-      "content_hash": "39b4bc24f0cc9990b8a30b1cea5f31b8dfbf23287cf35e659a68d88866819882",
-      "verified_at": "2026-12-04T19:31:16.367Z",
+      "content_hash": "ee0e496924b9823b9f17449f59c969cb0b89734279a58fa56795f6f37839eb17",
+      "verified_at": "2026-12-06T18:57:51.370Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T19:31:16.367Z"
+      "last_updated": "2026-12-06T18:57:51.370Z"
     },
     "LLPhant/LLPhant": {
       "repository": "LLPhant/LLPhant",

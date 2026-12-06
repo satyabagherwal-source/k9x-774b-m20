@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T18:43:38.446Z",
-  "total_cycles_completed": 15819,
-  "total_learnings_persisted": 15819,
-  "total_rules_promoted": 13694,
+  "last_updated": "2026-12-06T18:57:51.366Z",
+  "total_cycles_completed": 15820,
+  "total_learnings_persisted": 15820,
+  "total_rules_promoted": 13695,
   "history": [
-    {
-      "timestamp": "2026-12-05T22:22:18.511Z",
-      "repository": "Open-Source-Legal/OpenContracts",
-      "learningId": "learn-github-open-source-legal-opencontracts",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T22:32:11.118Z",
       "repository": "openai/clip-vit-base-patch32",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-06T18:43:38.446Z",
       "repository": "rqlite/rqlite",
       "learningId": "learn-github-rqlite-rqlite",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T18:57:51.366Z",
+      "repository": "sigstore/cosign",
+      "learningId": "learn-github-sigstore-cosign",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

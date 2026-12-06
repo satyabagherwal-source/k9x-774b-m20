@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T18:43:45.217Z",
+  "last_updated": "2026-12-06T18:58:00.922Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54518,11 +54518,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-15I8",
+      "id": "CD-F1W9",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-15I8-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-F1W9-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-06",
@@ -115066,6 +115066,46 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-DB41A7-tooltips-fix-exception-when-a-hovered-ch.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-EUTQ",
+      "directive_title": "bump the actions group with 7 updates",
+      "source_repo": "sigstore/cosign",
+      "source_commit": "a6a11ac7",
+      "staged_file": "11_INBOX/candidate-directives/CD-EUTQ-bump-the-actions-group-with-7-updates.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-06",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-EZ0C",
+      "directive_title": "deps): bump the actions group with 7 updates",
+      "source_repo": "sigstore-cosign-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EZ0C-deps-bump-the-actions-group-with-7-updates.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-F0A6B4",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F0A6B4-bump-version-number.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-E31C77",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E31C77-bump-version-number.md",
       "staged_date": "2026-12-06"
     }
   ]
