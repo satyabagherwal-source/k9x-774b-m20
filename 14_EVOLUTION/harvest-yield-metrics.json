@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T03:47:12.123Z",
-  "total_cycles_completed": 15693,
-  "total_learnings_persisted": 15693,
+  "last_updated": "2026-12-06T03:57:03.615Z",
+  "total_cycles_completed": 15694,
+  "total_learnings_persisted": 15694,
   "total_rules_promoted": 13566,
   "history": [
-    {
-      "timestamp": "2026-12-05T11:01:45.228Z",
-      "repository": "Minglink/dsh-infinite-gen-5",
-      "learningId": "learn-github-minglink-dsh-infinite-gen-5",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T11:18:35.515Z",
       "repository": "akhilaaa3/Jev-Omni",
@@ -1403,6 +1396,13 @@
       "repository": "kirillzyusko/react-native-keyboard-controller",
       "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T03:57:03.615Z",
+      "repository": "Cactus-Compute/whistle",
+      "learningId": "learn-huggingface-cactus-compute-whistle",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

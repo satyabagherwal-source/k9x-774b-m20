@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Cactus-Compute/whistle",
   "source_version": "hf-cactus-compute-whistle",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T05:33:45.373Z",
+  "timestamp": "2026-12-06T03:57:03.887Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-cactus-compute-whistle",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Cactus-Compute/whistle](https://huggingface.co/Cactus-Compute/whistle) (Revision: `hf-cactus-`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T05:33:45.373Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T03:57:03.887Z`  
 > **Learning ID**: `learn-huggingface-cactus-compute-whistle`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-cactus-compute-whistle-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Cactus-Compute/whistle](https://huggingface.co/Cactus-Compute/whistle))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T05:33:44.390Z  
+> **Harvest Timestamp**: 2026-12-06T03:57:02.855Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: automatic-speech-recognition
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 82071 downloads | 590 likes
+- **Stars / Engagement**: 80377 downloads | 553 likes
 
 ---
 

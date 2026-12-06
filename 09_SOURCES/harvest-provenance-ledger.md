@@ -16614,3 +16614,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-liquidai-d1-3b` | `https://huggingface.co/LiquidAI/d1-3B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-06T03:47:03.514Z |
 | `learn-github-apache-maka` | `https://github.com/apache/maka` | `e0fbce1b` | Multi-dimensional audit evidence | 2026-12-06T03:47:06.550Z |
 | `learn-github-kirillzyusko-react-native-keyboard-controller` | `https://github.com/kirillzyusko/react-native-keyboard-controller` | `82ea2906` | Multi-dimensional audit evidence | 2026-12-06T03:47:12.116Z |
+| `learn-huggingface-cactus-compute-whistle` | `https://huggingface.co/Cactus-Compute/whistle` | `hf-cactus-` | Multi-dimensional audit evidence | 2026-12-06T03:57:03.609Z |

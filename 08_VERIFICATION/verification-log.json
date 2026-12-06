@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-Z7NM",
-    "timestamp": "2026-12-04T13:06:26.050Z",
-    "repository": "higurashi-ai/Haru-4B",
-    "learningId": "learn-huggingface-higurashi-ai-haru-4b",
-    "contentHash": "1c2aa22eb35a93b4dc914fc16bcdd4a14b8330ac283318b1af7d03828c36432e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-ZGTY",
     "timestamp": "2026-12-04T13:06:37.942Z",
     "repository": "projectdiscovery/nuclei",
@@ -7492,6 +7477,21 @@
     "contentHash": "ce0fea69bfd70fad08d76b4c4d566af98167b289ff99d20aa72f9701a63fb109",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-8F04",
+    "timestamp": "2026-12-06T03:57:03.604Z",
+    "repository": "Cactus-Compute/whistle",
+    "learningId": "learn-huggingface-cactus-compute-whistle",
+    "contentHash": "993595d1df66917de138f6fb59f1d4d599618b146939d26f88fd1256074fa2c0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

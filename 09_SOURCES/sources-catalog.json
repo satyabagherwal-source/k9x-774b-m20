@@ -195,8 +195,8 @@
     "sourceUrl": "https://huggingface.co/Cactus-Compute/whistle",
     "sourceVersion": "hf-cactus-compute-whistle",
     "license": "Open-Source",
-    "contentHash": "049535b52e64d92982b75ae1f817f4fb31621765ef2ed47f6a063696565d75f0",
-    "lastHarvestedAt": "2026-12-02T05:33:45.122Z",
+    "contentHash": "993595d1df66917de138f6fb59f1d4d599618b146939d26f88fd1256074fa2c0",
+    "lastHarvestedAt": "2026-12-06T03:57:03.609Z",
     "learningId": "learn-huggingface-cactus-compute-whistle"
   },
   "hf-qwen-qwen3.8-27b": {
