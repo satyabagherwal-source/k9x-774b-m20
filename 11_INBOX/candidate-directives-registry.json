@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T18:09:01.020Z",
+  "last_updated": "2026-12-06T18:19:14.003Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54518,11 +54518,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-9LWS",
+      "id": "CD-15I8",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-9LWS-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-15I8-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-06",
@@ -68061,11 +68061,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-9N3G",
+      "id": "CD-16FK",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-9N3G-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-16FK-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-06",
@@ -114961,6 +114961,33 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-9CDD7B-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-42A659",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-42A659-bump-version-number.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-7D6E2A",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7D6E2A-bump-version-number.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-D2A93A",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D2A93A-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-06"
     }
   ]

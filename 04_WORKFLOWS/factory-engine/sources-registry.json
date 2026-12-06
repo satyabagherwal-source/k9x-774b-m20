@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T18:08:57.831Z",
-    "lastVerified": "2026-12-06T18:08:57.831Z",
+    "lastChecked": "2026-12-06T18:19:10.718Z",
+    "lastVerified": "2026-12-06T18:19:10.718Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -326,8 +326,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T17:29:31.932Z",
-    "lastVerified": "2026-12-06T17:29:31.932Z",
+    "lastChecked": "2026-12-06T18:19:10.709Z",
+    "lastVerified": "2026-12-06T18:19:10.709Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1000,9 +1000,9 @@
   "kong-kubernetes-ingress-controller": {
     "name": "kubernetes-ingress-controller",
     "officialUrl": "https://github.com/Kong/kubernetes-ingress-controller",
-    "lastChecked": "2026-12-05T18:29:42.554Z",
+    "lastChecked": "2026-12-06T18:19:03.239Z",
     "revisionIdentifier": "41e944f8",
-    "lastVerified": "2026-12-05T18:29:42.554Z"
+    "lastVerified": "2026-12-06T18:19:03.239Z"
   },
   "rustls-rustls": {
     "name": "rustls",
@@ -1601,9 +1601,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-06T09:02:21.069Z",
+    "lastChecked": "2026-12-06T18:19:05.717Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-06T09:02:21.069Z"
+    "lastVerified": "2026-12-06T18:19:05.717Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -3051,9 +3051,9 @@
   "akveo-react-native-ui-kitten": {
     "name": "react-native-ui-kitten",
     "officialUrl": "https://github.com/akveo/react-native-ui-kitten",
-    "lastChecked": "2026-12-03T23:39:45.518Z",
+    "lastChecked": "2026-12-06T18:19:00.702Z",
     "revisionIdentifier": "e73dce62",
-    "lastVerified": "2026-12-03T23:39:45.518Z"
+    "lastVerified": "2026-12-06T18:19:00.702Z"
   },
   "beclab-olares": {
     "name": "Olares",
@@ -4068,8 +4068,8 @@
     "officialUrl": "https://github.com/svenstaro/miniserve",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T09:38:32.264Z",
-    "lastVerified": "2026-12-05T09:38:32.264Z",
+    "lastChecked": "2026-12-06T18:18:55.726Z",
+    "lastVerified": "2026-12-06T18:18:55.726Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-svenstaro-miniserve",
@@ -5426,8 +5426,8 @@
     "officialUrl": "https://github.com/etcd-io/etcd",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T16:49:06.064Z",
-    "lastVerified": "2026-12-05T16:49:06.064Z",
+    "lastChecked": "2026-12-06T18:19:08.332Z",
+    "lastVerified": "2026-12-06T18:19:08.332Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-etcd-io-etcd",
@@ -9600,9 +9600,9 @@
   "booltools-booltools-seo-crawler": {
     "name": "booltools-seo-crawler",
     "officialUrl": "https://github.com/booltools/booltools-seo-crawler",
-    "lastChecked": "2026-12-02T15:28:16.968Z",
+    "lastChecked": "2026-12-06T18:18:58.215Z",
     "revisionIdentifier": "e5394ed024",
-    "lastVerified": "2026-12-02T15:28:16.968Z"
+    "lastVerified": "2026-12-06T18:18:58.215Z"
   },
   "modelcontextprotocol-kotlin-sdk": {
     "name": "modelcontextprotocol/kotlin-sdk",
