@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T14:24:10.191Z",
-  "total_cycles_completed": 15805,
-  "total_learnings_persisted": 15805,
-  "total_rules_promoted": 13679,
+  "last_updated": "2026-12-06T14:39:46.260Z",
+  "total_cycles_completed": 15806,
+  "total_learnings_persisted": 15806,
+  "total_rules_promoted": 13680,
   "history": [
-    {
-      "timestamp": "2026-12-05T21:18:21.384Z",
-      "repository": "RediSearch/RediSearch",
-      "learningId": "learn-github-redisearch-redisearch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T21:29:56.324Z",
       "repository": "FermionResearch/Phonon-2",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-06T14:24:10.191Z",
       "repository": "prometheus/prometheus",
       "learningId": "learn-github-prometheus-prometheus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T14:39:46.260Z",
+      "repository": "ClementTsang/bottom",
+      "learningId": "learn-github-clementtsang-bottom",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

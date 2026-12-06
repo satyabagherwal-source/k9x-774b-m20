@@ -16721,3 +16721,4 @@
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T14:07:53.467Z` | `hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-EE0D4315` [Domain D] | Yes (`e4aabc6e...`) |
 | `CYCLE-20261206-MUEV` | `2026-12-06T14:24:08.311Z` | `callstack/react-native-paper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12632` | Yes (`95f61104...`) |
 | `CYCLE-20261206-MVUR` | `2026-12-06T14:24:10.179Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12633` | Yes (`c6c6bb96...`) |
+| `CYCLE-20261206-6Y4N` | `2026-12-06T14:39:46.247Z` | `ClementTsang/bottom` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12634` | Yes (`f4cc88b1...`) |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T14:24:19.463Z",
+  "last_updated": "2026-12-06T14:40:02.337Z",
   "total_verified_learnings": 9237,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31543,
+  "total_items": 31548,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112198,9 +112198,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "0eadbdfd8d31ce1f63de72bf252b75dc48d8d4bead2af40753f282152f5bc702",
+      "content_hash": "6c52c4c2b18822585f6cb74b8625b20e2dd38a7c30ad4a4b0996909a2d990cb8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T14:24:19.129Z"
+      "persisted_at": "2026-12-06T14:40:02.016Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "095a0cbf21ca4b1f1d1f47caf2a7a8a33e0bbf2cf5bafda9207d1bffc5592034",
+      "content_hash": "ecf71818dd399a3581c2b6d7581a55fd7825f10bfae15d454251f3a704473f07",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T14:24:19.463Z"
+      "persisted_at": "2026-12-06T14:40:02.337Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "bab82ee99ba2990ac44f968eceac73e18bd123b4b53840f31bbcc24ead2d4721",
+      "content_hash": "c0d16654f70457e7120a949b2ba5366eeb83ed947bac880625d9a4c72789a424",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T07:28:39.557Z"
+      "persisted_at": "2026-12-06T14:40:00.367Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f7a34e188a1534b1bc3fb665a945f3b1b76761b90736cad01d1f3c017f679405",
+      "content_hash": "70f4c11905e6e96ca14a24862bb8cff5b1d5fb1197af983a3f5350249f19fc75",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T07:28:39.800Z"
+      "persisted_at": "2026-12-06T14:40:00.689Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -253422,8 +253422,8 @@
       "slug": "clementtsang-bottom",
       "platform": "github",
       "source_url": "https://github.com/ClementTsang/bottom",
-      "source_version": "d38041a6",
-      "content_hash": "f5dc3105866a20a103f260ea6e8cb958a9b68645a26cdd14254982eaba931049",
+      "source_version": "e77a6352",
+      "content_hash": "f4cc88b163d193020373639b21cd401a8941e8bd2bc88d2509ce94144516f545",
       "dossier_path": "07_PROJECT_LEARNING/clementtsang-bottom-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clementtsang-bottom-learnings.md",
       "promoted_rules": [
@@ -253491,6 +253491,11 @@
           "number": 12369,
           "title": "support gid column",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12634,
+          "title": "support vram on Intel GPUs on Linux",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253498,7 +253503,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T06:30:33.706Z",
+      "verified_at": "2026-12-06T14:39:45.842Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253552,10 +253557,10 @@
       "relative_path": "08_VERIFICATION/clementtsang-bottom-verification-protocol-empirical-defect-shield-for-clementtsa.md",
       "title": "Verification Protocol: Empirical Defect Shield for ClementTsang/bottom",
       "repository": "ClementTsang/bottom",
-      "source_version": "d38041a6",
-      "content_hash": "321ff83996d8a123d5262a86a11eaa20547bfa704b9d44e8a97f7bd872ab4b42",
+      "source_version": "e77a6352",
+      "content_hash": "095b0ba9ab64724f88a27e9329492a07e7d8f33c2c8d2e98ccd822fc2029de31",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T06:30:34.817Z"
+      "persisted_at": "2026-12-06T14:39:47.386Z"
     },
     "candidate_directive-other-set-unused_dependencies-lint-to-deny": {
       "item_id": "candidate_directive-other-set-unused_dependencies-lint-to-deny",
@@ -253589,9 +253594,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clementtsang-bottom-learnings",
       "repository": "clementtsang-bottom-learnings",
       "source_version": "HEAD",
-      "content_hash": "bd3be070224ec762d98463780e1941ef42000a7b62c4bc01a5302d1984193724",
+      "content_hash": "46d8eb8f0866abd3dc7380825e871f0775ed774f0fa3ffd71fce537aabc0f798",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T06:30:46.354Z"
+      "persisted_at": "2026-12-06T14:39:59.099Z"
     },
     "learn-huggingface-burner22-numbat": {
       "learning_id": "learn-huggingface-burner22-numbat",
@@ -369542,13 +369547,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SJ1R-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-78QS-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf8058452cd30f9509ae3b325fa05fb2677ea54fbf9d7fb7815a978620a1d2a1",
+      "content_hash": "dc3f2b031a4602bc66cffed35de910f69843cc9e307837f2543c0982fd445809",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T07:28:39.282Z"
+      "persisted_at": "2026-12-06T14:40:00.011Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -437021,13 +437026,13 @@
       "item_id": "candidate_directive-tooltips-fix-exception-when-a-hovered-channel-name-is-removed",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-N2HX-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-7A1J-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
       "title": "tooltips: Fix exception when a hovered channel name is removed.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "b2089d6c2fad40cc7e73139ebf45737cf54313cda907f62540b220cc8c74f330",
+      "content_hash": "e15fd84f86ff5a2906c3700ccb6771438677626f96ad74c5f236e09ba522669e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T14:24:18.789Z"
+      "persisted_at": "2026-12-06T14:40:01.687Z"
     },
     "rule-12616": {
       "learning_id": "rule-12616",
@@ -438064,6 +438069,68 @@
       "content_hash": "f42ee84869a9c7d7b8cd595c1dc4ff880e3541cad2f136d6c8453267e1d03b3c",
       "domain_letter": "B",
       "persisted_at": "2026-12-06T14:24:17.148Z"
+    },
+    "rule-12634": {
+      "learning_id": "rule-12634",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12634,
+      "title": "support vram on Intel GPUs on Linux",
+      "source_url": "https://github.com/ClementTsang/bottom",
+      "source_version": "e77a6352",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T14:39:45.842Z"
+    },
+    "candidate_directive-support-vram-on-intel-gpus-on-linux": {
+      "item_id": "candidate_directive-support-vram-on-intel-gpus-on-linux",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6YGE-support-vram-on-intel-gpus-on-linux.md",
+      "title": "support vram on Intel GPUs on Linux",
+      "repository": "ClementTsang/bottom",
+      "source_version": "e77a6352",
+      "content_hash": "ca65045ce92345afa38d11f881c21d3b41f528546c616b9637933438a3a592e4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T14:39:46.678Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-clementtsang-bottom-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-clementtsang-bottom-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clementtsang-bottom-technical-construction-intelligence-clementtsang-bottom-core.md",
+      "title": "Technical Construction Intelligence: ClementTsang/bottom Core Invariants",
+      "repository": "ClementTsang/bottom",
+      "source_version": "e77a6352",
+      "content_hash": "8f2c46ba17210edbd319e55d1747a79326d0d754db833823345b551ae50ed04d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T14:39:47.062Z"
+    },
+    "candidate_directive-feature-support-vram-on-intel-gpus-on-linux": {
+      "item_id": "candidate_directive-feature-support-vram-on-intel-gpus-on-linux",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-77IO-feature-support-vram-on-intel-gpus-on-linux.md",
+      "title": "feature: support vram on Intel GPUs on Linux",
+      "repository": "clementtsang-bottom-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4472eec323cb99cf5aaa2c73332d6eb131215bd5aa0d48c20e1054ffaeca512f",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-06T14:39:58.424Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-clementtsang-bottom-learnings-core-invariant": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-clementtsang-bottom-learnings-core-invariant",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clementtsang-bottom-learnings-technical-construction-intelligence-clementtsang-b.md",
+      "title": "Technical Construction Intelligence: clementtsang-bottom-learnings Core Invariants",
+      "repository": "clementtsang-bottom-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f066774bbb544910fdc7bd1a248594e5c189aa96aad0fb7c7d4f894ec00becaa",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T14:39:58.758Z"
     }
   },
   "ai-builder-brain": {
