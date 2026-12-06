@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T21:30:16.875Z",
+  "last_updated": "2026-12-06T21:47:04.570Z",
   "directives": [
     {
       "id": "CD-001",
@@ -115554,6 +115554,55 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-DCA4B5-bench-drive-embedding-load-with-independ.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-GEOO",
+      "directive_title": "embassy-usb/hub: raise control no_data_timeout to 500ms",
+      "source_repo": "embassy-rs-embassy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GEOO-embassy-usb-hub-raise-control-no_data_timeout-to-500ms.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-GG0Z",
+      "directive_title": "build with MSVC.",
+      "source_repo": "ytsaurus-ytsaurus-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GG0Z-build-with-msvc.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-F5EF0D",
+      "directive_title": "embassy-usb/hub: raise control no_data_timeout to 500ms",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "embassy-rs-embassy",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F5EF0D-embassy-usb-hub-raise-control-no-data-ti.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-7A8CE4",
+      "directive_title": "build with MSVC.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ytsaurus-ytsaurus",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7A8CE4-build-with-msvc-.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-029CDF",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-029CDF-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-06"
     }
   ]

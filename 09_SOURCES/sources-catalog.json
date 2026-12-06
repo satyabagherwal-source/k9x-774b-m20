@@ -5343,10 +5343,10 @@
     "repository": "embassy-rs/embassy",
     "platform": "github",
     "sourceUrl": "https://github.com/embassy-rs/embassy",
-    "sourceVersion": "19242b38",
+    "sourceVersion": "ce6bc0c9",
     "license": "Apache-2.0",
-    "contentHash": "7b04246303105ae24ad8a381b181f037235b7386b2eb03137f1857e10048c0cb",
-    "lastHarvestedAt": "2026-12-05T12:51:13.116Z",
+    "contentHash": "e122f5c6f7dfc11dc9941a63480cd9d1f71ac5f03aa55e7ab9e68cf75de915e9",
+    "lastHarvestedAt": "2026-12-06T21:46:42.671Z",
     "learningId": "learn-github-embassy-rs-embassy"
   },
   "jpush-aurora-imui": {
@@ -5623,10 +5623,10 @@
     "repository": "ytsaurus/ytsaurus",
     "platform": "github",
     "sourceUrl": "https://github.com/ytsaurus/ytsaurus",
-    "sourceVersion": "ddb2d9f9",
+    "sourceVersion": "fc29a959",
     "license": "Apache-2.0",
-    "contentHash": "8777c3c531d89ce6464a771152b03f88f2e6c4af4c1d36c52d3a40d9cfb1c634",
-    "lastHarvestedAt": "2026-12-05T19:50:37.519Z",
+    "contentHash": "5f27153a63d0812fcba61dafb7a6c03d8444fe7f8cac263187fac4df1ebefeb5",
+    "lastHarvestedAt": "2026-12-06T21:46:57.173Z",
     "learningId": "learn-github-ytsaurus-ytsaurus"
   },
   "franken-ui-ui": {

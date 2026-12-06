@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T21:30:12.289Z",
-    "lastVerified": "2026-12-06T21:30:12.289Z",
+    "lastChecked": "2026-12-06T21:47:01.099Z",
+    "lastVerified": "2026-12-06T21:47:01.099Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -322,12 +322,12 @@
     "lastVerified": "2026-12-06T00:36:21.291Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T20:53:06.332Z",
-    "lastVerified": "2026-12-06T20:53:06.332Z",
+    "lastChecked": "2026-12-06T21:46:51.993Z",
+    "lastVerified": "2026-12-06T21:46:51.993Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -336,7 +336,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "bc9a5fca"
   },
   "herdrdev-herdr": {
     "name": "herdrdev/herdr",
@@ -662,9 +663,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-06T15:02:16.568Z",
+    "lastChecked": "2026-12-06T21:46:47.011Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-06T15:02:16.568Z"
+    "lastVerified": "2026-12-06T21:46:47.011Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -2345,9 +2346,9 @@
   "alexellis-k3sup": {
     "name": "k3sup",
     "officialUrl": "https://github.com/alexellis/k3sup",
-    "lastChecked": "2026-12-05T21:30:00.466Z",
+    "lastChecked": "2026-12-06T21:46:44.645Z",
     "revisionIdentifier": "07ee3911",
-    "lastVerified": "2026-12-05T21:30:00.466Z"
+    "lastVerified": "2026-12-06T21:46:44.645Z"
   },
   "aleo-labs-protocol-snarkos": {
     "name": "snarkOS",
@@ -4031,12 +4032,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "shopify-react-native-skia": {
-    "name": "wcandillon/react-native-skia",
+    "name": "react-native-skia",
     "officialUrl": "https://github.com/Shopify/react-native-skia",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-04T02:32:39.013Z",
-    "lastVerified": "2026-12-04T02:32:39.013Z",
+    "lastChecked": "2026-12-06T21:46:41.986Z",
+    "lastVerified": "2026-12-06T21:46:41.986Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-wcandillon-react-native-skia",
@@ -4045,7 +4046,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "b3530ee6"
   },
   "argoproj-argo-events": {
     "name": "argo-events",
@@ -4921,14 +4923,14 @@
     "officialUrl": "https://github.com/embassy-rs/embassy",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T12:51:12.152Z",
-    "lastVerified": "2026-12-05T12:51:12.152Z",
+    "lastChecked": "2026-12-06T21:46:40.766Z",
+    "lastVerified": "2026-12-06T21:46:40.766Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-embassy-rs-embassy",
-    "contentHash": "7b04246303105ae24ad8a381b181f037235b7386b2eb03137f1857e10048c0cb",
+    "contentHash": "e122f5c6f7dfc11dc9941a63480cd9d1f71ac5f03aa55e7ab9e68cf75de915e9",
     "promotedRulesCount": 1,
-    "recentFixesCount": 16,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6460,14 +6462,14 @@
     "officialUrl": "https://github.com/ytsaurus/ytsaurus",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-05T19:50:36.227Z",
-    "lastVerified": "2026-12-05T19:50:36.227Z",
+    "lastChecked": "2026-12-06T21:46:55.434Z",
+    "lastVerified": "2026-12-06T21:46:55.434Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ytsaurus-ytsaurus",
-    "contentHash": "8777c3c531d89ce6464a771152b03f88f2e6c4af4c1d36c52d3a40d9cfb1c634",
+    "contentHash": "5f27153a63d0812fcba61dafb7a6c03d8444fe7f8cac263187fac4df1ebefeb5",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9867,9 +9869,9 @@
   "kaimodev-trivium": {
     "name": "trivium",
     "officialUrl": "https://github.com/KaiMOdev/trivium",
-    "lastChecked": "2026-12-02T18:17:55.776Z",
+    "lastChecked": "2026-12-06T21:46:39.504Z",
     "revisionIdentifier": "6f50e34a69",
-    "lastVerified": "2026-12-02T18:17:55.776Z"
+    "lastVerified": "2026-12-06T21:46:39.504Z"
   },
   "touchlab-xcode-kotlin": {
     "name": "xcode-kotlin",

@@ -16756,3 +16756,5 @@
 | `CYCLE-20261206-1FK3` | `2026-12-06T21:07:23.523Z` | `BuilderIO/builder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/builderio-builder-learnings.md` | Yes (`254d5ae0...`) |
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T21:08:06.705Z` | `builderio-builder` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-5C3C793D` [Domain D] | Yes (`cb486223...`) |
 | `CYCLE-20261206-HD1N` | `2026-12-06T21:19:46.763Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12661` | Yes (`f1608963...`) |
+| `CYCLE-20261206-FZVT` | `2026-12-06T21:46:42.665Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12662` | Yes (`e122f5c6...`) |
+| `CYCLE-20261206-GB2N` | `2026-12-06T21:46:57.167Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12663` | Yes (`5f27153a...`) |

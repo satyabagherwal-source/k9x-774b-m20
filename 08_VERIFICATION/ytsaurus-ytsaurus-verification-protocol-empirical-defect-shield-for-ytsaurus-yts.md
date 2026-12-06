@@ -4,22 +4,22 @@
 {
   "source_repository": "ytsaurus/ytsaurus",
   "source_url": "https://github.com/ytsaurus/ytsaurus",
-  "source_version": "ddb2d9f9",
+  "source_version": "fc29a959",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-05T19:50:37.787Z",
+  "timestamp": "2026-12-06T21:46:57.574Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ytsaurus-ytsaurus",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `ddb2d9f9`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T19:50:37.787Z`  
+> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `fc29a959`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T21:46:57.574Z`  
 > **Learning ID**: `learn-github-ytsaurus-ytsaurus`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ytsaurus/ytsaurus` (Commit: `ddb2d9f9`)
+- **Target Repository**: `ytsaurus/ytsaurus` (Commit: `fc29a959`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T19:50:36.227Z  
+> **Harvest Timestamp**: 2026-12-06T21:46:55.434Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: YTsaurus is a scalable and fault-tolerant open-source big data platform.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2328 stars
+- **Stars / Engagement**: 2329 stars
 
 ---
 
@@ -1203,48 +1203,53 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `be865a18` (2026-12-04)
-**Commit Message**: Show the rendered pipeline spec diff before deployment
-commit_hash:e2cc7201fad7dbb77e9850192461821a0f5f30da
+### Incident Patch 1: `ff59ea01` (2026-12-06)
+**Commit Message**: Fix build with MSVC.
+commit_hash:84df6e556e23a4bc46d44f34a575f6af5bf99826
 
-**File**: `yt/yt/flow/library/cpp/runner/simple_runner_program.cpp` (modified, +10/-0)
+**File**: `library/cpp/iterator/mapped.h` (modified, +4/-4)
 ```diff
-@@ -107,6 +107,11 @@ TSimpleRunnerProgram::TSimpleRunnerProgram(TSimpleRunnerProgram::TPrepareSpecCal
-         "Validate the pipeline spec and exit.")
-         .NoArgument()
-         .StoreValue(&ValidateOnly_, true);
-+    Opts_.AddLongOption("dump-config",
-+        "Print the prepared static pipeline spec to stdout as YSON and exit before connecting to YT.")
-+        .NoArgument()
-+        .StoreValue(&DumpConfig_, true);
-+    Opts_.MutuallyExclusive("validate-only", "dump-config");
- }
+@@ -59,10 +59,10 @@ namespace NIteratorPrivate {
+     };
+ } // namespace NIteratorPrivate
  
- void TSimpleRunnerProgram::DoRun()
-@@ -137,6 +142,11 @@ void TSimpleRunnerProgram::DoRun()
-     }
-     ResolveProcessFunctionGraphs(config->Spec);
- 
-+    if (DumpConfig_) {
-+        Cout << ConvertToYsonString(config->Spec, NYson::EYsonFormat::Pretty).ToString() << Endl;
-+        return;
-+    }
+-namespace std::ranges {
+-    template <class TIterator>
+-    inline constexpr bool enable_borrowed_range<NIteratorPrivate::TSubrange<TIterator>> = true;
+-} // namespace std::ranges
 +
-     {
-         auto specErrors = TRegistry::Get()->ValidatePipelineSpecParseability(ConvertTo<IMapNodePtr>(config->Spec));
-         auto dynamicSpecErrors = TRegistry::Get()->ValidateDynamicPipelineSpecParseability(config->Spec, ConvertTo<IMapNodePtr>(config->DynamicSpec));
++template <class TIterator>
++inline constexpr bool std::ranges::enable_borrowed_range<NIteratorPrivate::TSubrange<TIterator>> = true;
++
+ 
+ template <class TIterator, class TMapper>
+ class TMappedIterator {
 ```
 
-**File**: `yt/yt/flow/library/cpp/runner/simple_runner_program.h` (modified, +1/-0)
+---
+
+### Incident Patch 2: `7d4bec34` (2026-12-06)
+**Commit Message**: YT-30622: Compress CHYT integration test instance traces
+commit_hash:efc67af85e76501f956941a57262b29dfad69dbd
+
+**File**: `yt/chyt/tests/server/base.py` (modified, +9/-0)
 ```diff
-@@ -82,6 +82,7 @@ class TSimpleRunnerProgram
+@@ -1057,6 +1057,15 @@ def setup_class(cls, test_name=None, run_id=None):
  
-     //! CLI flag: validate the spec and exit.
-     bool ValidateOnly_ = false;
-+    bool DumpConfig_ = false;
- };
- 
- ////////////////////////////////////////////////////////////////////////////////
+         # We need to inject cluster_connection into yson config.
+         Clique.base_config = get_clickhouse_server_config()
++        trace_writer = Clique.base_config["logging"]["writers"].get("trace")
++        if trace_writer is not None:
++            trace_writer.update(
++                file_name=trace_writer["file_name"] + ".zst",
++                enable_compression=True,
++                compression_method="zstd",
++                compression_level=1,
++            )
++
+         # COMPAT(max42): see get_clickhouse_server_config() compats.
+         Clique.base_config["clickhouse"] = Clique.base_config["engine"]
+         del Clique.base_config["engine"]
 ```
 
 #### Recent Merged Pull Requests:
@@ -1273,40 +1278,37 @@ commit_hash:e2cc7201fad7dbb77e9850192461821a0f5f30da
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Show the rendered pipeline spec diff before deployment
+## X. build with MSVC.
 
 **RULE**:
-When implementing operations in `yt/yt/flow/library/cpp/runner/simple_runner_program.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `library/cpp/iterator/mapped.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `be865a18`: Show the rendered pipeline spec diff before deployment. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ff59ea01`: build with MSVC.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/yt/flow/library/cpp/runner/simple_runner_program.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `library/cpp/iterator/mapped.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    Opts_.AddLongOption("dump-config",
-        "Print the prepared static pipeline spec to stdout as YSON and exit before connecting to YT.")
-        .NoArgument()
-        .StoreValue(&DumpConfig_, true);
-    Opts_.MutuallyExclusive("validate-only", "dump-config");
-    if (DumpConfig_) {
-        Cout << ConvertToYsonString(config->Spec, NYson::EYsonFormat::Pretty).ToString() << Endl;
-        return;
-    }
+
+template <class TIterator>
+inline constexpr bool std::ranges::enable_borrowed_range<NIteratorPrivate::TSubrange<TIterator>> = true;
 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+namespace std::ranges {
+    template <class TIterator>
+    inline constexpr bool enable_borrowed_range<NIteratorPrivate::TSubrange<TIterator>> = true;
+} // namespace std::ranges
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `be865a18` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ff59ea01` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

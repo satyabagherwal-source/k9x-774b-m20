@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T21:30:17.218Z",
+  "last_updated": "2026-12-06T21:47:06.667Z",
   "total_records": 3539,
   "domains": {
     "A": {
@@ -11352,8 +11352,8 @@
       "title": "Architecture Intelligence: embassy-rs/embassy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-architecture-intelligence-embassy-rs-embassy-core-invariants.md",
       "repository": "embassy-rs/embassy",
-      "content_hash": "86580a0cbbcf0fcb85c5d884707dbeb11d554dbcd71fe74861f501af304dd280",
-      "created_at": "2026-12-05T12:51:13.671Z"
+      "content_hash": "0186b5fd926db0eebe493d66a61260747347e07fe323651df5a1bc515fbcbb9d",
+      "created_at": "2026-12-06T21:46:43.408Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core",
@@ -11397,8 +11397,8 @@
       "title": "Architecture Intelligence: embassy-rs-embassy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-learnings-architecture-intelligence-embassy-rs-embassy-learni.md",
       "repository": "embassy-rs-embassy-learnings",
-      "content_hash": "b3a6cb9a4d23f2cd9669c1261cd6f9cf1fc354d53070806250b2840ae02f12bc",
-      "created_at": "2026-12-05T12:51:31.773Z"
+      "content_hash": "ec448a2c980a8a0cdbe46de14e1ea59527694518fc395f81bd65c68d7ac4ab99",
+      "created_at": "2026-12-06T21:47:02.190Z"
     },
     "DOM-D-4AA06C1E": {
       "record_id": "DOM-D-4AA06C1E",
@@ -19189,8 +19189,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "cd67a0ca1355069deda2df7497186d49908ef978db2acb011596ac581162e8cd",
-      "created_at": "2026-12-06T20:16:01.658Z"
+      "content_hash": "74a46d2d19125afbd90b321f7988680a7fd12007ab858f0d084da2294c8763c8",
+      "created_at": "2026-12-06T21:47:06.667Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -24798,8 +24798,8 @@
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "repository": "ytsaurus/ytsaurus",
-      "content_hash": "d7aefcfd70e9026b0d5ceb1e2b327a280fe0631bb430f92be8ddb88789d8439d",
-      "created_at": "2026-12-05T19:50:38.017Z"
+      "content_hash": "08e4dc15f630975eef85c7c47700439bd073aa156e5755a0c6d1512d7bee44cc",
+      "created_at": "2026-12-06T21:46:57.903Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -24816,8 +24816,8 @@
       "title": "Technical Construction Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-learnings-technical-construction-intelligence-ytsaurus-ytsauru.md",
       "repository": "ytsaurus-ytsaurus-learnings",
-      "content_hash": "0998a587f8b404293159286b1b7780fc1659147942a7ec358be1a0f0941d2d11",
-      "created_at": "2026-12-05T19:50:42.406Z"
+      "content_hash": "a40bb46393df3de5aa5d073127869535aa2d7d22aa4908516b7ccd1d6a2959cd",
+      "created_at": "2026-12-06T21:47:03.939Z"
     },
     "domain_intelligence-architecture-intelligence-cilium-cilium-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-cilium-cilium-core-invariants",

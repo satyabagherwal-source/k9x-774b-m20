@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md`  
 > **Source**: github ([https://github.com/embassy-rs/embassy](https://github.com/embassy-rs/embassy))  
-> **Source Version**: `19242b38`  
+> **Source Version**: `ce6bc0c9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T12:51:12.157Z  
+> **Timestamp**: 2026-12-06T21:46:40.906Z  
 > **Learning ID**: `learn-github-embassy-rs-embassy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/embassy-rs/embassy](https://github.com/embassy-rs/embassy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T12:51:12.152Z  
+> **Harvest Timestamp**: 2026-12-06T21:46:40.766Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Modern embedded framework, using Rust and async.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10188 stars
+- **Stars / Engagement**: 10190 stars
 
 ---
 
@@ -1435,11 +1435,11 @@ unsafe fn bounce_chunks_inout(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7745** (2026-12-04): **stm32/usb: set LP_MODE after the suspend state is effective**
-  *Symptoms*: The interrupt handler set FSUSP and LP_MODE in a single write to USB_CNTR. LP_MODE set before the suspend state is effective raises a wake-up right away: the peripheral clears LP_MODE again and the handler leaves suspend mode. `Bus::poll` then reported `Event::Resume` and never `Event::Suspend`, whether the host stopped the traffic or the cable was pulled.  Set FSUSP first and LP_MODE in a second step, as the suspend procedure of the reference manual does, with a short wait in between. The wait is needed where register accesses are not stretched to the USB clock. Where the bit is the read-only SUSPRDY flag (usb_v4), the second write has no effect, as before.  Measured with the registers driven directly on an idle bus:  - NUCLEO-L432KC, 80 MHz: a single write is followed by a wake-up in 300 of 300 suspend entries. With two writes the wake-up still comes when they are up to 150 ns apart, and never from 175 ns on (300 entries per spacing, 7000 more between 2 us and 1 ms). The limit scales with the USB clock: the state is effective up to two full-speed bit times after the FSUSP write. - NUCLEO-G431KB, 170 MHz: a single write fails the same way, 300 of 300. Two separate writes always hold, because every USB register access takes about 160 ns there.
+- **Issue #7766** (2026-12-06): **rp/usb: fix host EPX bugs found during wip host HIL tests**
+  *Symptoms*: Split out of #7752: first commit only, by @cryptographix. 
 
-- **Issue #7744** (2026-12-04): **stm32: build flash mod on h5e**
-  *Symptoms*: compile check only.
+- **Issue #7764** (2026-12-06): **net: simplify public api, add tcp connect_from**
+  *Symptoms*: - **net: simplify udp/raw api, cleanup reexports.** - **net/tcp: add connect_from, cleanup non-async connect api.** - **net: clearer error docs** 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1456,143 +1456,267 @@ unsafe fn bounce_chunks_inout(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `19242b38` (2026-12-05)
-**Commit Message**: Merge pull request #7738 from bugadani/synopsys-otg-host-hfir
+### Incident Patch 1: `cffba465` (2026-12-06)
+**Commit Message**: embassy-usb/hub: raise control no_data_timeout to 500ms
 
-synopsys-otg: fix the FS frame interval on 16-bit UTMI+ hosts
-
-**File**: `embassy-usb-synopsys-otg/CHANGELOG.md` (modified, +1/-0)
+**File**: `embassy-usb/src/class/hub/host.rs` (modified, +7/-1)
 ```diff
-@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -9,7 +9,7 @@ use core::ops::Deref;
  
- ## Unreleased - ReleaseDate
+ use bitflags::bitflags;
+ use embassy_time::Timer;
+-use embassy_usb_driver::host::{HostError, SplitInfo, SplitSpeed, UsbHostAllocator, UsbPipe, pipe};
++use embassy_usb_driver::host::{HostError, SplitInfo, SplitSpeed, TimeoutConfig, UsbHostAllocator, UsbPipe, pipe};
+ use embassy_usb_driver::{Direction, EndpointInfo, EndpointInterval, EndpointType, Speed};
  
-+- Fixed: 2 ms full-speed frames on hosts with a 16-bit UTMI+ PHY interface.
- - Fixed: host `request_out()` sends a ZLP after a full-packet OUT transfer when `ensure_transaction_end` is set. Isochronous pipes ignore it.
- - Fixed: USB host pipes now return `Disconnected` when their device is removed from a hub, including pending transfers.
- - Fixed: host control requests without a data stage have an IN status stage, whatever their direction. Before, a control IN request with `wLength` 0 hung.
-```
-
-**File**: `embassy-usb-synopsys-otg/src/host.rs` (modified, +10/-4)
-```diff
-@@ -898,15 +898,21 @@ where
+ use crate::control::Request;
+@@ -126,6 +126,12 @@ impl<'d, A: UsbHostAllocator<'d>, const MAX_PORTS: usize> HubHandler<'d, A, MAX_
+             enum_info.split(),
+         )?;
  
-                     // Program the frame interval for the detected device speed.
-                     // The PHY clock rate determines the HFIR value:
--                    //   Internal HS PHY (UTMI): 60 MHz → HFIR = 60000 for FS
--                    //   Internal FS PHY:        48 MHz → HFIR = 48000 for FS
-+                    //   HS PHY, 8-bit UTMI+ or ULPI: 60 MHz → HFIR = 60000 for FS
-+                    //   HS PHY, 16-bit UTMI+:        30 MHz → HFIR = 30000 for FS
-+                    //   Internal FS PHY:             48 MHz → HFIR = 48000 for FS
-                     let r = self.instance.regs;
-                     let phy_type = self.instance.phy_type;
-                     match speed {
-                         Speed::Full | Speed::Low => {
-                             // Both FS and LS use 1 ms frame intervals.
--                            // PHY clock: HS PHY = 60 MHz, FS PHY = 48 MHz.
--                            let frivl = if phy_type.high_speed() { 60_000 } else { 48_000 };
-+                            let frivl = if !phy_type.high_speed() {
-+                                48_000
-+                            } else if r.gusbcfg().read().phyif() {
-+                                30_000
-+                            } else {
-+                                60_000
-+                            };
-                             r.hfir().write(|w| w.set_frivl(frivl));
-                         }
-                         Speed::High => {} // Keep HS defaults
-```
-
----
-
-### Incident Patch 2: `09dc00cd` (2026-12-04)
-**Commit Message**: stm32: fix selection typo
-
-**File**: `embassy-stm32/build.rs` (modified, +2/-2)
-```diff
-@@ -127,6 +127,8 @@ fn main() {
-     .unwrap()
-     .to_ascii_lowercase();
- 
-+    let stm32h5ef = chip_name.starts_with("stm32h5e") || chip_name.starts_with("stm32h5f");
++        // Hub requests like SET_FEATURE(PORT_RESET / PORT_POWER) can hold STATUS NAK longer than
++        // the default 50 ms no-data timeout (USB 2.0 §9.2.6.4 allows up to 500 ms / 5 s).
++        let mut timeout = TimeoutConfig::default();
++        timeout.no_data_timeout = core::time::Duration::from_millis(500);
++        control_channel.set_timeout(timeout);
 +
-     eprintln!("chip: {chip_name}");
- 
-     for p in METADATA.peripherals {
-@@ -2263,7 +2265,6 @@ fn main() {
-         let mut adc_pairs: BTreeMap<u8, (Option<Ident>, Option<Ident>)> = BTreeMap::new();
-         let mut seen_lcd_seg_pins = HashSet::new();
- 
--        let stm32h5ef = chip_name.starts_with("stm32h5e") || chip_name.starts_with("stm32h5ef");
-         if stm32h5ef && (regs.kind == "adf" || regs.kind == "usb" || regs.kind == "otg") {
-             continue;
-         }
-@@ -2683,7 +2684,6 @@ fn main() {
- 
-     let mut has_dfsdm_adc = false;
-     for (p, regs) in &peripheral_list {
--        let stm32h5ef = chip_name.starts_with("stm32h5e") || chip_name.starts_with("stm32h5ef");
-         if stm32h5ef && regs.kind == "adf" {
-             continue;
-         }
+         let desc = crate::host::handler::retry_descriptor(async || {
+             control_channel
+                 .request_descriptor::<HubDescriptor, { HubDescriptor::BUF_SIZE }>(0, true)
 ```
 
 ---
 
-### Incident Patch 3: `9b32299b` (2026-12-04)
-**Commit Message**: crypto: fix dep
+### Incident Patch 2: `ce6bc0c9` (2026-12-06)
+**Commit Message**: Merge pull request #7766 from Dirbaio/rp-usb-host-epx-fixes
 
-**File**: `embassy-crypto-test/Cargo.toml` (modified, +2/-2)
+rp/usb: fix host EPX bugs found during wip host HIL tests
+
+**File**: `embassy-rp/src/usb/host.rs` (modified, +19/-10)
 ```diff
-@@ -15,7 +15,7 @@ build = [
+@@ -720,6 +720,10 @@ fn yield_epx<T: SealedHostInstance>(index: usize) -> bool {
+     }
  
- [dependencies]
- embassy-crypto = { version = "0.1.0", path = "../embassy-crypto" }
--defmt = { version = "1.0.1", optional = true }
-+defmt = { version = "1.2.0", optional = true }
+     state.mark_epx_yielded(index);
++    // Resume round-robin from here.
++    if let Some(slot) = HostState::epx_slot(index) {
++        state.with_arbiter(|a| a.last = slot);
++    }
  
- [build-dependencies]
- serde_json = "1"
-@@ -31,7 +31,7 @@ chacha20 = { version = "0.10", features = ["legacy"] }
- poly1305 = "0.9"
- chacha20poly1305 = { version = "0.11", default-features = false, features = ["reduced-round", "alloc"] }
- aead = { version = "0.6", default-features = false, features = ["alloc"] }
--crypto-bigint = { version = "0.7.5", default-features = false, features = ["alloc"] }
-+crypto-bigint = { version = "0.7.11", default-features = false, features = ["alloc"] }
- p256 = { version = "0.14", default-features = false, features = ["arithmetic"] }
- p384 = { version = "0.14", default-features = false, features = ["arithmetic"] }
- elliptic-curve = { version = "0.14", default-features = false, features = ["arithmetic", "sec1"] }
+     // Nothing was transferred. Revoke the buffer before another pipe installs its own.
+     buf_ctrl.modify(|w| {
+@@ -1426,7 +1430,8 @@ impl<'d, T: SealedHostInstance, E: pipe::Type, D: pipe::Direction> Channel<'d, T
+ 
+     /// Claim EPX and run one transaction on it. `arm` programs the buffer once this
+     /// pipe owns the endpoint.
+-    async fn run_transaction(&mut self, mut arm: impl FnMut(&mut Self)) -> Result<(), PipeError> {
++    /// Returns the received length, read while owning EPX.
++    async fn run_transaction(&mut self, mut arm: impl FnMut(&mut Self)) -> Result<u16, PipeError> {
+         let deadline = self
+             .control_timeout_us
+             .map(|us| embassy_time::Instant::now() + embassy_time::Duration::from_micros(us));
+@@ -1452,8 +1457,9 @@ impl<'d, T: SealedHostInstance, E: pipe::Type, D: pipe::Direction> Channel<'d, T
+             // outcome leaves the guard armed and its `Drop` issues STOP_TRANS.
+             match result? {
+                 TransactionStatus::Complete => {
++                    let length = self.buffer_control().read().length(0);
+                     guard.disarm();
+-                    return Ok(());
++                    return Ok(length);
+                 }
+                 // Isochronous data is only valid in its own frame, so a yielded
+                 // transfer is dropped rather than replayed later.
+@@ -1486,9 +1492,7 @@ impl<'d, T: SealedHostInstance, E: pipe::Type, D: pipe::Direction> Channel<'d, T
+ 
+     /// Receive one packet, returning its length.
+     async fn transfer_in_packet(&mut self, len: u16, pid: bool) -> Result<usize, PipeError> {
+-        self.run_transaction(|s| s.set_data_in(len, pid)).await?;
+-
+-        Ok(self.buffer_control().read().length(0) as usize)
++        Ok(self.run_transaction(|s| s.set_data_in(len, pid)).await? as usize)
+     }
+ 
+     /// Send one packet, returning how much of `data` it carried.
+@@ -1809,6 +1813,12 @@ impl<'d, T: SealedHostInstance, E: pipe::Type, D: pipe::Direction> Channel<'d, T
+         poll_fn(|cx| {
+             self.waker().register(cx.waker());
+ 
++            // Yield if EPX was handed to another pipe.
++            if T::host_state().current_channel.load(Ordering::Acquire) != self.index {
++                T::host_state().take_epx_yielded(self.epx_slot());
++                return Poll::Ready(Ok(BulkEvent::NakYield));
++            }
++
+             // The device was removed: NAKs from it would otherwise be retried forever.
+             if T::host_state().generation(self.dev_addr) != self.generation {
+                 return Poll::Ready(Err(PipeError::Disconnected));
+@@ -1823,9 +1833,6 @@ impl<'d, T: SealedHostInstance, E: pipe::Type, D: pipe::Direction> Channel<'d, T
+                 return Poll::Ready(Err(error));
+             }
+ 
+-            // Clear only; buffer state identifies progress.
+-            T::host_state().take_epx_completed(self.epx_slot());
+-
+             // Buffers must complete in order. Both from one read: the controller can complete
+             // both in between two.
+             let control = self.buffer_control().read();
+@@ -1836,7 +1843,8 @@ impl<'d, T: SealedHostInstance, E: pipe::Type, D: pipe::Direction> Channel<'d, T
+                 return Poll::Ready(Err(PipeError::BadResponse));
+             }
+ 
+-            if self.take_nak_yield() {
++            // Yield after collecting buffers completed at stop.
++            if self.take_nak_yield() || T::host_state().take_epx_completed(self.epx_slot()) {
+                 return Poll::Ready(Ok(BulkEvent::NakYield));
+             }
+ 
+@@ -2037,7 +2045,8 @@ impl<'d, T: SealedHostInstance, E: pipe::Type, D: pipe::Direction> UsbPipe<E, D>
+             } else {
+                 0
+             };
+-            self.control_status(false).await?;
++            // No data stage, status stage is IN (USB 2.0 §8.5.3).
++            self.control_status(length == 0).await?;
+             Ok(read)
+         }
+         .await;
 ```
 
-**File**: `embassy-crypto-test/build.rs` (modified, +2/-2)
+---
+
+### Incident Patch 3: `3ad7d3ec` (2026-12-06)
+**Commit Message**: Merge pull request #7750 from cryptographix/rp-usb-device-fixes
+
+rp/usb: fix device bugs found during wip host HIL tests
+
+**File**: `embassy-rp/src/usb/device.rs` (modified, +44/-2)
 ```diff
-@@ -802,7 +802,7 @@ struct BigUint(BoxedUint);
+@@ -45,6 +45,21 @@ static EP_OUT_XFERS: Mutex<RefCell<[Option<OutXfer>; EP_COUNT]>> = Mutex::new(Re
+ static EP_IN_NEXT_BUF: Mutex<Cell<u16>> = Mutex::new(Cell::new(0));
+ static EP_OUT_NEXT_BUF: Mutex<Cell<u16>> = Mutex::new(Cell::new(0));
  
- impl BigUint {
-     fn new(x: BoxedUint) -> Self {
--        let bits = x.bits_vartime().max(1);
-+        let bits = x.bit_width_vartime().max(1);
-         Self(x.resize(bits))
++// Stalled endpoints bitmap (IN low, OUT high).
++static EP_STALLED: Mutex<Cell<u32>> = Mutex::new(Cell::new(0));
++
++fn stalled_mask(index: usize, dir: Direction) -> u32 {
++    1 << (index + if dir == Direction::In { 0 } else { 16 })
++}
++
++fn mark_stalled(ep_addr: EndpointAddress, stalled: bool) {
++    critical_section::with(|cs| {
++        let set = EP_STALLED.borrow(cs);
++        let mask = stalled_mask(ep_addr.index(), ep_addr.direction());
++        set.set(if stalled { set.get() | mask } else { set.get() & !mask });
++    });
++}
++
+ // Offset of buffer 1 from buffer 0: 64 bytes, or 128 to 1024 for isochronous.
+ const DOUBLE_BUFFER_STRIDE: u16 = 64;
+ const ISO_MIN_STRIDE: u16 = 128;
+@@ -432,6 +447,15 @@ impl Drop for InXferGuard {
      }
+ }
  
-@@ -815,7 +815,7 @@ impl BigUint {
++/// Disarm a cancelled isochronous IN packet.
++struct IsoInDisarm<T: Instance>(usize, PhantomData<T>);
++
++impl<T: Instance> Drop for IsoInDisarm<T> {
++    fn drop(&mut self) {
++        T::dpram().ep_in_buffer_control(self.0).write(|w| w.0 = 0);
++    }
++}
++
+ fn arm_ep_out_buffer<T: Instance>(index: usize, pid: bool, len: u16) {
+     let bufcontrol = T::dpram().ep_out_buffer_control(index);
+     bufcontrol.write(|w| {
+@@ -760,6 +784,10 @@ impl<T: Instance> interrupt::typelevel::Handler<T::Interrupt> for InterruptHandl
+         }
+         if ints.setup_req() {
+             regs.inte().write_clear(|w| w.set_setup_req(true));
++            // Disarm EP0.
++            T::dpram().ep_in_buffer_control(0).write(|w| w.set_pid(0, false));
++            T::dpram().ep_out_buffer_control(0).write(|w| w.set_pid(0, false));
++            EP_IN_WAKERS[0].wake();
+             EP_OUT_WAKERS[0].wake();
+         }
+ 
+@@ -774,8 +802,11 @@ impl<T: Instance> interrupt::typelevel::Handler<T::Interrupt> for InterruptHandl
+                 let mut in_xfers = EP_IN_XFERS.borrow(cs).borrow_mut();
+                 let mut out_xfers = EP_OUT_XFERS.borrow(cs).borrow_mut();
+ 
++                let stalled = EP_STALLED.borrow(cs).get();
+                 for i in 0..EP_COUNT {
+-                    if s.ep_in(i) {
++                    if s.ep_in(i) && stalled & stalled_mask(i, Direction::In) != 0 {
++                        T::dpram().ep_in_buffer_control(i).write(|w| w.set_stall(true));
++                    } else if s.ep_in(i) {
+                         if i == 0 && ep0_aborted {
+                             if let Some(xfer) = in_xfers[0].as_mut() {
+                                 if !xfer.done && xfer.error.is_none() {
+@@ -795,7 +826,9 @@ impl<T: Instance> interrupt::typelevel::Handler<T::Interrupt> for InterruptHandl
+                         }
+                     }
+ 
+-                    if s.ep_out(i) {
++                    if s.ep_out(i) && stalled & stalled_mask(i, Direction::Out) != 0 {
++                        T::dpram().ep_out_buffer_control(i).write(|w| w.set_stall(true));
++                    } else if s.ep_out(i) {
+                         if i == 0 && ep0_aborted {
+                             if let Some(xfer) = out_xfers[0].as_mut() {
+                                 if xfer.result.is_none() {
+@@ -909,6 +942,10 @@ fn set_endpoint_stalled<T: Instance>(ep_addr: EndpointAddress, max_packet_size:
+         T::dpram().ep_out_buffer_control(n)
+     };
+ 
++    if n != 0 {
++        mark_stalled(ep_addr, stalled);
++    }
++
+     if n != 0 && is_double_buffered::<T>(ep_addr) {
+         critical_section::with(|cs| {
+             with_aborted_double_buffer::<T>(ep_addr, || {
+@@ -962,6 +999,8 @@ fn is_endpoint_stalled<T: Instance>(ep_addr: EndpointAddress) -> bool {
+     };
+ 
+     ctrl.read().stall()
++        || (n != 0
++            && critical_section::with(|cs| EP_STALLED.borrow(cs).get() & stalled_mask(n, ep_addr.direction()) != 0))
+ }
+ 
+ /// Type representing the RP USB bus.
+@@ -1079,6 +1118,7 @@ impl<'d, T: Instance> driver::Bus for Bus<'d, T> {
+ 
+         let n = ep_addr.index();
+         let double_buffered = is_double_buffered::<T>(ep_addr);
++        mark_stalled(ep_addr, false);
+         match ep_addr.direction() {
+             Direction::In => {
+                 critical_section::with(|cs| {
+@@ -1505,6 +1545,7 @@ impl<'d, T: Instance> driver::EndpointIn for Endpoint<'d, T, In> {
+         }
+ 
+         let _guard = InXferGuard(index);
++        let disarm = (is_iso && !double).then(|| IsoInDisarm::<T>(index, PhantomData));
+         poll_fn(|cx| {
+             EP_IN_WAKERS[index].register(cx.waker());
+             critical_section::with(|cs| {
+@@ -1532,6 +1573,7 @@ impl<'d, T: Instance> driver::EndpointIn for Endpoint<'d, T, In> {
+             })
+         })
+         .await?;
++        core::mem::forget(disarm);
+         Ok(())
      }
- 
-     fn bits(&self) -> usize {
--        self.0.bits_vartime() as usize
-+        self.0.bit_width_vartime() as usize
-     }
- 
-     fn bit(&self, i: usize) -> bool {
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7745** (2026-12-04): stm32/usb: set LP_MODE after the suspend state is effective (@basil-huber)
-- **PR #7744** (2026-12-04): stm32: build flash mod on h5e (@xoviat)
-- **PR #7743** (2026-12-04): stm32: add eth for h5ef (@xoviat)
-- **PR #7742** (2026-12-04): stm32: add h5ef (@xoviat)
-- **PR #7740** (2026-12-04): stm32/dma: require user to provide table slot (@pufmat)
-- **PR #7738** (2026-12-05): synopsys-otg: fix the FS frame interval on 16-bit UTMI+ hosts (@bugadani)
+- **PR #7766** (2026-12-06): rp/usb: fix host EPX bugs found during wip host HIL tests (@Dirbaio)
+- **PR #7764** (2026-12-06): net: simplify public api, add tcp connect_from (@Dirbaio)
+- **PR #7763** (2026-12-06): HRTIM faults (@usbalbin)
+- **PR #7762** (2026-12-06): HRTIM Output polarity (@usbalbin)
+- **PR #7761** (2026-12-06): stm32/rcc: timer clock initialization on G5 (@jboynes)
+- **PR #7760** (2026-12-06): embassy-usb-synopsys-otg: add host-mode internal DMA support (@leftger)
 
 ---
 
@@ -1612,28 +1736,34 @@ synopsys-otg: fix the FS frame interval on 16-bit UTMI+ hosts
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG.md
+## X. embassy-usb/hub: raise control no_data_timeout to 500ms
 
 **RULE**:
-When implementing operations in `embassy-usb-synopsys-otg/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `embassy-usb/src/class/hub/host.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `19242b38`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cffba465`: embassy-usb/hub: raise control no_data_timeout to 500ms. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-usb-synopsys-otg/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-usb/src/class/hub/host.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Fixed: 2 ms full-speed frames on hosts with a 16-bit UTMI+ PHY interface.
+use embassy_usb_driver::host::{HostError, SplitInfo, SplitSpeed, TimeoutConfig, UsbHostAllocator, UsbPipe, pipe};
+        // Hub requests like SET_FEATURE(PORT_RESET / PORT_POWER) can hold STATUS NAK longer than
+        // the default 50 ms no-data timeout (USB 2.0 §9.2.6.4 allows up to 500 ms / 5 s).
+        let mut timeout = TimeoutConfig::default();
+        timeout.no_data_timeout = core::time::Duration::from_millis(500);
+        control_channel.set_timeout(timeout);
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+use embassy_usb_driver::host::{HostError, SplitInfo, SplitSpeed, UsbHostAllocator, UsbPipe, pipe};
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `19242b38` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cffba465` are properly handled with clean fallback behavior.

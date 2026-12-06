@@ -16789,3 +16789,5 @@ Every entry in this ledger must capture:
 | `learn-github-builderio-builder` | `https://github.com/BuilderIO/builder` | `6d5227b6` | Multi-dimensional audit evidence | 2026-12-06T21:07:23.530Z |
 | `learn-dom-d-5c3c793d` | `project://builderio-builder` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/builderio-builder-learnings.md` | 2026-12-06T21:08:06.705Z |
 | `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `86442479` | Multi-dimensional audit evidence | 2026-12-06T21:19:46.768Z |
+| `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `ce6bc0c9` | Multi-dimensional audit evidence | 2026-12-06T21:46:42.671Z |
+| `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `fc29a959` | Multi-dimensional audit evidence | 2026-12-06T21:46:57.173Z |
