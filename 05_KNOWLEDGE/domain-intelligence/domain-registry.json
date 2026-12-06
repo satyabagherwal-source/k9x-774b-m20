@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T21:08:11.973Z",
+  "last_updated": "2026-12-06T21:19:56.521Z",
   "total_records": 3539,
   "domains": {
     "A": {
@@ -9354,8 +9354,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "7cb21c7c049d4e2e4e5461f7fa751a5a95ecb01527dac87d8ed48b79cd8a1737",
-      "created_at": "2026-12-06T20:41:10.317Z"
+      "content_hash": "fce185f4851449bf7242e4ed2c5c77eeb781fb560c67559718fc20fa12e7b911",
+      "created_at": "2026-12-06T21:19:56.521Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10272,8 +10272,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "235160db9d66ce5feb1313266ca359c43d9ce3a5d0e12fb35cc453c76bed425b",
-      "created_at": "2026-12-06T20:53:47.583Z"
+      "content_hash": "2500a56d86e1a10b9a528f88335bdd4c912b0105ba1a40db7c0d4ae75544ae24",
+      "created_at": "2026-12-06T21:19:54.833Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -34951,8 +34951,8 @@
       "title": "Quality & Verification Intelligence: chaos-mesh/chaos-mesh Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-chaos-mesh-chaos-mesh-quality-verification-intelligence-chaos-mesh-chaos-mesh-co.md",
       "repository": "chaos-mesh/chaos-mesh",
-      "content_hash": "9deaacfc6f0fefb4ce0d89604d983071dba0c255a1208b76a9fbfe998c9d2f79",
-      "created_at": "2026-11-22T20:56:11.231Z"
+      "content_hash": "171e317bde8b17c87b1bdf20bf308c3d822d48386188fff0e6d1eb30b04793c8",
+      "created_at": "2026-12-06T21:19:47.520Z"
     },
     "DOM-D-66709892": {
       "record_id": "DOM-D-66709892",
@@ -37788,8 +37788,8 @@
       "title": "Quality & Verification Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-chaos-mesh-chaos-mesh-learnings-quality-verification-intelligence-chaos-mesh-cha.md",
       "repository": "chaos-mesh-chaos-mesh-learnings",
-      "content_hash": "7c0e9905393ff855a37851d6d140eb0a6dd9db887a1f2f6e6ffd5792034699d6",
-      "created_at": "2026-11-22T20:56:16.578Z"
+      "content_hash": "4a234be113c01ae86734611bb33fec7638d466983123e8b50b63b677ec372054",
+      "created_at": "2026-12-06T21:19:53.273Z"
     },
     "domain_intelligence-content-information-intelligence-golutra-golutra-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-golutra-golutra-core-invariants",

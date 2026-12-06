@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T21:08:07.729Z",
+  "updated_at": "2026-12-06T21:19:52.454Z",
   "stats": {
-    "total_discovered": 15089,
-    "approved_pending_harvest": 14349,
+    "total_discovered": 15097,
+    "approved_pending_harvest": 14357,
     "harvested_count": 0,
     "rejected_count": 740,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14341,
+      "COMMUNITY_AND_EXPERT": 14349,
       "OFFICIAL_DOCUMENTATION": 433,
       "STANDARDS_AND_SPECIFICATIONS": 194,
       "ENGINEERING_BLOGS": 8,
@@ -326808,6 +326808,182 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/builderio-builder-learnings.md",
         "fileName": "builderio-builder-learnings.md"
+      }
+    },
+    "SRC-50B194B6512F": {
+      "id": "SRC-50B194B6512F",
+      "url": "https://github.com/chaos-mesh/.project/pull/5",
+      "title": "https://github.com/chaos-mesh/.project/pull/5",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T21:19:51.199Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
+        "fileName": "chaos-mesh-chaos-mesh-learnings.md"
+      }
+    },
+    "SRC-F22E77599CB3": {
+      "id": "SRC-F22E77599CB3",
+      "url": "https://github.com/chaos-mesh/toda/releases/tag/v0.4.1",
+      "title": "https://github.com/chaos-mesh/toda/releases/tag/v0.4.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T21:19:51.361Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
+        "fileName": "chaos-mesh-chaos-mesh-learnings.md"
+      }
+    },
+    "SRC-9219F98E2408": {
+      "id": "SRC-9219F98E2408",
+      "url": "https://github.com/chaos-mesh/chaos-mesh/actions/runs/47605399948",
+      "title": "https://github.com/chaos-mesh/chaos-mesh/actions/runs/47605399948",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T21:19:51.524Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
+        "fileName": "chaos-mesh-chaos-mesh-learnings.md"
+      }
+    },
+    "SRC-BD1D8C185785": {
+      "id": "SRC-BD1D8C185785",
+      "url": "https://github.com/chaos-mesh/chaos-mesh/pull/5304",
+      "title": "https://github.com/chaos-mesh/chaos-mesh/pull/5304",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T21:19:51.748Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
+        "fileName": "chaos-mesh-chaos-mesh-learnings.md"
+      }
+    },
+    "SRC-9283640E715B": {
+      "id": "SRC-9283640E715B",
+      "url": "https://github.com/chaos-mesh/chaos-mesh/pull/4959",
+      "title": "https://github.com/chaos-mesh/chaos-mesh/pull/4959",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T21:19:51.905Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
+        "fileName": "chaos-mesh-chaos-mesh-learnings.md"
+      }
+    },
+    "SRC-5ED5FA1DF8DD": {
+      "id": "SRC-5ED5FA1DF8DD",
+      "url": "https://github.com/chaos-mesh/chaos-mesh/pull/5268",
+      "title": "https://github.com/chaos-mesh/chaos-mesh/pull/5268",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T21:19:52.127Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
+        "fileName": "chaos-mesh-chaos-mesh-learnings.md"
+      }
+    },
+    "SRC-CF5BEEF7D3F0": {
+      "id": "SRC-CF5BEEF7D3F0",
+      "url": "https://github.com/chaos-mesh/toda/releases/download/v0.3.0/toda-linux-amd64.tar.gz",
+      "title": "https://github.com/chaos-mesh/toda/releases/download/v0.3.0/toda-linux-amd64.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T21:19:52.307Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
+        "fileName": "chaos-mesh-chaos-mesh-learnings.md"
+      }
+    },
+    "SRC-BB6FF71F6D0E": {
+      "id": "SRC-BB6FF71F6D0E",
+      "url": "https://github.com/chaos-mesh/toda/releases/download/v0.4.1/toda-linux-$%7BTARGET_PLATFORM",
+      "title": "https://github.com/chaos-mesh/toda/releases/download/v0.4.1/toda-linux-$%7BTARGET_PLATFORM",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T21:19:52.454Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
+        "fileName": "chaos-mesh-chaos-mesh-learnings.md"
       }
     }
   }

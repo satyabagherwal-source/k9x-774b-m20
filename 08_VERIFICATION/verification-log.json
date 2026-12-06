@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-2F1K",
-    "timestamp": "2026-12-04T23:24:47.144Z",
-    "repository": "xevrion/hatchzip",
-    "learningId": "learn-github-xevrion-hatchzip",
-    "contentHash": "a5ba2f3d78bdfa682281216f4176bf34f040b17fff0fb975ac5170482c445732",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-2KWQ",
     "timestamp": "2026-12-04T23:24:54.746Z",
     "repository": "siderolabs/talos",
@@ -7492,6 +7477,21 @@
     "contentHash": "254d5ae0f7b4dfd12901d02432c2a6d80cd935b7061bd65f158c926988302b28",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-HD1N",
+    "timestamp": "2026-12-06T21:19:46.763Z",
+    "repository": "chaos-mesh/chaos-mesh",
+    "learningId": "learn-github-chaos-mesh-chaos-mesh",
+    "contentHash": "f1608963216c35cbc55636b254c421921bb9865acc0a80fa46ad2a0cd6fb5f01",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T21:07:27.885Z",
-    "lastVerified": "2026-12-06T21:07:27.885Z",
+    "lastChecked": "2026-12-06T21:19:50.750Z",
+    "lastVerified": "2026-12-06T21:19:50.750Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -145,8 +145,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T20:26:03.881Z",
-    "lastVerified": "2026-12-06T20:26:03.881Z",
+    "lastChecked": "2026-12-06T21:19:48.140Z",
+    "lastVerified": "2026-12-06T21:19:48.140Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -484,9 +484,9 @@
   "smallstep-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/smallstep/cli",
-    "lastChecked": "2026-12-06T14:24:04.752Z",
+    "lastChecked": "2026-12-06T21:19:42.729Z",
     "revisionIdentifier": "84b44730",
-    "lastVerified": "2026-12-06T14:24:04.752Z"
+    "lastVerified": "2026-12-06T21:19:42.729Z"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -2191,14 +2191,14 @@
     "officialUrl": "https://github.com/chaos-mesh/chaos-mesh",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T21:07:12.028Z",
-    "lastVerified": "2026-12-05T21:07:12.028Z",
+    "lastChecked": "2026-12-06T21:19:44.842Z",
+    "lastVerified": "2026-12-06T21:19:44.842Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-chaos-mesh-chaos-mesh",
-    "contentHash": "4c34c27666e21b6d28c873cfed376ea761b53699be34d867060dc725a1233aa0",
+    "contentHash": "f1608963216c35cbc55636b254c421921bb9865acc0a80fa46ad2a0cd6fb5f01",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3932,9 +3932,9 @@
   "founded-labs-react-native-reusables": {
     "name": "react-native-reusables",
     "officialUrl": "https://github.com/founded-labs/react-native-reusables",
-    "lastChecked": "2026-12-04T02:14:07.639Z",
+    "lastChecked": "2026-12-06T21:19:37.703Z",
     "revisionIdentifier": "7df9e76c",
-    "lastVerified": "2026-12-04T02:14:07.639Z"
+    "lastVerified": "2026-12-06T21:19:37.703Z"
   },
   "liftbridge-io-liftbridge": {
     "name": "liftbridge",
@@ -4773,12 +4773,12 @@
     "lastVerified": "2026-12-06T15:49:03.248Z"
   },
   "transact-rs-sqlx": {
-    "name": "transact-rs/sqlx",
+    "name": "sqlx",
     "officialUrl": "https://github.com/transact-rs/sqlx",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T12:29:03.792Z",
-    "lastVerified": "2026-12-05T12:29:03.792Z",
+    "lastChecked": "2026-12-06T21:19:32.745Z",
+    "lastVerified": "2026-12-06T21:19:32.745Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-transact-rs-sqlx",
@@ -4787,7 +4787,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "8d44fea7"
   },
   "hf-zai-org-glm-5.2": {
     "name": "zai-org/GLM-5.2",
@@ -6337,8 +6338,8 @@
     "officialUrl": "https://github.com/olric-data/olric",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T19:30:44.509Z",
-    "lastVerified": "2026-12-05T19:30:44.509Z",
+    "lastChecked": "2026-12-06T21:19:45.329Z",
+    "lastVerified": "2026-12-06T21:19:45.329Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-olric-data-olric",
@@ -9837,9 +9838,9 @@
   "searchsolved-search-solved-public-seo": {
     "name": "search-solved-public-seo",
     "officialUrl": "https://github.com/searchsolved/search-solved-public-seo",
-    "lastChecked": "2026-12-02T17:58:23.329Z",
+    "lastChecked": "2026-12-06T21:19:35.176Z",
     "revisionIdentifier": "591fa023",
-    "lastVerified": "2026-12-02T17:58:23.329Z"
+    "lastVerified": "2026-12-06T21:19:35.176Z"
   },
   "exyte-popupview": {
     "name": "PopupView",

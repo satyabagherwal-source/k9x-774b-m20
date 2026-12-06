@@ -2343,10 +2343,10 @@
     "repository": "chaos-mesh/chaos-mesh",
     "platform": "github",
     "sourceUrl": "https://github.com/chaos-mesh/chaos-mesh",
-    "sourceVersion": "a266c91e",
+    "sourceVersion": "86442479",
     "license": "Apache-2.0",
-    "contentHash": "4c34c27666e21b6d28c873cfed376ea761b53699be34d867060dc725a1233aa0",
-    "lastHarvestedAt": "2026-12-05T21:07:13.808Z",
+    "contentHash": "f1608963216c35cbc55636b254c421921bb9865acc0a80fa46ad2a0cd6fb5f01",
+    "lastHarvestedAt": "2026-12-06T21:19:46.768Z",
     "learningId": "learn-github-chaos-mesh-chaos-mesh"
   },
   "nolabs-ai-nono": {

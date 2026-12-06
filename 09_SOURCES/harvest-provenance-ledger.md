@@ -16788,3 +16788,4 @@ Every entry in this ledger must capture:
 | `learn-dom-d-ca008a09` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-12-06T20:53:45.469Z |
 | `learn-github-builderio-builder` | `https://github.com/BuilderIO/builder` | `6d5227b6` | Multi-dimensional audit evidence | 2026-12-06T21:07:23.530Z |
 | `learn-dom-d-5c3c793d` | `project://builderio-builder` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/builderio-builder-learnings.md` | 2026-12-06T21:08:06.705Z |
+| `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `86442479` | Multi-dimensional audit evidence | 2026-12-06T21:19:46.768Z |
