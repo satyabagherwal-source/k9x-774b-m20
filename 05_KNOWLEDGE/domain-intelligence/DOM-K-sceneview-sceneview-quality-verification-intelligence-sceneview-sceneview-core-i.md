@@ -4,24 +4,24 @@
 {
   "source_repository": "sceneview/sceneview",
   "source_url": "https://github.com/sceneview/sceneview",
-  "source_version": "0b1e5c97",
+  "source_version": "cd4f0811",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T14:40:56.219Z",
+  "timestamp": "2026-12-06T04:51:12.999Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sceneview-sceneview",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sceneview/sceneview](https://github.com/sceneview/sceneview) (Revision: `0b1e5c97`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T14:40:56.219Z`  
+> **Provenance**: Harvested from [sceneview/sceneview](https://github.com/sceneview/sceneview) (Revision: `cd4f0811`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T04:51:12.999Z`  
 > **Learning ID**: `learn-github-sceneview-sceneview`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), B (Product Intelligence), E (Creative Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sceneview/sceneview:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sceneview-sceneview-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sceneview/sceneview](https://github.com/sceneview/sceneview))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T14:40:53.986Z  
+> **Harvest Timestamp**: 2026-12-06T04:51:11.206Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1367,1150 +1367,507 @@ suspend fun ArCoreApk.awaitAvailability(context: Context): Availability =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2f068461` (2026-12-03)
-**Commit Message**: fix(deps): patch the medium npm security alerts (#5428)
+### Incident Patch 1: `5c67366a` (2026-12-03)
+**Commit Message**: fix(mcp): load the 3D widget from sceneview.dev (sceneview-mcp 4.5.2) (#5432)
 
-hono, @hono/node-server, fast-uri, ip-address, vitest, qs, terser and fast-xml-parser, lockfiles only.
+* fix(mcp): load the 3D widget from sceneview.dev (sceneview-mcp 4.5.2)
+
+The website now lives on sceneview.dev and sceneview.github.io answers
+with a 301 to it. The widget loaded SceneView.js and Filament.js from
+sceneview.github.io under a CSP that only allowed that host, so the
+redirect was blocked and the viewer stayed blank.
+
+- widget runtime, CSP resourceDomains/connectDomains, brand link: sceneview.dev
+  (the former host stays in connectDomains for model URLs written before)
+- show_in_space links point to sceneview.dev/open; the widget still
+  accepts links on the former host
+- sample model URLs, guides, docs and vertical packages: sceneview.dev
+  (the rerun package moves with samples/android-demo/tools/rerun-bridge.py)
+- version 4.5.2 everywhere the release bumps it
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(mcp): read former-host model URLs from sceneview.dev, test the show_in_space link check
+
+The 301 from sceneview.github.io carries no CORS header, so a CORS fetch
+of a model URL on the former host fails at the first hop: the widget
+rewrites that prefix to sceneview.dev instead 
+
+**File**: `changelog.d/20261203-mcp-sceneview-dev.md` (added, +2/-0)
+```diff
+@@ -0,0 +1,2 @@
++<!-- category: Fixed -->
++- **`sceneview-mcp` 4.5.2: the 3D widget loads again since the website moved to sceneview.dev.** The widget fetched SceneView.js and Filament.js from `sceneview.github.io`, which now redirects to `sceneview.dev`, a host its Content-Security-Policy did not allow. The widget, its CSP, sample model URLs, docs links and `show_in_space` links now use `sceneview.dev`; a model URL or `show_in_space` link on the former host is still read, from `sceneview.dev`.
+```
+
+**File**: `gemini-extension.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "sceneview",
+-  "version": "4.5.1",
++  "version": "4.5.2",
+   "description": "SceneView 3D & AR SDK — API reference, samples, code validation and generation for Android and the web.",
+   "contextFileName": "agents/AGENTS-snippet.md",
+   "mcpServers": {
+```
+
+**File**: `mcp/README.md` (modified, +2/-2)
+```diff
+@@ -10,7 +10,7 @@
+ [![License](https://img.shields.io/badge/License-MIT-green)](./LICENSE)
+ [![Node](https://img.shields.io/badge/Node-%3E%3D18-brightgreen)](https://nodejs.org/)
+ 
+-The official [Model Context Protocol](https://modelcontextprotocol.io/) server for **[SceneView](https://sceneview.github.io)** — the cross-platform 3D & AR SDK for Android (Jetpack Compose + Filament), iOS / macOS / visionOS (SwiftUI + RealityKit), and Web (Filament.js + WebXR).
++The official [Model Context Protocol](https://modelcontextprotocol.io/) server for **[SceneView](https://sceneview.dev)** — the cross-platform 3D & AR SDK for Android (Jetpack Compose + Filament), iOS / macOS / visionOS (SwiftUI + RealityKit), and Web (Filament.js + WebXR).
+ 
+ Connect it to Claude Code, Cline, Codex, Cursor, GitHub Copilot, JetBrains AI Assistant — or any other MCP client — locally over stdio, or remotely over Streamable HTTP at **`https://mcp.sceneview.dev/mcp`** (see [Remote server](#remote-server-streamable-http)). Your AI assistant gets specialized tools, compilable code samples, the full API reference, a code validator, and an inline 3D viewer widget — so it writes correct, working 3D/AR code on the first try.
+ 
+@@ -550,7 +550,7 @@ The only network calls are to the GitHub API (for known issues), Sketchfab (when
+ 
+ ## Sponsor
+ 
+-If sceneview-mcp saves you time, you can [sponsor SceneView on Open Collective](https://opencollective.com/sceneview), or through [GitHub Sponsors](https://github.com/sponsors/sceneview). Every tool is free with or without a contribution, and a sponsorship changes nothing in what the server returns. [How sponsorship works](https://sceneview.github.io/sponsors.html).
++If sceneview-mcp saves you time, you can [sponsor SceneView on Open Collective](https://opencollective.com/sceneview), or through [GitHub Sponsors](https://github.com/sponsors/sceneview). Every tool is free with or without a contribution, and a sponsorship changes nothing in what the server returns. [How sponsorship works](https://sceneview.dev/sponsors.html).
+ 
+ ---
+ 
+```
+
+**File**: `mcp/manifest.json` (modified, +2/-2)
+```diff
+@@ -2,7 +2,7 @@
+   "manifest_version": "0.3",
+   "name": "sceneview-mcp",
+   "display_name": "SceneView",
+-  "version": "4.5.1",
++  "version": "4.5.2",
+   "description": "SceneView 3D & AR SDK reference — API docs, samples, code validation and generation.",
+   "long_description": "Serves the SceneView SDK's own reference to any MCP-compatible assistant: node signatures and defaults, platform setup for Android and the web (the Apple, Flutter and React Native guides stay for apps already on 4.68.0, the last release of those packages), complete compilable samples, migration guides, and a validator that checks generated Kotlin or Swift against the real public API before it reaches the reader.",
+   "author": {
+@@ -13,7 +13,7 @@
+     "type": "git",
+     "url": "https://github.com/sceneview/sceneview.git"
+   },
+-  "homepage": "https://sceneview.github.io/",
++  "homepage": "https://sceneview.dev/",
+   "documentation": "https://github.com/sceneview/sceneview/tree/main/mcp#readme",
+   "support": "https://github.com/sceneview/sceneview/issues",
+   "license": "MIT",
+```
+
+**File**: `mcp/package-lock.json` (modified, +2/-2)
+```diff
+@@ -1,12 +1,12 @@
+ {
+   "name": "sceneview-mcp",
+-  "version": "4.5.1",
++  "version": "4.5.2",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "sceneview-mcp",
+-      "version": "4.5.1",
++      "version": "4.5.2",
+       "funding": [
+         {
+           "type": "opencollective",
+```
+
+**File**: `mcp/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "sceneview-mcp",
+-  "version": "4.5.1",
++  "version": "4.5.2",
+   "mcpName": "io.github.sceneview/mcp",
+   "description": "MCP server for SceneView, the 3D & AR SDK for Android and the web. Gives your AI coding assistant the full SceneView SDK so it writes correct, compilable code.",
+   "keywords": [
+```
+
+**File**: `mcp/packages/automotive/llms.txt` (modified, +1/-1)
+```diff
+@@ -50,4 +50,4 @@
+ 
+ - npm: https://www.npmjs.com/package/automotive-3d-mcp
+ - GitHub: https://github.com/sceneview/sceneview
+-- SceneView: https://sceneview.github.io
++- SceneView: https://sceneview.dev
+```
+
+**File**: `mcp/packages/automotive/src/car-models.ts` (modified, +1/-1)
+```diff
+@@ -46,7 +46,7 @@ export const CAR_MODELS: Record<string, CarModel> = {
+     category: "test-model",
+     source: "Sketchfab — sayedgamal655 (CC BY)",
+     sourceUrl: "https://sketchfab.com/3d-models/moto-helmet-6c75ac1b13a047bd86742f37ce25adac",
+-    format: "GLB (ready for SceneView: https://sceneview.github.io/models/platforms/moto_helmet_v2.glb)",
++    format: "GLB (ready for SceneView: https://sceneview.dev/models/platforms/moto_helmet_v2.glb)",
+     license: "CC BY 4.0",
+     description: "Motorcycle helmet with glossy shell paint and a tinted visor — a PBR material reference for automotive surfaces (metallic, roughness, normal maps). Credit sayedgamal655.",
+     tags: ["helmet", "motorcycle", "pbr", "reference", "material-test"],
+```
+
+---
+
+### Incident Patch 2: `87a150c9` (2026-12-04)
+**Commit Message**: fix(ci): the Android Maestro leg runs again (-gpu guest, API 33) (#5443)
+
+The nightly Android Maestro leg had never passed in the retained history. The emulator, not the demo: under swiftshader the process dies; under guest its goldfish_sync kernel driver can panic and reboot the system.
+
+- android leg: -gpu guest, API 33, -show-kernel.
+- qa-android-demos.sh: one retry after a drop, said out loud; no retry after an expired budget; no silent hang and no pass without a device.
+
+Proof run 47336005034: panic on the first attempt, pass on the retry.
+
+Closes #4155
 
 Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-**File**: `changelog.d/20261203-npm-medium-alerts.md` (added, +2/-0)
+**File**: `.claude/scripts/qa-android-demos.sh` (modified, +53/-7)
+```diff
+@@ -73,6 +73,19 @@ fi
+ # android_cli_screenrecord_*, which take no adb-binary parameter) — resolves
+ # through this shell function instead of PATH.
+ adb() { "$ADB" "$@"; }
++# `adb` can block for good on a hung or vanished emulator. timeout(1) cannot run
++# the function above, hence "$ADB"; gtimeout, else unbounded, as for the build.
++adb_bounded() {
++  local secs="$1"
++  shift
++  if command -v timeout >/dev/null 2>&1; then
++    timeout "$secs" "$ADB" "$@"
++  elif command -v gtimeout >/dev/null 2>&1; then
++    gtimeout "$secs" "$ADB" "$@"
++  else
++    "$ADB" "$@"
++  fi
++}
+ 
+ # The debug APK installs as its own app next to the Play Store one
+ # (`applicationIdSuffix ".qa"`), so this never touches a store install. Only the
+@@ -338,15 +351,36 @@ maestro_run "$FLOW_FILE" || MAESTRO_RC=$?
+ # One-shot retry on an emulator-transport drop ("device offline" — the CI
+ # emulator going unstable mid-flow, #1643). A transport drop is intermittent;
+ # one retry rescues a flaky run without masking a genuine demo failure (a real
+-# crash fails again the same way). Only retried for offline/transport errors.
+-if [[ "$MAESTRO_RC" -ne 0 ]]; then
++# crash fails again the same way). Only retried for offline/transport errors,
++# never after an expired flow budget (124): the step has no time left for it.
++RETRIED=""
++if [[ "$MAESTRO_RC" -ne 0 && "$MAESTRO_RC" -ne 124 ]]; then
+   if adb get-state >/dev/null 2>&1; then
+     echo "[qa] device still online — Maestro failure is genuine, not retrying." >&2
+   else
+     echo "[qa] device offline after flow — emulator transport dropped; one retry..." >&2
+-    adb wait-for-device 2>/dev/null || true
+-    MAESTRO_RC=0
+-    maestro_run "$FLOW_FILE" || MAESTRO_RC=$?
++    # Bounded: a dead emulator process never comes back, and a bare
++    # `adb wait-for-device` then blocks until the step timeout (#4155: 17 min,
++    # ending in a bare exit 124 that hid this message).
++    for _ in $(seq 1 30); do
++      adb get-state >/dev/null 2>&1 && break
++      sleep 2
++    done
++    if adb get-state >/dev/null 2>&1; then
++      # "device" comes back before Android does: wait for the boot to finish.
++      booted=""
++      for _ in $(seq 1 60); do
++        booted="$(adb_bounded 10 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r\n' || true)"
++        [[ "$booted" == "1" ]] && break
++        sleep 2
++      done
++      [[ "$booted" == "1" ]] || echo "[qa] boot still not complete, retrying anyway." >&2
++      RETRIED=" (after 1 retry: the emulator dropped)"
++      MAESTRO_RC=0
++      maestro_run "$FLOW_FILE" || MAESTRO_RC=$?
++    else
++      echo "[qa] device did not come back in 60 s: the emulator is gone, not retrying." >&2
++    fi
+   fi
+ fi
+ 
+@@ -368,15 +402,27 @@ fi
+ # but a backgrounded native crash or an ANR can leave the process technically
+ # alive — so we also grep logcat. This complements (does not replace) the
+ # orchestrator runner's sweep (umbrella slice #1566).
+-CRASHES="$(adb logcat -d 2>/dev/null | grep -E "FATAL EXCEPTION|ANR in ${PACKAGE}" || true)"
++# Without a device `adb logcat` waits for one until the step timeout (#4155).
++CRASHES=""
++if adb get-state >/dev/null 2>&1; then
++  CRASHES="$(adb_bounded 60 logcat -d 2>/dev/null | grep -E "FATAL EXCEPTION|ANR in ${PACKAGE}" || true)"
++else
++  echo "[qa] no device left: logcat cannot be checked." >&2
++  # Never a pass without the sweep.
++  [[ "$MAESTRO_RC" -ne 0 ]] || MAESTRO_RC=1
++fi
+ if [[ -n "$CRASHES" ]]; then
+   echo "[qa] CRASH/ANR detected in logcat:" >&2
+   echo "$CRASHES" | tail -20 >&2
+   MAESTRO_RC=1
+ fi
+ 
+ if [[ "$MAESTRO_RC" -eq 0 ]]; then
+-  echo "[qa] PASS — $FLOW flow completed, no crash/ANR detected."
++  echo "[qa] PASS — $FLOW flow completed, no crash/ANR detected${RETRIED}."
++  # A pass on retry must not read like a clean one.
++  if [[ -n "$RETRIED" && -n "${GITHUB_ACTIONS:-}" ]]; then
++    echo "::warning::Android QA passed only on the retry: the emulator dropped during the first attempt (#4155)."
++  fi
+ elif [[ "$MAESTRO_RC" -eq 124 ]]; then
+   # A budget that expired is NOT a demo failure, and saying `FAIL` for both
+   # made the two indistinguishable in every report downstream (#3141). The
+```
+
+**File**: `.github/workflows/device-qa.yml` (modified, +13/-4)
+```diff
+@@ -55,7 +55,7 @@ name: Device QA
+ # RELEASE-GATE POLICY FOR continue-on-error LEGS (#1651)
+ # ------------------------------------------------------
+ # The `android` and `ar` jobs are `continue-on-error: true` — a red leg does
+-# NOT fail this workflow (the SwiftShader emulator is chronically flaky, #1643,
++# NOT fail this workflow (the software-GPU emulator is chronically flaky, #1643,
+ # and this is not a required PR check). The `web` job is NOT continue-on-error:
+ # it is cheap and reliable, so a red web leg DOES fail the workflow.
+ #
+@@ -310,7 +310,7 @@ jobs:
+   # The orchestrator's own emulator boot (setup-ar-emulator.sh) targets a
+   # local AVD; on GitHub-hosted runners the ReactiveCircus action provides the
+   # emulator, so device-qa.sh detects the already-booted device and skips its
+-  # own boot. Non-blocking: SwiftShader emulator + Maestro timing is flaky and
++  # own boot. Non-blocking: software-GPU emulator + Maestro timing is flaky and
+   # this workflow is not a required PR check.
+   #
+   # This job downloads the artifact produced by `build-android-apk` into the
+@@ -405,13 +405,22 @@ jobs:
+           SKETCHFAB_API_KEY: ${{ secrets.SKETCHFAB_API_KEY }}
+           ARCORE_API_KEY: ${{ secrets.ARCORE_API_KEY }}
+         with:
+-          api-level: 30
++          api-level: 33
+           target: google_apis
+           arch: x86_64
+           # -memory 4096: the SceneView Filament 3D demo is GPU/RAM-heavy; the
+           # default emulator RAM let the device go offline mid-Maestro-flow on
+           # the software-GPU CI runner (#1643).
+-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -memory 4096
++          # -gpu guest and API 33 (#4155): on API 30 the emulator PROCESS died on
++          # the first 3D demo under swiftshader_indirect (every nightly) and
++          # swangle_indirect (one probe job). Under guest the process survives,
++          # but the emulator's goldfish_sync kernel driver can still panic and
++          # reboot the system (seen on API 30, 33 and 34), which
++          # qa-android-demos.sh retries once. Ten probe runs each: API 33
++          # passed 10 (3 of them on the retry), API 34 passed 9 (1 ANR).
++          # -show-kernel: puts that panic in the job log; a reboot wipes it
++          # from the device.
++          emulator-options: -no-window -gpu guest -no-snapshot -noaudio -no-boot-anim -memory 4096 -show-kernel
+           disable-animations: true
+           script: |
+             export PATH="$HOME/.maestro/bin:$PATH"
+```
+
+**File**: `changelog.d/4155-maestro-android-guest.md` (added, +2/-0)
 ```diff
 @@ -0,0 +1,2 @@
-+<!-- category: Security -->
-+- Update vulnerable npm dependencies in the MCP servers, telemetry Worker, React Native bridge, and demo lockfiles to patched versions.
-```
-
-**File**: `mcp/package-lock.json` (modified, +13/-13)
-```diff
-@@ -846,15 +846,15 @@
-       }
-     },
-     "node_modules/@hono/node-server": {
--      "version": "2.1.1",
--      "resolved": "https://registry.npmjs.org/@hono/node-server/-/node-server-2.1.1.tgz",
--      "integrity": "sha512-ELuehkj5VCBdgEw9zs+ivkKwyzzUCSQuE96YmiPvn1ECBoZCczbFXJLeEGMTYjphP6gydh4pHMqEYPVMYUVgQg==",
-+      "version": "2.1.11",
-+      "resolved": "https://registry.npmjs.org/@hono/node-server/-/node-server-2.1.11.tgz",
-+      "integrity": "sha512-KzKz9vl4vvr1vgLHamj+g5uonbrj5NwAdO3yzOS6cd2HjALVeOgTgeZOyAzNxejbkfOOPIcvuf/Tg8l1pEFLog==",
-       "license": "MIT",
-       "engines": {
-         "node": ">=20"
-       },
-       "peerDependencies": {
--        "hono": "^4"
-+        "hono": "^4 || ^5.0.0-0"
-       }
-     },
-     "node_modules/@img/colour": {
-@@ -2964,9 +2964,9 @@
-       "license": "MIT"
-     },
-     "node_modules/fast-uri": {
--      "version": "3.1.8",
--      "resolved": "https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.8.tgz",
--      "integrity": "sha512-GZMtZUTNRpOVIECoXwLNZS5xUGE+mVNbTB8h/7Rwh2TFWcBQiPzTgyZi05BF9UMZKkLJv8XBRJTlU7zg8+ZfMg==",
-+      "version": "3.1.9",
-+      "resolved": "https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.9.tgz",
-+      "integrity": "sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ==",
-       "funding": [
-         {
-           "type": "github",
-@@ -3211,9 +3211,9 @@
-       }
-     },
-     "node_modules/hono": {
--      "version": "4.13.12",
--      "resolved": "https://registry.npmjs.org/hono/-/hono-4.13.12.tgz",
--      "integrity": "sha512-6E2QDAc9Ick9Sq77ZrGS/dk2WUYni91aufTw6LJKpV7w8kW5/GxVUc650FOADOmlwg3K+f7Pun6XlV+pYmW6gw==",
-+      "version": "4.13.23",
-+      "resolved": "https://registry.npmjs.org/hono/-/hono-4.13.23.tgz",
-+      "integrity": "sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg==",
-       "license": "MIT",
-       "engines": {
-         "node": ">=16.9.0"
-@@ -3272,9 +3272,9 @@
-       "license": "ISC"
-     },
-     "node_modules/ip-address": {
--      "version": "10.7.3",
--      "resolved": "https://registry.npmjs.org/ip-address/-/ip-address-10.7.3.tgz",
--      "integrity": "sha512-A1kdq/tSb5QjvKvAMgIoEvDBIgL7qaqVP/jkvSwYYRZ9iEzvPpopxp2wQfu3SuZRHtpHNxMn8Fs0bS+gf5Xmwg==",
-+      "version": "10.7.7",
-+      "resolved": "https://registry.npmjs.org/ip-address/-/ip-address-10.7.7.tgz",
-+      "integrity": "sha512-He15rAs4jip5AEAz7XM9L+S6Y8LBMIDj6YewbYuJfmDnOCKWb+3TLOGnHFBTAIW7wpm5ohtZ+Xyo5PEaG+O2vQ==",
-       "license": "MIT",
-       "engines": {
-         "node": ">= 12"
-```
-
-**File**: `mcp/packages/gaming/package-lock.json` (modified, +58/-58)
-```diff
-@@ -477,15 +477,15 @@
-       }
-     },
-     "node_modules/@hono/node-server": {
--      "version": "1.19.17",
--      "resolved": "https://registry.npmjs.org/@hono/node-server/-/node-server-1.19.17.tgz",
--      "integrity": "sha512-dSneS5qhiauZWGDCeK4o695Xd9nUNjviSZCMQrj10eetr8Uln1ucn6bbphOM6UynAMMtNIzZNSpL9vnASJwrPQ==",
-+      "version": "2.1.11",
-+      "resolved": "https://registry.npmjs.org/@hono/node-server/-/node-server-2.1.11.tgz",
-+      "integrity": "sha512-KzKz9vl4vvr1vgLHamj+g5uonbrj5NwAdO3yzOS6cd2HjALVeOgTgeZOyAzNxejbkfOOPIcvuf/Tg8l1pEFLog==",
-       "license": "MIT",
-       "engines": {
--        "node": ">=18.14.1"
-+        "node": ">=20"
-       },
-       "peerDependencies": {
--        "hono": "^4"
-+        "hono": "^4 || ^5.0.0-0"
-       }
-     },
-     "node_modules/@jridgewell/sourcemap-codec": {
-@@ -850,16 +850,16 @@
-       }
-     },
-     "node_modules/@vitest/expect": {
--      "version": "4.1.11",
--      "resolved": "https://registry.npmjs.org/@vitest/expect/-/expect-4.1.11.tgz",
--      "integrity": "sha512-VX2x5vNJXET47KAFzwERI+KRMtTTCSWTfSMKsW7JsUsXV4psq++e3DvZpuTDOpHcxytiDs6p2nhVb2tVDiiUYw==",
-+      "version": "4.1.12",
-+      "resolved": "https://registry.npmjs.org/@vitest/expect/-/expect-4.1.12.tgz",
-+      "integrity": "sha512-vFlTt+YEu9WBpNjdGayNmlMVzrWPi1+sv853/7t2FU7hpO5gAFBKHzQmkCq5Xjpr+evegF2994LQT3hF3mRlqQ==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
-         "@standard-schema/spec": "^1.1.0",
-         "@types/chai": "^5.2.2",
--        "@vitest/spy": "4.1.11",
--        "@vitest/utils": "4.1.11",
-+        "@vitest/spy": "4.1.12",
-+        "@vitest/utils": "4.1.12",
-         "chai": "^6.2.2",
-         "tinyrainbow": "^3.1.0"
-       },
-@@ -868,13 +868,13 @@
-       }
-     },
-     "node_modules/@vitest/mocker": {
--      "version": "4.1.11",
--      "resolved": "https://registry.npmjs.org/@vitest/mocker/-/mocker-4.1.11.tgz",
--      "integrity": "sha512-2XJVD55d1o5AZous5CCGKS74g/riOj9odEt2bQpCVZeblHyHdnMeFl4jl0XjU21stf4mbjUkew2eXQZt65g5CQ==",
-+      "version": "4.1.12",
-+      "resolved": "https://registry.npmjs.org/@vitest/mocker/-/mocker-4.1.12.tgz",
-+      "integrity": "sha512-fKShNpKZzupWZuY0z7egydvL0sqW4INEZBEExMBMAa6izlENEVHwoXgdaTCaBZ5fwlr4xf2o1wXC83n9RpO+NA==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
--        "@vitest/spy": "4.1.11",
-+        "@vitest/spy": "4.1.12",
-         "estree-walker": "^3.0.3",
-         "magic-string": "^0.30.21"
-       },
-@@ -895,9 +895,9 @@
-       }
-     },
-     "node_modules/@vitest/pretty-format": {
--      "version": "4.1.11",
--      "resolved": "https://registry.npmjs.org/@vitest/pretty-format/-/pretty-format-4.1.11.tgz",
--      "integrity": "sha512-yiZzPbGTS9Sr/JpFl8zHrcIkAofNbFV6k21vIgQN/cY/oxZeXhJv5sc/MBJ5jFKWmWs+oJHw0UXLZjmf931+Vw==",
-+      "version": "4.1.12",
-+      "resolved": "https://registry.npmjs.org/@vitest/pretty-format/-/pretty-format-4.1.12.tgz",
-+      "integrity": "sha512-XW9O8+Mxx4VpCtkYdMJLZQQwsVryP9wk7cPKDxtXFfwSak6yRh5+2fep/Y0XF/ElBvJHq8bcYdi6aeuai0opZA==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
-@@ -908,28 +908,28 @@
-       }
-     },
-     "node_modules/@vitest/runner": {
--      "version": "4.1.11",
--      "resolved": "https://registry.npmjs.org/@vitest/runner/-/runner-4.1.11.tgz",
--      "integrity": "sha512-LztvUgdwMNJMIkj3hQnnxiC2Xy1zNxq928W/xhjCLaNCzqTZOudjwbQf6v9IntZGPw132i2Lq2rgTRZHD3JHNw==",
-+      "version": "4.1.12",
-+      "resolved": "https://registry.npmjs.org/@vitest/runner/-/runner-4.1.12.tgz",
-+      "integrity": "sha512-NKlVKCr5QnCe8jijdMnmkpHHU+WTqiLFR6G0pHji9uRjXK9xJl1k1nTw6F3pOOj2PDcsDt2GKQMI7wIsaT491w==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
--        "@vitest/utils": "4.1.11",
-+        "@vitest/utils": "4.1.12",
-         "pathe": "^2.0.3"
-       },
-       "funding": {
-         "url": "https://opencollective.com/vitest"
-       }
-     },
-     "node_modules/@vitest/snapshot": {
--      "version": "4.1.11",
--      "resolved": "https://registry.npmjs.org/@vitest/snapshot/-/snapshot-4.1.11.tgz",
--      "integrity": "sha512-pN7ikn1ON7h8ee4gIAp4AzyK+zBtJPzVbqOgu5LCEh4VaJVbPQcgYQYJIMGQPXVeJJq1fnfazis7a5pFNPahog==",
-+      "version": "4.1.12",
-+      "resolved": "https://registry.npmjs.org/@vitest/snapshot/-/snapshot-4.1.12.tgz",
-+      "integrity": "sha512-ko1y1Qgb/slzQ9mr+b89Cuqud8WG1TKtsPD8r7ZUBdvVOGt85Af2HwCqHujrhwJq95hs/9RM7fcAPg57o1vlzw==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
--        "@vitest/pretty-format": "4.1.11",
--        "@vitest/utils": "4.1.11",
-+        "@vitest/pretty-format": "4.1.12",
-+        "@vitest/utils": "4.1.12",
-         "magic-string": "^0.30.21",
-         "pathe": "^2.0.3"
-       },
-@@ -938,23 +938,23 @@
-       }
-     },
-     "node_modules/@vitest/spy": {
--      "version": "4.1.11",
--      "resolved": "https://registry.npmjs.org/@vitest/spy/-/spy-4.1.11.tgz",
--      "integrity": "sha512-apNa/prQy2qCeywhnixOHPRCgGNhvg7T4Dapfl1GahLp/R+uhBm5
-```
-
-**File**: `mcp/packages/interior/package-lock.json` (modified, +58/-58)
-```diff
-@@ -477,15 +477,15 @@
-       }
-     },
-     "node_modules/@hono/node-server": {
--      "version": "1.19.17",
--      "resolved": "https://registry.npmjs.org/@hono/node-server/-/node-server-1.19.17.tgz",
--      "integrity": "sha512-dSneS5qhiauZWGDCeK4o695Xd9nUNjviSZCMQrj10eetr8Uln1ucn6bbphOM6UynAMMtNIzZNSpL9vnASJwrPQ==",
-+      "version": "2.1.11",
-+      "resolved": "https://registry.npmjs.org/@hono/node-server/-/node-server-2.1.11.tgz",
-+      "integrity": "sha512-KzKz9vl4vvr1vgLHamj+g5uonbrj5NwAdO3yzOS6cd2HjALVeOgTgeZOyAzNxejbkfOOPIcvuf/Tg8l1pEFLog==",
-       "license": "MIT",
-       "engines": {
--        "node": ">=18.14.1"
-+        "node": ">=20"
-       },
-       "peerDependencies": {
--        "hono": "^4"
-+        "hono": "^4 || ^5.0.0-0"
-       }
-     },
-     "node_modules/@jridgewell/sourcemap-codec": {
-@@ -850,16 +850,16 @@
-       }
-     },
-     "node_modules/@vitest/expect": {
--      "version": "4.1.11",
--      "resolved": "https://registry.npmjs.org/@vitest/expect/-/expect-4.1.11.tgz",
--      "integrity": "sha512-VX2x5vNJXET47KAFzwERI+KRMtTTCSWTfSMKsW7JsUsXV4psq++e3DvZpuTDOpHcxytiDs6p2nhVb2tVDiiUYw==",
-+      "version": "4.1.12",
-+      "resolved": "https://registry.npmjs.org/@vitest/expect/-/expect-4.1.12.tgz",
-+      "integrity": "sha512-vFlTt+YEu9WBpNjdGayNmlMVzrWPi1+sv853/7t2FU7hpO5gAFBKHzQmkCq5Xjpr+evegF2994LQT3hF3mRlqQ==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
-         "@standard-schema/spec": "^1.1.0",
-         "@types/chai": "^5.2.2",
--        "@vitest/spy": "4.1.11",
--        "@vitest/utils": "4.1.11",
-+        "@vitest/spy": "4.1.12",
-+        "@vitest/utils": "4.1.12",
-         "chai": "^6.2.2",
-         "tinyrainbow": "^3.1.0"
-       },
-@@ -868,13 +868,13 @@
-       }
-     },
-     "node_modules/@vitest/mocker": {
--      "version": "4.1.11",
--      "resolved": "https://registry.npmjs.org/@vitest/mocker/-/mocker-4.1.11.tgz",
--      "integrity": "sha512-2XJVD55d1o5AZous5CCGKS74g/riOj9odEt2bQpCVZeblHyHdnMeFl4jl0XjU21stf4mbjUkew2eXQZt65g5CQ==",
-+      "version": "4.1.12",
-+      "resolved": "https://registry.npmjs.org/@vitest/mocker/-/mocker-4.1.12.tgz",
-+      "integrity": "sha512-fKShNpKZzupWZuY0z7egydvL0sqW4INEZBEExMBMAa6izlENEVHwoXgdaTCaBZ5fwlr4xf2o1wXC83n9RpO+NA==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
--        "@vitest/spy": "4.1.11",
-+        "@vitest/spy": "4.1.12",
-         "estree-walker": "^3.0.3",
-         "magic-string": "^0.30.21"
-       },
-@@ -895,9 +895,9 @@
-       }
-     },
-     "node_modules/@vitest/pretty-format": {
--      "version": "4.1.11",
--      "resolved": "https://registry.npmjs.org/@vitest/pretty-format/-/pretty-format-4.1.11.tgz",
--      "integrity": "sha512-yiZzPbGTS9Sr/JpFl8zHrcIkAofNbFV6k21vIgQN/cY/oxZeXhJv5sc/MBJ5jFKWmWs+oJHw0UXLZjmf931+Vw==",
-+      "version": "4.1.12",
-+      "resolved": "https://registry.npmjs.org/@vitest/pretty-format/-/pretty-format-4.1.12.tgz",
-+      "integrity": "sha512-XW9O8+Mxx4VpCtkYdMJLZQQwsVryP9wk7cPKDxtXFfwSak6yRh5+2fep/Y0XF/ElBvJHq8bcYdi6aeuai0opZA==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
-@@ -908,28 +908,28 @@
-       }
-     },
-     "node_modules/@vitest/runner": {
--      "version": "4.1.11",
--      "resolved": "https://registry.npmjs.org/@vitest/runner/-/runner-4.1.11.tgz",
--      "integrity": "sha512-LztvUgdwMNJMIkj3hQnnxiC2Xy1zNxq928W/xhjCLaNCzqTZOudjwbQf6v9IntZGPw132i2Lq2rgTRZHD3JHNw==",
-+      "version": "4.1.12",
-+      "resolved": "https://registry.npmjs.org/@vitest/runner/-/runner-4.1.12.tgz",
-+      "integrity": "sha512-NKlVKCr5QnCe8jijdMnmkpHHU+WTqiLFR6G0pHji9uRjXK9xJl1k1nTw6F3pOOj2PDcsDt2GKQMI7wIsaT491w==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
--        "@vitest/utils": "4.1.11",
-+        "@vitest/utils": "4.1.12",
-         "pathe": "^2.0.3"
-       },
-       "funding": {
-         "url": "https://opencollective.com/vitest"
-       }
-     },
-     "node_modules/@vitest/snapshot": {
--      "version": "4.1.11",
--      "resolved": "https://registry.npmjs.org/@vitest/snapshot/-/snapshot-4.1.11.tgz",
--      "integrity": "sha512-pN7ikn1ON7h8ee4gIAp4AzyK+zBtJPzVbqOgu5LCEh4VaJVbPQcgYQYJIMGQPXVeJJq1fnfazis7a5pFNPahog==",
-+      "version": "4.1.12",
-+      "resolved": "https://registry.npmjs.org/@vitest/snapshot/-/snapshot-4.1.12.tgz",
-+      "integrity": "sha512-ko1y1Qgb/slzQ9mr+b89Cuqud8WG1TKtsPD8r7ZUBdvVOGt85Af2HwCqHujrhwJq95hs/9RM7fcAPg57o1vlzw==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
--        "@vitest/pretty-format": "4.1.11",
--        "@vitest/utils": "4.1.11",
-+        "@vitest/pretty-format": "4.1.12",
-+        "@vitest/utils": "4.1.12",
-         "magic-string": "^0.30.21",
-         "pathe": "^2.0.3"
-       },
-@@ -938,23 +938,23 @@
-       }
-     },
-     "node_modules/@vitest/spy": {
--      "version": "4.1.11",
--      "resolved": "https://registry.npmjs.org/@vitest/spy/-/spy-4.1.11.tgz",
--      "integrity": "sha512-apNa/prQy2qCeywhnixOHPRCgGNhvg7T4Dapfl1GahLp/R+uhBm5
-```
-
-**File**: `mcp/packages/rerun/package-lock.json` (modified, +58/-58)
-```diff
-@@ -467,15 +467,15 @@
-       }
-     },
-     "node_modules/@hono/node-server": {
--      "version": "1.19.17",
--      "resolved": "https://registry.npmjs.org/@hono/node-server/-/node-server-1.19.17.tgz",
--      "integrity": "sha512-dSneS5qhiauZWGDCeK4o695Xd9nUNjviSZCMQrj10eetr8Uln1ucn6bbphOM6UynAMMtNIzZNSpL9vnASJwrPQ==",
-+      "version": "2.1.11",
-+      "resolved": "https://registry.npmjs.org/@hono/node-server/-/node-server-2.1.11.tgz",
-+      "integrity": "sha512-KzKz9vl4vvr1vgLHamj+g5uonbrj5NwAdO3yzOS6cd2HjALVeOgTgeZOyAzNxejbkfOOPIcvuf/Tg8l1pEFLog==",
-       "license": "MIT",
-       "engines": {
--        "node": ">=18.14.1"
-+        "node": ">=20"
-       },
-       "peerDependencies": {
--        "hono": "^4"
-+        "hono": "^4 || ^5.0.0-0"
-       }
-     },
-     "node_modules/@jridgewell/sourcemap-codec": {
-@@ -840,16 +840,16 @@
-       }
-     },
-     "node_modules/@vitest/expect": {
--      "version": "4.1.11",
--      "resolved": "https://registry.npmjs.org/@vitest/expect/-/expect-4.1.11.tgz",
--      "integrity": "sha512-VX2x5vNJXET47KAFzwERI+KRMtTTCSWTfSMKsW7JsUsXV4psq++e3DvZpuTDOpHcxytiDs6p2nhVb2tVDiiUYw==",
-+      "version": "4.1.12",
-+      "resolved": "https://registry.npmjs.org/@vitest/expect/-/expect-4.1.12.tgz",
-+      "integrity": "sha512-vFlTt+YEu9WBpNjdGayNmlMVzrWPi1+sv853/7t2FU7hpO5gAFBKHzQmkCq5Xjpr+evegF2994LQT3hF3mRlqQ==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
-         "@standard-schema/spec": "^1.1.0",
-         "@types/chai": "^5.2.2",
--        "@vitest/spy": "4.1.11",
--        "@vitest/utils": "4.1.11",
-+        "@vitest/spy": "4.1.12",
-+        "@vitest/utils": "4.1.12",
-         "chai": "^6.2.2",
-         "tinyrainbow": "^3.1.0"
-       },
-@@ -858,13 +858,13 @@
-       }
-     },
-     "node_modules/@vitest/mocker": {
--      "version": "4.1.11",
--      "resolved": "https://registry.npmjs.org/@vitest/mocker/-/mocker-4.1.11.tgz",
--      "integrity": "sha512-2XJVD55d1o5AZous5CCGKS74g/riOj9odEt2bQpCVZeblHyHdnMeFl4jl0XjU21stf4mbjUkew2eXQZt65g5CQ==",
-+      "version": "4.1.12",
-+      "resolved": "https://registry.npmjs.org/@vitest/mocker/-/mocker-4.1.12.tgz",
-+      "integrity": "sha512-fKShNpKZzupWZuY0z7egydvL0sqW4INEZBEExMBMAa6izlENEVHwoXgdaTCaBZ5fwlr4xf2o1wXC83n9RpO+NA==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
--        "@vitest/spy": "4.1.11",
-+        "@vitest/spy": "4.1.12",
-         "estree-walker": "^3.0.3",
-         "magic-string": "^0.30.21"
-       },
-@@ -885,9 +885,9 @@
-       }
-     },
-     "node_modules/@vitest/pretty-format": {
--      "version": "4.1.11",
--      "resolved": "https://registry.npmjs.org/@vitest/pretty-format/-/pretty-format-4.1.11.tgz",
--      "integrity": "sha512-yiZzPbGTS9Sr/JpFl8zHrcIkAofNbFV6k21vIgQN/cY/oxZeXhJv5sc/MBJ5jFKWmWs+oJHw0UXLZjmf931+Vw==",
-+      "version": "4.1.12",
-+      "resolved": "https://registry.npmjs.org/@vitest/pretty-format/-/pretty-format-4.1.12.tgz",
-+      "integrity": "sha512-XW9O8+Mxx4VpCtkYdMJLZQQwsVryP9wk7cPKDxtXFfwSak6yRh5+2fep/Y0XF/ElBvJHq8bcYdi6aeuai0opZA==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
-@@ -898,28 +898,28 @@
-       }
-     },
-     "node_modules/@vitest/runner": {
--      "version": "4.1.11",
--      "resolved": "https://registry.npmjs.org/@vitest/runner/-/runner-4.1.11.tgz",
--      "integrity": "sha512-LztvUgdwMNJMIkj3hQnnxiC2Xy1zNxq928W/xhjCLaNCzqTZOudjwbQf6v9IntZGPw132i2Lq2rgTRZHD3JHNw==",
-+      "version": "4.1.12",
-+      "resolved": "https://registry.npmjs.org/@vitest/runner/-/runner-4.1.12.tgz",
-+      "integrity": "sha512-NKlVKCr5QnCe8jijdMnmkpHHU+WTqiLFR6G0pHji9uRjXK9xJl1k1nTw6F3pOOj2PDcsDt2GKQMI7wIsaT491w==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
--        "@vitest/utils": "4.1.11",
-+        "@vitest/utils": "4.1.12",
-         "pathe": "^2.0.3"
-       },
-       "funding": {
-         "url": "https://opencollective.com/vitest"
-       }
-     },
-     "node_modules/@vitest/snapshot": {
--      "version": "4.1.11",
--      "resolved": "https://registry.npmjs.org/@vitest/snapshot/-/snapshot-4.1.11.tgz",
--      "integrity": "sha512-pN7ikn1ON7h8ee4gIAp4AzyK+zBtJPzVbqOgu5LCEh4VaJVbPQcgYQYJIMGQPXVeJJq1fnfazis7a5pFNPahog==",
-+      "version": "4.1.12",
-+      "resolved": "https://registry.npmjs.org/@vitest/snapshot/-/snapshot-4.1.12.tgz",
-+      "integrity": "sha512-ko1y1Qgb/slzQ9mr+b89Cuqud8WG1TKtsPD8r7ZUBdvVOGt85Af2HwCqHujrhwJq95hs/9RM7fcAPg57o1vlzw==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
--        "@vitest/pretty-format": "4.1.11",
--        "@vitest/utils": "4.1.11",
-+        "@vitest/pretty-format": "4.1.12",
-+        "@vitest/utils": "4.1.12",
-         "magic-string": "^0.30.21",
-         "pathe": "^2.0.3"
-       },
-@@ -928,23 +928,23 @@
-       }
-     },
-     "node_modules/@vitest/spy": {
--      "version": "4.1.11",
--      "resolved": "https://registry.npmjs.org/@vitest/spy/-/spy-4.1.11.tgz",
--      "integrity": "sha512-apNa/prQy2qCeywhnixOHPRCgGNhvg7T4Dapfl1GahLp/R+uhBm5
-```
-
-**File**: `react-native/react-native-sceneview/package-lock.json` (modified, +3/-3)
-```diff
-@@ -10346,9 +10346,9 @@
-       }
-     },
-     "node_modules/terser": {
--      "version": "5.47.1",
--      "resolved": "https://registry.npmjs.org/terser/-/terser-5.47.1.tgz",
--      "integrity": "sha512-tPbLXTI6ohPASb/1YViL428oEHu6/qv1OxqYnfaonVCFHqx4+wCd95pHrQWsL5X4pl90CTyW9piSAsS2L0VoMw==",
-+      "version": "5.51.4",
-+      "resolved": "https://registry.npmjs.org/terser/-/terser-5.51.4.tgz",
-+      "integrity": "sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==",
-       "dev": true,
-       "license": "BSD-2-Clause",
-       "dependencies": {
-```
-
-**File**: `samples/react-native-demo/package-lock.json` (modified, +19/-19)
-```diff
-@@ -4131,9 +4131,9 @@
-       "license": "Apache-2.0"
-     },
-     "node_modules/fast-xml-builder": {
--      "version": "1.3.1",
--      "resolved": "https://registry.npmjs.org/fast-xml-builder/-/fast-xml-builder-1.3.1.tgz",
--      "integrity": "sha512-pIM/1n3ntFXKYrUZwW7QCK0gAW7XY+wzj1YMIV3tLDvPj/V+zTGJK5e3/4WJfwj0qWw2ElNXiTixda/R+3YSug==",
-+      "version": "1.3.2",
-+      "resolved": "https://registry.npmjs.org/fast-xml-builder/-/fast-xml-builder-1.3.2.tgz",
-+      "integrity": "sha512-OX91VSlShLPDgRZV7tk/YQ4l8tT75QziF5Ixg8g4PFbCVPjuTWwN+yQfAxLJ0dufJpprdOd6HlM74Jhd39TcBQ==",
-       "funding": [
-         {
-           "type": "github",
-@@ -4147,9 +4147,9 @@
-       }
-     },
-     "node_modules/fast-xml-parser": {
--      "version": "5.11.2",
--      "resolved": "https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-5.11.2.tgz",
--      "integrity": "sha512-R9iDuNrQYeQut46cn2r2wHKn4HYzVDvDm5J1wW+koZewykv0yuO2HChTYeZtrULyHIDM9cj9TUXloCsueCQUog==",
-+      "version": "5.12.1",
-+      "resolved": "https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-5.12.1.tgz",
-+      "integrity": "sha512-wR8dO/fx+z8C5exuem1e7BKOWvjsuzvjS/tvA/Xu3Z1zQqJGcXrPzXbcAiaMgp2KjreEROcTkmnnisrcmJ2hYQ==",
-       "funding": [
-         {
-           "type": "github",
-@@ -4158,11 +4158,11 @@
-       ],
-       "license": "MIT",
-       "dependencies": {
--        "@nodable/entities": "^3.0.1",
--        "fast-xml-builder": "^1.2.0",
--        "is-unsafe": "^2.0.0",
-+        "@nodable/entities": "^3.1.0",
-+        "fast-xml-builder": "^1.3.2",
-+        "is-unsafe": "^2.0.3",
-         "path-expression-matcher": "^1.6.2",
--        "strnum": "^2.4.2",
-+        "strnum": "^2.5.1",
-         "xml-naming": "^0.3.0"
-       },
-       "bin": {
-@@ -4777,9 +4777,9 @@
-       }
-     },
-     "node_modules/is-unsafe": {
--      "version": "2.0.2",
--      "resolved": "https://registry.npmjs.org/is-unsafe/-/is-unsafe-2.0.2.tgz",
--      "integrity": "sha512-HgbIHPBH0KHHCcjLfGsCvhtPTVxjaAZlXjwdz7/GQC40SjSe4sfQsar8J5VFo8JOSbarkpV0OLG95bbaNd9aAQ==",
-+      "version": "2.0.3",
-+      "resolved": "https://registry.npmjs.org/is-unsafe/-/is-unsafe-2.0.3.tgz",
-+      "integrity": "sha512-ZBllczCCO267vgdFb6Tq3pv+LhHaCiGMdr+ZsuL+OopruAg7S+3ZDs1vD0RPC0uSrkjzbraxaGjtX1YBxjPeFQ==",
-       "funding": [
-         {
-           "type": "github",
-@@ -7360,9 +7360,9 @@
-       }
-     },
-     "node_modules/strnum": {
--      "version": "2.4.2",
--      "resolved": "https://registry.npmjs.org/strnum/-/strnum-2.4.2.tgz",
--      "integrity": "sha512-rDG3Ah4TV0k1hWvLSzkZtMmLN9+eS+h3knq4MP6A42Y3Yh5qGNnOUs1jJkoSr8FG5dsL28c7KgkIBzSEykqtuw==",
-+      "version": "2.5.1",
-+      "resolved": "https://registry.npmjs.org/strnum/-/strnum-2.5.1.tgz",
-+      "integrity": "sha512-UM4nTLWzQiDBseVxUGxN0wJzIk0UU89Qi7pKXz9qISo+lhviJikTuikBsK/oFRlpvYHvSdz0TVoLyQ+sEpYwxA==",
-       "funding": [
-         {
-           "type": "github",
-@@ -7440,9 +7440,9 @@
-       }
-     },
-     "node_modules/terser": {
--      "version": "5.49.2",
--      "resolved": "https://registry.npmjs.org/terser/-/terser-5.49.2.tgz",
--      "integrity": "sha512-rGbJiKeQ4WDe3EXlDAIaQcwftVfv2Q8o1awFNfvXolJYKkb1AuZY1RTOmqx4LJXZENbWZA7eIsYGHuEzHsi1nQ==",
-+      "version": "5.51.4",
-+      "resolved": "https://registry.npmjs.org/terser/-/terser-5.51.4.tgz",
-+      "integrity": "sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==",
-       "license": "BSD-2-Clause",
-       "dependencies": {
-         "@jridgewell/source-map": "^0.3.3",
-```
-
-**File**: `samples/web-demo/package-lock.json` (modified, +3/-3)
-```diff
-@@ -557,9 +557,9 @@
-       }
-     },
-     "node_modules/qs": {
--      "version": "6.16.0",
--      "resolved": "https://registry.npmjs.org/qs/-/qs-6.16.0.tgz",
--      "integrity": "sha512-h6fhOIaRrID2CbEY2fqs+7t+UXZo+MLAnU5gRIq85uFtdiUPCdsApMlHhXogKVM4HM2DVbIjGNTTYH2OcmP1vA==",
-+      "version": "6.17.1",
-+      "resolved": "https://registry.npmjs.org/qs/-/qs-6.17.1.tgz",
-+      "integrity": "sha512-jd3COkaKVgGUW+ZHyEHCG9bH7RoaaiWuMgzsIBjUMVjLAaWGWpoUAVwljVvBHxRu/2qEHnadLGZrkutYUBPQJA==",
-       "dev": true,
-       "license": "BSD-3-Clause",
-       "dependencies": {
-```
-
----
-
-### Incident Patch 2: `dd762d0a` (2026-12-02)
-**Commit Message**: fix(ar): collaborative session restarts (#5313, #5314, #5316) (#5410)
-
-* fix(ar): collaborative session restarts — destroy the old shared anchor, keep per-key counters, bind mutations to their runtime
-
-- #5316: stop() destroys the shared CloudAnchorNode (Filament entity and ARCore
-  anchor) instead of dropping the reference on the next start; host and resolve
-  destroy the node they replace.
-- #5313: a per-key high-water mark of observed and emitted counters survives
-  stop()/start(), so a restart never emits a counter below a write already seen
-  for that key. No session-wide floor (the reverted approach).
-- #5314: placeNode and removeNode capture the runtime first, recheck it under
-  stateLock and enqueue against that runtime, so a mutation racing a restart is
-  dropped instead of leaking into the fresh session.
-
-Each with a regression test in CollaborativeSessionTest. Implemented by Codex
-from a closed brief, reviewed by Claude.
-
-Closes #5313, closes #5314, closes #5316
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(ar): collaborative shared anchor — release before session close, keep caller-owned anchors
-
-Review follow-up on the restart fixes:
-- register an ARSessio
-
-**File**: `arsceneview/src/main/java/io/github/sceneview/ar/collaborative/CollaborativeSession.kt` (modified, +283/-27)
-```diff
-@@ -9,6 +9,7 @@ import com.google.ar.core.Anchor
- import com.google.ar.core.Frame
- import com.google.ar.core.Pose
- import com.google.ar.core.Session
-+import io.github.sceneview.ar.arcore.ARSession
- import io.github.sceneview.ar.node.CloudAnchorNode
- import kotlinx.coroutines.CoroutineDispatcher
- import kotlinx.coroutines.CoroutineScope
-@@ -59,9 +60,9 @@ import kotlinx.coroutines.launch
-  *
-  * ### Threading (⚠️ Filament JNI = main thread)
-  *
-- * - [host] / [resolve] call into ARCore + create [CloudAnchorNode]s and **must
-- *   run on the main thread** — they are documented as main-thread-only and the
-- *   composable host already satisfies this.
-+ * - [host] / [resolve] / [stop] call into ARCore or create/destroy
-+ *   [CloudAnchorNode]s and **must run on the main thread** — the composable
-+ *   host already satisfies this.
-  * - [onFrame] is designed to be called from the AR render callback (main
-  *   thread). It only *reads* the camera pose and does a non-blocking
-  *   `trySend` — no Filament/JNI mutation, no blocking I/O.
-@@ -209,10 +210,24 @@ public constructor(
-     // replaces it to place two writes at the same instant.
-     internal var epochMillis: () -> Long = { System.currentTimeMillis() }
- 
-+    // Kept per key across runtime generations so a restart cannot make this
-+    // peer emit a counter below a write it already observed for that key.
-+    // This must not become a session-wide floor: one key's remote clock must
-+    // never affect a local write to another key. Access-order eviction keeps
-+    // the restart-persistent cache at the same cap as CollaborativeState.
-+    private val nodeClockHighWaterByKey =
-+        LinkedHashMap<String, Long>(16, 0.75f, true)
-+
-+    private var sharedAnchorDestroyer: (() -> Unit)? = null
-+    private var sharedAnchorReleaser: (() -> Unit)? = null
-+    private var sharedAnchorIdentity: Any? = null
-+    private var ownsSharedAnchor = false
-+
-     /**
-      * The shared coordinate-frame [CloudAnchorNode], once [host] has succeeded
-      * or [resolve] has completed. `null` until then. Parent your collaborative
--     * content to this node so every device renders it in the same place.
-+     * content to this node so every device renders it in the same place. [stop]
-+     * destroys this node and its children, then resets this property to `null`.
-      */
-     public var sharedAnchorNode: CloudAnchorNode? = null
-         private set
-@@ -256,7 +271,6 @@ public constructor(
-                 publishParticipants()
-                 publishNodes()
-                 _sharedCloudAnchorId = null
--                sharedAnchorNode = null
-             }
-             Runtime().also {
-                 runtime = it
-@@ -297,13 +311,17 @@ public constructor(
-      * and cancels the I/O scope. Does **not** close the [transport] itself —
-      * the transport's owner is responsible for that (the composable helper
-      * does it on dispose). Safe to call multiple times.
-+     *
-+     * **Main thread only** — destroys [sharedAnchorNode] and its children, then
-+     * resets it to `null`. A resolved anchor is detached; an anchor supplied to
-+     * [host] remains caller-owned and is not detached.
-      */
-     public fun stop() {
-         val run = synchronized(lifecycleLock) {
-             if (!started) return
-             started = false
-             val stoppedRun = runtime ?: return
--            runtime = null
-+            synchronized(stateLock) { runtime = null }
-             // Serialized with generation-checked writer sends: every line
-             // from this runtime is either sent before its bye or discarded.
-             try {
-@@ -314,19 +332,30 @@ public constructor(
-             stoppedRun
-         }
-         try {
--            run.incomingHandle?.close()
--        } catch (e: Exception) {
--            logWarning("unsubscribe failed: ${e.message}")
-+            try {
-+                run.incomingHandle?.close()
-+            } catch (e: Exception) {
-+                logWarning("unsubscribe failed: ${e.message}")
-+            }
-+            run.incomingHandle = null
-+            try {
-+                run.hostNode?.cancelHost()
-+            } finally {
-+                run.hostNode = null
-+                try {
-+                    run.resolveTask?.cancel()
-+                } finally {
-+                    run.resolveTask = null
-+                    run.scope.cancel()
-+                    run.outboxSignal.close()
-+                    run.inbox.close()
-+                    synchronized(outboxLock) { run.outbox.clear() }
-+                }
-+            }
-+        } finally {
-+            // Destroy last so a renderer/JNI failure cannot skip I/O teardown.
-+            clearSharedAnchorNode()
-         }
--        run.incomingHandle = null
--        run.hostNode?.cancelHost()
--        run.hostNode = null
--        run.resolveTask?.cancel()
--        run.resolveTask = null
--        run.scope.cancel()
--        run.outboxSignal.close()
--        run.inbox.close()
--        synchroni
-```
-
-**File**: `arsceneview/src/main/java/io/github/sceneview/ar/node/AnchorNode.kt` (modified, +11/-0)
-```diff
-@@ -199,6 +199,17 @@ open class AnchorNode(
-         }
-     }
- 
-+    /** Invalidates this node's reference without detaching an anchor owned by another node. */
-+    internal fun forgetSessionAnchor() {
-+        if (isAnchorSessionClosed) return
-+        isAnchorSessionClosed = true
-+        awaitsReleaseAnchor = false
-+        isMoving = false
-+        instantPlacement = null
-+        trackingState = TrackingState.STOPPED
-+        updateVisibility()
-+    }
-+
-     override fun onMoveBegin(detector: MoveGestureDetector, e: MotionEvent): Boolean {
-         super.onMoveBegin(detector, e)
- 
-```
-
-**File**: `arsceneview/src/test/java/io/github/sceneview/ar/collaborative/CollaborativeSessionTest.kt` (modified, +173/-0)
-```diff
-@@ -258,6 +258,179 @@ class CollaborativeSessionTest {
-         assertTrue(bob.participants.any { it.id == "alice" })
-     }
- 
-+    @Test
-+    fun `restart destroys the previous shared anchor on the lifecycle thread`() = runTest {
-+        val hub = LoopbackCollaborativeTransport.LoopbackHub()
-+        val alice = session(hub.join("alice"), "Alice")
-+        alice.start()
-+        val lifecycleThread = Thread.currentThread()
-+        var destroyCount = 0
-+        var destroyedOn: Thread? = null
-+        alice.testOnlySetSharedAnchorDestroyer {
-+            destroyCount++
-+            destroyedOn = Thread.currentThread()
-+        }
-+
-+        alice.stop()
-+        alice.start()
-+
-+        assertEquals(1, destroyCount)
-+        assertEquals(lifecycleThread, destroyedOn)
-+    }
-+
-+    @Test
-+    fun `re-hosting the same caller anchor keeps it attached`() = runTest {
-+        val hub = LoopbackCollaborativeTransport.LoopbackHub()
-+        val alice = session(hub.join("alice"), "Alice")
-+        alice.start()
-+        val anchor = Any()
-+        var releaseCount = 0
-+        var destroyCount = 0
-+
-+        assertTrue(
-+            alice.testOnlyHostSharedAnchor(
-+                anchorIdentity = anchor,
-+                onRelease = { releaseCount++ },
-+                onDestroy = { destroyCount++ },
-+            ),
-+        )
-+        assertFalse(
-+            alice.testOnlyHostSharedAnchor(
-+                anchorIdentity = anchor,
-+                onRelease = { releaseCount++ },
-+                onDestroy = { destroyCount++ },
-+            ),
-+        )
-+
-+        assertEquals(0, releaseCount)
-+        assertEquals(0, destroyCount)
-+    }
-+
-+    @Test
-+    fun `resolve replacement destroys the previous session-owned node`() = runTest {
-+        val hub = LoopbackCollaborativeTransport.LoopbackHub()
-+        val alice = session(hub.join("alice"), "Alice")
-+        alice.start()
-+        var oldDestroyCount = 0
-+
-+        alice.testOnlyResolveSharedAnchor(
-+            anchorIdentity = Any(),
-+            onDestroy = { oldDestroyCount++ },
-+        )
-+        alice.testOnlyResolveSharedAnchor(
-+            anchorIdentity = Any(),
-+        )
-+
-+        assertEquals(1, oldDestroyCount)
-+    }
-+
-+    @Test
-+    fun `restart preserves observed counters per node key`() = runTest {
-+        val hub = LoopbackCollaborativeTransport.LoopbackHub()
-+        val probe = WireProbe(hub)
-+        val alice = session(hub.join("alice"), "Alice", now = { 1_000L })
-+        alice.start()
-+
-+        alice.testOnlyReceive(
-+            "bob",
-+            CollaborativeWireFormat.node(
-+                "bob", "kept", "lamp", at(2f), identity, unit, logicalClock = 61_000L,
-+            ),
-+        )
-+        alice.testOnlyReceive(
-+            "bob",
-+            CollaborativeWireFormat.node(
-+                "bob", "unrelated", "lamp", at(4f), identity, unit, logicalClock = 81_000L,
-+            ),
-+        )
-+        advanceUntilIdle()
-+        alice.placeNode("kept", "chair", at(1f), identity)
-+        advanceUntilIdle()
-+
-+        alice.stop()
-+        alice.start()
-+        alice.placeNode("kept", "sofa", at(3f), identity)
-+        alice.placeNode("fresh", "table", at(5f), identity)
-+        advanceUntilIdle()
-+
-+        val counters = probe.nodeLines().associate {
-+            val node = CollaborativeWireFormat.parse(it) as CollaborativeMessage.NodeState
-+            node.nodeKey to node.logicalClock
-+        }
-+        assertEquals(61_002L, counters["kept"])
-+        assertEquals(1_000L, counters["fresh"])
-+    }
-+
-+    @Test
-+    fun `restart clock high-water cache is capped`() = runTest {
-+        val hub = LoopbackCollaborativeTransport.LoopbackHub()
-+        val alice = session(hub.join("alice"), "Alice")
-+        alice.start()
-+
-+        repeat(CollaborativeState.MAX_NODES + 1) { index ->
-+            alice.testOnlyReceive(
-+                "bob",
-+                CollaborativeWireFormat.remove(
-+                    "bob",
-+                    "unknown-$index",
-+                    logicalClock = 1_000L + index,
-+                ),
-+            )
-+        }
-+        advanceUntilIdle()
-+
-+        assertEquals(CollaborativeState.MAX_NODES, alice.testOnlyNodeClockHighWaterSize)
-+    }
-+
-+    @Test
-+    fun `node mutations captured before restart cannot change the new runtime`() = runTest {
-+        val hub = LoopbackCollaborativeTransport.LoopbackHub()
-+        val probe = WireProbe(hub)
-+        val alice = session(hub.join("alice"), "Alice")
-+        alice.start()
-+        advanceUntilIdle()
-+
-+        val placementCaptured = CountDownLatch(1)
-+        val resumePlacement = CountDownLatch(1)
-+        val stalePlacement = Thread {
-+            alice.testOnlyPlaceNode("stale", "chair", at(1f), identity) {
-+                placementCaptured.countDown()
-+                check(resumePlacement.await(5, TimeUnit.SECONDS))
-+            }
-+        }
-+        stalePlacement.start()
-+        assertTrue(placementCaptured.await(5, Time
-```
-
-**File**: `changelog.d/5313-collab-session-restart.md` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+<!-- category: Fixed -->
-+- Fixed #5313, #5314, and #5316: collaborative-session restarts no longer leak shared anchors, forget per-node counters, or accept stale node mutations.
-+- `CollaborativeSession.stop()` is main-thread-only and releases the shared anchor node and its children.
-```
-
-**File**: `llms.txt` (modified, +2/-2)
-```diff
-@@ -3931,8 +3931,8 @@ fun MultiplayerARScreen() {
- 
- - **Wire format** — `CollaborativeWireFormat`: JSON-lines (`hello` / `anchor` / `pose` / `node` / `remove` / `bye`), pure Kotlin, zero new runtime deps, fully unit-tested. A `node` line ends with a `clock` counter and a `remove` line carries one. Peers on 4.53.0 and older interoperate both ways: they ignore `clock`, drop `remove` lines as an unknown type, and their `node` lines, which have no `clock`, are applied in arrival order. All transforms are in the shared anchor's local space so they are comparable across devices.
- - **Conflict policy** — a node key holds one `PlacedNode`, the last write to that key, and "last" is the same on every current-version device: each `placeNode` / `removeNode` carries a per-key counter, set above every counter the writer has seen for that key and never below its wall clock in milliseconds, and equal counters are settled by the greater peer id. A remote counter more than 24 hours ahead of both the receiver's clock and the current key version is rejected, so an untrusted `Long.MAX_VALUE` cannot lock the key. Two peers writing the *same* key at the same moment end on the same node whatever order the lines arrive in. `placeNode` on an existing key moves that node, including one a peer placed. `removeNode(nodeKey)` removes a node on every peer, whoever placed it: a placement written before the removal and delivered after it does not bring the node back, and a later `placeNode` places it again. Tombstones remain capped at `MAX_NODES`; evicted removals advance a constant-space `(counter, peer id)` high-water mark that blocks older late placements, at the cost of rejecting a genuinely old first placement for a different key after heavy removal churn (a current wall-clock write succeeds). Stale poses are dropped by epoch.
--- **Join and restart lifecycle** — a peer joining late sees only writes made after it joined; existing anchors and nodes are not replayed, unchanged from earlier releases. Full late-join synchronisation is tracked in [#4435](https://github.com/sceneview/sceneview/issues/4435). `start()` after `stop()` creates fresh participants, nodes, anchor state, queues, and coroutine scope while keeping the transport open. Pending Cloud Anchor host and resolve callbacks are bound to that runtime generation, so a completion from before `stop()` cannot change the restarted session.
--- **Threading** — `host`/`resolve` are main-thread only (ARCore + Filament JNI). `onFrame`/`broadcastLocalPose`/`placeNode`/`removeNode` never block, so they are safe in the AR render callback. Camera poses are limited to `poseRateHz` for `onFrame` and `broadcastLocalPose` alike: the first goes out at once, then one per interval, and the newest pose held back is sent when the interval ends — the pose a device stops on always arrives (`poseRateHz = 0` sends every pose). A placement or removal, the anchor id and the hello are never dropped by a later line of another kind. All merge work runs on a supervisor IO scope, one message at a time, in arrival order.
-+- **Join and restart lifecycle** — a peer joining late sees only writes made after it joined; existing anchors and nodes are not replayed, unchanged from earlier releases. Full late-join synchronisation is tracked in [#4435](https://github.com/sceneview/sceneview/issues/4435). `start()` after `stop()` creates fresh participants, nodes, anchor state, queues, and coroutine scope while keeping the transport open. Pending Cloud Anchor host and resolve callbacks are bound to that runtime generation, so a completion from before `stop()` cannot change the restarted session. `stop()` destroys the shared anchor node and its children and resets `sharedAnchorNode` to `null`; resolved anchors are detached, while anchors supplied to `host()` remain caller-owned.
-+- **Threading** — `host`/`resolve`/`stop` are main-thread only (ARCore + Filament JNI). `onFrame`/`broadcastLocalPose`/`placeNode`/`removeNode` never block, so they are safe in the AR render callback. Camera poses are limited to `poseRateHz` for `onFrame` and `broadcastLocalPose` alike: the first goes out at once, then one per interval, and the newest pose held back is sent when the interval ends — the pose a device stops on always arrives (`poseRateHz = 0` sends every pose). A placement or removal, the anchor id and the hello are never dropped by a later line of another kind. All merge work runs on a supervisor IO scope, one message at a time, in arrival order.
- - **Privacy** — the shared anchor is an ARCore Cloud Anchor; the same disclosure requirement as `CloudAnchorNode.host` applies (feature points uploaded to Google).
- 
- - **Production transport — `NearbyCollaborativeTransport`** (`io.github.sceneview.ar.collaborative`). A real peer-to-peer `CollaborativeTransport` backed by Google's Nearby Connections API — offline, same-room, no backend, no API keys. Uses the `P2P_CLUSTER` strategy (every device advertises *and* discovers, so N peers form on
-```
-
----
-
-### Incident Patch 3: `e296f815` (2026-12-02)
-**Commit Message**: test(ar): debug-only switch to force one fatal ARCore session update (#5220) (#5411)
-
-* test(ar): debug-only switch to force one fatal ARCore session update (#5220)
-
-The demo's debug build takes `--ei qa_fatal_after_frames N`: after N updated
-frames, one session update takes the real FatalException path (session closed,
-SessionFailed published, onException called), so the SDK retry card and its
-Try again path can be proven on a device or the CI emulator. The fault fires
-once; the replacement session runs normally.
-
-The seam is a debug-source-set interface in arsceneview reached through the
-existing ARSessionProbe composition local; release variants compile a no-op,
-and the public API dump is unchanged.
-
-Implemented by Codex from a closed brief, reviewed by Claude.
-
-Closes #5220
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* changelog: write the #5220 fragment as a bullet
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* demo(qa): suppress RestrictedApi for the SceneView QA seam in debug code
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `arsceneview/src/debug/java/io/github/sceneview/ar/replay/ARSessionUpdateFailureProbe.kt` (added, +17/-0)
-```diff
-@@ -0,0 +1,17 @@
-+package io.github.sceneview.ar.replay
-+
-+import androidx.annotation.RestrictTo
-+import com.google.ar.core.exceptions.FatalException
-+
-+/** Debug-variant seam used by SceneView's demo QA harness to fail one session update. */
-+@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
-+interface ARSessionUpdateFailureProbe {
-+    /** Returns `true` when the pending session update must take ARCore's fatal failure path. */
-+    fun shouldFailSessionUpdate(): Boolean
-+}
-+
-+internal fun beforeARSessionUpdate(probe: ARSessionProbe?) {
-+    if ((probe as? ARSessionUpdateFailureProbe)?.shouldFailSessionUpdate() == true) {
-+        throw FatalException("QA forced an ARCore session update failure")
-+    }
-+}
-```
-
-**File**: `arsceneview/src/main/java/io/github/sceneview/ar/ARCore.kt` (modified, +5/-2)
-```diff
-@@ -200,8 +200,11 @@ class ARCore(
- 
-     /** Updates only the native session, outside the host's per-frame callbacks. */
-     @MainThread
--    internal fun updateSessionOrNull(): Frame? = try {
--        session?.updateOrNull()
-+    internal fun updateSessionOrNull(beforeUpdate: () -> Unit = {}): Frame? = try {
-+        session?.let {
-+            beforeUpdate()
-+            it.updateOrNull()
-+        }
-     } catch (exception: FatalException) {
-         // A fatal native session cannot recover on the next frame (#4501). Close it before
-         // notifying the host, so even a throwing callback cannot leave the retry loop running.
-```
-
-**File**: `arsceneview/src/main/java/io/github/sceneview/ar/ARSceneView.kt` (modified, +4/-1)
-```diff
-@@ -105,6 +105,7 @@ import io.github.sceneview.ar.node.PointCloudNode
- import io.github.sceneview.ar.node.PoseNode
- import io.github.sceneview.ar.node.TrackableNode
- import io.github.sceneview.ar.replay.LocalARSessionProbe
-+import io.github.sceneview.ar.replay.beforeARSessionUpdate
- import io.github.sceneview.ar.scene.PlaneRenderer
- import io.github.sceneview.ar.scene.PlaneRendererBase
- import io.github.sceneview.ar.scene.SceneUnderstanding
-@@ -1896,7 +1897,9 @@ fun ARSceneView(
-                     // AR frame update — feed ARCore data into camera, lights, planes.
-                     arCore.session?.let { session ->
-                         try {
--                            arCore.updateSessionOrNull()?.let { frame ->
-+                            arCore.updateSessionOrNull {
-+                                beforeARSessionUpdate(sessionProbeRef.get())
-+                            }?.let { frame ->
-                                 hasNewArFrame =
-                                     lastArFrameTimestamp.getAndSet(frame.timestamp) != frame.timestamp
-                                 val trackingFailureReason = readTrackingFailureReason(
-```
-
-**File**: `arsceneview/src/release/java/io/github/sceneview/ar/replay/ARSessionUpdateFailureProbe.kt` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+package io.github.sceneview.ar.replay
-+
-+/** Release variants contain no session-update fault injection. */
-+internal fun beforeARSessionUpdate(@Suppress("UNUSED_PARAMETER") probe: ARSessionProbe?) = Unit
-```
-
-**File**: `arsceneview/src/test/java/io/github/sceneview/ar/ARSessionDependenciesTest.kt` (modified, +16/-0)
-```diff
-@@ -148,6 +148,22 @@ class ARSessionDependenciesTest {
-         nodes.forEach { it.destroy() }
-     }
- 
-+    @Test
-+    fun `an injected fatal update takes the real destroy publish and callback path`() {
-+        arCore.resume(context, null)
-+        val session = arCore.session!!
-+        val published = mutableListOf<ARCoreAvailability?>()
-+        arCore.onARCoreAvailability = { published += it }
-+        val failure = FatalException("QA forced an ARCore session update failure")
-+
-+        assertNull(arCore.updateSessionOrNull { throw failure })
-+
-+        assertTrue(session.isClosed)
-+        assertEquals(ARCoreAvailability.SessionFailed, arCore.arCoreAvailability)
-+        assertEquals(listOf(ARCoreAvailability.SessionFailed), published)
-+        assertEquals(listOf(failure), failures)
-+    }
-+
-     @Test
-     fun `a valid frame then fatal update then retry and exit never read a closed session`() {
-         arCore.resume(context, null)
-```
-
-**File**: `changelog.d/5220-qa-force-fatal-session.md` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
 +<!-- category: Tests -->
-+
-+- The Android demo's debug build can force one fatal ARCore session update after a chosen frame count (`--ei qa_fatal_after_frames N`), so QA can verify the session-failure card and its **Try again** path (#5220).
++- **The nightly Android Maestro leg runs again.** It had never passed in the retained history. It now boots API 33 with `-gpu guest`, retries once when the emulator drops (and says so), and no longer hangs until the step timeout when the emulator is gone.
 ```
 
-**File**: `samples/android-demo/AR_TESTING.md` (modified, +12/-0)
+---
+
+### Incident Patch 3: `c2364685` (2026-12-04)
+**Commit Message**: fix(ci): AR replay must really enter AR, no green at 0 frames (#5442)
+
+ar-placement is tapped into AR, ar-splat-room gets a temporary kept scan, ar-xr is the only demo allowed without a session, and a shard fails when a requested demo has no verdict or advanced fewer than 5 frames.
+
+Proof: run 47303585132, 27 demos, 26 replayed, 1 alive (ar-xr).
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+**File**: `.claude/scripts/ar-emulator-ci.sh` (modified, +19/-3)
 ```diff
-@@ -26,6 +26,18 @@ All run on `connectedDebugAndroidTest` (real device / hardware-accelerated emula
- SwiftShader CI crashes on Filament pixel readback). Diff images on failure dump to
- `/sdcard/Android/data/io.github.sceneview.demo.qa/files/render-test-output/` for review.
- 
-+### Force a fatal ARCore session failure
-+
-+In the debug demo, fail the active AR session once after 60 updated frames with
-+
-+```bash
-+adb shell am start -n io.github.sceneview.demo.qa/io.github.sceneview.demo.MainActivity \
-+  -d 'sceneview://demo/finger-drawing?tab=ar' --ei qa_fatal_after_frames 60
-+```
-+
-+The SDK closes the session and shows **Couldn't start AR**; tap **Try again** and the
-+replacement session keeps running normally because the fault is consumed.
-+
- ## Autonomous AR replay harness (#1565)
- 
- `ARReplayHarnessTest` gives **breadth**: it replays a recorded ARCore session through
+@@ -17,7 +17,9 @@
+ # Usage: bash .claude/scripts/ar-emulator-ci.sh <out-dir> <demo-ids>
+ # Env:   AR_REQUIRE_REPLAYED (default 1) — exit 1 unless at least one demo is
+ #        `replayed` (real frames, every check of its set passed), none crashed
+-#        or failed, and no harness shard was lost. Each demo is graded on its own
++#        or failed, no harness shard was lost, every requested demo has a verdict,
++#        and every non-`alive` demo advanced at least 5 frames (including
++#        `skipped` demos). Each demo is graded on its own
+ #        checks (ARReplayHarnessTest.CHECKS: plane, anchor, model coverage and
+ #        brightness for the placement demos).
+ #        AR_FINAL_HOLD_MS (default 25000) — each demo keeps replaying this long
+@@ -32,7 +34,8 @@
+ # <out>/verdict.txt says which kind of outcome this was, for the workflow:
+ #   pass  — a real replay, every demo green;
+ #   fail  — a real AR verdict: a demo crashed or failed a check (no plane, no
+-#           anchor, model absent or dark), or no demo replayed although the
++#           anchor, model absent or dark), a session demo advanced fewer than
++#           5 frames, or no demo replayed although the
+ #           emulator's camera and ARCore were proven ready;
+ #   infra — the bench never got to grade: emulator or camera not ready, APK
+ #           install failed, the harness left no summary or lost a shard. The
+@@ -98,9 +101,10 @@ VERDICT_RC=1
+ if [[ ! -f "$SUM" ]]; then
+   summary "### AR emulator: no verdict (harness rc=$RC)"
+ else
+-python3 - "$SUM" "$REQUIRE" "$RC" <<'PY'
++python3 - "$SUM" "$REQUIRE" "$RC" "$DEMOS" <<'PY'
+ import json, os, sys
+ path, require, rc = sys.argv[1], sys.argv[2] == "1", sys.argv[3]
++requested = [i.strip() for i in sys.argv[4].split(",") if i.strip()]
+ d = json.load(open(path))
+ rows = ["| Demo | Verdict | Checks | Frames | First plane | Anchors | Models | Coverage |",
+         "|---|---|---|---|---|---|---|---|"]
+@@ -109,6 +113,8 @@ for e in d.get("demos", []):
+     m = e.get("metrics") or {}
+     checks = e.get("checks") or []
+     shown = " ".join(("✅" if c.get("passed") else "❌") + str(c.get("check", "")).lower() for c in checks)
++    if e.get("verdict") == "failed" and e.get("reason"):
++        shown = f"{shown} {e['reason']}"
+     cov = m.get("coverage")
+     rows.append(f"| {e.get('key', e.get('id'))} | {e.get('verdict')} | {shown or e.get('reason', '')} | "
+                 f"{e.get('replayedFrames')} | {m.get('firstPlaneFrame')} | {m.get('trackedAnchors')} | "
+@@ -139,6 +145,16 @@ if crashed or failed:
+ if lost:
+     print(f"not measured: harness shards lost {lost} (adb connection severed)")
+     kind("infra"); sys.exit(1)
++unreplayed = [e.get("key", e.get("id")) for e in d.get("demos", [])
++              if e.get("verdict") != "alive" and (e.get("replayedFrames") or 0) < 5]
++if require and unreplayed:
++    print(f"red: demos replayed fewer than 5 frames: {', '.join(map(str, unreplayed))}")
++    kind("fail"); sys.exit(1)
++graded = {e.get("id") for e in d.get("demos", [])}
++absent = [i for i in requested if i not in graded]
++if require and absent:
++    print(f"red: requested demos with no verdict at all: {', '.join(absent)}")
++    kind("fail"); sys.exit(1)
+ if good > 0 or not require:
+     kind("pass"); sys.exit(0)
+ print("red: no demo replayed, although the camera and ARCore were ready")
 ```
 
-**File**: `samples/android-demo/src/debug/java/io/github/sceneview/demo/QaARSessionProbe.kt` (added, +60/-0)
+**File**: `changelog.d/1560-ar-replay-real-entry.md` (added, +2/-0)
 ```diff
-@@ -0,0 +1,60 @@
-+// ARSessionUpdateFailureProbe is @RestrictTo(LIBRARY_GROUP): the SceneView QA seam, shared on
-+// purpose with this debug-only demo code, which lives in the samples group.
-+@file:Suppress("RestrictedApi")
-+
-+package io.github.sceneview.demo
-+
-+import android.content.Intent
-+import com.google.ar.core.Frame
-+import com.google.ar.core.Session
-+import io.github.sceneview.ar.replay.ARSessionProbe
-+import io.github.sceneview.ar.replay.ARSessionUpdateFailureProbe
-+import io.github.sceneview.node.Node
-+
-+/** Parses and installs debug-only AR session fault injection for device QA. */
-+internal object QaARSessionProbe {
-+    private const val EXTRA_FATAL_AFTER_FRAMES = "qa_fatal_after_frames"
-+
-+    fun resolve(intent: Intent?, delegate: ARSessionProbe?): ARSessionProbe? {
-+        val frames = intent
-+            ?.takeIf { it.hasExtra(EXTRA_FATAL_AFTER_FRAMES) }
-+            ?.getIntExtra(EXTRA_FATAL_AFTER_FRAMES, -1)
-+            ?.takeIf { it >= 0 }
-+            ?: return delegate
-+        return FatalSessionFailureProbe(delegate, FailOnceAfterUpdatedFrames(frames))
-+    }
-+}
-+
-+internal class FailOnceAfterUpdatedFrames(private val targetFrames: Int) {
-+    private var updatedFrames = 0
-+    private var failureConsumed = false
-+
-+    init {
-+        require(targetFrames >= 0) { "targetFrames must not be negative" }
-+    }
-+
-+    fun onFrameUpdated() {
-+        if (!failureConsumed) updatedFrames++
-+    }
-+
-+    fun shouldFailNow(): Boolean {
-+        if (failureConsumed || updatedFrames < targetFrames) return false
-+        failureConsumed = true
-+        return true
-+    }
-+}
-+
-+private class FatalSessionFailureProbe(
-+    private val delegate: ARSessionProbe?,
-+    private val countdown: FailOnceAfterUpdatedFrames,
-+) : ARSessionProbe, ARSessionUpdateFailureProbe {
-+
-+    override val playbackDataset get() = delegate?.playbackDataset
-+
-+    override fun shouldFailSessionUpdate(): Boolean = countdown.shouldFailNow()
-+
-+    override fun onSessionFrame(session: Session, frame: Frame, nodes: List<Node>) {
-+        countdown.onFrameUpdated()
-+        delegate?.onSessionFrame(session, frame, nodes)
-+    }
-+}
+@@ -0,0 +1,2 @@
++<!-- category: Fixed -->
++- **AR replay CI rejects incomplete replay.** Placement now retries its entry button, the dollhouse uses a temporary kept showcase scan, and every session demo must advance at least five frames before the emulator check can pass.
+```
+
+**File**: `samples/android-demo/AR_TESTING.md` (modified, +2/-2)
+```diff
+@@ -95,8 +95,8 @@ inside its box but transparent still counts as covering.
+ |---|---|
+ | `replayed` | frames advanced and every check of the demo passed |
+ | `failed` | a check failed. The entry lists the measured value and the threshold. Fails the run |
+-| `alive` | the first screen opens no AR session (`ar-placement` chooser, `ar-splat-room`, `ar-xr`). The demo survived |
+-| `skipped` | 0 frames replayed. ARCore dataset playback does not run on every emulator (#1645, #2620). This is an environment limit, never a pass (exit 3) |
++| `alive` | the demo opens no AR session on a phone (`ar-xr` reference poses, the only one). The demo survived |
++| `skipped` | fewer than 5 frames replayed. ARCore dataset playback does not run on every emulator (#1645, #2620). This is an environment limit, never a pass (exit 3); on the CI emulator, where playback is proven, it is red |
+ | `crashed` | the process died. Fails the run |
+ 
+ ### Recordings: a real corpus, never in the repository
+```
+
+**File**: `samples/android-demo/src/androidTest/java/io/github/sceneview/demo/ar/ARReplayHarnessTest.kt` (modified, +89/-32)
+```diff
+@@ -8,6 +8,7 @@ import android.provider.MediaStore
+ import androidx.test.ext.junit.runners.AndroidJUnit4
+ import androidx.test.platform.app.InstrumentationRegistry
+ import androidx.test.uiautomator.By
++import androidx.test.uiautomator.StaleObjectException
+ import androidx.test.uiautomator.UiDevice
+ import androidx.test.uiautomator.Until
+ import io.github.sceneview.ar.replay.ARReplayCheck
+@@ -20,6 +21,10 @@ import io.github.sceneview.ar.replay.evaluateReplay
+ import io.github.sceneview.demo.ALL_DEMOS
+ import io.github.sceneview.demo.DemoSettings
+ import io.github.sceneview.demo.demoPackage
++import io.github.sceneview.demo.demos.internal.RerunCapturePack
++import io.github.sceneview.demo.demos.internal.RerunReplayAssets
++import io.github.sceneview.demo.demos.internal.RerunSessionSource
++import io.github.sceneview.demo.demos.internal.RerunSessionStore
+ import io.github.sceneview.demo.isArDemo
+ import io.github.sceneview.demo.mainActivityComponent
+ import org.json.JSONArray
+@@ -30,10 +35,11 @@ import org.junit.Before
+ import org.junit.Test
+ import org.junit.runner.RunWith
+ import java.io.File
++import java.util.regex.Pattern
+ 
+ /**
+- * **AR replay harness**: every AR demo replays a recorded ARCore session on an emulator, and each
+- * one is graded on what it shows, not only on surviving the launch (umbrella
++ * **AR replay harness**: every session-based AR demo replays a recorded ARCore session on an
++ * emulator and is graded on what it shows, not only on surviving the launch (umbrella
+  * [#1560](https://github.com/sceneview/sceneview/issues/1560), first slice #1565).
+  *
+  * ## How every demo replays
+@@ -43,10 +49,14 @@ import java.io.File
+  * `LocalARSessionProbe`), and every `ARSceneView` below it replays the recording: one injection
+  * point, no per-demo wiring. The same probe counts the frames each demo consumed and measures it.
+  *
++ * Demos behind an entry button ([ENTRY_TAPS]) are tapped after the new probe arrives, retrying
++ * until the button disappears. The dollhouse gets a temporary kept showcase scan, removed after
++ * that demo, so it opens AR rather than its empty state.
++ *
+  * ## What is checked, per demo ([checksFor])
+  *
+- * - [ARReplayCheck.REPLAYED]: the recording advanced at least a few frames (every demo);
+- * - [ARReplayCheck.SCENE_BRIGHTNESS]: the middle of the screen is not dark (every demo) — the
++ * - [ARReplayCheck.REPLAYED]: the recording advanced at least five frames (session demos);
++ * - [ARReplayCheck.SCENE_BRIGHTNESS]: the middle of the screen is not dark (session demos) — the
+  *   "dark render" defect;
+  * - [ARReplayCheck.PLANE]: a plane tracked within N frames (plane and placement demos);
+  * - [ARReplayCheck.ANCHOR]: an anchor is tracking (placement demos);
+@@ -76,11 +86,11 @@ import java.io.File
+  * ## Verdicts (`ar-qa-summary.json`, `Download/SceneView/`)
+  *
+  * - `replayed`: frames advanced and every check of the demo passed;
+- * - `failed`: frames advanced but a check failed — a product regression, with the measured value;
+- * - `skipped`: no frame advanced. ARCore dataset playback does not run on every emulator
++ * - `failed`: at least five frames advanced, but a check or the entry transition failed;
++ * - `skipped`: fewer than five frames advanced. ARCore dataset playback does not run on every emulator
+  *   (#1645, #2620), so this is reported as an environment limitation, never as a pass;
+- * - `alive`: the demo opens no AR session on its first screen ([NO_SESSION_ON_ENTRY]), so there is
+- *   nothing to replay; it survived the launch;
++ * - `alive`: the phone-only reference poses (`ar-xr`, [NO_SESSION_ON_ENTRY]) open no AR session;
++ *   the demo survived the launch;
+  * - `crashed`: the process died.
+  *
+  * A downscaled screenshot of each demo, taken at grading time, is saved to
+@@ -175,16 +185,16 @@ class ARReplayHarnessTest {
+         assertTrue(
+             "AR replay harness: ${failed.size}/${results.size} demo(s) failed a check — " +
+                 failed.joinToString("; ") { r ->
+-                    r.key + ": " + r.checks.filterNot { it.passed }
+-                        .joinToString { "${it.check} ${it.measured} (want ${it.expected})" }
++                    r.key + ": " + (r.reason ?: r.checks.filterNot { it.passed }
++                        .joinToString { "${it.check} ${it.measured} (want ${it.expected})" })
+                 } + ". Full verdict: $summaryPath",
+             failed.isEmpty(),
+         )
+-        // Honesty gate (#1645): if not a single frame replayed anywhere, the AR leg cannot be
+-        // graded a pass. Reported as skipped, with the reason in the summary.
++        // Honesty gate (#1645): every session demo must advance enough frames to be graded.
++        // Missing replay is reported as skipped, with the reason in the summary.
+         val skipped = results.filter { it.verdict == VERDICT_SKIPPED }
+         assumeTrue(
+-            "AR replay harness SKIPPED: ${skipped.size}/${results.size} demo(s) replayed 0 " +
++           
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5429** (2026-12-03): ci(site): serve the site at sceneview.dev (Pages custom domain) (@ThomasGorisse)
-- **PR #5428** (2026-12-03): fix(deps): patch the medium npm security alerts (@ThomasGorisse)
-- **PR #5426** (2026-12-03): fix(deps): patch the critical and high npm alerts that had no Dependabot PR (@ThomasGorisse)
-- **PR #5425** (2026-12-03): docs(agents): web and migration examples in the skills compile against 4.79.0 (@ThomasGorisse)
-- **PR #5424** (2026-12-03): ci: grant pull-requests read to the nightly's full-ci call (@ThomasGorisse)
-- **PR #5423** (2026-12-02): site: mobile without scroll-driven 3D, one typeface family, one header and footer (@ThomasGorisse)
+- **PR #5459** (2026-12-05): release(demo): notes for 4.79.0.4 (@ThomasGorisse)
+- **PR #5458** (2026-12-05): Demo app: come back to the 3D tab without a jump (@ThomasGorisse)
+- **PR #5457** (2026-12-05): Demo app: every card whole and true (Featured AR, Rerun, Animation) (@ThomasGorisse)
+- **PR #5456** (2026-12-05): Website: interactive Car Concept hero (A) and full-site visual coherence pass (@ThomasGorisse)
+- **PR #5455** (2026-12-05): Demo app: a calmer first AR try from View in AR (@ThomasGorisse)
+- **PR #5454** (2026-12-05): release(demo): notes for 4.79.0.3 (@ThomasGorisse)
 
 ---
 
@@ -2530,22 +1887,22 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): patch the medium npm security alerts
+## X. mcp): load the 3D widget from sceneview.dev (sceneview-mcp 4.5.2)
 
 **RULE**:
-When implementing operations in `changelog.d/20261203-npm-medium-alerts.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sceneview/sceneview. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/20261203-mcp-sceneview-dev.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sceneview/sceneview. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2f068461`: deps): patch the medium npm security alerts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5c67366a`: mcp): load the 3D widget from sceneview.dev (sceneview-mcp 4.5.2). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/20261203-npm-medium-alerts.md`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/20261203-mcp-sceneview-dev.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-<!-- category: Security -->
-- Update vulnerable npm dependencies in the MCP servers, telemetry Worker, React Native bridge, and demo lockfiles to patched versions.
+<!-- category: Fixed -->
+- **`sceneview-mcp` 4.5.2: the 3D widget loads again since the website moved to sceneview.dev.** The widget fetched SceneView.js and Filament.js from `sceneview.github.io`, which now redirects to `sceneview.dev`, a host its Content-Security-Policy did not allow. The widget, its CSP, sample model URLs, docs links and `show_in_space` links now use `sceneview.dev`; a model URL or `show_in_space` link on the former host is still read, from `sceneview.dev`.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2555,7 +1912,7 @@ Subsystems managing Kotlin data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2f068461` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5c67366a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

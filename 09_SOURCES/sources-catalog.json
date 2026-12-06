@@ -1175,8 +1175,8 @@
     "sourceUrl": "https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0",
     "sourceVersion": "hf-conwayresearch-underdog-saluki-27b-1.0",
     "license": "Open-Source",
-    "contentHash": "99c278ad96f5a2dd143a143fc8fc2f96fe9a0fa6ac2dce9d129ce51ac39858c0",
-    "lastHarvestedAt": "2026-12-02T06:24:32.750Z",
+    "contentHash": "ede3d3e605f643868c7d6895d303acf09cd1dd217c2902a398b90fd491410a99",
+    "lastHarvestedAt": "2026-12-06T04:51:04.725Z",
     "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0"
   },
   "hf-google-gemma-4-26b-a4b-it": {
@@ -4713,10 +4713,10 @@
     "repository": "pulumi/pulumi",
     "platform": "github",
     "sourceUrl": "https://github.com/pulumi/pulumi",
-    "sourceVersion": "23bdb430",
+    "sourceVersion": "80b2ea98",
     "license": "Apache-2.0",
-    "contentHash": "c96b548dce544ffd51f575961c2483afa6239a276a20f495c807f2785c8e79f6",
-    "lastHarvestedAt": "2026-12-05T07:44:55.527Z",
+    "contentHash": "21f3a7fc58418e35c79f0aa2de45287e62b6255f04dd87223fb1756e279e9848",
+    "lastHarvestedAt": "2026-12-06T04:51:14.801Z",
     "learningId": "learn-github-pulumi-pulumi"
   },
   "sqlpage-sqlpage": {
@@ -12253,10 +12253,10 @@
     "repository": "sceneview/sceneview",
     "platform": "github",
     "sourceUrl": "https://github.com/sceneview/sceneview",
-    "sourceVersion": "0b1e5c97",
+    "sourceVersion": "cd4f0811",
     "license": "Apache-2.0",
-    "contentHash": "9d46847703a1a2be896c61ada2c1d6acb1497fcd9a498d7c2f8f73aeaf1bea28",
-    "lastHarvestedAt": "2026-12-03T14:40:55.839Z",
+    "contentHash": "ade8da2745b5f7207195483e1f204842c263de1d6e71fcc96cf4d91d717e7bfb",
+    "lastHarvestedAt": "2026-12-06T04:51:12.671Z",
     "learningId": "learn-github-sceneview-sceneview"
   },
   "hf-tencent-qwen3.8-27b-dspine-b16": {

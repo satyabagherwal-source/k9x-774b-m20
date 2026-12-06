@@ -16629,3 +16629,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-4b` | `https://huggingface.co/Qwen/Qwen3-4B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-06T04:41:04.522Z |
 | `learn-github-herdrdev-herdr` | `https://github.com/herdrdev/herdr` | `fc0f99a5` | Multi-dimensional audit evidence | 2026-12-06T04:41:06.654Z |
 | `learn-github-wquguru-cicada` | `https://github.com/wquguru/cicada` | `c69f6bf0` | Multi-dimensional audit evidence | 2026-12-06T04:41:12.649Z |
+| `learn-huggingface-conwayresearch-underdog-saluki-27b-1-0` | `https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0` | `hf-conwayr` | Multi-dimensional audit evidence | 2026-12-06T04:51:04.725Z |
+| `learn-github-sceneview-sceneview` | `https://github.com/sceneview/sceneview` | `cd4f0811` | Multi-dimensional audit evidence | 2026-12-06T04:51:12.671Z |
+| `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `80b2ea98` | Multi-dimensional audit evidence | 2026-12-06T04:51:14.801Z |

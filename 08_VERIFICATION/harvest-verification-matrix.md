@@ -16596,3 +16596,6 @@
 | `CYCLE-20261206-T0QR` | `2026-12-06T04:41:04.515Z` | `Qwen/Qwen3-4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-4b-learnings.md` | Yes (`85a9a832...`) |
 | `CYCLE-20261206-T2E0` | `2026-12-06T04:41:06.648Z` | `herdrdev/herdr` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12531` | Yes (`d6d36f5e...`) |
 | `CYCLE-20261206-T70J` | `2026-12-06T04:41:12.643Z` | `wquguru/cicada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12532` | Yes (`5df4deb7...`) |
+| `CYCLE-20261206-5VV4` | `2026-12-06T04:51:04.720Z` | `LoyalAI/Underdog-Saluki-27B-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conwayresearch-underdog-saluki-27b-1.0-learnings.md` | Yes (`ede3d3e6...`) |
+| `CYCLE-20261206-61ZU` | `2026-12-06T04:51:12.666Z` | `sceneview/sceneview` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12533` | Yes (`ade8da27...`) |
+| `CYCLE-20261206-63N0` | `2026-12-06T04:51:14.796Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12534` | Yes (`21f3a7fc...`) |

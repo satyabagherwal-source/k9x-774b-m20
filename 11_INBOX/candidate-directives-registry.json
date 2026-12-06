@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T04:41:20.233Z",
+  "last_updated": "2026-12-06T04:51:23.024Z",
   "directives": [
     {
       "id": "CD-001",
@@ -112701,6 +112701,48 @@
       "source_repo": "wquguru-cicada",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-6227EF-empirical-invariant-guard-in-ling-cs.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-6293",
+      "directive_title": "load the 3D widget from sceneview.dev (sceneview-mcp 4.5.2)",
+      "source_repo": "sceneview/sceneview",
+      "source_commit": "cd4f0811",
+      "staged_file": "11_INBOX/candidate-directives/CD-6293-load-the-3d-widget-from-sceneview-dev-sceneview-mcp-4-5-2.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-06",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-69ZG",
+      "directive_title": "Require a Pulumi Go SDK that provides the generated ExistsResource call",
+      "source_repo": "pulumi-pulumi-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-69ZG-require-a-pulumi-go-sdk-that-provides-the-generated-existsresource-call.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-68TY",
+      "directive_title": "mcp): load the 3D widget from sceneview.dev (sceneview-mcp 4.5.2)",
+      "source_repo": "sceneview-sceneview-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-68TY-mcp-load-the-3d-widget-from-sceneview-dev-sceneview-mcp-4-5-2.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-67576B",
+      "directive_title": "Require a Pulumi Go SDK that provides the generated ExistsResource call",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pulumi-pulumi",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-67576B-require-a-pulumi-go-sdk-that-provides-th.md",
       "staged_date": "2026-12-06"
     }
   ]

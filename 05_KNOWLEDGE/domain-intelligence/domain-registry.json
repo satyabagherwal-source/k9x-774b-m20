@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T04:41:20.595Z",
+  "last_updated": "2026-12-06T04:51:23.274Z",
   "total_records": 3461,
   "domains": {
     "A": {
@@ -14393,8 +14393,8 @@
       "title": "Quality & Verification Intelligence: sceneview/sceneview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-sceneview-sceneview-quality-verification-intelligence-sceneview-sceneview-core-i.md",
       "repository": "sceneview/sceneview",
-      "content_hash": "43cc67cb5eabc6b2279d90576a1412638bb1a8130797964108be8037b95ec76b",
-      "created_at": "2026-12-03T14:40:56.624Z"
+      "content_hash": "a9a509db99f5e421fb74c31aaeaa936069f5a666e8506b9ea45b0a294dae569c",
+      "created_at": "2026-12-06T04:51:13.254Z"
     },
     "domain_intelligence-content-information-intelligence-higress-group-higress-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-higress-group-higress-core-invariants",
@@ -14471,8 +14471,8 @@
       "title": "Quality & Verification Intelligence: sceneview-sceneview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-sceneview-sceneview-learnings-quality-verification-intelligence-sceneview-scenev.md",
       "repository": "sceneview-sceneview-learnings",
-      "content_hash": "0a5b8d6a503496a8c7b60a521bc0ef33b9d1f72b8df355dcb9bde4d8f97c546a",
-      "created_at": "2026-12-03T14:41:08.200Z"
+      "content_hash": "481cd69bef26b05aa96f52d0b7afb196da1fc79722f8a35c3b8d3d1589b03cfb",
+      "created_at": "2026-12-06T04:51:21.780Z"
     },
     "domain_intelligence-content-information-intelligence-higress-group-higress-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-higress-group-higress-learnings-core-invariants",
@@ -18868,8 +18868,8 @@
       "title": "Content & Information Intelligence: pulumi/pulumi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-content-information-intelligence-pulumi-pulumi-core-invariants.md",
       "repository": "pulumi/pulumi",
-      "content_hash": "0d6debe2a520bd45526ff5c0bd8636107ad21c200a2c3a9d19f2a713045b6e30",
-      "created_at": "2026-12-05T07:44:56.071Z"
+      "content_hash": "5b7d2d2b8b6a82a2e39e85611e22dcab309b0b63a5e8fff289ad60e641ebae7b",
+      "created_at": "2026-12-06T04:51:15.372Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-core-invariants",
@@ -18937,8 +18937,8 @@
       "title": "Content & Information Intelligence: pulumi-pulumi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-learnings-content-information-intelligence-pulumi-pulumi-learnings.md",
       "repository": "pulumi-pulumi-learnings",
-      "content_hash": "cb1abada1fb9c8c50e962dc9bd876f1ebd7af1cc90276916337b335fc2847d5d",
-      "created_at": "2026-12-05T07:45:01.175Z"
+      "content_hash": "ac05ada6a50cb7cf7348b2770f01bf1cb134ed0fdde612eb22d01b13f0f16bd0",
+      "created_at": "2026-12-06T04:51:23.274Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -19102,8 +19102,8 @@
       "title": "Research & Knowledge Intelligence: hf-conwayresearch-underdog-saluki-27b-1.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conwayresearch-underdog-saluki-27b-1-0-learnings-research-knowledge-intellige.md",
       "repository": "hf-conwayresearch-underdog-saluki-27b-1.0-learnings",
-      "content_hash": "8308e0aba4422f84b1189deb38e1b3a70cf76c9262b7833a537334a8dbca640f",
-      "created_at": "2026-12-02T06:24:45.176Z"
+      "content_hash": "0466f84b0962840c71359a462669858d12925ff2dd55d03afd5d3a11710193d2",
+      "created_at": "2026-12-06T04:51:18.882Z"
     },
     "domain_intelligence-technical-construction-intelligence-zleap-ai-sag-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zleap-ai-sag-learnings-core-invariants",
@@ -47999,8 +47999,8 @@
       "title": "Research & Knowledge Intelligence: LoyalAI/Underdog-Saluki-27B-1.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conwayresearch-underdog-saluki-27b-1-0-research-knowledge-intelligence-loyala.md",
       "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
-      "content_hash": "5efb7bbf6ec0a2d3633cdf832e19367de5bc3391052a82f75261703ae3b7ba85",
-      "created_at": "2026-12-02T06:24:32.989Z"
+      "content_hash": "98eba14d8c9617048e07d7ac310f082f7041998568f3c7c0d22e25cc10cdef50",
+      "created_at": "2026-12-06T04:51:05.009Z"
     },
     "domain_intelligence-quality-verification-intelligence-kividbio-kividb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-kividbio-kividb-core-invariants",
