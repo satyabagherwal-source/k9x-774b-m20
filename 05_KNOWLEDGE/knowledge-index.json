@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T21:47:06.667Z",
+  "last_updated": "2026-12-06T22:07:31.362Z",
   "total_verified_learnings": 9240,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -221003,9 +221003,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "2abfda457005b844061853bd754a8b4f39366fa92d03702aa33c2cd8c027e631",
+      "content_hash": "35ed160bd4362a1bd98464929d0f389983e14da4e4f310a860b3591293a8f319",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T21:08:11.973Z"
+      "persisted_at": "2026-12-06T22:07:31.095Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221015,9 +221015,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "8c016cdda36d66b31990338fe477cfb7444cedf68dd3e00738154c448ecfd692",
+      "content_hash": "6f8f92347ba83347e870aaf708a556a33f88660e18bc0747abfc625efee4c0b2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T21:08:12.373Z"
+      "persisted_at": "2026-12-06T22:07:31.362Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -233158,9 +233158,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "719b531d584aa4dfe3afd17f7c0e01fb2608f4a62c331f4623fdc5b7348b3d9b",
+      "content_hash": "27dc254ee9609cdf875278925382772d39d1203840a86e8ca5bf050c22ee5d00",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T21:08:09.953Z"
+      "persisted_at": "2026-12-06T22:07:29.639Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -233170,9 +233170,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "9bfe5faa65e34e2ee6446dd2f2f5770f70f14655e91b3e1c7680834e8e9a2dab",
+      "content_hash": "b30ce729cacf83f455a1125f247c6f0588c8adbb7f04df02a7babf1bcbab6c73",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T21:08:10.364Z"
+      "persisted_at": "2026-12-06T22:07:29.908Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -244194,9 +244194,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "74a46d2d19125afbd90b321f7988680a7fd12007ab858f0d084da2294c8763c8",
+      "content_hash": "3dbf95bdc480a59701288e7eaac4a6ac5eb3382f89000b30bff6e858af0ea352",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T21:47:06.667Z"
+      "persisted_at": "2026-12-06T22:07:28.282Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -358689,13 +358689,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-2GM1-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-6QWS-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "4774973d71f65d5bce5129f6a9ea393ac60b0c4d3dfb2c2600b443959c6f7113",
+      "content_hash": "ac8b335f5aa918af4a684e16948da3835cdd8d7294008e3bd53785ea7d6b4832",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T21:08:11.545Z"
+      "persisted_at": "2026-12-06T22:07:30.749Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
