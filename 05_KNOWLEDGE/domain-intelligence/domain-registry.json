@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T10:02:12.610Z",
-  "total_records": 3492,
+  "last_updated": "2026-12-06T10:29:27.414Z",
+  "total_records": 3497,
   "domains": {
     "A": {
       "total": 34,
@@ -1352,7 +1352,7 @@
       ]
     },
     "F": {
-      "total": 152,
+      "total": 153,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1505,11 +1505,12 @@
         "DOM-F-85860ECD",
         "domain_intelligence-design-intelligence-storybookjs-storybook-core-invariants",
         "domain_intelligence-design-intelligence-storybookjs-storybook-learnings-core-invariants",
-        "DOM-F-E1B1C6BF"
+        "DOM-F-E1B1C6BF",
+        "DOM-F-3A08EEDB"
       ]
     },
     "G": {
-      "total": 561,
+      "total": 563,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2071,11 +2072,13 @@
         "domain_intelligence-architecture-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-clickhouse-clickhouse-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-software-mansion-react-native-screens-core-invariants",
-        "domain_intelligence-architecture-intelligence-software-mansion-react-native-screens-learnings-core-i"
+        "domain_intelligence-architecture-intelligence-software-mansion-react-native-screens-learnings-core-i",
+        "domain_intelligence-architecture-intelligence-nvidia-qwen3-8-flash-next-fp4-local-core-invariants",
+        "domain_intelligence-architecture-intelligence-hf-nvidia-qwen3-8-flash-next-fp4-local-learnings-core-"
       ]
     },
     "H": {
-      "total": 874,
+      "total": 876,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2950,7 +2953,9 @@
         "DOM-H-4158C30D",
         "domain_intelligence-technical-construction-intelligence-hf-black-forest-labs-flux-3-image-klein-comf",
         "DOM-H-AC73FDC7",
-        "DOM-H-783DBB12"
+        "DOM-H-783DBB12",
+        "DOM-H-99C35B7C",
+        "DOM-H-72C72D78"
       ]
     },
     "I": {
@@ -11323,8 +11328,8 @@
       "title": "Technical Construction Intelligence: NervJS/taro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nervjs-taro-technical-construction-intelligence-nervjs-taro-core-invariants.md",
       "repository": "NervJS/taro",
-      "content_hash": "f11f587f247417a299d858fb425e78e033fe05aba2d4425674d44d128da62b3d",
-      "created_at": "2026-12-03T19:07:41.855Z"
+      "content_hash": "fa6b3496b1d3b2a636d1b27890cb5820f5e868c06760ac7606ee09ec37e81783",
+      "created_at": "2026-12-06T10:27:15.336Z"
     },
     "domain_intelligence-architecture-intelligence-rook-rook-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rook-rook-core-invariants",
@@ -11410,8 +11415,8 @@
       "title": "Technical Construction Intelligence: nervjs-taro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nervjs-taro-learnings-technical-construction-intelligence-nervjs-taro-learnings-.md",
       "repository": "nervjs-taro-learnings",
-      "content_hash": "626771b5bd6c4470fb3d59f1f624a65f9452c846c02db9fb9f2497fd0b0347d6",
-      "created_at": "2026-12-03T19:07:56.755Z"
+      "content_hash": "1b4ee69011d016e6331c8bee232ec446df80d1b56c127898108c1ac5c1e9598a",
+      "created_at": "2026-12-06T10:29:25.635Z"
     },
     "domain_intelligence-architecture-intelligence-krishhgg-insomnia-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-krishhgg-insomnia-core-invariants",
@@ -16283,8 +16288,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "19972c1c41e806b85943318249132b17efa83b6df1d31247530e934525d3a3bb",
-      "created_at": "2026-12-06T07:59:23.297Z"
+      "content_hash": "47945cfb5a90ba244e553280d75de14b786ff4d6c998c8297f7f1ae3b0d64cd8",
+      "created_at": "2026-12-06T10:29:27.414Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -60772,6 +60777,134 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-06T10:02:11.083Z"
+    },
+    "domain_intelligence-architecture-intelligence-nvidia-qwen3-8-flash-next-fp4-local-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-nvidia-qwen3-8-flash-next-fp4-local-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: nvidia/Qwen3.8-Flash-Next-FP4-Local Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-nvidia-qwen3-8-flash-next-fp4-local-architecture-intelligence-nvidia-qwen3-8-.md",
+      "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
+      "content_hash": "50121d609e2045b4b09153fb67572a51f6e085bf7c79a4c2e2b101b6b8f457a8",
+      "created_at": "2026-12-06T10:26:46.948Z"
+    },
+    "DOM-H-99C35B7C": {
+      "record_id": "DOM-H-99C35B7C",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Host Memory Pinned Buffer Starvation during PLE N-Gram Offload (BUG-QWEN4-02)",
+      "content": "High-capacity sparse lookup tables offloaded to system memory must be locked in physical RAM using `pin_memory=True` or `cudaHostRegister` to guarantee direct DMA transfer semantics.",
+      "content_hash": "eef1ae6aad2275bbdf9970e8761ab6d96a4d5c48bc29b283fa93f0edd73a8cf6",
+      "summary": "Unpinned CPU memory requires the CUDA driver to copy pages into an intermediate OS staging buffer before initiating DMA transfers across PCI -> High-capacity sparse lookup tables offloaded to system memory must be locked in physical RAM using `pin_memory=True` or `cudaHostRegister` t",
+      "provenance": {
+        "source_uri": "project://hf-nvidia-qwen3.8-flash-next-fp4-local/hf-nvidia-qwen3.8-flash-next-fp4-local-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T10:27:18.550Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-nvidia-qwen3.8-flash-next-fp4-local)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`README.md` Hardware Specifications:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T10:27:51.887Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-nvidia-qwen3-8-flash-next-fp4-local-learnings-core-": {
+      "record_id": "domain_intelligence-architecture-intelligence-hf-nvidia-qwen3-8-flash-next-fp4-local-learnings-core-",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: hf-nvidia-qwen3.8-flash-next-fp4-local-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-nvidia-qwen3-8-flash-next-fp4-local-learnings-architecture-intelligence-hf-nv.md",
+      "repository": "hf-nvidia-qwen3.8-flash-next-fp4-local-learnings",
+      "content_hash": "f728edfd76fbc9087a7a2aeb28af565a33d27b6ef5eccaf2c0025af0a96d23fa",
+      "created_at": "2026-12-06T10:27:53.238Z"
+    },
+    "DOM-H-72C72D78": {
+      "record_id": "DOM-H-72C72D78",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Calendar Unix Timestamp Scale Divergence (BUG-TARO-19723)",
+      "content": "Hardware and platform bridges must isolate public data contracts from engine-specific types through strict, explicit transformation boundaries.",
+      "content_hash": "24b01c86078651111b18c5b0c9733bc74cbc6c8a8b21513ef8f0658323198b63",
+      "summary": "Unit mismatch between public API contract (seconds) and underlying JavaScript runtime primitive (`Date`, milliseconds), compounded by asymme -> Hardware and platform bridges must isolate public data contracts from engine-specific types through strict, explicit transformation boundari",
+      "provenance": {
+        "source_uri": "project://nervjs-taro/nervjs-taro-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T10:27:53.789Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nervjs-taro)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `6b097905`, Issue #19723, PR #19747."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T10:28:33.598Z"
+    },
+    "DOM-F-3A08EEDB": {
+      "record_id": "DOM-F-3A08EEDB",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "CSS Media Query Boundary Drops Zero Values (BUG-TARO-19703)",
+      "content": "Number-accepting configuration schemas must never use truthiness to detect property presence; use explicit `typeof descriptor.val === 'number'` or `!(key in descriptor)`.",
+      "content_hash": "3a20b70ee34d5e75bfb1f51dbed43af3021c293e5688892587d0530ac4479b1c",
+      "summary": "Implicit boolean coercion (`Boolean(0) === false`) conflating the absence of a value with a valid numeric constraint of `0`. -> Number-accepting configuration schemas must never use truthiness to detect property presence; use explicit `typeof descriptor.val === 'numbe",
+      "provenance": {
+        "source_uri": "project://nervjs-taro/nervjs-taro-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T10:27:53.789Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nervjs-taro)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "PR #19703, Issue #19703."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T10:29:24.137Z"
     }
   }
 }

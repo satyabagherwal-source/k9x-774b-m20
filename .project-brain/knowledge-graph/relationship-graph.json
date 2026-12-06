@@ -2,19 +2,19 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-06T10:02:11.134Z",
+  "updated_at": "2026-12-06T10:29:24.196Z",
   "statistics": {
-    "total_nodes": 785,
-    "total_edges": 294,
+    "total_nodes": 788,
+    "total_edges": 295,
     "domain_distribution": {
       "D": 438,
       "M": 1,
-      "H": 171,
+      "H": 173,
       "J": 25,
       "K": 60,
       "L": 13,
       "G": 1,
-      "F": 45,
+      "F": 46,
       "B": 8,
       "E": 3,
       "I": 18,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 287,
+      "CONSTRAINED_BY_ARCHITECTURE": 288,
       "VERIFIED_BY_TEST": 3,
       "STYLED_BY_DESIGN": 4
     }
@@ -17510,6 +17510,73 @@
       ],
       "created_at": "2026-12-06T10:02:11.134Z",
       "updated_at": "2026-12-06T10:02:11.134Z"
+    },
+    "DOM-H-99C35B7C": {
+      "id": "DOM-H-99C35B7C",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Host Memory Pinned Buffer Starvation during PLE N-Gram Offload (BUG-QWEN4-02)",
+      "summary": "Unpinned CPU memory requires the CUDA driver to copy pages into an intermediate OS staging buffer before initiating DMA transfers across PCI -> High-capacity sparse lookup tables offloaded to system memory must be locked in physical RAM using `pin_memory=True` or `cudaHostRegister` t",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-nvidia-qwen3.8-flash-next-fp4-local/hf-nvidia-qwen3.8-flash-next-fp4-local-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T10:27:18.550Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-nvidia-qwen3.8-flash-next-fp4-local)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-06T10:27:51.933Z",
+      "updated_at": "2026-12-06T10:27:51.933Z"
+    },
+    "DOM-H-72C72D78": {
+      "id": "DOM-H-72C72D78",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Calendar Unix Timestamp Scale Divergence (BUG-TARO-19723)",
+      "summary": "Unit mismatch between public API contract (seconds) and underlying JavaScript runtime primitive (`Date`, milliseconds), compounded by asymme -> Hardware and platform bridges must isolate public data contracts from engine-specific types through strict, explicit transformation boundari",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://nervjs-taro/nervjs-taro-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T10:27:53.789Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nervjs-taro)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-06T10:28:33.635Z",
+      "updated_at": "2026-12-06T10:28:33.635Z"
+    },
+    "DOM-F-3A08EEDB": {
+      "id": "DOM-F-3A08EEDB",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "CSS Media Query Boundary Drops Zero Values (BUG-TARO-19703)",
+      "summary": "Implicit boolean coercion (`Boolean(0) === false`) conflating the absence of a value with a valid numeric constraint of `0`. -> Number-accepting configuration schemas must never use truthiness to detect property presence; use explicit `typeof descriptor.val === 'numbe",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://nervjs-taro/nervjs-taro-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T10:27:53.789Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nervjs-taro)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-06T10:29:24.196Z",
+      "updated_at": "2026-12-06T10:29:24.196Z"
     }
   },
   "edges": [
@@ -20452,6 +20519,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-9197D564 [H] with Domain M",
       "created_at": "2026-12-06T08:44:26.826Z"
+    },
+    {
+      "id": "EDGE-2C2ADCBCA39A",
+      "sourceId": "DOM-F-3A08EEDB",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-F-3A08EEDB [F] with Domain G",
+      "created_at": "2026-12-06T10:29:24.196Z"
     }
   ]
 }

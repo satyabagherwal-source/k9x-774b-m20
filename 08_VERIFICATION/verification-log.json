@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-2NXC",
-    "timestamp": "2026-12-04T19:41:01.728Z",
-    "repository": "Cloudflare/clairic",
-    "learningId": "learn-huggingface-cloudflare-clairic",
-    "contentHash": "1387e651ea329ea7e23ec44333755cb216f66a457b8d55829522e69840a69489",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-2RML",
-    "timestamp": "2026-12-04T19:41:06.525Z",
-    "repository": "oven-sh/bun",
-    "learningId": "learn-github-oven-sh-bun",
-    "contentHash": "70a7c63809b00f833e5094a70e181012e2d518b4012cdd86349d4a533ccea478",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-2Z8G",
     "timestamp": "2026-12-04T19:41:16.384Z",
     "repository": "cilium/cilium",
@@ -7490,6 +7460,36 @@
     "repository": "zeronsh/zeron",
     "learningId": "learn-github-zeronsh-zeron",
     "contentHash": "64e8c3947fa8a5041f279cbbcb50bc5c8f8ef844f2f0ff9740fc1b1726452b17",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-5L6I",
+    "timestamp": "2026-12-06T10:26:46.266Z",
+    "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
+    "learningId": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local",
+    "contentHash": "52430e508ac615b55db0bc96a3f92508d8fde995498cf7e5093aa0b50ac0174f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-66SI",
+    "timestamp": "2026-12-06T10:27:14.274Z",
+    "repository": "NervJS/taro",
+    "learningId": "learn-github-nervjs-taro",
+    "contentHash": "fb57cc954fc2aa249595b1fec284c7b496dfa15fb7ba9a870ad339beefa1de79",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
     "barriers": {

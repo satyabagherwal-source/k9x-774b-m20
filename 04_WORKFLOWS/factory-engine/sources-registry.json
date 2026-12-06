@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T09:59:01.621Z",
-    "lastVerified": "2026-12-06T09:59:01.621Z",
+    "lastChecked": "2026-12-06T10:27:18.366Z",
+    "lastVerified": "2026-12-06T10:27:18.367Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -233,9 +233,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-06T08:42:16.752Z",
+    "lastChecked": "2026-12-06T10:22:47.060Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-06T08:42:16.752Z"
+    "lastVerified": "2026-12-06T10:22:47.060Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1055,14 +1055,14 @@
     "officialUrl": "https://github.com/NervJS/taro",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-03T19:07:39.685Z",
-    "lastVerified": "2026-12-03T19:07:39.685Z",
+    "lastChecked": "2026-12-06T10:22:41.241Z",
+    "lastVerified": "2026-12-06T10:22:41.241Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nervjs-taro",
-    "contentHash": "5cdf039c58bb9de7f8a63c61296cf231e640a33bf4173a987b7e95c9fa47d586",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "contentHash": "fb57cc954fc2aa249595b1fec284c7b496dfa15fb7ba9a870ad339beefa1de79",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1852,8 +1852,8 @@
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T04:07:18.168Z",
-    "lastVerified": "2026-12-06T04:07:18.168Z",
+    "lastChecked": "2026-12-06T10:22:42.032Z",
+    "lastVerified": "2026-12-06T10:22:42.032Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
@@ -2674,9 +2674,9 @@
   "sharkdp-hyperfine": {
     "name": "hyperfine",
     "officialUrl": "https://github.com/sharkdp/hyperfine",
-    "lastChecked": "2026-12-05T05:04:52.588Z",
+    "lastChecked": "2026-12-06T10:22:32.044Z",
     "revisionIdentifier": "c5161524",
-    "lastVerified": "2026-12-05T05:04:52.588Z"
+    "lastVerified": "2026-12-06T10:22:32.044Z"
   },
   "hf-deepseek-ai-deepseek-v4.1-flash": {
     "name": "deepseek-ai/DeepSeek-V4.1-Flash",
@@ -3878,9 +3878,9 @@
   "parthsarthi03-raptor": {
     "name": "raptor",
     "officialUrl": "https://github.com/parthsarthi03/raptor",
-    "lastChecked": "2026-12-05T11:18:44.374Z",
+    "lastChecked": "2026-12-06T10:22:44.558Z",
     "revisionIdentifier": "7da1d48a",
-    "lastVerified": "2026-12-05T11:18:44.374Z"
+    "lastVerified": "2026-12-06T10:22:44.558Z"
   },
   "vi-websocat": {
     "name": "websocat",
@@ -6486,12 +6486,12 @@
     "lastVerified": "2026-12-04T10:39:45.672Z"
   },
   "argoproj-argo-workflows": {
-    "name": "argoproj/argo-workflows",
+    "name": "argo-workflows",
     "officialUrl": "https://github.com/argoproj/argo-workflows",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T13:02:10.978Z",
-    "lastVerified": "2026-12-05T13:02:10.978Z",
+    "lastChecked": "2026-12-06T10:22:39.555Z",
+    "lastVerified": "2026-12-06T10:22:39.555Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-argoproj-argo-workflows",
@@ -6500,7 +6500,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "cc0332b8"
   },
   "apache-incubator-pegasus": {
     "name": "incubator-pegasus",
@@ -8895,13 +8896,13 @@
     "officialUrl": "https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-02T11:19:02.466Z",
-    "lastVerified": "2026-12-02T11:19:02.466Z",
+    "lastChecked": "2026-12-06T10:22:34.608Z",
+    "lastVerified": "2026-12-06T10:22:34.608Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local",
-    "contentHash": "c7fa439a3860c9df153b913f82c61ea1e1815114b19ef54fd712b758f0aea7a8",
-    "promotedRulesCount": 0,
+    "contentHash": "52430e508ac615b55db0bc96a3f92508d8fde995498cf7e5093aa0b50ac0174f",
+    "promotedRulesCount": 3,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

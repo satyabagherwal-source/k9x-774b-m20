@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T09:58:57.405Z",
-  "total_cycles_completed": 15772,
-  "total_learnings_persisted": 15772,
-  "total_rules_promoted": 13646,
+  "last_updated": "2026-12-06T10:27:14.286Z",
+  "total_cycles_completed": 15774,
+  "total_learnings_persisted": 15774,
+  "total_rules_promoted": 13652,
   "history": [
-    {
-      "timestamp": "2026-12-05T18:08:53.745Z",
-      "repository": "black-forest-labs/FLUX.1-schnell",
-      "learningId": "learn-huggingface-black-forest-labs-flux-1-schnell",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T18:09:03.625Z",
-      "repository": "gardener/gardener",
-      "learningId": "learn-github-gardener-gardener",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T18:19:30.365Z",
       "repository": "MiniMaxAI/MiniMax-H3",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-06T09:58:57.405Z",
       "repository": "zeronsh/zeron",
       "learningId": "learn-github-zeronsh-zeron",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T10:26:46.278Z",
+      "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
+      "learningId": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T10:27:14.286Z",
+      "repository": "NervJS/taro",
+      "learningId": "learn-github-nervjs-taro",
       "promotedRulesCount": 3,
       "status": "PROMOTED"
     }

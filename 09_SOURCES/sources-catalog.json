@@ -1665,8 +1665,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local",
     "sourceVersion": "hf-nvidia-qwen3.8-flash-next-fp4-local",
     "license": "Open-Source",
-    "contentHash": "c7fa439a3860c9df153b913f82c61ea1e1815114b19ef54fd712b758f0aea7a8",
-    "lastHarvestedAt": "2026-12-02T11:19:03.197Z",
+    "contentHash": "52430e508ac615b55db0bc96a3f92508d8fde995498cf7e5093aa0b50ac0174f",
+    "lastHarvestedAt": "2026-12-06T10:26:46.272Z",
     "learningId": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local"
   },
   "hf-openmoss-team-moss-image-base": {
@@ -2393,10 +2393,10 @@
     "repository": "NervJS/taro",
     "platform": "github",
     "sourceUrl": "https://github.com/NervJS/taro",
-    "sourceVersion": "0881da7f",
+    "sourceVersion": "6b097905",
     "license": "NOASSERTION",
-    "contentHash": "5cdf039c58bb9de7f8a63c61296cf231e640a33bf4173a987b7e95c9fa47d586",
-    "lastHarvestedAt": "2026-12-03T19:07:41.175Z",
+    "contentHash": "fb57cc954fc2aa249595b1fec284c7b496dfa15fb7ba9a870ad339beefa1de79",
+    "lastHarvestedAt": "2026-12-06T10:27:14.280Z",
     "learningId": "learn-github-nervjs-taro"
   },
   "kubeedge-kubeedge": {

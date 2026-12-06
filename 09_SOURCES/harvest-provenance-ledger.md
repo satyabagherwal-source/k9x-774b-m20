@@ -16712,3 +16712,8 @@ Every entry in this ledger must capture:
 | `learn-dom-l-de9ccab7` | `project://zeronsh-zeron` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zeronsh-zeron-learnings.md` | 2026-12-06T10:00:07.272Z |
 | `learn-dom-i-8cefebb9` | `project://mattermost-mattermost` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mattermost-mattermost-learnings.md` | 2026-12-06T10:00:56.799Z |
 | `learn-dom-h-783dbb12` | `project://mattermost-mattermost` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mattermost-mattermost-learnings.md` | 2026-12-06T10:02:11.138Z |
+| `learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local` | `https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-06T10:26:46.272Z |
+| `learn-github-nervjs-taro` | `https://github.com/NervJS/taro` | `6b097905` | Multi-dimensional audit evidence | 2026-12-06T10:27:14.280Z |
+| `learn-dom-h-99c35b7c` | `project://hf-nvidia-qwen3.8-flash-next-fp4-local` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nvidia-qwen3.8-flash-next-fp4-local-learnings.md` | 2026-12-06T10:27:51.936Z |
+| `learn-dom-h-72c72d78` | `project://nervjs-taro` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nervjs-taro-learnings.md` | 2026-12-06T10:28:33.639Z |
+| `learn-dom-f-3a08eedb` | `project://nervjs-taro` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nervjs-taro-learnings.md` | 2026-12-06T10:29:24.200Z |

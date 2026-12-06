@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T10:02:12.918Z",
+  "last_updated": "2026-12-06T10:29:29.194Z",
   "total_verified_learnings": 9232,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31427,
+  "total_items": 31441,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213543,8 +213543,8 @@
       "slug": "nervjs-taro",
       "platform": "github",
       "source_url": "https://github.com/NervJS/taro",
-      "source_version": "0881da7f",
-      "content_hash": "5cdf039c58bb9de7f8a63c61296cf231e640a33bf4173a987b7e95c9fa47d586",
+      "source_version": "6b097905",
+      "content_hash": "fb57cc954fc2aa249595b1fec284c7b496dfa15fb7ba9a870ad339beefa1de79",
       "dossier_path": "07_PROJECT_LEARNING/nervjs-taro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nervjs-taro-learnings.md",
       "promoted_rules": [
@@ -213592,6 +213592,21 @@
           "number": 12078,
           "title": "cancel pending intersection observer registrations",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12605,
+          "title": "Temporal Scale Enforcement for Cross-Platform Timestamps",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12606,
+          "title": "Explicit Value Checking for Zero-Allowed Dimensional Descriptors",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12607,
+          "title": "Asynchronous Process Stream Drain Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213599,7 +213614,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T19:07:40.829Z",
+      "verified_at": "2026-12-06T10:27:13.961Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213641,10 +213656,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nervjs-taro-technical-construction-intelligence-nervjs-taro-core-invariants.md",
       "title": "Technical Construction Intelligence: NervJS/taro Core Invariants",
       "repository": "NervJS/taro",
-      "source_version": "0881da7f",
-      "content_hash": "f11f587f247417a299d858fb425e78e033fe05aba2d4425674d44d128da62b3d",
+      "source_version": "6b097905",
+      "content_hash": "fa6b3496b1d3b2a636d1b27890cb5820f5e868c06760ac7606ee09ec37e81783",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T19:07:41.855Z"
+      "persisted_at": "2026-12-06T10:27:15.336Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro",
@@ -213653,10 +213668,10 @@
       "relative_path": "08_VERIFICATION/nervjs-taro-verification-protocol-empirical-defect-shield-for-nervjs-taro.md",
       "title": "Verification Protocol: Empirical Defect Shield for NervJS/taro",
       "repository": "NervJS/taro",
-      "source_version": "0881da7f",
-      "content_hash": "cd27e533c6bdba8272a5eb874aad98ef14360fdfc1895a1e5cf4efad4a5b3bfb",
+      "source_version": "6b097905",
+      "content_hash": "0e2acd4db92154ef64a6ba614d2cb9f17d83a8b89b4ac2b97363581eb7ca45a2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T19:07:42.116Z"
+      "persisted_at": "2026-12-06T10:27:15.621Z"
     },
     "learn-github-rook-rook": {
       "learning_id": "learn-github-rook-rook",
@@ -214316,9 +214331,9 @@
       "title": "Technical Construction Intelligence: nervjs-taro-learnings Core Invariants",
       "repository": "nervjs-taro-learnings",
       "source_version": "HEAD",
-      "content_hash": "626771b5bd6c4470fb3d59f1f624a65f9452c846c02db9fb9f2497fd0b0347d6",
+      "content_hash": "1b4ee69011d016e6331c8bee232ec446df80d1b56c127898108c1ac5c1e9598a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T19:07:56.755Z"
+      "persisted_at": "2026-12-06T10:29:25.635Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro-learnings",
@@ -214328,9 +214343,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nervjs-taro-learnings",
       "repository": "nervjs-taro-learnings",
       "source_version": "HEAD",
-      "content_hash": "e421105b2f3e82b180be31c7a323825afcc8fb10835b8d7ec065005c909c558f",
+      "content_hash": "1d5e06ee822a69a83117dc1fca71c9ee38b95430ca0e39b3bb31914a7a4f8865",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T19:07:57.217Z"
+      "persisted_at": "2026-12-06T10:29:25.948Z"
     },
     "learn-github-krishhgg-insomnia": {
       "learning_id": "learn-github-krishhgg-insomnia",
@@ -233028,9 +233043,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "19972c1c41e806b85943318249132b17efa83b6df1d31247530e934525d3a3bb",
+      "content_hash": "47945cfb5a90ba244e553280d75de14b786ff4d6c998c8297f7f1ae3b0d64cd8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T07:59:23.297Z"
+      "persisted_at": "2026-12-06T10:29:27.414Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -233040,9 +233055,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "27db0a4fa3d0f9f46ee316577ed8548b4fdc065cd7f1f4b8106c0e42db6b0fc9",
+      "content_hash": "cd685a361a3baa5c3eabd9059562349370fb24d755ee60715d79c358be97f529",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T07:59:23.537Z"
+      "persisted_at": "2026-12-06T10:29:29.194Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -251994,7 +252009,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local",
       "source_version": "hf-nvidia-qwen3.8-flash-next-fp4-local",
-      "content_hash": "c7fa439a3860c9df153b913f82c61ea1e1815114b19ef54fd712b758f0aea7a8",
+      "content_hash": "52430e508ac615b55db0bc96a3f92508d8fde995498cf7e5093aa0b50ac0174f",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-qwen3.8-flash-next-fp4-local-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-qwen3.8-flash-next-fp4-local-learnings.md",
       "promoted_rules": [
@@ -252012,6 +252027,21 @@
           "number": 10867,
           "title": "Linear-Attention Recurrent State Boundary Retention Under Chunked Prefill",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12602,
+          "title": "Asynchronous Pinned Memory Offloading for Disproportionate Embedding Tables (PLE Invariant)",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12603,
+          "title": "Recurrent Attention Linear State Numerical Preservation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12604,
+          "title": "Lossless Compressed Scale Factor Decode Guard for NVFP4 Execution",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252019,7 +252049,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T11:19:02.896Z",
+      "verified_at": "2026-12-06T10:26:45.957Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -358427,13 +358457,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-W1P4-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-919T-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "4309d30fa3414e7951d98109667f86c858fa10204b3006dac21ba16d51de24f7",
+      "content_hash": "aeb1038648cf43d1e7322bfcce1e385e0415a9ea0debd048ae68a17727c8fd5f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T07:59:23.035Z"
+      "persisted_at": "2026-12-06T10:29:27.112Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -371729,9 +371759,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nvidia/Qwen3.8-Flash-Next-FP4-Local",
       "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
       "source_version": "hf-nvidia-qwen3.8-flash-next-fp4-local",
-      "content_hash": "4447f1cb8e96b64113f37600b5f0983a13a96427d61d82c2301aadbd11b5e156",
+      "content_hash": "f055819afef807f4e4bb9575acdd9cbd9a0f4d13f608105637bb436b4100d442",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T09:34:24.701Z"
+      "persisted_at": "2026-12-06T10:26:47.229Z"
     },
     "rule-10868": {
       "learning_id": "rule-10868",
@@ -371867,9 +371897,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hf-nvidia-qwen3.8-flash-next-fp4-local-learnings",
       "repository": "hf-nvidia-qwen3.8-flash-next-fp4-local-learnings",
       "source_version": "HEAD",
-      "content_hash": "19ccc3c79053b430023426187e256caecae7b93c453c8726de4b5c18957d98c9",
+      "content_hash": "82e4b9eefdc5ee5132123efe62e0dbb1bb67f6dcf08d86396759ad33154a470c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T09:35:10.664Z"
+      "persisted_at": "2026-12-06T10:27:53.525Z"
     },
     "rule-10871": {
       "learning_id": "rule-10871",
@@ -436374,6 +436404,186 @@
       "content_hash": "25ab477d2facefa5940f653d90dbe4dd7f91fab961b4528c8bf10711d073a23e",
       "domain_letter": "H",
       "persisted_at": "2026-12-06T10:00:10.330Z"
+    },
+    "rule-12602": {
+      "learning_id": "rule-12602",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12602,
+      "title": "Asynchronous Pinned Memory Offloading for Disproportionate Embedding Tables (PLE Invariant)",
+      "source_url": "https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local",
+      "source_version": "hf-nvidia-qwen3.8-flash-next-fp4-local",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T10:26:45.957Z"
+    },
+    "rule-12603": {
+      "learning_id": "rule-12603",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12603,
+      "title": "Recurrent Attention Linear State Numerical Preservation Invariant",
+      "source_url": "https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local",
+      "source_version": "hf-nvidia-qwen3.8-flash-next-fp4-local",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T10:26:45.957Z"
+    },
+    "rule-12604": {
+      "learning_id": "rule-12604",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12604,
+      "title": "Lossless Compressed Scale Factor Decode Guard for NVFP4 Execution",
+      "source_url": "https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local",
+      "source_version": "hf-nvidia-qwen3.8-flash-next-fp4-local",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T10:26:45.957Z"
+    },
+    "domain_intelligence-architecture-intelligence-nvidia-qwen3-8-flash-next-fp4-local-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-nvidia-qwen3-8-flash-next-fp4-local-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-nvidia-qwen3-8-flash-next-fp4-local-architecture-intelligence-nvidia-qwen3-8-.md",
+      "title": "Architecture Intelligence: nvidia/Qwen3.8-Flash-Next-FP4-Local Core Invariants",
+      "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
+      "source_version": "hf-nvidia-qwen3.8-flash-next-fp4-local",
+      "content_hash": "50121d609e2045b4b09153fb67572a51f6e085bf7c79a4c2e2b101b6b8f457a8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T10:26:46.948Z"
+    },
+    "rule-12605": {
+      "learning_id": "rule-12605",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12605,
+      "title": "Temporal Scale Enforcement for Cross-Platform Timestamps",
+      "source_url": "https://github.com/NervJS/taro",
+      "source_version": "6b097905",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T10:27:13.961Z"
+    },
+    "rule-12606": {
+      "learning_id": "rule-12606",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12606,
+      "title": "Explicit Value Checking for Zero-Allowed Dimensional Descriptors",
+      "source_url": "https://github.com/NervJS/taro",
+      "source_version": "6b097905",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T10:27:13.961Z"
+    },
+    "rule-12607": {
+      "learning_id": "rule-12607",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12607,
+      "title": "Asynchronous Process Stream Drain Invariant",
+      "source_url": "https://github.com/NervJS/taro",
+      "source_version": "6b097905",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T10:27:13.961Z"
+    },
+    "candidate_directive-temporal-scale-enforcement-for-cross-platform-timestamps": {
+      "item_id": "candidate_directive-temporal-scale-enforcement-for-cross-platform-timestamps",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8ZED-temporal-scale-enforcement-for-cross-platform-timestamps.md",
+      "title": "Temporal Scale Enforcement for Cross-Platform Timestamps",
+      "repository": "nervjs-taro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e1ef5aaa83d6d157362812e02657287356b93f10b04e14fabbe35f42f21d5e40",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T10:29:24.662Z"
+    },
+    "candidate_directive-explicit-value-checking-for-zero-allowed-dimensional-descriptors": {
+      "item_id": "candidate_directive-explicit-value-checking-for-zero-allowed-dimensional-descriptors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8ZED-explicit-value-checking-for-zero-allowed-dimensional-descriptors.md",
+      "title": "Explicit Value Checking for Zero-Allowed Dimensional Descriptors",
+      "repository": "nervjs-taro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2ec694094d575d29ac0e210372ff8f15727be14856fcb5fcfde6ab98dcfbde0b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T10:29:24.987Z"
+    },
+    "candidate_directive-asynchronous-process-stream-drain-invariant": {
+      "item_id": "candidate_directive-asynchronous-process-stream-drain-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8ZEE-asynchronous-process-stream-drain-invariant.md",
+      "title": "Asynchronous Process Stream Drain Invariant",
+      "repository": "nervjs-taro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4231c78db9253c2ec0ac6af48cbb04322bce6c091c23f118ac01495237c8557e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T10:29:25.310Z"
+    },
+    "candidate_directive-asynchronous-pinned-memory-offloading-for-disproportionate-embedding-tables-ple-": {
+      "item_id": "candidate_directive-asynchronous-pinned-memory-offloading-for-disproportionate-embedding-tables-ple-",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-705R-asynchronous-pinned-memory-offloading-for-disproportionate-embedding-tables-ple-.md",
+      "title": "Asynchronous Pinned Memory Offloading for Disproportionate Embedding Tables (PLE Invariant)",
+      "repository": "hf-nvidia-qwen3.8-flash-next-fp4-local-learnings",
+      "source_version": "HEAD",
+      "content_hash": "10386aaa0abdb22313d60d53dfdced7535b78c0083c39702b29900bd54c83436",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T10:27:52.348Z"
+    },
+    "candidate_directive-recurrent-attention-linear-state-numerical-preservation-invariant": {
+      "item_id": "candidate_directive-recurrent-attention-linear-state-numerical-preservation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7062-recurrent-attention-linear-state-numerical-preservation-invariant.md",
+      "title": "Recurrent Attention Linear State Numerical Preservation Invariant",
+      "repository": "hf-nvidia-qwen3.8-flash-next-fp4-local-learnings",
+      "source_version": "HEAD",
+      "content_hash": "38aceea21d2d6e38fd088a34c6d545ae6c0e6e9a76c20af14774ab7ce40c7231",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T10:27:52.634Z"
+    },
+    "candidate_directive-lossless-compressed-scale-factor-decode-guard-for-nvfp4-execution": {
+      "item_id": "candidate_directive-lossless-compressed-scale-factor-decode-guard-for-nvfp4-execution",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7063-lossless-compressed-scale-factor-decode-guard-for-nvfp4-execution.md",
+      "title": "Lossless Compressed Scale Factor Decode Guard for NVFP4 Execution",
+      "repository": "hf-nvidia-qwen3.8-flash-next-fp4-local-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6238efe9289ee388141d6faf8fd95aca57c35a4a51f05c51aeac9bad09e648d6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T10:27:52.934Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-nvidia-qwen3-8-flash-next-fp4-local-learnings-core-": {
+      "item_id": "domain_intelligence-architecture-intelligence-hf-nvidia-qwen3-8-flash-next-fp4-local-learnings-core-",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-nvidia-qwen3-8-flash-next-fp4-local-learnings-architecture-intelligence-hf-nv.md",
+      "title": "Architecture Intelligence: hf-nvidia-qwen3.8-flash-next-fp4-local-learnings Core Invariants",
+      "repository": "hf-nvidia-qwen3.8-flash-next-fp4-local-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f728edfd76fbc9087a7a2aeb28af565a33d27b6ef5eccaf2c0025af0a96d23fa",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T10:27:53.238Z"
     }
   },
   "ai-builder-brain": {

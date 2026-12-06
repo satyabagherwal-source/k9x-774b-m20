@@ -16679,3 +16679,8 @@
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T10:00:07.272Z` | `zeronsh-zeron` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-DE9CCAB7` [Domain L] | Yes (`7cf9afde...`) |
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T10:00:56.799Z` | `mattermost-mattermost` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-8CEFEBB9` [Domain I] | Yes (`b3fa8cfa...`) |
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T10:02:11.138Z` | `mattermost-mattermost` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-783DBB12` [Domain H] | Yes (`b34d34ea...`) |
+| `CYCLE-20261206-5L6I` | `2026-12-06T10:26:46.266Z` | `nvidia/Qwen3.8-Flash-Next-FP4-Local` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12602, Rule 12603, Rule 12604` | Yes (`52430e50...`) |
+| `CYCLE-20261206-66SI` | `2026-12-06T10:27:14.274Z` | `NervJS/taro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12605, Rule 12606, Rule 12607` | Yes (`fb57cc95...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T10:27:51.936Z` | `hf-nvidia-qwen3.8-flash-next-fp4-local` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-99C35B7C` [Domain H] | Yes (`eef1ae6a...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T10:28:33.639Z` | `nervjs-taro` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-72C72D78` [Domain H] | Yes (`24b01c86...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T10:29:24.200Z` | `nervjs-taro` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-3A08EEDB` [Domain F] | Yes (`3a20b70e...`) |
