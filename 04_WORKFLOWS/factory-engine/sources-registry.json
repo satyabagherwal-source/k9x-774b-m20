@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T06:54:41.916Z",
-    "lastVerified": "2026-12-06T06:54:41.916Z",
+    "lastChecked": "2026-12-06T07:06:13.210Z",
+    "lastVerified": "2026-12-06T07:06:13.210Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -233,9 +233,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-06T06:21:27.404Z",
+    "lastChecked": "2026-12-06T07:06:12.430Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-06T06:21:27.404Z"
+    "lastVerified": "2026-12-06T07:06:12.430Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -921,9 +921,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-06T02:00:53.240Z",
+    "lastChecked": "2026-12-06T07:06:07.290Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-06T02:00:53.240Z"
+    "lastVerified": "2026-12-06T07:06:07.290Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate",
@@ -1611,22 +1611,21 @@
     "revisionIdentifier": "f6fe07db"
   },
   "cachix-devenv": {
-    "name": "devenv",
+    "name": "cachix/devenv",
     "officialUrl": "https://github.com/cachix/devenv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T02:55:12.913Z",
-    "lastVerified": "2026-12-05T02:55:12.913Z",
+    "lastChecked": "2026-12-06T07:06:01.582Z",
+    "lastVerified": "2026-12-06T07:06:01.582Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cachix-devenv",
-    "contentHash": "bd78e180cf129acff96bbf6e21f3cea599152c3dd6c812d2565f480d58039be5",
+    "contentHash": "88f762db92be7bb59be308a88cc4d34443bcca1f36b15de3f77217d812c647a6",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "a025877b"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-viggle-qwen-image-2.1-viggle-turbo": {
     "name": "Viggle/Qwen-Image-2.1-viggle-turbo",
@@ -3108,12 +3107,12 @@
     "lastVerified": "2026-12-05T23:27:47.518Z"
   },
   "xerj-org-xerj": {
-    "name": "xerj-org/xerj",
+    "name": "xerj",
     "officialUrl": "https://github.com/xerj-org/xerj",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T08:28:15.240Z",
-    "lastVerified": "2026-12-05T08:28:15.240Z",
+    "lastChecked": "2026-12-06T07:06:10.045Z",
+    "lastVerified": "2026-12-06T07:06:10.045Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-xerj-org-xerj",
@@ -3122,7 +3121,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "6dc137b1"
   },
   "clementtsang-bottom": {
     "name": "ClementTsang/bottom",
@@ -5718,12 +5718,12 @@
     "lastVerified": "2026-12-04T07:08:04.044Z"
   },
   "diggerhq-digger": {
-    "name": "diggerhq/digger",
+    "name": "digger",
     "officialUrl": "https://github.com/diggerhq/digger",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T10:34:16.256Z",
-    "lastVerified": "2026-12-05T10:34:16.256Z",
+    "lastChecked": "2026-12-06T07:06:05.828Z",
+    "lastVerified": "2026-12-06T07:06:05.828Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-diggerhq-digger",
@@ -5732,7 +5732,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "b77c1832"
   },
   "trinodb-trino": {
     "name": "trinodb/trino",
@@ -8388,12 +8389,12 @@
     "officialUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-02T08:45:46.618Z",
-    "lastVerified": "2026-12-02T08:45:46.618Z",
+    "lastChecked": "2026-12-06T07:06:00.067Z",
+    "lastVerified": "2026-12-06T07:06:00.067Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-1b",
-    "contentHash": "b40f6938788e9c6951fa60a25a61223bf8721e889b38aa9ea9eb99dbb125212b",
+    "contentHash": "2259e4605426d2395ca2010fa262df627857b9920fc5574bcdd8e0b1572b2645",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -12729,14 +12730,14 @@
     "officialUrl": "https://github.com/GeoPortApp/GeoPort",
     "sourceType": "github",
     "technology": "HTML",
-    "lastChecked": "2026-12-03T17:01:23.412Z",
-    "lastVerified": "2026-12-03T17:01:23.412Z",
+    "lastChecked": "2026-12-06T07:06:07.471Z",
+    "lastVerified": "2026-12-06T07:06:07.471Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-geoportapp-geoport-desktop",
-    "contentHash": "6d805713ca086ac03d70916be2f593a7e5fccaeb6a842461c0fb47843aff2cf3",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 1,
+    "contentHash": "bb85f6b436946c2979410e4f65c26a51de22a935885f36633297e36359cad7a8",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

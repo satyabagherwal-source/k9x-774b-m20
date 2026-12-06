@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-KBRK",
-    "timestamp": "2026-12-04T17:34:47.696Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "b0ac5a8907ce9c9f4cd6fb44e25f574b218e3b2736d9c3612670008f9bf61528",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-KD4Y",
-    "timestamp": "2026-12-04T17:34:49.474Z",
-    "repository": "rqlite/rqlite",
-    "learningId": "learn-github-rqlite-rqlite",
-    "contentHash": "5ff753bc48c626d999242c088b9781e7b3562b4225dd94ec27f6fd4fba7a3d1e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-6P1L",
-    "timestamp": "2026-12-04T17:52:11.337Z",
-    "repository": "briaai/RMBG-3.0",
-    "learningId": "learn-huggingface-briaai-rmbg-3-0",
-    "contentHash": "9eceb7c3ec719b1e33aba6c00b853632fa69237a52150fed6a137188acff1bfc",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-6QLV",
     "timestamp": "2026-12-04T17:52:13.363Z",
     "repository": "codewhale-hq/Codewhale",
@@ -7490,6 +7445,51 @@
     "repository": "oshai/kotlin-logging",
     "learningId": "learn-github-oshai-kotlin-logging",
     "contentHash": "dc5c17191ffa66d5baf5ee689b52f43a9e86a724e07c0f6ff7e8a29c2278d5dc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-ZF2A",
+    "timestamp": "2026-12-06T07:06:01.090Z",
+    "repository": "openbmb/MiniCPM-V-4.7-1B",
+    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-1b",
+    "contentHash": "2259e4605426d2395ca2010fa262df627857b9920fc5574bcdd8e0b1572b2645",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-ZGZ1",
+    "timestamp": "2026-12-06T07:06:03.565Z",
+    "repository": "cachix/devenv",
+    "learningId": "learn-github-cachix-devenv",
+    "contentHash": "88f762db92be7bb59be308a88cc4d34443bcca1f36b15de3f77217d812c647a6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-ZLCQ",
+    "timestamp": "2026-12-06T07:06:09.242Z",
+    "repository": "GeoPortApp/geoport-desktop",
+    "learningId": "learn-github-geoportapp-geoport-desktop",
+    "contentHash": "bb85f6b436946c2979410e4f65c26a51de22a935885f36633297e36359cad7a8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

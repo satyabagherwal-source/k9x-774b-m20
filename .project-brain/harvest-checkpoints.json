@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T06:54:37.406Z",
+  "last_updated": "2026-12-06T07:06:09.260Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2141,14 +2141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openbmb-minicpm-v-4-7-1b",
-      "content_hash": "b40f6938788e9c6951fa60a25a61223bf8721e889b38aa9ea9eb99dbb125212b",
-      "verified_at": "2026-12-02T08:45:54.549Z",
+      "content_hash": "2259e4605426d2395ca2010fa262df627857b9920fc5574bcdd8e0b1572b2645",
+      "verified_at": "2026-12-06T07:06:01.106Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T08:45:54.549Z"
+      "last_updated": "2026-12-06T07:06:01.106Z"
     },
     "ccfos/nightingale": {
       "repository": "ccfos/nightingale",
@@ -4311,14 +4311,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cachix-devenv",
-      "content_hash": "bd78e180cf129acff96bbf6e21f3cea599152c3dd6c812d2565f480d58039be5",
-      "verified_at": "2026-12-03T18:57:25.959Z",
+      "content_hash": "88f762db92be7bb59be308a88cc4d34443bcca1f36b15de3f77217d812c647a6",
+      "verified_at": "2026-12-06T07:06:03.581Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T18:57:25.959Z"
+      "last_updated": "2026-12-06T07:06:03.581Z"
     },
     "pubkey/rxdb": {
       "repository": "pubkey/rxdb",
@@ -20661,14 +20661,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-geoportapp-geoport-desktop",
-      "content_hash": "6d805713ca086ac03d70916be2f593a7e5fccaeb6a842461c0fb47843aff2cf3",
-      "verified_at": "2026-12-03T17:01:24.474Z",
+      "content_hash": "bb85f6b436946c2979410e4f65c26a51de22a935885f36633297e36359cad7a8",
+      "verified_at": "2026-12-06T07:06:09.259Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T17:01:24.474Z"
+      "last_updated": "2026-12-06T07:06:09.259Z"
     },
     "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF": {
       "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",

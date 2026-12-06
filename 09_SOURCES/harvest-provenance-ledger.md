@@ -16665,3 +16665,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-autotrust-jev-35b` | `https://huggingface.co/autotrust/JEV-35B` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-06T06:42:43.434Z |
 | `learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-06T06:54:30.579Z |
 | `learn-github-oshai-kotlin-logging` | `https://github.com/oshai/kotlin-logging` | `e398364f` | Multi-dimensional audit evidence | 2026-12-06T06:54:37.393Z |
+| `learn-huggingface-openbmb-minicpm-v-4-7-1b` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-1B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-06T07:06:01.096Z |
+| `learn-github-cachix-devenv` | `https://github.com/cachix/devenv` | `6987ab28` | Multi-dimensional audit evidence | 2026-12-06T07:06:03.571Z |
+| `learn-github-geoportapp-geoport-desktop` | `https://github.com/GeoPortApp/GeoPort` | `c1028662` | Multi-dimensional audit evidence | 2026-12-06T07:06:09.248Z |

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T06:54:37.401Z",
-  "total_cycles_completed": 15742,
-  "total_learnings_persisted": 15742,
-  "total_rules_promoted": 13600,
+  "last_updated": "2026-12-06T07:06:09.255Z",
+  "total_cycles_completed": 15745,
+  "total_learnings_persisted": 15745,
+  "total_rules_promoted": 13602,
   "history": [
-    {
-      "timestamp": "2026-12-05T15:36:47.192Z",
-      "repository": "google/electra-base-discriminator",
-      "learningId": "learn-huggingface-google-electra-base-discriminator",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T15:47:50.629Z",
-      "repository": "google-bert/bert-base-uncased",
-      "learningId": "learn-huggingface-google-bert-bert-base-uncased",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T16:03:59.497Z",
-      "repository": "BAAI/bge-m3",
-      "learningId": "learn-huggingface-baai-bge-m3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T16:04:01.686Z",
       "repository": "ntex-rs/ntex",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-06T06:54:37.401Z",
       "repository": "oshai/kotlin-logging",
       "learningId": "learn-github-oshai-kotlin-logging",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T07:06:01.103Z",
+      "repository": "openbmb/MiniCPM-V-4.7-1B",
+      "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-1b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T07:06:03.578Z",
+      "repository": "cachix/devenv",
+      "learningId": "learn-github-cachix-devenv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T07:06:09.255Z",
+      "repository": "GeoPortApp/geoport-desktop",
+      "learningId": "learn-github-geoportapp-geoport-desktop",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -16632,3 +16632,6 @@
 | `CYCLE-20261206-5GMD` | `2026-12-06T06:42:43.429Z` | `autotrust/AutoTrust-Decider-Pro-35B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-35b-learnings.md` | Yes (`e4a05625...`) |
 | `CYCLE-20261206-KM99` | `2026-12-06T06:54:30.573Z` | `openbmb/MiniCPM-V-4.7-35B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-learnings.md` | Yes (`80cb90f8...`) |
 | `CYCLE-20261206-KRIK` | `2026-12-06T06:54:37.388Z` | `oshai/kotlin-logging` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12555` | Yes (`dc5c1719...`) |
+| `CYCLE-20261206-ZF2A` | `2026-12-06T07:06:01.090Z` | `openbmb/MiniCPM-V-4.7-1B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-1b-learnings.md` | Yes (`2259e460...`) |
+| `CYCLE-20261206-ZGZ1` | `2026-12-06T07:06:03.565Z` | `cachix/devenv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12556` | Yes (`88f762db...`) |
+| `CYCLE-20261206-ZLCQ` | `2026-12-06T07:06:09.242Z` | `GeoPortApp/geoport-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12557` | Yes (`bb85f6b4...`) |

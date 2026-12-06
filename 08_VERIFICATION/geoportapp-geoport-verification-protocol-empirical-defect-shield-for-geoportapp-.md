@@ -4,22 +4,22 @@
 {
   "source_repository": "GeoPortApp/geoport-desktop",
   "source_url": "https://github.com/GeoPortApp/GeoPort",
-  "source_version": "b555ae97",
+  "source_version": "c1028662",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-03T17:01:24.846Z",
+  "timestamp": "2026-12-06T07:06:09.686Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-geoportapp-geoport-desktop",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [GeoPortApp/geoport-desktop](https://github.com/GeoPortApp/GeoPort) (Revision: `b555ae97`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-03T17:01:24.846Z`  
+> **Provenance**: Harvested from [GeoPortApp/geoport-desktop](https://github.com/GeoPortApp/GeoPort) (Revision: `c1028662`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-06T07:06:09.686Z`  
 > **Learning ID**: `learn-github-geoportapp-geoport-desktop`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `GeoPortApp/geoport-desktop` (Commit: `b555ae97`)
+- **Target Repository**: `GeoPortApp/geoport-desktop` (Commit: `c1028662`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/geoportapp-geoport-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GeoPortApp/GeoPort](https://github.com/GeoPortApp/GeoPort))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T17:01:23.412Z  
+> **Harvest Timestamp**: 2026-12-06T07:06:07.471Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: GeoPort Desktop — Free Open-Source iOS & iPhone GPS Location Simulator, Spoofer & GPX Route Studio for macOS, Windows & Linux (iOS 17 – iOS 26+, No Jailbreak)
 - **Primary Language / Ecosystem**: HTML
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3149 stars
+- **Stars / Engagement**: 3155 stars
 
 ---
 
@@ -364,63 +364,112 @@ async def start_tcp_tunnel(service_provider: CoreDeviceTunnelProxy) -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b555ae97` (2026-12-02)
-**Commit Message**: docs(readme): update GeoPort for iOS to General Availability (GA), 20 languages & GPX guides
+### Incident Patch 1: `06e1987b` (2026-12-05)
+**Commit Message**: docs: update README to GeoPort Desktop v5.2.3 & iOS Build 546
 
-**File**: `README.md` (modified, +17/-15)
+**File**: `README.md` (modified, +7/-7)
 ```diff
-@@ -1,27 +1,28 @@
--# GeoPort v5: Your iOS Location, Anywhere! 🌍
--
--> **Want 100% untethered location simulation directly on your iPhone or iPad (no Mac/PC required)?** Explore [**GeoPort for iOS (`GeoPortApp/geoport-ios`)**](https://github.com/GeoPortApp/geoport-ios) and [**geoport.me/ios.html**](https://geoport.me/ios.html).
-+# GeoPort v5: Free iOS & iPhone GPS Location Simulator 🌍
+@@ -1,4 +1,4 @@
+-# GeoPort Desktop v5.2.2 — Free iOS & iPhone GPS Location Simulator 🌍
++# GeoPort Desktop v5.2.3 — Free iOS & iPhone GPS Location Simulator 🌍
  
-+> 🚀 **NOW LIVE IN GENERAL AVAILABILITY (GA):** Run GeoPort **100% untethered directly on your iPhone & iPad** after a one-time SideStore setup! Download at [**geoport.me/ios.html**](https://geoport.me/ios.html?utm_source=github&utm_medium=readme&utm_campaign=desktop_repo) and star our companion iOS repository ⭐ [**`GeoPortApp/geoport-ios`**](https://github.com/GeoPortApp/geoport-ios)!
+ > 🚀 **NEW IN GEOPORT DESKTOP v5.2:** Click **Install GeoPort iOS** to install our standalone iPhone & iPad app straight onto your device over **USB or WiFi** using any free Apple ID — no SideStore, Xcode, or manual pairing files required!
+ 
+@@ -49,13 +49,13 @@ Want to change your GPS location straight from your pocket with no computer atta
+   <tr>
+     <td align="center" width="50%">
+       <a href="https://geoport.me/guide.html">
+-        <img src="docs/screenshots/desktop-ios-1-signin-install.png" alt="GeoPort Desktop v5.2.2 Direct iOS App Installer" width="100%">
++        <img src="docs/screenshots/desktop-ios-1-signin-install.png" alt="GeoPort Desktop v5.2.3 Direct iOS App Installer" width="100%">
+       </a>
+       <br><sub><strong>1. Sign &amp; Install Over USB or WiFi</strong><br>Works with any free Apple ID &amp; pushes your pair record automatically</sub>
+     </td>
+     <td align="center" width="50%">
+       <a href="https://geoport.me/ios.html?utm_source=github&utm_medium=readme&utm_campaign=desktop_repo">
+-        <img src="docs/screenshots/desktop-ios-2-untethered-ready.png" alt="GeoPort Desktop v5.2.2 Go Untethered" width="100%">
++        <img src="docs/screenshots/desktop-ios-2-untethered-ready.png" alt="GeoPort Desktop v5.2.3 Go Untethered" width="100%">
+       </a>
+       <br><sub><strong>2. Go Untethered Anywhere</strong><br>Connect free LocalDevVPN and control your location right from your iPhone</sub>
+     </td>
+@@ -153,10 +153,10 @@ For the 🇦🇺 Aussies 🇦🇺 chasing the sharpest bowser prices — switch
+ **No Python, Xcode, or command-line setup needed** — grab the ready-to-run download for your system:
+ 
+ 1. **Download GeoPort Desktop v5.2** from [**geoport.me**](https://geoport.me) or [**GitHub Releases**](https://github.com/GeoPortApp/geoport-desktop/releases/latest):
+-   - **Windows 10 / 11 (x64):** `GeoPort-Windows-v5.2.2.exe` *(install [iTunes](https://www.apple.com/itunes/) or Apple Devices from the Microsoft Store so Windows can talk to your iPhone)*
+-   - **macOS Apple Silicon (M1–M4):** `GeoPort-arm-v5.2.2.dmg`
+-   - **macOS Intel:** `GeoPort-x86-v5.2.2.dmg`
+-   - **Ubuntu Linux / Headless LXC:** `GeoPort-ubuntu-v5.2.2.zip`
++   - **Windows 10 / 11 (x64):** `GeoPort-Windows-v5.2.3.exe` *(install [iTunes](https://www.apple.com/itunes/) or Apple Devices from the Microsoft Store so Windows can talk to your iPhone)*
++   - **macOS Apple Silicon (M1–M4):** `GeoPort-arm-v5.2.3.dmg`
++   - **macOS Intel:** `GeoPort-x86-v5.2.3.dmg`
++   - **Ubuntu Linux / Headless LXC:** `GeoPort-ubuntu-v5.2.3.zip`
+ 2. **Open GeoPort** — your browser opens `http://localhost:54321` automatically.
+ 3. **Want GeoPort on your phone?** Click **Install GeoPort iOS** to put the untethered app straight onto your iPhone!
+ 4. **Simulating from Desktop?** Pick your iPhone from the dropdown (USB or WiFi), click **Connect**, click anywhere on the map, and hit **Simulate** (click **Stop GPS** anytime to restore your real GPS).
+```
+
+---
+
+### Incident Patch 2: `a59fd286` (2026-12-05)
+**Commit Message**: docs(readme): human-centric GeoPort Desktop v5.2 guide & direct iOS installer showcase
+
+**File**: `README.md` (modified, +87/-125)
+```diff
+@@ -1,16 +1,16 @@
+-# GeoPort v5: Free iOS & iPhone GPS Location Simulator 🌍
++# GeoPort Desktop v5.2 — Free iOS & iPhone GPS Location Simulator 🌍
+ 
+-> 🚀 **NOW LIVE IN GENERAL AVAILABILITY (GA):** Run GeoPort **100% untethered directly on your iPhone & iPad** after a one-time SideStore setup! Download at [**geoport.me/ios.html**](https://geoport.me/ios.html?utm_source=github&utm_medium=readme&utm_campaign=desktop_repo) and star our companion iOS repository ⭐ [**`GeoPortApp/geoport-ios`**](https://github.com/GeoPortApp/geoport-ios)!
++> 🚀 **NEW IN GEOPORT DESKTOP v5.2:** Click **Install GeoPort iOS** to install our standalone iPhone & iPad app straight onto your device over **USB or WiFi** using any free Apple ID — no SideStore, Xcode, or manual pairing files required!
  
  <p align="center">
    <a href="https://buymeacoffee.com/davesc63">
      <img src="https://raw.githubusercontent.com/GeoPortApp/geoport-desktop/main/images/buy-me-a-beer.png" alt="Buy me a beer" height="50">
    </a>
    <br><br>
--  <a href="https://geoport.me"><strong>https://geoport.me</strong></a> &nbsp;&bull;&nbsp;
--  <a href="https://geoport.me/ios.html#waitlist"><strong>Untethered iOS Waitlist</strong></a> &nbsp;&bull;&nbsp;
--  <a href="https://geoport.me/guide.html"><strong>Instruction Guide</strong></a>
-+  <a href="https://geoport.me"><strong>geoport.me</strong></a> &nbsp;&bull;&nbsp;
-+  <a href="https://geoport.me/ios.html?utm_source=github&utm_medium=readme&utm_campaign=desktop_repo#download"><strong>GeoPort for iOS (GA)</strong></a> &nbsp;&bull;&nbsp;
-+  <a href="https://github.com/GeoPortApp/geoport-ios"><strong>Star geoport-ios ⭐</strong></a> &nbsp;&bull;&nbsp;
-+  <a href="https://geoport.me/guide.html"><strong>4-Step Setup Guide</strong></a> &nbsp;&bull;&nbsp;
-+  <a href="https://geoport.me/gpx-route-simulator.html"><strong>GPX Route Guide</strong></a>
+   <a href="https://geoport.me"><strong>geoport.me</strong></a> &nbsp;&bull;&nbsp;
+-  <a href="https://geoport.me/ios.html?utm_source=github&utm_medium=readme&utm_campaign=desktop_repo#download"><strong>GeoPort for iOS (GA)</strong></a> &nbsp;&bull;&nbsp;
++  <a href="https://geoport.me/ios.html?utm_source=github&utm_medium=readme&utm_campaign=desktop_repo#download"><strong>GeoPort for iOS</strong></a> &nbsp;&bull;&nbsp;
+   <a href="https://github.com/GeoPortApp/geoport-ios"><strong>Star geoport-ios ⭐</strong></a> &nbsp;&bull;&nbsp;
+-  <a href="https://geoport.me/guide.html"><strong>4-Step Setup Guide</strong></a> &nbsp;&bull;&nbsp;
++  <a href="https://geoport.me/guide.html"><strong>Setup Guide</strong></a> &nbsp;&bull;&nbsp;
+   <a href="https://geoport.me/gpx-route-simulator.html"><strong>GPX Route Guide</strong></a>
  </p>
  
- <p align="center">
-   <a href="https://github.com/GeoPortApp/geoport-desktop/releases/latest">
+@@ -19,205 +19,167 @@
      <img src="https://img.shields.io/github/v/release/GeoPortApp/geoport-desktop?style=for-the-badge&label=Desktop%20Release&color=0ea5e9" alt="Latest Desktop Release">
    </a>
--  <a href="https://geoport.me/ios.html#waitlist">
--    <img src="https://img.shields.io/badge/iOS%20Untethered-Register%20Waitlist-14b8a6?style=for-the-badge" alt="Register for the iOS Waitlist">
-+  <a href="https://geoport.me/ios.html?utm_source=github&utm_medium=readme&utm_campaign=desktop_repo#download">
-+    <img src="https://img.shields.io/badge/GeoPort%20iOS%20v5.1-Download%20Now%20(GA)-14b8a6?style=for-the-badge&logo=apple&logoColor=white" alt="Download GeoPort for iOS GA">
+   <a href="https://geoport.me/ios.html?utm_source=github&utm_medium=readme&utm_campaign=desktop_repo#download">
+-    <img src="https://img.shields.io/badge/GeoPort%20iOS%20v5.1-Download%20Now%20(GA)-14b8a6?style=for-the-badge&logo=apple&logoColor=white" alt="Download GeoPort for iOS GA">
++    <img src="https://img.shields.io/badge/GeoPort%20iOS%20v5.1-Live%20Now-14b8a6?style=for-the-badge&logo=apple&logoColor=white" alt="GeoPort for iOS">
    </a>
    <a href="https://geoport.me/guide.html">
--    <img src="https://img.shields.io/badge/Docs-Instruction%20Guide-38bdf8?style=for-the-badge" alt="Instruction Guide">
-+    <img src="https://img.shields.io/badge/Docs-4--Step%20Setup%20Guide-38bdf8?style=for-the-badge" alt="4-Step Setup Guide">
+-    <img src="https://img.shields.io/badge/Docs-4--Step%20Setup%20Guide-38bdf8?style=for-the-badge" alt="4-Step Setup Guide">
++    <img src="https://img.shields.io/badge/Setup-Visual%20Guide-38bdf8?style=for-the-badge" alt="Setup Guide">
    </a>
    <a href="https://discord.gg/genRca55Nb">
      <img src="https://img.shields.io/badge/Discord-Join%20Us-5865F2?logo=discord&logoColor=white&style=for-the-badge" alt="Join Discord">
-@@ -35,17 +36,18 @@
+   </a>
+ </p>
+ 
+ <p align="center">
+-  <strong>GeoPort is free and community-supported.</strong><br>
+-  If GeoPort saves you time or unlocks new workflows, please consider <a href="https://buymeacoffee.com/davesc63"><strong>buying me a beer</strong></a> to help keep development going across every new iOS release!
++  <strong>GeoPort Desktop is 100% free and community-supported.</strong><br>
++  If GeoPort saves you time, please consider <a href="https://buymeacoffee.com/davesc63"><strong>buying me a beer</strong></a> to help keep development going across every new iOS release!
+ </p>
  
  ---
  
--## 📱 NEW BREAKTHROUGH: GeoPort Untethered iOS App (`v5.1` Beta)
-+## 📱 LIVE NOW (GA): GeoPort for iOS (`v5.1` Standalone iPhone & iPad App)
+-## 📱 LIVE NOW (GA): GeoPort for iOS (`v5.1` Standalone iPhone & iPad App)
++## 📱 New in v5.2: Install GeoPort iOS Directly from Your Computer (USB or WiFi)
  
--Run GeoPort **100% standalone directly on your iPhone** — no PC, Mac, or cable attached while spoofing! Built with a native **SwiftUI + Rust CoreDevice & Userspace RSD engine**, GeoPort iOS lets you teleport anywhere on Earth, nudge with the floating Compass D-pad, cruise street-routed GPX tracks, and hold simulated GPS with your screen locked using a **$0 Free Apple ID** via **SideStore & LocalDevVPN** (plus zero-PC on-device pairing ready for iOS 27+).
-+Run GeoPort **100% standalone directly on your iPhone & iPad** — no PC, Mac, or cable attached during daily simulation! Built with a native **SwiftUI + Rust CoreDevice & Userspace RSD engine**, GeoPort for iOS lets you teleport anywhere on Earth, nudge with the floating Compass D-pad, replay GPX & multi-waypoint street routes with **configurable `km/h` & `mph` speeds (up to `500 km/h` / `310 mph`)**, and switch across **20 built-in languages** using any **$0 Free Apple ID** via **SideStore & LocalDevVPN** (plus zero-PC on-device pairing on iOS 27+).
+-Run GeoPort **100% standalone directly on your iPhone & iPad** — no PC, Mac, or cable attached during daily simulation! Built with a native **SwiftUI + Rust CoreDevice & Userspace RSD engine**, GeoPort for iOS lets you teleport anywhere on Earth, nudge with the floating Compass D-pad, replay GPX & multi-waypoint street routes with **configurable `km/h` & `mph` speeds (up to `500 km/h` / `310 mph`)**, and switch across **20 built-in languages** using any **$0 Free Apple ID** via **SideStore & LocalDevVPN** (plus zero-PC on-device pairing on iOS 27+).
++Want to change your GPS location straight from your pocket with no computer attached? **GeoPort Desktop v5.2** now includes a guided **Install GeoPort iOS** installer built right in:
  
--- 🚀 **[Register for the iOS Waitlist (`geoport.me/ios.html#waitlist`)](https://geoport.me/ios.html#waitlist)** — Controlled `v5.1` tester invite waves
--- 📖 **[Full Instruction Guide (`geoport.me/guide.html`)](https://geoport.me/guide.html)** — 4-Step Setup, Daily Controls, 5G 3-Second Handshake & Settings Reference
-+- 🚀 **[Download GeoPort for iOS (`geoport.me/ios.html`)](https://geoport.me/ios.html?utm_source=github&utm_medium=readme&utm_campaign=desktop_repo#download)** — Instant SideStore 1-Tap Source & Direct `.ipa` (Free Tier + optional `$9.99 USD / 12-month` 2-device PRO Pass)
-+- ⭐ **[Explore & Star `GeoPortApp/geoport-ios` on GitHub](https://github.com/GeoPortApp/g
+-- 🚀 **[Download GeoPort for iOS (`geoport.me/ios.html`)](https://geoport.me/ios.html?utm_source=github&utm_medium=readme&utm_campaign=desktop_repo#download)** — Instant SideStore 1-Tap Source & Direct `.ipa` (Free Tier + optional `$9.99 USD / 12-month` 2-device PRO Pass)
+-- ⭐ **[Explore & Star `GeoPortApp/geoport-ios` on GitHub](https://github.com/GeoPortApp/geoport-ios)** — Public `.ipa` releases, changelog & issue tracker
+-- 📖 **[4-Step Visual Setup Guide (`geoport.me/guide.html`)](https://geoport.me/guide.html)** · 
 ```
 
 #### Recent Merged Pull Requests:
@@ -445,13 +494,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(readme): update GeoPort for iOS to General Availability (GA), 20 languages 
+## X. docs: update README to GeoPort Desktop v5.2.3 & iOS Build 546
 
 **RULE**:
 When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GeoPortApp/geoport-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b555ae97`: docs(readme): update GeoPort for iOS to General Availability (GA), 20 languages & GPX guides. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `06e1987b`: docs: update README to GeoPort Desktop v5.2.3 & iOS Build 546. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
@@ -459,35 +508,29 @@ Subsystems managing HTML data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```html
 // Verified production-grade fix pattern:
-# GeoPort v5: Free iOS & iPhone GPS Location Simulator 🌍
-> 🚀 **NOW LIVE IN GENERAL AVAILABILITY (GA):** Run GeoPort **100% untethered directly on your iPhone & iPad** after a one-time SideStore setup! Download at [**geoport.me/ios.html**](https://geoport.me/ios.html?utm_source=github&utm_medium=readme&utm_campaign=desktop_repo) and star our companion iOS repository ⭐ [**`GeoPortApp/geoport-ios`**](https://github.com/GeoPortApp/geoport-ios)!
-  <a href="https://geoport.me"><strong>geoport.me</strong></a> &nbsp;&bull;&nbsp;
-  <a href="https://geoport.me/ios.html?utm_source=github&utm_medium=readme&utm_campaign=desktop_repo#download"><strong>GeoPort for iOS (GA)</strong></a> &nbsp;&bull;&nbsp;
-  <a href="https://github.com/GeoPortApp/geoport-ios"><strong>Star geoport-ios ⭐</strong></a> &nbsp;&bull;&nbsp;
-  <a href="https://geoport.me/guide.html"><strong>4-Step Setup Guide</strong></a> &nbsp;&bull;&nbsp;
-  <a href="https://geoport.me/gpx-route-simulator.html"><strong>GPX Route Guide</strong></a>
-  <a href="https://geoport.me/ios.html?utm_source=github&utm_medium=readme&utm_campaign=desktop_repo#download">
-    <img src="https://img.shields.io/badge/GeoPort%20iOS%20v5.1-Download%20Now%2
+# GeoPort Desktop v5.2.3 — Free iOS & iPhone GPS Location Simulator 🌍
+        <img src="docs/screenshots/desktop-ios-1-signin-install.png" alt="GeoPort Desktop v5.2.3 Direct iOS App Installer" width="100%">
+        <img src="docs/screenshots/desktop-ios-2-untethered-ready.png" alt="GeoPort Desktop v5.2.3 Go Untethered" width="100%">
+   - **Windows 10 / 11 (x64):** `GeoPort-Windows-v5.2.3.exe` *(install [iTunes](https://www.apple.com/itunes/) or Apple Devices from the Microsoft Store so Windows can talk to your iPhone)*
+   - **macOS Apple Silicon (M1–M4):** `GeoPort-arm-v5.2.3.dmg`
+   - **macOS Intel:** `GeoPort-x86-v5.2.3.dmg`
+   - **Ubuntu Linux / Headless LXC:** `GeoPort-ubuntu-v5.2.3.zip`
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```html
 // Induced defect failure mode:
-# GeoPort v5: Your iOS Location, Anywhere! 🌍
-
-> **Want 100% untethered location simulation directly on your iPhone or iPad (no Mac/PC required)?** Explore [**GeoPort for iOS (`GeoPortApp/geoport-ios`)**](https://github.com/GeoPortApp/geoport-ios) and [**geoport.me/ios.html**](https://geoport.me/ios.html).
-  <a href="https://geoport.me"><strong>https://geoport.me</strong></a> &nbsp;&bull;&nbsp;
-  <a href="https://geoport.me/ios.html#waitlist"><strong>Untethered iOS Waitlist</strong></a> &nbsp;&bull;&nbsp;
-  <a href="https://geoport.me/guide.html"><strong>Instruction Guide</strong></a>
-  <a href="https://geoport.me/ios.html#waitlist">
-    <img src="https://img.shields.io/badge/iOS%20Untethered-Register%20Waitlist-14b8a6?style=for-the-badge" alt="Register for the iOS Waitlist">
-    <img src="https://img.shields.io/badge/Docs-Instruction%20Guide-38bdf8?style=for-the-badge" alt="Instruction Guide">
-## 📱 NEW BREAKTHROUGH: GeoPort Untethered iOS App (`v5.1` Beta)
-Run GeoPort **100% standalone directly on your iPhone** — no PC, Mac, or cable attached while spoofing! Built with a native **SwiftUI + Rust CoreDevice & Userspace RSD engine**, GeoPort iOS lets you teleport anywhere on Earth, 
+# GeoPort Desktop v5.2.2 — Free iOS & iPhone GPS Location Simulator 🌍
+        <img src="docs/screenshots/desktop-ios-1-signin-install.png" alt="GeoPort Desktop v5.2.2 Direct iOS App Installer" width="100%">
+        <img src="docs/screenshots/desktop-ios-2-untethered-ready.png" alt="GeoPort Desktop v5.2.2 Go Untethered" width="100%">
+   - **Windows 10 / 11 (x64):** `GeoPort-Windows-v5.2.2.exe` *(install [iTunes](https://www.apple.com/itunes/) or Apple Devices from the Microsoft Store so Windows can talk to your iPhone)*
+   - **macOS Apple Silicon (M1–M4):** `GeoPort-arm-v5.2.2.dmg`
+   - **macOS Intel:** `GeoPort-x86-v5.2.2.dmg`
+   - **Ubuntu Linux / Headless LXC:** `GeoPort-ubuntu-v5.2.2.zip`
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b555ae97` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `06e1987b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

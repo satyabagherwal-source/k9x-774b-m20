@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T06:54:47.832Z",
+  "last_updated": "2026-12-06T07:06:19.708Z",
   "total_records": 3465,
   "domains": {
     "A": {
@@ -20106,8 +20106,8 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-V-4.7-1B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-1b-research-knowledge-intelligence-openbmb-minicpm-v-4-.md",
       "repository": "openbmb/MiniCPM-V-4.7-1B",
-      "content_hash": "46148b24769ae5f4d3ffffec55972e92e167037cbea18747d78cfb5a5ebfb3a8",
-      "created_at": "2026-12-02T08:45:54.798Z"
+      "content_hash": "30ee555902c5e16bdc03fba9ec714aee719ecf2e01b7b9ce4a811cb35faacf7b",
+      "created_at": "2026-12-06T07:06:01.486Z"
     },
     "domain_intelligence-architecture-intelligence-cachix-devenv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-cachix-devenv-core-invariants",
@@ -20115,8 +20115,8 @@
       "title": "Architecture Intelligence: cachix/devenv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-cachix-devenv-architecture-intelligence-cachix-devenv-core-invariants.md",
       "repository": "cachix/devenv",
-      "content_hash": "8c74039f646b01a217ba4f537706ea6127081ffddd9c968442357ea22c8e6add",
-      "created_at": "2026-12-03T18:57:26.532Z"
+      "content_hash": "c0c876cb9194bfe0aab7a3d66ddfb14bf3aebc1da818621f9c35466de742cea1",
+      "created_at": "2026-12-06T07:06:04.358Z"
     },
     "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-core-invariants",
@@ -20133,8 +20133,8 @@
       "title": "Architecture Intelligence: cachix-devenv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-cachix-devenv-learnings-architecture-intelligence-cachix-devenv-learnings-core-i.md",
       "repository": "cachix-devenv-learnings",
-      "content_hash": "398484e6afa4d2ddbfcacbb7882687afc36fb3f33fa0a467378129eae68b2b8a",
-      "created_at": "2026-12-03T18:57:46.487Z"
+      "content_hash": "f1af8e009ec0e88d6989b928fe0d404cfbda2e3ae2e8e8d1e855c8a87eaf481f",
+      "created_at": "2026-12-06T07:06:16.048Z"
     },
     "DOM-D-B43360BC": {
       "record_id": "DOM-D-B43360BC",
@@ -20184,8 +20184,8 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-v-4.7-1b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-1b-learnings-research-knowledge-intelligence-hf-openbmb.md",
       "repository": "hf-openbmb-minicpm-v-4.7-1b-learnings",
-      "content_hash": "e9033f1c8716e5d55883c587ab582850da198b86c48b643d1a2c65fbd2bcc1da",
-      "created_at": "2026-12-02T08:46:07.489Z"
+      "content_hash": "4e701cdd9c16d68df8c80d8a551878ddd71dec8471acfcc9c9baac9825b0a9ba",
+      "created_at": "2026-12-06T07:06:17.114Z"
     },
     "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva",
@@ -47976,8 +47976,8 @@
       "title": "Content & Information Intelligence: geoportapp-geoport-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-geoportapp-geoport-learnings-content-information-intelligence-geoportapp-geoport.md",
       "repository": "geoportapp-geoport-learnings",
-      "content_hash": "b7d604026b520fbd77306ef4a134c01beb54fa03bd67c626a935bdcc503494b6",
-      "created_at": "2026-12-03T17:01:39.813Z"
+      "content_hash": "56b359ba575421dabca9d80ee4af0a72f4b0de55274a70603b03fdff07270ccc",
+      "created_at": "2026-12-06T07:06:19.708Z"
     },
     "domain_intelligence-architecture-intelligence-apache-maka-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-apache-maka-core-invariants",
@@ -56050,8 +56050,8 @@
       "title": "Content & Information Intelligence: GeoPortApp/geoport-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-geoportapp-geoport-content-information-intelligence-geoportapp-geoport-desktop-c.md",
       "repository": "GeoPortApp/geoport-desktop",
-      "content_hash": "e4fa767dc33bd83fd3739c04d2f87ffa4eb71e841cd8af8d774abdd8fad0d8b7",
-      "created_at": "2026-12-03T17:01:25.172Z"
+      "content_hash": "348bbe3834ebed333c75a9e0084e286eaddc3b11706013ecda8b5b8bb4b1b151",
+      "created_at": "2026-12-06T07:06:10.020Z"
     },
     "domain_intelligence-product-intelligence-argoproj-argo-workflows-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-argoproj-argo-workflows-core-invariants",

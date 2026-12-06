@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T06:54:44.464Z",
+  "updated_at": "2026-12-06T07:06:18.799Z",
   "stats": {
-    "total_discovered": 14853,
-    "approved_pending_harvest": 14116,
+    "total_discovered": 14862,
+    "approved_pending_harvest": 14124,
     "harvested_count": 0,
-    "rejected_count": 737,
+    "rejected_count": 738,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14117,
+      "COMMUNITY_AND_EXPERT": 14126,
       "OFFICIAL_DOCUMENTATION": 424,
       "STANDARDS_AND_SPECIFICATIONS": 191,
       "ENGINEERING_BLOGS": 8,
@@ -321637,6 +321637,197 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oshai-kotlin-logging-learnings.md",
         "fileName": "oshai-kotlin-logging-learnings.md"
+      }
+    },
+    "SRC-2B33E6C31038": {
+      "id": "SRC-2B33E6C31038",
+      "url": "https://github.com/NaturalIntelligence/fast-xml-parser/releases",
+      "title": "https://github.com/NaturalIntelligence/fast-xml-parser/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T07:06:14.205Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cachix-devenv-learnings.md",
+        "fileName": "cachix-devenv-learnings.md"
+      }
+    },
+    "SRC-85A14F5F07F9": {
+      "id": "SRC-85A14F5F07F9",
+      "url": "https://github.com/NaturalIntelligence/fast-xml-parser/blob/master/CHANGELOG.md",
+      "title": "https://github.com/NaturalIntelligence/fast-xml-parser/blob/master/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T07:06:14.365Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cachix-devenv-learnings.md",
+        "fileName": "cachix-devenv-learnings.md"
+      }
+    },
+    "SRC-57115BB447DE": {
+      "id": "SRC-57115BB447DE",
+      "url": "https://github.com/NaturalIntelligence/fast-xml-parser/compare/v5.12.0...v5.12.1",
+      "title": "https://github.com/NaturalIntelligence/fast-xml-parser/compare/v5.12.0...v5.12.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T07:06:14.519Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cachix-devenv-learnings.md",
+        "fileName": "cachix-devenv-learnings.md"
+      }
+    },
+    "SRC-3BF9D1D8758F": {
+      "id": "SRC-3BF9D1D8758F",
+      "url": "https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-5.12.0.tgz",
+      "title": "https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-5.12.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T07:06:14.821Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cachix-devenv-learnings.md",
+        "fileName": "cachix-devenv-learnings.md"
+      }
+    },
+    "SRC-A47EFF42894B": {
+      "id": "SRC-A47EFF42894B",
+      "url": "https://registry.npmjs.org/xml-naming/-/xml-naming-0.3.0.tgz",
+      "title": "https://registry.npmjs.org/xml-naming/-/xml-naming-0.3.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T07:06:15.038Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cachix-devenv-learnings.md",
+        "fileName": "cachix-devenv-learnings.md"
+      }
+    },
+    "SRC-42EEBE286DD8": {
+      "id": "SRC-42EEBE286DD8",
+      "url": "https://registry.npmjs.org/xml-naming/-/xml-naming-0.3.1.tgz",
+      "title": "https://registry.npmjs.org/xml-naming/-/xml-naming-0.3.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T07:06:15.212Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cachix-devenv-learnings.md",
+        "fileName": "cachix-devenv-learnings.md"
+      }
+    },
+    "SRC-2F9B6C932300": {
+      "id": "SRC-2F9B6C932300",
+      "url": "http://localhost:54321`",
+      "title": "http://localhost:54321`",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-06T07:06:18.030Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
+        "fileName": "geoportapp-geoport-learnings.md"
+      }
+    },
+    "SRC-BB326EB1D2F2": {
+      "id": "SRC-BB326EB1D2F2",
+      "url": "https://img.shields.io/badge/GeoPort%20iOS%20v5.1-Live%20Now-14b8a6?style=for-the-badge&logo=apple&logoColor=white",
+      "title": "https://img.shields.io/badge/GeoPort%20iOS%20v5.1-Live%20Now-14b8a6?style=for-the-badge&logo=apple&logoColor=white",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T07:06:18.567Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
+        "fileName": "geoportapp-geoport-learnings.md"
+      }
+    },
+    "SRC-2D358B2F7240": {
+      "id": "SRC-2D358B2F7240",
+      "url": "https://img.shields.io/badge/Setup-Visual%20Guide-38bdf8?style=for-the-badge",
+      "title": "https://img.shields.io/badge/Setup-Visual%20Guide-38bdf8?style=for-the-badge",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T07:06:18.799Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
+        "fileName": "geoportapp-geoport-learnings.md"
       }
     }
   }

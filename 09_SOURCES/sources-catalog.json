@@ -1375,8 +1375,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B",
     "sourceVersion": "hf-openbmb-minicpm-v-4.7-1b",
     "license": "Open-Source",
-    "contentHash": "b40f6938788e9c6951fa60a25a61223bf8721e889b38aa9ea9eb99dbb125212b",
-    "lastHarvestedAt": "2026-12-02T08:45:54.541Z",
+    "contentHash": "2259e4605426d2395ca2010fa262df627857b9920fc5574bcdd8e0b1572b2645",
+    "lastHarvestedAt": "2026-12-06T07:06:01.096Z",
     "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-1b"
   },
   "ccfos-nightingale": {
@@ -2783,10 +2783,10 @@
     "repository": "cachix/devenv",
     "platform": "github",
     "sourceUrl": "https://github.com/cachix/devenv",
-    "sourceVersion": "a025877b",
+    "sourceVersion": "6987ab28",
     "license": "Apache-2.0",
-    "contentHash": "bd78e180cf129acff96bbf6e21f3cea599152c3dd6c812d2565f480d58039be5",
-    "lastHarvestedAt": "2026-12-03T18:57:25.950Z",
+    "contentHash": "88f762db92be7bb59be308a88cc4d34443bcca1f36b15de3f77217d812c647a6",
+    "lastHarvestedAt": "2026-12-06T07:06:03.571Z",
     "learningId": "learn-github-cachix-devenv"
   },
   "pubkey-rxdb": {
@@ -13603,10 +13603,10 @@
     "repository": "GeoPortApp/geoport-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/GeoPortApp/GeoPort",
-    "sourceVersion": "b555ae97",
+    "sourceVersion": "c1028662",
     "license": "GPL-3.0",
-    "contentHash": "6d805713ca086ac03d70916be2f593a7e5fccaeb6a842461c0fb47843aff2cf3",
-    "lastHarvestedAt": "2026-12-03T17:01:24.371Z",
+    "contentHash": "bb85f6b436946c2979410e4f65c26a51de22a935885f36633297e36359cad7a8",
+    "lastHarvestedAt": "2026-12-06T07:06:09.248Z",
     "learningId": "learn-github-geoportapp-geoport-desktop"
   },
   "oracle-devrel-oracle-ai-developer-hub": {

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T06:54:48.431Z",
+  "last_updated": "2026-12-06T07:06:20.047Z",
   "total_verified_learnings": 9232,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31294,
+  "total_items": 31300,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -248105,7 +248105,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B",
       "source_version": "hf-openbmb-minicpm-v-4.7-1b",
-      "content_hash": "b40f6938788e9c6951fa60a25a61223bf8721e889b38aa9ea9eb99dbb125212b",
+      "content_hash": "2259e4605426d2395ca2010fa262df627857b9920fc5574bcdd8e0b1572b2645",
       "dossier_path": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-1b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-1b-learnings.md",
       "promoted_rules": [],
@@ -248114,7 +248114,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T08:45:54.225Z",
+      "verified_at": "2026-12-06T07:06:00.682Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248131,9 +248131,9 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-V-4.7-1B Core Invariants",
       "repository": "openbmb/MiniCPM-V-4.7-1B",
       "source_version": "hf-openbmb-minicpm-v-4.7-1b",
-      "content_hash": "46148b24769ae5f4d3ffffec55972e92e167037cbea18747d78cfb5a5ebfb3a8",
+      "content_hash": "30ee555902c5e16bdc03fba9ec714aee719ecf2e01b7b9ce4a811cb35faacf7b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T08:45:54.798Z"
+      "persisted_at": "2026-12-06T07:06:01.486Z"
     },
     "learn-github-cachix-devenv": {
       "learning_id": "learn-github-cachix-devenv",
@@ -248143,8 +248143,8 @@
       "slug": "cachix-devenv",
       "platform": "github",
       "source_url": "https://github.com/cachix/devenv",
-      "source_version": "a025877b",
-      "content_hash": "bd78e180cf129acff96bbf6e21f3cea599152c3dd6c812d2565f480d58039be5",
+      "source_version": "6987ab28",
+      "content_hash": "88f762db92be7bb59be308a88cc4d34443bcca1f36b15de3f77217d812c647a6",
       "dossier_path": "07_PROJECT_LEARNING/cachix-devenv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cachix-devenv-learnings.md",
       "promoted_rules": [
@@ -248197,6 +248197,11 @@
           "number": 12075,
           "title": "Redact SecretSpec values in interactive PTY shells",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12556,
+          "title": "bump fast-xml-parser from 5.12.0 to 5.12.1 in /docs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248204,7 +248209,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T18:57:25.630Z",
+      "verified_at": "2026-12-06T07:06:03.175Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248246,10 +248251,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-cachix-devenv-architecture-intelligence-cachix-devenv-core-invariants.md",
       "title": "Architecture Intelligence: cachix/devenv Core Invariants",
       "repository": "cachix/devenv",
-      "source_version": "a025877b",
-      "content_hash": "8c74039f646b01a217ba4f537706ea6127081ffddd9c968442357ea22c8e6add",
+      "source_version": "6987ab28",
+      "content_hash": "c0c876cb9194bfe0aab7a3d66ddfb14bf3aebc1da818621f9c35466de742cea1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T18:57:26.532Z"
+      "persisted_at": "2026-12-06T07:06:04.358Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv",
@@ -248258,10 +248263,10 @@
       "relative_path": "08_VERIFICATION/cachix-devenv-verification-protocol-empirical-defect-shield-for-cachix-devenv.md",
       "title": "Verification Protocol: Empirical Defect Shield for cachix/devenv",
       "repository": "cachix/devenv",
-      "source_version": "a025877b",
-      "content_hash": "4719d630f849fafabbb767a99d025a3023523d681c79ba427c8073713ce1cde9",
+      "source_version": "6987ab28",
+      "content_hash": "d07687132f3a4b23018b17112f6f6d3ceaec1b1a7ff6d5aaec8fbe73be606bf0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T18:57:26.773Z"
+      "persisted_at": "2026-12-06T07:06:04.765Z"
     },
     "learn-github-necolas-react-native-web": {
       "learning_id": "learn-github-necolas-react-native-web",
@@ -248547,9 +248552,9 @@
       "title": "Architecture Intelligence: cachix-devenv-learnings Core Invariants",
       "repository": "cachix-devenv-learnings",
       "source_version": "HEAD",
-      "content_hash": "398484e6afa4d2ddbfcacbb7882687afc36fb3f33fa0a467378129eae68b2b8a",
+      "content_hash": "f1af8e009ec0e88d6989b928fe0d404cfbda2e3ae2e8e8d1e855c8a87eaf481f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T18:57:46.487Z"
+      "persisted_at": "2026-12-06T07:06:16.048Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv-learnings",
@@ -248559,9 +248564,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cachix-devenv-learnings",
       "repository": "cachix-devenv-learnings",
       "source_version": "HEAD",
-      "content_hash": "7402d3b83c62bf2cfad154661c144398cb9b5359084987836bf8c181c11d38ae",
+      "content_hash": "a9d698ca2d6f18669ff254d85ae3e9550c990dc81d812e047bd716046c5a9448",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T18:57:46.734Z"
+      "persisted_at": "2026-12-06T07:06:16.365Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm-v-4-7-1b-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm-v-4-7-1b-learnings-core-invar",
@@ -248571,9 +248576,9 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-v-4.7-1b-learnings Core Invariants",
       "repository": "hf-openbmb-minicpm-v-4.7-1b-learnings",
       "source_version": "HEAD",
-      "content_hash": "e9033f1c8716e5d55883c587ab582850da198b86c48b643d1a2c65fbd2bcc1da",
+      "content_hash": "4e701cdd9c16d68df8c80d8a551878ddd71dec8471acfcc9c9baac9825b0a9ba",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T08:46:07.489Z"
+      "persisted_at": "2026-12-06T07:06:17.114Z"
     },
     "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva": {
       "item_id": "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva",
@@ -369968,9 +369973,9 @@
       "title": "Content & Information Intelligence: geoportapp-geoport-learnings Core Invariants",
       "repository": "geoportapp-geoport-learnings",
       "source_version": "HEAD",
-      "content_hash": "b7d604026b520fbd77306ef4a134c01beb54fa03bd67c626a935bdcc503494b6",
+      "content_hash": "56b359ba575421dabca9d80ee4af0a72f4b0de55274a70603b03fdff07270ccc",
       "domain_letter": "I",
-      "persisted_at": "2026-12-03T17:01:39.813Z"
+      "persisted_at": "2026-12-06T07:06:19.708Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-geoportapp-geoport-learnings": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-geoportapp-geoport-learnings",
@@ -369992,9 +369997,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for geoportapp-geoport-learnings",
       "repository": "geoportapp-geoport-learnings",
       "source_version": "HEAD",
-      "content_hash": "5cdbe1109f8b8d668e940073ca00ead01bbbfc90f0f78670860524ec83de7878",
+      "content_hash": "bb278c5876b552b7f7d4d6da2e90476cfbb9b643200fb1e652569a37973d50f6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T17:01:40.139Z"
+      "persisted_at": "2026-12-06T07:06:20.047Z"
     },
     "rule-10828": {
       "learning_id": "rule-10828",
@@ -385395,14 +385400,19 @@
       "slug": "geoportapp-geoport",
       "platform": "github",
       "source_url": "https://github.com/GeoPortApp/GeoPort",
-      "source_version": "b555ae97",
-      "content_hash": "6d805713ca086ac03d70916be2f593a7e5fccaeb6a842461c0fb47843aff2cf3",
+      "source_version": "c1028662",
+      "content_hash": "bb85f6b436946c2979410e4f65c26a51de22a935885f36633297e36359cad7a8",
       "dossier_path": "07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/geoportapp-geoport-learnings.md",
       "promoted_rules": [
         {
           "number": 11245,
           "title": "update Desktop broadcast message [gp-ops]",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12557,
+          "title": "update README to GeoPort Desktop v5.2.3 & iOS Build 546",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -385411,7 +385421,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T17:01:23.948Z",
+      "verified_at": "2026-12-06T07:06:08.866Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -385465,10 +385475,10 @@
       "relative_path": "08_VERIFICATION/geoportapp-geoport-verification-protocol-empirical-defect-shield-for-geoportapp-.md",
       "title": "Verification Protocol: Empirical Defect Shield for GeoPortApp/geoport-desktop",
       "repository": "GeoPortApp/geoport-desktop",
-      "source_version": "b555ae97",
-      "content_hash": "04ba4c4f00c4cb2b2d9438a09f0ba9f749a165dac670c24252229810e95ebb2c",
+      "source_version": "c1028662",
+      "content_hash": "5a4a241a2a76d16da57818a01e7c5ae136585b935256c116f0f2dab789284475",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T17:01:25.482Z"
+      "persisted_at": "2026-12-06T07:06:10.345Z"
     },
     "candidate_directive-broadcast-update-desktop-broadcast-message-gp-ops": {
       "item_id": "candidate_directive-broadcast-update-desktop-broadcast-message-gp-ops",
@@ -415418,10 +415428,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-geoportapp-geoport-content-information-intelligence-geoportapp-geoport-desktop-c.md",
       "title": "Content & Information Intelligence: GeoPortApp/geoport-desktop Core Invariants",
       "repository": "GeoPortApp/geoport-desktop",
-      "source_version": "b555ae97",
-      "content_hash": "e4fa767dc33bd83fd3739c04d2f87ffa4eb71e841cd8af8d774abdd8fad0d8b7",
+      "source_version": "c1028662",
+      "content_hash": "348bbe3834ebed333c75a9e0084e286eaddc3b11706013ecda8b5b8bb4b1b151",
       "domain_letter": "I",
-      "persisted_at": "2026-12-03T17:01:25.172Z"
+      "persisted_at": "2026-12-06T07:06:10.020Z"
     },
     "rule-12047": {
       "learning_id": "rule-12047",
@@ -434452,6 +434462,82 @@
       "content_hash": "6ccfb00963a2a536e2dec0783f4a05bf03abb3b46131601562defe9d9d32e079",
       "domain_letter": "K",
       "persisted_at": "2026-12-06T06:54:45.033Z"
+    },
+    "rule-12556": {
+      "learning_id": "rule-12556",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12556,
+      "title": "bump fast-xml-parser from 5.12.0 to 5.12.1 in /docs",
+      "source_url": "https://github.com/cachix/devenv",
+      "source_version": "6987ab28",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T07:06:03.175Z"
+    },
+    "candidate_directive-bump-fast-xml-parser-from-5-12-0-to-5-12-1-in-docs": {
+      "item_id": "candidate_directive-bump-fast-xml-parser-from-5-12-0-to-5-12-1-in-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZHAV-bump-fast-xml-parser-from-5-12-0-to-5-12-1-in-docs.md",
+      "title": "bump fast-xml-parser from 5.12.0 to 5.12.1 in /docs",
+      "repository": "cachix/devenv",
+      "source_version": "6987ab28",
+      "content_hash": "9f7f33851696aaaf65e02ab395094c6d18315774a5d0bf868035da8f620fd7d3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T07:06:03.999Z"
+    },
+    "rule-12557": {
+      "learning_id": "rule-12557",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12557,
+      "title": "update README to GeoPort Desktop v5.2.3 & iOS Build 546",
+      "source_url": "https://github.com/GeoPortApp/GeoPort",
+      "source_version": "c1028662",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T07:06:08.866Z"
+    },
+    "candidate_directive-update-readme-to-geoport-desktop-v5-2-3-ios-build-546": {
+      "item_id": "candidate_directive-update-readme-to-geoport-desktop-v5-2-3-ios-build-546",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZLP2-update-readme-to-geoport-desktop-v5-2-3-ios-build-546.md",
+      "title": "update README to GeoPort Desktop v5.2.3 & iOS Build 546",
+      "repository": "GeoPortApp/geoport-desktop",
+      "source_version": "c1028662",
+      "content_hash": "33f448bf12cedf9ab24c7fffd6f35953c73f07bd32905e8c8b24546bd23a6ecc",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-06T07:06:09.687Z"
+    },
+    "candidate_directive-deps-bump-fast-xml-parser-from-5-12-0-to-5-12-1-in-docs": {
+      "item_id": "candidate_directive-deps-bump-fast-xml-parser-from-5-12-0-to-5-12-1-in-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZQC1-deps-bump-fast-xml-parser-from-5-12-0-to-5-12-1-in-docs.md",
+      "title": "deps): bump fast-xml-parser from 5.12.0 to 5.12.1 in /docs",
+      "repository": "cachix-devenv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "821d1b8eabef8b37fe0181ad940e30f50954c4c09b9ce14fc901b1da87bc83e4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T07:06:15.705Z"
+    },
+    "candidate_directive-docs-update-readme-to-geoport-desktop-v5-2-3-ios-build-546": {
+      "item_id": "candidate_directive-docs-update-readme-to-geoport-desktop-v5-2-3-ios-build-546",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZT68-docs-update-readme-to-geoport-desktop-v5-2-3-ios-build-546.md",
+      "title": "docs: update README to GeoPort Desktop v5.2.3 & iOS Build 546",
+      "repository": "geoportapp-geoport-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9cf29325d6dd9ca921debd5352c79ddb0192e13e0b8d140ddca2d0a0d24c56a9",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-06T07:06:19.376Z"
     }
   },
   "ai-builder-brain": {

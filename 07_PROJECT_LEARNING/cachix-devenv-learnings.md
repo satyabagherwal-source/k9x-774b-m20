@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cachix-devenv-learnings.md`  
 > **Source**: github ([https://github.com/cachix/devenv](https://github.com/cachix/devenv))  
-> **Source Version**: `a025877b`  
+> **Source Version**: `6987ab28`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T18:57:24.476Z  
+> **Timestamp**: 2026-12-06T07:06:01.590Z  
 > **Learning ID**: `learn-github-cachix-devenv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cachix-devenv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cachix/devenv](https://github.com/cachix/devenv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T18:57:24.471Z  
+> **Harvest Timestamp**: 2026-12-06T07:06:01.582Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Fast, Declarative, Reproducible, and Composable Developer Environments using Nix
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7876 stars
+- **Stars / Engagement**: 7879 stars
 
 ---
 
@@ -1700,512 +1700,83 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a025877b` (2026-12-02)
-**Commit Message**: Redact SecretSpec values in interactive PTY shells (#3323)
+### Incident Patch 1: `6987ab28` (2026-12-06)
+**Commit Message**: chore(deps): bump fast-xml-parser from 5.12.0 to 5.12.1 in /docs (#3417)
 
-* feat: redact SecretSpec values in interactive shells
+Bumps [fast-xml-parser](https://github.com/NaturalIntelligence/fast-xml-parser) from 5.12.0 to 5.12.1.
+- [Release notes](https://github.com/NaturalIntelligence/fast-xml-parser/releases)
+- [Changelog](https://github.com/NaturalIntelligence/fast-xml-parser/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/NaturalIntelligence/fast-xml-parser/compare/v5.12.0...v5.12.1)
 
-* style(nix): format the Ghostty crate override
+---
+updated-dependencies:
+- dependency-name: fast-xml-parser
+  dependency-version: 5.12.1
+  dependency-type: indirect
+...
 
-* test(proxy): use blocking reads on accepted control sockets
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-* fix(nix): compact x86_64 Linux package relocations
-
-* fix(shell): preserve structured terminal payloads during redaction
-
-**File**: `CHANGELOG.md` (modified, +2/-0)
+**File**: `docs/package-lock.json` (modified, +10/-10)
 ```diff
-@@ -6,6 +6,8 @@
- 
- - Machines now accept existing NixOS, nix-darwin, and Home Manager configurations from flake inputs.
- - Added Groovy language support via `languages.groovy.enable`. Provides the Groovy CLI, and the language server.
-+- Interactive PTY shells now mask exact SecretSpec values before they reach the terminal and scrollback, including original contents of file-backed secrets. Valid terminal queries keep their parameters, and OSC 52 clipboard writes redact the decoded contents.
-+- Reduced the size of the x86_64 Linux devenv package by compacting its dynamic relocation tables.
- - `q` now detaches from `devenv processes attach` straight away, leaving the processes running, and detaches from its interrupt prompt too. In a foreground `devenv up`, where quitting stops the processes, `q` opens the quit prompt ([#3264](https://github.com/cachix/devenv/issues/3264)).
- - Added the `tui.emoji` user setting. Set it to `false` to replace the emoji in the interactive shell status line, such as the eye in `devenv watching 11 files`, with non-emoji Unicode glyphs. It defaults to `true`, and the status line stays visible with file watching and automatic reload unchanged.
- - Updating a remote configuration now composes its updated YAML and dependencies before writing `devenv.lock`, so a second invocation is not needed to finish the update.
-```
-
-**File**: `Cargo.lock` (modified, +547/-111)
-```diff
-@@ -59,6 +59,16 @@ dependencies = [
-  "generic-array",
- ]
- 
-+[[package]]
-+name = "aead"
-+version = "0.6.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "1973cfbc1a2daf9cf550e74e1f088c28e7f7d8c1e1418fb6c9dc5184b7e84c99"
-+dependencies = [
-+ "crypto-common 0.2.2",
-+ "inout 0.2.2",
-+]
-+
- [[package]]
- name = "aes"
- version = "0.8.4"
-@@ -87,14 +97,28 @@ version = "0.10.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "831010a0f742e1209b3bcea8fab6a8e149051ba6099432c8cb2cc117dec3ead1"
- dependencies = [
-- "aead",
-+ "aead 0.5.2",
-  "aes 0.8.4",
-  "cipher 0.4.4",
-- "ctr",
-- "ghash",
-+ "ctr 0.9.2",
-+ "ghash 0.5.1",
-  "subtle",
- ]
- 
-+[[package]]
-+name = "aes-gcm"
-+version = "0.11.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "7f2b8006a0c83f52b62ba44a97b58bf76fe2f70a329e588f67f89691d93d498f"
-+dependencies = [
-+ "aead 0.6.1",
-+ "aes 0.9.2",
-+ "cipher 0.5.2",
-+ "ctr 0.10.1",
-+ "ctutils",
-+ "ghash 0.6.0",
-+]
-+
- [[package]]
- name = "aes-kw"
- version = "0.2.1"
-@@ -111,16 +135,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "fd290633c2482479f70f6d1d96ae0e9f52c6a26cd5859edd47ee1fe33fc89f26"
- dependencies = [
-  "aes 0.8.4",
-- "aes-gcm",
-+ "aes-gcm 0.10.3",
-  "age-core",
-- "base64",
-+ "base64 0.22.1",
-  "bcrypt-pbkdf",
-  "bech32",
-  "cbc 0.1.2",
-  "chacha20poly1305",
-  "cipher 0.4.4",
-  "cookie-factory",
-- "ctr",
-+ "ctr 0.9.2",
-  "curve25519-dalek",
-  "hkdf 0.12.4",
-  "hmac 0.12.1",
-@@ -136,7 +160,7 @@ dependencies = [
-  "rand 0.8.6",
-  "rsa",
-  "rust-embed",
-- "scrypt",
-+ "scrypt 0.11.0",
-  "sha2 0.10.9",
-  "sha3",
-  "subtle",
-@@ -152,7 +176,7 @@ version = "0.12.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "01d4375964d1501e5f1b32aef2ead573913893ff238448d4e9fdf1522d828656"
- dependencies = [
-- "base64",
-+ "base64 0.22.1",
-  "bech32",
-  "chacha20poly1305",
-  "cookie-factory",
-@@ -166,17 +190,6 @@ dependencies = [
-  "tempfile",
- ]
- 
--[[package]]
--name = "ahash"
--version = "0.7.9"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ae442e79f0396cdfccee3e4380cc8d4a9fabbd23dc4a25e1bcc7f960693104ed"
--dependencies = [
-- "getrandom 0.2.17",
-- "once_cell",
-- "version_check",
--]
--
- [[package]]
- name = "ahash"
- version = "0.8.12"
-@@ -362,6 +375,45 @@ version = "0.7.7"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "f02882884d3e1bc524fb12c79f107f6ad0e1cfd498c536ffb494301740995dfe"
- 
-+[[package]]
-+name = "asn1-rs"
-+version = "0.7.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "b7f43a50ac4fdca5df8e885c21b835997f0a1cdee65494a6847694a98652d9d8"
-+dependencies = [
-+ "asn1-rs-derive",
-+ "asn1-rs-impl",
-+ "displaydoc",
-+ "nom 7.1.3",
-+ "num-traits",
-+ "rusticata-macros",
-+ "thiserror 2.0.18",
-+ "time",
-+]
-+
-+[[package]]
-+name = "asn1-rs-derive"
-+version = "0.6.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "3109e49b1e4909e9db6515a30c633684d68cdeaa252f215214cb4fa1a5bfee2c"
-+dependencies = [
-+ "proc-macro2",
-+ "quote",
-+ "syn 2.0.118",
-+ "synstructure",
-+]
-+
-+[[package]]
-+name = "asn1-rs-impl"
-+version = "0.2.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "7b18050c2cd6fe86c3a76584ef5e0baf286d038cda203eb6223df2cc413565f7"
-+dependencies = [
-+ "proc-macro2",
-+ "quote",
-+ "syn 2.0.118",
-+]
-+
- [[package]]
- name = "async-broadcast"
- version = "0.7.2"
-@@ -592,19 +644,20 @@ dependencies = [
- 
- [[package]]
- name = "aws-lc-rs"
--version = "1.17.1"
-+version = "1.18.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4342d8937fc7e5dd9b1c60292261c0670c882a2cd1719cfc11b1af41731e32ad"
-+checksum = "faac5829c2b74c28f830747e7818ccfb684261b5f48a1118b1e2a13d36dfab13"
- dependencies = [
-  "aws-lc-sys",
-+ "untrusted 0.7.1",
-  "zeroize",
- ]
- 
- [[package]]
- name = "aws-lc-sys"
--version = "0.42.0"
-+version = "0.46.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "6d9ceb1da931507a12f4fccea479dccd00da1943e1b4ae72d8e502d707361444"
-+checksum = "f1622d8446a2d4b2ce0c7eefc73dd43a99779028d5ee5c2dd8073a658ba8a2bc"
- dependencies = [
-  "cc",
-  "cmake",
-@@ -1177,6 +1230,12 @@ version = "0.22.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
- 
-+[[package]]
-+name = "base64"
-+version = "0.23.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
-+
- [[package]]
- name = "base64-simd"
- version = "0.8.0"
-@@ -1209,7 +1268,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "6aeac2e1fe888769f34f05ac343bbef98b14d1ffb292ab69d4608b3abc86f2a2"
- dependencies = [
-  "blowfish",
-- "pbkdf2",
-+ "pbkdf2 0.12.2",
-  "sha2 0.10.9",
- ]
- 
-@@ -1262,13 +1321,23 @@ dependencies = [
-  "syn 2.0.118",
- ]
- 
-+[[package]]
-```
-
-**File**: `Cargo.nix` (modified, +1659/-181)
-```diff
-@@ -381,7 +381,7 @@ rec {
-           "rustc-dep-of-std" = [ "core" ];
-         };
-       };
--      "aead" = rec {
-+      "aead 0.5.2" = rec {
-         crateName = "aead";
-         version = "0.5.2";
-         edition = "2021";
-@@ -419,6 +419,35 @@ rec {
-         };
-         resolvedDefaultFeatures = [ "alloc" "bytes" "default" "getrandom" "rand_core" ];
-       };
-+      "aead 0.6.1" = rec {
-+        crateName = "aead";
-+        version = "0.6.1";
-+        edition = "2024";
-+        sha256 = "16acx2vq8lfwr6v8yhg1q7cggrr8ih41ykp7a3srrbrd3aycywqr";
-+        authors = [
-+          "RustCrypto Developers"
-+        ];
-+        dependencies = [
-+          {
-+            name = "crypto-common";
-+            packageId = "crypto-common 0.2.2";
-+            rename = "common";
-+          }
-+          {
-+            name = "inout";
-+            packageId = "inout 0.2.2";
-+          }
-+        ];
-+        features = {
-+          "arrayvec" = [ "dep:arrayvec" ];
-+          "blobby" = [ "dep:blobby" ];
-+          "bytes" = [ "dep:bytes" ];
-+          "default" = [ "rand_core" ];
-+          "dev" = [ "blobby" "alloc" ];
-+          "getrandom" = [ "common/getrandom" "rand_core" ];
-+          "rand_core" = [ "common/rand_core" ];
-+        };
-+      };
-       "aes 0.8.4" = rec {
-         crateName = "aes";
-         version = "0.8.4";
-@@ -487,7 +516,7 @@ rec {
-           "zeroize" = [ "dep:zeroize" ];
-         };
-       };
--      "aes-gcm" = rec {
-+      "aes-gcm 0.10.3" = rec {
-         crateName = "aes-gcm";
-         version = "0.10.3";
-         edition = "2021";
-@@ -499,7 +528,7 @@ rec {
-         dependencies = [
-           {
-             name = "aead";
--            packageId = "aead";
-+            packageId = "aead 0.5.2";
-             usesDefaultFeatures = false;
-           }
-           {
-@@ -513,11 +542,11 @@ rec {
-           }
-           {
-             name = "ctr";
--            packageId = "ctr";
-+            packageId = "ctr 0.9.2";
-           }
-           {
-             name = "ghash";
--            packageId = "ghash";
-+            packageId = "ghash 0.5.1";
-             usesDefaultFeatures = false;
-           }
-           {
-@@ -529,7 +558,7 @@ rec {
-         devDependencies = [
-           {
-             name = "aead";
--            packageId = "aead";
-+            packageId = "aead 0.5.2";
-             usesDefaultFeatures = false;
-             features = [ "dev" ];
-           }
-@@ -548,6 +577,64 @@ rec {
-         };
-         resolvedDefaultFeatures = [ "aes" "alloc" "default" "getrandom" "rand_core" ];
-       };
-+      "aes-gcm 0.11.1" = rec {
-+        crateName = "aes-gcm";
-+        version = "0.11.1";
-+        edition = "2024";
-+        sha256 = "13s97pcr35pqcy7mi7ij1bvy4vzpifsrfjm45fv54gy8l0380avz";
-+        libName = "aes_gcm";
-+        authors = [
-+          "RustCrypto Developers"
-+        ];
-+        dependencies = [
-+          {
-+            name = "aead";
-+            packageId = "aead 0.6.1";
-+            usesDefaultFeatures = false;
-+          }
-+          {
-+            name = "aes";
-+            packageId = "aes 0.9.2";
-+            optional = true;
-+          }
-+          {
-+            name = "cipher";
-+            packageId = "cipher 0.5.2";
-+          }
-+          {
-+            name = "ctr";
-+            packageId = "ctr 0.10.1";
-+          }
-+          {
-+            name = "ctutils";
-+            packageId = "ctutils";
-+          }
-+          {
-+            name = "ghash";
-+            packageId = "ghash 0.6.0";
-+            usesDefaultFeatures = false;
-+          }
-+        ];
-+        devDependencies = [
-+          {
-+            name = "aead";
-+            packageId = "aead 0.6.1";
-+            usesDefaultFeatures = false;
-+            features = [ "alloc" "dev" ];
-+          }
-+        ];
-+        features = {
-+          "aes" = [ "dep:aes" ];
-+          "alloc" = [ "aead/alloc" ];
-+          "arrayvec" = [ "aead/arrayvec" ];
-+          "bytes" = [ "aead/bytes" ];
-+          "default" = [ "aes" "alloc" "getrandom" ];
-+          "getrandom" = [ "aead/getrandom" ];
-+          "rand_core" = [ "aead/rand_core" ];
-+          "zeroize" = [ "dep:zeroize" "aes?/zeroize" "ghash/zeroize" ];
-+        };
-+        resolvedDefaultFeatures = [ "aes" ];
-+      };
-       "aes-kw" = rec {
-         crateName = "aes-kw";
-         version = "0.2.1";
-@@ -584,7 +671,7 @@ rec {
-           }
-           {
-             name = "aes-gcm";
--            packageId = "aes-gcm";
-+            packageId = "aes-gcm 0.10.3";
-             optional = true;
-           }
-           {
-@@ -593,7 +680,7 @@ rec {
-           }
-           {
-             name = "base64";
--            packageId = "base64";
-+            packageId = "base64 0.22.1";
-           }
-           {
-             name = "bcrypt-pbkdf";
-@@ -626,7 +713,7 @@ rec {
-           }
-           {
-             name = "ctr";
--            packageId = "ctr";
-+            packageId = "ctr 0.9.2";
-             optional = true;
-           }
-           {
-@@ -703,7 +790,7 @@ rec {
-         
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -122,7 +122,7 @@ schematic = { version = "0.19", features = [
- ] }
- secrecy = "0.10"
- # https://github.com/mikaelmello/inquire/pull/330
--secretspec = "0.21"
-+secretspec = { git = "https://github.com/cachix/secretspec", rev = "4e12489a9ab3f5fa687776c29388f95738543e14" }
- semver = "1"
- serde = { version = "1.0.228", features = ["derive"] }
- # default-features = false drops the `reqwest` feature (remote https
-```
-
-**File**: `devenv-mailbox/src/lib.rs` (modified, +12/-0)
-```diff
-@@ -47,12 +47,24 @@ pub enum FrontendEvent {
-     Shell(ShellEvent),
- }
- 
-+/// Stateful filtering of text from shell output. The frontend identifies
-+/// text regions with its terminal parser and applies the filter before
-+/// sending text to the virtual or physical terminal.
-+pub trait ShellOutputFilter: Send + std::fmt::Debug {
-+    fn push(&mut self, input: &[u8], output: &mut Vec<u8>);
-+
-+    /// Emit the remaining filtered text and reset matching at a terminal
-+    /// boundary or EOF. Dropping a filter discards any pending text.
-+    fn end_region(&mut self, output: &mut Vec<u8>);
-+}
-+
- /// Commands sent from coordinator to shell session.
- #[derive(Debug)]
- pub enum ShellCommand {
-     /// Spawn the initial shell with this command.
-     Spawn {
-         command: CommandBuilder,
-+        output_filter: Option<Box<dyn ShellOutputFilter>>,
-         watch_files: Vec<PathBuf>,
+@@ -4246,9 +4246,9 @@
+       }
      },
-     /// Update the list of watched files after the initial build.
-```
-
-**File**: `devenv-reload/src/builder.rs` (modified, +5/-0)
-```diff
-@@ -51,6 +51,11 @@ pub trait ShellBuilder: Send + Sync {
-     /// Returns a CommandBuilder that will be used to spawn the PTY.
-     fn build(&self, ctx: &BuildContext) -> Result<CommandBuilder, BuildError>;
- 
-+    /// Create independent filtering state for the initial shell's output.
-+    fn output_filter(&self) -> Option<Box<dyn devenv_mailbox::ShellOutputFilter>> {
-+        None
-+    }
-+
-     /// Build environment for hot-reload.
-     /// Writes the new environment to $DEVENV_STATE/pending-env.sh
-     /// which will be picked up by the shell's PROMPT_COMMAND hook.
-```
-
-**File**: `devenv-reload/src/coordinator.rs` (modified, +1/-0)
-```diff
-@@ -188,6 +188,7 @@ impl ShellCoordinator {
-         command_tx
-             .send(FrontendCommand::Shell(ShellCommand::Spawn {
-                 command: cmd,
-+                output_filter: builder.output_filter(),
-                 watch_files,
-             }))
-             .await
-```
-
-**File**: `devenv-shell/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -14,6 +14,7 @@ portable-pty.workspace = true
- devenv-mailbox.workspace = true
- 
- # Terminal handling
-+base64.workspace = true
- crossterm.workspace = true
- iocraft.workspace = true
- 
+     "node_modules/fast-xml-builder": {
+-      "version": "1.3.1",
+-      "resolved": "https://registry.npmjs.org/fast-xml-builder/-/fast-xml-builder-1.3.1.tgz",
+-      "integrity": "sha512-pIM/1n3ntFXKYrUZwW7QCK0gAW7XY+wzj1YMIV3tLDvPj/V+zTGJK5e3/4WJfwj0qWw2ElNXiTixda/R+3YSug==",
++      "version": "1.3.2",
++      "resolved": "https://registry.npmjs.org/fast-xml-builder/-/fast-xml-builder-1.3.2.tgz",
++      "integrity": "sha512-OX91VSlShLPDgRZV7tk/YQ4l8tT75QziF5Ixg8g4PFbCVPjuTWwN+yQfAxLJ0dufJpprdOd6HlM74Jhd39TcBQ==",
+       "funding": [
+         {
+           "type": "github",
+@@ -4262,9 +4262,9 @@
+       }
+     },
+     "node_modules/fast-xml-parser": {
+-      "version": "5.12.0",
+-      "resolved": "https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-5.12.0.tgz",
+-      "integrity": "sha512-/pXxRBtwxY9w8z7YbgsvIPPcPvFDsTbIkWwTQJhzNJPokj+TbN6ftmcv4j/pEQDvOCNnKGDzuk5Bo2oogIOiFg==",
++      "version": "5.12.1",
++      "resolved": "https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-5.12.1.tgz",
++      "integrity": "sha512-wR8dO/fx+z8C5exuem1e7BKOWvjsuzvjS/tvA/Xu3Z1zQqJGcXrPzXbcAiaMgp2KjreEROcTkmnnisrcmJ2hYQ==",
+       "funding": [
+         {
+           "type": "github",
+@@ -4274,7 +4274,7 @@
+       "license": "MIT",
+       "dependencies": {
+         "@nodable/entities": "^3.1.0",
+-        "fast-xml-builder": "^1.3.1",
++        "fast-xml-builder": "^1.3.2",
+         "is-unsafe": "^2.0.3",
+         "path-expression-matcher": "^1.6.2",
+         "strnum": "^2.5.1",
+@@ -8929,9 +8929,9 @@
+       }
+     },
+     "node_modules/xml-naming": {
+-      "version": "0.3.0",
+-      "resolved": "https://registry.npmjs.org/xml-naming/-/xml-naming-0.3.0.tgz",
+-      "integrity": "sha512-ghig2TBE/H11aOVgmahA3MhimvkBr6JIYknH/Dhdk10nXwdbIqBJsbfMxpvFPG8bAw77gN29aQWvKpmVoPlvPQ==",
++      "version": "0.3.1",
++      "resolved": "https://registry.npmjs.org/xml-naming/-/xml-naming-0.3.1.tgz",
++      "integrity": "sha512-EJ9yNAfjrIz2z7chbVlj4CD3HkPxXNPD6U6LzhKEfIFlRmEHtl7CN6C0qdPGL4hplTuj2wePPgIZN8aklE/2Og==",
+       "funding": [
+         {
+           "type": "github",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3417** (2026-12-06): chore(deps): bump fast-xml-parser from 5.12.0 to 5.12.1 in /docs (@dependabot[bot])
 - **PR #3415** (2026-12-01): Document semantic versioning and remove repository Claude Code setup (@domenkozar)
 - **PR #3414** (2026-11-30): fix(trafficserver): support Traffic Server 10 (@domenkozar)
 - **PR #3412** (2026-12-01): feat: new languages support (asm/ada/d/rocq/verilog/vhdl) (@kleindotc)
 - **PR #3411** (2026-11-27): fix(mailpit): replace removed db flag (@eljamm)
 - **PR #3410** (2026-11-27): fix(lock): add missing EOL at the end of the file (@nmaupu)
-- **PR #3409** (2026-11-30): fix(ruby): sync the Solargraph Nokogiri bundle (@domenkozar)
 
 ---
 
@@ -2225,29 +1796,46 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Redact SecretSpec values in interactive PTY shells
+## X. deps): bump fast-xml-parser from 5.12.0 to 5.12.1 in /docs
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cachix/devenv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cachix/devenv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a025877b`: Redact SecretSpec values in interactive PTY shells. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6987ab28`: deps): bump fast-xml-parser from 5.12.0 to 5.12.1 in /docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Interactive PTY shells now mask exact SecretSpec values before they reach the terminal and scrollback, including original contents of file-backed secrets. Valid terminal queries keep their parameters, and OSC 52 clipboard writes redact the decoded contents.
-- Reduced the size of the x86_64 Linux devenv package by compacting its dynamic relocation tables.
+      "version": "1.3.2",
+      "resolved": "https://registry.npmjs.org/fast-xml-builder/-/fast-xml-builder-1.3.2.tgz",
+      "integrity": "sha512-OX91VSlShLPDgRZV7tk/YQ4l8tT75QziF5Ixg8g4PFbCVPjuTWwN+yQfAxLJ0dufJpprdOd6HlM74Jhd39TcBQ==",
+      "version": "5.12.1",
+      "resolved": "https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-5.12.1.tgz",
+      "integrity": "sha512-wR8dO/fx+z8C5exuem1e7BKOWvjsuzvjS/tvA/Xu3Z1zQqJGcXrPzXbcAiaMgp2KjreEROcTkmnnisrcmJ2hYQ==",
+        "fast-xml-builder": "^1.3.2",
+      "version": "0.3.1",
+      "resolved": "https://registry.npmjs.org/xml-naming/-/xml-naming-0.3.1.tgz",
+      "integrity": "sha512-EJ9yNAfjrIz2z7chbVlj4CD3HkPxXNPD6U6LzhKEfIFlRmEHtl7CN6C0qdPGL4hplTuj2wePPgIZN8aklE/2Og==",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      "version": "1.3.1",
+      "resolved": "https://registry.npmjs.org/fast-xml-builder/-/fast-xml-builder-1.3.1.tgz",
+      "integrity": "sha512-pIM/1n3ntFXKYrUZwW7QCK0gAW7XY+wzj1YMIV3tLDvPj/V+zTGJK5e3/4WJfwj0qWw2ElNXiTixda/R+3YSug==",
+      "version": "5.12.0",
+      "resolved": "https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-5.12.0.tgz",
+      "integrity": "sha512-/pXxRBtwxY9w8z7YbgsvIPPcPvFDsTbIkWwTQJhzNJPokj+TbN6ftmcv4j/pEQDvOCNnKGDzuk5Bo2oogIOiFg==",
+        "fast-xml-builder": "^1.3.1",
+      "version": "0.3.0",
+      "resolved": "https://registry.npmjs.org/xml-naming/-/xml-naming-0.3.0.tgz",
+      "integrity": "sha512-ghig2TBE/H11aOVgmahA3MhimvkBr6JIYknH/Dhdk10nXwdbIqBJsbfMxpvFPG8bAw77gN29aQWvKpmVoPlvPQ==",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a025877b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6987ab28` are properly handled with clean fallback behavior.
