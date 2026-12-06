@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-06T11:03:55.693Z",
+    "lastChecked": "2026-12-06T12:41:25.769Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-06T11:03:55.693Z"
+    "lastVerified": "2026-12-06T12:41:25.769Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T12:13:06.672Z",
-    "lastVerified": "2026-12-06T12:13:06.672Z",
+    "lastChecked": "2026-12-06T12:41:26.221Z",
+    "lastVerified": "2026-12-06T12:41:26.221Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1561,11 +1561,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "react-navigation-react-navigation": {
-    "name": "react-navigation",
+    "name": "react-navigation/react-navigation",
     "officialUrl": "https://github.com/react-navigation/react-navigation",
-    "lastChecked": "2026-12-03T20:13:00.245Z",
-    "revisionIdentifier": "e67585d7",
-    "lastVerified": "2026-12-03T20:13:00.245Z"
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-06T12:41:20.738Z",
+    "lastVerified": "2026-12-06T12:41:20.738Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-react-navigation-react-navigation",
+    "contentHash": "ed906da7a8ab0eb3eec6fc377bc0c7b5e01495628b2195baac9055dfb9dabf0e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "nats-io-nats-server": {
     "name": "nats-server",
@@ -2343,8 +2353,8 @@
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T05:15:26.382Z",
-    "lastVerified": "2026-12-06T05:15:26.382Z",
+    "lastChecked": "2026-12-06T12:41:20.689Z",
+    "lastVerified": "2026-12-06T12:41:20.689Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -4243,9 +4253,9 @@
   "spacejam-sled": {
     "name": "sled",
     "officialUrl": "https://github.com/spacejam/sled",
-    "lastChecked": "2026-12-05T12:29:12.268Z",
+    "lastChecked": "2026-12-06T12:41:23.335Z",
     "revisionIdentifier": "e449d171",
-    "lastVerified": "2026-12-05T12:29:12.268Z"
+    "lastVerified": "2026-12-06T12:41:23.335Z"
   },
   "chmln-sd": {
     "name": "sd",
@@ -6842,12 +6852,12 @@
     "lastVerified": "2026-12-04T13:06:27.604Z"
   },
   "linkerd-linkerd2": {
-    "name": "linkerd/linkerd2",
+    "name": "linkerd2",
     "officialUrl": "https://github.com/linkerd/linkerd2",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T14:37:14.405Z",
-    "lastVerified": "2026-12-05T14:37:14.405Z",
+    "lastChecked": "2026-12-06T12:41:18.175Z",
+    "lastVerified": "2026-12-06T12:41:18.175Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-linkerd-linkerd2",
@@ -6856,7 +6866,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "65d412d0"
   },
   "genkit-ai-genkit": {
     "name": "genkit",
@@ -9138,12 +9149,12 @@
     "officialUrl": "https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-02T12:30:46.266Z",
-    "lastVerified": "2026-12-02T12:30:46.266Z",
+    "lastChecked": "2026-12-06T12:41:13.716Z",
+    "lastVerified": "2026-12-06T12:41:13.716Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-alesha-pro-looped-qwen3-8-flash-next",
-    "contentHash": "7c5fc4e3c687c1836c821d21af2e154d8bb6accaafe183a315e283d8e0030005",
+    "contentHash": "83d09067f52f0814a512edc846fc2a53d2c409e91d5a29fe667d6a68649be3a9",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -16048,6 +16059,23 @@
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "rlaope-oh-my-hermes": {
+    "name": "rlaope/oh-my-hermes",
+    "officialUrl": "https://github.com/rlaope/oh-my-hermes",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-06T12:41:09.827Z",
+    "lastVerified": "2026-12-06T12:41:09.827Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-rlaope-oh-my-hermes",
+    "contentHash": "3764d2c7b98d29bfe6f09da0c25ee62382ada2aa10270c705835e6e9f9c72546",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 23,
+    "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   }

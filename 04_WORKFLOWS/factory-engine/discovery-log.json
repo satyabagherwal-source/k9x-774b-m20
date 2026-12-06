@@ -23377,5 +23377,20 @@
     "downloads": 0,
     "qualityScore": 1310,
     "discoveredAt": "2026-12-06T11:43:27.395Z"
+  },
+  {
+    "name": "oh-my-hermes",
+    "fullName": "rlaope/oh-my-hermes",
+    "url": "https://github.com/rlaope/oh-my-hermes",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "⚚ The ultrawork agent with AI coworkers wired into you",
+    "stars": 6407,
+    "forks": 526,
+    "openIssues": 61,
+    "language": "Python",
+    "qualityScore": 3733,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-06T12:37:28.538Z"
   }
 ]

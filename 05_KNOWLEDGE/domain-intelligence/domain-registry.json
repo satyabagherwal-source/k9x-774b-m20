@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T12:13:42.986Z",
-  "total_records": 3507,
+  "last_updated": "2026-12-06T12:42:09.858Z",
+  "total_records": 3510,
   "domains": {
     "A": {
       "total": 34,
@@ -1356,7 +1356,7 @@
       ]
     },
     "F": {
-      "total": 154,
+      "total": 156,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1511,7 +1511,9 @@
         "domain_intelligence-design-intelligence-storybookjs-storybook-learnings-core-invariants",
         "DOM-F-E1B1C6BF",
         "DOM-F-3A08EEDB",
-        "domain_intelligence-design-intelligence-deepseek-ai-deepseek-v4-1-flash-1017-core-invariants"
+        "domain_intelligence-design-intelligence-deepseek-ai-deepseek-v4-1-flash-1017-core-invariants",
+        "domain_intelligence-design-intelligence-rlaope-oh-my-hermes-core-invariants",
+        "domain_intelligence-design-intelligence-rlaope-oh-my-hermes-learnings-core-invariants"
       ]
     },
     "G": {
@@ -2083,7 +2085,7 @@
       ]
     },
     "H": {
-      "total": 880,
+      "total": 881,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2964,7 +2966,8 @@
         "domain_intelligence-technical-construction-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-lear",
         "domain_intelligence-technical-construction-intelligence-tencent-hy-memory-30b-a3b-core-invariants",
         "DOM-H-A2CC5A36",
-        "domain_intelligence-technical-construction-intelligence-hf-tencent-hy-memory-30b-a3b-learnings-core-"
+        "domain_intelligence-technical-construction-intelligence-hf-tencent-hy-memory-30b-a3b-learnings-core-",
+        "DOM-H-4741D0C4"
       ]
     },
     "I": {
@@ -28701,8 +28704,8 @@
       "title": "Technical Construction Intelligence: react-navigation/react-navigation Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-navigation-react-navigation-technical-construction-intelligence-react-navi.md",
       "repository": "react-navigation/react-navigation",
-      "content_hash": "02e764ea81c291585e09730f0d0bd0bb0877aa7e4760137c64fbc1244f9aa1d5",
-      "created_at": "2026-11-17T11:40:39.283Z"
+      "content_hash": "e6bbfd58a5a61c77597f1eb71f95c9b332f2ea25ba47a5846a15971f4b797936",
+      "created_at": "2026-12-06T12:41:23.048Z"
     },
     "domain_intelligence-technical-construction-intelligence-tiangolo-fastapi-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tiangolo-fastapi-learnings-core-invariants",
@@ -28761,8 +28764,8 @@
       "title": "Technical Construction Intelligence: react-navigation-react-navigation-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-navigation-react-navigation-learnings-technical-construction-intelligence-.md",
       "repository": "react-navigation-react-navigation-learnings",
-      "content_hash": "b8d82cb5fda7204ddf5e15fa782fea8d5421879f09a4a59e7794be21783bfadd",
-      "created_at": "2026-11-17T11:41:16.348Z"
+      "content_hash": "dc86f0f8dfdef95ec8b3e387aa21322cb1e73cf9e7c5813e1a0d9bd49362ba6a",
+      "created_at": "2026-12-06T12:42:09.858Z"
     },
     "domain_intelligence-research-knowledge-intelligence-minimaxai-minimax-h3-image-pe-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-minimaxai-minimax-h3-image-pe-core-invariants",
@@ -54513,8 +54516,8 @@
       "title": "Research & Knowledge Intelligence: alesha-pro/Looped-Qwen3.8-Flash-Next Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-alesha-pro-looped-qwen3-8-flash-next-research-knowledge-intelligence-alesha-p.md",
       "repository": "alesha-pro/Looped-Qwen3.8-Flash-Next",
-      "content_hash": "c2eea8823108e21577706df5c2311aaa25da4f1eb060cce9dac00cf0a4b47cc8",
-      "created_at": "2026-12-02T12:30:47.179Z"
+      "content_hash": "447e7eb2eea2e86a460517d7af00841789a42d94b1e6d1faec4ea7853a613ae8",
+      "created_at": "2026-12-06T12:41:14.937Z"
     },
     "domain_intelligence-product-intelligence-github-copilotforxcode-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-github-copilotforxcode-core-invariants",
@@ -54573,8 +54576,8 @@
       "title": "Research & Knowledge Intelligence: hf-alesha-pro-looped-qwen3.8-flash-next-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-alesha-pro-looped-qwen3-8-flash-next-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-alesha-pro-looped-qwen3.8-flash-next-learnings",
-      "content_hash": "b9047bbaff3a3832852a7549b82f020cad8b6e40ea05d702f778718edbce0aa9",
-      "created_at": "2026-12-02T12:31:32.495Z"
+      "content_hash": "ee06b56237e2ccd4794a5ac77e78be59ba3a05a79a925d0324560b9ad324d413",
+      "created_at": "2026-12-06T12:41:28.660Z"
     },
     "DOM-D-6AE40BA9": {
       "record_id": "DOM-D-6AE40BA9",
@@ -61102,6 +61105,66 @@
       "repository": "hf-tencent-hy-memory-30b-a3b-learnings",
       "content_hash": "8d3bfa07de30aef551a5194326b9486c512be906f08e81ff63b0ab18aa7c4103",
       "created_at": "2026-12-06T12:13:41.444Z"
+    },
+    "domain_intelligence-design-intelligence-rlaope-oh-my-hermes-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-rlaope-oh-my-hermes-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: rlaope/oh-my-hermes Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-rlaope-oh-my-hermes-design-intelligence-rlaope-oh-my-hermes-core-invariants.md",
+      "repository": "rlaope/oh-my-hermes",
+      "content_hash": "da59717f3c09957d536f8a153543379742074c03da971cd65f5da59ad90b134a",
+      "created_at": "2026-12-06T12:41:12.528Z"
+    },
+    "domain_intelligence-design-intelligence-rlaope-oh-my-hermes-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-rlaope-oh-my-hermes-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: rlaope-oh-my-hermes-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-rlaope-oh-my-hermes-learnings-design-intelligence-rlaope-oh-my-hermes-learnings-.md",
+      "repository": "rlaope-oh-my-hermes-learnings",
+      "content_hash": "1c69c7cf718061e0906bae1f7c70b8bb8d10ddfb55b83ed51523d7ad82a81d82",
+      "created_at": "2026-12-06T12:41:27.429Z"
+    },
+    "DOM-H-4741D0C4": {
+      "record_id": "DOM-H-4741D0C4",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "don't animate tab if the name didn't change",
+      "content": "When implementing operations in `packages/bottom-tabs/src/utils/useAnimatedHashMap.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-navigation/react-navigation. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "d7d6a11faa35ff4e211cfed42e2eb6f1b608b66cd59b7387cd03a1623c5f6fd8",
+      "summary": "Prevents defects observed in production commit `e5968063`: don't animate tab if the name didn't change. Unvalidated execution paths cause ru -> When implementing operations in `packages/bottom-tabs/src/utils/useAnimatedHashMap.tsx`, engineers MUST enforce rigorous boundary validation",
+      "provenance": {
+        "source_uri": "project://react-navigation-react-navigation/react-navigation-react-navigation-learnings.md",
+        "source_version": "d795c088",
+        "observed_at": "2026-12-06T12:41:20.744Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-navigation-react-navigation)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-navigation-react-navigation"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T12:42:08.319Z"
     }
   }
 }

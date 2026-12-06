@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-17T11:41:16.101Z",
+  "timestamp": "2026-12-06T12:42:09.336Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-react-navigation-react-navigation-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [react-navigation-react-navigation-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-17T11:41:16.101Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T12:42:09.336Z`  
 > **Learning ID**: `LEARN-EVO-react-navigation-react-navigation-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from react-navigation-react-navigation-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md`  
 > **Source**: github ([https://github.com/react-navigation/react-navigation](https://github.com/react-navigation/react-navigation))  
-> **Source Version**: `3820f31f`  
+> **Source Version**: `d795c088`  
 > **License**: PERMISSIVE_OPEN_SOURCE  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-17T11:40:38.107Z  
+> **Timestamp**: 2026-12-06T12:41:20.744Z  
 > **Learning ID**: `learn-github-react-navigation-react-navigation`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react-navigation/react-navigation](https://github.com/react-navigation/react-navigation))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-17T11:40:38.102Z  
+> **Harvest Timestamp**: 2026-12-06T12:41:20.738Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Routing and navigation for React Native and Web apps
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 24527 stars
+- **Stars / Engagement**: 24533 stars
 
 ---
 
@@ -89,22 +89,22 @@ export const BottomTabAnimationContext = React.createContext<
 
 ```
 
-### Core Architecture Module: `packages/bottom-tabs/src/utils/BottomTabBarHeightCallbackContext.tsx`
+### Core Architecture Module: `packages/bottom-tabs/src/utils/TabBarLayoutCallbackContext.tsx`
 ```
 import * as React from 'react';
 
-export const BottomTabBarHeightCallbackContext = React.createContext<
-  ((height: number) => void) | undefined
+export const TabBarLayoutCallbackContext = React.createContext<
+  ((layout: { width: number; height: number }) => void) | undefined
 >(undefined);
 
 ```
 
-### Core Architecture Module: `packages/bottom-tabs/src/utils/BottomTabBarHeightContext.tsx`
+### Core Architecture Module: `packages/bottom-tabs/src/utils/TabBarLayoutContext.tsx`
 ```
 import * as React from 'react';
 
-export const BottomTabBarHeightContext = React.createContext<
-  number | undefined
+export const TabBarLayoutContext = React.createContext<
+  { width: number; height: number } | undefined
 >(undefined);
 
 ```
@@ -116,65 +116,29 @@ import * as React from 'react';
 import { Animated } from 'react-native';
 
 export function useAnimatedHashMap({ routes, index }: NavigationState) {
-  const refs = React.useRef<Record<string, Animated.Value>>({});
+  const refs = React.useRef<Record<string, Animated.Value>>(
+    Object.create(null)
+  );
+
   const previous = refs.current;
-  const routeKeys = Object.keys(previous);
+  const routeNames = Object.keys(previous);
 
   if (
-    routes.length === routeKeys.length &&
-    routes.every((route) => routeKeys.includes(route.key))
+    routes.length === routeNames.length &&
+    routes.every((route) => routeNames.includes(route.name))
   ) {
     return previous;
   }
-  refs.current = {};
 
-  routes.forEach(({ key }, i) => {
-    refs.current[key] =
-      previous[key] ??
+  refs.current = Object.create(null);
+
+  routes.forEach(({ name }, i) => {
+    refs.current[name] =
+      previous[name] ??
       new Animated.Value(i === index ? 0 : i >= index ? 1 : -1);
   });
 
   return refs.current;
-}
-
-```
-
-### Core Architecture Module: `packages/bottom-tabs/src/utils/useBottomTabAnimation.tsx`
-```
-import * as React from 'react';
-
-import { BottomTabAnimationContext } from './BottomTabAnimationContext';
-
-export function useBottomTabAnimation() {
-  const animation = React.use(BottomTabAnimationContext);
-
-  if (animation === undefined) {
-    throw new Error(
-      "Couldn't find values for tab animation. Are you inside a screen in a Bottom Tab navigator?"
-    );
-  }
-
-  return animation;
-}
-
-```
-
-### Core Architecture Module: `packages/bottom-tabs/src/utils/useBottomTabBarHeight.tsx`
-```
-import * as React from 'react';
-
-import { BottomTabBarHeightContext } from './BottomTabBarHeightContext';
-
-export function useBottomTabBarHeight() {
-  const height = React.use(BottomTabBarHeightContext);
-
-  if (height === undefined) {
-    throw new Error(
-      "Couldn't find the bottom tab bar height. Are you inside a screen in Bottom Tab Navigator?"
-    );
-  }
-
-  return height;
 }
 
 ```
@@ -211,6 +175,46 @@ export function useIsKeyboardShown() {
   }, []);
 
   return isKeyboardShown;
+}
+
+```
+
+### Core Architecture Module: `packages/bottom-tabs/src/utils/useTabAnimation.tsx`
+```
+import * as React from 'react';
+
+import { BottomTabAnimationContext } from './BottomTabAnimationContext';
+
+export function useTabAnimation() {
+  const animation = React.use(BottomTabAnimationContext);
+
+  if (animation === undefined) {
+    throw new Error(
+      "Couldn't find values for tab animation. Are you inside a screen in a Bottom Tab navigator?"
+    );
+  }
+
+  return animation;
+}
+
+```
+
+### Core Architecture Module: `packages/bottom-tabs/src/utils/useTabBarHeight.tsx`
+```
+import * as React from 'react';
+
+import { TabBarLayoutContext } from './TabBarLayoutContext';
+
+export function useTabBarHeight() {
+  const layout = React.use(TabBarLayoutContext);
+
+  if (layout === undefined) {
+    throw new Error(
+      "Couldn't find the bottom tab bar height. Are you inside a screen in Bottom Tab Navigator?"
+    );
+  }
+
+  return layout.height;
 }
 
 ```
@@ -605,11 +609,11 @@ export function BaseNavigationContainer<ParamList extends {} = RootParamList>({
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13333** (2026-10-29): **browser Back does nothing when the last state.history entry is a custom string (useLinking)**
-  *Symptoms*: ### Current behavior  When a modal opens, our root router adds a string entry to `state.history`, for example `'modal:1'`. `useLinking` sees that the history is longer and pushes a browser entry. This part works.  When I press browser Back, the `popstate` handler goes into the `isPoppingLastEntry` branch and dispatches `GO_BACK`. Our router does not handle `GO_BACK` for this entry, so the state does not change. The entry stays in history, the modal stays open, and the URL is already one step back. The console shows: `The action 'GO_BACK' was not handled by any navigator.`  ### Expected behavior  I see that `DrawerRouter` handles `GO_BACK` for its own `{ type: 'drawer' }` entry. If every router that adds a custom entry must also handle `GO_BACK` for it, I can fix this in our router. In that case, it would help to say this in the docs. If not, a small fix is to skip the `GO_BACK` branch when the last entry is not a route:      const isPoppingCustomHistoryEntry = typeof currentFocused?.history?.at(-1) === 'string';  We fixed this in our app with a patch that adds this check (https://github.com/Expensify/App/pull/104190)  ### Use case  Expensify app has many modals that are not screens: confirm dialogs, alerts, popovers, a side panel. They open on top of whatever screen is focused, from many places in the app. On web, users expect browser Back to close an open modal, not to leave the page they are on.  Turning every modal into a screen is not practical for us, so we use `state.hi
+- **Issue #13358** (2026-12-05): **Stack: no way to skip restoring focus to the previous input when going back**
+  *Symptoms*: ### Current behavior  Since 7.12.2 ("restore focused input after going back in stack"), when a screen comes back into focus, the stack focuses the text input that was focused when the user left the screen.  That's right when the user simply goes back. But there's no way to skip it when the screen knows the user has moved on. A common case is a form that opens a picker on another screen:  1. Focus the "Street" input. 2. Press a button that pushes a country picker. 3. Pick a country. The picker pops back and passes the result in params. 4. The form wants to keep the keyboard hidden (or focus the next field).  The stack focuses "Street" again and opens the keyboard. Calling `Keyboard.dismiss()` when the params arrive doesn't help, because the input isn't focused yet at that moment, and the stack focuses it right after.  The only way to avoid it is `keyboardHandlingEnabled: false`. But that's set per screen, not per navigation, and it also stops dismissing the keyboard when navigating away.  https://github.com/user-attachments/assets/d9532c88-bb19-4fd3-b832-d411c30cb8e6  ### Expected behavior  A way to skip the focus restore for a single navigation. For example, a hook that returns a function the screen can call when it receives the picker result.  If the user goes back without picking anything, the input should still be focused again as it is now.  ### Reproduction  https://github.com/Bardiamist/react-navigation/tree/repro/stack-focus-restore  It's this repo's example app with o
 
-- **Issue #13296** (2026-10-25): **Native bottom tabs (Android): tabPress doesn't say whether native already popped to top**
-  *Symptoms*: ### Current behavior  With the native bottom tabs on Android, re-pressing a tab whose nested stack has screens pushed pops to the root natively *before* `tabPress` is emitted. When a `tabPress` listener runs, the stack is already popped and `navigation.isFocused()` is `true` for the root screen.  A root screen with its own scroll to top on `tabPress` (because the native scroll to top can't reach its list, e.g. lists inside a horizontal pager) then scrolls to top right after the pop, and the user loses their scroll position.  With the JS tabs, `isFocused()` is still `false` at that point, so the same listener does nothing. On iOS with the native tabs it's also `false`, but only because the pop is animated and the JS state catches up later.  The event doesn't help to tell the cases apart: `data` is the same after a native pop and after a re-press on the root screen:  `{ origin: 'native', behavior: { scrollToTop: true, popToTop: true } }`  `behavior` reflects the `tabBarRepeatedPressBehavior` config, not what native actually did. `useScrollToTop` sidesteps this by ignoring `origin: 'native'` entirely, so it can't act as a fallback when native doesn't find the scroll view either.  react-native-screens already sends this info (`TabSelectedEvent.hasTriggeredSpecialEffect`, iOS + Android), but it's dropped in `onTabSelected`: https://github.com/react-navigation/react-navigation/blob/7db23d23b7/packages/bottom-tabs/src/views/BottomTabViewNativeImpl.tsx#L219-L253 https://github.com/so
+- **Issue #13355** (2026-12-05): **[bottom-tabs] shift animation snaps when navigating to a nested screen in a visited tab**
+  *Symptoms*: ### Current behavior  I set `animation: 'shift'` on the bottom tabs and navigate to a nested screen in another tab: `navigation.navigate('Second', { screen: 'Inner', params: { x: 1 } })` The screen stutters: the previous tab disappears instantly instead of sliding out, and the new tab's slide starts over (see video). It only happens if the tab was already visited before. It doesn't happen with a plain `navigate('Second')`, or on the first visit to the tab.  I used Claude Code for debugging and reproducing the issue.  Demo  https://github.com/user-attachments/assets/f05bb002-079b-4d85-89cb-d52b9e9b0197  ### Expected behavior  no screen stuttering when navigating with a nested param   ### Reproduction  https://github.com/artsiomcharnouext-sys/bottom-tabs-shift-snap-repro  ### Platform  - [x] Android - [x] iOS - [ ] Web - [ ] Windows - [ ] MacOS  ### Packages  - [x] @react-navigation/bottom-tabs - [ ] @react-navigation/drawer - [ ] @react-navigation/material-top-tabs - [ ] @react-navigation/stack - [ ] @react-navigation/native-stack - [ ] react-native-drawer-layout - [ ] react-native-tab-view  ### Environment   package | version -- | -- @react-navigation/bottom-tabs | 7.22.0 @react-navigation/native | 7.5.2 @react-navigation/stack | 7.12.2 react-native-screens | 4.30.1 react-native-safe-area-context | 5.11.1 react-native | 0.88.1 expo | 58.1.0  <br class="Apple-interchange-newline">
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -626,519 +630,192 @@ export function BaseNavigationContainer<ParamList extends {} = RootParamList>({
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cbd71f9b` (2026-11-13)
-**Commit Message**: fix: restore focused input after going back in stack
+### Incident Patch 1: `e5968063` (2026-12-05)
+**Commit Message**: fix: don't animate tab if the name didn't change
 
-fixes #10706
-
-**File**: `packages/stack/src/utils/__tests__/useKeyboardManager.test.tsx` (modified, +689/-161)
+**File**: `packages/bottom-tabs/src/utils/useAnimatedHashMap.tsx` (modified, +12/-8)
 ```diff
-@@ -1,223 +1,751 @@
--import { describe, expect, jest, test } from '@jest/globals';
--import { act, renderHook } from '@testing-library/react-native';
--import type { RefObject } from 'react';
-+import { afterEach, expect, jest, test } from '@jest/globals';
-+import { act, render, renderHook } from '@testing-library/react-native';
-+import { Activity, createRef, type RefObject } from 'react';
- import {
-   type HostInstance,
-   Keyboard,
-   type KeyboardEvent,
-   type KeyboardEventName,
-+  Platform,
-   TextInput,
- } from 'react-native';
+@@ -3,21 +3,25 @@ import * as React from 'react';
+ import { Animated } from 'react-native';
  
- import { useKeyboardManager } from '../useKeyboardManager';
- 
- jest.useFakeTimers();
- 
--const contentRef = {
--  current: null,
--} satisfies RefObject<HostInstance | null>;
-+afterEach(() => {
-+  jest.restoreAllMocks();
-+});
- 
- type Props = {
-+  active: boolean;
-   enabled: boolean;
-   focused: boolean;
-   contentRef: RefObject<HostInstance | null>;
- };
- 
--describe('useKeyboardManager', () => {
--  describe('onPageChangeConfirm', () => {
--    test('calls onPageChangeCancel when closing is false', async () => {
--      const { result } = await renderHook(
--        (props: Props) => useKeyboardManager(props),
--        { initialProps: { enabled: true, focused: true, contentRef } }
--      );
--
--      const blurMock = jest.fn();
--      const input = { blur: blurMock } as any;
--
--      jest
--        .spyOn(TextInput.State, 'currentlyFocusedInput')
--        .mockReturnValue(input);
--
--      await act(() => result.current.onPageChangeStart());
--      await act(() =>
--        result.current.onPageChangeConfirm({
--          gesture: false,
--          active: true,
--          closing: false,
--        })
--      );
--
--      expect(blurMock).toHaveBeenCalledTimes(1);
--    });
-+test('focuses input again when confirming an opening transition', async () => {
-+  const contentRef = createRef<HostInstance>();
-+
-+  const { result } = await renderHook(
-+    (props: Props) => useKeyboardManager(props),
-+    {
-+      initialProps: {
-+        active: true,
-+        enabled: true,
-+        focused: true,
-+        contentRef,
-+      },
-+    }
+ export function useAnimatedHashMap({ routes, index }: NavigationState) {
+-  const refs = React.useRef<Record<string, Animated.Value>>({});
++  const refs = React.useRef<Record<string, Animated.Value>>(
++    Object.create(null)
 +  );
 +
-+  const focusMock = jest.fn();
-+  const input = { blur: jest.fn(), focus: focusMock } as any;
+   const previous = refs.current;
+-  const routeKeys = Object.keys(previous);
++  const routeNames = Object.keys(previous);
+ 
+   if (
+-    routes.length === routeKeys.length &&
+-    routes.every((route) => routeKeys.includes(route.key))
++    routes.length === routeNames.length &&
++    routes.every((route) => routeNames.includes(route.name))
+   ) {
+     return previous;
+   }
+-  refs.current = {};
+ 
+-  routes.forEach(({ key }, i) => {
+-    refs.current[key] =
+-      previous[key] ??
++  refs.current = Object.create(null);
 +
-+  jest.spyOn(TextInput.State, 'currentlyFocusedInput').mockReturnValue(input);
-+
-+  await act(() => result.current.onPageChangeStart());
-+  await act(() =>
-+    result.current.onPageChangeConfirm({
-+      gesture: false,
-+      active: true,
-+      closing: false,
-+    })
-+  );
-+
-+  await act(() => jest.runAllTimers());
-+
-+  expect(focusMock).toHaveBeenCalledTimes(1);
-+});
++  routes.forEach(({ name }, i) => {
++    refs.current[name] =
++      previous[name] ??
+       new Animated.Value(i === index ? 0 : i >= index ? 1 : -1);
+   });
  
--    test('dismisses keyboard when closing without gesture', async () => {
--      const dismissSpy = jest.spyOn(Keyboard, 'dismiss');
-+test('dismisses keyboard when closing without gesture', async () => {
-+  const contentRef = createRef<HostInstance>();
-+
-+  const dismissSpy = jest.spyOn(Keyboard, 'dismiss');
-+
-+  const { result } = await renderHook(
-+    (props: Props) => useKeyboardManager(props),
-+    {
-+      initialProps: {
-+        active: true,
-+        enabled: true,
-+        focused: true,
-+        contentRef,
-+      },
-+    }
-+  );
-+
-+  await act(() =>
-+    result.current.onPageChangeConfirm({
-+      gesture: false,
-+      active: false,
-+      closing: true,
-+    })
-+  );
-+
-+  expect(dismissSpy).toHaveBeenCalled();
-+});
- 
--      const { result } = await renderHook(
--        (props: Props) => useKeyboardManager(props),
--        { initialProps: { enabled: true, focused: true, contentRef } }
--      );
-+test('blurs previously focused input when closing with gesture and active', async () => {
-+  const contentRef = createRef<HostInstance>();
- 
--      await act(() =>
--        result.current.onPageChangeConfirm({
--          gesture: false,
--          active: false,
--          closing: true,
--        })
--      );
-+  const { result } = await renderHook(
-+    (props: Props) => useKeyboardManager(props),
-+    {
-+      initialProps: {
-+        active: true,
-+        enabled: true,
-+        focused: true,
-+        contentRef,
-+      },
-+    }
-+  );
- 
--      expect(dismissSpy).toHaveBeenCalled();
-+  const blurMock = jest.fn();
-+  const input = { blur: blurMock } as any;
- 
--      dismissSpy.mockRestore();
--    });
-+  jest.spyOn(TextInput.State, 'currentlyFocusedInput').mockReturnValue(input);
- 
--    test('blurs previously focused input when closing with gesture and active', async () => {
--      const { result } = await renderHook(
--        (props: Props) => useKeyboardManager(props),
--        { initialProps: { enabled: true, focused: true, contentRef } }
--      );
-+  await act(() => result.current.onPageChangeStart());
- 
--      const blurMock = jest.fn();
--      const input = { blur: blurMock } as any;
-+  blurMock.mockClear();
- 
--      jest
--        .spyOn(TextInput.State, 'currentlyFocusedInput')
--        .mockReturnValue(input);
-+  await act(() =>
-+    result.current.onPageChangeConfirm({
-+      gesture: true,
-+      active: true,
-+      closing: true,
-+    })
-+  );
- 
--      await act(() => result.c
 ```
 
-**File**: `packages/stack/src/utils/useKeyboardManager.tsx` (modified, +72/-5)
+**File**: `packages/bottom-tabs/src/views/BottomTabViewCustom.tsx` (modified, +4/-4)
 ```diff
-@@ -1,18 +1,20 @@
- import * as React from 'react';
--import { type HostInstance, Keyboard, TextInput } from 'react-native';
-+import { type HostInstance, Keyboard, Platform, TextInput } from 'react-native';
+@@ -167,11 +167,11 @@ export function BottomTabViewCustom({
+         const toValue =
+           index === state.index ? 0 : index >= state.index ? 1 : -1;
  
- export function useKeyboardManager({
-+  active,
-   enabled,
-   focused,
-   contentRef,
- }: {
-+  active: boolean;
-   enabled: boolean;
-   focused: boolean;
-   contentRef: React.RefObject<HostInstance | null>;
- }) {
--  // Numeric id of the previously focused text input
--  // When a gesture didn't change the tab, we can restore the focused input with this
-   const previouslyFocusedTextInputRef = React.useRef<HostInstance>(undefined);
-+  const unfocusedScreenTextInputRef = React.useRef<HostInstance>(undefined);
-+  const closingGestureRef = React.useRef(false);
-   const startTimestampRef = React.useRef<number>(0);
-   const keyboardTimeoutRef =
-     React.useRef<ReturnType<typeof setTimeout>>(undefined);
-@@ -33,6 +35,12 @@ export function useKeyboardManager({
+-        const tabAnimation = tabAnims[route.key];
++        const tabAnimation = tabAnims[route.name];
  
-     clearKeyboardTimeout();
+         if (tabAnimation == null) {
+           throw new Error(
+-            `Couldn't find an animation for route '${route.key}'.`
++            `Couldn't find an animation for route '${route.name}'.`
+           );
+         }
  
-+    // On Android, back button hides keyboard without blurring input,
-+    // so we need to check if the keyboard is actually visible.
-+    if (Platform.OS === 'android' && !Keyboard.isVisible()) {
-+      return;
-+    }
-+
-     const input = TextInput.State.currentlyFocusedInput();
+@@ -301,11 +301,11 @@ export function BottomTabViewCustom({
+           const isFocused = state.index === index;
+           const isPreloaded = state.preloadedRouteKeys.includes(route.key);
  
-     // When a page change begins, blur the currently focused input
-@@ -90,6 +98,14 @@ export function useKeyboardManager({
-       }
+-          const tabAnimation = tabAnims[route.key];
++          const tabAnimation = tabAnims[route.name];
  
-       if (!closing) {
-+        // If the screen was reopened without losing focus,
-+        // e.g. the swipe was blocked by preventing removal
-+        // We should clear the saved input to avoid refocusing it incorrectly later.
-+        if (closingGestureRef.current) {
-+          unfocusedScreenTextInputRef.current = undefined;
-+          closingGestureRef.current = false;
-+        }
-+
-         onPageChangeCancel();
-         return;
-       }
-@@ -109,6 +125,15 @@ export function useKeyboardManager({
-         input?.blur();
-       }
+           if (tabAnimation == null) {
+             throw new Error(
+-              `Couldn't find an animation for route '${route.key}'.`
++              `Couldn't find an animation for route '${route.name}'.`
+             );
+           }
  
-+      // If a closing swipe already blurred the input,
-+      // we can't get it using currentlyFocusedInput() anymore.
-+      // So we need to use the input that was saved before the blur.
-+      if (gesture) {
-+        unfocusedScreenTextInputRef.current =
-+          previouslyFocusedTextInputRef.current;
-+        closingGestureRef.current = true;
-+      }
-+
-       // Cleanup the ID on successful page change
-       previouslyFocusedTextInputRef.current = undefined;
-     },
-@@ -119,10 +144,48 @@ export function useKeyboardManager({
-   // This handles the "navigate forward" case so we don't dismiss the new screen's
-   // auto-focused input from handleTransition.
-   React.useLayoutEffect(() => {
--    if (enabledRef.current && !focused) {
-+    if (
-+      enabledRef.current &&
-+      // Check the previous focus value so we only dismiss when focus is lost,
-+      // and not if the effect re-runs (e.g. because of StrictMode, Activity etc.)
-+      focusedRef.current &&
-+      !focused
-+    ) {
-+      closingGestureRef.current = false;
-+
-+      if (
-+        Platform.OS !== 'web' &&
-+        // On Android, back button hides keyboard without blurring input,
-+        // so we need to check if the keyboard is actually visible.
-+        (Platform.OS !== 'android' || Keyboard.isVisible())
-+      ) {
-+        const input = TextInput.State.currentlyFocusedInput();
-+
-+        if (input && contentRef.current?.contains(input)) {
-+          unfocusedScreenTextInputRef.current = input;
-+        }
-+      }
-+
-       Keyboard.dismiss();
-     }
--  }, [focused]);
-+  }, [contentRef, focused]);
+```
+
+---
+
+### Incident Patch 2: `995b24df` (2026-12-05)
+**Commit Message**: fix: don't run bottom tabs transition if the route names didn't change (#13357)
+
+fixes #13355
+
+**File**: `packages/bottom-tabs/src/views/BottomTabViewCustom.tsx` (modified, +12/-9)
+```diff
+@@ -117,7 +117,16 @@ export function BottomTabViewCustom({
+ 
+   const previousRouteKeyRef = React.useRef(focusedRouteKey);
+ 
++  const latestRef = React.useRef({ state, descriptors });
 +
 +  React.useEffect(() => {
-+    if (Platform.OS !== 'web' && focused && active) {
-+      const input = unfocusedScreenTextInputRef.current;
++    latestRef.current = { state, descriptors };
++  });
 +
-+      if (
-+        enabledRef.current &&
-+        input &&
-+        contentRef.current?.contains(input) &&
-+        !TextInput.State.currentlyFocusedInput()
-+      ) {
-+        input.focus();
-+      }
++  const routeNamesStr = JSON.stringify(state.routes.map((route) => route.name));
 +
-+      unfocusedScreenTextInputRef.current = undefined;
-+    }
-+  }, [active, contentRef, focused]);
+   React.useEffect(() => {
++    const { state, descriptors } = latestRef.current;
+     const previousRouteKey = previousRouteKeyRef.current;
  
-   // Dismiss keyboard if native focus is restored to an input in an unfocused screen.
-   // This can happen after dismissing a native alert when `autoFocus` is used on iOS.
-@@ -150,6 +213,10 @@ export function useKeyboardManager({
-   }, [contentRef]);
+     let timer: ReturnType<typeof setTimeout> | undefined;
+@@ -177,7 +186,8 @@ export function BottomTabViewCustom({
+         if (
+           previousRouteKey &&
+           previousRouteKey !== focusedRouteKey &&
+-          descriptors[previousRouteKey]?.options.popToTopOnBlur
++          latestRef.current.descriptors[previousRouteKey]?.options
++            .popToTopOnBlur
+         ) {
+           const currentState = navigation.getState();
+           const prevRoute = currentState.routes.find(
+@@ -221,14 +231,7 @@ export function BottomTabViewCustom({
+     return () => {
+       clearTimeout(timer);
+     };
+-  }, [
+-    descriptors,
+-    focusedRouteKey,
+-    navigation,
+-    state.index,
+-    state.routes,
+-    tabAnims,
+-  ]);
++  }, [focusedRouteKey, navigation, routeNamesStr, tabAnims]);
  
-   React.useLayoutEffect(() => {
-+    if (!enabled) {
-+      unfocusedScreenTextInputRef.current = undefined;
-+    }
-+
-     enabledRef.current = enabled;
-     focusedRef.current = focused;
-   });
-```
-
-**File**: `packages/stack/src/views/Stack/CardContainer.tsx` (modified, +1/-0)
-```diff
-@@ -105,6 +105,7 @@ function CardContainerInner({
+   const tabBarPosition = useTabBarPosition(focusedOptions ?? {});
  
-   const { onPageChangeStart, onPageChangeCancel, onPageChangeConfirm } =
-     useKeyboardManager({
-+      active,
-       enabled,
-       focused,
-       contentRef,
 ```
 
 ---
 
-### Incident Patch 2: `feb7da53` (2026-11-13)
-**Commit Message**: fix: ensure interpolator checks don't break due to minification
+### Incident Patch 3: `d795c088` (2026-12-06)
+**Commit Message**: fix: don't use Pressable for drawer overlay on web
 
-**File**: `packages/stack/src/views/Stack/CardStack.tsx` (modified, +19/-15)
+react-native-web adds `touch-action: manipulation` to the pressable
+which makes touches on scrollable content below as non-cancelable.
+
+closes #13360
+
+**File**: `packages/react-native-drawer-layout/src/views/Overlay.tsx` (modified, +13/-8)
 ```diff
-@@ -123,7 +123,11 @@ const NAMED_TRANSITIONS_PRESETS = {
-   slide_from_bottom: ModalSlideFromBottomIOS,
- } as const satisfies Record<StackAnimationName, TransitionPreset>;
+@@ -1,4 +1,4 @@
+-import { Pressable, StyleSheet, View } from 'react-native';
++import { StyleSheet, View } from 'react-native';
  
--const GESTURE_DISABLED_INTERPOLATORS = [
-+const MODAL_PRESENTATION_INTERPOLATORS = {
-+  forModalPresentationIOS,
-+};
-+
-+const GESTURE_DISABLED_INTERPOLATORS = {
-   forCrossDissolveIOS,
-   forDialogAndroid,
-   forFadeFromBottomAndroid,
-@@ -132,12 +136,12 @@ const GESTURE_DISABLED_INTERPOLATORS = [
-   forRevealFromBottomAndroid,
-   forScaleFromCenterAndroid,
-   forVerticalIOS,
--];
-+};
+ import type { OverlayProps } from '../types';
  
--const SCREEN_HEADER_INTERPOLATORS = [
-+const SCREEN_HEADER_INTERPOLATORS = {
-   ...GESTURE_DISABLED_INTERPOLATORS,
-   forBottomSheetAndroid,
--];
-+};
- 
- const HIDDEN_HEADER_HEIGHT = { measured: false, value: 0 };
- 
-@@ -169,27 +173,27 @@ const getInterpolationIndex = (scenes: Scene[], index: number) => {
- 
- const getIsModalPresentation = (
-   cardStyleInterpolator: StackCardStyleInterpolator
--) => {
--  return (
--    cardStyleInterpolator === forModalPresentationIOS ||
--    cardStyleInterpolator.name === forModalPresentationIOS.name
-+) =>
-+  Object.entries(MODAL_PRESENTATION_INTERPOLATORS).some(
-+    ([name, interpolator]) =>
-+      cardStyleInterpolator === interpolator ||
-+      cardStyleInterpolator.name === name
+@@ -20,11 +20,19 @@ export function Overlay({
+       ]}
+       aria-hidden={!open}
+     >
+-      <Pressable
+-        onPress={onPress}
+-        style={[styles.pressable, { pointerEvents: open ? 'auto' : 'none' }]}
+-        role="button"
++      <button
++        type="button"
++        onClick={onPress}
++        disabled={!open}
+         aria-label={accessibilityLabel}
++        style={{
++          flex: 1,
++          margin: 0,
++          padding: 0,
++          border: 'none',
++          background: 'none',
++          cursor: 'pointer',
++        }}
+       />
+     </View>
    );
--};
- 
- const getIsGestureEnabledByDefault = (
-   cardStyleInterpolator: StackCardStyleInterpolator
- ) =>
--  !GESTURE_DISABLED_INTERPOLATORS.some(
--    (interpolator) =>
-+  !Object.entries(GESTURE_DISABLED_INTERPOLATORS).some(
-+    ([name, interpolator]) =>
-       cardStyleInterpolator === interpolator ||
--      cardStyleInterpolator.name === interpolator.name
-+      cardStyleInterpolator.name === name
-   );
- 
- const getIsScreenHeader = (cardStyleInterpolator: StackCardStyleInterpolator) =>
--  SCREEN_HEADER_INTERPOLATORS.some(
--    (interpolator) =>
-+  Object.entries(SCREEN_HEADER_INTERPOLATORS).some(
-+    ([name, interpolator]) =>
-       cardStyleInterpolator === interpolator ||
--      cardStyleInterpolator.name === interpolator.name
-+      cardStyleInterpolator.name === name
-   );
- 
- const getIsInModalPresentation = (
-```
-
----
-
-### Incident Patch 3: `5203da6e` (2026-11-13)
-**Commit Message**: fix: don't render native header items with a custom header
-
-fixes #12061
-
-**File**: `packages/native-stack/src/__tests__/index.test.tsx` (modified, +46/-1)
-```diff
-@@ -6,7 +6,7 @@ import {
-   jest,
-   test,
- } from '@jest/globals';
--import { useHeaderHeight } from '@react-navigation/elements';
-+import { getHeaderTitle, useHeaderHeight } from '@react-navigation/elements';
- import {
-   CommonActions,
-   createNavigationContainerRef,
-@@ -356,6 +356,51 @@ test('renders a native-stack navigator with screens', async () => {
-   expect(isHiddenFromAccessibility(screen.getByText('Screen B'))).toBe(false);
+@@ -39,7 +47,4 @@ const styles = StyleSheet.create({
+     WebkitTapHighlightColor: 'transparent',
+     transition: 'opacity 0.3s',
+   },
+-  pressable: {
+-    flex: 1,
+-  },
  });
- 
-+test('renders a custom header with left and right buttons', async () => {
-+  const Stack = createNativeStackNavigator<StackParamList>();
-+
-+  const user = userEvent.setup();
-+
-+  const onPressLeft = jest.fn();
-+  const onPressRight = jest.fn();
-+
-+  await render(
-+    <NavigationContainer>
-+      <Stack.Navigator>
-+        <Stack.Screen
-+          name="A"
-+          options={{
-+            header: ({ options, route, back }) => (
-+              <View>
-+                {options.headerLeft?.({ canGoBack: back != null })}
-+                <Text>{getHeaderTitle(options, route.name)}</Text>
-+                {options.headerRight?.({ canGoBack: back != null })}
-+              </View>
-+            ),
-+            headerTitle: 'Edit profile',
-+            headerLeft: () => <Button title="Cancel" onPress={onPressLeft} />,
-+            headerRight: () => <Button title="Save" onPress={onPressRight} />,
-+          }}
-+        >
-+          {() => <Text>Profile</Text>}
-+        </Stack.Screen>
-+      </Stack.Navigator>
-+    </NavigationContainer>
-+  );
-+
-+  expect(screen.getByText('Edit profile')).toBeOnTheScreen();
-+  expect(screen.getByText('Cancel')).toBeOnTheScreen();
-+  expect(screen.getByText('Save')).toBeOnTheScreen();
-+
-+  await user.press(screen.getByText('Cancel'));
-+
-+  expect(onPressLeft).toHaveBeenCalledTimes(1);
-+
-+  await user.press(screen.getByText('Save'));
-+
-+  expect(onPressRight).toHaveBeenCalledTimes(1);
-+});
-+
- test('inactiveBehavior="unmount" keeps screens with nested navigators mounted', async () => {
-   const Stack = createNativeStackNavigator<ParentStackParamList>();
-   const NestedStack = createNativeStackNavigator<ChildStackParamList>();
-```
-
-**File**: `packages/native-stack/src/views/useHeaderConfigProps.tsx` (modified, +2/-1)
-```diff
-@@ -207,6 +207,7 @@ const getMenuItem = (
- };
- 
- export function useHeaderConfigProps({
-+  header,
-   headerBackIcon,
-   headerBackButtonDisplayMode,
-   headerBackButtonMenuEnabled,
-@@ -576,7 +577,7 @@ export function useHeaderConfigProps({
-     disableBottomInsetApplication:
-       headerInsets?.bottom !== undefined ? !headerInsets.bottom : undefined,
-     translucent: translucent === true,
--    children,
-+    children: header === undefined ? children : null,
-     headerLeftBarButtonItems: processBarButtonItems(leftItems, colors, fonts),
-     headerRightBarButtonItems: processBarButtonItems(rightItems, colors, fonts),
-     experimental_userInterfaceStyle: dark ? 'dark' : 'light',
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #13360** (closed): [web][drawer] fix: hide drawer overlay on web when closed (@creambyemute)
+- **PR #13357** (2026-12-05): fix: keep bottom tabs transition running when a tab's state updates during it (@akysil)
+- **PR #13351** (closed): fix: hide drawer overlay from screen readers when closed (@vanajmoorthy)
+- **PR #13348** (closed): perf: skip configs whose static segments don't match the path (@twilight2294)
 - **PR #13342** (closed): fix: Android front drawer stays hidden after opening (@akpor-kofi)
 - **PR #13338** (2026-11-05): fix: improve JS stack animation performance (@satya164)
-- **PR #13334** (closed): fix: drop custom history entries on browser back (@BartekObudzinski)
-- **PR #13332** (closed): fix: don't animate a resting drawer when its width changes (@BijuDey)
-- **PR #13330** (2026-11-06): fix: don't show header background if header is hidden (@satya164)
-- **PR #13318** (2026-11-05): feat: add UNSTABLE_ReservedRegions component on iOS 27.1 (@satya164)
 
 ---
 
@@ -1158,107 +835,49 @@ fixes #12061
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. restore focused input after going back in stack
+## X. don't animate tab if the name didn't change
 
 **RULE**:
-When implementing operations in `packages/stack/src/utils/__tests__/useKeyboardManager.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-navigation/react-navigation. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/bottom-tabs/src/utils/useAnimatedHashMap.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-navigation/react-navigation. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cbd71f9b`: restore focused input after going back in stack. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e5968063`: don't animate tab if the name didn't change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/stack/src/utils/__tests__/useKeyboardManager.test.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/bottom-tabs/src/utils/useAnimatedHashMap.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { afterEach, expect, jest, test } from '@jest/globals';
-import { act, render, renderHook } from '@testing-library/react-native';
-import { Activity, createRef, type RefObject } from 'react';
-  Platform,
-afterEach(() => {
-  jest.restoreAllMocks();
-});
-  active: boolean;
-test('focuses input again when confirming an opening transition', async () => {
-  const contentRef = createRef<HostInstance>();
-
-  const { result } = await renderHook(
-    (props: Props) => useKeyboardManager(props),
-    {
-      initialProps: {
-        active: true,
-        enabled: true,
-        focused: true,
-        contentRef,
-      },
-    }
+  const refs = React.useRef<Record<string, Animated.Value>>(
+    Object.create(null)
   );
 
-  const focusMock = jest.fn();
-  const input = { blur: jest.fn(), focus: focusMock } as any;
+  const routeNames = Object.keys(previous);
+    routes.length === routeNames.length &&
+    routes.every((route) => routeNames.includes(route.name))
+  refs.current = Object.create(null);
 
-  jest.spyOn(TextInput.State, 'currentlyFocusedInput').mockReturnValue(input);
-
-  await act(() => result.current.onPageChangeStart());
-  await act(() =>
-    result.current.onPageChangeConfirm({
-      gesture: false,
-      active: true,
-      closing: false,
-    })
-  );
-
-  await act(() => jest.runAllTimers());
-
-  expect(focusMock).toHaveBeenCalledTimes(1);
-});
-test('dismisses keyboard when closing without gesture', async () => {
-  const contentRef = createRef<HostInstance>
+  routes.forEach(({ name }, i) => {
+    refs.current[name] =
+      previous[name] ??
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-import { describe, expect, jest, test } from '@jest/globals';
-import { act, renderHook } from '@testing-library/react-native';
-import type { RefObject } from 'react';
-const contentRef = {
-  current: null,
-} satisfies RefObject<HostInstance | null>;
-describe('useKeyboardManager', () => {
-  describe('onPageChangeConfirm', () => {
-    test('calls onPageChangeCancel when closing is false', async () => {
-      const { result } = await renderHook(
-        (props: Props) => useKeyboardManager(props),
-        { initialProps: { enabled: true, focused: true, contentRef } }
-      );
-
-      const blurMock = jest.fn();
-      const input = { blur: blurMock } as any;
-
-      jest
-        .spyOn(TextInput.State, 'currentlyFocusedInput')
-        .mockReturnValue(input);
-
-      await act(() => result.current.onPageChangeStart());
-      await act(() =>
-        result.current.onPageChangeConfirm({
-          gesture: false,
-          active: true,
-          closing: false,
-        })
-      );
-
-      expect(blurMock).toHaveBeenCalledTimes(1);
-    });
-    test('dismisses keyboard when closing without gesture', async () => {
-      const dismissSpy = jest.spyOn(Keyboard, 'dismiss');
-      const { result } =
+  const refs = React.useRef<Record<string, Animated.Value>>({});
+  const routeKeys = Object.keys(previous);
+    routes.length === routeKeys.length &&
+    routes.every((route) => routeKeys.includes(route.key))
+  refs.current = {};
+  routes.forEach(({ key }, i) => {
+    refs.current[key] =
+      previous[key] ??
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cbd71f9b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e5968063` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

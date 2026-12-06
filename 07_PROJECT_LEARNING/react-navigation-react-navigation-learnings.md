@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md`  
 > **Source**: github ([https://github.com/react-navigation/react-navigation](https://github.com/react-navigation/react-navigation))  
-> **Source Version**: `e67585d7`  
+> **Source Version**: `d795c088`  
 > **License**: PERMISSIVE_OPEN_SOURCE  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T03:44:37.113Z  
+> **Timestamp**: 2026-12-06T12:41:20.744Z  
 > **Learning ID**: `learn-github-react-navigation-react-navigation`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react-navigation/react-navigation](https://github.com/react-navigation/react-navigation))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T03:44:37.107Z  
+> **Harvest Timestamp**: 2026-12-06T12:41:20.738Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Routing and navigation for React Native and Web apps
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 24529 stars
+- **Stars / Engagement**: 24533 stars
 
 ---
 
@@ -88,21 +88,25 @@ import * as React from 'react';
 import { Animated } from 'react-native';
 
 export function useAnimatedHashMap({ routes, index }: NavigationState) {
-  const refs = React.useRef<Record<string, Animated.Value>>({});
+  const refs = React.useRef<Record<string, Animated.Value>>(
+    Object.create(null)
+  );
+
   const previous = refs.current;
-  const routeKeys = Object.keys(previous);
+  const routeNames = Object.keys(previous);
 
   if (
-    routes.length === routeKeys.length &&
-    routes.every((route) => routeKeys.includes(route.key))
+    routes.length === routeNames.length &&
+    routes.every((route) => routeNames.includes(route.name))
   ) {
     return previous;
   }
-  refs.current = {};
 
-  routes.forEach(({ key }, i) => {
-    refs.current[key] =
-      previous[key] ??
+  refs.current = Object.create(null);
+
+  routes.forEach(({ name }, i) => {
+    refs.current[name] =
+      previous[name] ??
       new Animated.Value(i === index ? 0 : i >= index ? 1 : -1);
   });
 
@@ -577,14 +581,11 @@ export function BaseNavigationContainer<ParamList extends {} = RootParamList>({
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13347** (2026-11-29): **`getStateFromPath` runs the regex of every config that shares the path's first segment**
-  *Symptoms*: ### Current behavior  `getStateFromPath` only skips a config when its first segment doesn't match the path. Every other config then runs its regex until one matches, and V8 compiles each regex the first time it runs (and again when it optimizes it).  So when many screens share a first segment, the first navigation to one of them compiles all of their regexes:  ```js const screens = {}; for (let i = 0; i < 446; i++) screens[`Page${i}`] = `workspaces/:id/page-number-${i}`;  getStateFromPath('/workspaces/1/page-number-445', { screens }); // ~92 ms getStateFromPath('/workspaces/1/page-number-445', { screens }); // ~121 ms getStateFromPath('/workspaces/1/page-number-445', { screens }); // ~1 ms ```  In Expensify 446 of our 634 routes start with `workspaces/`, so the first workspace page of a session takes ~600 ms instead of ~200 ms on web with 4x CPU slowdown. Hermes compiles regexes when they're created, so native isn't affected.  ### Expected behavior  Only configs whose static segments match the path run their regex, so `/workspaces/1/members` doesn't run the regex of `workspaces/:id/categories`.  ### Reproduction  https://github.com/twilight2294/getstatefrompath-regex-repro  ### Platform  - [ ] Android - [ ] iOS - [x] Web - [ ] Windows - [ ] MacOS  ### Packages  - [ ] @react-navigation/bottom-tabs - [ ] @react-navigation/drawer - [ ] @react-navigation/material-top-tabs - [ ] @react-navigation/stack - [ ] @react-navigation/native-stack - [ ] react-native-drawer-layout - [ ] rea
-  **Post-Mortem & Fix Analysis**:
-  > Hey @twilight2294! Thanks for opening the issue. It seems that the issue doesn't contain a link to a repro, or the provided repro is not valid (e.g. broken link, private repo, code doesn't run etc.).    **The best way to get attention to your issue is to provide an easy way for a developer to reproduce the issue.**    You can provide a repro using any of the following:    - Public GitHub repo under your username   - [TypeScript Playground](https://www.typescriptlang.org/play)    Try to keep the repro as small as possible by narrowing down the minimal amount of code needed to reproduce the issue. See ["How to create a Minimal, Reproducible Example"](https://stackoverflow.com/help/minimal-reproducible-example) for more information.    **Don't:**    - Link to your entire project or a project containing code unrelated to the issue.   - Link to a specific file in a GitHub repo, as it won't be detected.    You can edit your original issue to include a link to the repro, or leave it as a comm
-  > The versions mentioned in the issue for the following packages differ from the latest versions on npm: - `@react-navigation/native` (found: `7.4.1`, latest: `7.5.2`) - `@react-navigation/core` (found: `7.22.1`, latest: `7.25.0`)  Can you verify that the issue still exists after upgrading to the latest versions of these packages?
+- **Issue #13358** (2026-12-05): **Stack: no way to skip restoring focus to the previous input when going back**
+  *Symptoms*: ### Current behavior  Since 7.12.2 ("restore focused input after going back in stack"), when a screen comes back into focus, the stack focuses the text input that was focused when the user left the screen.  That's right when the user simply goes back. But there's no way to skip it when the screen knows the user has moved on. A common case is a form that opens a picker on another screen:  1. Focus the "Street" input. 2. Press a button that pushes a country picker. 3. Pick a country. The picker pops back and passes the result in params. 4. The form wants to keep the keyboard hidden (or focus the next field).  The stack focuses "Street" again and opens the keyboard. Calling `Keyboard.dismiss()` when the params arrive doesn't help, because the input isn't focused yet at that moment, and the stack focuses it right after.  The only way to avoid it is `keyboardHandlingEnabled: false`. But that's set per screen, not per navigation, and it also stops dismissing the keyboard when navigating away.  https://github.com/user-attachments/assets/d9532c88-bb19-4fd3-b832-d411c30cb8e6  ### Expected behavior  A way to skip the focus restore for a single navigation. For example, a hook that returns a function the screen can call when it receives the picker result.  If the user goes back without picking anything, the input should still be focused again as it is now.  ### Reproduction  https://github.com/Bardiamist/react-navigation/tree/repro/stack-focus-restore  It's this repo's example app with o
 
-- **Issue #13333** (2026-10-29): **browser Back does nothing when the last state.history entry is a custom string (useLinking)**
-  *Symptoms*: ### Current behavior  When a modal opens, our root router adds a string entry to `state.history`, for example `'modal:1'`. `useLinking` sees that the history is longer and pushes a browser entry. This part works.  When I press browser Back, the `popstate` handler goes into the `isPoppingLastEntry` branch and dispatches `GO_BACK`. Our router does not handle `GO_BACK` for this entry, so the state does not change. The entry stays in history, the modal stays open, and the URL is already one step back. The console shows: `The action 'GO_BACK' was not handled by any navigator.`  ### Expected behavior  I see that `DrawerRouter` handles `GO_BACK` for its own `{ type: 'drawer' }` entry. If every router that adds a custom entry must also handle `GO_BACK` for it, I can fix this in our router. In that case, it would help to say this in the docs. If not, a small fix is to skip the `GO_BACK` branch when the last entry is not a route:      const isPoppingCustomHistoryEntry = typeof currentFocused?.history?.at(-1) === 'string';  We fixed this in our app with a patch that adds this check (https://github.com/Expensify/App/pull/104190)  ### Use case  Expensify app has many modals that are not screens: confirm dialogs, alerts, popovers, a side panel. They open on top of whatever screen is focused, from many places in the app. On web, users expect browser Back to close an open modal, not to leave the page they are on.  Turning every modal into a screen is not practical for us, so we use `state.hi
+- **Issue #13355** (2026-12-05): **[bottom-tabs] shift animation snaps when navigating to a nested screen in a visited tab**
+  *Symptoms*: ### Current behavior  I set `animation: 'shift'` on the bottom tabs and navigate to a nested screen in another tab: `navigation.navigate('Second', { screen: 'Inner', params: { x: 1 } })` The screen stutters: the previous tab disappears instantly instead of sliding out, and the new tab's slide starts over (see video). It only happens if the tab was already visited before. It doesn't happen with a plain `navigate('Second')`, or on the first visit to the tab.  I used Claude Code for debugging and reproducing the issue.  Demo  https://github.com/user-attachments/assets/f05bb002-079b-4d85-89cb-d52b9e9b0197  ### Expected behavior  no screen stuttering when navigating with a nested param   ### Reproduction  https://github.com/artsiomcharnouext-sys/bottom-tabs-shift-snap-repro  ### Platform  - [x] Android - [x] iOS - [ ] Web - [ ] Windows - [ ] MacOS  ### Packages  - [x] @react-navigation/bottom-tabs - [ ] @react-navigation/drawer - [ ] @react-navigation/material-top-tabs - [ ] @react-navigation/stack - [ ] @react-navigation/native-stack - [ ] react-native-drawer-layout - [ ] react-native-tab-view  ### Environment   package | version -- | -- @react-navigation/bottom-tabs | 7.22.0 @react-navigation/native | 7.5.2 @react-navigation/stack | 7.12.2 react-native-screens | 4.30.1 react-native-safe-area-context | 5.11.1 react-native | 0.88.1 expo | 58.1.0  <br class="Apple-interchange-newline">
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -601,408 +602,192 @@ export function BaseNavigationContainer<ParamList extends {} = RootParamList>({
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ae9183c1` (2026-11-29)
-**Commit Message**: fix: fix edge cases when parsing paths for linking
+### Incident Patch 1: `e5968063` (2026-12-05)
+**Commit Message**: fix: don't animate tab if the name didn't change
 
-- a param without a name, such as `:(a/b)` or `:?`, now throws an error
-- a param with a custom regex now matches a single path segment as documented
-- a path that only has the `path` prefix is now parsed as the empty path
-- a literal `%` in a static segment now matches `%25`
-- the `path` prefix is now encoded when building the path from state
-
-**File**: `packages/core/src/__tests__/getPathFromState.test.tsx` (modified, +31/-0)
+**File**: `packages/bottom-tabs/src/utils/useAnimatedHashMap.tsx` (modified, +12/-8)
 ```diff
-@@ -2203,6 +2203,37 @@ test('throws when a screen sets exact without a path', () => {
-   );
- });
+@@ -3,21 +3,25 @@ import * as React from 'react';
+ import { Animated } from 'react-native';
  
-+test('encodes the root path', () => {
-+  const state = {
-+    routes: [{ name: 'Foo' }],
-+  };
-+
-+  expect(
-+    getPathFromState<object>(state, {
-+      path: 'my app/100%',
-+      screens: {
-+        Foo: 'foo',
-+      },
-+    })
-+  ).toBe('/my%20app/100%25/foo');
-+});
-+
-+test('throws for a param without a name', () => {
-+  const state = {
-+    routes: [{ name: 'Foo' }],
-+  };
-+
-+  const config = {
-+    screens: {
-+      Foo: 'base/:(a/b)/end',
-+    },
-+  };
-+
-+  expect(() => getPathFromState<object>(state, config)).toThrow(
-+    "Encountered ':' without a param name in path: base/:(a/b)/end"
+ export function useAnimatedHashMap({ routes, index }: NavigationState) {
+-  const refs = React.useRef<Record<string, Animated.Value>>({});
++  const refs = React.useRef<Record<string, Animated.Value>>(
++    Object.create(null)
 +  );
-+});
 +
- test('serializes array and null query params', () => {
-   const config = {
-     screens: {
+   const previous = refs.current;
+-  const routeKeys = Object.keys(previous);
++  const routeNames = Object.keys(previous);
+ 
+   if (
+-    routes.length === routeKeys.length &&
+-    routes.every((route) => routeKeys.includes(route.key))
++    routes.length === routeNames.length &&
++    routes.every((route) => routeNames.includes(route.name))
+   ) {
+     return previous;
+   }
+-  refs.current = {};
+ 
+-  routes.forEach(({ key }, i) => {
+-    refs.current[key] =
+-      previous[key] ??
++  refs.current = Object.create(null);
++
++  routes.forEach(({ name }, i) => {
++    refs.current[name] =
++      previous[name] ??
+       new Animated.Value(i === index ? 0 : i >= index ? 1 : -1);
+   });
+ 
 ```
 
-**File**: `packages/core/src/__tests__/getStateFromPath.test.tsx` (modified, +326/-5)
+**File**: `packages/bottom-tabs/src/views/BottomTabViewCustom.tsx` (modified, +4/-4)
 ```diff
-@@ -2703,6 +2703,48 @@ test('reports equally nested conflicting screens in configuration order', () =>
+@@ -167,11 +167,11 @@ export function BottomTabViewCustom({
+         const toValue =
+           index === state.index ? 0 : index >= state.index ? 1 : -1;
+ 
+-        const tabAnimation = tabAnims[route.key];
++        const tabAnimation = tabAnims[route.name];
+ 
+         if (tabAnimation == null) {
+           throw new Error(
+-            `Couldn't find an animation for route '${route.key}'.`
++            `Couldn't find an animation for route '${route.name}'.`
+           );
+         }
+ 
+@@ -301,11 +301,11 @@ export function BottomTabViewCustom({
+           const isFocused = state.index === index;
+           const isPreloaded = state.preloadedRouteKeys.includes(route.key);
+ 
+-          const tabAnimation = tabAnims[route.key];
++          const tabAnimation = tabAnims[route.name];
+ 
+           if (tabAnimation == null) {
+             throw new Error(
+-              `Couldn't find an animation for route '${route.key}'.`
++              `Couldn't find an animation for route '${route.name}'.`
+             );
+           }
+ 
+```
+
+---
+
+### Incident Patch 2: `995b24df` (2026-12-05)
+**Commit Message**: fix: don't run bottom tabs transition if the route names didn't change (#13357)
+
+fixes #13355
+
+**File**: `packages/bottom-tabs/src/views/BottomTabViewCustom.tsx` (modified, +12/-9)
+```diff
+@@ -117,7 +117,16 @@ export function BottomTabViewCustom({
+ 
+   const previousRouteKeyRef = React.useRef(focusedRouteKey);
+ 
++  const latestRef = React.useRef({ state, descriptors });
++
++  React.useEffect(() => {
++    latestRef.current = { state, descriptors };
++  });
++
++  const routeNamesStr = JSON.stringify(state.routes.map((route) => route.name));
++
+   React.useEffect(() => {
++    const { state, descriptors } = latestRef.current;
+     const previousRouteKey = previousRouteKeyRef.current;
+ 
+     let timer: ReturnType<typeof setTimeout> | undefined;
+@@ -177,7 +186,8 @@ export function BottomTabViewCustom({
+         if (
+           previousRouteKey &&
+           previousRouteKey !== focusedRouteKey &&
+-          descriptors[previousRouteKey]?.options.popToTopOnBlur
++          latestRef.current.descriptors[previousRouteKey]?.options
++            .popToTopOnBlur
+         ) {
+           const currentState = navigation.getState();
+           const prevRoute = currentState.routes.find(
+@@ -221,14 +231,7 @@ export function BottomTabViewCustom({
+     return () => {
+       clearTimeout(timer);
+     };
+-  }, [
+-    descriptors,
+-    focusedRouteKey,
+-    navigation,
+-    state.index,
+-    state.routes,
+-    tabAnims,
+-  ]);
++  }, [focusedRouteKey, navigation, routeNamesStr, tabAnims]);
+ 
+   const tabBarPosition = useTabBarPosition(focusedOptions ?? {});
+ 
+```
+
+---
+
+### Incident Patch 3: `d795c088` (2026-12-06)
+**Commit Message**: fix: don't use Pressable for drawer overlay on web
+
+react-native-web adds `touch-action: manipulation` to the pressable
+which makes touches on scrollable content below as non-cancelable.
+
+closes #13360
+
+**File**: `packages/react-native-drawer-layout/src/views/Overlay.tsx` (modified, +13/-8)
+```diff
+@@ -1,4 +1,4 @@
+-import { Pressable, StyleSheet, View } from 'react-native';
++import { StyleSheet, View } from 'react-native';
+ 
+ import type { OverlayProps } from '../types';
+ 
+@@ -20,11 +20,19 @@ export function Overlay({
+       ]}
+       aria-hidden={!open}
+     >
+-      <Pressable
+-        onPress={onPress}
+-        style={[styles.pressable, { pointerEvents: open ? 'auto' : 'none' }]}
+-        role="button"
++      <button
++        type="button"
++        onClick={onPress}
++        disabled={!open}
+         aria-label={accessibilityLabel}
++        style={{
++          flex: 1,
++          margin: 0,
++          padding: 0,
++          border: 'none',
++          background: 'none',
++          cursor: 'pointer',
++        }}
+       />
+     </View>
    );
+@@ -39,7 +47,4 @@ const styles = StyleSheet.create({
+     WebkitTapHighlightColor: 'transparent',
+     transition: 'opacity 0.3s',
+   },
+-  pressable: {
+-    flex: 1,
+-  },
  });
- 
-+test('throws for a param without a name', () => {
-+  expect(() =>
-+    getStateFromPath<object>('/base', {
-+      screens: {
-+        Foo: 'base/:(a/b)/end',
-+      },
-+    })
-+  ).toThrow("Encountered ':' without a param name in path: base/:(a/b)/end");
-+
-+  expect(() =>
-+    getStateFromPath<object>('/base', {
-+      screens: {
-+        Foo: 'base/:',
-+      },
-+    })
-+  ).toThrow("Encountered ':' without a param name in path: base/:");
-+
-+  expect(() =>
-+    getStateFromPath<object>('/base', {
-+      screens: {
-+        Foo: 'base/:?',
-+      },
-+    })
-+  ).toThrow("Encountered ':' without a param name in path: base/:?");
-+
-+  expect(() =>
-+    getStateFromPath<object>('/base', {
-+      screens: {
-+        Foo: 'base/:*',
-+      },
-+    })
-+  ).toThrow("Encountered ':' without a param name in path: base/:*");
-+
-+  expect(() =>
-+    getStateFromPath<object>('/base', {
-+      screens: {
-+        Foo: 'base/:+',
-+      },
-+    })
-+  ).toThrow("Encountered ':' without a param name in path: base/:+");
-+});
-+
- test('correctly applies initialRouteName for config with similar route names', () => {
-   const path = '/weekly-earnings';
- 
-@@ -3647,26 +3689,45 @@ test('parses paths with a literal percent sign in a static segment', () => {
-     screens: {
-       Foo: 'a%41',
-       Bar: '100%',
-+      Baz: 'aA',
-+      Qux: 'b%4a',
-     },
-   };
- 
--  expect(getStateFromPath<object>('/a%41', config)).toEqual({
--    routes: [{ name: 'Foo', path: '/a%41' }],
--  });
--
-   expect(getStateFromPath<object>('/a%2541', config)).toEqual({
-     routes: [{ name: 'Foo', path: '/a%2541' }],
-   });
- 
-+  expect(getStateFromPath<object>('/a%41', config)).toEqual({
-+    routes: [{ name: 'Baz', path: '/a%41' }],
-+  });
-+
-   expect(getStateFromPath<object>('/%61%41', config)).toEqual({
--    routes: [{ name: 'Foo', path: '/%61%41' }],
-+    routes: [{ name: 'Baz', path: '/%61%41' }],
-   });
- 
-   expect(getStateFromPath<object>('/a%42', config)).toBeUndefined();
- 
-   expect(getStateFromPath<object>('/100%', config)).toEqual({
-     routes: [{ name: 'Bar', path: '/100%' }],
-   });
-+
-+  expect(getStateFromPath<object>('/100%25', config)).toEqual({
-+    routes: [{ name: 'Bar', path: '/100%25' }],
-+  });
-+
-+  expect(getStateFromPath<object>('/b%254a', config)).toEqual({
-+    routes: [{ name: 'Qux', path: '/b%254a' }],
-+  });
-+
-+  expect(getStateFromPath<object>('/b%4a', config)).toBeUndefined();
-+
-+  const path = getPathFromState<object>({ routes: [{ name: 'Foo' }] }, config);
-+
-+  expect(path).toBe('/a%2541');
-+  expect(getStateFromPath<object>(path, config)).toEqual({
-+    routes: [{ name: 'Foo', path: '/a%2541' }],
-+  });
- });
- 
- test('matches custom param regex against the decoded value', () => {
-@@ -4187,6 +4248,64 @@ test("regexp pattern doesn't match slash", () => {
-   expect(getStateFromPath<object>('foo/bar/baz/qux', config)).toBeUndefined();
- });
- 
-+test('matches a custom param regex against a single path segment', () => {
-+  const config = {
-+    screens: {
-+      Files: 'files/:path(.+)',
-+      Pair: 'pair/:first(.+)/:rest+',
-+      Letters: 'letters/:value([a-z/]+)',
-+      Segments: 'letters/:first/:second',
-+      Name: 'name/:id(\\d+)/:name',
-+      Pairs: 'pairs/:parts([a-z]+/[a-z]+)+',
-+      Parts: 'parts/:parts(a/b)+',
-+    },
-+  };
-+
-+  expect(getStateFromPath<object>('/files/a', config)).toEqual({
-+    routes: [{ name: 'Files', params: { path: 'a' }, path: '/files/a' }],
-+  });
-+
-+  expect(getStateFromPath<object>('/files/a/b', config)).toBeUndefined();
-+
-+  expect(getStateFromPath<object>('/pair/x/y/z', config)).toEqual({
-+    routes: [
-+      {
-+        name: 'Pair',
-+        params: { first: 'x', rest: 'y/z' },
-+        path: '/pair/x/y/z',
-+      },
-+    ],
-+  });
-+
-+  expect(getStateFromPath<object>('/letters/a/b', config)).toEqual({
-+    routes: [
-+      {
-+        name: 'Segments',
-+        params: { first: 'a', second: 'b' },
-+        path: '/letters/a/b',
-+      },
-+    ],
-+  });
-+
-+  expect(getStateFromPath<object>('/name/1/a\nb', config)).toEqual({
-+    routes: [
-+      {
-+        name: 'Name',
-+        params: { id: '1', name: 'a\nb' },
-+        path: '/name/1/a\nb',
-+      },
-+    ],
-+  });
-+
-+  expect(getStateFromPath<object>('/pairs/a/b', config)).toBeUndefined();
-+
-+  expect(getStateFromPath<object>('/parts/a/b', config)).toBeUndefined();
-+
-+  expect(getStateFromPath<object>('/parts/a%2Fb', config)).toEqual({
-+    routes: [{ name: 'Parts', params: { parts: 'a/b' }, path: '/parts/a%2Fb' }],
-+  });
-+});
-+
- test('handles alias for paths', () => {
-   const config = {
-     screens: {
-@@ -5109,6 +5228,208 @@ test('matches a root zero-or-more param after a prefix', () => {
-   });
- });
- 
-+test('parses the root path of an app under a subpath', () => {
-+  const config = {
-+    path: 'app',
-+    screens: {
-+      Home: '',
-+      Profile: 'user/:id',
-+    },
-+  };
-+
-+  expect(getStateFromPath<object>('
-```
-
-**File**: `packages/core/src/getPathFromState.tsx` (modified, +1/-1)
-```diff
-@@ -435,7 +435,7 @@ export function getPathFromState<ParamList extends {}>(
- 
-   // Include the root path if specified
-   if (options?.path) {
--    path = `${options.path}/${path}`;
-+    path = `${options.path.split('/').map(encodeURIComponent).join('/')}/${path}`;
-   }
- 
-   // Remove multiple as well as trailing slashes
-```
-
-**File**: `packages/core/src/getPatternParts.tsx` (modified, +6/-0)
-```diff
-@@ -111,6 +111,12 @@ export function getPatternParts(path: string): PatternPart[] {
- 
-       if (current.name) {
-         current.name = current.name.replace(/^:/, '');
-+
-+        if (current.name === '') {
-+          throw new Error(
-+            `Encountered ':' without a param name in path: ${path}`
-+          );
-+        }
-       }
- 
-       if (current.pattern) {
-```
-
-**File**: `packages/core/src/getStateFromPath.tsx` (modified, +47/-28)
-```diff
-@@ -87,7 +87,7 @@ type RoutePatternPart =
- type ConfigResources = {
-   initialRoutes: InitialRouteConfig[];
-   configs: RouteConfig[];
--  configsWithZeroOrMore: RouteConfig[];
-+  configsMatchingEmptyPath: RouteConfig[];
-   configsByScreen: Record<string, RouteConfig[]>;
-   configsByPattern: Record<string, RouteConfig[]>;
-   prefixRegex?: RegExp | undefined;
-@@ -100,6 +100,7 @@ const INVALID_PARSER_ERROR =
-   'Invalid parser. Expected a function or a Standard Schema V1 object.';
- 
- const PARAM_GROUP_PREFIX = 'param_';
-+const REST_GROUP_PREFIX = 'rest_';
- 
- const NESTED_SCREEN_PARAM_NAMES = [
-   'screen',
-@@ -125,6 +126,10 @@ const getStaticSegmentPattern = (segment: string) => {
-     // isn't valid outside character classes when a regex uses Unicode mode.
-     if (char === '-') {
-       escaped = '\\x2d';
-+    } else if (char === '%') {
-+      // A `%` followed by 2 hexadecimal digits is an encoded character (e.g. `%41` is `A`)
-+      // So we only match a bare `%` when it isn't followed by 2 hex digits.
-+      escaped = '%(?![0-9A-F]{2})';
-     } else {
-       // Other characters with special meaning in a regex can use a regular
-       // backslash escape so they are matched as literal characters.
-@@ -223,7 +228,7 @@ export function getStateFromPath<ParamList extends {}>(
-   const {
-     initialRoutes,
-     configs,
--    configsWithZeroOrMore,
-+    configsMatchingEmptyPath,
-     configsByScreen,
-     configsByPattern,
-     prefixRegex,
-@@ -261,7 +266,8 @@ export function getStateFromPath<ParamList extends {}>(
-       return undefined;
-     }
- 
--    remaining = remaining.slice(prefixMatch[0].length);
-+    // If the path only has the prefix (e.g. `/app` for `path: 'app'`), we treat it as the empty path
-+    remaining = remaining.slice(prefixMatch[0].length) || '/';
-   }
- 
-   if (screens === undefined) {
-@@ -290,9 +296,11 @@ export function getStateFromPath<ParamList extends {}>(
-   if (remaining === '/') {
-     // We need to add special handling of empty path so navigation to empty path also works
-     // When handling empty path, we should only look at the root level config
--    const match = configs.find((config) => config.pattern === '');
-+    for (const match of configs) {
-+      if (match.pattern !== '') {
-+        continue;
-+      }
- 
--    if (match) {
-       const config = resolveSharedConfig(match);
- 
-       const state = createNestedStateObject(
-@@ -307,7 +315,7 @@ export function getStateFromPath<ParamList extends {}>(
-       }
-     }
- 
--    for (const config of configsWithZeroOrMore) {
-+    for (const config of configsMatchingEmptyPath) {
-       const routes = matchAgainstConfig('', config, configsByScreen);
- 
-       if (routes) {
-@@ -408,25 +416,18 @@ const canMatchStaticSegments = (
-   decodedSegments: (string | null)[]
- ) => {
-   for (const [i, part] of parts.entries()) {
--    if (
--      part.type === 'param' &&
--      !part.optional &&
--      !part.repeat &&
--      !part.pattern
--    ) {
-+    if (part.type === 'param' && !part.optional && !part.repeat) {
-       continue;
-     }
- 
--    // We stop comparing at the first part where the number of path segments can vary:
--    // - wildcards, and optional or repeated params
--    // - params with a custom regex, since the regex can contain `/`
--    // - static text with `/`, such as `:(a/b)`
--    if (part.type !== 'static' || part.segment.includes('/')) {
-+    // We stop comparing at a wildcard or an optional or repeated param,
-+    // since we can't tell how many path segments it matches
-+    if (part.type !== 'static') {
-       return true;
-     }
- 
--    // We don't compare segments that contain a literal `%`,
--    // since their regex can match paths that don't decode to the same text
-+    // We skip segments that contain a literal `%`, and leave them to the regex
-+    // They can match a path segment with a bare `%` (e.g. `100%`), which we can't decode
-     if (!part.segment.includes('%') && part.segment !== decodedSegments[i]) {
-       return false;
-     }
-@@ -465,7 +466,7 @@ function getConfigResources<ParamList extends {}>(
- function prepareConfigResources(options?: Options<{}>) {
-   const initialRoutes = getInitialRoutes(options);
-   const configs = getSortedNormalizedConfigs(initialRoutes, options?.screens);
--  const prefix = options?.path?.replace(/^\//, '');
-+  const prefix = options?.path?.replace(/\/+/g, '/').replace(/^\//, '');
- 
-   let prefixRegex: RegExp | undefined;
- 
-@@ -481,11 +482,18 @@ function prepareConfigResources(options?: Options<{}>) {
- 
-   const configsByScreen: Record<string, RouteConfig[]> = {};
-   const configsByPattern: Record<string, RouteConfig[]> = {};
--  const configsWithZeroOrMore: RouteConfig[] = [];
-+  const configsMatchingEmptyPath: RouteConfig[] = [];
- 
-   for (const c of configs) {
--    if (c.params.some((param) => param.repeat === 'zero-or-more')) {
--      configsWithZeroOrMore.push(c);
-+    if (
-+      c.parts.length > 0 &&
-+      c.parts.every(
-+        (part) =>
-+          part.type === 'param' &&
-+      
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #13360** (closed): [web][drawer] fix: hide drawer overlay on web when closed (@creambyemute)
+- **PR #13357** (2026-12-05): fix: keep bottom tabs transition running when a tab's state updates during it (@akysil)
 - **PR #13351** (closed): fix: hide drawer overlay from screen readers when closed (@vanajmoorthy)
 - **PR #13348** (closed): perf: skip configs whose static segments don't match the path (@twilight2294)
 - **PR #13342** (closed): fix: Android front drawer stays hidden after opening (@akpor-kofi)
 - **PR #13338** (2026-11-05): fix: improve JS stack animation performance (@satya164)
-- **PR #13334** (closed): fix: drop custom history entries on browser back (@BartekObudzinski)
-- **PR #13332** (closed): fix: don't animate a resting drawer when its width changes (@BijuDey)
 
 ---
 
@@ -1022,58 +807,46 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fix edge cases when parsing paths for linking
+## X. don't animate tab if the name didn't change
 
 **RULE**:
-When implementing operations in `packages/core/src/__tests__/getPathFromState.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-navigation/react-navigation. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/bottom-tabs/src/utils/useAnimatedHashMap.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-navigation/react-navigation. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ae9183c1`: fix edge cases when parsing paths for linking. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e5968063`: don't animate tab if the name didn't change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/core/src/__tests__/getPathFromState.test.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/bottom-tabs/src/utils/useAnimatedHashMap.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-test('encodes the root path', () => {
-  const state = {
-    routes: [{ name: 'Foo' }],
-  };
-
-  expect(
-    getPathFromState<object>(state, {
-      path: 'my app/100%',
-      screens: {
-        Foo: 'foo',
-      },
-    })
-  ).toBe('/my%20app/100%25/foo');
-});
-
-test('throws for a param without a name', () => {
-  const state = {
-    routes: [{ name: 'Foo' }],
-  };
-
-  const config = {
-    screens: {
-      Foo: 'base/:(a/b)/end',
-    },
-  };
-
-  expect(() => getPathFromState<object>(state, config)).toThrow(
-    "Encountered ':' without a param name in path: base/:(a/b)/end"
+  const refs = React.useRef<Record<string, Animated.Value>>(
+    Object.create(null)
   );
-});
 
+  const routeNames = Object.keys(previous);
+    routes.length === routeNames.length &&
+    routes.every((route) => routeNames.includes(route.name))
+  refs.current = Object.create(null);
+
+  routes.forEach(({ name }, i) => {
+    refs.current[name] =
+      previous[name] ??
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  const refs = React.useRef<Record<string, Animated.Value>>({});
+  const routeKeys = Object.keys(previous);
+    routes.length === routeKeys.length &&
+    routes.every((route) => routeKeys.includes(route.key))
+  refs.current = {};
+  routes.forEach(({ key }, i) => {
+    refs.current[key] =
+      previous[key] ??
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ae9183c1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e5968063` are properly handled with clean fallback behavior.

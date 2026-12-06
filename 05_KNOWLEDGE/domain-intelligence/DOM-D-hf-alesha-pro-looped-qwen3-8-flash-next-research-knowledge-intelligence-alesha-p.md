@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next",
   "source_version": "hf-alesha-pro-looped-qwen3.8-flash-next",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T12:30:47.178Z",
+  "timestamp": "2026-12-06T12:41:14.936Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-alesha-pro-looped-qwen3-8-flash-next",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [alesha-pro/Looped-Qwen3.8-Flash-Next](https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next) (Revision: `hf-alesha-`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T12:30:47.178Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T12:41:14.936Z`  
 > **Learning ID**: `learn-huggingface-alesha-pro-looped-qwen3-8-flash-next`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-alesha-pro-looped-qwen3.8-flash-next-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next](https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T12:30:46.266Z  
+> **Harvest Timestamp**: 2026-12-06T12:41:13.716Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ML Foundation Model
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 0 downloads | 76 likes
+- **Stars / Engagement**: 0 downloads | 357 likes
 
 ---
 

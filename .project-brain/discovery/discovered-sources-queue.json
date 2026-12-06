@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T11:46:34.334Z",
+  "updated_at": "2026-12-06T12:42:09.029Z",
   "stats": {
-    "total_discovered": 14930,
-    "approved_pending_harvest": 14191,
+    "total_discovered": 14936,
+    "approved_pending_harvest": 14197,
     "harvested_count": 0,
     "rejected_count": 739,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14189,
+      "COMMUNITY_AND_EXPERT": 14195,
       "OFFICIAL_DOCUMENTATION": 429,
       "STANDARDS_AND_SPECIFICATIONS": 191,
       "ENGINEERING_BLOGS": 8,
@@ -323317,6 +323317,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zulip-zulip-learnings.md",
         "fileName": "zulip-zulip-learnings.md"
+      }
+    },
+    "SRC-BE80AE1BEC07": {
+      "id": "SRC-BE80AE1BEC07",
+      "url": "https://github.com/rlaope/oh-my-hermes",
+      "title": "https://github.com/rlaope/oh-my-hermes",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T12:41:26.494Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rlaope-oh-my-hermes-learnings.md",
+        "fileName": "rlaope-oh-my-hermes-learnings.md"
+      }
+    },
+    "SRC-44D4AAF3F9A4": {
+      "id": "SRC-44D4AAF3F9A4",
+      "url": "https://github.com/user-attachments/assets/efc2d8c0-99df-4243-9cfb-88a765b3b310",
+      "title": "https://github.com/user-attachments/assets/efc2d8c0-99df-4243-9cfb-88a765b3b310",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T12:41:26.635Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rlaope-oh-my-hermes-learnings.md",
+        "fileName": "rlaope-oh-my-hermes-learnings.md"
+      }
+    },
+    "SRC-465C11120908": {
+      "id": "SRC-465C11120908",
+      "url": "https://github.com/user-attachments/assets/d9532c88-bb19-4fd3-b832-d411c30cb8e6",
+      "title": "https://github.com/user-attachments/assets/d9532c88-bb19-4fd3-b832-d411c30cb8e6",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T12:42:08.526Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md",
+        "fileName": "react-navigation-react-navigation-learnings.md"
+      }
+    },
+    "SRC-CB9266914860": {
+      "id": "SRC-CB9266914860",
+      "url": "https://github.com/Bardiamist/react-navigation/tree/repro/stack-focus-restore",
+      "title": "https://github.com/Bardiamist/react-navigation/tree/repro/stack-focus-restore",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T12:42:08.707Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md",
+        "fileName": "react-navigation-react-navigation-learnings.md"
+      }
+    },
+    "SRC-C6754D8F9080": {
+      "id": "SRC-C6754D8F9080",
+      "url": "https://github.com/user-attachments/assets/f05bb002-079b-4d85-89cb-d52b9e9b0197",
+      "title": "https://github.com/user-attachments/assets/f05bb002-079b-4d85-89cb-d52b9e9b0197",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T12:42:08.881Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md",
+        "fileName": "react-navigation-react-navigation-learnings.md"
+      }
+    },
+    "SRC-F49474BF74B8": {
+      "id": "SRC-F49474BF74B8",
+      "url": "https://github.com/artsiomcharnouext-sys/bottom-tabs-shift-snap-repro",
+      "title": "https://github.com/artsiomcharnouext-sys/bottom-tabs-shift-snap-repro",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T12:42:09.029Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md",
+        "fileName": "react-navigation-react-navigation-learnings.md"
       }
     }
   }

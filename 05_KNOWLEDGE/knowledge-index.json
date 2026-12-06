@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T12:13:43.278Z",
-  "total_verified_learnings": 9233,
+  "last_updated": "2026-12-06T12:42:10.178Z",
+  "total_verified_learnings": 9234,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31481,
+  "total_items": 31493,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216806,8 +216806,8 @@
       "slug": "react-navigation-react-navigation",
       "platform": "github",
       "source_url": "https://github.com/react-navigation/react-navigation",
-      "source_version": "e67585d7",
-      "content_hash": "370d705b3a42a72b7a7bbd8c7404e03a8328991f1966981ef7718babed41cb36",
+      "source_version": "d795c088",
+      "content_hash": "ed906da7a8ab0eb3eec6fc377bc0c7b5e01495628b2195baac9055dfb9dabf0e",
       "dossier_path": "07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md",
       "promoted_rules": [
@@ -216830,6 +216830,11 @@
           "number": 11324,
           "title": "fix edge cases when parsing paths for linking",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12622,
+          "title": "don't animate tab if the name didn't change",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216837,7 +216842,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T03:44:38.437Z",
+      "verified_at": "2026-12-06T12:41:21.988Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216892,9 +216897,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for react-navigation-react-navigation-learnings",
       "repository": "react-navigation-react-navigation-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3ecfa26d8b554f2de5a41ed909486fdc62224b72a28946951fc8fb578a715b1",
+      "content_hash": "ed2dd0bc7c29b73c72cd2f74bac873e769d74bec785e1d8a614a82847beda14d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T03:45:25.398Z"
+      "persisted_at": "2026-12-06T12:42:10.178Z"
     },
     "learn-github-envoyproxy-envoy": {
       "learning_id": "learn-github-envoyproxy-envoy",
@@ -285341,10 +285346,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-navigation-react-navigation-technical-construction-intelligence-react-navi.md",
       "title": "Technical Construction Intelligence: react-navigation/react-navigation Core Invariants",
       "repository": "react-navigation/react-navigation",
-      "source_version": "3820f31f",
-      "content_hash": "02e764ea81c291585e09730f0d0bd0bb0877aa7e4760137c64fbc1244f9aa1d5",
+      "source_version": "d795c088",
+      "content_hash": "e6bbfd58a5a61c77597f1eb71f95c9b332f2ea25ba47a5846a15971f4b797936",
       "domain_letter": "H",
-      "persisted_at": "2026-11-17T11:40:39.283Z"
+      "persisted_at": "2026-12-06T12:41:23.048Z"
     },
     "candidate_directive-sync-make-the-syncblocker-hand-off-one-shot-and-lock-free": {
       "item_id": "candidate_directive-sync-make-the-syncblocker-hand-off-one-shot-and-lock-free",
@@ -285390,9 +285395,9 @@
       "title": "Technical Construction Intelligence: react-navigation-react-navigation-learnings Core Invariants",
       "repository": "react-navigation-react-navigation-learnings",
       "source_version": "HEAD",
-      "content_hash": "b8d82cb5fda7204ddf5e15fa782fea8d5421879f09a4a59e7794be21783bfadd",
+      "content_hash": "dc86f0f8dfdef95ec8b3e387aa21322cb1e73cf9e7c5813e1a0d9bd49362ba6a",
       "domain_letter": "H",
-      "persisted_at": "2026-11-17T11:41:16.348Z"
+      "persisted_at": "2026-12-06T12:42:09.858Z"
     },
     "rule-8961": {
       "learning_id": "rule-8961",
@@ -405333,7 +405338,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next",
       "source_version": "hf-alesha-pro-looped-qwen3.8-flash-next",
-      "content_hash": "7c5fc4e3c687c1836c821d21af2e154d8bb6accaafe183a315e283d8e0030005",
+      "content_hash": "83d09067f52f0814a512edc846fc2a53d2c409e91d5a29fe667d6a68649be3a9",
       "dossier_path": "07_PROJECT_LEARNING/hf-alesha-pro-looped-qwen3.8-flash-next-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-alesha-pro-looped-qwen3.8-flash-next-learnings.md",
       "promoted_rules": [],
@@ -405342,7 +405347,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T12:30:46.705Z",
+      "verified_at": "2026-12-06T12:41:14.163Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -405359,9 +405364,9 @@
       "title": "Research & Knowledge Intelligence: alesha-pro/Looped-Qwen3.8-Flash-Next Core Invariants",
       "repository": "alesha-pro/Looped-Qwen3.8-Flash-Next",
       "source_version": "hf-alesha-pro-looped-qwen3.8-flash-next",
-      "content_hash": "c2eea8823108e21577706df5c2311aaa25da4f1eb060cce9dac00cf0a4b47cc8",
+      "content_hash": "447e7eb2eea2e86a460517d7af00841789a42d94b1e6d1faec4ea7853a613ae8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T12:30:47.179Z"
+      "persisted_at": "2026-12-06T12:41:14.937Z"
     },
     "learn-github-github-copilotforxcode": {
       "learning_id": "learn-github-github-copilotforxcode",
@@ -405468,9 +405473,9 @@
       "title": "Research & Knowledge Intelligence: hf-alesha-pro-looped-qwen3.8-flash-next-learnings Core Invariants",
       "repository": "hf-alesha-pro-looped-qwen3.8-flash-next-learnings",
       "source_version": "HEAD",
-      "content_hash": "b9047bbaff3a3832852a7549b82f020cad8b6e40ea05d702f778718edbce0aa9",
+      "content_hash": "ee06b56237e2ccd4794a5ac77e78be59ba3a05a79a925d0324560b9ad324d413",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T12:31:32.495Z"
+      "persisted_at": "2026-12-06T12:41:28.660Z"
     },
     "domain_intelligence-product-intelligence-github-copilotforxcode-learnings-core-invariants": {
       "item_id": "domain_intelligence-product-intelligence-github-copilotforxcode-learnings-core-invariants",
@@ -437172,6 +437177,175 @@
       "content_hash": "7978169db8ee2e6ce708b4dbc47918372fbab3392cb887e49b2677ab6690a55b",
       "domain_letter": "I",
       "persisted_at": "2026-12-06T12:13:42.697Z"
+    },
+    "learn-github-rlaope-oh-my-hermes": {
+      "learning_id": "learn-github-rlaope-oh-my-hermes",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "rlaope/oh-my-hermes",
+      "repository": "rlaope/oh-my-hermes",
+      "slug": "rlaope-oh-my-hermes",
+      "platform": "github",
+      "source_url": "https://github.com/rlaope/oh-my-hermes",
+      "source_version": "d18c1ed8",
+      "content_hash": "3764d2c7b98d29bfe6f09da0c25ee62382ada2aa10270c705835e6e9f9c72546",
+      "dossier_path": "07_PROJECT_LEARNING/rlaope-oh-my-hermes-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/rlaope-oh-my-hermes-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 12621,
+          "title": "document upgraded memory architecture and multi-session agent invariants",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-06T12:41:11.311Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-12621": {
+      "learning_id": "rule-12621",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12621,
+      "title": "document upgraded memory architecture and multi-session agent invariants",
+      "source_url": "https://github.com/rlaope/oh-my-hermes",
+      "source_version": "d18c1ed8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T12:41:11.311Z"
+    },
+    "candidate_directive-document-upgraded-memory-architecture-and-multi-session-agent-invariants": {
+      "item_id": "candidate_directive-document-upgraded-memory-architecture-and-multi-session-agent-invariants",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YGTS-document-upgraded-memory-architecture-and-multi-session-agent-invariants.md",
+      "title": "document upgraded memory architecture and multi-session agent invariants",
+      "repository": "rlaope/oh-my-hermes",
+      "source_version": "d18c1ed8",
+      "content_hash": "c3eef8d3066a8128f9ff5c801be86dd92d2572f55ebd3ea9f6275e0f959d1ca9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T12:41:12.119Z"
+    },
+    "domain_intelligence-design-intelligence-rlaope-oh-my-hermes-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-rlaope-oh-my-hermes-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-rlaope-oh-my-hermes-design-intelligence-rlaope-oh-my-hermes-core-invariants.md",
+      "title": "Design Intelligence: rlaope/oh-my-hermes Core Invariants",
+      "repository": "rlaope/oh-my-hermes",
+      "source_version": "d18c1ed8",
+      "content_hash": "da59717f3c09957d536f8a153543379742074c03da971cd65f5da59ad90b134a",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-06T12:41:12.528Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-rlaope-oh-my-hermes": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-rlaope-oh-my-hermes",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/rlaope-oh-my-hermes-skill-operational-integration-playbook-for-rlaope-oh-my-herm.md",
+      "title": "Skill: Operational & Integration Playbook for rlaope/oh-my-hermes",
+      "repository": "rlaope/oh-my-hermes",
+      "source_version": "d18c1ed8",
+      "content_hash": "944af8e4c26f8861e561fd3e6995aa7f948ab9645d5db1e8aee071861fd92ebc",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-06T12:41:12.877Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-rlaope-oh-my-hermes": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rlaope-oh-my-hermes",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/rlaope-oh-my-hermes-verification-protocol-empirical-defect-shield-for-rlaope-oh-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for rlaope/oh-my-hermes",
+      "repository": "rlaope/oh-my-hermes",
+      "source_version": "d18c1ed8",
+      "content_hash": "c712318908185c8b59448f0edcfd736b23bea39151a6f791da21c0a1ca109ad8",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T12:41:13.145Z"
+    },
+    "rule-12622": {
+      "learning_id": "rule-12622",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12622,
+      "title": "don't animate tab if the name didn't change",
+      "source_url": "https://github.com/react-navigation/react-navigation",
+      "source_version": "d795c088",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T12:41:21.988Z"
+    },
+    "candidate_directive-don-t-animate-tab-if-the-name-didn-t-change": {
+      "item_id": "candidate_directive-don-t-animate-tab-if-the-name-didn-t-change",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZP3S-don-t-animate-tab-if-the-name-didn-t-change.md",
+      "title": "don't animate tab if the name didn't change",
+      "repository": "react-navigation-react-navigation-learnings",
+      "source_version": "HEAD",
+      "content_hash": "493339cdd70d3e7127b4142031401e2e1006ca90aeb6251d15f9d5b38a749a31",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T12:42:09.497Z"
+    },
+    "candidate_directive-docs-document-upgraded-memory-architecture-and-multi-session-agent-invariants": {
+      "item_id": "candidate_directive-docs-document-upgraded-memory-architecture-and-multi-session-agent-invariants",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YSDA-docs-document-upgraded-memory-architecture-and-multi-session-agent-invariants.md",
+      "title": "docs: document upgraded memory architecture and multi-session agent invariants",
+      "repository": "rlaope-oh-my-hermes-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4925edb9222cbd75b7e419d9fd12ec630ec766beb667d84b80bdb7de6a36b7a5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T12:41:27.078Z"
+    },
+    "domain_intelligence-design-intelligence-rlaope-oh-my-hermes-learnings-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-rlaope-oh-my-hermes-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-rlaope-oh-my-hermes-learnings-design-intelligence-rlaope-oh-my-hermes-learnings-.md",
+      "title": "Design Intelligence: rlaope-oh-my-hermes-learnings Core Invariants",
+      "repository": "rlaope-oh-my-hermes-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1c69c7cf718061e0906bae1f7c70b8bb8d10ddfb55b83ed51523d7ad82a81d82",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-06T12:41:27.429Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-rlaope-oh-my-hermes-learnings": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-rlaope-oh-my-hermes-learnings",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/rlaope-oh-my-hermes-learnings-skill-operational-integration-playbook-for-rlaope-.md",
+      "title": "Skill: Operational & Integration Playbook for rlaope-oh-my-hermes-learnings",
+      "repository": "rlaope-oh-my-hermes-learnings",
+      "source_version": "HEAD",
+      "content_hash": "56afdd00d5d99f4998577ed650fa19294f8a12f14f9d1bcfcd40f1b24176b51f",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-06T12:41:27.712Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-rlaope-oh-my-hermes-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rlaope-oh-my-hermes-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/rlaope-oh-my-hermes-learnings-verification-protocol-empirical-defect-shield-for-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for rlaope-oh-my-hermes-learnings",
+      "repository": "rlaope-oh-my-hermes-learnings",
+      "source_version": "HEAD",
+      "content_hash": "97e0090c4e4e252ef9d1782868c98b97f8f1deb2f177f2dad7310e2e0cb3cff3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-06T12:41:27.966Z"
     }
   },
   "ai-builder-brain": {

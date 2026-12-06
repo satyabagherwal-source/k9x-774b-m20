@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-N80X",
-    "timestamp": "2026-12-04T20:25:00.513Z",
-    "repository": "open-policy-agent/gatekeeper",
-    "learningId": "learn-github-open-policy-agent-gatekeeper",
-    "contentHash": "a9b488e7cd7f8ea4faa173018425f77888addc0b5285f64f1e0745c408cf369a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-NA3I",
-    "timestamp": "2026-12-04T20:25:03.198Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "60995d38c9b5df57056748fe143c190b3ef625498205877f587e9bd0196a7618",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-542W",
-    "timestamp": "2026-12-04T20:38:55.208Z",
-    "repository": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-    "learningId": "learn-huggingface-atomicchat-qwen4-35b-a3b-uncensored-gguf",
-    "contentHash": "f22e0666936e1e90704023d5ad1cb7e97de19e7c55cd9b70d1043b4a7808eb66",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-562C",
     "timestamp": "2026-12-04T20:38:57.780Z",
     "repository": "PaddlePaddle/PaddleOCR-VL-1.8",
@@ -7492,6 +7447,51 @@
     "contentHash": "c7ba640570d003efcbcc439b9aae9fc049cca85b2ae134999934e405049d166d",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-YGJG",
+    "timestamp": "2026-12-06T12:41:11.740Z",
+    "repository": "rlaope/oh-my-hermes",
+    "learningId": "learn-github-rlaope-oh-my-hermes",
+    "contentHash": "3764d2c7b98d29bfe6f09da0c25ee62382ada2aa10270c705835e6e9f9c72546",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-YIQC",
+    "timestamp": "2026-12-06T12:41:14.580Z",
+    "repository": "alesha-pro/Looped-Qwen3.8-Flash-Next",
+    "learningId": "learn-huggingface-alesha-pro-looped-qwen3-8-flash-next",
+    "contentHash": "83d09067f52f0814a512edc846fc2a53d2c409e91d5a29fe667d6a68649be3a9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-YOQX",
+    "timestamp": "2026-12-06T12:41:22.377Z",
+    "repository": "react-navigation/react-navigation",
+    "learningId": "learn-github-react-navigation-react-navigation",
+    "contentHash": "ed906da7a8ab0eb3eec6fc377bc0c7b5e01495628b2195baac9055dfb9dabf0e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

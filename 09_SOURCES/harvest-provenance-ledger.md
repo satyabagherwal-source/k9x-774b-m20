@@ -16734,3 +16734,7 @@ Every entry in this ledger must capture:
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `3eb33f53` | Multi-dimensional audit evidence | 2026-12-06T12:08:24.164Z |
 | `learn-huggingface-tencent-hy-memory-30b-a3b` | `https://huggingface.co/tencent/Hy-Memory-30B-A3B` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-06T12:13:02.562Z |
 | `learn-dom-h-a2cc5a36` | `project://hf-tencent-hy-memory-30b-a3b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-tencent-hy-memory-30b-a3b-learnings.md` | 2026-12-06T12:13:40.127Z |
+| `learn-github-rlaope-oh-my-hermes` | `https://github.com/rlaope/oh-my-hermes` | `d18c1ed8` | Multi-dimensional audit evidence | 2026-12-06T12:41:11.745Z |
+| `learn-huggingface-alesha-pro-looped-qwen3-8-flash-next` | `https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next` | `hf-alesha-` | Multi-dimensional audit evidence | 2026-12-06T12:41:14.585Z |
+| `learn-github-react-navigation-react-navigation` | `https://github.com/react-navigation/react-navigation` | `d795c088` | Multi-dimensional audit evidence | 2026-12-06T12:41:22.382Z |
+| `learn-dom-h-4741d0c4` | `project://react-navigation-react-navigation` | `d795c088` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md` | 2026-12-06T12:42:08.374Z |

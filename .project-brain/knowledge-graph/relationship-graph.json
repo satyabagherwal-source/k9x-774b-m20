@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-06T12:13:40.123Z",
+  "updated_at": "2026-12-06T12:42:08.370Z",
   "statistics": {
-    "total_nodes": 791,
+    "total_nodes": 792,
     "total_edges": 297,
     "domain_distribution": {
       "D": 439,
       "M": 1,
-      "H": 174,
+      "H": 175,
       "J": 25,
       "K": 60,
       "L": 14,
@@ -17645,6 +17645,28 @@
       ],
       "created_at": "2026-12-06T12:13:40.123Z",
       "updated_at": "2026-12-06T12:13:40.123Z"
+    },
+    "DOM-H-4741D0C4": {
+      "id": "DOM-H-4741D0C4",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "don't animate tab if the name didn't change",
+      "summary": "Prevents defects observed in production commit `e5968063`: don't animate tab if the name didn't change. Unvalidated execution paths cause ru -> When implementing operations in `packages/bottom-tabs/src/utils/useAnimatedHashMap.tsx`, engineers MUST enforce rigorous boundary validation",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://react-navigation-react-navigation/react-navigation-react-navigation-learnings.md",
+        "source_version": "d795c088",
+        "observed_at": "2026-12-06T12:41:20.744Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-navigation-react-navigation)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-06T12:42:08.370Z",
+      "updated_at": "2026-12-06T12:42:08.370Z"
     }
   },
   "edges": [
