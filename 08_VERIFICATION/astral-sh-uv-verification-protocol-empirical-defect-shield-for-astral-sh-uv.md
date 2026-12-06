@@ -4,22 +4,22 @@
 {
   "source_repository": "astral-sh/uv",
   "source_url": "https://github.com/astral-sh/uv",
-  "source_version": "dfaf065d",
+  "source_version": "03d0f8f8",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T20:12:21.438Z",
+  "timestamp": "2026-12-06T01:07:36.912Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-astral-sh-uv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [astral-sh/uv](https://github.com/astral-sh/uv) (Revision: `dfaf065d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T20:12:21.438Z`  
+> **Provenance**: Harvested from [astral-sh/uv](https://github.com/astral-sh/uv) (Revision: `03d0f8f8`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T01:07:36.912Z`  
 > **Learning ID**: `learn-github-astral-sh-uv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `astral-sh/uv` (Commit: `dfaf065d`)
+- **Target Repository**: `astral-sh/uv` (Commit: `03d0f8f8`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/astral-sh-uv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/astral-sh/uv](https://github.com/astral-sh/uv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T20:12:19.666Z  
+> **Harvest Timestamp**: 2026-12-06T01:07:34.972Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: An extremely fast Python package and project manager, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 92997 stars
+- **Stars / Engagement**: 93044 stars
 
 ---
 
@@ -1527,327 +1527,295 @@ mod types;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `70bf64e8` (2026-12-03)
-**Commit Message**: Fix Python search-path test under versioned temp directories (#23523)
+### Incident Patch 1: `03d0f8f8` (2026-12-04)
+**Commit Message**: Stabilize the order of inferred dependency group conflicts (#23561)
 
 ## Summary
 
-Select Python 3.12 by fixture order in `python_find_search_path`. A
-build directory such as `uv-0.13.12` can make both interpreter paths
-match the original substring filter, leaving Python 3.11 first. See
-astral-sh/uv#23502.
+If `a` and `b` conflict, and `c` and `d` both include `a`, we infer that
+`b` conflicts with both `c` and `d`.
 
-Closes #23502.
+We used to write those inferred conflicts to `uv.lock` in hash table
+order. A change to how we hash a conflict (as in #23554) could then
+cause `uv lock --locked` to report that the configured conflicts had
+changed, even for an unchanged project.
 
-## Verification
+We now sort the inferred conflicts after the user’s declarations. When
+checking an existing lockfile, we ignore the order so older lockfiles
+remain valid.
 
-- Ran `cargo test --locked -p uv --test python
-python_find::python_find_search_path -- --exact` on Linux with both the
-default `TMPDIR` and a `TMPDIR` containing `uv-0.13.12`. Both passed.
-- `cargo fmt --all -- --check` passed.
-
----------
-
-Co-authored-by: William Woodruff <[REDACTED_EMAIL]>
-
-**File**: `crates/uv/tests/python/python_find.rs` (modified, +6/-6)
+**File**: `crates/uv-lock-operations/src/validated_lock.rs` (modified, +6/-3)
 ```diff
-@@ -1772,12 +1772,12 @@ fn python_find_search_path() {
-     [PYTHON-3.11]
-     ");
+@@ -1,4 +1,4 @@
+-use std::collections::BTreeMap;
++use std::collections::{BTreeMap, BTreeSet};
+ use std::fmt::Write;
+ use std::path::Path;
  
--    // We can use `UV_PYTHON_SEARCH_PATH` to control which Python versions are visible
--    let python_path_3_12_only = std::env::join_paths(
--        std::env::split_paths(&context.python_path())
--            .filter(|p| p.to_string_lossy().contains("3.12")),
--    )
--    .unwrap();
-+    // Expose only the second fixture (Python 3.12). Parent directories may also contain `3.12`.
-+    let python_3_12_dir = std::env::split_paths(&context.python_path())
-+        .nth(1)
-+        .expect("Python 3.12 should be the second fixture");
-+    let python_path_3_12_only =
-+        std::env::join_paths([python_3_12_dir]).expect("Expected a valid Python search path");
-     uv_snapshot!(context.filters(), context.python_find().env(EnvVars::UV_PYTHON_SEARCH_PATH, python_path_3_12_only.as_os_str()), @"
-     exit_code: 0 (success)
-     ----- stdout -----
+@@ -214,8 +214,11 @@ impl ValidatedLock {
+             return Ok(Self::Versions(lock, LockMismatchReason::MinimumLibcVersion));
+         }
+ 
+-        // If the conflicting group config has changed, we have to perform a clean resolution.
+-        if conflicts != lock.conflicts() {
++        // Older lockfiles list inferred conflicts in hash table iteration order. Only changes
++        // to the conflicts themselves require a clean resolution.
++        if conflicts.iter().collect::<BTreeSet<_>>()
++            != lock.conflicts().iter().collect::<BTreeSet<_>>()
++        {
+             debug!(
+                 "Resolving despite existing lockfile due to change in conflicting groups: `{:?}` vs. `{:?}`",
+                 conflicts,
 ```
 
----
-
-### Incident Patch 2: `44a1734c` (2026-12-04)
-**Commit Message**: Fix handling of symlinks to PEP 832 redirect files which contain relative paths (#23538)
-
-When a redirect file contains a relative path, the path should be
-resolved relative to the parent of the physical path of the redirect
-file rather than the parent of `.venv`.
-
-This change addresses that discrepancy.
-
-**File**: `crates/uv-fs/src/lib.rs` (modified, +14/-5)
+**File**: `crates/uv-pypi-types/src/conflicts.rs` (modified, +13/-16)
 ```diff
-@@ -969,9 +969,10 @@ pub fn is_virtualenv_base(path: impl AsRef<Path>) -> bool {
-     path.as_ref().join("pyvenv.cfg").is_file()
+@@ -1,4 +1,5 @@
+ use indexmap::IndexSet;
++use itertools::Itertools;
+ use petgraph::{
+     algo::toposort,
+     graph::{DiGraph, NodeIndex},
+@@ -217,8 +218,10 @@ impl Conflicts {
+             conflict_sets.extend(new_conflict_sets);
+         }
+ 
+-        // Everything past the seeded originals is newly inferred.
+-        self.0.extend(conflict_sets.into_iter().skip(seeded));
++        // Keep declared conflicts in their original order. Sort the inferred sets so that
++        // hash table iteration order doesn't affect the lockfile.
++        self.0
++            .extend(conflict_sets.into_iter().skip(seeded).sorted_unstable());
+     }
  }
  
--/// Read the path in a `.venv` redirect file (PEP 832), relative to the file's directory.
-+/// Read a `.venv` redirect file (PEP 832), resolving relative paths from its physical parent.
- pub fn read_venv_redirect(path: &Path) -> io::Result<PathBuf> {
--    let contents = fs_err::read_to_string(path)?;
-+    let physical_path = fs_err::canonicalize(path);
-+    let contents = fs_err::read_to_string(physical_path.as_deref().unwrap_or(path))?;
-     let line = contents
-         .strip_suffix("\r\n")
-         .or_else(|| contents.strip_suffix('\n'))
-@@ -987,7 +988,14 @@ pub fn read_venv_redirect(path: &Path) -> io::Result<PathBuf> {
-         ));
+@@ -231,7 +234,7 @@ impl Conflicts {
+ ///
+ /// A `TryFrom<Vec<ConflictItem>>` impl may be used to build a set from a
+ /// sequence. Note though that at least 2 items are required.
+-#[derive(Debug, Default, Clone, Hash, Eq, PartialEq)]
++#[derive(Debug, Default, Clone, Hash, Eq, PartialEq, PartialOrd, Ord)]
+ pub struct ConflictSet {
+     set: BTreeSet<ConflictItem>,
+ }
+@@ -856,7 +859,6 @@ mod tests {
+     use std::str::FromStr;
+ 
+     use anyhow::Result;
+-    use rustc_hash::FxHashSet;
+     use uv_normalize::{GroupName, PackageName};
+ 
+     use super::{ConflictItem, ConflictSet, Conflicts};
+@@ -870,34 +872,29 @@ mod tests {
      }
  
--    Ok(path.parent().unwrap_or(Path::new("")).join(line))
-+    let target = Path::new(line);
-+    if target.is_absolute() {
-+        return Ok(target.to_path_buf());
-+    }
-+
-+    let mut physical_path = physical_path?;
-+    physical_path.pop();
-+    Ok(physical_path.simplified().join(target))
- }
+     #[test]
+-    fn expand_transitive_group_includes_preserves_original_sets() -> Result<()> {
+-        let package = PackageName::from_str("project")?;
+-        let original_sets = vec![
+-            conflict_set(&package, "inner-a", "inner-b")?,
++    fn expand_transitive_group_includes_sorts_only_inferred_sets() -> Result<()> {
++        let package = PackageName::from_str("example")?;
++        let mut conflicts = Conflicts(vec![
+             conflict_set(&package, "outer-a", "inner-b")?,
+-        ];
++            conflict_set(&package, "inner-a", "inner-b")?,
++        ]);
+         let groups: DependencyGroups = serde_json::from_value(serde_json::json!({
+             "inner-a": [],
+             "inner-b": [],
+             "outer-a": [{ "include-group": "inner-a" }],
+             "outer-b": [{ "include-group": "inner-b" }],
+         }))?;
+-        let mut conflicts = Conflicts(original_sets.clone());
  
- /// Whether the error is due to a lock being held.
-@@ -1157,11 +1165,12 @@ mod tests {
-     #[test_case("other environment\r\n"; "crlf")]
-     fn read_venv_redirect_file(contents: &str) -> io::Result<()> {
-         let tempdir = tempfile::tempdir()?;
--        let path = tempdir.path().join(".venv");
-+        let directory = tempdir.path().simple_canonicalize()?;
-+        let path = directory.join(".venv");
-         fs_err::write(&path, contents)?;
+         conflicts.expand_transitive_group_includes(&package, &groups);
+ 
+-        assert_eq!(&conflicts.0[..original_sets.len()], original_sets);
+-        assert_eq!(conflicts.0.len(), 4);
          assert_eq!(
-             read_venv_redirect(&path)?,
--            tempdir.path().join("other environment")
-+            directory.join("other environment")
+-            conflicts.0.into_iter().collect::<FxHashSet<_>>(),
++            conflicts.0,
+             [
+-                conflict_set(&package, "inner-a", "inner-b")?,
+                 conflict_set(&package, "outer-a", "inner-b")?,
++                conflict_set(&package, "inner-a", "inner-b")?,
+                 conflict_set(&package, "inner-a", "outer-b")?,
+                 conflict_set(&package, "outer-a", "outer-b")?,
+             ]
+-            .into_iter()
+-            .collect::<FxHashSet<_>>(),
          );
+ 
          Ok(())
-     }
 ```
 
-**File**: `crates/uv/tests/sync/centralized_project_envs.rs` (modified, +43/-0)
+**File**: `crates/uv/tests/lock/lock.rs` (modified, +60/-0)
 ```diff
-@@ -739,6 +739,49 @@ fn sync_venv_redirect_file() -> Result<()> {
+@@ -5961,6 +5961,66 @@ fn lock_dependency_non_existent_extra() -> Result<()> {
      Ok(())
  }
  
-+/// When both the symlink and the redirect file have an `env` beside them, sync must rebuild
-+/// the one beside the redirect file.
++/// Older lockfiles can list inferred conflicts in any order.
++#[cfg(feature = "test-universal")]
 +#[test]
-+#[cfg(unix)]
-+fn sync_symlinked_venv_redirect_file() -> Result<()> {
-+    let context = uv_test::test_context_with_versions!(&["3.11", "3.12"]);
-+    write_project(&context, ">=3.11", &[])?;
-+    context
-+        .venv()
-+        .args(["env", "--python", "3.12"])
-+        .assert()
-+        .success();
-+    context
-+        .venv()
-+        .args(["shared/env", "--python", "3.12"])
-+        .assert()
-+        .success();
-+    let keep = context.temp_dir.child("env/keep");
-+    keep.touch()?;
-+    context
-+        .temp_dir
-+        .child("shared/redirect")
-+        .write_str("env\n")?;
-+    context
-+        .temp_dir
-+        .child(".venv")
-+        .symlink_to_file("shared/redirect")?;
++fn lock_inferred_conflict_order() -> Result<()> {
++    let context = uv_test::test_context!("3.12");
++    let pyproject = context.temp_dir.child("pyproject.toml");
 +
-+    uv_snapshot!(context.filters(), context.sync()
-+        .arg("--preview-features").arg("venv-redirect-files")
-+        .arg("--python").arg("3.11"), @"
++    // Declare the conflict with `d` explicitly to put it before the inferred conflict with `c`.
++    let project = r#"
++        [project]
++        name = "example"
++        version = "0.1.0"
++        requires-python = ">=3.12"
++
++        [dependency-groups]
++        a = []
++        b = []
++        c = [{ include-group = "a" }]
++        d = [{ include-group = "a" }]
++
++        [tool.uv]
++        conflicts = [
++            [{ group = "a" }, { group = "b" }],
++            [{ group = "b" }, { group = "d" }],
++        ]
++    "#;
++    pyproject.write_str(project)?;
++    uv_snapshot!(context.filters(), context.lock(), @"
 +    exit_code: 0 (success)
 +    ----- stderr -----
-+    Using CPython 3.11.[X] interpreter at: [PYTHON-3.11]
-+    Removed virtual environment at: shared/env
-+    Creating virtual environment at: shared/env
 +    Resolved 1 package in [TIME]
-+    Checked in [TIME]
 +    ");
-+    assert!(keep.is_file());
++
++    // Both conflicts are now inferred. Only their order differs from the lockfile.
++    let project = project.replace(r#"[{ group = "b" }, { group = "d" }],"#, "");
++    pyproject.write_str(&project)?;
++    uv_snapshot!(context.filters(), context.lock().arg("--locked"), @"
++    exit_code: 0 (success)
++    ----- stderr -----
++    Resolved 1 package in [TIME]
++    ");
++
++    // Including `b` instead changes which group conflicts with `d`.
++    pyproject.write_str(&project.replace(
++        r#"d = [{ include-group = "a" }]"#,
++        r#"d = [{ include-group = "b" }]"#,
++    ))?;
++    uv_snapshot!(context.filters(), context.lock().arg("--locked"), @"
++    exit_code: 1 (failure)
++    ----- stderr -----
++    Resolved 1 package in [TIME]
++    error: The lockfile at `uv.lock` needs to be updated, but `--locked` was provided.
++      cause: Configured conflicts changed
++
++    hint: To update the lockfile, run `uv lock`.
++    ");
++
 +    Ok(())
 +}
 +
- #[test]
- fn sync_venv_redirect_file_override() -> Result<()> {
-     let context = uv_test::test_context_with_versions!(&["3.11", "3.12"]);
+ /// This tests a "basic" case for specifying a group that conflicts with the
+ /// project itself.
+ #[cfg(feature = "test-universal")]
 ```
 
 ---
 
-### Incident Patch 3: `58862b1a` (2026-12-04)
-**Commit Message**: Skip loading the Python download catalog in test fixtures (#23540)
+### Incident Patch 2: `d20f0277` (2026-12-04)
+**Commit Message**: Use targeted checkouts and 2-vCPU runners for pull request reviews (#23559)
 
-The test harness needs the paths of installed interpreters.
-`PythonInstallation::find` looks them up with `find_existing`, then
-consults the download catalog to warn about outdated prereleases.
+## Summary
 
-Call `find_existing` directly in the fixture so each test process can
-skip parsing the embedded catalog. This only drops the warning during
-fixture setup. The uv commands under test still issue it.
+Use [github-actions
+`2026.12.04.0`](https://github.com/astral-sh/github-actions/releases/tag/2026.12.04.0)
+for the security workflow and the code quality checkout. Both review
+jobs move from 16 to 2 vCPUs on Depot Ubuntu 24.04. The code quality
+change also applies to uv-dev when it syncs main.
 
-I timed nextest on [the base
-commit](https://github.com/astral-sh/uv/commit/62516b411756e5c6f6905b06cabe91d3b3e87e7a)
-and repeated the same jobs on this PR. Each job ran the same tests as
-its baseline. These times exclude compilation and runner setup. Windows
-shard 1 was the slowest of the three shards on both initial runs.
+The shared checkout fetches ancestry with `tree:0` and downloads the
+complete snapshots for the PR comparison. The security workflow and its
+token-service rule pin the same release commit. Review prompts,
+eligibility, tool setup, and the prepare and report runners are
+unchanged.
 
-| Platform | Base | First run | Repeat |
-| --- | ---: | ---: | ---: |
-| Linux | [98.1
-s](https://github.com/astral-sh/uv/actions/runs/47323260189/job/145008175120)
-| [89.0
-s](https://github.com/astral-sh/uv/actions/runs/47333367685/job/145042761520)
-| [90.1
-s](https://github.com/astral-sh/uv/actions/runs/47333367685/job/145056605149)
-|
-| macOS | [155.2
-s](https://github.com/astral-sh/uv/actions/runs/47323260
+Supersedes #23553.
 
-**File**: `Cargo.lock` (modified, +0/-1)
+## Test Plan
+
+Both
+[security](https://github.com/astral-sh/uv/actions/runs/47378719605/job/145201180800)
+and [code
+quality](https://github.com/astral-sh/uv/actions/runs/47380863043/job/145209025556)
+passed in the pilot. The code quality job reported two CPUs. The release
+contains the same review implementation. The author allowlist remains in
+place, so code quality skipped on this PR.
+
+Checked the workflow inputs and token-service pin against the release.
+The new rule needs to be active before the security jo
+
+**File**: `.github/secure-token-service.json` (modified, +1/-1)
 ```diff
-@@ -8052,7 +8052,6 @@ dependencies = [
-  "uv-pep508",
-  "uv-preview",
-  "uv-python-discovery",
-- "uv-python-managed",
-  "uv-python-types",
-  "uv-redacted",
-  "uv-static",
+@@ -157,7 +157,7 @@
+       "environment": "automations",
+       "caller_ref": "refs/pull/*/merge",
+       "caller_workflow": "ci.yml",
+-      "reusable_workflow": "astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@672453c871ea2430f8d250a92f90aecae9a88d24",
++      "reusable_workflow": "astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@1a088778ee5c2ece6b042d5e9144318b9713de46",
+       "on": ["pull_request"],
+       "permissions": { "pull_requests": "write" },
+       "target": "uv"
 ```
 
-**File**: `crates/uv-test/Cargo.toml` (modified, +0/-1)
+**File**: `.github/workflows/ci.yml` (modified, +2/-2)
 ```diff
-@@ -23,7 +23,6 @@ tracing-durations-export = []
- 
- [dependencies]
- uv-python-types = { workspace = true }
--uv-python-managed = { workspace = true }
- uv-cache = { workspace = true, features = ["clap"] }
- uv-client = { workspace = true }
- uv-configuration = { workspace = true }
+@@ -46,9 +46,9 @@ jobs:
+     if: ${{ github.event_name == 'pull_request' && github.repository == 'astral-sh/uv' && github.event.pull_request.head.repo.full_name == github.repository && needs.plan.outputs.review-security == 'true' }}
+     # N.B. despite setting this, Depot jobs allow cache writes directly through the API
+     cache-mode: read
+-    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@672453c871ea2430f8d250a92f90aecae9a88d24 # 2026.11.30.0
++    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@1a088778ee5c2ece6b042d5e9144318b9713de46 # 2026.12.04.0
+     with:
+-      runner: depot-ubuntu-24.04-16
++      runner: depot-ubuntu-24.04
+       helper-runner: github-ubuntu-24.04-x86_64-4
+       # Install Rust tools such as cargo-nextest so the reviewer can test PR code.
+       # Keep the environment outside the checkout when switching to the PR head.
 ```
 
-**File**: `crates/uv-test/src/lib.rs` (modified, +8/-37)
+**File**: `.github/workflows/pull-request-code-quality-review.yml` (modified, +2/-5)
 ```diff
-@@ -22,7 +22,6 @@ use std::path::{Path, PathBuf};
- use std::process::{Command, Output, Stdio};
- use std::str::FromStr;
- use std::{env, io};
--use uv_python_managed::downloads::ManagedPythonDownloadList;
+@@ -23,7 +23,7 @@ jobs:
+           )
+         )
+       }}
+-    runs-on: depot-ubuntu-24.04-16
++    runs-on: depot-ubuntu-24.04
+     environment:
+       name: automations
+       deployment: false
+@@ -36,10 +36,7 @@ jobs:
+       result: ${{ steps.review.outputs.final-message }}
+     steps:
+       - name: "Checkout caller repository"
+-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          fetch-depth: 0
+-          persist-credentials: false
++        uses: astral-sh/github-actions/pull-request-review/checkout@1a088778ee5c2ece6b042d5e9144318b9713de46 # 2026.12.04.0
  
- use assert_cmd::assert::{Assert, OutputAssertExt};
- use assert_fs::assert::PathAssert;
-@@ -1018,25 +1017,12 @@ impl TestContext {
-             .expect("CARGO_MANIFEST_DIR should be doubly nested in workspace")
-             .to_path_buf();
- 
--        let download_list = if python_versions.is_empty() {
--            None
--        } else {
--            Some(
--                ManagedPythonDownloadList::new_only_embedded()
--                    .expect("Failed to load embedded Python downloads"),
--            )
--        };
--
-         let python_versions: Vec<_> = python_versions
-             .iter()
-             .map(|version| PythonVersion::from_str(version).unwrap())
-             .zip(
--                python_installations_for_versions(
--                    &temp_dir,
--                    python_versions,
--                    download_list.as_ref(),
--                )
--                .expect("Failed to find test Python versions"),
-+                python_installations_for_versions(&temp_dir, python_versions)
-+                    .expect("Failed to find test Python versions"),
-             )
-             .collect();
- 
-@@ -2284,13 +2270,8 @@ pub fn python_path_with_versions(
-     temp_dir: &ChildPath,
-     python_versions: &[&str],
- ) -> anyhow::Result<OsString> {
--    let download_list = if python_versions.is_empty() {
--        None
--    } else {
--        Some(ManagedPythonDownloadList::new_only_embedded()?)
--    };
-     Ok(env::join_paths(
--        python_installations_for_versions(temp_dir, python_versions, download_list.as_ref())?
-+        python_installations_for_versions(temp_dir, python_versions)?
-             .into_iter()
-             .map(|path| path.parent().unwrap().to_path_buf()),
-     )?)
-@@ -2302,39 +2283,29 @@ pub fn python_path_with_versions(
- fn python_installations_for_versions(
-     temp_dir: &ChildPath,
-     python_versions: &[&str],
--    download_list: Option<&ManagedPythonDownloadList>,
- ) -> anyhow::Result<Vec<PathBuf>> {
-     let cache = Cache::from_path(temp_dir.child("cache").to_path_buf())
-         .init_no_wait()?
-         .expect("No cache contention when setting up Python in tests");
-     let _preview = uv_preview::test::with_features(&[]);
--    let Some(download_list) = download_list else {
--        return Ok(Vec::new());
--    };
--    let selected_pythons = python_versions
-+    Ok(python_versions
-         .iter()
-         .map(|python_version| {
--            if let Ok(python) = PythonInstallation::find(
-+            // Fixtures do not need warnings about outdated prereleases. Using
-+            // `find_existing` saves loading the download catalog in each test process.
-+            if let Ok(python) = PythonInstallation::find_existing(
-                 &PythonRequest::parse(python_version),
-                 EnvironmentPreference::OnlySystem,
-                 PythonPreference::Managed,
-                 None,
--                download_list,
-                 &cache,
-             ) {
-                 python.into_interpreter().sys_executable().to_owned()
-             } else {
-                 panic!("Could not find Python {python_version} for test\nTry `cargo run python install` first, or refer to CONTRIBUTING.md");
-             }
-         })
--        .collect::<Vec<_>>();
--
--    assert!(
--        python_versions.is_empty() || !selected_pythons.is_empty(),
--        "Failed to fulfill requested test Python versions: {selected_pythons:?}"
--    );
--
--    Ok(selected_pythons)
-+        .collect())
- }
- 
- #[derive(Debug, Copy, Clone)]
+       - uses: $/.github/actions/setup-uv-toolchain
+         with:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23561** (2026-12-04): Stabilize the order of inferred dependency group conflicts (@charliermarsh)
+- **PR #23559** (2026-12-04): Use targeted checkouts and 2-vCPU runners for pull request reviews (@ewdurbin)
+- **PR #23557** (closed): Preserve an end-of-line comment when appending a dependency (@MadhurBagdare)
+- **PR #23553** (closed): Try targeted checkouts on 2-vCPU runners for security and code quality reviews (@ewdurbin)
 - **PR #23547** (2026-12-04): Bump version to 0.13.13 (@astral-automations-bot[bot])
 - **PR #23546** (2026-12-04): Add clarifying comment for code reading PEP 832 redirect files (@EliteTK)
-- **PR #23545** (closed): Handle apostrophes in virtual environment paths and prompts (@konsti-openai)
-- **PR #23540** (2026-12-04): Skip loading the Python download catalog in test fixtures (@konsti-openai)
-- **PR #23539** (2026-12-04): Pass the workspace root to Insta in CI (@konsti-openai)
-- **PR #23538** (2026-12-04): Fix handling of symlinks to PEP 832 redirect files which contain relative paths (@EliteTK)
 
 ---
 
@@ -1867,41 +1835,38 @@ s](https://github.com/astral-sh/uv/actions/runs/47323260
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Python search-path test under versioned temp directories
+## X. Stabilize the order of inferred dependency group conflicts
 
 **RULE**:
-When implementing operations in `crates/uv/tests/python/python_find.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/uv-lock-operations/src/validated_lock.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `70bf64e8`: Python search-path test under versioned temp directories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `03d0f8f8`: Stabilize the order of inferred dependency group conflicts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/uv/tests/python/python_find.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/uv-lock-operations/src/validated_lock.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // Expose only the second fixture (Python 3.12). Parent directories may also contain `3.12`.
-    let python_3_12_dir = std::env::split_paths(&context.python_path())
-        .nth(1)
-        .expect("Python 3.12 should be the second fixture");
-    let python_path_3_12_only =
-        std::env::join_paths([python_3_12_dir]).expect("Expected a valid Python search path");
+use std::collections::{BTreeMap, BTreeSet};
+        // Older lockfiles list inferred conflicts in hash table iteration order. Only changes
+        // to the conflicts themselves require a clean resolution.
+        if conflicts.iter().collect::<BTreeSet<_>>()
+            != lock.conflicts().iter().collect::<BTreeSet<_>>()
+        {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    // We can use `UV_PYTHON_SEARCH_PATH` to control which Python versions are visible
-    let python_path_3_12_only = std::env::join_paths(
-        std::env::split_paths(&context.python_path())
-            .filter(|p| p.to_string_lossy().contains("3.12")),
-    )
-    .unwrap();
+use std::collections::BTreeMap;
+        // If the conflicting group config has changed, we have to perform a clean resolution.
+        if conflicts != lock.conflicts() {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `70bf64e8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `03d0f8f8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

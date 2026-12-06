@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T00:57:34.231Z",
+  "last_updated": "2026-12-06T01:07:42.208Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1655,14 +1655,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-base-en-v1-5",
-      "content_hash": "4f0fd9676f64f6a4d7bd8b0d09c29bce1a3017be6d4fdb5af01fee3e4bb8e7b4",
-      "verified_at": "2026-12-02T02:56:23.305Z",
+      "content_hash": "e9ca38b17cd8f2068015b424007ff0aed8e72578393cb00e0e683a2c8e331fff",
+      "verified_at": "2026-12-06T01:07:34.048Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T02:56:23.305Z"
+      "last_updated": "2026-12-06T01:07:34.048Z"
     },
     "sentence-transformers/paraphrase-multilingual-mpnet-base-v2": {
       "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
@@ -11766,14 +11766,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-astral-sh-uv",
-      "content_hash": "c3a3b70b3956cf733ce593bb92ade5df740a1328d2c806f9db3e91635495d36e",
-      "verified_at": "2026-12-04T20:12:21.140Z",
+      "content_hash": "ac906fd7a6e18c4f270da0213926b3d38deaa68b0f3d8ce2c5cc16dbd248b629",
+      "verified_at": "2026-12-06T01:07:36.584Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T20:12:21.140Z"
+      "last_updated": "2026-12-06T01:07:36.584Z"
     },
     "thaw-app/Thaw": {
       "repository": "thaw-app/Thaw",
@@ -15321,14 +15321,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sweetpad-dev-sweetpad",
-      "content_hash": "9480abe5be7bcecfe9a623c08f55ea904b5c7793717312c5bff51d3115a9e135",
-      "verified_at": "2026-12-03T11:00:05.024Z",
+      "content_hash": "1e78ab3b7e4d934b0fef06c18377355c72f102a9446994d7c618b2c7dbf99de7",
+      "verified_at": "2026-12-06T01:07:42.207Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T11:00:05.024Z"
+      "last_updated": "2026-12-06T01:07:42.207Z"
     },
     "testing-library/dom-testing-library": {
       "repository": "testing-library/dom-testing-library",

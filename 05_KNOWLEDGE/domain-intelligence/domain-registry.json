@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T00:57:40.858Z",
+  "last_updated": "2026-12-06T01:07:49.275Z",
   "total_records": 3459,
   "domains": {
     "A": {
@@ -17153,8 +17153,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-base-en-v1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-base-en-v1-5-research-knowledge-intelligence-baai-bge-base-en-v1-5-c.md",
       "repository": "BAAI/bge-base-en-v1.5",
-      "content_hash": "be2ac9838df96a840bdf316814d27ffa5cc558631bab6b71fdf22f5fdd3df257",
-      "created_at": "2026-12-02T02:56:23.527Z"
+      "content_hash": "79201523c597a8c24c98ea7209b760162189ec5c2d563642c509504400c1700f",
+      "created_at": "2026-12-06T01:07:34.373Z"
     },
     "DOM-D-641F7D27": {
       "record_id": "DOM-D-641F7D27",
@@ -17204,8 +17204,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-base-en-v1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-base-en-v1-5-learnings-research-knowledge-intelligence-hf-baai-bge-b.md",
       "repository": "hf-baai-bge-base-en-v1.5-learnings",
-      "content_hash": "640c562197fc8ac071ffea5a25b1dc239133cf3e3485736dd0364adfa188c82f",
-      "created_at": "2026-12-02T02:56:43.460Z"
+      "content_hash": "0825f34cb25057c8b8abf97b4be18b2b90eda1451cf14ffaa89dc5df1934a15d",
+      "created_at": "2026-12-06T01:07:48.260Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-gemma-4-31b-it-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-gemma-4-31b-it-core-invariants",
@@ -18236,8 +18236,8 @@
       "title": "Architecture Intelligence: astral-sh/uv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-architecture-intelligence-astral-sh-uv-core-invariants.md",
       "repository": "astral-sh/uv",
-      "content_hash": "6b96807561d8e51c4b0dc666c2b71dbc6a1c1300a625f3195d1af2499ad18f83",
-      "created_at": "2026-12-04T20:12:21.722Z"
+      "content_hash": "30d56e1e1d4255267e12a16b74498d5fa891446e1f8b8b2d4bdcdea1ad54bc19",
+      "created_at": "2026-12-06T01:07:37.180Z"
     },
     "domain_intelligence-technical-construction-intelligence-callstack-agent-device-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-callstack-agent-device-core-invariants",
@@ -18263,8 +18263,8 @@
       "title": "Architecture Intelligence: astral-sh-uv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-learnings-architecture-intelligence-astral-sh-uv-learnings-core-inv.md",
       "repository": "astral-sh-uv-learnings",
-      "content_hash": "f9adf72eedb0b6756e448f182517b2aadf407c1423025e9e91183ebb6d4d7bd4",
-      "created_at": "2026-12-04T20:12:40.733Z"
+      "content_hash": "2f7448ccdba5a3f3a370ba75652da103baaae6d555f6744fe418b62b76998bf4",
+      "created_at": "2026-12-06T01:07:47.303Z"
     },
     "DOM-D-CCF89F8A": {
       "record_id": "DOM-D-CCF89F8A",
@@ -26925,8 +26925,8 @@
       "title": "Architecture Intelligence: sweetpad-dev/sweetpad Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sweetpad-dev-sweetpad-architecture-intelligence-sweetpad-dev-sweetpad-core-invar.md",
       "repository": "sweetpad-dev/sweetpad",
-      "content_hash": "94bc7f56de92dcfbb9bd65c34792bc3786e22bf3d776528dc00b230f3b5c1f5f",
-      "created_at": "2026-12-03T11:00:05.561Z"
+      "content_hash": "7e9173a2dc2bbc4f17d6daada67204bc3d9bd76a0157ba823a89e08088d4ce2b",
+      "created_at": "2026-12-06T01:07:42.833Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-microsoft-mage-vl-cowork-learnings-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-microsoft-mage-vl-cowork-learnings-core-invar",
@@ -26943,8 +26943,8 @@
       "title": "Architecture Intelligence: sweetpad-dev-sweetpad-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sweetpad-dev-sweetpad-learnings-architecture-intelligence-sweetpad-dev-sweetpad-.md",
       "repository": "sweetpad-dev-sweetpad-learnings",
-      "content_hash": "29731171c24a75e6a80ce9b4c686a877795d97f7fac20ef41fbeb37b558b1cdf",
-      "created_at": "2026-12-03T11:00:13.629Z"
+      "content_hash": "28e89aefd2f0a72524885ea43f2c353a9a8153ebf33ad7558c4e8ae11a818666",
+      "created_at": "2026-12-06T01:07:49.275Z"
     },
     "domain_intelligence-technical-construction-intelligence-google-closure-compiler-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-google-closure-compiler-core-invariants",

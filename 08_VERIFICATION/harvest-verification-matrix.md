@@ -16541,3 +16541,6 @@
 | `CYCLE-20261206-TAFE` | `2026-12-06T00:57:20.138Z` | `google/vit-base-patch16-224` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-vit-base-patch16-224-learnings.md` | Yes (`d7874c52...`) |
 | `CYCLE-20261206-TCB0` | `2026-12-06T00:57:22.572Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12501` | Yes (`2b1a9e5d...`) |
 | `CYCLE-20261206-TLAG` | `2026-12-06T00:57:34.216Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12502` | Yes (`ddc6bc17...`) |
+| `CYCLE-20261206-6G41` | `2026-12-06T01:07:34.033Z` | `BAAI/bge-base-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-base-en-v1.5-learnings.md` | Yes (`e9ca38b1...`) |
+| `CYCLE-20261206-6I2I` | `2026-12-06T01:07:36.570Z` | `astral-sh/uv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12503` | Yes (`ac906fd7...`) |
+| `CYCLE-20261206-6MEP` | `2026-12-06T01:07:42.193Z` | `sweetpad-dev/sweetpad` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12504` | Yes (`1e78ab3b...`) |

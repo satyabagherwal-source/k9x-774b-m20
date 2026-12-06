@@ -16574,3 +16574,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-google-vit-base-patch16-224` | `https://huggingface.co/google/vit-base-patch16-224` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-06T00:57:20.144Z |
 | `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `09e8c94b` | Multi-dimensional audit evidence | 2026-12-06T00:57:22.578Z |
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `4c0f2dc7` | Multi-dimensional audit evidence | 2026-12-06T00:57:34.222Z |
+| `learn-huggingface-baai-bge-base-en-v1-5` | `https://huggingface.co/BAAI/bge-base-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-06T01:07:34.038Z |
+| `learn-github-astral-sh-uv` | `https://github.com/astral-sh/uv` | `03d0f8f8` | Multi-dimensional audit evidence | 2026-12-06T01:07:36.575Z |
+| `learn-github-sweetpad-dev-sweetpad` | `https://github.com/sweetpad-dev/sweetpad` | `0e0ea1ff` | Multi-dimensional audit evidence | 2026-12-06T01:07:42.198Z |
