@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-F4AG",
-    "timestamp": "2026-12-04T23:34:39.736Z",
-    "repository": "apache/maka",
-    "learningId": "learn-github-apache-maka",
-    "contentHash": "631ef82ff4e6ef4fa5888352742fab9eade868ec44933cff4038ddf1ccaf3446",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-FCH4",
     "timestamp": "2026-12-04T23:34:50.344Z",
     "repository": "freenet/freenet-core",
@@ -7490,6 +7475,21 @@
     "repository": "ytsaurus/ytsaurus",
     "learningId": "learn-github-ytsaurus-ytsaurus",
     "contentHash": "5f27153a63d0812fcba61dafb7a6c03d8444fe7f8cac263187fac4df1ebefeb5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-JCS4",
+    "timestamp": "2026-12-06T22:17:18.964Z",
+    "repository": "webrtc-rs/webrtc",
+    "learningId": "learn-github-webrtc-rs-webrtc",
+    "contentHash": "4f682d252f2a81cfcae9c41ee55dc121249fdc25043db3442ab3e0a550d5d144",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

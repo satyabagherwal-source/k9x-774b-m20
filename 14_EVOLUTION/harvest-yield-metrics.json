@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T21:46:57.180Z",
-  "total_cycles_completed": 15837,
-  "total_learnings_persisted": 15837,
-  "total_rules_promoted": 13710,
+  "last_updated": "2026-12-06T22:17:18.976Z",
+  "total_cycles_completed": 15838,
+  "total_learnings_persisted": 15838,
+  "total_rules_promoted": 13711,
   "history": [
-    {
-      "timestamp": "2026-12-05T23:49:25.813Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T00:00:31.886Z",
       "repository": "nomic-ai/nomic-embed-text-v1.5",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-06T21:46:57.180Z",
       "repository": "ytsaurus/ytsaurus",
       "learningId": "learn-github-ytsaurus-ytsaurus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T22:17:18.976Z",
+      "repository": "webrtc-rs/webrtc",
+      "learningId": "learn-github-webrtc-rs-webrtc",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

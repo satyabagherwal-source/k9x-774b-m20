@@ -16791,3 +16791,4 @@ Every entry in this ledger must capture:
 | `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `86442479` | Multi-dimensional audit evidence | 2026-12-06T21:19:46.768Z |
 | `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `ce6bc0c9` | Multi-dimensional audit evidence | 2026-12-06T21:46:42.671Z |
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `fc29a959` | Multi-dimensional audit evidence | 2026-12-06T21:46:57.173Z |
+| `learn-github-webrtc-rs-webrtc` | `https://github.com/webrtc-rs/webrtc` | `f2550d46` | Multi-dimensional audit evidence | 2026-12-06T22:17:18.970Z |

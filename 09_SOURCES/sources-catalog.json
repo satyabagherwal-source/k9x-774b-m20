@@ -5043,10 +5043,10 @@
     "repository": "webrtc-rs/webrtc",
     "platform": "github",
     "sourceUrl": "https://github.com/webrtc-rs/webrtc",
-    "sourceVersion": "fe614f00",
+    "sourceVersion": "f2550d46",
     "license": "Apache-2.0",
-    "contentHash": "3e45afca8031bfa7258b22a8cf2e446259eea43b4cd321f5ef63f34cbb175ead",
-    "lastHarvestedAt": "2026-11-30T13:24:44.067Z",
+    "contentHash": "4f682d252f2a81cfcae9c41ee55dc121249fdc25043db3442ab3e0a550d5d144",
+    "lastHarvestedAt": "2026-12-06T22:17:18.970Z",
     "learningId": "learn-github-webrtc-rs-webrtc"
   },
   "midudev-preguntas-entrevista-react": {
