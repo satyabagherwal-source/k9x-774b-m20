@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T16:12:44.007Z",
-    "lastVerified": "2026-12-06T16:12:44.007Z",
+    "lastChecked": "2026-12-06T16:22:51.724Z",
+    "lastVerified": "2026-12-06T16:22:51.724Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -291,9 +291,9 @@
   "actions-actions-runner-controller": {
     "name": "actions-runner-controller",
     "officialUrl": "https://github.com/actions/actions-runner-controller",
-    "lastChecked": "2026-12-05T17:01:33.833Z",
+    "lastChecked": "2026-12-06T16:22:43.962Z",
     "revisionIdentifier": "eca1a62a",
-    "lastVerified": "2026-12-05T17:01:33.833Z"
+    "lastVerified": "2026-12-06T16:22:43.962Z"
   },
   "microsoft-agent-governance-toolkit": {
     "name": "agent-governance-toolkit",
@@ -325,8 +325,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T15:02:21.290Z",
-    "lastVerified": "2026-12-06T15:02:21.290Z",
+    "lastChecked": "2026-12-06T16:22:51.715Z",
+    "lastVerified": "2026-12-06T16:22:51.715Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1006,8 +1006,8 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T07:17:32.146Z",
-    "lastVerified": "2026-12-06T07:17:32.146Z",
+    "lastChecked": "2026-12-06T16:22:46.516Z",
+    "lastVerified": "2026-12-06T16:22:46.516Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -2487,9 +2487,9 @@
   "alibaba-formily": {
     "name": "formily",
     "officialUrl": "https://github.com/alibaba/formily",
-    "lastChecked": "2026-12-03T22:17:52.605Z",
+    "lastChecked": "2026-12-06T16:22:41.485Z",
     "revisionIdentifier": "d9a46442",
-    "lastVerified": "2026-12-03T22:17:52.605Z"
+    "lastVerified": "2026-12-06T16:22:41.485Z"
   },
   "nats-io-nats.go": {
     "name": "nats.go",
@@ -3511,9 +3511,9 @@
   "ekzhang-bore": {
     "name": "bore",
     "officialUrl": "https://github.com/ekzhang/bore",
-    "lastChecked": "2026-12-05T07:35:36.949Z",
+    "lastChecked": "2026-12-06T16:22:36.570Z",
     "revisionIdentifier": "00a735a8",
-    "lastVerified": "2026-12-05T07:35:36.949Z"
+    "lastVerified": "2026-12-06T16:22:36.570Z"
   },
   "hf-cloudflare-clef-flash": {
     "name": "Cloudflare/clef-flash",
@@ -4896,9 +4896,9 @@
   "amrdeveloper-gql": {
     "name": "GQL",
     "officialUrl": "https://github.com/AmrDeveloper/GQL",
-    "lastChecked": "2026-12-05T15:03:10.726Z",
+    "lastChecked": "2026-12-06T16:22:48.937Z",
     "revisionIdentifier": "3a76cfee",
-    "lastVerified": "2026-12-05T15:03:10.726Z"
+    "lastVerified": "2026-12-06T16:22:48.937Z"
   },
   "embassy-rs-embassy": {
     "name": "embassy-rs/embassy",
@@ -9427,9 +9427,9 @@
   "serpapi-google-search-results-ruby": {
     "name": "google-search-results-ruby",
     "officialUrl": "https://github.com/serpapi/google-search-results-ruby",
-    "lastChecked": "2026-12-02T14:03:03.180Z",
+    "lastChecked": "2026-12-06T16:22:38.977Z",
     "revisionIdentifier": "11326ef3",
-    "lastVerified": "2026-12-02T14:03:03.180Z"
+    "lastVerified": "2026-12-06T16:22:38.977Z"
   },
   "vanniktech-gradle-maven-publish-plugin": {
     "name": "gradle-maven-publish-plugin",
