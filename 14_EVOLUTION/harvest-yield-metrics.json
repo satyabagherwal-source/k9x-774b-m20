@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T01:50:48.393Z",
-  "total_cycles_completed": 15666,
-  "total_learnings_persisted": 15666,
-  "total_rules_promoted": 13551,
+  "last_updated": "2026-12-06T02:00:55.562Z",
+  "total_cycles_completed": 15668,
+  "total_learnings_persisted": 15668,
+  "total_rules_promoted": 13552,
   "history": [
-    {
-      "timestamp": "2026-12-05T08:45:55.643Z",
-      "repository": "rickclephas/KMP-NativeCoroutines",
-      "learningId": "learn-github-rickclephas-kmp-nativecoroutines",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T08:45:58.657Z",
-      "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
-      "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T08:58:28.737Z",
       "repository": "crossplane/crossplane",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-06T01:50:48.393Z",
       "repository": "tauri-apps/tauri",
       "learningId": "learn-github-tauri-apps-tauri",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T02:00:47.000Z",
+      "repository": "BAAI/bge-large-en-v1.5",
+      "learningId": "learn-huggingface-baai-bge-large-en-v1-5",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T02:00:55.562Z",
+      "repository": "electron/electron",
+      "learningId": "learn-github-electron-electron",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

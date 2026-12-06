@@ -55,8 +55,8 @@
     "sourceUrl": "https://huggingface.co/BAAI/bge-large-en-v1.5",
     "sourceVersion": "hf-baai-bge-large-en-v1.5",
     "license": "Open-Source",
-    "contentHash": "158124a48a7a428cd0d113f9770fcc011e0559574778b842d5a11ccba61ba630",
-    "lastHarvestedAt": "2026-12-02T03:43:21.300Z",
+    "contentHash": "fa95e040fac33e5b2e85953843beffe2257f8db9e9b4db24d57f592b3752ce97",
+    "lastHarvestedAt": "2026-12-06T02:00:46.995Z",
     "learningId": "learn-huggingface-baai-bge-large-en-v1-5"
   },
   "hf-zai-org-glm-5.3": {
@@ -8443,10 +8443,10 @@
     "repository": "electron/electron",
     "platform": "github",
     "sourceUrl": "https://github.com/electron/electron",
-    "sourceVersion": "bca345b7",
+    "sourceVersion": "ec6e0494",
     "license": "MIT",
-    "contentHash": "0634744788f5206979adf65711ae03303d98841da52f227f87e03aa5402d959c",
-    "lastHarvestedAt": "2026-12-03T11:59:39.291Z",
+    "contentHash": "d47d92da6b425baff6f70ab5cefcada628f1582a19dffeec5d04a0b5dc38554d",
+    "lastHarvestedAt": "2026-12-06T02:00:55.556Z",
     "learningId": "learn-github-electron-electron"
   },
   "hf-mistralai-timestral-209m": {

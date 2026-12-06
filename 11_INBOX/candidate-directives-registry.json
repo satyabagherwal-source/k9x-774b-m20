@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T01:50:54.948Z",
+  "last_updated": "2026-12-06T02:01:02.303Z",
   "directives": [
     {
       "id": "CD-001",
@@ -102589,11 +102589,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-GUVV",
+      "id": "CD-37MK",
       "directive_title": "cache: Add read-through helper with stale-cache race protection.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-GUVV-cache-add-read-through-helper-with-stale-cache-race-protection.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-37MK-cache-add-read-through-helper-with-stale-cache-race-protection.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-06",
@@ -112129,6 +112129,37 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-06",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-32NC",
+      "directive_title": "fix typos, punctuation and markup flagged by translators",
+      "source_repo": "electron/electron",
+      "source_commit": "ec6e0494",
+      "staged_file": "11_INBOX/candidate-directives/CD-32NC-fix-typos-punctuation-and-markup-flagged-by-translators.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-06",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-36JI",
+      "directive_title": "docs: fix typos, punctuation and markup flagged by translators",
+      "source_repo": "electron-electron-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-36JI-docs-fix-typos-punctuation-and-markup-flagged-by-translators.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-E6C239",
+      "directive_title": "cache: Add read-through helper with stale-cache race protection.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E6C239-cache-add-read-through-helper-with-stale.md",
+      "staged_date": "2026-12-06"
     }
   ]
 }

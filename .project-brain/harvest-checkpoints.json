@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T01:50:48.397Z",
+  "last_updated": "2026-12-06T02:00:55.565Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1715,14 +1715,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-large-en-v1-5",
-      "content_hash": "158124a48a7a428cd0d113f9770fcc011e0559574778b842d5a11ccba61ba630",
-      "verified_at": "2026-12-02T03:43:21.307Z",
+      "content_hash": "fa95e040fac33e5b2e85953843beffe2257f8db9e9b4db24d57f592b3752ce97",
+      "verified_at": "2026-12-06T02:00:47.003Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T03:43:21.307Z"
+      "last_updated": "2026-12-06T02:00:47.003Z"
     },
     "zai-org/GLM-5.3": {
       "repository": "zai-org/GLM-5.3",
@@ -12711,14 +12711,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-electron-electron",
-      "content_hash": "0634744788f5206979adf65711ae03303d98841da52f227f87e03aa5402d959c",
-      "verified_at": "2026-12-03T11:59:39.300Z",
+      "content_hash": "d47d92da6b425baff6f70ab5cefcada628f1582a19dffeec5d04a0b5dc38554d",
+      "verified_at": "2026-12-06T02:00:55.565Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T11:59:39.300Z"
+      "last_updated": "2026-12-06T02:00:55.565Z"
     },
     "mistralai/Timestral-209M": {
       "repository": "mistralai/Timestral-209M",

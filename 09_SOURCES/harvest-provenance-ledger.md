@@ -16587,3 +16587,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-lilylilith-qi_2-1_anyangle` | `https://huggingface.co/lilylilith/QI_2.1_AnyAngle` | `hf-lilylil` | Multi-dimensional audit evidence | 2026-12-06T01:50:40.637Z |
 | `learn-github-google-tcmalloc` | `https://github.com/google/tcmalloc` | `c50cc421` | Multi-dimensional audit evidence | 2026-12-06T01:50:43.012Z |
 | `learn-github-tauri-apps-tauri` | `https://github.com/tauri-apps/tauri` | `95e395b0` | Multi-dimensional audit evidence | 2026-12-06T01:50:48.388Z |
+| `learn-huggingface-baai-bge-large-en-v1-5` | `https://huggingface.co/BAAI/bge-large-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-06T02:00:46.995Z |
+| `learn-github-electron-electron` | `https://github.com/electron/electron` | `ec6e0494` | Multi-dimensional audit evidence | 2026-12-06T02:00:55.556Z |

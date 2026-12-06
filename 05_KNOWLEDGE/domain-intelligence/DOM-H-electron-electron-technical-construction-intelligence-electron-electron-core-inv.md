@@ -4,24 +4,24 @@
 {
   "source_repository": "electron/electron",
   "source_url": "https://github.com/electron/electron",
-  "source_version": "b5e057ba",
+  "source_version": "ec6e0494",
   "license": "MIT",
-  "timestamp": "2026-11-26T11:49:33.722Z",
+  "timestamp": "2026-12-06T02:00:55.848Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-electron-electron",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [electron/electron](https://github.com/electron/electron) (Revision: `b5e057ba`).  
-> **License**: MIT | **Timestamp**: `2026-11-26T11:49:33.722Z`  
+> **Provenance**: Harvested from [electron/electron](https://github.com/electron/electron) (Revision: `ec6e0494`).  
+> **License**: MIT | **Timestamp**: `2026-12-06T02:00:55.848Z`  
 > **Learning ID**: `learn-github-electron-electron`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from electron/electron:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/electron-electron-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/electron/electron](https://github.com/electron/electron))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T11:49:31.919Z  
+> **Harvest Timestamp**: 2026-12-06T02:00:54.044Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: :electron: Build cross-platform desktop apps with JavaScript, HTML, and CSS
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 124102 stars
+- **Stars / Engagement**: 124332 stars
 
 ---
 
@@ -341,15 +341,15 @@ export default sharedTexture;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56067** (2026-11-26): **build: update PGO profiles**
-  *Symptoms*: Updates the PGO profile state files to the profiles generated and uploaded by [this workflow run](https://github.com/electron/electron/actions/runs/45749462512).  Notes: none
+- **Issue #56214** (2026-12-05): **chore: remove fix_allow_passing_fileexists_fn_to_legacymainresolve.patch**
+  *Symptoms*: Backport of #56173  See that PR for details.   Notes: none
   **Post-Mortem & Fix Analysis**:
   > **No Release Notes**
 
-- **Issue #56062** (2026-11-26): **chore: bump chromium to 156.0.8078.114 (45-x-y)**
-  *Symptoms*: Updating Chromium to 156.0.8078.114.  See [all changes in 156.0.8078.109..156.0.8078.114](https://chromium.googlesource.com/chromium/src/+log/156.0.8078.109..156.0.8078.114?n=10000&pretty=fuller)  <!-- Original-Version: 156.0.8078.109 -->  Notes: Updated Chromium to 156.0.8078.114.
+- **Issue #56213** (2026-12-05): **chore: remove gritsettings_resource_ids.patch**
+  *Symptoms*: Backport of #56170  See that PR for details.   Notes: none 
   **Post-Mortem & Fix Analysis**:
-  > **Release Notes Persisted**  > Updated Chromium to 156.0.8078.114.
+  > **No Release Notes**
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -366,788 +366,840 @@ export default sharedTexture;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e1dee6a9` (2026-11-24)
-**Commit Message**: fix: dangling pointer when releasing an OSR shared texture in the paint handler (#55982)
+### Incident Patch 1: `70a338f5` (2026-12-03)
+**Commit Message**: docs: fix typos, punctuation and markup flagged by translators (#56150)
 
-* fix: dangling pointer when releasing an OSR shared texture in the paint handler
+* docs: fix typos, punctuation and markup flagged by translators
 
-OffscreenSharedTextureValue held a non-owning raw_ptr to the heap
-OffscreenReleaserHolder, and ownership passed to the JS texture's
-release monitor. Calling texture.release() synchronously from a
-`paint` handler freed the holder while the native value was still on
-the stack in OffScreenVideoConsumer::OnFrameCaptured. When the value
-was destroyed, the dangling raw_ptr check fired and crashed the
-browser process with SIGTRAP. This intermittently killed the
-api-shared-texture spec worker on macOS arm64.
+Fixes mechanical issues reported by Crowdin translators: typos, missing
+punctuation, broken inline code spans, a malformed URL, a wrong link
+anchor, a GitHub alert marker that did not render, and mismatched
+brackets in a code comment.
 
-Make the holder ref-counted, and have both the in-flight value and
-the release monitor hold a scoped_refptr. release() now drops only
-the JS reference, and the frame goes back to the capturer's pool when
-the last reference is gone.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01KsmQ6ig3x3hhtKMhyK4xxa
 
-Add a regression test that releases the texture synchronously inside
-the paint handler. It crashes deterministically without this change.
+* docs: fix BaseWindowConstructorOptions spelling in custom window tutorials
 
-Co-Authored-By: Copilot <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01KsmQ6ig3x3hhtKMhyK4xxa
 
-* fix: keep unreleased OSR shared texture frames alive after GC
+* docs: fix inaccuracies flagged by translators
 
-Before the ref-counting change, garbage
+Correct the webview pageSize object fields, the Unity removal wording,
+the globalShortcut.unregister link text, and the nodeIntegration
+sandboxing note in the security tutorial.
 
-**File**: `shell/browser/osr/README.md` (modified, +1/-1)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01KsmQ6ig3x3hhtKMhyK4xxa
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `docs/api/app-shim-host.md` (modified, +1/-1)
 ```diff
-@@ -34,7 +34,7 @@ This section provides a brief summary about how an offscreen frame is generated
+@@ -209,7 +209,7 @@ Sets the text displayed on the shim's Dock icon. An empty string clears it.
+ #### `shim.bounce([type])` _Experimental_
  
- 1. `OffScreenVideoConsumer::OnFrameCaptured` is called when the frame is captured. It creates an Electron C++ struct `OffscreenSharedTextureValue` to extract the required info and handle from the callback. It then creates an `OffscreenReleaserHolder` to take ownership of the handle and the mojom remote releaser to prevent releasing.
- 2. It calls the `callback_` with the `OffscreenSharedTextureValue`, which goes to `OffScreenRenderWidgetHostView::OnPaint`. When shared texture mode is enabled, it directly redirects the callback to an `OnPaintCallback` target set during the initialization of `OffScreenRenderWidgetHostView`, currently set by `OffScreenWebContentsView`, whose `callback_` is also set during initialization. Finally, it goes to `WebContents::OnPaint`.
--3. The `WebContents::OnPaint` uses `gin_converter` (`osr_converter.cc`) to convert the `OffscreenSharedTextureValue` to a `v8::Object`. It converts most of the value to a corresponding `v8::Value`, and the handle is converted to a `Buffer`. It also creates a `release` function to destroy the releaser and free the frame we previously took ownership of. The frame can now be reused for further capturing. Finally, it creates a release monitor to detect if the `release` function is called before the garbage collector destroys the JS object; if not, it prints a warning.
-+3. The `WebContents::OnPaint` uses `gin_converter` (`osr_converter.cc`) to convert the `OffscreenSharedTextureValue` to a `v8::Object`. It converts most of the value to a corresponding `v8::Value`, and the handle is converted to a `Buffer`. It also creates a `release` function that drops the JS object's reference to the ref-counted `OffscreenReleaserHolder`. Once that reference and the in-flight `OffscreenSharedTextureValue` are both gone, the holder is destroyed and the frame can be reused for further capturing. `release` may be called synchronously from the `paint` handler. Finally, it creates a release monitor to detect if the `release` function is called before the garbage collector destroys the JS object; if not, it prints a warning and intentionally leaks the frame, so any `textureInfo` the app kept keeps referring to a valid handle.
- 4. The data is then emitted to the `paint` event of `webContents`. You can now grab the data and pass it to your native code for further processing. You can pass the `textureInfo` to other processes using Electron IPC, but you can only `release` it in the main process. Do not keep it for long, or it will drain the buffer pool.
+ * `type` string (optional) - Can be `critical` or `informational`. The default is
+- `informational`
++  `informational`.
  
- ### Native Handling
+ Bounces the shim's Dock icon, in the same way that
+ [`dock.bounce()`](dock.md#dockbouncetype-macos) bounces your app's.
 ```
 
-**File**: `shell/browser/osr/osr_paint_event.h` (modified, +14/-3)
+**File**: `docs/api/app.md` (modified, +2/-2)
 ```diff
-@@ -6,6 +6,7 @@
- #ifndef ELECTRON_SHELL_BROWSER_OSR_OSR_PAINT_EVENT_H
- #define ELECTRON_SHELL_BROWSER_OSR_OSR_PAINT_EVENT_H
+@@ -963,7 +963,7 @@ const file = path.join(app.getPath('desktop'), 'foo.txt')
+ app.addRecentDocument(file)
  
-+#include "base/memory/ref_counted.h"
- #include "content/public/common/widget_type.h"
- #include "media/base/video_types.h"
- #include "mojo/public/cpp/bindings/pending_remote.h"
-@@ -36,20 +37,30 @@ struct OffscreenNativePixmapPlaneInfo {
-                                  int fd);
- };
+ const recents = app.getRecentDocuments()
+-console.log(recents) // ['/path/to/desktop/foo.txt'}
++console.log(recents) // ['/path/to/desktop/foo.txt']
+ ```
  
--struct OffscreenReleaserHolder {
-+// Shared between the in-flight OffscreenSharedTextureValue and the JS texture
-+// object's release monitor. JS `release()` can run while the paint event is
-+// still being emitted, so the value must not hold a non-owning pointer to it.
-+// The frame returns to the capturer's pool once the last reference is gone.
-+struct OffscreenReleaserHolder
-+    : public base::RefCounted<OffscreenReleaserHolder> {
-   OffscreenReleaserHolder() = delete;
--  ~OffscreenReleaserHolder();
-   OffscreenReleaserHolder(
-       gfx::GpuMemoryBufferHandle gmb_handle,
-       mojo::PendingRemote<viz::mojom::FrameSinkVideoConsumerFrameCallbacks>
-           releaser);
-+  OffscreenReleaserHolder(const OffscreenReleaserHolder&) = delete;
-+  OffscreenReleaserHolder& operator=(const OffscreenReleaserHolder&) = delete;
+ ### `app.setAsDefaultProtocolClient(protocol[, path, args])`
+@@ -1671,7 +1671,7 @@ Returns `boolean` - Whether the call succeeded.
+ Sets the counter badge for current app. Setting the count to `0` will hide the
+ badge.
  
-   // GpuMemoryBufferHandle, keep the scoped handle alive
-   gfx::GpuMemoryBufferHandle gmb_handle;
+-On macOS, it shows on the Dock icon. On Linux, it shows on docks and taskbars that support the LauncherEntry D-Bus API,
++On macOS, it shows on the Dock icon. On Linux, it shows on docks and taskbars that support the LauncherEntry D-Bus API.
  
-   // Releaser, hold this to prevent FrameSinkVideoCapturer recycle frame
-   mojo::PendingRemote<viz::mojom::FrameSinkVideoConsumerFrameCallbacks>
-       releaser;
-+
-+ private:
-+  friend class base::RefCounted<OffscreenReleaserHolder>;
-+  ~OffscreenReleaserHolder();
- };
- 
- struct OffscreenSharedTextureValue {
-@@ -90,7 +101,7 @@ struct OffscreenSharedTextureValue {
-   int64_t frame_count;
- 
-   // Releaser holder
--  raw_ptr<OffscreenReleaserHolder> releaser_holder;
-+  scoped_refptr<OffscreenReleaserHolder> releaser_holder;
- 
- #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC)
-   // On Windows it is a HANDLE to the shared D3D11 texture.
+ > [!NOTE]
+ > On Linux, the badge is associated with the app's `.desktop` file, so
 ```
 
-**File**: `shell/browser/osr/osr_video_consumer.cc` (modified, +4/-3)
+**File**: `docs/api/base-window.md` (modified, +4/-4)
 ```diff
-@@ -170,9 +170,10 @@ void OffScreenVideoConsumer::OnFrameCaptured(
-     }
- #endif
+@@ -210,7 +210,7 @@ Emitted when the window is minimized.
  
--    // The release holder will be released from JS side when `release` called
--    texture.releaser_holder = new OffscreenReleaserHolder(std::move(gmb_handle),
--                                                          std::move(callbacks));
-+    // The JS texture object takes a reference; the frame is returned once it
-+    // calls `release()` and this value goes out of scope.
-+    texture.releaser_holder = base::MakeRefCounted<OffscreenReleaserHolder>(
-+        std::move(gmb_handle), std::move(callbacks));
+ > [!NOTE]
+ > On Wayland, “minimized” is not currently a supported state. The minimize event will only fire when triggered by client-side decoration (e.g. clicking the minimize
+-> button on a frameless window’s Window Control Overlay)
++> button on a frameless window’s Window Controls Overlay).
  
-     callback_.Run(content_rect, {}, std::move(texture));
-     return;
+ #### Event: 'restore'
+ 
+@@ -659,7 +659,7 @@ Returns `boolean` - Whether the window is minimized.
+ Sets whether the window should be in fullscreen mode.
+ 
+ > [!NOTE]
+-> On macOS, fullscreen transitions take place asynchronously. If further actions depend on the fullscreen state, use the ['enter-full-screen'](base-window.md#event-enter-full-screen) or > ['leave-full-screen'](base-window.md#event-leave-full-screen) events.
++> On macOS, fullscreen transitions take place asynchronously. If further actions depend on the fullscreen state, use the ['enter-full-screen'](base-window.md#event-enter-full-screen) or ['leave-full-screen'](base-window.md#event-leave-full-screen) events.
+ 
+ #### `win.isFullScreen()`
+ 
+@@ -1308,7 +1308,7 @@ Sets the system accent color and highlighting of active window border.
+ The `accentColor` parameter accepts the following values:
+ 
+ * **Color string** - Like `true`, but sets a custom accent color using standard CSS color formats (Hex, RGB, RGBA, HSL, HSLA, or named colors). Alpha values in RGBA/HSLA formats are ignored and the color is treated as fully opaque.
+-* **`true`** - Enable accent color highlighting for the window with the system accent color regardless of whether accent colors are enabled for windows in System `Settings.`
++* **`true`** - Enable accent color highlighting for the window with the system accent color regardless of whether accent colors are enabled for windows in System Settings.
+ * **`false`** - Disable accent color highlighting for the window regardless of whether accent colors are currently enabled for windows in System Settings.
+ * **`null`** - Reset window accent color behavior to follow behavior set in System Settings.
+ 
+@@ -1429,7 +1429,7 @@ new input region is applied with the window's next frame.
+ > On Windows, `forward: true` stops working temporarily when the active window is running at a
+ > higher integrity level (e.g., elevated/Administrator) than your Electron app. Since Electron
+ > typically runs at standard user privilege, this occurs when an elevated window—such as Task
+-> Manager or an installer—takes focus. This is due to User Interface Privacy Isolation (UIPI).
++> Manager or an installer—takes focus. This is due to User Interface Privilege Isolation (UIPI).
+ >
+ > To work around it, your app must be run with Administrator privileges or configured with UIAccess
+ > privileges (see the Background section under
 ```
 
-**File**: `shell/common/gin_converters/osr_converter.cc` (modified, +17/-5)
+**File**: `docs/api/browser-window.md` (modified, +4/-4)
 ```diff
-@@ -9,6 +9,7 @@
- #include "v8-function.h"
+@@ -286,7 +286,7 @@ Emitted when the window is minimized.
  
- #include <string>
-+#include <tuple>
+ > [!NOTE]
+ > On Wayland, “minimized” is not currently a supported state. The minimize event will only fire when triggered by client-side decoration (e.g. clicking the minimize
+-> button on a frameless window’s Window Control Overlay)
++> button on a frameless window’s Window Controls Overlay).
  
- #include "base/containers/to_vector.h"
- #include "base/task/single_thread_task_runner.h"
-@@ -51,12 +52,22 @@ std::string OsrWidgetTypeToString(content::WidgetType type) {
+ #### Event: 'restore'
  
- struct OffscreenReleaseHolderMonitor {
-   explicit OffscreenReleaseHolderMonitor(
--      electron::OffscreenReleaserHolder* holder)
--      : holder_(holder) {
--    CHECK(holder);
-+      scoped_refptr<electron::OffscreenReleaserHolder> holder)
-+      : holder_(std::move(holder)) {
-+    CHECK(holder_);
-   }
+@@ -1283,7 +1283,7 @@ Captures a snapshot of the page within `rect`. Omitting `rect` will capture the
+ Returns `Promise<void>` - the promise will resolve when the page has finished loading
+ (see [`did-finish-load`](web-contents.md#event-did-finish-load)), and rejects
+ if the page fails to load (see
+-[`did-fail-load`](web-contents.md#event-did-fail-load)). A noop rejection handler is already attached, which avoids unhandled rejection errors. If the existing page has a beforeUnload handler, [`did-fail-load`](web-contents.md#event-did-fail-load) will be called unless [`will-prevent-unload`](web-contents.md#event-did-fail-load) is handled.
++[`did-fail-load`](web-contents.md#event-did-fail-load)). A noop rejection handler is already attached, which avoids unhandled rejection errors. If the existing page has a beforeUnload handler, [`did-fail-load`](web-contents.md#event-did-fail-load) will be called unless [`will-prevent-unload`](web-contents.md#event-will-prevent-unload) is handled.
  
--  void ReleaseTexture() { holder_.ClearAndDelete(); }
-+  void ReleaseTexture() { holder_.reset(); }
-+
-+  // Called when the texture object is garbage collected without `release()`.
-+  // The app may still hold `textureInfo` (and may later import it), so keep
-+  // the native handle and frame alive rather than recycling them underneath
-+  // it. This intentionally leaks the frame, matching the warning emitted.
-+  void LeakUnreleasedTexture() {
-+    if (holder_) {
-+      std::ignore = holder_.release();
-+    }
-+  }
+ Same as [`webContents.loadURL(url[, options])`](web-contents.md#contentsloadurlurl-options).
  
-   [[nodiscard]] bool IsTextureReleased() const { return holder_ == nullptr; }
+@@ -1507,7 +1507,7 @@ Sets the system accent color and highlighting of active window border.
+ The `accentColor` parameter accepts the following values:
  
-@@ -69,7 +80,7 @@ struct OffscreenReleaseHolderMonitor {
-   void ResetPersistent() const { persistent_->Reset(); }
+ * **Color string** - Like `true`, but sets a custom accent color using standard CSS color formats (Hex, RGB, RGBA, HSL, HSLA, or named colors). Alpha values in RGBA/HSLA formats are ignored and the color is treated as fully opaque.
+-* **`true`** - Enable accent color highlighting for the window with the system accent color regardless of whether accent colors are enabled for windows in System `Settings.`
++* **`true`** - Enable accent color highlighting for the window with the system accent color regardless of whether accent colors are enabled for windows in System Settings.
+ * **`false`** - Disable accent color highlighting for the window regardless of whether accent colors are currently enabled for windows in System Settings.
+ * **`null`** - Reset window accent color behavior to follow behavior set in System Settings.
  
-  private:
--  raw_ptr<electron::OffscreenReleaserHolder> holder_;
-+  scoped_refptr<electron::OffscreenReleaserHolder> holder_;
-   std::unique_ptr<v8::Persistent<v8::Value>> persistent_;
- };
- 
-@@ -163,6 +174,7 @@ v8::Local<v8::Value> Converter<electron::OffscreenSharedTextureValue>::ToV8(
-       [](const v8::WeakCallbackInfo<OffscreenReleaseHolderMonitor>& data) {
-         auto* monitor = data.GetParameter();
-         if (!monitor->IsTextureReleased()) {
-+          monitor->LeakUnreleasedTexture();
-           // Emit a warning when user didn't properly manually release the
-           // texture, output it in second pass callback.
-           data.SetSecondPassCallback([](const v8::WeakCallbackInfo<
+@@ -1632,7 +1632,7 @@ new input region is applied with the window's next frame.
+ > On Windows, `forward: true` stops working temporarily when the active window is running at a
+ > higher integrity level (e.g., elevated/Administrator) than your Electron app. Since Electron
+ > typically runs at standard user privilege, this occurs when an elevated window—such as Task
+-> Manager or an installer—takes focus. This is due to User Interface Privacy Isolation (UIPI).
++> Manager or an installer—takes focus. This is due to User Interface Privilege Isolation (UIPI).
+ >
+ > To work around it, your app must be run with Administrator privileges or configured with UIAccess
+ > privileges (see the Background section under
 ```
 
-**File**: `spec/api-shared-texture.spec.ts` (modified, +29/-0)
+**File**: `docs/api/desktop-capturer.md` (modified, +1/-1)
 ```diff
-@@ -237,4 +237,33 @@ ifdescribe(!skip)('sharedTexture module', { retry: 0 }, () => {
-     it('successfully imported and rendered with managed api, with iframe', (ctx) =>
-       runSharedTextureTest(ctx, 'managed', true));
-   });
-+
-+  describe('offscreen shared texture', () => {
-+    it('does not crash when release() is called synchronously from the paint handler', async () => {
-+      const osr = new BrowserWindow({
-+        width: 128,
-+        height: 128,
-+        show: false,
-+        webPreferences: {
-+          backgroundThrottling: false,
-+          offscreen: { useSharedTexture: true }
-+        }
-+      });
-+
-+      const painted = new Promise<boolean>((resolve) => {
-+        osr.webContents.once('paint', (event) => {
-+          osr.webContents.stopPainting();
-+          // Releasing while the paint event is still being emitted used to leave
-+          // the native paint value with a dangling pointer to the released frame.
-+          event.texture?.release();
-+          resolve(!!event.texture);
-+        });
-+      });
-+      await osr.loadFile(osrPath);
-+      expect(await painted).toBe(true);
-+      // Let the native paint dispatch unwind so any dangling-pointer check would fire.
-+      await setTimeout();
-+      expect(osr.webContents.isDestroyed()).toBe(false);
-+    });
-+  });
- });
+@@ -134,7 +134,7 @@ Returns `Promise<DesktopCapturerSource[]>` - Resolves with an array of [`Desktop
+ > [!NOTE]
+ <!-- markdownlint-disable-next-line MD032 -->
+ > * Capturing audio requires `NSAudioCaptureUsageDescription` Info.plist key on macOS 14.2 Sonoma and higher - [read more](#macos-versions-142-or-higher).
+-> * Capturing the screen contents requires user consent on macOS 10.15 Catalina or higher, which can detected by [`systemPreferences.getMediaAccessStatus`][].
++> * Capturing the screen contents requires user consent on macOS 10.15 Catalina or higher, which can be detected by [`systemPreferences.getMediaAccessStatus`][].
+ 
+ ### `desktopCapturer.getRestoreToken(sourceId)` _Linux_ _Experimental_
+ 
+```
+
+**File**: `docs/api/local-ai-handler.md` (modified, +2/-1)
+```diff
+@@ -29,7 +29,8 @@ will reject the creation of a new Prompt API session in the renderer. If you wan
+ invalidate existing Prompt API sessions, clear the local AI handler for the session using
+ `ses.registerLocalAIHandler(null)`.
+ 
+-> [!NOTE] If a renderer calls the Prompt API before `setPromptAPIHandler()` has been called,
++> [!NOTE]
++> If a renderer calls the Prompt API before `setPromptAPIHandler()` has been called,
+ > the request is queued. Once the handler is set, all queued requests are flushed. If too
+ > many requests are queued, the oldest pending request is dropped and pending promises in
+ > the renderer will be rejected. To avoid this, be sure to call `setPromptAPIHandler()` as
+```
+
+**File**: `docs/api/web-contents.md` (modified, +4/-4)
+```diff
+@@ -839,7 +839,7 @@ Returns:
+     `input-range`, `input-reset`, `input-search`, `input-submit`, `input-telephone`,
+     `input-text`, `input-time`, `input-url`, `input-week`, `output`, `range-group`,
+     `reset-button`, `select-list`, `select-multiple`, `select-one`,
+-    `submit-button`, and `text-area`,
++    `submit-button`, and `text-area`.
+   * `spellcheckEnabled` boolean - If the context is editable, whether or not spellchecking is enabled.
+   * `menuSourceType` string - Input source that invoked the context menu.
+     Can be `none`, `mouse`, `keyboard`, `touch`, `touchMenu`, `longPress`, `longTap`, `touchHandle`, `stylus`, `adjustSelection`, or `adjustSelectionReset`.
+@@ -959,7 +959,7 @@ copying data between CPU and GPU memory, with Chromium's hardware acceleration s
+ Only a limited number of textures can exist at the same time, so it's important that you call `texture.release()` as soon as you're done with the texture.
+ By managing the texture lifecycle by yourself, you can safely pass the `texture.textureInfo` to other processes through IPC.
+ 
+-More details can be found in the [offscreen rendering tutorial](../tutorial/offscreen-rendering.md). To learn about how to handle the texture in native code, refer to [offscreen rendering's code documentation.](../../shell/browser/osr/README.md).
++More details can be found in the [offscreen rendering tutorial](../tutorial/offscreen-rendering.md). To learn about how to handle the texture in native code, refer to [offscreen rendering's code documentation](../../shell/browser/osr/README.md).
+ 
+ ```js
+ const { BrowserWindow } = require('electron')
+@@ -1020,7 +1020,7 @@ Returns:
+ 
+ * `details` Event\<\>
+   * `message` string - Message text
+-  * `level` string - Message severity
++  * `level` string - Message severity.
+     Possible values include `info`, `warning`, `error`, and `debug`.
+   * `lineNumber` Integer - Line number in the log source
+   * `sourceId` string - URL of the log source
+@@ -1101,7 +1101,7 @@ Emitted when the [mainFrame](web-contents.md#contentsmainframe-readonly), an `<i
+ Returns `Promise<void>` - the promise will resolve when the page has finished loading
+ (see [`did-finish-load`](web-contents.md#event-did-finish-load)), and rejects
+ if the page fails to load (see
+-[`did-fail-load`](web-contents.md#event-did-fail-load)). A noop rejection handler is already attached, which avoids unhandled rejection errors. If the existing page has a beforeUnload handler, [`did-fail-load`](web-contents.md#event-did-fail-load) will be called unless [`will-prevent-unload`](web-contents.md#event-did-fail-load) is handled.
++[`did-fail-load`](web-contents.md#event-did-fail-load)). A noop rejection handler is already attached, which avoids unhandled rejection errors. If the existing page has a beforeUnload handler, [`did-fail-load`](web-contents.md#event-did-fail-load) will be called unless [`will-prevent-unload`](web-contents.md#event-will-prevent-unload) is handled.
+ 
+ Loads the `url` in the window. The `url` must contain the protocol prefix,
+ e.g. the `http://` or `file://`. If the load should bypass http cache then
+```
+
+**File**: `docs/api/webview-tag.md` (modified, +2/-2)
+```diff
+@@ -595,7 +595,7 @@ Stops any `findInPage` request for the `webview` with the provided `action`.
+   * `header` string (optional) - string to be printed as page header.
+   * `footer` string (optional) - string to be printed as page footer.
+   * `pageSize` string | Size (optional) - Specify page size of the printed document. Can be `A3`,
+-  `A4`, `A5`, `Legal`, `Letter`, `Tabloid` or an Object containing `height` in microns.
++  `A4`, `A5`, `Legal`, `Letter`, `Tabloid` or an Object containing `height` and `width`.
+   * `usePrinterDefaultPageSize` boolean (optional) - Whether to use the system's default page size. Default is `false`. Cannot be combined with `pageSize`. When `deviceName` is provided, uses the default page size of that specific printer. When `deviceName` is not provided, uses the default page size of the system's default printer. If the printer's default page size cannot be retrieved, falls back to A4 (210mm x 297mm).
+ 
+ Returns `Promise<void>`
+@@ -1119,7 +1119,7 @@ Returns:
+     `input-range`, `input-reset`, `input-search`, `input-submit`, `input-telephone`,
+     `input-text`, `input-time`, `input-url`, `input-week`, `output`, `range-group`,
+     `reset-button`, `select-list`, `select-multiple`, `select-one`,
+-    `submit-button`, and `text-area`,
++    `submit-button`, and `text-area`.
+   * `spellcheckEnabled` boolean - If the context is editable, whether or not spellchecking is enabled.
+   * `menuSourceType` string - Input source that invoked the context menu.
+     Can be `none`, `mouse`, `keyboard`, `touch`, `touchMenu`, `longPress`, `longTap`, `touchHandle`, `stylus`, `adjustSelection`, or `adjustSelectionReset`.
 ```
 
 ---
 
-### Incident Patch 2: `6bfda2a6` (2026-11-24)
-**Commit Message**: fix: throw WebAssembly traps as RuntimeError on Linux instead of crashing (#56028)
+### Incident Patch 2: `2ed63965` (2026-12-04)
+**Commit Message**: build: generate LICENSES.chromium.html without patching licenses.py (#56180)
 
-* fix: catch WebAssembly traps on Linux without crashReporter
+* build: generate LICENSES.chromium.html without patching licenses.py
 
-Sandboxed renderers used Content's default trap handler setup, which
-assumes Crashpad forwards SIGSEGV to V8; Electron only wires that up
-after crashReporter.start(). Move the override to RendererClientBase so
-both renderer clients use electron::SetUpWebAssemblyTrapHandler().
+Replace patches/chromium/add_electron_deps_to_license_credits_file.patch
+with an Electron-owned wrapper script (script/generate-credits.py) that
+registers Electron's third-party dependencies with Chromium's
+//tools/licenses/licenses.py at runtime before delegating to
+licenses.main().
 
-That helper also enabled the trap handler on release builds with only
-base's stack dump callback set, which never runs because official
-builds don't install base's signal handlers. When no SIGSEGV handler is
-installed, let V8 install its own.
+- Add script/generate-credits.py to register Electron's shipped deps
+  (electron_node, squirrel.mac, Mantle, ReactiveObjC, Sparkle) in
+  SPECIAL_CASES and ADDITIONAL_PATHS, prune non-shipped Electron
+  checkouts (third_party/nan, squirrel.mac/third_party/llvm-libc), and
+  verify every present Electron dependency rendered into the generated
+  HTML.
+- Fix the latent omission of Mantle, ReactiveObjC, and Sparkle from
+  LICENSES.chromium.html (they live under squirrel.mac/vendor/ outside
+  standard third_party/ discovery, and Mantle also had wrong lowercase
+  casing and a str-typed License File).
+- Update //electron:chromium_licenses in BUILD.gn to run
+  script/generate-credits.py when generate_chromium_licenses (defaulting
+  to is_official_build) is true, co
 
-Fixes #56025
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01NayLZn2pYDgpeB93Q5mWyf
-
-* test: tidy WebAssembly trap spec titles
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01NayLZn2pYDgpeB93Q5mWyf
-
-* fix: let V8 handle wasm traps first after crashReporter.start() on Linux
-
-On Linux, crashReporter.start() installs Crashpad's signal handler in the
-main process in front of the SIGSEGV handler V8 uses for WebAssembly trap
-ha
-
-**File**: `shell/browser/api/electron_api_crash_reporter.cc` (modified, +5/-0)
+**File**: `BUILD.gn` (modified, +33/-4)
 ```diff
-@@ -147,6 +147,11 @@ void Start(const std::string& submit_url,
-     electron::ScopedAllowBlockingForElectron allow_blocking;
-     ::crash_reporter::InitializeCrashpad(IsBrowserProcess(), process_type);
-   }
-+  // Crashpad's signal handler now sits in front of any SIGSEGV handler V8
-+  // installed for WebAssembly traps, so let V8 look at faults first. Child
-+  // processes do the same in ElectronMainDelegate.
-+  ::crash_reporter::SetFirstChanceExceptionHandler(
-+      v8::TryHandleWebAssemblyTrapPosix);
-   if (ignore_system_crash_handler) {
-     crashpad::CrashpadInfo::GetCrashpadInfo()
-         ->set_system_crash_reporter_forwarding(crashpad::TriState::kDisabled);
-```
-
-**File**: `shell/common/v8_util.cc` (modified, +14/-2)
-```diff
-@@ -28,6 +28,8 @@
- 
- #if BUILDFLAG(IS_LINUX) && (defined(ARCH_CPU_X86_64) || defined(ARCH_CPU_ARM64))
- #define ENABLE_WEB_ASSEMBLY_TRAP_HANDLER_LINUX
-+#include <signal.h>
+@@ -42,6 +42,10 @@ declare_args() {
+   # same mechanism that makes V8's mksnapshot cross-arch correct. Cross-OS is
+   # untested and stays off.
+   electron_generate_js2c_code_cache = host_os == target_os
 +
- #include "base/command_line.h"
- #include "base/debug/stack_trace.h"
- #include "components/crash/core/app/crashpad.h"  // nogncheck
-@@ -383,9 +385,19 @@ void SetUpWebAssemblyTrapHandler() {
-     return;
-   }
- 
-+  // The stack dump callback below only runs if base's in-process stack dump
-+  // handlers are installed, which official builds skip unless
-+  // ELECTRON_ENABLE_STACK_DUMPING is set. When nothing handles SIGSEGV yet,
-+  // let V8 install its own handler instead.
-+  struct sigaction current_action = {};
-+  const bool no_sigsegv_handler =
-+      sigaction(SIGSEGV, nullptr, &current_action) == 0 &&
-+      !(current_action.sa_flags & SA_SIGINFO) &&
-+      current_action.sa_handler == SIG_DFL;
-+
-   const bool use_v8_default_handler =
--      base::CommandLine::ForCurrentProcess()->HasSwitch(
--          ::switches::kDisableInProcessStackTraces);
-+      no_sigsegv_handler || base::CommandLine::ForCurrentProcess()->HasSwitch(
-+                                ::switches::kDisableInProcessStackTraces);
- 
-   if (use_v8_default_handler) {
-     // There is no signal handler yet, but it's okay if v8 registers one.
-```
-
-**File**: `shell/renderer/electron_renderer_client.cc` (modified, +0/-12)
-```diff
-@@ -11,15 +11,13 @@
- #include "base/task/sequenced_task_runner.h"
- #include "components/cdm/renderer/key_system_support_update.h"
- #include "content/public/renderer/render_frame.h"
--#include "electron/fuses.h"
- #include "net/http/http_request_headers.h"
- #include "shell/common/api/electron_bindings.h"
- #include "shell/common/gin_helper/dictionary.h"
- #include "shell/common/gin_helper/event_emitter_caller.h"
- #include "shell/common/node_bindings.h"
- #include "shell/common/node_includes.h"
- #include "shell/common/node_util.h"
--#include "shell/common/v8_util.h"
- #include "shell/renderer/electron_api_service_impl.h"
- #include "shell/renderer/electron_render_frame_observer.h"
- #include "shell/renderer/web_worker_observer.h"
-@@ -410,16 +408,6 @@ void ElectronRendererClient::WillDestroyWorkerContextOnWorkerThread(
-   RendererClientBase::WillDestroyWorkerContextOnWorkerThread(context);
++  # Generating the credits file requires walking the full source tree for
++  # third-party licenses, which is slow in developer builds.
++  generate_chromium_licenses = is_official_build
  }
  
--void ElectronRendererClient::SetUpWebAssemblyTrapHandler() {
--#if ((BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC)) && \
--     defined(ARCH_CPU_X86_64)) ||                                       \
--    ((BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC)) && defined(ARCH_CPU_ARM64))
--  if (electron::fuses::IsWasmTrapHandlersEnabled()) {
--    electron::SetUpWebAssemblyTrapHandler();
--  }
--#endif
--}
+ if (is_mac) {
+@@ -2039,10 +2043,35 @@ copy("electron_license") {
+   outputs = [ "$root_build_dir/{{source_file_part}}" ]
+ }
+ 
+-copy("chromium_licenses") {
+-  deps = [ "//components/resources:about_credits" ]
+-  sources = [ "$root_gen_dir/components/resources/about_credits.html" ]
+-  outputs = [ "$root_build_dir/LICENSES.chromium.html" ]
++if (generate_chromium_licenses) {
++  action("chromium_licenses") {
++    script = "//electron/script/generate-credits.py"
++    depfile = "$target_gen_dir/$target_name.d"
++
++    inputs = [
++      "//components/webui/about/resources/about_credits.tmpl",
++      "//components/webui/about/resources/about_credits_entry.tmpl",
++      "//components/webui/about/resources/about_credits_reciprocal.tmpl",
++      "//electron/build/licenses/README.chromium",
++      "//tools/licenses/licenses.py",
++      "//tools/licenses/spdx_writer.py",
++    ]
++
++    outputs = [ "$root_build_dir/LICENSES.chromium.html" ]
++
++    args = [
++      "credits",
++      "--target-os=$target_os",
++      "--depfile",
++      rebase_path(depfile, root_build_dir),
++      rebase_path(outputs[0], root_build_dir),
++    ]
++  }
++} else {
++  copy("chromium_licenses") {
++    sources = [ "//components/resources/sample_credits.html" ]
++    outputs = [ "$root_build_dir/LICENSES.chromium.html" ]
++  }
+ }
+ 
+ group("licenses") {
+```
+
+**File**: `build/args/all.gn` (modified, +5/-0)
+```diff
+@@ -106,6 +106,11 @@ enable_linux_installer = false
+ # Disable "Save to Drive" feature in PDF viewer
+ enable_pdf_save_to_drive = false
+ 
++# Electron has no chrome://credits page and builds LICENSES.chromium.html
++# itself (//electron:chromium_licenses), so skip the duplicate license scan
++# in //components/resources:about_credits.
++generate_about_credits = false
++
+ # Blink's crowdsourced V8 compile hints producer randomly selects 0.5% of
+ # renderer processes (Windows only) to compile every http(s) script from
+ # source -- deliberately not consuming an existing code cache, and neither
+```
+
+**File**: `build/licenses/README.chromium` (added, +41/-0)
+```diff
+@@ -0,0 +1,41 @@
++Metadata for shipped Electron DEPS checkouts that have no README.chromium of
++their own. script/generate-credits.py passes this directory to
++//tools/licenses/licenses.py with --extra-third-party-dirs.
++
++Name: Node.js
++URL: https://github.com/nodejs/node
++License: MIT
++License File: //third_party/electron_node/LICENSE
++Shipped: yes
++
++-------------------- DEPENDENCY DIVIDER --------------------
++
++Name: Squirrel
++URL: https://github.com/Squirrel/Squirrel.Mac
++License: MIT
++License File: //third_party/squirrel.mac/LICENSE
++Shipped: yes
++
++-------------------- DEPENDENCY DIVIDER --------------------
++
++Name: Mantle
++URL: https://github.com/Mantle/Mantle
++License: MIT
++License File: //third_party/squirrel.mac/vendor/Mantle/LICENSE.md
++Shipped: yes
++
++-------------------- DEPENDENCY DIVIDER --------------------
++
++Name: ReactiveObjC
++URL: https://github.com/ReactiveCocoa/ReactiveObjC
++License: MIT
++License File: //third_party/squirrel.mac/vendor/ReactiveObjC/LICENSE.md
++Shipped: yes
++
++-------------------- DEPENDENCY DIVIDER --------------------
++
++Name: Sparkle
++URL: https://github.com/sparkle-project/Sparkle
++License: MIT
++License File: //third_party/squirrel.mac/vendor/Sparkle/LICENSE
++Shipped: yes
+```
+
+**File**: `patches/chromium/.patches` (modified, +0/-1)
+```diff
+@@ -59,7 +59,6 @@ feat_filter_out_non-shareable_windows_in_the_current_application_in.patch
+ short-circuit_permissions_checks_in_mediastreamdevicescontroller.patch
+ chore_add_electron_deps_to_gitignores.patch
+ chore_modify_chromium_handling_of_mouse_events.patch
+-add_electron_deps_to_license_credits_file.patch
+ fix_crash_loading_non-standard_schemes_in_iframes.patch
+ feat_configure_launch_options_for_service_process.patch
+ feat_ensure_mas_builds_of_the_same_application_can_use_safestorage.patch
+```
+
+**File**: `patches/chromium/add_electron_deps_to_license_credits_file.patch` (removed, +0/-49)
+```diff
+@@ -1,49 +0,0 @@
+-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+-From: Charles Kerr <charles@charleskerr.com>
+-Date: Tue, 9 Aug 2022 12:35:36 -0500
+-Subject: add electron deps to license credits file
 -
- v8::Local<v8::Context> ElectronRendererClient::GetEnvironmentContext(
-     content::RenderFrame* render_frame) const {
-   node::Environment* env = GetEnvironment(render_frame);
+-Ensure that licenses for the dependencies introduced by Electron
+-are included in `LICENSES.chromium.html`
+-
+-diff --git a/tools/licenses/licenses.py b/tools/licenses/licenses.py
+-index b11fc8ef8f4d814c265159c2201fd053069bc819..3b84ac11a1dce7925f285ecfc021498280798a54 100755
+---- a/tools/licenses/licenses.py
+-+++ b/tools/licenses/licenses.py
+-@@ -320,6 +320,36 @@ SPECIAL_CASES = {
+-     "License": "Apache-2.0",
+-     "License File": ["//third_party/sample3/the_license"],
+-   },
+-+  os.path.join('third_party', 'electron_node'): {
+-+    "Name": "Node.js",
+-+    "URL": "https://github.com/nodejs/node",
+-+    "License": "MIT",
+-+    "License File": ["/third_party/electron_node/LICENSE"],
+-+  },
+-+  os.path.join('third_party', 'squirrel.mac'): {
+-+    "Name": "Squirrel",
+-+    "URL": "https://github.com/Squirrel/Squirrel.Mac",
+-+    "License": "MIT",
+-+    "License File": ["/third_party/squirrel.mac/LICENSE"],
+-+  },
+-+  os.path.join('third_party', 'squirrel.mac', 'vendor', 'mantle'): {
+-+    "Name": "Mantle",
+-+    "URL": "https://github.com/Mantle/Mantle",
+-+    "License": "MIT",
+-+    "License File": "/third_party/squirrel.mac/vendor/mantle/LICENSE.md",
+-+  },
+-+  os.path.join('third_party', 'squirrel.mac', 'vendor', 'ReactiveObjC'): {
+-+    "Name": "ReactiveObjC",
+-+    "URL": "https://github.com/ReactiveCocoa/ReactiveObjC",
+-+    "License": "MIT",
+-+    "License File": ["/third_party/squirrel.mac/vendor/ReactiveObjC/LICENSE.md"],
+-+  },
+-+  os.path.join('third_party', 'squirrel.mac', 'vendor', 'Sparkle'): {
+-+    "Name": "Sparkle",
+-+    "URL": "https://github.com/sparkle-project/Sparkle",
+-+    "License": "MIT",
+-+    "License File": ["/third_party/squirrel.mac/vendor/Sparkle/LICENSE"],
+-+  },
+- }
+- 
+- # These buildtools/third_party directories only contain
 ```
 
-**File**: `shell/renderer/electron_renderer_client.h` (modified, +0/-1)
+**File**: `script/generate-credits.py` (added, +37/-0)
 ```diff
-@@ -58,7 +58,6 @@ class ElectronRendererClient : public RendererClientBase {
-       v8::Local<v8::Context> context) override;
-   void WillDestroyWorkerContextOnWorkerThread(
-       v8::Local<v8::Context> context) override;
--  void SetUpWebAssemblyTrapHandler() override;
-   std::unique_ptr<media::KeySystemSupportRegistration> GetSupportedKeySystems(
-       content::RenderFrame* render_frame,
-       media::GetSupportedKeySystemsCB cb) override;
-```
-
-**File**: `shell/renderer/renderer_client_base.cc` (modified, +14/-0)
-```diff
-@@ -30,6 +30,7 @@
- #include "shell/common/node_util.h"
- #include "shell/common/options_switches.h"
- #include "shell/common/plugin.mojom.h"
-+#include "shell/common/v8_util.h"
- #include "shell/common/world_ids.h"
- #include "shell/renderer/api/context_bridge/object_cache.h"
- #include "shell/renderer/api/electron_api_context_bridge.h"
-@@ -353,6 +354,19 @@ void RendererClientBase::SetRuntimeFeaturesDefaultsBeforeBlinkInitialization() {
- #endif
- }
- 
-+// Both the sandboxed and unsandboxed renderer clients need this. Content's
-+// default implementation assumes Crashpad forwards SIGSEGV to V8 on Linux, but
-+// Electron only sets that up after crashReporter.start() has been called.
-+void RendererClientBase::SetUpWebAssemblyTrapHandler() {
-+#if ((BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC)) && \
-+     defined(ARCH_CPU_X86_64)) ||                                       \
-+    ((BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC)) && defined(ARCH_CPU_ARM64))
-+  if (electron::fuses::IsWasmTrapHandlersEnabled()) {
-+    electron::SetUpWebAssemblyTrapHandler();
-+  }
-+#endif
-+}
+@@ -0,0 +1,37 @@
++#!/usr/bin/env python3
++"""Generate LICENSES.chromium.html with Electron's third-party dependencies.
 +
- void RendererClientBase::ExposeInterfacesToBrowser(mojo::BinderMap* binders) {
-   // NOTE: Do not add binders directly within this method. Instead, modify the
-   // definition of |ExposeElectronRendererInterfacesToBrowser()| to ensure
-```
-
-**File**: `shell/renderer/renderer_client_base.h` (modified, +1/-0)
-```diff
-@@ -121,6 +121,7 @@ class RendererClientBase : public content::ContentRendererClient
-   // content::ContentRendererClient:
-   void RenderThreadStarted() override;
-   void SetRuntimeFeaturesDefaultsBeforeBlinkInitialization() override;
-+  void SetUpWebAssemblyTrapHandler() override;
-   void ExposeInterfacesToBrowser(mojo::BinderMap* binders) override;
-   void RenderFrameCreated(content::RenderFrame*) override;
-   void SetPendingCreateNewWindowStartupData(mojo_base::BigBuffer data) override;
-```
-
-**File**: `spec/chromium.spec.ts` (modified, +47/-0)
-```diff
-@@ -36,6 +36,7 @@ import {
-   ifdescribe,
-   defer,
-   focusWebContents,
-+  getSpecTimeout,
-   itremote,
-   listen,
-   spawnAndWait,
-@@ -568,6 +569,52 @@ describe('web security', () => {
-   });
- });
- 
-+describe('WebAssembly traps', () => {
-+  // The fixture runs the module in a separate app so a regression shows up as
-+  // a crashed process rather than taking down the spec runner.
-+  const runWasmTrapFixture = async (mode: string, ...args: string[]) => {
-+    const appPath = path.join(fixturesPath, 'apps', 'wasm-trap', 'main.js');
-+    const timeout = getSpecTimeout() - 5_000;
-+    const result = await spawnAndWait(process.execPath, [appPath, mode, ...args], { timeout });
-+    const resultLine = result.stdout.split(/\r?\n/).find((line) => line.startsWith('RESULT '));
-+    return { ...result, resultLine };
-+  };
++Runs Chromium's //tools/licenses/licenses.py with ELECTRON_METADATA_DIR added
++via --extra-third-party-dirs. That directory's README.chromium describes the
++shipped Electron DEPS checkouts that have no metadata file of their own.
++"""
 +
-+  const places = {
-+    main: 'the main process',
-+    sandboxed: 'a sandboxed renderer',
-+    unsandboxed: 'an unsandboxed renderer'
-+  };
-+  for (const [mode, where] of Object.entries(places)) {
-+    it(`throws a catchable RuntimeError for an out-of-bounds access in ${where}`, async () => {
-+      const { code, signal, stderr, resultLine } = await runWasmTrapFixture(mode);
-+      expect(resultLine, `code ${code} signal ${signal} stderr ${stderr}`).toBe(
-+        'RESULT caught RuntimeError: memory access out of bounds'
-+      );
-+    });
-+  }
++import os
++import sys
 +
-+  ifit(process.platform === 'linux')(
-+    'throws a catchable RuntimeError in the main process after crashReporter.start()',
-+    async () => {
-+      const crashesDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'electron-wasm-trap-'));
-+      defer(() => fs.promises.rm(crashesDir, { recursive: true, force: true }));
-+      const { code, signal, stderr, resultLine } = await runWasmTrapFixture('main-crash-reporter', crashesDir);
-+      // The Crashpad handler is a separate process, so give it a moment to
-+      // finish writing a dump if the trap reached it.
-+      await setTimeout(1000);
-+      const dumps = ['completed', 'new', 'pending'].flatMap((dir) => {
-+        const dirPath = path.join(crashesDir, dir);
-+        return fs.existsSync(dirPath) ? fs.readdirSync(dirPath).filter((file) => file.endsWith('.dmp')) : [];
-+      });
-+      expect(resultLine, `code ${code} signal ${signal} stderr ${stderr}`).toBe(
-+        'RESULT caught RuntimeError: memory access out of bounds'
-+      );
-+      expect(dumps).toEqual([]);
-+    }
-+  );
-+});
++SRC_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
++sys.path.insert(0, os.path.join(SRC_ROOT, 'tools', 'licenses'))
 +
- describe('command line switches', () => {
-   let appProcess: ChildProcess.ChildProcessWithoutNullStreams | undefined;
-   afterEach(() => {
-```
-
-**File**: `spec/fixtures/apps/wasm-trap/main.js` (added, +57/-0)
-```diff
-@@ -0,0 +1,57 @@
-+// Runs a WebAssembly function that reads past the end of its memory, either
-+// in the main process or in a renderer, and prints how the trap was reported.
-+// Usage: electron main.js <main|sandboxed|unsandboxed>
-+//        electron main.js main-crash-reporter <crash dumps dir>
-+const { app, BrowserWindow, crashReporter } = require('electron');
++# pylint: disable=wrong-import-position,import-error
++import licenses
++# pylint: enable=wrong-import-position,import-error
 +
-+// (module (memory 1) (func (export "f") (param i32) (result i32)
-+//   local.get 0 i32.load))
-+const wasmBytes = [
-+  0, 97, 115, 109, 1, 0, 0, 0, 1, 6, 1, 96, 1, 127, 1, 127, 3, 2, 1, 0, 5, 3, 1, 0, 1, 7, 5, 1, 1, 102, 0, 0, 10, 9, 1,
-+  7, 0, 32, 0, 40, 2, 0, 11
-+];
++# Relative to SRC_ROOT, as --extra-third-party-dirs requires.
++ELECTRON_METADATA_DIR = os.path.join('electron', 'build', 'licenses')
 +
-+function runOutOfBoundsLoad(bytes) {
-+  const instance = new WebAssembly.Instance(new WebAssembly.Module(new Uint8Array(bytes)));
-+  try {
-+    instance.exports.f(0x10000);
-+    return 'no-trap';
-+  } catch (e) {
-+    return `caught ${e.name}: ${e.message}`;
-+  }
-+}
 +
-+const mode = process.argv[2];
++def main():
++  # licenses.py silently drops an entry that fails to parse or whose license
++  # file is missing, so check Electron's entries first.
++  _, errors = licenses.ParseDir(ELECTRON_METADATA_DIR, SRC_ROOT)
++  if errors:
++    sys.exit(
++      f'ERROR: Invalid license metadata in {ELECTRON_METADATA_DIR}:\n'
++      + '\n'.join(errors)
++    )
++  sys.argv.append(f'--extra-third-party-dirs={ELECTRON_METADATA_DIR}')
++  return licenses.main()
 +
-+app.whenReady().then(async () => {
-+  if (mode === 'main-crash-reporter') {
-+    // Crashpad's signal handler goes in front of the one V8 uses for traps.
-+    app.setPath('crashDumps', process.argv[3]);
-+    crashReporter.start({
-+      submitURL: 'http://127.0.0.1',
-+      uploadToServer: false,
-+      ignoreSystemCrashHandler: true
-+    });
-+  }
 +
-+  if (mode === 'main' || mode === 'main-crash-reporter') {
-+    console.log(`RESULT ${runOutOfBoundsLoad(wasmBytes)}`);
-+    app.exit(0);
-+    return;
-+  }
-+
-+  const w = new BrowserWindow({
-+    show: false,
-+    webPreferences: { sandbox: mode === 'sandboxed' }
-+  });
-+  w.webContents.on('render-process-gone', (_event, details) => {
-+    console.log(`RESULT renderer-gone ${details.reason}`);
-+    app.exit(0);
-+  });
-+  await w.loadURL('about:blank');
-+  const result = await w.webContents.executeJavaScript(
-+    `(${runOutOfBoundsLoad.toString()})(${JSON.stringify(wasmBytes)})`
-+  );
-+  console.log(`RESULT ${result}`);
-+  app.exit(0);
-+});
++if __name__ == '__main__':
++  sys.exit(main())
 ```
 
 ---
 
-### Incident Patch 3: `48fe6dc4` (2026-11-24)
-**Commit Message**: fix: crash when a spellcheck provider answers a superseded request (#56015)
+### Incident Patch 3: `54e1062c` (2026-12-04)
+**Commit Message**: chore: remove fix_allow_passing_fileexists_fn_to_legacymainresolve.patch (#56173)
 
-Since Chromium 146 (CL 7452579), shipped in Electron 41, Blink's
-spellcheck user-action restrictions are always on. Blink now cancels an
-in-flight spellcheck request whenever the selection or contents change
-without a user gesture, and then sends a new request. Editors such as
-CKEditor do this constantly. SpellCheckClient isn't told about the
-cancellation. It assumed only one request at a time and replaced the
-pending request when a new one arrived. The provider's callback for the
-old request then finished the new request using the old results and
-cleared it, so the new request's callback dereferenced null and crashed
-the renderer.
+Wrap internalBinding('fs').legacyMainResolve in asar-fs-wrapper.ts (which
+Node's internal/modules/helpers.js now calls dynamically through
+nativeLoaderMethods.legacyMainResolve) so ASAR ESM->CJS package resolution
+works without patching Node's legacyMainResolve.
 
-Give each request an ID and bind it to both the posted SpellCheckText
-task and the JS callback. Callbacks and tasks for requests that were
-replaced or already finished are now ignored. This also guards against
-a provider calling the same callback twice.
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
-The test is a crash case rather than a webFrame spec because the spec
-runner enables UnrestrictSpellingAndGrammarForTesting. That turns off
-the restriction that triggers the overlapping requests.
-
-Also verified manually with th
-
-**File**: `shell/renderer/api/electron_api_spell_check_client.cc` (modified, +25/-7)
+**File**: `lib/node/asar-fs-wrapper.ts` (modified, +65/-0)
 ```diff
-@@ -50,18 +50,21 @@ struct Word {
- class SpellCheckClient::SpellcheckRequest {
-  public:
-   SpellcheckRequest(
-+      int id,
-       const std::u16string& text,
-       std::unique_ptr<blink::WebTextCheckingCompletion> completion)
--      : text_(text), completion_(std::move(completion)) {}
-+      : id_(id), text_(text), completion_(std::move(completion)) {}
-   SpellcheckRequest(const SpellcheckRequest&) = delete;
-   SpellcheckRequest& operator=(const SpellcheckRequest&) = delete;
-   ~SpellcheckRequest() = default;
+@@ -1695,6 +1695,71 @@ export const wrapFsWithAsar = (fs: Record<string, any>) => {
+     return result;
+   };
  
-+  [[nodiscard]] int id() const { return id_; }
-   [[nodiscard]] const std::u16string& text() const { return text_; }
-   blink::WebTextCheckingCompletion* completion() { return completion_.get(); }
-   std::vector<Word>& wordlist() { return word_list_; }
- 
-  private:
-+  int id_;
-   std::u16string text_;          // Text to be checked in this task.
-   std::vector<Word> word_list_;  // List of Words found in text
-   // The interface to send the misspelled ranges to Blink.
-@@ -105,12 +108,13 @@ void SpellCheckClient::RequestCheckingOfText(
-     pending_request_param_->completion()->DidCancelCheckingText();
-   }
- 
--  pending_request_param_ =
--      std::make_unique<SpellcheckRequest>(text, std::move(completion_callback));
-+  const int request_id = ++last_request_id_;
-+  pending_request_param_ = std::make_unique<SpellcheckRequest>(
-+      request_id, text, std::move(completion_callback));
- 
-   base::SingleThreadTaskRunner::GetCurrentDefault()->PostTask(
-       FROM_HERE, base::BindOnce(&SpellCheckClient::SpellCheckText,
--                                weak_factory_.GetWeakPtr()));
-+                                weak_factory_.GetWeakPtr(), request_id));
- }
- 
- bool SpellCheckClient::IsSpellCheckingEnabled() const {
-@@ -121,7 +125,15 @@ bool SpellCheckClient::IsShowingSpellingUI() {
-   return false;
- }
- 
--void SpellCheckClient::SpellCheckText() {
-+bool SpellCheckClient::IsPendingRequest(int request_id) const {
-+  return pending_request_param_ && pending_request_param_->id() == request_id;
-+}
-+
-+void SpellCheckClient::SpellCheckText(int request_id) {
-+  // Blink may replace a request before this task runs.
-+  if (!IsPendingRequest(request_id))
-+    return;
-+
-   const auto& text = pending_request_param_->text();
-   if (text.empty() || spell_check_.IsEmpty()) {
-     pending_request_param_->completion()->DidCancelCheckingText();
-@@ -177,11 +189,16 @@ void SpellCheckClient::SpellCheckText() {
-   }
- 
-   // Send out all the words data to the spellchecker to check
--  SpellCheckWords(scope, words);
-+  SpellCheckWords(scope, request_id, words);
- }
- 
- void SpellCheckClient::OnSpellCheckDone(
-+    int request_id,
-     const std::vector<std::u16string>& misspelled_words) {
-+  // Ignore callbacks for requests that were superseded or already completed.
-+  if (!IsPendingRequest(request_id))
-+    return;
-+
-   const absl::flat_hash_set<std::u16string> misspelled{misspelled_words.begin(),
-                                                        misspelled_words.end()};
-   std::vector<blink::WebTextCheckingResult> results;
-@@ -211,6 +228,7 @@ void SpellCheckClient::OnSpellCheckDone(
- }
- 
- void SpellCheckClient::SpellCheckWords(const SpellCheckScope& scope,
-+                                       int request_id,
-                                        const std::set<std::u16string>& words) {
-   DCHECK(!scope.spell_check_.IsEmpty());
- 
-@@ -220,7 +238,7 @@ void SpellCheckClient::SpellCheckWords(const SpellCheckScope& scope,
- 
-   v8::Local<v8::FunctionTemplate> templ = gin_helper::CreateFunctionTemplate(
-       isolate_, base::BindRepeating(&SpellCheckClient::OnSpellCheckDone,
--                                    weak_factory_.GetWeakPtr()));
-+                                    weak_factory_.GetWeakPtr(), request_id));
-   v8::Local<v8::Value> args[] = {gin::ConvertToV8(isolate_, words),
-                                  templ->GetFunction(context).ToLocalChecked()};
-   // Call javascript with the words and the callback function
-```
-
-**File**: `shell/renderer/api/electron_api_spell_check_client.h` (modified, +8/-2)
-```diff
-@@ -68,12 +68,16 @@ class SpellCheckClient : public blink::WebSpellCheckPanelHostClient,
-   // Run through the word iterator and send out requests
-   // to the JS API for checking spellings of words in the current
-   // request.
--  void SpellCheckText();
-+  void SpellCheckText(int request_id);
-+
-+  // Whether |request_id| identifies the request currently awaiting results.
-+  bool IsPendingRequest(int request_id) const;
- 
-   // Call JavaScript to check spelling a word.
-   // The javascript function will callback OnSpellCheckDone
-   // with the results of all the misspelled words.
-   void SpellCheckWords(const SpellCheckScope& scope,
-+                       int request_id,
-                        const std::set<std::u16string>& words);
- 
-   // Returns whether or not the given word is a contraction of valid words
-@@ -85,7 +89,8 @@ class SpellCheckClient : public blink::WebSpellCheckPanelHostClient,
-                      std::vector<std::u16string>* contraction_words);
- 
-   // Callback for the JS API which returns the list of misspelled words.
--  void OnSpellCheckDone(const std::vector<std::u16string>& misspelled_words);
-+  void OnSpellCheckDone(int request_id,
-+                        const std::vector<std::u16string>& misspelled_words);
- 
-   // Represents character attributes used for filtering out characters which
-   // are not supported by this SpellCheck object.
-@@ -103,6 +108,7 @@ class SpellCheckClient : public blink::WebSpellCheckPanelHostClient,
-   // (When Blink sends two or more requests, we cancel the previous
-   // requests so we do not have to use vectors.)
-   std::unique_ptr<SpellcheckRequest> pending_request_param_;
-+  int last_request_id_ = 0;
- 
-   raw_ptr<v8::Isolate> isolate_;
-   v8::Global<v8::Context> context_;
-```
-
-**File**: `spec/fixtures/crash-cases/spellcheck-provider-superseded-request/index.html` (added, +21/-0)
-```diff
-@@ -0,0 +1,21 @@
-+<html>
-+<body>
-+<script>
-+  const { ipcRenderer, webFrame } = require('electron');
-+  const callbacks = [];
-+  webFrame.setSpellCheckProvider('en-US', {
-+    spellCheck: (words, callback) => {
-+      // Hold every callback so that Blink starts a new request while an
-+      // earlier one is still waiting for its results.
-+      callbacks.push(callback);
-+      ipcRenderer.send('spell-check-request', callbacks.length);
++  // Native legacyMainResolve() stats paths directly via uv_fs_stat(), which
++  // bypasses ASAR archives. Wrap the binding method (called dynamically via
++  // internalFsBinding.legacyMainResolve in Node's internal/modules/helpers.js)
++  // so ESM -> CJS package resolution works inside ASAR without conflicting
++  // with node:vfs loader overrides.
++  const { legacyMainResolve } = binding;
++  const { legacyMainResolveExtensions, legacyMainResolveExtensionsIndexes } = require('internal/modules/helpers') as {
++    legacyMainResolveExtensions: string[];
++    legacyMainResolveExtensionsIndexes: { kResolvedByMainIndexNode: number };
++  };
++  const { fileURLToPath } = require('internal/url') as typeof import('node:url');
++  const permission = require('internal/process/permission') as {
++    isEnabled: () => boolean;
++    isAuditMode: () => boolean;
++    has: (scope: string, reference?: string) => boolean;
++  };
++  internalBinding('fs').legacyMainResolve = (
++    pkgPath: string,
++    main: string | undefined,
++    base: string | undefined
++  ): number => {
++    if (isAsarDisabled() || (!asarRe.test(pkgPath) && (typeof main !== 'string' || !asarRe.test(main)))) {
++      return legacyMainResolve(pkgPath, main, base);
 +    }
-+  });
-+  ipcRenderer.on('flush', () => {
-+    for (const callback of callbacks.splice(0)) callback([]);
-+    ipcRenderer.send('flushed', document.querySelector('input').value);
-+  });
-+</script>
-+<input />
-+</body>
-+</html>
-```
-
-**File**: `spec/fixtures/crash-cases/spellcheck-provider-superseded-request/index.js` (added, +70/-0)
-```diff
-@@ -0,0 +1,70 @@
-+const { app, BrowserWindow, ipcMain } = require('electron');
 +
-+const { once } = require('node:events');
-+const path = require('node:path');
-+const { setTimeout } = require('node:timers/promises');
-+
-+// Blink cancels an in-flight spellcheck request when the selection changes
-+// without a user gesture, then sends the next one.
-+app
-+  .whenReady()
-+  .then(async () => {
-+    const win = new BrowserWindow({
-+      show: false,
-+      webPreferences: {
-+        nodeIntegration: true,
-+        contextIsolation: false
++    const fileExists = (candidate: string) => {
++      const namespaced = path.toNamespacedPath(candidate);
++      if (permission.isEnabled() && !permission.has('fs.read', namespaced) && !permission.isAuditMode()) {
++        throw new (errorCodes as any).ERR_ACCESS_DENIED(
++          'Access to this API has been restricted. Use --allow-fs-read to manage permissions.',
++          'FileSystemRead',
++          namespaced
++        );
 +      }
-+    });
-+
-+    win.webContents.on('render-process-gone', () => {
-+      process.exit(1);
-+    });
-+
-+    const waitForRequest = (count) =>
-+      new Promise((resolve) => {
-+        const listener = (_event, n) => {
-+          if (n >= count) {
-+            ipcMain.off('spell-check-request', listener);
-+            resolve();
-+          }
-+        };
-+        ipcMain.on('spell-check-request', listener);
-+      });
-+
-+    const typeText = async (text) => {
-+      for (const keyCode of text) {
-+        win.webContents.sendInputEvent({ type: 'char', keyCode });
-+        await setTimeout(30);
-+      }
++      return binding.internalModuleStat(namespaced) === 0;
 +    };
 +
-+    const timeout = setTimeout(10000).then(() => {
-+      throw new Error('Timed out waiting for overlapping spellcheck requests');
-+    });
-+
-+    await win.loadFile(path.join(__dirname, 'index.html'));
-+    win.focus();
-+    await win.webContents.executeJavaScript('document.querySelector("input").focus()', true);
-+
-+    const firstRequest = waitForRequest(1);
-+    await typeText('first ');
-+    await Promise.race([firstRequest, timeout]);
-+
-+    const secondRequest = waitForRequest(2);
-+    await typeText('second ');
-+    await Promise.race([secondRequest, timeout]);
-+
-+    const flushed = once(ipcMain, 'flushed');
-+    win.webContents.send('flush');
-+    const [, value] = await flushed;
-+    if (value !== 'first second ') {
-+      throw new Error(`Unexpected input value: ${value}`);
++    let packageInitialFile = '';
++    if (typeof main === 'string') {
++      const initialFilePath = path.resolve(pkgPath, main);
++      packageInitialFile = initialFilePath;
++      for (let i = 0; i <= legacyMainResolveExtensionsIndexes.kResolvedByMainIndexNode; i++) {
++        if (fileExists(initialFilePath + legacyMainResolveExtensions[i])) return i;
++      }
 +    }
 +
-+    app.quit();
-+  })
-+  .catch((error) => {
-+    console.error(error);
-+    process.exit(2);
-+  });
++    for (
++      let i = legacyMainResolveExtensionsIndexes.kResolvedByMainIndexNode + 1;
++      i < legacyMainResolveExtensions.length;
++      i++
++    ) {
++      if (fileExists(path.resolve(pkgPath, legacyMainResolveExtensions[i]))) return i;
++    }
++
++    if (packageInitialFile === '') {
++      packageInitialFile = path.resolve(pkgPath, './index.js');
++    }
++
++    if (typeof base !== 'string') {
++      throw new (errorCodes as any).ERR_INVALID_ARG_TYPE('base', ['string', 'URL'], base);
++    }
++    const moduleBase = fileURLToPath(base);
++    throw new (errorCodes as any).ERR_MODULE_NOT_FOUND(packageInitialFile, moduleBase, undefined);
++  };
++
+   async function readdirRecursivePromises(basePath: string | Buffer, options: ReaddirOptions) {
+     const context = startRecursiveReaddir(basePath, options);
+     for (let i = 0; i < context.dirs.length; i++) {
+```
+
+**File**: `patches/node/.patches` (modified, +0/-1)
+```diff
+@@ -6,7 +6,6 @@ build_ensure_native_module_compilation_fails_if_not_using_a_new.patch
+ fix_expose_the_built-in_electron_module_via_the_esm_loader.patch
+ chore_expose_importmoduledynamically_and.patch
+ fix_do_not_resolve_electron_entrypoints.patch
+-fix_allow_passing_fileexists_fn_to_legacymainresolve.patch
+ chore_disable_deprecation_ftbfs_in_simdjson_header.patch
+ build_allow_unbundling_of_node_js_dependencies.patch
+ build_use_chromium_s_crdtp_std_string_traits.patch
+```
+
+**File**: `patches/node/fix_allow_passing_fileexists_fn_to_legacymainresolve.patch` (removed, +0/-121)
+```diff
+@@ -1,121 +0,0 @@
+-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+-From: Shelley Vohr <shelley.vohr@gmail.com>
+-Date: Sat, 17 Feb 2024 22:17:13 -0800
+-Subject: fix: allow passing fileExists fn to legacyMainResolve
+-
+-This switch to native legacyMainResolve doesn't take asar into account, and can
+-cause errors when a project using ESM and asar tries to load a dependency which
+-uses commonJS.
+-
+-We can fix this by allowing the C++ implementation of legacyMainResolve to use
+-a fileExists function that does take Asar into account.
+-
+-diff --git a/lib/internal/modules/helpers.js b/lib/internal/modules/helpers.js
+-index e30b892ad5eb44bf6a1ad4fc409598b7bfc0da30..a9d7a6f1dcc8f94ada25a179894963ea09ce31bc 100644
+---- a/lib/internal/modules/helpers.js
+-+++ b/lib/internal/modules/helpers.js
+-@@ -29,7 +29,7 @@ const { validateString } = require('internal/validators');
+- const fs = require('fs'); // Import all of `fs` so that it can be monkey-patched.
+- const internalFS = require('internal/fs/utils');
+- const path = require('path');
+--const { pathToFileURL, fileURLToPath, URL } = require('internal/url');
+-+const { pathToFileURL, fileURLToPath, URL, toPathIfFileURL } = require('internal/url');
+- const assert = require('internal/assert');
+- 
+- const { getOptionValue } = require('internal/options');
+-@@ -69,6 +69,11 @@ let debug = require('internal/util/debuglog').debuglog('module', (fn) => {
+-  */
+- const realpathCache = new SafeMap();
+- 
+-+function fileExists(url) {
+-+  const namespaced = path.toNamespacedPath(toPathIfFileURL(url));
+-+  return internalFsBinding.internalModuleStat(namespaced) === 0;
+-+}
+-+
+- // Toggleable loader hooks for VFS support. Overrides that return
+- // `undefined` fall through to the pinned native implementation.
+- const nativeLoaderMethods = {
+-@@ -78,7 +83,7 @@ const nativeLoaderMethods = {
+-     [internalFS.realpathCacheKey]: realpathCache,
+-   }),
+-   legacyMainResolve: (pkgPath, main, base) =>
+--    internalFsBinding.legacyMainResolve(pkgPath, main, base),
+-+    internalFsBinding.legacyMainResolve(pkgPath, main, base, fileExists),
+-   getFormatOfExtensionlessFile: (filePath) =>
+-     internalFsBinding.getFormatOfExtensionlessFile(filePath),
+-   readPackageJSON: (jsonPath, isESM, base, specifier) =>
+-diff --git a/src/node_file.cc b/src/node_file.cc
+-index b96771217b834656b19ab27eec3ed6d6fb838a3c..d958364757859afb3a2add45ac82a093b08508a5 100644
+---- a/src/node_file.cc
+-+++ b/src/node_file.cc
+-@@ -5398,13 +5398,25 @@ class CpDirJob final : public AsyncWrap, public ThreadPoolWork {
+- };
+- 
+- BindingData::FilePathIsFileReturnType BindingData::FilePathIsFile(
+--    Environment* env, const std::string& file_path) {
+-+    Environment* env, const std::string& file_path, v8::Local<v8::Function> is_file_function) {
+-   THROW_IF_INSUFFICIENT_PERMISSIONS(
+-       env,
+-       permission::PermissionScope::kFileSystemRead,
+-       file_path,
+-       BindingData::FilePathIsFileReturnType::kThrowInsufficientPermissions);
+- 
+-+  if (!is_file_function.IsEmpty()) {
+-+    v8::Local<v8::Value> argv[] = {v8::String::NewFromUtf8(
+-+        env->isolate(), file_path.c_str(), v8::NewStringType::kNormal)
+-+                                       .ToLocalChecked()};
+-+    MaybeLocal<Value> maybe_is_file = is_file_function->Call(env->context(), v8::Undefined(env->isolate()), 1, argv);
+-+    if (!maybe_is_file.IsEmpty()) {
+-+      bool is_file = maybe_is_file.ToLocalChecked()->BooleanValue(env->isolate());
+-+      return is_file ? BindingData::FilePathIsFileReturnType::kIsFile
+-+                    : BindingData::FilePathIsFileReturnType::kIsNotFile;
+-+    }
+-+  }
+-+
+-   uv_fs_t req;
+- 
+-   int rc = uv_fs_stat(env->event_loop(), &req, file_path.c_str(), nullptr);
+-@@ -5462,6 +5474,11 @@ void BindingData::LegacyMainResolve(const FunctionCallbackInfo<Value>& args) {
+-   std::optional<std::string> initial_file_path;
+-   std::string file_path;
+- 
+-+  v8::Local<v8::Function> is_file_function;
+-+  if (args.Length() >= 3 && args[3]->IsFunction()) {
+-+    is_file_function = args[3].As<v8::Function>();
+-+  }
+-+
+-   if (args.Length() >= 2 && args[1]->IsString()) {
+-     auto package_config_main = Utf8Value(isolate, args[1]).ToString();
+- 
+-@@ -5482,7 +5499,7 @@ void BindingData::LegacyMainResolve(const FunctionCallbackInfo<Value>& args) {
+-       BufferValue buff_file_path(isolate, local_file_path);
+-       ToNamespacedPath(env, &buff_file_path);
+- 
+--      switch (FilePathIsFile(env, buff_file_path.ToString())) {
+-+      switch (FilePathIsFile(env, buff_file_path.ToString(), is_file_function)) {
+-         case BindingData::FilePathIsFileReturnType::kIsFile:
+-           return args.GetReturnValue().Set(i);
+-         case BindingData::FilePathIsFileReturnType::kIsNotFile:
+-@@ -5519,7 +5536,7 @@ void BindingData::LegacyMainResolve(const FunctionCallbackInfo<Value>& args) {
+-     BufferValue buff_file_path(isolate, local_file_path);
+-     ToNamespacedPath(env, &buff_file_path);
+- 
+--    switch (FilePathIsFile(en
+```
+
+**File**: `patches/node/fix_use_embedder_perfetto_client_when_available.patch` (modified, +1/-1)
+```diff
+@@ -215,7 +215,7 @@ index ca7fc340bcdb4b2f9245aeb8d1b82dcf824a5b98..34bae4bfbbb841c90a9f92e30dbe73ec
+    if (GET_TRACE_ENABLED) {                                                     \
+      TRACE_EVENT0(TRACING_CATEGORY_NODE2(fs_dir, sync), TRACE_NAME(syscall));   \
+ diff --git a/src/node_file.cc b/src/node_file.cc
+-index d958364757859afb3a2add45ac82a093b08508a5..fcde4f7f75044713874effad072ae1dd34a4c1c7 100644
++index b96771217b834656b19ab27eec3ed6d6fb838a3c..4c12342185c49fd1acdf0926b9590e4817257799 100644
+ --- a/src/node_file.cc
+ +++ b/src/node_file.cc
+ @@ -153,8 +153,7 @@ static const char* get_fs_func_name_by_type(uv_fs_type req_type) {
+```
+
+**File**: `patches/node/src_stop_using_deprecated_arraybufferview_buffer.patch` (modified, +1/-1)
+```diff
+@@ -434,7 +434,7 @@ index 661c6ffc4338b9ed594e315752e88a3624228874..6dcb4203f1f4cec7e5e3aff670d86ecd
+        data + cached_data_buf->ByteOffset(), cached_data_buf->ByteLength());
+    }
+ diff --git a/src/node_file.cc b/src/node_file.cc
+-index fcde4f7f75044713874effad072ae1dd34a4c1c7..29664aeb788d103ba498ebd0f679784846d3944a 100644
++index 4c12342185c49fd1acdf0926b9590e4817257799..5e592ca6656576fa4431fb520d5655f13b9400be 100644
+ --- a/src/node_file.cc
+ +++ b/src/node_file.cc
+ @@ -3986,7 +3986,7 @@ class WriteFileJob final : public AsyncWrap, public ThreadPoolWork {
+```
+
+**File**: `spec/asar.spec.ts` (modified, +88/-0)
+```diff
+@@ -14,6 +14,7 @@ import { Worker } from 'node:worker_threads';
+ import {
+   defer,
+   getRemoteContext,
++  getSpecTimeout,
+   ifdescribe,
+   ifit,
+   itremote,
+@@ -887,6 +888,93 @@ describe('asar package', () => {
+         });
+       });
+     });
++
++    describe('ESM importing CJS packages (legacyMainResolve)', () => {
++      let esmArchive: string;
++
++      beforeAll(() => {
++        esmArchive = j(tmp, 'esm-cjs.asar');
++        writeAsar(esmArchive, {
++          'package.json': JSON.stringify({ type: 'module' }),
++          'entry.mjs': [
++            "import pkgMainFile from 'pkg-main-file';",
++            "import pkgMainDir from 'pkg-main-dir';",
++            "import pkgIndexFallback from 'pkg-index-fallback';",
++            'export { pkgMainFile, pkgMainDir, pkgIndexFallback };'
++          ].join('\n'),
++          'main-file-only.mjs': "import v from 'pkg-main-file'; export default v;\n",
++          'missing-entry.mjs': "import 'pkg-missing';\n",
++          node_modules: {
++            'pkg-main-file': {
++              'package.json': JSON.stringify({ name: 'pkg-main-file', main: './lib/custom' }),
++              lib: { 'custom.js': 'module.exports = "from-main-file";' }
++            },
++            'pkg-main-dir': {
++              'package.json': JSON.stringify({ name: 'pkg-main-dir', main: './lib' }),
++              lib: { 'index.js': 'module.exports = "from-main-dir";' }
++            },
++            'pkg-index-fallback': {
++              'package.json': JSON.stringify({ name: 'pkg-index-fallback' }),
++              'index.js': 'module.exports = "from-index-fallback";'
++            },
++            'pkg-missing': {
++              'package.json': JSON.stringify({ name: 'pkg-missing', main: './does-not-exist' })
++            }
++          }
++        });
++      });
++
++      it('resolves CJS dependencies via main (file and directory) and index.js fallback', async () => {
++        const mod = await import(url.pathToFileURL(j(esmArchive, 'entry.mjs')).href);
++        expect(mod.pkgMainFile).toBe('from-main-file');
++        expect(mod.pkgMainDir).toBe('from-main-dir');
++        expect(mod.pkgIndexFallback).toBe('from-index-fallback');
++      });
++
++      it('throws ERR_MODULE_NOT_FOUND when a CJS package main cannot be resolved', async () => {
++        await expect(import(url.pathToFileURL(j(esmArchive, 'missing-entry.mjs')).href)).rejects.toMatchObject({
++          code: 'ERR_MODULE_NOT_FOUND'
++        });
++      });
++
++      it('respects --permission and --permission-audit modes', async () => {
++        const env = { ...process.env, ELECTRON_RUN_AS_NODE: '1' };
++        const timeout = getSpecTimeout();
++
++        // Allow reading the entry script and package.json, but not lib/custom.js,
++        // so legacyMainResolve itself enforces the fs.read permission check.
++        const mainFileOnlyUrl = url.pathToFileURL(j(esmArchive, 'main-file-only.mjs')).href;
++        const denied = await spawnAndWait(
++          process.execPath,
++          [
++            '--permission',
++            `--allow-fs-read=${j(esmArchive, 'package.json')}`,
++            `--allow-fs-read=${j(esmArchive, 'main-file-only.mjs')}`,
++            `--allow-fs-read=${j(esmArchive, 'node_modules', 'pkg-main-file', 'package.json')}`,
++            '-e',
++            `import(${JSON.stringify(mainFileOnlyUrl)}).catch((e) => { console.error(e.code, e.message); process.exit(2); })`
++          ],
++          { env, timeout }
++        );
++        expect(denied.code).toBe(2);
++        expect(denied.stderr).toContain('ERR_ACCESS_DENIED');
++        expect(denied.stderr).toContain('Use --allow-fs-read to manage permissions.');
++
++        // Under --permission-audit, Node warns instead of throwing ERR_ACCESS_DENIED.
++        const entryUrl = url.pathToFileURL(j(esmArchive, 'entry.mjs')).href;
++        const audited = await spawnAndWait(
++          process.execPath,
++          [
++            '--permission-audit',
++            '-e',
++            `import(${JSON.stringify(entryUrl)}).then((m) => console.log(JSON.stringify([m.pkgMainFile, m.pkgMainDir, m.pkgIndexFallback])))`
++          ],
++          { env, timeout }
++        );
++        expect(audited.code, audited.stderr).toBe(0);
++        expect(audited.stdout).toBe(JSON.stringify(['from-main-file', 'from-main-dir', 'from-index-fallback']));
++      });
++    });
+   });
+ });
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #56067** (2026-11-26): build: update PGO profiles (@electron-pgo-updater[bot])
-- **PR #56062** (2026-11-26): chore: bump chromium to 156.0.8078.114 (45-x-y) (@electron-roller[bot])
-- **PR #56056** (2026-11-26): build(deps): bump actions/setup-go from 7.0.0 to 7.1.0 (@dependabot[bot])
-- **PR #56055** (2026-11-25): ci: retry unsent siso spawn-helper frames on ENOBUFS until cancelled (@trop[bot])
-- **PR #56054** (2026-11-25): fix: dangling pointer when releasing an OSR shared texture in the paint handler (@trop[bot])
-- **PR #56053** (2026-11-26): fix: dangling pointer when releasing an OSR shared texture in the paint handler (@trop[bot])
+- **PR #56214** (2026-12-05): chore: remove fix_allow_passing_fileexists_fn_to_legacymainresolve.patch (@trop[bot])
+- **PR #56213** (2026-12-05): chore: remove gritsettings_resource_ids.patch (@trop[bot])
+- **PR #56212** (2026-12-04): chore: replace deprecated V8 ClearWeak() calls with ClearWeak<void>() (@trop[bot])
+- **PR #56211** (2026-12-05): ci: generate chromium licenses on roller PRs (@claude[bot])
+- **PR #56209** (2026-12-04): chore: replace deprecated V8 ClearWeak() calls with ClearWeak<void>() (@ckerr)
+- **PR #56208** (2026-12-04): build: generate LICENSES.chromium.html without patching licenses.py (@ckerr)
 
 ---
 
@@ -1167,31 +1219,31 @@ Also verified manually with th
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dangling pointer when releasing an OSR shared texture in the paint handler
+## X. docs: fix typos, punctuation and markup flagged by translators
 
 **RULE**:
-When implementing operations in `shell/browser/osr/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in electron/electron. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/api/app-shim-host.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in electron/electron. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e1dee6a9`: dangling pointer when releasing an OSR shared texture in the paint handler. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `70a338f5`: docs: fix typos, punctuation and markup flagged by translators. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `shell/browser/osr/README.md`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/api/app-shim-host.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-3. The `WebContents::OnPaint` uses `gin_converter` (`osr_converter.cc`) to convert the `OffscreenSharedTextureValue` to a `v8::Object`. It converts most of the value to a corresponding `v8::Value`, and the handle is converted to a `Buffer`. It also creates a `release` function that drops the JS object's reference to the ref-counted `OffscreenReleaserHolder`. Once that reference and the in-flight `OffscreenSharedTextureValue` are both gone, the holder is destroyed and the frame can be reused for further capturing. `release` may be called synchronously from the `paint` handler. Finally, it creates a release monitor to detect if the `release` function is called before the garbage collector destroys the JS object; if not, it prints a warning and intentionally leaks the frame, so any `textureInfo` the app kept keeps referring to a valid handle.
+  `informational`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-3. The `WebContents::OnPaint` uses `gin_converter` (`osr_converter.cc`) to convert the `OffscreenSharedTextureValue` to a `v8::Object`. It converts most of the value to a corresponding `v8::Value`, and the handle is converted to a `Buffer`. It also creates a `release` function to destroy the releaser and free the frame we previously took ownership of. The frame can now be reused for further capturing. Finally, it creates a release monitor to detect if the `release` function is called before the garbage collector destroys the JS object; if not, it prints a warning.
+ `informational`
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e1dee6a9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `70a338f5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

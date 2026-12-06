@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T01:50:52.133Z",
-    "lastVerified": "2026-12-06T01:50:52.133Z",
+    "lastChecked": "2026-12-06T02:00:59.119Z",
+    "lastVerified": "2026-12-06T02:00:59.119Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -234,9 +234,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-06T01:18:56.729Z",
+    "lastChecked": "2026-12-06T02:00:58.472Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-06T01:18:56.729Z"
+    "lastVerified": "2026-12-06T02:00:58.472Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -912,17 +912,17 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-05T20:56:00.987Z",
+    "lastChecked": "2026-12-06T02:00:53.240Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-05T20:56:00.987Z"
+    "lastVerified": "2026-12-06T02:00:53.240Z"
   },
   "weaviate-weaviate": {
-    "name": "weaviate/weaviate",
+    "name": "weaviate",
     "officialUrl": "https://github.com/weaviate/weaviate",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T03:15:19.429Z",
-    "lastVerified": "2026-12-05T03:15:19.429Z",
+    "lastChecked": "2026-12-06T02:00:55.927Z",
+    "lastVerified": "2026-12-06T02:00:55.927Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-weaviate-weaviate",
@@ -931,7 +931,8 @@
     "recentFixesCount": 10,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "9878f9ba"
   },
   "ducaale-xh": {
     "name": "xh",
@@ -3942,9 +3943,9 @@
   "go-chassis-go-chassis": {
     "name": "go-chassis",
     "officialUrl": "https://github.com/go-chassis/go-chassis",
-    "lastChecked": "2026-12-05T04:53:54.772Z",
+    "lastChecked": "2026-12-06T02:00:50.825Z",
     "revisionIdentifier": "6bcf5150",
-    "lastVerified": "2026-12-05T04:53:54.772Z"
+    "lastVerified": "2026-12-06T02:00:50.825Z"
   },
   "dingodb-dingo": {
     "name": "dingo",
@@ -6919,12 +6920,12 @@
     "officialUrl": "https://huggingface.co/BAAI/bge-large-en-v1.5",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-02T03:43:20.662Z",
-    "lastVerified": "2026-12-02T03:43:20.662Z",
+    "lastChecked": "2026-12-06T02:00:46.160Z",
+    "lastVerified": "2026-12-06T02:00:46.160Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-baai-bge-large-en-v1-5",
-    "contentHash": "158124a48a7a428cd0d113f9770fcc011e0559574778b842d5a11ccba61ba630",
+    "contentHash": "fa95e040fac33e5b2e85953843beffe2257f8db9e9b4db24d57f592b3752ce97",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -8729,9 +8730,9 @@
   "nguyenphutrong-quotio": {
     "name": "quotio",
     "officialUrl": "https://github.com/nguyenphutrong/quotio",
-    "lastChecked": "2026-12-04T21:40:06.983Z",
+    "lastChecked": "2026-12-06T02:00:43.275Z",
     "revisionIdentifier": "3b797f02",
-    "lastVerified": "2026-12-04T21:40:06.983Z"
+    "lastVerified": "2026-12-06T02:00:43.275Z"
   },
   "hf-meta-models-muse-spark-open-816b-a42b": {
     "name": "meta-models/Muse-Spark-Open-816B-A42B",
@@ -11911,14 +11912,14 @@
     "officialUrl": "https://github.com/electron/electron",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-03T11:59:37.818Z",
-    "lastVerified": "2026-12-03T11:59:37.818Z",
+    "lastChecked": "2026-12-06T02:00:54.044Z",
+    "lastVerified": "2026-12-06T02:00:54.044Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-electron-electron",
-    "contentHash": "0634744788f5206979adf65711ae03303d98841da52f227f87e03aa5402d959c",
+    "contentHash": "d47d92da6b425baff6f70ab5cefcada628f1582a19dffeec5d04a0b5dc38554d",
     "promotedRulesCount": 1,
-    "recentFixesCount": 9,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
