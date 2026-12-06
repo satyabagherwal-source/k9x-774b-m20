@@ -23407,5 +23407,17 @@
     "qualityScore": 2513,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-06T13:38:28.157Z"
+  },
+  {
+    "name": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+    "fullName": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+    "url": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: SC117/Qwen4-35B-A3B-abliterated-UD-GGUF (201 likes, 777324 downloads)",
+    "likes": 201,
+    "downloads": 777324,
+    "qualityScore": 4010,
+    "discoveredAt": "2026-12-06T14:04:44.961Z"
   }
 ]

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T13:40:42.769Z",
-  "total_records": 3517,
+  "last_updated": "2026-12-06T14:07:56.556Z",
+  "total_records": 3522,
   "domains": {
     "A": {
       "total": 34,
@@ -100,7 +100,7 @@
       ]
     },
     "D": {
-      "total": 1242,
+      "total": 1245,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1343,7 +1343,10 @@
         "DOM-D-EA947CBF",
         "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-core-inva",
         "DOM-D-E42602F1",
-        "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learni"
+        "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learni",
+        "domain_intelligence-research-knowledge-intelligence-sc117-qwen4-35b-a3b-abliterated-ud-gguf-core-inv",
+        "DOM-D-EE0D4315",
+        "domain_intelligence-research-knowledge-intelligence-hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learn"
       ]
     },
     "E": {
@@ -2977,7 +2980,7 @@
       ]
     },
     "I": {
-      "total": 206,
+      "total": 208,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3184,7 +3187,9 @@
         "domain_intelligence-content-information-intelligence-dosco-deeporg-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-hmlongco-factory-core-invariants",
         "domain_intelligence-content-information-intelligence-hmlongco-factory-learnings-core-invariants",
-        "DOM-I-8CEFEBB9"
+        "DOM-I-8CEFEBB9",
+        "domain_intelligence-content-information-intelligence-streetwriters-notesnook-core-invariants",
+        "domain_intelligence-content-information-intelligence-streetwriters-notesnook-learnings-core-invarian"
       ]
     },
     "J": {
@@ -54643,8 +54648,8 @@
       "title": "Research & Knowledge Intelligence: caveman-so/caveling-2-mini Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-caveman-so-caveling-2-mini-research-knowledge-intelligence-caveman-so-cavelin.md",
       "repository": "caveman-so/caveling-2-mini",
-      "content_hash": "fd75b2e0771a6208cea38dc08f27f6123fd029c34083ab8711234913f1e7a3de",
-      "created_at": "2026-12-02T13:01:09.956Z"
+      "content_hash": "fe66c89eb226a5931ad0bcd6b8d1ebffd0da4052fb5f9d6616eb6e6eb6237a61",
+      "created_at": "2026-12-06T14:07:02.956Z"
     },
     "DOM-D-C2595308": {
       "record_id": "DOM-D-C2595308",
@@ -54694,8 +54699,8 @@
       "title": "Research & Knowledge Intelligence: hf-caveman-so-caveling-2-mini-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-caveman-so-caveling-2-mini-learnings-research-knowledge-intelligence-hf-cavem.md",
       "repository": "hf-caveman-so-caveling-2-mini-learnings",
-      "content_hash": "b7f77fb312c33613693e4b696c68c2bae33a1aa79f3dc511a1bf77b4787e3b20",
-      "created_at": "2026-12-02T13:01:59.716Z"
+      "content_hash": "b084b203a635a229b7ec31370933fdfbe368dc6d3f85e2beb23bbc13a16d58b7",
+      "created_at": "2026-12-06T14:07:54.921Z"
     },
     "domain_intelligence-technical-construction-intelligence-el4cteo-fast-anything-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-el4cteo-fast-anything-core-invariants",
@@ -61274,6 +61279,84 @@
       "repository": "anymorph-ai-morph-code-learnings",
       "content_hash": "bd177968c72ce16633125093d26e282b4de5b1c1afbbdb29dc47331a94178532",
       "created_at": "2026-12-06T13:40:39.072Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-sc117-qwen4-35b-a3b-abliterated-ud-gguf-core-inv": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-sc117-qwen4-35b-a3b-abliterated-ud-gguf-core-inv",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: SC117/Qwen4-35B-A3B-abliterated-UD-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-research-knowledge-intelligence-sc117.md",
+      "repository": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+      "content_hash": "329f029b48dea126c638cf2e332d2b659697d271b969ea4ad24300827e38f4b6",
+      "created_at": "2026-12-06T14:07:00.352Z"
+    },
+    "domain_intelligence-content-information-intelligence-streetwriters-notesnook-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-streetwriters-notesnook-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: streetwriters/notesnook Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-streetwriters-notesnook-content-information-intelligence-streetwriters-notesnook.md",
+      "repository": "streetwriters/notesnook",
+      "content_hash": "21cd403b788bcd14cc088ef3b692b380b8d7408eb8ede3c0bc02b5a8203b4dd4",
+      "created_at": "2026-12-06T14:07:11.130Z"
+    },
+    "DOM-D-EE0D4315": {
+      "record_id": "DOM-D-EE0D4315",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF))  \n> **Source Version**: `hf-",
+      "content_hash": "e4aabc6e9c8a0c48e26c4c2e53f02f1755efc3702845a59244582d7ff32af660",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings.md`  \n> **Source**: huggingface -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings.md`  \n> **Source**: huggingface",
+      "provenance": {
+        "source_uri": "project://hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf/hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T14:07:14.518Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T14:07:53.400Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learn": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learn",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings-research-knowledge-intellig.md",
+      "repository": "hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings",
+      "content_hash": "0a505f26774c1abf3b13a139b6896283ce7effbdac5d63925c06f0d97c22a658",
+      "created_at": "2026-12-06T14:07:54.060Z"
+    },
+    "domain_intelligence-content-information-intelligence-streetwriters-notesnook-learnings-core-invarian": {
+      "record_id": "domain_intelligence-content-information-intelligence-streetwriters-notesnook-learnings-core-invarian",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: streetwriters-notesnook-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-streetwriters-notesnook-learnings-content-information-intelligence-streetwriters.md",
+      "repository": "streetwriters-notesnook-learnings",
+      "content_hash": "ba332b3fcda52acf39a22e5ae5edf935491f637dd39d331ab5cadf54bc504adc",
+      "created_at": "2026-12-06T14:07:56.556Z"
     }
   }
 }

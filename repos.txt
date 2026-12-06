@@ -5736,3 +5736,7 @@ https://github.com/rlaope/oh-my-hermes
 # --- Automatically Discovered by AI Scout Engine [2026-12-06T13:40:15.524Z] ---
 # [MOBILE-CROSS-PLATFORM] anymorph-ai/morph-code (2513 score) - Native macOS SwiftUI + pure-Go coding agent studio with built-in Live Web Previe
 https://github.com/anymorph-ai/morph-code
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-06T14:06:52.928Z] ---
+# [HUGGINGFACE-AI-MODELS] SC117/Qwen4-35B-A3B-abliterated-UD-GGUF (4010 score) - Verified Hugging Face Model: SC117/Qwen4-35B-A3B-abliterated-UD-GGUF (201 likes,
+https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF

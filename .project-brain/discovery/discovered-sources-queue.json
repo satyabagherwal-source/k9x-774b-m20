@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T13:40:42.139Z",
+  "updated_at": "2026-12-06T14:07:53.554Z",
   "stats": {
-    "total_discovered": 15001,
-    "approved_pending_harvest": 14262,
+    "total_discovered": 15002,
+    "approved_pending_harvest": 14263,
     "harvested_count": 0,
     "rejected_count": 739,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14256,
+      "COMMUNITY_AND_EXPERT": 14257,
       "OFFICIAL_DOCUMENTATION": 431,
       "STANDARDS_AND_SPECIFICATIONS": 193,
       "ENGINEERING_BLOGS": 8,
@@ -324879,6 +324879,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
         "fileName": "envoyproxy-envoy-learnings.md"
+      }
+    },
+    "SRC-90F2A1D82C44": {
+      "id": "SRC-90F2A1D82C44",
+      "url": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+      "title": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T14:07:53.553Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings.md",
+        "fileName": "hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings.md"
       }
     }
   }

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T13:40:34.424Z",
-  "total_cycles_completed": 15800,
-  "total_learnings_persisted": 15800,
-  "total_rules_promoted": 13676,
+  "last_updated": "2026-12-06T14:07:10.373Z",
+  "total_cycles_completed": 15803,
+  "total_learnings_persisted": 15803,
+  "total_rules_promoted": 13677,
   "history": [
-    {
-      "timestamp": "2026-12-05T20:42:51.353Z",
-      "repository": "vespa-engine/vespa",
-      "learningId": "learn-github-vespa-engine-vespa",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T20:55:54.632Z",
-      "repository": "google/cellgemma-e4b",
-      "learningId": "learn-huggingface-google-cellgemma-e4b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T21:07:03.939Z",
-      "repository": "baidu/Unlimited-OCR",
-      "learningId": "learn-huggingface-baidu-unlimited-ocr",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T21:07:13.816Z",
       "repository": "chaos-mesh/chaos-mesh",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-06T13:40:34.424Z",
       "repository": "envoyproxy/envoy",
       "learningId": "learn-github-envoyproxy-envoy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T14:06:59.950Z",
+      "repository": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+      "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-ud-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T14:07:02.572Z",
+      "repository": "caveman-so/caveling-2-mini",
+      "learningId": "learn-huggingface-caveman-so-caveling-2-mini",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T14:07:10.373Z",
+      "repository": "streetwriters/notesnook",
+      "learningId": "learn-github-streetwriters-notesnook",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

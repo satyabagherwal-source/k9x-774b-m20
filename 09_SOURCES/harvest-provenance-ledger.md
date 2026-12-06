@@ -16748,3 +16748,7 @@ Every entry in this ledger must capture:
 | `learn-github-anymorph-ai-morph-code` | `https://github.com/anymorph-ai/morph-code` | `52acd590` | Multi-dimensional audit evidence | 2026-12-06T13:40:27.586Z |
 | `learn-github-feathersjs-feathers` | `https://github.com/feathersjs/feathers` | `676a66d1` | Multi-dimensional audit evidence | 2026-12-06T13:40:31.226Z |
 | `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `7beb4ed1` | Multi-dimensional audit evidence | 2026-12-06T13:40:34.419Z |
+| `learn-huggingface-sc117-qwen4-35b-a3b-abliterated-ud-gguf` | `https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF` | `hf-sc117-q` | Multi-dimensional audit evidence | 2026-12-06T14:06:59.942Z |
+| `learn-huggingface-caveman-so-caveling-2-mini` | `https://huggingface.co/caveman-so/caveling-2-mini` | `hf-caveman` | Multi-dimensional audit evidence | 2026-12-06T14:07:02.564Z |
+| `learn-github-streetwriters-notesnook` | `https://github.com/streetwriters/notesnook` | `022f5f98` | Multi-dimensional audit evidence | 2026-12-06T14:07:10.365Z |
+| `learn-dom-d-ee0d4315` | `project://hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings.md` | 2026-12-06T14:07:53.467Z |

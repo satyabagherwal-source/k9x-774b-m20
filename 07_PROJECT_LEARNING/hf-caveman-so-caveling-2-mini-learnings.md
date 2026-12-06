@@ -3,7 +3,7 @@
 > **Source Version**: `hf-caveman-s`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T13:01:09.007Z  
+> **Timestamp**: 2026-12-06T14:07:01.675Z  
 > **Learning ID**: `learn-huggingface-caveman-so-caveling-2-mini`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-caveman-so-caveling-2-mini-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/caveman-so/caveling-2-mini](https://huggingface.co/caveman-so/caveling-2-mini))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T13:01:08.892Z  
+> **Harvest Timestamp**: 2026-12-06T14:07:01.670Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 867 downloads | 120 likes
+- **Stars / Engagement**: 2356 downloads | 284 likes
 
 ---
 

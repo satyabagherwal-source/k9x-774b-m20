@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/caveman-so/caveling-2-mini",
   "source_version": "hf-caveman-so-caveling-2-mini",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T13:01:09.956Z",
+  "timestamp": "2026-12-06T14:07:02.955Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-caveman-so-caveling-2-mini",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [caveman-so/caveling-2-mini](https://huggingface.co/caveman-so/caveling-2-mini) (Revision: `hf-caveman`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T13:01:09.956Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T14:07:02.955Z`  
 > **Learning ID**: `learn-huggingface-caveman-so-caveling-2-mini`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-caveman-so-caveling-2-mini-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/caveman-so/caveling-2-mini](https://huggingface.co/caveman-so/caveling-2-mini))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T13:01:08.892Z  
+> **Harvest Timestamp**: 2026-12-06T14:07:01.670Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 867 downloads | 120 likes
+- **Stars / Engagement**: 2356 downloads | 284 likes
 
 ---
 

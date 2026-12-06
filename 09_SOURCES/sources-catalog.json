@@ -2833,10 +2833,10 @@
     "repository": "streetwriters/notesnook",
     "platform": "github",
     "sourceUrl": "https://github.com/streetwriters/notesnook",
-    "sourceVersion": "bb69d390",
+    "sourceVersion": "022f5f98",
     "license": "GPL-3.0",
-    "contentHash": "a3a0f3dec5a7754f2beaf5169fa3bd3a8622c8417b8105cd1cc45cf49667f2bd",
-    "lastHarvestedAt": "2026-12-01T14:24:42.728Z",
+    "contentHash": "7df218746090c73216e8953eb84a8712d8c9c3607978424e9d51caaded6603be",
+    "lastHarvestedAt": "2026-12-06T14:07:10.365Z",
     "learningId": "learn-github-streetwriters-notesnook"
   },
   "kgateway-dev-kgateway": {
@@ -13935,8 +13935,8 @@
     "sourceUrl": "https://huggingface.co/caveman-so/caveling-2-mini",
     "sourceVersion": "hf-caveman-so-caveling-2-mini",
     "license": "Open-Source",
-    "contentHash": "2cbf5f43513e26d521522d88e3138fe60baee8109ad8c76746754aa38c2272ba",
-    "lastHarvestedAt": "2026-12-02T13:01:09.688Z",
+    "contentHash": "0997cb4b71f41478c924135acabba72c5d91c2711185ebe63843f0df5ba5f040",
+    "lastHarvestedAt": "2026-12-06T14:07:02.564Z",
     "learningId": "learn-huggingface-caveman-so-caveling-2-mini"
   },
   "librechat-ai-librechat": {
@@ -14298,5 +14298,15 @@
     "contentHash": "4f4a20c4c5dc08e2ec39f5c6bdd0a2b65b5f1668f5fb244aca377a3916764e50",
     "lastHarvestedAt": "2026-12-06T13:40:27.586Z",
     "learningId": "learn-github-anymorph-ai-morph-code"
+  },
+  "hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf": {
+    "repository": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+    "sourceVersion": "hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf",
+    "license": "Open-Source",
+    "contentHash": "a5e6e6d0f9df589c2b203bd75078aae50ad0d6e2453ada39aec109d440339899",
+    "lastHarvestedAt": "2026-12-06T14:06:59.942Z",
+    "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-ud-gguf"
   }
 }

@@ -16715,3 +16715,7 @@
 | `CYCLE-20261206-2O8U` | `2026-12-06T13:40:27.582Z` | `anymorph-ai/morph-code` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12628` | Yes (`4f4a20c4...`) |
 | `CYCLE-20261206-2R1Y` | `2026-12-06T13:40:31.222Z` | `feathersjs/feathers` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12629` | Yes (`27a7057d...`) |
 | `CYCLE-20261206-2TIN` | `2026-12-06T13:40:34.415Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12630` | Yes (`54dff78b...`) |
+| `CYCLE-20261206-0SWX` | `2026-12-06T14:06:59.937Z` | `SC117/Qwen4-35B-A3B-abliterated-UD-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learnings.md` | Yes (`a5e6e6d0...`) |
+| `CYCLE-20261206-0UXR` | `2026-12-06T14:07:02.559Z` | `caveman-so/caveling-2-mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-caveman-so-caveling-2-mini-learnings.md` | Yes (`0997cb4b...`) |
+| `CYCLE-20261206-10YG` | `2026-12-06T14:07:10.360Z` | `streetwriters/notesnook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12631` | Yes (`7df21874...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T14:07:53.467Z` | `hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-EE0D4315` [Domain D] | Yes (`e4aabc6e...`) |

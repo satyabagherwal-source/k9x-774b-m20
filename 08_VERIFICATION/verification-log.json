@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-8013",
-    "timestamp": "2026-12-04T21:09:09.543Z",
-    "repository": "gardener/gardener",
-    "learningId": "learn-github-gardener-gardener",
-    "contentHash": "68e5829245ba318315cac3461a2e3b065a3d8ff29438c6339f93bf27730ee75f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-84V7",
-    "timestamp": "2026-12-04T21:09:15.811Z",
-    "repository": "ytsaurus/ytsaurus",
-    "learningId": "learn-github-ytsaurus-ytsaurus",
-    "contentHash": "ff25bb88cbaf1480c56ce237de3f73e4abd827d02c3f781a457a26a3627c35ff",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-OZ3V",
-    "timestamp": "2026-12-04T21:22:21.499Z",
-    "repository": "AngelSlim/Hy4-flash-GGUF",
-    "learningId": "learn-huggingface-angelslim-hy4-flash-gguf",
-    "contentHash": "7db799eb27fdf95a040444643359a916f28a628202d527342e85f4a8b7921248",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-P0X8",
     "timestamp": "2026-12-04T21:22:23.852Z",
     "repository": "google/tcmalloc",
@@ -7490,6 +7445,51 @@
     "repository": "envoyproxy/envoy",
     "learningId": "learn-github-envoyproxy-envoy",
     "contentHash": "54dff78b47c8b6f7a1eb757bce1935347b81cfb76f649b8075829a52f3c33566",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-0SWX",
+    "timestamp": "2026-12-06T14:06:59.937Z",
+    "repository": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+    "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-ud-gguf",
+    "contentHash": "a5e6e6d0f9df589c2b203bd75078aae50ad0d6e2453ada39aec109d440339899",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-0UXR",
+    "timestamp": "2026-12-06T14:07:02.559Z",
+    "repository": "caveman-so/caveling-2-mini",
+    "learningId": "learn-huggingface-caveman-so-caveling-2-mini",
+    "contentHash": "0997cb4b71f41478c924135acabba72c5d91c2711185ebe63843f0df5ba5f040",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-10YG",
+    "timestamp": "2026-12-06T14:07:10.360Z",
+    "repository": "streetwriters/notesnook",
+    "learningId": "learn-github-streetwriters-notesnook",
+    "contentHash": "7df218746090c73216e8953eb84a8712d8c9c3607978424e9d51caaded6603be",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
