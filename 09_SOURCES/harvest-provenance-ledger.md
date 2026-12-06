@@ -16725,3 +16725,8 @@ Every entry in this ledger must capture:
 | `learn-dom-l-57c26ad4` | `project://1jehuang-jcode` | `b5810043` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/1jehuang-jcode-learnings.md` | 2026-12-06T11:04:24.103Z |
 | `learn-github-maotoumao-musicfree` | `https://github.com/maotoumao/MusicFree` | `1726da1e` | Multi-dimensional audit evidence | 2026-12-06T11:25:29.090Z |
 | `learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-06T11:28:46.023Z |
+| `learn-huggingface-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-06T11:45:42.365Z |
+| `learn-huggingface-datalab-to-indra-ocr` | `https://huggingface.co/datalab-to/indra-ocr` | `hf-datalab` | Multi-dimensional audit evidence | 2026-12-06T11:45:45.037Z |
+| `learn-github-zulip-zulip` | `https://github.com/zulip/zulip` | `f59fabad` | Multi-dimensional audit evidence | 2026-12-06T11:45:52.261Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `07fad020` | Multi-dimensional audit evidence | 2026-12-06T11:45:56.257Z |
+| `learn-dom-d-e42602f1` | `project://hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learnings.md` | 2026-12-06T11:46:32.389Z |

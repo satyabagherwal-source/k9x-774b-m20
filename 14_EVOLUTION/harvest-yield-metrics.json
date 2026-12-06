@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T11:28:46.029Z",
-  "total_cycles_completed": 15781,
-  "total_learnings_persisted": 15781,
-  "total_rules_promoted": 13659,
+  "last_updated": "2026-12-06T11:45:56.263Z",
+  "total_cycles_completed": 15785,
+  "total_learnings_persisted": 15785,
+  "total_rules_promoted": 13661,
   "history": [
-    {
-      "timestamp": "2026-12-05T19:05:30.067Z",
-      "repository": "openai/gpt-oss-120b",
-      "learningId": "learn-huggingface-openai-gpt-oss-120b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T19:05:46.163Z",
-      "repository": "ydb-platform/ydb",
-      "learningId": "learn-github-ydb-platform-ydb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T19:15:39.187Z",
-      "repository": "sliderforthewin/Looped-Qwen4-35B-A3B",
-      "learningId": "learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T19:15:41.751Z",
-      "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
-      "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T19:15:52.578Z",
       "repository": "zeromicro/go-zero",
@@ -1403,6 +1375,34 @@
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T11:45:42.372Z",
+      "repository": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T11:45:45.043Z",
+      "repository": "datalab-to/indra-ocr",
+      "learningId": "learn-huggingface-datalab-to-indra-ocr",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T11:45:52.267Z",
+      "repository": "zulip/zulip",
+      "learningId": "learn-github-zulip-zulip",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T11:45:56.263Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

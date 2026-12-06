@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T11:28:56.825Z",
-  "total_records": 3500,
+  "last_updated": "2026-12-06T11:46:35.206Z",
+  "total_records": 3504,
   "domains": {
     "A": {
       "total": 34,
@@ -44,7 +44,7 @@
       ]
     },
     "B": {
-      "total": 41,
+      "total": 42,
       "record_ids": [
         "DOM-B-44DC921B",
         "DOM-B-1CC83E41",
@@ -86,7 +86,8 @@
         "domain_intelligence-product-intelligence-biomejs-biome-learnings-core-invariants",
         "DOM-B-9019B0B4",
         "DOM-B-BA45EA75",
-        "domain_intelligence-product-intelligence-kubernetes-sigs-aws-load-balancer-controller-core-invariant"
+        "domain_intelligence-product-intelligence-kubernetes-sigs-aws-load-balancer-controller-core-invariant",
+        "domain_intelligence-product-intelligence-tailscale-tailscale-core-invariants"
       ]
     },
     "C": {
@@ -99,7 +100,7 @@
       ]
     },
     "D": {
-      "total": 1239,
+      "total": 1242,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1339,7 +1340,10 @@
         "DOM-D-78509536",
         "DOM-D-92A19E17",
         "DOM-D-2A9DED63",
-        "DOM-D-EA947CBF"
+        "DOM-D-EA947CBF",
+        "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-core-inva",
+        "DOM-D-E42602F1",
+        "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learni"
       ]
     },
     "E": {
@@ -9315,8 +9319,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "2aecc81d8941478419b451ae8a2837239ec0ab892ef3396396851cbf91b0c63b",
-      "created_at": "2026-12-03T16:13:33.236Z"
+      "content_hash": "d7b1bc75016b238a90753ca0c967e093816e2af8f5867a4b5f44366afe67eb8a",
+      "created_at": "2026-12-06T11:46:35.206Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -11802,8 +11806,8 @@
       "title": "Architecture Intelligence: zulip/zulip Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-architecture-intelligence-zulip-zulip-core-invariants.md",
       "repository": "zulip/zulip",
-      "content_hash": "5fecb63898055b09434167ec96ce968ed28e8163c3440cdc38e058b33360bf8f",
-      "created_at": "2026-12-01T13:23:35.019Z"
+      "content_hash": "fbe3c75b8a7e022e9b84c3a8de11cdb414eec13bbf6590fc2faf7296c6c70800",
+      "created_at": "2026-12-06T11:45:52.924Z"
     },
     "domain_intelligence-architecture-intelligence-opentofu-opentofu-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-opentofu-opentofu-core-invariants",
@@ -21527,8 +21531,8 @@
       "title": "Research & Knowledge Intelligence: datalab-to/indra-ocr Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-datalab-to-indra-ocr-research-knowledge-intelligence-datalab-to-indra-ocr-cor.md",
       "repository": "datalab-to/indra-ocr",
-      "content_hash": "406bcddce5376c704a8ee1c3f71b2dbede3e845d36807f81d238c3d9f4ad1bad",
-      "created_at": "2026-12-02T12:10:49.036Z"
+      "content_hash": "0bd343c8ca33a2ad546921065b67cf023649b7b7315db0bcf6885908366442e5",
+      "created_at": "2026-12-06T11:45:45.386Z"
     },
     "DOM-D-1138A8F2": {
       "record_id": "DOM-D-1138A8F2",
@@ -21578,8 +21582,8 @@
       "title": "Research & Knowledge Intelligence: hf-datalab-to-indra-ocr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-datalab-to-indra-ocr-learnings-research-knowledge-intelligence-hf-datalab-to-.md",
       "repository": "hf-datalab-to-indra-ocr-learnings",
-      "content_hash": "c65eb723bd5c39b610423569371e966310562b9f5cdc44e6ab8104fd2c2139eb",
-      "created_at": "2026-12-02T12:11:02.576Z"
+      "content_hash": "c0c77afd95e77271c43f8fbab2ca28128d5d4bfbb41657c77b5c807251ed4285",
+      "created_at": "2026-12-06T11:46:33.714Z"
     },
     "domain_intelligence-technical-construction-intelligence-t8y2-dbx-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-t8y2-dbx-learnings-core-invariants",
@@ -60974,6 +60978,75 @@
       "repository": "hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings",
       "content_hash": "60fd5c300d83d6be5582feb82c40e3165b7af84bae577b68026c8bbb2890488a",
       "created_at": "2026-12-06T11:28:52.035Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-core-inva": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-core-inva",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-research-knowledge-intelligence-ista-d.md",
+      "repository": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "content_hash": "029081d86c50d55dee00a7a07af5985ae97d17ef54486b145e1438163f9f0772",
+      "created_at": "2026-12-06T11:45:42.705Z"
+    },
+    "domain_intelligence-product-intelligence-tailscale-tailscale-core-invariants": {
+      "record_id": "domain_intelligence-product-intelligence-tailscale-tailscale-core-invariants",
+      "domain_letter": "B",
+      "title": "Product Intelligence: tailscale/tailscale Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-tailscale-tailscale-product-intelligence-tailscale-tailscale-core-invariants.md",
+      "repository": "tailscale/tailscale",
+      "content_hash": "6214afddf63f9719c5c236f798f362fbb5b94754768dc3f25017d18e2a64c5a8",
+      "created_at": "2026-12-06T11:45:56.926Z"
+    },
+    "DOM-D-E42602F1": {
+      "record_id": "DOM-D-E42602F1",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF))  \n> **Source Version**: `hf-ist",
+      "content_hash": "efcd55ba79369b8b1db7e86c6a59ea798ded0355edf9d448562c09abb453ea44",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learnings.md`  \n> **Source**: huggingface  -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learnings.md`  \n> **Source**: huggingface ",
+      "provenance": {
+        "source_uri": "project://hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf/hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T11:46:00.188Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T11:46:32.239Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learni": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learni",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learnings-research-knowledge-intellige.md",
+      "repository": "hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learnings",
+      "content_hash": "aa21d031aa7e8cd10a28d379b9e75e7048ce22be51a0d9418b86d1a72bdd0633",
+      "created_at": "2026-12-06T11:46:32.949Z"
     }
   }
 }

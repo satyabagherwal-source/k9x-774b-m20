@@ -23365,5 +23365,17 @@
     "downloads": 0,
     "qualityScore": 1050,
     "discoveredAt": "2026-12-05T19:13:24.103Z"
+  },
+  {
+    "name": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "fullName": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF (131 likes, 0 downloads)",
+    "likes": 131,
+    "downloads": 0,
+    "qualityScore": 1310,
+    "discoveredAt": "2026-12-06T11:43:27.395Z"
   }
 ]

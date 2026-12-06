@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-06T11:04:24.099Z",
+  "updated_at": "2026-12-06T11:46:32.385Z",
   "statistics": {
-    "total_nodes": 789,
+    "total_nodes": 790,
     "total_edges": 297,
     "domain_distribution": {
-      "D": 438,
+      "D": 439,
       "M": 1,
       "H": 173,
       "J": 25,
@@ -17601,6 +17601,28 @@
       ],
       "created_at": "2026-12-06T11:04:24.099Z",
       "updated_at": "2026-12-06T11:04:24.099Z"
+    },
+    "DOM-D-E42602F1": {
+      "id": "DOM-D-E42602F1",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learnings.md`  \n> **Source**: huggingface  -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learnings.md`  \n> **Source**: huggingface ",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf/hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T11:46:00.188Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-06T11:46:32.385Z",
+      "updated_at": "2026-12-06T11:46:32.385Z"
     }
   },
   "edges": [

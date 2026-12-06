@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T11:28:53.747Z",
+  "updated_at": "2026-12-06T11:46:34.334Z",
   "stats": {
-    "total_discovered": 14927,
-    "approved_pending_harvest": 14188,
+    "total_discovered": 14930,
+    "approved_pending_harvest": 14191,
     "harvested_count": 0,
     "rejected_count": 739,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14188,
-      "OFFICIAL_DOCUMENTATION": 427,
+      "COMMUNITY_AND_EXPERT": 14189,
+      "OFFICIAL_DOCUMENTATION": 429,
       "STANDARDS_AND_SPECIFICATIONS": 191,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 97,
@@ -323251,6 +323251,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
         "fileName": "maotoumao-musicfree-learnings.md"
+      }
+    },
+    "SRC-1A0B3B89EB0D": {
+      "id": "SRC-1A0B3B89EB0D",
+      "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "title": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T11:46:32.462Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learnings.md",
+        "fileName": "hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learnings.md"
+      }
+    },
+    "SRC-E1DD801F1BB4": {
+      "id": "SRC-E1DD801F1BB4",
+      "url": "https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html",
+      "title": "https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T11:46:34.199Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zulip-zulip-learnings.md",
+        "fileName": "zulip-zulip-learnings.md"
+      }
+    },
+    "SRC-8755E385A5F5": {
+      "id": "SRC-8755E385A5F5",
+      "url": "https://zulip.readthedocs.io/en/latest/contributing/contributing.html",
+      "title": "https://zulip.readthedocs.io/en/latest/contributing/contributing.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T11:46:34.334Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zulip-zulip-learnings.md",
+        "fileName": "zulip-zulip-learnings.md"
       }
     }
   }

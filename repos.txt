@@ -5724,3 +5724,7 @@ https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED
 # --- Automatically Discovered by AI Scout Engine [2026-12-05T19:15:32.398Z] ---
 # [HUGGINGFACE-AI-MODELS] sliderforthewin/Looped-Qwen4-35B-A3B (1050 score) - Verified Hugging Face Model: sliderforthewin/Looped-Qwen4-35B-A3B (105 likes, 0 
 https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-06T11:45:35.352Z] ---
+# [HUGGINGFACE-AI-MODELS] ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF (1310 score) - Verified Hugging Face Model: ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF (131 likes, 
+https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF

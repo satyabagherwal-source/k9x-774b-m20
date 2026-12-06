@@ -1715,8 +1715,8 @@
     "sourceUrl": "https://huggingface.co/datalab-to/indra-ocr",
     "sourceVersion": "hf-datalab-to-indra-ocr",
     "license": "Open-Source",
-    "contentHash": "85c8db34875c85892cbc2fec651832374193c39223205bbbd3b9fdda7cf9b923",
-    "lastHarvestedAt": "2026-12-02T12:10:48.726Z",
+    "contentHash": "e9e0090b1fed6341990a3171169f825954fbe8580a8c576bc969f49893618166",
+    "lastHarvestedAt": "2026-12-06T11:45:45.037Z",
     "learningId": "learn-huggingface-datalab-to-indra-ocr"
   },
   "chrisryugj-kordoc": {
@@ -2613,10 +2613,10 @@
     "repository": "zulip/zulip",
     "platform": "github",
     "sourceUrl": "https://github.com/zulip/zulip",
-    "sourceVersion": "86e2311e",
+    "sourceVersion": "f59fabad",
     "license": "Apache-2.0",
-    "contentHash": "74ec8abbfda5782d053e0f6bc471ec1aeef3bfa06760e25584bcca9121228b39",
-    "lastHarvestedAt": "2026-12-03T19:52:12.782Z",
+    "contentHash": "36ee309588c66b5d758e569e7f3356b494890391b071d8516e70765c237afb4b",
+    "lastHarvestedAt": "2026-12-06T11:45:52.261Z",
     "learningId": "learn-github-zulip-zulip"
   },
   "goodrain-rainbond": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "5bab2a00",
+    "sourceVersion": "07fad020",
     "license": "BSD-3-Clause",
-    "contentHash": "52861a019d330b372e8a37b35e5267c27a39f4ec174e646ccad3301bd7e3fc6e",
-    "lastHarvestedAt": "2026-12-05T23:49:25.807Z",
+    "contentHash": "444df486b6e43edffc54d32dd4b9d5cb00e0bddcc6bb747f3018c49fd980cb6f",
+    "lastHarvestedAt": "2026-12-06T11:45:56.257Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -14268,5 +14268,15 @@
     "contentHash": "b5efef2cc7471f253ef7e374083de2eabf5433731a39a94ce7705f95da125f4b",
     "lastHarvestedAt": "2026-12-05T19:15:39.181Z",
     "learningId": "learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b"
+  },
+  "hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf": {
+    "repository": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "sourceVersion": "hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf",
+    "license": "Open-Source",
+    "contentHash": "536fe8214c103514eb705099c6ece8be04efa8a585fbe20ab3a1af6af7634546",
+    "lastHarvestedAt": "2026-12-06T11:45:42.365Z",
+    "learningId": "learn-huggingface-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf"
   }
 }

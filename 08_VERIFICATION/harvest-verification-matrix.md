@@ -16692,3 +16692,8 @@
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T11:04:24.103Z` | `1jehuang-jcode` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-57C26AD4` [Domain L] | Yes (`01da3cc1...`) |
 | `CYCLE-20261206-93EL` | `2026-12-06T11:25:29.085Z` | `maotoumao/MusicFree` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12610` | Yes (`9fd881be...`) |
 | `CYCLE-20261206-DBCY` | `2026-12-06T11:28:46.018Z` | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12611, Rule 12612, Rule 12613` | Yes (`dd851278...`) |
+| `CYCLE-20261206-Z3KO` | `2026-12-06T11:45:42.360Z` | `ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf-learnings.md` | Yes (`536fe821...`) |
+| `CYCLE-20261206-Z5MW` | `2026-12-06T11:45:45.032Z` | `datalab-to/indra-ocr` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-datalab-to-indra-ocr-learnings.md` | Yes (`e9e0090b...`) |
+| `CYCLE-20261206-ZB7K` | `2026-12-06T11:45:52.256Z` | `zulip/zulip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12614` | Yes (`36ee3095...`) |
+| `CYCLE-20261206-ZEAK` | `2026-12-06T11:45:56.252Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12615` | Yes (`444df486...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T11:46:32.389Z` | `hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-E42602F1` [Domain D] | Yes (`efcd55ba...`) |

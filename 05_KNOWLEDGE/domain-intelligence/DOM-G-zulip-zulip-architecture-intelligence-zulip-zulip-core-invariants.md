@@ -4,24 +4,24 @@
 {
   "source_repository": "zulip/zulip",
   "source_url": "https://github.com/zulip/zulip",
-  "source_version": "4b6fbb1a",
+  "source_version": "f59fabad",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T13:23:34.735Z",
+  "timestamp": "2026-12-06T11:45:52.610Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zulip-zulip",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zulip/zulip](https://github.com/zulip/zulip) (Revision: `4b6fbb1a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T13:23:34.735Z`  
+> **Provenance**: Harvested from [zulip/zulip](https://github.com/zulip/zulip) (Revision: `f59fabad`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T11:45:52.610Z`  
 > **Learning ID**: `learn-github-zulip-zulip`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zulip/zulip:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T13:23:33.056Z  
+> **Harvest Timestamp**: 2026-12-06T11:45:50.713Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Zulip server and web application. Open-source team chat that helps teams stay productive and focused.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 26350 stars
+- **Stars / Engagement**: 26382 stars
 
 ---
 
@@ -1224,14 +1224,11 @@ def check_rabbitmq_queues() -> None:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40737** (2026-11-17): **Vagrant 2.4 on macOS fails with false forwarded port 9991 collision**
-  *Symptoms*: ### Describe the bug When running `vagrant up --provider=docker` on macOS using modern Vagrant (v2.4.x, which embeds Ruby 3.3), provisioning fails immediately due to a false `ForwardPortCollision`:  ```text Vagrant cannot forward the specified ports on this VM, since they would collide with some other application that is already listening on these ports. The forwarded port to 9991 is already in use on the host machine. ```  No service or process is listening on port 9991 (verified via `lsof -nP -iTCP:9991`).  ### Environment - **Host OS**: macOS (Apple Silicon / Intel) - **Vagrant Version**: 2.4.9 (embedded Ruby 3.3.0) - **Provider**: Docker (Docker Desktop on macOS)  ### Steps to reproduce 1. Clone the Zulip repository on macOS. 2. Install Docker Desktop and Vagrant via Homebrew (`brew install hashicorp/tap/hashicorp-vagrant`). 3. Ensure no local service is listening on port 9991. 4. Run `vagrant up --provider=docker`. 5. Observe the false port collision failure on port 9991.  ### Root Cause Vagrant checks whether a port is open in `lib/vagrant/util/is_port_open.rb` by executing: ```ruby Socket.tcp(host, port, connect_timeout: 0.1).close ``` expecting an `Errno::ECONNREFUSED` exception if the port is closed.  On Darwin with Ruby 3.3, a non-blocking connect (`connect_timeout`) to an unused port does not raise `Errno::ECONNREFUSED`. Instead, `IO.select` marks the socket writable, and the error code is held in the socket option `SO_ERROR: 61 (ECONNREFUSED)`.   Because no except
+- **Issue #40888** (2026-12-04): **[ai] auth: Fix 500 on social login URLs with a missing or unknown IdP.**
+  *Symptoms*: Requests to `/accounts/login/social/oidc` (and `/saml`) with no IdP name, or with one that isn't configured, rendered the configuration error page with a 500. Since the server is configured fine, that's the wrong status, and each crawler hit emailed the admins.  The login buttons always point at a configured IdP, so these URLs only come from hand-typed or stale links. They now return a 404. A real config problem (e.g. no IdPs set up at all) still shows the config error page as before.  Fixes: #40884  **How changes were tested:**  - [x] Updated the SAML bad IdP test to expect a 404 and added the same test for OIDC. Removed `test_config_error_page`, which only covered the missing IdP case and is now the same as the first check in `test_social_auth_saml_login_bad_idp_arg`. - [x] `ruff check` / `ruff format`. - [ ] I couldn't run `./tools/test-backend` locally, so I'm relying on CI for the backend tests.  <details> <summary>Self-review checklist</summary>  - [x] [Self-reviewed](https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-review-code) the changes for clarity and maintainability       (variable names, code reuse, readability, etc.). - [x] Followed the [AI use policy](https://zulip.readthedocs.io/en/latest/contributing/contributing.html#ai-use-policy-and-guidelines).  Communicate decisions, questions, and potential concerns.  - [x] Explains differences from previous plans (e.g., issue description). - [x] Highlights technical choices and bugs encoun
 
-- **Issue #40704** (2026-11-17): **Update 12.4 to 13.2**
-  *Symptoms*: Following an update from 12.4 to 13.2, the following issues have appeared on Windows 7 clients using Firefox 115.26: 1. Status indicators have turned white. 2. The `message_feed_container` header overlaps with the main window.  <img width="1366" height="452" alt="zulip" src="https://github.com/user-attachments/assets/92a03a3e-31aa-4ca9-b3d4-937ff6b6c628" />  I also noticed that there are long-running requests leading up to these events:  <img width="1262" height="335" alt="events_1" src="https://github.com/user-attachments/assets/997b752a-28df-4ba3-a42b-3705af83a81d" /> 
-  **Post-Mortem & Fix Analysis**:
-  > A couple preliminary things to try on your end while I chat with folks here: - Are your users able to update to a more recent version of Firefox ESR 115? It looks like 115.45 was just released. - Can they try Zulip Desktop https://zulip.com/apps/?
-  > Update: the oldest Firefox that we support in Zulip 13 is ESR 126. However, our team is not able to think of any changes between 12 and 13 that would cause the display issues you're seeing. Wondering if there could be something cached on the user's system that’s causing this?  Please feel welcome to come chat about it in the [production help](https://chat.zulip.org/#narrow/channel/31-production-help) channel of the [Zulip Development Community](https://zulip.com/development-community/)! Folks with more helpful context are active there.
+- **Issue #40881** (2026-12-04): **modals: Correct z-index for emoji picker.**
+  *Symptoms*: This fixes what's likely a long-standing broken bit of UI when trying to open the emoji picker from the set-status modal.  Effectively, the `.modal__overlay` container's old `106` z-index value only made Tippy's `9999` value true relative to the container itself. So the emoji picker's `#popover-overlay-background` `<div>`, which is appended directly to the `<body>` element, its `106` z-index meant that both the status overlay and the emoji picker itself both appeared behind the overlay background.  This PR bumps up the z-index on `.modal__overlay` to 107; spot-checking and inspection of other z-index values in the code base strongly suggests that we can make this change without breaking other modals and overlays. But it may be wise to deploy this for a bit on CZO just to ensure that there's no tricky case where the higher z-index value becomes a problem.  Fixes: [#issues > "Set status" emoji picker covered by overlay at narrow width](https://chat.zulip.org/#narrow/channel/9-issues/topic/.22Set.20status.22.20emoji.20picker.20covered.20by.20overlay.20at.20narrow.20width/with/2560824)  **How changes were tested:**  * Manual testing of the status overlay + emoji picker * Manual testing of other compound overlays (see password-change screenshot below) * Code inspection of other `z-index` values > 100, to reason about possible stacking-order conflicts (none found)  **Screenshots and screen captures:**  _No change on the compound overlay for changing passwords, as one example._  | B
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1248,193 +1245,280 @@ def check_rabbitmq_queues() -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `37e4db3e` (2026-11-24)
-**Commit Message**: send_custom_email: Fix crash when sending to remote servers.
+### Incident Patch 1: `258c8782` (2026-12-03)
+**Commit Message**: tooltips: Fix exception when a hovered channel name is removed.
 
-Since 3310aed462 added --from-address, every run with
---remote-servers, including --dry-run, crashed before sending
-anything with a TypeError ("got multiple values for keyword
-argument 'from_address'"). The command always passes from_address,
-which is None unless --from-address is given, and
-send_custom_server_email passed its own.
+Hovering a channel name in the left sidebar shows a tooltip after a
+delay. If the name was removed from the DOM during the delay, the
+tooltip's onShow failed an assertion while looking up the channel ID.
+For example, this happened when closing the "all topics" view within
+750ms of hovering its channel name.
 
-Remote-server emails now come from --from-address if given, and
-from BILLING_SUPPORT_EMAIL otherwise, as before.
+This onShow replaces tippy's default one, which declines to show a
+tooltip for a removed element, so repeat that check here.
 
-**File**: `zerver/lib/send_email.py` (modified, +4/-1)
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `web/src/stream_list.ts` (modified, +6/-0)
 ```diff
-@@ -816,8 +816,11 @@ def send_custom_server_email(
-         generate_confirmation_link_for_server_deactivation,
-     )
- 
-+    # The management command always gives from_address. Its value is
-+    # None if the user does not give --from-address.
-+    from_address = options.get("from_address") or BILLING_SUPPORT_EMAIL
-     email_sender = custom_email_sender(
--        **options, dry_run=dry_run, from_address=BILLING_SUPPORT_EMAIL
-+        **(options | {"from_address": from_address}), dry_run=dry_run
-     )
- 
-     for server in remote_servers:
-```
-
-**File**: `zerver/tests/test_management_commands.py` (modified, +29/-0)
-```diff
-@@ -10,6 +10,7 @@
- 
- from django.apps import apps
- from django.conf import settings
-+from django.core import mail
- from django.core.management import call_command, find_commands
- from django.core.management.base import BaseCommand, CommandError
- from django.db.models import Q
-@@ -18,6 +19,7 @@
- from typing_extensions import override
- 
- from confirmation.models import Confirmation, generate_realm_creation_url
-+from corporate.lib.stripe import BILLING_SUPPORT_EMAIL
- from zerver.actions.create_user import do_create_user
- from zerver.actions.user_settings import do_change_user_setting
- from zerver.lib.management import ZulipBaseCommand, skip_unless_locked
-@@ -621,6 +623,33 @@ def test_custom_email_with_dry_run(self) -> None:
-         audit_logs = RealmAuditLog.objects.filter(event_type=AuditLogEventType.CUSTOM_EMAIL_SENT)
-         self.assert_length(audit_logs, 0)
- 
-+    def test_custom_email_to_remote_servers(self) -> None:
-+        path = "zerver/tests/fixtures/email/custom_emails/email_base_headers_custom_test.md"
-+
-+        call_command(
-+            self.COMMAND_NAME,
-+            "--remote-servers",
-+            f"--path={path}",
-+            "--campaign-name=test_remote_servers",
-+        )
-+        self.assert_length(mail.outbox, 1)
-+        msg = mail.outbox[0]
-+        self.assertEqual(msg.to, ["remotezulipserver@zulip.com"])
-+        self.assertEqual(msg.extra_headers["From"], f"TestFrom <{BILLING_SUPPORT_EMAIL}>")
-+
-+        mail.outbox = []
-+        call_command(
-+            self.COMMAND_NAME,
-+            "--remote-servers",
-+            f"--path={path}",
-+            "--campaign-name=test_remote_servers",
-+            "--from-address=security@example.com",
-+        )
-+        self.assert_length(mail.outbox, 1)
-+        msg = mail.outbox[0]
-+        self.assertEqual(msg.to, ["remotezulipserver@zulip.com"])
-+        self.assertEqual(msg.extra_headers["From"], "TestFrom <security@example.com>")
-+
-     def test_custom_email_duplicate_prevention_by_user(self) -> None:
-         path = "zerver/tests/fixtures/email/custom_emails/email_base_headers_custom_test.md"
- 
+@@ -1401,6 +1401,12 @@ export function initialize_tippy_tooltips(): void {
+             target: `${parent_class} .subscription_block .stream-name`,
+             delay: LONG_HOVER_DELAY,
+             onShow(instance) {
++                // This replaces tippy's default `onShow`, so repeat its check for
++                // a channel name removed from the DOM during the show delay.
++                if (!instance.reference.isConnected) {
++                    instance.destroy();
++                    return false;
++                }
+                 // check for "Go to channel feed" tooltip conditions first.
+                 const stream_id = stream_id_for_elt(
+                     $(instance.reference).parents("li.narrow-filter"),
 ```
 
 ---
 
-### Incident Patch 2: `2f82739d` (2026-11-29)
-**Commit Message**: narrow: Fix 500 for narrow operands containing null bytes.
+### Incident Patch 2: `5c6cea49` (2026-12-02)
+**Commit Message**: message_send: Fix group mentions not reaching soft-deactivated users.
 
-A narrow operand containing a null byte, for example in a search,
-made fetching messages fail with a 500, because PostgreSQL text
-can't contain null bytes. The web app showed a connection error and
-kept retrying the request.
+A soft-deactivated user mentioned through a group got no
+UserMessage row.
 
-Reject such operands with a 400, as we already do for message
-content and draft topics. The channel, topic, sender, dm,
-dm-including and mentions operators failed the same way.
+So they never saw the mention, weren't notified about it, and
+weren't soft-reactivated for small groups as c727b36e9c intended.
+
+The recipient lookup `get_recipient_info` skipped such users.
+
+This commit fixes it by also keeping members of mentioned groups.
+Bots in those groups still aren't added as recipients unless
+they're subscribed.
+
+Like mentions by name, this is checked before rendering, so group
+mention syntax in a code block also fetches soft-deactivated
+members, without giving them a UserMessage row.
+
+Soft-deactivated members of large groups are now notified too,
+like active members, but still not soft-reactivated.
+
+The soft reactivation tests passed only because Hamlet had alert
+words in the test fixtures.
+
+Fixes #40853.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Prakhar Pratyush <[REDACTED_EMAIL]>
 
-**File**: `zerver/lib/narrow.py` (modified, +3/-0)
+**File**: `zerver/actions/message_send.py` (modified, +6/-1)
 ```diff
-@@ -128,6 +128,9 @@ def validate_terms(self) -> "NarrowParameter":
-         except ValidationError as error:
-             raise JsonableError(error.message)
- 
-+        if isinstance(self.operand, str) and "\x00" in self.operand:
-+            raise JsonableError(_("Narrow operand must not contain null bytes"))
-+
-         # whitelist the fields we care about for now
-         return self
- 
+@@ -349,6 +349,7 @@ def get_recipient_info(
+     sender_id: int,
+     stream_topic: StreamTopicTarget | None,
+     possibly_mentioned_user_ids: AbstractSet[int] = set(),
++    possibly_mentioned_user_group_member_ids: AbstractSet[int] = set(),
+     possible_topic_wildcard_mention: bool = True,
+     possible_stream_wildcard_mention: bool = True,
+     dm_involved_user_ids: set[int] | None = None,
+@@ -393,7 +394,10 @@ def get_recipient_info(
+                 topic_name=stream_topic.topic_name,
+                 possible_stream_wildcard_mention=possible_stream_wildcard_mention,
+                 topic_participant_user_ids=topic_participant_user_ids,
+-                possibly_mentioned_user_ids=possibly_mentioned_user_ids,
++                # Mentioned soft-deactivated subscribers need UserMessage
++                # rows, whether they're mentioned by name or via a group.
++                possibly_mentioned_user_ids=possibly_mentioned_user_ids
++                | possibly_mentioned_user_group_member_ids,
+             )
+             .annotate(
+                 user_profile_email_notifications=F(
+@@ -806,6 +810,7 @@ def build_message_send_dict(
+         sender_id=message.sender_id,
+         stream_topic=stream_topic,
+         possibly_mentioned_user_ids=mention_data.get_user_ids(),
++        possibly_mentioned_user_group_member_ids=mention_data.get_group_member_ids(),
+         possible_topic_wildcard_mention=mention_data.message_has_topic_wildcards(),
+         possible_stream_wildcard_mention=mention_data.message_has_stream_wildcards(),
+         dm_involved_user_ids=dm_involved_user_ids,
 ```
 
-**File**: `zerver/tests/test_message_fetch.py` (modified, +10/-0)
+**File**: `zerver/lib/mention.py` (modified, +11/-0)
 ```diff
-@@ -4265,6 +4265,16 @@ def test_invalid_narrow_operand_in_dict(self) -> None:
-         invalid_operands = [InvalidParam(value="", expected_error="operand cannot be blank.")]
-         self.exercise_bad_narrow_operand_using_dict_api("search", invalid_operands)
+@@ -465,6 +465,17 @@ def get_user_group(self, name: str) -> NamedUserGroup | None:
+     def get_group_members(self, user_group_id: int) -> set[int]:
+         return self.user_group_members.get(user_group_id, set())
  
-+    def test_bad_narrow_operand_with_null_bytes(self) -> None:
-+        self.login("hamlet")
-+        invalid_operands = [
-+            InvalidParam(
-+                value="Verona\x00", expected_error="Narrow operand must not contain null bytes"
-+            )
-+        ]
-+        for operator in ["search", "channel", "topic", "sender", "dm", "dm-including", "mentions"]:
-+            self.exercise_bad_narrow_operand_using_dict_api(operator, invalid_operands)
++    def get_group_member_ids(self) -> set[int]:
++        """
++        Returns the IDs of members of the user groups that might have
++        been mentioned by this content. Like get_user_ids, this will
++        overestimate, since it doesn't know about escaping/code blocks.
++        """
++        member_ids: set[int] = set()
++        for members in self.user_group_members.values():
++            member_ids |= members
++        return member_ids
 +
-     # The exercise_bad_narrow_operand helper method uses legacy tuple format to
-     # test bad narrow, this method uses the current dict API format
-     def exercise_bad_narrow_operand_using_dict_api(
+     def get_stream_name_map(
+         self, stream_names: set[str], acting_user: UserProfile | None
+     ) -> dict[str, int]:
+```
+
+**File**: `zerver/tests/test_handle_push_notification.py` (modified, +5/-0)
+```diff
+@@ -11,11 +11,13 @@
+ 
+ from analytics.models import RealmCount
+ from corporate.lib.stripe import BillingUserCounts
++from zerver.actions.alert_words import do_remove_alert_words
+ from zerver.actions.message_delete import do_delete_messages
+ from zerver.actions.message_edit import check_update_message
+ from zerver.actions.user_groups import add_subgroups_to_user_group, check_add_user_group
+ from zerver.actions.user_settings import do_change_user_setting
+ from zerver.actions.user_topics import do_set_user_topic_visibility_policy
++from zerver.lib.alert_words import user_alert_words
+ from zerver.lib.push_notifications import (
+     UserPushIdentityCompat,
+     handle_push_notification,
+@@ -978,6 +980,9 @@ def test_user_push_soft_reactivate_soft_deactivated_user(
+         othello = self.example_user("othello")
+         cordelia = self.example_user("cordelia")
+         zulip_realm = get_realm("zulip")
++        # Remove Hamlet's alert words, so that only the mentions below
++        # make him a recipient while he's soft-deactivated.
++        do_remove_alert_words(self.user_profile, user_alert_words(self.user_profile))
+         self.register_push_device_token(self.user_profile.id)
+ 
+         # user groups having upto 'MAX_GROUP_SIZE_FOR_MENTION_REACTIVATION'
+```
+
+**File**: `zerver/tests/test_message_notification_emails.py` (modified, +5/-0)
+```diff
+@@ -14,11 +14,13 @@
+ from django.test import override_settings
+ from django_stubs_ext import StrPromise
+ 
++from zerver.actions.alert_words import do_remove_alert_words
+ from zerver.actions.create_user import do_create_user
+ from zerver.actions.message_send import internal_send_private_message
+ from zerver.actions.user_groups import add_subgroups_to_user_group, check_add_user_group
+ from zerver.actions.user_settings import do_change_user_setting
+ from zerver.actions.user_topics import do_set_user_topic_visibility_policy
++from zerver.lib.alert_words import user_alert_words
+ from zerver.lib.email_notifications import (
+     MissedMessageData,
+     fix_emojis,
+@@ -1873,6 +1875,9 @@ def test_long_term_idle_user_missed_message(self) -> None:
+         othello = self.example_user("othello")
+         cordelia = self.example_user("cordelia")
+         zulip_realm = get_realm("zulip")
++        # Remove Hamlet's alert words, so that only the mentions below
++        # make him a recipient while he's soft-deactivated.
++        do_remove_alert_words(hamlet, user_alert_words(hamlet))
+ 
+         # user groups having upto 'MAX_GROUP_SIZE_FOR_MENTION_REACTIVATION'
+         # members are small user groups.
+```
+
+**File**: `zerver/tests/test_soft_deactivation.py` (modified, +13/-0)
+```diff
+@@ -1013,6 +1013,19 @@ def assert_stream_message_not_sent_to_idle_user(
+             false_alarm_row=True,
+         )
+ 
++        # Test UserMessage row is created while user is deactivated if
++        # a group they're in is mentioned.
++        assert_stream_message_sent_to_idle_user(
++            "Test @*hamletcharacters* mention",
++            possibly_mentioned_user_ids={long_term_idle_user.id, cordelia.id},
++        )
++
++        assert_stream_message_not_sent_to_idle_user(
++            "Test `@*hamletcharacters*` mention",
++            possibly_mentioned_user_ids={long_term_idle_user.id, cordelia.id},
++            false_alarm_row=True,
++        )
++
+         # Test UserMessage row is not created while user is deactivated if
+         # anyone is mentioned but the user.
+         assert_stream_message_not_sent_to_idle_user("Test @**Cordelia, Lear's daughter**  mention")
 ```
 
 ---
 
-### Incident Patch 3: `d7c7109f` (2026-11-30)
-**Commit Message**: docs: Update Django 6.0 links to 5.2 in schema-migrations guide.
+### Incident Patch 3: `42194057` (2026-12-02)
+**Commit Message**: ui_init: Fix loading failure when /json/register fails to parse.
 
-**File**: `docs/subsystems/schema-migrations.md` (modified, +4/-4)
+The server answering /json/register can be running a different
+version than the one the page's code was loaded from. For example, a
+tab can load before an upgrade and only fetch its state after it. If
+the response then didn't match the client's schema, a ZodError was
+thrown and the user was left on the loading screen.
+
+Reload the page in that case, which fetches code that matches the
+server. This uses the same backoff and retry cap as page_params parse
+failures. Once the cap is reached, the loading error is shown and the
+ZodError is thrown as before.
+
+The reload is skipped in the development environment, so that schema
+errors still appear immediately.
+
+Tested manually, without the development environment check, by
+temporarily adding a field to the schema that the server does not
+send.
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `web/src/ui_init.js` (modified, +18/-2)
 ```diff
-@@ -114,7 +114,7 @@ which merges the two resulting tips; you can make such a merge with
- `manage.py makemigrations --merge`. Structuring the fork this way
- makes the migration safe to cherry-pick back into the stable release
- branch. See Django's [Controlling the order of
--migrations](https://docs.djangoproject.com/en/6.0/howto/writing-migrations/#controlling-the-order-of-migrations)
-+migrations](https://docs.djangoproject.com/en/5.2/howto/writing-migrations/#controlling-the-order-of-migrations)
- for the underlying `dependencies` / `run_before` mechanics, or
- `zerver/migrations/0754_merge_20251014_1855.py` for an example of
- the merge migration that joins the forked tips.
-@@ -173,7 +173,7 @@ A canonical recent example is the trio
- `0712_alter_realm_topics_policy.py`. Many of the per-stream and
- per-realm group-permission settings follow this pattern as well.
- Django's [Migrations that add unique
--fields](https://docs.djangoproject.com/en/6.0/howto/writing-migrations/#migrations-that-add-unique-fields)
-+fields](https://docs.djangoproject.com/en/5.2/howto/writing-migrations/#migrations-that-add-unique-fields)
- documents the same structural pattern.
- 
- For this sequence to be safe on the shared database, two
-@@ -593,7 +593,7 @@ def backfill(apps, schema_editor):
- See `0765_set_default_can_create_topic_group.py` for a complete
- example. The considerations:
- 
--- **Set [`atomic = False`](https://docs.djangoproject.com/en/6.0/howto/writing-migrations/#non-atomic-migrations)
-+- **Set [`atomic = False`](https://docs.djangoproject.com/en/5.2/howto/writing-migrations/#non-atomic-migrations)
-   on the migration class** and wrap each batch in its own
-   `transaction.atomic()`. Django's default per-migration
-   transaction would hold row locks for the entire
-@@ -672,7 +672,7 @@ window. The common cases are:
- - **A schema reshape where the intermediate state can't be read
-   correctly by either the old or new code.** For example,
-   restructuring a many-to-many relationship (Django's
--  [worked example](https://docs.djangoproject.com/en/6.0/howto/writing-migrations/#changing-a-manytomanyfield-to-use-a-through-model)
-+  [worked example](https://docs.djangoproject.com/en/5.2/howto/writing-migrations/#changing-a-manytomanyfield-to-use-a-through-model)
-   for swapping in a `through` model is a useful reference), or
-   splitting one column's data across two new columns where the
-   previous release expects the original column to be authoritative.
+@@ -16,6 +16,7 @@ import * as add_stream_options_popover from "./add_stream_options_popover.ts";
+ import * as alert_words from "./alert_words.ts";
+ import * as audible_notifications from "./audible_notifications.ts";
+ import * as banners from "./banners.ts";
++import {clear_retry_param_from_url, reload_with_deferred_state_data} from "./base_page_params.ts";
+ import * as blueslip from "./blueslip.ts";
+ import * as bot_data from "./bot_data.ts";
+ import {is_browser_unsupported_old_version} from "./browser_support.ts";
+@@ -909,8 +910,22 @@ $(() => {
+                 url: "/json/register",
+                 data,
+                 success(response_data) {
+-                    const state_data = state_data_schema.parse(response_data);
+-                    initialize_everything(state_data);
++                    const parsed = state_data_schema.safeParse(response_data);
++                    if (!parsed.success) {
++                        // The server may be running a different version than the
++                        // one this page's code was loaded from; reloading fetches
++                        // code that matches the server. We skip this in development,
++                        // so that schema errors are reported immediately.
++                        if (
++                            !page_params.development_environment &&
++                            reload_with_deferred_state_data("register_retry")
++                        ) {
++                            return;
++                        }
++                        throw parsed.error;
++                    }
++                    clear_retry_param_from_url("register_retry");
++                    initialize_everything(parsed.data);
+                     if (page_params.show_try_zulip_modal) {
+                         show_try_zulip_modal();
+                     }
+@@ -936,6 +951,7 @@ $(() => {
+         const state_data = page_params.state_data;
+         assert(state_data !== null);
+         page_params.state_data = null;
++        clear_retry_param_from_url("register_retry");
+         initialize_everything(state_data);
+     }
+ });
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40847** (closed): settings: Remove INLINE_IMAGE_PREVIEW server setting. (@tirupatilakshmidevi6-hub)
-- **PR #40845** (2026-11-29): auth: Document that OIDC providers must verify email addresses. (@mateuszmandera)
-- **PR #40843** (closed): [40842] Fix IndexError on empty PR title and tag name (@udhayan4)
-- **PR #40841** (2026-11-30): narrow: Fix 500 for narrow operands containing null bytes. (@amanagr)
-- **PR #40840** (closed): tusd: Rename TusHTTPRequest.uri field to url. (@shubham5080)
-- **PR #40837** (closed): web: Subscribe to streams by ID (@NIKHIL2K5)
+- **PR #40897** (2026-12-05): Cap the number of s3 upload workers during imports (@mateuszmandera)
+- **PR #40890** (closed): reactions: Show quick emoji reactions on reaction button hover. (@BistNaveenSingh)
+- **PR #40888** (closed): [ai] auth: Fix 500 on social login URLs with a missing or unknown IdP. (@lazerg)
+- **PR #40882** (2026-12-04): tooltips: Fix exception when a hovered channel name is removed. (@evykassirer)
+- **PR #40881** (2026-12-04): modals: Correct z-index for emoji picker. (@karlstolley)
+- **PR #40876** (2026-12-05): message_edit: Fix content edits clearing push notifications that should stay. (@prakhar1144)
 
 ---
 
@@ -1454,34 +1538,36 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. send_custom_email: Fix crash when sending to remote servers.
+## X. tooltips: Fix exception when a hovered channel name is removed.
 
 **RULE**:
-When implementing operations in `zerver/lib/send_email.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `web/src/stream_list.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `37e4db3e`: send_custom_email: Fix crash when sending to remote servers.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `258c8782`: tooltips: Fix exception when a hovered channel name is removed.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `zerver/lib/send_email.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/src/stream_list.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    # The management command always gives from_address. Its value is
-    # None if the user does not give --from-address.
-    from_address = options.get("from_address") or BILLING_SUPPORT_EMAIL
-        **(options | {"from_address": from_address}), dry_run=dry_run
+                // This replaces tippy's default `onShow`, so repeat its check for
+                // a channel name removed from the DOM during the show delay.
+                if (!instance.reference.isConnected) {
+                    instance.destroy();
+                    return false;
+                }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-        **options, dry_run=dry_run, from_address=BILLING_SUPPORT_EMAIL
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `37e4db3e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `258c8782` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
