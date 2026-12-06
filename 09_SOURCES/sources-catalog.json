@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "951cd575",
+    "sourceVersion": "bc9a5fca",
     "license": "Apache-2.0",
-    "contentHash": "fcfab941ae066be0d15426467a04ed53fca7d5d685711407d5ca7cc75be410ad",
-    "lastHarvestedAt": "2026-12-05T11:18:52.144Z",
+    "contentHash": "10efb1dcb9dfeead2f2a76f45df9f349afd2a59b7cb6a007d34d6e91eb76a369",
+    "lastHarvestedAt": "2026-12-06T20:53:07.046Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5423,10 +5423,10 @@
     "repository": "ydb-platform/ydb",
     "platform": "github",
     "sourceUrl": "https://github.com/ydb-platform/ydb",
-    "sourceVersion": "4c26c83b",
+    "sourceVersion": "d682343a",
     "license": "Apache-2.0",
-    "contentHash": "b7683223ac6d6242374172e662dac34e71eeef87e2219cf1dbbb919743ed85bd",
-    "lastHarvestedAt": "2026-12-05T19:05:46.155Z",
+    "contentHash": "a4c4434f9a9f61fa8960e2458ab973764b04c9d71153547747c59dd0c75b9532",
+    "lastHarvestedAt": "2026-12-06T20:53:06.680Z",
     "learningId": "learn-github-ydb-platform-ydb"
   },
   "arco-design-arco-design-vue": {

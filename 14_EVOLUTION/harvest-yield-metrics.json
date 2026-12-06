@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T20:40:22.339Z",
-  "total_cycles_completed": 15831,
-  "total_learnings_persisted": 15831,
-  "total_rules_promoted": 13706,
+  "last_updated": "2026-12-06T20:53:07.052Z",
+  "total_cycles_completed": 15833,
+  "total_learnings_persisted": 15833,
+  "total_rules_promoted": 13707,
   "history": [
-    {
-      "timestamp": "2026-12-05T23:27:43.578Z",
-      "repository": "FacebookAI/xlm-roberta-base",
-      "learningId": "learn-huggingface-facebookai-xlm-roberta-base",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T23:27:51.204Z",
-      "repository": "rafsoh/dimeApp",
-      "learningId": "learn-github-rafsoh-dimeapp",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T23:38:30.481Z",
       "repository": "openai-community/gpt2",
@@ -1403,6 +1389,20 @@
       "repository": "GreptimeTeam/greptimedb",
       "learningId": "learn-github-greptimeteam-greptimedb",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T20:53:06.690Z",
+      "repository": "ydb-platform/ydb",
+      "learningId": "learn-github-ydb-platform-ydb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T20:53:07.052Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

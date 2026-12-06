@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T20:40:22.343Z",
+  "last_updated": "2026-12-06T20:53:07.056Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "fcfab941ae066be0d15426467a04ed53fca7d5d685711407d5ca7cc75be410ad",
-      "verified_at": "2026-12-05T11:18:52.156Z",
+      "content_hash": "10efb1dcb9dfeead2f2a76f45df9f349afd2a59b7cb6a007d34d6e91eb76a369",
+      "verified_at": "2026-12-06T20:53:07.055Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T11:18:52.156Z"
+      "last_updated": "2026-12-06T20:53:07.055Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -8256,14 +8256,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ydb-platform-ydb",
-      "content_hash": "b7683223ac6d6242374172e662dac34e71eeef87e2219cf1dbbb919743ed85bd",
-      "verified_at": "2026-12-05T19:05:46.166Z",
+      "content_hash": "a4c4434f9a9f61fa8960e2458ab973764b04c9d71153547747c59dd0c75b9532",
+      "verified_at": "2026-12-06T20:53:06.693Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T19:05:46.166Z"
+      "last_updated": "2026-12-06T20:53:06.693Z"
     },
     "arco-design/arco-design-vue": {
       "repository": "arco-design/arco-design-vue",

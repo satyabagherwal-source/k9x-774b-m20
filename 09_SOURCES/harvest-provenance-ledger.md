@@ -16783,3 +16783,6 @@ Every entry in this ledger must capture:
 | `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `074fb5d6` | Multi-dimensional audit evidence | 2026-12-06T20:26:09.536Z |
 | `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `d09d118c` | Multi-dimensional audit evidence | 2026-12-06T20:40:22.331Z |
 | `learn-dom-j-8e1e601f` | `project://greptimeteam-greptimedb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md` | 2026-12-06T20:41:05.744Z |
+| `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `d682343a` | Multi-dimensional audit evidence | 2026-12-06T20:53:06.680Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `bc9a5fca` | Multi-dimensional audit evidence | 2026-12-06T20:53:07.046Z |
+| `learn-dom-d-ca008a09` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-12-06T20:53:45.469Z |

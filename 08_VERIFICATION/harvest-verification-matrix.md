@@ -16750,3 +16750,6 @@
 | `CYCLE-20261206-KEM3` | `2026-12-06T20:26:09.531Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12658` | Yes (`7f3b9cb0...`) |
 | `CYCLE-20261206-2OMT` | `2026-12-06T20:40:22.325Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12659` | Yes (`1e684416...`) |
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T20:41:05.744Z` | `greptimeteam-greptimedb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-8E1E601F` [Domain J] | Yes (`8b9089ff...`) |
+| `CYCLE-20261206-J2ES` | `2026-12-06T20:53:06.676Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12660` | Yes (`a4c4434f...`) |
+| `CYCLE-20261206-J2OY` | `2026-12-06T20:53:07.042Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`10efb1dc...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T20:53:45.469Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-CA008A09` [Domain D] | Yes (`8975112d...`) |

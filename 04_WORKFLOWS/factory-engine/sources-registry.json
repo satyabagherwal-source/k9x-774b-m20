@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T20:40:26.286Z",
-    "lastVerified": "2026-12-06T20:40:26.286Z",
+    "lastChecked": "2026-12-06T20:53:10.294Z",
+    "lastVerified": "2026-12-06T20:53:10.294Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -301,8 +301,8 @@
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-06T13:40:31.335Z",
-    "lastVerified": "2026-12-06T13:40:31.335Z",
+    "lastChecked": "2026-12-06T20:52:56.778Z",
+    "lastVerified": "2026-12-06T20:52:56.778Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -322,22 +322,21 @@
     "lastVerified": "2026-12-06T00:36:21.291Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T19:58:10.864Z",
-    "lastVerified": "2026-12-06T19:58:10.864Z",
+    "lastChecked": "2026-12-06T20:53:06.332Z",
+    "lastVerified": "2026-12-06T20:53:06.332Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "fcfab941ae066be0d15426467a04ed53fca7d5d685711407d5ca7cc75be410ad",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "contentHash": "10efb1dcb9dfeead2f2a76f45df9f349afd2a59b7cb6a007d34d6e91eb76a369",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "951cd575"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "herdrdev-herdr": {
     "name": "herdrdev/herdr",
@@ -2035,8 +2034,8 @@
     "officialUrl": "https://github.com/higress-group/higress",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T20:42:40.565Z",
-    "lastVerified": "2026-12-05T20:42:40.565Z",
+    "lastChecked": "2026-12-06T20:52:54.290Z",
+    "lastVerified": "2026-12-06T20:52:54.290Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-higress-group-higress",
@@ -3833,9 +3832,9 @@
   "gorhom-react-native-bottom-sheet": {
     "name": "react-native-bottom-sheet",
     "officialUrl": "https://github.com/gorhom/react-native-bottom-sheet",
-    "lastChecked": "2026-12-04T01:54:13.115Z",
+    "lastChecked": "2026-12-06T20:52:51.745Z",
     "revisionIdentifier": "9bfbeb52",
-    "lastVerified": "2026-12-04T01:54:13.115Z"
+    "lastVerified": "2026-12-06T20:52:51.745Z"
   },
   "alibaba-sentinel-golang": {
     "name": "sentinel-golang",
@@ -4673,12 +4672,12 @@
     "lastVerified": "2026-12-06T15:02:18.807Z"
   },
   "actix-actix-web": {
-    "name": "actix/actix-web",
+    "name": "actix-web",
     "officialUrl": "https://github.com/actix/actix-web",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-05T12:08:34.807Z",
-    "lastVerified": "2026-12-05T12:08:34.807Z",
+    "lastChecked": "2026-12-06T20:52:46.743Z",
+    "lastVerified": "2026-12-06T20:52:46.743Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-actix-actix-web",
@@ -4687,7 +4686,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "7cc312d6"
   },
   "hf-openai-gpt-oss-120b": {
     "name": "openai/gpt-oss-120b",
@@ -6204,14 +6204,14 @@
     "officialUrl": "https://github.com/ydb-platform/ydb",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-05T19:05:44.329Z",
-    "lastVerified": "2026-12-05T19:05:44.329Z",
+    "lastChecked": "2026-12-06T20:53:05.183Z",
+    "lastVerified": "2026-12-06T20:53:05.183Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ydb-platform-ydb",
-    "contentHash": "b7683223ac6d6242374172e662dac34e71eeef87e2219cf1dbbb919743ed85bd",
+    "contentHash": "a4c4434f9a9f61fa8960e2458ab973764b04c9d71153547747c59dd0c75b9532",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9799,9 +9799,9 @@
   "janreges-siteone-crawler": {
     "name": "siteone-crawler",
     "officialUrl": "https://github.com/janreges/siteone-crawler",
-    "lastChecked": "2026-12-02T17:36:29.546Z",
+    "lastChecked": "2026-12-06T20:52:49.185Z",
     "revisionIdentifier": "f3d967b190",
-    "lastVerified": "2026-12-02T17:36:29.546Z"
+    "lastVerified": "2026-12-06T20:52:49.185Z"
   },
   "jellyfin-swiftfin": {
     "name": "jellyfin/Swiftfin",
