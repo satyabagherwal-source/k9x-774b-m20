@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T01:30:42.391Z",
-  "total_records": 3459,
+  "last_updated": "2026-12-06T01:40:49.203Z",
+  "total_records": 3461,
   "domains": {
     "A": {
       "total": 34,
@@ -1504,7 +1504,7 @@
       ]
     },
     "G": {
-      "total": 559,
+      "total": 561,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2064,7 +2064,9 @@
         "domain_intelligence-architecture-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-unsloth-qwen3-8-27b-gguf-core-invariants",
         "domain_intelligence-architecture-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invariants",
-        "domain_intelligence-architecture-intelligence-clickhouse-clickhouse-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-clickhouse-clickhouse-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-software-mansion-react-native-screens-core-invariants",
+        "domain_intelligence-architecture-intelligence-software-mansion-react-native-screens-learnings-core-i"
       ]
     },
     "H": {
@@ -17318,8 +17320,8 @@
       "title": "Research & Knowledge Intelligence: Bingsu/adetailer Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bingsu-adetailer-research-knowledge-intelligence-bingsu-adetailer-core-invari.md",
       "repository": "Bingsu/adetailer",
-      "content_hash": "5e73f324b7f4d08a4ce3611b8d5a4719cee6c0bd3dae5eefd888e7acc2f82260",
-      "created_at": "2026-12-02T03:24:54.263Z"
+      "content_hash": "80a97bfc360062c620f0eb958fb63dd4b4bde580e2666b47158739f1987bf1fd",
+      "created_at": "2026-12-06T01:40:34.701Z"
     },
     "domain_intelligence-architecture-intelligence-argoproj-argo-events-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-argoproj-argo-events-core-invariants",
@@ -17447,8 +17449,8 @@
       "title": "Research & Knowledge Intelligence: hf-bingsu-adetailer-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bingsu-adetailer-learnings-research-knowledge-intelligence-hf-bingsu-adetaile.md",
       "repository": "hf-bingsu-adetailer-learnings",
-      "content_hash": "9ccaac58edeeff68e0959f3a29e047aa6d28c8c2f3630f12bcef0f523bc9a616",
-      "created_at": "2026-12-02T03:25:13.442Z"
+      "content_hash": "42800b40870b49dd67c0e9ba8386ff732349ef05e5b98d375ac5fcd63773df5e",
+      "created_at": "2026-12-06T01:40:48.057Z"
     },
     "domain_intelligence-architecture-intelligence-argoproj-argo-events-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-argoproj-argo-events-learnings-core-invariants",
@@ -18533,8 +18535,8 @@
       "title": "Architecture Intelligence: meta/folly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-facebook-folly-architecture-intelligence-meta-folly-core-invariants.md",
       "repository": "meta/folly",
-      "content_hash": "3f1db5445021dec0e5bbb871b53bc51362b21c8f88311cfae61da5ad6160944b",
-      "created_at": "2026-12-03T13:17:36.308Z"
+      "content_hash": "a9e68c379409b7bca8473c725fa63eedf766b4776edb97d4e555f37f01a25642",
+      "created_at": "2026-12-06T01:40:38.859Z"
     },
     "domain_intelligence-architecture-intelligence-gkd-kit-gkd-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-gkd-kit-gkd-core-invariants",
@@ -18560,8 +18562,8 @@
       "title": "Architecture Intelligence: facebook-folly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-facebook-folly-learnings-architecture-intelligence-facebook-folly-learnings-core.md",
       "repository": "facebook-folly-learnings",
-      "content_hash": "4aafa1a32f1edcb58f09d416dd6ba4b30596172809b15923714a9259977e655a",
-      "created_at": "2026-12-03T13:17:51.871Z"
+      "content_hash": "20b9e6df1125b57cafe030ba389aa134533fa435aa6a4979203c2c330a84940b",
+      "created_at": "2026-12-06T01:40:47.249Z"
     },
     "DOM-D-5DB2A72D": {
       "record_id": "DOM-D-5DB2A72D",
@@ -59951,6 +59953,24 @@
       "repository": "typewhisper-typewhisper-mac-learnings",
       "content_hash": "775fb534b352960a9a236b1d61e6ca7db4eadfee32cc2140f1d367d80cea4562",
       "created_at": "2026-12-06T00:14:27.323Z"
+    },
+    "domain_intelligence-architecture-intelligence-software-mansion-react-native-screens-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-software-mansion-react-native-screens-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: software-mansion/react-native-screens Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-software-mansion-react-native-screens-architecture-intelligence-software-mansion.md",
+      "repository": "software-mansion/react-native-screens",
+      "content_hash": "28687e0592d6f4ded47089f9fb50496917edc44f2917ccd7e6dd5e70eb1cf433",
+      "created_at": "2026-12-06T01:40:42.417Z"
+    },
+    "domain_intelligence-architecture-intelligence-software-mansion-react-native-screens-learnings-core-i": {
+      "record_id": "domain_intelligence-architecture-intelligence-software-mansion-react-native-screens-learnings-core-i",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: software-mansion-react-native-screens-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-software-mansion-react-native-screens-learnings-architecture-intelligence-softwa.md",
+      "repository": "software-mansion-react-native-screens-learnings",
+      "content_hash": "3503c0686f365c30769365558cc81ca6375e3f3622fe6f572ba2dc4cf2da03ef",
+      "created_at": "2026-12-06T01:40:49.203Z"
     }
   }
 }

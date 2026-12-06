@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-VK5Z",
-    "timestamp": "2026-12-04T07:27:40.247Z",
-    "repository": "aquasecurity/trivy",
-    "learningId": "learn-github-aquasecurity-trivy",
-    "contentHash": "0a9e99ab6b8023b553c262c80ce345c68b4c432b3ae406652d3a4565ddf73d70",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-BAKY",
-    "timestamp": "2026-12-04T07:39:54.322Z",
-    "repository": "LoyalAI/Underdog-Woof",
-    "learningId": "learn-huggingface-conwayresearch-underdog-woof",
-    "contentHash": "00762550b6e3a438460e4e685c3723c2aebe9690cd8d07035c563a5c9c43741e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-BBX9",
-    "timestamp": "2026-12-04T07:39:56.061Z",
-    "repository": "Dicklesworthstone/destructive_command_guard",
-    "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
-    "contentHash": "aed0d60985156c960d719022ac9d94d477103ff513fc53d89b2a5739cdebe361",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-BJC5",
     "timestamp": "2026-12-04T07:40:05.669Z",
     "repository": "pulumi/pulumi",
@@ -7490,6 +7445,51 @@
     "repository": "apache/arrow",
     "learningId": "learn-github-apache-arrow",
     "contentHash": "e6665e7e9abe423452aaa9b51e15025808e49f9d9f771885297ed8f3778a2f58",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-CW60",
+    "timestamp": "2026-12-06T01:40:34.392Z",
+    "repository": "Bingsu/adetailer",
+    "learningId": "learn-huggingface-bingsu-adetailer",
+    "contentHash": "7ae168df75d1cff303f7b28fedcf5031cb7e25f7def59fdfa19fa0b7443641a5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-CZ5W",
+    "timestamp": "2026-12-06T01:40:38.276Z",
+    "repository": "meta/folly",
+    "learningId": "learn-github-meta-folly",
+    "contentHash": "53c959df3b62da155722aa00e62f4e222cf7f0d68b27a187ead9b084ebec72e4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-D1X8",
+    "timestamp": "2026-12-06T01:40:41.852Z",
+    "repository": "software-mansion/react-native-screens",
+    "learningId": "learn-github-software-mansion-react-native-screens",
+    "contentHash": "4a44b65440fd1ce01544403f9436b2629a86c88a03a87063ade24d00494859a4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

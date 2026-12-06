@@ -35,8 +35,8 @@
     "sourceUrl": "https://huggingface.co/Bingsu/adetailer",
     "sourceVersion": "hf-bingsu-adetailer",
     "license": "Open-Source",
-    "contentHash": "a54d1de28513f47d7c8e5c4b1dcaa97d09d033936d7ddb6e935486761e6d111d",
-    "lastHarvestedAt": "2026-12-02T03:24:54.005Z",
+    "contentHash": "7ae168df75d1cff303f7b28fedcf5031cb7e25f7def59fdfa19fa0b7443641a5",
+    "lastHarvestedAt": "2026-12-06T01:40:34.397Z",
     "learningId": "learn-huggingface-bingsu-adetailer"
   },
   "hf-lilylilith-qi_2.1_anyangle": {
@@ -7663,10 +7663,10 @@
     "repository": "meta/folly",
     "platform": "github",
     "sourceUrl": "https://github.com/facebook/folly",
-    "sourceVersion": "edf4ac3b",
+    "sourceVersion": "e19fa130",
     "license": "Apache-2.0",
-    "contentHash": "2d08ba34ebceb6a05b9b2ffe5cd20f6e665d0e267720d3b6236437647cd010b6",
-    "lastHarvestedAt": "2026-12-04T21:09:03.011Z",
+    "contentHash": "53c959df3b62da155722aa00e62f4e222cf7f0d68b27a187ead9b084ebec72e4",
+    "lastHarvestedAt": "2026-12-06T01:40:38.282Z",
     "learningId": "learn-github-meta-folly"
   },
   "kotlin-kmp-production-sample": {
@@ -8463,10 +8463,10 @@
     "repository": "software-mansion/react-native-screens",
     "platform": "github",
     "sourceUrl": "https://github.com/software-mansion/react-native-screens",
-    "sourceVersion": "9d848775",
+    "sourceVersion": "ad6f2c68",
     "license": "MIT",
-    "contentHash": "f78d1bbbc916e6db41642ab5bf0bf3213e149c918a6fba15a1c01e29afecbec9",
-    "lastHarvestedAt": "2026-12-03T11:34:13.313Z",
+    "contentHash": "4a44b65440fd1ce01544403f9436b2629a86c88a03a87063ade24d00494859a4",
+    "lastHarvestedAt": "2026-12-06T01:40:41.857Z",
     "learningId": "learn-github-software-mansion-react-native-screens"
   },
   "speedyapply-jobspy": {

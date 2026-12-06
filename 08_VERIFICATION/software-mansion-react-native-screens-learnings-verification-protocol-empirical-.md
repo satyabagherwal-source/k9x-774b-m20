@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T11:34:21.706Z",
+  "timestamp": "2026-12-06T01:40:48.778Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-software-mansion-react-native-screens-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [software-mansion-react-native-screens-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T11:34:21.706Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T01:40:48.778Z`  
 > **Learning ID**: `LEARN-EVO-software-mansion-react-native-screens-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-screens-learnings.md`  
 > **Source**: github ([https://github.com/software-mansion/react-native-screens](https://github.com/software-mansion/react-native-screens))  
-> **Source Version**: `9d848775`  
+> **Source Version**: `ad6f2c68`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T11:34:11.826Z  
+> **Timestamp**: 2026-12-06T01:40:40.361Z  
 > **Learning ID**: `learn-github-software-mansion-react-native-screens`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-screens-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/software-mansion/react-native-screens](https://github.com/software-mansion/react-native-screens))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T11:34:11.821Z  
+> **Harvest Timestamp**: 2026-12-06T01:40:40.354Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -390,15 +390,13 @@ interface SafeAreaProvider {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5434** (2026-12-02): **docs: bump minimal supported RN version to 0.86 (#5433)**
-  *Symptoms*: ## Description  Backport of #5433 to `v4-main`.  Since 4.31.0 the minimal supported `react-native` version is 0.86.  Draft until #5433 is merged.  ## Changes  Same as #5433: new row `4.31.0+` → `0.86.0+` in the "Support for Fabric" table of `README.md`. The cherry-pick applied without conflicts.  ## Test plan  Docs only, nothing to run.  ## Checklist  - [ ] Included code example that can be used to test this change. - [ ] For visual changes, included screenshots / GIFs / recordings documenting the change. - [ ] For API changes, updated relevant public types. - [ ] Ensured that CI passes  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #5465** (2026-12-04): **chore: bump version to 4.31.0**
+  *Symptoms*: ## Description  This PR merely bumps the version to the desired one in package.json, so that it is possible to publish the package.  > [!note] > We should edit our release guide, which claims that this step is optional. It is not. The publish workflow [will fail](https://github.com/software-mansion/react-native-screens/actions/runs/47355582795) if the version is not bumped.  
   **Post-Mortem & Fix Analysis**:
   > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- This is an auto-generated comment: skip review by coderabbit.ai -->  > [!IMPORTANT] > ## Review skipped >  > Auto reviews are disabled on base/target branches other than the default branch. >  >  >  > Please check the settings in the CodeRabbit UI or the `.coderabbit.yaml` file in this repository. To trigger a single review, invoke the `@coderabbitai review` command. >  > <details> > <summary><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg" width="16" height="16" align="absmiddle" alt=""></picture> Run configuration</strong></summary> > <dl> > <dd> > <br> >  > - **Source mode**: Auto > - **Repository**: Unavailable > - **Branch**: Unavailable > - **File**: No confi
 
-- **Issue #5433** (2026-12-02): **docs: bump minimal supported RN version to 0.86**
-  *Symptoms*: ## Description  Since 4.31.0 the minimal supported `react-native` version is 0.86.  The latest stable `react-native` is 0.88, so the declared range is 0.88, 0.87, 0.86. The library likely still works on lower versions, but we do not test outside the declared range.  Same kind of change as #4302. `peerDependencies` no longer pins a `react-native` range, so this time only the README changes.  ## Changes  - `README.md`: new row `4.31.0+` → `0.86.0+` in the "Support for Fabric" table.  ## Test plan  Docs only, nothing to run.  ## Checklist  - [ ] Included code example that can be used to test this change. - [ ] For visual changes, included screenshots / GIFs / recordings documenting the change. - [ ] For API changes, updated relevant public types. - [ ] Ensured that CI passes  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/software-mansion/react-native-screens/pull/5433?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  <de
+- **Issue #5459** (2026-12-04): **chore: backport changes from main for 4.31.0**
+  *Symptoms*: ## Description  Backports to `v4-main` the 26 PRs merged to `main` with the `action:backport-to-v4` label. This is the first step of the 4.31.0 release.  - One commit per PR, in the order the PRs landed on `main`. - One more commit at the end patches the #4474 backport for v4 (see "v4-only patch commit"). From now on, post-pick patches go in separate commits like this one, instead of being squashed into the picks. - Each commit was made with `git cherry-pick -x` (rename detection on). Its message is `main`'s message verbatim, followed by `(cherry picked from commit <main sha>)`. Authors and author dates are kept. - Each commit that differs from `main` beyond file paths ends with one or more `Backport note:` lines. The "Changes" section lists every difference. - The 26 source PRs are already relabeled from `action:backport-to-v4` to `backported-to-v4`.  ## Changes  ### How the commits were compared with `main`  For each PR I compared the lines its `main` commit adds and removes with the lines its v4 commit adds and removes, file by file. Context lines and line numbers were ignored, and files were matched across the moved paths:  | `main` | `v4-main` | | --- | --- | | `ios/legacy/`, `ios/core/common/RNSEnums.h`, `ios/legacy/RNSLegacyEnums.h` | `ios/`, `ios/RNSEnums.h` | | `ios/react/containers/tabs/…`, `ios/core/containers/tabs/…` | `ios/tabs/…`, `ios/conversion/…` | | `ios/core/containers/split/`, `ios/react/containers/split/` | `ios/gamma/split/` | | Android packages `…rnscre
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -415,587 +413,164 @@ interface SafeAreaProvider {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a98fa951` (2026-12-01)
-**Commit Message**: fix(iOS, Sheet v5): fitToContents sheet does not ignore the initial height of its content (#5370)
+### Incident Patch 1: `ec3db1ce` (2026-12-03)
+**Commit Message**: fix(iOS, Sheet v5): move iOS-only props of Modal, FormSheet and PageSheet under the ios key (#5422)
 
 ## Description
 
-On iOS a `fitToContents` sheet opens at its maximum height when the
-height of its content does not change after the sheet is presented, and
-it stays there until the content height changes for the first time. The
-same happens when `detents` are switched to `fitToContents` while the
-sheet is presented: the sheet grows to its maximum height.
+`Modal` (#5386) declares `backgroundEffect` at the top level of
+`ModalProps`, but since #5341 `SheetBase` reads it from `ios`. The value
+is never resolved and reaches the native host as is, so `Modal` ignores
+a `{ type: 'color' }` or `{ type: 'blur' }` effect and shows the default
+material.
 
-The content height reaches the sheet through
-`RNSSheetContentWrapperComponentView`, which reports it to its delegate
-whenever it changes. Fabric lays a view out before it mounts it in its
-parent and `RNSSheetHostComponentView` becomes the wrapper's delegate
-only when the wrapper is mounted. The first height is therefore reported
-while the wrapper has no delegate, the host keeps a content height of 0,
-and the `fitToContents` detent falls back to the maximum detent height.
-
-Same approach as for v4:
-https://github.com/software-mansion/react-native-screens/blob/main/ios/legacy/RNSScreen.mm#L499-L500
+`prefersEdgeAttachedInCompactHeight` is iOS-only as well (the Android
+setter is a no-op), but it stayed in the shared props of all three
+sheets. This PR applies the `ios` key convention from #5341 to both.
 
 ## Changes
 
-- `RNSSheetContentWrapperComponentView` gets `triggerDelegateUpdate`,
-which notifies the delegate with the current content heig
+- `Modal`: new `ModalPropsBase` and `ModalPropsIOS`
+(`Modal.ios.types.ts`). `backgroundEffect` → `ios.backgroundEffect`;
+`ModalBackgroundEffect` moves to the iOS types.
+- `FormSheet`, `PageSheet`, `Modal`:
+`prefersEdgeAttachedInCompactHeight` →
+`ios.prefersEdgeAttachedInCompactHeight`.
+- Examples in `apps/` updated.
 
-**File**: `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-fit-to-contents/index.tsx` (modified, +44/-0)
+## Test plan
+
+- iPad Pro 11-inch (M5), iOS 27.3: `Modal` with `backgroundEffect: {
+type: 'color', color: 'red' }` shows the default material with the
+top-level prop on `main`, and a red sheet with `ios.backgroundEffect`.
+- iPhone 17, iOS 27.3, landscap
+
+**File**: `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-edge-attached-compact-height-ios/index.tsx` (modified, +1/-1)
 ```diff
-@@ -9,6 +9,9 @@ function TestFormSheetFitToContents() {
-   const [isOpen, setIsOpen] = useState(false);
-   const [isExpanded, setIsExpanded] = useState(false);
-   const [isGrabberVisible, setIsGrabberVisible] = useState(false);
-+  const [isFixedHeightSheetOpen, setIsFixedHeightSheetOpen] = useState(false);
-+  const [isFixedHeightSheetFitToContents, setIsFixedHeightSheetFitToContents] =
-+    useState(true);
- 
-   const handleDismiss = () => {
-     setIsOpen(false);
-@@ -22,6 +25,12 @@ function TestFormSheetFitToContents() {
-         color={Colors.primary}
-         onPress={() => setIsOpen(true)}
-       />
-+      <View style={styles.spacing} />
-+      <Button
-+        title="Open FormSheet (fixed-height content)"
-+        color={Colors.primary}
-+        onPress={() => setIsFixedHeightSheetOpen(true)}
-+      />
-       <FormSheet
+@@ -48,7 +48,7 @@ function TestFormSheetEdgeAttachedCompactHeight() {
          isOpen={isOpen}
-         onNativeDismiss={handleDismiss}
-@@ -69,6 +78,34 @@ function TestFormSheetFitToContents() {
-           />
-         </View>
-       </FormSheet>
-+      <FormSheet
-+        isOpen={isFixedHeightSheetOpen}
-+        onNativeDismiss={() => setIsFixedHeightSheetOpen(false)}
-+        detents={isFixedHeightSheetFitToContents ? 'fitToContents' : [0.6]}>
-+        <View style={styles.fixedHeightSheetContent}>
-+          <Text style={styles.sheetTitle}>Fixed-height content</Text>
-+
-+          <Button
-+            title={
-+              isFixedHeightSheetFitToContents
-+                ? 'Use 0.6 Detent'
-+                : 'Use fitToContents'
-+            }
-+            color={Colors.primary}
-+            onPress={() =>
-+              setIsFixedHeightSheetFitToContents(
-+                !isFixedHeightSheetFitToContents,
-+              )
-+            }
-+          />
-+
-+          <Button
-+            title="Dismiss from JS"
-+            color={Colors.primary}
-+            onPress={() => setIsFixedHeightSheetOpen(false)}
-+          />
-+        </View>
-+      </FormSheet>
-     </View>
-   );
- }
-@@ -92,6 +129,13 @@ const styles = StyleSheet.create({
-     justifyContent: 'center',
-     alignItems: 'center',
-   },
-+  fixedHeightSheetContent: {
-+    height: 240,
-+    backgroundColor: Colors.background,
-+    padding: 24,
-+    justifyContent: 'space-between',
-+    alignItems: 'center',
-+  },
-   sheetTitle: {
-     fontSize: 22,
-     fontWeight: '600',
+         onNativeDismiss={close}
+         prefersGrabberVisible
+-        prefersEdgeAttachedInCompactHeight={edgeAttached}>
++        ios={{ prefersEdgeAttachedInCompactHeight: edgeAttached }}>
+         <View style={styles.sheetContent}>
+           <Text style={styles.sheetTitle}>FormSheet content</Text>
+           <EdgeAttachedSwitch
 ```
 
-**File**: `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-fit-to-contents/scenario.md` (modified, +25/-1)
+**File**: `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-edge-attached-compact-height-ios/scenario-description.ts` (modified, +1/-1)
 ```diff
-@@ -35,7 +35,7 @@ Verify `detents="fitToContents"` of the `FormSheet` component. This test ensures
- 
- 1. Launch the app and navigate to the **Fit To Contents** screen.
- 
--   - [ ] The host screen shows the "Open FormSheet" button.
-+   - [ ] The host screen shows the "Open FormSheet" and "Open FormSheet (fixed-height content)" buttons.
- 
- ---
- 
-@@ -89,3 +89,27 @@ Verify `detents="fitToContents"` of the `FormSheet` component. This test ensures
- 1. Tap "Dismiss from JS" (or swipe the sheet down).
- 
-    - [ ] The sheet dismisses and the host screen is undimmed; "Open FormSheet" is pressable again.
-+
-+---
-+
-+### Fixed-height content
-+
-+1. Tap "Open FormSheet (fixed-height content)".
-+
-+   - [ ] The sheet presents with a height matching its content: the "Fixed-height content" title is at the top of the sheet and "Dismiss from JS" at the bottom of its content. The sheet does not open at its maximum height.
-+
-+2. Tap "Use 0.6 Detent".
-+
-+   - [ ] The sheet grows to 0.6 of the available height. The content stays at the top of the sheet and the button now reads "Use fitToContents".
-+
-+3. Tap "Use fitToContents".
-+
-+   - [ ] The sheet shrinks back to the height of its content. The button reads "Use 0.6 Detent".
-+
-+4. Tap "Dismiss from JS", then tap "Open FormSheet (fixed-height content)" again.
-+
-+   - [ ] The sheet presents with a height matching its content again.
-+
-+5. Tap "Dismiss from JS".
-+
-+   - [ ] The sheet dismisses and the host screen is undimmed.
+@@ -4,7 +4,7 @@ export const scenarioDescription: ScenarioDescription = {
+   name: 'Edge Attached In Compact Height (iOS)',
+   key: 'test-form-sheet-edge-attached-compact-height-ios',
+   details:
+-    'prefersEdgeAttachedInCompactHeight: in iPhone landscape the sheet fills the screen when off and stays attached to the bottom edge when on, also when changed while presented.',
++    'ios.prefersEdgeAttachedInCompactHeight: in iPhone landscape the sheet fills the screen when off and stays attached to the bottom edge when on, also when changed while presented.',
+   platforms: ['ios'],
+   devices: ['iphone'],
+   osVersions: {
 ```
 
-**File**: `apps/src/tests/single-feature-tests/page-sheet/test-page-sheet-fit-to-contents/index.tsx` (modified, +44/-0)
+**File**: `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-edge-attached-compact-height-ios/scenario.md` (modified, +5/-4)
 ```diff
-@@ -9,6 +9,9 @@ function TestPageSheetFitToContents() {
-   const [isOpen, setIsOpen] = useState(false);
-   const [isExpanded, setIsExpanded] = useState(false);
-   const [isGrabberVisible, setIsGrabberVisible] = useState(false);
-+  const [isFixedHeightSheetOpen, setIsFixedHeightSheetOpen] = useState(false);
-+  const [isFixedHeightSheetFitToContents, setIsFixedHeightSheetFitToContents] =
-+    useState(true);
- 
-   const handleDismiss = () => {
-     setIsOpen(false);
-@@ -22,6 +25,12 @@ function TestPageSheetFitToContents() {
-         color={Colors.primary}
-         onPress={() => setIsOpen(true)}
-       />
-+      <View style={styles.spacing} />
-+      <Button
-+        title="Open PageSheet (fixed-height content)"
-+        color={Colors.primary}
-+        onPress={() => setIsFixedHeightSheetOpen(true)}
-+      />
-       <PageSheet
-         isOpen={isOpen}
-         onNativeDismiss={handleDismiss}
-@@ -69,6 +78,34 @@ function TestPageSheetFitToContents() {
-           />
-         </View>
-       </PageSheet>
-+      <PageSheet
-+        isOpen={isFixedHeightSheetOpen}
-+        onNativeDismiss={() => setIsFixedHeightSheetOpen(false)}
-+        detents={isFixedHeightSheetFitToContents ? 'fitToContents' : [0.6]}>
-+        <View style={styles.fixedHeightSheetContent}>
-+          <Text style={styles.sheetTitle}>Fixed-height content</Text>
-+
-+          <Button
-+            title={
-+              isFixedHeightSheetFitToContents
-+                ? 'Use 0.6 Detent'
-+                : 'Use fitToContents'
-+            }
-+            color={Colors.primary}
-+            onPress={() =>
-+              setIsFixedHeightSheetFitToContents(
-+                !isFixedHeightSheetFitToContents,
-+              )
-+            }
-+          />
-+
-+          <Button
-+            title="Dismiss from JS"
-+            color={Colors.primary}
-+            onPress={() => setIsFixedHeightSheetOpen(false)}
-+          />
-+        </View>
-+      </PageSheet>
-     </View>
-   );
- }
-@@ -92,6 +129,13 @@ const styles = StyleSheet.create({
-     justifyContent: 'center',
-     alignItems: 'center',
-   },
-+  fixedHeightSheetContent: {
-+    height: 240,
-+    backgroundColor: Colors.background,
-+    padding: 24,
-+    justifyContent: 'space-between',
-+    alignItems: 'center',
-+  },
-   sheetTitle: {
-     fontSize: 22,
-     fontWeight: '600',
-```
-
-**File**: `apps/src/tests/single-feature-tests/page-sheet/test-page-sheet-fit-to-contents/scenario.md` (modified, +25/-1)
-```diff
-@@ -33,7 +33,7 @@ Verify `detents="fitToContents"` of the `PageSheet` component. This test ensures
- 
- 1. Launch the app and navigate to the **Fit To Contents** screen.
- 
--   - [ ] The host screen shows the "Open PageSheet" button.
-+   - [ ] The host screen shows the "Open PageSheet" and "Open PageSheet (fixed-height content)" buttons.
- 
- ---
- 
-@@ -87,3 +87,27 @@ Verify `detents="fitToContents"` of the `PageSheet` component. This test ensures
- 1. Tap "Dismiss from JS" (or swipe the sheet down).
- 
-    - [ ] The sheet dismisses and the host screen is undimmed; "Open PageSheet" is pressable again.
-+
-+---
-+
-+### Fixed-height content
-+
-+1. Tap "Open PageSheet (fixed-height content)".
-+
-+   - [ ] The sheet presents with a height matching its content: the "Fixed-height content" title is at the top of the sheet and "Dismiss from JS" at the bottom of its content. The sheet does not open at its maximum height.
-+
-+2. Tap "Use 0.6 Detent".
-+
-+   - [ ] The sheet grows to 0.6 of the available height. The content stays at the top of the sheet and the button now reads "Use fitToContents".
-+
-+3. Tap "Use fitToContents".
-+
-+   - [ ] The sheet shrinks back to the height of its content. The button reads "Use 0.6 Detent".
-+
-+4. Tap "Dismiss from JS", then tap "Open PageSheet (fixed-height content)" again.
-+
-+   - [ ] The sheet presents with a height matching its content again.
-+
-+5. Tap "Dismiss from JS".
-+
-+   - [ ] The sheet dismisses and the host screen is undimmed.
-```
-
-**File**: `ios/react/modals/sheet/RNSSheetContentWrapperComponentView.h` (modified, +5/-0)
-```diff
-@@ -9,6 +9,11 @@ NS_ASSUME_NONNULL_BEGIN
- 
- @property (nonatomic, weak, nullable) id<RNSSheetContentWrapperDelegate> delegate;
- 
-+/**
-+ * Call this method to notify the delegate with the most recent contents height set by React.
-+ */
-+- (void)triggerDelegateUpdate;
-+
- @end
- 
- NS_ASSUME_NONNULL_END
-```
-
-**File**: `ios/react/modals/sheet/RNSSheetContentWrapperComponentView.mm` (modified, +5/-0)
-```diff
-@@ -38,6 +38,11 @@ - (void)updateLayoutMetrics:(const react::LayoutMetrics &)layoutMetrics
-   }
- }
- 
-+- (void)triggerDelegateUpdate
-+{
-+  [_delegate contentWrapper:self didChangeReactContentsHeight:self.frame.size.height];
-+}
-+
- + (BOOL)shouldBeRecycled
- {
-   return NO;
-```
-
-**File**: `ios/react/modals/sheet/RNSSheetHostComponentView.mm` (modified, +4/-1)
-```diff
-@@ -224,7 +224,10 @@ - (void)mountChildComponentView:(UIView<RCTComponentViewProtocol> *)childCompone
-   // Assuming that for `fitToContents` the RNSSheetContentWrapperComponentView will be a direct child of
-   // RNSSheetHostComponentView.
-   if ([childComponentView isKindOfClass:[RNSSheetContentWrapperComponentView class]]) {
--    ((RNSSheetContentWrapperComponentView *)childComponentView).delegate = self;
-+    RNSSheetContentWrapperComponentView *contentWrapper = (RNSSheetContentWrapperComponentView *)childComponentView;
-+    contentWrapper.delegate = self;
-+    // Fabric lays the wrapper out before mounting it here, so its first height was reported while it had no delegate.
-+    [contentWrapper triggerDelegateUpdate];
-   }
- }
- 
-```
-
----
-
-### Incident Patch 2: `15813bd6` (2026-12-01)
-**Commit Message**: fix(Android, FormSheet): snap back on swipe down with preventNativeDismiss (#5259)
-
-## Description
-
-On Android, swiping down a `FormSheet` with `preventNativeDismiss` moved
-the sheet fully off screen and dropped the dimming, then slid it back up
-about 0.4 s later. The events were correct, but users saw a full close
-and reopen. iOS handles the same swipe by springing the sheet back.
-
-Cause: the sheet's `BottomSheetBehavior` is always hideable, so Material
-settled the released sheet in `STATE_HIDDEN` first. Only then did the
-dialog call `cancel()`, which we intercepted to emit
-`onNativeDismissPrevented` and restore the last stable detent.
-
-Closes #5244.
-
-## Changes
-
-- `SheetBehaviorController` classifies each release of the sheet once.
-It records the sheet's position when the state goes from `DRAGGING` to
-`SETTLING` and checks the first slide frame after it. If the sheet moves
-down below its lowest detent, Material is hiding it and the new
-`onHideAttempt` hook runs. When dismissal is prevented, the sheet is
-sent back to its last stable detent and `onNativeDismissPrevented`
-fires. Material still makes its usual release decision, so a short drag
-that would not have dismissed the sheet 
-
-**File**: `android/src/main/java/com/swmansion/rnscreens/core/modals/sheet/coordinator/SheetBehaviorController.kt` (modified, +30/-1)
-```diff
-@@ -14,13 +14,28 @@ internal class SheetBehaviorController(
-     private var currentDetentsCount: Int = 1
-     private var lastEmittedDetentIndex: Int = SHEET_UNKNOWN_DETENT_INDEX
-     private var lastStableState: Int = BottomSheetBehavior.STATE_COLLAPSED
-+    private var lastState: Int = behavior.state
-+
-+    // Top of the sheet at the moment the user released it, kept until the first frame of the settle.
-+    // Material doesn't expose the state it settles to, but that frame shows which way the sheet goes.
-+    private var sheetTopOnRelease: Int? = null
-+
-+    /**
-+     * Invoked once Material starts sliding a released sheet below its lowest detent to hide it, e.g. after a swipe down.
-+     * Return `true` to cancel hiding - the sheet settles back at its last stable detent.
-+     */
-+    internal var onHideAttempt: (() -> Boolean)? = null
- 
-     private val bottomSheetCallback =
-         object : BottomSheetBehavior.BottomSheetCallback() {
-             override fun onStateChanged(
-                 bottomSheet: View,
-                 newState: Int,
-             ) {
-+                val isRelease =
-+                    lastState == BottomSheetBehavior.STATE_DRAGGING && newState == BottomSheetBehavior.STATE_SETTLING
-+                sheetTopOnRelease = if (isRelease) bottomSheet.top else null
-+                lastState = newState
-                 rememberStateIfStable(newState)
- 
-                 val index = mapStateToDetentIndex(newState)
-@@ -33,7 +48,18 @@ internal class SheetBehaviorController(
-             override fun onSlide(
-                 bottomSheet: View,
-                 slideOffset: Float,
--            ) = Unit
-+            ) {
-+                val topOnRelease = sheetTopOnRelease ?: return
-+                sheetTopOnRelease = null
-+
-+                // Only hiding settles the sheet downwards below its lowest detent. Material reports
-+                // STATE_HIDDEN only after the sheet left the screen.
-+                val isHiding = bottomSheet.top > topOnRelease && (behavior.skipCollapsed || slideOffset < 0f)
-+
-+                if (isHiding && onHideAttempt?.invoke() == true) {
-+                    behavior.state = lastStableState
-+                }
-+            }
-         }
- 
-     init {
-@@ -138,6 +164,9 @@ internal class SheetBehaviorController(
-                 )
-             }
-         }
-+
-+        // Material doesn't notify callbacks about a state set before the sheet is laid out.
-+        rememberStateIfStable(behavior.state)
-     }
- 
-     private fun configureFitToContents(
-```
-
-**File**: `android/src/main/java/com/swmansion/rnscreens/core/modals/sheet/coordinator/SheetNativeDismissCoordinator.kt` (modified, +7/-0)
-```diff
-@@ -25,10 +25,17 @@ internal class SheetNativeDismissCoordinator(
-     internal fun setup() {
-         dialog.cancelRequestInterceptor = this
-         dialog.onBackPressedDispatcher.addCallback(preventNativeDismissBackPressCallback)
-+        behaviorController?.onHideAttempt = {
-+            if (shouldPreventDismiss) {
-+                onDismissPrevented()
-+            }
-+            shouldPreventDismiss
-+        }
-     }
- 
-     internal fun destroy() {
-         dialog.cancelRequestInterceptor = null
-+        behaviorController?.onHideAttempt = null
-         preventNativeDismissBackPressCallback.remove()
-     }
- 
-```
-
-**File**: `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-prevent-native-dismiss/index.tsx` (modified, +37/-3)
-```diff
-@@ -11,13 +11,25 @@ import {
- import { FormSheet } from 'react-native-screens';
- import { createScenario } from '@apps/tests/shared/helpers';
- import { Colors } from '@apps/shared/styling';
-+import { SettingsPicker } from '@apps/shared/SettingsPicker';
- import { scenarioDescription } from './scenario-description';
- 
-+type DetentsKey = '[0.5, 1.0]' | '[1.0]' | 'fitToContents';
-+
-+const DETENTS: Record<DetentsKey, number[] | 'fitToContents'> = {
-+  '[0.5, 1.0]': [0.5, 1.0],
-+  '[1.0]': [1.0],
-+  fitToContents: 'fitToContents',
-+};
-+
- function TestFormSheetPreventNativeDismiss() {
-   const [isOpen, setIsOpen] = useState(false);
-   const [preventDismiss, setPreventDismiss] = useState(true);
-+  const [detentsKey, setDetentsKey] = useState<DetentsKey>('[0.5, 1.0]');
-+  const [preventedCount, setPreventedCount] = useState(0);
- 
-   const handleDismissPrevented = () => {
-+    setPreventedCount(count => count + 1);
-     Alert.alert(
-       'Dismissal Prevented',
-       'Native dismissal is currently disabled. Please use the button to close the sheet.',
-@@ -42,20 +54,39 @@ function TestFormSheetPreventNativeDismiss() {
- 
-       <View style={styles.spacing} />
- 
-+      <SettingsPicker<DetentsKey>
-+        label="detents"
-+        value={detentsKey}
-+        onValueChange={setDetentsKey}
-+        items={Object.keys(DETENTS) as DetentsKey[]}
-+      />
-+
-+      <View style={styles.spacing} />
-+
-       <Button
-         title="Open FormSheet"
-         color={Colors.primary}
--        onPress={() => setIsOpen(true)}
-+        onPress={() => {
-+          setPreventedCount(0);
-+          setIsOpen(true);
-+        }}
-       />
- 
-       <FormSheet
-         isOpen={isOpen}
-         onNativeDismiss={() => setIsOpen(false)}
-         onNativeDismissPrevented={handleDismissPrevented}
--        detents={[0.5, 1.0]}
-+        detents={DETENTS[detentsKey]}
-         preventNativeDismiss={preventDismiss}>
--        <View style={styles.sheetContainer}>
-+        <View
-+          style={[
-+            styles.sheetContainer,
-+            detentsKey === 'fitToContents' && styles.fitToContents,
-+          ]}>
-           <Text style={styles.sheetTitle}>FormSheet Content</Text>
-+          <Text style={styles.statusText}>
-+            Dismissals prevented: {preventedCount}
-+          </Text>
-           <Text style={styles.instruction}>
-             {preventDismiss
-               ? 'Try swiping down or tapping the backdrop to dismiss. It should show an Alert.'
-@@ -109,6 +140,9 @@ const styles = StyleSheet.create({
-     padding: 24,
-     alignItems: 'center',
-   },
-+  fitToContents: {
-+    flex: 0,
-+  },
-   sheetTitle: {
-     fontSize: 22,
-     fontWeight: '600',
-```
-
-**File**: `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-prevent-native-dismiss/scenario.md` (modified, +29/-3)
-```diff
-@@ -21,7 +21,7 @@
+@@ -17,10 +17,11 @@
  
  ## Description
  
--Verify the `preventNativeDismiss` property and the `onNativeDismissPrevented` event of the `FormSheet` component with detents `[0.5, 1.0]`. When the property is `true`, the sheet cannot be dismissed natively (swipe down, backdrop tap, and on Android the system back gesture); each attempt fires `onNativeDismissPrevented`, which the scenario surfaces as a "Dismissal Prevented" alert. Dragging between detents and dismissing from JS still work. When the property is `false`, native dismissal works and no event is fired.
-+Verify the `preventNativeDismiss` property and the `onNativeDismissPrevented` event of the `FormSheet` component with detents `[0.5, 1.0]`, `[1.0]` and `fitToContents`. When the property is `true`, the sheet cannot be dismissed natively (swipe down, backdrop tap, and on Android the system back gesture); each attempt fires `onNativeDismissPrevented`, which the scenario surfaces as a "Dismissal Prevented" alert and counts in the sheet. Dragging between detents and dismissing from JS still work. When the property is `false`, native dismissal works and no event is fired.
+-Verify the `prefersEdgeAttachedInCompactHeight` prop of `FormSheet`. On iPhone
+-in landscape, the sheet fills the screen when the prop is off and stays attached
+-to the bottom edge, as wide as the safe area, when it is on, also when the prop
+-changes while the sheet is open. In portrait the prop has no visible effect.
++Verify the `ios.prefersEdgeAttachedInCompactHeight` prop of `FormSheet`. On
++iPhone in landscape, the sheet fills the screen when the prop is off and stays
++attached to the bottom edge, as wide as the safe area, when it is on, also when
++the prop changes while the sheet is open. In portrait the prop has no visible
++effect.
+ 
+ ## Steps
+ 
+```
+
+**File**: `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-preferred-content-size-ios/index.tsx` (modified, +1/-1)
+```diff
+@@ -108,8 +108,8 @@ function TestFormSheetPreferredContentSize() {
+       <FormSheet
+         isOpen={isOpen}
+         onNativeDismiss={() => setIsOpen(false)}
+-        prefersEdgeAttachedInCompactHeight
+         ios={{
++          prefersEdgeAttachedInCompactHeight: true,
+           preferredContentSize: customSize ? CUSTOM_SIZE : undefined,
+           widthFollowsPreferredContentSizeWhenEdgeAttached: widthFollows,
+         }}>
+```
+
+**File**: `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-preferred-content-size-ios/scenario.md` (modified, +1/-1)
+```diff
+@@ -22,7 +22,7 @@ Verify the `ios.preferredContentSize` and
+ `ios.widthFollowsPreferredContentSizeWhenEdgeAttached` props of `FormSheet`.
+ On iPad, a custom size of `400 x 300` resizes the centered panel, also while it
+ is open. On iPhone in landscape, where the sheet stays attached to the bottom
+-edge (`prefersEdgeAttachedInCompactHeight` is on), the sheet takes the
++edge (`ios.prefersEdgeAttachedInCompactHeight` is on), the sheet takes the
+ preferred width only when "Width follows (iPhone landscape)" is on.
  
  ## Note
+```
+
+**File**: `apps/src/tests/single-feature-tests/page-sheet/test-page-sheet-edge-attached-compact-height-ios/index.tsx` (modified, +1/-1)
+```diff
+@@ -48,7 +48,7 @@ function TestPageSheetEdgeAttachedCompactHeight() {
+         isOpen={isOpen}
+         onNativeDismiss={close}
+         prefersGrabberVisible
+-        prefersEdgeAttachedInCompactHeight={edgeAttached}>
++        ios={{ prefersEdgeAttachedInCompactHeight: edgeAttached }}>
+         <View style={styles.sheetContent}>
+           <Text style={styles.sheetTitle}>PageSheet content</Text>
+           <EdgeAttachedSwitch
+```
+
+**File**: `apps/src/tests/single-feature-tests/page-sheet/test-page-sheet-edge-attached-compact-height-ios/scenario-description.ts` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@ export const scenarioDescription: ScenarioDescription = {
+   name: 'Edge Attached In Compact Height (iOS)',
+   key: 'test-page-sheet-edge-attached-compact-height-ios',
+   details:
+-    'prefersEdgeAttachedInCompactHeight: in iPhone landscape the sheet fills the screen when off and stays attached to the bottom edge when on, also when changed while presented.',
++    'ios.prefersEdgeAttachedInCompactHeight: in iPhone landscape the sheet fills the screen when off and stays attached to the bottom edge when on, also when changed while presented.',
+   platforms: ['ios'],
+   devices: ['iphone'],
+   osVersions: {
+```
+
+**File**: `apps/src/tests/single-feature-tests/page-sheet/test-page-sheet-edge-attached-compact-height-ios/scenario.md` (modified, +5/-4)
+```diff
+@@ -17,10 +17,11 @@
  
-@@ -34,7 +34,7 @@ Verify the `preventNativeDismiss` property and the `onNativeDismissPrevented` ev
+ ## Description
  
- 1. Launch the app and navigate to the **Prevent Native Dismiss** screen.
+-Verify the `prefersEdgeAttachedInCompactHeight` prop of `PageSheet`. On iPhone
+-in landscape, the sheet fills the screen when the prop is off and stays attached
+-to the bottom edge, as wide as the safe area, when it is on, also when the prop
+-changes while the sheet is open. In portrait the prop has no visible effect.
++Verify the `ios.prefersEdgeAttachedInCompactHeight` prop of `PageSheet`. On
++iPhone in landscape, the sheet fills the screen when the prop is off and stays
++attached to the bottom edge, as wide as the safe area, when it is on, also when
++the prop changes while the sheet is open. In portrait the prop has no visible
++effect.
  
--   - [ ] The host screen shows "Prevent Native Dismiss: ON", a switch (on) and the "Open FormSheet" button.
-+   - [ ] The host screen shows "Prevent Native Dismiss: ON", a switch (on), "detents: [0.5, 1.0]" and the "Open FormSheet" button.
+ ## Steps
  
- ---
- 
-@@ -51,10 +51,11 @@ Verify the `preventNativeDismiss` property and the `onNativeDismissPrevented` ev
- 3. Swipe the sheet down past the lower detent.
- 
-    - [ ] The sheet does **not** dismiss – it bounces back to 0.5 and a "Dismissal Prevented" alert appears.
-+   - [ ] Android: the sheet stays on screen while it returns to 0.5 – it does not disappear and slide in again.
- 
- 4. Tap "OK" on the alert.
- 
--   - [ ] The alert closes; the sheet is still presented.
-+   - [ ] The alert closes; the sheet is still presented and shows "Dismissals prevented: 1".
- 
- 5. Tap the backdrop (the dimmed area outside the sheet).
- 
-@@ -66,6 +67,31 @@ Verify the `preventNativeDismiss` property and the `onNativeDismissPrevented` ev
- 
- ---
- 
-+### Single detent and fitToContents
-+
-+1. Set "detents" to `[1.0]`, tap "Open FormSheet", then swipe the sheet down to the bottom of the screen.
-+
-+   - [ ] The sheet does **not** dismiss – it returns to full height and a "Dismissal Prevented" alert appears.
-+   - [ ] Android: the sheet stays on screen while it returns – it does not disappear and slide in again.
-+
-+2. Tap "OK".
-+
-+   - [ ] The sheet is still presented at full height and shows "Dismissals prevented: 1".
-+
-+3. Tap "Dismiss from JS", set "detents" to `fitToContents`, tap "Open FormSheet", then swipe the sheet down to the bottom of the screen.
-+
-+   - [ ] The sheet does **not** dismiss – it returns to the height of its content and a "Dismissal Prevented" alert appears.
-+
-+4. Tap "OK".
-+
-+   - [ ] The sheet is still presented and shows "Dismissals prevented: 1".
-+
-+5. Tap "Dismiss from JS", then set "detents" to `[0.5, 1.0]`.
-+
-+   - [ ] The sheet dismisses; the host screen shows "detents: [0.5, 1.0]".
-+
-+---
-+
- ### Native dismissal allowed
- 
- 1. Flip the switch so the host screen reads "Prevent Native Dismiss: OFF", then tap "Open FormSheet".
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5465** (2026-12-04): chore: bump version to 4.31.0 (@kkafar)
+- **PR #5459** (2026-12-04): chore: backport changes from main for 4.31.0 (@kkafar)
 - **PR #5434** (2026-12-02): docs: bump minimal supported RN version to 0.86 (#5433) (@t0maboro)
 - **PR #5433** (2026-12-02): docs: bump minimal supported RN version to 0.86 (@t0maboro)
 - **PR #5428** (2026-12-02): fix(iOS, SPM): let packages that depend on RNScreens import its headers (@t0maboro)
-- **PR #5419** (2026-12-02): chore(CI, iOS): build FabricExample with SPM in the iOS build job (@t0maboro)
-- **PR #5418** (2026-12-02): chore(example): replace react-native-restart with a private RNSAppRestart TurboModule (#5160) (@t0maboro)
-- **PR #5417** (2026-12-02): chore(example): restore the New Architecture probe Detox reads on iOS (#5260) (@t0maboro)
+- **PR #5422** (2026-12-03): fix(iOS, Sheet v5): move iOS-only props of Modal, FormSheet and PageSheet under the ios key (@kmichalikk)
 
 ---
 
@@ -1015,64 +590,31 @@ that would not have dismissed the sheet
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. iOS, Sheet v5): fitToContents sheet does not ignore the initial height of its co
+## X. iOS, Sheet v5): move iOS-only props of Modal, FormSheet and PageSheet under the 
 
 **RULE**:
-When implementing operations in `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-fit-to-contents/index.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-screens. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-edge-attached-compact-height-ios/index.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-screens. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a98fa951`: iOS, Sheet v5): fitToContents sheet does not ignore the initial height of its content. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ec3db1ce`: iOS, Sheet v5): move iOS-only props of Modal, FormSheet and PageSheet under the ios key. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-fit-to-contents/index.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-edge-attached-compact-height-ios/index.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  const [isFixedHeightSheetOpen, setIsFixedHeightSheetOpen] = useState(false);
-  const [isFixedHeightSheetFitToContents, setIsFixedHeightSheetFitToContents] =
-    useState(true);
-      <View style={styles.spacing} />
-      <Button
-        title="Open FormSheet (fixed-height content)"
-        color={Colors.primary}
-        onPress={() => setIsFixedHeightSheetOpen(true)}
-      />
-      <FormSheet
-        isOpen={isFixedHeightSheetOpen}
-        onNativeDismiss={() => setIsFixedHeightSheetOpen(false)}
-        detents={isFixedHeightSheetFitToContents ? 'fitToContents' : [0.6]}>
-        <View style={styles.fixedHeightSheetContent}>
-          <Text style={styles.sheetTitle}>Fixed-height content</Text>
-
-          <Button
-            title={
-              isFixedHeightSheetFitToContents
-                ? 'Use 0.6 Detent'
-                : 'Use fitToContents'
-            }
-            color={Colors.primary}
-            onPress={() =>
-              setIsFixedHeightSheetFitToContents(
-                !isFixedHeightSheetFitToContents,
-              )
-            }
-          />
-
-          <Button
-            title="Dismiss from JS"
-            color={Colors.primary}
-            onPress={() => se
+        ios={{ prefersEdgeAttachedInCompactHeight: edgeAttached }}>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        prefersEdgeAttachedInCompactHeight={edgeAttached}>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a98fa951` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ec3db1ce` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

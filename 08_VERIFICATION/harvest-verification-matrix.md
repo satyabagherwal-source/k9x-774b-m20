@@ -16548,3 +16548,6 @@
 | `CYCLE-20261206-L1CQ` | `2026-12-06T01:18:54.746Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12457` | Yes (`6189eaf1...`) |
 | `CYCLE-20261206-ZW0Q` | `2026-12-06T01:30:27.674Z` | `sentence-transformers/paraphrase-multilingual-mpnet-base-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings.md` | Yes (`422268c1...`) |
 | `CYCLE-20261206-ZY9T` | `2026-12-06T01:30:30.593Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12505` | Yes (`e6665e7e...`) |
+| `CYCLE-20261206-CW60` | `2026-12-06T01:40:34.392Z` | `Bingsu/adetailer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md` | Yes (`7ae168df...`) |
+| `CYCLE-20261206-CZ5W` | `2026-12-06T01:40:38.276Z` | `meta/folly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12506` | Yes (`53c959df...`) |
+| `CYCLE-20261206-D1X8` | `2026-12-06T01:40:41.852Z` | `software-mansion/react-native-screens` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12507` | Yes (`4a44b654...`) |

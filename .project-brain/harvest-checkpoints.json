@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T01:30:30.615Z",
+  "last_updated": "2026-12-06T01:40:41.867Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1685,14 +1685,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-bingsu-adetailer",
-      "content_hash": "a54d1de28513f47d7c8e5c4b1dcaa97d09d033936d7ddb6e935486761e6d111d",
-      "verified_at": "2026-12-02T03:24:54.013Z",
+      "content_hash": "7ae168df75d1cff303f7b28fedcf5031cb7e25f7def59fdfa19fa0b7443641a5",
+      "verified_at": "2026-12-06T01:40:34.406Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T03:24:54.013Z"
+      "last_updated": "2026-12-06T01:40:34.406Z"
     },
     "lilylilith/QI_2.1_AnyAngle": {
       "repository": "lilylilith/QI_2.1_AnyAngle",
@@ -12741,14 +12741,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-software-mansion-react-native-screens",
-      "content_hash": "f78d1bbbc916e6db41642ab5bf0bf3213e149c918a6fba15a1c01e29afecbec9",
-      "verified_at": "2026-12-03T11:34:13.323Z",
+      "content_hash": "4a44b65440fd1ce01544403f9436b2629a86c88a03a87063ade24d00494859a4",
+      "verified_at": "2026-12-06T01:40:41.866Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T11:34:13.323Z"
+      "last_updated": "2026-12-06T01:40:41.866Z"
     },
     "speedyapply/JobSpy": {
       "repository": "speedyapply/JobSpy",
@@ -17181,14 +17181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meta-folly",
-      "content_hash": "2d08ba34ebceb6a05b9b2ffe5cd20f6e665d0e267720d3b6236437647cd010b6",
-      "verified_at": "2026-12-04T21:09:03.023Z",
+      "content_hash": "53c959df3b62da155722aa00e62f4e222cf7f0d68b27a187ead9b084ebec72e4",
+      "verified_at": "2026-12-06T01:40:38.291Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T21:09:03.023Z"
+      "last_updated": "2026-12-06T01:40:38.291Z"
     },
     "LiquidAI/LFM3-Omni-2B": {
       "repository": "LiquidAI/LFM3-Omni-2B",

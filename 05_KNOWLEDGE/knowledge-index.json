@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T01:30:42.752Z",
+  "last_updated": "2026-12-06T01:40:49.446Z",
   "total_verified_learnings": 9231,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31172,
+  "total_items": 31179,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -224079,13 +224079,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-software-mansion-react-native-",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/software-mansion-react-native-gesture-handler-learnings-verification-protocol-em.md",
-      "title": "Verification Protocol: Empirical Defect Shield for software-mansion-react-native-gesture-handler-learnings",
-      "repository": "software-mansion-react-native-gesture-handler-learnings",
+      "relative_path": "08_VERIFICATION/software-mansion-react-native-screens-learnings-verification-protocol-empirical-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for software-mansion-react-native-screens-learnings",
+      "repository": "software-mansion-react-native-screens-learnings",
       "source_version": "HEAD",
-      "content_hash": "1c9e9483138b684c72a385aaa6136d66ec3a5d3571d92fca5ee8fae351e49432",
+      "content_hash": "8d2ea2933aaaff8dc0515d2b3279fd172faf88eea4748f6eb609eb78ddd86b3d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T04:05:09.404Z"
+      "persisted_at": "2026-12-06T01:40:49.446Z"
     },
     "learn-github-zeromicro-go-zero": {
       "learning_id": "learn-github-zeromicro-go-zero",
@@ -236963,7 +236963,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Bingsu/adetailer",
       "source_version": "hf-bingsu-adetailer",
-      "content_hash": "a54d1de28513f47d7c8e5c4b1dcaa97d09d033936d7ddb6e935486761e6d111d",
+      "content_hash": "7ae168df75d1cff303f7b28fedcf5031cb7e25f7def59fdfa19fa0b7443641a5",
       "dossier_path": "07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md",
       "promoted_rules": [],
@@ -236972,7 +236972,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T03:24:53.718Z",
+      "verified_at": "2026-12-06T01:40:34.049Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236989,9 +236989,9 @@
       "title": "Research & Knowledge Intelligence: Bingsu/adetailer Core Invariants",
       "repository": "Bingsu/adetailer",
       "source_version": "hf-bingsu-adetailer",
-      "content_hash": "5e73f324b7f4d08a4ce3611b8d5a4719cee6c0bd3dae5eefd888e7acc2f82260",
+      "content_hash": "80a97bfc360062c620f0eb958fb63dd4b4bde580e2666b47158739f1987bf1fd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T03:24:54.263Z"
+      "persisted_at": "2026-12-06T01:40:34.701Z"
     },
     "learn-github-argoproj-argo-events": {
       "learning_id": "learn-github-argoproj-argo-events",
@@ -237329,9 +237329,9 @@
       "title": "Research & Knowledge Intelligence: hf-bingsu-adetailer-learnings Core Invariants",
       "repository": "hf-bingsu-adetailer-learnings",
       "source_version": "HEAD",
-      "content_hash": "9ccaac58edeeff68e0959f3a29e047aa6d28c8c2f3630f12bcef0f523bc9a616",
+      "content_hash": "42800b40870b49dd67c0e9ba8386ff732349ef05e5b98d375ac5fcd63773df5e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T03:25:13.442Z"
+      "persisted_at": "2026-12-06T01:40:48.057Z"
     },
     "candidate_directive-deps-update-go-and-crypto-security-baseline": {
       "item_id": "candidate_directive-deps-update-go-and-crypto-security-baseline",
@@ -241601,8 +241601,8 @@
       "slug": "facebook-folly",
       "platform": "github",
       "source_url": "https://github.com/facebook/folly",
-      "source_version": "edf4ac3b",
-      "content_hash": "2d08ba34ebceb6a05b9b2ffe5cd20f6e665d0e267720d3b6236437647cd010b6",
+      "source_version": "e19fa130",
+      "content_hash": "53c959df3b62da155722aa00e62f4e222cf7f0d68b27a187ead9b084ebec72e4",
       "dossier_path": "07_PROJECT_LEARNING/facebook-folly-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/facebook-folly-learnings.md",
       "promoted_rules": [
@@ -241675,6 +241675,11 @@
           "number": 12294,
           "title": "Remove wall-clock races from EventBase tests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12506,
+          "title": "prepend dereferencing a null head",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241682,7 +241687,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T21:09:02.635Z",
+      "verified_at": "2026-12-06T01:40:37.955Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241724,10 +241729,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-facebook-folly-architecture-intelligence-meta-folly-core-invariants.md",
       "title": "Architecture Intelligence: meta/folly Core Invariants",
       "repository": "meta/folly",
-      "source_version": "370337a8",
-      "content_hash": "3f1db5445021dec0e5bbb871b53bc51362b21c8f88311cfae61da5ad6160944b",
+      "source_version": "e19fa130",
+      "content_hash": "a9e68c379409b7bca8473c725fa63eedf766b4776edb97d4e555f37f01a25642",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T13:17:36.308Z"
+      "persisted_at": "2026-12-06T01:40:38.859Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meta-folly": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meta-folly",
@@ -241736,10 +241741,10 @@
       "relative_path": "08_VERIFICATION/facebook-folly-verification-protocol-empirical-defect-shield-for-meta-folly.md",
       "title": "Verification Protocol: Empirical Defect Shield for meta/folly",
       "repository": "meta/folly",
-      "source_version": "edf4ac3b",
-      "content_hash": "5c402f8e48c22b87fa6755aa68c9aa014374d198c4fac4e77a6ca2c8ef4475b0",
+      "source_version": "e19fa130",
+      "content_hash": "936b154b9b27387cd097078038047304d618c50b19284a50b9bce74ac53866b8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T21:09:04.090Z"
+      "persisted_at": "2026-12-06T01:40:39.112Z"
     },
     "learn-github-gkd-kit-gkd": {
       "learning_id": "learn-github-gkd-kit-gkd",
@@ -242005,9 +242010,9 @@
       "title": "Architecture Intelligence: facebook-folly-learnings Core Invariants",
       "repository": "facebook-folly-learnings",
       "source_version": "HEAD",
-      "content_hash": "4aafa1a32f1edcb58f09d416dd6ba4b30596172809b15923714a9259977e655a",
+      "content_hash": "20b9e6df1125b57cafe030ba389aa134533fa435aa6a4979203c2c330a84940b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T13:17:51.871Z"
+      "persisted_at": "2026-12-06T01:40:47.249Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-facebook-folly-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-facebook-folly-learnings",
@@ -242017,9 +242022,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for facebook-folly-learnings",
       "repository": "facebook-folly-learnings",
       "source_version": "HEAD",
-      "content_hash": "462844bbb04316d13560fd5e9dd51364b136b93fa65028f7749d3aca798f85fd",
+      "content_hash": "9b1011c6a6f5e9169b5b58989e423e374cf36395bb14d361c359545131c840cc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T21:09:21.350Z"
+      "persisted_at": "2026-12-06T01:40:47.494Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-glm5-3-flash-e224-dgx-spark-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-glm5-3-flash-e224-dgx-spark-learnin",
@@ -277825,8 +277830,8 @@
       "slug": "software-mansion-react-native-screens",
       "platform": "github",
       "source_url": "https://github.com/software-mansion/react-native-screens",
-      "source_version": "9d848775",
-      "content_hash": "f78d1bbbc916e6db41642ab5bf0bf3213e149c918a6fba15a1c01e29afecbec9",
+      "source_version": "ad6f2c68",
+      "content_hash": "4a44b65440fd1ce01544403f9436b2629a86c88a03a87063ade24d00494859a4",
       "dossier_path": "07_PROJECT_LEARNING/software-mansion-react-native-screens-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/software-mansion-react-native-screens-learnings.md",
       "promoted_rules": [
@@ -277859,6 +277864,11 @@
           "number": 11981,
           "title": "iOS, Sheet v5): fitToContents sheet does not ignore the initial height of its co",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12507,
+          "title": "iOS, Sheet v5): move iOS-only props of Modal, FormSheet and PageSheet under the",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -277866,7 +277876,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T11:34:12.969Z",
+      "verified_at": "2026-12-06T01:40:41.534Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -432617,6 +432627,94 @@
       "content_hash": "8178ce188ba5dc1808dfcaf78863c3ec403fbad3a55662913e79949c0f37c79f",
       "domain_letter": "I",
       "persisted_at": "2026-12-06T01:30:39.534Z"
+    },
+    "rule-12506": {
+      "learning_id": "rule-12506",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12506,
+      "title": "prepend dereferencing a null head",
+      "source_url": "https://github.com/facebook/folly",
+      "source_version": "e19fa130",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T01:40:37.955Z"
+    },
+    "candidate_directive-prepend-dereferencing-a-null-head": {
+      "item_id": "candidate_directive-prepend-dereferencing-a-null-head",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CZEL-prepend-dereferencing-a-null-head.md",
+      "title": "prepend dereferencing a null head",
+      "repository": "meta/folly",
+      "source_version": "e19fa130",
+      "content_hash": "c97512693ff02e25f6ff3b946e42d3eaac58a3033f5c22a749e4c3b66a3a895f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T01:40:38.593Z"
+    },
+    "rule-12507": {
+      "learning_id": "rule-12507",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12507,
+      "title": "iOS, Sheet v5): move iOS-only props of Modal, FormSheet and PageSheet under the",
+      "source_url": "https://github.com/software-mansion/react-native-screens",
+      "source_version": "ad6f2c68",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T01:40:41.534Z"
+    },
+    "candidate_directive-ios-sheet-v5-move-ios-only-props-of-modal-formsheet-and-pagesheet-under-the": {
+      "item_id": "candidate_directive-ios-sheet-v5-move-ios-only-props-of-modal-formsheet-and-pagesheet-under-the",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D7DW-ios-sheet-v5-move-ios-only-props-of-modal-formsheet-and-pagesheet-under-the.md",
+      "title": "iOS, Sheet v5): move iOS-only props of Modal, FormSheet and PageSheet under the",
+      "repository": "software-mansion-react-native-screens-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c1df85239075d5e9ea3bde367260af3db16a278e31b808b9cdb9cc271ac814d8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T01:40:48.932Z"
+    },
+    "domain_intelligence-architecture-intelligence-software-mansion-react-native-screens-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-software-mansion-react-native-screens-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-software-mansion-react-native-screens-architecture-intelligence-software-mansion.md",
+      "title": "Architecture Intelligence: software-mansion/react-native-screens Core Invariants",
+      "repository": "software-mansion/react-native-screens",
+      "source_version": "ad6f2c68",
+      "content_hash": "28687e0592d6f4ded47089f9fb50496917edc44f2917ccd7e6dd5e70eb1cf433",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T01:40:42.417Z"
+    },
+    "candidate_directive-iobufqueue-prepend-dereferencing-a-null-head": {
+      "item_id": "candidate_directive-iobufqueue-prepend-dereferencing-a-null-head",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D5VE-iobufqueue-prepend-dereferencing-a-null-head.md",
+      "title": "IOBufQueue::prepend dereferencing a null head",
+      "repository": "facebook-folly-learnings",
+      "source_version": "HEAD",
+      "content_hash": "852da14ea395eaabe99cfd13acdd6513e82d2737e30174740cb4f96e57fe02e3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T01:40:46.975Z"
+    },
+    "domain_intelligence-architecture-intelligence-software-mansion-react-native-screens-learnings-core-i": {
+      "item_id": "domain_intelligence-architecture-intelligence-software-mansion-react-native-screens-learnings-core-i",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-software-mansion-react-native-screens-learnings-architecture-intelligence-softwa.md",
+      "title": "Architecture Intelligence: software-mansion-react-native-screens-learnings Core Invariants",
+      "repository": "software-mansion-react-native-screens-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3503c0686f365c30769365558cc81ca6375e3f3622fe6f572ba2dc4cf2da03ef",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T01:40:49.203Z"
     }
   },
   "ai-builder-brain": {

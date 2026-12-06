@@ -16581,3 +16581,6 @@ Every entry in this ledger must capture:
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `833dc799` | Multi-dimensional audit evidence | 2026-12-06T01:18:54.752Z |
 | `learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-06T01:30:27.680Z |
 | `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `b2417adc` | Multi-dimensional audit evidence | 2026-12-06T01:30:30.599Z |
+| `learn-huggingface-bingsu-adetailer` | `https://huggingface.co/Bingsu/adetailer` | `hf-bingsu-` | Multi-dimensional audit evidence | 2026-12-06T01:40:34.397Z |
+| `learn-github-meta-folly` | `https://github.com/facebook/folly` | `e19fa130` | Multi-dimensional audit evidence | 2026-12-06T01:40:38.282Z |
+| `learn-github-software-mansion-react-native-screens` | `https://github.com/software-mansion/react-native-screens` | `ad6f2c68` | Multi-dimensional audit evidence | 2026-12-06T01:40:41.857Z |
