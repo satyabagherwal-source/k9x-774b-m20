@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T04:17:46.919Z",
+  "updated_at": "2026-12-06T04:29:41.478Z",
   "stats": {
-    "total_discovered": 14772,
-    "approved_pending_harvest": 14039,
+    "total_discovered": 14790,
+    "approved_pending_harvest": 14057,
     "harvested_count": 0,
     "rejected_count": 733,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14039,
+      "COMMUNITY_AND_EXPERT": 14057,
       "OFFICIAL_DOCUMENTATION": 422,
       "STANDARDS_AND_SPECIFICATIONS": 190,
       "ENGINEERING_BLOGS": 8,
@@ -319883,6 +319883,402 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md",
         "fileName": "a2ui-project-a2ui-learnings.md"
+      }
+    },
+    "SRC-9A26A9C28CA0": {
+      "id": "SRC-9A26A9C28CA0",
+      "url": "https://github.com/sxyazi/yazi/pull/4543",
+      "title": "https://github.com/sxyazi/yazi/pull/4543",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T04:29:35.624Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
+        "fileName": "sxyazi-yazi-learnings.md"
+      }
+    },
+    "SRC-65FAF1D5CF3E": {
+      "id": "SRC-65FAF1D5CF3E",
+      "url": "https://github.com/microsoft/terminal",
+      "title": "https://github.com/microsoft/terminal",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T04:29:35.872Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
+        "fileName": "sxyazi-yazi-learnings.md"
+      }
+    },
+    "SRC-BAF012E1A65E": {
+      "id": "SRC-BAF012E1A65E",
+      "url": "https://github.com/sergei-grechanik/st-graphics",
+      "title": "https://github.com/sergei-grechanik/st-graphics",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T04:29:36.049Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
+        "fileName": "sxyazi-yazi-learnings.md"
+      }
+    },
+    "SRC-8D73894F4F6F": {
+      "id": "SRC-8D73894F4F6F",
+      "url": "https://www.warp.dev/",
+      "title": "https://www.warp.dev/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T04:29:36.257Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
+        "fileName": "sxyazi-yazi-learnings.md"
+      }
+    },
+    "SRC-1A244B7BB754": {
+      "id": "SRC-1A244B7BB754",
+      "url": "https://www.superlogical.com/rex",
+      "title": "https://www.superlogical.com/rex",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T04:29:36.427Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
+        "fileName": "sxyazi-yazi-learnings.md"
+      }
+    },
+    "SRC-499B76357E0C": {
+      "id": "SRC-499B76357E0C",
+      "url": "https://github.com/Eugeny/tabby",
+      "title": "https://github.com/Eugeny/tabby",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T04:29:36.604Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
+        "fileName": "sxyazi-yazi-learnings.md"
+      }
+    },
+    "SRC-0D8BCE7E29A5": {
+      "id": "SRC-0D8BCE7E29A5",
+      "url": "https://github.com/microsoft/vscode",
+      "title": "https://github.com/microsoft/vscode",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T04:29:36.779Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
+        "fileName": "sxyazi-yazi-learnings.md"
+      }
+    },
+    "SRC-8D22BFEB2568": {
+      "id": "SRC-8D22BFEB2568",
+      "url": "https://github.com/raphamorim/rio",
+      "title": "https://github.com/raphamorim/rio",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T04:29:36.948Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
+        "fileName": "sxyazi-yazi-learnings.md"
+      }
+    },
+    "SRC-57B60D6B53E5": {
+      "id": "SRC-57B60D6B53E5",
+      "url": "https://yazi-rs.github.io/docs/image-preview",
+      "title": "https://yazi-rs.github.io/docs/image-preview",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T04:29:37.126Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
+        "fileName": "sxyazi-yazi-learnings.md"
+      }
+    },
+    "SRC-A35FDC549AF6": {
+      "id": "SRC-A35FDC549AF6",
+      "url": "https://github.com/jstkdng/ueberzugpp",
+      "title": "https://github.com/jstkdng/ueberzugpp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T04:29:37.304Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
+        "fileName": "sxyazi-yazi-learnings.md"
+      }
+    },
+    "SRC-F8472F7BE836": {
+      "id": "SRC-F8472F7BE836",
+      "url": "https://hpjansson.org/chafa",
+      "title": "https://hpjansson.org/chafa",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T04:29:37.483Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
+        "fileName": "sxyazi-yazi-learnings.md"
+      }
+    },
+    "SRC-3A839F88E531": {
+      "id": "SRC-3A839F88E531",
+      "url": "https://resources.jetbrains.com/storage/products/company/brand/logos/RustRover.svg",
+      "title": "https://resources.jetbrains.com/storage/products/company/brand/logos/RustRover.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T04:29:37.658Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
+        "fileName": "sxyazi-yazi-learnings.md"
+      }
+    },
+    "SRC-D23ECF96F676": {
+      "id": "SRC-D23ECF96F676",
+      "url": "https://sdai.moroz.cc/",
+      "title": "https://sdai.moroz.cc/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T04:29:40.628Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shifthackz-sdai-kmp-learnings.md",
+        "fileName": "shifthackz-sdai-kmp-learnings.md"
+      }
+    },
+    "SRC-3B47AC264A8F": {
+      "id": "SRC-3B47AC264A8F",
+      "url": "https://sdai.moroz.cc/blog/1.4.0-release",
+      "title": "https://sdai.moroz.cc/blog/1.4.0-release",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T04:29:40.792Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shifthackz-sdai-kmp-learnings.md",
+        "fileName": "shifthackz-sdai-kmp-learnings.md"
+      }
+    },
+    "SRC-7F55F3378F0A": {
+      "id": "SRC-7F55F3378F0A",
+      "url": "https://play.google.com/store/apps/details?id=com.shifthackz.aisdv1.app",
+      "title": "https://play.google.com/store/apps/details?id=com.shifthackz.aisdv1.app",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T04:29:40.959Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shifthackz-sdai-kmp-learnings.md",
+        "fileName": "shifthackz-sdai-kmp-learnings.md"
+      }
+    },
+    "SRC-B6C25AB98878": {
+      "id": "SRC-B6C25AB98878",
+      "url": "https://apps.apple.com/us/app/sdai-ai-image-generator/id6778314183",
+      "title": "https://apps.apple.com/us/app/sdai-ai-image-generator/id6778314183",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T04:29:41.130Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shifthackz-sdai-kmp-learnings.md",
+        "fileName": "shifthackz-sdai-kmp-learnings.md"
+      }
+    },
+    "SRC-D9F1B9D0E6D3": {
+      "id": "SRC-D9F1B9D0E6D3",
+      "url": "https://sdai.moroz.cc/screenshots/googleplay/en-US/foldableScreenshots/04-gallery-foldable-wide.png",
+      "title": "https://sdai.moroz.cc/screenshots/googleplay/en-US/foldableScreenshots/04-gallery-foldable-wide.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T04:29:41.315Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shifthackz-sdai-kmp-learnings.md",
+        "fileName": "shifthackz-sdai-kmp-learnings.md"
+      }
+    },
+    "SRC-414C462B6495": {
+      "id": "SRC-414C462B6495",
+      "url": "https://github.com/ShiftHackZ/SDAI-KMP/releases",
+      "title": "https://github.com/ShiftHackZ/SDAI-KMP/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T04:29:41.478Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shifthackz-sdai-kmp-learnings.md",
+        "fileName": "shifthackz-sdai-kmp-learnings.md"
       }
     }
   }

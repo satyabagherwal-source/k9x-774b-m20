@@ -255,8 +255,8 @@
     "sourceUrl": "https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
     "sourceVersion": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
     "license": "Open-Source",
-    "contentHash": "60eed476748be2a1e1bc3cc4831ebe6300857c6cb9d6b25bbad9a7e058c6a8bb",
-    "lastHarvestedAt": "2026-12-02T06:04:26.570Z",
+    "contentHash": "0be115aadde16613d1e2948facc9a5dcecf0d50845575af9a3531d6c1e0c2831",
+    "lastHarvestedAt": "2026-12-06T04:29:23.556Z",
     "learningId": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf"
   },
   "hf-deepseek-ai-deepseek-r1": {
@@ -7863,10 +7863,10 @@
     "repository": "sxyazi/yazi",
     "platform": "github",
     "sourceUrl": "https://github.com/sxyazi/yazi",
-    "sourceVersion": "7edd4cc2",
+    "sourceVersion": "555c65be",
     "license": "MIT",
-    "contentHash": "dfa0ccb9a61d48f46235f95b93e6fefe5eedb44bdcc60bf398f17a282f1b182c",
-    "lastHarvestedAt": "2026-12-03T16:13:24.415Z",
+    "contentHash": "7f58e0d4cefd957beb7fa071844c9921cd3b26ca9cc28b90f66fc7d0b01c0933",
+    "lastHarvestedAt": "2026-12-06T04:29:25.341Z",
     "learningId": "learn-github-sxyazi-yazi"
   },
   "ronitsingh10-finetune": {
@@ -12163,10 +12163,10 @@
     "repository": "ShiftHackZ/SDAI-KMP",
     "platform": "github",
     "sourceUrl": "https://github.com/ShiftHackZ/SDAI-KMP",
-    "sourceVersion": "2267ea3c",
+    "sourceVersion": "83f38992",
     "license": "AGPL-3.0",
-    "contentHash": "11916833c64286ff7da10b90f3a21c5432fd2a470e2173618bfe1c4917e5ddbf",
-    "lastHarvestedAt": "2026-12-03T14:19:24.265Z",
+    "contentHash": "9821f0f120619078d2dd99db16fa72431e9d7098bd43771cd6831497968fc0bc",
+    "lastHarvestedAt": "2026-12-06T04:29:30.859Z",
     "learningId": "learn-github-shifthackz-sdai-kmp"
   },
   "qybaihe-bla": {

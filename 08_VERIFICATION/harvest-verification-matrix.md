@@ -16590,3 +16590,6 @@
 | `CYCLE-20261206-YQOF` | `2026-12-06T04:17:31.791Z` | `a2ui-project/a2ui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12527` | Yes (`68151392...`) |
 | `CYCLE-20261206-YV3C` | `2026-12-06T04:17:37.512Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`2a54fdc3...`) |
 | `CYCLE-20261206-YWK3` | `2026-12-06T04:17:39.411Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12528` | Yes (`c7dd9bae...`) |
+| `CYCLE-20261206-DZVH` | `2026-12-06T04:29:23.549Z` | `SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings.md` | Yes (`0be115aa...`) |
+| `CYCLE-20261206-E192` | `2026-12-06T04:29:25.334Z` | `sxyazi/yazi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12529` | Yes (`7f58e0d4...`) |
+| `CYCLE-20261206-E5ID` | `2026-12-06T04:29:30.853Z` | `ShiftHackZ/SDAI-KMP` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12530` | Yes (`9821f0f1...`) |

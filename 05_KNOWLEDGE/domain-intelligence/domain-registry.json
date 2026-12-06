@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T04:17:47.646Z",
+  "last_updated": "2026-12-06T04:29:42.393Z",
   "total_records": 3461,
   "domains": {
     "A": {
@@ -18955,8 +18955,8 @@
       "title": "Research & Knowledge Intelligence: SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf-research-knowledge-intellig.md",
       "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
-      "content_hash": "477bb6cbabec33c7ad19449ffcae0a147615c4fd26f826e3ecc595a0b3c91910",
-      "created_at": "2026-12-02T06:04:26.910Z"
+      "content_hash": "7a20216988ce164061c656ba50b217977d4072931310a569276ef26c26ea04ec",
+      "created_at": "2026-12-06T04:29:23.987Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-",
@@ -18964,8 +18964,8 @@
       "title": "Research & Knowledge Intelligence: hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf-learnings-research-knowledg.md",
       "repository": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings",
-      "content_hash": "c94c43f4f34155126e2f5a92067e02380b9d05e167bcaddee0c426c49cd3d0fd",
-      "created_at": "2026-12-02T06:04:40.664Z"
+      "content_hash": "427d584534a799ec35751a079b5c8632b27ac2fc4ea26b95dfc58e7440d3f1c4",
+      "created_at": "2026-12-06T04:29:39.965Z"
     },
     "domain_intelligence-technical-construction-intelligence-aws-aws-cdk-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aws-aws-cdk-core-invariants",
@@ -20022,10 +20022,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: ShiftHackZ/SDAI-KMP Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-shifthackz-stable-diffusion-kmp-architecture-intelligence-shifthackz-sdai-kmp-co.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-shifthackz-sdai-kmp-architecture-intelligence-shifthackz-sdai-kmp-core-invariant.md",
       "repository": "ShiftHackZ/SDAI-KMP",
-      "content_hash": "a09d05a143345fd9b7e79a19ae1da25ecdeb11e0cbc2e10e09fc6ac3d8681c12",
-      "created_at": "2026-12-05T09:27:13.663Z"
+      "content_hash": "55c8d01c04fa121f492644cfdeb17ee04184dda80f9d2a0f79fb71dfcc40e058",
+      "created_at": "2026-12-06T04:29:31.695Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-v-4-7-35b-a3b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-v-4-7-35b-a3b-core-invariants",
@@ -20093,8 +20093,8 @@
       "title": "Architecture Intelligence: shifthackz-sdai-kmp-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-shifthackz-sdai-kmp-learnings-architecture-intelligence-shifthackz-sdai-kmp-lear.md",
       "repository": "shifthackz-sdai-kmp-learnings",
-      "content_hash": "25e52fa78e72c1562451d49f422f4fe56c69a46a18892c1d4c40143b2f6597ef",
-      "created_at": "2026-11-26T13:55:32.925Z"
+      "content_hash": "9b0a31d0497d34a115adad49b1d97b66b631c7607c8f09763cbf6363a3c030dc",
+      "created_at": "2026-12-06T04:29:42.393Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-v-4-7-1b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-v-4-7-1b-core-invariants",
@@ -40944,8 +40944,8 @@
       "title": "Architecture Intelligence: sxyazi/yazi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-architecture-intelligence-sxyazi-yazi-core-invariants.md",
       "repository": "sxyazi/yazi",
-      "content_hash": "89bc95ff69c95e3a057d5531fa7cfd813ea599b5645efb5219cfdd599aae74ad",
-      "created_at": "2026-12-03T16:13:25.093Z"
+      "content_hash": "1fb8fa076e509a4d8b329c23587e7b6bcded28450f150dcf641167ee6278497e",
+      "created_at": "2026-12-06T04:29:26.163Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-learnings-core-invariants",
@@ -51175,8 +51175,8 @@
       "title": "Architecture Intelligence: sxyazi-yazi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-learnings-architecture-intelligence-sxyazi-yazi-learnings-core-invar.md",
       "repository": "sxyazi-yazi-learnings",
-      "content_hash": "95c9ddd11f2839e003cdf0fb44c3899b2fdc69037727b4f7434e7afa366dca5f",
-      "created_at": "2026-12-03T16:13:30.701Z"
+      "content_hash": "82cc980dc2cf0742c83dde69534aa70b9fabc2864ddba294729b160d9046d898",
+      "created_at": "2026-12-06T04:29:38.743Z"
     },
     "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants",

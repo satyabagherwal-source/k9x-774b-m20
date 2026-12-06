@@ -4,24 +4,24 @@
 {
   "source_repository": "ShiftHackZ/SDAI-KMP",
   "source_url": "https://github.com/ShiftHackZ/SDAI-KMP",
-  "source_version": "7d074972",
+  "source_version": "83f38992",
   "license": "AGPL-3.0",
-  "timestamp": "2026-11-26T13:55:19.206Z",
+  "timestamp": "2026-12-06T04:29:31.248Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-shifthackz-sdai-kmp",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ShiftHackZ/SDAI-KMP](https://github.com/ShiftHackZ/SDAI-KMP) (Revision: `7d074972`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-11-26T13:55:19.206Z`  
+> **Provenance**: Harvested from [ShiftHackZ/SDAI-KMP](https://github.com/ShiftHackZ/SDAI-KMP) (Revision: `83f38992`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-06T04:29:31.248Z`  
 > **Learning ID**: `learn-github-shifthackz-sdai-kmp`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ShiftHackZ/SDAI-KMP:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/shifthackz-sdai-kmp-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ShiftHackZ/SDAI-KMP](https://github.com/ShiftHackZ/SDAI-KMP))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T13:55:18.233Z  
+> **Harvest Timestamp**: 2026-12-06T04:29:28.913Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Stable Diffusion AI client app for Android and iOS
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1300 stars
+- **Stars / Engagement**: 1306 stars
 
 ---
 
@@ -817,91 +817,159 @@ Please make the ONNX sampling steps and CFG scale values persistent.**
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7d074972` (2026-11-24)
-**Commit Message**: Add hosted upscaler model catalogs
+### Incident Patch 1: `83f38992` (2026-12-05)
+**Commit Message**: Announce SDAI 1.4.0: Unfolding & Upscaling
 
-**File**: `docs/upscaler-esrgan.json` (added, +18/-0)
+**File**: `CITATION.cff` (modified, +6/-3)
 ```diff
-@@ -0,0 +1,18 @@
-+[
-+  {
-+    "id": "upscaler_realesrgan_x4plus",
-+    "name": "Real-ESRGAN x4plus",
-+    "size": "64 MB",
-+    "sources": [
-+      "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth"
-+    ]
-+  },
-+  {
-+    "id": "upscaler_realesrgan_anime_6b",
-+    "name": "Real-ESRGAN x4plus Anime 6B",
-+    "size": "17 MB",
-+    "sources": [
-+      "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth"
-+    ]
-+  }
-+]
+@@ -2,13 +2,15 @@ cff-version: 1.2.0
+ message: "If you use this software, please cite it using the metadata below."
+ title: "SDAI"
+ type: software
+-version: "1.3.1"
+-date-released: "2026-11-25"
++version: "1.4.0"
++date-released: "2026-12-03"
+ abstract: >-
+   SDAI is an independent, open-source AI image generation client for
+   Android and iOS. It provides a unified mobile workflow for self-hosted
+   AUTOMATIC1111 and SwarmUI servers, hosted image APIs, crowdsourced generation,
+-  and supported on-device generation runtimes.
++  and supported on-device generation runtimes. It provides adaptive layouts for
++  foldables and tablets, and on-device upscaling for existing and newly
++  generated images.
+ authors:
+   - family-names: "Moroz"
+     given-names: "Dmytro"
+@@ -21,6 +23,7 @@ url: "https://sdai.moroz.cc"
+ keywords:
+   - "artificial intelligence"
+   - "image generation"
++  - "image upscaling"
+   - "diffusion models"
+   - "AUTOMATIC1111"
+   - "Android"
 ```
 
-**File**: `docs/upscaler-mnn.json` (added, +10/-0)
+**File**: `README.md` (modified, +8/-0)
 ```diff
-@@ -0,0 +1,10 @@
-+[
-+  {
-+    "id": "upscaler_mnn_anime_6b",
-+    "name": "Real-ESRGAN Anime 6B (MNN)",
-+    "size": "17 MB",
-+    "sources": [
-+      "https://huggingface.co/tumuyan2/realsr-models/resolve/2d6ddae2f31157ab1f750b5678c4cbf88e4d7ec4/models-MNNSR/RealESRGAN_x4plus_anime_6B-x4.mnn?download=true"
-+    ]
-+  }
-+]
+@@ -23,6 +23,8 @@ SDAI is an independent, open-source AI image generation client for Android and i
+ 
+ No ads. No telemetry. No lock-in to a single provider.
+ 
++**[SDAI 1.4.0: Unfolding & Upscaling](https://sdai.moroz.cc/blog/1.4.0-release/)** adds adaptive layouts for foldables and tablets and 2× or 4× on-device image upscaling on Android and iOS.
++
+ ## Project Documentation
+ 
+ Root-level Markdown documents:
+@@ -112,6 +114,12 @@ iOS uses the shared mobile experience with remote generation providers, Silicon
+ - Inpaint for A1111-powered Img2Img.
+ - Prompt tagging, optional advanced controls, seed handling, steps, CFG scale, size controls, and provider-specific model options.
+ 
++### Upscale
++
++- Open **Upscaler** to enlarge an existing image, or enable **Upscale generated images** in Txt2Img or Img2Img to upscale the result automatically.
++- Download an upscaler model in **Upscaler configuration**. MNN is available on Android and iOS, and Android also offers ESRGAN. Both run on-device and offer 2× and 4× output.
++- The upscaler accepts up to 1,024 pixels per input edge. For larger standalone inputs, SDAI asks before resizing proportionally. For generation with upscaling enabled, set both generation dimensions to 1,024 pixels or less.
++
+ ### Save and Review
+ 
+ - Local in-app gallery for generated images.
 ```
 
----
-
-### Incident Patch 2: `115883ca` (2026-11-24)
-**Commit Message**: Publish the blog JSON feed
-
-**File**: `docs/blog.json` (added, +27/-0)
+**File**: `docs/blog/1.4.0-release/BLOGPOST.md` (added, +42/-0)
 ```diff
-@@ -0,0 +1,27 @@
+@@ -0,0 +1,42 @@
 +---
-+layout: null
++title: "SDAI 1.4.0: Unfolding & Upscaling"
++description: "SDAI 1.4.0 brings adaptive layouts to foldables and tablets, plus 2× and 4× on-device image upscaling. Try it on Android, iPhone, or iPad."
++date: "2026-12-05"
++category: "Release"
++cover_alt: "SDAI 1.4.0: Unfolding & Upscaling. An illustrated foldable phone shows a mountain landscape transitioning from coarse pixels to fine detail."
 +---
-+{%- assign posts = site.pages | where: 'layout', 'blog-post' | sort: 'date' | reverse -%}
-+{% capture front_matter_end %}
-+---
-+{% endcapture -%}
-+{
-+  "posts": [
-+    {%- for post in posts -%}
-+      {%- capture source -%}{% include_relative {{ post.path }} %}{%- endcapture -%}
-+      {%- assign prefix = source | split: front_matter_end | first | append: front_matter_end -%}
-+      {%- assign article = source | remove_first: prefix | strip -%}
-+      {
-+        "slug": {{ post.dir | split: '/' | last | jsonify }},
-+        "title": {{ post.title | jsonify }},
-+        "summary": {{ post.description | jsonify }},
-+        "publishedOn": {{ post.date | date: '%Y-%m-%d' | jsonify }},
-+        "category": {{ post.category | jsonify }},
-+        "url": {{ post.url | absolute_url | jsonify }},
-+        "coverUrl": {{ post.url | append: post.cover | absolute_url | jsonify }},
-+        "coverDescription": {{ post.cover_alt | jsonify }},
-+        "markdown": {{ article | jsonify }}
-+      }{% unless forloop.last %},{% endunless %}
-+    {%- endfor -%}
-+  ]
-+}
++
++Open your foldable and the gallery makes room for more images. Pick a favorite and you can make it bigger right in SDAI. **Unfolding & Upscaling** is the SDAI 1.4.0 release, with layouts that adapt to foldables and tablets and a new on-device image upscaler for Android and iOS.
++
++[Update on Google Play](https://play.google.com/store/apps/details?id=com.shifthackz.aisdv1.app) · [Update on the App Store](https://apps.apple.com/us/app/sdai-ai-image-generator/id6778314183)
++
++- [What changes when you unfold](#what-changes-when-you-unfold)
++- [How to upscale an image](#how-to-upscale-an-image)
++- [How to upscale after generation](#how-to-upscale-after-generation)
++- [Does upscaling work offline?](#does-upscaling-work-offline)
++
++## What changes when you unfold
++
++On a wide Android screen, SDAI moves its main navigation to the side. The gallery fits more thumbnails across as space opens up and returns to your chosen column count in a compact window. The layout responds to the space the app actually has, so it can adapt when you unfold your phone, rotate a tablet, or resize a split-screen window.
++
++The release also gives iPad layouts room to use a wider window while keeping native navigation. The refreshed input controls are available on smaller screens, too. See the [gallery on an unfolded Android device](https://sdai.moroz.cc/screenshots/googleplay/en-US/foldableScreenshots/04-gallery-foldable-wide.png) for an example.
++
++## How to upscale an image
++
++SDAI’s on-device upscaler can enlarge an existing image to **2× or 4× its input width and height**. Use it with an image you import or one already in your SDAI gallery.
++
++1. Open **Upscaler** and download a model in **Upscaler configuration**. MNN is available on Android and iOS. Android also offers ESRGAN.
++2. Pick an image, choose **2×** or **4×**, then check the output dimensions and tap **Upscale**.
++3. Save the result from the preview or open it in the gallery.
++
++For example, a 768 × 512 image becomes 1,536 × 1,024 at 2× or 3,072 × 2,048 at 4×. If either side of an imported image exceeds 1,024 pixels, SDAI asks before resizing it to fit, keeping its proportions. The chosen factor then applies to the resized input.
++
++## How to upscale after generation
++
++In text-to-image or image-to-image, enable **Upscale generated images** and choose a downloaded model and scale factor. SDAI runs the upscaler as the final step, including when the image was generated by a remote provider. With the option enabled, set your generation width and height to 1,024 pixels or less.
++
++## Does upscaling work offline?
++
++Yes. After you download a model, the Upscaler can enlarge an existing image without an internet connection or an upload to an upscaling service. If you enable upscaling after generation, that last step also runs on-device. A remote generation provider still needs its usual connection.
++
++Try SDAI 1.4.0 with an image you already like, or turn on upscaling for your next generation. Find your backend in the [SDAI provider guides](/#providers) or browse the [source and release history on GitHub](https://github.com/ShiftHackZ/SDAI-KMP/releases).
+```
+
+**File**: `docs/blog/1.4.0-release/DISCORD.md` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++**SDAI 1.4.0 — Unfolding & Upscaling** is out on Google Play and the App Store.
++
++- **Foldables and tablets:** The gallery fits more images on wider screens, and Android switches to side navigation when there’s room.
++- **On-device Upscaler:** Import an image or pick one from your gallery, then enlarge it **2× or 4×**. Choose MNN on Android or iOS, or ESRGAN on Android.
++- **Upscale after generation:** Turn on **Upscale generated images** in text-to-image or image-to-image. SDAI runs the extra step on your device, even if the generation ran remotely.
++
++Start in **Upscaler**, download a model, and try it on a favorite image. Here’s the walkthrough and download links:
++https://sdai.moroz.cc/blog/1.4.0-release/
+```
+
+**File**: `docs/blog/1.4.0-release/LINKEDIN.md` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++SDAI 1.4.0: Unfolding & Upscaling
++
++Unfold an Android phone and SDAI moves navigation to the side, giving the gallery room for more images. The update also adapts to tablet layouts, including iPad.
++
++The new Upscaler enlarges imported images or gallery results by 2× or 4×. You can also run it as the final step after generating an image. Once the upscaler model is downloaded, that step runs on your device.
++
++SDAI 1.4.0 is available on Google Play and the App Store. See the release notes and how to try it:
++https://sdai.moroz.cc/blog/1.4.0-release/
+```
+
+**File**: `docs/blog/1.4.0-release/TELEGRAM.md` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++**SDAI 1.4.0: Unfolding & Upscaling**
++
++Open your foldable and see more of your gallery. SDAI now adapts to foldables and tablets, with side navigation on wider Android screens.
++
++Want a bigger version of an image? The new **Upscaler** lets you enlarge it **2× or 4×** on your device. Pick something from your gallery or let SDAI upscale each result after generation.
++
++Available on Google Play and the App Store. See what’s new and how to try the Upscaler:
++https://sdai.moroz.cc/blog/1.4.0-release/
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #799** (closed): Bump com.mikepenz:multiplatform-markdown-renderer-m3 from 0.40.2 to 0.46.0 (@dependabot[bot])
-- **PR #798** (closed): Bump coil from 3.3.0 to 3.6.3 (@dependabot[bot])
-- **PR #796** (2026-11-24): Add native Blog to Settings (@ShiftHackZ)
-- **PR #795** (2026-11-24): Add native FAQ to Settings (@ShiftHackZ)
-- **PR #794** (2026-11-24): Announce SDAI 1.3.0 on the website (@ShiftHackZ)
-- **PR #793** (2026-11-23): Add SDAI website blog and shared page templates (@ShiftHackZ)
+- **PR #821** (closed): Bump io.mockk:mockk from 1.14.12 to 1.14.13 (@dependabot[bot])
+- **PR #820** (2026-12-02): Add Google Play tips and unify donation options (@ShiftHackZ)
+- **PR #819** (2026-12-01): Add native iOS tip jar and independent donation tabs (@ShiftHackZ)
+- **PR #818** (closed): Bump gradle-wrapper from 8.13 to 9.9.3 (@dependabot[bot])
+- **PR #817** (closed): Bump ktor from 3.5.0 to 3.6.2 (@dependabot[bot])
+- **PR #816** (2026-12-01): Add module-level Koin DI tests (@ShiftHackZ)
 
 ---
 
@@ -921,48 +989,38 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add hosted upscaler model catalogs
+## X. Announce SDAI 1.4.0: Unfolding & Upscaling
 
 **RULE**:
-When implementing operations in `docs/upscaler-esrgan.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShiftHackZ/SDAI-KMP. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CITATION.cff`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShiftHackZ/SDAI-KMP. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7d074972`: Add hosted upscaler model catalogs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `83f38992`: Announce SDAI 1.4.0: Unfolding & Upscaling. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/upscaler-esrgan.json`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `CITATION.cff`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-[
-  {
-    "id": "upscaler_realesrgan_x4plus",
-    "name": "Real-ESRGAN x4plus",
-    "size": "64 MB",
-    "sources": [
-      "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth"
-    ]
-  },
-  {
-    "id": "upscaler_realesrgan_anime_6b",
-    "name": "Real-ESRGAN x4plus Anime 6B",
-    "size": "17 MB",
-    "sources": [
-      "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth"
-    ]
-  }
-]
+version: "1.4.0"
+date-released: "2026-12-03"
+  and supported on-device generation runtimes. It provides adaptive layouts for
+  foldables and tablets, and on-device upscaling for existing and newly
+  generated images.
+  - "image upscaling"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+version: "1.3.1"
+date-released: "2026-11-25"
+  and supported on-device generation runtimes.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7d074972` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `83f38992` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T04:17:39.426Z",
+  "last_updated": "2026-12-06T04:29:30.872Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -275,14 +275,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
-      "content_hash": "60eed476748be2a1e1bc3cc4831ebe6300857c6cb9d6b25bbad9a7e058c6a8bb",
-      "verified_at": "2026-12-02T06:04:26.580Z",
+      "content_hash": "0be115aadde16613d1e2948facc9a5dcecf0d50845575af9a3531d6c1e0c2831",
+      "verified_at": "2026-12-06T04:29:23.568Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T06:04:26.580Z"
+      "last_updated": "2026-12-06T04:29:23.568Z"
     },
     "deepseek-ai/DeepSeek-R1": {
       "repository": "deepseek-ai/DeepSeek-R1",
@@ -11826,14 +11826,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sxyazi-yazi",
-      "content_hash": "dfa0ccb9a61d48f46235f95b93e6fefe5eedb44bdcc60bf398f17a282f1b182c",
-      "verified_at": "2026-12-03T16:13:24.425Z",
+      "content_hash": "7f58e0d4cefd957beb7fa071844c9921cd3b26ca9cc28b90f66fc7d0b01c0933",
+      "verified_at": "2026-12-06T04:29:25.353Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T16:13:24.425Z"
+      "last_updated": "2026-12-06T04:29:25.353Z"
     },
     "ronitsingh10/FineTune": {
       "repository": "ronitsingh10/FineTune",
@@ -18306,14 +18306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-shifthackz-sdai-kmp",
-      "content_hash": "665b2a6e2ea41c17c1b51088e07875a50434d644827295297a75fa4bba715798",
-      "verified_at": "2026-12-05T09:27:12.864Z",
+      "content_hash": "9821f0f120619078d2dd99db16fa72431e9d7098bd43771cd6831497968fc0bc",
+      "verified_at": "2026-12-06T04:29:30.871Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T09:27:12.864Z"
+      "last_updated": "2026-12-06T04:29:30.871Z"
     },
     "qybaihe/bla": {
       "repository": "qybaihe/bla",

@@ -16623,3 +16623,6 @@ Every entry in this ledger must capture:
 | `learn-github-a2ui-project-a2ui` | `https://github.com/a2ui-project/a2ui` | `aaf3b14e` | Multi-dimensional audit evidence | 2026-12-06T04:17:31.796Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `0726cd67` | Multi-dimensional audit evidence | 2026-12-06T04:17:37.517Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `58f356d9` | Multi-dimensional audit evidence | 2026-12-06T04:17:39.416Z |
+| `learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf` | `https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | `hf-sc117-q` | Multi-dimensional audit evidence | 2026-12-06T04:29:23.556Z |
+| `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `555c65be` | Multi-dimensional audit evidence | 2026-12-06T04:29:25.341Z |
+| `learn-github-shifthackz-sdai-kmp` | `https://github.com/ShiftHackZ/SDAI-KMP` | `83f38992` | Multi-dimensional audit evidence | 2026-12-06T04:29:30.859Z |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T04:17:47.928Z",
+  "last_updated": "2026-12-06T04:29:42.758Z",
   "total_verified_learnings": 9231,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31228,
+  "total_items": 31232,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -243583,7 +243583,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
       "source_version": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
-      "content_hash": "60eed476748be2a1e1bc3cc4831ebe6300857c6cb9d6b25bbad9a7e058c6a8bb",
+      "content_hash": "0be115aadde16613d1e2948facc9a5dcecf0d50845575af9a3531d6c1e0c2831",
       "dossier_path": "07_PROJECT_LEARNING/hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings.md",
       "promoted_rules": [],
@@ -243592,7 +243592,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T06:04:26.239Z",
+      "verified_at": "2026-12-06T04:29:23.014Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243609,9 +243609,9 @@
       "title": "Research & Knowledge Intelligence: SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF Core Invariants",
       "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
       "source_version": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
-      "content_hash": "477bb6cbabec33c7ad19449ffcae0a147615c4fd26f826e3ecc595a0b3c91910",
+      "content_hash": "7a20216988ce164061c656ba50b217977d4072931310a569276ef26c26ea04ec",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T06:04:26.910Z"
+      "persisted_at": "2026-12-06T04:29:23.987Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-",
@@ -243621,9 +243621,9 @@
       "title": "Research & Knowledge Intelligence: hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings Core Invariants",
       "repository": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "c94c43f4f34155126e2f5a92067e02380b9d05e167bcaddee0c426c49cd3d0fd",
+      "content_hash": "427d584534a799ec35751a079b5c8632b27ac2fc4ea26b95dfc58e7440d3f1c4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T06:04:40.664Z"
+      "persisted_at": "2026-12-06T04:29:39.965Z"
     },
     "learn-github-aws-aws-cdk": {
       "learning_id": "learn-github-aws-aws-cdk",
@@ -247672,13 +247672,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "ShiftHackZ/SDAI-KMP",
       "repository": "ShiftHackZ/SDAI-KMP",
-      "slug": "shifthackz-stable-diffusion-kmp",
+      "slug": "shifthackz-sdai-kmp",
       "platform": "github",
-      "source_url": "https://github.com/ShiftHackZ/Stable-Diffusion-KMP",
-      "source_version": "2267ea3c",
-      "content_hash": "665b2a6e2ea41c17c1b51088e07875a50434d644827295297a75fa4bba715798",
-      "dossier_path": "07_PROJECT_LEARNING/shifthackz-stable-diffusion-kmp-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/shifthackz-stable-diffusion-kmp-learnings.md",
+      "source_url": "https://github.com/ShiftHackZ/SDAI-KMP",
+      "source_version": "83f38992",
+      "content_hash": "9821f0f120619078d2dd99db16fa72431e9d7098bd43771cd6831497968fc0bc",
+      "dossier_path": "07_PROJECT_LEARNING/shifthackz-sdai-kmp-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/shifthackz-sdai-kmp-learnings.md",
       "promoted_rules": [
         {
           "number": 8552,
@@ -247719,6 +247719,11 @@
           "number": 12402,
           "title": "regenerate Dokka",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12530,
+          "title": "Announce SDAI 1.4.0: Unfolding & Upscaling",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247726,7 +247731,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T09:27:12.417Z",
+      "verified_at": "2026-12-06T04:29:30.436Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247765,25 +247770,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-shifthackz-sdai-kmp-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-shifthackz-stable-diffusion-kmp-architecture-intelligence-shifthackz-sdai-kmp-co.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-shifthackz-sdai-kmp-architecture-intelligence-shifthackz-sdai-kmp-core-invariant.md",
       "title": "Architecture Intelligence: ShiftHackZ/SDAI-KMP Core Invariants",
       "repository": "ShiftHackZ/SDAI-KMP",
-      "source_version": "2267ea3c",
-      "content_hash": "a09d05a143345fd9b7e79a19ae1da25ecdeb11e0cbc2e10e09fc6ac3d8681c12",
+      "source_version": "83f38992",
+      "content_hash": "55c8d01c04fa121f492644cfdeb17ee04184dda80f9d2a0f79fb71dfcc40e058",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T09:27:13.663Z"
+      "persisted_at": "2026-12-06T04:29:31.695Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-shifthackz-sdai-kmp": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-shifthackz-sdai-kmp",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/shifthackz-stable-diffusion-kmp-verification-protocol-empirical-defect-shield-fo.md",
+      "relative_path": "08_VERIFICATION/shifthackz-sdai-kmp-verification-protocol-empirical-defect-shield-for-shifthackz.md",
       "title": "Verification Protocol: Empirical Defect Shield for ShiftHackZ/SDAI-KMP",
       "repository": "ShiftHackZ/SDAI-KMP",
-      "source_version": "2267ea3c",
-      "content_hash": "ac86cf9951a50906d5958d16935ba8a4632b692e3515435e71cbfaa850c98e96",
+      "source_version": "83f38992",
+      "content_hash": "5b65e80454f0f9cd9aec2a6b83821419cc09210ac8fb1389f94192a85cc8b45a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T09:27:14.016Z"
+      "persisted_at": "2026-12-06T04:29:32.058Z"
     },
     "learn-github-nolabs-ai-nono": {
       "learning_id": "learn-github-nolabs-ai-nono",
@@ -247993,9 +247998,9 @@
       "title": "Architecture Intelligence: shifthackz-sdai-kmp-learnings Core Invariants",
       "repository": "shifthackz-sdai-kmp-learnings",
       "source_version": "HEAD",
-      "content_hash": "25e52fa78e72c1562451d49f422f4fe56c69a46a18892c1d4c40143b2f6597ef",
+      "content_hash": "9b0a31d0497d34a115adad49b1d97b66b631c7607c8f09763cbf6363a3c030dc",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T13:55:32.925Z"
+      "persisted_at": "2026-12-06T04:29:42.393Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-shifthackz-sdai-kmp-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-shifthackz-sdai-kmp-learnings",
@@ -248005,9 +248010,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for shifthackz-sdai-kmp-learnings",
       "repository": "shifthackz-sdai-kmp-learnings",
       "source_version": "HEAD",
-      "content_hash": "601688b0904bbbc28dfb3e99add09ef94e1e296c759ba2bab2daaf0929019018",
+      "content_hash": "d966bca6afad835ddce889d7ddceaf6b08ea9e265ba4960bed3f3af793d40a21",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T14:19:32.326Z"
+      "persisted_at": "2026-12-06T04:29:42.758Z"
     },
     "candidate_directive-nix-update-prebuilt-hashes-for-v0-82-0": {
       "item_id": "candidate_directive-nix-update-prebuilt-hashes-for-v0-82-0",
@@ -334910,8 +334915,8 @@
       "slug": "sxyazi-yazi",
       "platform": "github",
       "source_url": "https://github.com/sxyazi/yazi",
-      "source_version": "7edd4cc2",
-      "content_hash": "dfa0ccb9a61d48f46235f95b93e6fefe5eedb44bdcc60bf398f17a282f1b182c",
+      "source_version": "555c65be",
+      "content_hash": "7f58e0d4cefd957beb7fa071844c9921cd3b26ca9cc28b90f66fc7d0b01c0933",
       "dossier_path": "07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
       "promoted_rules": [
@@ -334939,6 +334944,11 @@
           "number": 12044,
           "title": "dynamic candidates API for the `which` component",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12529,
+          "title": "drag and drop over SSH",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -334946,7 +334956,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T16:13:24.052Z",
+      "verified_at": "2026-12-06T04:29:24.896Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -334988,10 +334998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-architecture-intelligence-sxyazi-yazi-core-invariants.md",
       "title": "Architecture Intelligence: sxyazi/yazi Core Invariants",
       "repository": "sxyazi/yazi",
-      "source_version": "7edd4cc2",
-      "content_hash": "89bc95ff69c95e3a057d5531fa7cfd813ea599b5645efb5219cfdd599aae74ad",
+      "source_version": "555c65be",
+      "content_hash": "1fb8fa076e509a4d8b329c23587e7b6bcded28450f150dcf641167ee6278497e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T16:13:25.093Z"
+      "persisted_at": "2026-12-06T04:29:26.163Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sxyazi-yazi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sxyazi-yazi",
@@ -335000,10 +335010,10 @@
       "relative_path": "08_VERIFICATION/sxyazi-yazi-verification-protocol-empirical-defect-shield-for-sxyazi-yazi.md",
       "title": "Verification Protocol: Empirical Defect Shield for sxyazi/yazi",
       "repository": "sxyazi/yazi",
-      "source_version": "7edd4cc2",
-      "content_hash": "23c49598320da76f147f72b78b420c47dcc70e0ae33de73e5f335eaff4fcd25c",
+      "source_version": "555c65be",
+      "content_hash": "1106c3dd1fbb2541f280acded2b9e7795ce486141fcd0bea65ad38d114354fbc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T16:13:25.392Z"
+      "persisted_at": "2026-12-06T04:29:26.564Z"
     },
     "candidate_directive-add-issue-discovery-source-section-to-bug-report-template": {
       "item_id": "candidate_directive-add-issue-discovery-source-section-to-bug-report-template",
@@ -335063,9 +335073,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sxyazi-yazi-learnings",
       "repository": "sxyazi-yazi-learnings",
       "source_version": "HEAD",
-      "content_hash": "09748695c764c8ddb1aea8c39b1f5354fb5c1f24857b0f912f038bc4b46dd51a",
+      "content_hash": "8fc883586c4b42a63a81857951b3c09c5791c0a4245cab74c219f58990f92eb7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T16:13:31.000Z"
+      "persisted_at": "2026-12-06T04:29:39.129Z"
     },
     "rule-9979": {
       "learning_id": "rule-9979",
@@ -386366,9 +386376,9 @@
       "title": "Architecture Intelligence: sxyazi-yazi-learnings Core Invariants",
       "repository": "sxyazi-yazi-learnings",
       "source_version": "HEAD",
-      "content_hash": "95c9ddd11f2839e003cdf0fb44c3899b2fdc69037727b4f7434e7afa366dca5f",
+      "content_hash": "82cc980dc2cf0742c83dde69534aa70b9fabc2864ddba294729b160d9046d898",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T16:13:30.701Z"
+      "persisted_at": "2026-12-06T04:29:38.743Z"
     },
     "candidate_directive-server-require-client-identity-on-resumption-when-auth-is-mandatory": {
       "item_id": "candidate_directive-server-require-client-identity-on-resumption-when-auth-is-mandatory",
@@ -433455,6 +433465,58 @@
       "content_hash": "3090769dc540b976ff6a6a802e941013c032c20565c22b9115956e67dfd96cc4",
       "domain_letter": "G",
       "persisted_at": "2026-12-06T04:17:39.751Z"
+    },
+    "rule-12529": {
+      "learning_id": "rule-12529",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12529,
+      "title": "drag and drop over SSH",
+      "source_url": "https://github.com/sxyazi/yazi",
+      "source_version": "555c65be",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T04:29:24.896Z"
+    },
+    "candidate_directive-drag-and-drop-over-ssh": {
+      "item_id": "candidate_directive-drag-and-drop-over-ssh",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EB8T-drag-and-drop-over-ssh.md",
+      "title": "drag and drop over SSH",
+      "repository": "sxyazi-yazi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1b72865da2f487b5de393bb2aa7b0e72b882a9a9730763a7f4c6b2c5329c4daa",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T04:29:38.287Z"
+    },
+    "rule-12530": {
+      "learning_id": "rule-12530",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12530,
+      "title": "Announce SDAI 1.4.0: Unfolding & Upscaling",
+      "source_url": "https://github.com/ShiftHackZ/SDAI-KMP",
+      "source_version": "83f38992",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T04:29:30.436Z"
+    },
+    "candidate_directive-announce-sdai-1-4-0-unfolding-upscaling": {
+      "item_id": "candidate_directive-announce-sdai-1-4-0-unfolding-upscaling",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EE2N-announce-sdai-1-4-0-unfolding-upscaling.md",
+      "title": "Announce SDAI 1.4.0: Unfolding & Upscaling",
+      "repository": "shifthackz-sdai-kmp-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aa993d21d85418cbcb93cc08a94a4f6f465a0aab37a23fbe0ac3ad299678f8e5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T04:29:41.951Z"
     }
   },
   "ai-builder-brain": {
