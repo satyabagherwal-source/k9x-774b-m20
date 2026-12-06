@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T17:42:57.873Z",
-    "lastVerified": "2026-12-06T17:42:57.873Z",
+    "lastChecked": "2026-12-06T17:57:46.786Z",
+    "lastVerified": "2026-12-06T17:57:46.786Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -145,8 +145,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T16:56:16.814Z",
-    "lastVerified": "2026-12-06T16:56:16.814Z",
+    "lastChecked": "2026-12-06T17:57:46.773Z",
+    "lastVerified": "2026-12-06T17:57:46.773Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -842,12 +842,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "gardener-gardener": {
-    "name": "gardener/gardener",
+    "name": "gardener",
     "officialUrl": "https://github.com/gardener/gardener",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T18:09:02.035Z",
-    "lastVerified": "2026-12-05T18:09:02.035Z",
+    "lastChecked": "2026-12-06T17:57:39.297Z",
+    "lastVerified": "2026-12-06T17:57:39.297Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gardener-gardener",
@@ -856,7 +856,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "41d66b9c"
   },
   "chrispybacon-dev-dockflare": {
     "name": "DockFlare",
@@ -1445,8 +1446,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T08:23:51.895Z",
-    "lastVerified": "2026-12-06T08:23:51.895Z",
+    "lastChecked": "2026-12-06T17:57:41.761Z",
+    "lastVerified": "2026-12-06T17:57:41.761Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -2907,9 +2908,9 @@
   "gregberge-svgr": {
     "name": "svgr",
     "officialUrl": "https://github.com/gregberge/svgr",
-    "lastChecked": "2026-12-03T23:19:38.596Z",
+    "lastChecked": "2026-12-06T17:57:36.771Z",
     "revisionIdentifier": "975215ef",
-    "lastVerified": "2026-12-03T23:19:38.596Z"
+    "lastVerified": "2026-12-06T17:57:36.771Z"
   },
   "litmuschaos-litmus": {
     "name": "litmus",
@@ -3954,9 +3955,9 @@
   "pemistahl-grex": {
     "name": "grex",
     "officialUrl": "https://github.com/pemistahl/grex",
-    "lastChecked": "2026-12-05T09:11:41.791Z",
+    "lastChecked": "2026-12-06T17:57:31.787Z",
     "revisionIdentifier": "99cc3477",
-    "lastVerified": "2026-12-05T09:11:41.791Z"
+    "lastVerified": "2026-12-06T17:57:31.787Z"
   },
   "hf-amazon-chronos-2": {
     "name": "amazon/chronos-2",
@@ -5282,9 +5283,9 @@
   "sfu-db-connector-x": {
     "name": "connector-x",
     "officialUrl": "https://github.com/sfu-db/connector-x",
-    "lastChecked": "2026-12-05T16:25:02.817Z",
+    "lastChecked": "2026-12-06T17:57:44.261Z",
     "revisionIdentifier": "df5ccf38",
-    "lastVerified": "2026-12-05T16:25:02.817Z"
+    "lastVerified": "2026-12-06T17:57:44.261Z"
   },
   "hf-google-cellgemma-e4b": {
     "name": "google/cellgemma-e4b",
@@ -9560,9 +9561,9 @@
   "sarfrz-novacrawl": {
     "name": "NovaCrawl",
     "officialUrl": "https://github.com/SArfrz/NovaCrawl",
-    "lastChecked": "2026-12-02T15:08:12.122Z",
+    "lastChecked": "2026-12-06T17:57:34.308Z",
     "revisionIdentifier": "68c95079df",
-    "lastVerified": "2026-12-02T15:08:12.122Z"
+    "lastVerified": "2026-12-06T17:57:34.308Z"
   },
   "vinceglb-filekit": {
     "name": "FileKit",
