@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T20:53:07.052Z",
-  "total_cycles_completed": 15833,
-  "total_learnings_persisted": 15833,
+  "last_updated": "2026-12-06T21:07:23.537Z",
+  "total_cycles_completed": 15834,
+  "total_learnings_persisted": 15834,
   "total_rules_promoted": 13707,
   "history": [
-    {
-      "timestamp": "2026-12-05T23:38:30.481Z",
-      "repository": "openai-community/gpt2",
-      "learningId": "learn-huggingface-openai-community-gpt2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T23:38:44.517Z",
       "repository": "kividbio/kividb",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-06T20:53:07.052Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T21:07:23.537Z",
+      "repository": "BuilderIO/builder",
+      "learningId": "learn-github-builderio-builder",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

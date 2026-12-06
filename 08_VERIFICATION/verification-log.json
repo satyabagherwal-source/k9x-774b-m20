@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-2CTB",
-    "timestamp": "2026-12-04T23:24:44.255Z",
-    "repository": "TenStrip/10Eros-Max",
-    "learningId": "learn-huggingface-tenstrip-10eros-max",
-    "contentHash": "a5d7f4e11b6b84c16ee2f1072a8a0b5114d6207e5bc4b6a65fa30f0c4fc62737",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-2F1K",
     "timestamp": "2026-12-04T23:24:47.144Z",
     "repository": "xevrion/hatchzip",
@@ -7490,6 +7475,21 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "10efb1dcb9dfeead2f2a76f45df9f349afd2a59b7cb6a007d34d6e91eb76a369",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-1FK3",
+    "timestamp": "2026-12-06T21:07:23.523Z",
+    "repository": "BuilderIO/builder",
+    "learningId": "learn-github-builderio-builder",
+    "contentHash": "254d5ae0f7b4dfd12901d02432c2a6d80cd935b7061bd65f158c926988302b28",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

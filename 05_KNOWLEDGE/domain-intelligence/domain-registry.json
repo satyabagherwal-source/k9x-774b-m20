@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T20:53:47.583Z",
-  "total_records": 3538,
+  "last_updated": "2026-12-06T21:08:11.973Z",
+  "total_records": 3539,
   "domains": {
     "A": {
       "total": 34,
@@ -100,7 +100,7 @@
       ]
     },
     "D": {
-      "total": 1246,
+      "total": 1247,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1347,7 +1347,8 @@
         "domain_intelligence-research-knowledge-intelligence-sc117-qwen4-35b-a3b-abliterated-ud-gguf-core-inv",
         "DOM-D-EE0D4315",
         "domain_intelligence-research-knowledge-intelligence-hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf-learn",
-        "DOM-D-CA008A09"
+        "DOM-D-CA008A09",
+        "DOM-D-5C3C793D"
       ]
     },
     "E": {
@@ -12929,8 +12930,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "144db693a7ac39b7bd042b260fad9b0408be0d317fd9c85a4d8fa8503fa0c092",
-      "created_at": "2026-12-06T19:23:37.065Z"
+      "content_hash": "2abfda457005b844061853bd754a8b4f39366fa92d03702aa33c2cd8c027e631",
+      "created_at": "2026-12-06T21:08:11.973Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -15228,8 +15229,8 @@
       "title": "Architecture Intelligence: BuilderIO/builder Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-builderio-builder-architecture-intelligence-builderio-builder-core-invariants.md",
       "repository": "BuilderIO/builder",
-      "content_hash": "70624af47edda9b7a68ee97882d04809eab040753c0c6599d12b224e25ccb7c4",
-      "created_at": "2026-12-04T02:04:17.762Z"
+      "content_hash": "6eda930acdc85a1dc3147591be90593544c1b78043550c08870d15b8cebf1b2d",
+      "created_at": "2026-12-06T21:07:23.901Z"
     },
     "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-core-invariants",
@@ -15297,8 +15298,8 @@
       "title": "Architecture Intelligence: builderio-builder-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-builderio-builder-learnings-architecture-intelligence-builderio-builder-learning.md",
       "repository": "builderio-builder-learnings",
-      "content_hash": "0eb9db1cd37a60c90a34e136f688e43bbf9a5715b047bbcb54867c1b1aa5d318",
-      "created_at": "2026-12-04T02:04:31.604Z"
+      "content_hash": "f6d9c8a6a7c6529adc6f823f08d7f1e371d43d5f3f4c5935262ff36427001e8f",
+      "created_at": "2026-12-06T21:08:08.258Z"
     },
     "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-learnings-core-invaria",
@@ -16329,8 +16330,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "c94bbebd06c44c114336d61a7ac69d84a607030dbd65249c946752dc4a5b6be8",
-      "created_at": "2026-12-06T18:57:59.582Z"
+      "content_hash": "719b531d584aa4dfe3afd17f7c0e01fb2608f4a62c331f4623fdc5b7348b3d9b",
+      "created_at": "2026-12-06T21:08:09.953Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -61625,6 +61626,48 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-06T20:53:45.417Z"
+    },
+    "DOM-D-5C3C793D": {
+      "record_id": "DOM-D-5C3C793D",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): BuilderIO/builder",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/builderio-builder-learnings.md`  \n> **Source**: github ([https://github.com/BuilderIO/builder](https://github.com/BuilderIO/builder))  \n> **Source Version**: `6d5227b6`  \n> **License**: MIT  \n> **Synthesized By**: zero-clone-structural-synthesi",
+      "content_hash": "cb4862231d2777d078b555e4deed4632d81c26ab0e65f3993f8c174751cc1444",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/builderio-builder-learnings.md`  \n> **Source**: github ([https://github.com/BuilderI -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/builderio-builder-learnings.md`  \n> **Source**: github ([https://github.com/BuilderI",
+      "provenance": {
+        "source_uri": "project://builderio-builder/builderio-builder-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-06T21:07:28.097Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (builderio-builder)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of builderio-builder"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-06T21:08:06.631Z"
     }
   }
 }

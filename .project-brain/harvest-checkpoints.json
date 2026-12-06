@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T20:53:07.056Z",
+  "last_updated": "2026-12-06T21:07:23.542Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6876,14 +6876,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-builderio-builder",
-      "content_hash": "c0d42579eca78038b612c7fa6363196e14904abb4d0f4db4764e0dc0cbb23707",
-      "verified_at": "2026-12-04T02:04:17.248Z",
+      "content_hash": "254d5ae0f7b4dfd12901d02432c2a6d80cd935b7061bd65f158c926988302b28",
+      "verified_at": "2026-12-06T21:07:23.541Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T02:04:17.248Z"
+      "last_updated": "2026-12-06T21:07:23.541Z"
     },
     "gocrane/crane": {
       "repository": "gocrane/crane",

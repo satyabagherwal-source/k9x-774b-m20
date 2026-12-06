@@ -4503,10 +4503,10 @@
     "repository": "BuilderIO/builder",
     "platform": "github",
     "sourceUrl": "https://github.com/BuilderIO/builder",
-    "sourceVersion": "d452de6d",
+    "sourceVersion": "6d5227b6",
     "license": "MIT",
-    "contentHash": "c0d42579eca78038b612c7fa6363196e14904abb4d0f4db4764e0dc0cbb23707",
-    "lastHarvestedAt": "2026-12-04T02:04:17.240Z",
+    "contentHash": "254d5ae0f7b4dfd12901d02432c2a6d80cd935b7061bd65f158c926988302b28",
+    "lastHarvestedAt": "2026-12-06T21:07:23.530Z",
     "learningId": "learn-github-builderio-builder"
   },
   "gocrane-crane": {

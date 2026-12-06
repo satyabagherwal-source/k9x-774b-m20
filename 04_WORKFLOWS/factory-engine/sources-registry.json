@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-06T20:15:47.690Z",
+    "lastChecked": "2026-12-06T21:07:27.872Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-06T20:15:47.690Z"
+    "lastVerified": "2026-12-06T21:07:27.873Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T20:53:10.294Z",
-    "lastVerified": "2026-12-06T20:53:10.294Z",
+    "lastChecked": "2026-12-06T21:07:27.885Z",
+    "lastVerified": "2026-12-06T21:07:27.885Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -400,9 +400,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-06T14:07:08.763Z",
+    "lastChecked": "2026-12-06T21:07:22.907Z",
     "revisionIdentifier": "d8e5316d",
-    "lastVerified": "2026-12-06T14:07:08.763Z"
+    "lastVerified": "2026-12-06T21:07:22.907Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -2116,9 +2116,9 @@
   "fission-fission": {
     "name": "fission",
     "officialUrl": "https://github.com/fission/fission",
-    "lastChecked": "2026-12-05T20:55:58.550Z",
+    "lastChecked": "2026-12-06T21:07:20.398Z",
     "revisionIdentifier": "8152c961",
-    "lastVerified": "2026-12-05T20:55:58.550Z"
+    "lastVerified": "2026-12-06T21:07:20.398Z"
   },
   "trufflesecurity-trufflehog": {
     "name": "trufflehog",
@@ -3879,14 +3879,14 @@
     "officialUrl": "https://github.com/BuilderIO/builder",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-04T02:04:15.871Z",
-    "lastVerified": "2026-12-04T02:04:15.871Z",
+    "lastChecked": "2026-12-06T21:07:22.280Z",
+    "lastVerified": "2026-12-06T21:07:22.280Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-builderio-builder",
-    "contentHash": "c0d42579eca78038b612c7fa6363196e14904abb4d0f4db4764e0dc0cbb23707",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "contentHash": "254d5ae0f7b4dfd12901d02432c2a6d80cd935b7061bd65f158c926988302b28",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4730,9 +4730,9 @@
   "gitui-org-gitui": {
     "name": "gitui",
     "officialUrl": "https://github.com/gitui-org/gitui",
-    "lastChecked": "2026-12-05T12:18:44.473Z",
+    "lastChecked": "2026-12-06T21:07:12.944Z",
     "revisionIdentifier": "d7214ecc",
-    "lastVerified": "2026-12-05T12:18:44.473Z"
+    "lastVerified": "2026-12-06T21:07:12.944Z"
   },
   "hf-meta-llama-meta-llama-3-8b-instruct": {
     "name": "meta-llama/Meta-Llama-3-8B-Instruct",
@@ -6279,9 +6279,9 @@
   "netflix-dynomite": {
     "name": "dynomite",
     "officialUrl": "https://github.com/Netflix/dynomite",
-    "lastChecked": "2026-12-05T19:15:50.588Z",
+    "lastChecked": "2026-12-06T21:07:25.567Z",
     "revisionIdentifier": "2046b05e",
-    "lastVerified": "2026-12-05T19:15:50.589Z"
+    "lastVerified": "2026-12-06T21:07:25.567Z"
   },
   "kubearmor-kubearmor": {
     "name": "KubeArmor",
@@ -9823,9 +9823,9 @@
   "stangirard-seo-audits-toolkit": {
     "name": "seo-audits-toolkit",
     "officialUrl": "https://github.com/StanGirard/seo-audits-toolkit",
-    "lastChecked": "2026-12-02T17:48:30.742Z",
+    "lastChecked": "2026-12-06T21:07:15.371Z",
     "revisionIdentifier": "c3e95fc4bf",
-    "lastVerified": "2026-12-02T17:48:30.742Z"
+    "lastVerified": "2026-12-06T21:07:15.371Z"
   },
   "sergdort-moderncleanarchitectureswiftui": {
     "name": "ModernCleanArchitectureSwiftUI",

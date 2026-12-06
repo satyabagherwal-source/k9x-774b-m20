@@ -16753,3 +16753,5 @@
 | `CYCLE-20261206-J2ES` | `2026-12-06T20:53:06.676Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12660` | Yes (`a4c4434f...`) |
 | `CYCLE-20261206-J2OY` | `2026-12-06T20:53:07.042Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`10efb1dc...`) |
 | `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T20:53:45.469Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-CA008A09` [Domain D] | Yes (`8975112d...`) |
+| `CYCLE-20261206-1FK3` | `2026-12-06T21:07:23.523Z` | `BuilderIO/builder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/builderio-builder-learnings.md` | Yes (`254d5ae0...`) |
+| `CYCLE-2026-12-06-PROJ-EVOLVE` | `2026-12-06T21:08:06.705Z` | `builderio-builder` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-5C3C793D` [Domain D] | Yes (`cb486223...`) |
