@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T05:47:35.885Z",
+  "last_updated": "2026-12-06T05:59:19.650Z",
   "total_records": 3465,
   "domains": {
     "A": {
@@ -19647,8 +19647,8 @@
       "title": "Research & Knowledge Intelligence: facebook/sam3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-sam3-research-knowledge-intelligence-facebook-sam3-core-invariants.md",
       "repository": "facebook/sam3",
-      "content_hash": "21298f4e086e1745ca59d8611c1a26eae6ca76933959a7636a640ee0c9408a5c",
-      "created_at": "2026-12-02T07:22:23.170Z"
+      "content_hash": "6fb6a20592e7fd86d4b4aa18e097a0d48187c9114fd3e549217013cdfacda522",
+      "created_at": "2026-12-06T05:58:57.022Z"
     },
     "DOM-D-DD21AD65": {
       "record_id": "DOM-D-DD21AD65",
@@ -19698,8 +19698,8 @@
       "title": "Research & Knowledge Intelligence: hf-facebook-sam3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-sam3-learnings-research-knowledge-intelligence-hf-facebook-sam3-lear.md",
       "repository": "hf-facebook-sam3-learnings",
-      "content_hash": "c52f5599e950aee8b44d3b4d8215a979118677072c86fd23a82eeca32ca99953",
-      "created_at": "2026-12-02T07:22:39.418Z"
+      "content_hash": "e4dc5fecfb9584521436c1af0bfac7cb4b99f7e3c51208fed053f131700759e9",
+      "created_at": "2026-12-06T05:59:14.578Z"
     },
     "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-learnings-core-invaria",
@@ -28407,8 +28407,8 @@
       "title": "Architecture Intelligence: meshery/meshery Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-architecture-intelligence-meshery-meshery-core-invariants.md",
       "repository": "meshery/meshery",
-      "content_hash": "ea42188b6a41df2ddcf73740aec024e6d9cfcfbe4e82252dfc4032d38449ca31",
-      "created_at": "2026-12-02T18:27:57.602Z"
+      "content_hash": "9f8315d8e2a586931fe33f22bd61eed3f41f54003b8ce13a56e1d653951a026b",
+      "created_at": "2026-12-06T05:59:10.701Z"
     },
     "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -28434,8 +28434,8 @@
       "title": "Architecture Intelligence: meshery-meshery-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-learnings-architecture-intelligence-meshery-meshery-learnings-co.md",
       "repository": "meshery-meshery-learnings",
-      "content_hash": "08b1ccacceca5ddb007fe7eed4f667538f967a081a5b605af472cc40bb892f4b",
-      "created_at": "2026-12-02T18:28:01.280Z"
+      "content_hash": "820b995744b44edb4cf05fb06007dab0c241d21e74ab5ac3530b6f3d153aa084",
+      "created_at": "2026-12-06T05:59:19.650Z"
     },
     "domain_intelligence-human-need-intelligence-zulip-zulip-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-zulip-zulip-core-invariants",
@@ -46134,8 +46134,8 @@
       "title": "Architecture Intelligence: Kianuni/Erosion-CN Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kianuni-erosion-cn-architecture-intelligence-kianuni-erosion-cn-core-invariants.md",
       "repository": "Kianuni/Erosion-CN",
-      "content_hash": "1ab38e8a4db4cbc6b0ee0b1ceba22eb2f0d5d8380450ad3a46de6a1dccc9d053",
-      "created_at": "2026-12-03T15:46:51.255Z"
+      "content_hash": "3dda745242136acc81f1defbca17f15c092f806ce1bf3210048d843aff4ce6c5",
+      "created_at": "2026-12-06T05:59:07.175Z"
     },
     "DOM-D-760DF4AB": {
       "record_id": "DOM-D-760DF4AB",
@@ -46185,8 +46185,8 @@
       "title": "Architecture Intelligence: kianuni-erosion-cn-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kianuni-erosion-cn-learnings-architecture-intelligence-kianuni-erosion-cn-learni.md",
       "repository": "kianuni-erosion-cn-learnings",
-      "content_hash": "b5cd3705b318073764cc7af18e45717bc1b87eb14f8d98489d7e2f6748b91a0e",
-      "created_at": "2026-12-03T15:47:12.303Z"
+      "content_hash": "ff93009526ad4f8e870c86a1f5395250549a92d63de328a5e302651fea4e1213",
+      "created_at": "2026-12-06T05:59:17.894Z"
     },
     "domain_intelligence-content-information-intelligence-databendlabs-databend-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-databendlabs-databend-core-invariants",

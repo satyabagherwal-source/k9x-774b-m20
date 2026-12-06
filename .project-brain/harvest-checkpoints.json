@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T05:47:25.785Z",
+  "last_updated": "2026-12-06T05:59:09.961Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1909,14 +1909,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-facebook-sam3",
-      "content_hash": "63ab3da062da839ecc75bf9bf19429281c30c6c724d94f3b119d45d45cfc340b",
-      "verified_at": "2026-12-02T07:22:22.915Z",
+      "content_hash": "d919d3f00cd3247f0f12721614d3c2d95d3c4c2c31caa46b108767e51947d5e4",
+      "verified_at": "2026-12-06T05:58:56.623Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T07:22:22.915Z"
+      "last_updated": "2026-12-06T05:58:56.623Z"
     },
     "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF": {
       "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
@@ -7626,14 +7626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshery-meshery",
-      "content_hash": "700b953344d6eb58df56b7284f669816fbc768e77342a0bfe3acc69ef64fb85d",
-      "verified_at": "2026-12-05T09:11:56.148Z",
+      "content_hash": "8e07bb317c4e2a31c0070059b3564aa53a9f362a48dea129c9d4bb1c1b8cf727",
+      "verified_at": "2026-12-06T05:59:09.961Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T09:11:56.148Z"
+      "last_updated": "2026-12-06T05:59:09.961Z"
     },
     "arangodb/arangodb": {
       "repository": "arangodb/arangodb",
@@ -19611,14 +19611,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kianuni-erosion-cn",
-      "content_hash": "32b3a235eb7a4e4e9092bda912175e1d5c404b2bd1285f218498da3c27f16814",
-      "verified_at": "2026-12-03T15:46:50.658Z",
+      "content_hash": "c4646f3e44815155bf43c0eceaf096932d26966489e43b965baf11ed291cd67a",
+      "verified_at": "2026-12-06T05:59:06.440Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T15:46:50.658Z"
+      "last_updated": "2026-12-06T05:59:06.440Z"
     },
     "tencent/Hy4": {
       "repository": "tencent/Hy4",

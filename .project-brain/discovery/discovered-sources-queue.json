@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T05:47:33.206Z",
+  "updated_at": "2026-12-06T05:59:18.863Z",
   "stats": {
-    "total_discovered": 14839,
-    "approved_pending_harvest": 14102,
+    "total_discovered": 14843,
+    "approved_pending_harvest": 14106,
     "harvested_count": 0,
     "rejected_count": 737,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14103,
+      "COMMUNITY_AND_EXPERT": 14107,
       "OFFICIAL_DOCUMENTATION": 424,
       "STANDARDS_AND_SPECIFICATIONS": 191,
       "ENGINEERING_BLOGS": 8,
@@ -321329,6 +321329,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ducaale-xh-learnings.md",
         "fileName": "ducaale-xh-learnings.md"
+      }
+    },
+    "SRC-C8432E6BB60D": {
+      "id": "SRC-C8432E6BB60D",
+      "url": "https://kianuni.github.io/lokey-frost-pack",
+      "title": "https://kianuni.github.io/lokey-frost-pack",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:59:16.819Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
+        "fileName": "kianuni-erosion-cn-learnings.md"
+      }
+    },
+    "SRC-C18641EDEAB9": {
+      "id": "SRC-C18641EDEAB9",
+      "url": "https://studio.lokeyink.com/",
+      "title": "https://studio.lokeyink.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:59:16.967Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
+        "fileName": "kianuni-erosion-cn-learnings.md"
+      }
+    },
+    "SRC-1F66EA73FC90": {
+      "id": "SRC-1F66EA73FC90",
+      "url": "https://github.com/meshery/meshery/blob/master/.agents/skills/no-mistakes/SKILL.md",
+      "title": "https://github.com/meshery/meshery/blob/master/.agents/skills/no-mistakes/SKILL.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:59:18.714Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshery-meshery-learnings.md",
+        "fileName": "meshery-meshery-learnings.md"
+      }
+    },
+    "SRC-455629B9E590": {
+      "id": "SRC-455629B9E590",
+      "url": "https://github.com/meshery/meshery/blob/master/docs/content/en/project/contributing/_index.md",
+      "title": "https://github.com/meshery/meshery/blob/master/docs/content/en/project/contributing/_index.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T05:59:18.863Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshery-meshery-learnings.md",
+        "fileName": "meshery-meshery-learnings.md"
       }
     }
   }

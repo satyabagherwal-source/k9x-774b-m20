@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T05:47:36.135Z",
+  "last_updated": "2026-12-06T05:59:19.972Z",
   "total_verified_learnings": 9232,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31277,
+  "total_items": 31282,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112894,9 +112894,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meshery-meshery-learnings",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "e4ce34935ddee8e1a66cc13a668381ef90bfc0ffa5f091d21070d1412b73a51d",
+      "content_hash": "6aea12a941d5f3cde496e2a4f0383d11c3a8fd88b28524023e39d0f7b92aee9c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T09:14:10.222Z"
+      "persisted_at": "2026-12-06T05:59:19.972Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants",
@@ -244723,8 +244723,8 @@
       "slug": "meshery-meshery",
       "platform": "github",
       "source_url": "https://github.com/meshery/meshery",
-      "source_version": "84205dbb",
-      "content_hash": "700b953344d6eb58df56b7284f669816fbc768e77342a0bfe3acc69ef64fb85d",
+      "source_version": "afbd4e2b",
+      "content_hash": "8e07bb317c4e2a31c0070059b3564aa53a9f362a48dea129c9d4bb1c1b8cf727",
       "dossier_path": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "promoted_rules": [
@@ -244842,6 +244842,11 @@
           "number": 12399,
           "title": "no-mistakes(ci): Fixed the cause of the failing `tests-e2e / E2E Tests` check. I",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12550,
+          "title": "[Models] Fix relationship selectors that use kinds their model does not have",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244849,7 +244854,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T09:11:55.762Z",
+      "verified_at": "2026-12-06T05:59:09.562Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244903,10 +244908,10 @@
       "relative_path": "08_VERIFICATION/meshery-meshery-verification-protocol-empirical-defect-shield-for-meshery-mesher.md",
       "title": "Verification Protocol: Empirical Defect Shield for meshery/meshery",
       "repository": "meshery/meshery",
-      "source_version": "84205dbb",
-      "content_hash": "5243c9dd8dc11c6c39b62220606a8195cfea5927f900b28632ef42b5d3e31892",
+      "source_version": "afbd4e2b",
+      "content_hash": "a21ecf99051a896b31d281e2b9ddcbbd54f6841bb06afe9d023c8a0809dfacdd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T09:11:57.200Z"
+      "persisted_at": "2026-12-06T05:59:11.031Z"
     },
     "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker": {
       "item_id": "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker",
@@ -246731,7 +246736,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/facebook/sam3",
       "source_version": "hf-facebook-sam3",
-      "content_hash": "63ab3da062da839ecc75bf9bf19429281c30c6c724d94f3b119d45d45cfc340b",
+      "content_hash": "d919d3f00cd3247f0f12721614d3c2d95d3c4c2c31caa46b108767e51947d5e4",
       "dossier_path": "07_PROJECT_LEARNING/hf-facebook-sam3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-facebook-sam3-learnings.md",
       "promoted_rules": [],
@@ -246740,7 +246745,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T07:22:22.618Z",
+      "verified_at": "2026-12-06T05:58:56.184Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246757,9 +246762,9 @@
       "title": "Research & Knowledge Intelligence: facebook/sam3 Core Invariants",
       "repository": "facebook/sam3",
       "source_version": "hf-facebook-sam3",
-      "content_hash": "21298f4e086e1745ca59d8611c1a26eae6ca76933959a7636a640ee0c9408a5c",
+      "content_hash": "6fb6a20592e7fd86d4b4aa18e097a0d48187c9114fd3e549217013cdfacda522",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T07:22:23.170Z"
+      "persisted_at": "2026-12-06T05:58:57.022Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-facebook-sam3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-facebook-sam3-learnings-core-invariants",
@@ -246769,9 +246774,9 @@
       "title": "Research & Knowledge Intelligence: hf-facebook-sam3-learnings Core Invariants",
       "repository": "hf-facebook-sam3-learnings",
       "source_version": "HEAD",
-      "content_hash": "c52f5599e950aee8b44d3b4d8215a979118677072c86fd23a82eeca32ca99953",
+      "content_hash": "e4dc5fecfb9584521436c1af0bfac7cb4b99f7e3c51208fed053f131700759e9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T07:22:39.418Z"
+      "persisted_at": "2026-12-06T05:59:14.578Z"
     },
     "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-learnings-core-invaria",
@@ -284412,10 +284417,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-architecture-intelligence-meshery-meshery-core-invariants.md",
       "title": "Architecture Intelligence: meshery/meshery Core Invariants",
       "repository": "meshery/meshery",
-      "source_version": "7eb48299",
-      "content_hash": "ea42188b6a41df2ddcf73740aec024e6d9cfcfbe4e82252dfc4032d38449ca31",
+      "source_version": "afbd4e2b",
+      "content_hash": "9f8315d8e2a586931fe33f22bd61eed3f41f54003b8ce13a56e1d653951a026b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T18:27:57.602Z"
+      "persisted_at": "2026-12-06T05:59:10.701Z"
     },
     "rule-8954": {
       "learning_id": "rule-8954",
@@ -284487,9 +284492,9 @@
       "title": "Architecture Intelligence: meshery-meshery-learnings Core Invariants",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "08b1ccacceca5ddb007fe7eed4f667538f967a081a5b605af472cc40bb892f4b",
+      "content_hash": "820b995744b44edb4cf05fb06007dab0c241d21e74ab5ac3530b6f3d153aa084",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T18:28:01.280Z"
+      "persisted_at": "2026-12-06T05:59:19.650Z"
     },
     "rule-8955": {
       "learning_id": "rule-8955",
@@ -316501,8 +316506,8 @@
       "slug": "kianuni-erosion-cn",
       "platform": "github",
       "source_url": "https://github.com/Kianuni/Erosion-CN",
-      "source_version": "73e53927",
-      "content_hash": "32b3a235eb7a4e4e9092bda912175e1d5c404b2bd1285f218498da3c27f16814",
+      "source_version": "3122b58c",
+      "content_hash": "c4646f3e44815155bf43c0eceaf096932d26966489e43b965baf11ed291cd67a",
       "dossier_path": "07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
       "promoted_rules": [
@@ -316520,6 +316525,11 @@
           "number": 12041,
           "title": "Update Lokey feature highlights and Frost Pack v0.9.7 references",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12549,
+          "title": "update Pack Studio link to studio.lokeyink.com",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -316527,7 +316537,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T15:46:50.337Z",
+      "verified_at": "2026-12-06T05:59:06.039Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -316593,10 +316603,10 @@
       "relative_path": "08_VERIFICATION/kianuni-erosion-cn-verification-protocol-empirical-defect-shield-for-kianuni-ero.md",
       "title": "Verification Protocol: Empirical Defect Shield for Kianuni/Erosion-CN",
       "repository": "Kianuni/Erosion-CN",
-      "source_version": "73e53927",
-      "content_hash": "b23ef43be38dc797eae8209c6fbd04d0bd89d052bf90bbac2575b2ff0688ebc2",
+      "source_version": "3122b58c",
+      "content_hash": "2b3ffcb09d0d42d6edc0373ba14a28b1935137bf6fc6f00abea6b07abef4b06a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T15:46:51.511Z"
+      "persisted_at": "2026-12-06T05:59:07.497Z"
     },
     "rule-9556": {
       "learning_id": "rule-9556",
@@ -316720,9 +316730,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kianuni-erosion-cn-learnings",
       "repository": "kianuni-erosion-cn-learnings",
       "source_version": "HEAD",
-      "content_hash": "8cfc759e9be965356f912ed5f4e3de06ea30358f38a2b33f8c16bc7671632fb4",
+      "content_hash": "81c9e4b45dcdd16d325174c1e71bd4c763356ca1d7dd01177eaf8823158d19b2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T15:47:12.555Z"
+      "persisted_at": "2026-12-06T05:59:18.241Z"
     },
     "domain_intelligence-architecture-intelligence-joreilly-confetti-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-joreilly-confetti-learnings-core-invariants",
@@ -359320,10 +359330,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kianuni-erosion-cn-architecture-intelligence-kianuni-erosion-cn-core-invariants.md",
       "title": "Architecture Intelligence: Kianuni/Erosion-CN Core Invariants",
       "repository": "Kianuni/Erosion-CN",
-      "source_version": "73e53927",
-      "content_hash": "1ab38e8a4db4cbc6b0ee0b1ceba22eb2f0d5d8380450ad3a46de6a1dccc9d053",
+      "source_version": "3122b58c",
+      "content_hash": "3dda745242136acc81f1defbca17f15c092f806ce1bf3210048d843aff4ce6c5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T15:46:51.255Z"
+      "persisted_at": "2026-12-06T05:59:07.175Z"
     },
     "rule-10563": {
       "learning_id": "rule-10563",
@@ -359359,9 +359369,9 @@
       "title": "Architecture Intelligence: kianuni-erosion-cn-learnings Core Invariants",
       "repository": "kianuni-erosion-cn-learnings",
       "source_version": "HEAD",
-      "content_hash": "b5cd3705b318073764cc7af18e45717bc1b87eb14f8d98489d7e2f6748b91a0e",
+      "content_hash": "ff93009526ad4f8e870c86a1f5395250549a92d63de328a5e302651fea4e1213",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T15:47:12.303Z"
+      "persisted_at": "2026-12-06T05:59:17.894Z"
     },
     "rule-10564": {
       "learning_id": "rule-10564",
@@ -434199,6 +434209,70 @@
       "content_hash": "cc52365257e023c2d239ac52d8861bf26aec64fd8e323834ad706cdef5d2bc11",
       "domain_letter": "K",
       "persisted_at": "2026-12-06T05:47:34.082Z"
+    },
+    "rule-12549": {
+      "learning_id": "rule-12549",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12549,
+      "title": "update Pack Studio link to studio.lokeyink.com",
+      "source_url": "https://github.com/Kianuni/Erosion-CN",
+      "source_version": "3122b58c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T05:59:06.039Z"
+    },
+    "candidate_directive-update-pack-studio-link-to-studio-lokeyink-com": {
+      "item_id": "candidate_directive-update-pack-studio-link-to-studio-lokeyink-com",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LDN4-update-pack-studio-link-to-studio-lokeyink-com.md",
+      "title": "update Pack Studio link to studio.lokeyink.com",
+      "repository": "Kianuni/Erosion-CN",
+      "source_version": "3122b58c",
+      "content_hash": "9267bc90bc0bed0273bfde584ab717a80a6cdf1859e2c38b0aa215ce4cfe1cac",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T05:59:06.840Z"
+    },
+    "rule-12550": {
+      "learning_id": "rule-12550",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12550,
+      "title": "[Models] Fix relationship selectors that use kinds their model does not have",
+      "source_url": "https://github.com/meshery/meshery",
+      "source_version": "afbd4e2b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T05:59:09.562Z"
+    },
+    "candidate_directive-models-fix-relationship-selectors-that-use-kinds-their-model-does-not-have": {
+      "item_id": "candidate_directive-models-fix-relationship-selectors-that-use-kinds-their-model-does-not-have",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LN9V-models-fix-relationship-selectors-that-use-kinds-their-model-does-not-have.md",
+      "title": "[Models] Fix relationship selectors that use kinds their model does not have",
+      "repository": "meshery-meshery-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fb9e66c5375787063c88de0d104f0711026d82fc1423357db56f52a3b82061da",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T05:59:19.316Z"
+    },
+    "candidate_directive-docs-update-pack-studio-link-to-studio-lokeyink-com": {
+      "item_id": "candidate_directive-docs-update-pack-studio-link-to-studio-lokeyink-com",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LLWX-docs-update-pack-studio-link-to-studio-lokeyink-com.md",
+      "title": "docs: update Pack Studio link to studio.lokeyink.com",
+      "repository": "kianuni-erosion-cn-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ec0c88fe0b580d281b2a10631810408fbeedbdd5e09f0e33415cfcd1ee6828cf",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T05:59:17.561Z"
     }
   },
   "ai-builder-brain": {

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T05:47:25.781Z",
-  "total_cycles_completed": 15728,
-  "total_learnings_persisted": 15728,
-  "total_rules_promoted": 13592,
+  "last_updated": "2026-12-06T05:59:09.957Z",
+  "total_cycles_completed": 15731,
+  "total_learnings_persisted": 15731,
+  "total_rules_promoted": 13594,
   "history": [
-    {
-      "timestamp": "2026-12-05T14:25:52.013Z",
-      "repository": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
-      "learningId": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T14:26:09.710Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T14:37:06.202Z",
-      "repository": "ibm-granite/granite-docling-v2-500m",
-      "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-500m",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T14:37:15.882Z",
       "repository": "linkerd/linkerd2",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-06T05:47:25.781Z",
       "repository": "yazinsai/OpenOats",
       "learningId": "learn-github-yazinsai-openoats",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T05:58:56.619Z",
+      "repository": "facebook/sam3",
+      "learningId": "learn-huggingface-facebook-sam3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T05:59:06.436Z",
+      "repository": "Kianuni/Erosion-CN",
+      "learningId": "learn-github-kianuni-erosion-cn",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T05:59:09.957Z",
+      "repository": "meshery/meshery",
+      "learningId": "learn-github-meshery-meshery",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

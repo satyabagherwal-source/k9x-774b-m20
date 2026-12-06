@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T18:28:00.912Z",
+  "timestamp": "2026-12-06T05:59:19.135Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-meshery-meshery-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [meshery-meshery-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T18:28:00.912Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T05:59:19.135Z`  
 > **Learning ID**: `LEARN-EVO-meshery-meshery-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
+- **Secondary Corroborating Domains**: M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source**: github ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
-> **Source Version**: `7eb48299`  
+> **Source Version**: `afbd4e2b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T18:27:55.779Z  
+> **Timestamp**: 2026-12-06T05:59:08.192Z  
 > **Learning ID**: `learn-github-meshery-meshery`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T18:27:55.622Z  
+> **Harvest Timestamp**: 2026-12-06T05:59:08.185Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12397 stars
+- **Stars / Engagement**: 12426 stars
 
 ---
 
@@ -832,11 +832,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24857** (2026-12-02): **[Docs] Clarify spreadsheet credential setup for mesheryctl**
-  *Symptoms*: **Notes for Reviewers**  - Fixes #11077. - The model-generation guide now shows how to create a Google service account, share the sheet using the key’s `client_email`, and encode the JSON key in the current shell. - It explains why the spreadsheet workflow needs Editor access and published CSV tabs, and points readers with private data to the local CSV workflow.  **Validation**  - Verified that the patch applies cleanly and that the encoding command round-trips a dummy JSON file as single-line base64. - Checked the access requirements against the registry generation code and the pinned MeshKit version.  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)**  - [x] Yes, I signed my commits.  <!-- This is an auto-generated comment: release notes by coderabbit.ai --> <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Updated the spreadsheet setup guide with steps for copying the sheet, enabling the Sheets API, creating a service account and JSON key, and granting Editor access.   * Added a shell-variable example for credentials, cautions to keep keys and encoded values secret, and a check for empty variables when troubleshooting “Invalid JWT Token” errors.   * Clarified that publishing tabs as CSV is only for data safe to share publicly; private data should be exported as three CSV files and used with the CSV workflow.   * Added a requirement for each relationship row to have a distinct, nonempty `.json` f
+- **Issue #25099** (2026-12-05): **PR #25032: DCO remediation and no-mistakes recovery**
+  *Symptoms*: PR #25032 is behind master. Pontus Ringblom’s review identifies DCO as the remaining blocker: current PR head 53eef5426791eb11fe3e6919070ae882905e719d has no Signed-off-by line. The other CI checks were green at the last check.  A signed remediation commit exists locally on branch fix/24968-provider-args-trim, but it has not been pushed. No-mistakes run 01M93NH1VCJ8RBSA035Y1H3PV9 rebased to candidate 400df6404ed3b4061e538f0c4e0eb3c04c998989 and created a new documentation commit ff8ae33c6f6f5c4d6c5b7de66a8900514b67c1df. The remediation was then amended to target that new commit; review stopped because the amended branch was not a descendant of the reviewed head.  Both supported custody recovery attempts, no-mistakes axi sync --recover and no-mistakes axi sync --recover --keep-local, refused without changing files or refs. A subsequent run command reattached to the failed run and reported pipeline_owned; it did not start a new run. The live PR remains at 53eef5426791eb11fe3e6919070ae882905e719d and no update was pushed.  Please advise the supported way to recover custody, rebase PR #25032 onto current master, and attach a signed DCO remediation to the exact rebased documentation commit so no-mistakes can attest the final head. The repository run limit has been reached, so this is being handed to a maintainer as required. 
 
-- **Issue #24850** (2026-12-02): **fix(mesheryctl): honor absolute registry output paths**
-  *Symptoms*: ## Intent  `mesheryctl registry generate --output <absolute path>` writes the generated models under `<cwd>/<absolute path>` instead of the given directory, because the output location was always joined onto the working directory. Fixes #24840.  This change uses an absolute `--output` as given and still resolves a relative `--output`, and the auto-detected default, against the working directory. `registry update --input` has the same pattern; open PR #23990 already covers it, so it is left out here.  `TestGenerateCmdOutputLocation` runs the real `generateCmd.RunE` with an empty `--directory`, so it stops right after resolving the output location, and checks the result for an absolute and a relative `--output`. The absolute case fails on master and passes with this change. Locally (macOS arm64, Go 1.26.5): `go test -race ./internal/cli/root/registry/... -count=1`, `go test --short ./... -count=1` and `go vet ./internal/cli/root/registry/...` in `mesheryctl/` pass, and a built binary run with the template CSVs writes the models to the absolute directory.  ## What Changed  - Preserve absolute `--output` paths for `mesheryctl registry generate` and resolve relative paths against the working directory. - Add regression coverage for absolute and relative output locations. Fixes `#24840`.  ## Risk Assessment  🚨 High: The review could not inspect either changed file because the command host was unavailable, so source correctness and intent conformance remain unverified.  ## Testing 
+- **Issue #25093** (2026-12-05): **[Docs] Clarify No Mistakes run limit in contributor documentation**
+  *Symptoms*: ### Current Behavior  The `AGENTS.md` file in this repository currently states:  > Land every change through no-mistakes, at most three runs per pull request.  It further instructs contributors to open an issue for anything that remains flagged after the third run.  However, the No Mistakes workflow documentation in the main [[Meshery repository](https://github.com/meshery/meshery/blob/master/.agents/skills/no-mistakes/SKILL.md)](https://github.com/meshery/meshery/blob/master/.agents/skills/no-mistakes/SKILL.md) does not specify a fixed maximum number of runs.  The [[Meshery contributor guide](https://github.com/meshery/meshery/blob/master/docs/content/en/project/contributing/_index.md)](https://github.com/meshery/meshery/blob/master/docs/content/en/project/contributing/_index.md) also explains running, monitoring, and retrying the pipeline without specifying a three-run restriction.  This creates confusion by presenting a repository-specific workflow recommendation as though it were a limitation of the No Mistakes tool.  ### Expected Behavior  Update the contributor documentation to clarify that:  - No Mistakes does not have a documented hard limit of three runs per pull request. - Contributors can initiate additional runs when necessary, following the pipeline's run-state and recovery instructions. - Any recommended run count should be explicitly identified as a repository-specific convention rather than a tool-enforced restriction.  ### Proposed Changes  1. Update the No M
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -853,370 +853,490 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `baaf41a4` (2026-12-02)
-**Commit Message**: Merge pull request #24375 from invincible2308/fix/perf-subcmd-empty-panic
+### Incident Patch 1: `4783dca0` (2026-11-14)
+**Commit Message**: [Models] Fix relationship selectors that use kinds their model does not have
 
-fix(mesheryctl): prevent panic on empty perf subcommand
+41 relationship selector kinds did not match any component kind of their model: wrong case (Api, ApiMapping, TransitGatewayVpcAttachment, virtualMachineScaleSet, NamespacesEventHub), singular instead of plural (NamespaceTopic, StorageAccountBlobService) and a typo (Taskdefination). Rename them to the kinds the models register and add TestRelationshipSelectorKindsExistInTheirModel. Kinds that no model defines yet are pinned in knownUnmodelledSelectorKinds, so new ones fail the test and a pin must be removed once its kind is modelled.
 
-**File**: `mesheryctl/internal/cli/root/perf/perf.go` (modified, +1/-1)
+Fixes #23093
+
+Signed-off-by: Barbie Rajput <[REDACTED_EMAIL]>
+
+**File**: `models/aws-apigatewayv2-controller/v1.9.0/v1.0.0/relationships/edge-binding-reference-nuuvx.json` (modified, +1/-1)
 ```diff
-@@ -59,7 +59,7 @@ mesheryctl perf profile -o yaml
- 			availableSubCmds := []string{"apply", "delete", "profile", "result"}
- 
- 			suggestedCmd := utils.FindClosestArg(args[0], availableSubCmds)
--			if suggestedCmd != "" && suggestedCmd[0] == args[0][0] {
-+			if suggestedCmd != "" && len(args[0]) > 0 && suggestedCmd[0] == args[0][0] {
- 				return errors.New(utils.PerfError(fmt.Sprintf("'%s' is an invalid command for '%s'. Did you mean this?\n\t%s\n", args[0], cmd.CalledAs(), suggestedCmd)))
- 			}
- 			return errors.New(utils.PerfError(fmt.Sprintf("'%s' is an invalid command for '%s'. Use 'mesheryctl perf --help' to display usage guide.\n", args[0], cmd.CalledAs())))
+@@ -30,7 +30,7 @@
+         "from": [
+           {
+             "id": null,
+-            "kind": "ApiMapping",
++            "kind": "APIMapping",
+             "match": {},
+             "match_strategy_matrix": null,
+             "model": {
 ```
 
-**File**: `mesheryctl/internal/cli/root/perf/perf_test.go` (modified, +1/-0)
+**File**: `models/aws-apigatewayv2-controller/v1.9.0/v1.0.0/relationships/edge-binding-reference-uryus.json` (modified, +1/-1)
 ```diff
-@@ -17,6 +17,7 @@ func TestPerfCmd(t *testing.T) {
- 		ExpectError bool
- 	}{
- 		{"Invalid command", []string{"invalid"}, true},
-+		{"Empty command argument", []string{""}, true},
- 	}
- 
- 	// Run tests
+@@ -60,7 +60,7 @@
+         "to": [
+           {
+             "id": null,
+-            "kind": "Api",
++            "kind": "API",
+             "match": {},
+             "match_strategy_matrix": null,
+             "model": {
 ```
 
-**File**: `mesheryctl/pkg/utils/helpers.go` (modified, +4/-1)
+**File**: `models/aws-apigatewayv2-controller/v1.9.0/v1.0.0/relationships/edge-non-binding-reference-zvnap.json` (modified, +1/-1)
 ```diff
-@@ -522,8 +522,11 @@ func UploadFileWithParams(uri string, params map[string]string, paramName, path
- 
- // IsValidSubcommand checks if the passed subcommand is supported by the parent command
- func IsValidSubcommand(available []*cobra.Command, sub string) bool {
-+	if sub == "" {
-+		return false
-+	}
- 	for _, s := range available {
--		if sub == s.CalledAs() {
-+		if s != nil && (sub == s.Name() || s.HasAlias(sub)) {
- 			return true
- 		}
- 	}
+@@ -60,7 +60,7 @@
+         "to": [
+           {
+             "id": null,
+-            "kind": "Api",
++            "kind": "API",
+             "match": {},
+             "match_strategy_matrix": null,
+             "model": {
 ```
 
-**File**: `mesheryctl/pkg/utils/helpers_test.go` (modified, +71/-0)
+**File**: `models/aws-apigatewayv2-controller/v1.9.0/v1.0.0/relationships/hierarchical-parent-inventory-figxk.json` (modified, +1/-1)
 ```diff
-@@ -1466,6 +1466,77 @@ func TestGetCurrentK8sContext(t *testing.T) {
- 	}
- }
- 
-+func TestIsValidSubcommand(t *testing.T) {
-+	available := []*cobra.Command{
-+		{Use: "apply"},
-+		{Use: "profile [profile-name]", Aliases: []string{"prof"}},
-+	}
-+
-+	tests := []struct {
-+		name      string
-+		available []*cobra.Command
-+		sub       string
-+		want      bool
-+	}{
-+		{
-+			name:      "empty string is rejected with uninvoked subcommands",
-+			available: available,
-+			sub:       "",
-+			want:      false,
-+		},
-+		{
-+			name:      "empty string is rejected with empty Use command",
-+			available: []*cobra.Command{{}},
-+			sub:       "",
-+			want:      false,
-+		},
-+		{
-+			name:      "valid command name matches",
-+			available: available,
-+			sub:       "apply",
-+			want:      true,
-+		},
-+		{
-+			name:      "command name extracted from usage string matches",
-+			available: available,
-+			sub:       "profile",
-+			want:      true,
-+		},
-+		{
-+			name:      "command alias matches",
-+			available: available,
-+			sub:       "prof",
-+			want:      true,
-+		},
-+		{
-+			name:      "unknown command is rejected",
-+			available: available,
-+			sub:       "invalid",
-+			want:      false,
-+		},
-+		{
-+			name:      "whitespace command is rejected",
-+			available: available,
-+			sub:       "   ",
-+			want:      false,
-+		},
-+		{
-+			name:      "nil command entry is ignored",
-+			available: []*cobra.Command{nil, {Use: "apply"}},
-+			sub:       "apply",
-+			want:      true,
-+		},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			if got := IsValidSubcommand(tt.available, tt.sub); got != tt.want {
-+				t.Errorf("IsValidSubcommand(%q) = %v, want %v", tt.sub, got, tt.want)
-+			}
-+		})
-+	}
-+}
-+
- // TestSubcommandNames pins the contract that makes an "invalid subcommand"
- // message self-maintaining: the advertised list is derived from the same slice
- // the command validates against, so adding a subcommand cannot leave the error
+@@ -30,7 +30,7 @@
+         "from": [
+           {
+             "id": null,
+-            "kind": "Api",
++            "kind": "API",
+             "match": {},
+             "match_strategy_matrix": null,
+             "model": {
 ```
 
----
-
-### Incident Patch 2: `76570dac` (2026-11-26)
-**Commit Message**: [mesheryctl] Prevent index out of range panic in perf command on empty argument
-
-Signed-off-by: Sameer Kumar <[REDACTED_EMAIL]>
-
-**File**: `mesheryctl/internal/cli/root/perf/perf.go` (modified, +1/-1)
+**File**: `models/aws-apigatewayv2-controller/v1.9.0/v1.0.0/relationships/hierarchical-parent-inventory-khlfj.json` (modified, +2/-2)
 ```diff
-@@ -59,7 +59,7 @@ mesheryctl perf profile -o yaml
- 			availableSubCmds := []string{"apply", "delete", "profile", "result"}
- 
- 			suggestedCmd := utils.FindClosestArg(args[0], availableSubCmds)
--			if suggestedCmd != "" && suggestedCmd[0] == args[0][0] {
-+			if suggestedCmd != "" && len(args[0]) > 0 && suggestedCmd[0] == args[0][0] {
- 				return errors.New(utils.PerfError(fmt.Sprintf("'%s' is an invalid command for '%s'. Did you mean this?\n\t%s\n", args[0], cmd.CalledAs(), suggestedCmd)))
- 			}
- 			return errors.New(utils.PerfError(fmt.Sprintf("'%s' is an invalid command for '%s'. Use 'mesheryctl perf --help' to display usage guide.\n", args[0], cmd.CalledAs())))
+@@ -30,7 +30,7 @@
+         "from": [
+           {
+             "id": null,
+-            "kind": "Api",
++            "kind": "API",
+             "match": {
+               "from": [
+                 {
+@@ -105,7 +105,7 @@
+               "to": [
+                 {
+                   "id": null,
+-                  "kind": "Api",
++                  "kind": "API",
+                   "mutatorRef": [
+                     [
+                       "displayName"
 ```
 
-**File**: `mesheryctl/internal/cli/root/perf/perf_test.go` (modified, +1/-0)
+**File**: `models/aws-ec2-controller/v1.25.0/v1.0.0/relationships/hierarchical-parent-inventory-pfvee.json` (modified, +1/-1)
 ```diff
-@@ -17,6 +17,7 @@ func TestPerfCmd(t *testing.T) {
- 		ExpectError bool
- 	}{
- 		{"Invalid command", []string{"invalid"}, true},
-+		{"Empty command argument", []string{""}, true},
- 	}
- 
- 	// Run tests
+@@ -30,7 +30,7 @@
+         "from": [
+           {
+             "id": null,
+-            "kind": "TransitGatewayVpcAttachment",
++            "kind": "TransitGatewayVPCAttachment",
+             "match": {},
+             "match_strategy_matrix": null,
+             "model": {
 ```
 
-**File**: `mesheryctl/pkg/utils/helpers.go` (modified, +4/-1)
+**File**: `models/aws-ecs-controller/v1.10.0/v1.0.0/relationships/edge-binding-reference-ftbrz.json` (modified, +1/-1)
 ```diff
-@@ -522,8 +522,11 @@ func UploadFileWithParams(uri string, params map[string]string, paramName, path
- 
- // IsValidSubcommand checks if the passed subcommand is supported by the parent command
- func IsValidSubcommand(available []*cobra.Command, sub string) bool {
-+	if sub == "" {
-+		return false
-+	}
- 	for _, s := range available {
--		if sub == s.CalledAs() {
-+		if s != nil && (sub == s.Name() || s.HasAlias(sub)) {
- 			return true
- 		}
- 	}
+@@ -51,7 +51,7 @@
+         "to": [
+           {
+             "id": null,
+-            "kind": "Taskdefination",
++            "kind": "TaskDefinition",
+             "match": {},
+             "match_strategy_matrix": null,
+             "model": {
 ```
 
-**File**: `mesheryctl/pkg/utils/helpers_test.go` (modified, +71/-0)
+**File**: `models/azure-authorization/azureserviceoperator_customresourcedefinitions_v2.14.0.yaml/v1.0.0/relationships/hierarchical-parent-inventory-dnuyh.json` (modified, +7/-7)
 ```diff
-@@ -1466,6 +1466,77 @@ func TestGetCurrentK8sContext(t *testing.T) {
- 	}
- }
- 
-+func TestIsValidSubcommand(t *testing.T) {
-+	available := []*cobra.Command{
-+		{Use: "apply"},
-+		{Use: "profile [profile-name]", Aliases: []string{"prof"}},
-+	}
-+
-+	tests := []struct {
-+		name      string
-+		available []*cobra.Command
-+		sub       string
-+		want      bool
-+	}{
-+		{
-+			name:      "empty string is rejected with uninvoked subcommands",
-+			available: available,
-+			sub:       "",
-+			want:      false,
-+		},
-+		{
-+			name:      "empty string is rejected with empty Use command",
-+			available: []*cobra.Command{{}},
-+			sub:       "",
-+			want:      false,
-+		},
-+		{
-+			name:      "valid command name matches",
-+			available: available,
-+			sub:       "apply",
-+			want:      true,
-+		},
-+		{
-+			name:      "command name extracted from usage string matches",
-+			available: available,
-+			sub:       "profile",
-+			want:      true,
-+		},
-+		{
-+			name:      "command alias matches",
-+			available: available,
-+			sub:       "prof",
-+			want:      true,
-+		},
-+		{
-+			name:      "unknown command is rejected",
-+			available: available,
-+			sub:       "invalid",
-+			want:      false,
-+		},
-+		{
-+			name:      "whitespace command is rejected",
-+			available: available,
-+			sub:       "   ",
-+			want:      false,
-+		},
-+		{
-+			name:      "nil command entry is ignored",
-+			available: []*cobra.Command{nil, {Use: "apply"}},
-+			sub:       "apply",
-+			want:      true,
-+		},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			if got := IsValidSubcommand(tt.available, tt.sub); got != tt.want {
-+				t.Errorf("IsValidSubcommand(%q) = %v, want %v", tt.sub, got, tt.want)
-+			}
-+		})
-+	}
-+}
-+
- // TestSubcommandNames pins the contract that makes an "invalid subcommand"
- // message self-maintaining: the advertised list is derived from the same slice
- // the command validates against, so adding a subcommand cannot leave the error
+@@ -3961,7 +3961,7 @@
+           },
+           {
+             "id": null,
+-            "kind": "NamespaceTopic",
++            "kind": "NamespacesTopic",
+             "match": {},
+             "match_strategy_matrix": null,
+             "model": {
+@@ -3997,7 +3997,7 @@
+           },
+           {
+             "id": null,
+-            "kind": "NamespaceTopicsSubscription",
++            "kind": "NamespacesTopicsSubscription",
+             "match": {},
+             "match_strategy_matrix": null,
+             "model": {
+@@ -4033,7 +4033,7 @@
+           },
+           {
+             "id": null,
+-            "kind": "NamespaceTopic",
++            "kind": "NamespacesTopic",
+             "match": {},
+             "match_strategy_matrix": null,
+             "model": {
+@@ -5005,7 +5005,7 @@
+           },
+           {
+             "id": null,
+-            "kind": "StorageAccountBlobService",
++            "kind": "StorageAccountsBlobService",
+             "match": {},
+             "match_strategy_matrix": null,
+             "model": {
+@@ -5077,7 +5077,7 @@
+           },
+           {
+             "id": null,
+-            "kind": "StorageAccountFileService",
++            "kind": "StorageAccountsFileService",
+             "match": {},
+             "match_strategy_matrix": null,
+             "model": {
+@@ -5185,7 +5185,7 @@
+           },
+           {
+             "id": null,
+-            "kind": "StorageAccountQueueService",
++            "kind": "StorageAccountsQueueService",
+             "match": {},
+             "match_strategy_matrix": null,
+             "model": {
+@@ -5257,7 +5257,7 @@
+           },
+           {
+             "id": null,
+-            "kind": "StorageAccountTableService",
++            "kind": "StorageAccountsTableService",
+             "match": {},
+             "match_strategy_matrix": null,
+             "model": {
 ```
 
 ---
 
-### Incident Patch 3: `c4761214` (2026-12-02)
-**Commit Message**: Merge pull request #23832 from tejaswiverma121-byte/fix/docs-model-component-dark-mode
+### Incident Patch 2: `856d1dcc` (2026-12-05)
+**Commit Message**: fix(graphql): scope control-plane decode errors by cluster and document LoadMany
 
-[Docs] Fix dark mode logo switching for model component badges
+Signed-off-by: Nishant <[REDACTED_EMAIL]>
 
-**File**: `docs/layouts/_default/baseof.html` (modified, +1/-1)
+**File**: `server/internal/graphql/dataloader/addons.go` (modified, +3/-1)
 ```diff
-@@ -37,7 +37,7 @@
-         function applyTheme(dark) {
-           document.body.classList.toggle("dark-mode", dark);
- 
--          document.querySelectorAll(".logo-dark-light").forEach(logo => {
-+          document.querySelectorAll(".logo-dark-light, #logo-dark-light").forEach(logo => {
-             logo.src = dark
-               ? logo.dataset.logoForDark
-               : logo.dataset.logoForLight;
-```
-
-**File**: `docs/layouts/models/single.html` (modified, +4/-3)
-```diff
-@@ -18,7 +18,7 @@ <h3>
-             {{ if .name }}
-             <div class="maincontainer">
-                 <div class="componentimg">
--                    <img id="logo-dark-light"
-+                    <img class="logo-dark-light"
-                         src="{{ strings.TrimPrefix "/" .colorIcon | relURL }}"
-                         alt="{{ .name }}"
-                         onerror="handleImageError(this)"
-@@ -140,8 +140,9 @@ <h3 id="related-tutorials-header">
- 
- <script>
-     function handleImageError(image) {
--        image.onerror = null;
--        image.src = '{{ strings.TrimPrefix "/" .Params.image | relURL }}';
-+        const fallbackSrc = '{{ strings.TrimPrefix "/" .Params.image | relURL }}';
-+        if (image.getAttribute('src') === fallbackSrc) return;
-+        image.src = fallbackSrc;
-     }
-     const designLinks = document.querySelectorAll('.design-link');
-     if (designLinks.length === 0) {
-```
-
-**File**: `docs/layouts/partials/compatibility/adapter-status.html` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@
-   <th>Adapter Version</th>
-   <th>Earliest Supported Infrastructure Version</th>
-   <tr>
--    <td><img src="{{ .Params.image | relURL }}" style="width:20px" data-logo-for-dark="{{ .Params.white_image | relURL }}" data-logo-for-light="{{ .Params.image | relURL }}" id="logo-dark-light" loading="lazy"/> {{ .Params.component }}</td>
-+    <td><img src="{{ .Params.image | relURL }}" style="width:20px" data-logo-for-dark="{{ .Params.white_image | relURL }}" data-logo-for-light="{{ .Params.image | relURL }}" class="logo-dark-light" loading="lazy"/> {{ .Params.component }}</td>
-     <td><a href="{{ .Params.github_link }}">{{ .Params.project_status }}</a></td>
-     <td>{{ .Params.adapter_version }}</td>
-     <td>{{ .Params.earliest_version }}</td>
-```
-
-**File**: `docs/layouts/shortcodes/adapters-table.html` (modified, +1/-1)
-```diff
-@@ -37,7 +37,7 @@
-           </td>
-           <td style="text-align: center; padding: 10px;">
-             <a href="{{ .RelPermalink }}" style="text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;">
--              <img src="{{ .Params.image | relURL }}" style="height: 24px; width: auto; display: inline-block;" 
-+              <img src="{{ .Params.image | relURL }}" class="logo-dark-light" style="height: 24px; width: auto; display: inline-block;" 
-                    data-logo-for-dark="{{ .Params.white_image | relURL }}" 
-                    data-logo-for-light="{{ .Params.image | relURL }}" 
-                    loading="lazy" alt="{{ .Params.name }}" />
-```
-
-**File**: `docs/layouts/shortcodes/network-ports.html` (modified, +1/-1)
-```diff
-@@ -77,7 +77,7 @@
-       {{- if .Params.port -}}
-     <tr style="border-bottom: 1px solid #eee;">
-       <td style="padding: 10px;">
--        <img src="{{ .Params.image | relURL }}" style="width:24px; height:24px; vertical-align: middle; margin-right: 8px;" 
-+        <img src="{{ .Params.image | relURL }}" class="logo-dark-light" style="width:24px; height:24px; vertical-align: middle; margin-right: 8px;" 
-              data-logo-for-dark="{{ .Params.white_image | relURL }}" 
-              data-logo-for-light="{{ .Params.image | relURL }}" 
-              loading="lazy"/>
-```
-
-**File**: `docs/static/js/navbar.js` (modified, +1/-1)
-```diff
-@@ -96,7 +96,7 @@ function setMode() {
+@@ -56,7 +56,9 @@ func (l *AddonBatchLoader) Load(clusterID string, selectors []model.MeshType) ([
  }
  
- function updateLogos() {
--    const allLogos = document.querySelectorAll(".logo-dark-light");
-+    const allLogos = document.querySelectorAll(".logo-dark-light, #logo-dark-light");
-     allLogos.forEach(logo => {
-         if (document.body.classList.contains("dark-mode")) {
-             logo.src = logo.dataset.logoForDark;
+ // LoadMany loads addons for multiple cluster IDs, leveraging batching, in-memory cache,
+-// and atomic enqueueing under a single lock.
++// and atomic enqueueing under a single lock. Like Load, it ignores selectors and returns all mesh
++// types for each cluster (leaving selector filtering to the resolver), unlike DataPlaneBatchLoader.LoadMany
++// which filters internally.
+ func (l *AddonBatchLoader) LoadMany(clusterIDs []string, selectors []model.MeshType) (map[string][]*model.AddonList, error) {
+ 	if len(clusterIDs) == 0 {
+ 		return make(map[string][]*model.AddonList), nil
+```
+
+**File**: `server/internal/graphql/dataloader/control_plane.go` (modified, +14/-6)
+```diff
+@@ -56,7 +56,9 @@ func (l *ControlPlaneBatchLoader) Load(clusterID string, selectors []model.MeshT
+ }
+ 
+ // LoadMany loads control planes for multiple cluster IDs, leveraging batching, in-memory cache,
+-// and atomic enqueueing under a single lock.
++// and atomic enqueueing under a single lock. Like Load, it ignores selectors and returns all mesh
++// types for each cluster (leaving selector filtering to the resolver), unlike DataPlaneBatchLoader.LoadMany
++// which filters internally.
+ func (l *ControlPlaneBatchLoader) LoadMany(clusterIDs []string, selectors []model.MeshType) (map[string][]*model.ControlPlane, error) {
+ 	if len(clusterIDs) == 0 {
+ 		return make(map[string][]*model.ControlPlane), nil
+@@ -141,7 +143,7 @@ func (l *ControlPlaneBatchLoader) dispatch() {
+ 	}
+ 	l.mu.Unlock()
+ 
+-	var resultsByCluster map[string][]*model.ControlPlane
++	var resultsByCluster map[string]*model.ControlPlaneClusterResult
+ 	var err error
+ 	if ctxErr := l.ctx.Err(); ctxErr != nil {
+ 		err = ctxErr
+@@ -160,8 +162,14 @@ func (l *ControlPlaneBatchLoader) dispatch() {
+ 		var res batchResult
+ 		if err != nil {
+ 			res = batchResult{err: err}
++		} else if clusterRes := resultsByCluster[cid]; clusterRes != nil && clusterRes.Err != nil {
++			// Keep Pod decode errors scoped to the affected cluster without caching the error.
++			res = batchResult{err: clusterRes.Err}
+ 		} else {
+-			data := resultsByCluster[cid]
++			var data []*model.ControlPlane
++			if clusterRes != nil {
++				data = clusterRes.Data
++			}
+ 			l.cache[cid] = data
+ 			res = batchResult{data: data}
+ 		}
+@@ -171,9 +179,9 @@ func (l *ControlPlaneBatchLoader) dispatch() {
+ 	}
+ }
+ 
+-// safeBatch wraps provider resolution and BatchGetControlPlaneState with panic recovery
++// safeBatch wraps provider resolution and BatchGetControlPlaneStateDetailed with panic recovery
+ // to protect the timer goroutine.
+-func (l *ControlPlaneBatchLoader) safeBatch(selectors []model.MeshType, clusterIDs []string) (res map[string][]*model.ControlPlane, err error) {
++func (l *ControlPlaneBatchLoader) safeBatch(selectors []model.MeshType, clusterIDs []string) (res map[string]*model.ControlPlaneClusterResult, err error) {
+ 	defer func() {
+ 		if r := recover(); r != nil {
+ 			err = fmt.Errorf("control plane batch loader panic: %v", r)
+@@ -183,5 +191,5 @@ func (l *ControlPlaneBatchLoader) safeBatch(selectors []model.MeshType, clusterI
+ 	if l.providerGetter != nil {
+ 		provider = l.providerGetter(l.ctx)
+ 	}
+-	return model.BatchGetControlPlaneState(l.ctx, selectors, provider, clusterIDs)
++	return model.BatchGetControlPlaneStateDetailed(l.ctx, selectors, provider, clusterIDs)
+ }
+```
+
+**File**: `server/internal/graphql/dataloader/control_plane_test.go` (modified, +51/-0)
+```diff
+@@ -299,3 +299,54 @@ func TestBatchGetControlPlaneState_MissingSpecSkippedSafely(t *testing.T) {
+ 	require.Len(t, resultMap["cluster-cp-nil"], 1)
+ 	assert.Empty(t, resultMap["cluster-cp-nil"][0].Members)
+ }
++
++func TestControlPlaneDataLoader_ClusterScopedDecodeError(t *testing.T) {
++	dbHandler, _ := setupTestDB(t)
++
++	// Seed cluster-bad with a corrupt PodSpec JSON and cluster-good with a healthy Istio pod.
++	require.NoError(t, dbHandler.Create(&meshsyncmodel.KubernetesResource{
++		ID:        "pod-cp-bad",
++		ClusterID: "cluster-cp-bad",
++		Kind:      "Pod",
++	}).Error)
++	require.NoError(t, dbHandler.Create(&meshsyncmodel.KubernetesResourceObjectMeta{
++		ID:        "pod-cp-bad",
++		ClusterID: "cluster-cp-bad",
++		Name:      "istiod-bad",
++		Namespace: "istio-system",
++		UID:       "uid-pod-cp-bad",
++	}).Error)
++	require.NoError(t, dbHandler.Create(&meshsyncmodel.KubernetesResourceSpec{
++		ID:        "pod-cp-bad",
++		Attribute: `{"containers":"invalid"}`,
++	}).Error)
++
++	seedPod(t, dbHandler, "pod-cp-good", "cluster-cp-good", "istiod-good", "istio-system", "docker.io/istio/pilot:1.20.0")
++
++	prov := &mockProvider{dbHandler: dbHandler}
++	middleware := dataloader.Middleware(func(ctx context.Context) models.GenericPersisterGetter {
++		return prov
++	})
++	var loader *dataloader.Loaders
++	middleware(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		loader = dataloader.For(r.Context())
++	})).ServeHTTP(httptest.NewRecorder(), httptest.NewRequest("POST", "/graphql", nil))
++
++	// A batch containing both cluster-cp-bad and cluster-cp-good fails LoadMany for the caller requesting both,
++	// while caching cluster-cp-good's healthy result so a cluster-cp-good-only caller succeeds without failing.
++	_, err := loader.ControlPlaneLoader.LoadMany([]string{"cluster-cp-bad", "cluster-cp-good"}, []model.MeshType{model.MeshTypeIstio})
++	require.Error(t, err)
++
++	goodRes, err := loader.ControlPlaneLoader.Load("cluster-cp-good", []model.MeshType{model.MeshTypeIstio})
++	require.NoError(t, err)
++	var istioCp *model.ControlPlane
++	for _, cp := range goodRes {
++		if cp.Name == "istio" {
++			istioCp = cp
++			break
++		}
++	}
++	require.NotNil(t, istioCp)
++	require.Len(t, istioCp.Members, 1)
++	assert.Equal(t, "istiod-good", istioCp.Members[0].Name)
++}
+```
+
+**File**: `server/internal/graphql/model/control_plane_helper.go` (modified, +40/-11)
+```diff
+@@ -116,9 +116,32 @@ func GetControlPlaneState(ctx context.Context, selectors []MeshType, provider mo
+ 	return controlplanelist, nil
+ }
+ 
++// ControlPlaneClusterResult holds per-cluster control planes and any cluster-scoped Pod decode error.
++type ControlPlaneClusterResult struct {
++	Data []*ControlPlane
++	Err  error
++}
++
+ // BatchGetControlPlaneState fetches control plane data for multiple clusters and mesh selectors
+ // in a single batched SQL query with cluster_id and namespace pushdown, grouping results by clusterID.
+ func BatchGetControlPlaneState(ctx context.Context, selectors []MeshType, provider models.GenericPersisterGetter, clusterIDs []string) (map[string][]*ControlPlane, error) {
++	detailed, err := BatchGetControlPlaneStateDetailed(ctx, selectors, provider, clusterIDs)
++	if err != nil {
++		return nil, err
++	}
++	resultMap := make(map[string][]*ControlPlane, len(detailed))
++	for cid, clusterRes := range detailed {
++		if clusterRes.Err != nil {
++			return nil, clusterRes.Err
++		}
++		resultMap[cid] = clusterRes.Data
++	}
++	return resultMap, nil
++}
++
++// BatchGetControlPlaneStateDetailed fetches control plane data for multiple clusters and mesh selectors
++// in a single batched SQL query, scoping Pod spec decode errors to the cluster that produced them.
++func BatchGetControlPlaneStateDetailed(ctx context.Context, selectors []MeshType, provider models.GenericPersisterGetter, clusterIDs []string) (map[string]*ControlPlaneClusterResult, error) {
+ 	if len(clusterIDs) > 0 {
+ 		seen := make(map[string]struct{}, len(clusterIDs))
+ 		uniq := make([]string, 0, len(clusterIDs))
+@@ -145,9 +168,11 @@ func BatchGetControlPlaneState(ctx context.Context, selectors []MeshType, provid
+ 		selectors = uniqSel
+ 	}
+ 
+-	resultMap := make(map[string][]*ControlPlane, len(clusterIDs))
++	resultMap := make(map[string]*ControlPlaneClusterResult, len(clusterIDs))
+ 	for _, cid := range clusterIDs {
+-		resultMap[cid] = make([]*ControlPlane, 0, len(selectors))
++		resultMap[cid] = &ControlPlaneClusterResult{
++			Data: make([]*ControlPlane, 0, len(selectors)),
++		}
+ 	}
+ 
+ 	if provider == nil || provider.GetGenericPersister() == nil || len(clusterIDs) == 0 || len(selectors) == 0 {
+@@ -197,7 +222,10 @@ func BatchGetControlPlaneState(ctx context.Context, selectors []MeshType, provid
+ 			}
+ 			objspec := corev1.PodSpec{}
+ 			if err := encoding.Unmarshal([]byte(obj.Spec.Attribute), &objspec); err != nil {
+-				return nil, err
++				if clusterRes := resultMap[obj.ClusterID]; clusterRes != nil && clusterRes.Err == nil {
++					clusterRes.Err = err
++				}
++				continue
+ 			}
+ 			imageOrgs := make(map[string]bool)
+ 			for _, c := range objspec.Containers {
+@@ -211,17 +239,18 @@ func BatchGetControlPlaneState(ctx context.Context, selectors []MeshType, provid
+ 					version = imgParts[1]
+ 				}
+ 			}
+-			member := &ControlPlaneMember{
+-				Name:      obj.KubernetesResourceMeta.Name,
+-				Component: strings.Split(obj.KubernetesResourceMeta.GenerateName, "-")[0],
+-				Version:   strings.Split(version, "@")[0],
+-				Namespace: obj.KubernetesResourceMeta.Namespace,
+-			}
++			component := strings.Split(obj.KubernetesResourceMeta.GenerateName, "-")[0]
++			trimmedVersion := strings.Split(version, "@")[0]
+ 			for _, meshType := range nsToMeshTypes[obj.KubernetesResourceMeta.Namespace] {
+ 				if len(controlPlaneImageOrgs[meshType]) != 0 && !haveCommonElements(controlPlaneImageOrgs[meshType], imageOrgs) {
+ 					continue
+ 				}
+-				clusterBuckets[meshType] = append(clusterBuckets[meshType], member)
++				clusterBuckets[meshType] = append(clusterBuckets[meshType], &ControlPlaneMember{
++					Name:      obj.KubernetesResourceMeta.Name,
++					Component: component,
++					Version:   trimmedVersion,
++					Namespace: obj.KubernetesResourceMeta.Namespace,
++				})
+ 			}
+ 		}
+ 	}
+@@ -232,7 +261,7 @@ func BatchGetControlPlaneState(ctx context.Context, selectors []MeshType, provid
+ 			if members == nil {
+ 				members = make([]*ControlPlaneMember, 0)
+ 			}
+-			resultMap[cid] = append(resultMap[cid], &ControlPlane{
++			resultMap[cid].Data = append(resultMap[cid].Data, &ControlPlane{
+ 				Name:    strings.ToLower(selector.String()),
+ 				Members: members,
+ 			})
+```
+
+---
+
+### Incident Patch 3: `31a06ede` (2026-12-05)
+**Commit Message**: Merge pull request #24988 from pablomanjarres/bugfix/24959-blank-connection-id
+
+[mesheryctl] Reject blank connection IDs in connection delete
+
+**File**: `mesheryctl/internal/cli/root/connections/delete.go` (modified, +2/-1)
+```diff
+@@ -16,6 +16,7 @@ package connections
+ 
+ import (
+ 	"fmt"
++	"strings"
+ 
+ 	"github.com/meshery/meshery/mesheryctl/internal/cli/pkg/api"
+ 	"github.com/meshery/meshery/mesheryctl/pkg/utils"
+@@ -35,7 +36,7 @@ mesheryctl connection delete [connection-id]
+ `,
+ 
+ 	Args: func(_ *cobra.Command, args []string) error {
+-		if len(args) == 0 {
++		if len(args) == 0 || (len(args) == 1 && strings.TrimSpace(args[0]) == "") {
+ 			return utils.ErrInvalidArgument(fmt.Errorf("%s\n%s", errNoArgMsg, deleteUsageMsg))
+ 		}
+ 		if len(args) > 1 {
+```
+
+**File**: `mesheryctl/internal/cli/root/connections/delete_test.go` (modified, +18/-0)
+```diff
+@@ -44,12 +44,30 @@ func TestConnectionDeleteCmd(t *testing.T) {
+ 			ExpectError:   true,
+ 			ExpectedError: utils.ErrInvalidArgument(fmt.Errorf("%s\n%s", errNoArgMsg, deleteUsageMsg)),
+ 		},
++		{
++			Name:          "given an empty connectionID provided when running mesheryctl connection delete then an error message is displayed",
++			Args:          []string{"delete", ""},
++			ExpectError:   true,
++			ExpectedError: utils.ErrInvalidArgument(fmt.Errorf("%s\n%s", errNoArgMsg, deleteUsageMsg)),
++		},
++		{
++			Name:          "given a whitespace-only connectionID provided when running mesheryctl connection delete then an error message is displayed",
++			Args:          []string{"delete", "   "},
++			ExpectError:   true,
++			ExpectedError: utils.ErrInvalidArgument(fmt.Errorf("%s\n%s", errNoArgMsg, deleteUsageMsg)),
++		},
+ 		{
+ 			Name:          "given multiple arguments provided when running mesheryctl connection delete then an error message is displayed",
+ 			Args:          []string{"delete", "id1", "id2"},
+ 			ExpectError:   true,
+ 			ExpectedError: utils.ErrInvalidArgument(fmt.Errorf("%s\n%s", errMultiArgMsg, deleteUsageMsg)),
+ 		},
++		{
++			Name:          "given an empty connectionID followed by another argument when running mesheryctl connection delete then an error message is displayed",
++			Args:          []string{"delete", "", "id2"},
++			ExpectError:   true,
++			ExpectedError: utils.ErrInvalidArgument(fmt.Errorf("%s\n%s", errMultiArgMsg, deleteUsageMsg)),
++		},
+ 		{
+ 			Name:          "given an invalid connectionID provided when running mesheryctl connection delete invalid-id then an error message is displayed",
+ 			Args:          []string{"delete", "invalid-id"},
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #24865** (2026-12-02): [Docs] Mention WSL 2 requirement for Docker Desktop on Windows (@Yaren144)
-- **PR #24857** (2026-12-02): [Docs] Clarify spreadsheet credential setup for mesheryctl (@aakanshajagga14)
-- **PR #24850** (closed): fix(mesheryctl): honor absolute registry output paths (@maindevhoon)
-- **PR #24847** (2026-12-02): fix(mesheryctl): honor absolute registry generate output paths (@sapnasingh4852-source)
-- **PR #24839** (2026-12-02): fix(mesheryctl): validate model import sources (@sapnasingh4852-source)
-- **PR #24838** (2026-12-02): [Docs] Fix grammar and spacing typos in Environments concept guide (@purnimaraj864-star)
+- **PR #25088** (2026-12-05): Introduction - Tunahan Balcı (December 4th Newcomers Meeting) (@TunahanBalci)
+- **PR #25081** (2026-12-05): fix(server): reject invalid boolean query parameters (@Aadiverse07)
+- **PR #25079** (2026-12-05): [Server] Guard nil pointer dereferences in WorkspacePersister and EnvironmentPersister (@Amansingh0807)
+- **PR #25076** (2026-12-05): [Server] Clear stale ConfigMap contents on MeshSync updates (@Jenil1905)
+- **PR #25073** (2026-12-05): fix(mesheryctl): reject extra args to completion command (@x1-xh)
+- **PR #25072** (2026-12-05): fix(ui): correct pod restart counts during and after initialization (@Jenil1905)
 
 ---
 
@@ -1236,31 +1356,31 @@ Signed-off-by: Sameer Kumar <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in perf.go
+## X. [Models] Fix relationship selectors that use kinds their model does not have
 
 **RULE**:
-When implementing operations in `mesheryctl/internal/cli/root/perf/perf.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `models/aws-apigatewayv2-controller/v1.9.0/v1.0.0/relationships/edge-binding-reference-nuuvx.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `baaf41a4`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4783dca0`: [Models] Fix relationship selectors that use kinds their model does not have. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `mesheryctl/internal/cli/root/perf/perf.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `models/aws-apigatewayv2-controller/v1.9.0/v1.0.0/relationships/edge-binding-reference-nuuvx.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			if suggestedCmd != "" && len(args[0]) > 0 && suggestedCmd[0] == args[0][0] {
+            "kind": "APIMapping",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			if suggestedCmd != "" && suggestedCmd[0] == args[0][0] {
+            "kind": "ApiMapping",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `baaf41a4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4783dca0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

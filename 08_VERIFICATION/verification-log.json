@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-VNSJ",
-    "timestamp": "2026-12-04T16:47:37.267Z",
-    "repository": "agent-of-empires/agent-of-empires",
-    "learningId": "learn-github-agent-of-empires-agent-of-empires",
-    "contentHash": "91a99cc2d3933a06a18e74b044fd697077fef3b941247068133f05cc5c46a1c5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-VRMK",
-    "timestamp": "2026-12-04T16:47:42.236Z",
-    "repository": "tw93/Mole",
-    "learningId": "learn-github-tw93-mole",
-    "contentHash": "7f75a88a66841c1bbe08cb432d2503d97425b9ddcef7379e02bb065e2b091aab",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-8BI4",
-    "timestamp": "2026-12-04T16:57:27.868Z",
-    "repository": "harness-hub/Qwen3.8-27B-pi-adapted",
-    "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted",
-    "contentHash": "80aa2ca0762aa17efb3553e380acab6344a091ed0d65ca7c8f40bd4a94faf14c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-8J1W",
     "timestamp": "2026-12-04T16:57:37.652Z",
     "repository": "linkerd/linkerd2",
@@ -7490,6 +7445,51 @@
     "repository": "yazinsai/OpenOats",
     "learningId": "learn-github-yazinsai-openoats",
     "contentHash": "bb193b677862830900d845abd3dba120132b1ae2276358b8e11bb25b26d4209c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-L5R2",
+    "timestamp": "2026-12-06T05:58:56.606Z",
+    "repository": "facebook/sam3",
+    "learningId": "learn-huggingface-facebook-sam3",
+    "contentHash": "d919d3f00cd3247f0f12721614d3c2d95d3c4c2c31caa46b108767e51947d5e4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-LDBR",
+    "timestamp": "2026-12-06T05:59:06.423Z",
+    "repository": "Kianuni/Erosion-CN",
+    "learningId": "learn-github-kianuni-erosion-cn",
+    "contentHash": "c4646f3e44815155bf43c0eceaf096932d26966489e43b965baf11ed291cd67a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-LG1J",
+    "timestamp": "2026-12-06T05:59:09.943Z",
+    "repository": "meshery/meshery",
+    "learningId": "learn-github-meshery-meshery",
+    "contentHash": "8e07bb317c4e2a31c0070059b3564aa53a9f362a48dea129c9d4bb1c1b8cf727",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

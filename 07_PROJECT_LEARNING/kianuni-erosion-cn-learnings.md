@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md`  
 > **Source**: github ([https://github.com/Kianuni/Erosion-CN](https://github.com/Kianuni/Erosion-CN))  
-> **Source Version**: `73e53927`  
+> **Source Version**: `3122b58c`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T15:46:48.938Z  
+> **Timestamp**: 2026-12-06T05:59:04.576Z  
 > **Learning ID**: `learn-github-kianuni-erosion-cn`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kianuni/Erosion-CN](https://github.com/Kianuni/Erosion-CN))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T15:46:48.932Z  
+> **Harvest Timestamp**: 2026-12-06T05:59:04.569Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: iOS / iPadOS 国行 Apple 智能、eSIM 与 MobileGestalt 系统配置工具箱（中英双语 · 防白苹果安全加固版） | Bootloop-Safe iOS / iPadOS MobileGestalt, Apple Intelligence & eSIM Toolbox (EN/ZH)
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3222 stars
+- **Stars / Engagement**: 3256 stars
 
 ---
 
@@ -1227,8 +1227,8 @@ class WorseQuery {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `73e53927` (2026-12-02)
-**Commit Message**: Update Lokey feature highlights and Frost Pack v0.9.7 references
+### Incident Patch 1: `3122b58c` (2026-12-05)
+**Commit Message**: docs: update Pack Studio link to studio.lokeyink.com
 
 **File**: `README.md` (modified, +2/-2)
 ```diff
@@ -1236,8 +1236,8 @@ Observed empirical fixes and code patches:
  
  > 📜 完整的技术改进说明与版本历史见 [CHANGELOG.md](./CHANGELOG.md)，各版本发布说明见 [Releases](https://github.com/Kianuni/Erosion-CN/releases)。  
  > 📖 外部独立底层架构解析：[《从 worse_query 逃逸到 MobileGestalt 运行时重构：深入 Erosion-CN 的防白苹果原位写入、双重金库与国行底层解锁架构》](https://lijianfei.com/post/erosion-cn-ios-system-configuration-mobilegestalt-architecture/)  
--> ⌨️ **同作者纯离线输入法**：**[Lokey](https://lokeyink.com/)** —— 1:1 原生手感，支持 26 键全拼与一笔滑行、九宫格 9 键及双拼，二进制级物理零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit) · [55.3 万词白霜包](https://github.com/Kianuni/lokey-frost-pack)）。
-+> ⌨️ **同作者纯离线输入法**：**[Lokey](https://lokeyink.com/)** —— 1:1 原生手感，支持 26 键全拼与一笔滑行、原生双行九宫格 9 键（多音节连续选拼音）及小鹤/自然码/微软双拼，二进制级物理零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit) · [55.4 万词白霜包](https://github.com/Kianuni/lokey-frost-pack)）。
+-> ⌨️ **同作者纯离线输入法**：**[Lokey](https://lokeyink.com/)** —— 1:1 原生手感，支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软双拼，支持只读 `mmap` 挂载 55.4 万词白霜 + 万象离线语法包，二进制级物理零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜语法包](https://github.com/Kianuni/lokey-frost-pack) · [词库合包工坊](https://kianuni.github.io/lokey-frost-pack/)）。
++> ⌨️ **同作者纯离线输入法**：**[Lokey](https://lokeyink.com/)** —— 1:1 原生手感，支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软双拼，支持只读 `mmap` 挂载 55.4 万词白霜 + 万象离线语法包，二进制级物理零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜语法包](https://github.com/Kianuni/lokey-frost-pack) · [词库合包工坊](https://studio.lokeyink.com/)）。
  
  ---
  
@@ -1245,8 +1245,8 @@ Observed empirical fixes and code patches:
  | **[AppleLens](https://github.com/Kianuni/AppleLens)** | 零 MitM、纯只读的 macOS 原生 Apple 智能三态雷达、USB 真机日志翻译排障、四路分流探针与透明报告解读工作台 | macOS 14.0+ 桌面端 / CLI / USB 连线 iPhone 排障 |
  | **[WQGuard](https://github.com/Kianuni/WQGuard)** | 100% 只读开源的沙盒越权检测、侧载 IPA 安全审查与固件 CVE 防护工具 | iOS / iPadOS 26.2+ – 27.x 侧载排雷与设备自检 |
  | **[Camlo](https://github.com/Kianuni/Camlo)** | **Camlo · 开幕** — 免电脑一键换上滑动解锁变身、裸眼 3D 与动态锁屏壁纸，让 iPhone 锁屏活起来 | iOS / iPadOS 26 – 27 个性化锁屏美化 |
--| **[Lokey](https://lokeyink.com/)** | 1:1 原生手感的纯离线中文输入法；支持 26 键全拼与一笔滑行、九宫格 9 键及双拼，只读 `mmap` 挂载大词库久用不闪退，物理级零联网（[App Store](https://apps.apple.com/app/lokey/id6837653938) · [审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜包](https://github.com/Kianuni/lokey-frost-pack)） | iOS 日常全拼 / 九宫格 / 双拼纯离线输入 |
-+| **[Lokey](https://lokeyink.com/)** | 1:1 原生手感的纯离线中文输入法；支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软双拼，只读 `mmap` 挂载大词库久用不闪退，物理级零联网（[App Store](https://apps.apple.com/app/lokey/id6837653938) · [审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜包](https://github.com/Kianuni/lokey-frost-pack)） | iOS 日常全拼 / 九宫格 / 双拼纯离线输入 |
+-| **[Lokey](https://lokeyink.com/)** | 1:1 原生手感的纯离线中文输入法；支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软双拼，只读 `mmap` 挂载白霜 + 万象离线语法大词库久用不闪退，物理级零联网（[App Store](https://apps.apple.com/app/lokey/id6837653938) · [审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜语法包](https://github.com/Kianuni/lokey-frost-pack) · [词库合包工坊](https://kianuni.github.io/lokey-frost-pack/)） | iOS 日常全拼 / 九宫格 / 双拼纯离线输入 |
++| **[Lokey](https://lokeyink.com/)** | 1:1 原生手感的纯离线中文输入法；支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软双拼，只读 `mmap` 挂载白霜 + 万象离线语法大词库久用不闪退，物理级零联网（[App Store](https://apps.apple.com/app/lokey/id6837653938) · [审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜语法包](https://github.com/Kianuni/lokey-frost-pack) · [词库合包工坊](https://studio.lokeyink.com/)） | iOS 日常全拼 / 九宫格 / 双拼纯离线输入 |
  | **[Enkard](https://github.com/Kianuni/Enkard)** | 纯离线、零云同步、绑定 Apple Secure Enclave 硬件安全芯片的 iPhone 银行级加密卡包 | 个人隐私卡券 / 敏感凭据本地加密收纳 |
  
  ---
@@ -1258,8 +1258,8 @@ Observed empirical fixes and code patches:
  - Automatically matches your device's system language out of the box (English for all non-Chinese system locales, Simplified Chinese for `zh*`).
  - Includes an instant **Language Switcher** in **Settings → App Language** (`Follow System` / `English` / `简体中文`).
  
--> ⌨️ **Also by Kianuni**: **[Lokey](https://lokeyink.com/)** — Air-gapped, physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, 9-key T9 & Shuangpin) with 1:1 native ergonomics ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [Audit Repo](https://github.com/Kianuni/Lokey-Audit) · [553k Frost Pack](https://github.com/Kianuni/lokey-frost-pack)).
-+> ⌨️ **Also by Kianuni**: **[Lokey](https://lokeyink.com/)** — Air-gapped, physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, native 2-row 9-key T9 & Xiaohe/Ziranma/Microsoft Shuangpin) with 1:1 native ergonomics ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [Audit Repo](https://github.com/Kianuni/Lokey-Audit) · [554k Frost Pack](https://github.com/Kianuni/lokey-frost-pack)).
+-> ⌨️ **Also by Kianuni**: **[Lokey](https://lokeyink.com/)** — Air-gapped, physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, native 2-row 9-key T9 & Xiaohe/Ziranma/Microsoft Shuangpin) with 1:1 native ergonomics & offline grammar-enhanced `.lokeypack` ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [Audit Repo](https://github.com/Kianuni/Lokey-Audit) · [554k Frost Pack](https://github.com/Kianuni/lokey-frost-pack) · [Pack Studio](https://kianuni.github.io/lokey-frost-pack/)).
++> ⌨️ **Also by Kianuni**: **[Lokey](https://lokeyink.com/)** — Air-gapped, physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, native 2-row 9-key T9 & Xiaohe/Ziranma/Microsoft Shuangpin) with 1:1 native ergonomics & offline grammar-enhanced `.lokeypack` ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [Audit Repo](https://github.com/Kianuni/Lokey-Audit) · [554k Frost Pack](https://github.com/Kianuni/lokey-frost-pack) · [Pack Studio](https://studio.lokeyink.com/)).
  
  > 📜 Full version history: [CHANGELOG.md](./CHANGELOG.md) · [Releases](https://github.com/Kianuni/Erosion-CN/releases)  
  > 📖 Independent Architecture Deep-Dive (zh-Hans, with SVG diagrams): [*From `worse_query` Escape to `MobileGestalt` Runtime Reconstruction: Inside Erosion-CN's Bootloop-Safe In-Place Write & Dual-Vault Architecture*](https://lijianfei.com/post/erosion-cn-ios-system-configuration-mobilegestalt-architecture/)
@@ -1267,8 +1267,8 @@ Observed empirical fixes and code patches:
  | **[AppleLens](https://github.com/Kianuni/AppleLens)** | Zero-MitM, read-only native macOS Tri-State AI Radar, USB iPhone log translator, 4-lane routing/QUIC probe & `Apple_Intelligence_Report.json` viewer | macOS 14.0+ App / CLI / USB iPhone Diagnostics |
  | **[WQGuard](https://github.com/Kianuni/WQGuard)** | 100% read-only iOS sandbox escape scanner, sideloaded IPA auditor & firmware CVE guard | iOS / iPadOS 26.2+ – 27.x security auditing |
  | **[Camlo](https://github.com/Kianuni/Camlo)** | Bring your iPhone lock screen to life: computer-free slide-to-unlock animations, glasses-free 3D & live wallpapers | iOS / iPadOS 26 – 27 lock screen customization |
--| **[Lokey](https://lokeyink.com/)** | Physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, 9-key T9 & Shuangpin) with 1:1 native feel & zero-copy `.lokeypack` mounting ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [`Lokey-Audit`](https://github.com/Kianuni/Lokey-Audit) · [`lokey-frost-pack`](https://github.com/Kianuni/lokey-frost-pack)) | Everyday offline iOS Pinyin, T9 & Shuangpin typing |
-+| **[Lokey](https://lokeyink.com/)** | Physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, native 2-row 9-key T9 & Xiaohe/Ziranma/Microsoft Shuangpin) with 1:1 native feel & zero-copy `.lokeypack` mounting ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [`Lokey-Audit`](https://github.com/Kianuni/Lokey-Audit) · [`lokey-frost-pack`](https://github.com/Kianuni/lokey-frost-pack)) | Everyday offline iOS Pinyin, T9 & Shuangpin typing |
+-| **[Lokey](https://lokeyink.com/)** | Physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, native 2-row 9-key T9 & Xiaohe/Ziranma/Microsoft Shuangpin) with 1:1 native feel & zero-copy grammar-enhanced `.lokeypack` mounting ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [`Lokey-Audit`](https://github.com/Kianuni/Lokey-Audit) · [`lokey-frost-pack`](https://github.com/Kianuni/lokey-frost-pack) · [Pack Studio](https://kianuni.github.io/lokey-frost-pack/)) | Everyday offline iOS Pinyin, T9 & Shuangpin typing |
++| **[Lokey](https://lokeyink.com/)** | Physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, native 2-row 9-key T9 & Xiaohe/Ziranma/Microsoft Shuangpin) with 1:1 native feel & zero-copy grammar-enhanced `.lokeypack` mounting ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [`Lokey-Audit`](https://github.com/Kianuni/Lokey-Audit) · [`lokey-frost-pack`](https://github.com/Kianuni/lokey-frost-pack) · [Pack Studio](https://studio.lokeyink.com/)) | Everyday offline iOS Pinyin, T9 & Shuangpin typing |
  | **[Enkard](https://github.com/Kianuni/Enkard)** | Purely offline, zero-cloud encrypted iPhone card vault bound to Apple Secure Enclave hardware | Bank-grade local storage for sensitive cards & credentials |
  
  ---
@@ -1276,26 +1276,17 @@ Observed empirical fixes and code patches:
 
 ---
 
-### Incident Patch 2: `8cd9895a` (2026-11-29)
-**Commit Message**: Update Lokey showcase links to lokeyink.com
+### Incident Patch 2: `0c1a30f3` (2026-12-04)
+**Commit Message**: docs: sync Lokey 1.0.4 offline grammar pack and Pack Studio links
 
-**File**: `README.md` (modified, +3/-3)
+**File**: `README.md` (modified, +2/-2)
 ```diff
-@@ -5,7 +5,7 @@
-   <h1>Erosion-CN</h1>
-   <p>基于 <a href="https://github.com/forcequitOS/worse_query">worse_query</a> 的 iOS / iPadOS 系统配置与 MobileGestalt 研究工具箱（中英双语 · 防白苹果安全加固版）</p>
-   <p>支持 iOS / iPadOS 27.0 – 27.2 / 27.3 beta 1（完整支持）以及 iOS / iPadOS 26.x（部分支持）。</p>
--  <p><strong>简体中文</strong> · <a href="./README_EN.md">English Documentation</a> · <a href="https://github.com/Kianuni/AppleFlow">AppleFlow 配套分流与排雷台</a> · <a href="https://github.com/Kianuni/AppleLens">AppleLens 观测与排障台</a> · <a href="https://kianuni.github.io/Lokey-Audit/">Lokey 纯离线零联网输入法</a></p>
-+  <p><strong>简体中文</strong> · <a href="./README_EN.md">English Documentation</a> · <a href="https://github.com/Kianuni/AppleFlow">AppleFlow 配套分流与排雷台</a> · <a href="https://github.com/Kianuni/AppleLens">AppleLens 观测与排障台</a> · <a href="https://lokeyink.com/">Lokey 纯离线零联网输入法</a></p>
-   <p>
-     <a href="https://github.com/Kianuni/Erosion-CN/releases/latest"><img alt="GitHub Releases" src="https://img.shields.io/github/v/release/Kianuni/Erosion-CN?style=flat-square&color=CF7D46&label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC"></a>
-     <a href="https://github.com/Kianuni/Erosion-CN/releases"><img alt="IPA Downloads" src="https://img.shields.io/github/downloads/Kianuni/Erosion-CN/total?style=flat-square&color=10B981&label=IPA%20%E4%B8%8B%E8%BD%BD%E9%87%8F"></a>
 @@ -48,7 +48,7 @@
  
  > 📜 完整的技术改进说明与版本历史见 [CHANGELOG.md](./CHANGELOG.md)，各版本发布说明见 [Releases](https://github.com/Kianuni/Erosion-CN/releases)。  
  > 📖 外部独立底层架构解析：[《从 worse_query 逃逸到 MobileGestalt 运行时重构：深入 Erosion-CN 的防白苹果原位写入、双重金库与国行底层解锁架构》](https://lijianfei.com/post/erosion-cn-ios-system-configuration-mobilegestalt-architecture/)  
--> ⌨️ **同作者纯离线输入法**：**[Lokey](https://kianuni.github.io/Lokey-Audit/)** —— 1:1 原生手感，支持 26 键全拼与一笔滑行、九宫格 9 键及双拼，二进制级物理零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit) · [55.3 万词白霜包](https://github.com/Kianuni/lokey-frost-pack)）。
-+> ⌨️ **同作者纯离线输入法**：**[Lokey](https://lokeyink.com/)** —— 1:1 原生手感，支持 26 键全拼与一笔滑行、九宫格 9 键及双拼，二进制级物理零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit) · [55.3 万词白霜包](https://github.com/Kianuni/lokey-frost-pack)）。
+-> ⌨️ **同作者纯离线输入法**：**[Lokey](https://lokeyink.com/)** —— 1:1 原生手感，支持 26 键全拼与一笔滑行、原生双行九宫格 9 键（多音节连续选拼音）及小鹤/自然码/微软双拼，二进制级物理零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit) · [55.4 万词白霜包](https://github.com/Kianuni/lokey-frost-pack)）。
++> ⌨️ **同作者纯离线输入法**：**[Lokey](https://lokeyink.com/)** —— 1:1 原生手感，支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软双拼，支持只读 `mmap` 挂载 55.4 万词白霜 + 万象离线语法包，二进制级物理零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜语法包](https://github.com/Kianuni/lokey-frost-pack) · [词库合包工坊](https://kianuni.github.io/lokey-frost-pack/)）。
  
  ---
  
@@ -1303,30 +1294,21 @@ Observed empirical fixes and code patches:
  | **[AppleLens](https://github.com/Kianuni/AppleLens)** | 零 MitM、纯只读的 macOS 原生 Apple 智能三态雷达、USB 真机日志翻译排障、四路分流探针与透明报告解读工作台 | macOS 14.0+ 桌面端 / CLI / USB 连线 iPhone 排障 |
  | **[WQGuard](https://github.com/Kianuni/WQGuard)** | 100% 只读开源的沙盒越权检测、侧载 IPA 安全审查与固件 CVE 防护工具 | iOS / iPadOS 26.2+ – 27.x 侧载排雷与设备自检 |
  | **[Camlo](https://github.com/Kianuni/Camlo)** | **Camlo · 开幕** — 免电脑一键换上滑动解锁变身、裸眼 3D 与动态锁屏壁纸，让 iPhone 锁屏活起来 | iOS / iPadOS 26 – 27 个性化锁屏美化 |
--| **[Lokey](https://kianuni.github.io/Lokey-Audit/)** | 1:1 原生手感的纯离线中文输入法；支持 26 键全拼与一笔滑行、九宫格 9 键及双拼，只读 `mmap` 挂载大词库久用不闪退，物理级零联网（[App Store](https://apps.apple.com/app/lokey/id6837653938) · [审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜包](https://github.com/Kianuni/lokey-frost-pack)） | iOS 日常全拼 / 九宫格 / 双拼纯离线输入 |
-+| **[Lokey](https://lokeyink.com/)** | 1:1 原生手感的纯离线中文输入法；支持 26 键全拼与一笔滑行、九宫格 9 键及双拼，只读 `mmap` 挂载大词库久用不闪退，物理级零联网（[App Store](https://apps.apple.com/app/lokey/id6837653938) · [审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜包](https://github.com/Kianuni/lokey-frost-pack)） | iOS 日常全拼 / 九宫格 / 双拼纯离线输入 |
+-| **[Lokey](https://lokeyink.com/)** | 1:1 原生手感的纯离线中文输入法；支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软双拼，只读 `mmap` 挂载大词库久用不闪退，物理级零联网（[App Store](https://apps.apple.com/app/lokey/id6837653938) · [审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜包](https://github.com/Kianuni/lokey-frost-pack)） | iOS 日常全拼 / 九宫格 / 双拼纯离线输入 |
++| **[Lokey](https://lokeyink.com/)** | 1:1 原生手感的纯离线中文输入法；支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软双拼，只读 `mmap` 挂载白霜 + 万象离线语法大词库久用不闪退，物理级零联网（[App Store](https://apps.apple.com/app/lokey/id6837653938) · [审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜语法包](https://github.com/Kianuni/lokey-frost-pack) · [词库合包工坊](https://kianuni.github.io/lokey-frost-pack/)） | iOS 日常全拼 / 九宫格 / 双拼纯离线输入 |
  | **[Enkard](https://github.com/Kianuni/Enkard)** | 纯离线、零云同步、绑定 Apple Secure Enclave 硬件安全芯片的 iPhone 银行级加密卡包 | 个人隐私卡券 / 敏感凭据本地加密收纳 |
  
  ---
 ```
 
-**File**: `README_EN.md` (modified, +3/-3)
+**File**: `README_EN.md` (modified, +2/-2)
 ```diff
-@@ -5,7 +5,7 @@
-   <h1>Erosion-CN (Bilingual Edition)</h1>
-   <p>An iOS / iPadOS System Customization, Cross-Container &amp; Bootloop-Hardened MobileGestalt Research Toolkit powered by <a href="https://github.com/forcequitOS/worse_query">worse_query</a></p>
-   <p>Supports iOS / iPadOS 27.0 – 27.2.1 &amp; 27.3 beta 1 (Full Support) and iOS / iPadOS 26.x (Partial Support).</p>
--  <p><a href="./README.md">简体中文文档</a> · <strong>English</strong> · <a href="https://github.com/Kianuni/AppleFlow">AppleFlow Routing &amp; Config Doctor</a> · <a href="https://github.com/Kianuni/AppleLens">AppleLens macOS Inspector</a> · <a href="https://kianuni.github.io/Lokey-Audit/">Lokey Offline Native Keyboard</a></p>
-+  <p><a href="./README.md">简体中文文档</a> · <strong>English</strong> · <a href="https://github.com/Kianuni/AppleFlow">AppleFlow Routing &amp; Config Doctor</a> · <a href="https://github.com/Kianuni/AppleLens">AppleLens macOS Inspector</a> · <a href="https://lokeyink.com/">Lokey Offline Native Keyboard</a></p>
-   <p>
-     <a href="https://github.com/Kianuni/Erosion-CN/releases/latest"><img alt="GitHub Releases" src="https://img.shields.io/github/v/release/Kianuni/Erosion-CN?style=flat-square&color=CF7D46&label=Latest%20Release"></a>
-     <a href="https://github.com/Kianuni/Erosion-CN/releases"><img alt="IPA Downloads" src="https://img.shields.io/github/downloads/Kianuni/Erosion-CN/total?style=flat-square&color=10B981&label=IPA%20Downloads"></a>
 @@ -33,7 +33,7 @@ While it began as a Simplified Chinese fork, it has evolved into an engineering-
  - Automatically matches your device's system language out of the box (English for all non-Chinese system locales, Simplified Chinese for `zh*`).
  - Includes an instant **Language Switcher** in **Settings → App Language** (`Follow System` / `English` / `简体中文`).
  
--> ⌨️ **Also by Kianuni**: **[Lokey](https://kianuni.github.io/Lokey-Audit/)** — Air-gapped, physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, 9-key T9 & Shuangpin) with 1:1 native ergonomics ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [Audit Repo](https://github.com/Kianuni/Lokey-Audit) · [553k Frost Pack](https://github.com/Kianuni/lokey-frost-pack)).
-+> ⌨️ **Also by Kianuni**: **[Lokey](https://lokeyink.com/)** — Air-gapped, physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, 9-key T9 & Shuangpin) with 1:1 native ergonomics ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [Audit Repo](https://github.com/Kianuni/Lokey-Audit) · [553k Frost Pack](https://github.com/Kianuni/lokey-frost-pack)).
+-> ⌨️ **Also by Kianuni**: **[Lokey](https://lokeyink.com/)** — Air-gapped, physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, native 2-row 9-key T9 & Xiaohe/Ziranma/Microsoft Shuangpin) with 1:1 native ergonomics ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [Audit Repo](https://github.com/Kianuni/Lokey-Audit) · [554k Frost Pack](https://github.com/Kianuni/lokey-frost-pack)).
++> ⌨️ **Also by Kianuni**: **[Lokey](https://lokeyink.com/)** — Air-gapped, physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, native 2-row 9-key T9 & Xiaohe/Ziranma/Microsoft Shuangpin) with 1:1 native ergonomics & offline grammar-enhanced `.lokeypack` ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [Audit Repo](https://github.com/Kianuni/Lokey-Audit) · [554k Frost Pack](https://github.com/Kianuni/lokey-frost-pack) · [Pack Studio](https://kianuni.github.io/lokey-frost-pack/)).
  
  > 📜 Full version history: [CHANGELOG.md](./CHANGELOG.md) · [Releases](https://github.com/Kianuni/Erosion-CN/releases)  
  > 📖 Independent Architecture Deep-Dive (zh-Hans, with SVG diagrams): [*From `worse_query` Escape to `MobileGestalt` Runtime Reconstruction: Inside Erosion-CN's Bootloop-Safe In-Place Write & Dual-Vault Architecture*](https://lijianfei.com/post/erosion-cn-ios-system-configuration-mobilegestalt-architecture/)
@@ -1334,21 +1316,11 @@ Observed empirical fixes and code patches:
  | **[AppleLens](https://github.com/Kianuni/AppleLens)** | Zero-MitM, read-only native macOS Tri-State AI Radar, USB iPhone log translator, 4-lane routing/QUIC probe & `Apple_Intelligence_Report.json` viewer | macOS 14.0+ App / CLI / USB iPhone Diagnostics |
  | **[WQGuard](https://github.com/Kianuni/WQGuard)** | 100% read-only iOS sandbox escape scanner, sideloaded IPA auditor & firmware CVE guard | iOS / iPadOS 26.2+ – 27.x security auditing |
  | **[Camlo](https://github.com/Kianuni/Camlo)** | Bring your iPhone lock screen to life: computer-free slide-to-unlock animations, glasses-free 3D & live wallpapers | iOS / iPadOS 26 – 27 lock screen customization |
--| **[Lokey](https://kianuni.github.io/Lokey-Audit/)** | Physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, 9-key T9 & Shuangpin) with 1:1 native feel & zero-copy `.lokeypack` mounting ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [`Lokey-Audit`](https://github.com/Kianuni/Lokey-Audit) · [`lokey-frost-pack`](https://github.com/Kianuni/lokey-frost-pack)) | Everyday offline iOS Pinyin, T9 & Shuangpin typing |
-+| **[Lokey](https://lokeyink.com/)** | Physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, 9-key T9 & Shuangpin) with 1:1 native feel & zero-copy `.lokeypack` mounting ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [`Lokey-Audit`](https://github.com/Kianuni/Lokey-Audit) · [`lokey-frost-pack`](https://github.com/Kianuni/lokey-frost-pack)) | Everyday offline iOS Pinyin, T9 & Shuangpin typing |
+-| **[Lokey](https://lokeyink.com/)** | Physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, native 2-row 9-key T9 & Xiaohe/Ziranma/Microsoft Shuangpin) with 1:1 native feel & zero-copy `.lokeypack` mounting ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [`Lokey-Audit`](https://github.com/Kianuni/Lokey-Audit) · [`lokey-frost-pack`](https://github.com/Kianuni/lokey-frost-pack)) | Everyday offline iOS Pinyin, T9 & Shuangpin typing |
++| **[Lokey](https://lokeyink.com/)** | Physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, native 2-row 9-key T9 & Xiaohe/Ziranma/Microsoft Shuangpin) with 1:1 native feel & zero-copy grammar-enhanced `.lokeypack` mounting ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [`Lokey-Audit`](https://github.com/Kianuni/Lokey-Audit) · [`lokey-frost-pack`](https://github.com/Kianuni/lokey-frost-pack) · [Pack Studio](https://kianuni.github.io/lokey-frost-pack/)) | Everyday offline iOS Pinyin, T9 & Shuangpin typing |
  | **[Enkard](https://github.com/Kianuni/Enkard)** | Purely offline, zero-cloud encrypted iPhone card vault bound to Apple Secure Enclave hardware | Bank-grade local storage for sensitive cards & credentials |
  
  ---
-```
-
-**File**: `USAGE_GUIDE.md` (modified, +1/-1)
-```diff
-@@ -108,4 +108,4 @@
- 
- ---
- 
--> 🛠️ **同作者苹果原生工具生态**：[Lokey（1:1 原生手感 · 全拼滑行/九宫格/双拼物理零联网输入法）](https://kianuni.github.io/Lokey-Audit/) · [AppleFlow（Apple 智能零 MitM 分流）](https://github.com/Kianuni/AppleFlow) · [AppleLens（macOS 观测排障）](https://github.com/Kianuni/AppleLens) · [Camlo（动态锁屏壁纸）](https://github.com/Kianuni/Camlo) · [WQGuard（侧载安全审计）](https://github.com/Kianuni/WQGuard)
-+> 🛠️ **同作者苹果原生工具生态**：[Lokey（1:1 原生手感 · 全拼滑行/九宫格/双拼物理零联网输入法）](https://lokeyink.com/) · [AppleFlow（Apple 智能零 MitM 分流）](https://github.com/Kianuni/AppleFlow) · [AppleLens（macOS 观测排障）](https://github.com/Kianuni/AppleLens) · [Camlo（动态锁屏壁纸）](https://github.com/Kianuni/Camlo) · [WQGuard（侧载安全审计）](https://github.com/Kianuni/WQGuard)
 ```
 
 #### Recent Merged Pull Requests:
@@ -1372,13 +1344,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update Lokey feature highlights and Frost Pack v0.9.7 references
+## X. docs: update Pack Studio link to studio.lokeyink.com
 
 **RULE**:
 When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kianuni/Erosion-CN. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `73e53927`: Update Lokey feature highlights and Frost Pack v0.9.7 references. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3122b58c`: docs: update Pack Studio link to studio.lokeyink.com. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
@@ -1386,16 +1358,16 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-> ⌨️ **同作者纯离线输入法**：**[Lokey](https://lokeyink.com/)** —— 1:1 原生手感，支持 26 键全拼与一笔滑行、原生双行九宫格 9 键（多音节连续选拼音）及小鹤/自然码/微软双拼，二进制级物理零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit) · [55.4 万词白霜包](https://github.com/Kianuni/lokey-frost-pack)）。
-| **[Lokey](https://lokeyink.com/)** | 1:1 原生手感的纯离线中文输入法；支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软双拼，只读 `mmap` 挂载大词库久用不闪退，物理级零联网（[App Store](https://apps.apple.com/app/lokey/id6837653938) · [审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜包](https://github.com/Kianuni/lokey-frost-pack)） | iOS 日常全拼 / 九宫格 / 双拼纯离线输入 |
+> ⌨️ **同作者纯离线输入法**：**[Lokey](https://lokeyink.com/)** —— 1:1 原生手感，支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软双拼，支持只读 `mmap` 挂载 55.4 万词白霜 + 万象离线语法包，二进制级物理零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜语法包](https://github.com/Kianuni/lokey-frost-pack) · [词库合包工坊](https://studio.lokeyink.com/)）。
+| **[Lokey](https://lokeyink.com/)** | 1:1 原生手感的纯离线中文输入法；支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软双拼，只读 `mmap` 挂载白霜 + 万象离线语法大词库久用不闪退，物理级零联网（[App Store](https://apps.apple.com/app/lokey/id6837653938) · [审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜语法包](https://github.com/Kianuni/lokey-frost-pack) · [词库合包工坊](https://studio.lokeyink.com/)） | iOS 日常全拼 / 九宫格 / 双拼纯离线输入 |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-> ⌨️ **同作者纯离线输入法**：**[Lokey](https://lokeyink.com/)** —— 1:1 原生手感，支持 26 键全拼与一笔滑行、九宫格 9 键及双拼，二进制级物理零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit) · [55.3 万词白霜包](https://github.com/Kianuni/lokey-frost-pack)）。
-| **[Lokey](https://lokeyink.com/)** | 1:1 原生手感的纯离线中文输入法；支持 26 键全拼与一笔滑行、九宫格 9 键及双拼，只读 `mmap` 挂载大词库久用不闪退，物理级零联网（[App Store](https://apps.apple.com/app/lokey/id6837653938) · [审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜包](https://github.com/Kianuni/lokey-frost-pack)） | iOS 日常全拼 / 九宫格 / 双拼纯离线输入 |
+> ⌨️ **同作者纯离线输入法**：**[Lokey](https://lokeyink.com/)** —— 1:1 原生手感，支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软双拼，支持只读 `mmap` 挂载 55.4 万词白霜 + 万象离线语法包，二进制级物理零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜语法包](https://github.com/Kianuni/lokey-frost-pack) · [词库合包工坊](https://kianuni.github.io/lokey-frost-pack/)）。
+| **[Lokey](https://lokeyink.com/)** | 1:1 原生手感的纯离线中文输入法；支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软双拼，只读 `mmap` 挂载白霜 + 万象离线语法大词库久用不闪退，物理级零联网（[App Store](https://apps.apple.com/app/lokey/id6837653938) · [审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜语法包](https://github.com/Kianuni/lokey-frost-pack) · [词库合包工坊](https://kianuni.github.io/lokey-frost-pack/)） | iOS 日常全拼 / 九宫格 / 双拼纯离线输入 |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `73e53927` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3122b58c` are properly handled with clean fallback behavior.

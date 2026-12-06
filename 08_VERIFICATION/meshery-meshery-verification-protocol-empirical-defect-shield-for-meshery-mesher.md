@@ -4,22 +4,22 @@
 {
   "source_repository": "meshery/meshery",
   "source_url": "https://github.com/meshery/meshery",
-  "source_version": "84205dbb",
+  "source_version": "afbd4e2b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-05T09:11:56.549Z",
+  "timestamp": "2026-12-06T05:59:10.364Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meshery-meshery",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `84205dbb`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T09:11:56.549Z`  
+> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `afbd4e2b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T05:59:10.364Z`  
 > **Learning ID**: `learn-github-meshery-meshery`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `meshery/meshery` (Commit: `84205dbb`)
+- **Target Repository**: `meshery/meshery` (Commit: `afbd4e2b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T09:11:54.243Z  
+> **Harvest Timestamp**: 2026-12-06T05:59:08.185Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12425 stars
+- **Stars / Engagement**: 12426 stars
 
 ---
 
@@ -815,11 +815,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #25061** (2026-12-05): **fix(mesheryctl): preserve fractional QPS in perf result output**
-  *Symptoms*: ## What Changed - `mesheryctl perf result` no longer truncates QPS to an integer. A new `formatQPS` helper in `perf/result.go` rounds to three decimals and trims trailing zeros, so 0.9965 shows as 0.997 and 300 stays 300. The `--view` output and the list table both use it. - `resultStruct.QPS` changed from `int` to `float64`, so the recorded rate is carried through unchanged. - Added `result_qps_test.go` and updated the `result.list.output.golden` fixture to match the new QPS formatting.  🤖 Generated with [Claude Code](https://claude.com/claude-code)  ## Risk Assessment  ✅ Low: Small, well-bounded change that stops truncating fractional QPS to an integer in both view and list output. The new test runs the real command against a mocked server, and the updated golden file matches the new formatting.  ## Testing  I ran the perf result command (view and list modes) against a mocked Meshery server. Fractional QPS (0.9966 shows as 0.997), whole numbers, zero and trailing-zero trimming all render correctly. The list-output golden files match. The only failure in the wider package run is the `TestResultCmd/Unmarshal_error` subtest, which compares a Go json error string (`PerformanceResultsAPIResponse.pageSize` against `.pageSize`). The change doesn't touch that path, but I did not run the base commit to confirm the failure was already there.  - Live validation: ✅ go - 2 of 2 scenarios driven live against the product  | Scenario | Result | Live | Evidence | | --- | --- | --- | --- | 
+- **Issue #25099** (2026-12-05): **PR #25032: DCO remediation and no-mistakes recovery**
+  *Symptoms*: PR #25032 is behind master. Pontus Ringblom’s review identifies DCO as the remaining blocker: current PR head 53eef5426791eb11fe3e6919070ae882905e719d has no Signed-off-by line. The other CI checks were green at the last check.  A signed remediation commit exists locally on branch fix/24968-provider-args-trim, but it has not been pushed. No-mistakes run 01M93NH1VCJ8RBSA035Y1H3PV9 rebased to candidate 400df6404ed3b4061e538f0c4e0eb3c04c998989 and created a new documentation commit ff8ae33c6f6f5c4d6c5b7de66a8900514b67c1df. The remediation was then amended to target that new commit; review stopped because the amended branch was not a descendant of the reviewed head.  Both supported custody recovery attempts, no-mistakes axi sync --recover and no-mistakes axi sync --recover --keep-local, refused without changing files or refs. A subsequent run command reattached to the failed run and reported pipeline_owned; it did not start a new run. The live PR remains at 53eef5426791eb11fe3e6919070ae882905e719d and no update was pushed.  Please advise the supported way to recover custody, rebase PR #25032 onto current master, and attach a signed DCO remediation to the exact rebased documentation commit so no-mistakes can attest the final head. The repository run limit has been reached, so this is being handed to a maintainer as required. 
 
-- **Issue #25059** (2026-12-05): **[mesheryctl] Preserve fractional QPS in perf result output**
-  *Symptoms*: ## Summary \`mesheryctl perf result\` truncates the recorded QPS to an integer, so a run that achieved 0.997 QPS is shown as \`0\`.  ## Where \`mesheryctl/internal/cli/root/perf/result.go\` - line ~262: \`qps := fmt.Sprintf(\"%d\", int(result.RunnerResults.QPS))\` (table view) - line ~330: \`QPS: int(result.RunnerResults.QPS)\` and \`resultStruct.QPS int\` (line ~43), used by the single-result view (\`printf(\"QPS: %v\\n\", a.QPS)\`, line ~193)  The server model already carries the value as a float (\`RunnerResults.QPS float64\`, \`json:\"ActualQPS\"\` in \`server/models/meshery_performance_api_response.go\`), so the precision is lost only in the CLI.  ## Steps to reproduce 1. Run Meshery with a deployed service reachable from the server. 2. Record a slow run so the achieved rate is below 1 request/second, for example:    \`mesheryctl perf apply <profile> --url <slow-endpoint> --qps 1 --concurrent-requests 1 --duration 30s\`    (an endpoint that takes about 1s per request works; fortio will report an ActualQPS just under 1, e.g. 0.997). 3. Show the result:    \`mesheryctl perf result <profile>\` (table) and \`mesheryctl perf result <profile> --view\` / \`-o json\`/\`yaml\` for the detailed view.  ## Expected The QPS column and the \`QPS:\` line show the recorded value, e.g. \`0.997\` (or rounded to a sensible number of decimals).  ## Actual \`QPS\` shows \`0\`, which reads as \"no traffic was sent\".  ## Fix idea - Change \`resultStruct.QPS\` from \`int\` to \`float64\` and a
+- **Issue #25093** (2026-12-05): **[Docs] Clarify No Mistakes run limit in contributor documentation**
+  *Symptoms*: ### Current Behavior  The `AGENTS.md` file in this repository currently states:  > Land every change through no-mistakes, at most three runs per pull request.  It further instructs contributors to open an issue for anything that remains flagged after the third run.  However, the No Mistakes workflow documentation in the main [[Meshery repository](https://github.com/meshery/meshery/blob/master/.agents/skills/no-mistakes/SKILL.md)](https://github.com/meshery/meshery/blob/master/.agents/skills/no-mistakes/SKILL.md) does not specify a fixed maximum number of runs.  The [[Meshery contributor guide](https://github.com/meshery/meshery/blob/master/docs/content/en/project/contributing/_index.md)](https://github.com/meshery/meshery/blob/master/docs/content/en/project/contributing/_index.md) also explains running, monitoring, and retrying the pipeline without specifying a three-run restriction.  This creates confusion by presenting a repository-specific workflow recommendation as though it were a limitation of the No Mistakes tool.  ### Expected Behavior  Update the contributor documentation to clarify that:  - No Mistakes does not have a documented hard limit of three runs per pull request. - Contributors can initiate additional runs when necessary, following the pipeline's run-state and recovery instructions. - Any recommended run count should be explicitly identified as a repository-specific convention rather than a tool-enforced restriction.  ### Proposed Changes  1. Update the No M
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -836,409 +836,490 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b29ec5c8` (2026-12-04)
-**Commit Message**: no-mistakes(ci): Fixed the cause of the failing `tests-e2e / E2E Tests` check. It was not a flake. It was an accessibility bug in the dashboard's edit-mode buttons. **Invariant:** a `LayoutActionButton`'s accessible name must stay its visible label, even while its tooltip is open. Before the fix, Sistent's `CustomTooltip` passed MUI a non-string title, so an open tooltip set `aria-labelledby` on the child. That renamed the "Cancel" button to "Stop editing and discard any unsaved changes". The E2E click on `{ name: 'Cancel' }` then never matched and timed out after 180 s. The same invariant applies to both `CustomTooltip` uses in `LayoutActionButton`: the icon-only branch and the labelled branch. Both are fixed. **Changes** (the patch from the driver instructions, applied exactly): - `ui/components/dashboard/components.tsx`: added `describeChild` to both `CustomTooltip` usages, with a short comment explaining why. The tooltip now describes the button instead of naming it. - New `ui/components/dashboard/LayoutActionButton.a11y.test.tsx`: renders the real Sistent tooltip inside `SistentThemeProvider` and hovers "Cancel". It waits for the tooltip, then checks that the button is still n
+### Incident Patch 1: `4783dca0` (2026-11-14)
+**Commit Message**: [Models] Fix relationship selectors that use kinds their model does not have
 
-**File**: `ui/components/dashboard/LayoutActionButton.a11y.test.tsx` (added, +51/-0)
+41 relationship selector kinds did not match any component kind of their model: wrong case (Api, ApiMapping, TransitGatewayVpcAttachment, virtualMachineScaleSet, NamespacesEventHub), singular instead of plural (NamespaceTopic, StorageAccountBlobService) and a typo (Taskdefination). Rename them to the kinds the models register and add TestRelationshipSelectorKindsExistInTheirModel. Kinds that no model defines yet are pinned in knownUnmodelledSelectorKinds, so new ones fail the test and a pin must be removed once its kind is modelled.
+
+Fixes #23093
+
+Signed-off-by: Barbie Rajput <[REDACTED_EMAIL]>
+
+**File**: `models/aws-apigatewayv2-controller/v1.9.0/v1.0.0/relationships/edge-binding-reference-nuuvx.json` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,51 @@
-+// Renders LayoutActionButton with the real Sistent CustomTooltip (components.test.tsx
-+// stubs it), because the behaviour under test lives in MUI's Tooltip: whether an
-+// open tooltip labels or describes the element it wraps.
-+import React from 'react';
-+import { render, screen } from '@testing-library/react';
-+import userEvent from '@testing-library/user-event';
-+import { configureStore } from '@reduxjs/toolkit';
-+import { Provider } from 'react-redux';
-+import { SistentThemeProvider } from '@sistent/sistent';
-+import { describe, expect, it, vi } from 'vitest';
-+import { LayoutActionButton } from './components';
-+
-+vi.mock('css/icons.styles', () => ({ iconMedium: {} }));
-+
-+const FakeIcon = () => <svg data-testid="fake-icon" />;
-+
-+const renderButton = () =>
-+  render(
-+    <Provider
-+      store={configureStore({ reducer: { ui: (state = { isDrawerCollapsed: false }) => state } })}
-+    >
-+      <SistentThemeProvider>
-+        <LayoutActionButton
-+          Icon={FakeIcon}
-+          label="Cancel"
-+          action={vi.fn()}
-+          description="Stop editing and discard any unsaved changes"
-+          isShown
-+        />
-+      </SistentThemeProvider>
-+    </Provider>,
-+  );
-+
-+describe('LayoutActionButton tooltip accessibility', () => {
-+  it('keeps the button named by its label while the tooltip is open', async () => {
-+    const user = userEvent.setup();
-+    renderButton();
-+
-+    await user.hover(screen.getByText('Cancel'));
-+    expect(await screen.findByRole('tooltip')).toHaveTextContent(
-+      'Stop editing and discard any unsaved changes',
-+    );
-+
-+    // Hovering used to rename the button to the tooltip text (aria-labelledby),
-+    // which stalled the dashboard E2E test's click on { name: 'Cancel' }.
-+    expect(screen.getByRole('button', { name: 'Cancel' })).toBeInTheDocument();
-+    expect(
-+      screen.queryByRole('button', { name: 'Stop editing and discard any unsaved changes' }),
-+    ).not.toBeInTheDocument();
-+  });
-+});
+@@ -30,7 +30,7 @@
+         "from": [
+           {
+             "id": null,
+-            "kind": "ApiMapping",
++            "kind": "APIMapping",
+             "match": {},
+             "match_strategy_matrix": null,
+             "model": {
 ```
 
-**File**: `ui/components/dashboard/components.tsx` (modified, +6/-2)
+**File**: `models/aws-apigatewayv2-controller/v1.9.0/v1.0.0/relationships/edge-binding-reference-uryus.json` (modified, +1/-1)
 ```diff
-@@ -192,9 +192,13 @@ export const LayoutActionButton = ({
-     return null;
-   }
- 
-+  // `describeChild` makes the tooltip the button's accessible description, not
-+  // its name. Without it, CustomTooltip (which passes MUI a non-string title)
-+  // sets aria-labelledby on the child while the tooltip is open, so hovering
-+  // "Cancel" renames the button to its description text.
-   if (!alwaysShowLabel && ((isSmallTablet && !isDrawerCollapsed) || isMobile)) {
-     return (
--      <CustomTooltip title={description} variant="standard">
-+      <CustomTooltip title={description} variant="standard" describeChild>
-         <ActionButton
-           variant="text"
-           onClick={action}
-@@ -207,7 +211,7 @@ export const LayoutActionButton = ({
- 
-   return (
-     <ActionButton variant="text" onClick={action} endIcon={<Icon {...iconsProps} />}>
--      <CustomTooltip title={description} variant="standard">
-+      <CustomTooltip title={description} variant="standard" describeChild>
-         <div>{label}</div>
-       </CustomTooltip>
-     </ActionButton>
+@@ -60,7 +60,7 @@
+         "to": [
+           {
+             "id": null,
+-            "kind": "Api",
++            "kind": "API",
+             "match": {},
+             "match_strategy_matrix": null,
+             "model": {
 ```
 
-**File**: `ui/tests/e2e/dashboard.spec.ts` (modified, +9/-1)
+**File**: `models/aws-apigatewayv2-controller/v1.9.0/v1.0.0/relationships/edge-non-binding-reference-zvnap.json` (modified, +1/-1)
 ```diff
-@@ -113,7 +113,15 @@ test.describe('Dashboard', () => {
-     await expect(page.getByRole('button', { name: 'Reset', exact: true })).toBeVisible();
-     await expect(widgetsHeading).toBeVisible();
- 
--    await page.getByRole('button', { name: 'Cancel', exact: true }).click();
-+    // Cancel renders where Edit was, under the pointer. Open its tooltip first so
-+    // the click runs against the hovered state every time: an open tooltip used
-+    // to rename the button to its description, stalling this click.
-+    const cancelButton = page.getByRole('button', { name: 'Cancel', exact: true });
-+    await cancelButton.hover();
-+    await expect(
-+      page.getByRole('tooltip').filter({ hasText: 'Stop editing and discard any unsaved changes' }),
-+    ).toBeVisible();
-+    await cancelButton.click();
-     await expect(page.getByRole('button', { name: 'Edit', exact: true })).toBeVisible();
-     await expect(widgetsHeading).toBeHidden();
-     expect(preferenceWrites).toEqual([]);
+@@ -60,7 +60,7 @@
+         "to": [
+           {
+             "id": null,
+-            "kind": "Api",
++            "kind": "API",
+             "match": {},
+             "match_strategy_matrix": null,
+             "model": {
 ```
 
----
-
-### Incident Patch 2: `d13da531` (2026-12-04)
-**Commit Message**: no-mistakes(ci): Fixed the maintainer finding: `GetK8sMeshModelComponents` could return zero components with a nil error. That let `RegisterK8sMeshModelComponents` report a successful registration of nothing. The rule that must hold: the function must never return an empty result with a nil error. It applies in two places in `server/models/meshmodel/core/register.go`: the OpenAPI v3 `contents` guard and the discovery `apiResources` guard. **Fix:** Both guards now check only whether the result is empty (`len(...) == 0`) and no longer also require an error. - If the error is already set, it is kept as it is. - If the error is nil, the code now creates one: "the Kubernetes OpenAPI v3 index lists no API group documents" or "the Kubernetes API discovery returned no resources". This is needed because `errors.Join(nil, nil)` is nil. - The discovery guard still returns `ErrGetK8sComponents(errors.Join(fetchErr, discoveryErr))`, so the OpenAPI fetch diagnostic is still kept when both steps fail. - The partial-result paths are unchanged. **New tests in `register_test.go`:** - `TestGetK8sMeshModelComponents_EmptyOpenAPIIndex`: the OpenAPI index lists no API groups and there is no error. - `Te
-
-**File**: `server/models/meshmodel/core/register.go` (modified, +8/-2)
+**File**: `models/aws-apigatewayv2-controller/v1.9.0/v1.0.0/relationships/hierarchical-parent-inventory-figxk.json` (modified, +1/-1)
 ```diff
-@@ -249,11 +249,17 @@ func GetK8sMeshModelComponents(kubeconfig []byte) ([]component.ComponentDefiniti
- 		return nil, patterncore.ErrGetK8sComponents(err)
- 	}
- 	contents, fetchErr := mergeAllAPIResults(content, cli)
--	if fetchErr != nil && len(contents) == 0 {
-+	if len(contents) == 0 {
-+		if fetchErr == nil {
-+			fetchErr = errors.New("the Kubernetes OpenAPI v3 index lists no API group documents")
-+		}
- 		return nil, patterncore.ErrGetK8sComponents(fetchErr)
- 	}
- 	apiResources, discoveryErr := getAPIRes(cli)
--	if discoveryErr != nil && len(apiResources) == 0 {
-+	if len(apiResources) == 0 {
-+		if discoveryErr == nil {
-+			discoveryErr = errors.New("the Kubernetes API discovery returned no resources")
-+		}
- 		return nil, patterncore.ErrGetK8sComponents(errors.Join(fetchErr, discoveryErr))
- 	}
- 
+@@ -30,7 +30,7 @@
+         "from": [
+           {
+             "id": null,
+-            "kind": "Api",
++            "kind": "API",
+             "match": {},
+             "match_strategy_matrix": null,
+             "model": {
 ```
 
-**File**: `server/models/meshmodel/core/register_test.go` (modified, +66/-0)
+**File**: `models/aws-apigatewayv2-controller/v1.9.0/v1.0.0/relationships/hierarchical-parent-inventory-khlfj.json` (modified, +2/-2)
 ```diff
-@@ -708,3 +708,69 @@ func TestGetK8sMeshModelComponents_AllDiscoveryFails(t *testing.T) {
- 		t.Errorf("expected no components without any discovered resources, got %d", len(components))
- 	}
- }
-+
-+// emptyCoreResources is a core/v1 discovery document that lists no resources.
-+const emptyCoreResources = `{"kind":"APIResourceList","groupVersion":"v1","resources":[]}`
-+
-+func TestGetK8sMeshModelComponents_EmptyOpenAPIIndex(t *testing.T) {
-+	srv := fakeKubeAPIServer(t, nil, nil)
-+
-+	components, err := GetK8sMeshModelComponents(kubeconfigFor(srv.URL))
-+
-+	if err == nil {
-+		t.Fatal("expected an error when the OpenAPI index lists no API groups, got nil")
-+	}
-+	if !strings.Contains(err.Error(), "no API group documents") {
-+		t.Errorf("expected error to explain the empty OpenAPI index, got: %v", err)
-+	}
-+	if len(components) != 0 {
-+		t.Errorf("expected no components, got %d", len(components))
-+	}
-+}
-+
-+func TestGetK8sMeshModelComponents_EmptyDiscovery(t *testing.T) {
-+	srv := fakeKubeAPIServer(t, map[string]http.HandlerFunc{
-+		"api/v1": respond(http.StatusOK, podOpenAPIDoc),
-+	}, map[string]http.HandlerFunc{
-+		"/api/v1": respond(http.StatusOK, emptyCoreResources),
-+	})
-+
-+	components, err := GetK8sMeshModelComponents(kubeconfigFor(srv.URL))
-+
-+	if err == nil {
-+		t.Fatal("expected an error when discovery returns no resources, got nil")
-+	}
-+	if !strings.Contains(err.Error(), "discovery returned no resources") {
-+		t.Errorf("expected error to explain the empty discovery result, got: %v", err)
-+	}
-+	if len(components) != 0 {
-+		t.Errorf("expected no components, got %d", len(components))
-+	}
-+}
-+
-+// When discovery yields nothing usable after an OpenAPI group also failed,
-+// both failures must be reported rather than the fetch error being dropped.
-+func TestGetK8sMeshModelComponents_FetchAndDiscoveryFail(t *testing.T) {
-+	srv := fakeKubeAPIServer(t, map[string]http.HandlerFunc{
-+		"api/v1":       respond(http.StatusOK, podOpenAPIDoc),
-+		"apis/apps/v1": respond(http.StatusServiceUnavailable, "unavailable"),
-+	}, map[string]http.HandlerFunc{
-+		"/api/v1":                      respond(http.StatusOK, emptyCoreResources),
-+		"/apis":                        respond(http.StatusOK, metricsGroupList),
-+		"/apis/metrics.k8s.io/v1beta1": respond(http.StatusServiceUnavailable, "unavailable"),
-+	})
-+
-+	components, err := GetK8sMeshModelComponents(kubeconfigFor(srv.URL))
-+
-+	if err == nil {
-+		t.Fatal("expected an error when no resources were discovered, got nil")
-+	}
-+	for _, text := range []string{"/openapi/v3/apis/apps/v1", "metrics.k8s.io/v1beta1"} {
-+		if !strings.Contains(err.Error(), text) {
-+			t.Errorf("expected error to contain %q, got: %v", text, err)
-+		}
-+	}
-+	if len(components) != 0 {
-+		t.Errorf("expected no components, got %d", len(components))
-+	}
-+}
+@@ -30,7 +30,7 @@
+         "from": [
+           {
+             "id": null,
+-            "kind": "Api",
++            "kind": "API",
+             "match": {
+               "from": [
+                 {
+@@ -105,7 +105,7 @@
+               "to": [
+                 {
+                   "id": null,
+-                  "kind": "Api",
++                  "kind": "API",
+                   "mutatorRef": [
+                     [
+                       "displayName"
+```
+
+**File**: `models/aws-ec2-controller/v1.25.0/v1.0.0/relationships/hierarchical-parent-inventory-pfvee.json` (modified, +1/-1)
+```diff
+@@ -30,7 +30,7 @@
+         "from": [
+           {
+             "id": null,
+-            "kind": "TransitGatewayVpcAttachment",
++            "kind": "TransitGatewayVPCAttachment",
+             "match": {},
+             "match_strategy_matrix": null,
+             "model": {
+```
+
+**File**: `models/aws-ecs-controller/v1.10.0/v1.0.0/relationships/edge-binding-reference-ftbrz.json` (modified, +1/-1)
+```diff
+@@ -51,7 +51,7 @@
+         "to": [
+           {
+             "id": null,
+-            "kind": "Taskdefination",
++            "kind": "TaskDefinition",
+             "match": {},
+             "match_strategy_matrix": null,
+             "model": {
+```
+
+**File**: `models/azure-authorization/azureserviceoperator_customresourcedefinitions_v2.14.0.yaml/v1.0.0/relationships/hierarchical-parent-inventory-dnuyh.json` (modified, +7/-7)
+```diff
+@@ -3961,7 +3961,7 @@
+           },
+           {
+             "id": null,
+-            "kind": "NamespaceTopic",
++            "kind": "NamespacesTopic",
+             "match": {},
+             "match_strategy_matrix": null,
+             "model": {
+@@ -3997,7 +3997,7 @@
+           },
+           {
+             "id": null,
+-            "kind": "NamespaceTopicsSubscription",
++            "kind": "NamespacesTopicsSubscription",
+             "match": {},
+             "match_strategy_matrix": null,
+             "model": {
+@@ -4033,7 +4033,7 @@
+           },
+           {
+             "id": null,
+-            "kind": "NamespaceTopic",
++            "kind": "NamespacesTopic",
+             "match": {},
+             "match_strategy_matrix": null,
+             "model": {
+@@ -5005,7 +5005,7 @@
+           },
+           {
+             "id": null,
+-            "kind": "StorageAccountBlobService",
++            "kind": "StorageAccountsBlobService",
+             "match": {},
+             "match_strategy_matrix": null,
+             "model": {
+@@ -5077,7 +5077,7 @@
+           },
+           {
+             "id": null,
+-            "kind": "StorageAccountFileService",
++            "kind": "StorageAccountsFileService",
+             "match": {},
+             "match_strategy_matrix": null,
+             "model": {
+@@ -5185,7 +5185,7 @@
+           },
+           {
+             "id": null,
+-            "kind": "StorageAccountQueueService",
++            "kind": "StorageAccountsQueueService",
+             "match": {},
+             "match_strategy_matrix": null,
+             "model": {
+@@ -5257,7 +5257,7 @@
+           },
+           {
+             "id": null,
+-            "kind": "StorageAccountTableService",
++            "kind": "StorageAccountsTableService",
+             "match": {},
+             "match_strategy_matrix": null,
+             "model": {
 ```
 
 ---
 
-### Incident Patch 3: `d5d4eb4b` (2026-12-05)
-**Commit Message**: Merge pull request #25058 from Jenil1905/fix/performance-result-errors-25054
+### Incident Patch 2: `856d1dcc` (2026-12-05)
+**Commit Message**: fix(graphql): scope control-plane decode errors by cluster and document LoadMany
 
-[UI] Show accurate Fortio failure percentages in performance results
+Signed-off-by: Nishant <[REDACTED_EMAIL]>
 
-**File**: `docs/content/en/guides/performance-management/interpreting-performance-test-results/index.md` (modified, +8/-0)
+**File**: `server/internal/graphql/dataloader/addons.go` (modified, +3/-1)
 ```diff
-@@ -10,6 +10,14 @@ When a performance test finishes, Meshery analyzes the results and stores them u
- 
- Open **Performance → Profiles**, open a profile, and select a result. The chart shows the latency distribution as a histogram, with the percentiles (such as p50, p90, and p99) and the achieved queries per second.
- 
-+For Fortio runs, the **Errors** field in the result metadata and chart title
-+shows the percentage of all requests that failed. Meshery uses Fortio's measured
-+failure count when it is valid. If that count is missing or invalid, Meshery
-+counts HTTP 2xx and 418 responses and gRPC `SERVING` responses as successes.
-+All other requests count as failures in that calculation. If the request total
-+is invalid, or the fallback success counts are invalid or exceed that total,
-+both displays show `N/A`.
-+
- <img src="images/performance-dashboard.png" alt="Performance results in Meshery" />
- 
- <img src="images/chart.png" alt="Latency histogram of a performance test" />
-```
-
-**File**: `ui/lib/__tests__/chartjs-formatter.test.ts` (modified, +61/-0)
-```diff
-@@ -121,6 +121,67 @@ describe('formatDate', () => {
-   });
- });
- 
-+describe('Fortio error reporting', () => {
-+  const checkErrors = (result, metadata: string, title = metadata) => {
-+    expect(getMetadata(null, result).errors.display.value).toBe(metadata);
-+    expect(makeTitle(null, result)).toContain(`Errors: ${title}`);
-+  };
-+
-+  it.each([201, 204, 299, 418])('counts HTTP %i as successful in older results', (status) => {
-+    checkErrors(makeResult({ RetCodes: { [status]: 100 } }), 'No Errors', 'No Error');
-+  });
-+
-+  it('counts mixed HTTP outcomes when only status codes are available', () => {
-+    checkErrors(makeResult({ RetCodes: { 200: 20, 204: 60, 500: 20 } }), '20% errors');
-+  });
-+
-+  it.each([
-+    [0, 'No Errors', 'No Error'],
-+    [100, '100% errors!', '100% errors!'],
-+  ] as const)('uses the measured failure count of %i', (count, metadata, title) => {
-+    const result = makeResult({ ErrorsDurationHistogram: { Count: count }, RetCodes: null });
-+    checkErrors(result, metadata, title);
-+  });
-+
-+  it('prefers two measured failures in ten requests even when all returned HTTP 200', () => {
-+    const result = makeResult({
-+      DurationHistogram: {
-+        ...makeResult().DurationHistogram,
-+        Count: 10,
-+        Data: [{ Start: 0.001, End: 0.02, Count: 10, Percent: 100 }],
-+      },
-+      ErrorsDurationHistogram: { Count: 2 },
-+      RetCodes: { 200: 10 },
-+    });
-+    checkErrors(result, '20% errors');
-+  });
-+
-+  it('falls back to status codes for an invalid measured count', () => {
-+    const result = makeResult({ ErrorsDurationHistogram: { Count: 101 }, RetCodes: { 204: 75 } });
-+    checkErrors(result, '25% errors');
-+  });
-+
-+  it.each([-1, 100.5])('reports N/A for an invalid request total of %s', (total) => {
-+    const result = makeResult({
-+      DurationHistogram: { ...makeResult().DurationHistogram, Count: total },
-+      ErrorsDurationHistogram: { Count: 0 },
-+    });
-+    checkErrors(result, 'N/A');
-+  });
-+
-+  it('reports N/A when successful status counts add up to more than the request total', () => {
-+    checkErrors(makeResult({ RetCodes: { 200: 60, 204: 41 } }), 'N/A');
-+  });
-+
-+  it.each([-1, 0.5])('reports N/A for an invalid successful status count of %s', (count) => {
-+    checkErrors(makeResult({ RetCodes: { 204: count } }), 'N/A');
-+  });
-+
-+  it('keeps gRPC health checks compatible with older results', () => {
-+    checkErrors(makeResult({ RetCodes: { SERVING: 75, NOT_SERVING: 25 } }), '25% errors');
-+  });
-+});
-+
- describe('getMetadata', () => {
-   it('uses Labels when rawdata is not supplied', () => {
-     const md = getMetadata(null, makeResult());
-```
-
-**File**: `ui/lib/chartjs-formatter.ts` (modified, +26/-29)
-```diff
-@@ -60,6 +60,30 @@ function getLabels(res) {
-   return res.Labels?.split(' -_- ') || [];
+@@ -56,7 +56,9 @@ func (l *AddonBatchLoader) Load(clusterID string, selectors []model.MeshType) ([
  }
  
-+function formatErrorRate(res, noErrors: string): string {
-+  const total = res.DurationHistogram.Count;
-+  if (!Number.isSafeInteger(total) || total < 0) return 'N/A';
+ // LoadMany loads addons for multiple cluster IDs, leveraging batching, in-memory cache,
+-// and atomic enqueueing under a single lock.
++// and atomic enqueueing under a single lock. Like Load, it ignores selectors and returns all mesh
++// types for each cluster (leaving selector filtering to the resolver), unlike DataPlaneBatchLoader.LoadMany
++// which filters internally.
+ func (l *AddonBatchLoader) LoadMany(clusterIDs []string, selectors []model.MeshType) (map[string][]*model.AddonList, error) {
+ 	if len(clusterIDs) == 0 {
+ 		return make(map[string][]*model.AddonList), nil
+```
+
+**File**: `server/internal/graphql/dataloader/control_plane.go` (modified, +14/-6)
+```diff
+@@ -56,7 +56,9 @@ func (l *ControlPlaneBatchLoader) Load(clusterID string, selectors []model.MeshT
+ }
+ 
+ // LoadMany loads control planes for multiple cluster IDs, leveraging batching, in-memory cache,
+-// and atomic enqueueing under a single lock.
++// and atomic enqueueing under a single lock. Like Load, it ignores selectors and returns all mesh
++// types for each cluster (leaving selector filtering to the resolver), unlike DataPlaneBatchLoader.LoadMany
++// which filters internally.
+ func (l *ControlPlaneBatchLoader) LoadMany(clusterIDs []string, selectors []model.MeshType) (map[string][]*model.ControlPlane, error) {
+ 	if len(clusterIDs) == 0 {
+ 		return make(map[string][]*model.ControlPlane), nil
+@@ -141,7 +143,7 @@ func (l *ControlPlaneBatchLoader) dispatch() {
+ 	}
+ 	l.mu.Unlock()
+ 
+-	var resultsByCluster map[string][]*model.ControlPlane
++	var resultsByCluster map[string]*model.ControlPlaneClusterResult
+ 	var err error
+ 	if ctxErr := l.ctx.Err(); ctxErr != nil {
+ 		err = ctxErr
+@@ -160,8 +162,14 @@ func (l *ControlPlaneBatchLoader) dispatch() {
+ 		var res batchResult
+ 		if err != nil {
+ 			res = batchResult{err: err}
++		} else if clusterRes := resultsByCluster[cid]; clusterRes != nil && clusterRes.Err != nil {
++			// Keep Pod decode errors scoped to the affected cluster without caching the error.
++			res = batchResult{err: clusterRes.Err}
+ 		} else {
+-			data := resultsByCluster[cid]
++			var data []*model.ControlPlane
++			if clusterRes != nil {
++				data = clusterRes.Data
++			}
+ 			l.cache[cid] = data
+ 			res = batchResult{data: data}
+ 		}
+@@ -171,9 +179,9 @@ func (l *ControlPlaneBatchLoader) dispatch() {
+ 	}
+ }
+ 
+-// safeBatch wraps provider resolution and BatchGetControlPlaneState with panic recovery
++// safeBatch wraps provider resolution and BatchGetControlPlaneStateDetailed with panic recovery
+ // to protect the timer goroutine.
+-func (l *ControlPlaneBatchLoader) safeBatch(selectors []model.MeshType, clusterIDs []string) (res map[string][]*model.ControlPlane, err error) {
++func (l *ControlPlaneBatchLoader) safeBatch(selectors []model.MeshType, clusterIDs []string) (res map[string]*model.ControlPlaneClusterResult, err error) {
+ 	defer func() {
+ 		if r := recover(); r != nil {
+ 			err = fmt.Errorf("control plane batch loader panic: %v", r)
+@@ -183,5 +191,5 @@ func (l *ControlPlaneBatchLoader) safeBatch(selectors []model.MeshType, clusterI
+ 	if l.providerGetter != nil {
+ 		provider = l.providerGetter(l.ctx)
+ 	}
+-	return model.BatchGetControlPlaneState(l.ctx, selectors, provider, clusterIDs)
++	return model.BatchGetControlPlaneStateDetailed(l.ctx, selectors, provider, clusterIDs)
+ }
+```
+
+**File**: `server/internal/graphql/dataloader/control_plane_test.go` (modified, +51/-0)
+```diff
+@@ -299,3 +299,54 @@ func TestBatchGetControlPlaneState_MissingSpecSkippedSafely(t *testing.T) {
+ 	require.Len(t, resultMap["cluster-cp-nil"], 1)
+ 	assert.Empty(t, resultMap["cluster-cp-nil"][0].Members)
+ }
 +
-+  let failures = res.ErrorsDurationHistogram?.Count;
-+  if (!Number.isSafeInteger(failures) || failures < 0 || failures > total) {
-+    // Older Fortio results only have RetCodes. Fortio accepts 2xx and 418 for
-+    // HTTP requests and SERVING for gRPC health checks.
-+    let successes = 0;
-+    for (const [code, count] of Object.entries<number>(res.RetCodes ?? {})) {
-+      if (code === 'SERVING' || code === '418' || /^2[0-9]{2}$/.test(code)) {
-+        if (!Number.isSafeInteger(count) || count < 0) return 'N/A';
-+        successes += count;
-+      }
-+    }
-+    if (successes > total) return 'N/A';
-+    failures = total - successes;
-+  }
++func TestControlPlaneDataLoader_ClusterScopedDecodeError(t *testing.T) {
++	dbHandler, _ := setupTestDB(t)
 +
-+  if (failures === 0) return noErrors;
-+  if (failures === total) return '100% errors!';
-+  return `${myRound((100 * failures) / total, 2)}% errors`;
++	// Seed cluster-bad with a corrupt PodSpec JSON and cluster-good with a healthy Istio pod.
++	require.NoError(t, dbHandler.Create(&meshsyncmodel.KubernetesResource{
++		ID:        "pod-cp-bad",
++		ClusterID: "cluster-cp-bad",
++		Kind:      "Pod",
++	}).Error)
++	require.NoError(t, dbHandler.Create(&meshsyncmodel.KubernetesResourceObjectMeta{
++		ID:        "pod-cp-bad",
++		ClusterID: "cluster-cp-bad",
++		Name:      "istiod-bad",
++		Namespace: "istio-system",
++		UID:       "uid-pod-cp-bad",
++	}).Error)
++	require.NoError(t, dbHandler.Create(&meshsyncmodel.KubernetesResourceSpec{
++		ID:        "pod-cp-bad",
++		Attribute: `{"containers":"invalid"}`,
++	}).Error)
++
++	seedPod(t, dbHandler, "pod-cp-good", "cluster-cp-good", "istiod-good", "istio-system", "docker.io/istio/pilot:1.20.0")
++
++	prov := &mockProvider{dbHandler: dbHandler}
++	middleware := dataloader.Middleware(func(ctx context.Context) models.GenericPersisterGetter {
++		return prov
++	})
++	var loader *dataloader.Loaders
++	middleware(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		loader = dataloader.For(r.Context())
++	})).ServeHTTP(httptest.NewRecorder(), httptest.NewRequest("POST", "/graphql", nil))
++
++	// A batch containing both cluster-cp-bad and cluster-cp-good fails LoadMany for the caller requesting both,
++	// while caching cluster-cp-good's healthy result so a cluster-cp-good-only caller succeeds without failing.
++	_, err := loader.ControlPlaneLoader.LoadMany([]string{"cluster-cp-bad", "cluster-cp-good"}, []model.MeshType{model.MeshTypeIstio})
++	require.Error(t, err)
++
++	goodRes, err := loader.ControlPlaneLoader.Load("cluster-cp-good", []model.MeshType{model.MeshTypeIstio})
++	require.NoError(t, err)
++	var istioCp *model.ControlPlane
++	for _, cp := range goodRes {
++		if cp.Name == "istio" {
++			istioCp = cp
++			break
++		}
++	}
++	require.NotNil(t, istioCp)
++	require.Len(t, istioCp.Members, 1)
++	assert.Equal(t, "istiod-good", istioCp.Members[0].Name)
++}
+```
+
+**File**: `server/internal/graphql/model/control_plane_helper.go` (modified, +40/-11)
+```diff
+@@ -116,9 +116,32 @@ func GetControlPlaneState(ctx context.Context, selectors []MeshType, provider mo
+ 	return controlplanelist, nil
+ }
+ 
++// ControlPlaneClusterResult holds per-cluster control planes and any cluster-scoped Pod decode error.
++type ControlPlaneClusterResult struct {
++	Data []*ControlPlane
++	Err  error
 +}
 +
- /**
-  * getMetadata takes in the test data and returns an object
-  * with partially computed data and a "display" field
-@@ -128,18 +152,7 @@ export function getMetadata(rawdata, res) {
-     errors: {
-       display: {
-         key: 'Errors',
--        value: (() => {
--          const status = res.RetCodes?.[200] || res.RetCodes?.SERVING || 0;
--          const total = res.DurationHistogram.Count;
--
--          if (status !== total) {
--            if (status) return myRound((100.0 * (total - status)) / total, 2) + '% errors';
--
--            return '100% errors!';
--          }
--
--          return 'No Errors';
--        })(),
-+        value: formatErrorRate(res, 'No Errors'),
-       },
-     },
-     percentiles: {
-@@ -261,22 +274,6 @@ export function makeTitle(rawdata, res) {
-     }
-     percStr = percStr.slice(0, -2);
-   }
--  var statusOk =
--    typeof res.RetCodes !== 'undefined' && res.RetCodes !== null ? res.RetCodes[200] : 0;
--  if (!statusOk) {
--    // grpc results
--    statusOk =
--      typeof res.RetCodes !== 'undefined' && res.RetCodes !== null ? res.RetCodes.SERVING : 0;
--  }
--  var total = res.DurationHistogram.Count;
--  var errStr = 'No Error';
--  if (statusOk !== total) {
--    if (statusOk) {
--      errStr = myRound((100.0 * (total - statusOk)) / total, 2) + '% errors';
--    } else {
--      errStr = '100% errors!';
--    }
--  }
-   title.push(`Target QPS: ${res.RequestedQPS} ( Actual QPS: ${myRound(res.ActualQPS, 1)} )`);
-   title.push(`No of Connections: ${res.NumThreads}`);
-   title.push(
-@@ -285,7 +282,7 @@ export function makeTitle(rawdata, res) {
-       1,
-     )} )`,
-   );
--  title.push(`Errors: ${errStr}`);
-+  title.push(`Errors: ${formatErrorRate(res, 'No Error')}`);
-   title.push(percStr_2);
-   if (res.kubernetes) {
-     title.push(`Kubernetes server version: ${res.kubernetes.server_version}`);
+ // BatchGetControlPlaneState fetches control plane data for multiple clusters and mesh selectors
+ // in a single batched SQL query with cluster_id and namespace pushdown, grouping results by clusterID.
+ func BatchGetControlPlaneState(ctx context.Context, selectors []MeshType, provider models.GenericPersisterGetter, clusterIDs []string) (map[string][]*ControlPlane, error) {
++	detailed, err := BatchGetControlPlaneStateDetailed(ctx, selectors, provider, clusterIDs)
++	if err != nil {
++		return nil, err
++	}
++	resultMap := make(map[string][]*ControlPlane, len(detailed))
++	for cid, clusterRes := range detailed {
++		if clusterRes.Err != nil {
++			return nil, clusterRes.Err
++		}
++		resultMap[cid] = clusterRes.Data
++	}
++	return resultMap, nil
++}
++
++// BatchGetControlPlaneStateDetailed fetches control plane data for multiple clusters and mesh selectors
++// in a single batched SQL query, scoping Pod spec decode errors to the cluster that produced them.
++func BatchGetControlPlaneStateDetailed(ctx context.Context, selectors []MeshType, provider models.GenericPersisterGetter, clusterIDs []string) (map[string]*ControlPlaneClusterResult, error) {
+ 	if len(clusterIDs) > 0 {
+ 		seen := make(map[string]struct{}, len(clusterIDs))
+ 		uniq := make([]string, 0, len(clusterIDs))
+@@ -145,9 +168,11 @@ func BatchGetControlPlaneState(ctx context.Context, selectors []MeshType, provid
+ 		selectors = uniqSel
+ 	}
+ 
+-	resultMap := make(map[string][]*ControlPlane, len(clusterIDs))
++	resultMap := make(map[string]*ControlPlaneClusterResult, len(clusterIDs))
+ 	for _, cid := range clusterIDs {
+-		resultMap[cid] = make([]*ControlPlane, 0, len(selectors))
++		resultMap[cid] = &ControlPlaneClusterResult{
++			Data: make([]*ControlPlane, 0, len(selectors)),
++		}
+ 	}
+ 
+ 	if provider == nil || provider.GetGenericPersister() == nil || len(clusterIDs) == 0 || len(selectors) == 0 {
+@@ -197,7 +222,10 @@ func BatchGetControlPlaneState(ctx context.Context, selectors []MeshType, provid
+ 			}
+ 			objspec := corev1.PodSpec{}
+ 			if err := encoding.Unmarshal([]byte(obj.Spec.Attribute), &objspec); err != nil {
+-				return nil, err
++				if clusterRes := resultMap[obj.ClusterID]; clusterRes != nil && clusterRes.Err == nil {
++					clusterRes.Err = err
++				}
++				continue
+ 			}
+ 			imageOrgs := make(map[string]bool)
+ 			for _, c := range objspec.Containers {
+@@ -211,17 +239,18 @@ func BatchGetControlPlaneState(ctx context.Context, selectors []MeshType, provid
+ 					version = imgParts[1]
+ 				}
+ 			}
+-			member := &ControlPlaneMember{
+-				Name:      obj.KubernetesResourceMeta.Name,
+-				Component: strings.Split(obj.KubernetesResourceMeta.GenerateName, "-")[0],
+-				Version:   strings.Split(version, "@")[0],
+-				Namespace: obj.KubernetesResourceMeta.Namespace,
+-			}
++			component := strings.Split(obj.KubernetesResourceMeta.GenerateName, "-")[0]
++			trimmedVersion := strings.Split(version, "@")[0]
+ 			for _, meshType := range nsToMeshTypes[obj.KubernetesResourceMeta.Namespace] {
+ 				if len(controlPlaneImageOrgs[meshType]) != 0 && !haveCommonElements(controlPlaneImageOrgs[meshType], imageOrgs) {
+ 					continue
+ 				}
+-				clusterBuckets[meshType] = append(clusterBuckets[meshType], member)
++				clusterBuckets[meshType] = append(clusterBuckets[meshType], &ControlPlaneMember{
++					Name:      obj.KubernetesResourceMeta.Name,
++					Component: component,
++					Version:   trimmedVersion,
++					Namespace: obj.KubernetesResourceMeta.Namespace,
++				})
+ 			}
+ 		}
+ 	}
+@@ -232,7 +261,7 @@ func BatchGetControlPlaneState(ctx context.Context, selectors []MeshType, provid
+ 			if members == nil {
+ 				members = make([]*ControlPlaneMember, 0)
+ 			}
+-			resultMap[cid] = append(resultMap[cid], &ControlPlane{
++			resultMap[cid].Data = append(resultMap[cid].Data, &ControlPlane{
+ 				Name:    strings.ToLower(selector.String()),
+ 				Members: members,
+ 			})
+```
+
+---
+
+### Incident Patch 3: `31a06ede` (2026-12-05)
+**Commit Message**: Merge pull request #24988 from pablomanjarres/bugfix/24959-blank-connection-id
+
+[mesheryctl] Reject blank connection IDs in connection delete
+
+**File**: `mesheryctl/internal/cli/root/connections/delete.go` (modified, +2/-1)
+```diff
+@@ -16,6 +16,7 @@ package connections
+ 
+ import (
+ 	"fmt"
++	"strings"
+ 
+ 	"github.com/meshery/meshery/mesheryctl/internal/cli/pkg/api"
+ 	"github.com/meshery/meshery/mesheryctl/pkg/utils"
+@@ -35,7 +36,7 @@ mesheryctl connection delete [connection-id]
+ `,
+ 
+ 	Args: func(_ *cobra.Command, args []string) error {
+-		if len(args) == 0 {
++		if len(args) == 0 || (len(args) == 1 && strings.TrimSpace(args[0]) == "") {
+ 			return utils.ErrInvalidArgument(fmt.Errorf("%s\n%s", errNoArgMsg, deleteUsageMsg))
+ 		}
+ 		if len(args) > 1 {
+```
+
+**File**: `mesheryctl/internal/cli/root/connections/delete_test.go` (modified, +18/-0)
+```diff
+@@ -44,12 +44,30 @@ func TestConnectionDeleteCmd(t *testing.T) {
+ 			ExpectError:   true,
+ 			ExpectedError: utils.ErrInvalidArgument(fmt.Errorf("%s\n%s", errNoArgMsg, deleteUsageMsg)),
+ 		},
++		{
++			Name:          "given an empty connectionID provided when running mesheryctl connection delete then an error message is displayed",
++			Args:          []string{"delete", ""},
++			ExpectError:   true,
++			ExpectedError: utils.ErrInvalidArgument(fmt.Errorf("%s\n%s", errNoArgMsg, deleteUsageMsg)),
++		},
++		{
++			Name:          "given a whitespace-only connectionID provided when running mesheryctl connection delete then an error message is displayed",
++			Args:          []string{"delete", "   "},
++			ExpectError:   true,
++			ExpectedError: utils.ErrInvalidArgument(fmt.Errorf("%s\n%s", errNoArgMsg, deleteUsageMsg)),
++		},
+ 		{
+ 			Name:          "given multiple arguments provided when running mesheryctl connection delete then an error message is displayed",
+ 			Args:          []string{"delete", "id1", "id2"},
+ 			ExpectError:   true,
+ 			ExpectedError: utils.ErrInvalidArgument(fmt.Errorf("%s\n%s", errMultiArgMsg, deleteUsageMsg)),
+ 		},
++		{
++			Name:          "given an empty connectionID followed by another argument when running mesheryctl connection delete then an error message is displayed",
++			Args:          []string{"delete", "", "id2"},
++			ExpectError:   true,
++			ExpectedError: utils.ErrInvalidArgument(fmt.Errorf("%s\n%s", errMultiArgMsg, deleteUsageMsg)),
++		},
+ 		{
+ 			Name:          "given an invalid connectionID provided when running mesheryctl connection delete invalid-id then an error message is displayed",
+ 			Args:          []string{"delete", "invalid-id"},
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #25061** (2026-12-05): fix(mesheryctl): preserve fractional QPS in perf result output (@x1-xh)
-- **PR #25058** (2026-12-05): [UI] Show accurate Fortio failure percentages in performance results (@Jenil1905)
-- **PR #25049** (2026-12-05): fix(mesheryctl): preserve full filter ID in verbose remote list (@madhavzanwar)
-- **PR #25047** (2026-12-05): fix(cli): trim whitespace from orgId in environment list (@SachinyadavAug20)
-- **PR #25045** (2026-12-05): [Server] Bound telemetry request bodies and guard nil logger/SystemID (@patelshivani2283-lab)
-- **PR #25039** (2026-12-05): fix(server): eliminate GraphQL data-plane N+1 queries with request-scoped dataloader (@nishant-devv)
+- **PR #25088** (2026-12-05): Introduction - Tunahan Balcı (December 4th Newcomers Meeting) (@TunahanBalci)
+- **PR #25081** (2026-12-05): fix(server): reject invalid boolean query parameters (@Aadiverse07)
+- **PR #25079** (2026-12-05): [Server] Guard nil pointer dereferences in WorkspacePersister and EnvironmentPersister (@Amansingh0807)
+- **PR #25076** (2026-12-05): [Server] Clear stale ConfigMap contents on MeshSync updates (@Jenil1905)
+- **PR #25073** (2026-12-05): fix(mesheryctl): reject extra args to completion command (@x1-xh)
+- **PR #25072** (2026-12-05): fix(ui): correct pod restart counts during and after initialization (@Jenil1905)
 
 ---
 
@@ -1258,64 +1339,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. no-mistakes(ci): Fixed the cause of the failing `tests-e2e / E2E Tests` check. I
+## X. [Models] Fix relationship selectors that use kinds their model does not have
 
 **RULE**:
-When implementing operations in `ui/components/dashboard/LayoutActionButton.a11y.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `models/aws-apigatewayv2-controller/v1.9.0/v1.0.0/relationships/edge-binding-reference-nuuvx.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b29ec5c8`: no-mistakes(ci): Fixed the cause of the failing `tests-e2e / E2E Tests` check. It was not a flake. It was an accessibility bug in the dashboard's edit-mode buttons. **Invariant:** a `LayoutActionButton`'s accessible name must stay its visible label, even while its tooltip is open. Before the fix, Sistent's `CustomTooltip` passed MUI a non-string title, so an open tooltip set `aria-labelledby` on the child. That renamed the "Cancel" button to "Stop editing and discard any unsaved changes". The E2E click on `{ name: 'Cancel' }` then never matched and timed out after 180 s. The same invariant applies to both `CustomTooltip` uses in `LayoutActionButton`: the icon-only branch and the labelled branch. Both are fixed. **Changes** (the patch from the driver instructions, applied exactly): - `ui/components/dashboard/components.tsx`: added `describeChild` to both `CustomTooltip` usages, with a short comment explaining why. The tooltip now describes the button instead of naming it. - New `ui/components/dashboard/LayoutActionButton.a11y.test.tsx`: renders the real Sistent tooltip inside `SistentThemeProvider` and hovers "Cancel". It waits for the tooltip, then checks that the button is still n. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4783dca0`: [Models] Fix relationship selectors that use kinds their model does not have. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/components/dashboard/LayoutActionButton.a11y.test.tsx`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `models/aws-apigatewayv2-controller/v1.9.0/v1.0.0/relationships/edge-binding-reference-nuuvx.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// Renders LayoutActionButton with the real Sistent CustomTooltip (components.test.tsx
-// stubs it), because the behaviour under test lives in MUI's Tooltip: whether an
-// open tooltip labels or describes the element it wraps.
-import React from 'react';
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { configureStore } from '@reduxjs/toolkit';
-import { Provider } from 'react-redux';
-import { SistentThemeProvider } from '@sistent/sistent';
-import { describe, expect, it, vi } from 'vitest';
-import { LayoutActionButton } from './components';
-
-vi.mock('css/icons.styles', () => ({ iconMedium: {} }));
-
-const FakeIcon = () => <svg data-testid="fake-icon" />;
-
-const renderButton = () =>
-  render(
-    <Provider
-      store={configureStore({ reducer: { ui: (state = { isDrawerCollapsed: false }) => state } })}
-    >
-      <SistentThemeProvider>
-        <LayoutActionButton
-          Icon={FakeIcon}
-          label="Cancel"
-          action={vi.fn()}
-          description="Stop editing and discard any unsaved changes"
-          isShown
-        />
-      </SistentThemeProvider>
-    </Provider>,
-  );
-
-describe('LayoutActionButton
+            "kind": "APIMapping",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            "kind": "ApiMapping",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b29ec5c8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4783dca0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

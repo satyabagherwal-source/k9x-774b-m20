@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T05:47:36.355Z",
+  "last_updated": "2026-12-06T05:59:20.260Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-06T02:11:31.338Z",
@@ -1058,9 +1058,9 @@
       "staged_for_review": 0
     },
     "meshery-meshery-learnings.md": {
-      "processed_at": "2026-12-05T09:14:08.976Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-06T05:59:18.582Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "google-closure-compiler-learnings.md": {
       "processed_at": "2026-12-03T07:36:55.230Z",
@@ -2778,7 +2778,7 @@
       "staged_for_review": 1
     },
     "hf-facebook-sam3-learnings.md": {
-      "processed_at": "2026-12-02T07:22:39.131Z",
+      "processed_at": "2026-12-06T05:59:14.145Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3558,7 +3558,7 @@
       "staged_for_review": 0
     },
     "kianuni-erosion-cn-learnings.md": {
-      "processed_at": "2026-12-03T15:47:08.649Z",
+      "processed_at": "2026-12-06T05:59:14.984Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4468,7 +4468,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8247,
+  "total_dossiers_evaluated": 8250,
   "total_canonical_promoted": 764,
-  "total_staged_for_review": 6149
+  "total_staged_for_review": 6151
 }

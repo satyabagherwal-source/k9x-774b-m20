@@ -16618,3 +16618,6 @@
 | `CYCLE-20261206-67J9` | `2026-12-06T05:47:19.077Z` | `nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings.md` | Yes (`e16e3b48...`) |
 | `CYCLE-20261206-68YT` | `2026-12-06T05:47:20.933Z` | `ducaale/xh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12547` | Yes (`647e1b38...`) |
 | `CYCLE-20261206-6CP5` | `2026-12-06T05:47:25.769Z` | `yazinsai/OpenOats` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12548` | Yes (`bb193b67...`) |
+| `CYCLE-20261206-L5R2` | `2026-12-06T05:58:56.606Z` | `facebook/sam3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-sam3-learnings.md` | Yes (`d919d3f0...`) |
+| `CYCLE-20261206-LDBR` | `2026-12-06T05:59:06.423Z` | `Kianuni/Erosion-CN` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12549` | Yes (`c4646f3e...`) |
+| `CYCLE-20261206-LG1J` | `2026-12-06T05:59:09.943Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12550` | Yes (`8e07bb31...`) |

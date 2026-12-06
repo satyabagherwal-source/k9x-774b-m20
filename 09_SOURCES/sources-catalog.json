@@ -625,8 +625,8 @@
     "sourceUrl": "https://huggingface.co/facebook/sam3",
     "sourceVersion": "hf-facebook-sam3",
     "license": "Open-Source",
-    "contentHash": "63ab3da062da839ecc75bf9bf19429281c30c6c724d94f3b119d45d45cfc340b",
-    "lastHarvestedAt": "2026-12-02T07:22:22.907Z",
+    "contentHash": "d919d3f00cd3247f0f12721614d3c2d95d3c4c2c31caa46b108767e51947d5e4",
+    "lastHarvestedAt": "2026-12-06T05:58:56.612Z",
     "learningId": "learn-huggingface-facebook-sam3"
   },
   "hf-unsloth-qwen3.8-27b-gguf": {
@@ -5003,10 +5003,10 @@
     "repository": "meshery/meshery",
     "platform": "github",
     "sourceUrl": "https://github.com/meshery/meshery",
-    "sourceVersion": "84205dbb",
+    "sourceVersion": "afbd4e2b",
     "license": "Apache-2.0",
-    "contentHash": "700b953344d6eb58df56b7284f669816fbc768e77342a0bfe3acc69ef64fb85d",
-    "lastHarvestedAt": "2026-12-05T09:11:56.137Z",
+    "contentHash": "8e07bb317c4e2a31c0070059b3564aa53a9f362a48dea129c9d4bb1c1b8cf727",
+    "lastHarvestedAt": "2026-12-06T05:59:09.949Z",
     "learningId": "learn-github-meshery-meshery"
   },
   "arangodb-arangodb": {
@@ -13013,10 +13013,10 @@
     "repository": "Kianuni/Erosion-CN",
     "platform": "github",
     "sourceUrl": "https://github.com/Kianuni/Erosion-CN",
-    "sourceVersion": "73e53927",
+    "sourceVersion": "3122b58c",
     "license": "GPL-3.0",
-    "contentHash": "32b3a235eb7a4e4e9092bda912175e1d5c404b2bd1285f218498da3c27f16814",
-    "lastHarvestedAt": "2026-12-03T15:46:50.649Z",
+    "contentHash": "c4646f3e44815155bf43c0eceaf096932d26966489e43b965baf11ed291cd67a",
+    "lastHarvestedAt": "2026-12-06T05:59:06.429Z",
     "learningId": "learn-github-kianuni-erosion-cn"
   },
   "hf-tencent-hy4": {

@@ -16651,3 +16651,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2` | `https://huggingface.co/nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2` | `hf-nerkyor` | Multi-dimensional audit evidence | 2026-12-06T05:47:19.083Z |
 | `learn-github-ducaale-xh` | `https://github.com/ducaale/xh` | `bea6e356` | Multi-dimensional audit evidence | 2026-12-06T05:47:20.938Z |
 | `learn-github-yazinsai-openoats` | `https://github.com/yazinsai/OpenOats` | `286e6a23` | Multi-dimensional audit evidence | 2026-12-06T05:47:25.775Z |
+| `learn-huggingface-facebook-sam3` | `https://huggingface.co/facebook/sam3` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-06T05:58:56.612Z |
+| `learn-github-kianuni-erosion-cn` | `https://github.com/Kianuni/Erosion-CN` | `3122b58c` | Multi-dimensional audit evidence | 2026-12-06T05:59:06.429Z |
+| `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `afbd4e2b` | Multi-dimensional audit evidence | 2026-12-06T05:59:09.949Z |

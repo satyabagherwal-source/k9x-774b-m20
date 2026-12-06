@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-06T05:15:31.380Z",
+    "lastChecked": "2026-12-06T05:59:06.962Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-06T05:15:31.380Z"
+    "lastVerified": "2026-12-06T05:59:06.962Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-06T05:47:30.292Z",
-    "lastVerified": "2026-12-06T05:47:30.292Z",
+    "lastChecked": "2026-12-06T05:59:13.907Z",
+    "lastVerified": "2026-12-06T05:59:13.907Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -400,9 +400,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-06T00:57:26.771Z",
+    "lastChecked": "2026-12-06T05:59:02.025Z",
     "revisionIdentifier": "d8e5316d",
-    "lastVerified": "2026-12-06T00:57:26.771Z"
+    "lastVerified": "2026-12-06T05:59:02.025Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -1029,9 +1029,9 @@
   "burntsushi-ripgrep": {
     "name": "ripgrep",
     "officialUrl": "https://github.com/BurntSushi/ripgrep",
-    "lastChecked": "2026-12-05T01:51:31.410Z",
+    "lastChecked": "2026-12-06T05:58:52.055Z",
     "revisionIdentifier": "3e85c6c1",
-    "lastVerified": "2026-12-05T01:51:31.410Z"
+    "lastVerified": "2026-12-06T05:58:52.055Z"
   },
   "hf-meta-llama-llama-3.1-8b-instruct": {
     "name": "meta-llama/Llama-3.1-8B-Instruct",
@@ -2721,12 +2721,12 @@
     "lastVerified": "2026-12-05T22:22:07.258Z"
   },
   "ontos-ai-knowhere": {
-    "name": "Ontos-AI/knowhere",
+    "name": "knowhere",
     "officialUrl": "https://github.com/Ontos-AI/knowhere",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-05T07:14:19.760Z",
-    "lastVerified": "2026-12-05T07:14:19.760Z",
+    "lastChecked": "2026-12-06T05:59:04.503Z",
+    "lastVerified": "2026-12-06T05:59:04.503Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ontos-ai-knowhere",
@@ -2735,7 +2735,8 @@
     "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "7d1948db"
   },
   "ratatui-ratatui": {
     "name": "ratatui",
@@ -5315,14 +5316,14 @@
     "officialUrl": "https://github.com/meshery/meshery",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-05T09:11:54.243Z",
-    "lastVerified": "2026-12-05T09:11:54.243Z",
+    "lastChecked": "2026-12-06T05:59:08.185Z",
+    "lastVerified": "2026-12-06T05:59:08.185Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-meshery-meshery",
-    "contentHash": "700b953344d6eb58df56b7284f669816fbc768e77342a0bfe3acc69ef64fb85d",
+    "contentHash": "8e07bb317c4e2a31c0070059b3564aa53a9f362a48dea129c9d4bb1c1b8cf727",
     "promotedRulesCount": 1,
-    "recentFixesCount": 17,
+    "recentFixesCount": 16,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8149,12 +8150,12 @@
     "officialUrl": "https://huggingface.co/facebook/sam3",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-02T07:22:22.077Z",
-    "lastVerified": "2026-12-02T07:22:22.077Z",
+    "lastChecked": "2026-12-06T05:58:54.729Z",
+    "lastVerified": "2026-12-06T05:58:54.729Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-facebook-sam3",
-    "contentHash": "63ab3da062da839ecc75bf9bf19429281c30c6c724d94f3b119d45d45cfc340b",
+    "contentHash": "d919d3f00cd3247f0f12721614d3c2d95d3c4c2c31caa46b108767e51947d5e4",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -12525,12 +12526,12 @@
     "officialUrl": "https://github.com/Kianuni/Erosion-CN",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-03T15:46:48.932Z",
-    "lastVerified": "2026-12-03T15:46:48.932Z",
+    "lastChecked": "2026-12-06T05:59:04.569Z",
+    "lastVerified": "2026-12-06T05:59:04.569Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kianuni-erosion-cn",
-    "contentHash": "32b3a235eb7a4e4e9092bda912175e1d5c404b2bd1285f218498da3c27f16814",
+    "contentHash": "c4646f3e44815155bf43c0eceaf096932d26966489e43b965baf11ed291cd67a",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
