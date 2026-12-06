@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T06:42:43.445Z",
+  "last_updated": "2026-12-06T06:54:37.406Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2126,14 +2126,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b",
-      "content_hash": "3e3266c17e8921299599f4ab279b08ddcd2ccbb1a0e48c7f420f067eb0950a36",
-      "verified_at": "2026-12-02T08:33:45.658Z",
+      "content_hash": "80cb90f8a135f825923ae185a79b969687b185111aedd4a378ea5178479146a7",
+      "verified_at": "2026-12-06T06:54:30.590Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T08:33:45.658Z"
+      "last_updated": "2026-12-06T06:54:30.590Z"
     },
     "openbmb/MiniCPM-V-4.7-1B": {
       "repository": "openbmb/MiniCPM-V-4.7-1B",
@@ -20361,14 +20361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oshai-kotlin-logging",
-      "content_hash": "e2001df808f0ec0305fba2a0470c2616b64e95573ccddb4e9976cbf8421cda8e",
-      "verified_at": "2026-11-28T09:05:14.851Z",
+      "content_hash": "dc5c17191ffa66d5baf5ee689b52f43a9e86a724e07c0f6ff7e8a29c2278d5dc",
+      "verified_at": "2026-12-06T06:54:37.405Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T09:05:14.851Z"
+      "last_updated": "2026-12-06T06:54:37.405Z"
     },
     "nexu-io/openmotion": {
       "repository": "nexu-io/openmotion",

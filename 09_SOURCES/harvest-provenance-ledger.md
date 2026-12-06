@@ -16663,3 +16663,5 @@ Every entry in this ledger must capture:
 | `learn-github-nihildigit-piko` | `https://github.com/NihilDigit/piko` | `aacdd581` | Multi-dimensional audit evidence | 2026-12-06T06:31:19.884Z |
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `1ff20c27` | Multi-dimensional audit evidence | 2026-12-06T06:31:21.994Z |
 | `learn-huggingface-autotrust-jev-35b` | `https://huggingface.co/autotrust/JEV-35B` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-06T06:42:43.434Z |
+| `learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-06T06:54:30.579Z |
+| `learn-github-oshai-kotlin-logging` | `https://github.com/oshai/kotlin-logging` | `e398364f` | Multi-dimensional audit evidence | 2026-12-06T06:54:37.393Z |

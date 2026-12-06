@@ -1365,8 +1365,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
     "sourceVersion": "hf-openbmb-minicpm-v-4.7-35b-a3b",
     "license": "Open-Source",
-    "contentHash": "3e3266c17e8921299599f4ab279b08ddcd2ccbb1a0e48c7f420f067eb0950a36",
-    "lastHarvestedAt": "2026-12-02T08:33:45.650Z",
+    "contentHash": "80cb90f8a135f825923ae185a79b969687b185111aedd4a378ea5178479146a7",
+    "lastHarvestedAt": "2026-12-06T06:54:30.579Z",
     "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b"
   },
   "hf-openbmb-minicpm-v-4.7-1b": {
@@ -13493,10 +13493,10 @@
     "repository": "oshai/kotlin-logging",
     "platform": "github",
     "sourceUrl": "https://github.com/oshai/kotlin-logging",
-    "sourceVersion": "5d29bb85",
+    "sourceVersion": "e398364f",
     "license": "Apache-2.0",
-    "contentHash": "e2001df808f0ec0305fba2a0470c2616b64e95573ccddb4e9976cbf8421cda8e",
-    "lastHarvestedAt": "2026-11-28T09:05:14.842Z",
+    "contentHash": "dc5c17191ffa66d5baf5ee689b52f43a9e86a724e07c0f6ff7e8a29c2278d5dc",
+    "lastHarvestedAt": "2026-12-06T06:54:37.393Z",
     "learningId": "learn-github-oshai-kotlin-logging"
   },
   "nexu-io-openmotion": {

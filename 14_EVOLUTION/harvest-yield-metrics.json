@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T06:42:43.441Z",
-  "total_cycles_completed": 15740,
-  "total_learnings_persisted": 15740,
-  "total_rules_promoted": 13599,
+  "last_updated": "2026-12-06T06:54:37.401Z",
+  "total_cycles_completed": 15742,
+  "total_learnings_persisted": 15742,
+  "total_rules_promoted": 13600,
   "history": [
-    {
-      "timestamp": "2026-12-05T15:26:50.409Z",
-      "repository": "NVIDIA/cuda-rust",
-      "learningId": "learn-github-nvidia-cuda-rust",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-05T15:26:55.166Z",
-      "repository": "duongductrong/Snapzy",
-      "learningId": "learn-github-duongductrong-snapzy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-05T15:36:47.192Z",
       "repository": "google/electra-base-discriminator",
@@ -1403,6 +1389,20 @@
       "repository": "autotrust/AutoTrust-Decider-Pro-35B",
       "learningId": "learn-huggingface-autotrust-jev-35b",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T06:54:30.586Z",
+      "repository": "openbmb/MiniCPM-V-4.7-35B-A3B",
+      "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-06T06:54:37.401Z",
+      "repository": "oshai/kotlin-logging",
+      "learningId": "learn-github-oshai-kotlin-logging",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

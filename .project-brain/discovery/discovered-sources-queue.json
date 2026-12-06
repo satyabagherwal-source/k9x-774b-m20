@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T05:59:18.863Z",
+  "updated_at": "2026-12-06T06:54:44.464Z",
   "stats": {
-    "total_discovered": 14843,
-    "approved_pending_harvest": 14106,
+    "total_discovered": 14853,
+    "approved_pending_harvest": 14116,
     "harvested_count": 0,
     "rejected_count": 737,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14107,
+      "COMMUNITY_AND_EXPERT": 14117,
       "OFFICIAL_DOCUMENTATION": 424,
       "STANDARDS_AND_SPECIFICATIONS": 191,
       "ENGINEERING_BLOGS": 8,
@@ -321417,6 +321417,226 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshery-meshery-learnings.md",
         "fileName": "meshery-meshery-learnings.md"
+      }
+    },
+    "SRC-5D7079856ED1": {
+      "id": "SRC-5D7079856ED1",
+      "url": "https://github.com/mockito/mockito",
+      "title": "https://github.com/mockito/mockito",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T06:54:43.099Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oshai-kotlin-logging-learnings.md",
+        "fileName": "oshai-kotlin-logging-learnings.md"
+      }
+    },
+    "SRC-990E3C70EA73": {
+      "id": "SRC-990E3C70EA73",
+      "url": "https://github.com/mockito/mockito/releases",
+      "title": "https://github.com/mockito/mockito/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T06:54:43.276Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oshai-kotlin-logging-learnings.md",
+        "fileName": "oshai-kotlin-logging-learnings.md"
+      }
+    },
+    "SRC-DDD63F5815A9": {
+      "id": "SRC-DDD63F5815A9",
+      "url": "https://github.com/shipkit/shipkit-changelog",
+      "title": "https://github.com/shipkit/shipkit-changelog",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T06:54:43.419Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oshai-kotlin-logging-learnings.md",
+        "fileName": "oshai-kotlin-logging-learnings.md"
+      }
+    },
+    "SRC-33E65572F4BD": {
+      "id": "SRC-33E65572F4BD",
+      "url": "https://github.com/mockito/mockito/compare/v5.24.0...v5.25.0",
+      "title": "https://github.com/mockito/mockito/compare/v5.24.0...v5.25.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T06:54:43.567Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oshai-kotlin-logging-learnings.md",
+        "fileName": "oshai-kotlin-logging-learnings.md"
+      }
+    },
+    "SRC-7F6EFCDC8A1E": {
+      "id": "SRC-7F6EFCDC8A1E",
+      "url": "https://redirect.github.com/mockito/mockito/issues/3923",
+      "title": "https://redirect.github.com/mockito/mockito/issues/3923",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T06:54:43.711Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oshai-kotlin-logging-learnings.md",
+        "fileName": "oshai-kotlin-logging-learnings.md"
+      }
+    },
+    "SRC-9D1A836A589A": {
+      "id": "SRC-9D1A836A589A",
+      "url": "https://redirect.github.com/mockito/mockito/pull/3923",
+      "title": "https://redirect.github.com/mockito/mockito/pull/3923",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T06:54:43.855Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oshai-kotlin-logging-learnings.md",
+        "fileName": "oshai-kotlin-logging-learnings.md"
+      }
+    },
+    "SRC-F908D54BC0C2": {
+      "id": "SRC-F908D54BC0C2",
+      "url": "https://redirect.github.com/mockito/mockito/issues/3907",
+      "title": "https://redirect.github.com/mockito/mockito/issues/3907",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T06:54:44.000Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oshai-kotlin-logging-learnings.md",
+        "fileName": "oshai-kotlin-logging-learnings.md"
+      }
+    },
+    "SRC-B9D322F828E9": {
+      "id": "SRC-B9D322F828E9",
+      "url": "https://redirect.github.com/mockito/mockito/pull/3907",
+      "title": "https://redirect.github.com/mockito/mockito/pull/3907",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T06:54:44.168Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oshai-kotlin-logging-learnings.md",
+        "fileName": "oshai-kotlin-logging-learnings.md"
+      }
+    },
+    "SRC-41999B1F70BC": {
+      "id": "SRC-41999B1F70BC",
+      "url": "https://redirect.github.com/mockito/mockito/issues/3903",
+      "title": "https://redirect.github.com/mockito/mockito/issues/3903",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T06:54:44.315Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oshai-kotlin-logging-learnings.md",
+        "fileName": "oshai-kotlin-logging-learnings.md"
+      }
+    },
+    "SRC-14EF54A52F40": {
+      "id": "SRC-14EF54A52F40",
+      "url": "https://redirect.github.com/mockito/mockito/pull/3903",
+      "title": "https://redirect.github.com/mockito/mockito/pull/3903",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T06:54:44.464Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oshai-kotlin-logging-learnings.md",
+        "fileName": "oshai-kotlin-logging-learnings.md"
       }
     }
   }
