@@ -4,24 +4,24 @@
 {
   "source_repository": "oven-sh/bun",
   "source_url": "https://github.com/oven-sh/bun",
-  "source_version": "618c2546",
+  "source_version": "09e8c94b",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-29T18:11:02.771Z",
+  "timestamp": "2026-12-06T00:57:22.871Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-oven-sh-bun",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [oven-sh/bun](https://github.com/oven-sh/bun) (Revision: `618c2546`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-29T18:11:02.771Z`  
+> **Provenance**: Harvested from [oven-sh/bun](https://github.com/oven-sh/bun) (Revision: `09e8c94b`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-06T00:57:22.871Z`  
 > **Learning ID**: `learn-github-oven-sh-bun`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from oven-sh/bun:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oven-sh/bun](https://github.com/oven-sh/bun))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T18:11:01.049Z  
+> **Harvest Timestamp**: 2026-12-06T00:57:21.142Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 97076 stars
+- **Stars / Engagement**: 97262 stars
 
 ---
 
@@ -619,18 +619,11 @@ await run();
 #if defined(LIBUS_USE_EPOLL) || defined(LIBUS_USE_KQUEUE)
 
 void Bun__internal_dispatch_ready_poll(void* loop, void* poll);
-// void Bun__internal_dispatch_ready_poll(void* loop, void* poll) {}
 
-#ifndef WIN32
-/* Cannot include this one on Windows */
 #include <unistd.h>
 #include <stdint.h>
 #include <errno.h>
 #include <string.h> // memset
-#include <mimalloc.h>
-#endif
-
-void us_loop_run_bun_tick(struct us_loop_t *loop, const struct timespec* timeout, uint64_t now_ns);
 
 /* Pointer tags are used to indicate a Bun pointer versus a uSockets pointer */
 #define UNSET_BITS_49_UNTIL_64 0x0000FFFFFFFFFFFF
@@ -656,10 +649,8 @@ void us_loop_free(struct us_loop_t *loop) {
 }
 
 /* Poll */
-struct us_poll_t *us_create_poll(struct us_loop_t *loop, int fallthrough, unsigned int ext_size) {
-    if (!fallthrough) {
-        loop->num_polls++;
-    }
+struct us_poll_t *us_create_poll(struct us_loop_t *loop, unsigned int ext_size) {
+    loop->num_polls++;
     return CLEAR_POINTER_TAG(us_xmalloc(sizeof(struct us_poll_t) + ext_size));
 }
 
@@ -712,8 +703,8 @@ static int has_epoll_pwait2 = -1;
 extern ssize_t sys_epoll_pwait2(int epfd, struct epoll_event* events, int maxevents,
                               const struct timespec* timeout, const sigset_t* sigmask);
 
-
-static int bun_epoll_pwait2(int epfd, struct epoll_event *events, int maxevents, const struct timespec *timeout) {
+/* Not static: ThinLTO would add a suffix to the name once us_internal_loop_wait is inlined into loop.c. */
+int bun_epoll_pwait2(int epfd, struct epoll_event *events, int maxevents, const struct timespec *timeout) {
     int ret;
     sigset_t mask;
     sigemptyset(&mask);
@@ -812,7 +803,7 @@ static int bun_kevent64_wait(int kqfd, struct kevent64_s *eventlist, int nevents
 #endif
 
 /* Loop */
-struct us_loop_t *us_create_loop(void *hint, void (*wakeup_cb)(struct us_loop_t *loop), void (*pre_cb)(struct us_loop_t *loop), void (*post_cb)(struct us_loop_t *loop), unsigned int ext_size) {
+struct us_loop_t *us_create_loop(void (*pre_cb)(struct us_loop_t *loop), void (*post_cb)(struct us_loop_t *loop), unsigned int ext_size) {
     struct us_loop_t *loop = (struct us_loop_t *) us_xcalloc(1, sizeof(struct us_loop_t) + ext_size);
     loop->num_polls = 0;
     /* These could be accessed if we close a poll before starting the loop */
@@ -833,21 +824,17 @@ struct us_loop_t *us_create_loop(void *hint, void (*wakeup_cb)(struct us_loop_t 
 #else
     loop->fd = kqueue();
 #endif
-    /* EMFILE/ENFILE: the caller decides whether this is fatal. */
-    if (loop->fd == -1) {
+    /* The caller reads errno and decides whether this is fatal. */
+    if (loop->fd == -1 || us_internal_loop_data_init(loop, pre_cb, post_cb) != 0) {
+        int err = errno;
+        if (loop->fd != -1) close(loop->fd);
         us_free(loop);
-        return NULL;
-    }
-
-    if (us_internal_loop_data_init(loop, wakeup_cb, pre_cb, post_cb) != 0) {
-        close(loop->fd);
-        us_free(loop);
+        errno = err;
         return NULL;
     }
     return loop;
 }
 
-/* Shared dispatch loop for both us_loop_run and us_loop_run_bun_tick */
 static void us_internal_dispatch_ready_polls(struct us_loop_t *loop) {
 #ifdef LIBUS_USE_EPOLL
     for (loop->current_ready_poll = 0; loop->current_ready_poll < loop->num_ready_polls; loop->current_ready_poll++) {
@@ -862,7 +849,12 @@ static void us_internal_dispatch_ready_polls(struct us_loop_t *loop) {
              * forwarded as a libus close code, and a raw EPOLLERR (8) would
              * read as errno 8 (ENOEXEC) in the JS error path. */
             const int error = !!(events & EPOLLERR);
-            /* A read
+            /* A read-side FIN is EPOLLIN + recv()==0; EPOLLHUP means both directions
+             * are down and is level-triggered, so tag it for the dispatch to close. */
+            const int eof = (events & EPOLLHUP) ? LIBUS_POLL_HANGUP : 0;
+            events &= us_poll_events(poll);
+            if (events || error || eof) {
+                us_inter
 ```
 
 ### Core Architecture Module: `packages/bun-usockets/src/internal/eventing/epoll_kqueue.h`
@@ -888,6 +880,9 @@ static void us_internal_dispatch_ready_polls(struct us_loop_t *loop) {
 #define EPOLL_KQUEUE_H
 
 #include "internal/loop_data.h"
+
+#define LIBUS_SOCKET_READ_TO_END 0
+#define LIBUS_MAX_REPEAT_RECV_COUNT 10
 
 #ifdef LIBUS_USE_EPOLL
 #include <sys/epoll.h>
@@ -948,7 +943,7 @@ static inline int kevent64(int kq, const struct kevent64_s *changelist, int ncha
 struct us_loop_t {
     alignas(LIBUS_EXT_ALIGNMENT) struct us_internal_loop_data_t data;
 
-    /* Number of non-fallthrough polls in the loop */
+    /* Number of polls that keep the loop running */
     int num_polls;
 
     /* Number of ready polls this iteration */
@@ -992,11 +987,11 @@ struct us_poll_t {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #49710** (2026-11-28): **Bun.build: a build queued behind another reuses its directory listings and cannot resolve a file created in between**
-  *Symptoms*: ### What version of Bun is running?  1.4.4+38afee6c8  ### What platform is your computer?  Linux 6.17.0 x86_64  ### What steps can reproduce the bug?  Save as `repro.ts` and run `bun repro.ts`:  ```ts // Two Bun.build calls queued together. The first lists dir/ and, while it runs, creates dir/created.js. // The second imports dir/created.js and fails with "Could not resolve". import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs' import { tmpdir } from 'node:os' import { join } from 'node:path'  const base = mkdtempSync(join(tmpdir(), 'bun-stale-listing-')) const dir = join(base, 'dir') mkdirSync(dir) const listed = join(dir, 'listed.js') const created = join(dir, 'created.js') writeFileSync(listed, 'export default "listed"') const entry = (name: string, target: string) => { 	const path = join(base, name) 	writeFileSync(path, `export { default } from ${JSON.stringify(target)}`) 	return path } const createOnLoad: Bun.BunPlugin = { 	name: 'create-on-load', 	setup(build) { 		build.onLoad({ filter: /listed\.js$/ }, () => { 			if (!existsSync(created)) writeFileSync(created, 'export default "created"') 			return undefined 		}) 	}, }  const first = Bun.build({ entrypoints: [entry('first.js', listed)], plugins: [createOnLoad], throw: false }) const second = Bun.build({ entrypoints: [entry('second.js', created)], throw: false }) console.log('first:', (await first).success) const result = await second console.log('second:', result.success, result.logs.map(String).
+- **Issue #50105** (2026-12-05): **bunx --trust does not run lifecycle scripts on 1.4.5/1.4.6-canary**
+  *Symptoms*: ## What version of Bun is running?  1.4.5+a7733435c and 1.4.6-canary.1+e13b16bc7 (macOS arm64).  ## What steps can reproduce the bug?  Serve a package from a local registry with a lifecycle script:  ```json {   "name": "trust-probe",   "version": "1.0.0",   "bin": { "trust-probe": "cli.js" },   "scripts": { "postinstall": "sh -c 'printf script-ran > \"$TRUST_MARKER\"'" } } ```  Then run:  ```sh TRUST_MARKER=/tmp/trust-marker bunx --trust trust-probe ```  `bunx` resolves, downloads and runs the binary, and exits 0. The postinstall never runs; `/tmp/trust-marker` is absent.  The same package's postinstall is present in the packument and tarball. `--trust` before or after the specifier makes no difference.  ## What is the expected behavior?  With `--trust`, the package's lifecycle scripts run during installation, as documented for `bunx --trust`. The marker file should exist.  ## What do you see instead?  The script is skipped and `bunx` still exits 0, so a build step that depends on the lifecycle script silently doesn't run.  The repo test `tests/bunx_download_flags.test.ts` reproduces this against a loopback registry; the untrusted control test passes. 
 
-- **Issue #49704** (2026-11-28): **bun test --parallel: async child never delivers stdout/exit under CPU load (macOS)**
-  *Symptoms*: ### What version of Bun is running?  1.4.4 (5d9cc0f4f)  ### What platform is your computer?  macOS 26.7.3 arm64 (12 cores)  ### What steps can reproduce the bug?  Async child processes sometimes never deliver stdout, `exit` or `close` when tests run under `bun test --parallel` (which implies `--isolate`) on a busy machine. The child is spawned (it has a pid and `spawn` fires), but the worker never sees anything else from it, so `child_process.execFile` never calls back and the test hits its timeout.  Repro: 60 identical test files, plus CPU load.  ```ts // fNN.test.ts (60 copies) import { test, expect } from "bun:test"; import { execFile } from "node:child_process"; const run = (cmd: string, args: string[]) =>   new Promise<string>((resolve, reject) => {     execFile(cmd, args, { timeout: 30_000 }, (e, out) => (e ? reject(e) : resolve(out.trim())));   }); test("printf", async () => {   expect(await run("printf", ["abc"])).toBe("abc"); }, 5000); test("false", async () => {   await expect(run("false", [])).rejects.toBeDefined(); }, 5000); ```  ```sh for i in $(seq 1 12); do yes > /dev/null & done for k in $(seq 1 30); do bun test --parallel=6 --only-failures --coverage; done pkill -x yes ```  ### What is the expected behavior?  Every test passes in a few ms.  ### What do you see instead?  `(fail) printf [5000.00ms] ^ this test timed out after 5000ms.` In the hung case, listeners on the ChildProcess show `pid` set and `spawn` fired, and nothing else: no `stdout` data or `end`, n
+- **Issue #50092** (2026-12-05): **node:http: server.close() never calls back after a WebSocket is closed from the server side**
+  *Symptoms*: ### What version of Bun is running?  1.3.10 (30e609e0), macOS arm64. Also reproduced on Linux x64 through a remote Bun runner.  ### What steps can reproduce the bug?  ```js // repro.mjs — run with `bun repro.mjs` and `node repro.mjs` import { createServer } from 'node:http'; import { once } from 'node:events'; import { WebSocketServer } from 'ws'; import WebSocket from 'ws';  const server = createServer(); const wss = new WebSocketServer({ server, path: '/ws' }); wss.on('connection', (ws) => ws.close(4003, 'refused by server')); server.listen(0, '127.0.0.1'); await once(server, 'listening'); const { port } = server.address();  const client = new WebSocket(`ws://127.0.0.1:${port}/ws`); const [code] = await once(client, 'close'); console.log('client closed', code);  const closed = await Promise.race([   new Promise((resolve) => server.close(() => resolve('server-close'))),   new Promise((resolve) => setTimeout(() => resolve('timeout'), 2000)), ]); console.log('after server.close:', closed); process.exit(closed === 'server-close' ? 0 : 1); ```  ### What is the expected behavior?  The client observes the server's `4003` close, `wss.close()` completes, and `server.close()` calls back. Node v22.23.4 prints:  ``` client closed 4003 after server.close: server-close ```  ### What do you see instead?  Bun 1.3.10 prints:  ``` client closed 4003 after server.close: timeout ```  The WebSocket side has settled (`client` is `CLOSED`, `wss.clients` is empty, `wss.close()`'s callback ran), bu
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1013,288 +1008,608 @@ struct us_poll_t {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5ad134be` (2026-11-28)
-**Commit Message**: Type the calls between Rust and lsquic (#49682)
+### Incident Patch 1: `877d6659` (2026-12-05)
+**Commit Message**: Remove the last nested event loop ticks (#50072)
 
 ### What does this PR do?
 
-The calls between Rust and lsquic say in their signature what they take.
-42 `unsafe` fewer, about 250 lines fewer.
+Follow-up to https://github.com/oven-sh/bun/pull/50057. Five paths still
+ran handlers, or the event loop itself, under other code. This fixes
+them and deletes the guards, tests and docs that only existed for nested
+ticks.
 
-- **Handles.** lsquic's engine, connection and stream, and the QUIC
-context, socket and stream of the HTTP/3 client, are declared with the
-new `opaque_handle!`: `opaque_ffi!` without the constructors that turn
-any pointer into a reference.
-- **Imports.** 7 imports become `safe fn`, and 3 that already were
-return a reference. All of them only read fields, for any argument and
-in any state, and make no callback. Whatever makes callbacks, keeps a
-pointer or frees something stays `unsafe`.
-- **Callbacks** take their endpoint, session or stream as a reference.
-The `lsquic_callback!` macro is deleted. The contract is on the vtable
-and on the calls that install a context.
-- **Engines.** An endpoint owns its two engines in an `EngineCell`,
-which answers the queries that make no callback.
-- **Addresses and outgoing packets** are read as typed values instead of
-through byte offsets and five C accessors. Both sides assert the layout
-of a packet. `StoredAddr` is deleted.
+#### Behavior changes
 
-New safe functions with `unsafe` 
+**`server.stop()` no longer calls HTTP/3 handlers before it returns.**
 
-**File**: `Cargo.lock` (modified, +2/-0)
-```diff
-@@ -1364,6 +1364,8 @@ name = "bun_lsquic_sys"
- version = "0.0.0"
- dependencies = [
-  "bun_core",
-+ "bun_opaque",
-+ "bun_sys",
- ]
- 
- [[package]]
+```js
+import { AsyncLocalStorage } from "node:async_hooks";
+
+const storage = new AsyncLocalStorage();
+const server = Bun.serve({
+  port: 0,
+  http3: true,
+  tls: { key: Bun.file("key.pem"), cert: Bun.file("cert.pem") },
+  fetch(req) {
+    if (req.url.endsWith("/stop")) storage.run("admin", () => server.stop());
+    return new Response(String(storage.getStore()));
+  },
+});
+console.log(server.port);
+
+// An HTTP/3 request for "/" and an HTTP/1 request for "/stop" arrive together. The answer for "/":
+// before: admin
+// after:  undefined
 ```
 
-**File**: `packages/bun-usockets/src/node_quic_shim.c` (modified, +5/-8)
+node:http did the same between the `IncomingMessage` constructor and the
+`'request'` event.
+
+**An HTTP/3 response written right before `process.exit()` is sent**, as
+it is for HTTP/1. `stop()` used to do this as a side effect.
+
+```js
+const server = Bun.serve({
+
+**File**: `docs/lint/rules/bun-test/no-unneeded-async-expect-function.mdx` (modified, +3/-3)
 ```diff
-@@ -542,14 +542,11 @@ lsquic_engine_t *us_nq_engine_new(int is_server, int is_http,
-     return us_quic_engine_new(flags, &api);
+@@ -57,14 +57,14 @@ test("rejects an empty name", async () => {
+ });
+ ```
+ 
+-Without `.rejects` or `.resolves` the function is needed, so it isn't reported. `toThrow` calls it and waits for its promise. Given the promise itself, it fails with `Expected value must be a function`:
++Without `.rejects` or `.resolves` the function is needed, so it isn't reported. `toThrow` calls it, and returns a promise if the result is still pending. Given the promise itself, it fails with `Expected value must be a function`:
+ 
+ {/* good */}
+ ```ts
+ import { expect, test } from "bun:test";
+ 
+-test("rejects an empty name", () => {
+-  expect(async () => {
++test("rejects an empty name", async () => {
++  await expect(async () => {
+     await saveUser({ name: "" });
+   }).toThrow("name is required");
+ });
+```
+
+**File**: `docs/lint/rules/typescript/await-thenable.mdx` (modified, +0/-2)
+```diff
+@@ -90,5 +90,3 @@ async function resolve(value: string | Promise<string>, other: unknown) {
+   return [await value, await other];
  }
- 
--const struct sockaddr *us_nq_spec_dest(const struct lsquic_out_spec *s) { return s->dest_sa; }
--const struct sockaddr *us_nq_spec_local(const struct lsquic_out_spec *s) { return s->local_sa; }
--void *us_nq_spec_peer_ctx(const struct lsquic_out_spec *s) { return s->peer_ctx; }
--const struct iovec *us_nq_spec_iov(const struct lsquic_out_spec *s, size_t *n) {
--    *n = s->iovlen;
--    return s->iov;
--}
--size_t us_nq_spec_stride(void) { return sizeof(struct lsquic_out_spec); }
-+_Static_assert(sizeof(struct lsquic_out_spec) == 56 && offsetof(struct lsquic_out_spec, iov) == 0 &&
-+    offsetof(struct lsquic_out_spec, iovlen) == 8 && offsetof(struct lsquic_out_spec, local_sa) == 16 &&
-+    offsetof(struct lsquic_out_spec, dest_sa) == 24 && sizeof(struct iovec) == 16 &&
-+    offsetof(struct iovec, iov_base) == 0 && offsetof(struct iovec, iov_len) == 8,
-+    "update lsquic_out_spec and iovec in src/lsquic_sys/lib.rs");
- 
- void us_nq_stream_reset(lsquic_stream_t *s, uint64_t code) {
-     /* RFC 9000 §3.1 allows RST in Data Sent state. */
-```
-
-**File**: `src/boringssl_sys/boringssl.rs` (modified, +1/-1)
-```diff
-@@ -1177,7 +1177,7 @@ unsafe extern "C" {
-     ) -> c_int;
-     pub fn SSL_CTX_set_keylog_callback(
-         ctx: *mut SSL_CTX,
--        cb: Option<unsafe extern "C" fn(ssl: *const SSL, line: *const c_char)>,
-+        cb: Option<unsafe extern "C" fn(ssl: *const SSL, line: CStrRef<'_>)>,
-     );
-     pub fn SSL_CTX_set_early_data_enabled(ctx: *mut SSL_CTX, enabled: c_int);
-     pub fn SSL_get_SSL_CTX(ssl: *const SSL) -> *mut SSL_CTX;
-```
-
-**File**: `src/http/h3_client/ClientContext.rs` (modified, +8/-26)
-```diff
-@@ -2,11 +2,9 @@
- //! client engine and the live-session registry. Never freed — the engine
- //! lives for the process, same as the HTTP thread itself.
- 
--use core::ffi::c_void;
- use core::ptr::NonNull;
- 
- use bun_ptr::RefPtr;
--use bun_uws::Loop as UwsLoop;
- use bun_uws::quic;
- use bun_uws::quic::context::ConnectResult;
- 
-@@ -19,14 +17,13 @@ use crate::http_thread::WriteMessageType;
- use crate::h3_client::h3_client;
- 
- pub(crate) struct ClientContext {
--    // FFI handle owned for process lifetime (never freed).
--    qctx: NonNull<quic::Context>,
-+    qctx: &'static mut quic::Context,
-     sessions: Vec<RefPtr<ClientSession>>,
- }
- 
- /// One instance per HTTP-thread loop. Stored as a process global only
- /// because `bun.http.http_thread` is itself a process singleton — the
--/// underlying lsquic engine is bound to the `loop` passed to
-+/// underlying lsquic engine is bound to the loop of the thread that calls
- /// `quic.Context.createClient` (it lives on `loop->data.quic_head` and is
- /// driven by that loop's pre/post hooks), so a second loop would get its
- /// own engine; this var would just need to become per-loop storage.
-@@ -38,17 +35,6 @@ static INSTANCE: bun_core::AtomicCell<Option<NonNull<ClientContext>>> =
-     bun_core::AtomicCell::new(None);
- 
- impl ClientContext {
--    /// Mutable access to the lsquic client engine.
--    ///
--    /// INVARIANT: `qctx` is set once in `get_or_create` to a fresh
--    /// `us_quic_socket_context_t` and is never freed (process-lifetime, same as
--    /// this singleton). HTTP-thread only, so the `&mut` is the sole live borrow.
--    #[inline]
--    fn qctx_mut(&mut self) -> &mut quic::Context {
--        // SAFETY: see INVARIANT above.
--        unsafe { &mut *self.qctx.as_ptr() }
--    }
+ ```
 -
-     /// Non-null pointer to the leaked process-lifetime singleton, if created.
-     /// Callers reborrow per-access — PORTING.md §Global mutable state.
-     pub(crate) fn get() -> Option<NonNull<ClientContext>> {
-@@ -72,7 +58,8 @@ impl ClientContext {
-         if let Some(i) = INSTANCE.load() {
-             return Some(i);
-         }
--        let qctx = quic::Context::create_client(UwsLoop::get())?;
-+        let qctx = quic::Context::create_client()?;
-+        callbacks::register(qctx);
+-`await expect(promise).resolves.toBe(1)` and `await expect(promise).rejects.toThrow()` from `bun:test` aren't reported either, even though their declared return type is `void`.
+```
+
+**File**: `docs/runtime/auto-install.mdx` (modified, +1/-1)
+```diff
+@@ -60,7 +60,7 @@ Once Bun determines a version or version range, it:
  
-         // Process-lifetime singleton — published into `INSTANCE` below and
-         // never torn down (the lsquic engine outlives every request).
-@@ -82,11 +69,6 @@ impl ClientContext {
-             qctx,
-             sessions: Vec::new(),
-         });
--        // Route through the existing [`qctx_mut`] / [`as_mut`] accessors (one
--        // centralised unsafe each) instead of an open-coded `qctx.as_mut()`.
--        // `self_` is the freshly-boxed sole owner; callbacks don't fire until
--        // the loop runs, so registering after construction is order-neutral.
--        callbacks::register(Self::as_mut(self_).qctx_mut());
-         INSTANCE.store(Some(self_));
-         Some(self_)
+ With `bun --prefer-offline` (or [`install.prefer = "offline"`](/runtime/bunfig#install-prefer)), Bun resolves versions and tags from the cached registry metadata, however old it is, and only asks the registry for a package that isn't in the cache.
+ 
+-- The first import of a package that isn't cached blocks the thread until the download finishes. Timers and other handlers don't run inside that `require()`, `import()` or `Bun.resolveSync()`.
++- The first import of a package that isn't cached blocks the thread until the download finishes.
+ - The import fails if the registry sends nothing for about 30 seconds. `BUN_CONFIG_HTTP_IDLE_TIMEOUT` changes the limit.
+ - A package that the registry says doesn't exist (404) isn't requested again for 5 minutes, or less if the response's `Cache-Control` says so. Other failures, such as a 500 or a dropped connection, are retried a few times (a 501 is not), and an import in a later turn of the event loop tries again.
+ - When Bun can't write to the cache, as on a read-only file system, cached packages still load. An import that needs a download fails with the reason in a note.
+```
+
+**File**: `docs/runtime/html-rewriter.mdx` (modified, +1/-2)
+```diff
+@@ -386,8 +386,7 @@ try {
+ 
+ If a handler creates a Promise but neither returns nor awaits it, a rejection
+ from that Promise reaches neither channel. Like any detached rejection, it goes
+-to the process-global `unhandledRejection` path. Earlier versions of Bun could
+-surface it from `transform()` itself.
++to the process-global `unhandledRejection` path.
+ 
+ ---
+ 
+```
+
+**File**: `packages/bun-types/jsc.d.ts` (modified, +1/-3)
+```diff
+@@ -330,9 +330,7 @@ declare module "bun:jsc" {
+ 
+   /**
+    * Runs every pending microtask right now: promise reactions,
+-   * `queueMicrotask()` callbacks, and `process.nextTick()` callbacks. The event
+-   * loop does not run: the callbacks of completed I/O, messages, and timers wait
+-   * until the current callback returns.
++   * `queueMicrotask()` callbacks, and `process.nextTick()` callbacks.
+    *
+    * Microtasks normally run only after the current script or callback
+    * finishes; this lets synchronous code observe their effects immediately.
+```
+
+**File**: `packages/bun-usockets/src/crypto/openssl.cpp` (modified, +4/-6)
+```diff
+@@ -2260,11 +2260,10 @@ static void ssl_update_handshake(struct us_socket_t *s, int fin_ends_handshake)
+     return;
+   }
+ 
+-  unsigned char ssl_was_in_use = s->ssl_in_use;
+   s->ssl_in_use = 1;
+   int result = SSL_do_handshake(s_ssl(s));
+-  s->ssl_in_use = ssl_was_in_use;
+-  if (!ssl_was_in_use && s->ssl_pending_detach) {
++  s->ssl_in_use = 0;
++  if (s->ssl_pending_detach) {
+     /* A callback run from inside the handshake destroyed this socket; perform
+      * the deferred close now and do not touch the SSL again. */
+     s->ssl_pending_detach = 0;
+@@ -2625,12 +2624,11 @@ struct us_socket_t *us_internal_ssl_on_data(struct us_socket_t *socket, char *da
+     int hs_batching = s->ssl_handshake_state == HANDSHAKE_PENDING &&
+                       !loop_ssl_data->ssl_write_batching;
+     if (hs_batching) loop_ssl_data->ssl_write_batching = 1;
+-    unsigned char ssl_was_in_use = s->ssl_in_use;
+     s->ssl_in_use = 1;
+     int just_read = SSL_read(s_ssl(s),
+                              output + read,
+                              LIBUS_RECV_BUFFER_LENGTH - read);
+-    s->ssl_in_use = ssl_was_in_use;
++    s->ssl_in_use = 0;
+     if (hs_batching) {
+       loop_ssl_data->ssl_write_batching = 0;
+       if (s->ssl_pending_detach) {
+@@ -2647,7 +2645,7 @@ struct us_socket_t *us_internal_ssl_on_data(struct us_socket_t *socket, char *da
+       /* else: handshake just completed - hold the flight for the
+        * on_handshake dispatch below. */
      }
-@@ -135,17 +117,17 @@ impl ClientContext {
-         self.sessions.push(registry_ref);
-         session_mut(session).enqueue(client);
- 
--        let result =
--            self.qctx_mut()
--                .connect(host_z, port, host_z, reject, session.cast::<c_void>());
-+        let result = self
-+            .qctx
-+            .connect(host_z, port, host_z, reject, session.cast());
-         match result {
-             ConnectResult::Socket(qs) => {
-                 session_mut(session).qsocket = NonNull::new(qs);
-                 // `qs` is a fresh lsquic-owned socket — route the backref deref
-                 // through the centralised [`quic_socket_mut`] accessor and use
-                 // the safe `&mut` ext-slot accessor it exposes (sized for
-                 // `*mut ClientSession` in `get_or_create`).
--                *quic_socket_mut(qs).ext::<ClientSession>() = NonNull::new(session);
-+                *quic_socket_mut(qs).ext() = NonNull::new(session.cast());
-                 bun_core::scoped_log!(
-                     h3_client,
-                     "connect {}:{} (sync)",
+-    if (!ssl_was_in_use && s->ssl_pending_detach) {
++    if (s->ssl_pending_detach) {
+       /* A callback run from inside this read destroyed the socket; perform
+        * the deferred close now and stop processing. */
+       s->ssl_pending_detach = 0;
 ```
 
-**File**: `src/http/h3_client/ClientSession.rs` (modified, +1/-1)
+**File**: `packages/bun-usockets/src/loop.c` (modified, +0/-1)
 ```diff
-@@ -206,7 +206,7 @@ impl ClientSession {
-         debug_assert!(core::ptr::eq(st.session.as_ptr(), self));
-         let request_body_done = st.request_body_done;
-         if let Some(qs) = st.qstream_mut() {
--            *qs.ext::<Stream>() = None;
-+            *qs.ext() = None;
-             // The success path can reach here while the request body is still
-             // being written (server responded early). FIN would be a
-             // content-length violation; RESET_STREAM(H3_REQUEST_CANCELLED)
+@@ -447,7 +447,6 @@ void us_internal_handle_low_priority_sockets(struct us_loop_t *loop) {
+ 
+     for (s = loop_data->low_prio_head; s && loop_data->low_prio_budget > 0; s = loop_data->low_prio_head, loop_data->low_prio_budget--) {
+         /* Unlink this socket from the low-priority queue */
+-        if (s == loop_data->low_prio_iterator) loop_data->low_prio_iterator = s->next;
+         loop_data->low_prio_head = s->next;
+         if (s->next) s->next->prev = 0;
+         s->next = 0;
 ```
 
-**File**: `src/http/h3_client/PendingConnect.rs` (modified, +1/-1)
+**File**: `packages/bun-usockets/src/quic.cpp` (modified, +7/-3)
 ```diff
-@@ -65,7 +65,7 @@ impl PendingConnect {
-         };
-         s.qsocket = Some(qs);
-         // qs.ext() returns the per-socket user storage slot for ClientSession.
--        *quic_socket_mut(qs.as_ptr()).ext::<ClientSession>() = NonNull::new(session);
-+        *quic_socket_mut(qs.as_ptr()).ext() = NonNull::new(session.cast());
-     }
- 
-     /// DNS worker may call from off the HTTP thread; mirror
-```
-
-**File**: `src/http/h3_client/callbacks.rs` (modified, +9/-9)
-```diff
-@@ -34,9 +34,9 @@ use crate::internal_state::TransportEnd;
- #[inline]
- fn session_of<'a>(qs: &mut quic::Socket) -> Option<&'a mut ClientSession> {
-     // Route through `client_session::session_mut` (one centralised unsafe);
--    // the ext slot is `Option<NonNull<ClientSession>>` — exactly the
-+    // the ext slot holds a `ClientSession` pointer — exactly the
-     // backref-upgrade that accessor encapsulates.
--    (*qs.ext::<ClientSession>()).map(|p| session_mut(p.as_ptr()))
-+    qs.ext().map(|p| session_mut(p.cast().as_ptr()))
- }
- 
- /// Recover the h3 `Stream` from a `quic::Stream`'s ext slot.
-@@ -49,8 +49,8 @@ fn session_of<'a>(qs: &mut quic::Socket) -> Option<&'a mut ClientSession> {
- #[inline]
- fn stream_of<'a>(s: &mut quic::Stream) -> Option<&'a mut Stream> {
-     // Route through `client_session::stream_mut` (one centralised unsafe);
--    // the ext slot is `Option<NonNull<Stream>>` — same backref invariant.
--    (*s.ext::<Stream>()).map(|p| stream_mut(p.as_ptr()))
-+    // the ext slot holds a `Stream` pointer — same backref invariant.
-+    s.ext().map(|p| stream_mut(p.cast().as_ptr()))
- }
- 
- pub(crate) fn register(qctx: &mut quic::Context) {
-@@ -137,7 +137,7 @@ extern "C" fn on_conn_close(qs: &mut quic::Socket) {
- }
- 
- extern "C" fn on_stream_open(s: &mut quic::Stream, is_client: c_int) {
--    *s.ext::<Stream>() = None;
-+    *s.ext() = None;
-     if is_client == 0 {
+@@ -119,14 +119,15 @@ struct us_quic_socket_context_s : us_allocated_t {
+     /* serverName -> SSL_CTX*, in the tree TCP listeners use (crypto/sni_tree.h). */
+     std::unique_ptr<sni_node<us_ssl_ctx_ptr>> sni;
+     int closing;
+-    /* us_quic_socket_context_shutdown ran while the driver was processing. */
++    /* us_quic_socket_context_shutdown left the rest to the next pass. */
+     int shutdown_pending;
+     /* us_quic_listen_socket_close ran, or the last UDP fd closed under live conns, while the driver was processing. */
+     int abort_pending;
+     int is_client;
+     /* lsquic only advertises es_max_header_list_size. This is what us_quic_hsi_process enforces. */
+     unsigned int max_header_set_size;
+     unsigned int conn_count;
++    unsigned int stream_count;
+     unsigned int conn_ext_size;
+     unsigned int stream_ext_size;
+     /* Client only: shared UDP endpoint for all outbound conns on this loop. */
+@@ -768,6 +769,7 @@ static lsquic_stream_ctx_t *us_quic_on_new_stream(void *if_ctx, lsquic_stream_t
+     if (!s) { lsquic_stream_close(stream); return NULL; }
+     s->stream = stream;
+     s->ctx = ctx;
++    ctx->stream_count++;
+     ctx->driver->called_owner = 1;
+     if (ctx->on_stream_open) ctx->on_stream_open(s.get(), ctx->is_client);
+     lsquic_stream_wantread(stream, 1);
+@@ -835,6 +837,7 @@ static void us_quic_on_close(lsquic_stream_t *stream, lsquic_stream_ctx_t *h) {
+     (void) stream;
+     std::unique_ptr<us_quic_stream_t> s{(us_quic_stream_t *) h};
+     if (!s) return;
++    s->ctx->stream_count--;
+     s->ctx->driver->called_owner = 1;
+     if (s->ctx->on_stream_close) s->ctx->on_stream_close(s.get());
+     s->stream = NULL;
+@@ -1052,9 +1055,10 @@ static void us_quic_socket_context_finish_shutdown(us_quic_socket_context_t *ctx
+ void us_quic_socket_context_shutdown(us_quic_socket_context_t *ctx) {
+     if (!ctx || ctx->closing) return;
+     ctx->closing = 1;
+-    /* stop() from a request handler, or from a microtask it resolved. */
+-    if (ctx->driver->processing) {
++    /* A pass calls the handlers of the open streams. With none open, the port is free when this returns. */
++    if (ctx->driver->processing || ctx->stream_count) {
+         ctx->shutdown_pending = 1;
++        ctx->driver->pending = 1;
          return;
      }
-@@ -164,7 +164,7 @@ extern "C" fn on_stream_open(s: &mut quic::Stream, is_client: c_int) {
-     // `stream` is a live element of `session.pending` — `stream_mut`
-     // centralises that upgrade invariant.
-     stream_mut(stream).qstream = Some(NonNull::from(&mut *s));
--    *s.ext::<Stream>() = NonNull::new(stream);
-+    *s.ext() = NonNull::new(stream.cast());
-     bun_core::scoped_log!(h3_client, "stream_open");
-     // Headers and body go out from `on_stream_writable`, not here.
-     // `on_stream_open` can fire from inside `on_hsk_done`, which lsquic
-@@ -259,10 +259,10 @@ extern "C" fn on_stream_data(s: &mut quic::Stream, data: *const u8, len: c_uint,
- }
- 
- extern "C" fn on_stream_writable(s: &mut quic::Stream) {
--    let Some(stream_ptr) = *s.ext::<Stream>() else {
-+    let Some(stream_ptr) = *s.ext() else {
-         return;
-     };
--    let stream_ptr = stream_ptr.as_ptr();
-+    let stream_ptr = stream_ptr.cast::<Stream>().as_ptr();
-     let stream = stream_mut(stream_ptr);
-     if !stream.headers_sent {
-         stream.headers_sent = true;
-@@ -281,7 +281,7 @@ const H3_REQUEST_REJECTED: u64 = 0x10B;
- 
- extern "C" fn on_stream_close(s: &mut quic::Stream) {
-     let Some(stream) = stream_of(s) else { return };
--    *s.ext::<Stream>() = None;
-+    *s.ext() = None;
-     stream.qstream = None;
-     stream.peer_rejected = s.reset_code() == H3_REQUEST_REJECTED || s.refused_by_goaway();
-     bun_core::scoped_log!(
+     us_quic_socket_context_finish_shutdown(ctx);
 ```
 
-**File**: `src/lsquic_sys/Cargo.toml` (modified, +2/-0)
+---
+
+### Incident Patch 2: `63da05ed` (2026-12-06)
+**Commit Message**: test: fix the causes of flakes in trim, bunx, ws, UDP, SQL and GC tests (#50086)
+
+### What does this PR do?
+
+Fixes the causes of five flakes, and of a test that fails builds on
+Alpine x64. Tests only.
+
+| Test | Cause | Failed before → after |
+| --- | --- | --- |
+| `compile-trim-capabilities` | Took `ff 05` at the end of a `cmp` for
+an instruction that names `fork`. Operands and conditional jumps now
+have to begin an instruction, as calls do | Of 594 such places 6 still
+count, not that one. None of the 64,689 real ones is lost |
+| `ws-client-compat-events` | The refusing port was that of a connecting
+socket, so the client could be given it and connect to itself | 15/60 →
+0, with 100 free ports |
+| `bunx` | The port of a stopped server was given to another | 26 in 30
+runs → 0, with 100 free ports |
+| `udp_socket_recv_flags` | A second `send()` threw the error that the
+test waits for | 1/200 → 0 |
+| `sql-result-columns` | Counted on one object being collected. Now most
+of 8 are, and no root reaches the others | still fails if one is held,
+and says by what |
+| `gc-controller-cadence` | The purge thread had not started if the
+timer was already due | 5/60 → 0 |
+
+### How did you verify yo
+
+**File**: `test/bundler/compile-trim-capabilities.test.ts` (modified, +9/-0)
 ```diff
-@@ -11,3 +11,5 @@ workspace = true
+@@ -240,6 +240,15 @@ test.each([
+ test.each([
+   // mov ecx, [rip + 0x37e8ea8c]; add [rax], al; add al, al; call stub
+   ["a call is a place, and an `e8` in the operand of a `mov` is none", "8b0d8ceae837000000c0e831000000", "8006", 11],
++  // cmp dword [rbp - 1], 5; cmp [rax], al; add [rax], al; lea rax, [rip + stub]
++  ["an operand is a place, and an `ff 05` at the end of a `cmp` is none", "837dff0538000000488d0531000000", "8006", 11],
++  // mov al, 15; test [rcx], bh; add [rax], al; add al, al; je stub
++  [
++    "a conditional jump is a place, and an `0f 84` across two instructions is none",
++    "b00f8439000000c00f8432000000",
++    "8006",
++    10,
++  ],
+   // ret; one zero; jmp stub
+   ["a jump that begins the second function is a place", "c300e939000000", "800602", 3],
+   // the last byte of an instruction; call stub
+```
+
+**File**: `test/bundler/what-an-executable-can-call.ts` (modified, +11/-2)
+```diff
+@@ -30,6 +30,7 @@ const jumpSlot = { x64: 7, arm64: 1026 };
+ const globalData = { x64: 6, arm64: 1025 };
+ const absolute = { x64: 1, arm64: 257 };
+ const operandOpcodes = [0x8d, 0x8b, 0xff, 0x3b, 0x39, 0x89];
++const prefixes = [0x26, 0x2e, 0x36, 0x3e, 0x64, 0x65, 0x66, 0x67, 0xf0, 0xf2, 0xf3];
  
- [dependencies]
- bun_core.workspace = true
-+bun_opaque.workspace = true
-+bun_sys.workspace = true
+ function signed(value: number, bits: number): number {
+   return value >= 2 ** (bits - 1) ? value - 2 ** bits : value;
+@@ -235,7 +236,7 @@ function placesIn(elf: Image, wanted: (name: string) => boolean): Place[] {
+       if (!isBranch && !isOperand) continue;
+       const name = nameAt(base + at + 4 + word);
+       const isShortBranch = before === 0xe8 || before === 0xe9;
+-      if (name !== undefined && (!isShortBranch || beginsAnInstruction(elf, at - 1, offset, base))) found(name, base + at);
++      if (name !== undefined && isAnOpcode(elf, at - (isShortBranch ? 1 : 2), offset, base)) found(name, base + at);
+     }
+   }
+   return places;
+@@ -261,7 +262,7 @@ function instructionLength(file: Uint8Array, at: number): number {
+   let next = at;
+   let hasSmallOperands = false;
+   let hasSmallAddresses = false;
+-  for (; [0x26, 0x2e, 0x36, 0x3e, 0x64, 0x65, 0x66, 0x67, 0xf0, 0xf2, 0xf3].includes(file[next]!); next++) {
++  for (; prefixes.includes(file[next]!); next++) {
+     hasSmallOperands ||= file[next] === 0x66;
+     hasSmallAddresses ||= file[next] === 0x67;
+   }
+@@ -335,6 +336,14 @@ function beginsAnInstruction({ file, functionStarts }: Image, at: number, start:
+   return heads === 0;
+ }
+ 
++// `83 7d ff 05` is `cmpl $5, -1(%rbp)`, and has no `incl` in it.
++function isAnOpcode(image: Image, at: number, start: number, base: number): boolean {
++  if (beginsAnInstruction(image, at, start, base)) return true;
++  if ((image.file[at - 1]! & 0xf0) === 0x40 && beginsAnInstruction(image, --at, start, base)) return true;
++  while (prefixes.includes(image.file[at - 1]!)) if (beginsAnInstruction(image, --at, start, base)) return true;
++  return false;
++}
++
+ function numberLoadedAhead(elf: Image, at: number, start: number, isFirstArgument: boolean): number | undefined {
+   const { file, view } = elf;
+   if (elf.isArm64) {
+```
+
+**File**: `test/cli/install/bunx.test.ts` (modified, +5/-9)
+```diff
+@@ -2323,12 +2323,8 @@ require("child_process").execFileSync(process.env.BUN_EXE, ["install"], { cwd: p
+   });
+ 
+   describe("when the registry cannot be reached", () => {
+-    /** The URL of a registry that refuses every connection. */
+-    async function unreachable() {
+-      const registry = await localRegistry();
+-      registry[Symbol.dispose]();
+-      return registry.url;
+-    }
++    // Nothing listens on port 1.
++    const unreachable = "http://localhost:1";
+ 
+     it.concurrent("a day-old tree is used, with a warning, and isn't changed", async () => {
+       using registry = await localRegistry(...toolWithDep());
+@@ -2337,7 +2333,7 @@ require("child_process").execFileSync(process.env.BUN_EXE, ["install"], { cwd: p
+       age(box.tree("tool@latest"));
+       const markers = plantMarkers(box.tree("tool@latest"), "tool", "dep");
+ 
+-      const env = { ...box.env, npm_config_registry: await unreachable() };
++      const env = { ...box.env, npm_config_registry: unreachable };
+       expect(await box.run(["tool"], { env })).toMatchObject({
+         stdout: ran,
+         stderr: expect.stringContaining("warn: registry unreachable, using cached tool"),
+@@ -2353,7 +2349,7 @@ require("child_process").execFileSync(process.env.BUN_EXE, ["install"], { cwd: p
+       using box = sandbox(registry);
+       expect(await box.run(["tool"])).toMatchObject({ stdout: ran, exitCode: 0 });
+ 
+-      const env = { ...box.env, npm_config_registry: await unreachable() };
++      const env = { ...box.env, npm_config_registry: unreachable };
+       expect(await box.run(["tool@latest"], { env })).toMatchObject({ stdout: "", exitCode: 1 });
+       expect(await box.run(["tool"], { env })).toMatchObject({ stdout: ran, stderr: "", exitCode: 0 });
+     });
+@@ -2364,7 +2360,7 @@ require("child_process").execFileSync(process.env.BUN_EXE, ["install"], { cwd: p
+       expect(await box.run(["tool"])).toMatchObject({ stdout: ran, exitCode: 0 });
+       writeFileSync(join(box.tree("tool@latest"), "package.json"), "{}\n");
+ 
+-      const env = { ...box.env, npm_config_registry: await unreachable() };
++      const env = { ...box.env, npm_config_registry: unreachable };
+       expect(await box.run(["tool"], { env })).toMatchObject({ stdout: "", exitCode: 1 });
+     });
+ 
+```
+
+**File**: `test/js/bun/gc/gc-controller-cadence.test.ts` (modified, +6/-2)
+```diff
+@@ -570,9 +570,13 @@ test.skipIf(!isLinux || isASAN)(
+         bunExe(),
+         "-e",
+         `
++          import { readdirSync, readFileSync } from "node:fs";
+           const rss = () => process.memoryUsage.rss() / 1048576;
+-          // The allocator starts its purge thread the first time a thread blocks.
+-          await Bun.sleep(1);
++          // The allocator starts its purge thread the first time a thread blocks, which a timer that is due doesn't make it do.
++          const threads = () => readdirSync("/proc/self/task").map(id => readFileSync("/proc/self/task/" + id + "/comm", "utf8"));
++          const end = performance.now() + 2000;
++          do await Bun.sleep(1);
++          while (!threads().includes("mi-scavenger\\n") && performance.now() < end);
+           const rounds = [];
+           for (let round = 0; round < 3; round++) {
+             const arrays = [];
+```
+
+**File**: `test/js/bun/udp/udp_socket_recv_flags.test.ts` (modified, +4/-12)
+```diff
+@@ -61,20 +61,12 @@ describe("udpSocket() receive flags", () => {
+         } as any,
+       });
+ 
+-      // Send to a closed port on localhost. The kernel replies with ICMP
+-      // port unreachable; with IP_RECVERR the next recv surfaces ECONNREFUSED.
+-      let gotError = false;
+-      function sendDead() {
+-        if (!gotError && !sender.closed) {
+-          sender.send("dead", 1, "127.0.0.1");
+-          setTimeout(sendDead, 10);
+-        }
+-      }
+-      sendDead();
+-
+       try {
++        // Send to a closed port on localhost. The kernel replies with ICMP
++        // port unreachable; with IP_RECVERR the next recv surfaces ECONNREFUSED.
++        // Once: a second send() before that recv would throw the error.
++        expect(sender.send("dead", 1, "127.0.0.1")).toBe(true);
+         const err = await errPromise;
+-        gotError = true;
+         expect(err?.code).toBe("ECONNREFUSED");
+         // The sender socket must remain usable after an ICMP error.
+         expect(sender.closed).toBe(false);
+```
+
+**File**: `test/js/first_party/ws/ws-client-compat-events.test.ts` (modified, +3/-24)
+```diff
+@@ -3,10 +3,10 @@ import { describe, expect, test } from "bun:test";
+ import { isWindows, tempDir } from "harness";
+ import { AsyncLocalStorage } from "node:async_hooks";
+ import { errorMonitor, EventEmitter, on, once } from "node:events";
+-import net from "node:net";
+ import path from "node:path";
+ import type { WebSocket as WsSocket } from "ws";
+ import {
++  closedPort,
+   createPeer,
+   implementations,
+   nextEvent,
+@@ -65,25 +65,6 @@ async function openBareClient(implementation: WsModule) {
+   return { ...client, conn, [Symbol.asyncDispose]: client[Symbol.asyncDispose] };
+ }
+ 
+-/**
+- * A URL that refuses connections. Its port is in use as the local port of an open client connection, so unlike a port
+- * that was just closed, the OS can't assign it to a server in a test that runs concurrently.
+- */
+-async function refusingUrl() {
+-  const accepted: net.Socket[] = [];
+-  const server = net.createServer(socket => accepted.push(socket)).listen(0, "127.0.0.1");
+-  await once(server, "listening");
+-  const socket = net.connect((server.address() as net.AddressInfo).port, "127.0.0.1");
+-  await once(socket, "connect");
+-  return {
+-    url: "ws://127.0.0.1:" + socket.localPort,
+-    async [Symbol.asyncDispose]() {
+-      for (const connection of [socket, ...accepted]) connection.destroy();
+-      await new Promise(resolve => server.close(resolve));
+-    },
+-  };
+-}
+-
+ describe.each(implementations)("ws client events ($name)", ({ ws: implementation, builtin, specifier }) => {
+   const { WebSocket } = implementation;
+ 
+@@ -675,8 +656,7 @@ describe.each(implementations)("ws client events ($name)", ({ ws: implementation
+     ] as { name: string; listen(ws: WsSocket, listener: (event: any) => void): unknown }[])(
+       "$name alone is enough to handle a refused connection",
+       async ({ listen }) => {
+-        await using target = await refusingUrl();
+-        const ws = new WebSocket(target.url);
++        const ws = new WebSocket("ws://127.0.0.1:" + (await closedPort()));
+         const seen: string[] = [];
+         listen(ws, event => seen.push(`${event.constructor.name} ${showError(event.error)}`));
+         await nextEvent(ws, "close");
+@@ -728,8 +708,7 @@ describe.each(implementations)("ws client events ($name)", ({ ws: implementation
+   // nothing listens on. `lines` is the child's stdout followed by `exit <code>`.
+   async function runChild(script: string, target: PeerOptions | "refuses", drive?: (conn: RawSocket) => unknown) {
+     await using peer = target === "refuses" ? undefined : await createPeer(target);
+-    await using refusing = peer ? undefined : await refusingUrl();
+-    const result = runScript({ specifier }, script, { WS_URL: (peer ?? refusing)!.url });
++    const result = runScript({ specifier }, script, { WS_URL: peer?.url ?? "ws://127.0.0.1:" + (await closedPort()) });
+     if (drive) await drive(await peer!.connection());
+     const { lines, stderr, exitCode } = await result;
+     return { lines: [...lines, "exit " + exitCode], stderr, handshakes: peer?.connections.length };
+```
+
+**File**: `test/js/sql/sql-result-columns.test.ts` (modified, +28/-17)
+```diff
+@@ -1,8 +1,9 @@
+ // The expected values are what postgres.js 3.4.9 (`result.columns`, `result.statement`) and mysql2 3.24.6 (`fields`) report, but for
+ // `number` of a system column (postgres.js reads it unsigned, 65535) and the type of a MariaDB JSON column (mysql2 says 252).
+ import { SQL, randomUUIDv7 } from "bun";
++import { jscDescribe } from "bun:jsc";
+ import { beforeAll, describe, expect, test } from "bun:test";
+-import { describeWithContainer } from "harness";
++import { Heap, describeWithContainer } from "harness";
+ import { pgCommandComplete, pgDataRow, pgMockServer, pgReadyForQuery, pgRowDescription } from "./wire-frames";
+ 
+ const randomName = () => "rc_" + randomUUIDv7("hex").replaceAll("-", "");
+@@ -13,13 +14,25 @@ async function columnsOnReserved(sql: SQL, text: string) {
+   return await columnsOf(reserved.unsafe(text));
+ }
+ 
+-async function collected(ref: WeakRef<object>) {
+-  for (let i = 0; i < 50 && ref.deref() !== undefined; i++) {
+-    // What deref() returned stays alive until the end of the job.
+-    await new Promise<void>(resolve => setImmediate(resolve));
+-    Bun.gc(true);
++/** The indices of those of 8 objects that are collected: most are, and nothing holds the others. */
++async function collected(make: (i: number) => Promise<object>) {
++  const made: { ref: WeakRef<object>; address: bigint }[] = [];
++  const add = (object: object) =>
++    made.push({ ref: new WeakRef(object), address: BigInt(/0x[0-9a-f]+/i.exec(jscDescribe(object))![0]) });
++  for (let i = 0; i < 8; i++) await make(i).then(add);
++  // What a WeakRef was given or has returned stays alive until the end of the job.
++  const nextJob = () => new Promise<void>(resolve => setImmediate(resolve));
++  await nextJob();
++  Bun.gc(true);
++  const left = made.filter(({ ref }) => ref.deref());
++  if (left.length) {
++    await nextJob();
++    const heap = new Heap();
++    // The address of one that is gone by now can be that of another object.
++    expect(left.flatMap(({ ref, address }) => (ref.deref() && heap.pathTo(address)) ?? [])).toEqual([]);
+   }
+-  return ref.deref() === undefined;
++  expect(left.length).toBeLessThan(made.length / 2);
++  return [...made.keys()].filter(i => !left.includes(made[i]));
+ }
+ 
+ describeWithContainer("postgres", { image: "postgres_plain", concurrent: true }, container => {
+@@ -176,12 +189,10 @@ describeWithContainer("postgres", { image: "postgres_plain", concurrent: true },
+     Bun.gc(true);
+     expect((await query()).statement).toBe(first.statement);
+ 
+-    // in a function, so that no result is left in this frame
+-    const other = async () => new WeakRef((await sql`select ${1}::int4 as other`).statement);
+-    expect(await collected(await other())).toBe(true);
+-    expect(await columnsOf(sql`select ${1}::int4 as other`)).toEqual([
+-      { name: "other", type: 23, table: 0, number: 0 },
+-    ]);
++    const other = (i: number) => sql`select ${1}::int4 as ${sql("other" + i)}`;
++    for (const i of await collected(async i => (await other(i)).statement)) {
++      expect(await columnsOf(other(i))).toEqual([{ name: "other" + i, type: 23, table: 0, number: 0 }]);
++    }
+   });
+ 
+   test("more columns than a row shape caches", async () => {
+@@ -427,10 +438,10 @@ for (const [dialect, image] of [
+       );
+       expect(longer.statement === first.statement).toBe(dialect === "mysql");
+ 
+-      // in a function, so that no result is left in this frame
+-      const other = async () => new WeakRef((await sql`select ${1} as other`).statement);
+-      expect(await collected(await other())).toBe(true);
+-      expect(namesOf(await sql`select ${1} as other`)).toEqual(["other"]);
++      const other = (i: number) => sql`select ${1} as ${sql("other" + i)}`;
++      for (const i of await collected(async i => (await other(i)).statement)) {
++        expect(namesOf(await other(i))).toEqual(["other" + i]);
++      }
+     });
+ 
+     test("more columns than a row shape caches", async () => {
+```
+
+---
+
+### Incident Patch 3: `87cb532d` (2026-12-05)
+**Commit Message**: Worker: fix the build, remove the loop kind argument that #49991 deleted (#50097)
+
+### Problem
+- `main` does not compile since #50002 (626d013105f). All 12 `build-bun`
+jobs of [build 145952](https://buildkite.com/bun/bun/builds/145952) fail
+with `src/jsc/bindings/webcore/WorkerMessagingProxy.cpp:576:67: error:
+use of undeclared identifier 'm_loaderLoopKind'`.
+- The cause is a conflict between two merges that git does not report.
+#49991 (098d463e9b8) removed the member `m_loaderLoopKind` and the loop
+kind parameter of `ScriptExecutionContext::postTaskTo`. #50002 added
+`WorkerMessagingProxy::postInitFailedErrorToWorkerObject`, which still
+passes it. The last CI run of #50002 used a base from before #49991.
+
+### Fix
+- Remove the `m_loaderLoopKind` argument from that call. The call is now
+`postTaskTo(m_loaderContextIdentifier, task)`, the form that #49991 gave
+the other 9 calls in the file.
+- Correct because a VM has one event loop since #49991, so there is no
+loop to select.
+- Verified: `bun bd` compiles and links on Linux x64 with this change
+only. The 7 cases from #50002 in
+`test/js/node/worker_threads/worker_threads.test.ts` that run in a debug
+build pass.
+
+### Background
+- `Script
+
+**File**: `src/jsc/bindings/webcore/WorkerMessagingProxy.cpp` (modified, +1/-1)
+```diff
+@@ -573,7 +573,7 @@ void WorkerMessagingProxy::postFailedToStartErrorToWorkerObject()
+ 
+ void WorkerMessagingProxy::postInitFailedErrorToWorkerObject(String&& reason)
+ {
+-    ScriptExecutionContext::postTaskTo(m_loaderContextIdentifier, m_loaderLoopKind, [protectedThis = Ref { *this }, reason = WTF::move(reason).isolatedCopy()](ScriptExecutionContext& context) {
++    ScriptExecutionContext::postTaskTo(m_loaderContextIdentifier, [protectedThis = Ref { *this }, reason = WTF::move(reason).isolatedCopy()](ScriptExecutionContext& context) {
+         RefPtr workerObject = protectedThis->m_workerObject;
+         if (!workerObject)
+             return;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #49721** (2026-11-29): Give socket handles an owner and a lifetime (@dylan-conway)
-- **PR #49719** (2026-11-29): Take the pointer-to-reference constructors away from JSC handles (@dylan-conway)
-- **PR #49688** (2026-11-28): Replace small unsafe wrappers with typed ones (@dylan-conway)
-- **PR #49682** (2026-11-28): Type the calls between Rust and lsquic (@dylan-conway)
-- **PR #49680** (2026-11-28): Make the cross-thread queue take and return owners (@dylan-conway)
-- **PR #49674** (2026-11-28): Type the calls between Rust and JavaScriptCore or uWS (@dylan-conway)
+- **PR #50123** (2026-12-06): Remove dead code from bun_opaque, bun_sql and bun_http_jsc (@robobun)
+- **PR #50117** (2026-12-06): build: fix what the removal of ninja broke (@dylan-conway)
+- **PR #50113** (2026-12-05): test: remove the skips for a Bun built without the compiler (@dylan-conway)
+- **PR #50097** (2026-12-05): Worker: fix the build, remove the loop kind argument that #49991 deleted (@robobun)
+- **PR #50094** (2026-12-05): build: fix compiler warnings and remove log noise (@dylan-conway)
+- **PR #50091** (2026-12-06): Give the shell interpreter's state a single owner and checked borrows (@dylan-conway)
 
 ---
 
@@ -1314,32 +1629,35 @@ New safe functions with `unsafe`
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Type the calls between Rust and lsquic
+## X. Remove the last nested event loop ticks
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/lint/rules/bun-test/no-unneeded-async-expect-function.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5ad134be`: Type the calls between Rust and lsquic. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `877d6659`: Remove the last nested event loop ticks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/lint/rules/bun-test/no-unneeded-async-expect-function.mdx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "bun_opaque",
- "bun_sys",
+Without `.rejects` or `.resolves` the function is needed, so it isn't reported. `toThrow` calls it, and returns a promise if the result is still pending. Given the promise itself, it fails with `Expected value must be a function`:
+test("rejects an empty name", async () => {
+  await expect(async () => {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+Without `.rejects` or `.resolves` the function is needed, so it isn't reported. `toThrow` calls it and waits for its promise. Given the promise itself, it fails with `Expected value must be a function`:
+test("rejects an empty name", () => {
+  expect(async () => {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5ad134be` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `877d6659` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

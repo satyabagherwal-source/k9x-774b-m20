@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source**: github ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
-> **Source Version**: `f0b07f1f`  
+> **Source Version**: `4c0f2dc7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T02:14:56.600Z  
+> **Timestamp**: 2026-12-06T00:57:32.793Z  
 > **Learning ID**: `learn-github-milvus-io-milvus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T02:14:56.593Z  
+> **Harvest Timestamp**: 2026-12-06T00:57:32.787Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46809 stars
+- **Stars / Engagement**: 46816 stars
 
 ---
 
@@ -1547,14 +1547,14 @@ RunDataset(const Dataset& d) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56416** (2026-12-05): **[Bug]: Strong Query and Query Iterator succeed with stale results after a bulk import reports Completed**
-  *Symptoms*: ### Existing issues  - [x] Searched open and closed issues. #56411 concerns reads **before** completion. #55454 concerns rows still missing after repeated refreshes under concurrent imports. Here one job suffices and a subsequent refresh after loading catches up returns the full data.  ### Expected and actual behavior  On an already loaded collection, a client observes a manual import job reach `Completed`, then opens a new session and requests a Strong read. Under the [Strong consistency guarantee](https://milvus.io/docs/consistency.md#Strong), a successful read should include the committed rows. Waiting for the new segments is acceptable. The [bulk import guide](https://milvus.io/docs/import-data.md#Constraints) describes refresh-load for an already loaded collection, but does not explicitly exempt a fresh Strong read from this guarantee.  Tested on standalone at `b830b0cddf` with a two-shard scalar-only collection. With new segment reads delayed, both Query and an iterator exhausted to its last page successfully returned only the pre-existing control row. Neither waited for the imported rows. After allowing loading to proceed and calling `refresh_load`, both returned the full expected set. Impact on vector collections and frequency without an induced delay are unverified.  ### First-read visibility and comparison with #55454  We compared the rows from each read against the source by primary key and checked each `score`. The expected set was the sentinel plus 2,000 imported
+- **Issue #56434** (2026-12-05): **test: [2.6] fix scheduler test calls after the Requery queue split**
+  *Symptoms*: #56182 added `TestDeleteQueryQueueWaitExemption` (`internal/util/searchutil/scheduler/queue_wait_test.go`) with the `setupExecListener` and `handleAddTaskRequest` signatures from before #56241, which added per-queue policy, counter and head parameters. The 2.6 branch no longer compiles this package's tests, so `ci-v2/code-check` (static-check typecheck) fails for every 2.6 PR.  This PR passes the regular queue arguments, as the other call sites in the same file do: `setupExecListener(..., s.policy, &s.regularCounter, &s.head, s.execChan)` and `handleAddRegularTaskRequest` instead of `handleAddTaskRequest`. Test-only change.  Not verified locally; CI code-check and ut-go cover it.
   **Post-Mortem & Fix Analysis**:
-  > ### Follow-up: visibility while refresh_load is outstanding, after timeout, and after success  Tested on `b830b0cddfd7` with an already loaded scalar-only collection (2 shards). The collection contained one sentinel row (`id=-1, score=4242`). The import added 2,000 rows (`id=0..1999, score=3*id`). In both runs the import job reported `Completed` before refresh started. We deliberately held object reads needed to load the imported segments.  | Read timing | Strong Query | Strong Query Iterator | | --- | --- | --- | | While segment loading was held and refresh was outstanding | Only the sentinel | Only the sentinel, even after exhausting the iterator | | After refresh returned gRPC `DEADLINE_EXCEEDED` (8 s timeout), with loading still held through both reads | Only the sentinel | Only the sentinel | | After releasing the hold and waiting for refresh to return successfully | All 2,001 rows | All 2,001 rows |  In the overlap run, independent readers completed about 1.02 s and 1.09 s after 
-  > Closing as expected behavior under the bulk import visibility contract.  Before an import job reaches `Completed`, its new rows must remain invisible. Once the job reaches `Completed`, visibility in an already loaded collection can lag, including for a new Strong Query or Query Iterator. Applications that require the imported rows to be visible should call `refresh_load` after observing `Completed`, wait for it to return successfully, and then issue a new read.  In this case, the first Strong Query and new Query Iterator after a successful refresh both returned all 2,001 expected rows, with every primary key and field value verified. The separate report of rows becoming visible *before* `Completed` remains tracked in #56411.  [Milvus import visibility constraints](https://milvus.io/docs/import-data.md#Constraints) 
+  > @zhengbuqian Please associate the related pr of master to the body of your Pull Request.  (eg. "pr: #<xyz>") 
+  > [ci-v2-notice] Notice: New ci-v2 system is enabled for this PR.  To rerun ci-v2 checks, comment with: - /ci-rerun-code-check  // for ci-v2/code-check - /ci-rerun-code-check-macos  // for Code Checker MacOS (GitHub Actions) - /ci-rerun-build  // for ci-v2/build - /ci-rerun-build-all  // for ci-v2/build-all (multi-arch builds) - /ci-rerun-buildenv  // for ci-v2/build-env (build milvus-env builder images; update .env after the new tag is ready) - /ci-rerun-ut-integration  // for ci-v2/ut-integration, will rerun ci-v2/build - /ci-rerun-ut-go  // for ci-v2/ut-go, will rerun ci-v2/build - /ci-rerun-ut-cpp  // for ci-v2/ut-cpp - /ci-rerun-ut  // for all ci-v2/ut-integration, ci-v2/ut-go, ci-v2/ut-cpp, will rerun ci-v2/build - /ci-rerun-e2e-default  // for ci-v2/e2e-default - /ci-rerun-e2e-pulsar-wp  // for ci-v2/e2e-pulsar-wp (GCP branch-equivalent Pulsar + Woodpecker Python E2E) - /ci-rerun-e2e-amd  // for ci-v2/e2e-amd (e2e pool dispatcher) - /ci-rerun-e2e-dist-wp  // for ci-v2/e2e-dist-wp 
 
-- **Issue #56408** (2026-12-04): **fix: guard array Take offset access for Clang**
-  *Symptoms*: issue: #56404  ## Summary  Use the same compile-time condition for accessing the array Take offset buffer and selecting its storage type. Clang can then instantiate the masked current-cell cursor, whose offset member is `std::monostate`. The enclosing fast path already requires an unmasked request, so the same rows still reach the bulk array read under both pin policies.  Fixes #56404.  ## Verification  - Reproduced the original three diagnostics when compiling `ChunkedColumnTakeCursors.cpp` on master at `8d9e70b843` with Clang 21. Compiled the patched translation unit into an object with both Clang 19.1.7 and Clang 21 on macOS arm64. - Built and linked `libmilvus_core.dylib`. Linked the repository's unmodified `ColumnInterfaceTest.cpp` and GoogleTest entry point against that library. All 139 tests across five suites passed, including bulk ARRAY reads, mask handling, row order, duplicate offsets, nullable rows and both pin policies. - The first full unit-test build stopped in `FieldMetaTest.cpp` because its `std::barrier` requires a newer macOS deployment target than the local CMake default of 10.15. With a macOS 11 deployment target, that test compiled. The full test build then stopped at the existing optional FieldId comparison in `ChunkedSegmentSealedTest.cpp:655`, also reported in #55883. The focused suites above ran against the linked production library. 
+- **Issue #56432** (2026-12-05): **fix: [3.0] Fix StringIndexSort 2GiB+ offset overflow and bounds validation**
+  *Symptoms*: ### Summary  Fix `StringIndexSort` signed `int` narrowing for `>= 2 GiB` string sections, add full binary/entry bounds validation, decouple string reads from posting-list reads, and fail fast instead of truncating on `>= 4 GiB` v1 serialization limits.  ### Root Cause & Changes  - **64-bit string section size in `ParseBinaryData`**: `total_string_size` was declared as `auto total_string_size = 0;` (`int`), overflowing to a negative value when the string section reached `[2 GiB, 4 GiB)` and shifting `post_list_offsets` / `post_list_data_start` backward by `2^32` bytes. Changed `total_string_size` and section offset arithmetic to `size_t`. - **Full binary and entry bounds validation**: Added payload length checks, trailing `MAGIC_CODE` verification, `unique_count` and offset-table bounds/monotonicity checks (`ValidateMonotonicOffsets`), section end verification, unaligned-safe `ReadUint32` (`memcpy`), `row_id < total_num_rows` checks, `BinarySet` metadata size checks in `LoadWithoutAssemble` / `LoadFromBinary`, and `LoadEntries` / `LoadFromData` / `MmapAndParse` size-overflow and stream-bounds checks, throwing `DataFormatBroken` on malformed persisted data. - **Lazy posting-list access**: Removed `MmapEntry` / `GetEntry` which eagerly read posting-list length and data pointers before string matching. Replaced with separate `GetStringView` and `ForEachRowId` helpers so `PatternMatch` (including `RegexMatch`, `PostfixMatch`, `InnerMatch`, and `Match`), binary search (`FindValueIn
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1571,799 +1571,583 @@ RunDataset(const Dataset& d) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `be22eb1e` (2026-12-05)
-**Commit Message**: fix: compute fragment compaction row budgets exactly (#56213)
+### Incident Patch 1: `4c0f2dc7` (2026-12-05)
+**Commit Message**: fix: Preserve sealed segment ownership across worker failures (#56386)
 
-Fixes #56206
+issue: #55984
 
-issue: #56206
+## Summary
 
-A 256 MiB fragment with a 1 GiB expected segment size and a cap of
-9,007,199,254,740,995 rows was planned for 2,251,799,813,685,249 rows,
-one above the correct budget. Converting the cap to float64 rounded it
-up before scaling.
+A read can be dispatched to QueryNode A, then report a server ID
+mismatch after a sealed segment has moved to B. The legacy delegator
+used only the segment ID to mark it offline, which could invalidate B's
+healthy route. Search, Query, QueryStream and Materialize now compare
+the original request's target node with the current owner under the
+distribution lock. Standard Proxy searches on master use the versioned
+QueryView path.
 
-Use a wide integer product and integer division to compute the floor
-without rounding or overflow. The default-cap result, disabled-cap
-behavior, full-size cap, and one-row minimum for positive targets are
-preserved. No configuration or protobuf changes are required.
+For streaming deletes, FilterByBF and Direct retain the destination node
+for each failed sealed segment. Failures across workers are published in
+one distribution snapshot. A growing delete failure cannot invalidate a
+healthy sealed copy that shares its ID. The delegator waits for every
+submitted delete task before collecting its results. A terminal error on
+one segment or batch leaves other deletes on that worker free to finish.
+The existing worker-level failures can still cancel outstanding RPCs.
+The QueryNode's DeleteBatch handler also waits for every segment before
+pairing its failed ID with its typed status. Direct continues to retry
+the retryable subset.
 
-### Verification
 
-Tests: `/bin/sh -c 'python3 /tmp/opencode/osscout-row-budget.py
-'"'"'^(TestFragmentRowBudgetPrecision|TestRowCapSizing)$'"'"'
-TestFragmentRowBudgetPrecision TestRowCapSizing'`.
-Result: go test -tags dynamic,test -gcflags='all=-N -l' -count=1 -v
-./internal/datacoord/compaction/policy -run
-'^(TestGetSegmentMaxRows|TestRowCapSizing|TestCalculateClusteringCompactionConfigRowCap)$'
-on base: timed out at 120 seconds after reporting missing native
-pkg-config dependencies.
-Result: python3 /tmp/opencode/osscout-row-budget.py '^TestRowCapSizing$'
-TestRowCapSizing on base: passed all existing siz
-
-**File**: `internal/datacoord/compaction/policy/helpers.go` (modified, +5/-1)
+**File**: `internal/querynodev2/delegator/delegator.go` (modified, +8/-8)
 ```diff
-@@ -18,6 +18,7 @@ package policy
- 
- import (
- 	"context"
-+	"math/bits"
- 	"strconv"
- 
- 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
-@@ -154,7 +155,10 @@ func PlanMaxSegmentRows(planMaxSize, expectedSize, maxRows int64) int64 {
- 	if planMaxSize >= expectedSize {
- 		return maxRows
- 	}
--	return max(int64(float64(maxRows)*float64(planMaxSize)/float64(expectedSize)), 1)
-+	// The product can exceed 64 bits, but the quotient is less than maxRows.
-+	hi, lo := bits.Mul64(uint64(maxRows), uint64(planMaxSize))
-+	rows, _ := bits.Div64(hi, lo, uint64(expectedSize))
-+	return max(int64(rows), 1)
- }
- 
- func IsNormalManualCompactionCandidate(mt *meta.Meta, segment *meta.SegmentInfo) bool {
+@@ -482,8 +482,8 @@ func (sd *shardDelegator) executeSearchSubTasks(
+ 		func(ctx context.Context, req *querypb.SearchRequest, worker cluster.Worker) (*internalpb.SearchResults, error) {
+ 			ctx = workerReadContext(ctx)
+ 			resp, err := worker.SearchSegments(ctx, req)
+-			if grpcclient.IsServerIDMismatchErr(err) {
+-				sd.markSegmentOffline(req.GetSegmentIDs()...)
++			if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
++				sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
+ 			}
+ 			return resp, err
+ 		}, "Search", log)
+@@ -829,8 +829,8 @@ func (sd *shardDelegator) QueryStream(ctx context.Context, req *querypb.QueryReq
+ 		// ClientBase only retries stream creation; it never replays received data.
+ 		ctx = workerReadContext(ctx)
+ 		err := worker.QueryStreamSegments(ctx, req, srv)
+-		if grpcclient.IsServerIDMismatchErr(err) {
+-			sd.markSegmentOffline(req.GetSegmentIDs()...)
++		if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
++			sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
+ 		}
+ 		return nil, err
+ 	}, "QueryStream", log)
+@@ -961,8 +961,8 @@ func (sd *shardDelegator) Query(ctx context.Context, req *querypb.QueryRequest)
+ 		results, err = executeSubTasks(ctx, tasks, NewRowCountBasedEvaluator(sealedRowCount), func(ctx context.Context, req *querypb.QueryRequest, worker cluster.Worker) (*internalpb.RetrieveResults, error) {
+ 			ctx = workerReadContext(ctx)
+ 			resp, err := worker.QuerySegments(ctx, req)
+-			if grpcclient.IsServerIDMismatchErr(err) {
+-				sd.markSegmentOffline(req.GetSegmentIDs()...)
++			if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
++				sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
+ 			}
+ 			return resp, err
+ 		}, "Query", log)
+@@ -997,8 +997,8 @@ func (sd *shardDelegator) Materialize(ctx context.Context, req *querypb.QueryReq
+ 		results, err = executeSubTasks(ctx, tasks, NewRowCountBasedEvaluator(sealedRowCount), func(ctx context.Context, req *querypb.QueryRequest, worker cluster.Worker) (*internalpb.MaterializeResults, error) {
+ 			ctx = workerReadContext(ctx)
+ 			resp, err := worker.MaterializeSegments(ctx, req)
+-			if grpcclient.IsServerIDMismatchErr(err) {
+-				sd.markSegmentOffline(req.GetSegmentIDs()...)
++			if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
++				sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
+ 			}
+ 			if resp != nil {
+ 				receivedMu.Lock()
 ```
 
-**File**: `internal/datacoord/compaction/policy/segment_max_rows_test.go` (modified, +27/-0)
+**File**: `internal/querynodev2/delegator/delegator_data.go` (modified, +2/-7)
 ```diff
-@@ -17,6 +17,7 @@
- package policy
+@@ -438,23 +438,18 @@ func (sd *shardDelegator) applyDelete(ctx context.Context,
+ 					return false, nil
+ 				}, retry.Attempts(10))
+ 				if err != nil {
+-					log.Warn(ctx, "apply delete for segment failed, marking it offline")
++					log.Warn(ctx, "failed to apply delete to segment", mlog.Stringer("scope", scope), mlog.Err(err))
+ 					offlineSegments.Insert(segmentEntry.SegmentID)
+ 				}
+ 				return struct{}{}, err
+ 			})
+ 			futures = append(futures, future)
+ 		}
+ 	}
+-	conc.AwaitAll(futures...)
++	_ = conc.BlockOnAll(futures...)
+ 	return offlineSegments.Collect()
+ }
  
- import (
-+	"math"
- 	"testing"
+-// markSegmentOffline makes segment go offline and waits for QueryCoord to fix.
+-func (sd *shardDelegator) markSegmentOffline(segmentIDs ...int64) {
+-	sd.distribution.MarkOfflineSegments(segmentIDs...)
+-}
+-
+ // addGrowing add growing segment record for delegator.
+ func (sd *shardDelegator) addGrowing(entries ...SegmentEntry) {
+ 	log := sd.getLogger(context.Background())
+```
+
+**File**: `internal/querynodev2/delegator/delegator_test.go` (modified, +69/-5)
+```diff
+@@ -788,7 +788,7 @@ func (s *DelegatorSuite) TestSearch() {
  
- 	"github.com/stretchr/testify/require"
-@@ -72,6 +73,32 @@ func TestRowCapSizing(t *testing.T) {
+ 		sd, ok := s.delegator.(*shardDelegator)
+ 		s.Require().True(ok)
+-		sd.distribution.MarkOfflineSegments(1001)
++		sd.distribution.MarkOfflineSegments(1, []int64{1001})
+ 
+ 		_, err := s.delegator.Search(ctx, &querypb.SearchRequest{
+ 			Req: &internalpb.SearchRequest{
+@@ -815,6 +815,47 @@ func (s *DelegatorSuite) TestSearch() {
  	})
  }
  
-+func TestFragmentRowBudgetPrecision(t *testing.T) {
-+	const (
-+		gb      int64 = 1 << 30
-+		maxRows int64 = (1 << 53) + 3
++func TestSearchLateWorkerMismatchAfterSegmentMove(t *testing.T) {
++	paramtable.Init()
++	const oldWorker, newWorker int64 = 10, 20
++	const movedSegment, unmovedSegment int64 = 101, 102
++
++	dist := NewDistribution("channel", NewChannelQueryView(nil, nil, nil, initialTargetVersion))
++	dist.AddDistributions(
++		SegmentEntry{NodeID: oldWorker, SegmentID: movedSegment, Version: 1},
++		SegmentEntry{NodeID: oldWorker, SegmentID: unmovedSegment, Version: 1},
 +	)
-+	tests := []struct {
-+		name         string
-+		planMaxSize  int64
-+		expectedSize int64
-+		maxRows      int64
-+		want         int64
-+	}{
-+		{"large cap below a quarter boundary", gb / 4, gb, maxRows, 2251799813685248},
-+		{"one row below the reported cap", gb / 4, gb, maxRows - 1, 2251799813685248},
-+		{"at a quarter boundary", gb / 4, gb, maxRows + 1, 2251799813685249},
-+		{"default cap", gb / 4, gb, 4_000_000, 1_000_000},
-+		{"minimum positive budget", gb / 4, gb, 1, 1},
-+		{"near full size with a wide product", math.MaxInt64 - 1, math.MaxInt64, math.MaxInt64, math.MaxInt64 - 1},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			require.Equal(t, tt.want, PlanMaxSegmentRows(tt.planMaxSize, tt.expectedSize, tt.maxRows))
-+		})
-+	}
++	dist.SyncTargetVersion(&querypb.SyncAction{
++		TargetVersion:         1,
++		SealedInTarget:        []int64{movedSegment, unmovedSegment},
++		SealedSegmentRowCount: map[int64]int64{movedSegment: 1, unmovedSegment: 1},
++	}, []int64{0})
++	sealed, growing, rows, version, err := dist.PinReadableSegments(1)
++	require.NoError(t, err)
++	defer dist.Unpin(version)
++
++	worker := cluster.NewMockWorker(t)
++	manager := cluster.NewMockManager(t)
++	manager.EXPECT().GetWorker(mock.Anything, oldWorker).Return(worker, nil).Once()
++	worker.EXPECT().SearchSegments(mock.Anything, mock.Anything).
++		Run(func(_ context.Context, req *querypb.SearchRequest) {
++			assert.Equal(t, oldWorker, req.GetReq().GetBase().GetTargetID())
++			assert.ElementsMatch(t, []int64{movedSegment, unmovedSegment}, req.GetSegmentIDs())
++			// The move finishes while the old worker is serving the pinned request.
++			dist.AddDistributions(SegmentEntry{NodeID: newWorker, SegmentID: movedSegment, Version: 2})
++		}).Return(nil, merr.WrapErrNodeNotMatch(oldWorker, newWorker)).Once()
++
++	sd := &shardDelegator{vchannelName: "channel", distribution: dist, workerManager: manager}
++	req := &querypb.SearchRequest{Req: &internalpb.SearchRequest{}}
++	_, err = sd.executeSearchSubTasks(context.Background(), req, sealed, growing, rows)
++	require.Error(t, err)
++	moved := dist.sealedSegments[movedSegment]
++	assert.Equal(t, newWorker, moved.NodeID)
++	assert.EqualValues(t, 2, moved.Version)
++	assert.False(t, moved.Offline)
++	assert.True(t, dist.sealedSegments[unmovedSegment].Offline)
 +}
 +
- // Clustering derives its row limits from the expected size and the measured
- // row size of the inputs; the row cap bounds them.
- func TestCalculateClusteringCompactionConfigRowCap(t *testing.T) {
+ func (s *DelegatorSuite) TestQuery() {
+ 	s.delegator.Start()
+ 	paramtable.SetNodeID(1)
+@@ -982,7 +1023,7 @@ func (s *DelegatorSuite) TestQuery() {
+ 
+ 		sd, ok := s.delegator.(*shardDelegator)
+ 		s.Require().True(ok)
+-		sd.distribution.MarkOfflineSegments(1001)
++		sd.distribution.MarkOfflineSegments(1, []int64{1001})
+ 
+ 		_, err := s.delegator.Query(ctx, &querypb.QueryRequest{
+ 			Req:         &internalpb.RetrieveRequest{QueryLabel: "query", Base: commonpbutil.NewMsgBase()},
+@@ -1082,6 +1123,29 @@ func (s *DelegatorSuite) TestMaterialize() {
+ 		s.NotZero(pool.gets.Load(), "worker 1 replied")
+ 		s.Zero(pool.outstanding(), "its receive buffers are returned to the pool")
+ 	})
++
++	s.Run("late mismatch preserves a moved segment", func() {
++		dist := s.delegator.(*shardDelegator).distribution
++		worker1.ExpectedCalls = nil
++		worker1.EXPECT().MaterializeSegments(mock.Anything, mock.Anything).Return(ok(1), nil)
++		worker2.ExpectedCalls = nil
++		worker2.EXPECT().MaterializeSegments(mock.Anything, mock.Anything).
++			Run(func(_ context.Context, req *querypb.QueryRequest) {
++				s.EqualValues(2, req.GetReq().GetBase().GetTargetID())
++				s.ElementsMatch([]int64{1002, 1003}, req.GetSegmentIDs())
++				dist.AddDistributions(SegmentEntry{NodeID: 1, SegmentID: 1002, PartitionID: 500, Version: 2002})
++			}).Return(nil, merr.WrapErrNodeNotMatch(2, 1)).Once()
++
++		req := newReq()
++		req.Req.IgnoreGrowing = true
++		_, err := s.delegator.Materialize(context.Background(), req)
++		s.ErrorIs(err, merr.ErrNodeNotMatch)
++		moved := dist.sealedSegments[1002]
++		s.EqualValues(1, moved.NodeID)
++		s.EqualValues(2002, moved.Version)
++		s.False(moved.Offline)
++		s.True(dist.sealedSegments[1003].Offline)
++	})
+ }
+ 
+ func (s *DelegatorSuite) TestQueryStream() {
+@@ -1348,7 +1412,7 @@ func (s *DelegatorSuite) TestQueryStream() {
+ 
+ 		sd, ok := s.delegator.(*shardDelegator)
+ 		s.Require().True(ok)
+-		sd.distribution.MarkOfflineSegments(1001)
++		sd.distribution.MarkOfflineSegments(1, []int64{1001})
+ 
+ 		client := streamrpc.NewLocalQueryClient(ctx)
+ 		server := client.CreateServer()
+@@ -1608,7 +1672,7 @@ func (s *DelegatorSuite) TestGetStats() {
+ 
+ 		sd, ok := s.delegator.(*shardDelegator)
+ 		s.Require().True(ok)
+-		sd.distribution.MarkOfflineSegments(1001)
++		sd.distribution.MarkOfflineSegments(1, []int64{1001})
+ 
+ 		_, err := s.delegator.GetStatistics(ctx, &querypb.GetStatisticsRequest{
+ 			Req:         &internalpb.GetStatisticsRequest{Base: commonpbutil.NewMsgBase()},
+@@ -1743,7 +1807,7 @@ func (s *DelegatorSuite) TestUpdateSchema() {
+ 
+ 		sd, ok := s.delegator.(*shardDelegator)
+ 	
 ```
 
----
-
-### Incident Patch 2: `f0b07f1f` (2026-12-05)
-**Commit Message**: fix: event dispatcher deadlock on re-entrant handlers and Get slice race (#56162)
-
-I hit this while wiring a config-change handler that re-registers itself
-under a new key. The dispatcher locked up and every config update in the
-process stopped with it.
-
-`EventDispatcher.Dispatch` holds `ed.mut.RLock()` while it calls
-`h.OnEvent(event)`, and `sync.RWMutex` isn't re-entrant: a handler that
-calls back into `Register`, `RegisterForKeyPrefix`, `Unregister` or
-`Clean` (all of which take `Lock`) wedges it for good. The RLock waits
-on OnEvent, OnEvent waits on Lock, and Lock waits on the first RLock.
-Since the config manager fans every config change through this one
-dispatcher, one self-registering handler is enough to stall config
-updates process-wide.
-
-There's a second, quieter bug in `Get`. It returns `ed.registry[key]`
-without copying, and `Register`'s `ed.registry[key] = append(v,
-handler)` writes into that same backing array whenever the group still
-has spare capacity. A caller appending to (or even just reslicing) a
-slice it got from `Get` races with concurrent registrations — `go test
--race` flags it.
-
-The fix itself is small: `Dispatch` snapshots the matching handlers
-under the r
-
-**File**: `internal/querycoordv2/collection_usage.go` (modified, +6/-0)
+**File**: `internal/querynodev2/delegator/delta_forward.go` (modified, +38/-29)
 ```diff
-@@ -62,6 +62,7 @@ type collectionUsageManager struct {
- 	s  *Server
- 	mu sync.Mutex
+@@ -20,6 +20,7 @@ import (
+ 	"context"
+ 	"fmt"
+ 	"runtime"
++	"sync"
+ 	"time"
  
-+	closed              bool
- 	enabled             bool
- 	lastActiveUnixNanos map[int64]int64
- 	configWatcher       config.EventHandler
-@@ -105,6 +106,10 @@ func newCollectionUsageManager(s *Server) *collectionUsageManager {
- func (m *collectionUsageManager) refreshConfig() {
- 	params := paramtable.Get()
- 	m.mu.Lock()
-+	if m.closed {
-+		m.mu.Unlock()
+ 	"github.com/cockroachdb/errors"
+@@ -191,8 +192,26 @@ func (sd *shardDelegator) getLevel0Deltalogs(partitionID int64) []*datapb.FieldB
+ 	return deltalogs
+ }
+ 
++// failedSealedDeletes collects worker results until all delete RPCs have finished.
++type failedSealedDeletes struct {
++	mu     sync.Mutex
++	byNode map[int64][]int64
++}
++
++func (f *failedSealedDeletes) add(nodeID int64, segmentIDs []int64) {
++	if len(segmentIDs) == 0 {
 +		return
 +	}
- 	autoReleaseEnabled := params.QueryCoordCfg.AutoReleaseEnabled.GetAsBool()
- 	autoLoadEnabled := params.ProxyCfg.EnableAutoLoad.GetAsBool()
- 	misconfigured := autoReleaseEnabled && !autoLoadEnabled
-@@ -188,6 +193,7 @@ func (m *collectionUsageManager) close() {
- 	params.Unwatch(params.QueryCoordCfg.AutoReleaseEnabled.Key, m.configWatcher)
- 	params.Unwatch(params.ProxyCfg.EnableAutoLoad.Key, m.configWatcher)
- 	m.mu.Lock()
-+	m.closed = true
- 	m.enabled = false
- 	m.resetUsageLocked()
- 	m.mu.Unlock()
-```
-
-**File**: `internal/querycoordv2/collection_usage_test.go` (modified, +7/-0)
-```diff
-@@ -301,6 +301,13 @@ func TestCollectionUsageHotEnableAndScanInterval(t *testing.T) {
- 	require.Len(t, dispatcher.Get(enabledKey), enabledWatchers)
- 	require.Len(t, dispatcher.Get(autoLoadKey), autoLoadWatchers)
- 	require.Len(t, dispatcher.Get(intervalKey), intervalWatchers)
-+
-+	// A dispatch may have copied the watcher before close unregistered it.
-+	manager.configWatcher.OnEvent(nil)
-+	manager.mu.Lock()
-+	enabled := manager.enabled
-+	manager.mu.Unlock()
-+	require.False(t, enabled, "a delayed callback must not re-enable a closed manager")
- }
- 
- func TestCollectionUsageFeatureGatesClearActivityAndRestartTTI(t *testing.T) {
-```
-
-**File**: `internal/views/coord/balancer/config_source.go` (modified, +9/-0)
-```diff
-@@ -97,9 +97,13 @@ func (b *DefaultBalancer) watchBalanceConfig(ctx context.Context, params *paramt
- 	}
- 
- 	var mu sync.Mutex
-+	stopped := false
- 	refresh := func() {
- 		mu.Lock()
- 		defer mu.Unlock()
-+		if stopped {
-+			return
-+		}
- 		value, valid := readBalanceConfig(params)
- 		if !valid {
- 			mlog.Warn(ctx, "invalid QueryView balance configuration; retaining last valid configuration")
-@@ -115,6 +119,11 @@ func (b *DefaultBalancer) watchBalanceConfig(ctx context.Context, params *paramt
- 	}
- 	refresh()
- 	return func() {
-+		// Wait for an active refresh and disable callbacks still queued in
-+		// a dispatcher snapshot.
-+		mu.Lock()
-+		stopped = true
-+		mu.Unlock()
- 		for _, key := range keys {
- 			params.Unwatch(key, handler)
- 		}
-```
-
-**File**: `internal/views/coord/balancer/config_source_test.go` (modified, +45/-0)
-```diff
-@@ -13,6 +13,7 @@ import (
- 	balancercache "github.com/milvus-io/milvus/internal/views/coord/balancer/cache"
- 	"github.com/milvus-io/milvus/internal/views/coord/coordview"
- 	"github.com/milvus-io/milvus/internal/views/qviews"
-+	"github.com/milvus-io/milvus/pkg/v3/config"
- 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
- )
- 
-@@ -189,6 +190,50 @@ func TestBalanceConfigConcurrentUpdates(t *testing.T) {
- 	require.Equal(t, int64(6000), got.TargetLogicalSizePerNode)
- }
- 
-+func TestBalanceConfigStopSkipsPendingRefresh(t *testing.T) {
-+	base := paramtable.NewBaseTable(paramtable.SkipRemote(true), paramtable.SkipEnv(true), paramtable.Files([]string{}))
-+	require.NoError(t, base.Save("localStorage.path", t.TempDir()))
-+	p := &paramtable.ComponentParam{}
-+	p.Init(base)
-+	c := balancercache.New(nil)
-+	b := NewDefaultBalancer(c, nil, nil, nil)
-+	key := p.QueryViewCfg.BalancerShardBatchSize.Key
-+
-+	entered := make(chan struct{})
-+	resume := make(chan struct{})
-+	release := sync.OnceFunc(func() { close(resume) })
-+	defer release()
-+	// Block after Dispatch takes its snapshot, before the balance watcher runs.
-+	p.Watch(key, config.NewHandler("block-balance-refresh", func(*config.Event) {
-+		close(entered)
-+		<-resume
-+	}))
-+	stop := b.watchBalanceConfig(t.Context(), p)
-+	previous := c.GetBalanceConfig()
-+
-+	saved := make(chan error, 1)
-+	go func() { saved <- p.Save(key, "8") }()
-+	select {
-+	case <-entered:
-+	case err := <-saved:
-+		t.Fatalf("config change did not reach the blocking handler: %v", err)
++	f.mu.Lock()
++	defer f.mu.Unlock()
++	if f.byNode == nil {
++		f.byNode = make(map[int64][]int64)
 +	}
-+
-+	stopped := make(chan struct{})
-+	go func() {
-+		stop()
-+		close(stopped)
-+	}()
-+	select {
-+	case <-stopped:
-+	case <-time.After(5 * time.Second):
-+		t.Fatal("stop did not return while the earlier handler was blocked")
-+	}
-+	release()
-+	require.NoError(t, <-saved)
-+	require.Same(t, previous, c.GetBalanceConfig(), "a pending refresh must not publish after stop")
++	f.byNode[nodeID] = append(f.byNode[nodeID], segmentIDs...)
 +}
 +
- func TestBalanceConfigRejectsZeroAndOverflowWeightSum(t *testing.T) {
- 	p := newBalanceParams()
- 	c := balancercache.New(nil)
-```
-
-**File**: `pkg/config/event_dispatcher.go` (modified, +8/-3)
-```diff
-@@ -16,6 +16,7 @@
- package config
+ func (sd *shardDelegator) forwardStreamingByBF(ctx context.Context, deleteData []*DeleteData) {
+-	offlineSegments := typeutil.NewConcurrentSet[int64]()
++	var failures failedSealedDeletes
  
- import (
-+	"slices"
- 	"strings"
- 	"sync"
- )
-@@ -36,13 +37,12 @@ func NewEventDispatcher() *EventDispatcher {
- func (ed *EventDispatcher) Get(key string) []EventHandler {
- 	ed.mut.RLock()
- 	defer ed.mut.RUnlock()
--	return ed.registry[formatKey(key)]
-+	return slices.Clone(ed.registry[formatKey(key)])
- }
- 
- func (ed *EventDispatcher) Dispatch(event *Event) {
--	ed.mut.RLock()
--	defer ed.mut.RUnlock()
- 	realKey := formatKey(event.Key)
-+	ed.mut.RLock()
- 	hs := append([]EventHandler(nil), ed.registry[realKey]...)
- 	// Dispatch prefix handlers in addition to exact-key handlers.
- 	for _, v := range ed.keyPrefix {
-@@ -52,6 +52,9 @@ func (ed *EventDispatcher) Dispatch(event *Event) {
+ 	// Pin segments first to protect candidates from being released during BF check
+ 	sealed, growing, version := sd.distribution.PinOnlineSegments()
+@@ -232,17 +251,18 @@ func (sd *shardDelegator) forwardStreamingByBF(ctx context.Context, deleteData [
+ 			worker, err := sd.workerManager.GetWorker(ctx, entry.NodeID)
+ 			if err != nil {
+ 				mlog.Warn(ctx, "failed to get worker",
+-					mlog.FieldNodeID(paramtable.GetNodeID()),
++					mlog.FieldNodeID(entry.NodeID),
+ 					mlog.Err(err),
+ 				)
+ 				// skip if node down
+ 				// delete will be processed after loaded again
+ 				return nil
  			}
- 		}
+-			offlineSegments.Upsert(sd.applyDelete(ctx, entry.NodeID, worker, func(segmentID int64) (DeleteData, bool) {
++			failed := sd.applyDelete(ctx, entry.NodeID, worker, func(segmentID int64) (DeleteData, bool) {
+ 				data, ok := delRecords[segmentID]
+ 				return data, ok
+-			}, entry.Segments, querypb.DataScope_Historical)...)
++			}, entry.Segments, querypb.DataScope_Historical)
++			failures.add(entry.NodeID, failed)
+ 			return nil
+ 		})
  	}
-+	// OnEvent may call back into Register/Unregister, which need ed.mut.Lock,
-+	// so it has to run after the read lock is released.
-+	ed.mut.RUnlock()
- 	for _, h := range hs {
- 		h.OnEvent(event)
+@@ -257,10 +277,10 @@ func (sd *shardDelegator) forwardStreamingByBF(ctx context.Context, deleteData [
+ 				// panic here, local worker shall not have error
+ 				panic(err)
+ 			}
+-			offlineSegments.Upsert(sd.applyDelete(ctx, paramtable.GetNodeID(), worker, func(segmentID int64) (DeleteData, bool) {
++			sd.applyDelete(ctx, paramtable.GetNodeID(), worker, func(segmentID int64) (DeleteData, bool) {
+ 				data, ok := delRecords[segmentID]
+ 				return data, ok
+-			}, growing, querypb.DataScope_Streaming)...)
++			}, growing, querypb.DataScope_Streaming)
+ 			return nil
+ 		})
  	}
-@@ -84,6 +87,8 @@ func (ed *EventDispatcher) RegisterForKeyPrefix(keyPrefix string, handler EventH
- 	ed.keyPrefix = append(ed.keyPrefix, keyPrefix)
- }
+@@ -269,11 +289,7 @@ func (sd *shardDelegator) forwardStreamingByBF(ctx context.Context, deleteData [
+ 	forwardDeleteCost := time.Since(start)
  
-+// Unregister removes the handler from future dispatch snapshots. A dispatch
-+// that already copied the handler may still invoke it.
- func (ed *EventDispatcher) Unregister(key string, handler EventHandler) {
- 	ed.mut.Lock()
- 	defer ed.mut.Unlock()
+ 	sd.distribution.Unpin(version)
+-	offlineSegIDs := offlineSegments.Collect()
+-	if len(offlineSegIDs) > 0 {
+-		mlog.Warn(ctx, "failed to apply delete, mark segment offline", mlog.Int64s("offlineSegments", offlineSegIDs))
+-		sd.markSegmentOffline(offlineSegIDs...)
+-	}
++	sd.distribution.markOfflineSegmentsByNode(failures.byNode)
+ 
+ 	metrics.QueryNodeApplyBFCost.WithLabelValues("ProcessDelete", paramtable.GetStringNodeID()).Observe(float64(bfCost.Microseconds()) / 1000.0)
+ 	metrics.QueryNodeForwardDeleteCost.WithLabelValues("ProcessDelete", paramtable.GetStringNodeID()).Observe(float64(forwardDeleteCost.Microseconds()) / 1000.0)
+@@ -287,7 +303,7 @@ func (sd *shardDelegator) forwardStreamingDirect(ctx context.Context, deleteData
+ 		return delData.PartitionID
+ 	})
+ 
+-	offlineSegments := typeutil.NewConcurrentSet[int64]()
++	var failures failedSealedDeletes
+ 	eg, ctx := errgroup.WithContext(ctx)
+ 
+ 	for partitionID, group := range groups {
+@@ -320,7 +336,8 @@ func (sd *shardDelegator) forwardStreamingDirect(ctx context.Context, deleteData
+ 				})
+ 
+ 				eg.Go(func() error {
+-					offlineSegments.Upsert(sd.applyDeleteBatch(ctx, entry.NodeID, worker, group, segments, querypb.DataScope_Historical)...)
++					failed := sd.applyDeleteBatch(ctx, entry.NodeID, worker, group, segments, querypb.DataScope_Historical)
++					failures.add(entry.NodeID, failed)
+ 					return nil
+ 				})
+ 			}
+@@ -336,7 +353,7 @@ func (sd *shardDelegator) forwardStreamingDirect(ctx context.Context, deleteData
+ 					panic(err)
+ 				}
+ 				eg.Go(func() error {
+-					offlineSegments.Upsert(sd.applyDeleteBatch(ctx, paramtable.GetNodeID(), worker, group, growing, querypb.DataScope_Streaming)...)
++					sd.applyDeleteBatch(ctx, paramtable.GetNodeID(), worker, group, growing, querypb.DataScope_Streaming)
+ 					return nil
+ 				})
+ 			}
+@@ -347,11 +364,7 @@ func (sd *shardDelegator) forwardStreamingDirect(ctx context.Context, deleteData
+ 	_ = eg.Wait()
+ 	forwardDeleteCost := time.Since(start)
+ 
+-	offlineSegIDs := offlineSegments.Collect()
+-	if len(offlineSegIDs) > 0 {
+-		mlog.Warn(ctx, "failed to apply delete, mark segment offline", mlog.Int64s("offlineSegments", offlineSegIDs))
+-		sd.markSegmentOffline(offlineSegIDs...)
+-	}
++	sd.distribution.markOfflineSegmentsByNode(failures.byNode)
+ 
+ 	metrics.QueryNodeForwardDeleteCost.WithLabelValues("ProcessDelete", paramtabl
 ```
 
-**File**: `pkg/config/event_dispatcher_test.go` (modified, +79/-0)
+**File**: `internal/querynodev2/delegator/delta_forward_test.go` (modified, +249/-0)
 ```diff
-@@ -17,7 +17,9 @@
- package config
- 
- import (
-+	"sync"
+@@ -20,10 +20,14 @@ import (
+ 	"context"
+ 	"math/rand"
  	"testing"
++	"testing/synctest"
 +	"time"
  
+ 	"github.com/cockroachdb/errors"
  	"github.com/samber/lo"
- 	"github.com/stretchr/testify/suite"
-@@ -149,6 +151,83 @@ func (s *EventDispatcherSuite) TestDispatch() {
- 	})
- }
- 
-+func (s *EventDispatcherSuite) TestDispatchReentrantHandler() {
-+	s.Run("handler_registering_from_onevent_does_not_deadlock", func() {
-+		dispatcher := NewEventDispatcher()
-+		dispatcher.Register("reentrant", NewHandler("handler_1", func(*Event) {
-+			dispatcher.Register("reentrant.next", NewHandler("handler_2", func(*Event) {}))
-+		}))
-+
-+		done := make(chan struct{})
-+		go func() {
-+			defer close(done)
-+			dispatcher.Dispatch(newEvent("test", UpdateType, "reentrant", "b"))
-+		}()
-+
-+		select {
-+		case <-done:
-+		case <-time.After(10 * time.Second):
-+			s.T().Fatal("Dispatch deadlocked on a handler that calls Register")
-+		}
-+
-+		s.ElementsMatch([]string{"handler_2"}, lo.Map(dispatcher.Get("reentrant.next"), func(h EventHandler, _ int) string { return h.GetIdentifier() }))
-+	})
-+
-+	s.Run("handler_unregistering_from_onevent_does_not_deadlock", func() {
-+		dispatcher := NewEventDispatcher()
-+		dispatcher.Register("reentrant_unsub", NewHandler("handler_1", func(*Event) {
-+			dispatcher.Unregister("reentrant_unsub", NewHandler("handler_1", func(*Event) {}))
-+		}))
-+
-+		done := make(chan struct{})
-+		go func() {
-+			defer close(done)
-+			dispatcher.Dispatch(newEvent("test", UpdateType, "reentrant_unsub", "b"))
-+		}()
-+
-+		select {
-+		case <-done:
-+		case <-time.After(10 * time.Second):
-+			s.T().Fatal("Dispatch deadlocked on a handler that calls Unregister")
-+		}
-+
-+		s.Empty(dispatcher.Get("reentrant_unsub"))
-+	})
-+}
-+
-+func (s *EventDispatcherSuite) TestGetReturnedSliceIsolated() {
-+	s.Run("replacing_an_element_does_not_change_registry", func() {
-+		dispatcher := NewEventDispatcher()
-+		dispatcher.Register("iso", NewHandler("handler_1", func(*Event) {}))
-+		handlers := dispatcher.Get("iso")
-+		s.Require().Len(handlers, 1)
-+		handlers[0] = NewHandler("handler_caller", func(*Event) {})
-+
-+		s.ElementsMatch([]string{"handler_1"}, lo.Map(dispatcher.Get("iso"), func(h EventHandler, _ int) string { return h.GetIdentifier() }))
-+	})
-+
-+	s.Run("concurrent_register_and_caller_append_do_not_race", func() {
-+		dispatcher := NewEventDispatcher()
-+		// Register can append in place, regardless of the capacity of the Get copy.
-+		group := make([]EventHandler, 1, 2)
-+		group[0] = NewHandler("handler_init", func(*Event) {})
-+		dispatcher.registry["race"] = group
-+		handlers := dispatcher.Get("race")
-+
-+		var wg sync.WaitGroup
-+		wg.Add(2)
-+		go func() {
-+			defer wg.Done()
-+			dispatcher.Register("race", NewHandler("handler_concurrent", func(*Event) {}))
-+		}()
-+		go func() {
-+			defer wg.Done()
-+			_ = append(handlers, NewHandler("handler_caller", func(*Event) {}))
-+		}()
-+		wg.Wait()
-+	})
-+}
-+
- func TestEventDispatcher(t *testing.T) {
- 	suite.Run(t, new(EventDispatcherSuite))
- }
-```
-
----
-
-### Incident Patch 3: `8d9e70b8` (2026-12-04)
-**Commit Message**: fix: honor boost function_score on hybrid search sub-requests (#55379)
-
-issue: #52956
-
-Carries forward #53055 (closed by the stale bot), rebased onto the
-current `internal/proxy/dql` layout. Co-authored with @elyar1124.
-
-## Problem
-
-In `HybridSearch`, each sub-request (`AnnSearchRequest`) can carry its
-own `function_score`, such as a `boost`. The proxy dropped it when
-converting to `SubSearchRequest`, which has no `function_score` field,
-so the boost was silently ignored.
-
-## Solution
-
-- **Keep the score next to its sub-search.** `NewHybridSearchTask`
-converts the request and stores each sub-request's `function_score`
-paired with its `SubSearchRequest`. No parallel slices. The pairing is
-checked by pointer and count before use, and a mismatch returns an
-internal error.
-- **Use it when planning.** `tryGeneratePlan` now takes the
-`function_score` to plan with. A sub-request's own score is used if set;
-otherwise the top-level one is used, as before. No proto change is
-needed.
-- **Boost only.** Other reranker types (decay, model, weighted, rrf,
-...) on a sub-request return `ParameterInvalid` instead of being
-ignored. Fusion still belongs to the top-level ranker.
-- **Empty is unset.** A
-
-**File**: `internal/proxy/dql/README.md` (modified, +4/-0)
-```diff
-@@ -94,6 +94,10 @@ func NewQueryTask(node taskmodel.TaskNode, ctx context.Context,
- func NewGetStatisticsTask(node taskmodel.TaskNode, ctx context.Context,
-     request *milvuspb.GetStatisticsRequest, tr *timerecord.TimeRecorder) *GetStatisticsTask
- 
-+func NewHybridSearchTask(ctx context.Context, node taskmodel.TaskNode,
-+    sched *scheduler.TaskScheduler, request *milvuspb.HybridSearchRequest,
-+    optimizedSearch bool, tr *timerecord.TimeRecorder) (*SearchTask, *milvuspb.SearchRequest)
-+
- func ConvertHybridSearchToSearch(req *milvuspb.HybridSearchRequest) *milvuspb.SearchRequest
- func PickFieldData(ids *schemapb.IDs, pkOffset map[any]int,
-     fields []*schemapb.FieldData, schema *schemapb.CollectionSchema,
-```
-
-**File**: `internal/proxy/dql/search_util.go` (modified, +23/-1)
-```diff
-@@ -1345,7 +1345,24 @@ func getGroupScorerStr(params []*commonpb.KeyValuePair) string {
- 	return groupScorerStr
- }
- 
-+// hybridSubSearch pairs a converted sub-search with the function_score of the
-+// HybridSearch sub-request it was built from. milvuspb.SubSearchRequest has no
-+// function_score field, so the score travels next to the sub-search it belongs
-+// to instead of in a second index-aligned slice.
-+type hybridSubSearch struct {
-+	request       *milvuspb.SubSearchRequest
-+	functionScore *schemapb.FunctionScore
-+}
-+
-+// ConvertHybridSearchToSearch folds a HybridSearchRequest into the advanced
-+// SearchRequest shape. It drops each sub-request's function_score, which
-+// SubSearchRequest cannot carry; NewHybridSearchTask keeps it.
- func ConvertHybridSearchToSearch(req *milvuspb.HybridSearchRequest) *milvuspb.SearchRequest {
-+	ret, _ := convertHybridSearch(req)
-+	return ret
-+}
-+
-+func convertHybridSearch(req *milvuspb.HybridSearchRequest) (*milvuspb.SearchRequest, []hybridSubSearch) {
- 	ret := &milvuspb.SearchRequest{
- 		Base:                  req.GetBase(),
- 		DbName:                req.GetDbName(),
-@@ -1366,6 +1383,7 @@ func ConvertHybridSearchToSearch(req *milvuspb.HybridSearchRequest) *milvuspb.Se
- 		FunctionChains:        req.GetFunctionChains(),
- 	}
- 
-+	subSearches := make([]hybridSubSearch, 0, len(req.GetRequests()))
- 	for _, sub := range req.GetRequests() {
- 		subReq := &milvuspb.SubSearchRequest{
- 			Dsl:                sub.GetDsl(),
-@@ -1377,8 +1395,12 @@ func ConvertHybridSearchToSearch(req *milvuspb.HybridSearchRequest) *milvuspb.Se
- 			FunctionChains:     sub.GetFunctionChains(),
- 		}
- 		ret.SubReqs = append(ret.SubReqs, subReq)
-+		subSearches = append(subSearches, hybridSubSearch{
-+			request:       subReq,
-+			functionScore: sub.GetFunctionScore(),
-+		})
- 	}
--	return ret
-+	return ret, subSearches
- }
- 
- func getMetricType(toReduceResults []*internalpb.SearchResults) string {
-```
-
-**File**: `internal/proxy/dql/task_search.go` (modified, +90/-2)
-```diff
-@@ -37,6 +37,7 @@ import (
- 	"github.com/milvus-io/milvus/internal/util/function/chain"
- 	"github.com/milvus-io/milvus/internal/util/function/embedding"
- 	"github.com/milvus-io/milvus/internal/util/function/models"
-+	"github.com/milvus-io/milvus/internal/util/function/rerank"
- 	"github.com/milvus-io/milvus/internal/util/grpcclient"
- 	"github.com/milvus-io/milvus/internal/util/reduce"
- 	searchreducestream "github.com/milvus-io/milvus/internal/util/searchutil/reduce_stream"
-@@ -169,6 +170,10 @@ type SearchTask struct {
- 
- 	hybridSubSearchInfos []hybridSubSearchInfo
- 	hybridElementLevel   bool
-+	// hybridSubSearches carries each HybridSearch sub-request's function_score
-+	// next to the converted sub-search. Nil for tasks not built from a
-+	// HybridSearchRequest.
-+	hybridSubSearches []hybridSubSearch
- 
- 	chMgr channelmgr.ChannelsMgr
- }
-@@ -232,6 +237,72 @@ func NewSearchTask(ctx context.Context, node taskmodel.TaskNode, sched *schedule
- 	}
- }
- 
-+// NewHybridSearchTask constructs a search task for a HybridSearchRequest. Unlike
-+// ConvertHybridSearchToSearch followed by NewSearchTask, it keeps each
-+// sub-request's function_score so the sub-search plan can apply it. It also
-+// returns the converted SearchRequest the task runs.
-+func NewHybridSearchTask(ctx context.Context, node taskmodel.TaskNode, sched *scheduler.TaskScheduler, request *milvuspb.HybridSearchRequest, optimizedSearch bool, tr *timerecord.TimeRecorder) (*SearchTask, *milvuspb.SearchRequest) {
-+	searchRequest, subSearches := convertHybridSearch(request)
-+	task := NewSearchTask(ctx, node, sched, searchRequest, optimizedSearch, false, tr)
-+	task.hybridSubSearches = subSearches
-+	return task, searchRequest
-+}
-+
-+// hybridSubFunctionScore returns the function_score of the HybridSearch
-+// sub-request that sub-search[index] was converted from.
-+func (t *SearchTask) hybridSubFunctionScore(index int, subReq *milvuspb.SubSearchRequest) (*schemapb.FunctionScore, error) {
-+	if t.hybridSubSearches == nil {
-+		return nil, nil
-+	}
-+	if len(t.hybridSubSearches) != len(t.request.GetSubReqs()) || t.hybridSubSearches[index].request != subReq {
-+		// Both come from one pass over HybridSearchRequest.requests; a mismatch
-+		// means something rebuilt SubReqs after conversion.
-+		return nil, merr.WrapErrServiceInternalMsg(
-+			"sub-search[%d] is not paired with its hybrid search sub-request", index)
-+	}
-+	functionScore := t.hybridSubSearches[index].functionScore
-+	if len(functionScore.GetFunctions()) == 0 {
-+		// An empty function_score was a no-op before sub-request boost was
-+		// supported. Keep it a no-op so clients that send an empty message
-+		// instead of omitting the field keep working.
-+		return nil, nil
-+	}
-+	return functionScore, nil
-+}
-+
-+// validateHybridSubFunctionScore checks the function_score set on one
-+// HybridSearch sub-request. Only boost is supported there: it is applied to the
-+// sub-search hits on the QueryNode before fusion. Other rerankers would be
-+// dropped, because the proxy reranks with the top-level ranker only.
-+func validateHybridSubFunctionScore(index int, functionScore *schemapb.FunctionScore, subReq *milvuspb.SubSearchRequest, topLevel *schemapb.FunctionScore) error {
-+	for i, function := range functionScore.GetFunctions() {
-+		if function == nil {
-+			return merr.WrapErrParameterInvalidMsg(
-+				"sub-search[%d] function_score function[%d] is nil", index, i)
-+		}
-+		if name := rerank.GetRerankName(function); name != rerank.BoostName {
-+			return merr.WrapErrParameterInvalidMsg(
-+				"sub-search[%d] function_score only supports the boost reranker, got %q; set fusion and other rerankers in the top-level function_score", index, name)
-+		}
-+	}
-+	// QueryNode requires boost scorers and querynode_function_chains to be
-+	// mutually exclusive within one plan.
-+	if len(subReq.GetFunctionChains()) > 0 {
-+		return merr.WrapErrParameterInvalidMsg(
-+			"sub-search[%d] function_score cannot be used with function_chains", index)
-+	}
-+	// A boost in the top-level function_score is applied to every sub-search.
-+	// There is no defined order for applying it together with a sub-request's
-+	// own boost, so reject the combination.
-+	for _, function := range topLevel.GetFunctions() {
-+		if function != nil && rerank.GetRerankName(function) == rerank.BoostName {
-+			return merr.WrapErrParameterInvalidMsg(
-+				"sub-search[%d] function_score cannot be used when the top-level function_score contains a boost function", index)
-+		}
-+	}
-+	return nil
-+}
-+
- // Result returns the search result after execution.
- func (t *SearchTask) Result() *milvuspb.SearchResults {
- 	return t.result
-@@ -742,13 +813,28 @@ func (t *SearchTask) initAdvancedSearchRequest(ctx context.Context) error {
- 			return merr.WrapErrParameterInvalidMsg(
- 				"sub-search[%d] function chains only support L0 and L1 stages", index)
- 		}
-+		// The sub-search plan takes its boost scorers from the sub-request's
-+		// own function_score when set, otherwise from the top-level one.
-+		planFuncti
-```
-
-**File**: `internal/proxy/dql/task_search_hybrid_sub_function_score_test.go` (added, +444/-0)
-```diff
-@@ -0,0 +1,444 @@
-+// Licensed to the LF AI & Data foundation under one
-+// or more contributor license agreements. See the NOTICE file
-+// distributed with this work for additional information
-+// regarding copyright ownership. The ASF licenses this file
-+// to you under the Apache License, Version 2.0 (the
-+// "License"); you may not use this file except in compliance
-+// with the License. You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package dql
-+
-+import (
-+	"context"
-+	"testing"
-+
 +	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/mock"
 +	"github.com/stretchr/testify/require"
-+	"go.opentelemetry.io/otel/trace"
-+	"google.golang.org/protobuf/proto"
-+
-+	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
-+	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
-+	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
-+	"github.com/milvus-io/milvus/pkg/v3/common"
-+	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
-+	"github.com/milvus-io/milvus/pkg/v3/proto/planpb"
-+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
-+	"github.com/milvus-io/milvus/pkg/v3/util/metric"
-+	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-+	"github.com/milvus-io/milvus/pkg/v3/util/timerecord"
-+)
-+
-+const subBoostTestCollection = "hybrid_sub_boost"
-+
-+func subBoostTestSchema() *schemapb.CollectionSchema {
-+	return &schemapb.CollectionSchema{
-+		Name: subBoostTestCollection,
-+		Fields: []*schemapb.FieldSchema{
-+			{FieldID: 100, Name: "pk", DataType: schemapb.DataType_Int64, IsPrimaryKey: true},
-+			{FieldID: 101, Name: "tag", DataType: schemapb.DataType_VarChar, TypeParams: []*commonpb.KeyValuePair{{Key: common.MaxLengthKey, Value: "8"}}},
-+			{FieldID: 102, Name: "vec", DataType: schemapb.DataType_FloatVector, TypeParams: []*commonpb.KeyValuePair{{Key: common.DimKey, Value: "4"}}},
-+		},
-+	}
+ 	"github.com/stretchr/testify/suite"
+ 
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
+@@ -37,6 +41,7 @@ import (
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/querypb"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/segcorepb"
++	"github.com/milvus-io/milvus/pkg/v3/util/lifetime"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/metric"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
+@@ -277,6 +282,250 @@ func (s *StreamingForwardSuite) TestDirectStreamingForward() {
+ 	s.ElementsMatch([]int64{100, 101, 102}, deletedSegment.Collect())
+ }
+ 
++func (s *StreamingForwardSuite) TestBFDeleteFailureChecksSegmentOwner() {
++	s.checkDeleteFailureOwner(StreamingForwardPolicyBF)
 +}
 +
-+// boostFunctionScore is the per-sub-request ranker from the #52956 repro:
-+// rows with tag == "vip" get their sub-search score multiplied by 100.
-+func boostFunctionScore() *schemapb.FunctionScore {
-+	return &schemapb.FunctionScore{Functions: []*schemapb.FunctionSchema{
-+		rerankFunction("boost", map[string]string{"filter": `tag == "vip"`, "weight": "100"}),
-+	}}
++func (s *StreamingForwardSuite) TestDirectDeleteFailureChecksSegmentOwner() {
++	s.checkDeleteFailureOwner(StreamingForwardPolicyDirect)
 +}
 +
-+func weightedFunctionScore() *schemapb.FunctionScore {
-+	return &schemapb.FunctionScore{Functions: []*schemapb.FunctionSchema{
-+		rerankFunction("weighted", map[string]string{"weights": "[0.5, 0.5]", "norm_score": "true"}),
-+	}}
-+}
++func (s *StreamingForwardSuite) checkDeleteFailureOwner(policy string) {
++	key := paramtable.Get().QueryNodeCfg.StreamingDeltaForwardPolicy.Key
++	paramtable.Get().Save(key, policy)
++	defer paramtable.Get().Reset(key)
 +
-+func rerankFunction(name string, params map[string]string) *schemapb.FunctionSchema {
-+	function := &schemapb.FunctionSchema{
-+		Type:   schemapb.FunctionType_Rerank,
-+		Params: []*commonpb.KeyValuePair{{Key: "reranker", Value: name}},
-+	}
-+	for key, value := range params {
-+		function.Params = append(function.Params, &commonpb.KeyValuePair{Key: key, Value: value})
-+	}
-+	return function
-+}
-+
-+// newSubBoostHybridRequest returns a two-leg hybrid search fused by a top-level
-+// weighted ranker. Callers attach sub-request function scores.
-+func newSubBoostHybridRequest(t *testing.T) *milvuspb.HybridSearchRequest {
-+	t.Helper()
-+	placeholder, err := proto.Marshal(&commonpb.PlaceholderGroup{Placeholders: []*commonpb.PlaceholderValue{{
-+		Tag: "$0", Type: commonpb.PlaceholderType_FloatVector, Values: [][]byte{make([]byte, 16)},
-+	}}})
-+	require.NoError(t, err)
-+	request := &milvuspb.HybridSearchRequest{
-+		CollectionName: subBoostTestCollection,
-+		RankParams:     []*commonpb.KeyValuePair{{Key: LimitKey, Value: "5"}},
-+		FunctionScore:  weightedFunctionScore(),
-+	}
-+	for range 2 {
-+		request.Requests = append(request.Requests, &milvuspb.SearchRequest{
-+			Nq:          1,
-+			SearchInput: &milvuspb.SearchRequest_PlaceholderGroup{PlaceholderGroup: placeholder},
-+			SearchParams: []*commonpb.KeyValuePair{
-+				{Key: AnnsFieldKey, Value: "vec"},
-+				{Key: TopKKey, Value: "5"},
-+				{Key: common.MetricTypeKey, Value: metric.IP},
-+				{Key: ParamsKey, Value: `{}`},
-+			},
++	localNode := paramtable.GetNodeID()
++	const flushedSegment int64 = 101
++	dist := s.delegator.distribution
++	// Both copies are on the local worker during handoff. Only the growing delete fails.
++	dist.AddGrowing(SegmentEntry{
++		NodeID: localNode, SegmentID: flushedSegment, PartitionID: 1,
++		Candidate: pkoracle.NewCandidateKey(flushedSegment, 1, commonpb.SegmentState_Growing),
++	})
++	dist.AddDistributions(SegmentEntry{
++		NodeID: localNode, SegmentID: flushedSegment, PartitionID: 1, Version: 2,
++		Candidate: pkoracle.NewCandidateKey(flushedSegment, 1, commonpb.SegmentState_Sealed),
++	})
++	local := cluster.NewMockWorker(s.T())
++	s.workerManager.EXPECT().GetWorker(mock.Anything, localNode).Return(local, nil).Twice()
++	failing := cluster.NewMockWorker(s.T())
++	failedSegments := map[int64]int64{102: 2, 103: 3}
++	rows := map[int64]int64{flushedSegment: 1}
++	for segmentID, nodeID := range failedSegments {
++		rows[segmentID] = 1
++		dist.AddDistributions(SegmentEntry{
++			NodeID: nodeID, SegmentID: segmentID, PartitionID: 1,
++			Candidate: pkoracle.NewCandidateKey(segmentID, 1, commonpb.SegmentState_Sealed),
 +		})
++		s.workerManager.EXPECT().GetWorker(mock.Anything, nodeID).Return(failing, nil).Once()
 +	}
-+	return request
++	withScope := func(scope querypb.DataScope) any {
++		return mock.MatchedBy(func(req interface{ GetScope() querypb.DataScope }) bool { return req.GetScope() == scope })
++	}
++	if policy == StreamingForwardPolicyBF {
++		local.EXPECT().Delete(mock.Anything, withScope(querypb.DataScope_Historical)).Return(nil).Once()
++		local.EXPECT().Delete(mock.Anything, withScope(querypb.DataScope_Streaming)).Return(merr.ErrNodeNotFound).Once()
++		failing.EXPECT().Delete(mock.Anything, withScope(querypb.DataScope_Historical)).Return(merr.ErrNodeNotFound).Twice()
++	} else {
++		local.EXPECT().DeleteBatch(mock.Anything, withScope(querypb.DataScope_Historical)).Return(&querypb.DeleteBatchResponse{}, nil).Once()
++		local.EXPECT().DeleteBatch(mock.Anything, withScope(querypb.DataScope_Streaming)).
++			Return(&querypb.DeleteBatchResponse{
++				FailedIds: []int64{flushedSegment}, FailedStatuses: []*commonpb.Status{merr.Status(merr.ErrIoPermissionDenied)},
++			}, nil).Once()
++		failing.EXPECT().DeleteBatch(mock.Anything, withScope(querypb.DataScope_Historical)).
++			RunAndReturn(func(_ context.Context, req *querypb.DeleteBatchRequest) (*querypb.DeleteBatchResponse, error) {
++				return &querypb.DeleteBatchResponse{
++					FailedIds: req.GetSegmentIds(), FailedStatuses: []*commonpb.Status{merr.Status(merr.ErrIoPermissionDenied)},
++				}, nil
++			}).Twice()
++	}
++
++	dist.SyncTargetVersion(&querypb.SyncAction{
++		TargetVersion: 1, SealedInTarget: lo.Keys(rows), SealedSegmentRowCount: rows,
++	}, []int64{1})
++	previousSnapshot := dist.current.Load()
++	var notifiedVersions []int64
++	dist.leaderViewUpdatedCallback = func(string) {
++		notifiedVersions = append(notifiedVersions, dist.current.Load().version)
++	}
++	s.delegator.ProcessDelete([]*DeleteData{{
++		PartitionID: 1, PrimaryKeys: []storage.PrimaryKey{storage.NewInt64PrimaryKey(10)},
++		Timestamps: []uint64{10}, RowCount: 1,
++	}}, 10)
++	flushed := dist.sealedSegments[flushedSegment]
++	s.Equal(localNode, flushed.NodeID)
++	s.EqualValues(2, flushed.Version)
++	s.False(flushed.Offline)
++	for segmentID := range failedSegments {
++		s.True(dist.sealedSegments[segmentID].Offline)
++	}
++	currentVersion := dist.current.Load().version
++	s.Equal(previousSnapshot.version+1, currentVersion)
++	s.Equal([]int64{currentVersion}, notifiedVersions)
 +}
 +
-+// newSubBoostSearchTask builds the task the way NewHybridSearchTask does,
-+// without a proxy node, and runs initAdvancedSearchRequest.
-+func newSubBoostSearchTask(t *testing.T, request *milvuspb.HybridSearchRequest) (*SearchTask, error) {
-+	t.Helper()
-+	searchRequest, subSearches := convertHybridSearch(request)
-+	task := &SearchTask{
-+		ctx:               context.Background(),
-+		collectionName:    subBoostTestCollection,
-+		SearchRequest:     &internalpb.SearchRequest{Base: &commonpb.MsgBase{Timestamp: 1}, CollectionID: 1, PartitionIDs: []int64{1}, IsAdvanced: true, Nq: 1},
-+		request:           searchRequest,
-+		hybridSubSearches: subSearches,
-+		schema:            mustNewSchemaInf
++func TestDeleteWaitsForSiblingFailures(t *testing.T) {
++	for _, polic
 ```
 
-**File**: `internal/proxy/dql/task_search_namespace_test.go` (modified, +2/-2)
+**File**: `internal/querynodev2/delegator/distribution.go` (modified, +29/-14)
 ```diff
-@@ -46,7 +46,7 @@ func TestSearchTask_PlanNamespace_AfterPreExecute(t *testing.T) {
+@@ -428,28 +428,43 @@ func (d *distribution) AddGrowing(entries ...SegmentEntry) {
+ 	d.mut.Unlock()
+ }
  
- 		// Capture plan to verify namespace by mocking tryGeneratePlan
- 		var capturedPlan *planpb.PlanNode
--		mockTestTo(t, (*SearchTask).tryGeneratePlan, func(_ *SearchTask, _ []*commonpb.KeyValuePair, _ string, _ map[string]*schemapb.TemplateValue, _ *planparserv2.MembershipPreflightBudget, _ bool) (*planpb.PlanNode, *planpb.QueryInfo, int64, bool, []OrderByField, internalpb.SearchType, error) {
-+		mockTestTo(t, (*SearchTask).tryGeneratePlan, func(_ *SearchTask, _ []*commonpb.KeyValuePair, _ string, _ map[string]*schemapb.TemplateValue, _ *planparserv2.MembershipPreflightBudget, _ *schemapb.FunctionScore, _ bool) (*planpb.PlanNode, *planpb.QueryInfo, int64, bool, []OrderByField, internalpb.SearchType, error) {
- 			capturedPlan = &planpb.PlanNode{}
- 			qi := &planpb.QueryInfo{Topk: 10, MetricType: "L2", QueryFieldId: 101, GroupByFieldId: -1}
- 			return capturedPlan, qi, 0, false, nil, internalpb.SearchType_DEFAULT, nil
-@@ -93,7 +93,7 @@ func TestSearchTask_NamespaceSetsPartitionIDs(t *testing.T) {
- 		mockTest(t, (*metacache.MetaCache).GetPartitions, partitionIDs, nil)
- 		mockTest(t, isIgnoreGrowing, false, nil)
- 		mockTest(t, (*SearchTask).checkNq, int64(1), nil)
--		mockTestTo(t, (*SearchTask).tryGeneratePlan, func(_ *SearchTask, _ []*commonpb.KeyValuePair, _ string, _ map[string]*schemapb.TemplateValue, _ *planparserv2.MembershipPreflightBudget, _ bool) (*planpb.PlanNode, *planpb.QueryInfo, int64, bool, []OrderByField, internalpb.SearchType, error) {
-+		mockTestTo(t, (*SearchTask).tryGeneratePlan, func(_ *SearchTask, _ []*commonpb.KeyValuePair, _ string, _ map[string]*schemapb.TemplateValue, _ *planparserv2.MembershipPreflightBudget, _ *schemapb.FunctionScore, _ bool) (*planpb.PlanNode, *planpb.QueryInfo, int64, bool, []OrderByField, internalpb.SearchType, error) {
- 			plan := &planpb.PlanNode{
- 				Node: &planpb.PlanNode_VectorAnns{
- 					VectorAnns: &planpb.VectorANNS{
+-// AddOffline set segmentIDs to offlines.
+-func (d *distribution) MarkOfflineSegments(segmentIDs ...int64) {
++// MarkOfflineSegments marks sealed segments still owned by the worker whose RPC failed.
++func (d *distribution) MarkOfflineSegments(nodeID int64, segmentIDs []int64) {
++	d.markOfflineSegmentsByNode(map[int64][]int64{nodeID: segmentIDs})
++}
++
++// Publish all failures from a delete batch in the same snapshot.
++func (d *distribution) markOfflineSegmentsByNode(segmentsByNode map[int64][]int64) {
++	if len(segmentsByNode) == 0 {
++		return
++	}
+ 	d.mut.Lock()
+ 	defer d.mut.Unlock()
+ 
+ 	updated := false
+-	for _, segmentID := range segmentIDs {
+-		entry, ok := d.sealedSegments[segmentID]
+-		if !ok {
+-			continue
++	for nodeID, segmentIDs := range segmentsByNode {
++		var marked []int64
++		for _, segmentID := range segmentIDs {
++			entry, ok := d.sealedSegments[segmentID]
++			if !ok || entry.NodeID != nodeID || entry.Offline {
++				continue
++			}
++			entry.Offline = true
++			entry.Version = unreadableTargetVersion
++			entry.NodeID = -1
++			d.sealedSegments[segmentID] = entry
++			marked = append(marked, segmentID)
++		}
++		if len(marked) > 0 {
++			updated = true
++			mlog.Info(context.TODO(), "mark sealed segment offline from distribution",
++				mlog.String("channelName", d.channelName),
++				mlog.FieldNodeID(nodeID),
++				mlog.Int64s("segmentIDs", marked))
+ 		}
+-		updated = true
+-		entry.Offline = true
+-		entry.Version = unreadableTargetVersion
+-		entry.NodeID = -1
+-		d.sealedSegments[segmentID] = entry
+ 	}
+ 
+ 	if updated {
+-		mlog.Info(context.TODO(), "mark sealed segment offline from distribution",
+-			mlog.String("channelName", d.channelName),
+-			mlog.Int64s("segmentIDs", segmentIDs))
+ 		d.genSnapshot()
+ 		d.updateServiceable("MarkOfflineSegments")
+ 	}
 ```
 
-**File**: `internal/proxy/impl.go` (modified, +1/-2)
+**File**: `internal/querynodev2/delegator/distribution_test.go` (modified, +2/-2)
 ```diff
-@@ -3010,8 +3010,7 @@ func (node *Proxy) hybridSearch(ctx context.Context, request *milvuspb.HybridSea
+@@ -729,7 +729,7 @@ func (s *DistributionSuite) TestMarkOfflineSegments() {
+ 			s.dist.leaderViewUpdatedCallback = func(channel string) {
+ 				notifiedChannels = append(notifiedChannels, channel)
+ 			}
+-			s.dist.MarkOfflineSegments(tc.offlines...)
++			s.dist.MarkOfflineSegments(1, tc.offlines)
+ 			s.Equal(tc.serviceable, s.dist.Serviceable())
+ 			if tc.notify {
+ 				s.Equal([]string{s.dist.channelName}, notifiedChannels)
+@@ -1043,7 +1043,7 @@ func TestDistribution_MarkOfflineSegments(t *testing.T) {
+ 	}
  
- 	ctx, sp := otel.Tracer(typeutil.ProxyRole).Start(ctx, "Proxy-HybridSearch")
- 	defer sp.End()
--	newSearchReq := ConvertHybridSearchToSearch(request)
--	qt := NewSearchTask(ctx, node, node.sched, newSearchReq, optimizedSearch, false, tr)
-+	qt, newSearchReq := NewHybridSearchTask(ctx, node, node.sched, request, optimizedSearch, tr)
- 	qt.SetCountFeatures(countFeatures)
+ 	// Mark segments offline
+-	dist.MarkOfflineSegments(1, 2)
++	dist.MarkOfflineSegments(100, []int64{1, 2})
  
- 	succeeded := false
+ 	// Verify the changes
+ 	assert.True(t, dist.sealedSegments[1].Offline)
 ```
 
-**File**: `internal/proxy/tasks_alias.go` (modified, +1/-0)
+**File**: `internal/querynodev2/services.go` (modified, +2/-2)
 ```diff
-@@ -141,6 +141,7 @@ const (
+@@ -1967,8 +1967,8 @@ func (node *QueryNode) DeleteBatch(ctx context.Context, req *querypb.DeleteBatch
+ 		}))
+ 	}
  
- var (
- 	NewSearchTask                            = dql.NewSearchTask
-+	NewHybridSearchTask                      = dql.NewHybridSearchTask
- 	NewQueryTask                             = dql.NewQueryTask
- 	NewGetStatisticsTask                     = dql.NewGetStatisticsTask
- 	NewGetCollectionStatisticsTask           = dql.NewGetCollectionStatisticsTask
+-	// ignore error returned, since error segment is recorded into error map
+-	_ = conc.AwaitAll(futures...)
++	// Wait for every segment to record its result before returning FailedIds.
++	_ = conc.BlockOnAll(futures...)
+ 
+ 	// Carry the typed per-segment failure (index-aligned with failed_ids) so
+ 	// the delegator can distinguish a retryable failure (OOM, transient IO --
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #56434** (2026-12-05): test: [2.6] fix scheduler test calls after the Requery queue split (@zhengbuqian)
+- **PR #56432** (closed): fix: [3.0] Fix StringIndexSort 2GiB+ offset overflow and bounds validation (@zhengbuqian)
+- **PR #56430** (2026-12-05): fix: [hotfix-2.6.24] use size_t for StringIndexSort string section size (@zhengbuqian)
+- **PR #56426** (closed): fix: [2.6] Fix StringIndexSort 2GiB+ offset overflow and bounds validation (@zhengbuqian)
 - **PR #56408** (2026-12-04): fix: guard array Take offset access for Clang (@sijie-ni-0214)
 - **PR #56398** (2026-12-04): enhance: [3.0] raise default Take output result-count limit to 1000000 (@weiliu1031)
-- **PR #56393** (2026-12-04): test: [hotfix-3.0.7] fix binlog.NewReader call in struct evolution test (@huanghaoyuanhhy)
-- **PR #56368** (2026-12-04): fix: [2.6] enforce array max_capacity check in upsert (@weiliu1031)
-- **PR #56364** (2026-12-04): enhance: discover WAL writers through StreamingNode sessions and resolve the control channel from the catalog (@chyezh)
-- **PR #56363** (2026-12-04): enhance: raise default Take output result-count limit to 1000000 (@weiliu1031)
 
 ---
 
@@ -2383,32 +2167,42 @@ ignored. Fusion still belongs to the top-level ranker.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. compute fragment compaction row budgets exactly
+## X. Preserve sealed segment ownership across worker failures
 
 **RULE**:
-When implementing operations in `internal/datacoord/compaction/policy/helpers.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/querynodev2/delegator/delegator.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `be22eb1e`: compute fragment compaction row budgets exactly. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4c0f2dc7`: Preserve sealed segment ownership across worker failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/datacoord/compaction/policy/helpers.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/querynodev2/delegator/delegator.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"math/bits"
-	// The product can exceed 64 bits, but the quotient is less than maxRows.
-	hi, lo := bits.Mul64(uint64(maxRows), uint64(planMaxSize))
-	rows, _ := bits.Div64(hi, lo, uint64(expectedSize))
-	return max(int64(rows), 1)
+			if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
+				sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
+		if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
+			sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
+			if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
+				sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
+			if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
+				sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	return max(int64(float64(maxRows)*float64(planMaxSize)/float64(expectedSize)), 1)
+			if grpcclient.IsServerIDMismatchErr(err) {
+				sd.markSegmentOffline(req.GetSegmentIDs()...)
+		if grpcclient.IsServerIDMismatchErr(err) {
+			sd.markSegmentOffline(req.GetSegmentIDs()...)
+			if grpcclient.IsServerIDMismatchErr(err) {
+				sd.markSegmentOffline(req.GetSegmentIDs()...)
+			if grpcclient.IsServerIDMismatchErr(err) {
+				sd.markSegmentOffline(req.GetSegmentIDs()...)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `be22eb1e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4c0f2dc7` are properly handled with clean fallback behavior.

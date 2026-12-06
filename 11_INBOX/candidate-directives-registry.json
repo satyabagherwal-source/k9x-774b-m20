@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T00:47:40.129Z",
+  "last_updated": "2026-12-06T00:57:40.594Z",
   "directives": [
     {
       "id": "CD-001",
@@ -111906,6 +111906,46 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F50A7D-cache-add-read-through-helper-with-stale.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-TORK",
+      "directive_title": "Remove the last nested event loop ticks",
+      "source_repo": "oven-sh-bun-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TORK-remove-the-last-nested-event-loop-ticks.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-TQ7I",
+      "directive_title": "Preserve sealed segment ownership across worker failures",
+      "source_repo": "milvus-io-milvus-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TQ7I-preserve-sealed-segment-ownership-across-worker-failures.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-9BB20A",
+      "directive_title": "Remove the last nested event loop ticks",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "oven-sh-bun",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9BB20A-remove-the-last-nested-event-loop-ticks.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-39D4AB",
+      "directive_title": "Preserve sealed segment ownership across worker failures",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "milvus-io-milvus",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-39D4AB-preserve-sealed-segment-ownership-across.md",
       "staged_date": "2026-12-06"
     }
   ]

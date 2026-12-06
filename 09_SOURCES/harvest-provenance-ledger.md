@@ -16571,3 +16571,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-argmaxinc-whisperkit-coreml` | `https://huggingface.co/argmaxinc/whisperkit-coreml` | `hf-argmaxi` | Multi-dimensional audit evidence | 2026-12-06T00:36:12.506Z |
 | `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `123543c4` | Multi-dimensional audit evidence | 2026-12-06T00:36:15.637Z |
 | `learn-huggingface-qwen-qwen3-8b` | `https://huggingface.co/Qwen/Qwen3-8B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-06T00:47:25.220Z |
+| `learn-huggingface-google-vit-base-patch16-224` | `https://huggingface.co/google/vit-base-patch16-224` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-06T00:57:20.144Z |
+| `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `09e8c94b` | Multi-dimensional audit evidence | 2026-12-06T00:57:22.578Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `4c0f2dc7` | Multi-dimensional audit evidence | 2026-12-06T00:57:34.222Z |

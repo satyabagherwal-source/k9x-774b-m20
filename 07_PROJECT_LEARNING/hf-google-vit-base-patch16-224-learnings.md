@@ -3,7 +3,7 @@
 > **Source Version**: `hf-google-vi`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T02:47:40.843Z  
+> **Timestamp**: 2026-12-06T00:57:19.409Z  
 > **Learning ID**: `learn-huggingface-google-vit-base-patch16-224`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-google-vit-base-patch16-224-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/google/vit-base-patch16-224](https://huggingface.co/google/vit-base-patch16-224))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T02:47:40.715Z  
+> **Harvest Timestamp**: 2026-12-06T00:57:19.310Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: image-classification
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 12152187 downloads | 1069 likes
+- **Stars / Engagement**: 10334014 downloads | 1035 likes
 
 ---
 

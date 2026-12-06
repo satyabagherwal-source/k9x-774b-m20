@@ -1235,8 +1235,8 @@
     "sourceUrl": "https://huggingface.co/google/vit-base-patch16-224",
     "sourceVersion": "hf-google-vit-base-patch16-224",
     "license": "Open-Source",
-    "contentHash": "79063d057c2f6a6977a520e1f5e996f6e84b6717be945d432f945d2f899495b5",
-    "lastHarvestedAt": "2026-12-02T02:47:41.481Z",
+    "contentHash": "d7874c523403967089154a1f7180c59774ac1717dd4b894858a7a0df16c82462",
+    "lastHarvestedAt": "2026-12-06T00:57:20.144Z",
     "learningId": "learn-huggingface-google-vit-base-patch16-224"
   },
   "hf-google-gemma-4-31b-it": {
@@ -6673,10 +6673,10 @@
     "repository": "milvus-io/milvus",
     "platform": "github",
     "sourceUrl": "https://github.com/milvus-io/milvus",
-    "sourceVersion": "f0b07f1f",
+    "sourceVersion": "4c0f2dc7",
     "license": "Apache-2.0",
-    "contentHash": "6fa143b77e3996cbf606acffc05cd2d96a63e67eee813843bed9c1be47f09950",
-    "lastHarvestedAt": "2026-12-05T02:14:58.435Z",
+    "contentHash": "ddc6bc175f826c1d78aa0c69b44558a58bf9fae0ebf41300ef6cf549446094fb",
+    "lastHarvestedAt": "2026-12-06T00:57:34.222Z",
     "learningId": "learn-github-milvus-io-milvus"
   },
   "ynqa-jnv": {
@@ -7703,10 +7703,10 @@
     "repository": "oven-sh/bun",
     "platform": "github",
     "sourceUrl": "https://github.com/oven-sh/bun",
-    "sourceVersion": "05c7ade8",
+    "sourceVersion": "09e8c94b",
     "license": "NOASSERTION",
-    "contentHash": "70a7c63809b00f833e5094a70e181012e2d518b4012cdd86349d4a533ccea478",
-    "lastHarvestedAt": "2026-12-04T19:41:06.530Z",
+    "contentHash": "2b1a9e5d1639b9614909bd7733900a53f1178ac1c0ebbcbcffc2e08673b28cad",
+    "lastHarvestedAt": "2026-12-06T00:57:22.578Z",
     "learningId": "learn-github-oven-sh-bun"
   },
   "codeeditapp-codeedit": {

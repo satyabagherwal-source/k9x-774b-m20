@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261204-DTV5",
-    "timestamp": "2026-12-04T06:45:53.393Z",
-    "repository": "tencent/Qwen3.8-27B-DSpine-b16",
-    "learningId": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
-    "contentHash": "7841ca1b3c8485d653a5f32364d3850bc289fc0641aec2e9ba5bc2d285429b90",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-DUVN",
-    "timestamp": "2026-12-04T06:45:54.707Z",
-    "repository": "Xudong-Huang/may",
-    "learningId": "learn-github-xudong-huang-may",
-    "contentHash": "56b6afc81370ec7be2822d17ed9ae1e7c24b2859b9c91f7d4070c001e787f8f7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261204-SGSU",
-    "timestamp": "2026-12-04T06:57:16.302Z",
-    "repository": "VideoRebirthAI/hyperflow-h3-flash",
-    "learningId": "learn-huggingface-videorebirthai-hyperflow-h3-flash",
-    "contentHash": "18609d1067d29ed629b33016ce2bfd3d97856284adc4870c4ac89fe39a257a55",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261204-SN1B",
     "timestamp": "2026-12-04T06:57:24.383Z",
     "repository": "react-native-webrtc/react-native-webrtc",
@@ -7492,6 +7447,51 @@
     "contentHash": "eff0b774a78ffff7daf125ac9f69bcc0a7feb6d411c5aab41cde9c63d1d500aa",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-TAFE",
+    "timestamp": "2026-12-06T00:57:20.138Z",
+    "repository": "google/vit-base-patch16-224",
+    "learningId": "learn-huggingface-google-vit-base-patch16-224",
+    "contentHash": "d7874c523403967089154a1f7180c59774ac1717dd4b894858a7a0df16c82462",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-TCB0",
+    "timestamp": "2026-12-06T00:57:22.572Z",
+    "repository": "oven-sh/bun",
+    "learningId": "learn-github-oven-sh-bun",
+    "contentHash": "2b1a9e5d1639b9614909bd7733900a53f1178ac1c0ebbcbcffc2e08673b28cad",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261206-TLAG",
+    "timestamp": "2026-12-06T00:57:34.216Z",
+    "repository": "milvus-io/milvus",
+    "learningId": "learn-github-milvus-io-milvus",
+    "contentHash": "ddc6bc175f826c1d78aa0c69b44558a58bf9fae0ebf41300ef6cf549446094fb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

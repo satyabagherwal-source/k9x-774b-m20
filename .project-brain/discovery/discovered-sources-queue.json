@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-06T00:36:25.133Z",
+  "updated_at": "2026-12-06T00:57:38.372Z",
   "stats": {
-    "total_discovered": 14713,
-    "approved_pending_harvest": 13981,
+    "total_discovered": 14715,
+    "approved_pending_harvest": 13983,
     "harvested_count": 0,
     "rejected_count": 732,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13980,
+      "COMMUNITY_AND_EXPERT": 13982,
       "OFFICIAL_DOCUMENTATION": 422,
       "STANDARDS_AND_SPECIFICATIONS": 190,
       "ENGINEERING_BLOGS": 8,
@@ -318592,6 +318592,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
         "fileName": "astral-sh-ruff-learnings.md"
+      }
+    },
+    "SRC-F90CE7E2A5BA": {
+      "id": "SRC-F90CE7E2A5BA",
+      "url": "https://github.com/oven-sh/bun/pull/50057",
+      "title": "https://github.com/oven-sh/bun/pull/50057",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T00:57:38.209Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
+        "fileName": "oven-sh-bun-learnings.md"
+      }
+    },
+    "SRC-7F2E37D74F99": {
+      "id": "SRC-7F2E37D74F99",
+      "url": "https://buildkite.com/bun/bun/builds/145952",
+      "title": "https://buildkite.com/bun/bun/builds/145952",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-06T00:57:38.372Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
+        "fileName": "oven-sh-bun-learnings.md"
       }
     }
   }

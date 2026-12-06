@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T00:47:40.477Z",
+  "last_updated": "2026-12-06T00:57:40.858Z",
   "total_records": 3459,
   "domains": {
     "A": {
@@ -17084,8 +17084,8 @@
       "title": "Research & Knowledge Intelligence: google/vit-base-patch16-224 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-vit-base-patch16-224-research-knowledge-intelligence-google-vit-base-p.md",
       "repository": "google/vit-base-patch16-224",
-      "content_hash": "47b45d56f996ee997e384579b68b0f11126301b07932c5a6c65c23521ff765dd",
-      "created_at": "2026-12-02T02:47:41.734Z"
+      "content_hash": "91fe258aa46d76a3970bf39c89191ed9781aeac44362bd592e39746cb1b9d66d",
+      "created_at": "2026-12-06T00:57:20.422Z"
     },
     "DOM-D-D7AD2A79": {
       "record_id": "DOM-D-D7AD2A79",
@@ -17135,8 +17135,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-vit-base-patch16-224-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-vit-base-patch16-224-learnings-research-knowledge-intelligence-hf-goog.md",
       "repository": "hf-google-vit-base-patch16-224-learnings",
-      "content_hash": "3c26489dde42bd59652c83279437f5115f40fbd30a42d050f7a5c03d3d2dc47c",
-      "created_at": "2026-12-02T02:47:59.295Z"
+      "content_hash": "d4b839357cb89ff6f0e58ad535b416c961b3187388bdc2b635e0fc1015ed2926",
+      "created_at": "2026-12-06T00:57:39.969Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-metro-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-metro-learnings-core-invariants",
@@ -18107,8 +18107,8 @@
       "title": "Technical Construction Intelligence: oven-sh/bun Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-technical-construction-intelligence-oven-sh-bun-core-invariants.md",
       "repository": "oven-sh/bun",
-      "content_hash": "b03cdc7bfaac28fb60d3cc0d5d2ce7b68e7406c5d2b7dffc6db7de1942fee29a",
-      "created_at": "2026-11-29T18:11:03.020Z"
+      "content_hash": "90fae2b57878053ab2a30b9a3763cc10b6d7710521d8097cd723572f95861852",
+      "created_at": "2026-12-06T00:57:23.119Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-core-invariants",
@@ -18167,8 +18167,8 @@
       "title": "Technical Construction Intelligence: oven-sh-bun-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-learnings-technical-construction-intelligence-oven-sh-bun-learnings-.md",
       "repository": "oven-sh-bun-learnings",
-      "content_hash": "89c2d3f99a768c01d6876a2ff7eba302c8972c2b0e7b56f5deae7445f64cbc7b",
-      "created_at": "2026-11-29T18:11:12.043Z"
+      "content_hash": "8201dd5b46d67e6d2fcb601be956453d2604a48488bc0204306720c8eb31bc1c",
+      "created_at": "2026-12-06T00:57:38.986Z"
     },
     "DOM-D-02DACB51": {
       "record_id": "DOM-D-02DACB51",
@@ -34598,8 +34598,8 @@
       "title": "Architecture Intelligence: milvus-io/milvus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-milvus-io-milvus-architecture-intelligence-milvus-io-milvus-core-invariants.md",
       "repository": "milvus-io/milvus",
-      "content_hash": "6e7c27e7841a93509eba511689ab3680090e55454fe0832ebdc4374739004ac3",
-      "created_at": "2026-12-02T06:44:54.465Z"
+      "content_hash": "a719879c879bfe5c88d1713ae1c97aacc12e32171e19bf0bc26cb1207734d8bb",
+      "created_at": "2026-12-06T00:57:34.760Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-learnings-core-invariants",
@@ -34607,8 +34607,8 @@
       "title": "Architecture Intelligence: milvus-io-milvus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-milvus-io-milvus-learnings-architecture-intelligence-milvus-io-milvus-learnings-.md",
       "repository": "milvus-io-milvus-learnings",
-      "content_hash": "d406cbce5b0c793ba425fc8b466d8476a162dfda916a2cb2d98aabf62f7a0e15",
-      "created_at": "2026-12-02T06:44:59.676Z"
+      "content_hash": "39a4d2bc102371acddf8b27ecdb9e2e8933efa6199ac9a2db4588f0754c3c67a",
+      "created_at": "2026-12-06T00:57:40.858Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen-image-2-1-turbo-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen-image-2-1-turbo-core-invariants",

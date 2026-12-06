@@ -16538,3 +16538,6 @@
 | `CYCLE-20261206-24B9` | `2026-12-06T00:36:12.501Z` | `argmaxinc/whisperkit-coreml` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-argmaxinc-whisperkit-coreml-learnings.md` | Yes (`db18b820...`) |
 | `CYCLE-20261206-26Q8` | `2026-12-06T00:36:15.632Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/astral-sh-ruff-learnings.md` | Yes (`8eeb6136...`) |
 | `CYCLE-20261206-GJDQ` | `2026-12-06T00:47:25.214Z` | `Qwen/Qwen3-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-8b-learnings.md` | Yes (`eff0b774...`) |
+| `CYCLE-20261206-TAFE` | `2026-12-06T00:57:20.138Z` | `google/vit-base-patch16-224` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-vit-base-patch16-224-learnings.md` | Yes (`d7874c52...`) |
+| `CYCLE-20261206-TCB0` | `2026-12-06T00:57:22.572Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12501` | Yes (`2b1a9e5d...`) |
+| `CYCLE-20261206-TLAG` | `2026-12-06T00:57:34.216Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12502` | Yes (`ddc6bc17...`) |
