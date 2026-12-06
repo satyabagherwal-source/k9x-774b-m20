@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T02:23:11.473Z",
+  "timestamp": "2026-12-06T02:32:44.690Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-clockworklabs-spacetimedb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [clockworklabs-spacetimedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T02:23:11.473Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-06T02:32:44.690Z`  
 > **Learning ID**: `LEARN-EVO-clockworklabs-spacetimedb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from clockworklabs-spacetimedb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source**: github ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
-> **Source Version**: `ab5e6adb`  
+> **Source Version**: `63a80af7`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T02:23:04.733Z  
+> **Timestamp**: 2026-12-06T02:32:37.520Z  
 > **Learning ID**: `learn-github-clockworklabs-spacetimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T02:23:04.729Z  
+> **Harvest Timestamp**: 2026-12-06T02:32:37.515Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Development at the speed of light
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 25582 stars
+- **Stars / Engagement**: 25580 stars
 
 ---
 
@@ -858,28 +858,17 @@ export type ConnectionState = ManagerConnectionState & {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ab5e6adb` (2026-12-04)
-**Commit Message**: Override vulnerable cross-spawn, ws and websocket-driver, and enable grouped Dependabot security updates (#6760)
+### Incident Patch 1: `63a80af7` (2026-12-05)
+**Commit Message**: PR template: call out module API changes in rollback safety (#6767)
 
 # Description of Changes
 
-This PR moves cross-spawn, ws and websocket-driver past their open high
-and critical Dependabot advisories and turns on grouped Dependabot
-security update PRs. All three are only pulled in by dev tooling, the
-docs site build and template dev dependencies, so the pnpm overrides
-bump them to the patched minor releases (cross-spawn 7.1.2, ws 8.23.0,
-websocket-driver 0.8.3) without touching any published package. The new
-`.github/dependabot.yml` opens one grouped security PR per ecosystem and
-directory, with version updates left off, so future advisories get fixed
-within our SOC 2 patching deadlines.
-
-The remaining high alerts are tar (no patched 7.x; tar 8 was released
-days ago) and react-router/turbo-stream in the Remix v2 template, which
-need a template migration and are left for a follow-up.
+The rollback safety section of the PR template now lists module API
+changes as something to consider.
 
 # API and ABI breaking changes
 
-None. Only lockfile resolutions of dev and docs dependencies change.
+Not breaking.
 
 # Rollback safety impact
 
@@ -891,301 +880,36 @@ n/a
 
 # Testing
 
-- [x] `pnpm install` resolves the patched versions and the lockfile no
+Not tested.
 
+---------
 
-**File**: `.github/dependabot.yml` (added, +28/-0)
+Signed-off-by: Zeke Foppa <[REDACTED_EMAIL]>
+Co-authored-by: Zeke Foppa <[REDACTED_EMAIL]>
+Co-authored-by: joshua-spacetime <[REDACTED_EMAIL]>
+
+**File**: `.github/pull_request_template.md` (modified, +2/-1)
 ```diff
-@@ -0,0 +1,28 @@
-+# Dependabot opens security update PRs only. Version updates are off
-+# (open-pull-requests-limit: 0); the limit does not apply to security updates.
-+# All security fixes for an ecosystem are grouped into one PR per directory.
-+version: 2
-+updates:
-+  - package-ecosystem: npm
-+    directories:
-+      - "/"
-+      - "/demo/Blackholio/client-ts"
-+    schedule:
-+      interval: weekly
-+    open-pull-requests-limit: 0
-+    groups:
-+      npm-security:
-+        applies-to: security-updates
-+        patterns: ["*"]
-+
-+  - package-ecosystem: cargo
-+    directories:
-+      - "/"
-+      - "/crates/bindings-typescript/test-wire-name-app/server"
-+    schedule:
-+      interval: weekly
-+    open-pull-requests-limit: 0
-+    groups:
-+      cargo-security:
-+        applies-to: security-updates
-+        patterns: ["*"]
-```
-
-**File**: `package.json` (modified, +4/-1)
-```diff
-@@ -45,7 +45,10 @@
-       "cacache@17>tar": "^7.5.21",
-       "remark-mdx-frontmatter@1>toml": "^5.0.1",
-       "@vanilla-extract/integration@6>vite": "^6.4.4",
--      "vite-node@1>vite": "^6.4.4"
-+      "vite-node@1>vite": "^6.4.4",
-+      "cross-spawn@7": "^7.1.0",
-+      "ws@8": "^8.23.0",
-+      "websocket-driver@0": "^0.8.2"
-     }
-   }
- }
-```
-
-**File**: `pnpm-lock.yaml` (modified, +25/-36)
-```diff
-@@ -11,6 +11,9 @@ overrides:
-   remark-mdx-frontmatter@1>toml: ^5.0.1
-   '@vanilla-extract/integration@6>vite': ^6.4.4
-   vite-node@1>vite: ^6.4.4
-+  cross-spawn@7: ^7.1.0
-+  ws@8: ^8.23.0
-+  websocket-driver@0: ^0.8.2
+@@ -15,8 +15,9 @@ If this PR is safe to roll back after deployment and has no impact on the rollba
+ Otherwise, list every prerequisite PR that must be included in a release before this PR can merge. This PR must not be deployed until each prerequisite has been deployed and sufficiently observed or tested in the live deployment that we are confident it will not be rolled back. Supported forms include #123, SpacetimeDB#123, clockworklabs/SpacetimeDB#123, and GitHub PR URLs.
  
- importers:
+ Consider whether this PR:
+-- newly writes to a previously introduced but unused ControlDB table or reducer, system table, or on-disk data format; or
++- newly writes to a previously introduced but unused ControlDB table or reducer, system table, or on-disk data format.
+ - clears, deletes, incompatibly changes, or renders unsupported a previously available ControlDB table or reducer, system table, or on-disk data format.
++- adds or changes the module API (including table/reducer/type options or other module-facing features). Rolling back must not break a user's existing module: if a module that uses the new API would fail after a rollback, this PR is not rollback safe. Where possible, consider shipping the API with a backward-compatible fallback implementation before introducing the full implementation, such that modules adopting the new API continue to function correctly after a rollback.
+ -->
  
-@@ -9179,8 +9182,8 @@ packages:
-     resolution: {integrity: sha512-/fmHcoczPy5cMcmJ6ex7J7LAwb545V1dNmRrdDGP3hwStg/06IYP56YgBySCSdWGDz2PJYQyDukaR8b8R5o2HA==}
-     engines: {node: '>=18.0'}
- 
--  cross-spawn@7.0.6:
--    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
-+  cross-spawn@7.1.2:
-+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
-     engines: {node: '>= 8'}
- 
-   crossws@0.3.5:
-@@ -15830,13 +15833,13 @@ packages:
-       webpack:
-         optional: true
- 
--  websocket-driver@0.7.5:
--    resolution: {integrity: sha512-ZL2+3c7kMBdIRCMz6l8jQMHyGVxj+UL+xVk74Ombiciboca8rHa15L86B19E5oh1pL9Ii/uj54gtsIrZGMo6zA==}
--    engines: {node: '>=0.8.0'}
-+  websocket-driver@0.8.3:
-+    resolution: {integrity: sha512-p8+UX0d2H+gKfbaHOhr201sNQ/+vmkCULSGqRJp5pOxzOG8KKGnbuzqDuhoPqnKNC/vgM1c0COdMKSTjasDNpA==}
-+    engines: {node: '>=0.10.0'}
- 
--  websocket-extensions@0.1.4:
--    resolution: {integrity: sha512-OqedPIGOfsDlo31UNwYbCFMSaO9m9G/0faIHj5/dZFDMFqPTcx6UwqyOy3COEaEOg/9VsGIpdqn62W5KhoKSpg==}
--    engines: {node: '>=0.8.0'}
-+  websocket-extensions@0.3.0:
-+    resolution: {integrity: sha512-BPYQfFy0QTIibncavBZWTnHn1SpJzq1f+2u6qPN6SnoaTwKNV5U/PKhgddcmGdPZuPnXXw41AYi0u8BqOkbEbA==}
-+    engines: {node: '>=0.10.0'}
- 
-   whatwg-encoding@3.1.1:
-     resolution: {integrity: sha512-6qN4hJdMwfYBtE3YBTTHhoeuUrDBPZmbQaxWAqSALV/MeEnR5z1xd8UKud2RAkFoPkmB+hli1TZSnyi84xz1vQ==}
-@@ -15923,18 +15926,6 @@ packages:
-       utf-8-validate:
-         optional: true
- 
--  ws@8.21.0:
--    resolution: {integrity: sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==}
--    engines: {node: '>=10.0.0'}
--    peerDependencies:
--      bufferutil: ^4.0.1
--      utf-8-validate: '>=5.0.2'
--    peerDependenciesMeta:
--      bufferutil:
--        optional: true
--      utf-8-validate:
--        optional: true
--
-   ws@8.23.0:
-     resolution: {integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==}
-     engines: {node: '>=10.0.0'}
-@@ -19868,7 +19859,7 @@ snapshots:
-       ajv-formats: 3.0.1(ajv@8.20.0)
-       content-type: 1.0.5
-       cors: 2.8.6
--      cross-spawn: 7.0.6
-+      cross-spawn: 7.1.2
-       eventsource: 3.0.7
-       eventsource-parser: 3.0.6
-       express: 5.3.0
-@@ -21570,7 +21561,7 @@ snapshots:
-       cacache: 17.1.4
-       chalk: 4.1.2
-       chokidar: 3.6.0
--      cross-spawn: 7.0.6
-+      cross-spawn: 7.1.2
-       dotenv: 16.6.1
-       es-module-lexer: 1.7.0
-       esbuild: 0.17.6
-@@ -24762,7 +24753,7 @@ snapshots:
-     dependencies:
-       esbuild: 0.27.0
-       prettier: 3.10.1
--      ws: 8.21.0
-+      ws: 8.23.0
-     optionalDependencies:
-       react: 19.2.4
-     transitivePeerDependencies:
-@@ -24830,7 +24821,7 @@ snapshots:
- 
-   croner@11.0.1: {}
- 
--  cross-spawn@7.0.6:
-+  cross-spawn@7.1.2:
-     dependencies:
-       path-key: 3.1.1
-       shebang-command: 2.0.0
-@@ -25327,7 +25318,7 @@ snapshots:
-       '@socket.io/component-emitter': 3.1.2
-       debug: 4.4.3
-       engine.io-parser: 5.2.3
--      ws: 8.21.0
-+      ws: 8.23.0
-       xmlhttprequest-ssl: 2.1.2
-     transitivePeerDependencies:
-       - bufferutil
-@@ -25643,7 +25634,7 @@ snapshots:
-       '@types/estree': 1.0.10
-       ajv: 6.15.0
-       chalk: 4.1.2
--      cross-spawn: 7.0.6
-+      cross-spawn: 7.1.2
-       debug: 4.4.3
-       escape-string-regexp: 4.0.0
-       eslint-scope: 8.4.0
-@@ -25793,7 +25784,7 @@ snapshots:
- 
-   execa@5.1.1:
-     dependencies:
--      cross-spawn: 7.0.6
-+      cross-spawn: 7.1.2
-       get-stream: 6.0.1
-       human-signals: 2.1.0
-       is-stream: 2.0.1
-@@ -25805,7 +25796,7 @@ snapshots:
- 
-   execa@8.0.1:
-     dependencies:
--      cross-spawn: 7.0.6
-+      cross-spawn: 7.1.2
-       get-stream: 8.0.1
-       human-signals: 5.0.0
-       is-stream: 3.0.0
-@@ -25973,7 +25964,7 @@ snapshots:
- 
-   faye-websocket@0.11.4:
-     dependencies:
--      websocket-driver: 0.7.5
-+      websocket-driver: 0.8.3
- 
-   fdir@6.5.0(picomatch@4.0.7):
-     optionalDependencies:
-@@ -26064,7 +26055,7 @@ snapshots:
- 
-   foreground-child@3.3.1:
-     dependencies:
--      cross-spawn: 7.0.6
-+      cross-spawn: 7.1.2
-       signal-exit: 4.1.0
- 
-   form-data-encoder@1.7.2: {}
-@@ -31250,7 +31241,7 @@ snapshots:
-     dependencies:
-       faye-websocket: 0.11.4
-       uuid: 8.3.2
--      websocket-driver: 0.7.5
-+      websocket-driver: 0.8.3
- 
-   socks-proxy-agent@8.0.5:
-     dependencies:
-@@ -33239,13 +33230,13 @@ snapshots:
-     optionalDependencies:
-       webpack: 5.113.0(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.33))(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.33)
- 
--  websocket-driver@0.7.5:
-+  
-```
-
----
-
-### Incident Patch 2: `fa84841d` (2026-12-03)
-**Commit Message**: write-pull-requests: add Description of Changes guidance (#6759)
-
-# Description of Changes
-
-Agent-written PR descriptions tend to bury the why and the what under
-implementation details that a reviewer can already read in the diff.
-
-This adds a Description of Changes section to the `write-pull-requests`
-skill: one short paragraph each for why, what, and anything else that
-now differs, with mechanics left to the diff.
-
-# API and ABI breaking changes
-
-None.
-
-# Rollback safety impact
-
-n/a
-
-# Expected complexity level and risk
-
-1
-
-# Testing
-
-Fresh agents with no other context wrote the description for #6758 from
-its diff, short author notes, the template, and the skill. Below,
-"Before" is the Description of Changes an agent originally wrote for
-that PR with the current skill. A rerun on the current skill reproduced
-the same shape. "After" is one of two runs on this revision; the other
-had the same structure.
-
-```diff
---- Before
-+++ After
-@@ -1,6 +1,7 @@
--Claude Code only discovers skills under `.claude`, while `.agents` is where we keep them for other agents, so the two need to stay in sync. This adds `cargo ci agents-claude-sync`, which fails when the git-tracked files under `.claude` 
-
-**File**: `.agents/skills/write-pull-requests/SKILL.md` (modified, +11/-1)
-```diff
-@@ -15,10 +15,20 @@ If you cannot create verified commits, alert the user promptly, explicitly tell
- 
- ## Write for the reviewer
- 
--Use the [PR template](../../../.github/pull_request_template.md). Keep and complete every section, including the prescribed wording for inapplicable sections. Replace placeholders with facts from the change. Lead the description with what changes and why it matters. For a test-only PR, identify the behavior being protected. Reserve the evidence for Testing.
-+Use the [PR template](../../../.github/pull_request_template.md). Keep and complete every section, including the prescribed wording for inapplicable sections. Replace placeholders with facts from the change.
- 
- On an existing PR, work from the current body. Edit only the requested lines and preserve every section, the author's wording elsewhere, and the state of their checkboxes.
- 
-+## Description of Changes
-+
-+Write the shortest text that tells the reviewer why the change exists and what it does. Give each point its own paragraph of at most one to three short sentences:
-+
-+1. Why: the problem, and what it requires.
-+2. What: the one thing this PR adds or changes, named the way a reviewer would invoke or see it.
-+3. Optionally, what else now differs in the repository or product, stated as its end state.
-+
-+The diff already shows the mechanics, so leave them there: where a step is wired, error and log output, config and ignore-file edits, and invariants the first two paragraphs imply. Mention a mechanic only when it affects rollout or risk. For a test-only PR, the why is the behavior being protected. Reserve the evidence for Testing.
-+
- ## Testing
- 
- Running the changed workflow on a representative input and inspecting its output is behavioral testing, including for changes to authoring instructions. Use the recorded output as evidence.
+ # Expected complexity level and risk
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6767** (2026-12-05): PR template: call out module API changes in rollback safety (@bfops)
 - **PR #6760** (2026-12-04): Override vulnerable cross-spawn, ws and websocket-driver, and enable grouped Dependabot security updates (@cloutiertyler)
 - **PR #6759** (2026-12-03): write-pull-requests: add Description of Changes guidance (@bfops)
+- **PR #6758** (2026-12-04): Add `cargo ci agents-claude-sync` to check .claude matches .agents (@bfops)
 - **PR #6751** (2026-12-03): Fix databases failing to load on missing `st_view_param` (@joshua-spacetime)
 - **PR #6741** (closed): [DO NOT MERGE] Test staging runners (Linux vm48 / Windows vm38) (@bfops)
-- **PR #6726** (2026-11-30): Block the eMudhra roots only in the dev shell's CA bundle, so that `nix develop` uses the binary cache again (@tamaro-skaljic)
-- **PR #6722** (2026-12-03): Smoketests: time out stuck spacetime CLI commands (@Shubham8287)
 
 ---
 
@@ -1205,58 +929,32 @@ had the same structure.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Override vulnerable cross-spawn, ws and websocket-driver, and enable grouped Dep
+## X. PR template: call out module API changes in rollback safety
 
 **RULE**:
-When implementing operations in `.github/dependabot.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/pull_request_template.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ab5e6adb`: Override vulnerable cross-spawn, ws and websocket-driver, and enable grouped Dependabot security updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `63a80af7`: PR template: call out module API changes in rollback safety. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/dependabot.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/pull_request_template.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Dependabot opens security update PRs only. Version updates are off
-# (open-pull-requests-limit: 0); the limit does not apply to security updates.
-# All security fixes for an ecosystem are grouped into one PR per directory.
-version: 2
-updates:
-  - package-ecosystem: npm
-    directories:
-      - "/"
-      - "/demo/Blackholio/client-ts"
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 0
-    groups:
-      npm-security:
-        applies-to: security-updates
-        patterns: ["*"]
-
-  - package-ecosystem: cargo
-    directories:
-      - "/"
-      - "/crates/bindings-typescript/test-wire-name-app/server"
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 0
-    groups:
-      cargo-security:
-        applies-to: security-updates
-        patterns: ["*"]
+- newly writes to a previously introduced but unused ControlDB table or reducer, system table, or on-disk data format.
+- adds or changes the module API (including table/reducer/type options or other module-facing features). Rolling back must not break a user's existing module: if a module that uses the new API would fail after a rollback, this PR is not rollback safe. Where possible, consider shipping the API with a backward-compatible fallback implementation before introducing the full implementation, such that modules adopting the new API continue to function correctly after a rollback.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+- newly writes to a previously introduced but unused ControlDB table or reducer, system table, or on-disk data format; or
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ab5e6adb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `63a80af7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

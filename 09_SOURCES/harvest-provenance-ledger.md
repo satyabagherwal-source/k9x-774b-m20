@@ -16591,3 +16591,6 @@ Every entry in this ledger must capture:
 | `learn-github-electron-electron` | `https://github.com/electron/electron` | `ec6e0494` | Multi-dimensional audit evidence | 2026-12-06T02:00:55.556Z |
 | `learn-huggingface-zai-org-glm-5-3` | `https://huggingface.co/zai-org/GLM-5.3` | `hf-zai-org` | Multi-dimensional audit evidence | 2026-12-06T02:11:17.844Z |
 | `learn-huggingface-mudler-locate-anything-cpp-gguf` | `https://huggingface.co/mudler/locate-anything.cpp-gguf` | `hf-mudler-` | Multi-dimensional audit evidence | 2026-12-06T02:22:27.920Z |
+| `learn-huggingface-jialinyyzz-humanizer` | `https://huggingface.co/jialinyyzz/humanizer` | `hf-jialiny` | Multi-dimensional audit evidence | 2026-12-06T02:32:25.004Z |
+| `learn-github-vercel-labs-agent-desktop` | `https://github.com/vercel-labs/agent-desktop` | `0cb38a8a` | Multi-dimensional audit evidence | 2026-12-06T02:32:26.897Z |
+| `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `63a80af7` | Multi-dimensional audit evidence | 2026-12-06T02:32:38.961Z |

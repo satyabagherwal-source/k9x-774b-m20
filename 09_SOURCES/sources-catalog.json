@@ -85,8 +85,8 @@
     "sourceUrl": "https://huggingface.co/jialinyyzz/humanizer",
     "sourceVersion": "hf-jialinyyzz-humanizer",
     "license": "Open-Source",
-    "contentHash": "b6c64ed2ff9c2d47bb333055537802e8044bd339688e3ccd9c425797e564f471",
-    "lastHarvestedAt": "2026-12-02T04:15:22.867Z",
+    "contentHash": "1986e6abe469a07314d89c5b16053ac9ecd559bcbe254cbf9805536a2a90ffe1",
+    "lastHarvestedAt": "2026-12-06T02:32:25.004Z",
     "learningId": "learn-huggingface-jialinyyzz-humanizer"
   },
   "hf-autotrust-jev-27b-vl": {
@@ -7053,10 +7053,10 @@
     "repository": "clockworklabs/SpacetimeDB",
     "platform": "github",
     "sourceUrl": "https://github.com/clockworklabs/SpacetimeDB",
-    "sourceVersion": "2b1a6c49",
+    "sourceVersion": "63a80af7",
     "license": "NOASSERTION",
-    "contentHash": "89afeb7620740db4c1e9059620ffe67b2376b5473837405d90de041ab5e2d4eb",
-    "lastHarvestedAt": "2026-12-05T03:46:08.838Z",
+    "contentHash": "63f5d261dc8d603662d7c83d558b4b07bedb126ee03e4517d8c5be67dd839a47",
+    "lastHarvestedAt": "2026-12-06T02:32:38.961Z",
     "learningId": "learn-github-clockworklabs-spacetimedb"
   },
   "apollographql-apollo-kotlin": {
@@ -11633,10 +11633,10 @@
     "repository": "vercel-labs/agent-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/vercel-labs/agent-desktop",
-    "sourceVersion": "11e4b24b",
+    "sourceVersion": "0cb38a8a",
     "license": "Apache-2.0",
-    "contentHash": "f228b012f47506d64ba36e92a474f9af2a07acf7fdd17702198aa08f3a45fd32",
-    "lastHarvestedAt": "2026-12-04T22:12:43.276Z",
+    "contentHash": "a565810a4f2f115af430725c2d9842e3252901ef92a51761ea246229186314ef",
+    "lastHarvestedAt": "2026-12-06T02:32:26.897Z",
     "learningId": "learn-github-vercel-labs-agent-desktop"
   },
   "hf-efficient-large-model-open-h3-regenerate-2k": {

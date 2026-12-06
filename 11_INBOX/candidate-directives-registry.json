@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-06T02:22:43.086Z",
+  "last_updated": "2026-12-06T02:32:44.844Z",
   "directives": [
     {
       "id": "CD-001",
@@ -112195,6 +112195,46 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7ECAAE-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-7Y9T",
+      "directive_title": "prevent flaky subprocess failures",
+      "source_repo": "vercel-labs-agent-desktop-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7Y9T-prevent-flaky-subprocess-failures.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-7ZMZ",
+      "directive_title": "PR template: call out module API changes in rollback safety",
+      "source_repo": "clockworklabs-spacetimedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7ZMZ-pr-template-call-out-module-api-changes-in-rollback-safety.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-06",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-AC2698",
+      "directive_title": "prevent flaky subprocess failures",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "vercel-labs-agent-desktop",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AC2698-prevent-flaky-subprocess-failures.md",
+      "staged_date": "2026-12-06"
+    },
+    {
+      "id": "CD-REV-21B6C3",
+      "directive_title": "PR template: call out module API changes in rollback safety",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "clockworklabs-spacetimedb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-21B6C3-pr-template-call-out-module-api-changes-.md",
       "staged_date": "2026-12-06"
     }
   ]

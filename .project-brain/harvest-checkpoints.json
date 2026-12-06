@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-06T02:22:27.932Z",
+  "last_updated": "2026-12-06T02:32:38.970Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1760,14 +1760,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-jialinyyzz-humanizer",
-      "content_hash": "b6c64ed2ff9c2d47bb333055537802e8044bd339688e3ccd9c425797e564f471",
-      "verified_at": "2026-12-02T04:15:22.875Z",
+      "content_hash": "1986e6abe469a07314d89c5b16053ac9ecd559bcbe254cbf9805536a2a90ffe1",
+      "verified_at": "2026-12-06T02:32:25.012Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T04:15:22.875Z"
+      "last_updated": "2026-12-06T02:32:25.012Z"
     },
     "autotrust/JEV-27B-VL": {
       "repository": "autotrust/JEV-27B-VL",
@@ -10626,14 +10626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clockworklabs-spacetimedb",
-      "content_hash": "89afeb7620740db4c1e9059620ffe67b2376b5473837405d90de041ab5e2d4eb",
-      "verified_at": "2026-12-05T03:46:08.849Z",
+      "content_hash": "63f5d261dc8d603662d7c83d558b4b07bedb126ee03e4517d8c5be67dd839a47",
+      "verified_at": "2026-12-06T02:32:38.970Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T03:46:08.849Z"
+      "last_updated": "2026-12-06T02:32:38.970Z"
     },
     "apollographql/apollo-kotlin": {
       "repository": "apollographql/apollo-kotlin",
@@ -17511,14 +17511,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vercel-labs-agent-desktop",
-      "content_hash": "f228b012f47506d64ba36e92a474f9af2a07acf7fdd17702198aa08f3a45fd32",
-      "verified_at": "2026-12-04T22:12:43.287Z",
+      "content_hash": "a565810a4f2f115af430725c2d9842e3252901ef92a51761ea246229186314ef",
+      "verified_at": "2026-12-06T02:32:26.905Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T22:12:43.287Z"
+      "last_updated": "2026-12-06T02:32:26.905Z"
     },
     "Efficient-Large-Model/Open-H3-Regenerate-2K": {
       "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",

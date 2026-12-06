@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-06T02:22:45.126Z",
+  "last_updated": "2026-12-06T02:32:45.354Z",
   "total_verified_learnings": 9231,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 31187,
+  "total_items": 31191,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213073,8 +213073,8 @@
       "slug": "clockworklabs-spacetimedb",
       "platform": "github",
       "source_url": "https://github.com/clockworklabs/SpacetimeDB",
-      "source_version": "2b1a6c49",
-      "content_hash": "89afeb7620740db4c1e9059620ffe67b2376b5473837405d90de041ab5e2d4eb",
+      "source_version": "63a80af7",
+      "content_hash": "63f5d261dc8d603662d7c83d558b4b07bedb126ee03e4517d8c5be67dd839a47",
       "dossier_path": "07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md",
       "promoted_rules": [
@@ -213152,6 +213152,11 @@
           "number": 12353,
           "title": "CI - Check macOS and aarch64 Linux builds",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12512,
+          "title": "PR template: call out module API changes in rollback safety",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213159,7 +213164,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T03:46:08.471Z",
+      "verified_at": "2026-12-06T02:32:38.641Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213201,10 +213206,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clockworklabs-spacetimedb-architecture-intelligence-clockworklabs-spacetimedb-co.md",
       "title": "Architecture Intelligence: clockworklabs/SpacetimeDB Core Invariants",
       "repository": "clockworklabs/SpacetimeDB",
-      "source_version": "ab5e6adb",
-      "content_hash": "dde2368662ff8f57d7563fbdf1f40df6c9ea725f37be5b5ee0e7b03349e20312",
+      "source_version": "63a80af7",
+      "content_hash": "5312c215b9b9071dbe7e63a4e639a1d8dad60ab87f14d7b70dea3c9875a91324",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T02:23:06.471Z"
+      "persisted_at": "2026-12-06T02:32:39.521Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clockworklabs-spacetimedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clockworklabs-spacetimedb",
@@ -213213,10 +213218,10 @@
       "relative_path": "08_VERIFICATION/clockworklabs-spacetimedb-verification-protocol-empirical-defect-shield-for-cloc.md",
       "title": "Verification Protocol: Empirical Defect Shield for clockworklabs/SpacetimeDB",
       "repository": "clockworklabs/SpacetimeDB",
-      "source_version": "2b1a6c49",
-      "content_hash": "5e519ee19daab68f6f00e2502362ed9c406263bf7e673e95c465e17481063884",
+      "source_version": "63a80af7",
+      "content_hash": "af996856744b153a708b5774ff4669ce006dce21f3dbc6e8829fb6e845ea35e7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T03:46:09.860Z"
+      "persisted_at": "2026-12-06T02:32:39.756Z"
     },
     "candidate_directive-interop-update-server-rs-to-run-in-the-vanilla-interop-harness": {
       "item_id": "candidate_directive-interop-update-server-rs-to-run-in-the-vanilla-interop-harness",
@@ -219936,8 +219941,8 @@
       "slug": "vercel-labs-agent-desktop",
       "platform": "github",
       "source_url": "https://github.com/vercel-labs/agent-desktop",
-      "source_version": "11e4b24b",
-      "content_hash": "f228b012f47506d64ba36e92a474f9af2a07acf7fdd17702198aa08f3a45fd32",
+      "source_version": "0cb38a8a",
+      "content_hash": "a565810a4f2f115af430725c2d9842e3252901ef92a51761ea246229186314ef",
       "dossier_path": "07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
       "promoted_rules": [
@@ -219990,6 +219995,11 @@
           "number": 12303,
           "title": "wait for checks before preparing releases",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12511,
+          "title": "prevent flaky subprocess failures",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219997,7 +220007,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T22:12:42.907Z",
+      "verified_at": "2026-12-06T02:32:26.574Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220051,10 +220061,10 @@
       "relative_path": "08_VERIFICATION/vercel-labs-agent-desktop-verification-protocol-empirical-defect-shield-for-verc.md",
       "title": "Verification Protocol: Empirical Defect Shield for vercel-labs/agent-desktop",
       "repository": "vercel-labs/agent-desktop",
-      "source_version": "11e4b24b",
-      "content_hash": "17c40db9be2ec34dd89f689a8e04113dbc83732c4a9b75d3d613a0faa852e2d1",
+      "source_version": "0cb38a8a",
+      "content_hash": "cfa6bc84852f12b9df150a524f0b84e314b5c5ac8a2e70a289a5eaec8933133a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T22:12:44.294Z"
+      "persisted_at": "2026-12-06T02:32:27.702Z"
     },
     "learn-github-nginx-kubernetes-ingress": {
       "learning_id": "learn-github-nginx-kubernetes-ingress",
@@ -220229,9 +220239,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vercel-labs-agent-desktop-learnings",
       "repository": "vercel-labs-agent-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "942bc4a1736669e5879b9b0cecc008b040feec52e0e469a23f8e1335bb8d50aa",
+      "content_hash": "eb4701948dd58e3875c81066ac795866f5e4e0b5cf4fea064959d7fad877f98e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T22:13:01.920Z"
+      "persisted_at": "2026-12-06T02:32:43.581Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-minimax-h3-learnings-core-invariant",
@@ -239108,7 +239118,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/jialinyyzz/humanizer",
       "source_version": "hf-jialinyyzz-humanizer",
-      "content_hash": "b6c64ed2ff9c2d47bb333055537802e8044bd339688e3ccd9c425797e564f471",
+      "content_hash": "1986e6abe469a07314d89c5b16053ac9ecd559bcbe254cbf9805536a2a90ffe1",
       "dossier_path": "07_PROJECT_LEARNING/hf-jialinyyzz-humanizer-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-jialinyyzz-humanizer-learnings.md",
       "promoted_rules": [],
@@ -239117,7 +239127,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T04:15:22.553Z",
+      "verified_at": "2026-12-06T02:32:24.665Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239134,9 +239144,9 @@
       "title": "Research & Knowledge Intelligence: jialinyyzz/humanizer Core Invariants",
       "repository": "jialinyyzz/humanizer",
       "source_version": "hf-jialinyyzz-humanizer",
-      "content_hash": "d7e98f44d29cc9d5aa5b0c8cda0456a6fc0c7d56be904f6cdecfe49d2a87c093",
+      "content_hash": "c6bad05e13b12a4836b08699a819c9fc6ba0dc8f26a338014c8af41b36457713",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T04:15:23.123Z"
+      "persisted_at": "2026-12-06T02:32:25.297Z"
     },
     "learn-github-astral-sh-ruff": {
       "learning_id": "learn-github-astral-sh-ruff",
@@ -239401,9 +239411,9 @@
       "title": "Research & Knowledge Intelligence: hf-jialinyyzz-humanizer-learnings Core Invariants",
       "repository": "hf-jialinyyzz-humanizer-learnings",
       "source_version": "HEAD",
-      "content_hash": "176247e13578d03d99e128eb041cfe93a0427ab100005b5a3edb1a2b9c977b45",
+      "content_hash": "8272e1807aa25653f0b4641e0c58a51fa3c3aee4ba047971e180d49068e73df1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T04:15:37.414Z"
+      "persisted_at": "2026-12-06T02:32:44.135Z"
     },
     "candidate_directive-ios-convert-degradationpreference-between-its-name-and-the-enum": {
       "item_id": "candidate_directive-ios-convert-degradationpreference-between-its-name-and-the-enum",
@@ -260227,10 +260237,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vercel-labs-agent-desktop-technical-construction-intelligence-vercel-labs-agent-.md",
       "title": "Technical Construction Intelligence: vercel-labs/agent-desktop Core Invariants",
       "repository": "vercel-labs/agent-desktop",
-      "source_version": "ae0ebde7",
-      "content_hash": "ddef4e28f18f14be5df788a8e6c5c8cbb49674159be2bb3a80be28df2eaac024",
+      "source_version": "0cb38a8a",
+      "content_hash": "22681c95adba29f7cb785fb44c87201120177afbbfc619551279d8aefe6ec2da",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T14:10:09.591Z"
+      "persisted_at": "2026-12-06T02:32:27.458Z"
     },
     "agent_contract-agent-contract-vercel-labs-agent-desktop-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-vercel-labs-agent-desktop-autonomous-specialist-persona",
@@ -260252,9 +260262,9 @@
       "title": "Technical Construction Intelligence: vercel-labs-agent-desktop-learnings Core Invariants",
       "repository": "vercel-labs-agent-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "928f85745dd9d25a53405eafc2209fa98210718a4f19f769aec86b7b78bbf274",
+      "content_hash": "e670061c291693470594162140adb391c299d179f0fcb035b499f27de4d4a667",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T14:10:25.338Z"
+      "persisted_at": "2026-12-06T02:32:43.340Z"
     },
     "agent_contract-agent-contract-vercel-labs-agent-desktop-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-vercel-labs-agent-desktop-learnings-autonomous-specialist-persona",
@@ -289671,9 +289681,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clockworklabs-spacetimedb-learnings",
       "repository": "clockworklabs-spacetimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "5bbca76e6e0bb13889a02c14249421a6c02f563c0681bf7afda36f37a9ad74b2",
+      "content_hash": "dd278d7316dae35a72d6d6a043ef63fc493850c90273420c5e63ffe2f7f06e70",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T03:46:16.882Z"
+      "persisted_at": "2026-12-06T02:32:45.354Z"
     },
     "learn-huggingface-ornith-ai-ornith-1-5-122b": {
       "learning_id": "learn-huggingface-ornith-ai-ornith-1-5-122b",
@@ -309045,9 +309055,9 @@
       "title": "Architecture Intelligence: clockworklabs-spacetimedb-learnings Core Invariants",
       "repository": "clockworklabs-spacetimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "fec2e7c6481c01ed79dfe01e2233f821f44daa4913d40ff388a21ce221d723f6",
+      "content_hash": "5bb7d0c487ef82a3941e86705c36caf1771e12d4a26ef8bf5cbca439f936f764",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T02:23:11.871Z"
+      "persisted_at": "2026-12-06T02:32:45.095Z"
     },
     "rule-9388": {
       "learning_id": "rule-9388",
@@ -432832,6 +432842,58 @@
       "content_hash": "773fe028d437feb40713d64810d1a1765af8f82accaaa2706d0c798ae30db2ed",
       "domain_letter": "H",
       "persisted_at": "2026-12-06T02:01:00.894Z"
+    },
+    "rule-12511": {
+      "learning_id": "rule-12511",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12511,
+      "title": "prevent flaky subprocess failures",
+      "source_url": "https://github.com/vercel-labs/agent-desktop",
+      "source_version": "0cb38a8a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T02:32:26.574Z"
+    },
+    "candidate_directive-prevent-flaky-subprocess-failures": {
+      "item_id": "candidate_directive-prevent-flaky-subprocess-failures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7Y9T-prevent-flaky-subprocess-failures.md",
+      "title": "prevent flaky subprocess failures",
+      "repository": "vercel-labs-agent-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3bbb1fe2c14b2855005fa9eb7d94dae5e0a37e0b6af140b528060265f961b9d8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-06T02:32:43.078Z"
+    },
+    "rule-12512": {
+      "learning_id": "rule-12512",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12512,
+      "title": "PR template: call out module API changes in rollback safety",
+      "source_url": "https://github.com/clockworklabs/SpacetimeDB",
+      "source_version": "63a80af7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-06T02:32:38.641Z"
+    },
+    "candidate_directive-pr-template-call-out-module-api-changes-in-rollback-safety": {
+      "item_id": "candidate_directive-pr-template-call-out-module-api-changes-in-rollback-safety",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7ZMZ-pr-template-call-out-module-api-changes-in-rollback-safety.md",
+      "title": "PR template: call out module API changes in rollback safety",
+      "repository": "clockworklabs-spacetimedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "50856380e6afe84aee39996019270614cac3b3a1fc246bf65ec648af916dbdd9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-06T02:32:44.844Z"
     }
   },
   "ai-builder-brain": {

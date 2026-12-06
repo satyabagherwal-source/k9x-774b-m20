@@ -16558,3 +16558,6 @@
 | `CYCLE-20261206-32F2` | `2026-12-06T02:00:55.550Z` | `electron/electron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12510` | Yes (`d47d92da...`) |
 | `CYCLE-20261206-GEKV` | `2026-12-06T02:11:17.839Z` | `zai-org/GLM-5.3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zai-org-glm-5.3-learnings.md` | Yes (`01df199c...`) |
 | `CYCLE-20261206-URM2` | `2026-12-06T02:22:27.914Z` | `mudler/locate-anything.cpp-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mudler-locate-anything.cpp-gguf-learnings.md` | Yes (`0f7d4234...`) |
+| `CYCLE-20261206-7KBQ` | `2026-12-06T02:32:24.998Z` | `jialinyyzz/humanizer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jialinyyzz-humanizer-learnings.md` | Yes (`1986e6ab...`) |
+| `CYCLE-20261206-7LSB` | `2026-12-06T02:32:26.891Z` | `vercel-labs/agent-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12511` | Yes (`a565810a...`) |
+| `CYCLE-20261206-7V3F` | `2026-12-06T02:32:38.955Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12512` | Yes (`63f5d261...`) |

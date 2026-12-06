@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-06T02:22:45.126Z",
+  "last_updated": "2026-12-06T02:32:45.095Z",
   "total_records": 3461,
   "domains": {
     "A": {
@@ -11238,8 +11238,8 @@
       "title": "Architecture Intelligence: clockworklabs/SpacetimeDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clockworklabs-spacetimedb-architecture-intelligence-clockworklabs-spacetimedb-co.md",
       "repository": "clockworklabs/SpacetimeDB",
-      "content_hash": "dde2368662ff8f57d7563fbdf1f40df6c9ea725f37be5b5ee0e7b03349e20312",
-      "created_at": "2026-12-04T02:23:06.471Z"
+      "content_hash": "5312c215b9b9071dbe7e63a4e639a1d8dad60ab87f14d7b70dea3c9875a91324",
+      "created_at": "2026-12-06T02:32:39.521Z"
     },
     "domain_intelligence-architecture-intelligence-grpc-grpc-rust-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-grpc-grpc-rust-learnings-core-invariants",
@@ -17875,8 +17875,8 @@
       "title": "Research & Knowledge Intelligence: jialinyyzz/humanizer Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jialinyyzz-humanizer-research-knowledge-intelligence-jialinyyzz-humanizer-cor.md",
       "repository": "jialinyyzz/humanizer",
-      "content_hash": "d7e98f44d29cc9d5aa5b0c8cda0456a6fc0c7d56be904f6cdecfe49d2a87c093",
-      "created_at": "2026-12-02T04:15:23.123Z"
+      "content_hash": "c6bad05e13b12a4836b08699a819c9fc6ba0dc8f26a338014c8af41b36457713",
+      "created_at": "2026-12-06T02:32:25.297Z"
     },
     "domain_intelligence-quality-verification-intelligence-astral-sh-ruff-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-astral-sh-ruff-core-invariants",
@@ -17953,8 +17953,8 @@
       "title": "Research & Knowledge Intelligence: hf-jialinyyzz-humanizer-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jialinyyzz-humanizer-learnings-research-knowledge-intelligence-hf-jialinyyzz-.md",
       "repository": "hf-jialinyyzz-humanizer-learnings",
-      "content_hash": "176247e13578d03d99e128eb041cfe93a0427ab100005b5a3edb1a2b9c977b45",
-      "created_at": "2026-12-02T04:15:37.414Z"
+      "content_hash": "8272e1807aa25653f0b4641e0c58a51fa3c3aee4ba047971e180d49068e73df1",
+      "created_at": "2026-12-06T02:32:44.135Z"
     },
     "DOM-H-305CEBA3": {
       "record_id": "DOM-H-305CEBA3",
@@ -23685,8 +23685,8 @@
       "title": "Technical Construction Intelligence: vercel-labs/agent-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vercel-labs-agent-desktop-technical-construction-intelligence-vercel-labs-agent-.md",
       "repository": "vercel-labs/agent-desktop",
-      "content_hash": "ddef4e28f18f14be5df788a8e6c5c8cbb49674159be2bb3a80be28df2eaac024",
-      "created_at": "2026-12-03T14:10:09.591Z"
+      "content_hash": "22681c95adba29f7cb785fb44c87201120177afbbfc619551279d8aefe6ec2da",
+      "created_at": "2026-12-06T02:32:27.458Z"
     },
     "DOM-H-0A98A103": {
       "record_id": "DOM-H-0A98A103",
@@ -23736,8 +23736,8 @@
       "title": "Technical Construction Intelligence: vercel-labs-agent-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vercel-labs-agent-desktop-learnings-technical-construction-intelligence-vercel-l.md",
       "repository": "vercel-labs-agent-desktop-learnings",
-      "content_hash": "928f85745dd9d25a53405eafc2209fa98210718a4f19f769aec86b7b78bbf274",
-      "created_at": "2026-12-03T14:10:25.338Z"
+      "content_hash": "e670061c291693470594162140adb391c299d179f0fcb035b499f27de4d4a667",
+      "created_at": "2026-12-06T02:32:43.340Z"
     },
     "DOM-D-E9AE08D3": {
       "record_id": "DOM-D-E9AE08D3",
@@ -34732,8 +34732,8 @@
       "title": "Architecture Intelligence: clockworklabs-spacetimedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clockworklabs-spacetimedb-learnings-architecture-intelligence-clockworklabs-spac.md",
       "repository": "clockworklabs-spacetimedb-learnings",
-      "content_hash": "fec2e7c6481c01ed79dfe01e2233f821f44daa4913d40ff388a21ce221d723f6",
-      "created_at": "2026-12-04T02:23:11.871Z"
+      "content_hash": "5bb7d0c487ef82a3941e86705c36caf1771e12d4a26ef8bf5cbca439f936f764",
+      "created_at": "2026-12-06T02:32:45.095Z"
     },
     "domain_intelligence-design-intelligence-mrkai77-loop-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-mrkai77-loop-core-invariants",
